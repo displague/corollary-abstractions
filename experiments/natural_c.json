@@ -1,0 +1,242 @@
+[
+  {
+    "question": "I made up a fresh batch of dye with 20% lower molarity. If I use the same cuvette, how much should the absorbance change?",
+    "output": "absorbance",
+    "changes": {"molarity": "4/5"},
+    "kind": "plain"
+  },
+  {
+    "question": "What happens to the electric force between two point charges if I move them a third farther apart?",
+    "output": "electric force",
+    "changes": {"distance": "4/3"},
+    "kind": "plain"
+  },
+  {
+    "question": "Our new garden plot is still a rectangle, but it's 10% longer and 15% narrower. How does its area compare with the old one?",
+    "output": "rectangle area",
+    "changes": {"length": "11/10", "width": "17/20"},
+    "kind": "plain"
+  },
+  {
+    "question": "If a spherical balloon's radius grows by half, how many times its original volume will it hold?",
+    "output": "sphere volume",
+    "changes": {"radius": "3/2"},
+    "kind": "plain"
+  },
+  {
+    "question": "This morning I ran twice as far as yesterday and took 50% more time. How did my average speed change?",
+    "output": "speed",
+    "changes": {"distance": "2", "time": "3/2"},
+    "kind": "plain"
+  },
+  {
+    "question": "We're switching to a cell with three times the path length and bringing the molarity down to a quarter of what it was. Where does that leave the absorbance?",
+    "output": "absorbance",
+    "changes": {"path length": "3", "molarity": "1/4"},
+    "kind": "plain"
+  },
+  {
+    "question": "Say I double the first charge, cut the second charge by 25% and put them twice as far apart. What does that do to the electric force?",
+    "output": "electric force",
+    "changes": {"first charge": "2", "second charge": "3/4", "distance": "2"},
+    "kind": "plain"
+  },
+  {
+    "question": "The radius of a solid glass sphere came out 5% smaller than planned. How far off is the volume, percentage-wise?",
+    "output": "sphere volume",
+    "changes": {"radius": "19/20"},
+    "kind": "plain"
+  },
+  {
+    "question": "I'm cropping a rectangular photo to two thirds of its current width and leaving the length alone. What fraction of the area will I keep?",
+    "output": "rectangle area",
+    "changes": {"width": "2/3"},
+    "kind": "plain"
+  },
+  {
+    "question": "My commute covers the same distance, but I've shaved a quarter off the travel time. By what factor has my average speed gone up?",
+    "output": "speed",
+    "changes": {"time": "3/4"},
+    "kind": "plain"
+  },
+  {
+    "question": "Can you tell me how the volume of a sphere changes when its radius is scaled up to 2.5 times the original?",
+    "output": "sphere volume",
+    "changes": {"radius": "5/2"},
+    "kind": "plain"
+  },
+  {
+    "question": "For the same sample, how would my absorbance reading change with a path length that's 40% longer?",
+    "output": "absorbance",
+    "changes": {"path length": "7/5"},
+    "kind": "plain"
+  },
+  {
+    "question": "With the distance held steady, I raised the first positive charge by 30% and the second by 10%. How much stronger is the electric force now?",
+    "output": "electric force",
+    "changes": {"first charge": "13/10", "second charge": "11/10"},
+    "kind": "plain"
+  },
+  {
+    "question": "How much area would we gain if we made the rectangular stage one and a half times as wide and added a fifth to its length?",
+    "output": "rectangle area",
+    "changes": {"width": "3/2", "length": "6/5"},
+    "kind": "plain"
+  },
+  {
+    "question": "The detour means 25% more distance in just 10% more time. How much faster do we need to go on average?",
+    "output": "speed",
+    "changes": {"distance": "5/4", "time": "11/10"},
+    "kind": "plain"
+  },
+  {
+    "question": "A soap bubble stays spherical as its radius shrinks to three quarters of its starting value. What fraction of the initial volume is left?",
+    "output": "sphere volume",
+    "changes": {"radius": "3/4"},
+    "kind": "plain"
+  },
+  {
+    "question": "We talked about tripling the molarity and halving the path length. We only did the first of those. How does that affect absorbance?",
+    "output": "absorbance",
+    "changes": {"molarity": "3"},
+    "kind": "scope"
+  },
+  {
+    "question": "We talked about tripling the molarity and halving the path length. We only did the second of those. How does that affect absorbance?",
+    "output": "absorbance",
+    "changes": {"path length": "1/2"},
+    "kind": "scope"
+  },
+  {
+    "question": "I doubled the first charge and tripled the distance, keeping the second charge fixed. What happened to the electric force?",
+    "output": "electric force",
+    "changes": {"first charge": "2", "distance": "3"},
+    "kind": "scope"
+  },
+  {
+    "question": "I doubled the first charge and tripled the second charge, keeping the distance fixed. What happened to the electric force?",
+    "output": "electric force",
+    "changes": {"first charge": "2", "second charge": "3"},
+    "kind": "scope"
+  },
+  {
+    "question": "For the new sphere I wrote down 'double the radius'. Sorry, I meant 'quadruple it'. How does the new volume compare to the original?",
+    "output": "sphere volume",
+    "changes": {"radius": "4"},
+    "kind": "scope"
+  },
+  {
+    "question": "For the new sphere I wrote down 'quadruple the radius'. Sorry, I meant 'double it'. How does the new volume compare to the original?",
+    "output": "sphere volume",
+    "changes": {"radius": "2"},
+    "kind": "scope"
+  },
+  {
+    "question": "My plan was to halve the length and double the width of a rectangular table. I've decided to leave the length alone after all. How will that change the area compared with the original table?",
+    "output": "rectangle area",
+    "changes": {"width": "2"},
+    "kind": "scope"
+  },
+  {
+    "question": "My plan was to halve the length and double the width of a rectangular table. I've decided to leave the width alone after all. How will that change the area compared with the original table?",
+    "output": "rectangle area",
+    "changes": {"length": "1/2"},
+    "kind": "scope"
+  },
+  {
+    "question": "One route doubles my usual cycling distance and the other halves it. If I take the longer route in my usual time, how will my average speed compare to normal?",
+    "output": "speed",
+    "changes": {"distance": "2"},
+    "kind": "scope"
+  },
+  {
+    "question": "One route doubles my usual cycling distance and the other halves it. If I take the shorter route in my usual time, how will my average speed compare to normal?",
+    "output": "speed",
+    "changes": {"distance": "1/2"},
+    "kind": "scope"
+  },
+  {
+    "question": "We doubled the number of readings and tripled the path length for the same solution. How should that change the absorbance in each reading?",
+    "output": "absorbance",
+    "changes": {"path length": "3"},
+    "kind": "scope"
+  },
+  {
+    "question": "We tripled the number of readings and doubled the path length for the same solution. How should that change the absorbance in each reading?",
+    "output": "absorbance",
+    "changes": {"path length": "2"},
+    "kind": "scope"
+  },
+  {
+    "question": "The suggestions were to halve the second charge or quadruple the distance. Ignore the one about the distance. What would the other change do to the electric force?",
+    "output": "electric force",
+    "changes": {"second charge": "1/2"},
+    "kind": "scope"
+  },
+  {
+    "question": "The suggestions were to halve the second charge or quadruple the distance. Ignore the one about the second charge. What would the other change do to the electric force?",
+    "output": "electric force",
+    "changes": {"distance": "4"},
+    "kind": "scope"
+  },
+  {
+    "question": "I'm going to double my swimming distance. My coach suggested tripling my time in the pool too, and I'm taking that advice. How will my average speed change?",
+    "output": "speed",
+    "changes": {"distance": "2", "time": "3"},
+    "kind": "scope"
+  },
+  {
+    "question": "I'm going to double my swimming distance. My coach suggested tripling my time in the pool too, but I'm sticking with my usual time. How will my average speed change?",
+    "output": "speed",
+    "changes": {"distance": "2"},
+    "kind": "scope"
+  },
+  {
+    "question": "The first charge doubled, but my lab partner can't remember whether we halved the second charge or the distance between them. How much did the electric force change?",
+    "output": "electric force",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "My notes say the radius of the sphere went up by a few percent. Can you tell me exactly how much the volume increased?",
+    "output": "sphere volume",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "For this rectangular sign, the drawing says to double the width and the order form says to halve it. How much area will the new sign have compared to the old one?",
+    "output": "rectangle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I know we tripled either the distance or the time in the second run, but I can't remember which. How did our average speed change?",
+    "output": "speed",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "We halved the molarity and used a cell with a longer path length. By what factor did the absorbance change?",
+    "output": "absorbance",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "We doubled the length of our rectangular patio and cut back the width a bit. How much bigger is the area now, in percent?",
+    "output": "rectangle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The new sphere has either twice or three times the old radius, depending on which sketch is right. What's the actual ratio of the two volumes?",
+    "output": "sphere volume",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The carpenter said to make the rectangular top half as wide, but I might have heard 'half again as wide'. What fraction of the old area should I expect?",
+    "output": "rectangle area",
+    "changes": {},
+    "kind": "unclear"
+  }
+]

@@ -12,7 +12,7 @@ from torch.nn.functional import cross_entropy
 CUES = "PAD Q T F S P G HOLD FIX NOT DROP INSTEAD BUT AND IF ASK BE AUX PREP I CHANGE CORRECT SEP OTHER"
 ID = {cue: i for i, cue in enumerate(CUES.split())}
 OPS = frozenset(("F", "S", "P", "G"))
-WEIGHTS = Path(__file__).parent / "results" / "natural_reader.pt"
+WEIGHTS = Path(__file__).parent / "results" / "natural_reader_v2.pt"
 SEEDS = (11, 23, 47)
 
 
@@ -46,7 +46,8 @@ class Binder(nn.Module):
 CLAUSES = (
     "F X", "G X", "I F X", "I AUX F X", "I P X", "I BE G X",
     "X S", "X BE P", "X AUX BE P", "X P", "X AUX F", "X BE G",
-    "F PREP X", "X BE F", "X CHANGE PREP S",
+    "F PREP X", "X BE F", "X CHANGE PREP S", "F PREP PREP X",
+    "F PREP X", "X PREP S", "X BE CHANGE F", "F BE X",
 )
 FRAMES = (
     "ASK CHANGE PREP T IF _", "ASK AUX T CHANGE IF _", "ASK T IF _",
@@ -79,11 +80,15 @@ def sample(rng):
         f"{a} AND {held} SEP NOT {negative}",
         f"Q AUX NOT f AND {a}", f"{a} SEP Q BE NOT p",
         f"Q BE NOT p SEP {a}", f"{a} SEP NOT Q BUT FIX Q",
+        f"I AUX NOT {negative} SEP I {a}", f"{a} INSTEAD g",
+        f"{a} SEP NOT f", f"{a} SEP DROP PREP {negative}",
+        f"{a} SEP {held} SEP DROP PREP {negative}", f"{a} BUT NOT {negative} AND {held}",
+        f"{negative} SEP I CORRECT {a}", f"{a} AND {b}",
     ))
     annotated = []
     for token in pick(FRAMES).replace("_", form).split():
-        if rng.random() < .15:
-            annotated.append(pick(("OTHER", "OTHER", "PREP", "I", "AUX")))
+        if rng.random() < .25:
+            annotated.append(pick(("BE", "PREP", "I", "AUX", "PREP", "CHANGE")))
         if token == "SEP" and rng.random() < .2:
             continue
         annotated.append(token)
@@ -103,8 +108,10 @@ def data():
         if not set(tokens) <= ID.keys():
             raise ValueError(f"invalid training cues: {set(tokens) - ID.keys()}")
         if rows.setdefault(tokens, labels) != labels:
-            raise ValueError("ambiguous synthetic supervision")
-    return rows
+            # Noise can erase a distinction, e.g. the boundary between a
+            # held and a changed input. Exclude every reading of that cue row.
+            rows[tokens] = None
+    return {key: value for key, value in rows.items() if value is not None}
 
 
 def train(seed, rows, device):

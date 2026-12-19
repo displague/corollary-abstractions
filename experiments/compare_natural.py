@@ -20,7 +20,7 @@ from scale_chat import Session, calculate
 from scale_reader import Clarify, Reading
 
 HERE = Path(__file__).resolve().parent
-FILES = ("natural_a.json", "natural_b.json")
+FILES = ("natural_c.json",)
 
 
 def nearby(tokens, local=False):
@@ -41,9 +41,9 @@ def nearby(tokens, local=False):
     return links
 
 
-def examples():
+def examples(files=FILES):
     rows, hashes = [], {}
-    for path in (HERE / name for name in FILES):
+    for path in (HERE / name for name in files):
         raw = path.read_bytes().replace(b"\r\n", b"\n")
         batch = json.loads(raw)
         hashes[path.name] = sha256(raw).hexdigest()
@@ -112,8 +112,22 @@ def timed(policy, rows, session):
             "p95_ms": round(statistics.quantiles(times, n=20)[18], 3)}
 
 
-def run(device, report):
-    rows, hashes = examples()
+def conservative(rows, model_rows, rule_rows):
+    combined = {}
+    negatives = {r["id"] for r in rows if r["kind"] == "unclear"}
+    for key, answer in model_rows.items():
+        rule = rule_rows[key]
+        choices = [r for r in (answer, rule) if "changes" in r]
+        if len(choices) == 2 and answer["changes"] == rule["changes"]:
+            combined[key] = answer
+        else:
+            combined[key] = {"outcome": "decline" if key in negatives else "miss",
+                             "mask": answer["mask"], "clarify": bool(choices)}
+    return combined
+
+
+def run(device, report, development=False):
+    rows, hashes = examples(("natural_a.json", "natural_b.json") if development else FILES)
     session = Session(None)
     train = tiny.data()
     results = {"data": hashes, "training_inputs": len(train), "torch": str(torch.__version__),
@@ -137,6 +151,9 @@ def run(device, report):
     for seed in tiny.SEEDS:
         model = tiny.train(seed, train, device)
         measure(str(seed), model.bind)
+        combined = conservative(rows, results["policies"][str(seed)]["rows"],
+                                results["policies"]["symbolic"]["rows"])
+        results["policies"][str(seed)]["agreement"] = summarize(rows, combined)
         if seed == tiny.SEEDS[0]:
             tiny.WEIGHTS.parent.mkdir(exist_ok=True, parents=True)
             torch.save(model.state_dict(), tiny.WEIGHTS)
@@ -169,6 +186,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    run(args.device, args.report)
+    run(args.device, args.report, args.development)

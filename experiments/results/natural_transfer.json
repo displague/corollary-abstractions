@@ -1,0 +1,2156 @@
+{
+  "data": {
+    "natural_c.json": "5b58a2b9d1c730d68f774be29f42651b8aa5d5f12b5a05c84083d54b11f91ab7"
+  },
+  "training_inputs": 31626,
+  "torch": "2.13.0+cu130",
+  "fit_device": "cuda",
+  "parameters": 19569,
+  "policies": {
+    "nearest": {
+      "summary": {
+        "total": {
+          "correct": 13,
+          "wrong": 5,
+          "miss": 14,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "correct": 5,
+          "miss": 8
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "correct": 3,
+          "miss": 4
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      }
+    },
+    "local": {
+      "summary": {
+        "total": {
+          "correct": 10,
+          "wrong": 5,
+          "miss": 17,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "miss": 10,
+          "correct": 3
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "miss": 6,
+          "correct": 1
+        },
+        "pairs_correct": 1,
+        "plain": {
+          "correct": 7,
+          "wrong": 2,
+          "miss": 7
+        },
+        "plain_unseen": {
+          "correct": 7,
+          "miss": 2,
+          "wrong": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      }
+    },
+    "symbolic": {
+      "summary": {
+        "total": {
+          "correct": 15,
+          "wrong": 7,
+          "miss": 10,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 5,
+          "correct": 7,
+          "miss": 4
+        },
+        "scope_unseen": {
+          "wrong": 5,
+          "correct": 5
+        },
+        "pairs_correct": 3,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "4"
+          },
+          "result": "64",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "2"
+          },
+          "result": "8",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "1/2"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "1/2"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      }
+    },
+    "11": {
+      "summary": {
+        "total": {
+          "correct": 13,
+          "wrong": 5,
+          "miss": 14,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "correct": 5,
+          "miss": 8
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "correct": 3,
+          "miss": 4
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      },
+      "agreement": {
+        "total": {
+          "correct": 13,
+          "wrong": 5,
+          "miss": 14,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "correct": 5,
+          "miss": 8
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "correct": 3,
+          "miss": 4
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "paired": {
+        "total": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        },
+        "plain": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": []
+        },
+        "scope": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        },
+        "scope_unseen": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        }
+      }
+    },
+    "23": {
+      "summary": {
+        "total": {
+          "correct": 13,
+          "wrong": 5,
+          "miss": 14,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "correct": 5,
+          "miss": 8
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "correct": 3,
+          "miss": 4
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      },
+      "agreement": {
+        "total": {
+          "correct": 13,
+          "wrong": 5,
+          "miss": 14,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 3,
+          "correct": 5,
+          "miss": 8
+        },
+        "scope_unseen": {
+          "wrong": 3,
+          "correct": 3,
+          "miss": 4
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 8,
+          "wrong": 2,
+          "miss": 6
+        },
+        "plain_unseen": {
+          "correct": 8,
+          "wrong": 1,
+          "miss": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "paired": {
+        "total": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        },
+        "plain": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": []
+        },
+        "scope": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        },
+        "scope_unseen": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        }
+      }
+    },
+    "47": {
+      "summary": {
+        "total": {
+          "correct": 12,
+          "wrong": 4,
+          "miss": 16,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 2,
+          "correct": 5,
+          "miss": 9
+        },
+        "scope_unseen": {
+          "wrong": 2,
+          "correct": 3,
+          "miss": 5
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 7,
+          "wrong": 2,
+          "miss": 7
+        },
+        "plain_unseen": {
+          "correct": 7,
+          "miss": 2,
+          "wrong": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "rows": {
+        "c01": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5",
+          "mask": "unseen"
+        },
+        "c02": {
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9",
+          "mask": "seen"
+        },
+        "c03": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c04": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8",
+          "mask": "unseen"
+        },
+        "c05": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c06": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4",
+          "mask": "unseen"
+        },
+        "c07": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c08": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000",
+          "mask": "unseen"
+        },
+        "c09": {
+          "outcome": "miss",
+          "reason": "I need a result and its inputs from the same formula. Type 'laws' for examples.",
+          "mask": "unread"
+        },
+        "c10": {
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4",
+          "mask": "unseen"
+        },
+        "c11": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8",
+          "mask": "unseen"
+        },
+        "c12": {
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5",
+          "mask": "unseen"
+        },
+        "c13": {
+          "outcome": "miss",
+          "reason": "Should that percentage be added, removed, or used as the new level?",
+          "mask": "unread"
+        },
+        "c14": {
+          "outcome": "miss",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c15": {
+          "outcome": "miss",
+          "reason": "Which result do you want to know about? Try speed or kinetic energy.",
+          "mask": "unread"
+        },
+        "c16": {
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64",
+          "mask": "unseen"
+        },
+        "c17": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c18": {
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2",
+          "mask": "unseen"
+        },
+        "c19": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9",
+          "mask": "unseen"
+        },
+        "c20": {
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6",
+          "mask": "unseen"
+        },
+        "c21": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c22": {
+          "outcome": "miss",
+          "reason": "Which quantity should change, and by how much?",
+          "mask": "unseen"
+        },
+        "c23": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2",
+          "mask": "seen"
+        },
+        "c24": {
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2",
+          "mask": "seen"
+        },
+        "c25": {
+          "outcome": "miss",
+          "reason": "I couldn't account for every change. Which ones apply?",
+          "mask": "unseen"
+        },
+        "c26": {
+          "outcome": "miss",
+          "reason": "I couldn't account for every change. Which ones apply?",
+          "mask": "unseen"
+        },
+        "c27": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c28": {
+          "outcome": "miss",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c29": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c30": {
+          "outcome": "miss",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c31": {
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3",
+          "mask": "unseen"
+        },
+        "c32": {
+          "outcome": "miss",
+          "reason": "I heard competing changes to one quantity. Which one should I use?",
+          "mask": "unseen"
+        },
+        "c33": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c34": {
+          "outcome": "decline",
+          "reason": "Which input should change, and by how much?",
+          "mask": "unread"
+        },
+        "c35": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        },
+        "c36": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c37": {
+          "outcome": "decline",
+          "reason": "What happens to the other input? Should it stay fixed?",
+          "mask": "unseen"
+        },
+        "c38": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c39": {
+          "outcome": "decline",
+          "reason": "I need one definite scenario. Which change should I use?",
+          "mask": "unread"
+        },
+        "c40": {
+          "outcome": "decline",
+          "reason": "There are competing changes. Which one should apply?",
+          "mask": "unread"
+        }
+      },
+      "agreement": {
+        "total": {
+          "correct": 12,
+          "wrong": 4,
+          "miss": 16,
+          "decline": 8
+        },
+        "scope": {
+          "wrong": 2,
+          "correct": 5,
+          "miss": 9
+        },
+        "scope_unseen": {
+          "wrong": 2,
+          "correct": 3,
+          "miss": 5
+        },
+        "pairs_correct": 2,
+        "plain": {
+          "correct": 7,
+          "wrong": 2,
+          "miss": 7
+        },
+        "plain_unseen": {
+          "correct": 7,
+          "miss": 2,
+          "wrong": 1
+        },
+        "unclear": {
+          "decline": 8
+        },
+        "unclear_unseen": {
+          "decline": 1
+        }
+      },
+      "paired": {
+        "total": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c07",
+            "c21",
+            "c22"
+          ]
+        },
+        "plain": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c07"
+          ]
+        },
+        "scope": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        },
+        "scope_unseen": {
+          "against": "symbolic",
+          "wins": [],
+          "losses": [
+            "c21",
+            "c22"
+          ]
+        }
+      }
+    }
+  },
+  "oracle": {
+    "c01": "4/5",
+    "c02": "9/16",
+    "c03": "187/200",
+    "c04": "27/8",
+    "c05": "4/3",
+    "c06": "3/4",
+    "c07": "3/8",
+    "c08": "6859/8000",
+    "c09": "2/3",
+    "c10": "4/3",
+    "c11": "125/8",
+    "c12": "7/5",
+    "c13": "143/100",
+    "c14": "9/5",
+    "c15": "25/22",
+    "c16": "27/64",
+    "c17": "3",
+    "c18": "1/2",
+    "c19": "2/9",
+    "c20": "6",
+    "c21": "64",
+    "c22": "8",
+    "c23": "2",
+    "c24": "1/2",
+    "c25": "2",
+    "c26": "1/2",
+    "c27": "3",
+    "c28": "2",
+    "c29": "1/2",
+    "c30": "1/16",
+    "c31": "2/3",
+    "c32": "2"
+  }
+}

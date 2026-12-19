@@ -58,3 +58,28 @@ N3 missed at 13, 13, 11 declines of 16. All 64 gold interpretations
 executed. A fixed input count and equal output names can mask different
 instructions when the repeated noun's identity is erased. N4 belongs
 to the subsequent conversation implementation.
+
+## Second run, before inspecting set C
+
+Treat A and B as development data from now on. Keep the learned core small,
+teach it more varied filler and negation, and give both policies the same
+resolution of repeated names and explicit edits. C is a separate 40-question
+sample by another agent. It includes new laws and some familiar ones.
+N5 repeats N1, N2 and N3 on C only. Keep raw paired wins and losses.
+Do not claim a learned advantage from the adapted A/B data. Repeat the
+oracle, and score a conservative interactive policy separately. It answers
+only on agreement, asks when one side needs help, and treats any question
+for confirmation as an extra turn. N6 predicts fewer wrong direct answers
+than either individual reader on C. A tie misses.
+
+## Second run, frozen before conversational changes
+
+C SHA-256 (LF) was
+`5b58a2b9d1c730d68f774be29f42651b8aa5d5f12b5a05c84083d54b11f91ab7`.
+The [report](results/natural_transfer.json) records 32 executable gold
+readings and eight unclear prompts. N5 passed for unclear (8/8 declines),
+missed for plain (8, 8, 7 of 16) and missed for unseen scope (3/10 for
+every seed versus 5/10 for the symbolic policy). No seed won a question
+the best rule missed. N6 missed too. Agreement made exactly as many errors
+as the learned policy (5, 5, 4). Both readers shared errors in extracting
+amounts and recognizing retractions. C is now development data.
