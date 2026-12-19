@@ -1040,3 +1040,17 @@ On Windows consoles set `PYTHONIOENCODING=utf-8` for the matcher scripts
 - `docs/RELEASE-v*.md` — release notes; highest version is current
 - `docs/DISCOVERIES.md` — the human-readable findings ledger
 - `docs/BACKLOG.md` — recorded friction, each item with its evidence
+
+## Try the experimental scaling conversation
+
+Run `python experiments/scale_chat.py` with PyTorch installed. The first
+run trains a 14,405-parameter reader locally. Ask “If mass doubles and
+volume triples, what happens to density?” and then “Does that transfer
+to molarity?” Ask “Why?” to see the equation and assumptions. Use `--demo`
+to replay the examples.
+
+The reader proposes the interpretation. Exact code computes the multiplier
+from one or more of 20 corpus formulas. On a small independently worded
+set it answered 18/20 directly. A simple control tied it after counting
+correct clarifying questions. Longer paraphrases still need confirmation
+or a rewrite. See [the results, limitations and research](docs/SCALING-QUESTIONS.md).

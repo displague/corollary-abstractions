@@ -1,0 +1,255 @@
+{
+  "training_inputs": 7316,
+  "device": "cuda",
+  "torch": "2.13.0+cu130",
+  "mixed": {
+    "total": 3086,
+    "nearest": 834,
+    "local": 1904
+  },
+  "three": {
+    "total": 4387,
+    "nearest": 3606,
+    "local": 2368
+  },
+  "parameters": 14405,
+  "11": {
+    "mixed": {
+      "raw": 3085,
+      "ordered": 3085
+    },
+    "three": {
+      "raw": 1410,
+      "ordered": 4387
+    },
+    "questions": {
+      "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+      "solved": 8,
+      "correct_declines": 4,
+      "same_after_swap": 24,
+      "errors": [
+        {
+          "row": 3,
+          "proposal": null,
+          "detail": "I can't account for every change. Please rephrase."
+        },
+        {
+          "row": 4,
+          "proposal": null,
+          "detail": "Please name a single result and each input once."
+        },
+        {
+          "row": 7,
+          "proposal": null,
+          "detail": "I don't recognize 'much' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 8,
+          "proposal": null,
+          "detail": "I don't recognize 'won' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 10,
+          "proposal": null,
+          "detail": "I don't recognize 'have' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 13,
+          "proposal": null,
+          "detail": "Which change goes with each quantity?"
+        },
+        {
+          "row": 14,
+          "proposal": null,
+          "detail": "Please name a single result and each input once."
+        },
+        {
+          "row": 17,
+          "proposal": null,
+          "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 19,
+          "proposal": null,
+          "detail": "Which change goes with each quantity?"
+        },
+        {
+          "row": 21,
+          "proposal": null,
+          "detail": "I don't recognize 'factor' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 22,
+          "proposal": null,
+          "detail": "I don't recognize 'decided' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 23,
+          "proposal": null,
+          "detail": "I don't recognize 'changing' in a scaling question. Try 'help'."
+        }
+      ]
+    }
+  },
+  "23": {
+    "mixed": {
+      "raw": 3083,
+      "ordered": 3086
+    },
+    "three": {
+      "raw": 3451,
+      "ordered": 4387
+    },
+    "questions": {
+      "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+      "solved": 9,
+      "correct_declines": 4,
+      "same_after_swap": 24,
+      "errors": [
+        {
+          "row": 3,
+          "proposal": null,
+          "detail": "Which result do you want? Type 'laws' for the choices."
+        },
+        {
+          "row": 4,
+          "proposal": null,
+          "detail": "Please name a single result and each input once."
+        },
+        {
+          "row": 7,
+          "proposal": null,
+          "detail": "I don't recognize 'much' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 8,
+          "proposal": null,
+          "detail": "I don't recognize 'won' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 10,
+          "proposal": null,
+          "detail": "I don't recognize 'have' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 13,
+          "proposal": [
+            "density",
+            {
+              "mass": "3"
+            }
+          ],
+          "detail": "3"
+        },
+        {
+          "row": 17,
+          "proposal": null,
+          "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 19,
+          "proposal": [
+            "speed",
+            {
+              "distance": "2"
+            }
+          ],
+          "detail": "2"
+        },
+        {
+          "row": 21,
+          "proposal": null,
+          "detail": "I don't recognize 'factor' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 22,
+          "proposal": null,
+          "detail": "I don't recognize 'decided' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 23,
+          "proposal": null,
+          "detail": "I don't recognize 'changing' in a scaling question. Try 'help'."
+        }
+      ]
+    }
+  },
+  "47": {
+    "mixed": {
+      "raw": 3086,
+      "ordered": 3086
+    },
+    "three": {
+      "raw": 2974,
+      "ordered": 4387
+    },
+    "questions": {
+      "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+      "solved": 8,
+      "correct_declines": 4,
+      "same_after_swap": 24,
+      "errors": [
+        {
+          "row": 3,
+          "proposal": null,
+          "detail": "Which change goes with each quantity?"
+        },
+        {
+          "row": 4,
+          "proposal": null,
+          "detail": "Please name a single result and each input once."
+        },
+        {
+          "row": 7,
+          "proposal": null,
+          "detail": "I don't recognize 'much' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 8,
+          "proposal": null,
+          "detail": "I don't recognize 'won' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 10,
+          "proposal": null,
+          "detail": "I don't recognize 'have' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 13,
+          "proposal": null,
+          "detail": "Which change goes with each quantity?"
+        },
+        {
+          "row": 14,
+          "proposal": null,
+          "detail": "Please name a single result and each input once."
+        },
+        {
+          "row": 17,
+          "proposal": null,
+          "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 19,
+          "proposal": null,
+          "detail": "Which change goes with each quantity?"
+        },
+        {
+          "row": 21,
+          "proposal": null,
+          "detail": "I don't recognize 'factor' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 22,
+          "proposal": null,
+          "detail": "I don't recognize 'decided' in a scaling question. Try 'help'."
+        },
+        {
+          "row": 23,
+          "proposal": null,
+          "detail": "I don't recognize 'changing' in a scaling question. Try 'help'."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "question": "A rectangle gets twice as wide but keeps the same length. How does the area of the rectangle compare with the original area?",
+    "output": "rectangle area",
+    "changes": {"width": "2"}
+  },
+  {
+    "question": "Do we get the same kinetic energy if we double the mass but halve the speed?",
+    "output": "kinetic energy",
+    "changes": {"mass": "2", "speed": "1/2"}
+  },
+  {
+    "question": "I need to compare molarity before and after a change. The volume quadruples, but the number of moles doesn't change. What's the new molarity relative to the old one?",
+    "output": "molarity",
+    "changes": {"volume": "4"}
+  },
+  {
+    "question": "Would a triangle have more or less area after I tripled the base and halved the height?",
+    "output": "triangle area",
+    "changes": {"base": "3", "height": "1/2"}
+  },
+  {
+    "question": "Someone told me to double either the mass or the speed. Can you work out a unique factor for the change in kinetic energy without knowing which?",
+    "output": "kinetic energy",
+    "changes": {}
+  },
+  {
+    "question": "I meant to halve the length, not the width. Keeping the width as it was, what fraction of the original rectangle area would be left?",
+    "output": "rectangle area",
+    "changes": {"length": "1/2"}
+  },
+  {
+    "question": "What's the effect on molarity of using triple the moles in double the volume?",
+    "output": "molarity",
+    "changes": {"moles": "3", "volume": "2"}
+  },
+  {
+    "question": "Keep the base of a triangle as it is and quadruple the height. How many times the original triangle area do I get?",
+    "output": "triangle area",
+    "changes": {"height": "4"}
+  },
+  {
+    "question": "I'd like to know how much kinetic energy increases when an object of unchanged mass travels at triple the original speed.",
+    "output": "kinetic energy",
+    "changes": {"speed": "3"}
+  },
+  {
+    "question": "Can you give the exact change in the area of a rectangle whose length has tripled and whose width has increased by an unspecified amount?",
+    "output": "rectangle area",
+    "changes": {}
+  },
+  {
+    "question": "Forget my plan to triple the height. If the height stays put and only the base doubles, how much bigger is the area of the triangle?",
+    "output": "triangle area",
+    "changes": {"base": "2"}
+  },
+  {
+    "question": "For molarity, does halving the volume cancel out halving the number of moles?",
+    "output": "molarity",
+    "changes": {"volume": "1/2", "moles": "1/2"}
+  },
+  {
+    "question": "What multiple of the old rectangle area will I have after quadrupling the length and doubling the width?",
+    "output": "rectangle area",
+    "changes": {"length": "4", "width": "2"}
+  },
+  {
+    "question": "The speed isn't going to double. Only the mass will double, with no change in speed. Where does that leave the kinetic energy?",
+    "output": "kinetic energy",
+    "changes": {"mass": "2"}
+  },
+  {
+    "question": "I'm trying to compare triangle areas. The base stays the same, and the new height has to be both half and triple the original height. What's the ratio of the areas?",
+    "output": "triangle area",
+    "changes": {}
+  },
+  {
+    "question": "Let's double the number of moles, not the volume. How much does molarity go up if the volume is left untouched?",
+    "output": "molarity",
+    "changes": {"moles": "2"}
+  },
+  {
+    "question": "Does reducing the speed by half offset quadrupling the mass as far as kinetic energy is concerned?",
+    "output": "kinetic energy",
+    "changes": {"speed": "1/2", "mass": "4"}
+  },
+  {
+    "question": "By how much would the area of a rectangle shrink if I halved both the width and the length?",
+    "output": "rectangle area",
+    "changes": {"width": "1/2", "length": "1/2"}
+  },
+  {
+    "question": "In a sketch of a triangle, I doubled the height and also doubled the base. What's the resulting change in triangle area?",
+    "output": "triangle area",
+    "changes": {"height": "2", "base": "2"}
+  },
+  {
+    "question": "I was told that one of the two quantities, moles or volume, was tripled and the other was left alone. Can you tell exactly how molarity changed?",
+    "output": "molarity",
+    "changes": {}
+  },
+  {
+    "question": "A change of plan for the rectangle means the width will stay the same rather than double, and the length will triple. What's the impact on rectangle area?",
+    "output": "rectangle area",
+    "changes": {"length": "3"}
+  },
+  {
+    "question": "How much kinetic energy would remain at half the speed if we kept the mass exactly as before?",
+    "output": "kinetic energy",
+    "changes": {"speed": "1/2"}
+  },
+  {
+    "question": "Take a solution and triple the volume without adding or removing any moles. What fraction of the starting molarity should I expect?",
+    "output": "molarity",
+    "changes": {"volume": "3"}
+  },
+  {
+    "question": "Compared with the original triangle, how much area is lost when the base is halved but the height is left untouched?",
+    "output": "triangle area",
+    "changes": {"base": "1/2"}
+  }
+]

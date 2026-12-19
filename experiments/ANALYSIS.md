@@ -6829,3 +6829,40 @@ sessions. ECHO STOP_BEFORE_PILOT (native 8584, second 2313, overlap 0; 0/50
 and 0/500 rendered). R-NF 0/220 digest regressions with hostile controls.
 HANDBACK parked for v0.24. Protocol uptake remains the reviewed v0.24
 incumbent. Session-level GUEST AXIOM gates did not run and are not claimed.
+
+## Scaling questions, 2026-12-19
+
+See [predictions](scale_predictions.md), [method and interpretation](../docs/SCALING-QUESTIONS.md)
+and the three reports in chronological order. Predictions were recorded in the
+working tree. The original two reports are historical outputs. The current
+runner regenerates the third report. The question authors were AI agents.
+
+- **S1 met numerically, task vacuous.** A post-hoc deterministic rule
+  solved all 3,086 mixed and 4,387 triple inputs. It pairs mentions in
+  order after identifying the target by position relative to the condition
+  and the excluded operand by its cue. The first raw pointer scored
+  3,085 / 3,083 / 3,086 on mixed and 1,410 / 3,451 / 2,974 on triples.
+  **S5 met post hoc** after constraining the pairing, 4,387 each. See
+  [first run](results/scale_first_run.json). Review found 171 of 7,316
+  training inputs with a bare rejected noun incorrectly consuming a verb.
+  The corrected generator distinguishes the two and checks every link.
+- **S2 missed.** 8 / 9 / 8 of 20 correct, four declines each on unknown
+  words. Seed 23 produced two wrong answers involving shared changes.
+  This set became development data. **S6 missed** on the next independently
+  authored set. The corrected reader got 20 / 19 / 17 on development and
+  0 / 0 / 0 on the new paraphrases. All four negative questions in each
+  were stopped by vocabulary. See [strict run](results/scale_reading.json).
+- **S3 met by construction.** All 24 rows in each set retained identical
+  outcomes under external renaming, including refusals. **S4 met** for
+  reciprocal scales and the rejected area-to-volume comparison in
+  `tests/test_scale_chat.py` and `tests/test_scale_laws.py`.
+- **S7 met, no advantage in total correct readings.** The [dialogue
+  run](results/scale_dialogue.json) used 21,654 distinct training inputs.
+  On the third set, all seeds gave 18/20 correct direct answers, no
+  correct additional offers, one wrong offer and one miss. Four negatives
+  received no answers or offers. The local rule gave 16 direct plus two
+  correct offers. Nine answerable inputs overlapped after masking. On
+  the second set the new fallback offered 14 / 14 / 15 correct readings,
+  with no direct answers. On the development set it offered readings on
+  two negatives per seed. An offered interpretation requires confirmation
+  and counts separately. No human or open-domain success rate follows.

@@ -2696,3 +2696,16 @@ reconstructed from memory; this section covers v0.10.*
   claim node to each root''s radius before the run. Self-reference is
   not a paradox here; it is the object working.
   *(docs/DESIGN-retraction-closure.md section 6a)*
+
+## A scaling consequence transfers only with its inputs identified (2026-12-19)
+
+**Exact within the monomial fragment.** Doubling the numerator while
+tripling the denominator scales density, average speed and molarity by
+2/3. The same change to trip distance and time gives kinetic energy a
+factor of 4/9 at fixed mass if each trip has uniform speed. Average speed
+alone cannot supply the instantaneous speed needed by the kinetic-energy formula.
+In a different comparison, gravity and Coulomb's law identify a unique
+separation slot but two interchangeable source slots. A named first mass
+cannot select a charge by structure alone. See
+[the comparison procedure](SCALING-QUESTIONS.md) and
+`tests/test_scale_chat.py`.

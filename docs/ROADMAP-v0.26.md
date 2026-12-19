@@ -352,3 +352,12 @@ v0.26 is ready only if:
 - the outside design inquiry for v0.27 is named with its receipt;
 - the full suite is green on a frozen tip with retained receipts, and
   **`[SUITE-GATE-V26]` is resolved rather than left as a placeholder**.
+
+## Independent experiment, December 19, 2026
+
+**Implemented and measured locally.** [Scaling questions](SCALING-QUESTIONS.md)
+returns to the concept vocabulary and plain conversation goals. A tiny
+reader handles explicit changes and composes corpus formulas. On the
+third set, 18/20 direct readings tie the local control's 16 direct plus
+two offered for confirmation. Broader wording remains open. This experiment
+leaves §1 conditional, all served profiles unchanged and the release gate open.

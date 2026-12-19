@@ -1,0 +1,122 @@
+[
+  {
+    "question": "If I double the mass and leave the volume alone, what happens to the density?",
+    "output": "density",
+    "changes": {"mass": "2"}
+  },
+  {
+    "question": "How does the speed change when the time is halved and the distance is tripled?",
+    "output": "speed",
+    "changes": {"time": "1/2", "distance": "3"}
+  },
+  {
+    "question": "What does tripling the resistance do to the voltage at a fixed current?",
+    "output": "voltage",
+    "changes": {"resistance": "3"}
+  },
+  {
+    "question": "Suppose I double the acceleration instead of doubling the mass. How does the force change if the mass stays the same?",
+    "output": "force",
+    "changes": {"acceleration": "2"}
+  },
+  {
+    "question": "I can either halve the volume or triple the mass, but I haven't picked one. Can you give me a single change in density?",
+    "output": "density",
+    "changes": {}
+  },
+  {
+    "question": "With resistance held constant, how would the voltage change if I halved the current?",
+    "output": "voltage",
+    "changes": {"current": "1/2"}
+  },
+  {
+    "question": "How much would the force change if both mass and acceleration were doubled?",
+    "output": "force",
+    "changes": {"mass": "2", "acceleration": "2"}
+  },
+  {
+    "question": "I won't triple the distance after all. If the distance stays fixed and I double the time, what happens to speed?",
+    "output": "speed",
+    "changes": {"time": "2"}
+  },
+  {
+    "question": "The volume is doubled while the mass is halved. What happens to density?",
+    "output": "density",
+    "changes": {"volume": "2", "mass": "1/2"}
+  },
+  {
+    "question": "For the same mass, what effect does halving the acceleration have on the force?",
+    "output": "force",
+    "changes": {"acceleration": "1/2"}
+  },
+  {
+    "question": "If I double the current and triple the resistance, how will the voltage change?",
+    "output": "voltage",
+    "changes": {"current": "2", "resistance": "3"}
+  },
+  {
+    "question": "The distance doubles and the time changes too. By what factor does the speed change?",
+    "output": "speed",
+    "changes": {}
+  },
+  {
+    "question": "Can you tell me how density changes if I triple both the mass and the volume?",
+    "output": "density",
+    "changes": {"mass": "3", "volume": "3"}
+  },
+  {
+    "question": "How does halving the distance affect speed if the time stays the same?",
+    "output": "speed",
+    "changes": {"distance": "1/2"}
+  },
+  {
+    "question": "The current must stay fixed and must also double from the same starting value. What happens to the voltage if I keep the resistance constant?",
+    "output": "voltage",
+    "changes": {}
+  },
+  {
+    "question": "If the mass triples but the acceleration is halved, what happens to the force?",
+    "output": "force",
+    "changes": {"mass": "3", "acceleration": "1/2"}
+  },
+  {
+    "question": "I'm keeping the mass constant. How will the density change if I halve the volume instead of doubling the volume?",
+    "output": "density",
+    "changes": {"volume": "1/2"}
+  },
+  {
+    "question": "What change in voltage should I expect if I halve the resistance and double the current?",
+    "output": "voltage",
+    "changes": {"resistance": "1/2", "current": "2"}
+  },
+  {
+    "question": "The distance and the time both double. What does that do to the speed?",
+    "output": "speed",
+    "changes": {"distance": "2", "time": "2"}
+  },
+  {
+    "question": "How does the force change if the mass is halved while the acceleration remains constant?",
+    "output": "force",
+    "changes": {"mass": "1/2"}
+  },
+  {
+    "question": "If the volume stays fixed and the mass is tripled, by what factor does the density change?",
+    "output": "density",
+    "changes": {"mass": "3"}
+  },
+  {
+    "question": "I decided against halving the current. With the current unchanged, how does doubling the resistance affect the voltage?",
+    "output": "voltage",
+    "changes": {"resistance": "2"}
+  },
+  {
+    "question": "If I triple the time without changing the distance, what happens to the speed?",
+    "output": "speed",
+    "changes": {"time": "3"}
+  },
+  {
+    "question": "What change in force follows from doubling the mass if the acceleration also changes by an unknown factor?",
+    "output": "force",
+    "changes": {}
+  }
+]

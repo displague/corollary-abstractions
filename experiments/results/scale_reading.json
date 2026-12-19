@@ -1,0 +1,1130 @@
+{
+  "training_inputs": 21654,
+  "device": "cuda",
+  "torch": "2.13.0+cu130",
+  "mixed": {
+    "total": 3086,
+    "nearest": 834,
+    "local": 1904,
+    "grammar_posthoc": 3086
+  },
+  "three": {
+    "total": 4387,
+    "nearest": 3606,
+    "local": 2368,
+    "grammar_posthoc": 4387
+  },
+  "controls": {
+    "nearest": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 8,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 10,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 20,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          }
+        ]
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 1,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    },
+    "local": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 17,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          }
+        ]
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 0,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 2,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    },
+    "grammar_posthoc": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 8,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 10,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 20,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "Please name a single result and each input once."
+          }
+        ]
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 1,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    }
+  },
+  "parameters": 14405,
+  "11": {
+    "mixed": {
+      "raw": 3081,
+      "ordered": 3086
+    },
+    "three": {
+      "raw": 2029,
+      "ordered": 4387
+    },
+    "questions": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 20,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": []
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 0,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 2,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    }
+  },
+  "23": {
+    "mixed": {
+      "raw": 3057,
+      "ordered": 3086
+    },
+    "three": {
+      "raw": 3607,
+      "ordered": 4387
+    },
+    "questions": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 19,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 10,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          }
+        ]
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 0,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 2,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    }
+  },
+  "47": {
+    "mixed": {
+      "raw": 3086,
+      "ordered": 3086
+    },
+    "three": {
+      "raw": 3457,
+      "ordered": 4387
+    },
+    "questions": {
+      "development": {
+        "sha256_lf": "689a8da3372b6b9401c849afa60b62242ddc6559378e79f19126907074aa9c7d",
+        "solved": 17,
+        "seen_inputs": [
+          2,
+          11,
+          16,
+          23
+        ],
+        "stopped_before_model": [
+          5,
+          12,
+          15,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "Which change goes with each quantity?"
+          },
+          {
+            "row": 10,
+            "proposal": null,
+            "detail": "Which change goes with each quantity?"
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "Which change goes with each quantity?"
+          }
+        ]
+      },
+      "fresh": {
+        "sha256_lf": "e91a443a8d88bde862e06604670f53906c6e869a04c35b1418e7c81cbe63b883",
+        "solved": 0,
+        "seen_inputs": [],
+        "stopped_before_model": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "correct_declines": 4,
+        "same_after_swap": 24,
+        "errors": [
+          {
+            "row": 1,
+            "proposal": null,
+            "detail": "I don't recognize 'rectangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 2,
+            "proposal": null,
+            "detail": "Which result do you want? Type 'laws' for the choices."
+          },
+          {
+            "row": 3,
+            "proposal": null,
+            "detail": "I don't recognize 'need' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 4,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 6,
+            "proposal": null,
+            "detail": "I don't recognize 'meant' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 7,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 8,
+            "proposal": null,
+            "detail": "I don't recognize 'triangle' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 9,
+            "proposal": null,
+            "detail": "I don't recognize ''' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 11,
+            "proposal": null,
+            "detail": "I don't recognize 'forget' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 12,
+            "proposal": null,
+            "detail": "I don't recognize 'cancel' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 13,
+            "proposal": null,
+            "detail": "I don't recognize 'multiple' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 14,
+            "proposal": null,
+            "detail": "I don't recognize 'going' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 16,
+            "proposal": null,
+            "detail": "I don't recognize 'let' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 17,
+            "proposal": null,
+            "detail": "I don't recognize 'reducing' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 18,
+            "proposal": null,
+            "detail": "I don't recognize 'shrink' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 19,
+            "proposal": null,
+            "detail": "I don't recognize 'sketch' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 21,
+            "proposal": null,
+            "detail": "I don't recognize 'plan' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 22,
+            "proposal": null,
+            "detail": "I don't recognize 'half' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 23,
+            "proposal": null,
+            "detail": "I don't recognize 'take' in a scaling question. Try 'help'."
+          },
+          {
+            "row": 24,
+            "proposal": null,
+            "detail": "I don't recognize 'compared' in a scaling question. Try 'help'."
+          }
+        ]
+      }
+    }
+  }
+}
