@@ -2709,3 +2709,13 @@ separation slot but two interchangeable source slots. A named first mass
 cannot select a charge by structure alone. See
 [the comparison procedure](SCALING-QUESTIONS.md) and
 `tests/test_scale_chat.py`.
+
+## Shared language errors survive agreement (2026-12-19)
+
+On the [new comparison](NATURAL-QUESTIONS.md), requiring the symbolic
+and learned readers to agree left all 5 / 5 / 4 of the learned reader's
+wrong direct answers intact. Both saw “a third farther apart” encoded as
+1/3. For the inverse-square force that gives a ninefold increase, while
+the intended distance of 4/3 gives 9/16 of the original force. Checking
+the arithmetic cannot distinguish these interpretations. The live reader
+now distinguishes the increase from the new level.

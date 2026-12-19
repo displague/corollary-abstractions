@@ -1,5 +1,8 @@
 # What did the small model contribute?
 
+This describes the original reader, now available with `--legacy`.
+See [natural questions](NATURAL-QUESTIONS.md) for today's default.
+
 A 14,405-parameter reader can interpret a question, use a name you just
 invented, and hand the resulting assumptions to a symbolic calculator.
 It answered two more questions directly than a simple word-order rule on
@@ -10,7 +13,7 @@ major weakness.
 ## Try it locally
 
 From the repository root with Python and PyTorch installed, run
-`python experiments/scale_chat.py`. The first run trains seed 11 locally
+`python experiments/scale_chat.py --legacy`. The first run trains seed 11 locally
 if the checkpoint is missing. Use `--demo` for a scripted session. This
 experiment has no server, network calls, or durable conversation history.
 
@@ -101,7 +104,7 @@ The following research informed the experiment and its interpretation.
 ```sh
 python experiments/train_scale.py --challenge --report scale-rerun.json
 python -m unittest tests.test_scale_chat tests.test_scale_laws
-python experiments/scale_chat.py --demo
+python experiments/scale_chat.py --legacy --demo
 ```
 
 [Predictions](../experiments/scale_predictions.md) record the changes in

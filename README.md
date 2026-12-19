@@ -1043,14 +1043,16 @@ On Windows consoles set `PYTHONIOENCODING=utf-8` for the matcher scripts
 
 ## Try the experimental scaling conversation
 
-Run `python experiments/scale_chat.py` with PyTorch installed. The first
-run trains a 14,405-parameter reader locally. Ask “If mass doubles and
-volume triples, what happens to density?” and then “Does that transfer
-to molarity?” Ask “Why?” to see the equation and assumptions. Use `--demo`
-to replay the examples.
+Run `python experiments/scale_chat.py --compare` with PyTorch installed.
+The first run trains a 19,569-parameter reader locally if needed. Try
+“I ran twice as far and took 50% more time. How did my average speed
+change?” Follow with “Actually, make the time 25% longer.” Then ask “Why?”
+or “Would that also work for density?” Use `--demo` to replay an example.
 
-The reader proposes the interpretation. Exact code computes the multiplier
-from one or more of 20 corpus formulas. On a small independently worded
-set it answered 18/20 directly. A simple control tied it after counting
-correct clarifying questions. Longer paraphrases still need confirmation
-or a rewrite. See [the results, limitations and research](docs/SCALING-QUESTIONS.md).
+The rules and the tiny reader show their interpretations side by side.
+Exact code computes the change from 20 corpus formulas. Run
+`python experiments/compare_natural.py --show` for the questions on which
+the readers differed. **No repeatable learned advantage yet.** On the
+latest fresh set, the rules answered 15 of 32 correctly and the model
+answered 12–13. Both declined all eight unclear questions.
+See [the conversation guide and the evidence](docs/NATURAL-QUESTIONS.md).

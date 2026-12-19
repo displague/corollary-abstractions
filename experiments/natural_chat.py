@@ -1,0 +1,209 @@
+"""Inspect two interpretations, then execute a single agreed or accepted plan."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+import re
+
+import natural_language as language
+import natural_rules
+from scale_chat import Session, calculate, describe
+from scale_reader import Clarify, Reading, VERBS
+
+
+HELP = """Ask how a change affects a result. I can work with 20 formulas.
+  I ran twice as far and took 50% more time. How did my average speed change?
+  Actually, make the time 25% longer.
+  Why is that?
+  Would that also work for density?
+  If the radius grows by a third, how much bigger is the area of a circle?
+Follow-ups edit the last example. Multipliers refer to the original amounts.
+Use 'laws' to see the formulas, 'compare' to toggle both readings, 'reset' to
+start fresh, or 'quit' to leave."""
+
+
+def plan(reading):
+    changes = ", ".join(f"{k} × {v}" for k, v in reading.changes.items())
+    return f"{reading.output} from {changes}"
+
+
+def describe_change(steps):
+    factor = steps[-1].factor
+    answer = describe(steps)
+    if factor != 1:
+        delta = 100 * abs(factor - 1)
+        percent = str(delta) if delta.denominator == 1 else f"about {float(delta):.3g}"
+        answer += f" That's {percent}% {'more' if factor > 1 else 'less'}."
+    return answer
+
+
+def edit_text(text, last):
+    """Expand only unambiguous ellipses. Avoid silently picking one of two inputs."""
+    if not last:
+        return text
+    if re.match(r"^(?:actually[, ]+|sorry[, ]+|no[, ]+|i meant |make that |change that to )", text):
+        text = re.sub(r"^(?:(?:actually|no|sorry|i meant|make that|change that to)[ ,]+)+", "", text)
+        candidates = {**language.ALIASES, **{key: key for key in last.changes}}
+        if not any(re.search(rf"\b{re.escape(k)}\b", text) for k in candidates):
+            if re.fullmatch(r"(?:double|triple|halve|quadruple)(?: it| that)?|"
+                            r"(?:\d+(?:\.\d+)?(?:% (?:more|less)| times|x))", text):
+                if len(last.changes) != 1:
+                    raise Clarify(f"Which input do you mean, {' or '.join(last.changes)}?")
+                text = text + " " + next(iter(last.changes))
+    # A contrast with the previous percentage supplies no second change.
+    text = re.sub(r"(%(?: (?:more|less) \w+)?) instead of \d+(?:\.\d+)?%$", r"\1", text)
+    for name in last.changes:
+        repeated = re.search(rf"\b(?:the )?same (doubled|halved|tripled|quadrupled) {name}\b", text)
+        if repeated:
+            if VERBS[repeated[1]][1] != last.changes[name]:
+                raise Clarify(f"The previous factor for {name} was {last.changes[name]}. What should it be?")
+            text = text[:repeated.start()] + name + " " + repeated[1] + text[repeated.end():]
+            text = re.sub(r" instead$", "", text)
+        # Retain the earlier multiplier when the user refers to the revised value.
+        text = re.sub(rf",? (?:keeping|keep) (?:that|the) (?:longer|shorter|new|revised) {name}$",
+                      "", text)
+        text = re.sub(rf"\bkeep (?:the )?{name} (doubled|halved|tripled)\b", rf"{name} \1", text)
+    return text
+
+
+class Conversation(Session):
+    def __init__(self, model, *, compare=False, assist=False):
+        super().__init__(model)
+        self.compare = compare
+        self.assist = assist
+        self.last = None
+        self.partial = None
+        self.options = {}
+
+    def _accept(self, reading):
+        self.steps = calculate(reading, self.library)
+        self.last = reading
+        return describe_change(self.steps)
+
+    def _proposal(self, question, policy, edit, replace):
+        reading = question.reading(policy(question.tokens))
+        if self.last and self.last.output == reading.output and edit:
+            # Explicitly holding a previously changed input removes its change.
+            held = question.mentioned - reading.changes.keys()
+            changes = {k: v for k, v in self.last.changes.items() if k not in held}
+            if replace and held.isdisjoint(self.last.changes) and reading.changes.keys().isdisjoint(changes):
+                if len(changes) > 1:
+                    raise Clarify("Which earlier change should I replace?")
+                changes.clear()
+            changes.update(reading.changes)
+            reading = Reading(reading.output, changes)
+        calculate(reading, self.library)
+        return reading
+
+    def _clarify(self, text, message):
+        if not self.assist or self.partial or re.search(
+            r"\b(?:either|or|maybe|unknown|unspecified|undecided|unclear|forgot|whether|conflict)\b", text
+        ):
+            return message
+        from scale_assist import propose
+        try:
+            offered = propose(text, self.library, self.last)
+            calculate(offered, self.library)
+        except Clarify as error:
+            return f"{message}\nLocal assistant — {error}"
+        self.pending = offered
+        return (f"{message}\nLocal assistant (Qwen) suggests {plan(offered)}. "
+                "Use that with everything else fixed? (yes/no)")
+
+    def _ask(self, text):
+        original = text
+        previous = self.last.output if self.last else None
+        try:
+            text = edit_text(text, self.last)
+            q = language.scan(text, self.lexicon, self.library, previous)
+        except Clarify as error:
+            if isinstance(error, language.MissingResult):
+                self.partial = original
+            shared = "Shared language step — " if self.compare else ""
+            return self._clarify(original, shared + str(error))
+
+        edit = q.inherited or re.search(r"\b(also|too|as well|actually|instead|make that)\b", original)
+        if re.search(r"\b(?:only|start over|new scenario|from scratch|(?:everything|all) else "
+                     r"(?:fixed|the same|constant|unchanged)|all other inputs fixed)\b", original):
+            edit = False
+        replace = re.search(r"\b(?:instead|i meant|rather than)\b", original) and not re.search(
+            r"\b(?:also|too|as well)\b", original)
+
+        readings, reasons, lines = {}, [], []
+        for label, policy in (("Rules", natural_rules.bind), ("Tiny", self.model.bind)):
+            try:
+                reading = self._proposal(q, policy, edit, replace)
+            except Clarify as error:
+                reasons.append(str(error))
+                lines.append(f"{label} — ask. {error}")
+            else:
+                readings[label.lower()] = reading
+                lines.append(f"{label} — {plan(reading)}")
+        comparison = "\n".join(lines) + "\n" if self.compare else ""
+        if not readings:
+            return self._clarify(original, comparison.rstrip() if self.compare else reasons[0])
+        if len(readings) == 1:
+            label, self.pending = next(iter(readings.items()))
+            return (comparison + f"Only {label} proposed {plan(self.pending)}. "
+                    "Use that with everything else fixed? (yes/no)")
+        if readings["rules"] != readings["tiny"]:
+            self.options = readings
+            return "\n".join(lines) + "\nWhich reading should I use? (rules/tiny/neither)"
+        return comparison + self._accept(readings["rules"])
+
+    def reply(self, text: str) -> str:
+        text = " ".join(text.casefold().strip().rstrip(" .?!").split())
+        pending, self.pending = self.pending, None
+        partial, self.partial = self.partial, None
+        options, self.options = self.options, {}
+        if text in {"yes", "y", "yeah", "correct", "that's right", "no", "n", "neither"}:
+            if text in {"no", "n", "neither"} and (pending or options or partial):
+                return "Discarded. The last accepted answer is unchanged."
+            return self._accept(pending) if pending else "There is no pending yes/no question."
+        if text in options:
+            return self._accept(options[text])
+        if text in {"reset", "start over", "clear", "forget everything"}:
+            self.__init__(self.model, compare=self.compare, assist=self.assist)
+            return "Cleared the previous question and custom names."
+        if text in {"help", "hi", "hello", "what can you do", "what can i ask", ""}:
+            return HELP
+        if text == "compare":
+            self.compare = not self.compare
+            return "Comparison " + ("on." if self.compare else "off.")
+        if text in {"laws", "formulas", "what formulas do you know"}:
+            return super().reply("laws")
+        if re.fullmatch(r"(?:why(?: is that| so)?|(?:can you )?explain(?: that| it)?|"
+                        r"show (?:me )?(?:your work|the math)|how did you get (?:that|there))", text):
+            return super().reply("why")
+        if text.startswith("call "):
+            if not re.fullmatch(r"call (?:the )?(.+) ([a-z]{2,32})", text):
+                return "Use a known quantity and a fresh one-word name."
+            alias = text.split()[-1]
+            if alias in language.CUE or alias in language.EXTRA or alias in language.ALIASES or alias in {
+                "compare", "tiny", "rules", "neither", "clear", "formulas", "hello", "yeah",
+            }:
+                return "Use a known quantity and a fresh one-word name."
+            return super().reply(text)
+
+        output = self.lexicon.get(re.sub(r"^(?:the |i mean |i meant )| please$", "", text))
+        if partial and output in self.library:
+            return self._ask(f"{partial}. What happens to {output}?")
+        hold = re.fullmatch(r"(?:actually[, ]+)?(?:keep|leave|hold) (?:the )?(.+?) "
+                            r"(?:fixed|constant|unchanged|the same|alone)(?: instead)?", text)
+        if hold and self.last:
+            key = self.lexicon.get(hold[1])
+            if key in self.last.changes:
+                changes = self.last.changes.copy()
+                del changes[key]
+                return self._accept(Reading(self.last.output, changes or {key: Fraction(1)}))
+        transfer = re.fullmatch(
+            r"(?:(?:does|would|will) (?:that|this|the same thing) (?:also )?"
+            r"(?:transfer to|apply to|work for)|what about|how about) (?:the )?(.+?)(?: too)?", text)
+        if transfer and self.lexicon.get(transfer[1]) in self.library:
+            before = self.steps
+            answer = super().reply("what about " + transfer[1])
+            if self.steps is not before:
+                step = self.steps[-1]
+                self.last = Reading(step.law.output, step.changes)
+            return answer
+        return self._ask(text)

@@ -126,6 +126,36 @@ def conservative(rows, model_rows, rule_rows):
     return combined
 
 
+def show_saved():
+    """Inspect the original item-level differences without retraining."""
+    for filename, files in (("natural_first", ("natural_a.json", "natural_b.json")),
+                            ("natural_transfer", FILES)):
+        report = json.loads((HERE / "results" / (filename + ".json")).read_text(encoding="utf-8"))
+        rows, hashes = examples(files)
+        if hashes != report["data"]:
+            raise ValueError("Question files do not match the recorded scores")
+        policies = report["policies"]
+        print(f"\n{filename}  |  {len(rows)} questions, frozen before chat fixes")
+        print("Reader     Correct   Wrong   Missed   Clarified unclear")
+        for name, policy in policies.items():
+            c = policy["summary"]["total"]
+            print(f"{name:10} {c.get('correct',0):7} {c.get('wrong',0):7} "
+                  f"{c.get('miss',0):8} {c.get('decline',0):19}")
+        print("Only differences in direct answers against the symbolic reader")
+        for row in rows:
+            k = row["id"]
+            baseline = policies["symbolic"]["rows"][k]["outcome"]
+            outcomes = [f"{seed} {outcome}" for seed in tiny.SEEDS
+                        if (outcome := policies[str(seed)]["rows"][k]["outcome"]) != baseline]
+            if outcomes:
+                print(f"  {k}  {row['question']}\n       Rules {baseline}, " + ", ".join(outcomes))
+                if row["changes"]:
+                    gold = ", ".join(f"{key} × {v}" for key, v in row["changes"].items())
+                    print(f"       Expected {row['output']} from {gold}")
+                else:
+                    print("       Expected a clarification")
+
+
 def run(device, report, development=False):
     rows, hashes = examples(("natural_a.json", "natural_b.json") if development else FILES)
     session = Session(None)
@@ -185,8 +215,13 @@ def run(device, report, development=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    parser.add_argument("--report", type=Path, required=True)
+    actions = parser.add_mutually_exclusive_group(required=True)
+    actions.add_argument("--report", type=Path, help="train and save a new run here")
+    actions.add_argument("--show", action="store_true", help="read both frozen comparisons")
     parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    run(args.device, args.report, args.development)
+    if args.show:
+        show_saved()
+    else:
+        run(args.device, args.report, args.development)

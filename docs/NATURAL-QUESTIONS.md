@@ -1,0 +1,128 @@
+# Ask a question and inspect what the reader understood
+
+From the repository root, with PyTorch installed, run
+
+```powershell
+python experiments/scale_chat.py --compare
+```
+
+Omit `--compare` for shorter answers or type `compare` during the session.
+Use `--demo` to try a scripted conversation. If the local weights are
+missing, the first run trains seed 11 from generated examples. No account,
+remote model or conversation log is required.
+
+> I ran twice as far and took 50% more time. How did my average speed change?
+
+Both readers select **distance × 2** and **time × 3/2**. Speed rises by
+about 33.3%. Try a correction without repeating the first sentence.
+
+> Actually, make the time 25% longer.
+
+The distance is still doubled. Time now scales by 5/4 of the original.
+The result is **8/5 of the original speed**, a 60% increase. “Why is that?”
+shows the source equation and the assumption about elapsed time.
+“Would that also work for density?” transfers distance to mass and time
+to volume, then checks the density formula.
+
+- If the result is missing, try “What if the mass doubles?” and answer
+  the follow-up with “density”. A correction like “make that 25% more”
+  can reuse a single changed input.
+- A question that names a new result starts a new example. Follow-ups
+  without a result edit the last accepted example. Each multiplier is
+  relative to the original amount. “Keep the volume fixed” removes that
+  change. Use `reset` for a fresh question and `laws` for supported names.
+- “Call the radius reach” teaches a name for this session. “What happens
+  to the area of a circle if I triple reach?” gives nine times the area.
+- An agreement gives a direct answer. One proposal needs a yes or no.
+  Conflicting proposals require a choice. A proposal expires on the next
+  turn. Check the named inputs even when both readers agree. They share
+  vocabulary, number interpretation and some correction rules.
+- This is a text experiment about proportional changes with positive
+  multipliers. It does not handle arbitrary conversation, inverse problems
+  or unit conversions. A missed adjective, an ambiguous pronoun or an
+  unrecognized condition can still change the answer. Unmentioned inputs
+  stay fixed. Ask “why” for the assumptions behind a calculation.
+
+## Where does the tiny model win?
+
+Run `python experiments/compare_natural.py --show` to see the differing
+outcomes, the original questions and the expected changes. This reads
+the saved results without training. The live chat has since been revised.
+
+On the first two samples, one training run correctly handled a retraction
+about mass (A29) and another handled its counterpart about speed (A30)
+where the symbolic rule failed. No run solved both. On the fresh third
+sample **no seed gave a correct reading that the strongest rule missed**.
+
+| Frozen third sample | Correct | Wrong | Missed solvable question | Declined unclear question |
+|---|---:|---:|---:|---:|
+| Symbolic scope rules | 15 | 7 | 10 | 8 |
+| Nearest input | 13 | 5 | 14 | 8 |
+| Local word order | 10 | 5 | 17 | 8 |
+| Tiny, seeds 11 and 23 each | 13 | 5 | 14 | 8 |
+| Tiny, seed 47 | 12 | 4 | 16 | 8 |
+
+**What the difference looked like.** In C25–26 a cyclist chose between
+two routes. All three learned readers asked for clarification while the
+rules incorrectly changed both distance and time. In C21–22 a speaker
+corrected the radius multiplier of a sphere. The rules used the correction
+and every learned reader abstained. The nearest-input control matched
+the two stronger learned runs in total correct and wrong answers.
+
+The same AI-authored questions were reused across seeds. The score requires
+the right output and every intended input change. It gives no credit for
+accidentally getting the same number. The [measurements](../experiments/ANALYSIS.md)
+and [predictions](../experiments/natural_predictions.md) distinguish these
+frozen comparisons from the practice questions used to repair the chat.
+
+## What is being tested?
+
+The [shared reader](../experiments/natural_language.py) resolves names,
+exact amounts, output and explicit references before masking. The
+[19,569-parameter GRU](../experiments/natural_model.py) sees anonymous
+grammatical cues. It assigns each proposed change to an input position
+or drops it. The [rules](../experiments/natural_rules.py) solve the same
+assignment problem. Both feed the same [calculator](../experiments/scale_chat.py)
+and 20 formulas. A successful calculation proves nothing about whether
+the chosen inputs match the speaker's intent.
+
+An [offline Lean check](../experiments/scale_proof/README.md) verifies
+the algebra of two positive rational ratios and rejects two incorrect
+contracts. Its scope stops at the formula. It does not certify an English
+reading, the Python program or the applicability of a physical law.
+See [the earlier experiment](SCALING-QUESTIONS.md) for the research context.
+
+## Optional local fallback
+
+With Ollama already running on loopback and `qwen3:4b-instruct` present,
+add `--assist` to ask it for a proposal if both readers abstain. The
+program sends the unread text, last accepted change map, allowed names
+and candidate factors to `127.0.0.1:11434`. It uses
+[Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
+It starts no service and downloads no model. A cold start can time out.
+A local service may have its own logging settings.
+
+The helper can suggest direct formula inputs only. The code rejects
+unexpected names and factors and always asks before accepting a plan.
+For example, a round pizza 18 inches across instead of 12 has a radius
+factor of 3/2, giving an area factor of 9/4. In a local CPU smoke test
+the helper proposed that mapping and declined two other examples.
+It can still select the wrong formula. The helper has no role in either
+benchmark or in the twelve two-turn regression examples.
+
+## Reproduction
+
+```powershell
+python experiments/compare_natural.py --show
+python experiments/scale_chat.py --compare --demo
+python -m unittest tests.test_natural_chat tests.test_natural_rules tests.test_scale_assist tests.test_scale_chat tests.test_scale_laws
+python experiments/scale_proof/check.py
+```
+
+To measure the current code, run
+`python experiments/compare_natural.py --report current.json.tmp`.
+The runner trains three seeds and saves seed 11 locally. The historical
+snapshots are `ebbe2d8` (A and B) and `4bad50e` (C). Use the runner in
+the respective snapshot to reproduce that round. Each version has its
+own default test files. Optimizer and device variation can change the
+results. The original 14,405-parameter chat remains available via `--legacy`.

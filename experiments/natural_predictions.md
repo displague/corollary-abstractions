@@ -83,3 +83,21 @@ every seed versus 5/10 for the symbolic policy). No seed won a question
 the best rule missed. N6 missed too. Agreement made exactly as many errors
 as the learned policy (5, 5, 4). Both readers shared errors in extracting
 amounts and recognizing retractions. C is now development data.
+
+## Conversation checks
+
+N4 is still open. After the frozen run, add corrections for relative
+amounts and alternatives, then test typed follow-ups, clarification,
+reset, explanation and transfer. Predict that the shared fixes will remove
+all seven wrong direct readings by the rules on C, possibly at the cost
+of asking more questions. Count that as a regression test only. A separate
+agent will suggest twelve two-turn examples for development. Expect at
+least half to work end to end without clarification. Any larger optional
+local reader must ask for confirmation and gets no credit in either test.
+
+N4 passed. The new [session tests](../tests/test_natural_chat.py) cover
+edits, explanation, transfer, clearing context and expiry of proposals.
+On C after the fixes, the symbolic reader had 25 correct, 7 misses and
+zero wrong answers. The 12 two-turn development dialogues had 10 complete
+on first run and 12 after revisions, using the local seed 11 checkpoint.
+Both regression predictions passed. See [the analysis](ANALYSIS.md).

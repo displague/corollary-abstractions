@@ -5296,3 +5296,14 @@ still costs a turn. Freeze a new set with disjoint masked patterns and
 paired scope contrasts before changing the lexicon again. Require the
 same confirmation budget for the local rule and learned reader. The
 present tie gives no reason to increase parameter count.
+
+**Follow-up, PARTIAL.** [Three independently worded samples](NATURAL-QUESTIONS.md)
+now include paired scope contrasts and identical one-turn budgets.
+Only ten C scope questions reached the readers with unseen masked cues.
+The learned reader got three right, the best symbolic control five.
+The next comparison needs independent human questions and disjoint
+masked families. Count clarifications, accepted wrong offers and
+abandonment on the same conversation budget. Keep replays separate
+from fresh questions. Both readers can silently miss a qualification,
+and explicitly correcting a measurement can require more context than
+the last answer. No open-domain or deployed performance claim follows.

@@ -90,7 +90,7 @@ def describe(steps: list[Step]) -> str:
         if fixed:
             clause += f" and {', '.join(fixed)} fixed"
         parts.append(f"{clause}, {step.law.output} {multiplier(step.factor)}.")
-    if steps[-1].law.output == "kinetic energy" and "speed" in steps[-1].changes:
+    if len(steps) > 1 and steps[-1].law.output == "kinetic energy" and "speed" in steps[-1].changes:
         parts.insert(0, "I assume uniform speed on each trip so I can use average speed.")
     return "\n".join(parts)
 
@@ -226,22 +226,32 @@ def load_model(path: Path) -> Reader:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
+    parser.add_argument("--checkpoint", type=Path, help="load a legacy reader checkpoint")
+    parser.add_argument("--legacy", action="store_true", help="use the original 14,405-parameter reader")
+    parser.add_argument("--compare", action="store_true", help="show the rule and tiny readings")
+    parser.add_argument("--assist", action="store_true", help="try local Ollama on unread questions")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    if not args.checkpoint.is_file():
-        if args.checkpoint != CHECKPOINT:
+    legacy = args.legacy or args.checkpoint is not None
+    if legacy and (args.compare or args.assist):
+        parser.error("--compare and --assist require the conversational reader")
+    if not legacy:
+        import natural_model
+        from natural_chat import Conversation
+        session = Conversation(natural_model.load(), compare=args.compare, assist=args.assist)
+    elif not (args.checkpoint or CHECKPOINT).is_file():
+        if args.checkpoint and args.checkpoint != CHECKPOINT:
             parser.error("checkpoint not found")
         from train_scale import fit, training_data
         print("Training the small reader locally for the first session...", flush=True)
         model = fit(11, training_data(), "cuda" if torch.cuda.is_available() else "cpu")
         CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), CHECKPOINT)
+        session = Session(model)
     else:
-        model = load_model(args.checkpoint)
-    session = Session(model)
+        session = Session(load_model(args.checkpoint or CHECKPOINT))
     questions = args.questions if not args.demo else [
         "If mass doubles and volume triples, what happens to density?",
         "Does that transfer to molarity?", "Why?", "Does that transfer to speed?",
@@ -250,11 +260,22 @@ def main():
         "If I triple reach, what happens to the area of a circle?",
         "What about sphere volume?",
     ]
+    if args.demo and not legacy:
+        questions = [
+            "I ran twice as far and took 50% more time. How did my average speed change?",
+            "Actually, make the time 25% longer.", "How did you get that?",
+            "Would that also work for density?", "And if I also triple the volume?",
+            "If a sphere's radius grows by half, how much bigger is its volume?",
+            "For the new sphere I wrote down 'double the radius'. Sorry, I meant 'quadruple it'. "
+            "How does the new volume compare to the original?",
+        ]
     if questions:
         for line in questions:
             print(f"> {line}\n{session.reply(line)}")
         return
-    print("Experimental scaling reader. I show my interpretation in the answer.\n" + HELP)
+    print(session.reply("help"))
+    if args.assist:
+        print("Unread questions and the last accepted plan may go to local Ollama for confirmation.")
     while True:
         try:
             text = input("> ")

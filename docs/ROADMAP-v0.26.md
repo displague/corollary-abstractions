@@ -361,3 +361,9 @@ reader handles explicit changes and composes corpus formulas. On the
 third set, 18/20 direct readings tie the local control's 16 direct plus
 two offered for confirmation. Broader wording remains open. This experiment
 leaves §1 conditional, all served profiles unchanged and the release gate open.
+
+**Implemented locally, learned advantage still open.** The follow-up
+[natural conversation](NATURAL-QUESTIONS.md) supports corrections and
+side-by-side interpretations. On 32 fresh solvable questions, the rules
+gave 15 correct readings, the learned reader 13 / 13 / 12. The local
+Lean check covers positive rational ratios for density and molarity.

@@ -1,0 +1,86 @@
+[
+  {
+    "output": "density",
+    "turns": [
+      {"question": "If I double the mass, what happens to the density?", "changes": {"mass": "2"}},
+      {"question": "And if the volume also goes up by 50%?", "changes": {"mass": "2", "volume": "3/2"}}
+    ]
+  },
+  {
+    "output": "speed",
+    "turns": [
+      {"question": "How does speed change if the distance increases by 20% and the time drops by 10%?", "changes": {"distance": "6/5", "time": "9/10"}},
+      {"question": "What if the time drops by 25% instead of 10%?", "changes": {"distance": "6/5", "time": "3/4"}}
+    ]
+  },
+  {
+    "output": "molarity",
+    "turns": [
+      {"question": "Say I use half as many moles and twice the volume. What happens to molarity?", "changes": {"moles": "1/2", "volume": "2"}},
+      {"question": "Actually, make that three times the original volume. Still half the moles.", "changes": {"moles": "1/2", "volume": "3"}}
+    ]
+  },
+  {
+    "output": "voltage",
+    "turns": [
+      {"question": "What happens to voltage when current triples?", "changes": {"current": "3"}},
+      {"question": "Suppose I halve the resistance too?", "changes": {"current": "3", "resistance": "1/2"}}
+    ]
+  },
+  {
+    "output": "kinetic energy",
+    "turns": [
+      {"question": "If a car's speed goes up by 50%, how much does its kinetic energy change?", "changes": {"speed": "3/2"}},
+      {"question": "What if the car also has 20% less mass?", "changes": {"speed": "3/2", "mass": "4/5"}}
+    ]
+  },
+  {
+    "output": "circle area",
+    "turns": [
+      {"question": "How does the circle area change when the radius triples?", "changes": {"radius": "3"}},
+      {"question": "Sorry, I meant double the original radius. How about then?", "changes": {"radius": "2"}}
+    ]
+  },
+  {
+    "output": "rectangle area",
+    "turns": [
+      {"question": "I'm increasing the length by 25% and cutting the width to two thirds of what it was. What happens to the rectangle area?", "changes": {"length": "5/4", "width": "2/3"}},
+      {"question": "Could we try three quarters of the original width instead, keeping that longer length?", "changes": {"length": "5/4", "width": "3/4"}}
+    ]
+  },
+  {
+    "output": "sphere volume",
+    "turns": [
+      {"question": "If the radius is cut in half, what happens to the sphere volume?", "changes": {"radius": "1/2"}},
+      {"question": "What if we only reduce the radius by 20% instead?", "changes": {"radius": "4/5"}}
+    ]
+  },
+  {
+    "output": "force",
+    "turns": [
+      {"question": "How would force change with 10% more mass and double the acceleration?", "changes": {"mass": "11/10", "acceleration": "2"}},
+      {"question": "Keep the acceleration doubled, but try 5% more mass instead of 10%.", "changes": {"mass": "21/20", "acceleration": "2"}}
+    ]
+  },
+  {
+    "output": "density",
+    "turns": [
+      {"question": "The volume shrinks by a quarter. How does that affect density?", "changes": {"volume": "3/4"}},
+      {"question": "What if we lose 10% of the mass as well?", "changes": {"volume": "3/4", "mass": "9/10"}}
+    ]
+  },
+  {
+    "output": "speed",
+    "turns": [
+      {"question": "If I cover twice the distance in three times the time, how does my speed compare?", "changes": {"distance": "2", "time": "3"}},
+      {"question": "Same doubled distance, but what if I take just half the original time instead?", "changes": {"distance": "2", "time": "1/2"}}
+    ]
+  },
+  {
+    "output": "kinetic energy",
+    "turns": [
+      {"question": "How does kinetic energy change if the mass doubles and the speed falls to a third of its original value?", "changes": {"mass": "2", "speed": "1/3"}},
+      {"question": "And with the same doubled mass, what if the speed falls to half its original value instead?", "changes": {"mass": "2", "speed": "1/2"}}
+    ]
+  }
+]

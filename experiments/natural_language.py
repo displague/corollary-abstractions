@@ -55,12 +55,16 @@ ALIASES = {
     "distance between the charges": "distance", "amount in moles": "moles",
     "length of the path": "path length", "absorption": "absorbance",
     "space between": "distance", "distance apart": "distance",
+    "as far": "distance", "as far apart": "distance",
+    "how fast": "speed", "how much faster": "speed", "how much slower": "speed",
+    "how dense": "density", "how much denser": "density",
+    "how concentrated": "molarity",
 }
 SKIP = set("a an the its my your our this that it these those just only now all please really exactly much factor originally original new old".split())
 DEC = r"(?:\d+(?:\.\d+)?|\.\d+)"
 NUMBER = rf"(?:{DEC}(?:/\d+)?)"
 UP = r"(?:rais\w*|grow\w*|increas\w*|boost\w*|up|add\w*|ris\w*|gain\w*|expand\w*|go(?:es)? up)"
-DOWN = r"(?:reduc\w*|decreas\w*|drop\w*|shrink\w*|down|lower\w*|fall\w*|fell|cut\w*|lose\w*|go(?:es)? down)"
+DOWN = r"(?:reduc\w*|decreas\w*|drop\w*|shrink\w*|down|lower\w*|fall\w*|fell|cut\w*|los(?:e|t|ing)\w*|go(?:es)? down)"
 PERCENT = re.compile(
     rf"(?:(?P<up>{UP})|(?P<down>{DOWN}))?(?:\s+by)?\s*(?P<num>{DEC})\s*(?:%|percent\b)"
     r"(?:\s+(?P<suffix>more|less|higher|lower|larger|smaller|longer|shorter|faster|slower|"
@@ -74,6 +78,8 @@ class Question:
     tokens: tuple[str, ...]
     names: dict[int, str]
     factors: dict[int, Fraction]
+    inherited: bool = False
+    mentioned: frozenset[str] = frozenset()
 
     def reading(self, links):
         if not links:
@@ -98,6 +104,20 @@ def _normalize(text):
     if len(text) > 600:
         raise Clarify("Please ask one question at a time.")
     text = text.casefold().replace("’", "'").replace("×", "x")
+    text = re.sub(r"\b(?:the )?first of (?:those|them|the two)\b", "former", text)
+    text = re.sub(r"\b(?:the )?second of (?:those|them|the two)\b", "latter", text)
+    if re.search(r"\bfixed and (?:also |then )?(?:(?:double|halve|triple) (?:it|that)|cut in half)\b", text):
+        raise Clarify("Is that input fixed or changing?")
+    if re.search(r"\b(?:other (?:route|one)|other (?:doubles?|halves?|triples?)|"
+                 r"half again|one of the two|a few percent|a little more|somewhat)\b", text):
+        raise Clarify("Which change should I use? Please give the final amount for each input.")
+    text = re.sub(r"\b(?:sticking with|stuck with|stick with) (?:my |the |our )?(?:usual|old|original)\b",
+                  "keep the same", text)
+    text = re.sub(r"\b(?:its|the|our|my) current (?=width|length|radius|volume|mass|speed|height)\b",
+                  "original ", text)
+    text = re.sub(r"\b(first|second) (?:positive|negative|point) charge\b", r"\1 charge", text)
+    text = re.sub(r"\b(?:one|a) and a half\b", "1.5", text)
+    text = re.sub(r"\b(?:a|one) fifth\b", "1/5", text)
     text = re.sub(r"\b(more or less|stronger or weaker|larger or smaller|higher or lower)\b", "much", text)
     if re.search(r"\b(former|latter|(?:first|second) (?:one|option|change))\b", text):
         text = re.sub(r"\b(either|or)\b", " ", text)
@@ -124,6 +144,15 @@ def _normalize(text):
     text = re.sub(r"\b(?:a|one) third\b", "1/3", text)
     text = re.sub(r"\btwo thirds\b", "2/3", text)
     text = re.sub(r"\bthree quarters\b", "3/4", text)
+    text = re.sub(r"\b(?:shav\w*|tak\w*|took|cut\w*) (\d+/\d+|half|\d+%) off\b",
+                  r"reduce by \1", text)
+    text = re.sub(r"\badd(?:ed|ing)? (\d+/\d+|half) to\b", r"increase by \1", text)
+    text = re.sub(r"\b(\d+/\d+|half) (farther|further) apart\b",
+                  r"increase distance by \1", text)
+    text = re.sub(r"\b(?:farther|further) apart by (\d+/\d+|half)\b",
+                  r"increase distance by \1", text)
+    text = re.sub(r"\b(\d+(?:\.\d+)?%) (?:farther|further) apart\b", r"\1 more distance", text)
+    text = re.sub(r"\b(\d+(?:\.\d+)?%) closer (?:to each other|together)\b", r"\1 less distance", text)
     if re.search(r"\b(?:slightly|considerably) (?:longer|shorter|wider|narrower|faster)\b", text):
         raise Clarify("How large is the change?")
     text = re.sub(r"\b(?:just|only) (?:the )?(former|first one|first option|first change)\b", "former", text)
@@ -156,10 +185,10 @@ def _amounts(text):
     def percent(m):
         amount = Fraction(m["num"]) / 100
         suffix = m["suffix"]
-        if suffix == "of":
-            return ref(amount, "F")
-        if not (suffix or m["up"] or m["down"]):
+        if not (m["up"] or m["down"]) and suffix in {None, "of"}:
             prefix = text[:m.start()]
+            if re.search(r"\bto$", prefix) or (suffix == "of" and "by" not in m[0]):
+                return ref(amount, "F" if suffix else "S")
             direction = re.search(rf"\b({UP}|{DOWN})(?:\s+[a-z]+){{1,5}}$", prefix)
             if not direction:
                 raise Clarify("Should that percentage be added, removed, or used as the new level?")
@@ -174,9 +203,12 @@ def _amounts(text):
     # Keep the direction of a comparative adjective and the quantity it names.
     for adjective, dimension in (("wider", "width"), ("narrower", "width"),
                                  ("faster", "speed"), ("slower", "speed"),
+                                 ("longer", "length"), ("shorter", "length"),
                                  ("taller", "height")):
+        if dimension == "length" and not re.search(r"\b(?:rectangle|prism)\b", text):
+            continue
         if dimension not in text:
-            rel = "less" if adjective in {"narrower", "slower"} else "more"
+            rel = "less" if adjective in {"narrower", "slower", "shorter"} else "more"
             text = re.sub(rf"(%|percent) {adjective}\b", rf"\1 {rel} {dimension}", text)
     text = PERCENT.sub(percent, text)
     text = re.sub(rf"\b({NUMBER}) (?:less|more)\b",
@@ -188,7 +220,7 @@ def _amounts(text):
                   lambda m: fractional_delta(m) if m[3] != "half" else
                   m[2]+ref(Fraction(1 if re.fullmatch(DOWN, m[1]) else 3, 2), "S"), text)
     text = re.sub(r"\b\d+/\d+\b(?!\s+times)", lambda m: ref(Fraction(m[0]), "F"), text)
-    text = re.sub(rf"\bfrom\s+({NUMBER})\s+to\s+({NUMBER})(?![\d./])",
+    text = re.sub(rf"\bfrom\s+({NUMBER})\s+to\s+({NUMBER})(?![\d/]|[.]\d)",
                   lambda m: ref(Fraction(m[2]) / Fraction(m[1]), "S"), text)
     text = re.sub(rf"(?:\b(?:factor of|multiplied by|scaled by)\s+({NUMBER})|"
                   rf"({NUMBER})\s*(?:times\b|x\b|[- ]?fold\b)|\bx\s*({NUMBER})\b)",
@@ -213,6 +245,10 @@ def _entities(text, lexicon):
     return names
 
 
+class MissingResult(Clarify):
+    """The next turn can supply just the name of the requested result."""
+
+
 def _target(names, library, previous):
     def inputs(key):
         items = set(library[key].inputs)
@@ -220,15 +256,17 @@ def _target(names, library, previous):
             if child in library:
                 items.update(library[child].inputs)
         return items
+    if previous and len(names) == 1 and names <= inputs(previous):
+        return previous
     choices = [key for key in library if key in names and names - {key} <= inputs(key)]
     if len(choices) == 1:
         return choices[0]
-    if previous and names <= inputs(previous):
+    if previous and names and names <= inputs(previous):
         return previous
     if not choices:
         options = [name for name in library if names and names <= inputs(name)]
         if options:
-            raise Clarify("Which result do you want to know about? Try " + " or ".join(options[:4]) + ".")
+            raise MissingResult("Which result do you want to know about? Try " + " or ".join(options[:4]) + ".")
     raise Clarify("I need a result and its inputs from the same formula. Type 'laws' for examples.")
 
 
@@ -368,4 +406,4 @@ def scan(text, lexicon, library, previous=None):
             raise Clarify("There are competing changes. Which one should apply?")
         if len(args) > len(set(args.values())) and {"HOLD", "FIX"}.intersection(tokens):
             raise Clarify("One input occurs more than once. Is it fixed or changing?")
-    return Question(output, tokens, args, factors)
+    return Question(output, tokens, args, factors, output not in names, frozenset(names - {output}))

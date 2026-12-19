@@ -6866,3 +6866,45 @@ runner regenerates the third report. The question authors were AI agents.
   with no direct answers. On the development set it offered readings on
   two negatives per seed. An offered interpretation requires confirmation
   and counts separately. No human or open-domain success rate follows.
+
+## Freer wording and corrections, 2026-12-19
+
+See [predictions and digests](natural_predictions.md) and the
+[conversation guide](../docs/NATURAL-QUESTIONS.md). All questions were
+AI-authored. Each policy got one turn with the same lexicon, cue
+extraction, formula library and applicability checks. The learned core
+has 19,569 parameters. The best control by direct correct count, then
+fewest wrong, was the independent symbolic rule overall in each round.
+
+- **N1–3 missed.** [A and B](results/natural_first.json), 64 answerable
+  and 16 unclear. Correct / wrong including answers to unclear prompts
+  were 23 / 10 for the rules and 20 / 14, 19 / 13, 21 / 14 for seeds
+  11, 23, 47. Only seed 47 gained A29, only 23 gained A30.
+  No consistent advantage. After inspection these became practice data.
+- **N5 partly met.** [C](results/natural_transfer.json), 32 answerable
+  and 8 unclear. The revised readers had 15 correct, 7 wrong, 10 misses
+  for the rules versus 13 / 5 / 14, 13 / 5 / 14, 12 / 4 / 16. Each
+  declined all eight unclear questions. Seven stopped before assignment.
+  On previously unseen masked scope questions the rules got 5/10 and
+  each seed got 3/10. Of eight matched scope pairs, the rules got both
+  members right on three and each model on two. The oracle executed all
+  32 expected plans. It checks executability given the intended reading.
+- **N6 missed.** Requiring agreement left 5, 5, 4 direct errors.
+  One reader alone offered an answer on 4, 4, 6 items respectively.
+  These would cost an extra turn. Both readers could share a mistake
+  even when their input assignments matched. A warm serial CPU timing
+  on C gave median / p95 of 0.254 / 0.369 ms for the rules and
+  0.823 / 1.427 ms for seed 11. One local run, two Torch threads,
+  three timed passes following one warm-up. Includes scanning, binding
+  and calculation or early exit. Excludes startup, UI, speech and any
+  additional reader.
+- **N4 met in integration tests.** After inspecting C, changes to the
+  shared reader brought the rules to 25 correct and zero wrong on C.
+  The seed 11 chat completed 10/12 development dialogues on its first
+  run and 12/12 after edits. These are regression checks only.
+  The separate optional local assistant initially misread two of three
+  examples. Restricting it to externally extracted factors gave one
+  correct proposal and two declines on replay. The helper always needs
+  confirmation. The independent [Lean check](scale_proof/README.md)
+  passed both positive-rational ratio contracts and rejected the swapped
+  factors and stricter precondition. It covers no language behavior.
