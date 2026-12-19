@@ -1,0 +1,315 @@
+[
+  {
+    "question": "My new round rug has twice the radius of my old one. How much floor space does it cover compared to the old one?",
+    "output": "circle area",
+    "changes": {
+      "radius": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "If I dissolve three times as many moles of salt and make up the same final volume of solution, what happens to the molarity?",
+    "output": "molarity",
+    "changes": {
+      "moles": "3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "What does doubling the base of a triangle and halving its height do to the area?",
+    "output": "triangle area",
+    "changes": {
+      "base": "2",
+      "height": "1/2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "The distance between two planets increases by 50%. How does their gravitational pull on each other compare with before?",
+    "output": "gravitational force",
+    "changes": {
+      "distance": "3/2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "A cart gains 25% in mass. How much more net force will it need for the same acceleration?",
+    "output": "force",
+    "changes": {
+      "mass": "5/4"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "Say I cut the radius of a circle by 20%. How much of the original area is left?",
+    "output": "circle area",
+    "changes": {
+      "radius": "4/5"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "How would the molarity compare with my first batch if I used half as many moles of solute in twice the volume of solution?",
+    "output": "molarity",
+    "changes": {
+      "moles": "1/2",
+      "volume": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I'm keeping the base of my triangular sail the same and increasing its height by 30%. How will that affect the area of the sail?",
+    "output": "triangle area",
+    "changes": {
+      "height": "13/10"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "At the same separation, how much stronger or weaker is the gravitational force if the first mass is four times as large and the second mass is half as large?",
+    "output": "gravitational force",
+    "changes": {
+      "first mass": "4",
+      "second mass": "1/2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "Compared with the original run, what net force would it take to give a sled with half the total mass three times the acceleration?",
+    "output": "force",
+    "changes": {
+      "mass": "1/2",
+      "acceleration": "3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "For a circle with a radius one third as long as before, what fraction of the old area do I get?",
+    "output": "circle area",
+    "changes": {
+      "radius": "1/3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "After some water evaporates, my solution is down to a quarter of its original volume. If all the solute stays dissolved, how has the molarity changed?",
+    "output": "molarity",
+    "changes": {
+      "volume": "1/4"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I'm redrawing a triangle with a base twice as long and a height three times as great. How do the areas compare?",
+    "output": "triangle area",
+    "changes": {
+      "base": "2",
+      "height": "3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "What happens to the force of gravity between two objects when I double the second mass and move the objects twice as far apart?",
+    "output": "gravitational force",
+    "changes": {
+      "second mass": "2",
+      "distance": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "By what factor does the net force on a ball change as its acceleration drops by 75%?",
+    "output": "force",
+    "changes": {
+      "acceleration": "1/4"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "Suppose both the number of moles of solute and the volume of the solution go up by 10%. What will that do to the molarity?",
+    "output": "molarity",
+    "changes": {
+      "moles": "11/10",
+      "volume": "11/10"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I was going to double the radius, but I've settled on tripling it. How will the area of my circle change?",
+    "output": "circle area",
+    "changes": {
+      "radius": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I was going to triple the radius, but I've settled on doubling it. How will the area of my circle change?",
+    "output": "circle area",
+    "changes": {
+      "radius": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "For the same number of moles, what happens to molarity if I double the solution volume instead of halving it?",
+    "output": "molarity",
+    "changes": {
+      "volume": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "For the same number of moles, what happens to molarity if I halve the solution volume instead of doubling it?",
+    "output": "molarity",
+    "changes": {
+      "volume": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I can double the base or triple the height of a triangle. How would its area change if I did just the former?",
+    "output": "triangle area",
+    "changes": {
+      "base": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I can double the base or triple the height of a triangle. How would its area change if I did just the latter?",
+    "output": "triangle area",
+    "changes": {
+      "height": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Suppose I double the first mass and halve the distance between two bodies. Scratch the change to the distance. What happens to the gravitational force?",
+    "output": "gravitational force",
+    "changes": {
+      "first mass": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Suppose I double the first mass and halve the distance between two bodies. Scratch the change to the first mass. What happens to the gravitational force?",
+    "output": "gravitational force",
+    "changes": {
+      "distance": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "If I halve the mass but keep the acceleration constant, how should the net force change? Ignore my earlier idea of doubling the acceleration.",
+    "output": "force",
+    "changes": {
+      "mass": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "If I double the acceleration but keep the mass constant, how should the net force change? Ignore my earlier idea of halving the mass.",
+    "output": "force",
+    "changes": {
+      "acceleration": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "The recipe says to double both the moles of solute and the volume of solution. If I only double the moles, what happens to the molarity?",
+    "output": "molarity",
+    "changes": {
+      "moles": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "The recipe says to double both the moles of solute and the volume of solution. If I only double the volume, what happens to the molarity?",
+    "output": "molarity",
+    "changes": {
+      "volume": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I meant to halve the base of my triangle, not quadruple it. What happens to its area if the height stays put?",
+    "output": "triangle area",
+    "changes": {
+      "base": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I meant to quadruple the base of my triangle, not halve it. What happens to its area if the height stays put?",
+    "output": "triangle area",
+    "changes": {
+      "base": "4"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Let's triple the first mass and double the distance between the objects. Wait, make that quadruple the first mass. How does the gravitational force change?",
+    "output": "gravitational force",
+    "changes": {
+      "first mass": "4",
+      "distance": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Let's triple the first mass and double the distance between the objects. Wait, make that quadruple the distance. How does the gravitational force change?",
+    "output": "gravitational force",
+    "changes": {
+      "first mass": "3",
+      "distance": "4"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "By what factor will a circle's area change if I make its radius a little longer?",
+    "output": "circle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I've got twice as many moles of solute this time and I'm using a larger volume of solution too. How many times the original molarity will I get?",
+    "output": "molarity",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The base of a triangle doubles, but I can't tell whether the height is halved or tripled. What single factor should I use for the change in area?",
+    "output": "triangle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I doubled either the second mass or the distance between the two bodies and forgot which one. How much did the gravitational force change?",
+    "output": "gravitational force",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The instructions say to keep the cart's mass fixed and also double it for the same trial. How should I scale the net force for the same acceleration?",
+    "output": "force",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The sketch and the notes disagree about whether the radius doubles or triples. Which factor should I apply to the area of the circle?",
+    "output": "circle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I shortened the base of a triangle and made its height twice as great. Is the new area larger or smaller?",
+    "output": "triangle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "My cart has half the mass it used to have, and I want it to accelerate a bit faster. What fraction of the old net force do I need?",
+    "output": "force",
+    "changes": {},
+    "kind": "unclear"
+  }
+]

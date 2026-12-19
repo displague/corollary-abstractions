@@ -1,0 +1,317 @@
+[
+  {
+    "question": "Two samples take up the same volume, but the second has 20% more mass. How does its density compare with the first one's?",
+    "output": "density",
+    "changes": {
+      "mass": "6/5"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "If I run 3 times as much current through a resistor without changing its resistance, what happens to the voltage across it?",
+    "output": "voltage",
+    "changes": {
+      "current": "3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "A bike slows down by 10% with no change in mass. What percentage of its original kinetic energy does it still have?",
+    "output": "kinetic energy",
+    "changes": {
+      "speed": "9/10"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "On my second run I covered twice the distance in just 50% more time. How much did my average speed increase?",
+    "output": "speed",
+    "changes": {
+      "distance": "2",
+      "time": "3/2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "We're making a rectangular banner 25% wider and keeping the length the same. How much more area will we have to print?",
+    "output": "rectangle area",
+    "changes": {
+      "width": "5/4"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "What happens to the density of a gas sample if its volume is cut by a quarter and its mass goes up by half?",
+    "output": "density",
+    "changes": {
+      "volume": "3/4",
+      "mass": "3/2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I doubled the resistance and the current fell by 15%. By what factor did the voltage change?",
+    "output": "voltage",
+    "changes": {
+      "resistance": "2",
+      "current": "17/20"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "How does the kinetic energy of a replacement cart compare to the old one's if it has two thirds the mass and moves at twice the speed?",
+    "output": "kinetic energy",
+    "changes": {
+      "mass": "2/3",
+      "speed": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I took a third less time to swim the same distance today. What's the percentage increase in my average speed?",
+    "output": "speed",
+    "changes": {
+      "time": "2/3"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "If a rectangle's length is increased by 20% and its width is reduced by 20%, does the area even out? If it doesn't, how far off is it?",
+    "output": "rectangle area",
+    "changes": {
+      "length": "6/5",
+      "width": "4/5"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "Suppose I double both the mass and the volume of a block. Would that change its density at all?",
+    "output": "density",
+    "changes": {
+      "mass": "2",
+      "volume": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "With the current held steady, the resistance drops to 40% of what it was. What fraction of the old voltage do I get now?",
+    "output": "voltage",
+    "changes": {
+      "resistance": "2/5"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "After loading up, a truck has 25% more mass and its speed is down by 20%. How much has its kinetic energy changed?",
+    "output": "kinetic energy",
+    "changes": {
+      "mass": "5/4",
+      "speed": "4/5"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "My commute now covers 30% more distance in the same amount of time. What does that do to my average speed?",
+    "output": "speed",
+    "changes": {
+      "distance": "13/10"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "How many times the original area would a rectangular garden have if we tripled its length and doubled its width?",
+    "output": "rectangle area",
+    "changes": {
+      "length": "3",
+      "width": "2"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "I'm trimming a rectangular photo down to three quarters of its length, leaving the width alone. How much of the area will be left?",
+    "output": "rectangle area",
+    "changes": {
+      "length": "3/4"
+    },
+    "kind": "plain"
+  },
+  {
+    "question": "The draft says to double the mass and triple the volume. Ignore the change to the mass. What happens to the density?",
+    "output": "density",
+    "changes": {
+      "volume": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "The draft says to double the mass and triple the volume. Ignore the change to the volume. What happens to the density?",
+    "output": "density",
+    "changes": {
+      "mass": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "We can either halve the current or quadruple the resistance. If we do only the first one, how does the voltage change?",
+    "output": "voltage",
+    "changes": {
+      "current": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "We can either halve the current or quadruple the resistance. If we do only the second one, how does the voltage change?",
+    "output": "voltage",
+    "changes": {
+      "resistance": "4"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I was going to double both the mass and the speed of the cart. How much kinetic energy would it have compared to before if I kept the mass the same after all?",
+    "output": "kinetic energy",
+    "changes": {
+      "speed": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I was going to double both the mass and the speed of the cart. How much kinetic energy would it have compared to before if I kept the speed the same after all?",
+    "output": "kinetic energy",
+    "changes": {
+      "mass": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I mentioned doubling the distance. Let's halve the travel time instead. How would that affect my average speed?",
+    "output": "speed",
+    "changes": {
+      "time": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "I mentioned doubling the distance. Let's halve the travel time too. How would that affect my average speed?",
+    "output": "speed",
+    "changes": {
+      "distance": "2",
+      "time": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "The width of the rectangle stays fixed. I said to double the length, but could you triple the original length instead? What would that do to the area?",
+    "output": "rectangle area",
+    "changes": {
+      "length": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "The width of the rectangle stays fixed. I said to double the length, but could you halve the original length instead? What would that do to the area?",
+    "output": "rectangle area",
+    "changes": {
+      "length": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Can you work out the change in density if I double the mass and halve the volume? Sorry, it's the mass that should be tripled instead.",
+    "output": "density",
+    "changes": {
+      "mass": "3",
+      "volume": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "Can you work out the change in density if I double the mass and halve the volume? Sorry, it's the volume that should be tripled instead.",
+    "output": "density",
+    "changes": {
+      "mass": "2",
+      "volume": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "For the new ball, figure on triple the mass and double the speed. Actually, scratch the part about the mass and leave that as it was. How many times as much kinetic energy would the new ball have?",
+    "output": "kinetic energy",
+    "changes": {
+      "speed": "2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "For the new ball, figure on triple the mass and double the speed. Actually, scratch the part about the speed and leave that as it was. How many times as much kinetic energy would the new ball have?",
+    "output": "kinetic energy",
+    "changes": {
+      "mass": "3"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "What happens to our average speed if we quadruple the distance and halve the time? Wait, we still have to stick to the original trip time.",
+    "output": "speed",
+    "changes": {
+      "distance": "4"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "What happens to our average speed if we quadruple the distance and halve the time? Wait, we still have to stick to the original trip distance.",
+    "output": "speed",
+    "changes": {
+      "time": "1/2"
+    },
+    "kind": "scope"
+  },
+  {
+    "question": "My lab notes say one of the two readings, mass or volume, doubled and the other stayed put. I can't tell which doubled. How did the density change?",
+    "output": "density",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The current went up, but I missed by how much. Resistance was constant. What was the percentage increase in voltage?",
+    "output": "voltage",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "One copy of the instructions says to halve the resistance and the other says to double it. At the same current, what single voltage factor should I put in my report?",
+    "output": "voltage",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "The speed doubled when we switched carts, and the new cart has a different mass that I don't know yet. How many times the old kinetic energy does it have?",
+    "output": "kinetic energy",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I took twice as long on a longer route. I didn't track the distance this time. Did my average speed go up or down?",
+    "output": "speed",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "We doubled the length of a rectangular room and also cut the width by an amount I can't remember. How much did the floor area change?",
+    "output": "rectangle area",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I know the resistance tripled. My notes say the current was both held fixed and cut in half on that same run. What voltage change should I expect?",
+    "output": "voltage",
+    "changes": {},
+    "kind": "unclear"
+  },
+  {
+    "question": "I have a note to halve the width of a rectangle. Someone added 'double the length' and I don't know whether that's in addition to the first instruction or in place of it. How would the area compare with the original?",
+    "output": "rectangle area",
+    "changes": {},
+    "kind": "unclear"
+  }
+]
