@@ -130,7 +130,7 @@ def _normalize(text):
     text = re.sub(r"\b(?:what's|how's)\b", lambda m: m[0][:-2] + " is", text)
     text = re.sub(r"\b(\w+)'(?:s|ve|d|re|m|ll)\b", r"\1", text)
     text = re.sub(r"\b(?:not|without|no) chang(?:e|ing)(?: to| in)?\b", " fixed ", text)
-    text = re.sub(r"\bif (?:it )? *(?:does )? *not,\s*(?=how\b)", "", text)
+    text = re.sub(r"\bif (?:it )? *(?:does )? *not\s*,\s*(?=how\b)", "", text)
     text = re.sub(r"\b(?:settled on|changed my mind to|make that|on second thought)\b", "actually", text)
     text = re.sub(r"\b(?:stick to|stay with|keep to|leave at)\b", "keep", text)
     text = re.sub(r"\b(?:rectangular|triangular|circular|spherical|cubical)\b",

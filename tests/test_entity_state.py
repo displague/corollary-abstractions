@@ -1,0 +1,140 @@
+"""Stateful identity, independent of a particular model checkpoint."""
+
+from fractions import Fraction
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+
+from entity_state import Episode, without
+from identity_probe import audit
+
+
+class IdentityTests(unittest.TestCase):
+    def test_episode_scope_and_remapping(self):
+        one, two = Episode(), Episode()
+        for e in (one, two):
+            e.observe(("x", None, "y"), (1, 0, 2))
+            e.accept({"x": 3, "y": 4})
+        x, y = one.resolve("x"), one.resolve("y")
+        self.assertNotEqual(x, two.resolve("x"))
+        with self.assertRaises(ValueError):
+            without(two.changes, x)
+        snapshot = one.history
+        one.observe(("y", "x"), (9, 10))
+        self.assertEqual([event.ref for event in one.history[-2:]], [y, x])
+        self.assertEqual(one.named, {"x": 3, "y": 4})
+        one.accept(one.preview_withdrawal(x))
+        self.assertEqual(one.history[:len(snapshot)], snapshot)
+        self.assertEqual(one.history[-1].kind, "withdraw")
+        self.assertEqual(one.changes, {y: 4})
+        with self.assertRaises(ValueError):
+            one.preview_withdrawal(x)
+        one.accept({"y": 5, "x": 2})
+        self.assertEqual(one.changes, {x: 2, y: 5})
+
+    def test_invalid_calibration_has_no_side_effect(self):
+        ep = Episode()
+        for mapping in (("x", "x"), ("x",)):
+            with self.assertRaises(ValueError):
+                ep.observe(mapping, (3, 2))
+            self.assertIsNone(ep.resolve("x"))
+            self.assertFalse(ep.history)
+        with self.assertRaises(ValueError):
+            Episode([1, 1])
+
+    def test_balanced_null_controls(self):
+        for counts in audit().values():
+            self.assertEqual(counts, dict(resolved=32, complete_pairs=16, first=16, last=16,
+                                          equality=32, swapped=0, unclear=16, asked=16,
+                                          stale_port_errors=16))
+
+
+@unittest.skipUnless(importlib.util.find_spec("torch"), "chat requires PyTorch")
+class DialogueTests(unittest.TestCase):
+    def setUp(self):
+        import natural_rules
+        from natural_chat import Conversation
+        self.chat = Conversation(natural_rules, compare=True)
+        self.chat.reply("What happens to kinetic energy if mass triples and speed doubles?")
+        self.assertEqual(self.chat.steps[-1].factor, 12)
+
+    def test_retract_either_half_without_repeating_the_question(self):
+        s = self.chat
+        mass = s.episode.resolve("mass")
+        self.assertIn("quadruples", s.reply("Actually, scratch the part about the mass and leave that as it was."))
+        self.assertEqual(s.episode.named, {"speed": 2})
+        self.assertIn("kinetic_energy", s.reply("Why?"))
+        s.reply("What if the mass also triples?")
+        self.assertEqual(s.episode.resolve("mass"), mass)
+        self.assertIn("triples", s.reply("Could you undo the change to speed?"))
+        self.assertEqual(s.last.changes, {"mass": 3})
+        self.assertIn("stays the same", s.reply("Undo it."))
+        self.assertEqual(s.episode.named, {})
+        self.assertEqual(s.episode.history[-1].kind, "withdraw")
+        self.assertEqual(s.last.changes, {})
+        self.assertIn("Which input", s.reply("Actually, double it"))
+        self.assertFalse(s.episode.named)
+
+    def test_restore_previous_level(self):
+        s = self.chat
+        self.assertIn("triples", s.reply("Sorry, put the speed back to its original value."))
+        self.assertIn("stays the same", s.reply("On second thought, keep the original mass."))
+        self.assertFalse(s.last.changes)
+
+    def test_direction_and_amount_are_not_discarded(self):
+        s = self.chat
+        before = s.episode.history
+        self.assertIn("Which change", s.reply("Undo the decrease in speed"))
+        self.assertEqual(s.episode.history, before)
+        s.reply("Drop the speed by 20%")
+        self.assertEqual(s.steps[-1].factor, Fraction(48, 25))
+        self.assertIn("triples", s.reply("Undo the decrease in speed"))
+        s.reply("Undo mass")
+        self.assertIn("no changes", s.reply("What about molarity?"))
+        self.assertFalse(s.episode.named)
+
+    def test_pronoun_after_pending_offer(self):
+        from scale_reader import Reading
+        s = self.chat
+        s.reply("What happens to density if mass triples?")
+        s.pending = Reading("density", {"volume": Fraction(2)})
+        self.assertIn("Which change", s.reply("Undo that"))
+        self.assertEqual(s.episode.named, {"mass": 3})
+        self.assertIn("stays the same", s.reply("Mass"))
+
+    def test_conditional_question_does_not_negate_the_inputs(self):
+        s = self.chat
+        s.reply("If a rectangle's length is increased by 20% and its width is reduced by 20%, "
+                "does the area even out? If it doesn't, how far off is it?")
+        self.assertEqual(s.steps[-1].factor, Fraction(24, 25))
+        self.assertEqual(s.episode.named, {"length": Fraction(6, 5), "width": Fraction(4, 5)})
+
+    def test_unresolved_asks_and_alias_reuses_reference(self):
+        s = self.chat
+        history = s.episode.history
+        for text in ("Undo that", "Drop either one", "Forget the time", "Scratch mass and speed"):
+            self.assertIn("Which change", s.reply(text))
+            self.assertEqual(s.episode.history, history)
+            self.assertEqual(s.steps[-1].factor, 12)
+        self.assertIn("triples", s.reply("The speed"))
+        old = s.episode.resolve("mass")
+        s.reply("Call mass payload")
+        self.assertIn("stays the same", s.reply("Drop the payload"))
+        self.assertEqual(old, s.episode.history[-1].ref)
+        s.reply("Reset")
+        self.assertFalse(s.episode.history)
+        self.assertIsNone(s.episode.resolve("mass"))
+
+    def test_new_question_and_transfer_are_fresh_namespaces(self):
+        s = self.chat
+        old = s.episode.resolve("mass")
+        s.reply("What happens to density if mass doubles and volume triples?")
+        self.assertNotEqual(s.episode.resolve("mass"), old)
+        vol = s.episode.resolve("volume")
+        s.reply("What about molarity?")
+        self.assertNotEqual(s.episode.resolve("volume"), vol)
+        s.reply("Leave volume as it was after all.")
+        self.assertEqual(s.steps[-1].factor, Fraction(2))

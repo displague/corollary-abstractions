@@ -1,5 +1,9 @@
 # What could the reader have decided?
 
+Here “current” means the development snapshot at `01083c5`. The
+subsequent [regression check](../experiments/check_corrections.py)
+measures the A10 fix separately.
+
 **The symbolic binder reached the limit on the current 96 definite
 questions.** It got 88 right. Seven stopped before the binder and one
 could never produce its intended answer through the shared checker.
@@ -163,7 +167,9 @@ process so imports cannot mix versions.
 ```powershell
 python -B experiments/visibility_audit.py ab --source .worktrees/replay-ab
 python -B experiments/visibility_audit.py c --source .worktrees/replay-c
-python -B experiments/visibility_audit.py current
+git worktree add --detach .worktrees/replay-current 01083c5
+python -B experiments/visibility_audit.py current --source .worktrees/replay-current
+python -B experiments/check_corrections.py
 python -B -m unittest tests.test_visibility_audit
 ```
 

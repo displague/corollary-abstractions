@@ -1,0 +1,14 @@
+[
+  [1, "Wait, it's still going just as fast as before.", "speed"],
+  [2, "Hang on, I only meant to change one of those.", null],
+  [3, "Sorry, scratch the bit about tripling it.", "mass"],
+  [4, "What if we leave the mass alone after all?", "mass"],
+  [5, "Actually, can we undo one of the changes?", null],
+  [6, "My bad, the speed doesn't double.", "speed"],
+  [7, "Oops, one of those increases shouldn't be there.", null],
+  [8, "Actually it's the same amount of stuff, just taking up more space.", "mass"],
+  [9, "Never mind about the volume going up.", "volume"],
+  [10, "Could we go back to the original volume?", "volume"],
+  [11, "I got carried away there, only one thing was supposed to change.", null],
+  [12, "Oh, forget the extra mass.", "mass"]
+]

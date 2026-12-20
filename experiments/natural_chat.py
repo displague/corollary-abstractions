@@ -7,6 +7,7 @@ import re
 
 import natural_language as language
 import natural_rules
+from entity_state import Episode
 from scale_chat import Session, calculate, describe
 from scale_reader import Clarify, Reading, VERBS
 
@@ -14,6 +15,7 @@ from scale_reader import Clarify, Reading, VERBS
 HELP = """Ask how a change affects a result. I can work with 20 formulas.
   I ran twice as far and took 50% more time. How did my average speed change?
   Actually, make the time 25% longer.
+  Scratch the change to time.
   Why is that?
   Would that also work for density?
   If the radius grows by a third, how much bigger is the area of a circle?
@@ -75,6 +77,8 @@ def edit_text(text, last):
             if re.fullmatch(r"(?:double|triple|halve|quadruple)(?: it| that)?|"
                             r"(?:\d+(?:\.\d+)?(?:% (?:more|less)| times|x))", text):
                 if len(last.changes) != 1:
+                    if not last.changes:
+                        raise Clarify("Which input should change?")
                     raise Clarify(f"Which input do you mean, {' or '.join(last.changes)}?")
                 text = text + " " + next(iter(last.changes))
     # A contrast with the previous percentage supplies no second change.
@@ -90,6 +94,17 @@ def edit_text(text, last):
     return text
 
 
+UNDO = re.compile(
+    r"(?:(?:actually|no|sorry|wait|on second thought)[ ,]+)*(?:(?:can|could|would) you |please |what if (?:i|we) )?"
+    r"(?:(?P<verb>undo|scratch|drop|ignore|forget|retract|cancel|take back) "
+    r"(?:(?:the |that |my )?(?:change (?:to|in)|part about|bit about|(?P<direction>increase|decrease) in) )?"
+    r"(?P<undo>.+?)|(?:leave|put|keep) (?P<restore>.+?) "
+    r"(?:as it was|back (?:as it was|to normal|to its original value)|at its original value)"
+    r"|keep (?:the )?original (?P<original>.+?))"
+    r"(?: and leave (?:it|that) as it was)?(?:,? (?:please|after all))?$"
+)
+
+
 class Conversation(Session):
     def __init__(self, model, *, compare=False, assist=False):
         super().__init__(model)
@@ -98,11 +113,39 @@ class Conversation(Session):
         self.last = None
         self.partial = None
         self.options = {}
+        self.episode = Episode()
+        self.awaiting_withdrawal = False
+        self.carry_proposal = False
 
-    def _accept(self, reading):
+    def _accept(self, reading, *, carry=False, restored=False):
         self.steps = calculate(reading, self.library)
-        self.last = reading
+        if not carry or not self.last or self.last.output != reading.output:
+            self.episode = Episode()
+        self.episode.accept({} if restored else reading.changes)
+        self.last = Reading(reading.output, {}) if restored else reading
         return describe_change(self.steps)
+
+    def _withdraw(self, phrase, *, explicit=False, direction=None):
+        active = self.episode.named
+        if not active:
+            return "Which change should I undo? Please give me the starting question."
+        phrase = re.sub(r"^(?:the|my|that|our|its) ", "", phrase)
+        name = self.lexicon.get(phrase, language.ALIASES.get(phrase))
+        if (not explicit and not direction and name is None and len(active) == 1
+                and phrase in {"it", "that", "change", "one"}):
+            name = next(iter(active))
+        if name not in active:
+            self.awaiting_withdrawal = True
+            return f"Which change should I undo, {' or '.join(active)}?"
+        if direction and (active[name] == 1 or (direction == "increase") != (active[name] > 1)):
+            return f"The factor for {name} was {active[name]}. Which change should I undo?"
+        ref = self.episode.resolve(name)
+        remaining = self.episode.preview_withdrawal(ref)
+        # The calculator needs an explicit identity factor when no changes remain.
+        result = self._accept(Reading(self.last.output, remaining or {name: Fraction(1)}),
+                              carry=True, restored=not remaining)
+        prefix = "Explicit correction — " if self.compare else ""
+        return f"{prefix}Removed the change to {name}. {result}"
 
     def _proposal(self, question, policy, edit, replace, retained):
         reading = question.reading(policy(question.tokens))
@@ -177,25 +220,29 @@ class Conversation(Session):
             message = comparison.rstrip() if self.compare else reasons[0]
             return message if retained else self._clarify(original, message)
         if len(readings) == 1:
+            self.carry_proposal = bool(edit)
             label, self.pending = next(iter(readings.items()))
             return (comparison + f"Only {label} proposed {plan(self.pending)}. "
                     "Use that with everything else fixed? (yes/no)")
         if readings["rules"] != readings["tiny"]:
+            self.carry_proposal = bool(edit)
             self.options = readings
             return "\n".join(lines) + "\nWhich reading should I use? (rules/tiny/neither)"
-        return comparison + self._accept(readings["rules"])
+        return comparison + self._accept(readings["rules"], carry=bool(edit))
 
     def reply(self, text: str) -> str:
         text = " ".join(text.casefold().strip().rstrip(" .?!").split())
         pending, self.pending = self.pending, None
         partial, self.partial = self.partial, None
         options, self.options = self.options, {}
+        withdrawing, self.awaiting_withdrawal = self.awaiting_withdrawal, False
+        carry, self.carry_proposal = self.carry_proposal, False
         if text in {"yes", "y", "yeah", "correct", "that's right", "no", "n", "neither"}:
-            if text in {"no", "n", "neither"} and (pending or options or partial):
+            if text in {"no", "n", "neither"} and (pending or options or partial or withdrawing):
                 return "Discarded. The last accepted answer is unchanged."
-            return self._accept(pending) if pending else "There is no pending yes/no question."
+            return self._accept(pending, carry=carry) if pending else "There is no pending yes/no question."
         if text in options:
-            return self._accept(options[text])
+            return self._accept(options[text], carry=carry)
         if text in {"reset", "start over", "clear", "forget everything"}:
             self.__init__(self.model, compare=self.compare, assist=self.assist)
             return "Cleared the previous question and custom names."
@@ -222,22 +269,33 @@ class Conversation(Session):
         output = self.lexicon.get(re.sub(r"^(?:the |i mean |i meant )| please$", "", text))
         if partial and output in self.library:
             return self._ask(f"{partial}. What happens to {output}?")
+        if withdrawing and re.sub(r"^(?:the |i mean |i meant )", "", text) in self.lexicon:
+            return self._withdraw(re.sub(r"^(?:i mean |i meant )", "", text))
+        undo = UNDO.fullmatch(text)
+        if undo:
+            phrase = undo["undo"] or undo["restore"] or undo["original"]
+            if undo["verb"] == "drop" and re.search(r"\b(?:by|to|from)\b|\d", phrase):
+                return self._ask(text)
+            return self._withdraw(phrase, explicit=bool(pending or options or partial or withdrawing),
+                                  direction=undo["direction"])
         hold = re.fullmatch(r"(?:actually[, ]+)?(?:keep|leave|hold) (?:the )?(.+?) "
                             r"(?:fixed|constant|unchanged|the same|alone)(?: instead)?", text)
         if hold and self.last:
             key = self.lexicon.get(hold[1])
             if key in self.last.changes:
-                changes = self.last.changes.copy()
-                del changes[key]
-                return self._accept(Reading(self.last.output, changes or {key: Fraction(1)}))
+                return self._withdraw(hold[1])
         transfer = re.fullmatch(
             r"(?:(?:does|would|will) (?:that|this|the same thing) (?:also )?"
             r"(?:transfer to|apply to|work for)|what about|how about) (?:the )?(.+?)(?: too)?", text)
         if transfer and self.lexicon.get(transfer[1]) in self.library:
+            if self.last and not self.last.changes:
+                return "There are no changes to transfer. What should change?"
             before = self.steps
             answer = super().reply("what about " + transfer[1])
             if self.steps is not before:
                 step = self.steps[-1]
                 self.last = Reading(step.law.output, step.changes)
+                self.episode = Episode()
+                self.episode.accept(step.changes)
             return answer
         return self._ask(text)
