@@ -118,27 +118,39 @@ in the plan. Text timings do not measure speech latency or energy use.
 
 ## Assets
 
-Three checkpoints ship at seed 11. Copy the assets to `experiments/results/`
-with the names below. The chat trains locally if a default file is missing.
+Nine checkpoints cover all three readers at seeds 11, 23 and 47. Copy
+the assets to `experiments/results/` with the names below. The chat
+trains locally if a default file is missing.
 The old and new readers have different architectures. Their scored tasks
 also differ, so the change in parameter count is no estimate of improvement.
 
-| File and purpose | Bytes | SHA-256 |
+| Original seed 11 file and purpose | Bytes | SHA-256 |
 |---|---:|---|
 | `natural_reader_v2.pt` runs the new comparison via `--compare --demo` | 83,848 | `791a65ebb95fe4ee670a62bb136b65138d4dc75f339a15784c905e57ef87eb90` |
 | `scale_reader_v2.pt` runs the earlier shorter-question demonstration via `--legacy --demo` | 63,784 | `c739999403395f0e385e8c13e260bc911396880f12f74a06f8ea1e47d1f9412d` |
 | `natural_reader.pt` reproduces the first frozen comparison at `ebbe2d8` before the shared reading fixes | 83,785 | `1dea80d5f33f15c3ee56e45d35c5b15e074683175512e6c7c248d4807c5130b8` |
 
-The archived `natural_reader.pt` belongs to `ebbe2d8` and the current
-`natural_reader_v2.pt` to the later comparison at `4bad50e`. We verified
-80/80 and 40/40 exact row matches against the respective saved seed 11
-reports, including errors and misses. To check the first, use a separate
-checkout of `ebbe2d8` with the archived weights in `experiments/results/`.
-Run this from its `experiments` directory.
+The training scripts saved only seed 11. We retrained the six additional
+files with the original seeds and code on CUDA. We reloaded all nine
+on CPU and verified their predictions against the frozen reports. This
+checks behavioral reproduction. We have no original bytes for 23 or 47.
 
-```powershell
-python -c "import compare_natural as b, natural_model as m, json; rows,_=b.examples(); assert m.WEIGHTS.is_file(); assert b.evaluate(m.load().bind,rows,m.data(),b.Session(None)) == json.load(open('results/natural_first.json'))['policies']['11']['rows']"
-```
+| Rebuilt comparison file | Bytes | SHA-256 |
+|---|---:|---|
+| `natural_reader_s23.pt` | 83,869 | `ded1e5d33aa41293cc777be711c2302a760cf7b5d2c3f2e7b0be6da3be37e37c` |
+| `natural_reader_s47.pt` | 83,869 | `f439f8b4a3cfeaefc44bcca12dec0d459d28f126b93b492b034a82ab358d24d2` |
+| `natural_reader_v2_s23.pt` | 83,932 | `ddaa89977c2f9a180345f585fb10f96ab19f9a1df09c8d9355b2af0930d93007` |
+| `natural_reader_v2_s47.pt` | 83,932 | `6fd737c36578b42ddd161a4d34b0867c043ff6f3207b4a786f150bef71caf065` |
+| `scale_reader_v2_s23.pt` | 63,876 | `bf1a7cdf7bb5a17d0ed23c4472e68e9cd39cefbe2da87fe682f58a24801ffaff` |
+| `scale_reader_v2_s47.pt` | 63,876 | `d2dd846213648e4b2157a7b49b747e7594110422505c9691eefcc4a8661e9cd5` |
+
+[Replay all nine checkpoints](CHECKPOINTS-v0.26.0.md) with the supplied
+commands. Each archived natural reader matched 80/80 rows at `ebbe2d8`.
+Seed 47 alone solved A29, seed 23 alone solved A30, and neither solved
+both corrections. The updated natural readers each matched 40/40 rows
+at `4bad50e`, including the mistakes. The three shorter-question readers
+reproduced their full synthetic scores and challenge statistics in
+[`scale_dialogue.json`](../experiments/results/scale_dialogue.json).
 
 The [original](SCALING-QUESTIONS.md) and [new](NATURAL-QUESTIONS.md)
 experiments include the other seeds' reports and instructions to train.

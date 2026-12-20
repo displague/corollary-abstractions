@@ -3,7 +3,8 @@
 ## Try a question, then change your mind
 
 With Python and PyTorch installed, run the local text experiment from
-the repository root. The download supplies all three seed 11 checkpoints.
+the repository root. The download supplies all nine checkpoints from the
+three comparisons, including the two seed 11 files used by the chat.
 You can skip it and let the chat train the reader it needs.
 
 ```powershell
@@ -32,6 +33,7 @@ none of the model's errors. These are AI-authored questions. Inspect
 the differences with `python experiments/compare_natural.py --show`.
 
 [Conversation guide](docs/NATURAL-QUESTIONS.md) ·
+[Replay all nine checkpoints](docs/CHECKPOINTS-v0.26.0.md) ·
 [Why the readers agreed on a wrong answer](docs/blog/when-two-readers-agree.md) ·
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
 [Next experiment](docs/ROADMAP-v0.27.md)
