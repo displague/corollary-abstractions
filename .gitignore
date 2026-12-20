@@ -48,6 +48,7 @@ experiments/visual/out/
 experiments/data/
 experiments/data_smoke/
 experiments/results/**/*.pt
+experiments/results/transfer-*/results.json
 experiments/results/**/*.log
 experiments/results/**/*.pt.tmp
 experiments/results/**/*.json.tmp
