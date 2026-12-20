@@ -73,6 +73,47 @@ class ChatTests(unittest.TestCase):
         reply = s.reply("With the same doubled mass, how does kinetic energy change if speed halves?")
         self.assertIn("kinetic energy halves", reply)
 
+    def test_retaining_a_revision_survives_only_and_instead(self):
+        s = self.chat
+        s.reply("Call the mass payload")
+        for text in (
+            "Actually, the volume only doubles, keeping the revised mass.",
+            "The volume only doubles, keeping the new payload.",
+            "Keeping the revised mass, the volume only doubles.",
+            "Actually, double the volume instead, keeping the revised mass.",
+        ):
+            with self.subTest(text=text):
+                s.reply("If mass triples and volume quadruples, what happens to density?")
+                reply = s.reply(text)
+                self.assertIn("50% more", reply)
+                self.assertEqual(s.last.changes, {"mass": 3, "volume": 2})
+                self.assertEqual(s.steps[-1].factor, Fraction(3, 2))
+        self.assertIn("density halves", s.reply("Only the volume doubles."))
+        self.assertEqual(s.last.changes, {"volume": 2})
+
+    def test_contradictory_or_missing_revisions_leave_the_answer_alone(self):
+        s = self.chat
+        s.reply("If mass triples and volume quadruples, what happens to density?")
+        previous = s.last
+        s.assist = True
+        with patch("scale_assist.propose") as fallback:
+            for text in (
+                "Double the volume, keeping the revised distance.",
+                "Double the mass, keeping the revised mass.",
+                "Double the volume, keeping that shorter mass.",
+                "Double the volume, don't keep the revised mass.",
+                "Double the volume instead of keeping the revised mass.",
+                "Actually, the volume only doubles, no longer keeping the revised mass.",
+                "Only double the volume, but reject keeping the revised mass.",
+                "From scratch double the volume, keeping the revised mass.",
+                "If speed doubles what happens to kinetic energy, keeping the revised mass?",
+            ):
+                with self.subTest(text=text):
+                    self.assertIn("?", s.reply(text))
+                    self.assertIs(s.last, previous)
+                    self.assertIsNone(s.pending)
+            fallback.assert_not_called()
+
     def test_shared_amounts_and_retractions(self):
         s = self.chat
         for text, expected in [
