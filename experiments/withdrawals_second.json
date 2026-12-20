@@ -1,0 +1,14 @@
+[
+  [1, "Wait, the speed stays the same. Is it just 3 times then?", "speed"],
+  [2, "Oops, only one of those was supposed to change.", null],
+  [3, "Actually it's the same ball, so its mass hasn't changed.", "mass"],
+  [4, "Scratch the extra mass. What does doubling the speed do on its own?", "mass"],
+  [5, "What if we undo one of the changes?", null],
+  [6, "Leave out the doubling part please.", "speed"],
+  [7, "Sorry, only the volume changed. What fraction do I get now?", "mass"],
+  [8, "Can you redo it with one of those held constant?", null],
+  [9, "I got the volume wrong, it's the same as before.", "volume"],
+  [10, "Never mind the quadrupling. Would density triple then?", "volume"],
+  [11, "Hang on, I meant to leave one of them alone.", null],
+  [12, "My bad, use the original mass.", "mass"]
+]

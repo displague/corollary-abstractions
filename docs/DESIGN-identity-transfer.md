@@ -159,3 +159,27 @@ asking which input the speaker meant. No wrong offers or state changes.
 The chat handled explicit identifiers but failed to recognize the edit
 itself. This first attempt is retained in Git. All later work using this
 wording is a development regression.
+
+**Repair prediction.** Match a withdrawn multiplier only when it points to
+one accepted change. Support references to a quantity's initial state and
+ask for the affected quantity whenever the speaker mentions an unspecified
+change. Predict at least four correct withdrawals without wrong answers
+and a specific clarification on all four unclear turns. Keep comparative
+descriptions and bare denials unresolved without enough evidence.
+Run a second independent AI sample after the repair. Predict at least
+one additional exact reading over v0.26.0 with no new wrong answer.
+Count failures before any further edits.
+
+**Partial.** The repair got 5/8 and asked 4/4 on the inspected sample.
+On [sample two](../experiments/withdrawals_second.json) the prediction
+failed. The release got only row 4. The repair got only row 12. It
+asked which change to undo on row 5 and declined three others. Neither
+made an incorrect offer or an incorrect change. All three seeds agreed.
+The new grammar intercepted a two-sentence request that the original
+reader could answer. Preserve this result before fixing the regression.
+
+Predict that routing compound requests back to the full reader restores
+row 4. Match standalone statements of unchanged inputs and use the
+surviving plan when the sole remaining change is named explicitly. Ask
+which input when none is specified. Test contradictions and mixed
+requests. Both writer sets are now regressions.

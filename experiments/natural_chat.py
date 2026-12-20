@@ -95,13 +95,18 @@ def edit_text(text, last):
 
 
 UNDO = re.compile(
-    r"(?:(?:actually|no|sorry|wait|on second thought)[ ,]+)*(?:(?:can|could|would) you |please |what if (?:i|we) )?"
-    r"(?:(?P<verb>undo|scratch|drop|ignore|forget|retract|cancel|take back) "
+    r"(?:(?:actually|no|sorry|wait|on second thought|oh|oops|my bad|hang on)[ ,]+)*"
+    r"(?:(?:can|could|would) (?:you|we|i) |please |what if (?:i|we) )?"
+    r"(?:(?P<verb>undo|scratch|drop|ignore|forget|retract|cancel|take back|never mind(?: about)?) "
     r"(?:(?:the |that |my )?(?:change (?:to|in)|part about|bit about|(?P<direction>increase|decrease) in) )?"
     r"(?P<undo>.+?)|(?:leave|put|keep) (?P<restore>.+?) "
-    r"(?:as it was|back (?:as it was|to normal|to its original value)|at its original value)"
-    r"|keep (?:the )?original (?P<original>.+?))"
+    r"(?:as it was|back (?:as it was|to normal|to its original value)|at its original value|alone)"
+    r"|(?:keep|go back to|use) (?:the )?original (?P<original>.+?))"
     r"(?: and leave (?:it|that) as it was)?(?:,? (?:please|after all))?$"
+)
+UNSPECIFIED = re.compile(
+    r"\b(?:only (?:one (?:thing|change)|meant to change one)|one of (?:those|these|the) "
+    r"(?:changes|increases|decreases) (?:shouldn't|should not|was wrong|is wrong))\b"
 )
 
 
@@ -125,20 +130,34 @@ class Conversation(Session):
         self.last = Reading(reading.output, {}) if restored else reading
         return describe_change(self.steps)
 
+    def _ask_which(self):
+        self.awaiting_withdrawal = True
+        return f"Which change should I undo, {' or '.join(self.episode.named)}?"
+
     def _withdraw(self, phrase, *, explicit=False, direction=None):
         active = self.episode.named
         if not active:
             return "Which change should I undo? Please give me the starting question."
         phrase = re.sub(r"^(?:the|my|that|our|its) ", "", phrase)
         name = self.lexicon.get(phrase, language.ALIASES.get(phrase))
+        if name is None and not direction:
+            amount = re.fullmatch(r"(doubling|tripling|quadrupling|halving)(?: (?:it|that))?", phrase)
+            if amount:
+                matches = [k for k, value in active.items() if value == VERBS[amount[1]][1]]
+                if len(matches) == 1 and not explicit:
+                    name = matches[0]
+            qualified = re.fullmatch(r"(?:(extra) (.+)|(.+) going (up|down))", phrase)
+            if qualified:
+                key = qualified[2] or qualified[3]
+                name = self.lexicon.get(key, language.ALIASES.get(key))
+                direction = "decrease" if qualified[4] == "down" else "increase"
         if (not explicit and not direction and name is None and len(active) == 1
                 and phrase in {"it", "that", "change", "one"}):
             name = next(iter(active))
         if name not in active:
-            self.awaiting_withdrawal = True
-            return f"Which change should I undo, {' or '.join(active)}?"
+            return self._ask_which()
         if direction and (active[name] == 1 or (direction == "increase") != (active[name] > 1)):
-            return f"The factor for {name} was {active[name]}. Which change should I undo?"
+            return f"The factor for {name} was {active[name]}. " + self._ask_which()
         ref = self.episode.resolve(name)
         remaining = self.episode.preview_withdrawal(ref)
         # The calculator needs an explicit identity factor when no changes remain.
@@ -269,8 +288,10 @@ class Conversation(Session):
         output = self.lexicon.get(re.sub(r"^(?:the |i mean |i meant )| please$", "", text))
         if partial and output in self.library:
             return self._ask(f"{partial}. What happens to {output}?")
-        if withdrawing and re.sub(r"^(?:the |i mean |i meant )", "", text) in self.lexicon:
-            return self._withdraw(re.sub(r"^(?:i mean |i meant )", "", text))
+        if withdrawing:
+            named = re.sub(r"^(?:i mean |i meant )?(?:the )?|,? please$", "", text)
+            if named in self.lexicon or named in language.ALIASES:
+                return self._withdraw(named, explicit=True)
         undo = UNDO.fullmatch(text)
         if undo:
             phrase = undo["undo"] or undo["restore"] or undo["original"]
@@ -278,6 +299,8 @@ class Conversation(Session):
                 return self._ask(text)
             return self._withdraw(phrase, explicit=bool(pending or options or partial or withdrawing),
                                   direction=undo["direction"])
+        if self.episode.named and UNSPECIFIED.search(text):
+            return self._ask_which()
         hold = re.fullmatch(r"(?:actually[, ]+)?(?:keep|leave|hold) (?:the )?(.+?) "
                             r"(?:fixed|constant|unchanged|the same|alone)(?: instead)?", text)
         if hold and self.last:

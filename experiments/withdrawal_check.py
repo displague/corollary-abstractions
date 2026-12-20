@@ -37,7 +37,7 @@ def judge(session, item):
         result = ("right_offer" if withdrawn and all(p.output == output and p.changes == expected
                                                    for p in offers) else "wrong_offer")
     elif not withdrawn:
-        result = "asked" if "?" in reply else "declined"
+        result = "asked" if getattr(session, "awaiting_withdrawal", False) and "?" in reply else "declined"
     else:
         result = "miss"
     return number, result, reply
@@ -47,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=HERE.parent, help="reader checkout")
     parser.add_argument("--show", action="store_true")
+    parser.add_argument("--sample", choices=("first", "second"), default="first")
     args = parser.parse_args()
     source = args.source.resolve() / "experiments"
     sys.path.insert(0, str(source))
@@ -56,8 +57,15 @@ def main():
     from visibility_audit import load_weights
 
     torch.set_num_threads(1)
-    inputs = (HERE / "withdrawals.json").read_bytes().replace(b"\r\n", b"\n")
+    name = "withdrawals.json" if args.sample == "first" else "withdrawals_second.json"
+    inputs = (HERE / name).read_bytes().replace(b"\r\n", b"\n")
     items = json.loads(inputs)
+    if [item[0] for item in items] != list(range(1, 13)) or len({r[1] for r in items}) != 12:
+        raise ValueError("expected twelve different turns in order")
+    for i, group in enumerate((items[:6], items[6:])):
+        expected = {name: 2 for name in START[i][2]}
+        if Counter(row[2] for row in group) != {**expected, None: 2}:
+            raise ValueError("unbalanced sample")
     print("utterances", sha256(inputs).hexdigest())
     for seed, binder in load_weights(HERE / "results", model.WEIGHTS.stem, model.Binder, {}):
         results = [judge(Conversation(binder), item) for item in items]

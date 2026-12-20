@@ -105,6 +105,21 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(s.episode.named, {"mass": 3})
         self.assertIn("stays the same", s.reply("Mass"))
 
+    def test_withdraw_by_factor_requires_a_unique_match(self):
+        s = self.chat
+        self.assertIn("quadruples", s.reply("Sorry, scratch the bit about tripling it."))
+        s.reply("What happens to density if mass doubles and volume doubles?")
+        original = s.episode.history
+        self.assertIn("Which change", s.reply("Forget the doubling"))
+        self.assertEqual(s.episode.history, original)
+        self.assertIn("doubles", s.reply("I meant the volume, please"))
+
+    def test_specific_question_after_contradiction(self):
+        s = self.chat
+        self.assertIn("Which change", s.reply("Undo the decrease in speed"))
+        self.assertIn("triples", s.reply("I meant the speed"))
+        self.assertIn("stays the same", s.reply("Could we go back to the original mass?"))
+
     def test_conditional_question_does_not_negate_the_inputs(self):
         s = self.chat
         s.reply("If a rectangle's length is increased by 20% and its width is reduced by 20%, "
