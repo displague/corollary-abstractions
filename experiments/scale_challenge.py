@@ -8,12 +8,16 @@ import re
 from scale_chat import Clarify, Session, calculate
 from scale_reader import tokenize
 
+SAMPLES = Path(__file__).with_name("scale_samples")
+QUESTIONS = {
+    "development": SAMPLES / "scale_questions.json",
+    "fresh": SAMPLES / "scale_transfer_questions.json",
+    "dialogue": SAMPLES / "scale_dialogue_questions.json",
+}
+
 
 def score(model, seen, method=None):
-    return {split: evaluate(model, seen, method, Path(__file__).with_name(file))
-            for split, file in (("development", "scale_questions.json"),
-                                ("fresh", "scale_transfer_questions.json"),
-                                ("dialogue", "scale_dialogue_questions.json"))}
+    return {split: evaluate(model, seen, method, path) for split, path in QUESTIONS.items()}
 
 
 def evaluate(model, seen, method, path):

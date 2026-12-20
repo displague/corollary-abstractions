@@ -5291,7 +5291,7 @@ naming that is the point of the rule, not blaming the deferral.
 questions and can ask for confirmation. The second authored set had 23/24
 strict tokenization stops. In the third, all three seeds mishandled both
 requests to ignore an earlier suggestion (rows 5 and 23 of
-`experiments/scale_dialogue_questions.json`). A wrong proposed reading
+`experiments/scale_samples/scale_dialogue_questions.json`). A wrong proposed reading
 still costs a turn. Freeze a new set with disjoint masked patterns and
 paired scope contrasts before changing the lexicon again. Require the
 same confirmation budget for the local rule and learned reader. The

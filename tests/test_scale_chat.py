@@ -1,6 +1,7 @@
 """Scaling-reader regressions. No downloads, model calls or training at import."""
 
 from fractions import Fraction
+from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ if importlib.util.find_spec("torch") is None:
     raise unittest.SkipTest("scaling reader requires PyTorch")
 
 import torch  # noqa: E402
+import scale_challenge  # noqa: E402
 import scale_chat as chat  # noqa: E402
 import scale_reader as sr  # noqa: E402
 import train_scale as train  # noqa: E402
@@ -133,8 +135,15 @@ class ScalingSessionTests(unittest.TestCase):
         self.assertIn("different typed formulas", s.reply("What about sphere volume?"))
 
     def test_authored_sets_have_independently_scorable_answers(self):
-        for path in HERE.glob("scale*questions.json"):
-            rows = json.loads(path.read_text(encoding="utf-8"))
+        samples = scale_challenge.QUESTIONS
+        expected = json.loads((HERE / "results/scale_dialogue.json").read_bytes())["11"]["questions"]
+        self.assertEqual(set(samples), {"development", "fresh", "dialogue"})
+        self.assertEqual(set(samples.values()), set((HERE / "scale_samples").glob("*.json")))
+        for split, path in samples.items():
+            raw = path.read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(sha256(raw).hexdigest(), expected[split]["sha256_lf"], split)
+            rows = json.loads(raw)
+            self.assertEqual(len(rows), 24)
             self.assertEqual(len({row["question"] for row in rows}), 24)
             self.assertEqual(sum(bool(row["changes"]) for row in rows), 20)
             for row in rows:
