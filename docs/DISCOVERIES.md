@@ -2719,3 +2719,24 @@ wrong direct answers intact. Both saw “a third farther apart” encoded as
 the intended distance of 4/3 gives 9/16 of the original force. Checking
 the arithmetic cannot distinguish these interpretations. The live reader
 now distinguishes the increase from the new level.
+
+## Two isolated wins came from giving the same answer twice
+
+In A29 the speaker withdrew a change to mass. In A30 the speaker
+withdrew a change to speed. The original masking step gave the learned
+component identical inputs. Seed 47 kept only the change to speed on
+both questions, solving A29. Seed 23 kept only mass on both, solving
+A30. Seed 11 kept both changes twice. None distinguished the pair.
+See the [replay](CHECKPOINTS-v0.26.0.md) and
+[original rows](../experiments/results/natural_first.json).
+
+## The most answers and the fewest wrong offers were different goals
+
+On [18 simulated timer corrections](DELAYED-CORRECTIONS.md) choosing
+the last named room yielded seven correct answers and seven wrong offers.
+The three tiny readers gave six, five and five correct answers and made
+zero, zero and one wrong offer. All three outscored the dedicated rule
+on correct answers with at most as many wrong offers. On two corrections
+all three solved and the dedicated rule declined, the transferred
+symbolic reader also succeeded. This comparison supplies no general
+ranking without specifying how much an incorrect offer costs.

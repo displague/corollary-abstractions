@@ -5325,3 +5325,22 @@ and CARRYOVER behind a concrete use for an offline census. The
 standalone-probe stop originates in ROADMAP-v0.21 §3.5. It still binds.
 The review of the naming layer remains negative. Turn-local names leave
 the unnamed library inaccessible.
+
+## Following a correction through the shared reader
+
+**Partial.** The local session now preserves one earlier multiplier
+named in a separate reminder clause. Unsupported or conflicting reminders
+can require another turn. The [replay](CHECKPOINTS-v0.26.0.md) shows
+how two different retractions in the first natural reader became the
+same input. Count such collisions before fitting a reader on a new
+task. Measure direct answers, wrong offers and clarifications separately.
+
+**Open.** In the [timer pilot](DELAYED-CORRECTIONS.md) the common
+scanner kept four definite inputs from both transferred policies and
+accounted for five of six correct declines. A fresh comparison needs
+independently worded corrections, explicit scoring of what reaches each
+policy and a cost for wrong offers agreed before looking at the totals.
+Preserve validated local model responses if testing a response format
+again. Keep the current examples as development material. The
+[evidence experiment](DESIGN-corrected-requests.md) needs separate,
+independently labeled histories before it can start.

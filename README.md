@@ -38,6 +38,26 @@ the differences with `python experiments/compare_natural.py --show`.
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
 [Next experiment](docs/ROADMAP-v0.27.md)
 
+### Where does learning help?
+
+With current `main`, `python experiments/compare_natural.py --show`
+lists differences in both directions. In the first sample, only seed
+47 solved A29 and only seed 23 solved A30. The model saw identical
+cues when the speaker withdrew a different change. No question in
+the three samples was solved by all three seeds and missed by the rules.
+
+Try `python experiments/compare_delayed.py --show` for a different
+kind of correction. In [a simulated light timer](docs/DELAYED-CORRECTIONS.md)
+the tiny reader identified 5–6 room exceptions out of 12, with 0–1 wrong
+offers across 18 questions. Rules written for this example got 3 right
+with 1 wrong offer. Picking the last room got 7 right with 7 wrong
+offers. No device is connected.
+
+The local chat on `main` also fixes a correction that v0.26.0 mishandled.
+Try “If mass triples and volume quadruples, what happens to density?”
+then “Actually, the volume only doubles, keeping the revised mass.”
+The revised density is 3/2 of the original.
+
 ## The underlying project
 
 Cross-discipline ontology of mathematical statements, a symbolic engine that

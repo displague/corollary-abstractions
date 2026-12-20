@@ -6908,3 +6908,36 @@ fewest wrong, was the independent symbolic rule overall in each round.
   confirmation. The independent [Lean check](scale_proof/README.md)
   passed both positive-rational ratio contracts and rejected the swapped
   factors and stricter precondition. It covers no language behavior.
+
+## Retractions and corrections after v0.26
+
+**Retrospective.** Run `python experiments/compare_natural.py --show`
+from the repository root. Among 96 definite questions from A, B and C,
+no item was solved by every training seed and missed by the symbolic
+policy. Five went the other way (A28, B07, B10, C21, C22). The
+[checkpoint replay](../docs/CHECKPOINTS-v0.26.0.md) verifies that the
+two isolated wins came from identical masked inputs. The revised live
+chat separately fixes an error in retaining an explicitly named
+multiplier after “only”. No new comparison data came from the fix.
+
+**Delayed correction pilot.** The [predictions](delayed_predictions.md)
+covered 12 definite room exceptions and six unclear turns from one
+independent AI writer. The initial plan, delay and condition were
+supplied. The [results](results/delayed_first.json) and
+[all policies and examples](../docs/DELAYED-CORRECTIONS.md) retain
+every turn. The prediction that the dedicated rules would beat the
+positional controls failed. The rules got 3 correct with 1 wrong
+offer. First room got 6 with 8 wrong, last room 7 with 7 wrong.
+The transferred symbolic policy got 5 with 2 wrong. The tiny reader
+got 6, 5 and 5 with 0, 0 and 1 wrong. Neither transferred policy saw
+more than eight definite questions. The prediction of no learned win
+over the strongest control by correct count held. A constrained local
+Qwen 4B gave 6 correct and 12 wrong, including all six unclear turns.
+The response validator changed later and the original wire responses
+were not retained. There is no end-to-end timing or speech result.
+
+The [virtual guard](delayed_contract.md) matched all 72 expected cells.
+All six faulty controls failed, including one that was right on 69
+worlds by always abstaining. Only three worlds authorize a proposal.
+Receipt examples check the current generation separately. None of this
+is a prospective test of the [new design](../docs/DESIGN-corrected-requests.md).
