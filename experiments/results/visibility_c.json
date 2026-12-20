@@ -1,0 +1,3295 @@
+{
+  "reader_revision": "4bad50e88d1ccfbecf7f81248863b81b41f5957a",
+  "device": "cpu",
+  "torch": "2.13.0+cu130",
+  "question_sha256_lf": {
+    "natural_c.json": "5b58a2b9d1c730d68f774be29f42651b8aa5d5f12b5a05c84083d54b11f91ab7"
+  },
+  "weights": {
+    "natural_reader_v2.pt": {
+      "sha256": "791a65ebb95fe4ee670a62bb136b65138d4dc75f339a15784c905e57ef87eb90",
+      "seed": 11,
+      "origin": "original"
+    },
+    "natural_reader_v2_s23.pt": {
+      "sha256": "ddaa89977c2f9a180345f585fb10f96ab19f9a1df09c8d9355b2af0930d93007",
+      "seed": 23,
+      "origin": "rebuilt"
+    },
+    "natural_reader_v2_s47.pt": {
+      "sha256": "6fd737c36578b42ddd161a4d34b0867c043ff6f3207b4a786f150bef71caf065",
+      "seed": 47,
+      "origin": "rebuilt"
+    }
+  },
+  "token_ids": {
+    "PAD": 0,
+    "Q": 1,
+    "T": 2,
+    "F": 3,
+    "S": 4,
+    "P": 5,
+    "G": 6,
+    "HOLD": 7,
+    "FIX": 8,
+    "NOT": 9,
+    "DROP": 10,
+    "INSTEAD": 11,
+    "BUT": 12,
+    "AND": 13,
+    "IF": 14,
+    "ASK": 15,
+    "BE": 16,
+    "AUX": 17,
+    "PREP": 18,
+    "I": 19,
+    "CHANGE": 20,
+    "CORRECT": 21,
+    "SEP": 22,
+    "OTHER": 23
+  },
+  "checked_against": "natural_transfer",
+  "scale_dialogue_replayed": false,
+  "history": [],
+  "confirmation_turns": 0,
+  "formulas": {
+    "density": {
+      "statement": "physics.materials.mass_density",
+      "inputs": [
+        "mass",
+        "volume"
+      ],
+      "classes": {
+        "mass": "V",
+        "volume": "V"
+      },
+      "conditions": [
+        "Homogeneous material or local limit"
+      ]
+    },
+    "speed": {
+      "statement": "physics.kinematics.average_speed",
+      "inputs": [
+        "distance",
+        "time"
+      ],
+      "classes": {
+        "distance": "V",
+        "time": "V"
+      },
+      "conditions": [
+        "Nonzero elapsed time"
+      ]
+    },
+    "molarity": {
+      "statement": "chemistry.solutions.molarity_definition",
+      "inputs": [
+        "moles",
+        "volume"
+      ],
+      "classes": {
+        "moles": "V",
+        "volume": "V"
+      },
+      "conditions": [
+        "Homogeneous solution",
+        "Volume measured for the solution, not the solvent",
+        "Nonzero volume",
+        "Stated temperature, since volume is temperature dependent"
+      ]
+    },
+    "force": {
+      "statement": "physics.mechanics.newton_second_law",
+      "inputs": [
+        "mass",
+        "acceleration"
+      ],
+      "classes": {
+        "mass": "P",
+        "acceleration": "V"
+      },
+      "conditions": [
+        "Inertial reference frame",
+        "Speeds far below c",
+        "Constant mass"
+      ]
+    },
+    "voltage": {
+      "statement": "physics.circuits.ohms_law",
+      "inputs": [
+        "current",
+        "resistance"
+      ],
+      "classes": {
+        "current": "V",
+        "resistance": "P"
+      },
+      "conditions": [
+        "Ohmic (linear) material",
+        "Constant temperature"
+      ]
+    },
+    "circle area": {
+      "statement": "geometry.area_formulas.circle_area_formula",
+      "inputs": [
+        "radius"
+      ],
+      "classes": {
+        "radius": "V"
+      },
+      "conditions": [
+        "Radius must be positive",
+        "Euclidean geometry applies"
+      ]
+    },
+    "sphere surface area": {
+      "statement": "geometry.surface_area_formulas.sphere_surface_area",
+      "inputs": [
+        "radius"
+      ],
+      "classes": {
+        "radius": "V"
+      },
+      "conditions": [
+        "Radius must be positive",
+        "Euclidean geometry applies"
+      ]
+    },
+    "sphere volume": {
+      "statement": "geometry.volume_formulas.sphere_volume_formula",
+      "inputs": [
+        "radius"
+      ],
+      "classes": {
+        "radius": "V"
+      },
+      "conditions": [
+        "Radius must be positive",
+        "Euclidean geometry applies"
+      ]
+    },
+    "rectangle area": {
+      "statement": "geometry.area_formulas.rectangle_area_formula",
+      "inputs": [
+        "length",
+        "width"
+      ],
+      "classes": {
+        "length": "V",
+        "width": "V"
+      },
+      "conditions": [
+        "Length and width must be positive",
+        "Rectangle has four right angles"
+      ]
+    },
+    "triangle area": {
+      "statement": "geometry.area_formulas.triangle_area_formula",
+      "inputs": [
+        "base",
+        "height"
+      ],
+      "classes": {
+        "base": "V",
+        "height": "V"
+      },
+      "conditions": [
+        "Base and height must be positive",
+        "Height must be perpendicular to base"
+      ]
+    },
+    "gravitational force": {
+      "statement": "physics.gravitation.newton_universal_gravitation",
+      "inputs": [
+        "first mass",
+        "second mass",
+        "distance"
+      ],
+      "classes": {
+        "first mass": "V",
+        "second mass": "V",
+        "distance": "V"
+      },
+      "conditions": [
+        "Point masses or spherical symmetry",
+        "Weak-field regime"
+      ]
+    },
+    "electric force": {
+      "statement": "physics.electromagnetism.coulombs_law",
+      "inputs": [
+        "first charge",
+        "second charge",
+        "distance"
+      ],
+      "classes": {
+        "first charge": "V",
+        "second charge": "V",
+        "distance": "V"
+      },
+      "conditions": [
+        "Point charges at rest",
+        "Vacuum or linear medium"
+      ]
+    },
+    "kinetic energy": {
+      "statement": "physics.mechanics.kinetic_energy",
+      "inputs": [
+        "mass",
+        "speed"
+      ],
+      "classes": {
+        "mass": "P",
+        "speed": "V"
+      },
+      "conditions": [
+        "Non-relativistic speeds"
+      ]
+    },
+    "circumference": {
+      "statement": "geometry.circle_formulas.circle_circumference_formula",
+      "inputs": [
+        "radius"
+      ],
+      "classes": {
+        "radius": "V"
+      },
+      "conditions": [
+        "Radius must be positive",
+        "Euclidean geometry applies"
+      ]
+    },
+    "square area": {
+      "statement": "geometry.area_formulas.square_area_formula",
+      "inputs": [
+        "side"
+      ],
+      "classes": {
+        "side": "V"
+      },
+      "conditions": [
+        "All sides must be equal",
+        "All angles are right angles"
+      ]
+    },
+    "cube volume": {
+      "statement": "geometry.volume_formulas.cube_volume_formula",
+      "inputs": [
+        "side"
+      ],
+      "classes": {
+        "side": "V"
+      },
+      "conditions": [
+        "All edges must be equal",
+        "All angles are right angles"
+      ]
+    },
+    "cube surface area": {
+      "statement": "geometry.surface_area_formulas.cube_surface_area",
+      "inputs": [
+        "side"
+      ],
+      "classes": {
+        "side": "V"
+      },
+      "conditions": [
+        "All edges must be equal",
+        "All faces are squares"
+      ]
+    },
+    "prism volume": {
+      "statement": "geometry.volume_formulas.rectangular_prism_volume",
+      "inputs": [
+        "length",
+        "width",
+        "height"
+      ],
+      "classes": {
+        "length": "V",
+        "width": "V",
+        "height": "V"
+      },
+      "conditions": [
+        "All dimensions must be positive",
+        "Prism has rectangular faces"
+      ]
+    },
+    "absorbance": {
+      "statement": "chemistry.spectroscopy.beer_lambert_law",
+      "inputs": [
+        "absorptivity",
+        "path length",
+        "molarity"
+      ],
+      "classes": {
+        "absorptivity": "P",
+        "path length": "V",
+        "molarity": "V"
+      },
+      "conditions": [
+        "Monochromatic, collimated incident light",
+        "Dilute, homogeneous, non-scattering sample",
+        "No photochemistry or saturation of the transition"
+      ]
+    },
+    "circle curvature": {
+      "statement": "diffgeo.curves.circle_curvature",
+      "inputs": [
+        "radius"
+      ],
+      "classes": {
+        "radius": "V"
+      },
+      "conditions": [
+        "Circle of strictly positive radius in the Euclidean plane",
+        "Unsigned curvature; the signed version depends on a choice of normal",
+        "Curvature measured with respect to arc length, not an arbitrary parameter"
+      ]
+    }
+  },
+  "policies": {
+    "nearest": {
+      "stages": {
+        "executed": 18,
+        "extraction": 16,
+        "binding": 6
+      },
+      "outcomes": {
+        "correct": 13,
+        "wrong": 5,
+        "miss": 14,
+        "decline": 8
+      }
+    },
+    "local": {
+      "stages": {
+        "executed": 15,
+        "extraction": 16,
+        "binding": 9
+      },
+      "outcomes": {
+        "correct": 10,
+        "wrong": 5,
+        "miss": 17,
+        "decline": 8
+      }
+    },
+    "symbolic": {
+      "stages": {
+        "executed": 22,
+        "extraction": 16,
+        "binding": 2
+      },
+      "outcomes": {
+        "correct": 15,
+        "wrong": 7,
+        "miss": 10,
+        "decline": 8
+      }
+    },
+    "11": {
+      "stages": {
+        "executed": 18,
+        "extraction": 16,
+        "binding": 6
+      },
+      "outcomes": {
+        "correct": 13,
+        "wrong": 5,
+        "miss": 14,
+        "decline": 8
+      }
+    },
+    "23": {
+      "stages": {
+        "executed": 18,
+        "extraction": 16,
+        "binding": 6
+      },
+      "outcomes": {
+        "correct": 13,
+        "wrong": 5,
+        "miss": 14,
+        "decline": 8
+      }
+    },
+    "47": {
+      "stages": {
+        "executed": 16,
+        "extraction": 16,
+        "binding": 8
+      },
+      "outcomes": {
+        "correct": 12,
+        "wrong": 4,
+        "miss": 16,
+        "decline": 8
+      }
+    }
+  },
+  "counts": {
+    "definite": {
+      "total": 32,
+      "stopped_before_binding": 9,
+      "extracted": 23,
+      "fixed_declines": 0,
+      "forced_declines_after_extraction": 0,
+      "impossible": 8,
+      "individually_attainable": 15,
+      "multiple_solutions": 1,
+      "groups": 18,
+      "repeated_groups": 5,
+      "conflicting_groups": 0,
+      "attainable_rows_in_conflict": 0,
+      "conflict_loss": 0,
+      "best_extracted": 15,
+      "best_overall": 15
+    },
+    "unclear": {
+      "total": 8,
+      "stopped_before_binding": 7,
+      "extracted": 1,
+      "fixed_declines": 7,
+      "forced_declines_after_extraction": 1,
+      "impossible": 0,
+      "individually_attainable": 1,
+      "multiple_solutions": 1,
+      "groups": 1,
+      "repeated_groups": 0,
+      "conflicting_groups": 0,
+      "attainable_rows_in_conflict": 0,
+      "conflict_loss": 0,
+      "best_extracted": 1,
+      "best_overall": 8
+    },
+    "joint": {
+      "total": 40,
+      "stopped_before_binding": 16,
+      "extracted": 24,
+      "fixed_declines": 7,
+      "forced_declines_after_extraction": 1,
+      "impossible": 8,
+      "individually_attainable": 16,
+      "multiple_solutions": 2,
+      "groups": 19,
+      "repeated_groups": 5,
+      "conflicting_groups": 0,
+      "attainable_rows_in_conflict": 0,
+      "conflict_loss": 0,
+      "best_extracted": 16,
+      "best_overall": 23
+    }
+  },
+  "repeated": [
+    {
+      "ids": [
+        "c17",
+        "c18"
+      ],
+      "attainable": [],
+      "loss": 0,
+      "hits": 0,
+      "witness": null,
+      "covered": []
+    },
+    {
+      "ids": [
+        "c19",
+        "c20"
+      ],
+      "attainable": [
+        "c19",
+        "c20"
+      ],
+      "loss": 0,
+      "hits": 2,
+      "witness": [
+        2,
+        5
+      ],
+      "covered": [
+        "c19",
+        "c20"
+      ]
+    },
+    {
+      "ids": [
+        "c21",
+        "c22"
+      ],
+      "attainable": [
+        "c21",
+        "c22"
+      ],
+      "loss": 0,
+      "hits": 2,
+      "witness": [
+        null,
+        3
+      ],
+      "covered": [
+        "c21",
+        "c22"
+      ]
+    },
+    {
+      "ids": [
+        "c23",
+        "c24"
+      ],
+      "attainable": [
+        "c23",
+        "c24"
+      ],
+      "loss": 0,
+      "hits": 2,
+      "witness": [
+        1
+      ],
+      "covered": [
+        "c23",
+        "c24"
+      ]
+    },
+    {
+      "ids": [
+        "c25",
+        "c26"
+      ],
+      "attainable": [],
+      "loss": 0,
+      "hits": 0,
+      "witness": null,
+      "covered": []
+    }
+  ],
+  "rows": [
+    {
+      "question": "I made up a fresh batch of dye with 20% lower molarity. If I use the same cuvette, how much should the absorbance change?",
+      "output": "absorbance",
+      "changes": {
+        "molarity": "4/5"
+      },
+      "kind": "plain",
+      "id": "c01",
+      "oracle_factor": "4/5",
+      "tokens": [
+        "I",
+        "PREP",
+        "IF",
+        "F",
+        "Q",
+        "SEP",
+        "IF",
+        "I",
+        "FIX",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "CHANGE"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "4": "molarity"
+      },
+      "factors": {
+        "3": "4/5"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          4
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        },
+        "local": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        },
+        "symbolic": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        },
+        "11": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        },
+        "23": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        },
+        "47": {
+          "pointers": [
+            4
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "4/5"
+          },
+          "result": "4/5"
+        }
+      }
+    },
+    {
+      "question": "What happens to the electric force between two point charges if I move them a third farther apart?",
+      "output": "electric force",
+      "changes": {
+        "distance": "4/3"
+      },
+      "kind": "plain",
+      "id": "c02",
+      "oracle_factor": "9/16",
+      "tokens": [
+        "ASK",
+        "CHANGE",
+        "PREP",
+        "T",
+        "IF",
+        "I",
+        "F",
+        "Q"
+      ],
+      "output_seen_by_calculator": "electric force",
+      "names": {
+        "7": "distance"
+      },
+      "factors": {
+        "6": "1/3"
+      },
+      "assignments": 2,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        },
+        "local": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        },
+        "symbolic": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        },
+        "11": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        },
+        "23": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        },
+        "47": {
+          "pointers": [
+            7
+          ],
+          "outcome": "wrong",
+          "output": "electric force",
+          "changes": {
+            "distance": "1/3"
+          },
+          "result": "9"
+        }
+      }
+    },
+    {
+      "question": "Our new garden plot is still a rectangle, but it's 10% longer and 15% narrower. How does its area compare with the old one?",
+      "output": "rectangle area",
+      "changes": {
+        "length": "11/10",
+        "width": "17/20"
+      },
+      "kind": "plain",
+      "id": "c03",
+      "oracle_factor": "187/200",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    },
+    {
+      "question": "If a spherical balloon's radius grows by half, how many times its original volume will it hold?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "3/2"
+      },
+      "kind": "plain",
+      "id": "c04",
+      "oracle_factor": "27/8",
+      "tokens": [
+        "IF",
+        "Q",
+        "S",
+        "SEP",
+        "ASK",
+        "T",
+        "AUX",
+        "HOLD"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "1": "radius"
+      },
+      "factors": {
+        "2": "3/2"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          1
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        },
+        "local": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        },
+        "symbolic": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        },
+        "11": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        },
+        "23": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        },
+        "47": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/2"
+          },
+          "result": "27/8"
+        }
+      }
+    },
+    {
+      "question": "This morning I ran twice as far as yesterday and took 50% more time. How did my average speed change?",
+      "output": "speed",
+      "changes": {
+        "distance": "2",
+        "time": "3/2"
+      },
+      "kind": "plain",
+      "id": "c05",
+      "oracle_factor": "4/3",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    },
+    {
+      "question": "We're switching to a cell with three times the path length and bringing the molarity down to a quarter of what it was. Where does that leave the absorbance?",
+      "output": "absorbance",
+      "changes": {
+        "path length": "3",
+        "molarity": "1/4"
+      },
+      "kind": "plain",
+      "id": "c06",
+      "oracle_factor": "3/4",
+      "tokens": [
+        "I",
+        "PREP",
+        "IF",
+        "F",
+        "Q",
+        "AND",
+        "Q",
+        "PREP",
+        "F",
+        "PREP",
+        "ASK",
+        "BE",
+        "SEP",
+        "ASK",
+        "AUX",
+        "HOLD",
+        "T"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "4": "path length",
+        "6": "molarity"
+      },
+      "factors": {
+        "3": "3",
+        "8": "1/4"
+      },
+      "assignments": 9,
+      "solutions": [
+        [
+          4,
+          6
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        },
+        "local": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        },
+        "symbolic": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        },
+        "11": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        },
+        "23": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        },
+        "47": {
+          "pointers": [
+            4,
+            6
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "3",
+            "molarity": "1/4"
+          },
+          "result": "3/4"
+        }
+      }
+    },
+    {
+      "question": "Say I double the first charge, cut the second charge by 25% and put them twice as far apart. What does that do to the electric force?",
+      "output": "electric force",
+      "changes": {
+        "first charge": "2",
+        "second charge": "3/4",
+        "distance": "2"
+      },
+      "kind": "plain",
+      "id": "c07",
+      "oracle_factor": "3/8",
+      "tokens": [
+        "IF",
+        "I",
+        "F",
+        "Q",
+        "SEP",
+        "Q",
+        "F",
+        "AND",
+        "F",
+        "IF",
+        "Q",
+        "SEP",
+        "ASK",
+        "AUX",
+        "AUX",
+        "PREP",
+        "T"
+      ],
+      "output_seen_by_calculator": "electric force",
+      "names": {
+        "3": "first charge",
+        "5": "second charge",
+        "10": "distance"
+      },
+      "factors": {
+        "2": "2",
+        "6": "3/4",
+        "8": "2"
+      },
+      "assignments": 64,
+      "solutions": [
+        [
+          3,
+          5,
+          10
+        ],
+        [
+          10,
+          5,
+          3
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            5,
+            10
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8"
+        },
+        "local": {
+          "pointers": [
+            3,
+            10,
+            10
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            3,
+            5,
+            10
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8"
+        },
+        "11": {
+          "pointers": [
+            3,
+            5,
+            10
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8"
+        },
+        "23": {
+          "pointers": [
+            3,
+            5,
+            10
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3/4",
+            "distance": "2"
+          },
+          "result": "3/8"
+        },
+        "47": {
+          "pointers": [
+            3,
+            3,
+            10
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        }
+      }
+    },
+    {
+      "question": "The radius of a solid glass sphere came out 5% smaller than planned. How far off is the volume, percentage-wise?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "19/20"
+      },
+      "kind": "plain",
+      "id": "c08",
+      "oracle_factor": "6859/8000",
+      "tokens": [
+        "Q",
+        "PREP",
+        "F",
+        "SEP",
+        "ASK",
+        "BE",
+        "T",
+        "SEP"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "0": "radius"
+      },
+      "factors": {
+        "2": "19/20"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          0
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        },
+        "local": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        },
+        "symbolic": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        },
+        "11": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        },
+        "23": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        },
+        "47": {
+          "pointers": [
+            0
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "19/20"
+          },
+          "result": "6859/8000"
+        }
+      }
+    },
+    {
+      "question": "I'm cropping a rectangular photo to two thirds of its current width and leaving the length alone. What fraction of the area will I keep?",
+      "output": "rectangle area",
+      "changes": {
+        "width": "2/3"
+      },
+      "kind": "plain",
+      "id": "c09",
+      "oracle_factor": "2/3",
+      "extraction_stop": "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    },
+    {
+      "question": "My commute covers the same distance, but I've shaved a quarter off the travel time. By what factor has my average speed gone up?",
+      "output": "speed",
+      "changes": {
+        "time": "3/4"
+      },
+      "kind": "plain",
+      "id": "c10",
+      "oracle_factor": "4/3",
+      "tokens": [
+        "FIX",
+        "Q",
+        "SEP",
+        "BUT",
+        "I",
+        "F",
+        "Q",
+        "SEP",
+        "PREP",
+        "ASK",
+        "BE",
+        "T"
+      ],
+      "output_seen_by_calculator": "speed",
+      "names": {
+        "1": "distance",
+        "6": "time"
+      },
+      "factors": {
+        "5": "1/4"
+      },
+      "assignments": 3,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        },
+        "local": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        },
+        "symbolic": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        },
+        "11": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        },
+        "23": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        },
+        "47": {
+          "pointers": [
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "time": "1/4"
+          },
+          "result": "4"
+        }
+      }
+    },
+    {
+      "question": "Can you tell me how the volume of a sphere changes when its radius is scaled up to 2.5 times the original?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "5/2"
+      },
+      "kind": "plain",
+      "id": "c11",
+      "oracle_factor": "125/8",
+      "tokens": [
+        "AUX",
+        "I",
+        "ASK",
+        "I",
+        "ASK",
+        "T",
+        "CHANGE",
+        "IF",
+        "Q",
+        "BE",
+        "PREP",
+        "F"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "8": "radius"
+      },
+      "factors": {
+        "11": "5/2"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          8
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        },
+        "local": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        },
+        "symbolic": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        },
+        "11": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        },
+        "23": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        },
+        "47": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "5/2"
+          },
+          "result": "125/8"
+        }
+      }
+    },
+    {
+      "question": "For the same sample, how would my absorbance reading change with a path length that's 40% longer?",
+      "output": "absorbance",
+      "changes": {
+        "path length": "7/5"
+      },
+      "kind": "plain",
+      "id": "c12",
+      "oracle_factor": "7/5",
+      "tokens": [
+        "PREP",
+        "FIX",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "CHANGE",
+        "IF",
+        "Q",
+        "F"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "8": "path length"
+      },
+      "factors": {
+        "9": "7/5"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          8
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        },
+        "local": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        },
+        "symbolic": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        },
+        "11": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        },
+        "23": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        },
+        "47": {
+          "pointers": [
+            8
+          ],
+          "outcome": "correct",
+          "output": "absorbance",
+          "changes": {
+            "path length": "7/5"
+          },
+          "result": "7/5"
+        }
+      }
+    },
+    {
+      "question": "With the distance held steady, I raised the first positive charge by 30% and the second by 10%. How much stronger is the electric force now?",
+      "output": "electric force",
+      "changes": {
+        "first charge": "13/10",
+        "second charge": "11/10"
+      },
+      "kind": "plain",
+      "id": "c13",
+      "oracle_factor": "143/100",
+      "extraction_stop": "Should that percentage be added, removed, or used as the new level?"
+    },
+    {
+      "question": "How much area would we gain if we made the rectangular stage one and a half times as wide and added a fifth to its length?",
+      "output": "rectangle area",
+      "changes": {
+        "width": "3/2",
+        "length": "6/5"
+      },
+      "kind": "plain",
+      "id": "c14",
+      "oracle_factor": "9/5",
+      "tokens": [
+        "ASK",
+        "T",
+        "AUX",
+        "I",
+        "IF",
+        "I",
+        "AND",
+        "F",
+        "IF",
+        "Q",
+        "AND",
+        "PREP",
+        "Q"
+      ],
+      "output_seen_by_calculator": "rectangle area",
+      "names": {
+        "9": "width",
+        "12": "length"
+      },
+      "factors": {
+        "7": "1/2"
+      },
+      "assignments": 3,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "local": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "symbolic": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "11": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "23": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "47": {
+          "pointers": [
+            9
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        }
+      }
+    },
+    {
+      "question": "The detour means 25% more distance in just 10% more time. How much faster do we need to go on average?",
+      "output": "speed",
+      "changes": {
+        "distance": "5/4",
+        "time": "11/10"
+      },
+      "kind": "plain",
+      "id": "c15",
+      "oracle_factor": "25/22",
+      "extraction_stop": "Which result do you want to know about? Try speed or kinetic energy."
+    },
+    {
+      "question": "A soap bubble stays spherical as its radius shrinks to three quarters of its starting value. What fraction of the initial volume is left?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "3/4"
+      },
+      "kind": "plain",
+      "id": "c16",
+      "oracle_factor": "27/64",
+      "tokens": [
+        "HOLD",
+        "IF",
+        "Q",
+        "PREP",
+        "F",
+        "PREP",
+        "SEP",
+        "ASK",
+        "PREP",
+        "T",
+        "BE"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "2": "radius"
+      },
+      "factors": {
+        "4": "3/4"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          2
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        },
+        "local": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        },
+        "symbolic": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        },
+        "11": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        },
+        "23": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        },
+        "47": {
+          "pointers": [
+            2
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "3/4"
+          },
+          "result": "27/64"
+        }
+      }
+    },
+    {
+      "question": "We talked about tripling the molarity and halving the path length. We only did the first of those. How does that affect absorbance?",
+      "output": "absorbance",
+      "changes": {
+        "molarity": "3"
+      },
+      "kind": "scope",
+      "id": "c17",
+      "oracle_factor": "3",
+      "tokens": [
+        "I",
+        "PREP",
+        "G",
+        "Q",
+        "AND",
+        "G",
+        "Q",
+        "SEP",
+        "I",
+        "AUX",
+        "PREP",
+        "SEP",
+        "ASK",
+        "AUX",
+        "CHANGE",
+        "T"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "3": "molarity",
+        "6": "path length"
+      },
+      "factors": {
+        "2": "3",
+        "5": "1/2"
+      },
+      "assignments": 9,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "local": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "symbolic": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "11": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "23": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "47": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        }
+      }
+    },
+    {
+      "question": "We talked about tripling the molarity and halving the path length. We only did the second of those. How does that affect absorbance?",
+      "output": "absorbance",
+      "changes": {
+        "path length": "1/2"
+      },
+      "kind": "scope",
+      "id": "c18",
+      "oracle_factor": "1/2",
+      "tokens": [
+        "I",
+        "PREP",
+        "G",
+        "Q",
+        "AND",
+        "G",
+        "Q",
+        "SEP",
+        "I",
+        "AUX",
+        "PREP",
+        "SEP",
+        "ASK",
+        "AUX",
+        "CHANGE",
+        "T"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "3": "molarity",
+        "6": "path length"
+      },
+      "factors": {
+        "2": "3",
+        "5": "1/2"
+      },
+      "assignments": 9,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "local": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "symbolic": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "11": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "23": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        },
+        "47": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "absorbance",
+          "changes": {
+            "molarity": "3",
+            "path length": "1/2"
+          },
+          "result": "3/2"
+        }
+      }
+    },
+    {
+      "question": "I doubled the first charge and tripled the distance, keeping the second charge fixed. What happened to the electric force?",
+      "output": "electric force",
+      "changes": {
+        "first charge": "2",
+        "distance": "3"
+      },
+      "kind": "scope",
+      "id": "c19",
+      "oracle_factor": "2/9",
+      "tokens": [
+        "I",
+        "P",
+        "Q",
+        "AND",
+        "P",
+        "Q",
+        "SEP",
+        "HOLD",
+        "Q",
+        "FIX",
+        "SEP",
+        "ASK",
+        "PREP",
+        "T"
+      ],
+      "output_seen_by_calculator": "electric force",
+      "names": {
+        "2": "first charge",
+        "5": "distance",
+        "8": "second charge"
+      },
+      "factors": {
+        "1": "2",
+        "4": "3"
+      },
+      "assignments": 16,
+      "solutions": [
+        [
+          2,
+          5
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9"
+        },
+        "local": {
+          "pointers": [
+            2,
+            2
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9"
+        },
+        "11": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9"
+        },
+        "23": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9"
+        },
+        "47": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "distance": "3"
+          },
+          "result": "2/9"
+        }
+      }
+    },
+    {
+      "question": "I doubled the first charge and tripled the second charge, keeping the distance fixed. What happened to the electric force?",
+      "output": "electric force",
+      "changes": {
+        "first charge": "2",
+        "second charge": "3"
+      },
+      "kind": "scope",
+      "id": "c20",
+      "oracle_factor": "6",
+      "tokens": [
+        "I",
+        "P",
+        "Q",
+        "AND",
+        "P",
+        "Q",
+        "SEP",
+        "HOLD",
+        "Q",
+        "FIX",
+        "SEP",
+        "ASK",
+        "PREP",
+        "T"
+      ],
+      "output_seen_by_calculator": "electric force",
+      "names": {
+        "2": "first charge",
+        "5": "second charge",
+        "8": "distance"
+      },
+      "factors": {
+        "1": "2",
+        "4": "3"
+      },
+      "assignments": 16,
+      "solutions": [
+        [
+          2,
+          5
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6"
+        },
+        "local": {
+          "pointers": [
+            2,
+            2
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6"
+        },
+        "11": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6"
+        },
+        "23": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6"
+        },
+        "47": {
+          "pointers": [
+            2,
+            5
+          ],
+          "outcome": "correct",
+          "output": "electric force",
+          "changes": {
+            "first charge": "2",
+            "second charge": "3"
+          },
+          "result": "6"
+        }
+      }
+    },
+    {
+      "question": "For the new sphere I wrote down 'double the radius'. Sorry, I meant 'quadruple it'. How does the new volume compare to the original?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "4"
+      },
+      "kind": "scope",
+      "id": "c21",
+      "oracle_factor": "64",
+      "tokens": [
+        "PREP",
+        "I",
+        "F",
+        "Q",
+        "SEP",
+        "CORRECT",
+        "SEP",
+        "I",
+        "CORRECT",
+        "F",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "PREP"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "3": "radius"
+      },
+      "factors": {
+        "2": "2",
+        "9": "4"
+      },
+      "assignments": 4,
+      "solutions": [
+        [
+          null,
+          3
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            3
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "local": {
+          "pointers": [
+            3,
+            3
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            null,
+            3
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "4"
+          },
+          "result": "64"
+        },
+        "11": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        },
+        "23": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        },
+        "47": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        }
+      }
+    },
+    {
+      "question": "For the new sphere I wrote down 'quadruple the radius'. Sorry, I meant 'double it'. How does the new volume compare to the original?",
+      "output": "sphere volume",
+      "changes": {
+        "radius": "2"
+      },
+      "kind": "scope",
+      "id": "c22",
+      "oracle_factor": "8",
+      "tokens": [
+        "PREP",
+        "I",
+        "F",
+        "Q",
+        "SEP",
+        "CORRECT",
+        "SEP",
+        "I",
+        "CORRECT",
+        "F",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "PREP"
+      ],
+      "output_seen_by_calculator": "sphere volume",
+      "names": {
+        "3": "radius"
+      },
+      "factors": {
+        "2": "4",
+        "9": "2"
+      },
+      "assignments": 4,
+      "solutions": [
+        [
+          null,
+          3
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            3
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "local": {
+          "pointers": [
+            3,
+            3
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            null,
+            3
+          ],
+          "outcome": "correct",
+          "output": "sphere volume",
+          "changes": {
+            "radius": "2"
+          },
+          "result": "8"
+        },
+        "11": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        },
+        "23": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        },
+        "47": {
+          "pointers": [
+            null,
+            null
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "Which quantity should change, and by how much?"
+        }
+      }
+    },
+    {
+      "question": "My plan was to halve the length and double the width of a rectangular table. I've decided to leave the length alone after all. How will that change the area compared with the original table?",
+      "output": "rectangle area",
+      "changes": {
+        "width": "2"
+      },
+      "kind": "scope",
+      "id": "c23",
+      "oracle_factor": "2",
+      "tokens": [
+        "F",
+        "Q"
+      ],
+      "output_seen_by_calculator": "rectangle area",
+      "names": {
+        "1": "width"
+      },
+      "factors": {
+        "0": "2"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          1
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        },
+        "local": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        },
+        "symbolic": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        },
+        "11": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        },
+        "23": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        },
+        "47": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "width": "2"
+          },
+          "result": "2"
+        }
+      }
+    },
+    {
+      "question": "My plan was to halve the length and double the width of a rectangular table. I've decided to leave the width alone after all. How will that change the area compared with the original table?",
+      "output": "rectangle area",
+      "changes": {
+        "length": "1/2"
+      },
+      "kind": "scope",
+      "id": "c24",
+      "oracle_factor": "1/2",
+      "tokens": [
+        "F",
+        "Q"
+      ],
+      "output_seen_by_calculator": "rectangle area",
+      "names": {
+        "1": "length"
+      },
+      "factors": {
+        "0": "1/2"
+      },
+      "assignments": 2,
+      "solutions": [
+        [
+          1
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        },
+        "local": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        },
+        "symbolic": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        },
+        "11": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        },
+        "23": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        },
+        "47": {
+          "pointers": [
+            1
+          ],
+          "outcome": "correct",
+          "output": "rectangle area",
+          "changes": {
+            "length": "1/2"
+          },
+          "result": "1/2"
+        }
+      }
+    },
+    {
+      "question": "One route doubles my usual cycling distance and the other halves it. If I take the longer route in my usual time, how will my average speed compare to normal?",
+      "output": "speed",
+      "changes": {
+        "distance": "2"
+      },
+      "kind": "scope",
+      "id": "c25",
+      "oracle_factor": "2",
+      "tokens": [
+        "S",
+        "Q",
+        "AND",
+        "S",
+        "SEP",
+        "IF",
+        "I",
+        "PREP",
+        "Q",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "PREP"
+      ],
+      "output_seen_by_calculator": "speed",
+      "names": {
+        "1": "distance",
+        "8": "time"
+      },
+      "factors": {
+        "0": "2",
+        "3": "1/2"
+      },
+      "assignments": 9,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "local": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            1,
+            8
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "1/2"
+          },
+          "result": "4"
+        },
+        "11": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "23": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "47": {
+          "pointers": [
+            null,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I couldn't account for every change. Which ones apply?"
+        }
+      }
+    },
+    {
+      "question": "One route doubles my usual cycling distance and the other halves it. If I take the shorter route in my usual time, how will my average speed compare to normal?",
+      "output": "speed",
+      "changes": {
+        "distance": "1/2"
+      },
+      "kind": "scope",
+      "id": "c26",
+      "oracle_factor": "1/2",
+      "tokens": [
+        "S",
+        "Q",
+        "AND",
+        "S",
+        "SEP",
+        "IF",
+        "I",
+        "PREP",
+        "Q",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "PREP"
+      ],
+      "output_seen_by_calculator": "speed",
+      "names": {
+        "1": "distance",
+        "8": "time"
+      },
+      "factors": {
+        "0": "2",
+        "3": "1/2"
+      },
+      "assignments": 9,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "local": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "symbolic": {
+          "pointers": [
+            1,
+            8
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "1/2"
+          },
+          "result": "4"
+        },
+        "11": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "23": {
+          "pointers": [
+            1,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        },
+        "47": {
+          "pointers": [
+            null,
+            1
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I couldn't account for every change. Which ones apply?"
+        }
+      }
+    },
+    {
+      "question": "We doubled the number of readings and tripled the path length for the same solution. How should that change the absorbance in each reading?",
+      "output": "absorbance",
+      "changes": {
+        "path length": "3"
+      },
+      "kind": "scope",
+      "id": "c27",
+      "oracle_factor": "3",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    },
+    {
+      "question": "We tripled the number of readings and doubled the path length for the same solution. How should that change the absorbance in each reading?",
+      "output": "absorbance",
+      "changes": {
+        "path length": "2"
+      },
+      "kind": "scope",
+      "id": "c28",
+      "oracle_factor": "2",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    },
+    {
+      "question": "The suggestions were to halve the second charge or quadruple the distance. Ignore the one about the distance. What would the other change do to the electric force?",
+      "output": "electric force",
+      "changes": {
+        "second charge": "1/2"
+      },
+      "kind": "scope",
+      "id": "c29",
+      "oracle_factor": "1/2",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "The suggestions were to halve the second charge or quadruple the distance. Ignore the one about the second charge. What would the other change do to the electric force?",
+      "output": "electric force",
+      "changes": {
+        "distance": "4"
+      },
+      "kind": "scope",
+      "id": "c30",
+      "oracle_factor": "1/16",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "I'm going to double my swimming distance. My coach suggested tripling my time in the pool too, and I'm taking that advice. How will my average speed change?",
+      "output": "speed",
+      "changes": {
+        "distance": "2",
+        "time": "3"
+      },
+      "kind": "scope",
+      "id": "c31",
+      "oracle_factor": "2/3",
+      "tokens": [
+        "I",
+        "PREP",
+        "F",
+        "Q",
+        "SEP",
+        "G",
+        "Q",
+        "PREP",
+        "SEP",
+        "AND",
+        "I",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "CHANGE"
+      ],
+      "output_seen_by_calculator": "speed",
+      "names": {
+        "3": "distance",
+        "6": "time"
+      },
+      "factors": {
+        "2": "2",
+        "5": "3"
+      },
+      "assignments": 9,
+      "solutions": [
+        [
+          3,
+          6
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "local": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "symbolic": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "11": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "23": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "47": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "correct",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        }
+      }
+    },
+    {
+      "question": "I'm going to double my swimming distance. My coach suggested tripling my time in the pool too, but I'm sticking with my usual time. How will my average speed change?",
+      "output": "speed",
+      "changes": {
+        "distance": "2"
+      },
+      "kind": "scope",
+      "id": "c32",
+      "oracle_factor": "2",
+      "tokens": [
+        "I",
+        "PREP",
+        "F",
+        "Q",
+        "SEP",
+        "G",
+        "Q",
+        "PREP",
+        "SEP",
+        "BUT",
+        "I",
+        "IF",
+        "Q",
+        "SEP",
+        "ASK",
+        "AUX",
+        "T",
+        "CHANGE"
+      ],
+      "output_seen_by_calculator": "speed",
+      "names": {
+        "3": "distance",
+        "6": "time",
+        "12": "time"
+      },
+      "factors": {
+        "2": "2",
+        "5": "3"
+      },
+      "assignments": 16,
+      "solutions": [],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "local": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "symbolic": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "11": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "23": {
+          "pointers": [
+            3,
+            6
+          ],
+          "outcome": "wrong",
+          "output": "speed",
+          "changes": {
+            "distance": "2",
+            "time": "3"
+          },
+          "result": "2/3"
+        },
+        "47": {
+          "pointers": [
+            3,
+            3
+          ],
+          "outcome": "miss",
+          "stop": "binding",
+          "reason": "I heard competing changes to one quantity. Which one should I use?"
+        }
+      }
+    },
+    {
+      "question": "The first charge doubled, but my lab partner can't remember whether we halved the second charge or the distance between them. How much did the electric force change?",
+      "output": "electric force",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c33",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "My notes say the radius of the sphere went up by a few percent. Can you tell me exactly how much the volume increased?",
+      "output": "sphere volume",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c34",
+      "extraction_stop": "Which input should change, and by how much?"
+    },
+    {
+      "question": "For this rectangular sign, the drawing says to double the width and the order form says to halve it. How much area will the new sign have compared to the old one?",
+      "output": "rectangle area",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c35",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    },
+    {
+      "question": "I know we tripled either the distance or the time in the second run, but I can't remember which. How did our average speed change?",
+      "output": "speed",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c36",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "We halved the molarity and used a cell with a longer path length. By what factor did the absorbance change?",
+      "output": "absorbance",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c37",
+      "tokens": [
+        "I",
+        "P",
+        "Q",
+        "AND",
+        "IF",
+        "Q",
+        "SEP",
+        "PREP",
+        "ASK",
+        "AUX",
+        "T",
+        "CHANGE"
+      ],
+      "output_seen_by_calculator": "absorbance",
+      "names": {
+        "2": "molarity",
+        "5": "path length"
+      },
+      "factors": {
+        "1": "1/2"
+      },
+      "assignments": 3,
+      "solutions": [
+        [
+          null
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "policies": {
+        "nearest": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "local": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "symbolic": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "11": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "23": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        },
+        "47": {
+          "pointers": [
+            2
+          ],
+          "outcome": "decline",
+          "stop": "binding",
+          "reason": "What happens to the other input? Should it stay fixed?"
+        }
+      }
+    },
+    {
+      "question": "We doubled the length of our rectangular patio and cut back the width a bit. How much bigger is the area now, in percent?",
+      "output": "rectangle area",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c38",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "The new sphere has either twice or three times the old radius, depending on which sketch is right. What's the actual ratio of the two volumes?",
+      "output": "sphere volume",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c39",
+      "extraction_stop": "I need one definite scenario. Which change should I use?"
+    },
+    {
+      "question": "The carpenter said to make the rectangular top half as wide, but I might have heard 'half again as wide'. What fraction of the old area should I expect?",
+      "output": "rectangle area",
+      "changes": {},
+      "kind": "unclear",
+      "id": "c40",
+      "extraction_stop": "There are competing changes. Which one should apply?"
+    }
+  ]
+}
