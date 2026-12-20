@@ -37,6 +37,33 @@ def describe_change(steps):
     return answer
 
 
+RETAIN = re.compile(r"\b(?:keep|keeping) (?:that|the) (longer|shorter|new|revised) ([a-z ]+)")
+RESET_INPUTS = re.compile(r"\b(?:start over|new scenario|from scratch|(?:everything|all) else "
+                          r"(?:fixed|the same|constant|unchanged)|all other inputs fixed)\b")
+
+
+def retain_revision(text, last, lexicon):
+    """Keep an explicit earlier value separate from implicit edit defaults."""
+    match = RETAIN.search(text)
+    if not match:
+        return text, None
+    direction, phrase = match.groups()
+    name = lexicon.get(phrase.strip(), language.ALIASES.get(phrase.strip()))
+    if not last or name not in last.changes:
+        raise Clarify("Which previous change should I keep?")
+    factor = last.changes[name]
+    if (direction == "longer" and factor <= 1) or (direction == "shorter" and factor >= 1):
+        raise Clarify(f"The previous factor for {name} was {factor}. What should it be?")
+    before, after = text[:match.start()], text[match.end():]
+    # Only detach a standalone reminder. An embedded phrase can be negated
+    # ("no longer keeping ...") or otherwise qualified by its surroundings.
+    leading = not before and after.startswith(", ")
+    trailing = not after and before.endswith(", ")
+    if RESET_INPUTS.search(text) or RETAIN.search(after) or not (leading or trailing):
+        raise Clarify(f"Should I keep the previous change to {name}?")
+    return (before or after).strip(" ,"), name
+
+
 def edit_text(text, last):
     """Expand only unambiguous ellipses. Avoid silently picking one of two inputs."""
     if not last:
@@ -59,9 +86,6 @@ def edit_text(text, last):
                 raise Clarify(f"The previous factor for {name} was {last.changes[name]}. What should it be?")
             text = text[:repeated.start()] + name + " " + repeated[1] + text[repeated.end():]
             text = re.sub(r" instead$", "", text)
-        # Retain the earlier multiplier when the user refers to the revised value.
-        text = re.sub(rf",? (?:keeping|keep) (?:that|the) (?:longer|shorter|new|revised) {name}$",
-                      "", text)
         text = re.sub(rf"\bkeep (?:the )?{name} (doubled|halved|tripled)\b", rf"{name} \1", text)
     return text
 
@@ -80,7 +104,7 @@ class Conversation(Session):
         self.last = reading
         return describe_change(self.steps)
 
-    def _proposal(self, question, policy, edit, replace):
+    def _proposal(self, question, policy, edit, replace, retained):
         reading = question.reading(policy(question.tokens))
         if self.last and self.last.output == reading.output and edit:
             # Explicitly holding a previously changed input removes its change.
@@ -92,6 +116,8 @@ class Conversation(Session):
                 changes.clear()
             changes.update(reading.changes)
             reading = Reading(reading.output, changes)
+        if retained:
+            reading = Reading(reading.output, {retained: self.last.changes[retained], **reading.changes})
         calculate(reading, self.library)
         return reading
 
@@ -113,18 +139,25 @@ class Conversation(Session):
     def _ask(self, text):
         original = text
         previous = self.last.output if self.last else None
+        shared = "Shared language step — " if self.compare else ""
+        try:
+            text, retained = retain_revision(text, self.last, self.lexicon)
+        except Clarify as error:
+            return shared + str(error)
         try:
             text = edit_text(text, self.last)
             q = language.scan(text, self.lexicon, self.library, previous)
         except Clarify as error:
+            if retained:
+                return shared + str(error)
             if isinstance(error, language.MissingResult):
                 self.partial = original
-            shared = "Shared language step — " if self.compare else ""
             return self._clarify(original, shared + str(error))
+        if retained and (q.output != previous or retained in q.mentioned):
+            return shared + f"Which changes should apply, including the factor for {retained}?"
 
         edit = q.inherited or re.search(r"\b(also|too|as well|actually|instead|make that)\b", original)
-        if re.search(r"\b(?:only|start over|new scenario|from scratch|(?:everything|all) else "
-                     r"(?:fixed|the same|constant|unchanged)|all other inputs fixed)\b", original):
+        if re.search(r"\bonly\b", original) or RESET_INPUTS.search(original):
             edit = False
         replace = re.search(r"\b(?:instead|i meant|rather than)\b", original) and not re.search(
             r"\b(?:also|too|as well)\b", original)
@@ -132,7 +165,7 @@ class Conversation(Session):
         readings, reasons, lines = {}, [], []
         for label, policy in (("Rules", natural_rules.bind), ("Tiny", self.model.bind)):
             try:
-                reading = self._proposal(q, policy, edit, replace)
+                reading = self._proposal(q, policy, edit, replace, retained)
             except Clarify as error:
                 reasons.append(str(error))
                 lines.append(f"{label} — ask. {error}")
@@ -141,7 +174,8 @@ class Conversation(Session):
                 lines.append(f"{label} — {plan(reading)}")
         comparison = "\n".join(lines) + "\n" if self.compare else ""
         if not readings:
-            return self._clarify(original, comparison.rstrip() if self.compare else reasons[0])
+            message = comparison.rstrip() if self.compare else reasons[0]
+            return message if retained else self._clarify(original, message)
         if len(readings) == 1:
             label, self.pending = next(iter(readings.items()))
             return (comparison + f"Only {label} proposed {plan(self.pending)}. "

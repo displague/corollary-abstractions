@@ -12,6 +12,12 @@ run late. We need a way to tell a person which occurred.
 
 ## 1. First establish what the record can distinguish
 
+**Related development work.** The [simulated timer](DELAYED-CORRECTIONS.md)
+separates a speaker's room exception from a fixed plan. Its 72 worlds
+check the conditions at the deadline. Its receipt examples predate
+this construction. Neither supplies the independent histories, paired
+observation times or sealed labels required here. §§1–2 remain open.
+
 **Scheduled prerequisite for §2.** Use synthetic events and a fixed,
 unambiguous correction. Choose the exact population and freeze it in a
 reviewable commit before writing the reporter. Require independent case
@@ -54,6 +60,11 @@ A pass licenses a claim only about the synthetic records under the stated
 clock and identity assumptions. No devices, actuation or speech.
 
 ## 3. Parked work
+
+**Local chat maintenance.** The [session](NATURAL-QUESTIONS.md)
+preserves a named prior multiplier across a correction with “only”.
+The comparison now shows isolated wins and reversals. These checks
+use existing data and do not answer the human wording question.
 
 The [audit](TRIAGE-v0.26.md) §§2–4 and [backlog](BACKLOG.md) retain the
 individual reasons and reopening conditions. No older proposal is a

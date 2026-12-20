@@ -39,6 +39,43 @@ the differences with `python experiments/compare_natural.py --show`.
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
 [Next experiment](docs/ROADMAP-v0.27.md)
 
+### Where does learning help?
+
+With current `main`, `python experiments/compare_natural.py --show`
+lists differences in both directions. In the first sample, only seed
+47 solved A29 and only seed 23 solved A30. The model saw identical
+cues when the speaker withdrew a different change. No question in
+the three samples was solved by all three seeds and missed by the rules.
+
+Try `python experiments/compare_delayed.py --show` for a different
+kind of correction. In [a simulated light timer](docs/DELAYED-CORRECTIONS.md)
+the tiny reader identified 5–6 room exceptions out of 12, with 0–1 wrong
+offers across 18 questions. Rules written for this example got 3 right
+with 1 wrong offer. Picking the last room got 7 right with 7 wrong
+offers. No device is connected.
+
+The local chat on `main` also fixes a correction that v0.26.0 mishandled.
+Try “If mass triples and volume quadruples, what happens to density?”
+then “Actually, the volume only doubles, keeping the revised mass.”
+The revised density is 3/2 of the original.
+
+### Check an edit to the readers
+
+Run the focused tests from the repository root with PyTorch installed.
+They check the conversation, both readers, formula evaluation and the
+simulated timer. They never train or contact a service. Checkpoint
+tests skip when their local files are absent.
+
+```powershell
+python -m unittest tests.test_natural_chat tests.test_natural_rules tests.test_scale_assist tests.test_scale_chat tests.test_scale_laws tests.test_delayed_contract tests.test_delayed_rules tests.test_compare_delayed
+```
+
+Try a new question and its correction with `--compare` before changing
+a rule. Save the failing example as a regression test. The two `--show`
+commands above read the original reports. They cannot tell you that
+an edit improved a reader. Reserve fresh wording for new comparisons
+and the [full suite](reports/test_gate_v026/runs.md) for release checks.
+
 ## The underlying project
 
 Cross-discipline ontology of mathematical statements, a symbolic engine that

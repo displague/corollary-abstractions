@@ -31,6 +31,13 @@ to volume, then checks the density formula.
   without a result edit the last accepted example. Each multiplier is
   relative to the original amount. “Keep the volume fixed” removes that
   change. Use `reset` for a fresh question and `laws` for supported names.
+- To keep an earlier multiplier, name it explicitly. Try “If mass
+  triples and volume quadruples, what happens to density?” Then say
+  “Actually, the volume only doubles, keeping the revised mass.” The
+  corrected density is 3/2 of the original. “Only the volume doubles”
+  by itself starts from the original mass and gives 1/2. The reader
+  accepts one such reminder at the start or end, separated by a comma.
+  Conflicting instructions can lead to a clarification.
 - “Call the radius reach” teaches a name for this session. “What happens
   to the area of a circle if I triple reach?” gives nine times the area.
 - An agreement gives a direct answer. One proposal needs a yes or no.

@@ -73,6 +73,47 @@ class ChatTests(unittest.TestCase):
         reply = s.reply("With the same doubled mass, how does kinetic energy change if speed halves?")
         self.assertIn("kinetic energy halves", reply)
 
+    def test_retaining_a_revision_survives_only_and_instead(self):
+        s = self.chat
+        s.reply("Call the mass payload")
+        for text in (
+            "Actually, the volume only doubles, keeping the revised mass.",
+            "The volume only doubles, keeping the new payload.",
+            "Keeping the revised mass, the volume only doubles.",
+            "Actually, double the volume instead, keeping the revised mass.",
+        ):
+            with self.subTest(text=text):
+                s.reply("If mass triples and volume quadruples, what happens to density?")
+                reply = s.reply(text)
+                self.assertIn("50% more", reply)
+                self.assertEqual(s.last.changes, {"mass": 3, "volume": 2})
+                self.assertEqual(s.steps[-1].factor, Fraction(3, 2))
+        self.assertIn("density halves", s.reply("Only the volume doubles."))
+        self.assertEqual(s.last.changes, {"volume": 2})
+
+    def test_contradictory_or_missing_revisions_leave_the_answer_alone(self):
+        s = self.chat
+        s.reply("If mass triples and volume quadruples, what happens to density?")
+        previous = s.last
+        s.assist = True
+        with patch("scale_assist.propose") as fallback:
+            for text in (
+                "Double the volume, keeping the revised distance.",
+                "Double the mass, keeping the revised mass.",
+                "Double the volume, keeping that shorter mass.",
+                "Double the volume, don't keep the revised mass.",
+                "Double the volume instead of keeping the revised mass.",
+                "Actually, the volume only doubles, no longer keeping the revised mass.",
+                "Only double the volume, but reject keeping the revised mass.",
+                "From scratch double the volume, keeping the revised mass.",
+                "If speed doubles what happens to kinetic energy, keeping the revised mass?",
+            ):
+                with self.subTest(text=text):
+                    self.assertIn("?", s.reply(text))
+                    self.assertIs(s.last, previous)
+                    self.assertIsNone(s.pending)
+            fallback.assert_not_called()
+
     def test_shared_amounts_and_retractions(self):
         s = self.chat
         for text, expected in [
@@ -153,12 +194,27 @@ class ChatTests(unittest.TestCase):
         self.assertNotEqual(first.factors, other.factors)
         self.assertEqual(sum(p.numel() for p in natural_model.Binder().parameters()), 19569)
 
+    def test_paired_answers_distinguish_repeatable_and_isolated_wins(self):
+        rows = [dict(id=k, changes={"mass": 2} if k != "unclear" else {})
+                for k in ("win", "loss", "isolated", "both", "unclear")]
+        policies = {
+            name: {"rows": {r["id"]: {"outcome": "correct" if r["id"] in solved else "miss"}
+                            for r in rows}}
+            for name, solved in (
+                ("symbolic", {"loss", "both"}), ("11", {"win", "both", "isolated", "unclear"}),
+                ("23", {"win", "both", "unclear"}), ("47", {"win", "both", "unclear"}))}
+        self.assertEqual(benchmark.paired_answers(rows, policies), (["win"], ["loss"], {"isolated": [11]}))
+
     def test_frozen_comparisons_still_match_the_questions(self):
         out = io.StringIO()
         with redirect_stdout(out):
             benchmark.show_saved()
         for expected in ("natural_first", "natural_transfer", "a29", "c21", "c25"):
             self.assertIn(expected, out.getvalue())
+        self.assertEqual(out.getvalue().count("All tiny runs right, symbolic did not solve: none"), 2)
+        self.assertIn("a29 (seed 47), a30 (seed 23)", out.getvalue())
+        self.assertIn("a28, b07, b10", out.getvalue())
+        self.assertIn("c21, c22", out.getvalue())
         rows, _ = benchmark.examples()
         scores = benchmark.evaluate(natural_rules.bind, rows, {}, self.chat)
         summary = benchmark.summarize(rows, scores)["total"]

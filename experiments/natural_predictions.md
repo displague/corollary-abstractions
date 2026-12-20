@@ -101,3 +101,19 @@ On C after the fixes, the symbolic reader had 25 correct, 7 misses and
 zero wrong answers. The 12 two-turn development dialogues had 10 complete
 on first run and 12 after revisions, using the local seed 11 checkpoint.
 Both regression predictions passed. See [the analysis](ANALYSIS.md).
+
+## Retrospective comparison of individual questions
+
+I initially expected at least one A or B question on which all three
+learned readers were right and the symbolic rule missed, but none where
+all three also beat both positional controls. That first expectation
+was already ruled out by the published seed 11 results. This is a
+retrospective check of the saved answers. It adds no new test questions.
+
+Count exact direct readings on definite questions only. **Zero** all-seed
+wins over the symbolic policy in A, B or C. On A29 only seed 47 was
+correct, on A30 only seed 23. All three deterministic methods missed
+both. In the other direction the symbolic policy alone among it and
+the three seeds solved A28, B07, B10, C21 and C22. The positional
+controls also solved B07 (both) and B10 (local). See the item lists
+from `python experiments/compare_natural.py --show`.
