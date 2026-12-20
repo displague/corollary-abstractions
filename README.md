@@ -34,6 +34,7 @@ the differences with `python experiments/compare_natural.py --show`.
 
 [Conversation guide](docs/NATURAL-QUESTIONS.md) ·
 [Replay all nine checkpoints](docs/CHECKPOINTS-v0.26.0.md) ·
+[Release test results](reports/test_gate_v026/runs.md) ·
 [Why the readers agreed on a wrong answer](docs/blog/when-two-readers-agree.md) ·
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
 [Next experiment](docs/ROADMAP-v0.27.md)
@@ -934,6 +935,8 @@ python -m unittest discover -s tests -v     # controller contracts + vacuity che
 # test_transliteration. Receipts:
 # reports/test_gate_v025/runs.md -- logs OUT of the tree by a published
 # finding, attached to the release as assets and pinned by digest.
+# v0.26.0 passed on run 3 at 03f4ef0. 3,322 tests, five skips, 22,109.265s.
+# See reports/test_gate_v026/runs.md for both repairs and all three runs.
 cd experiments
 python demo_answer.py                       # the demo (self-bootstraps)
 python solvex2.py --out-dir data            # regenerate any dataset

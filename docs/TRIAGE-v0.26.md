@@ -240,3 +240,26 @@ The release still requires the following evidence independently of this audit.
 - Resolve `[SUITE-GATE-V26]` with a complete green suite at a frozen tip
   and retained receipts. Neither prior suite nor a focused test run can
   close that gate.
+
+### After the initial audit
+
+The [reviewed design](DESIGN-corrected-requests.md) and
+[inquiry receipt](../reports/design-direction-v0.27.json) preceded the
+next plan. Both passes of the seven ledger checks reproduced the live
+reports and preserved the declared snapshot. See the
+[release notes](RELEASE-v0.26.0.md).
+
+Two failures in the full suite required action. At `f3b13e4` the
+three scaling question sets moved unchanged into
+[`scale_samples`](../experiments/scale_samples). Their own test now
+requires all three splits and all three original digests. This preserves
+the older census prohibition on sealing a question set and prevents a
+file search with no matches from passing the scaling test. At `03f4ef0`
+three WordNet environment tests began mocking only the module lookup.
+Restoring the entire environment had lost empty values for subsequent
+Git subprocesses on Windows. No release check was disabled, no file
+content changed in the samples and no benchmark was rescored.
+
+The [complete suite receipt](../reports/test_gate_v026/runs.md) closes
+`[SUITE-GATE-V26]` at `03f4ef0`. The two earlier runs and all five
+remaining skip reasons are recorded there.

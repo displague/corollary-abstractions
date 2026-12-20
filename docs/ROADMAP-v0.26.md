@@ -350,6 +350,11 @@ record the comparison misses and ledger verdicts including WOLD.
 The [outside inquiry](../reports/design-direction-v0.27.json) selected
 [completion after a correction](DESIGN-corrected-requests.md) for v0.27.
 
+**[SUITE-GATE-V26] resolved.** The [third run](../reports/test_gate_v026/runs.md)
+at `03f4ef0` finished with 3,322 tests, five skips and no errors or
+failures. Every test from the earlier runs is present. The restored Git
+checks let 124 additional tests run.
+
 **Original criteria**
 
 v0.26 is ready only if:

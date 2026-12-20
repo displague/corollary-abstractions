@@ -174,7 +174,16 @@ the two active weights. The release machine used PyTorch 2.13.0+cu130.
 
 ## Release checks
 
-All seven ledger commands exited successfully at `476670d`. The 25 seed
+**The [full suite](../reports/test_gate_v026/runs.md) passed on run 3.**
+At `03f4ef0` the runner reported 3,322 tests, 3,317 passes and five
+skips in 22,109.265 seconds. The first run caught a conflict over the
+location of the scaling questions. Both early runs exposed a Windows
+environment leak in a WordNet test that broke subsequent Git commands.
+The repairs kept every previously run test and allowed 124 more to run.
+
+All seven ledger commands exited successfully at `476670d` and again
+at `f3b13e4`. Only a test isolation fix separates the second ledger
+run from the final suite candidate `03f4ef0`. The 25 seed
 scripts regenerated the data byte for byte, and validation passed for
 12,777 statements across 27 corpora. The report checker gave these
 verdicts.
