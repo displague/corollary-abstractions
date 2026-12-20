@@ -1,3 +1,10 @@
+> **Closed at [v0.26.0](RELEASE-v0.26.0.md).** The independent
+> conversation experiment shipped with no repeatable learned advantage.
+> §1.1 records the decision. Declaration repair (§1) and the older
+> probes (§§2–3) are parked with [their conditions](TRIAGE-v0.26.md).
+> [The next plan](ROADMAP-v0.27.md) §§1–2 tests evidence for a corrected
+> request. Its §3 records the outstanding wording and measurement work.
+
 # Roadmap v0.26 — a refusal that says what would have worked, if the course's selection survives adjudication
 
 v0.25 gave the person a way to say what their vocabulary *is*. A declaration
@@ -169,7 +176,26 @@ twice-reviewed and unimplemented, and the incumbent queue is unchanged.
 
 ### 1.1 The course's selection — to be adjudicated, and recorded as a decision
 
-**Not yet decided.** v0.24 §1.1 and v0.25 §1.1 are the shape this section
+**Decision at rotation.** The maintainer elected to test how a person can
+revise a natural question and where learning helps. The
+[local comparison](NATURAL-QUESTIONS.md) supplies this cycle's result.
+Declaration repair remains a reviewed design, parked until a cycle funds
+its independently drawn corpus, reproducibility checks and prior algebra
+freeze. No repair construction, admission or containment result is claimed.
+See [the audit](TRIAGE-v0.26.md) §§2–4 for the disposition of every
+alternative and prerequisite, including the corrected count of four
+HANDBACK decisions since v0.23. The draft's fifth below was a miscount.
+
+This is the fourth consecutive cycle honoring STRANGER-GATE (v0.23–26).
+Text can suggest a reading, with no route into the library write gate.
+The prohibition remains. The cost ledger stays parked for the tenth
+rotation counting v0.17–26 inclusive. CPU time alone cannot measure
+answers per unit of energy or money. The naming-layer review stays
+**negative**. Session aliases cover already named quantities only.
+Repeated proposals for PREMISE LEDGER still lack a measured population.
+The other §3 parks and obligations remain as adjudicated in the audit.
+
+**Original scheduling questions.** v0.24 §1.1 and v0.25 §1.1 are the shape this section
 owes: a recorded decision with a disposition for **every** incumbent, not a
 preference. The adjudication has two questions this time as well.
 
@@ -314,7 +340,17 @@ artifacts.
 untrusted execution or write stream opens this cycle unless STRANGER-GATE has
 run.
 
-## 4. Release gate (draft)
+## 4. Release gate
+
+**Rotation record.** §1.1 and the [audit](TRIAGE-v0.26.md) adjudicate
+the choice, including the negative naming decision and tenth cost
+deferral. The repair-specific construction, decoding and containment
+checks below were never exercised. The [release notes](RELEASE-v0.26.0.md)
+record the comparison misses and ledger verdicts including WOLD.
+The [outside inquiry](../reports/design-direction-v0.27.json) selected
+[completion after a correction](DESIGN-corrected-requests.md) for v0.27.
+
+**Original criteria**
 
 v0.26 is ready only if:
 

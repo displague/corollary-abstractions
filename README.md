@@ -1,5 +1,43 @@
 # corollary-abstractions
 
+## Try a question, then change your mind
+
+With Python and PyTorch installed, run the local text experiment from
+the repository root. The download supplies all three seed 11 checkpoints.
+You can skip it and let the chat train the reader it needs.
+
+```powershell
+gh release download v0.26.0 --pattern "*.pt" --dir experiments/results
+python experiments/scale_chat.py --compare
+```
+
+> I ran twice as far and took 50% more time. How did my average speed change?
+>
+> Actually, make the time 25% longer.
+>
+> Why?
+>
+> Would that also work for density?
+
+The first answer is a third faster than the original speed. The
+correction makes it 60% faster than the original. See how the rules and a
+19,569-parameter model interpret each question. Both use the same exact
+calculator and 20 formulas. Try `--demo` for a guided example or type
+`laws` in the chat for the supported quantities.
+
+**[Latest release · v0.26.0](docs/RELEASE-v0.26.0.md)** — on 32 fresh
+solvable questions the rules got 15 right and the model got 12–13.
+Both declined the eight unclear questions. Requiring agreement caught
+none of the model's errors. These are AI-authored questions. Inspect
+the differences with `python experiments/compare_natural.py --show`.
+
+[Conversation guide](docs/NATURAL-QUESTIONS.md) ·
+[Why the readers agreed on a wrong answer](docs/blog/when-two-readers-agree.md) ·
+[Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
+[Next experiment](docs/ROADMAP-v0.27.md)
+
+## The underlying project
+
 Cross-discipline ontology of mathematical statements, a symbolic engine that
 detects when different fields write the *same* formula ("structural twins"),
 and an experiment suite showing that a **~2 MB neural model does genuinely
@@ -24,7 +62,7 @@ interface.
      by size and sha256 in runs.md. Prior gates: v0.24 green on the
      final launch of four, v0.23 green on run 2, v0.22 green first run,
      v0.21 green on run 3, v0.20 green on run 2. -->
-Latest release: [v0.25.0](docs/RELEASE-v0.25.0.md) — **the person declares a
+Previously, [v0.25.0](docs/RELEASE-v0.25.0.md) — **the person declares a
 symbol, and the review found what green was carrying.** A person can now name
 a fresh relation symbol — `declare rel_of/2 (variable, variable)` — and the
 system either admits it into a session-scoped ledger or refuses with
@@ -577,6 +615,7 @@ the graded residual.
 
 | finding | evidence |
 |---|---|
+| Agreement can preserve a shared language error | On [40 fresh questions](experiments/results/natural_transfer.json) the tiny reader made 5, 5 and 4 errors across three training runs. The symbolic rule agreed on all of those errors. No seed answered a question correctly that the rule missed. |
 | Parsing is the floor | raw-character models sit at exact chance on cross-language tasks — no gradient exists below the parse |
 | Exact operations stay symbolic | learned equality tops out ~0.71 where the symbolic check is free and perfect |
 | The lexicon lives outside the weights | weight-induced lexica reach ⅔ of ceiling in-distribution and collapse to chance OOD; the same lexicon supplied symbolically loses nothing |
@@ -1040,19 +1079,3 @@ On Windows consoles set `PYTHONIOENCODING=utf-8` for the matcher scripts
 - `docs/RELEASE-v*.md` — release notes; highest version is current
 - `docs/DISCOVERIES.md` — the human-readable findings ledger
 - `docs/BACKLOG.md` — recorded friction, each item with its evidence
-
-## Try the experimental scaling conversation
-
-Run `python experiments/scale_chat.py --compare` with PyTorch installed.
-The first run trains a 19,569-parameter reader locally if needed. Try
-“I ran twice as far and took 50% more time. How did my average speed
-change?” Follow with “Actually, make the time 25% longer.” Then ask “Why?”
-or “Would that also work for density?” Use `--demo` to replay an example.
-
-The rules and the tiny reader show their interpretations side by side.
-Exact code computes the change from 20 corpus formulas. Run
-`python experiments/compare_natural.py --show` for the questions on which
-the readers differed. **No repeatable learned advantage yet.** On the
-latest fresh set, the rules answered 15 of 32 correctly and the model
-answered 12–13. Both declined all eight unclear questions.
-See [the conversation guide and the evidence](docs/NATURAL-QUESTIONS.md).

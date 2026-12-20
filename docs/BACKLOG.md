@@ -5307,3 +5307,21 @@ abandonment on the same conversation budget. Keep replays separate
 from fresh questions. Both readers can silently miss a qualification,
 and explicitly correcting a measurement can require more context than
 the last answer. No open-domain or deployed performance claim follows.
+
+## v0.26 scheduling decisions
+
+The [rotation audit](TRIAGE-v0.26.md) §§2–4 preserves the parks and
+their reopening conditions. Declaration repair awaits a cycle that can
+freeze its edit algebra, seal distinct independently generated refusals
+and establish reproducible decoding before measuring yield. Keep the
+separate B7 probes, GUEST AXIOM, ECHO and HANDBACK parked under §3.
+The four HANDBACK decisions include the originating v0.23 entry.
+
+Relative multipliers made DIMENSION eligible for consideration. No new
+measurement scale or error bounds were supplied, so the rider stays
+parked. The local confirmation prompt supplies no partition witness for
+EARNED ASK. Keep BORROWED PREMISES behind real caller premise sets,
+and CARRYOVER behind a concrete use for an offline census. The
+standalone-probe stop originates in ROADMAP-v0.21 §3.5. It still binds.
+The review of the naming layer remains negative. Turn-local names leave
+the unnamed library inaccessible.
