@@ -1,0 +1,159 @@
+{
+  "schema": "design_direction_receipt.v1",
+  "cycle": "v0.27",
+  "status": "complete",
+  "brief_on_file": "reports/design-direction-v0.27-brief.txt",
+  "brief_sha256_canonical_lf": "9811359d02c1311e7bae8d6e156b170a0b7ca0c6e70ffb3846cb662cce471f0c",
+  "enforced_isolation_mode": {
+    "provider": "Anthropic",
+    "channel": "Claude Code 2.1.330 headless, fresh session per series, same session resumed for subsequent rounds, empty non-git temp directories outside the checkout",
+    "flags": [
+      "--strict-mcp-config",
+      "--safe-mode",
+      "--restricted",
+      "--permission-mode dontAsk",
+      "--permission-prompts none",
+      "--disable-slash-commands",
+      "--tools \"\"",
+      "--disallowedTools (file, process, network, agent and skill tools)"
+    ],
+    "limits": "Host capabilities still exist. The model interface had tools disabled. No inherited project turns. No observed tool calls. Provider authentication and inference require connectivity."
+  },
+  "exclusion_cards": [
+    {
+      "card": 1,
+      "sha256_canonical_lf_no_trailing_newline": "cf31dffca9cae09353fecaca8f5c597f9b40415524d1177e27c29562deaa4e02",
+      "lines": [
+        "Forbidden territory, expressed as boundary / mechanism / success. Disclose and replace any overlap.",
+        "Correction / dependency tracking / downstream conclusions updated.",
+        "Cross-field transfer / structural checks / warranted analogy.",
+        "Common source agreement / provenance overlap / false consensus detected.",
+        "Ambiguous cues / candidates and uncertainty / disambiguated reading.",
+        "Applicability / pre-execution conditions / named refusal."
+      ]
+    },
+    {
+      "card": 2,
+      "sha256_canonical_lf_no_trailing_newline": "f6e90eada5f82ba9b4df0351b2538dcbddf3d7ef2b0a2e6e3f3cfc9ceb85b4f7",
+      "lines": [
+        "Also forbid the following simulation work (boundary / mechanism / success).",
+        "Action observations / typed state delta / consequence justified.",
+        "Finite state boundary / closed-set check / undeclared effects caught.",
+        "Time order / step-indexed observations / detect future evidence used early.",
+        "Simulated effects / one-variable world pairs / expose sensitivity.",
+        "Action closure / finite reachable states / stop at a fixed point."
+      ]
+    }
+  ],
+  "notes": [
+    "An exploratory pass was set aside because its prompt digests were only saved after the replies. The three fresh sessions below recorded hashes before invocation.",
+    "Two waiting clients timed out during host suspension. The completed replies and timestamps were recovered from the same session IDs. No new prompts or model retries for those rounds.",
+    "Series 2 round 1 repeated all five excluded topics. It was rejected in full. Round 1b required five new directions in the same context. Series 3 received both exclusion cards."
+  ],
+  "series": [
+    {
+      "number": 1,
+      "session_id": "563ce9db-e173-4440-b363-02c242aae57d",
+      "model": "claude-sonnet-4-6",
+      "lead": "unchanged value after a changed derivation",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-20T01:13:30+00:00",
+          "start_utc": "2026-12-20T01:13:30+00:00",
+          "end_utc": "2026-12-20T01:14:04+00:00",
+          "prompt_sha256": "9811359d02c1311e7bae8d6e156b170a0b7ca0c6e70ffb3846cb662cce471f0c",
+          "recovered_after_timeout": false
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-20T01:14:13+00:00",
+          "start_utc": "2026-12-20T01:14:13+00:00",
+          "end_utc": "2026-12-20T01:43:44.858Z",
+          "prompt_sha256": "985aaef9735bb7637c6c78db933f13007e7573ba259ee7b5404941b0649e9501",
+          "recovered_after_timeout": true
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-20T01:44:41+00:00",
+          "start_utc": "2026-12-20T01:44:41+00:00",
+          "end_utc": "2026-12-20T01:45:30+00:00",
+          "prompt_sha256": "a0f8a4828105c468416aeeadc063436b48f923a4ebeddb887cdab9405b693047",
+          "recovered_after_timeout": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "session_id": "a0c25afa-9bac-445c-a55f-70509add3857",
+      "model": "claude-sonnet-4-6",
+      "lead": "distinguishing a superseded request from its later receipt",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-20T01:14:13+00:00",
+          "start_utc": "2026-12-20T01:14:13+00:00",
+          "end_utc": "2026-12-20T01:44:14.113Z",
+          "prompt_sha256": "5e97f8acbc59c623ff571e773ca544f98728a77d256fdfcf1f0183babf82b586",
+          "recovered_after_timeout": true
+        },
+        {
+          "round": "1b",
+          "preflight_utc": "2026-12-20T01:44:41+00:00",
+          "start_utc": "2026-12-20T01:44:41+00:00",
+          "end_utc": "2026-12-20T01:45:27+00:00",
+          "prompt_sha256": "f79f8ec9f859529e5745f55a2e1ed55b805c6ea664271b6e3bfe89d0ddd52571",
+          "recovered_after_timeout": false
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-20T01:45:41+00:00",
+          "start_utc": "2026-12-20T01:45:41+00:00",
+          "end_utc": "2026-12-20T01:46:24+00:00",
+          "prompt_sha256": "d9a48d133cea141a3114b87d0a3516b205d8dc4d50f565232aee5d5f11284e65",
+          "recovered_after_timeout": false
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-20T01:46:40+00:00",
+          "start_utc": "2026-12-20T01:46:40+00:00",
+          "end_utc": "2026-12-20T01:47:46+00:00",
+          "prompt_sha256": "04dec5629cef4931c72c8c0b52e97358ca8454dc4e5832b7520f6bcf3b837210",
+          "recovered_after_timeout": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "session_id": "1ff00dcf-5f5e-476b-911a-4224d74fc490",
+      "model": "claude-sonnet-4-6",
+      "lead": "contrastive tests of which words support an interpretation",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-20T01:45:41+00:00",
+          "start_utc": "2026-12-20T01:45:41+00:00",
+          "end_utc": "2026-12-20T01:46:56+00:00",
+          "prompt_sha256": "e2181cb9666a3bb0103b721b435dd40ff871f1c168223c397c48e87e5ab0a34e",
+          "recovered_after_timeout": false
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-20T01:47:11+00:00",
+          "start_utc": "2026-12-20T01:47:11+00:00",
+          "end_utc": "2026-12-20T01:47:48+00:00",
+          "prompt_sha256": "3fda2913731e3c6c0ea2a7b45b01906d790d6dc754fb14bbf706092e1f41930c",
+          "recovered_after_timeout": false
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-20T01:47:57+00:00",
+          "start_utc": "2026-12-20T01:47:57+00:00",
+          "end_utc": "2026-12-20T01:48:47+00:00",
+          "prompt_sha256": "0ced93539b4e9e293107689ccd7375fc55284245e0c0127675424ed320f15b70",
+          "recovered_after_timeout": false
+        }
+      ]
+    }
+  ]
+}
