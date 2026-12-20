@@ -1,0 +1,66 @@
+{
+  "schema": "paired_episodes/1",
+  "synthetic": true,
+  "splits": {
+    "train": {
+      "episodes": 384,
+      "pairs": 192,
+      "families": [
+        "cart",
+        "ball",
+        "sled",
+        "puck"
+      ],
+      "unique_text_pairs": 16,
+      "unique_physical_paths": 32,
+      "speed_mismatches": 192,
+      "first_mention_correct": 192,
+      "cutoff_1_ceiling": 192,
+      "uncalibrated_ceiling": 192,
+      "swapped_correct": 0,
+      "views": {
+        "gold": {
+          "falling_channel_correct": 384,
+          "sha256": "24a6b79298eeb8e5d1e76e82ccd85a2ea848ac9479c6f2f6b463d321a74b894c"
+        },
+        "shuffled": {
+          "falling_channel_correct": 192,
+          "sha256": "5fe8df149158acff9e6ace9a026a83b1216078b54c4d5b6c5de6d3bc7d17e548"
+        },
+        "unrelated": {
+          "falling_channel_correct": 192,
+          "sha256": "ca0c296661a0005a1535f0e8f58b8cf55c5ed9244fa13aeab932abc14c4cf906"
+        }
+      }
+    },
+    "test": {
+      "episodes": 192,
+      "pairs": 96,
+      "families": [
+        "wagon",
+        "bead"
+      ],
+      "unique_text_pairs": 8,
+      "unique_physical_paths": 16,
+      "speed_mismatches": 96,
+      "first_mention_correct": 96,
+      "cutoff_1_ceiling": 96,
+      "uncalibrated_ceiling": 96,
+      "swapped_correct": 0,
+      "views": {
+        "gold": {
+          "falling_channel_correct": 192,
+          "sha256": "4b18823a163541cbc8f7490e4539031c5495ea3a6c1715a9b7521c79fa5afe3e"
+        },
+        "shuffled": {
+          "falling_channel_correct": 96,
+          "sha256": "d0342ef35bdb9e7bac52a2cbb7d3b3fdea9f95647c07f61ee602098b50e61c02"
+        },
+        "unrelated": {
+          "falling_channel_correct": 96,
+          "sha256": "5852453be1d045c9eb9b9c2010fd5ed2a5d4dc3926bd88a1132f0a1c62f3ff8f"
+        }
+      }
+    }
+  }
+}
