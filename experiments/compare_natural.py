@@ -126,6 +126,26 @@ def conservative(rows, model_rows, rule_rows):
     return combined
 
 
+def paired_answers(rows, policies):
+    """Separate one-run differences from those repeated across all training seeds."""
+    wins, losses, isolated = [], [], {}
+    for row in rows:
+        if not row["changes"]:
+            continue
+        key = row["id"]
+        def correct(name):
+            return policies[str(name)]["rows"][key]["outcome"] == "correct"
+        learned = [seed for seed in tiny.SEEDS if correct(seed)]
+        if correct("symbolic"):
+            if not learned:
+                losses.append(key)
+        elif len(learned) == len(tiny.SEEDS):
+            wins.append(key)
+        elif learned:
+            isolated[key] = learned
+    return wins, losses, isolated
+
+
 def show_saved():
     """Inspect the original item-level differences without retraining."""
     for filename, files in (("natural_first", ("natural_a.json", "natural_b.json")),
@@ -141,7 +161,13 @@ def show_saved():
             c = policy["summary"]["total"]
             print(f"{name:10} {c.get('correct',0):7} {c.get('wrong',0):7} "
                   f"{c.get('miss',0):8} {c.get('decline',0):19}")
-        print("Only differences in direct answers against the symbolic reader")
+        wins, losses, isolated = paired_answers(rows, policies)
+        print(f"Direct answers on {sum(bool(r['changes']) for r in rows)} solvable questions")
+        print("  All tiny runs right, symbolic did not solve:", ", ".join(wins) or "none")
+        print("  Symbolic right, no tiny run solved:", ", ".join(losses) or "none")
+        print("  Some tiny runs right, symbolic did not solve:", ", ".join(
+            f"{key} (seed {'/'.join(map(str, seeds))})" for key, seeds in isolated.items()) or "none")
+        print("Differences against the symbolic reader")
         for row in rows:
             k = row["id"]
             baseline = policies["symbolic"]["rows"][k]["outcome"]
@@ -149,6 +175,9 @@ def show_saved():
                         if (outcome := policies[str(seed)]["rows"][k]["outcome"]) != baseline]
             if outcomes:
                 print(f"  {k}  {row['question']}\n       Rules {baseline}, " + ", ".join(outcomes))
+                if k in isolated or k in wins or k in losses:
+                    print("       Positional controls: " + ", ".join(
+                        f"{name} {policies[name]['rows'][k]['outcome']}" for name in ("nearest", "local")))
                 if row["changes"]:
                     gold = ", ".join(f"{key} × {v}" for key, v in row["changes"].items())
                     print(f"       Expected {row['output']} from {gold}")

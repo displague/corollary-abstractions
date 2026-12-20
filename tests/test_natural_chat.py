@@ -194,12 +194,27 @@ class ChatTests(unittest.TestCase):
         self.assertNotEqual(first.factors, other.factors)
         self.assertEqual(sum(p.numel() for p in natural_model.Binder().parameters()), 19569)
 
+    def test_paired_answers_distinguish_repeatable_and_isolated_wins(self):
+        rows = [dict(id=k, changes={"mass": 2} if k != "unclear" else {})
+                for k in ("win", "loss", "isolated", "both", "unclear")]
+        policies = {
+            name: {"rows": {r["id"]: {"outcome": "correct" if r["id"] in solved else "miss"}
+                            for r in rows}}
+            for name, solved in (
+                ("symbolic", {"loss", "both"}), ("11", {"win", "both", "isolated", "unclear"}),
+                ("23", {"win", "both", "unclear"}), ("47", {"win", "both", "unclear"}))}
+        self.assertEqual(benchmark.paired_answers(rows, policies), (["win"], ["loss"], {"isolated": [11]}))
+
     def test_frozen_comparisons_still_match_the_questions(self):
         out = io.StringIO()
         with redirect_stdout(out):
             benchmark.show_saved()
         for expected in ("natural_first", "natural_transfer", "a29", "c21", "c25"):
             self.assertIn(expected, out.getvalue())
+        self.assertEqual(out.getvalue().count("All tiny runs right, symbolic did not solve: none"), 2)
+        self.assertIn("a29 (seed 47), a30 (seed 23)", out.getvalue())
+        self.assertIn("a28, b07, b10", out.getvalue())
+        self.assertIn("c21, c22", out.getvalue())
         rows, _ = benchmark.examples()
         scores = benchmark.evaluate(natural_rules.bind, rows, {}, self.chat)
         summary = benchmark.summarize(rows, scores)["total"]
