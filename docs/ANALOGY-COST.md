@@ -114,3 +114,34 @@ evaluates all clean rows first. No gate code changed. This measures one
 novelty check, excluded from the blind ceiling. It leaves the other
 seven blind controls, training-pattern token comparisons, fixture
 construction and release latency unmeasured.
+
+## Moving the exact lookup into the reader
+
+Require all 45 tests of the unmodified analogy module to produce the
+same ordered ID and outcome fingerprint in the [shadow replay](RELEASE-SHADOW.md).
+Then use the same search function in the normal control. Keep every
+candidate eligible for the same minimum, the original character edit
+cost, clean and poisoned invocations, full generation and every test.
+Retain the exhaustive reference loop for direct comparison. Predict
+identical selected payloads on all 2,401 small cases and all 1,090
+fixture calls, including nonexact minima, repeated keys and adversarial
+ties. No sampling or shared prediction cache in the normal control.
+
+**Matched.** The historical module finished in 535.888 s with the same
+45 outcomes. The registry called the substitute 1,635 times, including
+the fixture's initial 545 calls. The [shared search](../experiments/nearest_authored.py)
+now serves the normal control. On a further run, the original loop took
+50.58 s for the sample and the instrumented search took 0.43 s.
+All 2,401 small cases passed. On the 1,090-call comparison fixture,
+the instrumented path took 13.427 s and 176,772 distance evaluations.
+The ordinary registry implementation agreed on every clean and poisoned
+query. This checks dispatch to the same search. The independent references
+are the exhaustive sample, the exact-match argument and all three distinct
+nonexact queries checked above. CPU cost including the extra comparisons
+was 79.062 s. [Unit tests](../tests/test_nearest_authored.py) exercise
+ties, payload identity, a changed context and the strict length cutoff.
+
+This changes the cost of finding the same minimum. It does not remove
+test cases or weaken a release condition. The module replay happened
+on the release checkout with an in-process substitution. The integrated
+development revision still needs a full suite for its own release.

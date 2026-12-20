@@ -10,7 +10,7 @@ import transfer_trial as trial
 from transfer_views import BUDGETS, RELIABILITY, controls, dataset, expected_accuracy, likelihood
 
 
-def check(folder, report):
+def check(folder, report, seeds=trial.SEEDS):
     """Treat the tracked counts and recipe as the reference, never the checkpoint."""
     code = {name: sha256((trial.HERE / name).read_text(encoding="utf-8").encode()).hexdigest()
             for name in trial.SOURCE_FILES}
@@ -18,7 +18,7 @@ def check(folder, report):
             or list(BUDGETS) != report["budgets"] or report["per_family"] != 96):
         raise ValueError("reference schema or training recipe changed")
     paths = set()
-    for seed in trial.SEEDS:
+    for seed in seeds:
         ref = report["seeds"][str(seed)]
         views, y, _, _, families, digest = dataset(seed)
         if ref["data"] != digest:
@@ -55,10 +55,10 @@ def check(folder, report):
     print(f"Verified {len(paths)} standalone readers on CPU.")
 
 
-def summary(report):
+def summary(report, seeds=trial.SEEDS):
     for src, dst in (("text", "sensor"), ("sensor", "text")):
-        print(f"\n{src} to {dst}, correct / 192 for seeds {trial.SEEDS}")
-        runs = [report["seeds"][str(seed)] for seed in trial.SEEDS]
+        print(f"\n{src} to {dst}, correct / 192 for seeds {seeds}")
+        runs = [report["seeds"][str(seed)] for seed in seeds]
         print("source specialist", [sum(r["source"][src]) for r in runs])
         for name in ("majority", "best_single", "likelihood"):
             print(name, [sum(r["controls"][dst][name]) for r in runs])
@@ -75,10 +75,13 @@ def summary(report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", help="verify all saved .pt files too")
+    parser.add_argument("--repeat", action="store_true", help="use the second seed set")
     args = parser.parse_args()
-    ref = json.loads((trial.HERE / "results/transfer_trial.json").read_bytes())
+    filename = "transfer_repeat.json" if args.repeat else "transfer_trial.json"
+    seeds = (71, 89, 107) if args.repeat else trial.SEEDS
+    ref = json.loads((trial.HERE / "results" / filename).read_bytes())
     if args.directory:
         torch.set_num_threads(1)
         with torch.inference_mode():
-            check(args.directory, ref)
-    summary(ref)
+            check(args.directory, ref, seeds)
+    summary(ref, seeds)

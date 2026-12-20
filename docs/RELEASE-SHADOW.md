@@ -213,3 +213,31 @@ its ordinary poison order and every other control. Predict the same
 ordered ID/status digest as the original 45 tests, zero skips, and at
 least 1,090 calls. No change to release requirements or the original
 checkout. This compares only the module projection.
+
+**Matched.** All 45 tests passed with zero skips. Discovery plus module
+execution took 535.888 s of wall time, including 20.224 s across 1,635
+nearest-authored lookups. The ordered test ID and status digest was
+`5552524b2e82eaeff10cf6493c4fbf8cfdf9711e65cfa9eecaf39fd4cfd84b76`,
+identical to the [full reference module](../reports/test_gate_v026/outcomes.tsv).
+The retained checkout stayed clean. This confirms the outcomes under
+the one substitution. The original v0.26 stream has no isolated module
+duration. A whole-module speedup cannot be computed from this run.
+The `535.888` includes all class fixtures and all other analogy controls.
+It excludes startup and the Git state checks before and after the run.
+
+To replay the comparison use the [driver](../experiments/analogy_shadow.py)
+from a newer checkout. Run it **from the root of the clean historical
+checkout** with a path to that newer file. The historical module is
+imported during discovery. A context manager changes only its search
+entry for that process, then restores it.
+
+```powershell
+$driver = (Resolve-Path experiments/analogy_shadow.py).Path
+git worktree add --detach .worktrees/shadow-reference 03f4ef0
+Push-Location .worktrees/shadow-reference
+try { python -B -X utf8 $driver } finally { Pop-Location }
+```
+
+The exact lookup was subsequently [shared with the normal
+control](ANALOGY-COST.md). No selection, reuse of a test pass, change to
+expected answers or reduction in release coverage follows from this run.

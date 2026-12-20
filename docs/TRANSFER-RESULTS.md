@@ -172,6 +172,25 @@ vs 176/167/163. Keep independent models and the exact rule. A future
 trial should measure transfer on a new relationship without giving
 either front end the answer first.
 
+## Repeat with new random draws
+
+The [repeat](../experiments/results/transfer_repeat.json) changes only
+the initialization, sampling and observation noise to seeds 71, 89 and
+107. At zero target labels, aligned sensor reports taught text readers
+that got 158/148/161 of 192. The reverse got 157/168/161. Each of these
+six scores exceeded both broken pairings. **The 80% prediction missed
+on text seed 89.** It got 148/192 despite exactly 80% in expectation.
+For all six seeds together, aligned training first reaches the threshold
+in every seed at 32 text labels and zero sensor labels. Independent
+training needs 32 and 128 respectively. The text advantage on that
+criterion vanished. A known-reliability rule still needs no training.
+
+Old-task failures also changed. Hard replay again breached the margin,
+losing up to 20 of 192. Distillation lost as many as 11 this time.
+Sequential training without old data lost 32. The [original predictions](DESIGN-identity-transfer.md)
+and these failures argue against promoting a shared core. The repeat
+checks randomness on the same stories. It adds no independent task.
+
 ## Costs and reproduction
 
 Run from a checkout with PyTorch and the [published weights](CHECKPOINTS-v0.26.0.md).
@@ -185,6 +204,15 @@ python experiments/withdrawal_check.py --sample second --show
 python experiments/transfer_check.py
 python experiments/transfer_trial.py experiments/results/transfer-local
 python experiments/transfer_check.py experiments/results/transfer-local
+python experiments/transfer_check.py --repeat
+```
+
+For the repeat, use a separate new directory. The following commands
+leave the default seeds and tracked files untouched.
+
+```powershell
+python -c "import sys; sys.path.insert(0,'experiments'); import transfer_trial as t; t.SEEDS=(71,89,107); t.main()" experiments/results/transfer-repeat-local
+python experiments/transfer_check.py --repeat experiments/results/transfer-repeat-local
 ```
 
 For the earlier chat comparisons, use a detached checkout of the named
@@ -207,7 +235,8 @@ command's `--write` updates the tracked reference deliberately.
 - Training used Windows, Python 3.13, PyTorch 2.13.0, CPU, one Torch
   thread. The repeated run took 20.432 seconds inside the driver including
   generation, optimization, scoring, saving 2,498,352 bytes and reloading.
-  Excludes interpreter startup. No GPU or hardware claim.
+  The fresh-seed repeat took 16.800 seconds for another 624 independent
+  files. Timings exclude interpreter startup. No GPU or hardware claim.
 - Adam at .03, 32 steps of 16 draws with replacement per stage.
   At 128 available labels the 32-step runs consumed 126/127/127 distinct
   target examples, the double run 128. Source draws covered 223/220/224.

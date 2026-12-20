@@ -23,6 +23,19 @@ labels and 128 sensor labels. Keep the [receipt work](../docs/DESIGN-corrected-r
 independent. See [release costs](../docs/RELEASE-SHADOW.md) for the
 cost and scope of verification.
 
+[Fresh seeds 71/89/107](results/transfer_repeat.json) preserved the
+zero-label advantage over both broken pairings. Sensor-to-text scored
+158/148/161. Text-to-sensor scored 157/168/161. Text seed 89 missed
+80%. Pooled over the six seeds by requiring **each** to reach 80%,
+pairing saves target labels on the sensor side only. Distillation also
+breached the retention margin on the repeat.
+
+[Release shadow run](../docs/RELEASE-SHADOW.md) on `03f4ef0`.
+The 45 analogy tests with only the nearest-authored lookup replaced
+matched the full suite's ordered result digest in 535.888 s. The lookup
+accounted for 20.224 s and 1,635 calls. This is a per-module comparison.
+The active release rules still require complete verification.
+
 # HOUSE RULES / R-H1: a person declares a relation symbol, the system decides on the record — and the review moved four of the instruments (2026-09-02)
 
 `experiments/house_rules_verdicts.json` (gate verdicts),

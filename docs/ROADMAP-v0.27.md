@@ -8,8 +8,9 @@
 1. **Release latency, partial.** Target 5–15 minutes through verified
    publication. The [release study](RELEASE-SHADOW.md) measured over
    six hours for the green attempt. Sixty-six matching outcomes give
-   rapid feedback. The omitted checks still matter. Measure actual
-   inputs and the two dominant modules. Use same-revision comparisons
+   rapid feedback. The [exact analogy lookup](ANALOGY-COST.md) matched
+   the full reference for all 45 tests in the affected module. Measure
+   actual dependencies and WRITE cost. Use same-revision comparisons
    and require the complete gate until a separate policy review.
 2. **Natural dialogue and external knowledge, active.** The
    [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.

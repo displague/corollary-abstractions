@@ -190,3 +190,18 @@ All three seeds got 5/8 and 4/8, with 4/4 specific clarification
 requests on each sample. See the [misses and transfer
 results](TRANSFER-RESULTS.md) before drawing conclusions from the
 clean generator.
+
+### Robustness under fresh initialization and noise
+
+Keep the 576 stories, roles, reliabilities, algorithms and thresholds
+unchanged. Repeat with seeds 71, 89 and 107. This checks random draws,
+not new task families. Predict that aligned pairs still beat both broken
+controls at zero target labels in every run, and still reach at least
+80% for each target in each run. Predict that at least one hard replay
+run breaches the two-point retention allowance. Report misses without
+changing the thresholds. Preserve both sets of weights independently.
+
+**Partial.** Aligned training beat both broken controls in six of six
+fresh comparisons. Text seed 89 missed the accuracy threshold with
+148/192. Hard replay lost up to 20 old answers. Even distillation
+lost 11. See the [repeat and costs](TRANSFER-RESULTS.md).

@@ -84,7 +84,7 @@ tests skip when their local files are absent.
 
 ```powershell
 python -m unittest tests.test_natural_chat tests.test_natural_rules tests.test_scale_assist tests.test_scale_chat tests.test_scale_laws tests.test_delayed_contract tests.test_delayed_rules tests.test_compare_delayed
-python -m unittest tests.test_entity_state tests.test_paired_episodes tests.test_visibility_audit tests.test_release_shadow tests.test_transfer_trial
+python -m unittest tests.test_entity_state tests.test_paired_episodes tests.test_visibility_audit tests.test_release_shadow tests.test_transfer_trial tests.test_nearest_authored
 ```
 
 Try a new question and its correction with `--compare` before changing

@@ -15,9 +15,10 @@ or commit history. Each item names the evidence that motivated it.
   Report median, tail, queue, ledgers, review, upload and download.
 - **PARTIAL — reduce repeated work without sampling away evidence.**
   [Private fixtures](FIXTURE-COST.md) and [bounded exact lookup](ANALOGY-COST.md)
-  have working prototypes. Run paired module checks on full fixtures.
-  Compare all guesses, tie cases, poison controls and all integrity
-  assertions before changing the release path. Measure fresh WRITE
+  have working prototypes. The complete historical 45-test module
+  matched after substituting only the exact lookup. That algorithm now
+  runs in the normal control. Keep all tie cases, poison controls and
+  integrity assertions in the next full release. Measure fresh WRITE
   and analogy costs separately from historical v0.16 shares.
 - **SHIPPED in development — explain the A29/A30 collision.**
   [Legal pointer audit](VISIBILITY-AUDIT.md), local references, remapped
@@ -31,8 +32,10 @@ or commit history. Each item names the evidence that motivated it.
   retry cost and abandonment. Keep corrections about an earlier entity
   distinct from a new scenario with the same names.
 - **PARTIAL — determine what to transfer.** [Paired noisy reports](TRANSFER-RESULTS.md)
-  reduced the label budget in both directions. The symbolic likelihood
-  rule requires zero training. Hard replay lost up to 22/192 on the old
+  reduced the label budget in both directions on the initial seeds.
+  Requiring all six seeds to clear 80% removed the text-side saving.
+  The symbolic likelihood rule requires zero training. Hard replay
+  lost up to 22/192 on the old
   task. Try unfamiliar relationship families and compare source-only
   prediction, independent adapters and paired data before further sharing.
   The [receipt study](DESIGN-corrected-requests.md) still needs an

@@ -182,6 +182,7 @@ from match_signatures import (  # noqa: E402
 from match_signatures import identity_terms  # noqa: E402
 from specialize import Search, op_count, render, spelling_ranker  # noqa: E402
 from analogygen import SEP, is_leaf_token, serialize  # noqa: E402
+from nearest_authored import nearest as nearest_rendering  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SPEC_REPORT = ROOT / "reports" / "specializations.json"
@@ -922,9 +923,7 @@ def ctl_positional_rename(quad: Quadruple, ctx: dict) -> tuple | None:
 
 def ctl_nearest_authored(quad: Quadruple, ctx: dict) -> tuple | None:
     query = render(quad.c_tree)
-    best = min(ctx["authored_pairs"],
-               key=lambda kv: (_edit(query, kv[0]), kv[0]))
-    return best[1]
+    return nearest_rendering(query, ctx["authored_pairs"], _edit)[1]
 
 
 def _action_pattern(quad: Quadruple) -> tuple | None:

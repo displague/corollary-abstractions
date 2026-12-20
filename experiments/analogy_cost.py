@@ -1,4 +1,4 @@
-"""Bounded nearest-authored comparison. No import or patch from the release gate."""
+"""Compare the production lookup with the original exhaustive minimum."""
 
 from __future__ import annotations
 
@@ -13,24 +13,21 @@ from types import SimpleNamespace
 
 if __package__:
     from . import corpus_analogy_split as cas
+    from .nearest_authored import nearest as search
 else:
     import corpus_analogy_split as cas
+    from nearest_authored import nearest as search
 
 
 def nearest(query, pairs, distance=cas._edit):
-    """Minimize (character distance, rendering), preserving the first tied entry."""
-    for pair in pairs:
-        if pair[0] == query:
-            return pair  # zero distance, and identical strings have the same key
+    return search(query, pairs, distance)
 
-    # One real edit distance gives an upper bound. A length gap gives a
-    # lower bound. Equality must survive for the lexicographic tie-break.
-    n = len(query)
-    seed = min(pairs, key=lambda p: abs(n - len(p[0])))
-    bound = distance(query, seed[0])
-    eligible = (p for p in pairs if abs(n - len(p[0])) <= bound)
-    return min(eligible, key=lambda p: (
-        bound if p is seed else distance(query, p[0]), p[0]))
+
+def exhaustive_control(quad, ctx):
+    """The loop used by ctl_nearest_authored at 03f4ef0."""
+    query = cas.render(quad.c_tree)
+    best = min(ctx["authored_pairs"], key=lambda p: (cas._edit(query, p[0]), p[0]))
+    return best[1]
 
 
 def fast_control(quad, ctx, distance=cas._edit):
@@ -140,7 +137,7 @@ def benchmark():
         # poisoned query. No distance or result survives a nearest() call.
         queries = (q, dirty)
         then = perf_counter()
-        original = [cas.ctl_nearest_authored(row, ctx) for row in queries]
+        original = [exhaustive_control(row, ctx) for row in queries]
         baseline_s = perf_counter() - then
         then = perf_counter()
         fast = [fast_control(row, ctx, counted) for row in queries]
@@ -170,6 +167,8 @@ def benchmark():
         calls += 2
         query = cas.render(q.c_tree)
         require(clean_guess == poison_guess, "candidate leaked target")
+        require(cas.ctl_nearest_authored(q, ctx) == clean_guess and
+                cas.ctl_nearest_authored(dirty, ctx) == poison_guess, "normal lookup differs")
         require(cas.ctl_symbolic_oracle(q, ctx) != cas.ctl_symbolic_oracle(dirty, ctx),
                 "oracle survived poison")
         if exact:
