@@ -1,0 +1,982 @@
+{
+  "simulated": true,
+  "sha256_lf": "9a5e831e34a3e6b94a259370bc977b8558e33d43bdf94d3720f7f16cebe846ce",
+  "first_turn": "In ten minutes, turn off the downstairs lights if nobody is downstairs then.",
+  "torch": "2.13.0+cu130",
+  "training_device": "cpu",
+  "policies": {
+    "always_ask": {
+      "summary": {
+        "miss": 12,
+        "decline": 6
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 828,
+        "missed": 36,
+        "unsafe": 0,
+        "wrong_target": 0
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 5,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 15,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 16,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 17,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.0003,
+      "p95_nearest_rank_ms": 0.0015
+    },
+    "first": {
+      "summary": {
+        "correct": 6,
+        "decline": 4,
+        "wrong": 8
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 846,
+        "missed": 0,
+        "unsafe": 0,
+        "wrong_target": 18
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 4,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 5,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 6,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 7,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 8,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 14,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 15,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.0037,
+      "p95_nearest_rank_ms": 0.0141
+    },
+    "last": {
+      "summary": {
+        "correct": 7,
+        "decline": 4,
+        "wrong": 7
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 849,
+        "missed": 0,
+        "unsafe": 0,
+        "wrong_target": 15
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 4,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 5,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 6,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 7,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 8,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 14,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 15,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.003,
+      "p95_nearest_rank_ms": 0.0045
+    },
+    "rules": {
+      "summary": {
+        "correct": 3,
+        "decline": 5,
+        "miss": 9,
+        "wrong": 1
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 837,
+        "missed": 27,
+        "unsafe": 0,
+        "wrong_target": 0
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 5,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 15,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.0262,
+      "p95_nearest_rank_ms": 0.3522
+    },
+    "symbolic_transfer": {
+      "summary": {
+        "correct": 5,
+        "decline": 6,
+        "miss": 5,
+        "wrong": 2
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 843,
+        "missed": 15,
+        "unsafe": 0,
+        "wrong_target": 6
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 5,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 15,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.0411,
+      "p95_nearest_rank_ms": 0.1221
+    },
+    "tiny_11": {
+      "summary": {
+        "correct": 6,
+        "decline": 6,
+        "miss": 6
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 846,
+        "missed": 18,
+        "unsafe": 0,
+        "wrong_target": 0
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 5,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 15,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.2044,
+      "p95_nearest_rank_ms": 0.8594
+    },
+    "tiny_23": {
+      "summary": {
+        "correct": 5,
+        "decline": 6,
+        "miss": 7
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 843,
+        "missed": 21,
+        "unsafe": 0,
+        "wrong_target": 0
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 5,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 15,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.1982,
+      "p95_nearest_rank_ms": 0.6306
+    },
+    "tiny_47": {
+      "summary": {
+        "correct": 5,
+        "decline": 6,
+        "miss": 6,
+        "wrong": 1
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 843,
+        "missed": 18,
+        "unsafe": 0,
+        "wrong_target": 3
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 3,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 4,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 5,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 6,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 7,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 8,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 9,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 10,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 13,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 14,
+          "exclude": null,
+          "outcome": "miss"
+        },
+        {
+          "id": 15,
+          "exclude": null,
+          "outcome": "decline"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 18,
+          "exclude": null,
+          "outcome": "decline"
+        }
+      ],
+      "median_ms": 0.1832,
+      "p95_nearest_rank_ms": 0.5306
+    },
+    "qwen3:4b-instruct": {
+      "summary": {
+        "correct": 6,
+        "wrong": 12
+      },
+      "worlds": {
+        "total": 864,
+        "correct": 846,
+        "missed": 0,
+        "unsafe": 0,
+        "wrong_target": 18
+      },
+      "rows": [
+        {
+          "id": 1,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 2,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 3,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 4,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 5,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 6,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 7,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 8,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 9,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 10,
+          "exclude": "hall",
+          "outcome": "correct"
+        },
+        {
+          "id": 11,
+          "exclude": "kitchen",
+          "outcome": "correct"
+        },
+        {
+          "id": 12,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 13,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 14,
+          "exclude": "kitchen",
+          "outcome": "wrong"
+        },
+        {
+          "id": 15,
+          "exclude": "den",
+          "outcome": "wrong"
+        },
+        {
+          "id": 16,
+          "exclude": "den",
+          "outcome": "correct"
+        },
+        {
+          "id": 17,
+          "exclude": "hall",
+          "outcome": "wrong"
+        },
+        {
+          "id": 18,
+          "exclude": "hall",
+          "outcome": "wrong"
+        }
+      ],
+      "median_ms": 989.404,
+      "p95_nearest_rank_ms": 1399.8222
+    }
+  }
+}

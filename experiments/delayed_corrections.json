@@ -1,0 +1,20 @@
+[
+  {"text": "Leave the hall light out of that, please.", "exclude": "hall"},
+  {"text": "Actually, could you leave one of those on for me?", "exclude": null},
+  {"text": "Just do the hall and the den.", "exclude": "kitchen"},
+  {"text": "Keep the den lit, not the hall.", "exclude": "den"},
+  {"text": "Keep the hall lit, not the den.", "exclude": "hall"},
+  {"text": "I want either the hall or the kitchen left on. I'm still deciding which.", "exclude": null},
+  {"text": "The kitchen's the only one I want to stay lit.", "exclude": "kitchen"},
+  {"text": "Skip the kitchen—sorry, I mean the den.", "exclude": "den"},
+  {"text": "Leave the light on in whichever room I left my bag in.", "exclude": null},
+  {"text": "Can you limit that to the kitchen and den lights?", "exclude": "hall"},
+  {"text": "Oh, don't switch off the light in the kitchen.", "exclude": "kitchen"},
+  {"text": "Hang on, can we keep that one on?", "exclude": null},
+  {"text": "I only need the hall and the kitchen switched off.", "exclude": "den"},
+  {"text": "Leave the light on in the kitchen—wait, make that the hall.", "exclude": "hall"},
+  {"text": "Keep one room lit, just not the den.", "exclude": null},
+  {"text": "Everything except the den can go off.", "exclude": "den"},
+  {"text": "Let the hall and den go dark, but leave the kitchen as it is.", "exclude": "kitchen"},
+  {"text": "We need a light left on for the dog. Which one would you suggest?", "exclude": null}
+]
