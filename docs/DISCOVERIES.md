@@ -11,6 +11,19 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 20, 2026 — A reference can survive anonymity
+
+**Experimental finding, outside the corpus match ledger.** Identical
+cues forced opposite actions on the original A29/A30. The revised
+scanner now produces identical cues again, yet a common action is
+correct on two distinct external maps. [Enumerating legal choices](VISIBILITY-AUDIT.md)
+distinguishes those cases. Local equality solved 16/16 matched pairs
+per domain once the reference was known. A new writer immediately
+exposed the harder problem of recognizing the request to withdraw.
+[Paired observations](TRANSFER-RESULTS.md) also helped independent
+specialists under simulated uncertainty. No learned advantage over the
+known probability rule or general transfer to people has been shown.
+
 ---
 
 ## Three of the five prefixes the parser rewrites never occur in the corpus, and every real occurrence is a single letter (2026-09-02)

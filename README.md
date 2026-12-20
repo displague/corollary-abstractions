@@ -41,6 +41,22 @@ the differences with `python experiments/compare_natural.py --show`.
 
 ### Where does learning help?
 
+Try asking “What happens to kinetic energy if mass triples and speed
+doubles?” Then say “Scratch the bit about tripling it.” Energy goes
+from 12 times the original to four times. If the reference is unclear,
+the chat can ask which quantity you meant. The [new conversation
+checks](docs/TRANSFER-RESULTS.md) got nine of 16 definite follow-ups
+after inspecting the examples. On fresh wording the first repair
+gained one answer and lost another. Unrestricted conversation remains open.
+
+The [input audit](docs/VISIBILITY-AUDIT.md) found a hard limit on
+the original reader. The [transfer pilot](docs/TRANSFER-RESULTS.md)
+found a benefit from paired noisy observations without sharing weights.
+The known probability rule still won in expectation. Run
+`python experiments/transfer_check.py` for both directions and the
+retention costs. See [release timing](docs/RELEASE-SHADOW.md) for
+the verified release and the faster checks being tested.
+
 With current `main`, `python experiments/compare_natural.py --show`
 lists differences in both directions. In the first sample, only seed
 47 solved A29 and only seed 23 solved A30. The model saw identical
@@ -68,6 +84,7 @@ tests skip when their local files are absent.
 
 ```powershell
 python -m unittest tests.test_natural_chat tests.test_natural_rules tests.test_scale_assist tests.test_scale_chat tests.test_scale_laws tests.test_delayed_contract tests.test_delayed_rules tests.test_compare_delayed
+python -m unittest tests.test_entity_state tests.test_paired_episodes tests.test_visibility_audit tests.test_release_shadow tests.test_transfer_trial
 ```
 
 Try a new question and its correction with `--compare` before changing

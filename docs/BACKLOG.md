@@ -3,6 +3,41 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
+## December 20, 2026 — Release cost and relationship transfer
+
+- **PARTIAL — get routine releases under 15 minutes.** [The reference](RELEASE-SHADOW.md)
+  took 6 h 13 min 37 s from green-run launch to public verification.
+  The quick group misses 3,256 tests. Capture dependency manifests,
+  cold and warm timings, worker contention, coverage, real cache hits
+  and misses for docs, reader, weights and writer candidates. Force
+  stale inputs and order leaks. Keep exhaustive checks on the same
+  candidate. Any unexplained omission or false green blocks promotion.
+  Report median, tail, queue, ledgers, review, upload and download.
+- **PARTIAL — reduce repeated work without sampling away evidence.**
+  [Private fixtures](FIXTURE-COST.md) and [bounded exact lookup](ANALOGY-COST.md)
+  have working prototypes. Run paired module checks on full fixtures.
+  Compare all guesses, tie cases, poison controls and all integrity
+  assertions before changing the release path. Measure fresh WRITE
+  and analogy costs separately from historical v0.16 shares.
+- **SHIPPED in development — explain the A29/A30 collision.**
+  [Legal pointer audit](VISIBILITY-AUDIT.md), local references, remapped
+  channels and the A10 conditional fix. [Current replay](TRANSFER-RESULTS.md)
+  still loses seven definite cases upstream.
+- **OPEN — test real generalization of corrections.** The first repair
+  lost B4 while gaining B12 on new writer turns. The inspected sets
+  now score 9/16 with eight specific clarification requests on eight
+  ambiguous edits. Freeze fresh turns without coaching and require
+  agreement about recoverability. Score wrong offers, accepted errors,
+  retry cost and abandonment. Keep corrections about an earlier entity
+  distinct from a new scenario with the same names.
+- **PARTIAL — determine what to transfer.** [Paired noisy reports](TRANSFER-RESULTS.md)
+  reduced the label budget in both directions. The symbolic likelihood
+  rule requires zero training. Hard replay lost up to 22/192 on the old
+  task. Try unfamiliar relationship families and compare source-only
+  prediction, independent adapters and paired data before further sharing.
+  The [receipt study](DESIGN-corrected-requests.md) still needs an
+  independently authored and labeled sealed population.
+
 ## Filed by the v0.25 suite gate, run 1 (2026-09-02)
 
 - **B5's whole-repository disclosure sweep walks gitignored virtualenvs that

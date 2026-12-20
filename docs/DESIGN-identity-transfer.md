@@ -183,3 +183,10 @@ row 4. Match standalone statements of unchanged inputs and use the
 surviving plan when the sole remaining change is named explicitly. Ask
 which input when none is specified. Test contradictions and mixed
 requests. Both writer sets are now regressions.
+
+**Result.** The remaining-plan check restored B4 without accepting
+the contradictory corrections in the [regression tests](../tests/test_entity_state.py).
+All three seeds got 5/8 and 4/8, with 4/4 specific clarification
+requests on each sample. See the [misses and transfer
+results](TRANSFER-RESULTS.md) before drawing conclusions from the
+clean generator.

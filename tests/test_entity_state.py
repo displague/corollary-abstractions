@@ -120,6 +120,59 @@ class DialogueTests(unittest.TestCase):
         self.assertIn("triples", s.reply("I meant the speed"))
         self.assertIn("stays the same", s.reply("Could we go back to the original mass?"))
 
+    def test_complete_questions_keep_their_own_amounts(self):
+        s = self.chat
+        s.reply("Scratch the extra mass. What does doubling the speed do on its own?")
+        self.assertEqual(s.episode.named, {"speed": 2})
+        s.reply("What happens to density if only one thing changes and mass doubles?")
+        self.assertEqual(s.last.output, "density")
+        self.assertEqual(s.last.changes, {"mass": 2})
+
+    def test_only_one_changed_and_named_unchanged(self):
+        s = self.chat
+        self.assertIn("quadruples", s.reply("Sorry, only the speed changed."))
+        self.assertIn("stays the same", s.reply("Wait, my speed hasn’t changed."))
+        self.assertFalse(s.episode.named)
+
+    def test_one_of_them_is_not_a_name(self):
+        s = self.chat
+        old = s.episode.history
+        self.assertIn("Which change", s.reply("Can we redo it with one of them held constant?"))
+        self.assertEqual(old, s.episode.history)
+        self.assertIn("triples", s.reply("Speed"))
+
+    def test_conflicting_followups_never_commit_a_partial_plan(self):
+        s = self.chat
+        for text in (
+            "Scratch the tripling. What happens if I quadruple speed?",
+            "Undo the doubling of speed. What do I get?",
+            "One of the changes is wrong. Mass doubled and speed tripled.",
+            "Only one thing changed. I said speed doubled and mass tripled, but one is wrong.",
+            "Only one thing changed. Undo the doubling of speed.",
+            "Only one thing changed. I said speed doubled by mistake.",
+        ):
+            with self.subTest(text=text):
+                before = s.episode.history
+                self.assertIn("?", s.reply(text))
+                self.assertEqual(s.episode.history, before)
+                self.assertEqual(s.steps[-1].factor, 12)
+                s.reply("neither")
+
+    def test_writer_samples_are_regressions(self):
+        import json
+        import natural_rules
+        from natural_chat import Conversation
+        from withdrawal_check import HERE, judge
+        for filename, solved in (("withdrawals", {3, 4, 9, 10, 12}),
+                                 ("withdrawals_second", {4, 6, 7, 12})):
+            items = json.loads((HERE / f"{filename}.json").read_bytes())
+            self.assertEqual(len(items), 12)
+            for row in items:
+                with self.subTest(sample=filename, number=row[0]):
+                    number, result, reply = judge(Conversation(natural_rules), row)
+                    expected = "asked" if row[2] is None else "right" if number in solved else "miss"
+                    self.assertEqual(result, expected, reply)
+
     def test_conditional_question_does_not_negate_the_inputs(self):
         s = self.chat
         s.reply("If a rectangle's length is increased by 20% and its width is reduced by 20%, "

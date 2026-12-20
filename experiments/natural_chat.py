@@ -97,7 +97,7 @@ def edit_text(text, last):
 UNDO = re.compile(
     r"(?:(?:actually|no|sorry|wait|on second thought|oh|oops|my bad|hang on)[ ,]+)*"
     r"(?:(?:can|could|would) (?:you|we|i) |please |what if (?:i|we) )?"
-    r"(?:(?P<verb>undo|scratch|drop|ignore|forget|retract|cancel|take back|never mind(?: about)?) "
+    r"(?:(?P<verb>undo|scratch|drop|ignore|forget|retract|cancel|take back|leave out|never mind(?: about)?) "
     r"(?:(?:the |that |my )?(?:change (?:to|in)|part about|bit about|(?P<direction>increase|decrease) in) )?"
     r"(?P<undo>.+?)|(?:leave|put|keep) (?P<restore>.+?) "
     r"(?:as it was|back (?:as it was|to normal|to its original value)|at its original value|alone)"
@@ -105,8 +105,17 @@ UNDO = re.compile(
     r"(?: and leave (?:it|that) as it was)?(?:,? (?:please|after all))?$"
 )
 UNSPECIFIED = re.compile(
-    r"\b(?:only (?:one (?:thing|change)|meant to change one)|one of (?:those|these|the) "
+    r"\b(?:only (?:one (?:thing|change|of)|meant to change one)|one of (?:those|them|these) "
+    r"(?:held constant|alone|unchanged|fixed)|one of (?:those|these|the) "
     r"(?:changes|increases|decreases) (?:shouldn't|should not|was wrong|is wrong))\b"
+)
+UNCHANGED = re.compile(
+    r"(?:(?:actually|sorry|wait|oops|no)[ ,]+)*(?:the |my |its )?(.+?) "
+    r"(?:hasn't changed|has not changed|(?:stays|remains|is) (?:the same|unchanged|fixed))"
+)
+ONLY_CHANGED = re.compile(
+    r"(?:(?:actually|sorry|wait|oops|no)[ ,]+)*only (?:the |my )?(.+?) (?:changed|changes)"
+    r"(?:[.?!] (?:what (?:fraction|result) do i get(?: now)?|what happens now))?"
 )
 
 
@@ -134,14 +143,14 @@ class Conversation(Session):
         self.awaiting_withdrawal = True
         return f"Which change should I undo, {' or '.join(self.episode.named)}?"
 
-    def _withdraw(self, phrase, *, explicit=False, direction=None):
+    def _withdraw(self, phrase, *, explicit=False, direction=None, rest=None):
         active = self.episode.named
         if not active:
             return "Which change should I undo? Please give me the starting question."
         phrase = re.sub(r"^(?:the|my|that|our|its) ", "", phrase)
         name = self.lexicon.get(phrase, language.ALIASES.get(phrase))
         if name is None and not direction:
-            amount = re.fullmatch(r"(doubling|tripling|quadrupling|halving)(?: (?:it|that))?", phrase)
+            amount = re.fullmatch(r"(doubling|tripling|quadrupling|halving)(?: (?:it|that|part))?", phrase)
             if amount:
                 matches = [k for k, value in active.items() if value == VERBS[amount[1]][1]]
                 if len(matches) == 1 and not explicit:
@@ -160,6 +169,17 @@ class Conversation(Session):
             return f"The factor for {name} was {active[name]}. " + self._ask_which()
         ref = self.episode.resolve(name)
         remaining = self.episode.preview_withdrawal(ref)
+        if rest:
+            # A second instruction is safe to treat as a restatement only
+            # when both readers independently recover the entire remainder.
+            try:
+                q = language.scan(rest, self.lexicon, self.library, self.last.output)
+                for policy in (natural_rules.bind, self.model.bind):
+                    plan = q.reading(policy(q.tokens))
+                    if plan.output != self.last.output or plan.changes != remaining:
+                        return "Which changes should apply? Please give the final multipliers."
+            except Clarify:
+                return "Which changes should apply? Please give the final multipliers."
         # The calculator needs an explicit identity factor when no changes remain.
         result = self._accept(Reading(self.last.output, remaining or {name: Fraction(1)}),
                               carry=True, restored=not remaining)
@@ -250,7 +270,7 @@ class Conversation(Session):
         return comparison + self._accept(readings["rules"], carry=bool(edit))
 
     def reply(self, text: str) -> str:
-        text = " ".join(text.casefold().strip().rstrip(" .?!").split())
+        text = " ".join(text.casefold().replace("’", "'").strip().rstrip(" .?!").split())
         pending, self.pending = self.pending, None
         partial, self.partial = self.partial, None
         options, self.options = self.options, {}
@@ -297,10 +317,32 @@ class Conversation(Session):
             phrase = undo["undo"] or undo["restore"] or undo["original"]
             if undo["verb"] == "drop" and re.search(r"\b(?:by|to|from)\b|\d", phrase):
                 return self._ask(text)
-            return self._withdraw(phrase, explicit=bool(pending or options or partial or withdrawing),
-                                  direction=undo["direction"])
+            parts = re.split(r"[.?!]\s+", phrase, maxsplit=1)
+            if len(parts) == 2 and undo["verb"] is None:
+                return self._ask_which() if self.episode.named else "Which inputs should change?"
+            return self._withdraw(parts[0], explicit=bool(pending or options or partial or withdrawing),
+                                  direction=undo["direction"], rest=parts[1] if len(parts) == 2 else None)
+        stable = UNCHANGED.fullmatch(text)
+        if stable and stable[1] in self.episode.named:
+            return self._withdraw(stable[1])
+        only = ONLY_CHANGED.fullmatch(text)
+        if only and len(self.episode.named) == 2 and only[1] in self.episode.named:
+            other, = self.episode.named.keys() - {only[1]}
+            return self._withdraw(other)
         if self.episode.named and UNSPECIFIED.search(text):
-            return self._ask_which()
+            # Only an affirmative, single-clause instruction can supply its
+            # own target. A repeated amount might be the rejected change.
+            if (not re.fullmatch(r"(?:change only one thing[:,] |what .+ if only one thing changes and )"
+                                 r"[^.?!]+", text) or re.search(
+                    r"[.?!]|\b(?:wrong|mistake|shouldn't|should not|undo|remove|retract|cancel|"
+                    r"scratch|forget|ignore|instead|don't|not|never|except|actually|meant)\b", text)):
+                return self._ask_which()
+            try:
+                q = language.scan(text, self.lexicon, self.library, self.last.output)
+            except Clarify:
+                return self._ask_which()
+            if len(q.factors) != 1 or len(set(q.names.values())) != 1:
+                return self._ask_which()
         hold = re.fullmatch(r"(?:actually[, ]+)?(?:keep|leave|hold) (?:the )?(.+?) "
                             r"(?:fixed|constant|unchanged|the same|alone)(?: instead)?", text)
         if hold and self.last:

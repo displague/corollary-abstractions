@@ -1,3 +1,28 @@
+# December 20, 2026 — Local identity and shared observations
+
+[Predictions and failures](../docs/DESIGN-identity-transfer.md) ·
+[All comparisons](../docs/TRANSFER-RESULTS.md) · [Per-family scores](results/transfer_trial.json)
+
+The [visibility audit](../docs/VISIBILITY-AUDIT.md) bounds simultaneous
+definite answers at 26/64 on the original A/B, 15/32 on frozen C and
+88/96 at `01083c5`. Fixing a conditional negation raised the development
+limit and rule to 89. The three learned scores reached 82, 78, 78.
+No accepted unclear case. Local identity solved 32/32 resolved events in
+each of three settings. Explicit histories got 24/24 constructed exchanges
+per seed. An independent writer broke all eight definite withdrawals.
+After development on two samples 9/16 work and 8/8 unclear ask.
+
+On [576 simulated episodes](../docs/PAIRED-EPISODES.md), 288 speed
+commands missed. A calibrated decrease identified all 192 test edits.
+Adding uncertain reports, paired training with zero labeled target
+rows reached 168/164/163 for text and 177/162/159 for sensors out of
+192. The known rule averages 86.7355% over the exact distribution.
+Replay lost up to 22 old answers. Independent and random-frozen
+models both first crossed 80% in every seed at 32 available text
+labels and 128 sensor labels. Keep the [receipt work](../docs/DESIGN-corrected-requests.md)
+independent. See [release costs](../docs/RELEASE-SHADOW.md) for the
+cost and scope of verification.
+
 # HOUSE RULES / R-H1: a person declares a relation symbol, the system decides on the record — and the review moved four of the instruments (2026-09-02)
 
 `experiments/house_rules_verdicts.json` (gate verdicts),

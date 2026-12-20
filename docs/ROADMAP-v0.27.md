@@ -1,7 +1,37 @@
-# Roadmap v0.27 — Did my correction take effect?
+# Roadmap v0.27 — Faster releases and reasoning across domains
 
 [Previous release](RELEASE-v0.26.0.md) · [Audit](TRIAGE-v0.26.md) ·
 [Design](DESIGN-corrected-requests.md) · [Outside review record](../reports/design-direction-v0.27.json)
+
+## Active priorities after v0.26.0
+
+1. **Release latency, partial.** Target 5–15 minutes through verified
+   publication. The [release study](RELEASE-SHADOW.md) measured over
+   six hours for the green attempt. Sixty-six matching outcomes give
+   rapid feedback. The omitted checks still matter. Measure actual
+   inputs and the two dominant modules. Use same-revision comparisons
+   and require the complete gate until a separate policy review.
+2. **Natural dialogue and external knowledge, active.** The
+   [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.
+   Shared code now solves both. The A10 fix leaves seven definite
+   scanner misses out of 96. Keep entity identity, vocabulary, formulas
+   and exact verification outside the learned core. On two inspected
+   follow-up sets, nine of sixteen definite edits work. Next freeze a
+   new collection by speaker and construction before changing the reader.
+   Include mixed requests and measure clarifications and wrong offers.
+3. **Transfer, first pilot complete.** [Shared episodes](PAIRED-EPISODES.md)
+   distinguish intended from achieved state. [Bidirectional trials](TRANSFER-RESULTS.md)
+   favor pairing over broken correspondences at zero target labels.
+   The rule still wins in expectation. No shared trunk is justified for
+   chat. Next test a genuinely uncertain relationship on new formulas,
+   aliases and simulated layouts before pooling weights. Preserve independent
+   checkpoints, measure retention in both directions and include a frozen
+   random control. See [related research](TRANSFER-EVIDENCE.md).
+
+## Independent track — Did my correction take effect?
+
+Keep the receipt experiment separate. Neither the timer pilot nor a
+correct simulation prediction fulfills the requirements below.
 
 In the [scaling conversation](NATURAL-QUESTIONS.md) two readers could
 agree and still reverse the direction of a change. A person can fix the
@@ -59,7 +89,7 @@ defeats the corresponding claim. Publish the full table including misses.
 A pass licenses a claim only about the synthetic records under the stated
 clock and identity assumptions. No devices, actuation or speech.
 
-## 3. Parked work
+## 3. Other work and previous commitments
 
 **Local chat maintenance.** The [session](NATURAL-QUESTIONS.md)
 preserves a named prior multiplier across a correction with “only”.
@@ -70,7 +100,7 @@ The [audit](TRIAGE-v0.26.md) §§2–4 and [backlog](BACKLOG.md) retain the
 individual reasons and reopening conditions. No older proposal is a
 prerequisite of §§1–2.
 
-- Keep the human wording comparison open. It needs independent speakers,
+- The active human wording comparison needs independent speakers,
   unseen grammatical families and a common budget for corrections.
   Measure accepted wrong answers and abandonment. A later study can vary
   the speaker's wording against fixed histories once §2 has a result.

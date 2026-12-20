@@ -1,5 +1,70 @@
 # How much of the v0.26 release gate can we replay quickly?
 
+**The 5–15 minute target is still open.** The verified release is
+[v0.26.0](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0).
+Keeping the release frozen made it possible to measure several parts
+of its critical path without repeating the six-hour suite.
+
+## What the published release cost
+
+| Evidence | Observed elapsed time | Limits |
+|---|---:|---|
+| [Green discovery](../reports/test_gate_v026/runs.md) at `03f4ef0` | 22,109.265 s in unittest | One green candidate after two failed runs |
+| Seven successful ledger commands at `f3b13e4` | 780 s wall | 04:24:30–04:37:30 UTC during the second suite, before the test isolation fix |
+| Final process return to verified public download | about 294 s | 14:18:36–14:23:30 UTC, including final receipts and publication |
+| Fresh public download check | 1.946 s | A later separate check of nine names, sizes and SHA-256 digests |
+
+Discovery launched at 08:09:53 UTC on December 20. From that launch
+to public verification took **6 h 13 min 37 s**, excluding earlier
+attempts, review and preparation. The tag `dbf45a3` adds six evidence
+and documentation files to the tested revision. The GitHub draft
+was created at 14:23:03, asset timestamps spanned 14:23:16–18 and
+the release was public at 14:23:28. These timestamps cannot isolate
+client upload latency. The [checkpoint receipt](CHECKPOINTS-v0.26.0.md)
+distinguishes original seed 11 files from rebuilt seeds 23 and 47.
+
+One local replay used clean retained checkouts, Windows, Python 3.13.12
+and CPU PyTorch 2.13.0. Making a fresh directory and copying nine
+sorted weights took 0.0969 s. Checking the names, sizes and SHA-256
+against the [release table](RELEASE-v0.26.0.md) took 0.0438 s for
+694,771 bytes. The `scale_chat.py --compare --demo` and `--legacy --demo`
+processes took 1.6975 and 1.6252 s. Both matched their saved transcripts.
+The three documented checkpoint programs took 2.1146, 2.1091 and
+2.6249 s, including Python startup. All nine matched on CPU. Total
+wall intervals summed to 10.312 s. No cache eviction. Excludes checkout,
+manifest parsing, preflight, logging, network, training and publication.
+This trial and the original timeline overlap in scope. Do not add them.
+
+### Which work might be reusable?
+
+| Candidate | Proposed early signal | Evidence still owed |
+|---|---|---|
+| Named documentation | 25 checks, median 6.109 s | Citation, disclosure, links, asset inventory, complete gate |
+| Named reader | 66 checks, median 6.264 s in two workers | All new tests, frozen comparisons, clean chat demos, complete gate |
+| Named weights | Same 66 plus direct CPU replay | Reproduce reported rows, public byte check, complete gate |
+| Writer, proofs, corpus, shared or uncertain inputs | Full gate | New per-module timings and integrity checks |
+
+This is a schedule for first feedback. No edited candidate in this
+table has been certified by a selective run. The [private fixture
+experiment](FIXTURE-COST.md) avoided 326 copies and 60,426,429 logical
+bytes in one real partial-write test. The [analogy lookup](ANALOGY-COST.md)
+tests an exact shortcut in an expensive control. Even removing both
+entire modules from the historical v0.16 timing would leave over an
+hour. Use that historical distribution to choose where to profile again.
+
+[Dependency-based selection](https://users.ece.utexas.edu/`gligoric/papers/Gligoric15PhD.pdf#page=48)
+motivates recording actual file use. [Bazel's cache design](https://bazel.build/remote/caching)
+illustrates why commands, tools, environment and every input matter.
+The Windows environment failure here makes order an input too.
+Use an immutable receipt per verified action. Include versions, byte
+digests, imports, directory listings, archives, Git history, configuration,
+worker order, thrown errors, all IDs and skips. Capture absent inputs.
+Audit cache hits by re-execution and invalidate on any unexplained
+difference. This is future work. A key built from changed paths alone
+would miss dependencies. [Windows process transfer counters](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process)
+and [NVMe health fields](https://learn.microsoft.com/en-us/windows/win32/api/nvme/ns-nvme-nvme_health_info_log)
+measure different things. Logical copy counts cannot quantify flash wear.
+
 ## Registered before timing
 
 The current [release procedure](../.claude/skills/release/SKILL.md) still
@@ -137,3 +202,14 @@ Only these inspected groups were run together. A dirty checkout, wrong
 tip, missing pin, timeout or outcome mismatch aborts the experiment.
 No command here launches full discovery, publishes anything or issues
 a release verdict.
+
+## Follow-up prediction
+
+The nearest-authored prototype compared a subset of holdout
+renderings against the full authored search pool. Try it as the sole
+substitution in the control registry of a fresh process at `03f4ef0`.
+Load the real 45-test module by discovery, including full fixtures,
+its ordinary poison order and every other control. Predict the same
+ordered ID/status digest as the original 45 tests, zero skips, and at
+least 1,090 calls. No change to release requirements or the original
+checkout. This compares only the module projection.

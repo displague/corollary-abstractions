@@ -50,6 +50,27 @@ to volume, then checks the density formula.
   unrecognized condition can still change the answer. Unmentioned inputs
   stay fixed. Ask “why” for the assumptions behind a calculation.
 
+## Change your mind without starting over
+
+> What happens to kinetic energy if mass triples and speed doubles?
+>
+> Undo that.
+>
+> I meant the speed.
+
+The first result is 12 times the original. Since two inputs changed,
+the chat asks which one. With the change to speed removed, the result
+is three times the original. Try “Actually, scratch the bit about
+tripling it” instead of “Undo that” in a fresh example. The remaining
+speed change gives four times the original. Two tripled inputs require
+a name. `reset` clears the references and any aliases you taught it.
+
+The words “Explicit correction” in comparison mode mean a shared
+rule matched an edit to a previously accepted input. That edit earns
+no learned-reader credit. The [two writer samples](TRANSFER-RESULTS.md)
+include seven definite withdrawals the current chat still misses.
+One example is “Wait, it's still going just as fast as before.”
+
 ## Where does the tiny model win?
 
 Run `python experiments/compare_natural.py --show` to see the differing
