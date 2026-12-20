@@ -1,0 +1,372 @@
+{
+  "tip": "03f4ef0f2a555053e352420d708a0c9227f7606d",
+  "python": "3.13.12",
+  "os": "Windows",
+  "release_authorized": false,
+  "history": {
+    "476670d": {
+      "tested": 3198,
+      "setup_errors": 7,
+      "missing": 124,
+      "extra": 0,
+      "changed": 14,
+      "statuses": {
+        "ok": 3179,
+        "skipped": 9,
+        "ERROR": 9,
+        "FAIL": 1
+      },
+      "skip_events": 16,
+      "checks": {
+        "observed": 25,
+        "failures": 1,
+        "errors": 4,
+        "omitted_bad_methods": 5,
+        "false_agreement": false
+      },
+      "readers": {
+        "observed": 41,
+        "failures": 0,
+        "errors": 0,
+        "omitted_bad_methods": 10,
+        "false_agreement": true
+      },
+      "both": {
+        "observed": 66,
+        "failures": 1,
+        "errors": 4,
+        "omitted_bad_methods": 5,
+        "false_agreement": false
+      },
+      "seconds": 40594.061
+    },
+    "f3b13e4": {
+      "tested": 3198,
+      "setup_errors": 7,
+      "missing": 124,
+      "extra": 0,
+      "changed": 13,
+      "statuses": {
+        "ok": 3180,
+        "skipped": 9,
+        "ERROR": 9
+      },
+      "skip_events": 16,
+      "checks": {
+        "observed": 25,
+        "failures": 0,
+        "errors": 4,
+        "omitted_bad_methods": 5,
+        "false_agreement": false
+      },
+      "readers": {
+        "observed": 41,
+        "failures": 0,
+        "errors": 0,
+        "omitted_bad_methods": 9,
+        "false_agreement": true
+      },
+      "both": {
+        "observed": 66,
+        "failures": 0,
+        "errors": 4,
+        "omitted_bad_methods": 5,
+        "false_agreement": false
+      },
+      "seconds": 22916.648
+    },
+    "03f4ef0": {
+      "tested": 3322,
+      "setup_errors": 0,
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "statuses": {
+        "ok": 3317,
+        "skipped": 5
+      },
+      "skip_events": 5,
+      "checks": {
+        "observed": 25,
+        "failures": 0,
+        "errors": 0,
+        "omitted_bad_methods": 0,
+        "false_agreement": false
+      },
+      "readers": {
+        "observed": 41,
+        "failures": 0,
+        "errors": 0,
+        "omitted_bad_methods": 0,
+        "false_agreement": false
+      },
+      "both": {
+        "observed": 66,
+        "failures": 0,
+        "errors": 0,
+        "omitted_bad_methods": 0,
+        "false_agreement": false
+      },
+      "seconds": 22109.265
+    }
+  },
+  "module_columns_ms": [
+    "load",
+    "methods",
+    "fixture_and_overhead"
+  ],
+  "modes": {
+    "serial": {
+      "matched": 66,
+      "omitted": 3256,
+      "skipped": 1,
+      "id_status_sha256": "2fdec125673460eed82f34fb581fe56d7fd71d2b6adacdd17d9cca86cbf2afa6",
+      "samples": [
+        {
+          "wall_s": 9.019,
+          "worker_cpu_s": 3.531,
+          "peak_mib_by_worker": [
+            752.2
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 8.433,
+          "worker_cpu_s": 3.531,
+          "peak_mib_by_worker": [
+            751.8
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 8.156,
+          "worker_cpu_s": 3.781,
+          "peak_mib_by_worker": [
+            752.1
+          ],
+          "subprocess_calls": 149
+        }
+      ],
+      "median_s": 8.433,
+      "worst_s": 9.019,
+      "median_module_ms": {
+        "test_algorithms_ingest": [
+          3.47,
+          0.6,
+          0.08
+        ],
+        "test_gloss": [
+          53.31,
+          1120.37,
+          0.16
+        ],
+        "test_measurement_tools": [
+          30.81,
+          160.54,
+          0.05
+        ],
+        "test_natural_chat": [
+          1259.66,
+          140.29,
+          0.12
+        ],
+        "test_natural_rules": [
+          1.25,
+          0.4,
+          0.03
+        ],
+        "test_onestep_census": [
+          2.03,
+          1.04,
+          11.94
+        ],
+        "test_retraction_closure": [
+          54.24,
+          582.44,
+          0.04
+        ],
+        "test_scale_assist": [
+          1.23,
+          24.86,
+          0.08
+        ],
+        "test_scale_chat": [
+          2.59,
+          402.41,
+          0.14
+        ],
+        "test_scale_laws": [
+          1.19,
+          4.48,
+          3.79
+        ],
+        "test_when_to_ask_prereg": [
+          6.11,
+          4194.35,
+          0.03
+        ]
+      }
+    },
+    "parallel": {
+      "matched": 66,
+      "omitted": 3256,
+      "skipped": 1,
+      "id_status_sha256": "2fdec125673460eed82f34fb581fe56d7fd71d2b6adacdd17d9cca86cbf2afa6",
+      "samples": [
+        {
+          "wall_s": 6.33,
+          "worker_cpu_s": 3.922,
+          "peak_mib_by_worker": [
+            298.2,
+            523.9
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 6.264,
+          "worker_cpu_s": 3.812,
+          "peak_mib_by_worker": [
+            298.1,
+            524.2
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 6.172,
+          "worker_cpu_s": 3.531,
+          "peak_mib_by_worker": [
+            298.3,
+            523.7
+          ],
+          "subprocess_calls": 149
+        }
+      ],
+      "median_s": 6.264,
+      "worst_s": 6.33,
+      "median_module_ms": {
+        "test_algorithms_ingest": [
+          2.91,
+          0.45,
+          0.07
+        ],
+        "test_gloss": [
+          44.98,
+          1176.2,
+          0.15
+        ],
+        "test_measurement_tools": [
+          31.02,
+          161.24,
+          0.05
+        ],
+        "test_natural_chat": [
+          1477.0,
+          153.32,
+          0.14
+        ],
+        "test_natural_rules": [
+          1.13,
+          0.4,
+          0.04
+        ],
+        "test_onestep_census": [
+          1.87,
+          1.02,
+          9.77
+        ],
+        "test_retraction_closure": [
+          52.87,
+          599.5,
+          0.03
+        ],
+        "test_scale_assist": [
+          1.12,
+          34.06,
+          0.11
+        ],
+        "test_scale_chat": [
+          2.23,
+          393.21,
+          0.16
+        ],
+        "test_scale_laws": [
+          1.15,
+          7.02,
+          2.37
+        ],
+        "test_when_to_ask_prereg": [
+          13.21,
+          3916.81,
+          0.04
+        ]
+      }
+    },
+    "focused": {
+      "matched": 25,
+      "omitted": 3297,
+      "skipped": 1,
+      "id_status_sha256": "2e3cf9faf1c9ffd59c5b20205b31d612de4825c1f2bc571493577b6f59ea8275",
+      "samples": [
+        {
+          "wall_s": 6.08,
+          "worker_cpu_s": 1.938,
+          "peak_mib_by_worker": [
+            298.1
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 6.109,
+          "worker_cpu_s": 2.156,
+          "peak_mib_by_worker": [
+            298.2
+          ],
+          "subprocess_calls": 149
+        },
+        {
+          "wall_s": 6.123,
+          "worker_cpu_s": 1.656,
+          "peak_mib_by_worker": [
+            297.9
+          ],
+          "subprocess_calls": 149
+        }
+      ],
+      "median_s": 6.109,
+      "worst_s": 6.123,
+      "median_module_ms": {
+        "test_algorithms_ingest": [
+          2.65,
+          0.41,
+          0.06
+        ],
+        "test_gloss": [
+          45.14,
+          1054.46,
+          0.13
+        ],
+        "test_measurement_tools": [
+          25.13,
+          169.11,
+          0.04
+        ],
+        "test_onestep_census": [
+          1.9,
+          0.99,
+          9.71
+        ],
+        "test_retraction_closure": [
+          50.35,
+          552.78,
+          0.03
+        ],
+        "test_when_to_ask_prereg": [
+          12.07,
+          3923.93,
+          0.03
+        ]
+      }
+    }
+  },
+  "elapsed_s": 64.636
+}
