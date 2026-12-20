@@ -9,7 +9,6 @@ quiet wrong number instead of a refusal.
 from __future__ import annotations
 
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -130,7 +129,10 @@ class ArchiveIsLocatedWithoutConfiguration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             named = Path(tmp) / "my-own-wordnet.zip"
             named.write_bytes(b"zip")
-            with patch.dict("os.environ", {"COROLLARY_WORDNET": str(named)}):
+            # Mock only this module's lookup. Clearing and restoring os.environ
+            # drops empty values from the native environment on Windows, which
+            # can break Git subprocesses in later, unrelated tests.
+            with patch("gloss.os", environ={"COROLLARY_WORDNET": str(named)}):
                 self.assertEqual(archive_path(), named)
 
     def test_named_missing_env_path_is_not_rescued_by_the_fallback(self) -> None:
@@ -138,12 +140,11 @@ class ArchiveIsLocatedWithoutConfiguration(unittest.TestCase):
         # owns; silently answering from the pinned copy would hide the typo.
         with tempfile.TemporaryDirectory() as tmp:
             missing = str(Path(tmp) / "no_such_archive.zip")
-            with patch.dict("os.environ", {"COROLLARY_WORDNET": missing}):
+            with patch("gloss.os", environ={"COROLLARY_WORDNET": missing}):
                 self.assertIsNone(archive_path())
 
     def test_unset_env_falls_back_to_the_pinned_location(self) -> None:
-        with patch.dict("os.environ"):
-            os.environ.pop("COROLLARY_WORDNET", None)
+        with patch("gloss.os", environ={}):
             self.assertEqual(archive_path(), pinned_archive_path())
 
 
