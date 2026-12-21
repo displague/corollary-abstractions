@@ -1,0 +1,120 @@
+{
+  "eligible": 867,
+  "groups": 867,
+  "conflicts": 0,
+  "training": 686,
+  "evaluation": 181,
+  "in_train_vocabulary": 2020,
+  "reference": {
+    "correct": 181,
+    "outside_first_two": 104,
+    "nonadjacent": 52
+  },
+  "controls": {
+    "uniform_expected_correct": 39.213,
+    "first_two": {
+      "correct": 77,
+      "outside_first_two": 0,
+      "nonadjacent": 0
+    },
+    "last_two": {
+      "correct": 31,
+      "outside_first_two": 31,
+      "nonadjacent": 0
+    },
+    "frequent_by_count": {
+      "correct": 77,
+      "outside_first_two": 0,
+      "nonadjacent": 0
+    }
+  },
+  "readers": {
+    "gru-11": {
+      "correct": 78,
+      "outside_first_two": 33,
+      "nonadjacent": 15,
+      "parameters": 38448,
+      "sha256": "d204680e4e92f8c1674032203d0d5dc52ea35c3d185529390eda4635df1553c1",
+      "against_first_two": {
+        "wins": 33,
+        "losses": 32
+      },
+      "against_positions": {
+        "wins": 33,
+        "losses": 30
+      }
+    },
+    "window-11": {
+      "correct": 70,
+      "outside_first_two": 34,
+      "nonadjacent": 17,
+      "parameters": 35520,
+      "sha256": "9a2da395418fbcd9fdb9ad6529e20e2af32cfb36c373d60af4ba3cbeb16efa76"
+    },
+    "positions-11": {
+      "correct": 75,
+      "outside_first_two": 4,
+      "nonadjacent": 3,
+      "parameters": 38448,
+      "sha256": "10e695cfc3ff22d89a9507027416588ac373cdcc1cb046d883f1d205ab12f182"
+    },
+    "gru-23": {
+      "correct": 94,
+      "outside_first_two": 39,
+      "nonadjacent": 19,
+      "parameters": 38448,
+      "sha256": "131ed6bc62011a87d1426a0826ffafa90c26cbb86b5f4eee05eb2bcd224ebfdf",
+      "against_first_two": {
+        "wins": 39,
+        "losses": 22
+      },
+      "against_positions": {
+        "wins": 39,
+        "losses": 20
+      }
+    },
+    "window-23": {
+      "correct": 61,
+      "outside_first_two": 32,
+      "nonadjacent": 19,
+      "parameters": 35520,
+      "sha256": "cde56fd752b2a0691d42dc2df399bedb191f0234fee378306dbabc9bd6762d42"
+    },
+    "positions-23": {
+      "correct": 75,
+      "outside_first_two": 4,
+      "nonadjacent": 3,
+      "parameters": 38448,
+      "sha256": "71d013507c1d9544efa186adc1a04590042f59c394e060490c5ddfb6cd6c4e96"
+    },
+    "gru-47": {
+      "correct": 82,
+      "outside_first_two": 33,
+      "nonadjacent": 21,
+      "parameters": 38448,
+      "sha256": "db113e7eba8a999393885322e283e0e287b42da38c2fa2a5f09b16652ca607ca",
+      "against_first_two": {
+        "wins": 33,
+        "losses": 28
+      },
+      "against_positions": {
+        "wins": 34,
+        "losses": 27
+      }
+    },
+    "window-47": {
+      "correct": 65,
+      "outside_first_two": 31,
+      "nonadjacent": 17,
+      "parameters": 35520,
+      "sha256": "be5c438eb970b0032b21f7445ffe82190a39205aa2edf7faf25e8dbb915766e6"
+    },
+    "positions-47": {
+      "correct": 75,
+      "outside_first_two": 1,
+      "nonadjacent": 0,
+      "parameters": 38448,
+      "sha256": "2f3dd60f5b8e235317249966f6026e7436903676d2337eab2bcbf041bc4dded1"
+    }
+  }
+}

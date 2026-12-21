@@ -313,7 +313,7 @@
       "archive_subdir": "gsm8k",
       "access": "hf-dataset",
       "license": "MIT (OpenAI GSM8K)",
-      "purpose": "English word problems and worked solutions. Aggregate coverage on the main training split only. Leave test untouched. These are not labels for conversational edits.",
+      "purpose": "English word problems and worked solutions. Audit wording, test unintended edits and learn operand selection on the main training split only. Leave test untouched. These are not labels for conversational edits.",
       "files": [
         {
           "filename": "main/train-00000-of-00001.parquet",
