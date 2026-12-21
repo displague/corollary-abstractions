@@ -160,12 +160,12 @@ def evaluate(reader, groups, *, intervention=False):
     return dict(counts=dict(counts), predictions=predictions), evidence
 
 
-def replay_tags(archive, models, metrics):
+def replay_tags(archive, models, metrics, device):
     from train_concepts import speech, vocabularies, parts, accuracy, lookup
     train, test = speech(archive)
     vocab, tags = vocabularies(train, examples())
-    held = parts(test, vocab, tags, "cpu")
-    control = lookup(parts(train, vocab, tags, "cpu"), held, len(vocab)+4, len(tags))
+    held = parts(test, vocab, tags, device)
+    control = lookup(parts(train, vocab, tags, device), held, len(vocab)+4, len(tags))
     # A literal baseline can remember rare words, unlike the pooled vocabulary.
     counts = {}
     for doc in train:
@@ -178,8 +178,8 @@ def replay_tags(archive, models, metrics):
         for net, seed in zip(models[arm].models, SEEDS, strict=True):
             result = metrics[f"{arm}-{seed}"]
             if (net.vocab != vocab or control != result["lookup"]
-                    or accuracy(net, held) != result["retained"]):
-                raise AssertionError("Tagging scores changed")
+                    or accuracy(net.to(device), held) != result["retained"]):
+                raise AssertionError("Tagging scores changed. Use the training device for this replay.")
 
 
 def state(reader):
@@ -190,7 +190,7 @@ def state(reader):
     return h.hexdigest()
 
 
-def run(groups, archive=None):
+def run(groups, archive=None, tag_device="cpu"):
     report = dict(checkpoints={}, metrics={}, scores={}, changed={})
     models = {name: Panel(DIRECTORY, name) for name in ARMS}
     vocab = models["english"].models[0].vocab
@@ -234,7 +234,7 @@ def run(groups, archive=None):
     report["scores"]["position"], _ = evaluate(Position(vocab), groups)
     report["changed"]["position"], _ = evaluate(Position(vocab), groups, intervention=True)
     if archive:
-        replay_tags(archive, models, report["metrics"])
+        replay_tags(archive, models, report["metrics"], tag_device)
     return report
 
 
@@ -244,12 +244,14 @@ def main():
     group.add_argument("--write", action="store_true")
     group.add_argument("--check", action="store_true")
     ap.add_argument("--archive", type=Path, help="also replay the held-out tagging comparison")
+    ap.add_argument("--tag-device", choices=("cpu", "cuda"), default="cpu",
+                    help="device used during fitting, only for --archive")
     options = ap.parse_args()
     torch.set_num_threads(1)
     text = CASES.read_text(encoding="utf-8")
     with patch("socket.socket.connect", side_effect=AssertionError("Unexpected network")), \
             patch("local_dialogue.request", side_effect=AssertionError("Local generation")):
-        report = run(json.loads(text), options.archive)
+        report = run(json.loads(text), options.archive, options.tag_device)
     report["cases_sha256_lf"] = hashlib.sha256(text.encode()).hexdigest()
     print("Overlap", report["overlap"])
     for name, result in report["scores"].items():
