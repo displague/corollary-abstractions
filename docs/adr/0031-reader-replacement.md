@@ -51,3 +51,28 @@ pretraining improves complete conversations at two or more seeds,
 the learned consensus makes fewer false writes than position, and at
 least one new conversation succeeds. Report misses as well as wins.
 Keep this opt-in until independent evidence justifies wider use.
+
+## Retention amendment before opening the conversations
+
+On 111,719 reserved tagged positions contextual accuracy began at
+88.4–88.6% but dropped to 51.1–63.0% after semantic training. The
+known glippet exchange succeeded. Add a third arm at each seed.
+Replay a random batch of spoken training examples at each semantic
+step with one additional tagging loss. Keep the initial state and
+the semantic labels fixed. Expect every replay seed to recover at
+least 85% tag accuracy. This tag split informed that choice. Future
+claims need a new sample.
+
+For the experimental concepts option use replay as the starting
+reader if all three seeds retain 85% and the known exchange works.
+Otherwise retain the original English reader. Assess any challenger
+against that incumbent on identical conversations with the protected
+example and an 85% tag retention requirement. Include checkpoint
+size and warm single-thread p95 for three voters, with a budget of
+500,000 parameters and 25 ms. The untrained tag head of the task-only
+control cannot meet a tagging contract. A lower score only justifies
+keeping an incumbent inside the experiment. Keep the feature opt-in.
+Limit definitions to one new word and one plural contents word. Number
+selection is learned to distinguish a pronoun from a magnitude.
+Require two of three identical proposals after a 0.75 intent cutoff
+per seed. This is an engineering threshold without calibration.
