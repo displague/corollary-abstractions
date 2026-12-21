@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — An equal answer can hide a wrong plan
+
+**Experimental finding outside the match ledger.** Tripling current
+or tripling resistance gives the same voltage ratio. In [C8](FOLLOW-UP-RESULTS.md)
+the rule tripled the wrong input. Two released seeds got the right
+one. The distinction matters to the next edit. A second failure on
+the same law changed the winning pair from 23 and 47 to 11 and 47.
+A separate tiny reader
+for withdrawing an input did worse overall than the rule.
+
 ## December 20, 2026 — A reference can survive anonymity
 
 **Experimental finding, outside the corpus match ledger.** Identical

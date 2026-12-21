@@ -178,5 +178,43 @@ and rejection of a different receipt with no ordinary rerun.
 The measurements come from separate processes for the original pair
 and the combined test. Machine load and cache state can differ. This
 is one successful staging path on Windows with Python 3.13.12.
-Production code, default test discovery of the WRITE methods and the
-release requirements remain unchanged.
+The measurement at `c693aa9` uses the original matcher and fixtures.
+Default discovery of the WRITE methods and release requirements are unchanged.
+
+## Prediction for the revised matcher
+
+The [production candidate](SHAPE-PROBE.md) changes two files copied
+into MiniRepo, so expect a new digest for the entire receipt. Before
+using it, measure a fresh ordinary run on those exact sources. Expect
+the same matcher delta, all sixteen checks, an ordinary time under
+150 seconds, and a combined run under 80 seconds with a byte-identical
+receipt to the new ordinary run. Preserve the historical result above.
+
+## Result with the revised matcher
+
+An initial run was invalidated by the teardown check during concurrent
+test editing. No time or pass from it is counted. We repeated it in
+an isolated clean worktree at `bfb12c3`. The combined run used identical
+`scripts`, `data`, `prover` and `schema` inputs. All sixteen checks
+passed and the SHA-256 of both receipts was
+`ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071`.
+The before and after counters and the candidate skeleton were unchanged.
+
+| Wall seconds | Ordinary | Combined experiment |
+|---|---:|---:|
+| Full positive test | 124.401682 | 63.079209 |
+| Matcher delta | 114.546926 | 51.818055 |
+| First load | 56.839948 | 51.524890 |
+| Second load | 57.483808 | 0.073474 |
+
+The combined time was 49.3% lower on this revision. The driver retains
+the experimental untyped ordering key and reuses 27 unchanged parses.
+Regular WRITE still runs both loads with the revised production renderer.
+Separate processes, concurrent tests in other worktrees and cache
+state limit timing precision. Each time is one observation. Neither
+the medians nor the tails for a routine release have been established.
+
+To reproduce just the ordinary measurement on these sources, run
+`python -B -X utf8 -c "from experiments.writer_profile import measure; print(measure(False)[0])"`.
+Then run `python -B -X utf8 experiments/writer_profile.py --combined`.
+For the old comparison, use `c693aa9` for the driver and fixtures.

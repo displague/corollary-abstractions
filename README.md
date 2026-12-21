@@ -41,12 +41,25 @@ the differences with `python experiments/compare_natural.py --show`.
 
 ### Where does learning help?
 
+Try “What happens to voltage if current doubles and resistance triples?”
+Then say “No, just triple the resistance. Ignore what I said about
+doubling the current.” Two of the three released tiny readers picked
+the right input where the rules picked the wrong one. Current chat
+shows the proposed correction and waits for your yes or no. With
+current restored, voltage triples.
+
+The [new comparison](docs/FOLLOW-UP-RESULTS.md) shows both wins and
+losses on 48 AI-written follow-ups. A separate 1,467-parameter model
+trained on corrections made more wrong suggestions than the contextual
+rule. On another writer's two formulas, chat handled four of eight
+clear corrections and gave one wrong answer before a further fix.
+
 Try asking “What happens to kinetic energy if mass triples and speed
 doubles?” Then say “Scratch the bit about tripling it.” Energy goes
 from 12 times the original to four times. If the reference is unclear,
-the chat can ask which quantity you meant. The [new conversation
-checks](docs/TRANSFER-RESULTS.md) got nine of 16 definite follow-ups
-after inspecting the examples. On fresh wording the first repair
+the chat can ask which quantity you meant. On the [earlier conversation
+checks](docs/TRANSFER-RESULTS.md), nine of 16 definite follow-ups
+work directly and three more work after confirmation. On fresh wording the first repair
 gained one answer and lost another. Unrestricted conversation remains open.
 
 The [input audit](docs/VISIBILITY-AUDIT.md) found a hard limit on

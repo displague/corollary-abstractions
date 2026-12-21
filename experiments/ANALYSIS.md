@@ -1,3 +1,24 @@
+# December 21, 2026 UTC — Can corrections transfer?
+
+[Protocol](../docs/DESIGN-follow-up.md) · [Findings](../docs/FOLLOW-UP-RESULTS.md) ·
+[All proposals](results/revision_offers.json) · [Session replay](results/revision_scope.json)
+
+On 47 unseen cue sequences the contextual rule produced 8 correct
+and 1 wrong suggestion. The three learned readers gave 7/3, 5/3 and
+7/6 correct/wrong. Two isolated wins for the released binder coexist
+with two wrong agreements. Guarding the base and scope improved chat
+from 4/32 to 12/32 after inspection. On the next writer the guard
+tied at 4/8 with one wrong agreement. Only after inspection did the
+score reach 5/8. No general learned advantage or improvement in the
+separate receipt experiment follows.
+
+The [release probes](../docs/RELEASE-SHADOW.md) priced a deterministic
+report hit at 105 ms versus 147 ms for generation. All 12,777 selected
+trees matched when relation rendering changed. The original positive
+WRITE test took 198.1 seconds. With the revised matcher it took 124.4.
+The combined experiment took 63.1 with an identical receipt to the
+revised test. These single observations establish no release-time bound.
+
 # December 20, 2026 — Local identity and shared observations
 
 [Predictions and failures](../docs/DESIGN-identity-transfer.md) ·

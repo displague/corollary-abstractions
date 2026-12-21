@@ -75,8 +75,9 @@ second request asks for final multipliers. Unspecified targets request
 a name. This is a correction in shared code. It cannot be credited
 to a learned binder.
 
-The latest regression solves A3, A4, A9, A10, A12 and B4, B6, B7,
-B12. It misses A1, A6, A8 and B1, B3, B9, B10. “The speed doesn't
+The reader at `8b65686` solves A3, A4, A9, A10, A12 and B4, B6, B7,
+B12. It misses A1, A6, A8 and B1, B3, B9, B10. The [later preview](FOLLOW-UP-RESULTS.md)
+recovers A1, B3 and B9 after confirmation. “The speed doesn't
 double” alone could mean a different non-unit factor. Clarification
 can be preferable to committing the writer's intended withdrawal.
 The supplied labels record intended meaning. They do not prove a

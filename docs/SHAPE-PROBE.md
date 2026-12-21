@@ -160,3 +160,62 @@ Compare the LF-normalized output to
 each `provenance.writer_sha256_lf` equals the LF-normalized digest of
 its source. Replacing just that old digest with the new one in the Git
 blob should reproduce the new bytes.
+
+## What depends on a one-line renderer change?
+
+The live signature ledger, ambiguity measurement and convention probe
+were regenerated. Their findings were unchanged. A rerun of the
+erratum probe still recorded zero flips on 410 turns and detected its
+one planted flip. Three of five environment pins now differ from the
+original journals, including the line grammar. The writer now derives
+that count from the measured list. Those changes describe the full
+interval since the journals, without assigning causality to the renderer.
+
+The matcher pin now has a [dated successor](../experiments/single_pass_relations_prereg.json).
+Removing its endpoint or corrupting its digest must still stop replay.
+The original parser digest and its chain remain readable.
+
+**A failed trial mattered.** Regenerating two historically sealed files
+in place also changed their own hashes. The house-rules checker flagged
+three failures, and cold run 2 requires the original registry bytes.
+We kept both originals and the checks that bind them. A [separate
+rebuild test](../tests/test_render_provenance.py) verifies both seals,
+the actual writers and their live reports. It compares the complete
+rebuilt data with the old run after accounting for the matcher source
+hash in both and the erratum writer hash in the cold registry.
+
+An unmodified rebuild on the original host passed both comparisons
+in 3.994 seconds. Portable replay supplies the sealed host dependency
+observation, so it does not check another machine's installed software.
+It retains the original registry amendment describing the earlier
+transition. Every other output field must still match. This distinction
+matters for reuse. A different input hash invalidates a previous check
+even when a fresh computation proves that the measured values agree.
+
+## Two tests that default discovery skips
+
+Both opt-in transliteration tests initially failed. The delivered
+comparison records the relative parent expression from its original run. Today
+that expression names a different parent. The registered rate also
+records the exact writer, parser, registration and lexicon inputs used
+at the time. Recomputing it with current sources changes that metadata.
+
+The [slow tests](../tests/test_transliteration.py) now use temporary
+local Git checkouts. The comparison runs at `b1c9440` against
+`dfa04f3`. The registered rate runs at `7354188`. Reproduction requires
+local Git history and compares both outputs byte for byte with the
+original files. The shipped comparison writer must still match the
+historical source hash. The working checkout and its branches stay put.
+
+The current rate is also computed and compared in full with a separate
+[regression fixture](../experiments/results/transliteration_current.json).
+Its registration follows successor pins. For each direct pin the test
+checks the exact local registration path before converting that path
+to a repository-relative name. No other fields are normalized beyond
+line endings. Only provenance and registration metadata differ from
+the old rate. All 6,414 newly reached statements still round-trip.
+
+```powershell
+$env:COROLLARY_SLOW_TESTS = '1'
+python -B -X utf8 -m unittest tests.test_transliteration
+```

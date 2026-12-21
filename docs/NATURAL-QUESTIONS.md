@@ -24,6 +24,27 @@ shows the source equation and the assumption about elapsed time.
 “Would that also work for density?” transfers distance to mass and time
 to volume, then checks the density formula.
 
+### Correct part of an answer
+
+> What happens to force if mass triples and acceleration doubles?
+>
+> What if we just tripled the mass?
+
+The original force is multiplied by six. “Just” could mean the other
+input should go back to normal. The chat shows both parts of the
+proposed correction. Say **yes** and force becomes three times the
+original. Say **no** and the last accepted answer stays at six times
+the original. An unrelated next turn discards the offer. A different
+amount uses the usual edit rules.
+
+If you ask to cut a revised value in half, the chat may ask which
+value you mean. Give the complete change relative to the original
+amount. Some requests still need a restatement. The [follow-up
+study](FOLLOW-UP-RESULTS.md) separates the released binder, an offline
+correction model and the confirmation rule used here.
+
+### Other follow-ups
+
 - If the result is missing, try “What if the mass doubles?” and answer
   the follow-up with “density”. A correction like “make that 25% more”
   can reuse a single changed input.
@@ -67,9 +88,11 @@ a name. `reset` clears the references and any aliases you taught it.
 
 The words “Explicit correction” in comparison mode mean a shared
 rule matched an edit to a previously accepted input. That edit earns
-no learned-reader credit. The [two writer samples](TRANSFER-RESULTS.md)
-include seven definite withdrawals the current chat still misses.
-One example is “Wait, it's still going just as fast as before.”
+no learned-reader credit. On the [two earlier samples](TRANSFER-RESULTS.md)
+chat handles nine clear withdrawals directly and three more with
+confirmation. Four remain unresolved, including “My bad, the speed
+doesn't double.” The person might mean to replace that multiplier
+with a different one.
 
 ## Where does the tiny model win?
 

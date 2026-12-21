@@ -5,6 +5,29 @@
 Keeping the release frozen made it possible to measure several parts
 of its critical path without repeating the six-hour suite.
 
+## What we tried after the initial timing
+
+* [A verified report lookup](REUSE-PROBE.md) saved 42 ms at the median.
+  Filling the in-process store added 27 ms. This is too small to justify
+  broadening the release policy.
+* [Timing one real WRITE](WRITER-PROFILE.md) found that both matcher
+  loads together took 182 seconds in a 198-second test. The atomic
+  corpus write cost about 3 ms. Keeping both reports while reusing
+  unchanged inputs within that one comparison is still experimental.
+  With the revised matcher, the ordinary test took 124.4 seconds and
+  the combined experiment took 63.1 seconds on the same fixture.
+* [Rendering each relation once](SHAPE-PROBE.md) is now in the normal
+  matcher. Each of 12,777 winning trees matched, and no candidate
+  ordering was removed. The two sealed censuses have explicit rebuild
+  comparisons. Matching report numbers alone would miss a broken pin.
+
+Keep release eligibility unchanged. A single successful staging test
+cannot validate refusal paths, concurrent mutation or the full suite.
+Run digest-sensitive work from a quiet checkout. Overlapping source
+edits triggered both a WRITE teardown refusal and a receipt replay
+failure during development. Use isolated workers and put timing logs
+outside the tree.
+
 ## What the published release cost
 
 | Evidence | Observed elapsed time | Limits |

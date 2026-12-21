@@ -3,6 +3,25 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
+## December 21, 2026 UTC — Evidence to collect next
+
+- **OPEN — isolate per-test writes.** The [writer profile](WRITER-PROFILE.md)
+  found that a repeated parse cost about 91 seconds and the original
+  atomic corpus write cost 3 ms. Price worker startup, bytes written,
+  memory and tail time across accept, reject and rollback, first
+  serially and then in independent directories. Keep both integrity
+  checks. Compare every receipt and outcome to the unmodified run.
+- **OPEN — test what survives the scanner.** In [C23 and D13](FOLLOW-UP-RESULTS.md)
+  co-reference or the intended operation was lost before scoring.
+  Collect examples where aliases, reversed mention order and clause
+  boundaries vary independently. Try an oracle pointer and an oracle
+  operation separately. Stop if rules already solve a given condition.
+- **OPEN — finish clarifications.** A question about the base of a
+  multiplier still needs a full restatement. Measure whether a short
+  answer like “the new one” suffices, whether the other input stays
+  correct and whether declining or starting over clears the right
+  state. Report user effort separately from scripted confirmations.
+
 ## December 20, 2026 — Release cost and relationship transfer
 
 - **PARTIAL — get routine releases under 15 minutes.** [The reference](RELEASE-SHADOW.md)
@@ -24,11 +43,12 @@ or commit history. Each item names the evidence that motivated it.
   [Legal pointer audit](VISIBILITY-AUDIT.md), local references, remapped
   channels and the A10 conditional fix. [Current replay](TRANSFER-RESULTS.md)
   still loses seven definite cases upstream.
-- **OPEN — test real generalization of corrections.** The first repair
+- **PARTIAL — test real generalization of corrections.** The first repair
   lost B4 while gaining B12 on new writer turns. The inspected sets
-  now score 9/16 with eight specific clarification requests on eight
-  ambiguous edits. Freeze fresh turns without coaching and require
-  agreement about recoverability. Score wrong offers, accepted errors,
+  now score 9/16 directly and 3 more with confirmation, with eight
+  specific clarification requests on eight
+  ambiguous edits. [Fresh C/D and E](FOLLOW-UP-RESULTS.md) now record
+  the next two tests and all wrong offers. Keep scoring accepted errors,
   retry cost and abandonment. Keep corrections about an earlier entity
   distinct from a new scenario with the same names.
 - **PARTIAL — determine what to transfer.** [Paired noisy reports](TRANSFER-RESULTS.md)

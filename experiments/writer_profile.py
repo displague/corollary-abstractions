@@ -20,8 +20,9 @@ import write_stage as writer  # noqa: E402
 
 matcher = writer.match_signatures
 METHOD = "test_every_pipeline_stage_is_recorded_in_order"
-# Ordinary Windows receipt at 8b65686. See docs/WRITER-PROFILE.md.
-REFERENCE_SHA256 = "2b420ea2901db29c2d13ceb76589573d259ac9899bcb2e51456e94e19570e94a"
+# Ordinary Windows receipt at bfb12c3. The earlier scripts and matching
+# reference remain reproducible at c693aa9. See docs/WRITER-PROFILE.md.
+REFERENCE_SHA256 = "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
 
 
 class CapturedCorpus:

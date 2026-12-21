@@ -54,6 +54,48 @@ PARSER_HOPS = [
     "experiments/single_pass_relations_prereg.json",
 ]
 
+# The served diff records the literal HEAD~1 as well as the parser
+# that actually ran. Recreate that relation in a private local checkout.
+SERVED_REV = "b1c944043735d5f4ccd5d5198563cc4240588390"
+BEFORE_REV = "dfa04f37d52c3c6857ea7d1f734487a24bc46b21"
+RATE_REV = "7354188fe134b4c2faae3bbb81be1c48a0db1f97"
+
+
+def portable_rate(fresh):
+    """Check the source before removing the machine-specific checkout prefix."""
+    for row in fresh["prereg_revalidated"]["revalidated"]:
+        if not row["retirement_hops"]:
+            if row["live_pin_source"] != str(PREREG_PATH):
+                raise ValueError("unexpected non-retired registration source")
+            row["live_pin_source"] = PREREG_PATH.relative_to(ROOT).as_posix()
+    return (json.dumps(fresh, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def archived_output(revision, writer):
+    """Run the registered writer and compare its bytes outside the working tree."""
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "snapshot"
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
+        for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "PYTHONPATH"):
+            env.pop(key, None)
+
+        def git(*args, cwd=repo):
+            return subprocess.check_output(["git", *args], cwd=cwd, env=env)
+
+        git("clone", "--quiet", "--local", "--shared", "--no-checkout",
+            str(ROOT), str(repo), cwd=ROOT)
+        git("update-ref", "--no-deref", "HEAD", revision)
+        expected_parent = BEFORE_REV if revision == SERVED_REV else SERVED_REV
+        if git("rev-parse", "HEAD~1").decode().strip() != expected_parent:
+            raise ValueError("wrong historical parser pair")
+        git("restore", "--source=HEAD", "--worktree", "--", "scripts", "data", "data_holdout", "reports",
+            "experiments/realization_prereg.json", "experiments/transliteration_prereg.json",
+            "experiments/throughput_tasks.json", "experiments/transliteration_served_diff.json")
+        out = repo / "replayed.json"
+        subprocess.run([sys.executable, "-B", "scripts/" + writer, "--out", str(out)],
+                       cwd=repo, env=env, stdout=subprocess.DEVNULL, check=True)
+        return out.read_bytes()
+
 RETIRED_DIGEST = (
     "65fead2f47b6a2cea068cf2ee76db89e6e1bf0fcc7ab57220cdac328be05b599")
 
@@ -275,6 +317,11 @@ class SuccessorPreregTests(unittest.TestCase):
 class ServedDiffTests(unittest.TestCase):
     """Rule 3's artifact, and the additive-only claim it exists to support."""
 
+    def test_the_historical_comparator_is_still_the_shipped_comparator(self):
+        # Verified from SERVED_REV. A different writer needs its own live replay.
+        self.assertEqual(_sha256_lf(ROOT / "scripts/transliteration_served_diff.py"),
+                         "059a7590a6b91d1d5813d002ec44d9765b0b51c79a9e3e3e43d42fd7b178b556")
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.doc = json.loads(DIFF_PATH.read_text(encoding="utf-8"))
@@ -353,17 +400,10 @@ class ServedDiffTests(unittest.TestCase):
                             for line in self.doc["the_book_reading"]))
 
     @unittest.skipUnless(os.environ.get("COROLLARY_SLOW_TESTS") == "1",
-                         "~100 s: four child interpreters, two full corpus "
-                         "sweeps. Run with COROLLARY_SLOW_TESTS=1, or directly: "
-                         "python scripts/transliteration_served_diff.py --check")
+                         "Two historical sweeps require Git history and COROLLARY_SLOW_TESTS=1")
     def test_it_regenerates_identically(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "transliteration_served_diff.py"),
-             "--check"],
-            cwd=str(ROOT), capture_output=True, text=True,
-            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-        )
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(archived_output(SERVED_REV, "transliteration_served_diff.py"),
+                         DIFF_PATH.read_bytes().replace(b"\r\n", b"\n"))
 
 
 def _synthetic_corpus(root: Path, rows: list[tuple[str, str]]) -> Path:
@@ -696,16 +736,25 @@ class RegisteredRunRefusalTests(unittest.TestCase):
         self.assertEqual(first["round_trip"]["denominator"], 4)
 
     @unittest.skipUnless(os.environ.get("COROLLARY_SLOW_TESTS") == "1",
-                         "~76 s over the full corpus. Run with "
-                         "COROLLARY_SLOW_TESTS=1, or directly: python "
-                         "scripts/measure_transliteration.py --no-write")
+                         "Historical and current sweeps require Git history and COROLLARY_SLOW_TESTS=1")
     def test_the_committed_artifact_regenerates(self) -> None:
-        committed = json.loads(
-            (ROOT / "experiments" / "transliteration_rate.json").read_text(
-                encoding="utf-8"))
+        original = (ROOT / "experiments/transliteration_rate.json").read_bytes()
+        self.assertEqual(archived_output(RATE_REV, "measure_transliteration.py"),
+                         original.replace(b"\r\n", b"\n"))
         fresh = self.mt.build_artifact(ROOT / "data")
-        self.assertEqual(json.dumps(fresh, indent=2, ensure_ascii=False),
-                         json.dumps(committed, indent=2, ensure_ascii=False))
+        reference = (ROOT / "experiments/results/transliteration_current.json").read_bytes()
+        self.assertEqual(portable_rate(fresh), reference.replace(b"\r\n", b"\n"))
+        committed = json.loads(original)
+        self.assertEqual({k for k in committed.keys() | fresh.keys()
+                          if k not in fresh or k not in committed or committed[k] != fresh[k]},
+                         {"provenance", "prereg_revalidated"})
+
+    def test_a_foreign_registration_source_cannot_be_normalized(self) -> None:
+        gate = self.mt.revalidate_prereg()
+        local = next(row for row in gate["revalidated"] if not row["retirement_hops"])
+        local["live_pin_source"] = str(ROOT / "elsewhere" / PREREG_PATH.name)
+        with self.assertRaisesRegex(ValueError, "registration source"):
+            portable_rate({"prereg_revalidated": gate})
 
 
 if __name__ == "__main__":  # pragma: no cover

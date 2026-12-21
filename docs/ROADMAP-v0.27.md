@@ -9,17 +9,24 @@
    publication. The [release study](RELEASE-SHADOW.md) measured over
    six hours for the green attempt. Sixty-six matching outcomes give
    rapid feedback. The [exact analogy lookup](ANALOGY-COST.md) matched
-   the full reference for all 45 tests in the affected module. Measure
-   actual dependencies and WRITE cost. Use same-revision comparisons
+   the full reference for all 45 tests in the affected module. A
+   [real WRITE](WRITER-PROFILE.md) exposed duplicate matcher loads.
+   [Single-pass rendering](SHAPE-PROBE.md) preserved every selected
+   tree. [Reusing a small report](REUSE-PROBE.md) saved only 42 ms
+   per hit. Next price a batch of isolated writer tests with side
+   effects, including refusals and rollback. Use same-revision comparisons
    and require the complete gate until a separate policy review.
 2. **Natural dialogue and external knowledge, active.** The
    [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.
    Shared code now solves both. The A10 fix leaves seven definite
    scanner misses out of 96. Keep entity identity, vocabulary, formulas
-   and exact verification outside the learned core. On two inspected
-   follow-up sets, nine of sixteen definite edits work. Next freeze a
-   new collection by speaker and construction before changing the reader.
-   Include mixed requests and measure clarifications and wrong offers.
+   and exact verification outside the learned core. The [new study](FOLLOW-UP-RESULTS.md)
+   found two seed-dependent wins for the released binder. A tiny
+   withdrawal reader lost to the contextual rule. On another writer,
+   the guard tied its control at four of eight definite edits. Next
+   separate failures of reference, edit scope and arithmetic. Measure
+   second-turn recovery when a clarification uses the speaker's words.
+   Freeze unseen constructions before further fitting.
 3. **Transfer, first pilot complete.** [Shared episodes](PAIRED-EPISODES.md)
    distinguish intended from achieved state. [Bidirectional trials](TRANSFER-RESULTS.md)
    favor pairing over broken correspondences at zero target labels.
