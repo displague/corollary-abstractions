@@ -206,6 +206,7 @@ class QuantityMemory:
         self._records = {}
         self._last = None
         self._focus = None
+        self.projection = None
         self._explanation = ""
         self.interrupt()
 
@@ -292,6 +293,8 @@ class QuantityMemory:
         units = _value(n, rate.unit)
         self._explanation = _explain(rate, span, units)
         if hypothetical:
+            # Hand the exact inputs to the session without asserting a trip.
+            self.projection = (topic, rate, span)
             return f"At {rate} for {span}, that would be {units}."
         if record.confirmed:
             return f"That's {units} in {span} at {rate}."
@@ -307,6 +310,7 @@ class QuantityMemory:
 
     def reply(self, text):
         self._explanation = ""
+        self.projection = None
         text = " ".join(text.casefold().replace("’", "'").split())
         asks = text.rstrip("!.").endswith("?")
         text = text.replace("i'll ", "i will ").rstrip(" .?!")

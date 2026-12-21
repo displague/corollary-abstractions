@@ -72,3 +72,27 @@ commitment, including claims made in future tense. Expect first-person
 offers to help draft a message to remain available. Keep the original
 failure visible in the captured replay. This guard cannot validate
 arbitrary prose.
+
+## Preserve the working example across hypothetical edits
+
+At `3e6fe8f` a 50-mile daily rate over 50 days gave 2500 miles,
+then all three subsequent changes went to the prose model. They
+did so even with the correct number visible in the history.
+
+Predictions before testing the revised path
+
+* Counting whole days off numbered 3, 6, …, 48 leaves 34 walking
+  days and 1700 miles. Rounding 50/3 or treating every third day
+  as a rest after three full walking days gives the wrong result.
+* Undoing the schedule and halving the daily distance gives 1250.
+  Keeping that rate while halving 50 days gives 625. The original
+  rate would give 1250 in 25 days. Inspect both coordinates because
+  two different edits can have the same total.
+* The original report, if any, must remain unchanged. A new
+  calculation should own subsequent undo. An invalid compound edit
+  must not silently commit its first clause.
+* Check the calendar calculation against explicit enumeration and
+  the original constant-rate path. Freeze before opening six more
+  dialogues from a writer without access to these examples. Expect
+  at least one miss on different wording. Keep post-inspection
+  regressions separate from the first replay.

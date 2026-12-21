@@ -20,6 +20,7 @@ import local_dialogue
 from natural_chat import Conversation, UNDO, describe_change, plan
 from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
+from rate_scenario import Scenario
 from scale_chat import explain
 from scale_reader import VERBS
 
@@ -75,6 +76,7 @@ class Chat:
         self.identity = Identity()
         self.comparison = None
         self.rates = QuantityMemory()
+        self.scenario = None
         self.recent = []
         self.basis = ""
         self.trip_factor = None
@@ -224,6 +226,9 @@ class Chat:
         if person:
             return person
         if key in {"what were we talking about", "where were we", "what were we working on"}:
+            if self.scenario:
+                return Answer(f"We were considering {self.scenario.topic}. " + self.scenario.current.describe(),
+                              self.scenario.current.explain())
             last = self.scale.last
             subject = ""
             if last:
@@ -283,12 +288,19 @@ class Chat:
             self.rates.interrupt()
             self.scale.interrupt()
             return direct
+        if self.scenario:
+            change = self.scenario.reply(key)
+            if change:
+                self.scale.interrupt()
+                self.rates.interrupt()
+                return Answer(change, self.scenario.basis)
         _, before = self.rates.current()
         trip = key in {"how far would that be", "how about my distance"}
         amount = self.rates.reply("what about my distance?" if trip else raw)
         if amount:
             self.scale.interrupt()
-            if self.rates.current()[1] is not before or not self.rates.why():
+            self.scenario = Scenario(*self.rates.projection) if self.rates.projection else None
+            if self.scenario or self.rates.current()[1] is not before or not self.rates.why():
                 self.trip_factor = self.comparison = None
             if self.trip_factor and key in {"what about my distance", "what about my mileage"}:
                 amount = (f"The speed example used distance × {self.trip_factor}. "
@@ -296,10 +308,15 @@ class Chat:
             return Answer(amount, self.rates.why() or "I'm going by what you told me in this chat.")
         self.rates.interrupt()
         if trip or re.fullmatch(r"(?:what about|what was|what is|what's) my (?:distance|mileage)|"
-                        r"how far (?:did|have) i \w+", key):
+                        r"(?:how far|how many (?:miles|kilometres|kilometers|pages)) "
+                        r"(?:did|have) i (?:(?:actually|really) )?\w+", key):
             self.scale.interrupt()
+            if self.scenario:
+                return Answer("I have a hypothetical example, but I don't have a report of what you actually did.")
             return Answer("I don't have that trip yet. What was your average rate and for how long?")
         if self._scaling(key):
+            if key not in {"compare", "laws", "formulas", "what formulas do you know"}:
+                self.scenario = None
             return self._calculate(raw, key)
         self.scale.interrupt()
         if key in {"yes", "yeah", "y", "no", "nope", "n", "correct", "that's right", "neither"}:
