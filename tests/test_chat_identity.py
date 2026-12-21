@@ -65,7 +65,7 @@ class IdentityTests(unittest.TestCase):
 
     def test_ordinary_statements_and_other_people_are_not_names(self):
         for message in (
-            "I'm a runner.", "I'm an engineer.", "I'm Happy", "I'm tired.",
+            "I'm Happy", "I'm tired.",
             "I am Unknown.", "I'm Running.", "I'm a bit lost.", "I'm Sam?",
             "Her name is Chris.", "I didn't say call me Sue.", "Call me at 5.",
             "If my name is Leo, what would you call me?", "My name is Jo\x1b[0m",
@@ -75,6 +75,79 @@ class IdentityTests(unittest.TestCase):
                 chat = Identity()
                 self.assertIsNone(chat.reply(message))
                 self.assertEqual(chat.summary(), "")
+
+    def test_typo_changes_the_record_and_spelling_after_distractors(self):
+        # Development regression from the first published unseen case.
+        chat = self.chat
+        chat.reply("Hi, my name's Lena.")
+        self.assertIn("Lina", chat.reply("Oops, I mistyped that. It's Lina."))
+        self.assertIn("Lina", chat.reply("How do you spell my name?"))
+        for turn in ("What's your name?", "I like climbing.", "Hi.", "I'm a runner."):
+            chat.reply(turn)
+        self.assertIn("Lina", chat.reply("Could you spell my name?"))
+        self.assertIn("Lina", chat.summary())
+        self.assertNotIn("Lena", chat.summary())
+        self.assertNotIn("Lina", Identity().reply("How do you spell my name?"))
+
+    def test_typo_requires_a_live_name_exchange(self):
+        chat = self.chat
+        chat.reply("Call me Mali.")
+        self.assertIn("Malia", chat.reply("Sorry, I misspelled my name. It's Malia."))
+        self.assertEqual(chat.name, "Malia")
+        self.assertIsNone(chat.reply("Oops, I mistyped that. It's Malia?"))
+        self.assertIsNone(chat.reply("I ran 10 miles yesterday."))
+        self.assertIsNone(chat.reply("I mistyped that. It's Monday."))
+        self.assertEqual(chat.name, "Malia")
+        self.assertIsNone(Identity().reply("Oops, I mistyped that. It's Mira."))
+
+    def test_courtesy_and_role_are_grounded_in_user_statements(self):
+        # Development regression from the second published unseen case.
+        chat = self.chat
+        self.assertIn("Corollary", chat.reply("Hey, what should I call you?"))
+        self.assertIn("don't know", chat.reply("Do you know what I do for a living?"))
+        self.assertIn("baker", chat.reply("I'm a baker."))
+        self.assertIn("I'm a baker", chat.summary())
+        self.assertIn("You said", chat.summary())
+        self.assertEqual(chat.name, "")
+        self.assertIn("I'm a baker", chat.reply("What do I do for a living?"))
+        self.assertIn("Corollary", chat.reply("Hello, what can I call you?"))
+
+    def test_descriptions_do_not_imply_employment(self):
+        chat = self.chat
+        chat.reply("Call me Bo.")
+        for description in ("I'm a runner", "I'm an engineer", "I am a long-distance swimmer"):
+            with self.subTest(description):
+                self.assertIn(description, chat.reply(description))
+                self.assertIn(description, chat.summary())
+                self.assertIn("don't know", chat.reply("What's my job?"))
+                self.assertEqual(chat.name, "Bo")
+        self.assertIn("I work as a violin maker", chat.reply("I work as a violin maker."))
+        chat.reply("I'm an amateur cyclist.")
+        self.assertIn("I work as a violin maker", chat.reply("What's my occupation?"))
+        self.assertIn("amateur cyclist", chat.summary())
+        self.assertIn("violin maker", chat.summary())
+        self.assertEqual(chat.name, "Bo")
+        chat.reply("Forget my job.")
+        self.assertTrue(chat.forgetting)
+        self.assertNotIn("violin maker", chat.summary())
+        self.assertIn("don't know", chat.reply("What do I do for work?"))
+        self.assertEqual(chat.name, "Bo")
+
+    def test_no_role_from_rates_moods_questions_or_unrelated_claims(self):
+        chat = self.chat
+        chat.reply("I'm a sailor.")
+        previous = chat.summary()
+        for turn in (
+            "I'm a little tired.", "I am a bit worried.", "I'm an hour late.",
+            "I'm a distance runner that can run 20 miles per day.", "I am a mile away.",
+            "I'm a runner at 6 mph.", "I'm a runner who jogs.", "I'm a runner and swimmer.",
+            "I'm a pilot?", "I'm not a pilot.", "If I were a pilot, would that matter?",
+            "They are a pilot.", "I might be an engineer.", "I'm a fan of films.",
+            "I am a cyclist. I like trains.", "I work as a " + "x" * 150,
+        ):
+            with self.subTest(turn):
+                self.assertIsNone(chat.reply(turn))
+                self.assertEqual(chat.summary(), previous)
 
     def test_negations_alternatives_and_phone_calls_cannot_change_identity(self):
         for message in (

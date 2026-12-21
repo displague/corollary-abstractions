@@ -3,7 +3,9 @@
 Predictions before testing: a prompt about what to call me should leave the
 speaker's chosen name intact. Using capitalization alone would turn moods
 and roles into names. A tentative introduction needs immediate confirmation,
-and a correction on another topic must not rename anyone.
+and a correction on another topic must not rename anyone. In follow-up
+development, expect an explicit typo fix to survive unrelated turns. A
+quoted self-description alone should leave employment uncertain.
 """
 
 import re
@@ -25,6 +27,23 @@ _MY_NAME = re.compile(
     r"(?:remind me )?what we decided to call me|remind me (?:of )?my name)", re.I)
 _YOUR_NAME = re.compile(
     r"(?:and )?(?:(?:what's|what is) your name|what (?:can|do|should|shall) i call you)", re.I)
+_PREFACE = re.compile(r"^(?:hi|hello|hey|please|excuse me)[, ]+", re.I)
+_SPELL = re.compile(
+    r"(?:how (?:do you|did i) spell my name|how is my name (?:spelled|spelt)|"
+    r"(?:(?:can|could|would) you (?:please )?)?spell my name)", re.I)
+_TYPO = re.compile(
+    rf"(?:(?:oops|sorry|actually)[, ]+)?(?:i (?:mistyped|misspelled) (?:that|it|my name)|"
+    rf"(?:a )?typo)[.,] (?:it(?:'s| is)|i meant|my name is) ({_NAME})", re.I)
+_WORK_QUERY = re.compile(
+    r"(?:what do i do for (?:a living|work)|what(?:'s| is) my (?:job|occupation)|"
+    r"do you (?:know|remember) what (?:i do for (?:a living|work)|my (?:job|occupation) is))", re.I)
+_ROLE = re.compile(
+    rf"(?:i'm|i am|(?P<work>i work as|i earn my living as)) an? "
+    rf"(?P<description>{_WORD}(?: {_WORD}){{0,2}})", re.I)
+# Quoted fragments only. Leave clauses, quantities and degree phrases alone.
+_NOT_ROLE = re.compile(
+    r"\b(?:bit|little|lot|few|couple|and|but|for|from|of|on|at|with|who|that|can|"
+    r"per|daily|mph|kph|km|miles?|pages?|minutes?|hours?|days?|weeks?)\b", re.I)
 _LIKE = re.compile(
     rf"(?P<edit>actually[, ]+)?i (?P<verb>like|love|enjoy|prefer) "
     rf"(?P<item>{_WORD}(?: {_WORD}){{0,5}}?)(?P<instead> instead)?", re.I)
@@ -52,6 +71,8 @@ class Identity:
     def __init__(self):
         self.name = ""
         self.forgetting = False
+        self._description = ""
+        self._work = ""
         self._likes = []
         self._naming = False
         self._suggested = ""
@@ -59,8 +80,13 @@ class Identity:
 
     def summary(self) -> str:
         parts = [f"You asked me to call you {self.name}."] if self.name else []
+        parts.extend(self._quoted(item) for item in (self._description, self._work) if item)
         parts.extend(f"You {item}." for item in self._likes)
         return " ".join(parts)
+
+    @staticmethod
+    def _quoted(statement):
+        return f'You said "{statement}."'
 
     def _use(self, name):
         name = re.sub(r" (?:instead|please)$", "", name, flags=re.I)
@@ -84,10 +110,22 @@ class Identity:
         text = text.rstrip(".!?")
         key = text.casefold()
 
-        if _YOUR_NAME.fullmatch(text):
+        query = _PREFACE.sub("", text)
+        if _YOUR_NAME.fullmatch(query):
             return "You can call me Corollary."
-        if _MY_NAME.fullmatch(text):
+        if _WORK_QUERY.fullmatch(query):
+            if self._work:
+                return self._quoted(self._work)
+            if self._description:
+                return self._quoted(self._description) + " I don't know whether that's your job."
+            return "I don't know what you do for a living yet."
+        spell = _SPELL.fullmatch(query)
+        if spell or _MY_NAME.fullmatch(query):
             self._naming = True
+            if spell and self.name:
+                if self.name.isascii() and self.name.isalpha():
+                    return f"{self.name}, spelled {'-'.join(self.name.upper())}."
+                return f"I have it as {self.name}."
             if self.name:
                 return f"You asked me to call you {self.name}."
             return "I don't have a name for you in this chat. What should I call you?"
@@ -98,13 +136,28 @@ class Identity:
         if question and not key.startswith(("can you call me ", "could you call me ")):
             return None
 
-        if key.removeprefix("please ") in {"forget my name", "forget my preferences"}:
+        if key.removeprefix("please ") in {
+            "forget my name", "forget my preferences", "forget my job", "forget my role",
+        }:
             self.forgetting = True
             if key.endswith("name"):
                 self.name = ""
                 return "I've cleared your name from this chat."
+            if key.endswith(("job", "role")):
+                self._description = self._work = ""
+                return "I've cleared your role and work details from this chat."
             self._likes.clear()
             return "I've cleared your preferences from this chat."
+
+        if role := _ROLE.fullmatch(text):
+            description = role["description"]
+            if len(description) > 60 or _UNSURE.search(description) or _NOT_ROLE.search(description):
+                return None
+            if role["work"]:
+                self._work = text
+            else:
+                self._description = text
+            return self._quoted(text) + " What's that like for you?"
 
         if match := _INTRO.fullmatch(text) or _EXPLICIT.fullmatch(text):
             # "I go by ..." also describes transportation.
@@ -116,6 +169,8 @@ class Identity:
         if suggested and key in {"yes", "yeah", "sure", "that's right"}:
             return self._use(suggested)
         if naming:
+            if self.name and (typo := _TYPO.fullmatch(text)):
+                return self._use(typo[1])
             correction = re.fullmatch(
                 rf"(?:(?:actually|no)[, ]+it's |(?:(?:actually|no)[, ]+)?"
                 rf"(?:let's go with |i meant ))({_WORD})", text, re.I)
