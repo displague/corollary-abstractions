@@ -9,7 +9,7 @@ v0.26.0 checkout predates this interface.
 
 | Ask or say | What supplies the answer |
 |---|---|
-| “Call me Jo.” “What do you remember about me?” | A session record of volunteered names, preferences and supported activity reports. |
+| “Call me Jo.” “What do you remember about me?” | A session record of volunteered names, self-descriptions, preferences and supported activity reports. |
 | “I can run 20 miles a day.” “I've been running for 3 days. How far have I travelled?” | A rate and interval with exact arithmetic. Ability alone leaves the result conditional. Answer the confirmation immediately if it was your actual average. |
 | “What's density?” “How are speed and density related?” | Named entries in the authored library and the roles and exponents in parsed formulas. |
 | “If distance doubles, how does speed change?” | A symbolic reading and, when installed, a tiny learned proposal over the same anonymous cues. One calculator executes the accepted interpretation. |
@@ -18,6 +18,14 @@ v0.26.0 checkout predates this interface.
 | Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
 
 ### What gets remembered
+
+Try “I'm a baker.” Then ask “What do I do for a living?” I can quote
+the description you gave me. I need a direct statement about work to
+know you do it for a living. You can correct a misspelling on the
+next turn or give me a new name at any time with “Call me …”.
+`forget my name`, `forget my job` and `forget my preferences` clear
+the corresponding records and the recent text available to local chat.
+Up to four preferences are kept. To clear all records, use `reset`.
 
 The session holds one interval per activity for running, walking, cycling,
 driving and reading. It can convert minutes and hours, or days and weeks.
@@ -116,6 +124,8 @@ correction model and the confirmation rule used here.
   or unit conversions. A missed adjective, an ambiguous pronoun or an
   unrecognized condition can still change the answer. Unmentioned inputs
   stay fixed. Ask “why” for the assumptions behind a calculation.
+- “What was the last multiplier?” restates the most recent accepted
+  scaling result. A pending suggestion cannot replace that answer.
 
 ## Change your mind without starting over
 

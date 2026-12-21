@@ -46,3 +46,20 @@ answer is determined. Expect at least one miss on varied wording even
 with local conversation enabled. Compare to a fresh session per turn.
 Do not fit this second sample in this change. Keep the two samples and
 the user's motivating example separate.
+
+## Follow-up after publishing the second sample
+
+Keep the scored version at `59a5f04` and its captures at `d9673a9`.
+For the next change, treat those six cases as development examples.
+Test whether a corrected name and an explicitly stated occupation
+survive four unrelated exchanges and disappear on reset. A claim
+of firsthand experience from a generator must not count as knowledge.
+Check direct recall of an accepted calculation against its stored factor.
+
+Get a third, independent writer to supply six short conversations
+without seeing previous probes or implementations. Freeze code before
+opening the questions. Compare offline, local and a fresh local session
+per turn. Expect local history to help informal conversation. Predict
+at least one whole-exchange failure on fresh language. Treat invented
+personal details about either participant as failures even if the final
+answer is fluent. Do not pool these results with the previous samples.

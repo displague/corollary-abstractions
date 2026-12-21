@@ -86,6 +86,19 @@ class LocalConversationTests(TestCase):
                 self.prepare(message=dict(self.msg, content=content))
                 self.assertEqual(self.ask(), content)
 
+    def test_generated_prose_cannot_make_common_firsthand_or_memory_claims(self):
+        for content in ("I love hiking too!", "My childhood was fun.", "I grew up there.",
+                        "I’ve tried that dish.", "I can see your desk.", "I’ll remember your address.",
+                        "Sure. I'll call you Mo.", "I lived in Venice.", "My name is Morgan.",
+                        "I like running in the rain.", "I can hear what you're saying."):
+            with self.subTest(content):
+                self.prepare(message=dict(self.msg, content=content))
+                self.assertIsNone(self.ask())
+        for content in ("I'd suggest a walk.", "I can't see your room.", "That sounds interesting.",
+                        "My name is Corollary.", "I can see your point."):
+            self.prepare(message=dict(self.msg, content=content))
+            self.assertEqual(self.ask(), content)
+
     def test_protocol_failures_never_echo_raw_response(self):
         for change in ({"done": 1}, {"done_reason": "length"}, {"model": "other"},
                        {"error": "private"}, {"message": "private"}):

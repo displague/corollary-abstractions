@@ -24,8 +24,7 @@
    hypothetical intervals explicit references that a reply can cite.
    Check a generated claim against the facts before presenting it.
    Evaluate on fresh wording before changing the learned core.
-   The
-   [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.
+   The [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.
    Shared code now solves both. The A10 fix leaves seven definite
    scanner misses out of 96. Keep entity identity, vocabulary, formulas
    and exact verification outside the learned core. The [new study](FOLLOW-UP-RESULTS.md)

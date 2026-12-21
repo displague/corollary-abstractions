@@ -183,6 +183,37 @@ class SessionTests(unittest.TestCase):
         self.say("Talk about birds.")
         self.assertEqual(respond.call_count, 2)
 
+    def test_restate_last_accepted_factor_with_matching_subject(self):
+        self.say("If speed doubles and mass stays fixed what happens to kinetic energy?")
+        self.say("Sorry, I meant triple the speed. Same mass.")
+        self.assertIn("9 times", self.say("How many times the original energy is that?"))
+        self.assertIn("9", self.say("Why?"))
+        self.assertNotIn("9 times", self.say("How many times the original density is that?"))
+        self.say("reset")
+        self.assertNotIn("9 times", self.say("What was the last multiplier?"))
+
+    @patch("local_dialogue.respond")
+    def test_self_knowledge_does_not_require_generated_prose(self, model):
+        self.say("local on")
+        self.assertIn("Hi", self.say("Hello there!"))
+        self.assertIn("software", self.say("So, where did you grow up?"))
+        self.assertIn("can't see", self.say("Can you see my desk?"))
+        self.assertIn("session", self.say("Will you remember this tomorrow?"))
+        self.assertIn("reset", self.say("How long do you remember my name?"))
+        model.assert_not_called()
+
+    def test_personal_recall_after_four_distractors(self):
+        self.say("Hi, my name's Lena.")
+        self.say("Oops, I mistyped that. It's Lina.")
+        self.say("I'm a baker.")
+        for message in ("What is density?", "How are speed and density related?", "Thanks", "Hello"):
+            self.say(message)
+        self.assertIn("Lina", self.say("What is my name?"))
+        self.assertIn("baker", self.say("So what have you learned about me?"))
+        self.say("reset")
+        self.assertNotIn("baker", self.say("What have you learned about me?"))
+        self.assertNotIn("Lina", self.say("What is my name?"))
+
     def test_no_install_both_public_commands(self):
         outputs = []
         for entry in ("chat.py", "experiments/scale_chat.py"):

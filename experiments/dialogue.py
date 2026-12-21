@@ -17,7 +17,7 @@ import re
 import chat_library
 from chat_identity import Identity
 import local_dialogue
-from natural_chat import Conversation, UNDO, plan
+from natural_chat import Conversation, UNDO, describe_change, plan
 from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
 from scale_chat import explain
@@ -73,7 +73,6 @@ class Chat:
 
     def _clear(self):
         self.identity = Identity()
-        self.role = ""
         self.comparison = None
         self.rates = QuantityMemory()
         self.recent = []
@@ -98,7 +97,7 @@ class Chat:
                 (LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."))
 
     def _memory(self):
-        facts = [self.identity.summary(), self.role, self.rates.summary()]
+        facts = [self.identity.summary(), self.rates.summary()]
         return " ".join(filter(None, facts))
 
     def _status(self):
@@ -111,6 +110,8 @@ class Chat:
                 "I keep this session in memory until you reset or exit.")
 
     def _personal(self, raw, key):
+        key = re.sub(r"^(?:(?:hey|hello|hi|so|and|well|please)[, ]+)+"
+                     r"(?=who |what |do |are |can |where |how |will |have )", "", key)
         if key in {"who are you", "what are you", "what's your name", "what is your name",
                    "tell me about yourself", "introduce yourself"}:
             return Answer(INTRO)
@@ -120,22 +121,30 @@ class Chat:
                    "what model are you", "what are your limits", "what are your limitations",
                    "are you using a model", "what model are you using", "can you make mistakes"}:
             return Answer(self._status() + " I can misread a question even when the math checks out.")
-        if re.fullmatch(r"(?:can you (?:see|hear|track) me|can you see my (?:screen|location)|"
+        if re.fullmatch(r"(?:(?:can|do) you (?:see|hear|track|watch) (?:me|my .+|what (?:i'm|is|i am) .+)|"
+                        r"do you have access to (?:my|the) .+|"
                         r"where am i|what can you see|(?:do you know|can you tell(?: me)?) where i am)"
                         r"(?: right now| now)?", key):
             return Answer(SELF)
+        if re.fullmatch(r"(?:are you (?:a )?(?:real person|person|human|alive|conscious|sentient)|"
+                        r"do you have (?:a body|feelings|emotions|a family|a childhood)|"
+                        r"where (?:were you born|did you grow up|do you live)|"
+                        r"have you (?:ever |personally ).+|do you (?:feel|experience) .+)", key):
+            return Answer("I'm software. I can reason about what you describe, "
+                          "but I don't have a body or personal experiences.")
+        if re.fullmatch(r"(?:(?:can|will|do) you remember .*(?:next time|next chat|tomorrow)|"
+                        r"how long (?:can|will|do) you remember .+|"
+                        r"do you remember (?:our|my) (?:previous|last|other) (?:chat|conversation))", key):
+            return Answer("I keep information during this session. I start fresh after reset or exit.")
         if re.fullmatch(r"(?:what (?:do you (?:know|remember)(?: about me)?|have i told you"
-                        r"(?: about myself)?|did i tell you)|who am i|do you remember me)", key):
+                        r"(?: about myself)?|did i tell you|have you (?:learned|remembered) about me)"
+                        r"(?: so far)?|who am i|do you remember me)", key):
             return Answer(self._memory() or "I don't have any personal details from you in this session.",
                           "I used what you've told me in this chat. I can't verify it independently.")
         if re.fullmatch(r"do you (?:still )?(?:remember|know) (?:my .+|what .+ i .+)", key) and not self._memory():
             return Answer("I don't have any personal details from you in this session.")
         if key in {"what did i just say", "what was my last message", "what did i say last"}:
             return Answer(f'You said "{self.recent[-1][0]}"' if self.recent else "This is your first message.")
-        role = re.fullmatch(r"i(?:'m| am) (an? (?:[a-z-]+ ){0,2}(?:runner|walker|cyclist|reader|driver))", key)
-        if role and not raw.rstrip("!.").endswith("?"):
-            self.role = f"You said you're {role[1]}."
-            return Answer("Got it. How's that going for you?")
         if re.fullmatch(r"(?:hey|hi|hello|good (?:morning|afternoon|evening))(?: there| corollary)?", key):
             return Answer("Hi" + (f", {self.identity.name}" if self.identity.name else "") + ". What's on your mind?")
         if re.fullmatch(r"(?:(?:hey|hi|hello)[, ]+)?(?:can|could) we (?:just )?(?:talk|chat)"
@@ -221,6 +230,21 @@ class Chat:
                 label = plan(last) if last.changes else f"{last.output} with no changes"
                 subject = f"Our last example was {label}."
             return Answer(" ".join(filter(None, (self._memory(), subject))) or "We're just getting started.")
+        recall = re.fullmatch(
+            r"(?:what was (?:the|our|that) (?:last )?(?:factor|multiplier|scaling result)|"
+            r"how many times (?:the|its) original(?: (?P<subject>[a-z ]+?))? (?:is|was) (?:that|it))",
+            key,
+        )
+        if recall:
+            last, steps = self.scale.last, self.scale.steps
+            if not last:
+                return Answer("I don't have a scaling result in this chat yet.")
+            subject = recall["subject"]
+            if subject and subject not in {"amount", "value", "result"} and not (
+                    self.scale.lexicon.get(subject) == last.output or last.output.endswith(" " + subject)):
+                return Answer(f"The last scaling result I have is for {last.output}. "
+                              "I need a separate example for that quantity.")
+            return Answer(describe_change(steps), explain(steps))
         projection = re.fullmatch(r"(?:what (?:would|is|was)|what's|how far (?:is|would)) "
                                   r"(twice|double|triple|half) my (distance|mileage|total)(?: be)?", key)
         if projection or (self.trip_factor and key in {
