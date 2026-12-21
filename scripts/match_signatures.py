@@ -820,10 +820,10 @@ def render_skeleton(node: tuple, slot_class: dict[str, str] | None = None) -> st
                 return f"?{idx}"
             return f"?{idx}:{slot_class.get(n[1], 'V')}"
         head = n[1]
-        inner = ", ".join(render(a) for a in n[2])
         if kind == "rel":
             lhs, rhs = (render(a) for a in n[2])
             return f"{lhs} {head} {rhs}"
+        inner = ", ".join(render(a) for a in n[2])
         if kind == "op":
             return f"{head}({inner})"
         return f"{head}⟨{inner}⟩"

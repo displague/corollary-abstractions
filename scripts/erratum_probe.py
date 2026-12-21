@@ -510,7 +510,7 @@ def build(repo_root: Path, sessions_dir: Path, plant_path: Path,
             "`harness`, `serve_chat` and the resolver are read as code, not as "
             "inputs -- and that is deliberate rather than an omission: those "
             "are exactly what `window.capability_flips` measures by pin, and "
-            "two of them moved in this window. A provenance hash over a module "
+            f"{len(win['capability_flips']['pins_that_moved'])} pins moved in this window. A provenance hash over a module "
             "the artifact separately reports as changed would say the same "
             "thing twice and pin neither."
         ),

@@ -48,6 +48,11 @@ PREREG_PATH = ROOT / "experiments" / "transliteration_prereg.json"
 RETIRED_PREREG = ROOT / "experiments" / "realization_prereg.json"
 DIFF_PATH = ROOT / "experiments" / "transliteration_served_diff.json"
 TASKS_PATH = ROOT / "experiments" / "throughput_tasks.json"
+PARSER_HOPS = [
+    "experiments/exact_literals_prereg.json",
+    "experiments/big_op_disclosure_prereg.json",
+    "experiments/single_pass_relations_prereg.json",
+]
 
 RETIRED_DIGEST = (
     "65fead2f47b6a2cea068cf2ee76db89e6e1bf0fcc7ab57220cdac328be05b599")
@@ -199,6 +204,11 @@ class SuccessorPreregTests(unittest.TestCase):
         without an amendment to cite would be a test edited to make a change
         pass, so the amendment is named in this docstring and exists in that
         file's `amendments` array.
+
+        Re-aimed 2026-12-21 UTC by
+        `big_op_disclosure.prereg.v1.amendment.single-pass-relations-2026-12-21`.
+        The relation renderer lives in the same file. Follow the new hop
+        after both earlier ones and still require the live digest to match.
         """
         import prereg_pins
 
@@ -208,12 +218,22 @@ class SuccessorPreregTests(unittest.TestCase):
             self.doc, row, prereg_path="experiments/transliteration_prereg.json"
         )
         self.assertEqual(_sha256_lf(ROOT / row["path"]), live["sha256_lf"])
-        self.assertEqual(
-            live["source"], "experiments/big_op_disclosure_prereg.json",
-            "the parser chain must end at the pin the LAST amendment named — "
-            "ROADMAP-v0.25 §2's big-op-disclosure-2026-09-01, which retired "
-            "§4b's exact-literals pin in turn",
-        )
+        self.assertEqual(live["hops"], PARSER_HOPS)
+        self.assertEqual(live["source"], PARSER_HOPS[-1])
+
+    def test_the_relation_renderer_retirement_preserves_the_disclosure_pin(self):
+        before, after = [json.loads((ROOT / path).read_text(encoding="utf-8"))
+                         for path in PARSER_HOPS[-2:]]
+        old, = before["frozen"]
+        new, = after["frozen"]
+        self.assertEqual(old["sha256_lf"],
+                         "77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869")
+        self.assertEqual(new["supersedes"]["sha256_lf"], old["sha256_lf"])
+        self.assertNotEqual(new["sha256_lf"], old["sha256_lf"])
+        marker = old["retired_for_future_comparisons"]
+        self.assertEqual(new["supersedes"]["retired_by"],
+                         before["prereg_id"] + ".amendment." + marker["amendment"])
+        self.assertEqual(new["recorded"], marker["dated"])
 
     def test_it_names_the_digest_it_supersedes(self) -> None:
         row = {r["role"]: r for r in self.doc["frozen"]}["parser"]
@@ -558,58 +578,40 @@ class RegisteredRunRefusalTests(unittest.TestCase):
 
         Rebuilt 2026-09-01 for the third hop
         (`exact_literals.prereg.v1.amendment.big-op-disclosure-2026-09-01`).
-        The chain is now transliteration -> exact_literals -> big_op_disclosure,
-        and the pin that DECIDES is the one at the end, so that is the one this
-        fixture corrupts. Corrupting the middle would prove nothing, which is
-        the same reason the lexicon test above says its own row is the live
-        one. Both hops are built inside the temp root, so the walk really
-        walks two of them rather than being cut short.
+        Extended 2026-12-21 UTC for
+        `big_op_disclosure.prereg.v1.amendment.single-pass-relations-2026-12-21`.
+        Build every declared hop inside the temporary root. Check the
+        writer first with the intact chain, then corrupt only its endpoint.
         """
         import prereg_pins
+        from unittest.mock import patch
 
         prereg = json.loads(PREREG_PATH.read_text(encoding="utf-8"))
-        middle = json.loads(
-            (ROOT / "experiments" / "exact_literals_prereg.json").read_text(
-                encoding="utf-8"))
-        end = json.loads(
-            (ROOT / "experiments" / "big_op_disclosure_prereg.json").read_text(
-                encoding="utf-8"))
         row = {r["role"]: r for r in prereg["frozen"]}["parser"]
         self.assertIn("retired_for_future_comparisons", row)
-        self.assertIn(
-            "retired_for_future_comparisons",
-            {r["role"]: r for r in middle["frozen"]}["parser"],
-            "the middle hop must itself be retired or this fixture is not "
-            "exercising a two-hop walk",
-        )
-
-        # A chain whose TERMINAL parser pin is corrupt. Resolution must follow
-        # the chain all the way TO it, so the tree is then compared against a
-        # digest that cannot match — i.e. the retirement did not stop the check.
-        for live in end["frozen"]:
-            if live["role"] == "parser":
-                live["sha256_lf"] = "0" * 64
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "experiments").mkdir()
-            prereg["amendments"][0]["successor_prereg"]["path"] = (
-                "experiments/corrupt_middle.json")
-            for entry in middle["amendments"]:
-                entry["successor_prereg"]["path"] = "experiments/corrupt_end.json"
-            (root / "experiments" / "corrupt_middle.json").write_text(
-                json.dumps(middle), encoding="utf-8")
-            (root / "experiments" / "corrupt_end.json").write_text(
-                json.dumps(end), encoding="utf-8")
+            for path in PARSER_HOPS + [entry["path"] for entry in prereg["frozen"]]:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes((ROOT / path).read_bytes())
+            with patch.object(prereg_pins, "REPO_ROOT", root):
+                self.assertEqual(self.mt.revalidate_prereg()["verdict"], "HOLDS")
+                terminal = root / PARSER_HOPS[-1]
+                end = json.loads(terminal.read_text(encoding="utf-8"))
+                live = {r["role"]: r for r in end["frozen"]}["parser"]
+                self.assertNotIn("retired_for_future_comparisons", live)
+                live["sha256_lf"] = "0" * 64
+                terminal.write_text(json.dumps(end), encoding="utf-8")
+                with self.assertRaises(self.mt.PreregMismatch) as caught:
+                    self.mt.revalidate_prereg()
+                self.assertIn(row["path"], str(caught.exception))
             resolved = prereg_pins.resolve_pin(
                 prereg, row,
                 prereg_path="experiments/transliteration_prereg.json",
                 repo_root=root,
             )
-        self.assertEqual(
-            resolved["hops"],
-            ["experiments/corrupt_middle.json", "experiments/corrupt_end.json"],
-            "the walk must traverse both declared hops, not stop at the first",
-        )
+        self.assertEqual(resolved["hops"], PARSER_HOPS)
+        self.assertEqual(resolved["source"], PARSER_HOPS[-1])
         self.assertEqual(
             resolved["sha256_lf"], "0" * 64,
             "resolution did not follow the retirement to the successor pin",

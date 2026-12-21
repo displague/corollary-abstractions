@@ -41,7 +41,16 @@
         ],
         "retired_by": "exact_literals.prereg.v1.amendment.big-op-disclosure-2026-09-01 / conformance.prereg.amendment.big-op-disclosure-2026-09-01 / amd-2026-09-01-native-population"
       },
-      "why": "The post-disclosure parser. Every chain that reached 26373234 now ends here, which is why one row carries three retirements: they all pin the same file for the same role."
+      "why": "The post-disclosure parser. Every chain that reached 26373234 now ends here, which is why one row carries three retirements: they all pin the same file for the same role.",
+      "retired_for_future_comparisons": {
+        "amendment": "single-pass-relations-2026-12-21",
+        "status": "retired for future comparisons",
+        "dated": "2026-12-21",
+        "read_this_row_as": [
+          "The original digest still identifies the matcher used for the disclosure and the original shape comparison.",
+          "Future comparisons follow the parser row in experiments/single_pass_relations_prereg.json."
+        ]
+      }
     }
   ],
   "non_claims": [
@@ -53,5 +62,34 @@
   "evidence": [
     "tests/test_big_op_disclosure.py — the red-first test. Against the unmodified parser it ran 12 tests with 19 errors and 1 failure, the failure quoting a real committed term: `infotheory.entropy.shannon_entropy was rewritten with no record`.",
     "reports/signature_matches.json — the `parse_rewrites` section, 17 rows."
+  ],
+  "amendments": [
+    {
+      "amendment_id": "big_op_disclosure.prereg.v1.amendment.single-pass-relations-2026-12-21",
+      "dated": "2026-12-21",
+      "dated_basis": "UTC",
+      "design": "docs/SHAPE-PROBE.md",
+      "why": [
+        "The relation branch of render_skeleton now returns before building the discarded argument string. This changes the bytes of scripts/match_signatures.py, which the parser pin covers in full."
+      ],
+      "what_this_retires": [
+        "Only the parser row for scripts/match_signatures.py, LF SHA-256 77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869, retires for future comparisons."
+      ],
+      "artifacts_measured_under_the_retired_pin": {
+        "note": "The disclosure evidence above and the original shape comparison at 6d1615c remain historical readings.",
+        "paths": [
+          "reports/signature_matches.json at 6d1615c",
+          "docs/SHAPE-PROBE.md (original comparison)"
+        ]
+      },
+      "successor_prereg": {
+        "path": "experiments/single_pass_relations_prereg.json",
+        "recorded_in": "the same commit as the change to render_skeleton",
+        "carries": ["the new LF SHA-256 of scripts/match_signatures.py"]
+      },
+      "how_the_tests_change": [
+        "tests/test_transliteration.py checks the new endpoint, preserves the comparison with the actual source, and exercises refusal after corrupting only the terminal parser pin."
+      ]
+    }
   ]
 }

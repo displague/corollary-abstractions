@@ -1,4 +1,4 @@
-"""Controls for the untyped shape probe. No production substitutions."""
+"""Differential checks for the production renderer and untyped probe."""
 import unittest
 
 from experiments import shape_probe as probe
@@ -8,6 +8,54 @@ match = probe.match
 
 def tree(text):
     return match.canonicalize(match.Parser(match.tokenize(text)).parse())
+
+
+def old_render(node, slot_class=None):
+    """Recursive renderer at 6d1615c, including its discarded relation traversal."""
+    indices: dict[str, int] = {}
+
+    def render(n: tuple) -> str:
+        kind = n[0]
+        if kind == "num":
+            return f"{match.format_num(n[1])}"
+        if kind == "slot":
+            idx = indices.setdefault(n[1], len(indices))
+            if slot_class is None:
+                return f"?{idx}"
+            return f"?{idx}:{slot_class.get(n[1], 'V')}"
+        head = n[1]
+        inner = ", ".join(render(a) for a in n[2])
+        if kind == "rel":
+            lhs, rhs = (render(a) for a in n[2])
+            return f"{lhs} {head} {rhs}"
+        if kind == "op":
+            return f"{head}({inner})"
+        return f"{head}⟨{inner}⟩"
+
+    return render(node)
+
+
+class RendererTests(unittest.TestCase):
+    def test_matches_old_renderer_with_and_without_slot_classes(self):
+        for text in ("A", "P = MEET(A, P)", "F(A = B, B = C, A, C) < G(C, B, A)",
+                     "F(1.5 + A, (B < A) = (P > A)) = G(B, P, A)"):
+            node = tree(text)
+            for classes in (None, {}, {"P": "P", "A": "constant"}):
+                with self.subTest(text=text, classes=classes):
+                    self.assertEqual(match.render_skeleton(node, classes),
+                                     old_render(node, classes))
+                    if classes is not None:
+                        ordered = match.typed_resort(node, classes)
+                        self.assertEqual(match.skeleton(node, classes),
+                                         old_render(ordered, classes))
+
+    def test_default_class_and_recurring_slots_across_nested_relations(self):
+        node = tree("F(P = A, A) < G(A, P)")
+        self.assertEqual(match.render_skeleton(node, {"P": "P"}),
+                         "F⟨?0:P = ?1:V, ?1:V⟩ < G⟨?1:V, ?0:P⟩")
+        self.assertEqual(match.render_skeleton(node, {}),
+                         "F⟨?0:V = ?1:V, ?1:V⟩ < G⟨?1:V, ?0:V⟩")
+        self.assertEqual(match.render_skeleton(node), "F⟨?0 = ?1, ?1⟩ < G⟨?1, ?0⟩")
 
 
 class ShapeProbeTests(unittest.TestCase):
