@@ -1,4 +1,4 @@
-"""Standalone timing pair for one complete real WRITE test. No gate changes."""
+"""Standalone timings of one complete real WRITE test. No gate changes."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -20,6 +20,8 @@ import write_stage as writer  # noqa: E402
 
 matcher = writer.match_signatures
 METHOD = "test_every_pipeline_stage_is_recorded_in_order"
+# Ordinary Windows receipt at 8b65686. See docs/WRITER-PROFILE.md.
+REFERENCE_SHA256 = "2b420ea2901db29c2d13ceb76589573d259ac9899bcb2e51456e94e19570e94a"
 
 
 class CapturedCorpus:
@@ -139,6 +141,28 @@ def measure(shadow):
             "matcher_delta": payload["matcher_delta"]}, saved
 
 
+def combined():
+    """One opt-in replay against the saved receipt, with no new baseline."""
+    from experiments import shape_probe
+
+    if shape_probe.match is not matcher:
+        raise RuntimeError("shape probe and writer imported different matchers")
+    calls = 0
+
+    def search(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return shape_probe.shadow(*args, **kwargs)
+
+    with patch.object(matcher, "shape_resort", search):
+        result, saved = measure(True)
+    if sha256(saved).hexdigest() != REFERENCE_SHA256:
+        raise ValueError("combined receipt differs from the ordinary Windows reference")
+    if calls != 12778 or result["corpora"] != {"parsed": 28, "reused": 27}:
+        raise ValueError(f"unexpected combined counts: {calls}, {result['corpora']}")
+    return dict(result, shape_searches=calls)
+
+
 def arrangement_census():
     """Count candidate orderings without constructing or rendering them."""
     selected = defaultdict(int)
@@ -167,8 +191,11 @@ def main():
     if sys.argv[1:] == ["--census"]:
         print(json.dumps(arrangement_census()))
         return
+    if sys.argv[1:] == ["--combined"]:
+        print(json.dumps({"combined": combined()}))
+        return
     if sys.argv[1:]:
-        raise SystemExit("usage: writer_profile.py [--census]")
+        raise SystemExit("usage: writer_profile.py [--census | --combined]")
     baseline, original = measure(False)
     print(json.dumps({"baseline": baseline}), flush=True)
     shadow, replay = measure(True)
