@@ -10,8 +10,8 @@ def utterances(recent):
 
 
 class References:
-    def __init__(self, results):
-        self.directory = results / "reference-context"
+    def __init__(self, results, name="reference-context"):
+        self.directory = results / name
         self.status = "on demand" if self.directory.is_dir() else "no checkpoints"
         self.models = None
         self.last = None

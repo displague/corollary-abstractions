@@ -17,6 +17,20 @@ TORCH = importlib.util.find_spec("torch") is not None
 
 
 class InputTests(unittest.TestCase):
+    def test_setup_changes_while_answer_stays_identical(self):
+        from reference_continuations import continuations
+        pairs = list(continuations(100))
+        for a, b in zip(pairs[::2], pairs[1::2]):
+            self.assertEqual(a.index, b.index)
+            self.assertEqual(a.query, b.query)
+            self.assertEqual(a.actors, b.actors)
+            changed = [i for i, (x, y) in enumerate(zip(a.history, b.history)) if x != y]
+            self.assertEqual(len(changed), 1)
+            if a.index >= 0:
+                self.assertIn(a.index - changed[0], (1, 2))
+                self.assertEqual(a.history[a.index], b.history[b.index])
+                self.assertEqual((a.scopes[a.index], b.scopes[b.index]), (0, 1))
+
     def test_balanced_turns_and_switched_speakers(self):
         a, b = list(stories(500)), list(stories(500, varied=True))
         self.assertEqual(len(a), len(b))
@@ -88,6 +102,28 @@ class ReaderTests(unittest.TestCase):
         t.testing.assert_close(relative[0], relative[1])
         t.testing.assert_close(mood[0], mood[1])
         t.testing.assert_close(absolute[0, 0], absolute[1, 0, [1, 0, 2]])
+
+    def test_scope_cannot_see_query_future_or_disconnected_setup(self):
+        rr, t = self.rr, self.torch
+        vocab = {"r": (2, 1.), "s": (3, 1.)}
+        model = rr.Reader(vocab, linked=True).eval()
+        def row(setup, later, query):
+            return rr.encode([("user", setup), ("assistant", "reply"), ("user", later)], query, vocab)
+        inputs = rr.tensorize([row("r", "s", "r"), row("r", "r", "s"), row("s", "s", "r")])
+        with t.inference_mode():
+            scope = model(*inputs)[2][:, 1]
+            blocked = model(*inputs, disconnect=True)[2][:, 1]
+        t.testing.assert_close(scope[0], scope[1])
+        t.testing.assert_close(blocked[0], blocked[2])
+
+    def test_pair_audit_rejects_a_changed_answer(self):
+        from reference_followup import verify
+        a = dict(history=[["user", "story"], ["assistant", "reply"]], query="Q",
+                 index=1, subject="assistant", scope="hypothetical")
+        b = dict(a, history=[["user", "real"], ["assistant", "reply"]], scope="reported")
+        verify([a, b]*12)
+        with self.assertRaises(ValueError):
+            verify([a, dict(b, history=[["user", "real"], ["assistant", "different"]])]*12)
 
     def test_agreement_requires_source_person_scope_and_score(self):
         rr = self.rr

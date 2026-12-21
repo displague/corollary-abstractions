@@ -10,7 +10,7 @@ from unittest.mock import patch
 import torch
 
 from dialogue import Chat
-from reference_chat import utterances
+from reference_chat import References, utterances
 from reference_reader import (BASIC, DIRECTORY, SEEDS, SUBJECTS, SCOPES, LIMIT, WIDTH, Reading,
                               agree, encode, load, read, tensorize, words)
 from reference_stories import stories
@@ -120,10 +120,11 @@ def score_group(rows, models, *, paired=False):
     return out
 
 
-def live(scripts):
+def live(scripts, directory=DIRECTORY):
     cases, transcript, displayed = [], [], []
     for row in scripts:
         chat = Chat(compare=True, local=False)
+        chat.references = References(directory.parent, directory.name)
         turns = row["turns"]
         if not 3 <= len(turns) <= 5 or not -1 <= row["index"] < len(turns)-1:
             raise ValueError("Invalid user script")

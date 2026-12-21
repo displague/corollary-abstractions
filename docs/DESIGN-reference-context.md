@@ -32,3 +32,11 @@ responses under three-way agreement as the prior model with no increase
 in false alarms. Keep the comparison tentative even if this succeeds.
 Never use these new cases for fitting, tuning thresholds or patching
 language. All comparisons use CPU inference, local generation disabled.
+
+Append 4,000 generated pairs (8,000 messages-in-context examples)
+to the 12,000 varied training scenes. Use the same optimizer settings
+and nine passes. In the application prefer these new weights only if
+they meet the live comparison criterion above and improve on the
+older reader for paired scope under all three seeds. Otherwise retain
+the existing application default. In both cases retain the checkpoints
+and publish the results.

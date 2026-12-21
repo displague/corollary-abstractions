@@ -13,6 +13,7 @@ from torch import nn
 SEEDS = (11, 23, 47)
 DIRECTORY = Path(__file__).parent / "results" / "reference-context"
 BASIC = DIRECTORY.with_name("reference-basic")
+LINKED = DIRECTORY.with_name("reference-window")
 SUBJECTS = ("user", "assistant", "third")
 SCOPES = ("reported", "hypothetical")
 LIMIT = 8
@@ -75,7 +76,7 @@ def tensorize(rows):
 
 
 class Reader(nn.Module):
-    def __init__(self, vocab):
+    def __init__(self, vocab, *, linked=False):
         super().__init__()
         self.vocab = vocab
         self.embedding = nn.Embedding(len(vocab)+2, 24, padding_idx=0)
@@ -88,16 +89,29 @@ class Reader(nn.Module):
         self.mood = nn.Linear(48, 3)
         self.recall = nn.Linear(96, 2)
         self.author = nn.Linear(48, 3)
-        self.evidence = nn.Sequential(nn.Linear(13, 24), nn.Tanh(), nn.Linear(24, 1))
+        self.linked = linked
+        if linked:
+            self.context = nn.Sequential(nn.Linear(144, 24), nn.Tanh(), nn.Linear(24, 2))
+        self.evidence = nn.Sequential(nn.Linear(25 if linked else 13, 24), nn.Tanh(), nn.Linear(24, 1))
         self.no_match = nn.Linear(2, 1)
 
-    def forward(self, ids, channel, features, mask):
+    def forward(self, ids, channel, features, mask, *, disconnect=False):
         batch, size, width = ids.shape
         seq = ids.reshape(-1, width)
         h, _ = self.encoder(self.embedding(seq))
         weights = self.focus(h).masked_fill((seq == 0).unsqueeze(-1), -1e4).softmax(1)
         a, s = (weights.transpose(1, 2) @ h).reshape(batch, size, 2, 48).unbind(2)
         actor, scope = self.actor(a[:, 1:]), self.scope(s[:, 1:])
+        evidence = features[:, 1:]
+        if self.linked:
+            def context(x):
+                # No query, future statements or wraparound at the start.
+                earlier = torch.zeros_like(x) if disconnect else x
+                padded = nn.functional.pad(earlier, (0, 0, 2, 0))
+                return torch.cat((x, padded[:, 1:-1], padded[:, :-2]), -1)
+
+            scope = scope + self.context(context(s[:, 1:]))
+            evidence = context(evidence)
         wanted, mood = self.requested(a[:, 0]), self.mood(s[:, 0])
         recall = self.recall(torch.cat((a[:, 0], s[:, 0]), -1))
         speaker = self.author(a[:, 0])
@@ -114,13 +128,13 @@ class Reader(nn.Module):
                                 present[:, None].expand_as(same),
                                 channels.gather(1, channel[:, 1:]),
                                 channels[:, 2, None].expand_as(same)), -1)
-        score = self.evidence(torch.cat((features[:, 1:], relation), -1)).squeeze(-1)
+        score = self.evidence(torch.cat((evidence, relation), -1)).squeeze(-1)
         logits = torch.cat((self.no_match(recall.softmax(-1)), score), 1)
         return logits.masked_fill(~mask, -1e4), absolute, scope, actor, wanted, mood, recall, speaker
 
     @torch.inference_mode()
-    def infer(self, batch):
-        source, actor, scope = self(*batch)[:3]
+    def infer(self, batch, *, disconnect=False):
+        source, actor, scope = self(*batch, disconnect=disconnect)[:3]
         return list(zip((source.argmax(-1)-1).tolist(), actor.argmax(-1).tolist(),
                         scope.argmax(-1).tolist(), source.softmax(-1).amax(-1).tolist()))
 
@@ -141,7 +155,7 @@ def agree(rows):
 
 def load(directory, seed):
     checkpoint = torch.load(directory / f"reference-{seed}.pt", map_location="cpu", weights_only=True)
-    reader = Reader(checkpoint["vocab"])
+    reader = Reader(checkpoint["vocab"], linked="context.0.weight" in checkpoint["state"])
     reader.load_state_dict(checkpoint["state"])
     return reader.eval()
 
