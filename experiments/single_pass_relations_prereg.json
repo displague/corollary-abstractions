@@ -1,0 +1,24 @@
+{
+  "prereg_id": "single_pass_relations.prereg.v1",
+  "registered": "2026-12-21",
+  "dated_basis": "UTC",
+  "design": "docs/SHAPE-PROBE.md",
+  "digest_algorithm": "sha256 over the file's bytes with CRLF normalised to LF",
+  "what_this_records": [
+    "This successor records the matcher source for future comparisons. It registers no new rate, floor or result."
+  ],
+  "frozen": [
+    {
+      "path": "scripts/match_signatures.py",
+      "role": "parser",
+      "sha256_lf": "f0aee75dc1f3c9b2e1aa2c66ddefaf252cde8979382fed5f208f7302f6ded885",
+      "recorded": "2026-12-21",
+      "supersedes": {
+        "sha256_lf": "77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869",
+        "pinned_by": ["experiments/big_op_disclosure_prereg.json (role `parser`)"],
+        "retired_by": "big_op_disclosure.prereg.v1.amendment.single-pass-relations-2026-12-21"
+      },
+      "why": "The relation renderer now visits each side once, in the same left-to-right order. Other branches still build the joined argument string."
+    }
+  ]
+}

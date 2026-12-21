@@ -3,7 +3,7 @@
 ## Predictions recorded before measurement at ff0af5b
 
 [The writer study](WRITER-PROFILE.md) counted 4,186,860 candidate
-orderings in one matcher load. In the current [shape search](../scripts/match_signatures.py)
+orderings in one matcher load. In the original [shape search](../scripts/match_signatures.py)
 each candidate relation renders both sides to build a string that is
 discarded, then renders them again. Move the relation branch ahead of
 the join. Use one fresh slot map per candidate, numbered left to right
@@ -55,7 +55,7 @@ rendering. It checks representation because ordinary Python equality
 can hide a swap of `1` and `1.0`. It also checks the production
 rendering of the shadow tree and object identity above budget.
 
-## Results
+## Original comparison at 6d1615c
 
 **All 12,777 selected trees and skeletons matched.** Total isolated
 search time fell by 44.3%, exceeding the predicted 20%. Returning the
@@ -75,7 +75,10 @@ no enumerated candidates. The full result SHA-256 was
 It covers the UTF-8 Python representation of each tuple of statement
 ID, original winning tree and original rendering, followed by LF.
 
-## Reproduction and limits
+## Reproduce the original comparison
+
+The measurements used the matcher at `ff0af5b` with the probe later
+committed at `6d1615c`. Use that latter revision to reproduce the pair.
 
 ```sh
 python -B -X utf8 -m unittest tests.test_shape_probe -v
@@ -87,5 +90,73 @@ Windows, Python 3.13.12. Each search ran once per row in the full
 comparison. The shadow also uses a separate untyped recursive helper,
 so the measurement covers the complete replacement key. The comparison
 does not isolate the contribution of each implementation detail.
-It measures neither typed keys nor the full WRITE stage. No production
-change, suite rerun or release policy change followed from this probe.
+It measures neither typed keys nor the full WRITE stage. That first trial
+left the production matcher unchanged.
+
+## Production prediction recorded before the change
+
+Keep the existing recursive renderer, including its typed slot lookup.
+Move only the joined argument string below the early return for a
+relation. Expect the old and new renderers to agree with and without
+slot classes, including nested relations and missing slot entries. The
+writer hash must change. After substituting that one new provenance
+value, expect identical LF-normalized report bytes to those at 6d1615c
+and the same full winner digest as above. Expect production search time
+at least 20% below the original 80.697939 s in a separate full run.
+
+## Production matcher report
+
+The one-line move in the shared renderer preserves the original slot
+lookup, recursive helper and numeric formatting. The production CLI
+took 55.520584 s including startup, report writing and captured stdout.
+All 27 corpus inputs and 12,777 nodes remained. The shape, typed, family,
+aliased and mirror group counts were 1,030, 975, 974, 976 and 5. Parse
+problems, slot gaps and ladder violations were all zero.
+
+**Only the writer hash differed.** I compared the new report outside
+the repository against the Git blob at 6d1615c. Both writer hashes
+matched the corresponding sources. Substituting the new hash for the
+single old occurrence made the reports byte-identical after normalizing
+CRLF to LF. These are the LF-normalized SHA-256 digests for the run.
+
+| File | Original | Production |
+|---|---|---|
+| Matcher | `77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869` | `f0aee75dc1f3c9b2e1aa2c66ddefaf252cde8979382fed5f208f7302f6ded885` |
+| Report | `10bbe55754cb28d88863552feeeee0282b676bde06200fe4fad897e82ddf36d2` | `32e02f346012d9f2b88a1de183dadf5df4ee1b1ac33cbca046d5e76d0bb11ef6` |
+
+## Production shape search
+
+The full result digest matched the original
+`026eff99bfd374ee84e8d8c203ccd32bda1728f0279f929476b41123ff721e52`.
+The same 12,777 trees, 4,186,860 candidates, 2,712 fallback identities
+and 3,031 canonical misses were observed. The probe's `original_s`
+field always times the checked-out production implementation.
+
+| Production source | Production seconds | Standalone shadow seconds |
+|---|---:|---:|
+| Before the change, reproducible at 6d1615c | 80.697939 | 44.980709 |
+| After moving the join | 49.503578 | 45.197167 |
+
+The new production timing was 38.7% lower than the earlier measurement.
+That exceeds the predicted 20%. These were separate runs, each paired
+with the same shadow implementation. Machine load and filesystem cache
+state were uncontrolled. This timing does not establish a speedup for
+the rest of WRITE or for an entire release. No suite or policy change
+is inferred.
+
+To reproduce the production comparison, use the revised matcher and
+the full probe command above. Run the focused tests again. They now
+include a copy of the earlier recursive renderer for differential
+checks of typed, untyped, empty and partial slot maps. The seven tests
+passed. Use a fresh external file for the CLI report, with `OUT` set
+to a directory outside the checkout.
+
+```sh
+python -B -X utf8 scripts/match_signatures.py --write-report "$OUT/signature_matches.json"
+```
+
+Compare the LF-normalized output to
+`git show 6d1615c:reports/signature_matches.json` after checking that
+each `provenance.writer_sha256_lf` equals the LF-normalized digest of
+its source. Replacing just that old digest with the new one in the Git
+blob should reproduce the new bytes.
