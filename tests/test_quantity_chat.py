@@ -47,6 +47,9 @@ class WordSession(unittest.TestCase):
         proposal = patch("local_quantities.interpret", return_value=None)
         proposal.start()
         self.addCleanup(proposal.stop)
+        options = patch("local_imagination.alternatives", return_value=Decision("other"))
+        options.start()
+        self.addCleanup(options.stop)
         self.assertIn("16 eggs", self.ask(
             "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"))
         self.bridge.assert_not_called()
@@ -98,4 +101,22 @@ class WordSession(unittest.TestCase):
         self.reader.read.return_value = (("edit", 1, 0), -1)
         self.bridge.return_value = None
         self.assertIn("?", self.ask("Imagine you take 5 eggs"))
+        self.assertEqual(self.chat.problems.problem.compute()[0], 16)
+
+    @patch("local_imagination.alternatives", return_value=Decision("option", amount=4, unit="cookies"))
+    def test_choice_never_multiplies_the_offered_options(self, classify):
+        self.assertEqual(self.ask("Would you choose 4 cookies or 8?"), "I'd go for 4 cookies.")
+        self.assertEqual(self.chat.problems.share, (4, "cookies"))
+        self.assertEqual(self.chat.problems.problem.compute()[0], 16)
+        self.assertIn("?", self.ask("Would you rather have 4 eggs or 8 eggs?"))
+        classify.return_value = Decision("option", amount=80, unit="cookies")
+        self.assertIn("?", self.ask("Would you like 80 cookies or 100?"))
+        self.assertEqual(self.chat.problems.share, (4, "cookies"))
+
+    def test_linker_can_veto_but_never_supply_an_edit(self):
+        self.reader.read.return_value = (("edit", 1, 0), -1)
+        link = Mock()
+        link.select.return_value = ("pass",)
+        self.chat.problems.links = [link]
+        self.assertIn("?", self.ask("Use 6 eggs."))
         self.assertEqual(self.chat.problems.problem.compute()[0], 16)

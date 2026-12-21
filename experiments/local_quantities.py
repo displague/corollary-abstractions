@@ -3,8 +3,11 @@
 from dataclasses import dataclass
 import http.client
 import json
+import re
 
 import local_dialogue as local
+
+_CURRENCY = {"$": "dollars", "£": "pounds", "€": "euros"}
 
 _PROMPT = """Identify a single proportional word problem in the current user turn.
 Extract the given quantities only. Never solve the problem or invent a value.
@@ -55,7 +58,7 @@ def _span(text, slot, unit):
     return ""
 
 
-def decode(raw, text):
+def decode(raw, text, question=""):
     proposal = json.loads(raw, object_pairs_hook=local._unique)
     if not isinstance(proposal, dict) or set(proposal) != set(_format(text.values)["properties"]):
         return None
@@ -72,6 +75,10 @@ def decode(raw, text):
     d = text.values.index(z)
     source = _span(text, i, proposal["input_unit"])
     target = _span(text, j, proposal["output_unit"])
+    if not target:
+        for symbol, digits in re.findall(r"([$£€])\s*(\d+)", question):
+            if int(digits) == y and proposal["output_unit"] == _CURRENCY[symbol]:
+                target = _CURRENCY[symbol]
     if not source or not target or source == target:
         return None
     # A group may repeat a shorter noun ("lanterns" for "paper lanterns").
@@ -95,7 +102,7 @@ def interpret(raw, text):
             "messages": [{"role": "system", "content": _PROMPT}, {"role": "user", "content": message}],
             "options": {"num_predict": 128, "temperature": 0, "seed": 11},
         })
-        return decode(answer, text)
+        return decode(answer, text, raw)
     except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError,
             AttributeError, RecursionError):
         return None

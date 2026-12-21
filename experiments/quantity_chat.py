@@ -95,6 +95,23 @@ class Session:
     def reply(self, raw, *, compare, local, history, context):
         text = parse(raw)
         p = self.problem
+        if local and text and (len(text.values) == 2 or (p and len(text.values) > 2)):
+            action = local_imagination.alternatives(raw, text, self.summary() if p else "")
+            if action is None:
+                return None
+            if action.kind == "talk":
+                return None
+            if action.kind == "option":
+                if p:
+                    mentioned = any(_same(w, self.source) for w in text.words)
+                    if (not mentioned or (action.unit and not _same(action.unit, self.source))
+                            or action.amount > p.text.values[p.source]):
+                        return ("Are those options for a different example? I kept the previous amounts.",
+                                "I couldn't match an offered amount and unit to the current total.")
+                    self.share = action.amount, self.source
+                    return (f"I'd go for {_quantity(action.amount, self.source)}.",
+                            "That's my choice from the options you offered.")
+                return f"I'd pick {action.amount}.", "That's a hypothetical choice."
         if p and local and (not text or len(text.values) == 1):
             action = local_imagination.respond(raw, history, context, self.summary(), self.share)
             if text and action is None:

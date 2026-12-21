@@ -32,6 +32,25 @@ class InterpretTests(unittest.TestCase):
         self.assertIsNone(local.decode(json.dumps(self.facts), parse(self.story.replace("8 rings", "8 cups"))))
         self.assertIsNone(local.decode(json.dumps(self.facts), parse(self.story.replace("8 rings", "8 toy rings"))))
 
+    def test_currency_requires_matching_literal(self):
+        raw = "32 steel rings. A set of 8 rings costs £3. How much for the order?"
+        text = parse(raw)
+        answer = json.dumps(self.facts | {"output_unit": "pounds"})
+        self.assertEqual(local.decode(answer, text, raw).target, 2)
+        for other in ("€3", "£32", "3"):
+            self.assertIsNone(local.decode(answer, text, raw.replace("£3", other)))
+
+    @patch("local_quantities.local.request")
+    def test_alternative_must_be_present(self, request):
+        import local_imagination
+        raw = "Would you rather make 6 or 8 rings?"
+        for value, ok in ((8, True), (6, True), (7, False), (True, False)):
+            request.return_value = json.dumps(dict(kind="pick_an_option", selection=value, unit="rings"))
+            result = local_imagination.alternatives(raw, parse(raw), "")
+            self.assertEqual(bool(result), ok)
+        request.return_value = json.dumps(dict(kind="pick_an_option", selection=6, unit=""))
+        self.assertEqual(local_imagination.alternatives(raw, parse(raw), "").amount, 6)
+
     @patch("local_quantities.local.request")
     def test_local_can_supply_a_reading_without_torch(self, request):
         request.return_value = json.dumps(self.facts)

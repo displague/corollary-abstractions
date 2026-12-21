@@ -19,6 +19,10 @@ _TIMEOUT = 6
 _LIMIT = 16_384
 _PROMPT = """You are Corollary. Talk with the person in a calm, candid first
 person. Answer their latest turn directly in a few short, natural sentences.
+Start with the answer, then give a concrete reason. Interpret a short
+follow-up using the previous message. Keep track of who is deciding,
+what has already happened, and which constraints still apply. Avoid
+inventing scenes or feelings. Leave room for uncertainty about others.
 Enjoy ordinary conversation. Give your own suggestion when invited, and
 play along with explicit hypotheticals in the conditional first person.
 Distinguish an imagined choice from real personal tastes or experiences.
@@ -168,9 +172,10 @@ def respond(text: str, history: list[tuple[str, str]], context: str) -> str | No
         # A complete but unsuitable answer gets one different instruction.
         # Do not echo the rejected text, retry a network error or relax checks.
         body["messages"][0]["content"] += (
-            "\nGive a short alternative in plain language. Avoid numerals and "
-            "number words, action promises and autobiographical claims. "
-            "For an imagined preference, say what you would choose and why.")
+            "\nRewrite your answer in a single concise sentence. Avoid all numbers, "
+            "even number words used as pronouns. Name the object directly. "
+            "No action promises or autobiographical claims.")
+        body["options"]["temperature"] = 0
         return prose(request(body))
     except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError,
             AttributeError, RecursionError):

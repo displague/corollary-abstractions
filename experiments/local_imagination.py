@@ -48,6 +48,43 @@ _MATH = "problem_change_or_new_math"
 _APPLY = "calculate_from_assistant_share"
 
 
+def alternatives(raw, text, problem):
+    """Separate an invitation to pick an amount from a request for arithmetic."""
+    properties = {
+        "kind": {"type": "string", "enum": ["pick_an_option", "math_or_correction", "other"]},
+        "selection": {"type": "integer", "enum": sorted(set(text.values))},
+        "unit": {"type": "string"},
+    }
+    try:
+        content = local.request({
+            "model": local.MODEL, "stream": False,
+            "format": {"type": "object", "properties": properties, "required": list(properties),
+                       "additionalProperties": False},
+            "messages": [
+                {"role": "system", "content": (
+                    "Identify the user's intention. If invited to choose among offered amounts, "
+                    "use pick_an_option, pick a single offered value and give the unit. "
+                    "Use math_or_correction for a word problem or a change to an existing "
+                    "calculation. Use other for ordinary statements. Never calculate an answer. "
+                    "For nonchoices fill selection with any listed number, and unit with an empty string.")},
+                {"role": "user", "content": json.dumps({"background": problem, "current_turn": raw})}],
+            "options": {"num_predict": 80, "temperature": 0, "seed": 11},
+        })
+        choice = json.loads(content, object_pairs_hook=local._unique)
+        if not isinstance(choice, dict) or set(choice) != set(properties):
+            return None
+        n, unit = choice["selection"], choice["unit"]
+        if (choice["kind"] == "pick_an_option" and type(n) is int and n in text.values
+                and (unit == "" or _valid_share(n, unit))):
+            return Decision("option", amount=n, unit=unit)
+        if choice["kind"] == "other":
+            return Decision("talk")
+        return Decision("other") if choice["kind"] == "math_or_correction" else None
+    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError,
+            AttributeError, RecursionError):
+        return None
+
+
 def _schema(has_value, has_share):
     # A supplied amount needs a numeric source. A calculation needs an
     # existing share. The model chooses among the available actions.
