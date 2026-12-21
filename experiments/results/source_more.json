@@ -1,0 +1,704 @@
+{
+  "d": {
+    "source": "Juniper Fair Notebook",
+    "rates": [
+      {
+        "item": "aprons",
+        "per": 3,
+        "resource": "buttons",
+        "amount": 12
+      },
+      {
+        "item": "tables",
+        "per": 2,
+        "resource": "benches",
+        "amount": 3
+      },
+      {
+        "item": "bouquets",
+        "per": 3,
+        "resource": "tulips",
+        "amount": 21
+      },
+      {
+        "item": "lanterns",
+        "per": 5,
+        "resource": "batteries",
+        "amount": 15
+      },
+      {
+        "item": "kites",
+        "per": 2,
+        "resource": "ribbons",
+        "amount": 10
+      },
+      {
+        "item": "boxes",
+        "per": 3,
+        "resource": "cookies",
+        "amount": 24
+      }
+    ],
+    "cases": [
+      {
+        "turns": [
+          {
+            "text": "How many buttons should I set aside for 27 aprons?",
+            "row": 0,
+            "known": "item",
+            "value": 27
+          },
+          {
+            "text": "What about 39 instead?",
+            "row": 0,
+            "known": "item",
+            "value": 39
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "With 126 tulips on hand, how many bouquets can I put together?",
+            "row": 2,
+            "known": "resource",
+            "value": 126
+          },
+          {
+            "text": "And if I promise to deliver 24 bouquets, how many tulips do I need?",
+            "row": 2,
+            "known": "item",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I'm making 18 kites for the fair. How many ribbons will that take?",
+            "row": 4,
+            "known": "item",
+            "value": 18
+          },
+          {
+            "text": "Actually, I've got 140 ribbons. How many kites will those cover?",
+            "row": 4,
+            "known": "resource",
+            "value": 140
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many tables go with 42 benches?",
+            "row": 1,
+            "known": "resource",
+            "value": 42
+          },
+          {
+            "text": "Sorry, I meant 54.",
+            "row": 1,
+            "known": "resource",
+            "value": 54
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "For an order of 33 boxes, what's the total number of cookies?",
+            "row": 5,
+            "known": "item",
+            "value": 33
+          },
+          {
+            "text": "Can you redo that for 12?",
+            "row": 5,
+            "known": "item",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We have 105 batteries. How many lanterns can we power?",
+            "row": 3,
+            "known": "resource",
+            "value": 105
+          },
+          {
+            "text": "Make that 60 batteries. How many lanterns now?",
+            "row": 3,
+            "known": "resource",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Please work out the number of tulips for 15 bouquets.",
+            "row": 2,
+            "known": "item",
+            "value": 15
+          },
+          {
+            "text": "The order went up to 42 bouquets. What's my new total?",
+            "row": 2,
+            "known": "item",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If I use up 160 ribbons, how many kites will I end up with?",
+            "row": 4,
+            "known": "resource",
+            "value": 160
+          },
+          {
+            "text": "Suppose I only have 80?",
+            "row": 4,
+            "known": "resource",
+            "value": 80
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We're setting out 38 tables for lunch. How many benches should we bring?",
+            "row": 1,
+            "known": "item",
+            "value": 38
+          },
+          {
+            "text": "The count has changed to 56. How many now?",
+            "row": 1,
+            "known": "item",
+            "value": 56
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I counted 84 buttons in the sewing kit. How many aprons can I finish?",
+            "row": 0,
+            "known": "resource",
+            "value": 84
+          },
+          {
+            "text": "How many buttons would it take to finish 45 aprons?",
+            "row": 0,
+            "known": "item",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many batteries would keep 40 lanterns lit?",
+            "row": 3,
+            "known": "item",
+            "value": 40
+          },
+          {
+            "text": "Turn that around for me. How many lanterns could I light with 165 batteries?",
+            "row": 3,
+            "known": "resource",
+            "value": 165
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many boxes will the bakery fill with 144 cookies?",
+            "row": 5,
+            "known": "resource",
+            "value": 144
+          },
+          {
+            "text": "And with 288?",
+            "row": 5,
+            "known": "resource",
+            "value": 288
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "My delivery contains 210 tulips. How many bouquets does that make?",
+            "row": 2,
+            "known": "resource",
+            "value": 210
+          },
+          {
+            "text": "I checked the delivery again. It was 252.",
+            "row": 2,
+            "known": "resource",
+            "value": 252
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "For 24 aprons, how many buttons go on my shopping list?",
+            "row": 0,
+            "known": "item",
+            "value": 24
+          },
+          {
+            "text": "Could you update the list for 57 aprons?",
+            "row": 0,
+            "known": "item",
+            "value": 57
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Find the number of benches needed to go with 26 tables.",
+            "row": 1,
+            "known": "item",
+            "value": 26
+          },
+          {
+            "text": "Try 34 this time.",
+            "row": 1,
+            "known": "item",
+            "value": 34
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What number of lanterns can I equip using 75 batteries?",
+            "row": 3,
+            "known": "resource",
+            "value": 75
+          },
+          {
+            "text": "If I can get 135 batteries instead, how many lanterns is that?",
+            "row": 3,
+            "known": "resource",
+            "value": 135
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How much would 9 aprons cost with the buttons included?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Are the benches for 18 tables painted green?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I wrote 21 next to bouquets and tulips but forgot which it counts. What's the other count?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How long will it take to fit batteries into 30 lanterns?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can 24 kites fly indoors with their ribbons attached?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Write a slogan for a sale on 18 boxes of cookies.",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many drawstrings do I need for 15 gym bags?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Could you name 3 indoor games?",
+            "row": null
+          }
+        ]
+      }
+    ]
+  },
+  "e": {
+    "source": "Mistfair",
+    "rates": [
+      {
+        "item": "moon kites",
+        "per": 4,
+        "resource": "wind ribbons",
+        "amount": 7
+      },
+      {
+        "item": "echo shells",
+        "per": 3,
+        "resource": "chime beads",
+        "amount": 5
+      },
+      {
+        "item": "fog lanterns",
+        "per": 5,
+        "resource": "dew cells",
+        "amount": 8
+      },
+      {
+        "item": "moss gliders",
+        "per": 2,
+        "resource": "fern sails",
+        "amount": 5
+      },
+      {
+        "item": "coral clocks",
+        "per": 6,
+        "resource": "brass tide gears",
+        "amount": 11
+      },
+      {
+        "item": "sun looms",
+        "per": 7,
+        "resource": "dawn spindles",
+        "amount": 9
+      }
+    ],
+    "cases": [
+      {
+        "turns": [
+          {
+            "text": "My list says 28 under moon kites. What should I put under wind ribbons?",
+            "row": 0,
+            "known": "item",
+            "value": 28
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "My list says 28 under wind ribbons. What should I put under moon kites?",
+            "row": 0,
+            "known": "resource",
+            "value": 28
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I counted 30 in the bin marked chime beads. How many should be in the matching bin marked echo shells?",
+            "row": 1,
+            "known": "resource",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I counted 30 in the bin marked echo shells. How many should be in the matching bin marked chime beads?",
+            "row": 1,
+            "known": "item",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many dew cells would go with an order of 40 fog lanterns?",
+            "row": 2,
+            "known": "item",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many fog lanterns would go with an order of 40 dew cells?",
+            "row": 2,
+            "known": "resource",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "A shipment contains moss gliders and fern sails in the usual ratio. If there are 20 of the former, how many are there of the latter?",
+            "row": 3,
+            "known": "item",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "A shipment contains fern sails and moss gliders in the usual ratio. If there are 20 of the former, how many are there of the latter?",
+            "row": 3,
+            "known": "resource",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The count for brass tide gears came to 66. How many coral clocks does that correspond to?",
+            "row": 4,
+            "known": "resource",
+            "value": 66
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The count for coral clocks came to 66. How many brass tide gears does that correspond to?",
+            "row": 4,
+            "known": "item",
+            "value": 66
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Suppose I have 63 on hand, all of them dawn spindles. How many sun looms would balance the order?",
+            "row": 5,
+            "known": "resource",
+            "value": 63
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Suppose I have 63 on hand, all of them sun looms. How many dawn spindles would balance the order?",
+            "row": 5,
+            "known": "item",
+            "value": 63
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "With 56 wind ribbons, how many moon kites would I need to keep the ratio right?",
+            "row": 0,
+            "known": "resource",
+            "value": 56
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "With 56 moon kites, how many wind ribbons would I need to keep the ratio right?",
+            "row": 0,
+            "known": "item",
+            "value": 56
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you convert 45 from echo shells to chime beads?",
+            "row": 1,
+            "known": "item",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you convert 45 from chime beads to echo shells?",
+            "row": 1,
+            "known": "resource",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many fog lanterns should I put on the packing slip if the line for dew cells already shows 80?",
+            "row": 2,
+            "known": "resource",
+            "value": 80
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many dew cells should I put on the packing slip if the line for fog lanterns already shows 80?",
+            "row": 2,
+            "known": "item",
+            "value": 80
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "At the usual ratio, if the tally for moss gliders is 50, what is the tally for fern sails?",
+            "row": 3,
+            "known": "item",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "At the usual ratio, if the tally for fern sails is 50, what is the tally for moss gliders?",
+            "row": 3,
+            "known": "resource",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What color were the wind ribbons on the 28 moon kites in the parade?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Which of the 30 echo shells sounded clearest when we tried them with the chime beads?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How much did it cost to ship 40 fog lanterns with their dew cells?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How much longer will it take to paint 20 moss gliders than to paint their fern sails?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Do all 66 coral clocks use waterproof brass tide gears?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Could you write a poem about sun looms and dawn spindles in exactly 63 words?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you put moon kites and wind ribbons in alphabetical order for page 56?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many of the 45 chime beads were scratched in the crate of echo shells?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the sign for fog lanterns and dew cells is 80 inches wide, how tall is it?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Where can I trade 50 fern sails for moss gliders?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Which stalls near gate 6 sell both coral clocks and brass tide gears?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What fraction of the dawn spindles we tested on 7 sun looms passed inspection?",
+            "row": null
+          }
+        ]
+      }
+    ]
+  }
+}

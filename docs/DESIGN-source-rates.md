@@ -52,3 +52,23 @@ SHA-256 values in order D and E are
 `1a3ad910664eacf618a8321cc24aff976cae5910bafce6c991aed863e2e307d2`
 and `370a4b04bc4ab7b0653578ab0786800106e8af9a2423c9f4490e29bc92ea7609`.
 The evaluation file regroups them into one JSON object.
+
+## Blind decision and a stronger control
+
+[D and E](../experiments/results/source_more.json) are now open.
+[The follow-up](../experiments/results/source_followup.json) met the
+aggregate targets. It got 37/52 right versus 35, with 1/20 unsupported
+calculations versus 5 and zero wrong directions on answerable requests
+for either. Both resolved 11/16 revisions. Full conversations fell from
+11 to 10. The short development question still fails. Keep the ordered
+reader as the opt-in interface and retain the new weights for research.
+
+All ten E pairs swap the two masked units in place. The shared judge
+must swap its scores under that change when there is no history.
+This leaves ten direction choices. The original baseline can see
+only adjacent labels. After seeing these questions, predict that
+choosing the closest label at any distance will equal or beat six
+complete pairs on E but make more unsupported calculations. Abstain
+on ties between roles and reuse the previous role for a bare count.
+Use the relaxed guard and its vocabulary. Score without changing
+either frozen report or any chat decision. This is exploratory.
