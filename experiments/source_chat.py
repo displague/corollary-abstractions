@@ -1,36 +1,41 @@
 """Opt-in access to one local source of proportional assumptions."""
 
-import pickle
+from external_rates import Ambiguous, LABELS, MARKS, PASS
+from reader_registry import Registry
 
-from external_rates import Ambiguous, MARKS
+
+class RateReader:
+    """rates v1. Request -> label. Chat applies the reader's vocabulary guard."""
+
+    def __init__(self, results, *, support):
+        import source_reader
+        if support:
+            import source_support
+            self.models = [source_support.load(results / "source-support", seed)
+                           for seed in source_reader.SEEDS]
+        else:
+            self.models = [source_reader.load(results / "source-rates", "ordered", seed)
+                           for seed in source_reader.SEEDS]
+        self.strict = not support
+        self.vocab = self.models[0].vocab
+
+    def classify(self, request):
+        from source_reader import consensus
+        return consensus(self.models, request)
+
+
+def rate_registry(results):
+    registry = Registry()
+    registry.register("rates", 1, "ordered", lambda: RateReader(results, support=False))
+    registry.register("rates", 1, "support", lambda: RateReader(results, support=True))
+    return registry
 
 
 class Session:
-    def __init__(self, book, results, *, support=False):
+    def __init__(self, book, binding):
         self.book = book
-        self.support = support
-        self.directory = results / ("source-support" if support else "source-rates")
-        self.models = None
-        self.unavailable = False
+        self.binding = binding
         self.active = self.last = None
-
-    def _choose(self, request):
-        if self.unavailable:
-            return None
-        try:
-            import source_reader
-            if self.models is None:
-                if self.support:
-                    import source_support
-                    self.models = [source_support.load(self.directory, seed) for seed in source_reader.SEEDS]
-                else:
-                    self.models = [source_reader.load(self.directory, "ordered", seed)
-                                   for seed in source_reader.SEEDS]
-            return source_reader.consensus(self.models, request)
-        except (ImportError, OSError, RuntimeError, KeyError, TypeError, IndexError, ValueError,
-                AttributeError, EOFError, pickle.UnpicklingError):
-            self.unavailable = True
-            return None
 
     def reply(self, text, compare):
         try:
@@ -41,13 +46,15 @@ class Session:
         if request is None:
             return None
         named = set(request.tokens).intersection(MARKS)
-        choice = self._choose(request)
-        if choice is None:
+        reader = self.binding.load() if self.binding else None
+        if reader is None:
             if len(named) != 2:
                 return None
             return ("I couldn't load the source readers for this calculation.",
-                    "I need PyTorch and the three ordered source checkpoints.")
-        selected = request.resolve(choice, self.models[0].vocab, strict=not self.support)
+                    "I need the configured source reader and its checkpoints.")
+        choice = self.binding.classify(request)
+        selected = request.resolve(choice if isinstance(choice, str) and choice in LABELS else PASS,
+                                   getattr(reader, "vocab", ()), strict=getattr(reader, "strict", True))
         if selected is None:
             if len(named) != 2:
                 return None

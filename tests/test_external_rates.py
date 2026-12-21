@@ -85,6 +85,28 @@ class FileTests(unittest.TestCase):
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_replacement_applies_to_new_chats_and_survives_reset(self):
+        from reader_registry import Evidence, Limits, Registry
+        plugins = Registry()
+        def fixed(label):
+            reader = Mock(vocab={}, strict=True)
+            reader.classify.return_value = label
+            return reader
+        plugins.register("rates", 1, "old", lambda: fixed("pass"))
+        plugins.register("rates", 1, "new", lambda: fixed("item"))
+        old_chat = Chat(registry=plugins, book=book(ONE))
+        def evidence(name, outcome):
+            return Evidence("rates", 1, name, 10, 1.0, {
+                "a": outcome, "b": "safe", "c": "complete", "d": "retained"})
+        self.assertTrue(plugins.replace("rates", evidence("old", "miss"),
+                                        evidence("new", "correct"), Limits(10, 2)).accepted)
+        new_chat = Chat(registry=plugins, book=book(ONE))
+        self.assertTrue(plugins.rollback("rates"))
+        for chat, expected in ((old_chat, "unsure"), (new_chat, "6 pins"),
+                               (Chat(registry=plugins, book=book(ONE)), "unsure")):
+            chat.reply("reset")
+            self.assertIn(expected, chat.reply("Pins for 8 tiles?"))
+
     def setUp(self):
         self.chat = Chat(compare=True, book=book(ONE), weights=Path("missing.pt"))
         self.say = self.chat.reply
@@ -98,8 +120,9 @@ class IntegrationTests(unittest.TestCase):
 
     def test_existing_reports_and_why_survive_but_detours_break_ellipsis(self):
         self.say("Call me Ivo.")
-        self.chat.source.models = [Mock(vocab={"and"})]
-        with patch.object(self.chat.source, "_choose", side_effect=["item", "continue", "resource"]):
+        reader = Mock(vocab={"and"}, strict=True)
+        reader.classify.side_effect = ["item", "continue", "resource"]
+        with patch.object(self.chat.source, "binding", Mock(load=lambda: reader, classify=reader.classify)):
             self.assertIn("3 pins", self.say("How many pins for 4 tiles?"))
             self.assertIn("Studio, row 1", self.say("Why?"))
             self.assertIn("6 pins", self.say("And 8?"))
@@ -110,8 +133,9 @@ class IntegrationTests(unittest.TestCase):
             self.assertIsNone(self.chat.source.last)
 
     def test_reset_drops_hypothesis_but_not_the_file(self):
-        self.chat.source.models = [Mock(vocab={})]
-        with patch.object(self.chat.source, "_choose", return_value="item"):
+        reader = Mock(vocab={}, strict=True)
+        reader.classify.return_value = "item"
+        with patch.object(self.chat.source, "binding", Mock(load=lambda: reader, classify=reader.classify)):
             self.say("How many pins for 4 tiles?")
             self.assertIsNotNone(self.chat.source.active)
         self.say("reset")
@@ -119,10 +143,21 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(self.chat.source.book.source, "Studio")
 
     def test_conflicting_direction_never_executes(self):
-        self.chat.source.models = [Mock(vocab={})]
-        with patch.object(self.chat.source, "_choose", return_value="resource"):
+        reader = Mock(vocab={}, strict=True)
+        reader.classify.return_value = "resource"
+        with patch.object(self.chat.source, "binding", Mock(load=lambda: reader, classify=reader.classify)):
             self.assertIn("unsure", self.say("How many pins for 8 tiles?"))
         self.assertIsNone(self.chat.source.last)
+
+    def test_inference_failure_does_not_produce_a_calculation(self):
+        from reader_registry import Registry
+        registry = Registry()
+        reader = Mock()
+        reader.classify.side_effect = RuntimeError("unavailable")
+        registry.register("rates", 1, "broken", lambda: reader)
+        chat = Chat(book=book(ONE), registry=registry)
+        self.assertIn("unsure", chat.reply("How many pins for 8 tiles?"))
+        self.assertIsNone(chat.source.last)
 
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "requires PyTorch")

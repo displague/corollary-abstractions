@@ -11,7 +11,7 @@ from unittest.mock import patch
 import torch
 
 from dialogue import Chat
-from source_chat import Session
+from source_chat import Session, rate_registry
 from external_rates import Ambiguous, Book, KEEP, MARKS, NUM, PASS, Reading, ROLES, adjacent
 from source_reader import DIRECTORY, SEEDS, consensus, load
 from train_source_reader import examples
@@ -55,13 +55,16 @@ def check_answer(book, proposal, text):
 
 def score(book, cases, decide=None, vocabulary=None, *, paired=False, support=False):
     live = decide is None
+    if live:
+        binding = rate_registry(DIRECTORY.parent).bind(
+            "rates", 1, name="support" if support else "ordered")
     counts = Counter()
     predictions, complete, raw = [], [], []
     for case in cases:
         previous = None
         chat = Chat(book=book, compare=True, local=False) if live else None
         if live:
-            session = chat.source = Session(book, DIRECTORY.parent, support=support)
+            session = chat.source = Session(book, binding)
         all_right = True
         for j, turn in enumerate(case["turns"]):
             expected = desired(turn)

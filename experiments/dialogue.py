@@ -22,7 +22,7 @@ from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
 from quantity_chat import Session as WordProblems
 from reference_chat import References
-from source_chat import Session as SourceSession
+from source_chat import Session as SourceSession, rate_registry
 from rate_scenario import Scenario
 from scale_chat import explain
 from scale_reader import VERBS
@@ -62,10 +62,13 @@ class Answer:
 
 
 class Chat:
-    def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None):
+    def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
+                 registry=None):
         self.local = local
         self.weights = weights
         self.book = book
+        readers = registry if registry is not None else rate_registry(weights.parent)
+        self.rate_binding = readers.bind("rates", 1) if book else None
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
         self.edit_reader = None
         self.edit_status = ("no checkpoint" if not self.edit_weights.is_file() else
@@ -86,7 +89,7 @@ class Chat:
         self.rates = QuantityMemory()
         self.problems = WordProblems(self.weights.parent)
         self.references = References(self.weights.parent)
-        self.source = SourceSession(self.book, self.weights.parent) if self.book else None
+        self.source = SourceSession(self.book, self.rate_binding) if self.book else None
         self.scenario = None
         self.recent = []
         self.basis = ""
