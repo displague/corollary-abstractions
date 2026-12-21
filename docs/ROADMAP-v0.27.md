@@ -20,7 +20,11 @@
    now holds a personal report across a scaling example and a transfer
    question. The [new replay](CHAT-RESULTS.md) shows the limit. On six
    fresh exchanges, two reached the final answer with local generation.
-   Both had grounding errors. Next give statements, corrections and
+   Both had grounding errors. Three inspected cases now work offline,
+   including restating a calculation. On the
+   next six conversations, local history completed two exchanges and
+   fresh sessions one. Offline chat missed all six. Next give
+   statements, corrections and
    hypothetical intervals explicit references that a reply can cite.
    Check a generated claim against the facts before presenting it.
    Evaluate on fresh wording before changing the learned core.

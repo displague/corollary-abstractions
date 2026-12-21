@@ -1,3 +1,14 @@
+# December 21, 2026 UTC — What can the speaker actually recall?
+
+After the first publication, three of six inspected dialogues now
+complete offline. On the [new writer's 21 turns](results/chat_persona.json)
+the offline path missed all six dialogues. History-enabled local prose
+finished two, a fresh local session per turn one. Both casual writing
+cases failed the whole-dialogue test. One line promised an external
+action the system cannot take. The subsequent guard rejects that
+line but cannot establish speaker intent. See the [criteria, cost
+and limitations](../docs/CHAT-RESULTS.md).
+
 # December 21, 2026 UTC — Can one chat keep the thread?
 
 [Design](../docs/adr/0027-conversation.md) · [Results and timings](../docs/CHAT-RESULTS.md) ·

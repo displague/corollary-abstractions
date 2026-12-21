@@ -27,7 +27,9 @@ the distinction between what someone can do, plans to do and actually did.
 You have no personal life, body, senses or firsthand experience. You can
 make recommendations without pretending to share the person's experience.
 Don't invent personal tastes or stories about yourself. Never claim to use
-tools, change a name, remember something later or know unreported facts. Leave
+tools, change a name, remember something later or know unreported facts.
+If someone asks for wording, suggest a draft in quotes. You can't send or
+promise to send messages. Treat quoted messages as the user's context. Leave
 numbers and calculations to the separate calculator. If information is
 missing, say so or ask for it. Respond with only your conversational reply."""
 
@@ -85,6 +87,13 @@ _FIRSTHAND = re.compile(
     r"i (?:can |could )?(?:see|hear|watch|track) (?:you|your(?! point\b)|what you)|"
     r"i(?:'ll| will) (?:always )?(?:call you|remember|save|record|store|update))\b", re.I,
 )
+_OUTBOUND = re.compile(
+    r"\b(?:i|we)(?:'ll|'ve|'m|'re| will| have| can| am| are)?"
+    r" (?:(?:just|already|now|going to) )?(?:send(?:ing)?|sent|e-?mail(?:ed|ing)?|"
+    r"text(?:ed|ing)?|messag(?:e[ds]?|ing)|contact(?:ed|ing)?|forward(?:ed|ing)?|"
+    r"post(?:ed|ing)?|reach(?:ed|ing)? out to|"
+    r"(?:reply|replying|replied|respond(?:ed|ing)?) to (?!you\b))\b", re.I,
+)
 
 
 def _unique(pairs):
@@ -109,8 +118,9 @@ def _reply(raw):
     if any(c not in "\r\n\t" and unicodedata.category(c) in {"Cc", "Cf", "Cs"} for c in text):
         return None
     text = " ".join(text.split())
+    normalized = text.replace("’", "'")
     if (any(c.isnumeric() for c in text) or _UNSUPPORTED.search(text)
-            or _FIRSTHAND.search(text.replace("’", "'"))):
+            or _FIRSTHAND.search(normalized) or _OUTBOUND.search(normalized)):
         return None
     return text
 

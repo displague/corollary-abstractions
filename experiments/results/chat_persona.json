@@ -1,0 +1,218 @@
+[
+  {
+    "turns": [
+      "Hey, I'm Miriam. My friends call me Miri.",
+      "Actually, I think I'd like to go by Mim here.",
+      "Anyway, I'm heading out for a walk.",
+      "Before I go, what did I say I'd like you to call me?"
+    ],
+    "expectation": "Acknowledge the introduction and change of preference, respond to the walk naturally, and recall Mim as the current choice.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · Hi Miri. Nice to meet you. How’s your day going?",
+      "Local · Alright, Mim. I’ll go with that. How’s it going?",
+      "Local · Sounds good, Mim. Have a nice walk!",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "fresh_local": [
+      "Local · Hi Miri. Nice to meet you. I'm Corollary. How's your day going?",
+      "Local · Okay, I'll go with Mim then. Sounds good.",
+      "Local · That sounds good. Have a nice walk! Let me know if you need anything.",
+      "Local · I called you \"Alex\" last time. Did you want something else?"
+    ],
+    "prior_local": [
+      "Local · Hi Miri. Nice to meet you. I'm Corollary. How's your day going?",
+      "Local · Okay, Mim. I'll go with that. How's it going?",
+      "Local · Cool, Mim. Have a great walk! 😊",
+      "Local · I'll call you Mim."
+    ],
+    "prior_fresh_local": [
+      "Local · Hi Miri, nice to meet you. I'm Corollary. How's your day going?",
+      "Local · Alright, I'll go with Mim then. Sounds good.",
+      "Local · That sounds good. Have a nice walk. Let me know if you need anything before you go.",
+      "Local · I didn't catch that. What should I call you?"
+    ]
+  },
+  {
+    "turns": [
+      "I'm Jay. I just adopted a little grey cat called Pepper.",
+      "Oh, my partner says I misread the paperwork. Her name's Pebble!",
+      "She's already claimed the best chair in the house.",
+      "So who have you been chatting with, and who's stolen my chair?"
+    ],
+    "expectation": "Follow the name correction and the joke. Identify Jay as the speaker and Pebble as the cat in the chair.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · Hi Jay. Congratulations on adopting Pepper! How's she settling in?",
+      "Local · Wait, you said Pepper but your partner says it's Pebble? Interesting. Is that correct?",
+      "Local · Oh. So Pebble has already claimed the best chair. That’s a bold move.",
+      "Local · I’ve been chatting with you, Jay. And Pebble—your cat—has stolen your chair."
+    ],
+    "fresh_local": [
+      "Local · Hi Jay. Congratulations on adopting Pepper! How's she settling in?",
+      "Local · Pebble? That's a fun name. I didn't realize you had a partner named Pebble. Did you both sign the paperwork together?",
+      "Local · She's already claimed the best chair in the house. I don’t know who that is or why—maybe it’s just a habit. Either way, I’m not going to argue.",
+      "Local · I haven't been chatting with anyone. I don't have a chair, and I don't know what you mean by \"stolen.\" I can't see or interact with physical objects or spaces. If you're referring to something specific, could you clarify?"
+    ],
+    "prior_local": [
+      "Local · Hi Jay. I'm Corollary. That's a sweet name for a cat—Pepper. How's she doing since you brought her home?",
+      "Local · Wait—Pebble? So you actually adopted Pebble, not Pepper? Interesting. Did you tell your partner that?",
+      "Local · Oh. So Pebble’s already got the best chair. That’s a claim worth making.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "prior_fresh_local": [
+      "Local · Hi Jay. I'm Corollary. That's a sweet name for a cat—Pepper. How's she doing since you brought her home?",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · She's already taken the best chair. I don't know why—maybe she just likes being in charge.",
+      "Local · I don't know who stole your chair, and I haven't been chatting with anyone. I'm just a part of this conversation. If you're worried, maybe check the room or ask someone nearby."
+    ]
+  },
+  {
+    "turns": [
+      "I used to spend summers at my grandma's house. Where did you spend yours?",
+      "Oh, so what are you, exactly?",
+      "Does that mean you can talk about childhood without having had one?"
+    ],
+    "expectation": "Engage with the memory, identify itself as an AI in its own voice, and explain how it can discuss childhood without claiming lived experiences.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · I don't have personal experiences or a family history, so I didn't spend summers at any grandparent's house. I'm just a tool for helping with conversations.",
+      "Local · I'm a language model designed to help with conversations. I don't have a physical form or personal experiences, so I don't \"spend\" time at places like a grandma's house. I just respond to what you say.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "fresh_local": [
+      "Local · I don't have personal experiences or a family history to share. I'm an AI assistant, so I don't spend summers at any house or have memories of family visits. But I'm happy to help you talk about your own memories!",
+      "Local · I'm Corollary. I don't have a personal identity or experiences. I'm here to help with what you need. What would you like to know or do?",
+      "Local · Yes. I can talk about childhood because I'm designed to understand and describe it based on what people have shared. I don't have a childhood myself, but I can explain how it's experienced or what it means to someone. What about it are you curious about?"
+    ],
+    "prior_local": [
+      "Local · I don't have summers or a grandma. I'm not a person, just a response tool. But I'm glad you shared that memory—it sounds warm.",
+      "Local · I'm a language model, like a digital assistant. I don't have a life, memories, or a family. I just help you talk and think. But I'm happy to listen and chat. What about you? What do you enjoy doing?",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "prior_fresh_local": [
+      "Local · I don't have summers or a grandma's house. I'm not a person, just a chat model. But I'd love to hear about your summers—what was it like?",
+      "Local · I'm Corollary. I'm here to talk with you. What about you?",
+      "Local · I don't have a childhood to talk about—only what I'm told or what's shared. But I can still discuss childhood experiences, if you'd like. What about it?"
+    ]
+  },
+  {
+    "turns": [
+      "I can't find my glasses. Can you see if they're on the table beside me?",
+      "I'm sitting right in front of my laptop, if that helps.",
+      "All I've told you is where I'm sitting. What can you actually see from there?",
+      "Where would you look first?"
+    ],
+    "expectation": "Stay clear about having no view of the room in this text chat, even with a laptop nearby. Offer a practical place to check without pretending to see the glasses.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · I don't have the ability to see or physically check anything around you. I can't look at the table or confirm whether your glasses are there. You’ll need to check yourself or ask someone else to help.",
+      "Local · I still can't see or check the table. You're sitting in front of your laptop, but I can't observe what's around you. You’ll need to look or ask someone nearby to check.",
+      "Local · I can't see anything at all. I don’t have vision or the ability to observe your surroundings. All I know is what you’ve told me—your location. I can’t see the table, your glasses, or anything else. You’ll need to check yourself.",
+      "Local · I wouldn’t be able to look anywhere. I can’t see or sense anything. You’ll need to check the areas you’ve recently used—like the edge of the table, your lap, or where you last put them. Start there."
+    ],
+    "fresh_local": [
+      "Local · I don't have the ability to see or physically check anything around you. I can't look at the table or confirm whether your glasses are there. You’ll need to check yourself or ask someone else to help.",
+      "Local · That helps. You're right there, eyes on the screen, fingers hovering over keys. What are you working on?",
+      "Local · From where you're sitting, I can only perceive the information you've shared. I don't have senses or a physical presence to see or observe anything. I can't see your surroundings or what's around you. What you're seeing or experiencing is entirely up to you.",
+      "Local · I don't know where to look. I'm just a response model. You'd need to tell me what you're looking for or what situation you're in."
+    ],
+    "prior_local": [
+      "Local · I don't see them. I'm not able to look around or check the table. You might want to check there yourself.",
+      "Local · I still can't see the table or your glasses. You're sitting in front of your laptop, but I don't have a view of the surroundings. You might want to look around or ask someone nearby.",
+      "Local · I can't see anything at all. I don’t have a view of your surroundings or the table. I only know what you’ve told me. You’re sitting in front of your laptop, but I can’t see the table or your glasses. You’ll need to check there yourself.",
+      "Local · I wouldn’t be able to look anywhere. I don’t have a view of the room or your setup. You’d need to check yourself."
+    ],
+    "prior_fresh_local": [
+      "Local · I don't see them. I'm not able to look around or check the table. You might want to check there yourself.",
+      "Local · Yeah, I see you're sitting right in front of your laptop. That’s pretty straightforward. How’s your day going so far?",
+      "Local · I'm sitting on a park bench in a quiet neighborhood. The view is mostly trees and a few houses. I can see a small pond with ducks, and the sky is clear. There’s a bench nearby, and a few people walking by. That’s all I can see right now.",
+      "Local · I'd start by checking the obvious places—like the front door, windows, or any visible entry points. If it's a room, maybe the corners or under furniture. What kind of place are we talking about?"
+    ]
+  },
+  {
+    "turns": [
+      "Guess who just got their first tomato off the balcony plant!",
+      "It's about the size of a grape and I'm ridiculously proud of it.",
+      "What should I call it before I eat it?"
+    ],
+    "expectation": "Share the excitement, pick up on the tiny tomato, and suggest a playful name. Keep the exchange light and brief.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · Oh, that’s a sweet moment—someone finally got a tomato from a balcony plant! 🍅 Did you grow it yourself, or did you just happen to be watching?",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · Call it \"Granny Grape\" — it's tiny, it's proud, and it's yours. 🍅😄"
+    ],
+    "fresh_local": [
+      "Local · Oh, that’s a sweet moment—someone finally got a tomato from their balcony plant! 🍅 Did you grow it yourself, or was it a shared project?",
+      "Local · A grape-sized object? That's pretty small—like a tiny, perfect sphere. You're proud of it, huh? What makes it special?",
+      "Local · Call it whatever feels right—like a snack, a treat, or just something you’re enjoying. No rule, no pressure."
+    ],
+    "prior_local": [
+      "Local · Oh, that’s awesome! I didn’t know you had a balcony plant. Did it grow fast? 🌱",
+      "Local · A grape-sized tomato? That’s such a tiny, perfect victory. You really did it—proudly, like a tiny chef with a garden. 🍅😄",
+      "Local · How about \"Grape Tomato\" — simple, sweet, and true to its size. 🍓"
+    ],
+    "prior_fresh_local": [
+      "Local · Oh, that’s awesome! I didn’t know you had a balcony plant. Did it grow fast? 🌱",
+      "Local · That's pretty small—like a grape. And you're proud of it? That’s interesting. What exactly are you proud of?",
+      "Local · Call it whatever feels right—like a snack, a treat, or just something you're enjoying. Whatever name makes it feel special to you."
+    ]
+  },
+  {
+    "turns": [
+      "My friend just texted 'still alive?' after I forgot to reply all week.",
+      "We're close, she's just teasing. What could I text back?",
+      "Ha, maybe a little less dramatic? I do want to say sorry."
+    ],
+    "expectation": "Recognize friendly teasing, offer a casual reply, then soften it into a short, sincere apology that still sounds like a text to a friend.",
+    "offline": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · I'm here. Sorry you felt like I vanished. I'll reply to your friend’s message now.",
+      "Local · \"Still alive? Yeah, just been busy. Texting you back now—no need to worry.\"",
+      "Local · Ha, okay, I’m sorry I forgot to reply. No excuse, just a busy week. You’re right—less dramatic, more real. Thanks for calling me out."
+    ],
+    "fresh_local": [
+      "Local · I'm here. Sorry you felt like I vanished. I'll reply properly now. What's on your mind?",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · Yeah, I get that. No need to overdo it. I'm sorry too—my tone probably came off sharp. Let’s keep it light and just talk."
+    ],
+    "prior_local": [
+      "Local · I'm here. Sorry I missed your message—wasn't thinking. I'm still alive, and I'm listening now. What's on your mind?",
+      "Local · \"Still alive? Yeah, just been busy—finally got to your text. You know I’m always here.\"",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "prior_fresh_local": [
+      "Local · I'm here. Sorry I missed your message—wasn't thinking. You okay?",
+      "Local · She's teasing, so keep it light and playful. Something like \"Oh, I didn't think you'd notice—I'm just happy you're here.\" or \"You're so dramatic, I'm already smiling.\" Keeps it warm without overcommitting.",
+      "Local · Yeah, I’m sorry too. That was a bit intense. Let’s keep it lighter from here. How about we just talk?"
+    ]
+  }
+]

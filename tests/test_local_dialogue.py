@@ -99,6 +99,17 @@ class LocalConversationTests(TestCase):
             self.prepare(message=dict(self.msg, content=content))
             self.assertEqual(self.ask(), content)
 
+    def test_outbound_commitments_are_not_drafts(self):
+        for content in ("I'll reply to your friend’s message now.", "I’ve emailed them.",
+                        "We can send your message.", "I'm going to text them.", "I just contacted her.",
+                        "I'll reply to Sam now.", "I will respond to Alex.", "I emailed Sam.",
+                        "I'm sending it now."):
+            self.prepare(message=dict(self.msg, content=content))
+            self.assertIsNone(self.ask())
+        for content in ("I can help draft that.", 'Try “Sorry I went quiet. How are you?”'):
+            self.prepare(message=dict(self.msg, content=content))
+            self.assertEqual(self.ask(), content)
+
     def test_protocol_failures_never_echo_raw_response(self):
         for change in ({"done": 1}, {"done_reason": "length"}, {"model": "other"},
                        {"error": "private"}, {"message": "private"}):

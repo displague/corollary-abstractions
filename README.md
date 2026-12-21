@@ -2,16 +2,18 @@
 
 ## Talk to Corollary
 
-From the repository root on current main, run
+For open conversation on current main, run this from the repository
+root with Ollama running and `qwen3:4b-instruct` installed locally.
 
 ```powershell
-python chat.py
+python chat.py --local
 ```
 
-That's the chat. Type `local on` for open conversation with an installed
-Ollama model, or start with `python chat.py --local`. Generated replies
-say **Local**. The default stays offline and answers a narrower set of
-questions.
+The chat answers supported questions directly. For other turns it can
+send the text, recent exchanges and session facts to local Ollama.
+Generated replies say **Local** and can be wrong. Type `local off` or
+start with `python chat.py` for the offline version. The whole example
+below works offline.
 
 > I'm a distance runner that can run 20 miles per day.
 >

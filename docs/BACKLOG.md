@@ -9,19 +9,29 @@ or commit history. Each item names the evidence that motivated it.
   survives the detour through speed and density. One-launch chat now
   covers reports, explanations, analogies and optional local prose.
   Keep the old command as an alias. The API server remains separate.
-- **OPEN — make prose agree with memory.** Fresh cases 1–2 spell a
+- **PARTIAL — make prose agree with memory.** Fresh cases 1–2 spell a
   name the record still disputes and invent a personal experience.
   Compare typed corrections with a request for clarification. Probe
   memory again after four distractors and after reset. Count spurious
-  updates, contradictions and unanswered turns separately.
+  updates, contradictions and unanswered turns separately. The two
+  inspected examples now work and `reset` clears the facts. In the
+  [third sample](CHAT-RESULTS.md) the local model followed a nickname
+  for two turns but failed to recall it on request. Test statements
+  about two named entities and a correction after a topic change.
+- **OPEN — distinguish drafting, quoting and acting.** The assistant
+  has no messaging tool, but local generation promised to reply to a
+  friend. Common commitment forms are now rejected. Track speaker
+  attribution, unsupported promises, useful drafts and false refusals
+  separately on new paraphrases.
 - **OPEN — retain an interval across activities and estimates.** Cases
   3–5 require disjoint movement segments, a break, a hypothetical
   duration reused at a new rate and a trip specified by total and time.
   Vary person, time, unit and modality independently. Test symbolic
   state transitions before fitting another reader.
-- **OPEN — answer a request to restate a result.** Case 6 computed both
+- **PARTIAL — answer a request to restate a result.** Case 6 computed both
   energy factors correctly but lost the answer on a paraphrase.
-  Test recall after a disallowed correction and an intervening topic.
+  The inspected example now works. Test recall after a disallowed
+  correction and an intervening topic.
   Keep all six dialogues as development cases going forward.
 
 - **OPEN — isolate per-test writes.** The [writer profile](WRITER-PROFILE.md)

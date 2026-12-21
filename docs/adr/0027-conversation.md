@@ -63,3 +63,12 @@ per turn. Expect local history to help informal conversation. Predict
 at least one whole-exchange failure on fresh language. Treat invented
 personal details about either participant as failures even if the final
 answer is fluent. Do not pool these results with the previous samples.
+
+## After the third replay
+
+Freeze the raw results at `aa4ad40`. One local answer promised an
+outbound reply despite the absence of tools. Reject that class of
+commitment, including claims made in future tense. Expect first-person
+offers to help draft a message to remain available. Keep the original
+failure visible in the captured replay. This guard cannot validate
+arbitrary prose.

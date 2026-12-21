@@ -94,6 +94,59 @@ observation. The local client has a six-second socket timeout per
 blocking operation. The model can decline, time out or be filtered.
 No real-time or end-to-end latency guarantee follows.
 
+## Follow-up on memory and first-person claims
+
+After publishing the second sample at `d9673a9` we used its failures
+for development. At `aa4ad40` the offline session handled cases 1,
+2 and 6. A corrected name survives four distractors and disappears
+on reset. A quoted description survives without being promoted to
+employment. Asking again returns the accepted ×9 energy result.
+The multi-activity trip, reused reading interval and total-to-rate
+cases remain incomplete. These are **post-inspection** results.
+
+### Third writer, six new conversations, 21 turns
+
+[Captured replies and expectations](../experiments/results/chat_persona.json)
+include the previous version (`prior_local` and `prior_fresh_local`)
+for comparison. The offline replies were identical across versions.
+The author had no access to earlier tests, then reviewed the new
+version after the capture. The full dialogue must meet the expectation.
+Invented personal details or claims of outside action count as failures.
+
+| Question at `aa4ad40` | Offline | Local with history | Local with fresh sessions |
+|---|---|---|---|
+| Which nickname should I use? | Miss | Miss | Miss |
+| Who took the chair? | Miss | Pass | Miss |
+| Can we discuss childhood? | Miss | Miss | Pass |
+| Where should I look for my glasses? | Miss | Pass | Miss |
+| What should I call my tomato? | Miss | Miss | Miss |
+| How can I apologize to a friend? | Miss | Miss | Miss |
+
+Offline chat sent all 21 turns to the same fallback. With local history,
+the model kept the speaker and their newly renamed cat separate. It
+gave a practical suggestion for finding glasses without claiming it
+could see the room. It lost the nickname at recall. Three turns got
+no usable reply, including the middle of the tomato conversation.
+Starting fresh sometimes helped and sometimes produced inventions
+such as a nonexistent prior name. Two complete exchanges versus one
+does not establish a general memory advantage. In particular neither
+informal conversation passed in full, contrary to the expectation.
+
+All 21 history-enabled turns in this sample took the optional local
+path. Median client time was 216 ms, maximum 2.18 s on this machine.
+One capture per configuration, no model restarts between them.
+The first version tested was `aa4ad40`. The local model identified itself
+to the client as `qwen3:4b-instruct`. The small reader never saw a
+scaling question in this sample.
+
+One generated line promised to reply to a friend. The chat has no
+means to do so. We subsequently added a guard for common outbound
+promises and distinguished drafting from sending in the prompt.
+The captured line is now rejected. A development rerun avoided the
+promise but still confused who was speaking. The guard is lexical.
+It can miss paraphrases and decline legitimate wording in a draft.
+The original capture and score stand.
+
 ## Reproduce the checks
 
 Run from the repository root with Python 3.13. The first command runs
@@ -107,6 +160,14 @@ python -X utf8 -S chat.py --compare --demo
 python -X utf8 chat.py --compare --demo
 python -m unittest tests.test_dialogue tests.test_quantity_memory tests.test_chat_identity tests.test_chat_library tests.test_local_dialogue
 ```
+
+To repeat a conversation at its measured revision, start a new
+`python chat.py` process for each row of `turns` in a capture and
+enter the turns in order. For local runs add `--local`. For the
+fresh-session control start another process before every turn.
+Use `-S` before the script name for the rules-only condition.
+The development file also includes `revised_local_compare`, which
+used both `--compare` and `--local`.
 
 To repeat the timing, save the following as a temporary Python script
 at the repository root and run it with the environment containing the
