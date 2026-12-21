@@ -6,9 +6,10 @@ from external_rates import Ambiguous, MARKS
 
 
 class Session:
-    def __init__(self, book, results):
+    def __init__(self, book, results, *, support=False):
         self.book = book
-        self.directory = results / "source-rates"
+        self.support = support
+        self.directory = results / ("source-support" if support else "source-rates")
         self.models = None
         self.unavailable = False
         self.active = self.last = None
@@ -19,8 +20,12 @@ class Session:
         try:
             import source_reader
             if self.models is None:
-                self.models = [source_reader.load(self.directory, "ordered", seed)
-                               for seed in source_reader.SEEDS]
+                if self.support:
+                    import source_support
+                    self.models = [source_support.load(self.directory, seed) for seed in source_reader.SEEDS]
+                else:
+                    self.models = [source_reader.load(self.directory, "ordered", seed)
+                                   for seed in source_reader.SEEDS]
             return source_reader.consensus(self.models, request)
         except (ImportError, OSError, RuntimeError, KeyError, TypeError, IndexError, ValueError,
                 AttributeError, EOFError, pickle.UnpicklingError):
@@ -42,7 +47,7 @@ class Session:
                 return None
             return ("I couldn't load the source readers for this calculation.",
                     "I need PyTorch and the three ordered source checkpoints.")
-        selected = request.resolve(choice, self.models[0].vocab)
+        selected = request.resolve(choice, self.models[0].vocab, strict=not self.support)
         if selected is None:
             if len(named) != 2:
                 return None

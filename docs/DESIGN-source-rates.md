@@ -39,3 +39,16 @@ false alarms fall and wrong directions do not increase relative to
 the first live system across D and E. Keep both sets and all failures.
 These are joint changes to architecture, training and input guards.
 A difference alone cannot distinguish which of them helped.
+
+Each seed must select the same direction with a softmax score of
+at least 0.85. Check training overlap in both orientations. Include
+the original reader with the new vocabulary for the relaxed guard.
+Preserve the existing chat smoke tests as a separate requirement.
+In development the new reader handled the longer cookie example
+but declined the short "How many eggs for 64 cookies?".
+
+The independent sets were sealed before scoring. Their original
+SHA-256 values in order D and E are
+`1a3ad910664eacf618a8321cc24aff976cae5910bafce6c991aed863e2e307d2`
+and `370a4b04bc4ab7b0653578ab0786800106e8af9a2423c9f4490e29bc92ea7609`.
+The evaluation file regroups them into one JSON object.

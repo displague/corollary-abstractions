@@ -60,7 +60,7 @@ class Request:
     value: int
     prior: str | None
 
-    def resolve(self, label, vocabulary=None):
+    def resolve(self, label, vocabulary=None, *, strict=True):
         """A continuation has no independent direction. Require prior evidence."""
         if label == KEEP:
             if not self.prior or any(m in self.tokens for m in MARKS):
@@ -74,7 +74,8 @@ class Request:
             return None
         # An unknown noun in an abbreviated request may be a new unit.
         if vocabulary is not None and not set(MARKS).issubset(self.tokens):
-            if any(t.isalpha() and t not in vocabulary for t in self.tokens):
+            check = self.tokens if strict else after
+            if any(t.isalpha() and t not in vocabulary for t in check):
                 return None
         return Reading(self.row, label, self.value)
 

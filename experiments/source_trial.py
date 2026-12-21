@@ -11,6 +11,7 @@ from unittest.mock import patch
 import torch
 
 from dialogue import Chat
+from source_chat import Session
 from external_rates import Ambiguous, Book, Reading, ROLES, adjacent
 from source_reader import DIRECTORY, SEEDS, consensus, load
 from train_source_reader import examples
@@ -40,19 +41,23 @@ def check_answer(book, proposal, text):
     return str(total)
 
 
-def score(book, cases, decide=None, vocabulary=None, *, paired=False):
+def score(book, cases, decide=None, vocabulary=None, *, paired=False, support=False):
     live = decide is None
     counts = Counter()
     predictions, complete, raw = [], [], []
     for case in cases:
         previous = None
         chat = Chat(book=book, compare=True, local=False) if live else None
+        if live:
+            session = chat.source = Session(book, DIRECTORY.parent, support=support)
         all_right = True
         for j, turn in enumerate(case["turns"]):
             expected = desired(turn)
             label = result = answer = text = None
             if live:
                 text = chat.reply(turn["text"])
+                if chat.source is not session:
+                    raise AssertionError("Evaluation does not support session resets")
                 result = chat.source.last
             else:
                 try:
@@ -61,7 +66,7 @@ def score(book, cases, decide=None, vocabulary=None, *, paired=False):
                     query = None
                 if query:
                     label = decide(query)
-                    result = query.resolve(label, vocabulary)
+                    result = query.resolve(label, vocabulary, strict=not support)
                     if result:
                         text, _ = book.answer(result)
             if result:
@@ -90,9 +95,9 @@ def score(book, cases, decide=None, vocabulary=None, *, paired=False):
     return dict(counts=counts, predictions=predictions)
 
 
-def audit(book, cases, name, training):
+def audit(book, cases, name, training, mirrored=None):
     positives, negatives, revisions = [], [], 0
-    overlap = 0
+    overlap = swapped = negative = eligible = 0
     for case in cases:
         prior = None
         if len(case["turns"]) not in (1, 2):
@@ -103,6 +108,13 @@ def audit(book, cases, name, training):
                 if len(case["turns"]) != 1:
                     raise ValueError("Negative must stand alone")
                 negatives.append(t)
+                if mirrored is not None:
+                    try:
+                        q = book.request(t["text"])
+                    except Ambiguous:
+                        q = None
+                    if q:
+                        negative += q.tokens in training or q.tokens in mirrored
                 continue
             if not 0 <= target.row < len(book.rates):
                 raise ValueError("Target row out of range")
@@ -113,28 +125,46 @@ def audit(book, cases, name, training):
             except Ambiguous:
                 q = None
             if q is not None:
+                eligible += 1
                 overlap += q.tokens in training
+                if mirrored is not None:
+                    swapped += q.tokens in mirrored
             prior = target
     if (len(positives), revisions, len(negatives)) != {
-            "a": (20, 10, 6), "b": (24, 6, 8), "c": (16, 0, 8)}[name]:
+            "a": (20, 10, 6), "b": (24, 6, 8), "c": (16, 0, 8),
+            "d": (32, 16, 8), "e": (20, 0, 12)}[name]:
         raise ValueError("Unexpected sample size")
-    if name == "c":
+    if name in ("c", "e"):
         for x, y in zip(positives[::2], positives[1::2], strict=True):
             first, second = desired(x), desired(y)
             a, b = book.request(x["text"]), book.request(y["text"])
             if (first.known == second.known or first.row != second.row or first.value != second.value
                     or not a or not b or Counter(a.tokens) != Counter(b.tokens)):
                 raise ValueError("Expected identical token bags and opposite input roles")
+    if mirrored is not None:
+        return dict(direct=overlap, mirrored=swapped, eligible_positive=eligible,
+                    negative_either=negative)
     return overlap
 
 
-def run(groups):
-    if set(groups) != {"a", "b", "c"}:
+def run(groups, *, followup=False):
+    if set(groups) != set("de" if followup else "abc"):
         raise ValueError("Missing independent sample")
     report = {"hashes": {}, "overlap": {}, "scores": {}}
     training = {t for t, _, _ in examples()}
+    mirrored = None
     readers = {}
-    for arm in ("ordered", "sorted"):
+    if followup:
+        import source_support
+        from train_source_support import training as support_examples
+        support_tokens = {t for t, _ in support_examples()}
+        training.update(support_tokens)
+        mirrored = {source_support.mirror(t) for t in support_tokens}
+        readers["support"] = [source_support.load(source_support.DIRECTORY, s) for s in SEEDS]
+        for seed in SEEDS:
+            path = source_support.DIRECTORY / f"support-{seed}.pt"
+            report["hashes"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for arm in (("ordered",) if followup else ("ordered", "sorted")):
         readers[arm] = [load(DIRECTORY, arm, seed) for seed in SEEDS]
         for seed in SEEDS:
             path = DIRECTORY / f"{arm}-{seed}.pt"
@@ -143,17 +173,28 @@ def run(groups):
     for name, group in groups.items():
         book = Book.parse({"source": group["source"], "rates": group["rates"]})
         cases = group["cases"]
-        report["overlap"][name] = audit(book, cases, name, training)
-        pairs = name == "c"
+        report["overlap"][name] = audit(book, cases, name, training, mirrored)
+        pairs = name in ("c", "e")
         scores = {"position": score(book, cases, adjacent, vocab, paired=pairs)}
+        if followup:
+            scores["old-chat"] = score(book, cases, paired=pairs)
+            scores["ordered-relaxed"] = score(
+                book, cases, lambda q: consensus(readers["ordered"], q),
+                readers["support"][0].vocab, paired=pairs, support=True)
+            scores["position-relaxed"] = score(book, cases, adjacent, readers["support"][0].vocab,
+                                                paired=pairs, support=True)
         for arm, models in readers.items():
+            options = dict(vocabulary=models[0].vocab, paired=pairs, support=arm=="support")
             for seed, model in zip(SEEDS, models, strict=True):
-                scores[f"{arm}-{seed}"] = score(book, cases, model.classify, vocab, paired=pairs)
+                scores[f"{arm}-{seed}"] = score(book, cases, model.classify, **options)
             scores[arm+"-agreement"] = score(
-                book, cases, lambda q: consensus(models, q), vocab, paired=pairs)
-        scores["chat"] = score(book, cases, paired=pairs)
+                book, cases, lambda q: consensus(models, q), **options)
+            if arm == "support":
+                scores["support-strict"] = score(book, cases, lambda q: consensus(models, q),
+                                                  models[0].vocab, paired=pairs)
+        scores["chat"] = score(book, cases, paired=pairs, support=followup)
         changed = replace(book, rates=tuple(replace(r, amount=2*r.amount) for r in book.rates))
-        scores["changed"] = score(changed, cases, paired=pairs)
+        scores["changed"] = score(changed, cases, paired=pairs, support=followup)
         for a, b in zip(scores["chat"]["predictions"], scores["changed"]["predictions"], strict=True):
             if a["selected"] != b["selected"]:
                 raise AssertionError("Source value influenced the interpretation")
@@ -168,21 +209,24 @@ def main():
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument("--write", action="store_true")
     flags.add_argument("--check", action="store_true")
+    parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    cases = CASES.read_text(encoding="utf-8")
+    path = CASES.with_name("source_more.json") if args.followup else CASES
+    output = REPORT.with_name("source_followup.json") if args.followup else REPORT
+    cases = path.read_text(encoding="utf-8")
     with patch("socket.socket.connect", side_effect=AssertionError("Unexpected connection")), \
             patch("local_dialogue.request", side_effect=AssertionError("Local generation")):
-        report = run(json.loads(cases))
+        report = run(json.loads(cases), followup=args.followup)
     report["cases_sha256_lf"] = hashlib.sha256(cases.encode()).hexdigest()
     print("masked training matches", report["overlap"])
-    a, b, c = (report["scores"][g] for g in "abc")
-    for key in a:
-        print(key, dict(a[key]["counts"] + b[key]["counts"]), dict(c[key]["counts"]))
+    groups = report["scores"]
+    for key in next(iter(groups.values())):
+        print(key, *(dict(group[key]["counts"]) for group in groups.values()))
     text = json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n"
     if args.write:
-        REPORT.write_bytes(text.encode())
-    if args.check and text != REPORT.read_text(encoding="utf-8"):
+        output.write_bytes(text.encode())
+    if args.check and text != output.read_text(encoding="utf-8"):
         raise SystemExit("Source results or checkpoints differ")
 
 

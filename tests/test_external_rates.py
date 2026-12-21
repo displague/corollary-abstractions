@@ -76,6 +76,9 @@ class FileTests(unittest.TestCase):
         self.assertIsNone(b.request("And for 10?"))
         self.assertIsNone(b.request("Pins for 10 bricks?"))
         self.assertIsNone(b.request("And 10 bricks?", prior).resolve("continue", {"and"}))
+        self.assertIsNone(b.request("And 10 bricks?", prior).resolve("continue", {"and"}, strict=False))
+        self.assertEqual(b.request("Try 9?", prior).resolve("continue", {}, strict=False),
+                         Reading(0, "item", 9))
         self.assertIsNone(b.request("And 10 pins?", prior).resolve("continue"))
         self.assertEqual(b.request("And 10?", prior).resolve("continue", {"and"}),
                          Reading(0, "item", 10))
@@ -124,6 +127,14 @@ class IntegrationTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "requires PyTorch")
 class ModelControls(unittest.TestCase):
+    def test_both_directions_swap_with_labels_and_history(self):
+        from source_support import alternatives, mirror
+        vocab = {"<a>": 2, "<b>": 3, NUM: 4}
+        t = ("<a>", NUM, "<b>")
+        self.assertEqual(mirror(t), ("<b>", NUM, "<a>"))
+        self.assertEqual(list(alternatives(t, "item", vocab)),
+                         list(alternatives(mirror(t), "resource", vocab))[::-1])
+
     def test_history_feature_agrees_in_training_and_chat(self):
         from source_reader import encode
         for prior, live in ((False, None), (True, "resource"), (True, "item")):
