@@ -1,0 +1,107 @@
+"""Offline controls. No installed Ollama model needed."""
+import http.client
+import json
+from unittest import TestCase
+from unittest.mock import patch
+
+from experiments import local_dialogue as dialogue
+
+
+class LocalConversationTests(TestCase):
+    def setUp(self):
+        connect = patch.object(dialogue.http.client, "HTTPConnection")
+        self.http = connect.start()
+        self.addCleanup(connect.stop)
+        self.conn = self.http.return_value
+        self.reply = self.conn.getresponse.return_value
+        self.reply.status = 200
+        self.answer = "I think the quiet might be part of the appeal."
+        self.msg = {"role": "assistant", "content": self.answer}
+        self.prepare()
+
+    def prepare(self, **overrides):
+        data = {"model": dialogue.MODEL, "done": True, "done_reason": "stop", "message": self.msg}
+        self.reply.read.return_value = json.dumps({**data, **overrides}).encode()
+
+    def ask(self, history=None, context=""):
+        return dialogue.respond("I like to be outside.", [] if history is None else history, context)
+
+    def payload(self):
+        method, path, body, _ = self.conn.request.call_args.args
+        self.assertEqual((method, path), ("POST", "/api/chat"))
+        return json.loads(body)
+
+    def test_grounding_recent_complete_pairs_and_plain_reply(self):
+        history = [(f"topic {i}", f"reply {i}") for i in range(6)]
+        before = history.copy()
+        facts = "Sam said they can run 20 miles a day."
+        self.assertEqual(self.ask(history, facts), self.answer)
+        self.assertEqual(history, before)
+        self.http.assert_called_once_with("127.0.0.1", 11434, timeout=6)
+        self.reply.read.assert_called_once_with(dialogue._LIMIT + 1)
+        self.conn.close.assert_called_once()
+        payload = self.payload()
+        self.assertEqual(payload["model"], "qwen3:4b-instruct")
+        self.assertNotIn("tools", payload)
+        self.assertFalse(payload["stream"])
+        messages = payload["messages"]
+        self.assertEqual([m["role"] for m in messages], ["system"] + ["user", "assistant"]*4 + ["user"])
+        self.assertEqual([m["content"] for m in messages[1:-1]], [s for p in history[-4:] for s in p])
+        self.assertEqual(json.loads(messages[-1]["content"]),
+                         {"current_turn": "I like to be outside.", "verified_session_facts": facts})
+        self.assertNotIn(facts, messages[0]["content"])
+
+    def test_history_never_crosses_calls_or_survives_a_dropped_correction(self):
+        self.ask([("secret", "past"), ("é"*2500, "correction"), ("latest", "still here")])
+        messages = self.payload()["messages"]
+        self.assertEqual([m["content"] for m in messages[1:-1]], ["latest", "still here"])
+        self.ask()
+        self.assertEqual(len(self.payload()["messages"]), 2)
+
+    def test_invalid_or_oversized_input_never_sends_a_fragment(self):
+        for args in (("", [], ""), ("  ", [], ""), (42, [], ""), ("é"*2100, [], ""),
+                     ("ok", [], "x"*4096), ("ok", [("half",)], ""), ("ok", [("", None)], "")):
+            self.assertIsNone(dialogue.respond(*args))
+        self.http.assert_not_called()
+
+    def test_rejects_numbers_tool_calls_and_control_sequences(self):
+        for content in ("", "  ", None, {}, "A"*801, "You ran 60 miles.", "Sixty miles.",
+                        "Half a marathon.", "１２ km.", "I’ve calculated your total.",
+                        "I saved your route.", "<think>private</think>", "x\x1b[0m", "\u202ehello"):
+            self.prepare(message=dict(self.msg, content=content))
+            self.assertIsNone(self.ask())
+        for msg in ({"role": "user"}, {"tool_calls": [{"name": "do"}]}, {"thinking": "private"}):
+            self.prepare(message={**self.msg, **msg})
+            self.assertIsNone(self.ask())
+
+    def test_rejects_single_quantity_and_action_claims_with_adverbs(self):
+        for content in ("You ran one mile today.", "One.", "I've just saved your address.",
+                        "We already checked your route.", "I have now calculated your pace."):
+            with self.subTest(content):
+                self.prepare(message=dict(self.msg, content=content))
+                self.assertIsNone(self.ask())
+
+        for content in ("That's one of the reasons.", "We can help one another."):
+            with self.subTest(content):
+                self.prepare(message=dict(self.msg, content=content))
+                self.assertEqual(self.ask(), content)
+
+    def test_protocol_failures_never_echo_raw_response(self):
+        for change in ({"done": 1}, {"done_reason": "length"}, {"model": "other"},
+                       {"error": "private"}, {"message": "private"}):
+            self.prepare(**change)
+            self.assertIsNone(self.ask())
+        for raw in (b'{"message":{}, "message":{}}', b"["*2000, b"\xff", b"!"*(dialogue._LIMIT + 1)):
+            self.reply.read.return_value = raw
+            self.assertIsNone(self.ask())
+
+    def test_disconnect_redirect_timeout_and_no_retry(self):
+        self.reply.status = 307
+        self.assertIsNone(self.ask())
+        self.reply.read.assert_not_called()
+        for error in (TimeoutError(), ConnectionRefusedError(), http.client.BadStatusLine("private")):
+            self.conn.getresponse.side_effect = error
+            self.assertIsNone(self.ask())
+        self.assertEqual(self.http.call_count, 4)
+        self.assertEqual(self.conn.request.call_count, 4)
+        self.assertEqual(self.conn.close.call_count, 4)
