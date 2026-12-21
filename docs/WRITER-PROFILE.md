@@ -107,8 +107,8 @@ Both census predictions held. At the current budget of 4,096 orderings,
 2,712 of 12,777 original nodes use the existing fallback. Of 4,186,860
 enumerated candidates for the rest, 4,186,268 came from the Lean
 workbook and 3,271,600 (78.1%) came from 1,288 nodes with 1,024 to 4,096
-candidates. These categories overlap. Time the shape search itself next.
-An exact change would have to preserve slot recurrence, the first
+candidates. These categories overlap. The [shape probe](SHAPE-PROBE.md)
+then compared the exact trees, checking slot recurrence, the first
 minimum on ties and the fallback above budget.
 
 ## Reproduce and interpret
@@ -130,3 +130,53 @@ writing and other small tasks are included in the remainder. The result
 covers this positive path only. Refusals, application, rollback,
 concurrent changes and the rest of the suite still need independent
 comparisons. The [full release gate](RELEASE-SHADOW.md) stays in force.
+
+## Combined shadow prediction recorded before timing at 6d1615c
+
+Run the positive WRITE test once with per-delta parser reuse and the
+[single-pass shape search](SHAPE-PROBE.md) in the same process.
+Temporarily replace only the untyped shape search alongside the existing
+probe hooks. Expect the saved receipt to match the earlier ordinary
+SHA-256 above, 28 corpus parses including the new corpus, 27 reuses,
+12,778 shape searches and every original check. Expect the matcher delta
+under 65 seconds and the entire test under 80 seconds. Verify that an
+exception restores the original search. Do not run another ordinary
+baseline or change any production files.
+
+## Combined shadow result
+
+**The one complete positive test passed in 63.960274 seconds.** All
+sixteen checks passed. The on-disk receipt matched the original Windows
+SHA-256 exactly. The experiment counted 12,778 shape searches and 28
+corpora parsed, with all 27 unchanged corpora reused on the second
+load. Both time predictions held.
+
+| Wall seconds | Original run | Reuse only | Combined, separate run |
+|---|---:|---:|---:|
+| Full test | 198.091374 | 100.012431 | 63.960274 |
+| Matcher delta | 182.094931 | 89.731856 | 52.451501 |
+| First load | 91.096002 | 89.453571 | 52.147150 |
+| Second load | 90.785379 | 0.073779 | 0.075926 |
+| First report | 0.101249 | 0.102381 | 0.093971 |
+| Second report | 0.086366 | 0.083575 | 0.111509 |
+
+Run this opt-in command alone in a quiet checkout.
+
+```sh
+python -B -X utf8 experiments/writer_profile.py --combined
+```
+
+The command runs just the combined test and checks its saved receipt
+against the earlier ordinary digest. The four fixture trees and the
+test source were unchanged between `8b65686` and `6d1615c`. The digest
+includes the disposable repository's byte identity. Different line
+endings or changed fixture inputs can cause a mismatch, which fails
+the comparison. The driver restores the original shape search even
+if measurement raises. Two small tests check restoration on failure
+and rejection of a different receipt with no ordinary rerun.
+
+The measurements come from separate processes for the original pair
+and the combined test. Machine load and cache state can differ. This
+is one successful staging path on Windows with Python 3.13.12.
+Production code, default test discovery of the WRITE methods and the
+release requirements remain unchanged.
