@@ -28,6 +28,25 @@ edits triggered both a WRITE teardown refusal and a receipt replay
 failure during development. Use isolated workers and put timing logs
 outside the tree.
 
+### Verification cost for the relation and dialogue changes
+
+On Windows with Python 3.13.12 the integrated selection took 150.825 s
+for 508 tests, including two opt-in skips. It covered dialogue and the
+model controls, transfer, the release experiments, house rules, cold
+receipts, transliteration, the convention and erratum probes, selected
+ledger tests, the onestep scope check, measurement and disclosure.
+The live signature report also regenerated cleanly. The clean
+house-rules replay at `dbd7c14` matched all receipt bytes. Only the
+five declared revision-dependent verdict fields differed.
+
+Enabling the two skips exposed a [historical source mismatch](SHAPE-PROBE.md).
+After repair the historical comparison passed in 106.400 s and
+the historical plus current rate test passed in 121.557 s, timed
+individually. The two jobs overlapped. Neither time belongs in the
+150.825 s figure. The later focused run of the two writer modules and
+census comparison took 4.424 s for 57 tests with the same two skips.
+The full release suite has not been run on these development changes.
+
 ## What the published release cost
 
 | Evidence | Observed elapsed time | Limits |
