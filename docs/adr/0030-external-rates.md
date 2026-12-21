@@ -88,3 +88,9 @@ combined fixture has a separate normalized digest in the report.
 | A | 30bd2daeeea6d3fc2062610760791e476e104c2df16dc2906fcfba92c1088ff5 |
 | B | e2d79c6ba077b1c08a6a77d634c90b6fe37342b1b44142da7f7e4100c9bc2e5d |
 | C | 6e7fded16a3be877416cd2866f1309ea411e8c75652a5c717e7a08ccea168774 |
+
+The first import at `e5e6feb` stopped before scoring. Source A
+included a description longer than the provisional 96-character
+limit. Raise that metadata limit to 256 printable characters while
+retaining the 64 KiB file limit. The model never sees this label.
+Keep the unmodified files, checkpoints and decision logic.

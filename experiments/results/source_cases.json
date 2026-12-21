@@ -1,0 +1,837 @@
+{
+  "a": {
+    "source": "Bramblewick Cooperative supply desk handbook. Each workshop uses a fixed ratio of supplies to finished units. The same proportions apply to orders of any size in either direction.",
+    "rates": [
+      {
+        "item": "trail markers",
+        "per": 3,
+        "resource": "reflective strips",
+        "amount": 8
+      },
+      {
+        "item": "seedling trays",
+        "per": 4,
+        "resource": "peat plugs",
+        "amount": 30
+      },
+      {
+        "item": "stage flats",
+        "per": 5,
+        "resource": "brace clips",
+        "amount": 12
+      },
+      {
+        "item": "mosaic panels",
+        "per": 2,
+        "resource": "glass tiles",
+        "amount": 45
+      },
+      {
+        "item": "robot kits",
+        "per": 7,
+        "resource": "servo motors",
+        "amount": 21
+      }
+    ],
+    "cases": [
+      {
+        "turns": [
+          {
+            "text": "The set designer wants 35 stage flats. How many brace clips should I pull from stock?",
+            "row": 2,
+            "known": "item",
+            "value": 35
+          },
+          {
+            "text": "Make that 55 instead.",
+            "row": 2,
+            "known": "item",
+            "value": 55
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many trail markers can we finish with a roll of 96 reflective strips?",
+            "row": 0,
+            "known": "resource",
+            "value": 96
+          },
+          {
+            "text": "And if we need 48 trail markers, how many strips is that?",
+            "row": 0,
+            "known": "item",
+            "value": 48
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "For a class building 28 robot kits, what number of servo motors goes on the order?",
+            "row": 4,
+            "known": "item",
+            "value": 28
+          },
+          {
+            "text": "The other class is joining us. Could you redo it for 49?",
+            "row": 4,
+            "known": "item",
+            "value": 49
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the studio uses all 315 glass tiles, how many mosaic panels will it make?",
+            "row": 3,
+            "known": "resource",
+            "value": 315
+          },
+          {
+            "text": "I missed a box. What about 405 in total?",
+            "row": 3,
+            "known": "resource",
+            "value": 405
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We have 24 seedling trays to fill this morning. How many peat plugs will that take?",
+            "row": 1,
+            "known": "item",
+            "value": 24
+          },
+          {
+            "text": "Actually, how many trays would 270 peat plugs fill?",
+            "row": 1,
+            "known": "resource",
+            "value": 270
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The prop room has 84 brace clips left. How many stage flats does that cover?",
+            "row": 2,
+            "known": "resource",
+            "value": 84
+          },
+          {
+            "text": "Sorry, the count was 108.",
+            "row": 2,
+            "known": "resource",
+            "value": 108
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you tell me the glass tiles needed for a wall of 22 mosaic panels?",
+            "row": 3,
+            "known": "item",
+            "value": 22
+          },
+          {
+            "text": "What if we cut the design down to 16?",
+            "row": 3,
+            "known": "item",
+            "value": 16
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Given a shipment of 189 servo motors, how many robot kits can the club put together?",
+            "row": 4,
+            "known": "resource",
+            "value": 189
+          },
+          {
+            "text": "Turn that around for me. How many motors for 56 robot kits?",
+            "row": 4,
+            "known": "item",
+            "value": 56
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We plan to put up 27 trail markers along the ridge. How many reflective strips should we pack?",
+            "row": 0,
+            "known": "item",
+            "value": 27
+          },
+          {
+            "text": "Include the spur and call it 39.",
+            "row": 0,
+            "known": "item",
+            "value": 39
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many seedling trays will the nursery get through if it uses 450 peat plugs?",
+            "row": 1,
+            "known": "resource",
+            "value": 450
+          },
+          {
+            "text": "Same question for 330, please.",
+            "row": 1,
+            "known": "resource",
+            "value": 330
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What color are the reflective strips on the trail markers?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you suggest a cheerful name for a neighborhood newsletter?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many spare wheels should I buy for 14 robot kits?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many glass tiles do I need for the mosaic panels?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I put the 60 brace clips back in the prop room.",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many hours will it take us to fill 32 seedling trays?",
+            "row": null
+          }
+        ]
+      }
+    ]
+  },
+  "b": {
+    "source": "Juniper Lane Craft Club workshop supply guide (fictional)",
+    "rates": [
+      {
+        "item": "paper lanterns",
+        "per": 4,
+        "resource": "tissue sheets",
+        "amount": 15
+      },
+      {
+        "item": "window stars",
+        "per": 7,
+        "resource": "tissue sheets",
+        "amount": 9
+      },
+      {
+        "item": "paper lanterns",
+        "per": 5,
+        "resource": "hanging cords",
+        "amount": 15
+      },
+      {
+        "item": "bracelets",
+        "per": 3,
+        "resource": "wooden beads",
+        "amount": 24
+      },
+      {
+        "item": "recipe booklets",
+        "per": 8,
+        "resource": "cardstock sheets",
+        "amount": 12
+      },
+      {
+        "item": "pottery tiles",
+        "per": 9,
+        "resource": "glaze jars",
+        "amount": 5
+      }
+    ],
+    "cases": [
+      {
+        "turns": [
+          {
+            "text": "How many tissue sheets should I set aside to make 28 paper lanterns?",
+            "row": 0,
+            "known": "item",
+            "value": 28
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If I use up 36 tissue sheets, how many window stars will that give me?",
+            "row": 1,
+            "known": "resource",
+            "value": 36
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "For a batch of 17 paper lanterns, what number of hanging cords do I need?",
+            "row": 2,
+            "known": "item",
+            "value": 17
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We've got 152 wooden beads. How many bracelets can we string with them?",
+            "row": 3,
+            "known": "resource",
+            "value": 152
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I'm printing 30 recipe booklets for a swap. How many cardstock sheets will that take?",
+            "row": 4,
+            "known": "item",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many pottery tiles can we finish with 35 glaze jars?",
+            "row": 5,
+            "known": "resource",
+            "value": 35
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "With 45 tissue sheets on the table, how many paper lanterns can I make?",
+            "row": 0,
+            "known": "resource",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "We want to put up 63 window stars. How many tissue sheets go into that many stars?",
+            "row": 1,
+            "known": "item",
+            "value": 63
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many paper lanterns will 66 hanging cords cover?",
+            "row": 2,
+            "known": "resource",
+            "value": 66
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you tell me how many wooden beads go into 31 bracelets?",
+            "row": 3,
+            "known": "item",
+            "value": 31
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "I have 54 cardstock sheets to spare. How many recipe booklets could I put together?",
+            "row": 4,
+            "known": "resource",
+            "value": 54
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How much glaze, measured in glaze jars, will we use on 72 pottery tiles?",
+            "row": 5,
+            "known": "item",
+            "value": 72
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What would it take in tissue sheets to make 16 paper lanterns?",
+            "row": 0,
+            "known": "item",
+            "value": 16
+          },
+          {
+            "text": "Actually, what if we make 24 instead?",
+            "row": 0,
+            "known": "item",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many window stars could I fold from 27 tissue sheets?",
+            "row": 1,
+            "known": "resource",
+            "value": 27
+          },
+          {
+            "text": "And if I bring 81 tissue sheets instead?",
+            "row": 1,
+            "known": "resource",
+            "value": 81
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Could you work out how many hanging cords to cut for 13 paper lanterns?",
+            "row": 2,
+            "known": "item",
+            "value": 13
+          },
+          {
+            "text": "Going the other way, how many could we hang with 57 hanging cords?",
+            "row": 2,
+            "known": "resource",
+            "value": 57
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many bracelets can our group make out of 104 wooden beads?",
+            "row": 3,
+            "known": "resource",
+            "value": 104
+          },
+          {
+            "text": "Suppose we want 25 bracelets instead. How many wooden beads should I bring?",
+            "row": 3,
+            "known": "item",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "For 22 recipe booklets, how many cardstock sheets should I order?",
+            "row": 4,
+            "known": "item",
+            "value": 22
+          },
+          {
+            "text": "Could you redo that for 38?",
+            "row": 4,
+            "known": "item",
+            "value": 38
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If we open 20 glaze jars, how many pottery tiles can we coat?",
+            "row": 5,
+            "known": "resource",
+            "value": 20
+          },
+          {
+            "text": "How many jars would we use if we made 99 pottery tiles?",
+            "row": 5,
+            "known": "item",
+            "value": 99
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many supplies should I buy for 40 paper lanterns?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many decorations could we make with 90 tissue sheets?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you work out how many wooden beads we'll need for the bracelets?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many hanging cords would I need for 14 window stars?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Which colors would look good on a set of 18 pottery tiles?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What's the total printing cost for 32 recipe booklets?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many minutes will it take us to string 16 bracelets?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "And how many would that make with 27 instead?",
+            "row": null
+          }
+        ]
+      }
+    ]
+  },
+  "c": {
+    "source": "Independent English rate contrasts and off-target questions, set C",
+    "rates": [
+      {
+        "item": "lanterns",
+        "per": 3,
+        "resource": "wax sheets",
+        "amount": 2
+      },
+      {
+        "item": "weather balloons",
+        "per": 4,
+        "resource": "helium tanks",
+        "amount": 1
+      },
+      {
+        "item": "mosaic panels",
+        "per": 2,
+        "resource": "glass tiles",
+        "amount": 30
+      },
+      {
+        "item": "shadow puppets",
+        "per": 2,
+        "resource": "bamboo rods",
+        "amount": 6
+      },
+      {
+        "item": "picnic baskets",
+        "per": 2,
+        "resource": "juice cartons",
+        "amount": 10
+      },
+      {
+        "item": "sailing teams",
+        "per": 3,
+        "resource": "safety boats",
+        "amount": 1
+      }
+    ],
+    "cases": [
+      {
+        "turns": [
+          {
+            "text": "How many wax sheets go with 24 lanterns in this design?",
+            "row": 0,
+            "known": "item",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many lanterns go with 24 wax sheets in this design?",
+            "row": 0,
+            "known": "resource",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the crew has 28 helium tanks on hand, how many weather balloons will they need?",
+            "row": 1,
+            "known": "resource",
+            "value": 28
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the crew has 28 weather balloons on hand, how many helium tanks will they need?",
+            "row": 1,
+            "known": "item",
+            "value": 28
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What is the equivalent of 60 glass tiles in mosaic panels for this pattern?",
+            "row": 2,
+            "known": "resource",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What is the equivalent of 60 mosaic panels in glass tiles for this pattern?",
+            "row": 2,
+            "known": "item",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you tell me how many bamboo rods to order for 18 shadow puppets this week?",
+            "row": 3,
+            "known": "item",
+            "value": 18
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Can you tell me how many shadow puppets to order for 18 bamboo rods this week?",
+            "row": 3,
+            "known": "resource",
+            "value": 18
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the number of juice cartons is 40, how many picnic baskets should we pack?",
+            "row": 4,
+            "known": "resource",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "If the number of picnic baskets is 40, how many juice cartons should we pack?",
+            "row": 4,
+            "known": "item",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many safety boats should we expect when the count of sailing teams reaches 21 at the regatta?",
+            "row": 5,
+            "known": "item",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many sailing teams should we expect when the count of safety boats reaches 21 at the regatta?",
+            "row": 5,
+            "known": "resource",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The order includes lanterns and wax sheets for the festival. If there are 36 of the former, how many of the latter are there?",
+            "row": 0,
+            "known": "item",
+            "value": 36
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The order includes wax sheets and lanterns for the festival. If there are 36 of the former, how many of the latter are there?",
+            "row": 0,
+            "known": "resource",
+            "value": 36
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The tally for glass tiles came to 90 today. How many mosaic panels does that work out to?",
+            "row": 2,
+            "known": "resource",
+            "value": 90
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "The tally for mosaic panels came to 90 today. How many glass tiles does that work out to?",
+            "row": 2,
+            "known": "item",
+            "value": 90
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many boxes will hold 24 lanterns and their wax sheets?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "What is the combined weight of 28 weather balloons and their helium tanks?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many spare glass tiles should we buy to allow for breakage on 60 mosaic panels?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How much would 18 shadow puppets and their bamboo rods cost?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "Which takes up more space in the van, 40 picnic baskets or the juice cartons that go in them?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many people are aboard the safety boats assigned to 21 sailing teams?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many hours will it take to cut the wax sheets for 36 lanterns?",
+            "row": null
+          }
+        ]
+      },
+      {
+        "turns": [
+          {
+            "text": "How many of the glass tiles used in 90 mosaic panels are blue?",
+            "row": null
+          }
+        ]
+      }
+    ]
+  }
+}

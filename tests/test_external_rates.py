@@ -34,6 +34,9 @@ class FileTests(unittest.TestCase):
                 book(ONE, other)
 
     def test_file_is_bounded_and_duplicate_fields_are_rejected(self):
+        self.assertEqual(len(Book.parse(dict(source="a"*256, rates=[ONE])).source), 256)
+        with self.assertRaises(ValueError):
+            Book.parse(dict(source="a"*257, rates=[ONE]))
         with TemporaryDirectory() as d:
             path = Path(d) / "rates.json"
             path.write_text('{"source":"a","source":"b","rates":[' + json.dumps(ONE) + ']}')

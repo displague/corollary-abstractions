@@ -139,8 +139,8 @@ class Book:
             raise ValueError("Expected source and rates")
         source, rates = data["source"], data["rates"]
         if (not isinstance(source, str) or not source.strip() or not source.isprintable()
-                or len(source) > 96 or not isinstance(rates, list) or not 1 <= len(rates) <= 128):
-            raise ValueError("Expected a short source name and 1 to 128 rows")
+                or len(source) > 256 or not isinstance(rates, list) or not 1 <= len(rates) <= 128):
+            raise ValueError("Expected a printable source of 1 to 256 characters and 1 to 128 rows")
         rows, seen = [], set()
         for r in rates:
             if not isinstance(r, dict) or set(r) != {"item", "per", "resource", "amount"}:
