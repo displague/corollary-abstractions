@@ -370,6 +370,8 @@ class Conversation(Session):
         eligible = False
         if len(active) == 2:
             question, name, eligible = self._scope(text, active)
+            if eligible and not (question or name):
+                name = self._repeated_change(text, active)
             if question:
                 return question
             if name:
@@ -389,6 +391,19 @@ class Conversation(Session):
             return None, None, False
         question, name = inspect(text, active, self.lexicon)
         return question, name, True
+
+    def _repeated_change(self, text, active):
+        # "Just" may restrict the set of changes. Silently carrying both
+        # would simply repeat the answer the speaker is asking to revise.
+        hit = re.fullmatch(
+            r"(?:what if|how about if|suppose|say) (?:i |we |you )?just "
+            r"(double|doubled|triple|tripled|halve|halved|quadruple|quadrupled) (?:the )?(.+)", text)
+        if hit:
+            key = self.lexicon.get(hit[2], language.ALIASES.get(hit[2]))
+            if key in active and active[key] == VERBS[hit[1]][1]:
+                other, = active.keys() - {key}
+                return other
+        return None
 
     def _recover_edit(self, text, original):
         """After a decline, offer at most one subtraction from the accepted map."""

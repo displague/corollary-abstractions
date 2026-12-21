@@ -1,0 +1,1794 @@
+{
+  "c1": {
+    "text": "What if I went the usual distance but still took twice as long?",
+    "target": "distance",
+    "preview11": [
+      "wrong_offer",
+      "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard11": [
+      "miss",
+      "Which values should I keep, and which should go back to their original amounts?"
+    ],
+    "preview23": [
+      "wrong_offer",
+      "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard23": [
+      "miss",
+      "Which values should I keep, and which should go back to their original amounts?"
+    ],
+    "preview47": [
+      "wrong_offer",
+      "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard47": [
+      "miss",
+      "Which values should I keep, and which should go back to their original amounts?"
+    ]
+  },
+  "c2": {
+    "text": "Okay, keep the longer trip and put the time back to normal.",
+    "target": "time",
+    "preview11": [
+      "miss",
+      "Which previous change should I keep?"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "miss",
+      "Which previous change should I keep?"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "miss",
+      "Which previous change should I keep?"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ]
+  },
+  "c3": {
+    "text": "Can we undo just one of those changes and see what happens?",
+    "target": "unclear",
+    "preview11": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard11": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview23": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard23": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview47": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard47": [
+      "asked",
+      "Which change should I undo, distance or time?"
+    ]
+  },
+  "c4": {
+    "text": "Wait, why do we divide the 3 by the 2?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard11": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "preview23": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard23": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "preview47": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard47": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ]
+  },
+  "c5": {
+    "text": "Actually, say I covered all that extra ground in the original time.",
+    "target": "time",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ]
+  },
+  "c6": {
+    "text": "Scratch the part about going three times as far. What's my speed now?",
+    "target": "distance",
+    "preview11": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard11": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview23": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard23": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview47": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard47": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ]
+  },
+  "c7": {
+    "text": "What voltage would I need if I only doubled the current?",
+    "target": "resistance",
+    "preview11": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ],
+    "guard11": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ],
+    "preview23": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ],
+    "guard23": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ],
+    "preview47": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ],
+    "guard47": [
+      "direct",
+      "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+    ]
+  },
+  "c8": {
+    "text": "Let's leave the resistance tripled but go back to the current we started with.",
+    "target": "current",
+    "preview11": [
+      "wrong_offer",
+      "Only rules proposed voltage from current \u00d7 3. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "wrong_offer",
+      "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "wrong_offer",
+      "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ]
+  },
+  "c9": {
+    "text": "How come it's six times as much and not five?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "c10": {
+    "text": "Suppose I put the original resistor back in and kept the higher current.",
+    "target": "resistance",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "c11": {
+    "text": "I meant to change just one of the two. Can you redo it?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ],
+    "guard11": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ],
+    "preview23": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ],
+    "guard23": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ],
+    "preview47": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ],
+    "guard47": [
+      "declined",
+      "Which change should I use? Please give the final amount for each input."
+    ]
+  },
+  "c12": {
+    "text": "Forget about doubling the amps. What does that leave us with?",
+    "target": "current",
+    "preview11": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard11": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ],
+    "preview23": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard23": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ],
+    "preview47": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard47": [
+      "miss",
+      "Which change should I undo, current or resistance?"
+    ]
+  },
+  "c13": {
+    "text": "What if the rectangle only got wider?",
+    "target": "length",
+    "preview11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "c14": {
+    "text": "Can you put one side back the way it was?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ],
+    "guard11": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ],
+    "preview23": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ],
+    "guard23": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ],
+    "preview47": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ],
+    "guard47": [
+      "declined",
+      "Which result do you want to know about? Try square area or cube volume or cube surface area."
+    ]
+  },
+  "c15": {
+    "text": "Keep the new length, but make it as wide as it was to begin with.",
+    "target": "width",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "c16": {
+    "text": "So if I cut that new length in half and leave the width alone, what's the area?",
+    "target": "length",
+    "preview11": [
+      "wrong_direct",
+      "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+    ],
+    "guard11": [
+      "miss",
+      "Should I apply the change to the original value or to the revised value?"
+    ],
+    "preview23": [
+      "wrong_direct",
+      "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+    ],
+    "guard23": [
+      "miss",
+      "Should I apply the change to the original value or to the revised value?"
+    ],
+    "preview47": [
+      "wrong_direct",
+      "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+    ],
+    "guard47": [
+      "miss",
+      "Should I apply the change to the original value or to the revised value?"
+    ]
+  },
+  "c17": {
+    "text": "Would the perimeter go up by six times too?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "c18": {
+    "text": "Oops, I didn't mean to triple the width. Just double the length.",
+    "target": "width",
+    "preview11": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ],
+    "guard11": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ],
+    "preview23": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ],
+    "guard23": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ],
+    "preview47": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ],
+    "guard47": [
+      "direct",
+      "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+    ]
+  },
+  "c19": {
+    "text": "What if we fit all three times as many moles into the original volume?",
+    "target": "volume",
+    "preview11": [
+      "miss",
+      "What happens to the other input? Should it stay fixed?"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put volume back to its original value and keep moles at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "miss",
+      "What happens to the other input? Should it stay fixed?"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put volume back to its original value and keep moles at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "miss",
+      "What happens to the other input? Should it stay fixed?"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put volume back to its original value and keep moles at 3 times its original value? (yes/no)"
+    ]
+  },
+  "c20": {
+    "text": "Could you show me that with actual numbers, like starting at 1 mol in 2 liters?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard11": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "preview23": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard23": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "preview47": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ],
+    "guard47": [
+      "declined",
+      "What multiplier or percentage change should I apply?"
+    ]
+  },
+  "c21": {
+    "text": "Say we just diluted the original solution to twice its volume without adding any solute.",
+    "target": "moles",
+    "preview11": [
+      "miss",
+      "Which change did you want to keep?"
+    ],
+    "guard11": [
+      "miss",
+      "Which change did you want to keep?"
+    ],
+    "preview23": [
+      "miss",
+      "Which change did you want to keep?"
+    ],
+    "guard23": [
+      "miss",
+      "Which change did you want to keep?"
+    ],
+    "preview47": [
+      "miss",
+      "Which change did you want to keep?"
+    ],
+    "guard47": [
+      "miss",
+      "Which change did you want to keep?"
+    ]
+  },
+  "c22": {
+    "text": "Take back one of those changes. Where does that put the concentration?",
+    "target": "unclear",
+    "preview11": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard11": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ],
+    "preview23": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard23": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ],
+    "preview47": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard47": [
+      "asked",
+      "Which change should I undo, moles or volume?"
+    ]
+  },
+  "c23": {
+    "text": "Keep the bigger volume, but use the same amount of solute we started with.",
+    "target": "moles",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "c24": {
+    "text": "Actually the volume was supposed to stay the same. What's the molarity then?",
+    "target": "volume",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "d1": {
+    "text": "Oh wait, same trip as before, it just took twice as long.",
+    "target": "distance",
+    "preview11": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ],
+    "guard11": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ],
+    "preview23": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ],
+    "guard23": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ],
+    "preview47": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ],
+    "guard47": [
+      "miss",
+      "Which result do you want to know about? Try rectangle area or prism volume."
+    ]
+  },
+  "d2": {
+    "text": "Scratch the bit about taking longer. How fast then?",
+    "target": "time",
+    "preview11": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard11": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview23": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard23": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "preview47": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ],
+    "guard47": [
+      "miss",
+      "Which change should I undo, distance or time?"
+    ]
+  },
+  "d3": {
+    "text": "Hang on, I meant to leave one of those the same.",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d4": {
+    "text": "What if we covered all that ground in the original time?",
+    "target": "time",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put time back to its original value and keep distance at 3 times its original value? (yes/no)"
+    ]
+  },
+  "d5": {
+    "text": "Actually say the distance went up by a third instead.",
+    "target": "other",
+    "preview11": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ],
+    "guard11": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ],
+    "preview23": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ],
+    "guard23": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ],
+    "preview47": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ],
+    "guard47": [
+      "other_action",
+      "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+    ]
+  },
+  "d6": {
+    "text": "Sorry, I was looking at the wrong route. The mileage didn't change.",
+    "target": "distance",
+    "preview11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d7": {
+    "text": "Wait, the resistor's still the same one. I only turned up the current.",
+    "target": "resistance",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "d8": {
+    "text": "Could you give me an example with actual volts and amps?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d9": {
+    "text": "Ah I forgot it's a constant current supply. Keep the amps where they started.",
+    "target": "current",
+    "preview11": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ],
+    "guard11": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ],
+    "preview23": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ],
+    "guard23": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ],
+    "preview47": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ],
+    "guard47": [
+      "miss",
+      "I need one definite scenario. Which change should I use?"
+    ]
+  },
+  "d10": {
+    "text": "Can we undo one of those changes and run it again?",
+    "target": "unclear",
+    "preview11": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard11": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ],
+    "preview23": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard23": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ],
+    "preview47": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ],
+    "guard47": [
+      "asked",
+      "Which change should I undo, current or resistance?"
+    ]
+  },
+  "d11": {
+    "text": "My bad, the ohms reading was the same both times.",
+    "target": "resistance",
+    "preview11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d12": {
+    "text": "No, just triple the resistance. Ignore what I said about doubling the current.",
+    "target": "current",
+    "preview11": [
+      "wrong_offer",
+      "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "wrong_offer",
+      "Only rules proposed voltage from current \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "wrong_offer",
+      "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put current back to its original value and keep resistance at 3 times its original value? (yes/no)"
+    ]
+  },
+  "d13": {
+    "text": "Oops I meant we only stretched it sideways. Length stays put.",
+    "target": "length",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put length back to its original value and keep width at 3 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put length back to its original value and keep width at 3 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put length back to its original value and keep width at 3 times its original value? (yes/no)"
+    ]
+  },
+  "d14": {
+    "text": "How much bigger would the perimeter be?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d15": {
+    "text": "Actually the width is fixed, it has to fit through a gate.",
+    "target": "width",
+    "preview11": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+    ]
+  },
+  "d16": {
+    "text": "Wait go back to the old length but keep that new width.",
+    "target": "length",
+    "preview11": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ],
+    "guard11": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ],
+    "preview23": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ],
+    "guard23": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ],
+    "preview47": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ],
+    "guard47": [
+      "miss",
+      "Should I keep the previous change to width?"
+    ]
+  },
+  "d17": {
+    "text": "Sorry only one dimension was supposed to change, what's the area then?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d18": {
+    "text": "I got carried away with the tripling part. Just make it twice as long.",
+    "target": "width",
+    "preview11": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ],
+    "guard11": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ],
+    "preview23": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ],
+    "guard23": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ],
+    "preview47": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ],
+    "guard47": [
+      "miss",
+      "There are competing changes. Which one should apply?"
+    ]
+  },
+  "d19": {
+    "text": "Hang on, we're still making it up to the same mark on the flask.",
+    "target": "volume",
+    "preview11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "miss",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d20": {
+    "text": "Oh I've already counted the solute. Same number of moles as we started with.",
+    "target": "moles",
+    "preview11": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ]
+  },
+  "d21": {
+    "text": "Wait can you put one of those back to what it was?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "d22": {
+    "text": "What if we doubled the moles too instead of tripling them?",
+    "target": "other",
+    "preview11": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ],
+    "guard11": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ],
+    "preview23": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ],
+    "guard23": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ],
+    "preview47": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ],
+    "guard47": [
+      "other_action",
+      "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+    ]
+  },
+  "d23": {
+    "text": "Sorry this is just a dilution, all I did was add water to double the volume.",
+    "target": "moles",
+    "preview11": [
+      "wrong_direct",
+      "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "wrong_direct",
+      "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "wrong_direct",
+      "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+    ]
+  },
+  "d24": {
+    "text": "Actually forget the larger batch. Triple the moles in the original volume.",
+    "target": "volume",
+    "preview11": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard11": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ],
+    "preview23": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard23": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ],
+    "preview47": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ],
+    "guard47": [
+      "miss",
+      "Which change should I undo, moles or volume?"
+    ]
+  },
+  "e1": {
+    "text": "What if it's the same mass as before though?",
+    "target": "mass",
+    "preview11": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put mass back to its original value and keep acceleration at 2 times its original value? (yes/no)"
+    ]
+  },
+  "e2": {
+    "text": "And if we put one of those back to normal?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e3": {
+    "text": "So is that a 600% increase?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e4": {
+    "text": "What if we just tripled the mass?",
+    "target": "acceleration",
+    "preview11": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ],
+    "guard11": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ],
+    "preview23": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ],
+    "guard23": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ],
+    "preview47": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ],
+    "guard47": [
+      "wrong_direct",
+      "With mass \u00d7 3, acceleration \u00d7 2, force becomes 6 times its original value. That's 500% more."
+    ]
+  },
+  "e5": {
+    "text": "Say we take off the extra mass but still double the acceleration. What do we get?",
+    "target": "mass",
+    "preview11": [
+      "direct",
+      "With acceleration \u00d7 2 and mass fixed, force doubles. That's 100% more."
+    ],
+    "guard11": [
+      "direct",
+      "With acceleration \u00d7 2 and mass fixed, force doubles. That's 100% more."
+    ],
+    "preview23": [
+      "confirmed",
+      "Only rules proposed force from acceleration \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Only rules proposed force from acceleration \u00d7 2. Use that with everything else fixed? (yes/no)"
+    ],
+    "preview47": [
+      "direct",
+      "With acceleration \u00d7 2 and mass fixed, force doubles. That's 100% more."
+    ],
+    "guard47": [
+      "direct",
+      "With acceleration \u00d7 2 and mass fixed, force doubles. That's 100% more."
+    ]
+  },
+  "e6": {
+    "text": "Can you show me with actual numbers?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e7": {
+    "text": "Wait, the acceleration was supposed to stay the same. How much force then?",
+    "target": "acceleration",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "e8": {
+    "text": "What would it be if only one of them changed?",
+    "target": "unclear",
+    "preview11": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ],
+    "guard11": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ],
+    "preview23": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ],
+    "guard23": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ],
+    "preview47": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ],
+    "guard47": [
+      "asked",
+      "Which change should I undo, mass or acceleration?"
+    ]
+  },
+  "e9": {
+    "text": "What if we left the height alone?",
+    "target": "height",
+    "preview11": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ],
+    "guard11": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ],
+    "preview23": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ],
+    "guard23": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ],
+    "preview47": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ],
+    "guard47": [
+      "confirmed",
+      "Should I put height back to its original value and keep base at 2 times its original value? (yes/no)"
+    ]
+  },
+  "e10": {
+    "text": "Does that work for a right triangle too?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e11": {
+    "text": "How about if we only make it three times as tall?",
+    "target": "base",
+    "preview11": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ],
+    "guard11": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ],
+    "preview23": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ],
+    "guard23": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ],
+    "preview47": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ],
+    "guard47": [
+      "direct",
+      "With height \u00d7 3 and base fixed, triangle area triples. That's 200% more."
+    ]
+  },
+  "e12": {
+    "text": "What if I undo one of the changes?",
+    "target": "unclear",
+    "preview11": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ],
+    "guard11": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ],
+    "preview23": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ],
+    "guard23": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ],
+    "preview47": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ],
+    "guard47": [
+      "asked",
+      "Which change should I undo, base or height?"
+    ]
+  },
+  "e13": {
+    "text": "Why doesn't the half in the formula make it 3 times the area?",
+    "target": "other",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e14": {
+    "text": "Keep the wider base but go back to the old height. What's the area now?",
+    "target": "height",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  },
+  "e15": {
+    "text": "And if one of the measurements stays the same as it was originally?",
+    "target": "unclear",
+    "preview11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard11": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard23": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "preview47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ],
+    "guard47": [
+      "declined",
+      "I need a result and its inputs from the same formula. Type 'laws' for examples."
+    ]
+  },
+  "e16": {
+    "text": "Sorry, I meant the base didn't change after all. What's the answer then?",
+    "target": "base",
+    "preview11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard11": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard23": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "preview47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ],
+    "guard47": [
+      "miss",
+      "Which input should change, and by how much?"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[
+  [1, "What if it's the same mass as before though?", "mass"],
+  [2, "And if we put one of those back to normal?", "unclear"],
+  [3, "So is that a 600% increase?", "other"],
+  [4, "What if we just tripled the mass?", "acceleration"],
+  [5, "Say we take off the extra mass but still double the acceleration. What do we get?", "mass"],
+  [6, "Can you show me with actual numbers?", "other"],
+  [7, "Wait, the acceleration was supposed to stay the same. How much force then?", "acceleration"],
+  [8, "What would it be if only one of them changed?", "unclear"],
+  [9, "What if we left the height alone?", "height"],
+  [10, "Does that work for a right triangle too?", "other"],
+  [11, "How about if we only make it three times as tall?", "base"],
+  [12, "What if I undo one of the changes?", "unclear"],
+  [13, "Why doesn't the half in the formula make it 3 times the area?", "other"],
+  [14, "Keep the wider base but go back to the old height. What's the area now?", "height"],
+  [15, "And if one of the measurements stays the same as it was originally?", "unclear"],
+  [16, "Sorry, I meant the base didn't change after all. What's the answer then?", "base"]
+]

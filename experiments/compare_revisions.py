@@ -137,6 +137,9 @@ class FrozenConversation(Conversation):
     def _scope(self, text, active):
         return None, None, True
 
+    def _repeated_change(self, text, active):
+        return None
+
 
 def experiment(folder, capture_path):
     rows = tiny.examples()

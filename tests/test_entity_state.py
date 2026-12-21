@@ -217,6 +217,24 @@ class DialogueTests(unittest.TestCase):
             self.assertIs(s.last, old)
             self.assertIsNone(s.pending)
 
+    def test_just_repeating_one_amount_can_exclude_the_other(self):
+        s = self.chat
+        s.reply("Call mass payload")
+        for phrase in ("What if we just tripled the payload?", "Suppose I just triple mass"):
+            reply = s.reply(phrase)
+            self.assertIn("put speed back", reply)
+            self.assertEqual(s.steps[-1].factor, 12)
+            s.reply("no")
+        s.reply("What if we just doubled speed?")
+        self.assertIn("quadruples", s.reply("yes"))
+        self.assertEqual(s.last.changes, {"speed": 2})
+
+    def test_just_with_a_different_factor_is_not_a_repeat(self):
+        s = self.chat
+        s.reply("What if we just doubled the mass?")
+        self.assertIsNone(s.pending)
+        self.assertEqual(s.last.changes["mass"], 2)
+
     def test_restored_and_exclusive_clauses_get_the_same_preview(self):
         s = self.chat
         s.reply("Call the mass payload")
