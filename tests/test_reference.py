@@ -117,13 +117,34 @@ class ReaderTests(unittest.TestCase):
         t.testing.assert_close(blocked[0], blocked[2])
 
     def test_pair_audit_rejects_a_changed_answer(self):
-        from reference_followup import verify
+        from reference_followup import verify, distant_pairs
         a = dict(history=[["user", "story"], ["assistant", "reply"]], query="Q",
                  index=1, subject="assistant", scope="hypothetical")
         b = dict(a, history=[["user", "real"], ["assistant", "reply"]], scope="reported")
         verify([a, b]*12)
+        self.assertEqual(distant_pairs([a, b]), [])
+        filler = [["assistant", "next"], ["user", "ok"]]
+        far = [dict(row, index=3, history=row["history"][:1]+filler+row["history"][1:])
+               for row in (a, b)]
+        self.assertEqual(distant_pairs(far), [1])
         with self.assertRaises(ValueError):
             verify([a, dict(b, history=[["user", "real"], ["assistant", "different"]])]*12)
+
+    def test_recurrent_state_cannot_read_future_or_past_after_reset(self):
+        rr, t = self.rr, self.torch
+        from reference_exchanges import exchanges
+        samples = list(exchanges(32))
+        for a, b in zip(samples[::2], samples[1::2]):
+            self.assertEqual(a.query, b.query)
+            if a.index >= 0:
+                self.assertEqual(a.history[a.index], b.history[b.index])
+        encoded = [rr.encode(row.history, row.query, rr.vocabulary(samples)) for row in samples[:2]]
+        model = rr.Reader(rr.vocabulary(samples), discourse=True).eval()
+        with t.inference_mode():
+            scope = model(*rr.tensorize(encoded), disconnect=True)[2]
+        for j, (a, b) in enumerate(zip(samples[0].history, samples[1].history)):
+            if a == b:
+                t.testing.assert_close(scope[0, j], scope[1, j])
 
     def test_agreement_requires_source_person_scope_and_score(self):
         rr = self.rr

@@ -14,6 +14,7 @@ SEEDS = (11, 23, 47)
 DIRECTORY = Path(__file__).parent / "results" / "reference-context"
 BASIC = DIRECTORY.with_name("reference-basic")
 LINKED = DIRECTORY.with_name("reference-window")
+DISCOURSE = DIRECTORY.with_name("reference-history")
 SUBJECTS = ("user", "assistant", "third")
 SCOPES = ("reported", "hypothetical")
 LIMIT = 8
@@ -76,7 +77,7 @@ def tensorize(rows):
 
 
 class Reader(nn.Module):
-    def __init__(self, vocab, *, linked=False):
+    def __init__(self, vocab, *, linked=False, discourse=False):
         super().__init__()
         self.vocab = vocab
         self.embedding = nn.Embedding(len(vocab)+2, 24, padding_idx=0)
@@ -90,6 +91,13 @@ class Reader(nn.Module):
         self.recall = nn.Linear(96, 2)
         self.author = nn.Linear(48, 3)
         self.linked = linked
+        self.discourse = discourse
+        if discourse:
+            self.world = nn.GRU(48, 16, batch_first=True)
+            self.modality = nn.Linear(16, 2)
+            self.form = nn.Linear(96, 8)
+            self.memory = nn.GRU(21, 24, batch_first=True)
+            self.delta = nn.Linear(24, 1)
         if linked:
             self.context = nn.Sequential(nn.Linear(144, 24), nn.Tanh(), nn.Linear(24, 2))
         self.evidence = nn.Sequential(nn.Linear(25 if linked else 13, 24), nn.Tanh(), nn.Linear(24, 1))
@@ -103,6 +111,15 @@ class Reader(nn.Module):
         a, s = (weights.transpose(1, 2) @ h).reshape(batch, size, 2, 48).unbind(2)
         actor, scope = self.actor(a[:, 1:]), self.scope(s[:, 1:])
         evidence = features[:, 1:]
+        def carry(cell, sequence):
+            # Reset ablation makes each utterance a separate sequence.
+            if disconnect:
+                x = sequence.flatten(0, 1).unsqueeze(1)
+                return cell(x)[0].reshape(batch, size-1, -1)
+            return cell(sequence)[0]
+
+        if self.discourse:
+            scope = scope + self.modality(carry(self.world, s[:, 1:]))
         if self.linked:
             def context(x):
                 # No query, future statements or wraparound at the start.
@@ -128,7 +145,12 @@ class Reader(nn.Module):
                                 present[:, None].expand_as(same),
                                 channels.gather(1, channel[:, 1:]),
                                 channels[:, 2, None].expand_as(same)), -1)
-        score = self.evidence(torch.cat((evidence, relation), -1)).squeeze(-1)
+        evidence = torch.cat((evidence, relation), -1)
+        score = self.evidence(evidence).squeeze(-1)
+        if self.discourse:
+            form = self.form(torch.cat((a[:, 1:], s[:, 1:]), -1)).tanh()
+            memory = carry(self.memory, torch.cat((evidence, form), -1))
+            score = score + self.delta(memory).squeeze(-1)
         logits = torch.cat((self.no_match(recall.softmax(-1)), score), 1)
         return logits.masked_fill(~mask, -1e4), absolute, scope, actor, wanted, mood, recall, speaker
 
@@ -155,7 +177,8 @@ def agree(rows):
 
 def load(directory, seed):
     checkpoint = torch.load(directory / f"reference-{seed}.pt", map_location="cpu", weights_only=True)
-    reader = Reader(checkpoint["vocab"], linked="context.0.weight" in checkpoint["state"])
+    reader = Reader(checkpoint["vocab"], linked="context.0.weight" in checkpoint["state"],
+                    discourse="world.weight_ih_l0" in checkpoint["state"])
     reader.load_state_dict(checkpoint["state"])
     return reader.eval()
 

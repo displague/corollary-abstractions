@@ -7,7 +7,8 @@ import time
 import torch
 from torch.nn import functional as F
 
-from reference_reader import BASIC, DIRECTORY, LINKED, LIMIT, SEEDS, Reader, encode, tensorize, vocabulary
+from reference_reader import (BASIC, DIRECTORY, DISCOURSE, LINKED, LIMIT, SEEDS,
+                              Reader, encode, tensorize, vocabulary)
 from reference_stories import stories
 
 
@@ -19,10 +20,10 @@ def data(scenes, vocab):
     return x + y
 
 
-def fit(vocab, examples, seed, epochs=9, *, linked=False):
+def fit(vocab, examples, seed, epochs=9, *, linked=False, discourse=False):
     device = examples[0].device
     torch.manual_seed(seed)
-    model = Reader(vocab, linked=linked).to(device)
+    model = Reader(vocab, linked=linked, discourse=discourse).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.004)
     for _ in range(epochs):
         for ix in torch.randperm(len(examples[0]), device=device).split(128):
@@ -51,9 +52,11 @@ def main():
     arm = ap.add_mutually_exclusive_group()
     arm.add_argument("--basic", action="store_true", help="use the original narrower training vocabulary")
     arm.add_argument("--linked", action="store_true", help="include preceding utterances")
+    arm.add_argument("--discourse", action="store_true", help="carry a recurrent state across turns")
     opts = ap.parse_args()
     if opts.output is None:
-        opts.output = BASIC if opts.basic else LINKED if opts.linked else DIRECTORY
+        opts.output = (BASIC if opts.basic else LINKED if opts.linked
+                       else DISCOURSE if opts.discourse else DIRECTORY)
     opts.output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(3)
     torch.backends.cudnn.deterministic = True
@@ -62,6 +65,9 @@ def main():
     if opts.linked:
         from reference_continuations import continuations
         train.extend(continuations())
+    if opts.discourse:
+        from reference_exchanges import exchanges
+        train.extend(exchanges())
     vocab = vocabulary(train)
     examples = tuple(x.to(opts.device) for x in data(train, vocab))
     print(len(train), "scenes", len(vocab), "tokens", flush=True)
@@ -69,7 +75,7 @@ def main():
         dest = opts.output / f"reference-{seed}.pt"
         if dest.exists():
             raise FileExistsError(dest)
-        model = fit(vocab, examples, seed, linked=opts.linked)
+        model = fit(vocab, examples, seed, linked=opts.linked, discourse=opts.discourse)
         with dest.open("xb") as f:
             torch.save({"vocab": vocab, "state": model.state_dict()}, f)
         print(dest.name, sum(p.numel() for p in model.parameters()), "parameters",
