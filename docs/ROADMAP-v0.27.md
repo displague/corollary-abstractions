@@ -3,6 +3,40 @@
 [Previous release](RELEASE-v0.26.0.md) · [Audit](TRIAGE-v0.26.md) ·
 [Design](DESIGN-corrected-requests.md) · [Outside review record](../reports/design-direction-v0.27.json)
 
+## What a good conversation would look like
+
+The goal is one responsive assistant. Talk normally. It should be
+able to say what it understood, which evidence it used and what
+it still needs. Keep the vocabulary, source passages, quantities
+and logic outside the weights. Train the small reader to connect
+what was said to those records.
+
+| Turn | Desired behavior |
+|---|---|
+| “How many eggs for 64 cookies?” | “16 eggs. Your recipe uses 3 per dozen.” Works today with the [example file](../examples/rates.json). |
+| “What if I only have six eggs?” | “That would make 24 cookies.” Works as an immediate follow-up. |
+| “Let's say you want eight. How many would be left for me?” | “If we made the smaller batch, you'd have 16 left.” Target. Keep the imagined choice in this scenario. |
+| After a detour, “How many eggs do I actually have?” | “I don't know. Six was a what-if.” Target. Keep track of the speaker and the status of the claim. |
+| “How long will they take?” | “I have ingredient amounts. Do you have a baking time?” Target. Ask for the missing evidence. |
+
+## Next experiments in order
+
+1. **Check the question against the evidence.** Distinguish finding
+   a row from knowing what the user wants. Contrast plausible counts
+   with time, price, color and ambiguous references, including after
+   a good first answer. Score unsupported answers alongside coverage.
+2. **Carry a conversation across topics.** Give every report, quoted
+   claim and assumption its own identity, speaker and source. Test
+   returning to a scenario, correcting it and leaving it. Include
+   small talk and refusals. Score the whole exchange and how often
+   a clarification resolves the next turn. Check for false memories.
+3. **Broaden sources and test transfer.** Retrieve passages from
+   user-selected notes with citations and revisions. Test the same
+   relation as a recipe, a ratio and a simulated inventory. Swap
+   source values and unfamiliar nouns without fitting. Compare against
+   nearest-unit selection and separate specialists before sharing
+   weights. Measure retention, labels needed and warm and cold latency.
+
 ## Active priorities after v0.26.0
 
 1. **Release latency, partial.** Target 5–15 minutes through verified
@@ -18,6 +52,10 @@
    and require the complete gate until a separate policy review.
 2. **One conversation with external knowledge, partial.** `python chat.py`
    keeps edits to a hypothetical trip separate from reports. The
+   [source experiment](DESIGN-source-rates.md) adds an opt-in local
+   file. The candidate reduced unsupported calculations from 5/20 to
+   1/20 but completed 10/16 dialogues versus 11/16. Keep the original
+   reader for `--facts`. The
    [tiny edit reader](DESIGN-rate-grammar.md) solved 11–12 of 24
    contrasts versus zero for both controls. Preview only. Five new
    dialogues still failed end to end. [GSM8K and Goedel overlap](DESIGN-word-problem-coverage.md)

@@ -1,3 +1,21 @@
+# December 21, 2026 UTC — Can the source answer that question?
+
+The [notebook study](../docs/DESIGN-source-rates.md) held all values
+outside the reader. In [A and B](results/source_trial.json), ordered
+models completed 4, 3 and 4 of 16 exchanges versus 1, 2 and 2 for
+sorted input. None beat the positional control's four revisions.
+Every ordered model got four of eight matched pairs in C versus zero
+for sorted input and four for position. The predicted improvement
+over position failed. Chat answered five of eight unsupported turns.
+
+In [D and E](results/source_followup.json), the new support reader
+improved paired directions from 3/10 to 6/10 and reduced unsupported
+calculations from 5/20 to 1/20. Revisions stayed at 11/16. The
+broader proximity control added after scoring got 9/10 pairs and
+18/20 false alarms. Even the original model with relaxed guards
+matched the candidate's 37/52 positive turns. Preserve both trials
+and test answerability separately from identifying the given unit.
+
 # December 21, 2026 UTC — What survives a topic change?
 
 The [offline study](../docs/DESIGN-reference-context.md) separates

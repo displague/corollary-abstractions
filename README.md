@@ -36,6 +36,24 @@ example to local Ollama. **Local** marks generated prose and **Local reading**
 marks a local interpretation used for arithmetic. Both can be wrong.
 Type `local off` or start with `python chat.py` for offline use.
 
+**Use your own rates offline.** With the [source reader weights](docs/DESIGN-source-rates.md)
+installed, try `python chat.py --facts examples/rates.json --compare`.
+The [example file](examples/rates.json) supplies the proportions.
+
+> How many eggs for 64 cookies?
+>
+> Why?
+>
+> What if I only have six eggs?
+>
+> And for 9?
+
+The first row gives 3 eggs per 12 cookies. That yields **16 eggs**,
+then **24 cookies** and **36 cookies**. You can change the numbers
+and restart chat without retraining. This preview can mistake a
+question about cost or time for a request to calculate a quantity.
+Check the units and the cited row. [What comes next](docs/ROADMAP-v0.27.md).
+
 To try the tiny reference reader offline, run `python chat.py --compare`
 with the [reference checkpoints](docs/DESIGN-reference-context.md)
 installed. Try this sequence.

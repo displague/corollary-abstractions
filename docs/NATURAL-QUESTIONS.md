@@ -18,6 +18,31 @@ v0.26.0 checkout predates this interface.
 | Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
 | “How much flour for my batch?” followed by an imagined choice and a question about the assistant's portion | A word problem needs actual amounts. The tiny readers can propose a product or ratio. Local mode can also interpret the quantities and a hypothetical choice. The program does the arithmetic. |
 
+### Use a local notebook
+
+With the [ordered weights](DESIGN-source-rates.md) installed, run
+`python chat.py --facts examples/rates.json --compare`. For example,
+“How many sheets for 8 posters?” gives 14 sheets. “Why?” shows the
+7 sheets per 4 posters assumption and its location in the file. The
+model selects the direction. Code supplies the units, fraction and
+source. Treat the direction as a suggestion.
+
+Copy [the example](../examples/rates.json) to make your own UTF-8
+JSON file. Use a short printable source title and up to 128 distinct
+pairs of word labels in 64 KiB. Each `per` units of `item` takes
+`amount` units of `resource`. Use positive integers up to 100,000,000.
+Choose the file at startup. Editing it takes effect on the next launch.
+The reader cannot open arbitrary documents or search the web.
+
+Name both units as written in the file and give one positive integer
+to start. Small number words through twelve and “dozen” also work.
+A follow-up can give a new count or reverse direction. “Why?” preserves
+the active row. A detour generally drops that context and `reset`
+keeps only the loaded file. The calculation is conditional on your
+source. A question about six eggs doesn't say how many you own.
+If you enable local generation, later turns can send recent answers
+including source details to Ollama.
+
 ### What gets remembered
 
 Try “I'm a baker.” Then ask “What do I do for a living?” I can quote

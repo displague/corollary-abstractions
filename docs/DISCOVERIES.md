@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — Knowing when a rate applies
+
+**Near-miss in dialogue.** On [ten matched pairs](DESIGN-source-rates.md)
+a reader with shared weights for both directions solved six, compared
+with two for adjacent-unit selection. Allowing any distance raised
+the symbolic result to nine. Both learned systems agreed with this
+later control whenever they calculated. The important difference
+was when they held back. Ask for the height of a sign mentioning
+two units and even the new reader can use the sign's width as an
+inventory count. A citation alone cannot prevent that error.
+
 ## December 21, 2026 UTC — The same reply can describe different worlds
 
 **Near-miss in dialogue.** In [paired conversations](DESIGN-reference-context.md)

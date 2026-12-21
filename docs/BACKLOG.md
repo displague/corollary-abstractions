@@ -5,6 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — choose only supported operations.** In the
+  [notebook trial](DESIGN-source-rates.md), every live direction
+  also followed the nearest-unit control. That control proposed
+  calculations on 18/20 negatives. The new reader cut this to
+  1/20 at a cost of 15 missed positives. Test a learned decision
+  about answerability with fixed symbolic candidates and compare
+  at matched coverage. Include genuinely misleading nearby units,
+  fractions, quoted speakers, missing properties, conflicting
+  sources and unrelated follow-ups after valid requests. Check
+  complete dialogue retention before promoting a reader.
+- **PARTIAL — include nine notebook checkpoints at release.**
+  `corollary-source-rates.zip` retains three seeds each for ordered,
+  sorted and support readers. All nine match their report digests.
+  Archive SHA-256 is
+  `20ab32afc9fcad86a5c3d673ba8c676dc33ce80e81cfe95605edec31330e8820`.
+  Verify the download and both report replays in a fresh checkout.
+
 - **PARTIAL — speaker, topic and scope.** In the [offline study](DESIGN-reference-context.md)
   the varied reader found the right speaker-relative subject on only
   0–2 of ten third-party examples given the passage. Five of 24 live

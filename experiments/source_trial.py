@@ -12,12 +12,24 @@ import torch
 
 from dialogue import Chat
 from source_chat import Session
-from external_rates import Ambiguous, Book, Reading, ROLES, adjacent
+from external_rates import Ambiguous, Book, KEEP, MARKS, NUM, PASS, Reading, ROLES, adjacent
 from source_reader import DIRECTORY, SEEDS, consensus, load
 from train_source_reader import examples
 
 CASES = DIRECTORY.parent / "source_cases.json"
 REPORT = DIRECTORY.parent / "source_trial.json"
+
+
+def nearest(request):
+    """Exploratory control after reading D/E. Never used for chat."""
+    pos = request.tokens.index(NUM)
+    distances = [(abs(i-pos), token) for i, token in enumerate(request.tokens)
+                 if token in MARKS]
+    if not distances:
+        return KEEP if request.prior else PASS
+    distance = min(d for d, _ in distances)
+    labels = {token for d, token in distances if d == distance}
+    return ROLES[MARKS.index(labels.pop())] if len(labels) == 1 else PASS
 
 
 def desired(turn):
@@ -223,6 +235,14 @@ def main():
     groups = report["scores"]
     for key in next(iter(groups.values())):
         print(key, *(dict(group[key]["counts"]) for group in groups.values()))
+    if args.followup:
+        # Keep this post-hoc comparison outside the original blind report.
+        from train_source_support import training
+        vocab = {word for tokens, _ in training() for word in tokens}
+        for name, group in json.loads(cases).items():
+            book = Book.parse({"source": group["source"], "rates": group["rates"]})
+            result = score(book, group["cases"], nearest, vocab, paired=name=="e", support=True)
+            print("exploratory nearest", name, dict(result["counts"]))
     text = json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n"
     if args.write:
         output.write_bytes(text.encode())

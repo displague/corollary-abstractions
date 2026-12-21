@@ -127,6 +127,14 @@ class IntegrationTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "requires PyTorch")
 class ModelControls(unittest.TestCase):
+    def test_exploratory_distance_control_ties_and_ellipsis(self):
+        from source_trial import nearest
+        b = book(ONE)
+        self.assertEqual(nearest(b.request("A count of 12 under pins goes with how many tiles?")),
+                         "resource")
+        self.assertEqual(nearest(b.request("Tiles 6 pins?")), "pass")
+        self.assertEqual(nearest(b.request("And 9?", Reading(0, "item", 5))), "continue")
+
     def test_both_directions_swap_with_labels_and_history(self):
         from source_support import alternatives, mirror
         vocab = {"<a>": 2, "<b>": 3, NUM: 4}
