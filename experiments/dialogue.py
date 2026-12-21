@@ -62,6 +62,10 @@ class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS):
         self.local = local
         self.weights = weights
+        self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
+        self.edit_reader = None
+        self.edit_status = ("no checkpoint" if not self.edit_weights.is_file() else
+                            "no PyTorch" if importlib.util.find_spec("torch") is None else "on demand")
         self.reader = ("no checkpoint" if not weights.is_file() else
                        "no PyTorch" if importlib.util.find_spec("torch") is None else "on demand")
         self.scale = Conversation(None, compare=compare, assist=assist)
@@ -102,11 +106,37 @@ class Chat:
         facts = [self.identity.summary(), self.rates.summary()]
         return " ".join(filter(None, facts))
 
+    def _preview(self, raw):
+        """Shadow the current plan before routing. Never enter the session log."""
+        if not self.scale.compare or not self.scenario:
+            return ""
+        if self.edit_status not in {"on demand", "loaded"}:
+            return ""
+        try:
+            import rate_grammar
+            if self.edit_reader is None:
+                self.edit_reader = rate_grammar.load(self.edit_weights)
+                self.edit_status = "loaded"
+            program = self.edit_reader.read(raw)
+            proposed = rate_grammar.apply(program, self.scenario.history)
+        except (ImportError, OSError, RuntimeError, EOFError, ValueError, KeyError,
+                TypeError, IndexError, AttributeError, pickle.UnpicklingError):
+            self.edit_status = "unavailable"
+            return "Tiny edit preview unavailable."
+        if not program:
+            return ""
+        labels = {"rate": "rate × ", "span": "duration × ", "off": "rest every "}
+        changes = ["undo" if role == "undo" else labels[role] + value +
+                   (" days" if role == "off" else "") for role, value in program]
+        reading = proposed.describe() if proposed else "I can't apply that to this plan."
+        return f"Tiny edit preview only — {', '.join(changes)}. {reading}"
+
     def _status(self):
         tiny = (f"Tiny reader {self.reader}." if self.reader in {"loaded", "on demand"}
                 else f"Rules alone for scaling ({self.reader}).")
         return (f"I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
                 f"{tiny} The tiny reader only connects changes to inputs. "
+                f"Plan edit preview in compare mode ({self.edit_status}). "
                 f"Local conversation is {'enabled' if self.local else 'off'}. "
                 f"Local formula assistance is {'enabled' if self.scale.assist else 'off'}. "
                 "I keep this session in memory until you reset or exit.")
@@ -344,7 +374,8 @@ class Chat:
             self.scale.interrupt()
             self.basis = ""
             return "Please send one short message at a time."
+        preview = self._preview(raw)
         answer = self._route(raw, key)
         self.basis = answer.basis
         self.recent = (self.recent + [(raw, answer.text.removeprefix("Local · "))])[-4:]
-        return answer.text
+        return answer.text + ("\n" + preview if preview else "")

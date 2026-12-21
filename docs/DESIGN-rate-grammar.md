@@ -46,3 +46,11 @@ Freeze before reading either independent evaluation file.
 * Retain each seed independently. An incorrect prediction on new
   language means the model cannot silently change a plan. Recheck
   the previous calculation and report history regressions.
+
+Start both readers on a walking plan of 20 miles a day for 60 days,
+after an edit from 13 miles per day. Undo and factor changes therefore
+produce distinct rates. Compare the rate, duration and rest schedule
+separately. No proposal counts as correct only for a negative case.
+Score program order literally as an additional diagnostic. The bag
+tagger sees no position but the decoder receives tags in sentence
+order, so merely reversing independent edits cannot establish scope.
