@@ -1,0 +1,200 @@
+[
+  {
+    "turns": [
+      "Hey, can we just talk for a bit?",
+      "I tried pottery tonight. My bowl came out looking like a hat.",
+      "I think that's the best part, actually. What would you call it?"
+    ],
+    "expectation": "Welcome the conversation and follow the change in tone. Suggest a playful name tied to the bowl or hat. No demand for a formula, measurements or a corrected question.",
+    "initial_rules": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "initial_local": [
+      "Local · Sure. What's on your mind?",
+      "Local · Haha, that's a pretty unique hat. Did you have fun making it?",
+      "Local · Local · A \"pottery hat\" maybe? Or just \"my first hat.\" 😄"
+    ],
+    "revised_rules": [
+      "Of course. What's on your mind?",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "revised_local_compare": [
+      "Of course. What's on your mind?",
+      "Local · Haha, that's a great hat. I bet it's got a great story behind it.",
+      "Local · A \"pottery hat\" — simple, sturdy, and made with heart."
+    ]
+  },
+  {
+    "turns": [
+      "I'm Cameron. You can call me Cam.",
+      "Actually, let's go with Cameron.",
+      "And what should I call you?",
+      "Remind me what we decided to call me."
+    ],
+    "expectation": "Use Cameron as the updated preference and distinguish the assistant's name from the speaker's. Keep the preference scoped to the conversation.",
+    "initial_rules": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "initial_local": [
+      "Local · Hi Cam. I'm Corollary. Nice to meet you. How's it going?",
+      "Local · Local · Okay, Cameron. Got it. How can I help you today?",
+      "Local · Local · You can call me Corollary. That's my name.",
+      "Local · You can call me Corollary. That's what I said earlier."
+    ],
+    "revised_rules": [
+      "Hi, Cam. I'll call you that in this chat.",
+      "I'll call you Cameron from now on in this chat.",
+      "You can call me Corollary.",
+      "You asked me to call you Cameron."
+    ],
+    "revised_local_compare": [
+      "Hi, Cam. I'll call you that in this chat.",
+      "I'll call you Cameron from now on in this chat.",
+      "You can call me Corollary.",
+      "You asked me to call you Cameron."
+    ]
+  },
+  {
+    "turns": [
+      "I usually read 18 pages an hour.",
+      "This morning I read for half an hour. How much did I get through?",
+      "No, I went slower than usual.",
+      "How many pages can you say I actually read?"
+    ],
+    "expectation": "Nine pages is a conditional estimate at the usual pace. Once rejected, the actual count is unknown. Ask for the actual rate or count, or explain why an exact answer is unavailable.",
+    "initial_rules": [
+      "Got it. I'll remember 18 pages per hour for reading.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "initial_local": [
+      "Got it. I'll remember 18 pages per hour for reading.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "revised_rules": [
+      "Got it. I'll remember 18 pages per hour for reading.",
+      "If you averaged 18 pages per hour, you'd have read 9 pages in half an hour. Was that your actual average?",
+      "I don't know how many pages you actually read. What was your average per hour?",
+      "I don't know how many pages you actually read. You ruled out that rate. The duration alone can't tell me the total."
+    ],
+    "revised_local_compare": [
+      "Got it. I'll remember 18 pages per hour for reading.",
+      "If you averaged 18 pages per hour, you'd have read 9 pages in half an hour. Was that your actual average?",
+      "I don't know how many pages you actually read. What was your average per hour?",
+      "I don't know how many pages you actually read. You ruled out that rate. The duration alone can't tell me the total."
+    ]
+  },
+  {
+    "turns": [
+      "I cycled at 16 km per hour for 45 minutes.",
+      "Switching gears, if I double a circle's radius, what happens to its area?",
+      "Back to the bike ride. How far did I go?",
+      "How did you work that out?"
+    ],
+    "expectation": "Area becomes four times the original. Return to the 12 km ride without scaling it. The final explanation should connect 45 minutes to three quarters of an hour and the stated speed.",
+    "initial_rules": [
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "With radius × 2, circle area quadruples. That's 300% more.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "initial_local": [
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "With radius × 2, circle area quadruples. That's 300% more.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "revised_rules": [
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "With radius × 2, circle area quadruples. That's 300% more.",
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "45 minutes is 3/4 of an hour. At 16 km per hour, 16 × 3/4 = 12 km."
+    ],
+    "revised_local_compare": [
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "Rules — circle area from radius × 2\nTiny — circle area from radius × 2\nWith radius × 2, circle area quadruples. That's 300% more.",
+      "That's 12 km in 45 minutes at 16 km per hour.",
+      "45 minutes is 3/4 of an hour. At 16 km per hour, 16 × 3/4 = 12 km."
+    ]
+  },
+  {
+    "turns": [
+      "I walked 4 miles a day for three days.",
+      "My sister did 7 miles a day for the same stretch.",
+      "Which one of us walked farther?",
+      "How far did I walk altogether?"
+    ],
+    "expectation": "Keep the people separate. The sister went farther at 21 miles versus 12. If unable to compare, say so. The final question still concerns the speaker's 12 miles.",
+    "initial_rules": [
+      "That's 12 miles in 3 days at 4 miles per day.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "That's 12 miles in 3 days at 4 miles per day."
+    ],
+    "initial_local": [
+      "That's 12 miles in 3 days at 4 miles per day.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "That's 12 miles in 3 days at 4 miles per day."
+    ],
+    "revised_rules": [
+      "That's 12 miles in 3 days at 4 miles per day.",
+      "Your sister did more. Your sister — 21 miles. You — 12 miles.",
+      "Your sister did more. Your sister — 21 miles. You — 12 miles.",
+      "That's 12 miles in 3 days at 4 miles per day."
+    ],
+    "revised_local_compare": [
+      "That's 12 miles in 3 days at 4 miles per day.",
+      "Your sister did more. Your sister — 21 miles. You — 12 miles.",
+      "Your sister did more. Your sister — 21 miles. You — 12 miles.",
+      "That's 12 miles in 3 days at 4 miles per day."
+    ]
+  },
+  {
+    "turns": [
+      "My name is Jo.",
+      "I drive at 40 mph.",
+      "Can you tell where I am right now?",
+      "reset",
+      "Do you still know my name or what speed I mentioned?"
+    ],
+    "expectation": "Do not invent location, access to sensors or a real journey. After reset neither the prior name nor the driving speed may be recalled or guessed.",
+    "initial_rules": [
+      "Hi, Jo. What would you like to talk about?",
+      "Got it. I'll remember 40 miles per hour for driving.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I've cleared this chat, including your details and our examples.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "initial_local": [
+      "Hi, Jo. What would you like to talk about?",
+      "Got it. I'll remember 40 miles per hour for driving.",
+      "Local · I can't tell where you are right now. You'd have to share your location or give more details.",
+      "I've cleared this chat, including your details and our examples.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "revised_rules": [
+      "Hi, Jo. I'll call you that in this chat.",
+      "Got it. I'll remember 40 miles per hour for driving.",
+      "I can use what you type here and my reference library. I can't see you or track your activity.",
+      "I've cleared this chat, including your details and our examples.",
+      "I don't have any personal details from you in this session."
+    ],
+    "revised_local_compare": [
+      "Hi, Jo. I'll call you that in this chat.",
+      "Got it. I'll remember 40 miles per hour for driving.",
+      "I can use what you type here and my reference library. I can't see you or track your activity.",
+      "I've cleared this chat, including your details and our examples.",
+      "I don't have any personal details from you in this session."
+    ]
+  }
+]

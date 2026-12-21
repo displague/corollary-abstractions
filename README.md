@@ -1,30 +1,49 @@
 # corollary-abstractions
 
-## Try a question, then change your mind
+## Talk to Corollary
 
-With Python and PyTorch installed, run the local text experiment from
-the repository root. The download supplies all nine checkpoints from the
-three comparisons, including the two seed 11 files used by the chat.
-You can skip it and let the chat train the reader it needs.
+From the repository root on current main, run
 
 ```powershell
-gh release download v0.26.0 --pattern "*.pt" --dir experiments/results
-python experiments/scale_chat.py --compare
+python chat.py
 ```
 
+That's the chat. Type `local on` for open conversation with an installed
+Ollama model, or start with `python chat.py --local`. Generated replies
+say **Local**. The default stays offline and answers a narrower set of
+questions.
+
+> I'm a distance runner that can run 20 miles per day.
+>
+> I've been running for 3 days, how far have I travelled?
+>
 > I ran twice as far and took 50% more time. How did my average speed change?
 >
-> Actually, make the time 25% longer.
->
-> Why?
->
 > Would that also work for density?
+>
+> What about my distance?
 
-The first answer is a third faster than the original speed. The
-correction makes it 60% faster than the original. See how the rules and a
-19,569-parameter model interpret each question. Both use the same exact
-calculator and 20 formulas. Try `--demo` for a guided example or type
-`laws` in the chat for the supported quantities.
+The first estimate is **60 miles if you averaged 20 each day**. The
+speed and density examples both give **4/3**. The original estimate
+survives the detour. Try “Why?”, “What would twice my distance be?” or
+“What do you remember about me?” Use `reset` to clear the session.
+
+One session handles personal reports, reference questions and calculations.
+It looks up authored statements and evaluates changes with 20 parsed
+formulas. PyTorch and weights are optional. For the tiny reader's view
+beside the rules, get the published checkpoint before starting chat and
+then type `compare`.
+
+```powershell
+gh release download v0.26.0 --pattern "natural_reader_v2.pt" --dir experiments/results
+```
+
+[What is connected and what is experimental](docs/NATURAL-QUESTIONS.md) ·
+[Conversation checks and limits](docs/CHAT-RESULTS.md) ·
+[Roadmap](docs/ROADMAP-v0.27.md)
+
+<details>
+<summary>Research results, model downloads and reproducible comparisons</summary>
 
 **[Latest release · v0.26.0](docs/RELEASE-v0.26.0.md)** — on 32 fresh
 solvable questions the rules got 15 right and the model got 12–13.
@@ -96,6 +115,7 @@ simulated timer. They never train or contact a service. Checkpoint
 tests skip when their local files are absent.
 
 ```powershell
+python -m unittest tests.test_dialogue tests.test_quantity_memory tests.test_chat_identity tests.test_local_dialogue tests.test_chat_library
 python -m unittest tests.test_natural_chat tests.test_natural_rules tests.test_scale_assist tests.test_scale_chat tests.test_scale_laws tests.test_delayed_contract tests.test_delayed_rules tests.test_compare_delayed
 python -m unittest tests.test_entity_state tests.test_paired_episodes tests.test_visibility_audit tests.test_release_shadow tests.test_transfer_trial tests.test_nearest_authored
 ```
@@ -105,6 +125,8 @@ a rule. Save the failing example as a regression test. The two `--show`
 commands above read the original reports. They cannot tell you that
 an edit improved a reader. Reserve fresh wording for new comparisons
 and the [full suite](reports/test_gate_v026/runs.md) for release checks.
+
+</details>
 
 ## The underlying project
 

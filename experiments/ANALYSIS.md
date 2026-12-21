@@ -1,3 +1,17 @@
+# December 21, 2026 UTC — Can one chat keep the thread?
+
+[Design](../docs/adr/0027-conversation.md) · [Results and timings](../docs/CHAT-RESULTS.md) ·
+[Development](results/chat_development.json) · [Fresh](results/chat_unseen.json)
+
+Changing the rate broke a constant 60-mile answer on two of three
+controls. The runner's conditional estimate survived a detour through
+speed and density. On 22 fresh turns, the rules with and without seed 11
+gave identical answers. Neither completed any of the six dialogues.
+Local generation reached the requested last answer twice, both with
+grounding problems. A fresh local session per turn reached none.
+Warm p95 was 0.76 ms with the tiny reader on the motivating transcript.
+The first scaling question paid a separate 1.37 s loading cost.
+
 # December 21, 2026 UTC — Can corrections transfer?
 
 [Protocol](../docs/DESIGN-follow-up.md) · [Findings](../docs/FOLLOW-UP-RESULTS.md) ·

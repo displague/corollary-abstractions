@@ -16,7 +16,15 @@
    per hit. Next price a batch of isolated writer tests with side
    effects, including refusals and rollback. Use same-revision comparisons
    and require the complete gate until a separate policy review.
-2. **Natural dialogue and external knowledge, active.** The
+2. **One conversation with external knowledge, partial.** `python chat.py`
+   now holds a personal report across a scaling example and a transfer
+   question. The [new replay](CHAT-RESULTS.md) shows the limit. On six
+   fresh exchanges, two reached the final answer with local generation.
+   Both had grounding errors. Next give statements, corrections and
+   hypothetical intervals explicit references that a reply can cite.
+   Check a generated claim against the facts before presenting it.
+   Evaluate on fresh wording before changing the learned core.
+   The
    [input audit](VISIBILITY-AUDIT.md) located the old A29/A30 collision.
    Shared code now solves both. The A10 fix leaves seven definite
    scanner misses out of 96. Keep entity identity, vocabulary, formulas

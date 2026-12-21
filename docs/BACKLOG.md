@@ -5,6 +5,25 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — one chat session.** [The runner example](CHAT-RESULTS.md)
+  survives the detour through speed and density. One-launch chat now
+  covers reports, explanations, analogies and optional local prose.
+  Keep the old command as an alias. The API server remains separate.
+- **OPEN — make prose agree with memory.** Fresh cases 1–2 spell a
+  name the record still disputes and invent a personal experience.
+  Compare typed corrections with a request for clarification. Probe
+  memory again after four distractors and after reset. Count spurious
+  updates, contradictions and unanswered turns separately.
+- **OPEN — retain an interval across activities and estimates.** Cases
+  3–5 require disjoint movement segments, a break, a hypothetical
+  duration reused at a new rate and a trip specified by total and time.
+  Vary person, time, unit and modality independently. Test symbolic
+  state transitions before fitting another reader.
+- **OPEN — answer a request to restate a result.** Case 6 computed both
+  energy factors correctly but lost the answer on a paraphrase.
+  Test recall after a disallowed correction and an intervening topic.
+  Keep all six dialogues as development cases going forward.
+
 - **OPEN — isolate per-test writes.** The [writer profile](WRITER-PROFILE.md)
   found that a repeated parse cost about 91 seconds and the original
   atomic corpus write cost 3 ms. Price worker startup, bytes written,

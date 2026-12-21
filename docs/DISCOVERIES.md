@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — The same rate and time can refer to two trips
+
+**Near-miss in conversational state.** A walker reports identical rates
+and durations on two days. A comparison to a companion on day one
+must expire on day two even though both products equal 12 miles.
+Comparing immutable records by value silently reused the companion.
+The [regression](../tests/test_dialogue.py) binds the comparison to a
+particular observation. A second [failure](CHAT-RESULTS.md) shows why
+the same discipline matters for words. Correct spelling in a generated
+reply can coexist with a stale name in memory.
+
 ## December 21, 2026 UTC — An equal answer can hide a wrong plan
 
 **Experimental finding outside the match ledger.** Tripling current

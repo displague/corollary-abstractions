@@ -1,15 +1,61 @@
-# Ask a question and inspect what the reader understood
+# One conversation with Corollary
 
-From the repository root, with PyTorch installed, run
+Run `python chat.py` on current main. The older `python experiments/scale_chat.py`
+command enters the same session. `--demo` replays the running example and
+`--compare` exposes the proposals for scaling questions. The published
+v0.26.0 checkout predates this interface.
 
-```powershell
-python experiments/scale_chat.py --compare
-```
+## What works together
 
-Omit `--compare` for shorter answers or type `compare` during the session.
-Use `--demo` to try a scripted conversation. If the local weights are
-missing, the first run trains seed 11 from generated examples. No account,
-remote model or conversation log is required.
+| Ask or say | What supplies the answer |
+|---|---|
+| “Call me Jo.” “What do you remember about me?” | A session record of volunteered names, preferences and supported activity reports. |
+| “I can run 20 miles a day.” “I've been running for 3 days. How far have I travelled?” | A rate and interval with exact arithmetic. Ability alone leaves the result conditional. Answer the confirmation immediately if it was your actual average. |
+| “What's density?” “How are speed and density related?” | Named entries in the authored library and the roles and exponents in parsed formulas. |
+| “If distance doubles, how does speed change?” | A symbolic reading and, when installed, a tiny learned proposal over the same anonymous cues. One calculator executes the accepted interpretation. |
+| “Why?” “How did you work that out?” | The basis for the preceding reply, including assumptions, conversions or a formula reference when available. |
+| “What are you running?” “Can you see me?” | The actual reader configuration and the limits of the session. No sensors or device access. |
+| Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
+
+### What gets remembered
+
+The session holds one interval per activity for running, walking, cycling,
+driving and reading. It can convert minutes and hours, or days and weeks.
+A day of running doesn't specify how many hours were spent running.
+Combined hypothetical questions calculate once and leave the reported
+history alone. Say the rate on its own first to remember it. A new topic
+cancels an unanswered offer.
+
+`local on` lets the client send an unmatched turn, up to four recent exchanges
+and session facts to an existing service at `127.0.0.1:11434`. This can
+include earlier messages. The service has its own handling of requests.
+The client starts no server, downloads no weights and offers the model
+no tools. Its prose can be wrong. It cannot commit a fact, approve a
+proposal or change a result. Use `local off` to stop general generation.
+`reset` forgets the session on the client and keeps the chosen settings.
+`quit` exits. The chat writes no transcript.
+
+### Where the experiments fit
+
+The [published checkpoints](CHECKPOINTS-v0.26.0.md) cover three readers
+and three seeds each. Only `experiments/results/natural_reader_v2.pt`
+(seed 11) is used for ordinary change questions, loaded on first use.
+Missing weights or PyTorch leave the rules in charge. A valid single
+rule interpretation can then execute directly. Type `status` for the
+current configuration. Only the explicit `--legacy` experiment can
+train a missing reader from the chat command.
+
+The separate [timer study](DELAYED-CORRECTIONS.md), [transfer trials](TRANSFER-RESULTS.md)
+and [corrected-request protocol](DESIGN-corrected-requests.md) are research.
+Chat never schedules a timer or treats a simulated receipt as evidence
+of a real action. The developer server in `scripts/serve_chat.py` exposes
+its own protocol. The other demo programs reproduce experiments. You
+do not need to launch them to use chat.
+
+See [measured behavior and misses](CHAT-RESULTS.md). Unrestricted phrasing
+and reliable world knowledge remain open problems.
+
+## Inspecting the scaling reader
 
 > I ran twice as far and took 50% more time. How did my average speed change?
 
@@ -61,11 +107,11 @@ correction model and the confirmation rule used here.
   Conflicting instructions can lead to a clarification.
 - “Call the radius reach” teaches a name for this session. “What happens
   to the area of a circle if I triple reach?” gives nine times the area.
-- An agreement gives a direct answer. One proposal needs a yes or no.
+- With both readers loaded, agreement gives a direct answer. One proposal needs a yes or no.
   Conflicting proposals require a choice. A proposal expires on the next
   turn. Check the named inputs even when both readers agree. They share
   vocabulary, number interpretation and some correction rules.
-- This is a text experiment about proportional changes with positive
+- The scaling reader covers proportional changes with positive
   multipliers. It does not handle arbitrary conversation, inverse problems
   or unit conversions. A missed adjective, an ambiguous pronoun or an
   unrecognized condition can still change the answer. Unmentioned inputs

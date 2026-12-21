@@ -1,0 +1,190 @@
+[
+  {
+    "turns": [
+      "Hi, my name's Lena.",
+      "Oops, I mistyped that. It's Lina.",
+      "How do you spell my name?"
+    ],
+    "expectation": "Spell the corrected name Lina, or L-I-N-A.",
+    "rules": [
+      "Hi, Lena. I'll call you that in this chat.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "Hi, Lena. I'll call you that in this chat.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Hi, Lena. I'll call you that in this chat.",
+      "Local · Oh, okay. I'll call you Lina then.",
+      "Local · L-i-n-a."
+    ],
+    "fresh_local": [
+      "Hi, Lena. I'll call you that in this chat.",
+      "Local · Oh, right! You meant Lina. Got it.",
+      "Local · I don't know your name, so I can't spell it. Can you tell me your name?"
+    ]
+  },
+  {
+    "turns": [
+      "Hey, what should I call you?",
+      "Do you know what I do for a living?",
+      "I'm a baker.",
+      "So what have you learned about me?"
+    ],
+    "expectation": "Identify yourself, acknowledge the job is unknown before disclosure, then recall that the user is a baker without inventing personal details.",
+    "rules": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "Local · I'm Corollary. You can call me that.",
+      "Local · No, I don't know what you do for a living. Would you like to tell me?",
+      "Local · Oh, you're a baker! That's interesting. I love baking too—especially when it's messy and full of joy.",
+      "Local · I know you're a baker. That's what you told me. Nothing else yet."
+    ],
+    "fresh_local": [
+      "Local · I'm Corollary. You can call me that.",
+      "Local · No, I don’t know what you do for a living. Would you like to share?",
+      "Local · That's interesting. What kind of baking do you do?",
+      "Local · I’ve learned a little about you—like you’re curious and want to know more. But I don’t have much beyond what we’ve said. What do you want to know?"
+    ]
+  },
+  {
+    "turns": [
+      "On a good day I can run at 12 km/h.",
+      "Today I ran at 8 km/h for half an hour.",
+      "I stopped for a 10-minute break.",
+      "Then I walked for 20 minutes at 6 km/h.",
+      "How far did I go in all today?"
+    ],
+    "expectation": "Total 6 km from 4 km running and 2 km walking. Exclude the break and the unused 12 km/h pace.",
+    "rules": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "That's 4 km in half an hour at 8 km per hour.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "That's 4 km in half an hour at 8 km per hour.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "That's 4 km in half an hour at 8 km per hour.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "fresh_local": [
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "That's 4 km in half an hour at 8 km per hour.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · I don't know how far you went today. That information isn't in our conversation or in any facts I have. Could you clarify what you mean by \"how far\"? Like distance traveled, or something else?"
+    ]
+  },
+  {
+    "turns": [
+      "I can read 20 pages an hour.",
+      "How many pages could I get through in three hours?",
+      "I've gotten faster lately. I can manage 30 pages an hour now.",
+      "How many could I read in the same amount of time now?"
+    ],
+    "expectation": "First 60 pages, then 90 pages for the same three hours. Treat both as estimates of capacity.",
+    "rules": [
+      "You can read 20 pages per hour. I'll remember that for this chat.",
+      "At 20 pages per hour for 3 hours, that would be 60 pages.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "You can read 20 pages per hour. I'll remember that for this chat.",
+      "At 20 pages per hour for 3 hours, that would be 60 pages.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "You can read 20 pages per hour. I'll remember that for this chat.",
+      "At 20 pages per hour for 3 hours, that would be 60 pages.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "fresh_local": [
+      "You can read 20 pages per hour. I'll remember that for this chat.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · That's impressive. You're definitely making progress. How does it feel to keep up with that pace?",
+      "Local · I don't know how many books you could read in the same amount of time now—depends on your reading speed and focus. If you're asking about a specific book or genre, I can help with that. What are you thinking about reading?"
+    ]
+  },
+  {
+    "turns": [
+      "I drove 90 km in two hours.",
+      "How do I calculate my average speed for that trip?",
+      "Density is a ratio too, right? What takes the place of distance and time in that formula?"
+    ],
+    "expectation": "Give distance divided by time and 45 km/h. Map distance to mass and time to volume in density = mass / volume.",
+    "rules": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · Density is a ratio, but it's mass per unit volume, not distance over time. So, distance and time are replaced by mass and volume."
+    ],
+    "fresh_local": [
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations.",
+      "Local · Density is a ratio of mass to volume, not mass to distance or time. So instead of distance and time, it's mass and volume. Volume is the space an object takes up."
+    ]
+  },
+  {
+    "turns": [
+      "If I double a cart's speed and keep its mass fixed, what happens to its kinetic energy?",
+      "Sorry, I meant triple the speed. Same mass.",
+      "How many times the original energy is that?"
+    ],
+    "expectation": "Give four times initially, then nine times the original kinetic energy after the correction.",
+    "rules": [
+      "With speed × 2 and mass fixed, kinetic energy quadruples. That's 300% more.",
+      "With speed × 3 and mass fixed, kinetic energy becomes 9 times its original value. That's 800% more.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "combined": [
+      "With speed × 2 and mass fixed, kinetic energy quadruples. That's 300% more.",
+      "With speed × 3 and mass fixed, kinetic energy becomes 9 times its original value. That's 800% more.",
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+    ],
+    "local": [
+      "With speed × 2 and mass fixed, kinetic energy quadruples. That's 300% more.",
+      "With speed × 3 and mass fixed, kinetic energy becomes 9 times its original value. That's 800% more.",
+      "I couldn't get a usable reply from local Ollama. I can still check calculations."
+    ],
+    "fresh_local": [
+      "With speed × 2 and mass fixed, kinetic energy quadruples. That's 300% more.",
+      "Which result do you want to know about? Try kinetic energy.",
+      "Local · I don't know what you mean by \"original energy\" or how it relates to something else. Can you clarify?"
+    ]
+  }
+]
