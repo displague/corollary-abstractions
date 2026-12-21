@@ -118,6 +118,20 @@ class Reader(nn.Module):
     def predict(self, text, prior=None):
         return self.read(text, prior)[0]
 
+    @torch.inference_mode()
+    def expression(self, text, prior=None):
+        """Best legal factor set and optional divisor under the existing heads."""
+        from itertools import combinations
+        if len(text.values) < 2:
+            return PASS, -1
+        _, factors, divisor, unit, _, _ = [x[0] for x in self(*batch([(text, prior)], self.vocab))]
+        candidates = ((float(factors[i] + factors[j] + divisor[d+1]), i, j, d)
+                      for i, j in combinations(range(len(text.values)), 2)
+                      for d in range(-1, len(text.values))
+                      if d not in (i, j) and (d == -1 or text.values[d] != 0))
+        _, i, j, d = max(candidates)
+        return ("new", i, j, d), i if unit[i] >= unit[j] else j
+
 
 def load(path):
     saved = torch.load(path, weights_only=True, map_location="cpu")

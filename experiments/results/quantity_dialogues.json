@@ -1,0 +1,902 @@
+{
+  "chains": [
+    [
+      {
+        "text": "I'm stocking the bookmobile. We have 6 crates of mysteries and 4 crates of poetry. If each crate holds 27 books, how many mysteries are we taking?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "The driver says it's 8 crates of mysteries, not 6. How many mysteries does that make?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      },
+      {
+        "text": "Sorry, I read the packing slip wrong. Make that 24 books per crate. What's the count now?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "At the rowing club, 12 juniors are on the waiting list. The coach booked 7 boats with 8 seats apiece for practice. How many seats did she book?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Scratch 12. There are 15 on the waiting list. How many seats are booked?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 1
+      },
+      {
+        "text": "Actually she only booked 5 boats. How many seats is that?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "A workshop costs $35 per person. Maya is bringing a group of 9, Luis a group of 6 and Jen a group of 4. What will Luis's group pay?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "Luis just called. His group size is 7 now. What's their bill?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      },
+      {
+        "text": "Final head count for Luis is 8 instead of 7. Can you update the bill?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "For the parade, 5 bands and 14 dance teams signed up. Each dance team needs 3 flags and 2 drums. How many drums should I order for the dancers?",
+        "kind": "new",
+        "pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "I meant 4 drums per team. How many should I order?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 0
+      },
+      {
+        "text": "Change the flags from 3 per team to 6. Where does that leave the drum order?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 1
+      }
+    ],
+    [
+      {
+        "text": "Our baker fits 18 rolls on a tray and has filled 7 trays. She's also made 36 muffins. How many rolls are ready?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "For tomorrow's order we need 9 trays of muffins and 5 trays of rolls. With 12 muffins to a tray, how many muffins do we need?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "Those are the smaller trays, so it's 10 muffins per tray. How many muffins for tomorrow?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "I spent 11 minutes warming up, then ran 6 laps of a 400 meter track. How many meters did I run after the warmup?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "My sister ran 350 meters per lap at her meet. She did 4 laps in the morning and 8 in the afternoon. How far did she run in the afternoon?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "I mixed up her morning count. It was 5 laps. What's her afternoon distance?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "The cinema has 16 rows of 22 seats downstairs and 85 seats in the balcony. What's the downstairs capacity?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "Can you help with the raffle too? We sold 40 adult tickets at $6 each and 25 student tickets at $3 each. How much came in from student sales?",
+        "kind": "new",
+        "pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "Replace 25 with 28 for the student tickets sold. How much did those bring in?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 1
+      }
+    ],
+    [
+      {
+        "text": "A carpet is 12 feet long and 9 feet wide. The room is 15 feet wide. How many square feet does the carpet cover?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "In the den, I've got 2 rugs and a rectangular desk. The desktop is 30 inches deep, stands 29 inches off the floor and measures 48 inches across. What's the area of the top in square inches?",
+        "kind": "new",
+        "pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "Make the depth 32 inches instead of 30. What's the new surface area?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "We're packing 13 lunches. Each gets 2 apples, 5 crackers and 3 carrot sticks. How many carrot sticks do I need?",
+        "kind": "new",
+        "pair": [
+          0,
+          3
+        ]
+      },
+      {
+        "text": "Only 11 lunches after all. How many carrot sticks now?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      },
+      {
+        "text": "For a separate trip, each lunch bag gets 4 crackers and 2 pears. How many crackers go into 16 bags altogether?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "The printer runs at 45 pages a minute. It sits idle for 3 minutes and then prints for 8 minutes. How many pages come out?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "The idle stretch was actually 6 minutes. What page count do you get?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      },
+      {
+        "text": "How much will the shop charge for binding if I bring in 14 reports of 20 pages each and binding costs $5 a report?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Noah bought 3 packs of green tiles and 7 packs of blue tiles. A green pack has 15 tiles and a blue pack has 20. How many blue tiles did he buy?",
+        "kind": "new",
+        "pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "It's 18 in a blue pack, not 20. How many blue tiles then?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 0
+      },
+      {
+        "text": "Zoe got 9 loose blue tiles plus 4 packs of green tiles with 16 in each. How many green tiles did Zoe get?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "At the animal shelter there are 21 cats and 8 dogs. Each dog eats 3 cups of food daily. How many cups do the dogs eat in a day?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "I counted again and there are 10 dogs. What's their daily total?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      },
+      {
+        "text": "The shelter's van travels 32 miles per gallon and has 6 seats. How many miles can it go on 11 gallons?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Leah practices piano for 25 minutes and violin for 15 minutes every day. How many minutes does she spend on violin over 6 days?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Her brother plays 4 sets at a gig, with 7 songs per set and 3 breaks during the gig. How many songs does he play?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "The music shop has 20 guitars on display. It just received 8 cartons of strings with 12 sets in each carton. How many sets of strings arrived?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Tickets to the aquarium are $17 for adults and $9 for kids. A family brings 3 adults and 5 kids. How much do the adult tickets cost altogether?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "At the zoo a class of 24 pupils visits with 4 teachers. Pupils pay $8 and teachers pay $12 apiece. What's the total for the teachers?",
+        "kind": "new",
+        "pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "What about the ferry ride? There are 7 vans carrying 6 passengers each and 15 people on bikes. How many passengers are in the vans?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "text": "My garden has 5 rows of beans with 19 plants per row and 12 tomato plants along the fence. How many bean plants do I have?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "Next door, 3 beds are planted with herbs and 8 beds with flowers. Each flower bed has 14 tulips and 9 daffodils. How many tulips grow next door?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "A florist puts 6 tulips into each bouquet. She has 40 empty vases and an order for 23 bouquets. How many tulips will she use for that order?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "I have 72 postcards and 5 albums. Each album holds 30 postcards. How many postcards could the albums hold in all?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "I'm mailing 18 postcards and 7 letters. Postage is 56 cents per postcard and 80 cents per letter. How much in cents will I spend on the letters?",
+        "kind": "new",
+        "pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "A collector offered me $4 each for my vintage postcards. I've got 13 modern cards and 6 vintage ones. How much is he offering for all the vintage cards?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ]
+  ],
+  "contrasts": [
+    [
+      {
+        "text": "The delivery to bay 2 has 4 crates of 6 lanterns each. How many lanterns are coming? I might have misread the crate count.",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "The manifest says bay 2 gets 7 crates of 6 lanterns each. How many lanterns is that?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 1
+      }
+    ],
+    [
+      {
+        "text": "At table 5, each of the 3 judges has 8 scorecards. How many scorecards do they have between them?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "The manifest says bay 2 gets 7 crates of 6 lanterns each. How many lanterns is that?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "How many photos will I print if I make 3 copies of each of the 7 pictures in album 2?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "With 6 teams at rink 4 and 9 players per team, how many badges do we need if every player gets a badge?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "I'm waiting for the final roster size. How many badges should I order for 6 teams at rink 4 if each team has 8 players and every player gets a badge?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "With 6 teams at rink 4 and 9 players per team, how many badges do we need if every player gets a badge?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 2
+      }
+    ],
+    [
+      {
+        "text": "My sketch of the west wall has 5 shelves between windows 2 and 4. At 8 books per shelf, how many books fit? The shelf count is tentative.",
+        "kind": "new",
+        "pair": [
+          0,
+          3
+        ]
+      },
+      {
+        "text": "The final plan for the west wall shows 7 shelves between windows 2 and 4, with 8 books per shelf. How many books fit?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "A gardener plants 6 rows of carrots in plot 3 beside gate 9. If each row has 5 plants, how many carrot plants are in the plot?",
+        "kind": "new",
+        "pair": [
+          0,
+          3
+        ]
+      },
+      {
+        "text": "The final plan for the west wall shows 7 shelves between windows 2 and 4, with 8 books per shelf. How many books fit?",
+        "kind": "new",
+        "pair": [
+          0,
+          3
+        ]
+      }
+    ],
+    [
+      {
+        "text": "For order 8 at counter 2, a baker packs 7 bags with 3 rolls apiece. How many rolls go into that order?",
+        "kind": "new",
+        "pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "The seating chart shows 6 benches with 5 seats each for workshop 4 in room 7. How many seats are available?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "text": "For workshop 4 in room 7, I know we have 6 benches. If my guess of 3 seats per bench is right, how many seats are available?",
+        "kind": "new",
+        "pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "The seating chart shows 6 benches with 5 seats each for workshop 4 in room 7. How many seats are available?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 1
+      }
+    ],
+    [
+      {
+        "text": "We have 5 tables in hall 3 and need 8 place settings per table. How many place settings should we bring?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "I counted the tables again. There are 9 of them. How many place settings do we need now?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "How many place settings will we need for the banquet in room 7 if we put 4 settings on each of our 6 tables?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "I counted the tables again. There are 9 of them. How many place settings do we need now?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "What will I pay for 7 tickets to the show on stage 2 at $5 a ticket?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      },
+      {
+        "text": "The price per ticket should be $8. What's the corrected bill?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "At $6 per ticket, what will it cost to take my group of 4 to the concert in hall 3 if everyone needs a ticket?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "The price per ticket should be $8. What's the corrected bill?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "A 7-second drum loop plays 3 times in a row to make the entire clip for exercise 5. How long is the clip in seconds?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "Use 8 seconds per loop instead. How long is the clip now?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "For lesson 2 on disc 4, I made a clip by playing the same loop 9 times back to back. How many seconds does the clip last if each loop takes 5 seconds?",
+        "kind": "new",
+        "pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "Use 8 seconds per loop instead. How long is the clip now?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "I packed 8 boxes of 4 muffins each for the stall at gate 3. How many muffins did I pack?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "text": "I meant 6 muffins per box, not 4. How many muffins does that make?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "How many muffins should I send to suite 2 if the guests ordered 7 boxes with 4 muffins in each box?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "I meant 6 muffins per box, not 4. How many muffins does that make?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ]
+  ],
+  "rates": [
+    [
+      {
+        "text": "The print shop charges $27 for a dozen posters. What would 20 posters cost at that rate?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "Make that 32 posters, please. How much now?",
+        "kind": "edit",
+        "slot": 2,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "How far in kilometers can I ride on 9 liters of fuel if my motorcycle goes 148 kilometers on 4 liters?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ],
+        "divisor": 2
+      },
+      {
+        "text": "Switching topics, a theater charges $8 a ticket and has 16 rows of 23 seats each. How many seats are there?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "A dozen technicians inspected 84 water meters during their shift. How many meters could a crew of 7 inspect in a shift of the same length if everyone works at the same pace?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ],
+        "divisor": 0
+      },
+      {
+        "text": "I checked the log. The original crew inspected 96 meters, not 84. What does that give us?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "At the nursery, 15 trays hold 90 seedlings altogether, evenly divided. How many seedlings would fit in 8 trays packed the same way?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ],
+        "divisor": 0
+      },
+      {
+        "text": "My phone used 18 percent of its battery playing music for 6 hours. At that rate, what percentage would it use in 4 hours?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      }
+    ],
+    [
+      {
+        "text": "I'm sewing a dozen pennants. The ribbon is 2 inches wide, and the pattern calls for 35 inches of ribbon per 5 pennants. What total length of ribbon do I need in inches?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 3
+      },
+      {
+        "text": "I misread the pattern. That amount of ribbon makes 7 pennants instead of 5. How many inches should I cut?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "A pump fills a tank holding 540 liters in 9 minutes. If I run it for 7 minutes at the same flow rate, how many liters will it deliver?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "Sorry, the tank capacity is 630 liters. Can you redo the calculation?",
+        "kind": "edit",
+        "slot": 0,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "In 8 minutes a bottling line fills a dozen crates. How long in minutes will it take to fill 45 crates at a steady pace?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "For our picnic I'm ordering 7 platters with 18 sandwiches on each. Delivery costs $5. How many sandwiches am I getting?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "text": "My trail map is 30 centimeters wide. The scale shows that 6 centimeters represent 21 kilometers. How far in kilometers is a trail that measures 14 centimeters on the map?",
+        "kind": "new",
+        "pair": [
+          2,
+          3
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "I measured the trail again and got 10 centimeters on the map. How far is that in real life?",
+        "kind": "edit",
+        "slot": 3,
+        "value": 0
+      }
+    ],
+    [
+      {
+        "text": "The paint crew has 48 liters of stain. They use 8 liters to coat a dozen identical benches. How many benches can they coat with their full supply?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "Could you also figure out the cost of renting a kayak for 5 hours if the shop charges $36 for 3 hours at a flat hourly rate?",
+        "kind": "new",
+        "pair": [
+          0,
+          1
+        ],
+        "divisor": 2
+      }
+    ],
+    [
+      {
+        "text": "I've listened to 32 chapters of an audiobook in 16 hours. At the same listening speed, how many hours should I budget for 14 more chapters of equal length?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ],
+        "divisor": 0
+      },
+      {
+        "text": "Here's a school supply question. Each of 17 classrooms gets boxes containing 24 sticks of chalk apiece. If each classroom gets 6 boxes, how many boxes does the school receive in total?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "text": "How much would a dozen admission passes cost if a group of 9 paid $63 total at the same price per person?",
+        "kind": "new",
+        "pair": [
+          0,
+          2
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "That $63 actually covered 7 people. What's the revised total for the passes?",
+        "kind": "edit",
+        "slot": 1,
+        "value": 1
+      }
+    ],
+    [
+      {
+        "text": "We collected 65 pounds of recycling over 5 days at camp. There are 28 campers. If we keep this up for 18 days total, how many pounds will we have collected?",
+        "kind": "new",
+        "pair": [
+          0,
+          3
+        ],
+        "divisor": 1
+      },
+      {
+        "text": "How about this instead? A boat travels 56 miles in 4 hours at constant speed. How many hours would it need to travel 98 miles?",
+        "kind": "new",
+        "pair": [
+          1,
+          2
+        ],
+        "divisor": 0
+      }
+    ]
+  ],
+  "unrelated": [
+    "Hang on, I got a count wrong. It might be 7, but I can't remember what I was counting.",
+    "Scratch that. My notes say 5 and 9, and neither figure has a label.",
+    "Forget my estimate for now. Was the 6 from this room or room 2?",
+    "I take that back. I seem to have mixed up the numbers for workshops 4 and 5.",
+    "I'm no longer sure about 8 or 6. Could we put the whole thing on hold?",
+    "Never mind, I found 2 different versions of the floor plan.",
+    "Wait, something's off. I crossed out a 3 and wrote a 7 in the margin, but I have no idea why.",
+    "Don't use those figures yet. The list dated May 4 disagrees with the one from May 9.",
+    "Thanks! Are you free for a call at 2 or would 5 suit you better?",
+    "The front desk is open from 9 to 4 today.",
+    "My train leaves from platform 6 at 11.",
+    "Do you know who won the 2018 World Cup?",
+    "By the way, the spare key is in drawer 2 of cabinet 5.",
+    "I finally finished chapter 7 last night!",
+    "Could you remind me what the colors on the 5 Olympic rings are?",
+    "We moved the book club from April 8 to April 12. Hope you can make it!",
+    "I found 7 red pens and 5 blue pens in my bag. How many pens did I find altogether?",
+    "A bus had 24 passengers before 9 got off. How many passengers stayed on the bus?",
+    "What is the average of 6, 10 and 14?",
+    "I have 35 stickers to share equally among 5 kids. How many stickers does each kid get?",
+    "Which is the largest of these numbers, 19, 27 or 23?",
+    "If the temperature rose from 4 degrees to 11 degrees, how many degrees did it rise?",
+    "What's the median of 9, 2 and 6?",
+    "I had $20, spent $7 on lunch and got $3 back from a friend. How much cash do I have now?"
+  ],
+  "anchor": "My workshop has 8 tables. Each table needs 6 chairs. There are also 3 lamps. How many chairs do I need?"
+}
