@@ -15,6 +15,7 @@ import pickle
 import re
 
 import chat_library
+import concepts as concept_store
 from chat_identity import Identity
 import local_dialogue
 from natural_chat import Conversation, UNDO, describe_change, plan
@@ -63,11 +64,15 @@ class Answer:
 
 class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
-                 registry=None):
+                 registry=None, concepts=False):
         self.local = local
         self.weights = weights
         self.book = book
         readers = registry if registry is not None else rate_registry(weights.parent)
+        if concepts and registry is None:
+            concept_store.register(readers, weights.parent)
+        self.concept_binding = readers.bind("concepts", 1) if concepts else None
+        self.use_concepts = concepts
         self.rate_binding = readers.bind("rates", 1) if book else None
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
         self.edit_reader = None
@@ -90,6 +95,7 @@ class Chat:
         self.problems = WordProblems(self.weights.parent)
         self.references = References(self.weights.parent)
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
+        self.concepts = concept_store.Store(self.concept_binding) if self.use_concepts else None
         self.scenario = None
         self.recent = []
         self.basis = ""
@@ -115,6 +121,12 @@ class Chat:
             row = self.book.rates[0]
             message += (f"\nI have {len(self.book.rates)} rates from {self.book.source}. "
                         f"Try asking how many {row.resource} for {row.per} {row.item}.")
+        if self.concepts:
+            if self.concept_binding and self.concept_binding.load() is not None:
+                message += ("\nI can try learning container names in this chat. "
+                            "Check what I understood. Reset clears them.")
+            else:
+                message += "\nThe concept reader is unavailable. Check PyTorch and the concept checkpoints."
         return message
 
     def _memory(self):
@@ -371,6 +383,12 @@ class Chat:
             self.problems.interrupt()
             self.scenario = None
             return Answer(*sourced)
+        concept = self.concepts and self.concepts.reply(raw, self.scale.compare)
+        if concept:
+            self.scale.interrupt()
+            self.problems.interrupt()
+            self.scenario = None
+            return Answer(*concept)
         if self._scaling(key):
             if key not in {"compare", "laws", "formulas", "what formulas do you know"}:
                 self.scenario = None
@@ -400,6 +418,9 @@ class Chat:
 
     def reply(self, text):
         self.references.last = None
+        if self.concepts:
+            self.concepts.last = None
+            self.concepts.pending = None
         if self.source:
             self.source.last = None
         raw = text.strip()
@@ -412,6 +433,8 @@ class Chat:
         if not key or len(raw) > 600 or any(not c.isprintable() and not c.isspace() for c in raw):
             if self.source:
                 self.source.active = None
+            if self.concepts:
+                self.concepts.active = None
             self.identity.reply("")
             self.rates.interrupt()
             self.scale.interrupt()
@@ -421,6 +444,9 @@ class Chat:
         answer = self._route(raw, key)
         if self.source and not WHY.fullmatch(key):
             self.source.active = self.source.last
+        if self.concepts and not WHY.fullmatch(key):
+            prior = self.concepts.last
+            self.concepts.active = prior[1].name if prior else self.concepts.pending
         self.basis = answer.basis
         # A model's tentative interpretation cannot become its own evidence.
         spoken = "" if self.references.last else answer.text.removeprefix("Local · ")

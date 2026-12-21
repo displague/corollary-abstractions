@@ -1,0 +1,152 @@
+"""One chat's editable concept store. Readers never supply values or arithmetic."""
+
+from dataclasses import dataclass, replace
+import re
+
+from external_rates import NUMBERS, UNSUPPORTED
+
+ACTS = ("pass", "define", "count", "fill", "recall", "capacity", "total", "free")
+LIMIT = 40
+ARMS = ("replay", "english", "scratch")
+
+
+@dataclass(frozen=True)
+class Proposal:
+    act: str
+    name: int = -1
+    unit: int = -1
+    number: int = -1
+
+
+@dataclass(frozen=True)
+class Request:
+    tokens: tuple[str, ...]
+    amounts: tuple[tuple[int, int], ...]
+    active: str | None
+    mentions: tuple[str, ...]
+
+
+def tokenize(text):
+    return tuple(re.findall(r"[a-z]+|[0-9]+|[^\w\s]", text.casefold().replace("’", "'")))
+
+
+def request(text, records, active):
+    tokens = tokenize(text)
+    if (not tokens or len(tokens) > LIMIT or UNSUPPORTED.intersection(tokens)
+            or re.search(r"[^a-z0-9 ,'.?!:;’“”\x22]|[0-9][a-z]|[a-z][0-9]|[.,]\d", text, re.I)):
+        return None
+    values = tuple((i, int(t) if t.isdecimal() else NUMBERS[t])
+                   for i, t in enumerate(tokens) if t.isdecimal() or t in NUMBERS)
+    # "one" can be a pronoun. Let the learned pointer resolve its role.
+    if (sum(tokens[i] != "one" for i, _ in values) > 1
+            or any(not 0 < value <= 100_000_000 for _, value in values)):
+        return None
+    names = tuple(n for n in records if n in tokens or n+"s" in tokens)
+    return Request(tokens, values, active, names)
+
+
+@dataclass(frozen=True)
+class Record:
+    name: str
+    unit: str
+    capacity: int
+    source: str
+    count: int | None = None
+    fill: int | None = None
+    count_source: str = ""
+    fill_source: str = ""
+
+
+def register(registry, results):
+    def factory(arm):
+        from concept_reader import Panel
+        return Panel(results / "concept-readers", arm)
+    for arm in ARMS:
+        registry.register("concepts", 1, arm, lambda arm=arm: factory(arm))
+
+
+class Store:
+    def __init__(self, binding):
+        self.binding = binding
+        self.records = {}
+        self.active = self.last = self.pending = None
+
+    def reply(self, text, compare=False):
+        r = request(text, self.records, self.active)
+        if not r or not self.binding:
+            return None
+        p = self.binding.classify(r)
+        if not isinstance(p, Proposal) or p.act not in ACTS or p.act == "pass":
+            return None
+        if any(type(i) is not int or i < -1 or i >= len(r.tokens)
+               for i in (p.name, p.unit, p.number)):
+            return None
+        name = r.tokens[p.name] if p.name >= 0 else None
+        unit = r.tokens[p.unit] if p.unit >= 0 else None
+        if any(not w.isalpha() or w in NUMBERS or len(w) > 48 for w in (name, unit) if w):
+            return None
+        value = dict(r.amounts).get(p.number)
+        if ((p.act in ("define", "count", "fill")) != (value is not None)
+                or any(i != p.number and r.tokens[i] != "one" for i, _ in r.amounts)):
+            return None
+        if len(r.amounts) > 1 and p.act != "fill":
+            return None
+        if p.act == "define":
+            if (not name or not unit or not unit.endswith("s") or unit in (name, name+"s")
+                    or len(self.records) >= 64):
+                return None
+            if name in self.records or r.mentions or name + "s" in self.records:
+                return ("That conflicts with a term in this chat. I kept the original definition.",
+                        "I need distinct terms for each definition.")
+            rec = Record(name, unit, value, text)
+        else:
+            if len(r.mentions) > 1:
+                return None
+            key = r.mentions[0] if r.mentions else r.active
+            rec = self.records.get(key)
+            if rec is None or (name and name not in (rec.name, rec.name + "s")):
+                return None
+            if unit and unit != rec.unit:
+                return None
+            if p.act in ("count", "recall") and not r.mentions:
+                return None
+            if p.act == "count":
+                rec = replace(rec, count=value, count_source=text, fill=None, fill_source="")
+            if p.act == "fill":
+                if rec.count is None:
+                    return None
+                if value > rec.capacity:
+                    self.pending = rec.name
+                    return (f"That exceeds the capacity of {rec.capacity} {rec.unit} per {rec.name}. "
+                            "Which number should I use?", rec.source)
+                rec = replace(rec, fill=value, fill_source=text)
+        if p.act in ("capacity", "total", "free") and rec.count is None:
+            return None
+        if p.act in ("total", "free") and rec.fill is None:
+            self.pending = rec.name
+            return (f"I know the capacity, but how many {rec.unit} are in each {rec.name}?",
+                    rec.source)
+        result, basis = describe(rec, p.act)
+        self.records[rec.name] = rec
+        self.last = (p.act, rec)
+        if compare:
+            result += f"\nTiny · {self.binding.name} read {p.act}. I used this chat's definition."
+        return result, basis
+
+
+def describe(rec, act):
+    name, unit, cap = rec.name, rec.unit, rec.capacity
+    basis = f'You told me “{rec.source}”'
+    if act in ("define", "recall"):
+        return f"By your definition, a {name} can hold {cap} {unit}.", basis
+    count = rec.count
+    maximum = count * cap
+    basis += f' Your count was “{rec.count_source}” {count} × {cap} = {maximum} {unit} of capacity.'
+    if act in ("count", "capacity"):
+        label = name if count == 1 else name + "s"
+        return f"{count} {label} can hold up to {maximum} {unit}.", basis
+    used = count * rec.fill
+    left = maximum - used
+    basis += (f' You said “{rec.fill_source}” {count} × {rec.fill} = {used} in use. '
+              f'{maximum} − {used} = {left} spaces left.')
+    return f"That's {used} {unit} in all, with room for {left} more.", basis
