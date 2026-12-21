@@ -66,6 +66,35 @@ class Panel:
         self.models = [load(directory, arm, seed) for seed in SEEDS]
 
     def classify(self, request):
-        votes = Counter(m.classify(request) for m in self.models)
-        best, count = votes.most_common(1)[0]
+        return self.resolve(request, [m.classify(request) for m in self.models])
+
+    def resolve(self, request, votes):
+        best, count = Counter(votes).most_common(1)[0]
         return best if count >= 2 else Proposal("pass")
+
+
+class Composed(Panel):
+    """Use the record's literal addresses for an agreed follow-up action."""
+    def resolve(self, request, votes):
+        original = super().resolve(request, votes)
+        act, count = Counter(v.act for v in votes).most_common(1)[0]
+        if count < 2 or not request.contents or len(request.mentions) > 1:
+            return original
+        if act == "recall" and request.mentions and not request.amounts:
+            return Proposal(act)
+        if len(request.amounts) != 1:
+            return original
+        number = request.amounts[0][0]
+        matching = [v for v in votes if v.act == act]
+        if not any(v.number == number for v in matching):
+            return original
+        if act == "count" and request.mentions and request.contents not in request.tokens:
+            head = request.mentions[0]
+            if any(v.name >= 0 and request.tokens[v.name] in (head, head+"s")
+                   for v in matching):
+                return Proposal(act, number=number)
+        if act == "fill" and request.tokens.count(request.contents) == 1:
+            if any(v.unit >= 0 and request.tokens[v.unit] != request.contents for v in matching):
+                return original
+            return Proposal(act, unit=request.tokens.index(request.contents), number=number)
+        return original

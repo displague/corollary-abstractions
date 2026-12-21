@@ -24,6 +24,7 @@ class Request:
     amounts: tuple[tuple[int, int], ...]
     active: str | None
     mentions: tuple[str, ...]
+    contents: str | None
 
 
 def tokenize(text):
@@ -42,7 +43,8 @@ def request(text, records, active):
             or any(not 0 < value <= 100_000_000 for _, value in values)):
         return None
     names = tuple(n for n in records if n in tokens or n+"s" in tokens)
-    return Request(tokens, values, active, names)
+    record = records.get(names[0] if names else active)
+    return Request(tokens, values, active, names, record.unit if record else None)
 
 
 @dataclass(frozen=True)
@@ -59,9 +61,11 @@ class Record:
 
 def register(registry, results):
     def factory(arm):
-        from concept_reader import Panel
+        from concept_reader import Composed, Panel
+        if arm == "composed":
+            return Composed(results / "concept-readers", "replay")
         return Panel(results / "concept-readers", arm)
-    for arm in ARMS:
+    for arm in (*ARMS, "composed"):
         registry.register("concepts", 1, arm, lambda arm=arm: factory(arm))
 
 

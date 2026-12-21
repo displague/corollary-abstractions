@@ -136,6 +136,23 @@ class ConceptControls(unittest.TestCase):
     (REPLAY / f"replay-{seed}.pt").is_file() for seed in (11, 23, 47)
 ), "requires PyTorch and three replay checkpoints")
 class InstalledReplay(unittest.TestCase):
+    def test_composed_reader_requires_agreement_and_literal_evidence(self):
+        from concept_reader import Composed
+        from concepts import Request
+        model = Composed.__new__(Composed)
+        r = Request(("five", "pins", "each"), ((0, 5),), "vek", (), "pins")
+        votes = [Proposal("fill", name=1), Proposal("fill", number=0), Proposal("pass")]
+        self.assertEqual(model.resolve(r, votes), Proposal("fill", unit=1, number=0))
+        other = Request(r.tokens, r.amounts, "vek", (), "tiles")
+        self.assertEqual(model.resolve(other, votes), Proposal("pass"))
+        conflict = Request(("six", "keys", "for", "veks"), ((0, 6),), "vek", ("vek",), "pins")
+        contrary = Proposal("count", name=1, number=0)
+        self.assertEqual(model.resolve(conflict, [contrary]*3), contrary)
+        pronoun = Request(("each", "one", "contains", "pins"), ((1, 1),), "vek", (), "pins")
+        self.assertEqual(model.resolve(pronoun, [Proposal("fill")]*3), Proposal("fill"))
+        votes[1] = Proposal("count", number=0)
+        self.assertEqual(model.resolve(r, votes), Proposal("pass"))
+
     def test_glippet_conversation_without_generation_or_training(self):
         with patch("socket.socket.connect", side_effect=AssertionError("Unexpected network")), \
                 patch("local_dialogue.request", side_effect=AssertionError("Unexpected Ollama")), \

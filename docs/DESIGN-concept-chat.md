@@ -41,3 +41,14 @@ Two more independent sets with the same counts have original hashes
 `1cd67b2b3076690c52570330accbd2746ed97cf601a4b7c66346164f8f0d21e6`
 and `64b215f8bf4cc1fc89b01f544bd5703dfd03db87e84bbb4761bb4f2592117f25`.
 The first two sets are development evidence from this point on.
+
+## Development result before the second test
+
+Session binding on A/B recovered six complete dialogues and increased
+correct turns from 25 to 33. Both readers wrote two false definitions.
+Neither changed the record in eight additional, known interruption
+probes. The script measures those separately. The timing check uses
+80 warm turns of the glippet script, with all three voters on one CPU
+thread. The same input type now exposes the previously stored unit
+label to the composition. No magnitude or answer enters the network.
+The original replay network ignores this additional field.
