@@ -1,0 +1,286 @@
+[
+  {
+    "text": "Let's cover half as much ground each day.",
+    "program": [
+      [
+        "rate",
+        "1/2"
+      ]
+    ]
+  },
+  {
+    "text": "Can we get through twice as many pages a day?",
+    "program": [
+      [
+        "rate",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "I'd like to go three times as fast.",
+    "program": [
+      [
+        "rate",
+        "3"
+      ]
+    ]
+  },
+  {
+    "text": "Cut the daily distance by a quarter.",
+    "program": [
+      [
+        "rate",
+        "3/4"
+      ]
+    ]
+  },
+  {
+    "text": "Give me twice as many days to do it.",
+    "program": [
+      [
+        "span",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Let's run the plan for half as many days.",
+    "program": [
+      [
+        "span",
+        "1/2"
+      ]
+    ]
+  },
+  {
+    "text": "Can we triple the number of days?",
+    "program": [
+      [
+        "span",
+        "3"
+      ]
+    ]
+  },
+  {
+    "text": "I'll rest every fourth day.",
+    "program": [
+      [
+        "off",
+        "4"
+      ]
+    ]
+  },
+  {
+    "text": "How about taking every other day off?",
+    "program": [
+      [
+        "off",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Make every sixth day a break.",
+    "program": [
+      [
+        "off",
+        "6"
+      ]
+    ]
+  },
+  {
+    "text": "Scratch that last change.",
+    "program": [
+      [
+        "undo",
+        "1"
+      ]
+    ]
+  },
+  {
+    "text": "Go back one step, please.",
+    "program": [
+      [
+        "undo",
+        "1"
+      ]
+    ]
+  },
+  {
+    "text": "Double the daily distance and halve the number of days.",
+    "program": [
+      [
+        "rate",
+        "2"
+      ],
+      [
+        "span",
+        "1/2"
+      ]
+    ]
+  },
+  {
+    "text": "Halve the daily distance and double the number of days.",
+    "program": [
+      [
+        "rate",
+        "1/2"
+      ],
+      [
+        "span",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Triple the days and double the pages per day.",
+    "program": [
+      [
+        "span",
+        "3"
+      ],
+      [
+        "rate",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Double the days and triple the pages per day.",
+    "program": [
+      [
+        "span",
+        "2"
+      ],
+      [
+        "rate",
+        "3"
+      ]
+    ]
+  },
+  {
+    "text": "Undo that, then go half as fast.",
+    "program": [
+      [
+        "undo",
+        "1"
+      ],
+      [
+        "rate",
+        "1/2"
+      ]
+    ]
+  },
+  {
+    "text": "Take back my last edit and double the number of days instead.",
+    "program": [
+      [
+        "undo",
+        "1"
+      ],
+      [
+        "span",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Reverse the last change, then give me every fifth day off.",
+    "program": [
+      [
+        "undo",
+        "1"
+      ],
+      [
+        "off",
+        "5"
+      ]
+    ]
+  },
+  {
+    "text": "Let's read twice as much each day and skip every third day.",
+    "program": [
+      [
+        "rate",
+        "2"
+      ],
+      [
+        "off",
+        "3"
+      ]
+    ]
+  },
+  {
+    "text": "Take every seventh day off and make the plan last twice as many days.",
+    "program": [
+      [
+        "off",
+        "7"
+      ],
+      [
+        "span",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Double the daily distance, not the number of days.",
+    "program": [
+      [
+        "rate",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Double the number of days, not the daily distance.",
+    "program": [
+      [
+        "span",
+        "2"
+      ]
+    ]
+  },
+  {
+    "text": "Keep the same speed but cut the number of days in half.",
+    "program": [
+      [
+        "span",
+        "1/2"
+      ]
+    ]
+  },
+  {
+    "text": "Don't double the daily distance.",
+    "program": []
+  },
+  {
+    "text": "Please don't undo that last change.",
+    "program": []
+  },
+  {
+    "text": "I don't want every third day off.",
+    "program": []
+  },
+  {
+    "text": "Can we cut it in half?",
+    "program": []
+  },
+  {
+    "text": "Let's do a little more each day.",
+    "program": []
+  },
+  {
+    "text": "Should I double the distance per day or the number of days?",
+    "program": []
+  },
+  {
+    "text": "How many pages will I finish altogether?",
+    "program": []
+  },
+  {
+    "text": "What day of the week is it?",
+    "program": []
+  }
+]

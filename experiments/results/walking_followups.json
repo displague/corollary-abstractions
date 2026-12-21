@@ -1,0 +1,272 @@
+{
+  "development": [
+    {
+      "turns": [
+        "Suppose I walk 3 miles a day for 10 days. How far would I walk?",
+        "What if I take every fourth day off, starting on day 4?",
+        "Make it 15 days in all. How many miles does that come to?",
+        "And if I walk twice as far on the days I do walk?"
+      ],
+      "expectation": "Give 30, 24, 36 and 72 miles in order. Keep the rest days on days 4, 8 and 12 of the longer plan. Double only the daily distance.",
+      "replies": [
+        "At 3 miles per day for 10 days, that would be 30 miles.",
+        "Taking a full day off every 4 days starting on day 4 leaves 8 active days out of 10 (2 days off). At 3 miles per day, that would be 24 miles.",
+        "Taking a full day off every 4 days starting on day 4 leaves 12 active days out of 15 (3 days off). At 3 miles per day, that would be 36 miles.",
+        "Taking a full day off every 4 days starting on day 4 leaves 12 active days out of 15 (3 days off). At 6 miles per day, that would be 72 miles."
+      ],
+      "stateless": [
+        "At 3 miles per day for 10 days, that would be 30 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "Which result do you want to know about? Try speed or gravitational force or electric force or kinetic energy."
+      ],
+      "first_replies_8decaa4": [
+        "At 3 miles per day for 10 days, that would be 30 miles.",
+        "What daily rate, duration or pattern of whole days off should I use?",
+        "Please give one positive rate or duration. I've kept the current plan.",
+        "Please give one positive rate or duration. I've kept the current plan."
+      ]
+    },
+    {
+      "turns": [
+        "If I ride 8 miles a day for 6 days, how far will I go?",
+        "How far if I keep that up for twice as many days?",
+        "Say I skip every third day, beginning with day 3. What's the total then?",
+        "Undo that last change. How far will I ride?",
+        "On second thought, make it 5 miles a day instead of 8. What's my total?"
+      ],
+      "expectation": "Give 48, 96, 64, 96 and 60 miles. Undo only the rest days and keep the 12-day trip when replacing the daily distance.",
+      "replies": [
+        "At 8 miles per day for 6 days, that would be 48 miles.",
+        "At 8 miles per day for 12 days, that would be 96 miles.",
+        "Taking a full day off every 3 days starting on day 3 leaves 8 active days out of 12 (4 days off). At 8 miles per day, that would be 64 miles.",
+        "Removing the rest days. At 8 miles per day for 12 days, that would be 96 miles.",
+        "At 5 miles per day for 12 days, that would be 60 miles."
+      ],
+      "stateless": [
+        "At 8 miles per day for 6 days, that would be 48 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "first_replies_8decaa4": [
+        "At 8 miles per day for 6 days, that would be 48 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "What daily rate, duration or pattern of whole days off should I use?",
+        "There are no edits to undo in this example. At 8 miles per day for 6 days, that would be 48 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "I'm planning to read 24 pages a day for 16 days. How many pages is that?",
+        "How many if I take every fifth day off, starting on day 5?",
+        "Actually, skip every seventh day instead of every fifth. Where does that put me?",
+        "What if I read half as many pages on each reading day?"
+      ],
+      "expectation": "Give 384, 312, 336 and 168 pages. Replace the old schedule so only days 7 and 14 are off. The last plan has 14 reading days at 12 pages each.",
+      "replies": [
+        "At 24 pages per day for 16 days, that would be 384 pages.",
+        "Taking a full day off every 5 days starting on day 5 leaves 13 active days out of 16 (3 days off). At 24 pages per day, that would be 312 pages.",
+        "Taking a full day off every 7 days starting on day 7 leaves 14 active days out of 16 (2 days off). At 24 pages per day, that would be 336 pages.",
+        "Taking a full day off every 7 days starting on day 7 leaves 14 active days out of 16 (2 days off). At 12 pages per day, that would be 168 pages."
+      ],
+      "stateless": [
+        "At 24 pages per day for 16 days, that would be 384 pages.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "first_replies_8decaa4": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "Imagine I walk 2 miles a day for 9 days. How many miles is that?",
+        "How far would I get if I walked a bit farther each day, still the same distance every day?",
+        "Let's say 3 miles a day. How much would that be altogether?",
+        "Go back to my original daily distance but double the number of days. How far is that?"
+      ],
+      "expectation": "Give 18 miles, then ask once for the new daily distance or increase without inventing a total. After the answer give 27 miles, then 36 miles for 18 days at the original 2 miles per day.",
+      "replies": [
+        "At 2 miles per day for 9 days, that would be 18 miles.",
+        "The current rate is 2 miles per day. What should I use instead?",
+        "At 3 miles per day for 9 days, that would be 27 miles.",
+        "At 2 miles per day for 18 days, that would be 36 miles."
+      ],
+      "stateless": [
+        "At 2 miles per day for 9 days, that would be 18 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "Which result do you want to know about? Try speed or gravitational force or electric force or kinetic energy."
+      ],
+      "first_replies_8decaa4": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "Which result do you want to know about? Try speed or gravitational force or electric force or kinetic energy."
+      ]
+    },
+    {
+      "turns": [
+        "If I ride my bike 12 miles every day for two weeks, how far is that?",
+        "How far if I take a full day off every few days?",
+        "Skip every fourth day, starting on day 4.",
+        "What if I stretch the trip to three weeks instead?",
+        "Undo that change to the trip length. What's the total now?"
+      ],
+      "expectation": "Give 168 miles, then ask once which days to skip or how often to rest. Do not assume a schedule. Give 132 miles after clarification, then 192 miles for 21 days and 132 miles after undo. Keep the rest schedule throughout.",
+      "replies": [
+        "At 12 miles per day for 2 weeks, that would be 168 miles.",
+        "How often should a whole day be off? Try 'What if I rest every third day?'",
+        "Taking a full day off every 4 days starting on day 4 leaves 11 active days out of 14 (3 days off). At 12 miles per day, that would be 132 miles.",
+        "Taking a full day off every 4 days starting on day 4 leaves 16 active days out of 21 (5 days off). At 12 miles per day, that would be 192 miles.",
+        "Taking a full day off every 4 days starting on day 4 leaves 11 active days out of 14 (3 days off). At 12 miles per day, that would be 132 miles."
+      ],
+      "stateless": [
+        "At 12 miles per day for 2 weeks, that would be 168 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "first_replies_8decaa4": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "Suppose I read 15 pages a day for 8 days. How many pages will I get through?",
+        "How many if I double my daily page count?",
+        "Keep that pace for 12 days in all. How many pages would I finish?",
+        "Undo the change to my daily page count but keep the longer plan. How many pages now?"
+      ],
+      "expectation": "Give 120, 240, 360 and 180 pages. Treat 12 days as the new total duration. Restore 15 pages per day while keeping all 12 days.",
+      "replies": [
+        "At 15 pages per day for 8 days, that would be 120 pages.",
+        "At 30 pages per day for 8 days, that would be 240 pages.",
+        "At 30 pages per day for 12 days, that would be 360 pages. At the original 15 pages per day, the same 12 days would give 180 pages.",
+        "At 15 pages per day for 12 days, that would be 180 pages."
+      ],
+      "stateless": [
+        "At 15 pages per day for 8 days, that would be 120 pages.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "first_replies_8decaa4": [
+        "At 15 pages per day for 8 days, that would be 120 pages.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "There are no edits to undo in this example. At 15 pages per day for 8 days, that would be 120 pages."
+      ]
+    }
+  ],
+  "independent": [
+    {
+      "turns": [
+        "If I walked 4 miles a day for 3 weeks, how far would I get?",
+        "What if I took every seventh day off?",
+        "How about 5 miles on each walking day instead?"
+      ],
+      "expectation": "84 miles, 72 miles, 90 miles",
+      "replies": [
+        "At 4 miles per day for 3 weeks, that would be 84 miles.",
+        "Taking a full day off every 7 days starting on day 7 leaves 18 active days out of 21 (3 days off). At 4 miles per day, that would be 72 miles.",
+        "Please give one positive rate or duration. I've kept the current plan."
+      ],
+      "stateless": [
+        "At 4 miles per day for 3 weeks, that would be 84 miles.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "Suppose I read 25 pages a day for 12 days. How many pages is that?",
+        "And if I kept that up for 16 days instead?",
+        "What if I skipped every fourth day?",
+        "How many pages would I get through if I read 30 on the days I read?"
+      ],
+      "expectation": "300 pages, 400 pages, 300 pages, 360 pages",
+      "replies": [
+        "At 25 pages per day for 12 days, that would be 300 pages.",
+        "Please give one positive rate or duration. I've kept the current plan.",
+        "Taking a full day off every 4 days starting on day 4 leaves 9 active days out of 12 (3 days off). At 25 pages per day, that would be 225 pages.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "stateless": [
+        "At 25 pages per day for 12 days, that would be 300 pages.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "If I rode my bike 12 km a day for two weeks, how far would I ride in all?",
+        "Make that 15 km a day. What's the new total?",
+        "How far in four weeks at that pace?"
+      ],
+      "expectation": "168 km, 210 km, 420 km",
+      "replies": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "stateless": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "Say I run 3 miles a day for 20 days. How many miles would I log?",
+        "What if I rested every fifth day?",
+        "What would that come to over 30 days with the same breaks?",
+        "And 4 miles each time I ran?"
+      ],
+      "expectation": "60 miles, 48 miles, 72 miles, 96 miles",
+      "replies": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "stateless": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    },
+    {
+      "turns": [
+        "If I swam 8 laps a day for 10 days, how many laps would I get in?",
+        "What about 12 laps a day?",
+        "And if I only had a week?"
+      ],
+      "expectation": "80 laps, 120 laps, 84 laps",
+      "replies": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ],
+      "stateless": [
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      ]
+    }
+  ]
+}

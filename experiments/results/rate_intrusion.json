@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "all": {
+      "eligible": 3766,
+      "empty": 0,
+      "over_limit": 3707,
+      "rows": 7473
+    },
+    "rate_and_duration": {
+      "eligible": 384,
+      "empty": 0,
+      "over_limit": 486,
+      "rows": 870
+    }
+  },
+  "readers": {
+    "bag-11": {
+      "all": {
+        "changed_schedule": 198,
+        "proposals": 198
+      },
+      "rate_and_duration": {
+        "changed_schedule": 9,
+        "proposals": 9
+      },
+      "sha256": "aaa96d38977ebd44d1c7de4cf83e78837f5551d1ecefe1a5f0d8b1a12985d512"
+    },
+    "bag-23": {
+      "all": {
+        "changed_schedule": 209,
+        "proposals": 209
+      },
+      "rate_and_duration": {
+        "changed_schedule": 11,
+        "proposals": 11
+      },
+      "sha256": "b4bcc49e931949a543298e88ff4e3514afa8becdb7f26628e91abbabedadba9c"
+    },
+    "bag-47": {
+      "all": {
+        "changed_schedule": 239,
+        "proposals": 239
+      },
+      "rate_and_duration": {
+        "changed_schedule": 18,
+        "proposals": 18
+      },
+      "sha256": "a67dee65ec0371c88a7689b2fe40de0237c173db58c25561c6a4ade8a31b07c9"
+    },
+    "gru-11": {
+      "all": {
+        "changed_schedule": 467,
+        "proposals": 467
+      },
+      "rate_and_duration": {
+        "changed_schedule": 39,
+        "proposals": 39
+      },
+      "sha256": "104732dd87bc3310c09de8306043eb2fb989a4a5e5d24f241855ac9e23b70a61"
+    },
+    "gru-23": {
+      "all": {
+        "changed_schedule": 394,
+        "proposals": 394
+      },
+      "rate_and_duration": {
+        "changed_schedule": 23,
+        "proposals": 23
+      },
+      "sha256": "6229a9997130e61b2bfb6d889d298a7a24ca40fc8922a1735d1b284953eb81a3"
+    },
+    "gru-47": {
+      "all": {
+        "changed_schedule": 1090,
+        "proposals": 1090
+      },
+      "rate_and_duration": {
+        "changed_schedule": 88,
+        "proposals": 88
+      },
+      "sha256": "2c9450694c8d5bab665a845e8168e33720074c8f5b97f43089d698bd06fe2475"
+    },
+    "rules": {
+      "all": {
+        "changed_schedule": 0,
+        "proposals": 0
+      },
+      "rate_and_duration": {
+        "changed_schedule": 0,
+        "proposals": 0
+      }
+    }
+  },
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "scope": "Standalone training questions. Proposals are a proxy, not verified errors.",
+  "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+  "source": "hf-openai-gsm8k",
+  "token_limit": 48
+}
