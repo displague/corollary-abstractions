@@ -5,6 +5,22 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — speaker, topic and scope.** In the [offline study](DESIGN-reference-context.md)
+  the varied reader found the right speaker-relative subject on only
+  0–2 of ten third-party examples given the passage. Five of 24 live
+  negatives triggered guesses. Distinguish the utterance introducing
+  a topic from the answer and the specific detail it supports. Test
+  multiple named third parties, missing attributes, corrections and
+  indirect speech against word retrieval plus learned labels. Only
+  one recurrent seed separated a pair beyond two intervening positions.
+  Preserve source identities through unrelated turns and compare with
+  an explicit context store. Grade ordinary replies separately.
+- **PARTIAL — include all 12 reference files with the next release.**
+  `corollary-reference-checkpoints.zip` retains three seeds for each
+  of `reference-basic`, `reference-context`, `reference-window` and
+  `reference-history`. All members match the reports. Archive SHA-256
+  is `1f9f133db23c484e05b45d8de63afad3ebb3557af8b9fe1acbe29f2ef2445bf1`.
+  Keep the directories and verify the published downloads.
 - **PARTIAL — conversational reference.** In the [general chat comparison](DESIGN-quantity-revision.md)
   the revised version passed 3/8 and 2/8 complete dialogues. Keeping
   history helped, but a short reference can still lose its subject.

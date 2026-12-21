@@ -35,7 +35,26 @@ It can lose track of earlier details.
 example to local Ollama. **Local** marks generated prose and **Local reading**
 marks a local interpretation used for arithmetic. Both can be wrong.
 Type `local off` or start with `python chat.py` for offline use.
-The running example below works offline.
+
+To try the tiny reference reader offline, run `python chat.py --compare`
+with the [reference checkpoints](docs/DESIGN-reference-context.md)
+installed. Try this sequence.
+
+> Can we try a little improv game?
+>
+> Imagine you're a lighthouse keeper and you've decided to signal the ferry with a green lantern.
+>
+> Quick aside, how far is a nautical mile?
+>
+> In our game, what color light would you show the ferry?
+
+The reader can quote the green lantern message and identify it as an
+imagined assignment to Corollary. The earlier turns still get fallback
+replies. The offline preview got 14 of 44 fresh references completely
+right and made guesses on five of 24 questions without an answer in
+the transcript. It cannot sustain a general conversation on its own.
+
+The running example below works offline without those checkpoints.
 
 > I'm a distance runner that can run 20 miles per day.
 >

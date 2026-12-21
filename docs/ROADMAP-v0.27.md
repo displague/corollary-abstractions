@@ -29,8 +29,14 @@
    an edit. Keep it out of personal records. Local chat completed
    four new whole-and-share examples, all with local interpretation.
    On eight other conversations it completed three and two across
-   two seeds. Next measure reference retention separately from prose
-   generation, with both a speaker change and a change of topic.
+   two seeds. The [offline reference comparison](DESIGN-reference-context.md)
+   gave 14 fully correct references across 44 live targets. The
+   recurrent arm got both scopes right on 2–4 of 12 paired setups
+   against zero without memory, but lost on new user scripts. Use the
+   earlier reader only for tentative offline comparison. Next separate
+   finding the relevant passage from checking whether it contains the
+   requested detail. Test more than one candidate speaker and quoted
+   speech before personal memory changes.
    The same session holds a personal report across a scaling example and a transfer
    question. The [new replay](CHAT-RESULTS.md) shows the limit. On six
    fresh exchanges, two reached the final answer with local generation.

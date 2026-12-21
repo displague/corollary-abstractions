@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — The same reply can describe different worlds
+
+**Near-miss in dialogue.** In [paired conversations](DESIGN-reference-context.md)
+the channel, answer, person, position and question remain fixed.
+Changing the earlier setup makes an order of mushroom risotto either
+an invented choice or a reported booking. A reader seeing only the
+answer must miss at least one scope. The recurrent version separated
+2–4 of 12 scope pairs versus zero after resetting its state. Only
+one of three seeds separated any of six pairs where the evidence was
+more than two messages back. It did worse in live reference retrieval.
+
 ## December 21, 2026 UTC — Recognizing a correction leaves two addresses to find
 
 **Near-miss in transfer.** The [quantity study](DESIGN-quantity-revision.md)

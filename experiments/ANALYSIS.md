@@ -1,3 +1,22 @@
+# December 21, 2026 UTC — What survives a topic change?
+
+The [offline study](../docs/DESIGN-reference-context.md) separates
+the channel, the person described, the source passage and whether
+its claim is hypothetical. The [first trial](results/reference_trial.json)
+found 19, 14 and 19 complete triples on 40 independent positives
+versus 13 for word matching and 19, 14 and 18 for word matching plus
+the learned attributes. The gain is largely in interpreting a passage.
+The model did not outperform word matching at retrieval.
+
+The [two-turn window](results/reference_followup.json) separated one
+of 12 scope pairs at all three seeds. On [12 further pairs](results/reference_discourse.json)
+the recurrent state got 2, 2 and 4 pairs right versus zero when reset.
+Only 1, 0 and 3 pairs had both complete triples correct. Live offline
+agreement with the original varied reader got 5/12, 2/16 and 7/16
+references fully right with five false alarms on 24 negatives.
+The window and recurrent readers each lost to that reader on their
+respective fresh live samples. Neither became the default.
+
 # December 21, 2026 UTC — Can a reader carry quantities through conversation?
 
 The [design, methods and full tables](../docs/DESIGN-quantity-revision.md)

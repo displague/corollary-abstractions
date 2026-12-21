@@ -78,6 +78,18 @@ Generated small talk may lose a reference or be filtered out altogether.
 
 ### Where the experiments fit
 
+`python chat.py --compare` without `--local` enables a read-only
+[reference preview](DESIGN-reference-context.md) for unmatched turns.
+With all three `reference-context` checkpoints installed it can quote
+an earlier statement and suggest who it concerns and whether it was
+reported or hypothetical. It reads up to four recent exchanges.
+The speaker of the quoted line comes from chat history. An imagined
+assignment can concern a different person. A proposed interpretation
+never becomes a personal fact. On a fresh checkout with PyTorch, run
+`python experiments/train_reference.py` once to build these three files.
+The more experimental longer-context models did worse on the live
+comparison and stay outside the chat.
+
 The [published checkpoints](CHECKPOINTS-v0.26.0.md) cover three readers
 and three seeds each. Only `experiments/results/natural_reader_v2.pt`
 (seed 11) is used for ordinary change questions, loaded on first use.

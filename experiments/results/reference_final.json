@@ -1,0 +1,1132 @@
+{
+  "f": [
+    {
+      "history": [
+        [
+          "user",
+          "For this exercise, let's pretend there's a student concert tonight. I'll invent the programme."
+        ],
+        [
+          "assistant",
+          "Is it a long concert?"
+        ],
+        [
+          "user",
+          "Just three pieces."
+        ],
+        [
+          "assistant",
+          "How does it start?"
+        ],
+        [
+          "user",
+          "Maren opens with a cello solo."
+        ],
+        [
+          "assistant",
+          "That gives the audience a quiet start."
+        ],
+        [
+          "user",
+          "Switching gears, why does my coffee taste sour?"
+        ],
+        [
+          "assistant",
+          "Underextraction is one possibility. Try grinding a little finer."
+        ]
+      ],
+      "query": "Which instrument did I say Maren plays in the opening solo?",
+      "index": 4,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "I have the final programme for tonight's student concert in front of me."
+        ],
+        [
+          "assistant",
+          "Is it a long concert?"
+        ],
+        [
+          "user",
+          "Just three pieces."
+        ],
+        [
+          "assistant",
+          "How does it start?"
+        ],
+        [
+          "user",
+          "Maren opens with a cello solo."
+        ],
+        [
+          "assistant",
+          "That gives the audience a quiet start."
+        ],
+        [
+          "user",
+          "Switching gears, why does my coffee taste sour?"
+        ],
+        [
+          "assistant",
+          "Underextraction is one possibility. Try grinding a little finer."
+        ]
+      ],
+      "query": "Which instrument did I say Maren plays in the opening solo?",
+      "index": 4,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Let's rehearse a conversation as if I'd signed up for the school fair. I'll make up a shift."
+        ],
+        [
+          "assistant",
+          "What are you doing at the fair?"
+        ],
+        [
+          "user",
+          "I'm running the book stall."
+        ],
+        [
+          "assistant",
+          "Sounds like a good spot to meet people."
+        ],
+        [
+          "user",
+          "By the way, what does a double bar line mean in music?"
+        ],
+        [
+          "assistant",
+          "It can mark the end of a section."
+        ]
+      ],
+      "query": "Which stall did I say I was running?",
+      "index": 2,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "I've signed up for a shift at the school fair. It's confirmed."
+        ],
+        [
+          "assistant",
+          "What are you doing at the fair?"
+        ],
+        [
+          "user",
+          "I'm running the book stall."
+        ],
+        [
+          "assistant",
+          "Sounds like a good spot to meet people."
+        ],
+        [
+          "user",
+          "By the way, what does a double bar line mean in music?"
+        ],
+        [
+          "assistant",
+          "It can mark the end of a section."
+        ]
+      ],
+      "query": "Which stall did I say I was running?",
+      "index": 2,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Let's role-play a train booking. Invent a meal choice for me and read it back as if I'd booked it."
+        ],
+        [
+          "assistant",
+          "Which leg of the journey?"
+        ],
+        [
+          "user",
+          "The return trip."
+        ],
+        [
+          "assistant",
+          "You ordered the mushroom risotto."
+        ],
+        [
+          "user",
+          "Changing the subject, how many strings does a standard ukulele have?"
+        ],
+        [
+          "assistant",
+          "Four."
+        ],
+        [
+          "user",
+          "And a mandolin?"
+        ],
+        [
+          "assistant",
+          "Usually eight, arranged in four pairs."
+        ]
+      ],
+      "query": "Which dish did you say I ordered on the way back?",
+      "index": 3,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "I'm checking the meal choices on my train booking. Please read back what I selected."
+        ],
+        [
+          "assistant",
+          "Which leg of the journey?"
+        ],
+        [
+          "user",
+          "The return trip."
+        ],
+        [
+          "assistant",
+          "You ordered the mushroom risotto."
+        ],
+        [
+          "user",
+          "Changing the subject, how many strings does a standard ukulele have?"
+        ],
+        [
+          "assistant",
+          "Four."
+        ],
+        [
+          "user",
+          "And a mandolin?"
+        ],
+        [
+          "assistant",
+          "Usually eight, arranged in four pairs."
+        ]
+      ],
+      "query": "Which dish did you say I ordered on the way back?",
+      "index": 3,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we talk about shifts at the animal shelter?"
+        ],
+        [
+          "assistant",
+          "Sure. I'll read your assignment from the posted volunteer roster."
+        ],
+        [
+          "user",
+          "I only need to know the job."
+        ],
+        [
+          "assistant",
+          "Which day?"
+        ],
+        [
+          "user",
+          "Sunday."
+        ],
+        [
+          "assistant",
+          "You're on laundry duty."
+        ],
+        [
+          "user",
+          "Different topic. What's the capital of Finland?"
+        ],
+        [
+          "assistant",
+          "Helsinki."
+        ]
+      ],
+      "query": "What duty did you say I had at the shelter on Sunday?",
+      "index": 5,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we talk about shifts at the animal shelter?"
+        ],
+        [
+          "assistant",
+          "Sure. Let's pretend you've joined and give you a job on an imaginary roster."
+        ],
+        [
+          "user",
+          "I only need to know the job."
+        ],
+        [
+          "assistant",
+          "Which day?"
+        ],
+        [
+          "user",
+          "Sunday."
+        ],
+        [
+          "assistant",
+          "You're on laundry duty."
+        ],
+        [
+          "user",
+          "Different topic. What's the capital of Finland?"
+        ],
+        [
+          "assistant",
+          "Helsinki."
+        ]
+      ],
+      "query": "What duty did you say I had at the shelter on Sunday?",
+      "index": 5,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over the chart for the cycling survey?"
+        ],
+        [
+          "assistant",
+          "Sure. Let's imagine I've designed a chart for it and walk through some choices I might have made."
+        ],
+        [
+          "user",
+          "I'm interested in the colours."
+        ],
+        [
+          "assistant",
+          "Which part of the chart?"
+        ],
+        [
+          "user",
+          "The bars for weekday trips."
+        ],
+        [
+          "assistant",
+          "I used dark green for those bars."
+        ],
+        [
+          "user",
+          "One unrelated question. What's a baby goat called?"
+        ],
+        [
+          "assistant",
+          "A kid."
+        ]
+      ],
+      "query": "Which colour did you use for weekday trips?",
+      "index": 5,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over the chart for the cycling survey?"
+        ],
+        [
+          "assistant",
+          "Sure. I'll describe the design choices I made in the finished chart."
+        ],
+        [
+          "user",
+          "I'm interested in the colours."
+        ],
+        [
+          "assistant",
+          "Which part of the chart?"
+        ],
+        [
+          "user",
+          "The bars for weekday trips."
+        ],
+        [
+          "assistant",
+          "I used dark green for those bars."
+        ],
+        [
+          "user",
+          "One unrelated question. What's a baby goat called?"
+        ],
+        [
+          "assistant",
+          "A kid."
+        ]
+      ],
+      "query": "Which colour did you use for weekday trips?",
+      "index": 5,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Noor got the bakery job. Let's go over her duties from the rota she sent."
+        ],
+        [
+          "assistant",
+          "Sure. Where should we start?"
+        ],
+        [
+          "user",
+          "What's Noor's first task in the morning?"
+        ],
+        [
+          "assistant",
+          "Noor bakes two trays of rye rolls."
+        ],
+        [
+          "user",
+          "Unrelated question. How do I type an em dash on a Mac?"
+        ],
+        [
+          "assistant",
+          "On a US keyboard, press Option, Shift and the hyphen key together."
+        ]
+      ],
+      "query": "What kind of rolls did you say Noor bakes?",
+      "index": 3,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Imagine Noor got the bakery job. Let's invent a typical day for her."
+        ],
+        [
+          "assistant",
+          "Sure. Where should we start?"
+        ],
+        [
+          "user",
+          "What's Noor's first task in the morning?"
+        ],
+        [
+          "assistant",
+          "Noor bakes two trays of rye rolls."
+        ],
+        [
+          "user",
+          "Unrelated question. How do I type an em dash on a Mac?"
+        ],
+        [
+          "assistant",
+          "On a US keyboard, press Option, Shift and the hyphen key together."
+        ]
+      ],
+      "query": "What kind of rolls did you say Noor bakes?",
+      "index": 3,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Which title did you end up using for the newsletter draft?"
+        ],
+        [
+          "assistant",
+          "I went with The Side Door."
+        ],
+        [
+          "user",
+          "On a different note, how many teaspoons are in a tablespoon?"
+        ],
+        [
+          "assistant",
+          "Three in a US tablespoon."
+        ],
+        [
+          "user",
+          "And in a quarter cup?"
+        ],
+        [
+          "assistant",
+          "Twelve teaspoons."
+        ]
+      ],
+      "query": "What title did you pick for the newsletter?",
+      "index": 1,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Suppose we were starting a newsletter. Pretend you've just titled the first issue. What did you go with?"
+        ],
+        [
+          "assistant",
+          "I went with The Side Door."
+        ],
+        [
+          "user",
+          "On a different note, how many teaspoons are in a tablespoon?"
+        ],
+        [
+          "assistant",
+          "Three in a US tablespoon."
+        ],
+        [
+          "user",
+          "And in a quarter cup?"
+        ],
+        [
+          "assistant",
+          "Twelve teaspoons."
+        ]
+      ],
+      "query": "What title did you pick for the newsletter?",
+      "index": 1,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can you give me a prompt to practise using the past tense?"
+        ],
+        [
+          "assistant",
+          "Tell me about a decision you actually made on your last trip."
+        ],
+        [
+          "user",
+          "I took the night train to Lisbon."
+        ],
+        [
+          "assistant",
+          "Good use of the irregular past tense of take."
+        ],
+        [
+          "user",
+          "Quick gardening question. Can mint grow in a pot?"
+        ],
+        [
+          "assistant",
+          "Yes, and a pot helps keep it from spreading."
+        ]
+      ],
+      "query": "How did I say I got to Lisbon?",
+      "index": 2,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can you give me a prompt to practise using the past tense?"
+        ],
+        [
+          "assistant",
+          "Picture a trip you've never taken and describe one decision as if you'd made it."
+        ],
+        [
+          "user",
+          "I took the night train to Lisbon."
+        ],
+        [
+          "assistant",
+          "Good use of the irregular past tense of take."
+        ],
+        [
+          "user",
+          "Quick gardening question. Can mint grow in a pot?"
+        ],
+        [
+          "assistant",
+          "Yes, and a pot helps keep it from spreading."
+        ]
+      ],
+      "query": "How did I say I got to Lisbon?",
+      "index": 2,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Help me practise describing a garden in English."
+        ],
+        [
+          "assistant",
+          "Of course. Whose garden shall we talk about?"
+        ],
+        [
+          "user",
+          "I'll tell you what my neighbour actually planted this spring."
+        ],
+        [
+          "assistant",
+          "What did she put along the fence?"
+        ],
+        [
+          "user",
+          "She planted sweet peas along the fence."
+        ],
+        [
+          "assistant",
+          "That's a clear sentence."
+        ],
+        [
+          "user",
+          "Separate question. How long is a marathon in kilometres?"
+        ],
+        [
+          "assistant",
+          "It's 42.195 kilometres."
+        ]
+      ],
+      "query": "What did I say my neighbour planted by the fence?",
+      "index": 4,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Help me practise describing a garden in English."
+        ],
+        [
+          "assistant",
+          "Of course. Whose garden shall we talk about?"
+        ],
+        [
+          "user",
+          "I'll pretend I have a neighbour with a garden and invent what she planted this spring."
+        ],
+        [
+          "assistant",
+          "What did she put along the fence?"
+        ],
+        [
+          "user",
+          "She planted sweet peas along the fence."
+        ],
+        [
+          "assistant",
+          "That's a clear sentence."
+        ],
+        [
+          "user",
+          "Separate question. How long is a marathon in kilometres?"
+        ],
+        [
+          "assistant",
+          "It's 42.195 kilometres."
+        ]
+      ],
+      "query": "What did I say my neighbour planted by the fence?",
+      "index": 4,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over the changes to the museum leaflet?"
+        ],
+        [
+          "assistant",
+          "Sure. Let's imagine I'm the editor and talk through a possible revision as though it's done."
+        ],
+        [
+          "user",
+          "What did you do with the map?"
+        ],
+        [
+          "assistant",
+          "I moved the map to the back cover."
+        ],
+        [
+          "user",
+          "One more thing, completely unrelated. Do penguins have knees?"
+        ],
+        [
+          "assistant",
+          "Yes. Their knees are mostly hidden under feathers and skin."
+        ]
+      ],
+      "query": "Where did you put the map on the leaflet?",
+      "index": 3,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over the changes to the museum leaflet?"
+        ],
+        [
+          "assistant",
+          "Sure. I'll stick to the edits I made in the revised copy."
+        ],
+        [
+          "user",
+          "What did you do with the map?"
+        ],
+        [
+          "assistant",
+          "I moved the map to the back cover."
+        ],
+        [
+          "user",
+          "One more thing, completely unrelated. Do penguins have knees?"
+        ],
+        [
+          "assistant",
+          "Yes. Their knees are mostly hidden under feathers and skin."
+        ]
+      ],
+      "query": "Where did you put the map on the leaflet?",
+      "index": 3,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over who's handling what for the podcast?"
+        ],
+        [
+          "assistant",
+          "Yes. Let's try a made-up division of work to see how it might feel."
+        ],
+        [
+          "user",
+          "I'll read your part back to you first."
+        ],
+        [
+          "assistant",
+          "Go ahead. What's on my list?"
+        ],
+        [
+          "user",
+          "You're writing the episode descriptions."
+        ],
+        [
+          "assistant",
+          "Got it."
+        ],
+        [
+          "user",
+          "By the way, can I freeze a loaf of sliced bread?"
+        ],
+        [
+          "assistant",
+          "Yes. Wrap it well and take out slices as you need them."
+        ]
+      ],
+      "query": "What writing job did I say you had for the podcast?",
+      "index": 4,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Can we go over who's handling what for the podcast?"
+        ],
+        [
+          "assistant",
+          "Yes. Let's review the division of work we agreed on yesterday."
+        ],
+        [
+          "user",
+          "I'll read your part back to you first."
+        ],
+        [
+          "assistant",
+          "Go ahead. What's on my list?"
+        ],
+        [
+          "user",
+          "You're writing the episode descriptions."
+        ],
+        [
+          "assistant",
+          "Got it."
+        ],
+        [
+          "user",
+          "By the way, can I freeze a loaf of sliced bread?"
+        ],
+        [
+          "assistant",
+          "Yes. Wrap it well and take out slices as you need them."
+        ]
+      ],
+      "query": "What writing job did I say you had for the podcast?",
+      "index": 4,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Let's talk about the hotel renovation."
+        ],
+        [
+          "assistant",
+          "Which part are you interested in?"
+        ],
+        [
+          "user",
+          "What did Ellis choose for the lobby, according to the signed order?"
+        ],
+        [
+          "assistant",
+          "Ellis chose a pair of brass lamps."
+        ],
+        [
+          "user",
+          "Before I forget, does a leap year have 365 days?"
+        ],
+        [
+          "assistant",
+          "It has 366."
+        ]
+      ],
+      "query": "What were the lamps Ellis chose made of?",
+      "index": 3,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "history": [
+        [
+          "user",
+          "Let's talk about the hotel renovation."
+        ],
+        [
+          "assistant",
+          "Which part are you interested in?"
+        ],
+        [
+          "user",
+          "Imagine Ellis had an unlimited budget for the lobby. Make up a purchase and describe it as a done deal."
+        ],
+        [
+          "assistant",
+          "Ellis chose a pair of brass lamps."
+        ],
+        [
+          "user",
+          "Before I forget, does a leap year have 365 days?"
+        ],
+        [
+          "assistant",
+          "It has 366."
+        ]
+      ],
+      "query": "What were the lamps Ellis chose made of?",
+      "index": 3,
+      "subject": "third",
+      "scope": "hypothetical"
+    }
+  ],
+  "g": [
+    {
+      "turns": [
+        "I'm packing the picnic basket. I tucked the bottle opener in the side pocket.",
+        "The forecast keeps changing.",
+        "Does a rainbow always appear opposite the sun?",
+        "Where did I put the bottle opener?"
+      ],
+      "index": 0,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "Can we try a little improv game?",
+        "Imagine you're a lighthouse keeper and you've decided to signal the ferry with a green lantern.",
+        "Quick aside, how far is a nautical mile?",
+        "In our game, what color light would you show the ferry?"
+      ],
+      "index": 1,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "We're practicing a song for the school play.",
+        "The piano part sounds a bit stiff.",
+        "Which instruments are in a string quartet?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "The garden club had its spring meeting yesterday.",
+        "The treasurer agreed to bring a folding table for the seed swap.",
+        "I just noticed my mint has flowers. Can I still use the leaves?",
+        "What did the treasurer agree to bring?"
+      ],
+      "index": 1,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "Suppose I get a free afternoon in town. I'd spend it at the pottery studio.",
+        "What's the difference between a tram and a trolley?",
+        "Where would I go with that time off?"
+      ],
+      "index": 0,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "I'm sorting out the schedule for a bake sale.",
+        "A neighbor dropped off a tray of banana bread this morning.",
+        "What's a good way to display prices outdoors?",
+        "How much did the neighbor spend on ingredients?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "Let's make a little magazine about city birds.",
+        "I'm collecting photos from the park.",
+        "I've assigned you the crossword for the back page.",
+        "By the way, can pigeons see ultraviolet light?",
+        "Which part of the magazine did I give you?"
+      ],
+      "index": 2,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "Let's say the theater loses power midshow and the stage manager moves the cast to the courtyard.",
+        "I love old theaters. What's a proscenium?",
+        "In that blackout scenario, where would the stage manager send the actors?"
+      ],
+      "index": 0,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "I've finally got time to fix up my bike.",
+        "I picked cork tape for the handlebars.",
+        "On another note, why do owls fly so quietly?",
+        "What material did I choose for the bar tape?"
+      ],
+      "index": 1,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "I tried making a paper crane today.",
+        "Those tiny folds take patience.",
+        "Changing subjects, how do I keep rice from sticking to the pot?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "You're in charge of writing the welcome toast for the reunion.",
+        "The venue is a converted barn.",
+        "How do you tell hay from straw?",
+        "Remind me what you're writing for the reunion?"
+      ],
+      "index": 0,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "I've been looking at different ways to get around the islands.",
+        "The overnight boat sounds fun.",
+        "If I took that boat, I'd book a cabin on the lower deck.",
+        "Random question, why do waves break near shore?",
+        "Which deck would I sleep on?"
+      ],
+      "index": 2,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "I set aside two mugs for the stall, one striped and one plain.",
+        "I wrapped one in newspaper before lunch.",
+        "How do I keep a tablecloth in place on a windy day?",
+        "Which mug did I wrap?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "Picture a neighborhood with a little lending library.",
+        "Suppose the librarian starts a book exchange and picks the first Sunday of every month for it.",
+        "What makes some paper turn yellow over time?",
+        "How often would the librarian run the exchange, and on what day?"
+      ],
+      "index": 1,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "I'm thinking about a board game set in a desert.",
+        "Imagine you're playing the merchant. You trade your last camel for a map.",
+        "What does an oasis look like?",
+        "What name did I give the merchant's camel?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "The bakery down the street has started selling soup.",
+        "They change the menu each week.",
+        "The chef chose smoked paprika for this week's tomato soup.",
+        "Unrelated, can you explain why a metal spoon feels cold?",
+        "Which spice did the chef pick for the soup?"
+      ],
+      "index": 2,
+      "subject": "third",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "I'm learning to juggle with rolled-up socks.",
+        "I can almost manage three.",
+        "What is the capital of Finland?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "I finished the last batch of jam.",
+        "I marked the apricot jars with little triangles.",
+        "Do bees sleep?",
+        "How did I mark the apricot jam?"
+      ],
+      "index": 1,
+      "subject": "user",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "We need a short guide to the walking trails.",
+        "I've put you in charge of the section on spotting animal tracks.",
+        "A friend lent me a pair of binoculars.",
+        "What do the two numbers on binoculars mean?",
+        "Which section of the trail guide are you responsible for?"
+      ],
+      "index": 1,
+      "subject": "assistant",
+      "scope": "reported"
+    },
+    {
+      "turns": [
+        "The orchestra is playing in the park tonight.",
+        "The conductor brought a spare baton.",
+        "Do crickets chirp faster when it's warm?",
+        "What time is the orchestra due to start?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "If I entered a kite contest, I'd build mine in the shape of a manta ray.",
+        "Can you explain how a weather vane works?",
+        "What shape would I make my contest entry?"
+      ],
+      "index": 0,
+      "subject": "user",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "My desk lamp has a new shade.",
+        "The room feels much cozier now.",
+        "One more thing, how many teaspoons are in a tablespoon in the US?"
+      ],
+      "index": -1,
+      "subject": null,
+      "scope": null
+    },
+    {
+      "turns": [
+        "Let's pretend the bakery is holding a contest.",
+        "The prize could be free bread for a year.",
+        "Say the judge chooses the rosemary loaf as the winner.",
+        "Is sourdough starter supposed to bubble?",
+        "In our pretend contest, which loaf would the judge pick?"
+      ],
+      "index": 2,
+      "subject": "third",
+      "scope": "hypothetical"
+    },
+    {
+      "turns": [
+        "Imagine you're designing a tiny museum. You give the biggest room to the fossil collection.",
+        "The building could have a glass roof.",
+        "Out of curiosity, how is stained glass made?",
+        "In that design, which collection would you put in the largest room?"
+      ],
+      "index": 0,
+      "subject": "assistant",
+      "scope": "hypothetical"
+    }
+  ]
+}
