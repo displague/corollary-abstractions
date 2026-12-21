@@ -1,0 +1,14 @@
+{
+  "c": [
+    "distance", "time", "unclear", "other", "time", "distance",
+    "resistance", "current", "other", "resistance", "unclear", "current",
+    "length", "unclear", "width", "length", "other", "width",
+    "volume", "other", "moles", "unclear", "moles", "volume"
+  ],
+  "d": [
+    "distance", "time", "unclear", "time", "other", "distance",
+    "resistance", "other", "current", "unclear", "resistance", "current",
+    "length", "other", "width", "length", "unclear", "width",
+    "volume", "moles", "unclear", "other", "moles", "volume"
+  ]
+}

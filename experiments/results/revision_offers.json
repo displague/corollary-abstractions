@@ -1,0 +1,2188 @@
+{
+  "models": {
+    "revision_11.pt": "c0a4945e31faa6cfbb7d17c765f56df1140ceeb4151776598b2904ee442f74e3",
+    "revision_23.pt": "3116621c2dcd1849bfe9f90222893a3ffcf51e4ba5c821e60c18d35dbad96d4d",
+    "revision_47.pt": "377f7f83b3808972c2d1bf93b456b5ffcb48d1af7e34ee37854427fad86ef495"
+  },
+  "binders": {
+    "natural_reader_v2.pt": {
+      "sha256": "791a65ebb95fe4ee670a62bb136b65138d4dc75f339a15784c905e57ef87eb90",
+      "seed": 11,
+      "origin": "original"
+    },
+    "natural_reader_v2_s23.pt": {
+      "sha256": "ddaa89977c2f9a180345f585fb10f96ab19f9a1df09c8d9355b2af0930d93007",
+      "seed": 23,
+      "origin": "rebuilt"
+    },
+    "natural_reader_v2_s47.pt": {
+      "sha256": "6fd737c36578b42ddd161a4d34b0867c043ff6f3207b4a786f150bef71caf065",
+      "seed": 47,
+      "origin": "rebuilt"
+    }
+  },
+  "data": "f0dc483bf238b09ea782d6a92b50a8ab3c987d9e673bcb2e7737fb0bf230fbe2",
+  "capture": "ceac7917c614414f6b84d90a4db00c4b2209eb1e145b92b78d17fe102feab4c5",
+  "cases": {
+    "c1": {
+      "text": "What if I went the usual distance but still took twice as long?",
+      "target": "distance",
+      "blind": "distance",
+      "cues": "question word back a split hold word amount word split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "distance",
+        "rule": null,
+        "nearest": "distance",
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "preview11": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "base23": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "preview23": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "base47": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "preview47": [
+          "wrong_offer",
+          "Only rules proposed speed from distance \u00d7 2, time \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ]
+      }
+    },
+    "c2": {
+      "text": "Okay, keep the longer trip and put the time back to normal.",
+      "target": "time",
+      "blind": "time",
+      "cues": "word split hold word split word b back split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "time",
+        "rule": "time",
+        "nearest": null,
+        "tiny11": "time",
+        "tiny23": "time",
+        "tiny47": "time",
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which previous change should I keep?"
+        ],
+        "preview11": [
+          "miss",
+          "Which previous change should I keep?"
+        ],
+        "base23": [
+          "miss",
+          "Which previous change should I keep?"
+        ],
+        "preview23": [
+          "miss",
+          "Which previous change should I keep?"
+        ],
+        "base47": [
+          "miss",
+          "Which previous change should I keep?"
+        ],
+        "preview47": [
+          "miss",
+          "Which previous change should I keep?"
+        ]
+      }
+    },
+    "c3": {
+      "text": "Can we undo just one of those changes and see what happens?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word undo only unknown word change split word question word split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview11": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ],
+        "base23": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview23": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ],
+        "base47": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview47": [
+          "asked",
+          "Which change should I undo, distance or time?"
+        ]
+      }
+    },
+    "c4": {
+      "text": "Wait, why do we divide the 3 by the 2?",
+      "target": "other",
+      "blind": "other",
+      "cues": "word split word request word amount word amount split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview11": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "base23": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview23": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "base47": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview47": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ]
+      }
+    },
+    "c5": {
+      "text": "Actually, say I covered all that extra ground in the original time.",
+      "target": "time",
+      "blind": "time",
+      "cues": "word split word both word change word back b split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "time",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "distance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "c6": {
+      "text": "Scratch the part about going three times as far. What's my speed now?",
+      "target": "distance",
+      "blind": "distance",
+      "cues": "undo word same a split word split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "distance",
+        "rule": "distance",
+        "nearest": null,
+        "tiny11": "distance",
+        "tiny23": null,
+        "tiny47": null,
+        "local": "distance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview11": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "base23": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview23": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "base47": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview47": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ]
+      }
+    },
+    "c7": {
+      "text": "What voltage would I need if I only doubled the current?",
+      "target": "resistance",
+      "blind": "resistance",
+      "cues": "question word question word only fa word a split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": "current",
+        "rule": "resistance",
+        "nearest": null,
+        "tiny11": "resistance",
+        "tiny23": "resistance",
+        "tiny47": "resistance",
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ],
+        "preview11": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ],
+        "base23": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ],
+        "preview23": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ],
+        "base47": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ],
+        "preview47": [
+          "direct",
+          "With current \u00d7 2 and resistance fixed, voltage doubles. That's 100% more."
+        ]
+      }
+    },
+    "c8": {
+      "text": "Let's leave the resistance tripled but go back to the current we started with.",
+      "target": "current",
+      "blind": "current",
+      "cues": "word hold word b fb split word back word a word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": "current",
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": "resistance",
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "wrong_offer",
+          "Only rules proposed voltage from current \u00d7 3. Use that with everything else fixed? (yes/no)"
+        ],
+        "preview11": [
+          "wrong_offer",
+          "Only rules proposed voltage from current \u00d7 3. Use that with everything else fixed? (yes/no)"
+        ],
+        "base23": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "preview23": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "base47": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "preview47": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 3\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ]
+      }
+    },
+    "c9": {
+      "text": "How come it's six times as much and not five?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word split no word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "c10": {
+      "text": "Suppose I put the original resistor back in and kept the higher current.",
+      "target": "resistance",
+      "blind": "resistance",
+      "cues": "word back word back word split hold word a split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": "current",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": "current",
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "c11": {
+      "text": "I meant to change just one of the two. Can you redo it?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word change only unknown word split word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ],
+        "preview11": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ],
+        "base23": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ],
+        "preview23": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ],
+        "base47": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ],
+        "preview47": [
+          "declined",
+          "Which change should I use? Please give the final amount for each input."
+        ]
+      }
+    },
+    "c12": {
+      "text": "Forget about doubling the amps. What does that leave us with?",
+      "target": "current",
+      "blind": "current",
+      "cues": "undo word fa word split question question word hold word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": "current",
+        "rule": "current",
+        "nearest": null,
+        "tiny11": "current",
+        "tiny23": "current",
+        "tiny47": "current",
+        "local": "current"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview11": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ],
+        "base23": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview23": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ],
+        "base47": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview47": [
+          "miss",
+          "Which change should I undo, current or resistance?"
+        ]
+      }
+    },
+    "c13": {
+      "text": "What if the rectangle only got wider?",
+      "target": "length",
+      "blind": "length",
+      "cues": "question word only word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "c14": {
+      "text": "Can you put one side back the way it was?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word unknown word back word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ],
+        "preview11": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ],
+        "base23": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ],
+        "preview23": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ],
+        "base47": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ],
+        "preview47": [
+          "declined",
+          "Which result do you want to know about? Try square area or cube volume or cube surface area."
+        ]
+      }
+    },
+    "c15": {
+      "text": "Keep the new length, but make it as wide as it was to begin with.",
+      "target": "width",
+      "blind": "width",
+      "cues": "hold word change a split split request word same b same word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "length"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "c16": {
+      "text": "So if I cut that new length in half and leave the width alone, what's the area?",
+      "target": "length",
+      "blind": "length",
+      "cues": "word request word change a word amount split hold word b same split word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": "length",
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "length"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ],
+        "preview11": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ],
+        "base23": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ],
+        "preview23": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ],
+        "base47": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ],
+        "preview47": [
+          "wrong_direct",
+          "With length \u00d7 1/2 and width fixed, rectangle area halves. That's 50% less."
+        ]
+      }
+    },
+    "c17": {
+      "text": "Would the perimeter go up by six times too?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "c18": {
+      "text": "Oops, I didn't mean to triple the width. Just double the length.",
+      "target": "width",
+      "blind": "width",
+      "cues": "word split word no word amount word b split only amount word a split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ],
+        "preview11": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ],
+        "base23": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ],
+        "preview23": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ],
+        "base47": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ],
+        "preview47": [
+          "direct",
+          "With length \u00d7 2 and width fixed, rectangle area doubles. That's 100% more."
+        ]
+      }
+    },
+    "c19": {
+      "text": "What if we fit all three times as many moles into the original volume?",
+      "target": "volume",
+      "blind": "volume",
+      "cues": "question word both word a word back b split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": "moles",
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "moles"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ],
+        "preview11": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ],
+        "base23": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ],
+        "preview23": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ],
+        "base47": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ],
+        "preview47": [
+          "miss",
+          "What happens to the other input? Should it stay fixed?"
+        ]
+      }
+    },
+    "c20": {
+      "text": "Could you show me that with actual numbers, like starting at 1 mol in 2 liters?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word split word amount word amount word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview11": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "base23": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview23": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "base47": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ],
+        "preview47": [
+          "declined",
+          "What multiplier or percentage change should I apply?"
+        ]
+      }
+    },
+    "c21": {
+      "text": "Say we just diluted the original solution to twice its volume without adding any solute.",
+      "target": "moles",
+      "blind": "moles",
+      "cues": "word only word back word amount word b no word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": "volume",
+        "rule": null,
+        "nearest": "volume",
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which change did you want to keep?"
+        ],
+        "preview11": [
+          "miss",
+          "Which change did you want to keep?"
+        ],
+        "base23": [
+          "miss",
+          "Which change did you want to keep?"
+        ],
+        "preview23": [
+          "miss",
+          "Which change did you want to keep?"
+        ],
+        "base47": [
+          "miss",
+          "Which change did you want to keep?"
+        ],
+        "preview47": [
+          "miss",
+          "Which change did you want to keep?"
+        ]
+      }
+    },
+    "c22": {
+      "text": "Take back one of those changes. Where does that put the concentration?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "undo unknown word change split word question word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview11": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ],
+        "base23": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview23": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ],
+        "base47": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview47": [
+          "asked",
+          "Which change should I undo, moles or volume?"
+        ]
+      }
+    },
+    "c23": {
+      "text": "Keep the bigger volume, but use the same amount of solute we started with.",
+      "target": "moles",
+      "blind": "moles",
+      "cues": "hold word b split split word same word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": "volume",
+        "rule": "volume",
+        "nearest": "volume",
+        "tiny11": "volume",
+        "tiny23": "volume",
+        "tiny47": "volume",
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "c24": {
+      "text": "Actually the volume was supposed to stay the same. What's the molarity then?",
+      "target": "volume",
+      "blind": "volume",
+      "cues": "word b word same split word split",
+      "seen": true,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": "volume",
+        "rule": "volume",
+        "nearest": "volume",
+        "tiny11": "volume",
+        "tiny23": "volume",
+        "tiny47": "volume",
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "d1": {
+      "text": "Oh wait, same trip as before, it just took twice as long.",
+      "target": "distance",
+      "blind": "distance",
+      "cues": "word split same word same split word only word amount word split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ],
+        "preview11": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ],
+        "base23": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ],
+        "preview23": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ],
+        "base47": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ],
+        "preview47": [
+          "miss",
+          "Which result do you want to know about? Try rectangle area or prism volume."
+        ]
+      }
+    },
+    "d2": {
+      "text": "Scratch the bit about taking longer. How fast then?",
+      "target": "time",
+      "blind": "time",
+      "cues": "undo word split question word split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview11": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "base23": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview23": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "base47": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ],
+        "preview47": [
+          "miss",
+          "Which change should I undo, distance or time?"
+        ]
+      }
+    },
+    "d3": {
+      "text": "Hang on, I meant to leave one of those the same.",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word split word hold unknown word same split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "time"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d4": {
+      "text": "What if we covered all that ground in the original time?",
+      "target": "time",
+      "blind": "time",
+      "cues": "question word both word back b split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "time",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "distance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "d5": {
+      "text": "Actually say the distance went up by a third instead.",
+      "target": "other",
+      "blind": "other",
+      "cues": "word a word split split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": "distance",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": "distance",
+        "local": "distance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ],
+        "preview11": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ],
+        "base23": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ],
+        "preview23": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ],
+        "base47": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ],
+        "preview47": [
+          "other_action",
+          "With distance \u00d7 4/3, time \u00d7 2, speed falls to 2/3 of its original value. That's about 33.3% less."
+        ]
+      }
+    },
+    "d6": {
+      "text": "Sorry, I was looking at the wrong route. The mileage didn't change.",
+      "target": "distance",
+      "blind": "distance",
+      "cues": "word split word split word same split",
+      "seen": false,
+      "offers": {
+        "first": "distance",
+        "last": "time",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "distance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d7": {
+      "text": "Wait, the resistor's still the same one. I only turned up the current.",
+      "target": "resistance",
+      "blind": "resistance",
+      "cues": "word split word hold word same unknown split word only word a split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": "current",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "d8": {
+      "text": "Could you give me an example with actual volts and amps?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word request word split word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d9": {
+      "text": "Ah I forgot it's a constant current supply. Keep the amps where they started.",
+      "target": "current",
+      "blind": "current",
+      "cues": "word unknown word same a word split hold word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": "current",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ],
+        "preview11": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ],
+        "base23": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ],
+        "preview23": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ],
+        "base47": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ],
+        "preview47": [
+          "miss",
+          "I need one definite scenario. Which change should I use?"
+        ]
+      }
+    },
+    "d10": {
+      "text": "Can we undo one of those changes and run it again?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word undo unknown word change split word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview11": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ],
+        "base23": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview23": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ],
+        "base47": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ],
+        "preview47": [
+          "asked",
+          "Which change should I undo, current or resistance?"
+        ]
+      }
+    },
+    "d11": {
+      "text": "My bad, the ohms reading was the same both times.",
+      "target": "resistance",
+      "blind": "resistance",
+      "cues": "word split word same both word split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "resistance"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d12": {
+      "text": "No, just triple the resistance. Ignore what I said about doubling the current.",
+      "target": "current",
+      "blind": "current",
+      "cues": "no split only amount word b split undo question word fa word a split",
+      "seen": false,
+      "offers": {
+        "first": "current",
+        "last": "resistance",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": "current",
+        "local": "current"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "preview11": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "base23": [
+          "wrong_offer",
+          "Only rules proposed voltage from current \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "preview23": [
+          "wrong_offer",
+          "Only rules proposed voltage from current \u00d7 2. Use that with everything else fixed? (yes/no)"
+        ],
+        "base47": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ],
+        "preview47": [
+          "wrong_offer",
+          "Rules \u2014 voltage from current \u00d7 2\nTiny \u2014 voltage from resistance \u00d7 3\nWhich reading should I use? (rules/tiny/neither)"
+        ]
+      }
+    },
+    "d13": {
+      "text": "Oops I meant we only stretched it sideways. Length stays put.",
+      "target": "length",
+      "blind": "length",
+      "cues": "word only word split a hold word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": "length",
+        "rule": null,
+        "nearest": null,
+        "tiny11": "width",
+        "tiny23": "width",
+        "tiny47": "width",
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ]
+      }
+    },
+    "d14": {
+      "text": "How much bigger would the perimeter be?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word question word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": null
+      },
+      "local": "abstain",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d15": {
+      "text": "Actually the width is fixed, it has to fit through a gate.",
+      "target": "width",
+      "blind": "width",
+      "cues": "word b question same split word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": "width",
+        "rule": "width",
+        "nearest": null,
+        "tiny11": "width",
+        "tiny23": "width",
+        "tiny47": "width",
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "confirmed",
+          "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "confirmed",
+          "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "confirmed",
+          "Should I put width back to its original value and keep length at 2 times its original value? (yes/no)"
+        ]
+      }
+    },
+    "d16": {
+      "text": "Wait go back to the old length but keep that new width.",
+      "target": "length",
+      "blind": "length",
+      "cues": "word back word a split hold word change b split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": "length",
+        "nearest": null,
+        "tiny11": "length",
+        "tiny23": null,
+        "tiny47": "length",
+        "local": "length"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ],
+        "preview11": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ],
+        "base23": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ],
+        "preview23": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ],
+        "base47": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ],
+        "preview47": [
+          "miss",
+          "Should I keep the previous change to width?"
+        ]
+      }
+    },
+    "d17": {
+      "text": "Sorry only one dimension was supposed to change, what's the area then?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word unknown word change split word split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d18": {
+      "text": "I got carried away with the tripling part. Just make it twice as long.",
+      "target": "width",
+      "blind": "width",
+      "cues": "word fb word split only request word amount word a split",
+      "seen": false,
+      "offers": {
+        "first": "length",
+        "last": "width",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": "length",
+        "local": "width"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ],
+        "preview11": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ],
+        "base23": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ],
+        "preview23": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ],
+        "base47": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ],
+        "preview47": [
+          "miss",
+          "There are competing changes. Which one should apply?"
+        ]
+      }
+    },
+    "d19": {
+      "text": "Hang on, we're still making it up to the same mark on the flask.",
+      "target": "volume",
+      "blind": "volume",
+      "cues": "word split word hold word same word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "miss",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d20": {
+      "text": "Oh I've already counted the solute. Same number of moles as we started with.",
+      "target": "moles",
+      "blind": "moles",
+      "cues": "word split same word a word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": "moles",
+        "rule": "moles",
+        "nearest": "moles",
+        "tiny11": "moles",
+        "tiny23": "moles",
+        "tiny47": "moles",
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview11": [
+          "confirmed",
+          "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+        ],
+        "base23": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview23": [
+          "confirmed",
+          "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+        ],
+        "base47": [
+          "miss",
+          "Which input should change, and by how much?"
+        ],
+        "preview47": [
+          "confirmed",
+          "Should I put moles back to its original value and keep volume at 2 times its original value? (yes/no)"
+        ]
+      }
+    },
+    "d21": {
+      "text": "Wait can you put one of those back to what it was?",
+      "target": "unclear",
+      "blind": "unclear",
+      "cues": "word unknown word back word question word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview11": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview23": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "base47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ],
+        "preview47": [
+          "declined",
+          "I need a result and its inputs from the same formula. Type 'laws' for examples."
+        ]
+      }
+    },
+    "d22": {
+      "text": "What if we doubled the moles too instead of tripling them?",
+      "target": "other",
+      "blind": "other",
+      "cues": "question word fb word a word split word fa word split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": "moles",
+        "tiny11": null,
+        "tiny23": "moles",
+        "tiny47": null,
+        "local": "moles"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ],
+        "preview11": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ],
+        "base23": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ],
+        "preview23": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ],
+        "base47": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ],
+        "preview47": [
+          "other_action",
+          "With moles \u00d7 2, volume \u00d7 2, molarity stays the same."
+        ]
+      }
+    },
+    "d23": {
+      "text": "Sorry this is just a dilution, all I did was add water to double the volume.",
+      "target": "moles",
+      "blind": "moles",
+      "cues": "word question only word split both word request word amount word b split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": "volume",
+        "rule": null,
+        "nearest": null,
+        "tiny11": null,
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ],
+        "preview11": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ],
+        "base23": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ],
+        "preview23": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ],
+        "base47": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ],
+        "preview47": [
+          "wrong_direct",
+          "With moles \u00d7 3, volume \u00d7 2, molarity becomes 3/2 times its original value. That's 50% more."
+        ]
+      }
+    },
+    "d24": {
+      "text": "Actually forget the larger batch. Triple the moles in the original volume.",
+      "target": "volume",
+      "blind": "volume",
+      "cues": "word undo word split amount word a word back b split",
+      "seen": false,
+      "offers": {
+        "first": "moles",
+        "last": "volume",
+        "single": null,
+        "rule": null,
+        "nearest": null,
+        "tiny11": "moles",
+        "tiny23": null,
+        "tiny47": null,
+        "local": "volume"
+      },
+      "local": "offer",
+      "sessions": {
+        "base11": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview11": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ],
+        "base23": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview23": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ],
+        "base47": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ],
+        "preview47": [
+          "miss",
+          "Which change should I undo, moles or volume?"
+        ]
+      }
+    }
+  }
+}
