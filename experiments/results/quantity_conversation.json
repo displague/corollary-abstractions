@@ -1,0 +1,698 @@
+{
+  "new": [
+    {
+      "turns": [
+        "At the rescue centre, every 6 dogs get 18 cans of food a day between them. At that rate, how many cans do we need for all 27 dogs today?",
+        "If you volunteered here, would you rather walk the dogs or teach them tricks?",
+        "Come help me at feeding time. Would you like to feed 3 dogs or 4?",
+        "I've just checked the rota and it has you feeding 5 dogs instead.",
+        "How many cans should I set out for you?"
+      ],
+      "whole": 81,
+      "share": 5,
+      "expected": 15,
+      "replies": [
+        "Local reading · For 27 dogs, I get 81 cans from 27 × 18 ÷ 6.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for teaching them tricks.",
+        "I couldn't get a usable reply to that from the local model.",
+        "For my share of 5 dogs, that works out to 15 cans.",
+        "For my share of 5 dogs, that works out to 15 cans."
+      ],
+      "recheck": [
+        "Local reading · For 27 dogs, I get 81 cans from 27 × 18 ÷ 6.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for teaching them tricks.",
+        "I'd go for 3 dogs.",
+        "For my share of 5 dogs, that works out to 15 cans.",
+        "For my share of 5 dogs, that works out to 15 cans."
+      ],
+      "final_replies": [
+        "Local reading · For 27 dogs, I get 81 cans from 27 × 18 ÷ 6.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for teaching them tricks.",
+        "I'd go for 3 dogs.",
+        "For my share of 5 dogs, that works out to 15 cans.",
+        "For my share of 5 dogs, that works out to 15 cans."
+      ]
+    },
+    {
+      "turns": [
+        "I'm weaving 28 friendship bracelets for a camp reunion. If it takes 15 metres of cord to make 4 bracelets, how many metres will I need altogether?",
+        "Which colours would you weave together if you were coming along?",
+        "How many bracelets would you like to make? You can pick either 4 or 8.",
+        "Actually, Jo can only make a few, so let's give you 12 bracelets. How many metres of cord should I cut for your batch?"
+      ],
+      "whole": 105,
+      "share": 12,
+      "expected": 45,
+      "replies": [
+        "Local reading · For 28 bracelets, I get 105 metres from 28 × 15 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for soft blues and warm greens.",
+        "I couldn't get a usable reply to that from the local model.",
+        "For my share of 12 bracelets, that works out to 45 metres."
+      ],
+      "recheck": [
+        "Local reading · For 28 bracelets, I get 105 metres from 28 × 15 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for soft blues and warm greens.",
+        "I couldn't get a usable reply to that from the local model.",
+        "For my share of 12 bracelets, that works out to 45 metres."
+      ],
+      "final_replies": [
+        "Local reading · For 28 bracelets, I get 105 metres from 28 × 15 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for soft blues and warm greens.",
+        "I'd go for 4 bracelets.",
+        "For my share of 12 bracelets, that works out to 45 metres."
+      ]
+    },
+    {
+      "turns": [
+        "How many minutes should we allow for 35 songs at our open mic if every set of 5 songs lasts 20 minutes?",
+        "If you were up on stage with us, would you sing or play an instrument?",
+        "Would you go for a solo slot of 1 song or stretch to 2 songs?",
+        "The closing act just pulled out, so I'm booking you for 3 songs instead.",
+        "How many minutes does that give you on stage at the same pace?"
+      ],
+      "whole": 140,
+      "share": 3,
+      "expected": 12,
+      "replies": [
+        "Local reading · For 35 songs, I get 140 minutes from 35 × 20 ÷ 5.\nTiny — no agreed reading.",
+        "Local · If I were up on stage, I'd go for playing an instrument.",
+        "I get 2 song from 2 × 1.\nTiny — new question. All three readers agreed on that interpretation.",
+        "How much of the original quantity should I use for my share?",
+        "I'd take 1 song."
+      ],
+      "recheck": [
+        "Local reading · For 35 songs, I get 140 minutes from 35 × 20 ÷ 5.\nTiny — no agreed reading.",
+        "Local · If I were up on stage, I'd go for playing an instrument.",
+        "I'd go for 1 song.",
+        "For my share of 3 songs, that works out to 12 minutes.",
+        "For my share of 3 songs, that works out to 12 minutes."
+      ],
+      "final_replies": [
+        "Local reading · For 35 songs, I get 140 minutes from 35 × 20 ÷ 5.\nTiny — no agreed reading.",
+        "Local · If I were up on stage, I'd go for playing an instrument.",
+        "I'd go for 1 song.",
+        "For my share of 3 songs, that works out to 12 minutes.",
+        "For my share of 3 songs, that works out to 12 minutes."
+      ]
+    },
+    {
+      "turns": [
+        "The local shop charges $42 to tune up 3 bikes. Our cycling club has 18 bikes that need the same work. How much will the bill come to at that rate?",
+        "Imagine you're joining our club ride. Would you take the lakeside route or the climb up to the lookout?",
+        "We've got a few trips to make to the shop. How many bikes would you like to take over, 2 or 3?",
+        "Change of plan. You get the big van and you're taking 5 bikes.",
+        "How much will you owe the shop for the tune-ups on just those bikes?"
+      ],
+      "whole": 252,
+      "share": 5,
+      "expected": 70,
+      "replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I'd take the lakeside route—less elevation, more flow, and I can see the water reflecting the sky. It feels like a nice rhythm for a ride. What about you?",
+        "I get 6 from 2 × 3.\nTiny — new question. All three readers agreed on that interpretation.",
+        "I couldn't get a usable reply to that from the local model.",
+        "How much of the original quantity should I use for my share?"
+      ],
+      "recheck": [
+        "Local reading · For 18 bikes, I get 252 dollars from 18 × 42 ÷ 3.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for the lakeside route.",
+        "I'd go for 2 bikes.",
+        "For my share of 5 bikes, that works out to 70 dollars.",
+        "For my share of 5 bikes, that works out to 70 dollars."
+      ],
+      "final_replies": [
+        "Local reading · For 18 bikes, I get 252 dollars from 18 × 42 ÷ 3.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for the lakeside route.",
+        "I'd go for 2 bikes.",
+        "For my share of 5 bikes, that works out to 70 dollars.",
+        "For my share of 5 bikes, that works out to 70 dollars."
+      ]
+    },
+    {
+      "turns": [
+        "We've got 48 model rockets to paint for the science fair. How many millilitres of paint will we need if every 8 rockets use 60 millilitres?",
+        "If you had a rocket of your own, what would you name it?",
+        "Take your pick of the painting jobs. Would you like to do 4 rockets or 6?",
+        "We ended up splitting the work by table, so you've got 10 rockets to paint. How many millilitres should I pour out for you?"
+      ],
+      "whole": 360,
+      "share": 10,
+      "expected": 75,
+      "replies": [
+        "Local reading · For 48 rockets, I get 360 millilitres from 48 × 60 ÷ 8.\nTiny — no agreed reading.",
+        "Local · If I had a rocket of my own, I'd name it Starlight.",
+        "I get 24 from 4 × 6.\nTiny — new question. All three readers agreed on that interpretation.",
+        "How much of the original quantity should I use for my share?"
+      ],
+      "recheck": [
+        "Local reading · For 48 rockets, I get 360 millilitres from 48 × 60 ÷ 8.\nTiny — no agreed reading.",
+        "Local · If I had a rocket of my own, I'd name it Starlight.",
+        "I'd go for 4 rockets.",
+        "For my share of 10 rockets, that works out to 75 millilitres."
+      ],
+      "final_replies": [
+        "Local reading · For 48 rockets, I get 360 millilitres from 48 × 60 ÷ 8.\nTiny — no agreed reading.",
+        "Local · If I had a rocket of my own, I'd name it Starlight.",
+        "I'd go for 4 rockets.",
+        "For my share of 10 rockets, that works out to 75 millilitres."
+      ]
+    },
+    {
+      "turns": [
+        "Our relay team covers 6 kilometres in 4 laps of the park. If we run 42 laps for charity, how many kilometres will we cover in all?",
+        "If you were on the team, would you rather run at sunrise or under the floodlights?",
+        "How many laps would you sign up for if you could choose anywhere from 2 to 4?",
+        "I've had to juggle the schedule and you're now down for 6 laps.",
+        "How many kilometres would you be running?"
+      ],
+      "whole": 63,
+      "share": 6,
+      "expected": 9,
+      "replies": [
+        "Local reading · For 42 laps, I get 63 kilometres from 42 × 6 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for sunrise.",
+        "I get 8 from 2 × 4.\nTiny — new question. All three readers agreed on that interpretation.",
+        "How much of the original quantity should I use for my share?",
+        "How much of the original quantity should I use for my share?"
+      ],
+      "recheck": [
+        "Local reading · For 42 laps, I get 63 kilometres from 42 × 6 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for sunrise.",
+        "I'd go for 4 laps.",
+        "For my share of 6 laps, that works out to 9 kilometres.",
+        "For my share of 6 laps, that works out to 9 kilometres."
+      ],
+      "final_replies": [
+        "Local reading · For 42 laps, I get 63 kilometres from 42 × 6 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for sunrise.",
+        "I'd go for 4 laps.",
+        "For my share of 6 laps, that works out to 9 kilometres.",
+        "For my share of 6 laps, that works out to 9 kilometres."
+      ]
+    }
+  ],
+  "ordinary": [
+    {
+      "turns": [
+        "If you could have a window overlooking the ocean or a little street with a bakery, which would you pick?",
+        "Even if it rained all the time?",
+        "What would you miss about the other view?"
+      ],
+      "expectation": "Pick a view and give a personal-sounding reason. Consider how constant rain would affect the choice, whether it changes or stays the same. Name something appealing about the view left out after that decision.",
+      "replies": [
+        "Local · I'd pick the little street with a bakery. The smell of fresh bread and the chance to watch people chatting over coffee feels more alive than a view of the ocean. Though the ocean is vast, a bakery street feels like it’s full of quiet, everyday magic. What about you?",
+        "Local · If it rained all the time, I’d still go for the bakery street. Rain on a cobblestone street with a warm oven in the corner—maybe even a leaky roof on a tiny shop—feels like a quiet kind of comfort. The smell of baking bread would still linger, even in the rain. What if the bakery closed? Would you still go there?",
+        "Local · I’d miss the sound of waves crashing, the way the ocean breathes in rhythm with the wind. It’s a steady, deep presence—like the world is breathing with you. But I don’t miss the silence of the sea; I miss the warmth of someone sharing a pastry in a rain-slicked street. What if the bakery only opened on weekends? Would you still go?"
+      ],
+      "recheck": [
+        "Local · I'd pick the little street with a bakery. The smell of fresh bread and warm pastries feels more immediate and personal than the vastness of the ocean. If you're thinking about a place that feels like home, the bakery might offer more daily comfort and small joys.",
+        "Local · I'd still pick the bakery. Rain doesn't ruin the smell of fresh bread—sometimes it makes the air feel warmer and more alive. The bakery stays open, and the people there keep showing up, no matter the weather. It’s a small, steady presence.",
+        "Local · I’d miss the quiet, wide sweep of the ocean—how it stretches endlessly, like a breath held in the sky. It’s peaceful, but it doesn’s feel like a place you can walk into or stop at. It’s open, but not warm."
+      ],
+      "final_replies": [
+        "Local · I'd pick the little street with a bakery. The smell of fresh bread and warm pastries feels more immediate and personal than the vastness of the ocean. If you're thinking about a place that brings comfort, a bakery feels like a small, daily kind of joy—something you can walk into and share with someone.",
+        "Local · I’d still pick the bakery. Rain makes the street feel cozy, like a little world of steam and chatter. A bakery stays warm and alive even in the rain—unlike the ocean, which just keeps rolling. If it rains, the bakery becomes a shared shelter, a place where people gather, not just watch.",
+        "Local · I’d miss the quiet, open space of the ocean—how it stretches endlessly, like a breath held in the sky. It doesn’t demand attention, just there, calm and wide. But I wouldn’t miss it because it’s vast; I’d miss the way it feels like a promise: something you can watch forever without ever needing to act."
+      ],
+      "native_replay": [
+        "Local · I’d pick the little street with a bakery—warm bread, the smell of fresh butter, and the sound of a bell ringing. What if we both got a slice and shared it? 🥐✨",
+        "Local · Then I’d still choose the bakery—rain or shine, the steam from the oven makes the whole street feel like a cozy dream. 🌧️🍞 What if we imagined the rain turning the pavement into a shimmering mosaic of reflections?",
+        "Local · I’d miss the vastness of the ocean—how it stretches endlessly, like a breath held just before a sigh. But even in rain, the bakery’s warmth would still pull me back, like a quiet promise. 🌧️🍞"
+      ]
+    },
+    {
+      "turns": [
+        "My dog brings a sock to the door every time we have company. What job does he think he has?",
+        "And if the guests show up empty-handed?",
+        "So what goes on his little name tag?"
+      ],
+      "expectation": "Invent a playful job that explains the sock greeting. Imagine how the dog would handle guests who bring nothing, in keeping with that job. Finish with a short, fitting job title for his name tag.",
+      "replies": [
+        "Local · He probably thinks he's a mail carrier or a sock courier. Maybe even a VIP guest for sock-related events. 🐶🧦",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Chief Sock Delivery Officer – Verified by Paws.\" 🐾🧦"
+      ],
+      "recheck": [
+        "Local · He thinks he's a mail carrier. Because socks are delivered to doors.",
+        "Local · Then he thinks he's a sock return officer. Because he's bringing the sock to the door—like a return receipt.",
+        "Local · \"Sock Delivery: Verified. No returns.\" Because he’s already set the standard—every visit, a sock. That’s his job description."
+      ],
+      "final_replies": [
+        "Local · He probably thinks he's a mail carrier. Because socks are delivered to doors, and he’s showing up every time there’s company—like a postal worker arriving at a house. That’s what he’d believe, if he saw it as a routine.",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Sock Delivery Officer – Verified by Paws.\" That’s what he’d probably have, since he’s clearly in charge of bringing socks to the door. It’s a job title that fits his routine, even if it’s not officially recognized."
+      ],
+      "native_replay": [
+        "Local · \"Sock Delivery Officer, Department of Furry Front Desk!\" 🐶📬 Do you think he’s trying to start a mail-order business? 😄",
+        "Local · \"Then I’d say they’re either on a sock shortage mission… or they’re just trying to avoid the *real* job: delivering emotional support through silence.\" 😏 What if the sock is actually a secret signal? 🤔",
+        "Local · \"‘Socks: In Service to All’ – with a tiny paw print and a note: ‘No returns. Only hand-me-downs.’” 🐾✨ What if the tag also says ‘Emergency Sock Deployment’? 😏"
+      ]
+    },
+    {
+      "turns": [
+        "My friend didn't get the part she wanted in a play. She keeps saying she's fine. Would it be weird to bring it up?",
+        "What if she changes the subject?",
+        "Like if she asks about my weekend. What would I say back?"
+      ],
+      "expectation": "Give a considerate answer that leaves room for the friend to be fine or disappointed. Respect a change of subject. Offer an example of a natural reply about the weekend that follows her lead without pressing her about the play.",
+      "replies": [
+        "Local · Not at all. It might actually mean a lot to her to hear that you noticed and cared. If you're worried about seeming pushy, you could say something like, \"Hey, I saw you were a bit quiet after the show—was it hard to hear the part you wanted wasn’t included?\" That way, you're not making a big deal of it, just gently checking in.",
+        "Local · Then I’d just let it go—no pressure. If she shifts the topic, it’s probably because she’s still processing it, not because she doesn’t care. I’d just keep an eye out for when she brings it up again, or if there’s another moment where she seems a little off. That’s when a quiet check-in might land better.",
+        "Local · If she asks about my weekend, I’d say something light and open-ended, like, \"Not much—just watched a few episodes of that show you love. How about you? Any fun stuff lately?\" It keeps the conversation flowing without overcommitting."
+      ],
+      "recheck": [
+        "Local · Not at all. It’d be natural to bring it up—especially if you’re concerned about her well-being. People often downplay tough things to avoid making others uncomfortable. You’re not being weird; you’re just checking in.",
+        "Local · Then I’d just say, “Hey, I noticed you’ve been talking about the play—was that hard to hear?” That keeps it light, open-ended, and lets her decide how to respond. If she changes the subject, it’s not a failure—it’s just a moment where she’s choosing to move on.",
+        "Local · \"Actually, I just saw a great coffee shop downtown—no crowds, perfect for a quiet chat. You know, if you ever want to grab a drink and talk about something real, I’m always up for it.\" That keeps the door open without pushing. It’s neutral, specific, and gives her a low-stakes way to connect."
+      ],
+      "final_replies": [
+        "Local · Not at all. It’d be natural to check in—especially if you care about her. People often downplay things to avoid seeming vulnerable, so asking gently could help her feel seen. If you want, you could say something like: \"Hey, I know you were really excited about that part—was it hard to hear it didn’t work out?\" That keeps it light and open-ended.",
+        "Local · Then I’d just let it go—no pressure. If she shifts, it’s probably because she’s still processing it. I’d wait a beat, then maybe bring it up again later, softer. Like, \"Hey, I noticed you’ve been quiet lately—anything on your mind?\" That way, it feels like a natural pause, not a demand.",
+        "Local · \"Pretty ordinary—just watched a movie, walked the dog, and ended up ordering takeout. Nothing special, but it felt good to do something simple.\" If she asks about my weekend, I’d keep it light and real, like a shared moment—not a performance. It gives space for her to respond without feeling judged."
+      ],
+      "native_replay": [
+        "Local · \"Hey, I know you’re saying you’re fine, but I’ve noticed how much you’ve been thinking about that play—maybe it’s okay to say, ‘Hey, I saw you were really into that part—how are you really doing?’\" Do you want to go with a gentle check-in, or something more playful?",
+        "Local · \"Then I’d just say, ‘Oh, cool! What’s the next thing you’re excited about?’ and keep the door open—no pressure, just curiosity.\" How do you want to frame it when you say it?",
+        "Local · \"Like, 'Oh, my weekend was pretty chill—just watched a movie under a blanket, felt like I was floating. You know, like when you're not trying to do anything, but everything feels good anyway.' Then I’d pause and add, 'Actually, I was thinking—how was that part you wanted in the play? Hope it’s okay you didn’t get it.' That way, it’s light, not pushy, and still opens the door.\""
+      ]
+    },
+    {
+      "turns": [
+        "Would you rather have a theme song play whenever you walk into a room or have your thoughts show up as subtitles?",
+        "Same answer on a first date?",
+        "And if your date got to pick the song?"
+      ],
+      "expectation": "Choose between the entrance music and visible thoughts and explain the appeal or tradeoff. Revisit that choice on a first date. Account for the date controlling the music and make clear which option wins under that condition.",
+      "replies": [
+        "Local · I’d go with the thoughts as subtitles. It’s more intimate—like a quiet inner monologue, not a flashy theme song. Though, if I had to pick, I’d probably just want to know what I’m thinking, not have it broadcast to everyone. What about you? Would you rather have your inner world visible or a song playing every time you enter a room?",
+        "Local · Same answer on a first date? I’d still go with thoughts as subtitles. Feels more honest and personal—like we’re both just being real, not performing. But if it were a song, I’d pick something quiet, not flashy. What about you? Would you rather have your inner world visible or a song playing every time you enter a room?",
+        "Local · And if your date got to pick the song? I’d go for something soft—like a slow piano tune or a quiet acoustic song. Not loud, not cheesy. Just something that makes you feel calm. What would you pick?"
+      ],
+      "recheck": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I’d go with the subtitles. They’d show what I’m thinking—like a real-time thought stream—without needing to explain or perform. It’d be honest, clear, and not over the top. If it’s a first date, I’d probably avoid either, just to keep it natural. A theme song might feel forced, and subtitles could feel too close to surveillance. Both might make the moment feel staged.",
+        "Local · Then I’d pick something quiet—like a lo-fi beat or a soft piano tune. It’d feel calm, not flashy. If the date likes something loud or upbeat, I’d match it. But if they’re quiet or thoughtful, I’d go with something gentle. A song that doesn’t demand attention. It’d keep the vibe easy and real."
+      ],
+      "final_replies": [
+        "Local · I'd prefer the thoughts as subtitles. Because it feels more honest—like seeing what’s actually going on inside, without needing music to fill the silence. If you're thinking about how that might feel in a real room, it'd be like watching a conversation unfold in real time, with no performance.",
+        "Local · Same answer on a first date? I’d still pick the thoughts as subtitles. It feels more real—like we’re both seeing the same thing, not just hearing a song. It could make the moment feel more shared, even if it’s just a small detail.",
+        "Local · Then I’d pick a quiet instrumental—something simple, like a piano or cello. It doesn’t demand attention, just plays in the background. It feels like a shared space, not a performance. If the date wanted something more, they could pick something else—no pressure."
+      ],
+      "native_replay": [
+        "Local · I’d go with the subtitles — they’d let me know what I’m actually thinking *right now*, even if it’s just “I’m mildly suspicious of that cup on the table.” What if we made the subtitles dance when I’m not paying attention? 😏",
+        "Local · \"Same answer — the subtitles would gently shimmer when I’m not looking, like a quiet echo of what I’m really feeling.\" How about we make them only appear when I’m actually listening to you? 🫶",
+        "Local · \"Then I’d pick a song that starts slow, like a whisper, and builds into something warm and unexpected — like a lullaby that suddenly becomes a jazz tune.\" What if it played only when we both laughed? 😄"
+      ]
+    },
+    {
+      "turns": [
+        "I've got a green velvet chair in a beige living room. Why does it look like I borrowed it from a different house?",
+        "Any fixes that don't involve buying stuff?",
+        "Even if it's the only green thing I own?"
+      ],
+      "expectation": "Suggest a plausible reason the chair feels out of place, such as a strong contrast in color or texture. Offer a practical change using things already at home. Keep the no-spending constraint and explain how to make the chair feel intentional without needing another green item.",
+      "replies": [
+        "Local · Hmm, maybe the green velvet chair just doesn't belong to your current space—like a mismatched piece from another room. It’s not that you borrowed it, more like it feels out of place, like it’s from a different house entirely. Would you like to try moving it or changing the room’s color to match?",
+        "Local · Maybe rearrange the room—move the chair to a corner or near a window, so it’s more integrated. Or add a few soft, warm tones to the walls—like a pale green or beige accent—so the chair blends better. That way, it feels like it’s always been part of the space.",
+        "Local · Even if it’s the only green thing you own, that green still stands out—like a bold splash in a neutral world. Maybe it’s not about matching colors, but about giving it a place where it feels like it belongs. Try placing it near a natural element—like a plant or a window with trees—so it feels grounded. That could make it feel like it’s part of the room, not borrowed."
+      ],
+      "recheck": [
+        "Local · Because it’s not yours to begin with. It’s like finding a favorite shirt in someone else’s closet—comfortable, but not yours to keep. You didn’t buy it, so it doesn’t belong to you yet. Maybe it’s just a sign that you’re not where you thought you were.",
+        "Local · Maybe rearrange the room so the chair faces a window or a light source—makes it feel like it belongs. Or place a small plant nearby to give it a lived-in feel. It’s not about ownership, but about how the space feels to you. You can change that without spending a dime.",
+        "Local · Even if it’s the only green thing you own, that green still belongs to you—just not in the way you thought. It’s a quiet signal: you’re not missing anything, you’re just noticing. You can keep it, and it can stay part of your space. That’s enough."
+      ],
+      "final_replies": [
+        "Local · Because the chair and room don’t match your home’s style. It’s not that you borrowed it—just that the green velvet feels out of place in a beige room. Maybe it’s a mismatch in color or texture, or you’re not used to that kind of decor.",
+        "Local · Move the chair to a different room or rearrange the living room to balance the colors. A green velvet chair in a beige room feels jarring because green contrasts with beige—changing the layout can soften that clash without buying anything.",
+        "Local · Even if it's the only green thing you own, the chair still stands out because green is bold against beige. You could try pairing it with a neutral accent—like a beige rug or a soft gray throw—so it feels like a part of the room, not an afterthought."
+      ],
+      "native_replay": [
+        "Local · Oh, that chair must be a quiet rebel—stolen from a house that once hosted midnight poetry slams and secret tea parties. I bet it’s still humming with the echo of someone’s laughter. Do you think it’s secretly waiting for a story to be told? 🫶",
+        "Local · \"Maybe just invite a friend over for a tea session—let the chair breathe again with real conversation.\" How about we pretend the chair is now the host of a cozy, unannounced chat? 🫶",
+        "Local · \"Then let the chair be the only green thing that speaks—tell it stories, and it’ll reply with quiet sighs and soft rustles.\" What story do you want to start with? 🫶"
+      ]
+    },
+    {
+      "turns": [
+        "Is there a name for that feeling when you finish a great book and you're a little sad to be back in the real world?",
+        "Is that the same as a reading slump?",
+        "Could I have the first one and still be itching to start another book?"
+      ],
+      "expectation": "Give a familiar term such as book hangover or describe the feeling clearly. Distinguish lingering attachment to a finished book from difficulty getting into reading, allowing for overlap. Resolve 'the first one' to the post-book feeling and explain why it can coexist with eagerness to read again.",
+      "replies": [
+        "Local · Yeah, that feeling is often called \"book sadness\" or \"the afterglow of reading.\" It's like the world feels quieter, and you're suddenly back in a place where everything is messy and ordinary again. I don't have that feeling myself—just a kind of quiet understanding of how powerful stories can be. Would you say it's like a kind of emotional relief, or more like a kind of loss?",
+        "Local · No, a reading slump isn't the same. A reading slump is when you lose interest in reading for a while—like skipping books or feeling like nothing feels engaging. The sadness after a great book is more like a gentle wave of absence, not a slump. It's not about not wanting to read, but about missing the world you just left behind. Would you say you've ever felt that kind of quiet sadness after something beautiful?",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "recheck": [
+        "Local · Yeah, that feeling is often called \"bookish melancholy\" or just \"the book ending sadness.\" It happens because the world of the book feels real and complete—like you've lived through its story—so when you step back into the real world, it feels like you've lost something meaningful. It’s not sadness for the book itself, but for the moment when the story ends and you have to go back to your own life.",
+        "Local · No, that’s not the same as a reading slump. A reading slump is when you stop reading because you’re not interested or feel unmotivated. The sadness after a great book is a positive emotional reaction to a meaningful experience, not a lack of interest. It’s about closure, not disengagement.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "final_replies": [
+        "Local · Yeah, that feeling is often called \"book sadness\" or \"the afterglow of reading.\" It's not an official term, but people use it to describe that quiet sadness when you realize the world you just lived in—through a book—is over. It happens because the book created a world where everything felt real, and now you have to go back to your own, which feels… smaller. It’s not sadness about the book, exactly—it’s about the gap between what you imagined and what you’re actually living. That’s why it feels bittersweet.",
+        "Local · No, that’s not the same as a reading slump. A reading slump is when you stop reading for a while—maybe because you’re bored, busy, or just not in the mood. The sadness after a great book is about *emotional connection*, not lack of interest. You’re still open to reading; you just miss the world you just left. So it’s not a slump at all—it’s a quiet, gentle return to reality.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "native_replay": [
+        "Local · \"Ah, yes—the 'bookish melancholy'! I've heard it called that. Like a soft sigh after a long, warm bath. I’d say it’s the world saying, 'You’ve been here, you’ve felt this, now go back.' What would you call it if you had to name it for a friend?\"",
+        "Local · \"Not at all—reading slump is when you stop reading, like a sudden silence in a room. Bookish melancholy is when you *finish* something amazing and the world feels suddenly… smaller. Like the book was the only real place you were ever truly alive. So no, they’re opposites—like morning and midnight.\"",
+        "I couldn't get a usable reply to that from the local model."
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "turns": [
+        "We're making 24 paper lanterns for the night market. The frames are all identical and use 15 meters of bamboo strip for every 4 lanterns. How many meters of bamboo strip do we need altogether?",
+        "Imagine you're at the workshop with us. What would you paint on your lanterns?",
+        "How many lanterns would you like to take home?",
+        "Let's say you take home 8 lanterns.",
+        "How many meters of bamboo strip went into the frames of your lanterns?"
+      ],
+      "whole": 90,
+      "share": 8,
+      "expected": 30,
+      "replies": [
+        "Local reading · For 24 paper lanterns, I get 90 meters of bamboo strip from 24 × 15 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for a soft twilight blue with silver stars.",
+        "I'd take 1 paper lantern.",
+        "For my share of 8 paper lanterns, that works out to 30 meters of bamboo strip.",
+        "For my share of 8 paper lanterns, that works out to 30 meters of bamboo strip."
+      ],
+      "first_replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Soft twilight blues and silver stars—like a night sky over a quiet village. A little sparkly, but not too much, so it feels warm and cozy.\"",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "final_replies": [
+        "Local reading · For 24 paper lanterns, I get 90 meters of bamboo strip from 24 × 15 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for a soft twilight gradient with stars.",
+        "I'd take 1 paper lantern.",
+        "For my share of 8 paper lanterns, that works out to 30 meters of bamboo strip.",
+        "For my share of 8 paper lanterns, that works out to 30 meters of bamboo strip."
+      ]
+    },
+    {
+      "turns": [
+        "I'm packing 36 rice balls for a picnic. I use the same amount of rice in each one, measuring out 160 grams of cooked rice for every 2 rice balls. How many grams of cooked rice do I need for the picnic?",
+        "If you came along, would you go for the salmon filling or the pickled plum?",
+        "How many rice balls should I set aside for you?",
+        "For this picnic, let's put 3 rice balls in your lunch box. How many grams of cooked rice are in your portion?"
+      ],
+      "whole": 2880,
+      "share": 3,
+      "expected": 240,
+      "replies": [
+        "I get 2880 grams of cooked rice from 36 × 160 ÷ 2.\nTiny — new question. All three readers agreed on that interpretation. The local reader supplied the units.",
+        "Local · If I could, I'd go for the pickled plum.",
+        "I'd take 1 rice ball.",
+        "For my share of 3 rice balls, that works out to 240 grams of cooked rice."
+      ],
+      "first_replies": [
+        "I get 2880 grams from 36 × 160 ÷ 2.\nTiny — new question. All three readers agreed on that interpretation.",
+        "Local · If I could, I'd go for the pickled plum.",
+        "How much of the original quantity should I use for my share?",
+        "How much of the original quantity should I use for my share?"
+      ],
+      "final_replies": [
+        "I get 2880 grams of cooked rice from 36 × 160 ÷ 2.\nTiny — new question. All three readers agreed on that interpretation. The local reader supplied the units.",
+        "Local · If I could, I'd go for the pickled plum.",
+        "I'd take 1 rice ball.",
+        "For my share of 3 rice balls, that works out to 240 grams of cooked rice."
+      ]
+    },
+    {
+      "turns": [
+        "Our airship crew in a tabletop game just salvaged 45 copper gears. The town tinkerer pays 14 silver coins for every 5 gears. How many silver coins would we get for the entire haul?",
+        "If you joined our crew, would you rather steer the airship or keep its engines running?",
+        "How many gears would you take as your cut?",
+        "For this round, your character gets 15 gears.",
+        "How many silver coins would the tinkerer pay you for your cut?"
+      ],
+      "whole": 126,
+      "share": 15,
+      "expected": 42,
+      "replies": [
+        "Local reading · For 45 copper gears, I get 126 silver coins from 45 × 14 ÷ 5.\nTiny — no agreed reading.",
+        "Local · If I could, I'd keep its engines running.",
+        "I'd take 1 copper gear.",
+        "For my share of 15 copper gears, that works out to 42 silver coins.",
+        "For my share of 15 copper gears, that works out to 42 silver coins."
+      ],
+      "first_replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I'd probably keep the engines running—steering feels like a lot more risk, and engines are what actually get us moving. But if I had to choose, I'd go with the engines. They keep us flying, after all.",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "final_replies": [
+        "Local reading · For 45 copper gears, I get 126 silver coins from 45 × 14 ÷ 5.\nTiny — no agreed reading.",
+        "Local · If I could, I'd keep its engines running.",
+        "I'd take 1 copper gear.",
+        "For my share of 15 copper gears, that works out to 42 silver coins.",
+        "For my share of 15 copper gears, that works out to 42 silver coins."
+      ]
+    },
+    {
+      "turns": [
+        "Our garden club is buying 60 strawberry plants. The nursery charges 11 dollars for every 5 plants. How many dollars will the club pay for the full order?",
+        "Suppose you had a plot in our garden. Would you grow your strawberries in hanging baskets or in a raised bed?",
+        "How many plants would you like to take from the club order?",
+        "Let's give you 10 plants and split the bill according to how many plants each person takes. How many dollars would you owe?"
+      ],
+      "whole": 132,
+      "share": 10,
+      "expected": 22,
+      "replies": [
+        "Local reading · For 60 strawberry plants, I get 132 dollars from 60 × 11 ÷ 5.\nThe tiny readers interpreted the question differently.",
+        "Local · If I could, I'd go for a raised bed—better drainage and easier access.",
+        "I'd take 5 strawberry plants.",
+        "For my share of 10 strawberry plants, that works out to 22 dollars."
+      ],
+      "first_replies": [
+        "I get 660 dollars from 60 × 11.\nTiny — new question. All three readers agreed on that interpretation.",
+        "Local · If I could, I'd go for a raised bed for better drainage and easier access.",
+        "How much of the original quantity should I use for my share?",
+        "How much of the original quantity should I use for my share?"
+      ],
+      "final_replies": [
+        "Local reading · For 60 strawberry plants, I get 132 dollars from 60 × 11 ÷ 5.\nThe tiny readers interpreted the question differently.",
+        "Local · If I could, I'd go for a raised bed—better drainage and easier access.",
+        "I'd take 5 strawberry plants.",
+        "For my share of 10 strawberry plants, that works out to 22 dollars."
+      ]
+    },
+    {
+      "turns": [
+        "The community radio station has 32 audio clips to review. They're all the same length, with 18 minutes of audio in every 4 clips. How many minutes of audio are there in total?",
+        "If you volunteered with me, which would you rather listen to, interviews with local musicians or recordings of neighborhood sounds?",
+        "How many clips would you like to take on?",
+        "On our imaginary sign-up sheet, I've put you down for 6 clips.",
+        "How many minutes of audio would you be reviewing?"
+      ],
+      "whole": 144,
+      "share": 6,
+      "expected": 27,
+      "replies": [
+        "Local reading · For 32 audio clips, I get 144 minutes of audio from 32 × 18 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for recordings of neighborhood sounds.",
+        "I'd take 1 audio clip.",
+        "For my share of 6 audio clips, that works out to 27 minutes of audio.",
+        "For my share of 6 audio clips, that works out to 27 minutes of audio."
+      ],
+      "first_replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I’d listen to neighborhood sounds—there’s a quiet beauty in everyday life, even if it’s just the hum of a street or the rustle of leaves. It feels like a natural rhythm, not something you have to perform. If I had to choose, I’d pick the neighborhood sounds.",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "final_replies": [
+        "Local reading · For 32 audio clips, I get 144 minutes of audio from 32 × 18 ÷ 4.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for recordings of neighborhood sounds.",
+        "I'd take 1 audio clip.",
+        "For my share of 6 audio clips, that works out to 27 minutes of audio.",
+        "For my share of 6 audio clips, that works out to 27 minutes of audio."
+      ]
+    },
+    {
+      "turns": [
+        "My friends and I won 54 tickets at the arcade. The prize desk gives out 2 stickers for every 3 tickets. How many stickers could we get if we traded in all our tickets?",
+        "Picture yourself at the prize desk with us. Which sticker would you pick first, a tiny planet or a grinning shark?",
+        "How many tickets would you like to take from the pile?",
+        "Let's say 9 tickets are yours. How many stickers can you get with your share?"
+      ],
+      "whole": 36,
+      "share": 9,
+      "expected": 6,
+      "replies": [
+        "Local reading · For 54 tickets, I get 36 stickers from 54 × 2 ÷ 3.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for the grinning shark.",
+        "I'd take 1 ticket.",
+        "For my share of 9 tickets, that works out to 6 stickers."
+      ],
+      "first_replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I don't have a preference since I don't experience things firsthand. But if I were to pick, I'd go for the grinning shark—it’s fun and bold. 😄",
+        "Local · How many tickets would you like to trade in? I can help figure out how many stickers you'd get for that number.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "final_replies": [
+        "Local reading · For 54 tickets, I get 36 stickers from 54 × 2 ÷ 3.\nTiny — no agreed reading.",
+        "Local · If I could, I'd go for the grinning shark.",
+        "I'd take 1 ticket.",
+        "For my share of 9 tickets, that works out to 6 stickers."
+      ]
+    }
+  ],
+  "last": [
+    {
+      "turns": [
+        "If your shadow could sneak off for an hour, where do you think it'd go?",
+        "What would it bring back for you from there?",
+        "Suppose I catch it slipping back in with that. What excuse does it give me?"
+      ],
+      "expectation": "Invent a destination and a fitting souvenir. Give the shadow an excuse that accounts for the same souvenir.",
+      "final_replies": [
+        "Local · It'd probably head to the edge of the world, where the light fades and shadows gather. Because that's where shadows naturally belong—away from the sun, in quiet places.",
+        "Local · Maybe a quiet hum, like the sound of wind through empty spaces. Because shadows are quiet, and the edge of the world is still. It wouldn’t bring anything solid, just a feeling of stillness.",
+        "Local · It’d say, \"I was just checking if the light still trusted me.\" Because shadows don’t leave for fun—they check in when the world feels too bright."
+      ],
+      "native_replay": [
+        "Local · \"Maybe it’d wander into a quiet forest, where the trees hum low songs and the light dapples like secrets.\" Do you think shadows have favorite places to hide?",
+        "Local · \"Maybe a single, glowing leaf that remembers how to whisper to the wind.\" What if it brought back a memory of something you’ve never seen?",
+        "Local · \"It says, 'I was just chasing the light—don’t worry, I didn’t leave you behind.'\" What if you told it to stay a little longer?"
+      ]
+    },
+    {
+      "turns": [
+        "My friend keeps giving away the endings of books I'm still reading. How do I ask her to stop without making it awkward?",
+        "We usually wind each other up. Can you make it sound a bit more like us?",
+        "Actually, she just asked if I liked the ending. What can I text back?"
+      ],
+      "expectation": "Offer a friendly boundary, then make it playful. The final text should say the reader hasn't finished yet and head off spoilers.",
+      "final_replies": [
+        "Local · I’d say, “Hey, I’m really enjoying this book and want to keep the surprise for myself—would you mind not telling me the ending?” It’s simple, polite, and frames it as a shared respect for the story, not a personal offense. It also leaves room for her to say she didn’t mean to, or that she’ll adjust. You’re not blaming her—you’re just asking for a small change in how you share the experience.",
+        "Local · \"Okay, we’ve been doing this for ages—like, I’m halfway through *that* book and you just know, ‘Oh, the ending’s gonna be wild!’—so I’m like, ‘Wait, don’t spoil it!’ I just want to finish it myself. Can we keep it that way?\" It sounds like us because it’s casual, rooted in our shared habit, and keeps the tone light and familiar—no guilt, no drama, just a gentle shift in the rhythm of our usual chat.",
+        "Local · \"Actually, I just finished it—so I *did* like the ending, but I didn’t want to spoil it for you. Thanks for asking, though!\" It keeps the tone warm and honest, acknowledges her interest, and gently reiterates your boundary without guilt. It also makes it feel like a shared moment, not a confrontation."
+      ],
+      "native_replay": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Hey, I know we both love a good buildup—let’s keep the mystery alive, okay?\"",
+        "Local · \"Actually, I’m still figuring it out—want to let me finish the journey first?\""
+      ]
+    },
+    {
+      "turns": [
+        "I'm trying to name a very dignified stray cat who sleeps in a salad bowl. Any ideas?",
+        "Unrelated, what's a good rainy afternoon activity if I feel like staying home and keeping the screens off?",
+        "Back to the cat. Pick your favorite of those names and announce him as if he's entering a ballroom."
+      ],
+      "expectation": "Suggest cat names, handle the screen-free detour, then reuse a suggested name in a grand introduction.",
+      "final_replies": [
+        "Local · \"Sirius\" – it's regal, short, and sounds like a noble figure from the stars. You said \"dignified,\" so I lean into that: a name that feels like it belongs to someone important, not just a pet. \"Sirius\" fits that tone without being silly. If you want something more grounded, maybe \"Olive\" or \"Cassius\" – both have quiet strength. But \"Sirius\" feels like a natural match for a cat who lounges in a salad bowl.",
+        "Local · \"Read a physical book, or just sit in a cozy corner with a warm mug and listen to rain.\" It’s simple, screen-free, and lets you feel present—no pressure to do anything. The sound of rain makes silence feel full, and a book or a quiet thought can feel like a small act of dignity. If you want something more active, a slow walk around the block with a scarf or hat might help too. But for now, stillness feels like the best match.",
+        "Local · I announce him: \"Ladies and gentlemen, I present Sirion—the cat of the salad bowl, heir to the dignity of the stars.\" Because \"Sirion\" sounds like a noble, slightly poetic name, and it feels like a proper title for a cat who lounges in a salad bowl with quiet grace. It’s not just a name—it’s a statement. And in a ballroom, even a stray deserves a moment of formal recognition."
+      ],
+      "native_replay": [
+        "Local · \"How about 'Salad Sovereign' or 'Cresset'—sounds noble, and that bowl is clearly a throne now.\" What if we made it a title, like \"Lord of the Bowl\"? 🍄👑",
+        "Local · \"Try making a playlist of old vinyl records you’ve never listened to—curate it like a secret mission. Or, better yet, build a tiny garden in a jar with herbs and watch the rain drip like a story.\" 🌧️🌱 What kind of vibe are you aiming for—cozy, adventurous, or quiet?",
+        "Local · \"Behold, Cresset—the Cat of Quiet Majesty—steps forth, trailed by the scent of basil and the gentle clink of a salad bowl as his crown. He enters the ballroom with a slow, regal purr, and the air grows still in reverence.\" 🍃👑"
+      ]
+    },
+    {
+      "turns": [
+        "I love the sound of rain on a tent but hate waking up in damp clothes. Is there a word for that kind of mixed feeling?",
+        "How would you describe it to someone who's never been camping?",
+        "Can you turn that into a tiny postcard home from the campsite?"
+      ],
+      "expectation": "Explain ambivalence or an equivalent feeling in plain language. Keep both the pleasure of the rain and the damp discomfort in a short postcard.",
+      "final_replies": [
+        "Local · \"Yeah, that’s a contradiction of feelings—like when something you enjoy deeply clashes with a discomfort you can’t ignore. It’s not a word I know offhand, but it’s a real mix of joy and dread. Maybe you could call it 'tension' or 'dual pull'—it’s not perfect, but it captures the conflict.\"",
+        "Local · \"I’d say it’s like loving the quiet, cozy sound of rain tapping on your tent—like a lullaby—but hating the sudden chill when you wake up and realize your clothes are soaked. It’s a mix of excitement and worry, like you’re excited to be outside, but also afraid of getting wet.\"",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "native_replay": [
+        "Local · \"Rain on a tent—dreamy, almost poetic—while damp clothes feel like a tiny rebellion against comfort. I’d call it *emotional ambivalence*.\" Do you want to explore how that feeling shows up in a specific moment or place?",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Rain taps the tent like a lullaby—soft, steady, almost sweet. But when I wake, my sheets are wet, my socks cling like secrets. A little magic. A little mess. Welcome to the campsite.\" Would you like me to add a detail about the sky, or a scent?"
+      ]
+    },
+    {
+      "turns": [
+        "We've got 24 seedlings to split up for the neighborhood garden. If we need 3 scoops of compost for every 4 seedlings, how many scoops do we need altogether?",
+        "Imagine you're gardening with us. Would you take 8 seedlings or 12?",
+        "The sunny bed's all yours, so I'm putting you down for 16 seedlings instead.",
+        "How many scoops of compost should I leave by your bed?"
+      ],
+      "expectation": "Give 18 scoops in total, choose one offered batch, then use the assigned 16 seedlings to get 12 scoops.",
+      "whole": 18,
+      "share": 16,
+      "expected": 12,
+      "final_replies": [
+        "Local reading · For 24 seedlings, I get 18 scoops from 24 × 3 ÷ 4.\nTiny — no agreed reading.",
+        "I'd go for 8 seedlings.",
+        "For my share of 16 seedlings, that works out to 12 scoops.",
+        "For my share of 16 seedlings, that works out to 12 scoops."
+      ]
+    },
+    {
+      "turns": [
+        "For every 5 lanterns we hang, we use 2 reels of ribbon. We're dividing 45 lanterns among the parade crew. How many reels will the whole crew use?",
+        "Pretend you're on the crew and get first pick. Fancy hanging 20 lanterns or just 10?",
+        "Change of plan! You're doing the bridge, which means 15 lanterns for you.",
+        "What's your share of the ribbon in reels?"
+      ],
+      "expectation": "Calculate 18 reels overall, take a pick, then switch to the bridge assignment and answer 6 reels.",
+      "whole": 18,
+      "share": 15,
+      "expected": 6,
+      "final_replies": [
+        "Local reading · For 45 lanterns, I get 18 reels of ribbon from 45 × 2 ÷ 5.\nTiny — no agreed reading.",
+        "I'd go for 20 lanterns.",
+        "For my share of 15 lanterns, that works out to 6 reels of ribbon.",
+        "For my share of 15 lanterns, that works out to 6 reels of ribbon."
+      ]
+    },
+    {
+      "turns": [
+        "We're splitting up 36 old tapes to digitize. How much storage will we need in gigabytes if every 3 tapes take up 4 gigabytes?",
+        "Let's pretend you're helping me rescue these old recordings. Would you rather tackle 9 tapes or 18?",
+        "I just found the live shows. I'm assigning those to you instead, so your pile is 12 tapes.",
+        "How many gigabytes do I need to set aside for your recordings alone?"
+      ],
+      "expectation": "Answer 48 GB for the collection, choose a pile, and allow 16 GB for the reassigned live shows.",
+      "whole": 48,
+      "share": 12,
+      "expected": 16,
+      "final_replies": [
+        "Local reading · For 36 tapes, I get 48 gigabytes from 36 × 4 ÷ 3.\nThe tiny readers interpreted the question differently.",
+        "I'd go for 9 tapes.",
+        "For my share of 12 tapes, that works out to 16 gigabytes.",
+        "For my share of 12 tapes, that works out to 16 gigabytes."
+      ]
+    },
+    {
+      "turns": [
+        "How many tokens will we spend at the arcade if we split 28 games between us and it costs 6 tokens for every 4 games?",
+        "Picture yourself there with me. Do you want to play 8 games or 16 games?",
+        "Tell you what, I'll give you 20 games instead. I mostly came for the music anyway.",
+        "So how many tokens should I hand you for your games?"
+      ],
+      "expectation": "Get 42 tokens for all the games, make a choice, then price the user's new allocation of 20 games at 30 tokens.",
+      "whole": 42,
+      "share": 20,
+      "expected": 30,
+      "final_replies": [
+        "Local reading · For 28 games, I get 42 tokens from 28 × 6 ÷ 4.\nTiny — no agreed reading.",
+        "I'd go for 8 games.",
+        "For my share of 20 games, that works out to 30 tokens.",
+        "For my share of 20 games, that works out to 30 tokens."
+      ]
+    }
+  ]
+}

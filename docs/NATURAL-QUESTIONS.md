@@ -2,7 +2,7 @@
 
 Run `python chat.py` on current main. The older `python experiments/scale_chat.py`
 command enters the same session. `--demo` replays the running example and
-`--compare` exposes the proposals for scaling questions. The published
+`--compare` shows interpretations of scaling and word problems. The published
 v0.26.0 checkout predates this interface.
 
 ## What works together
@@ -16,6 +16,7 @@ v0.26.0 checkout predates this interface.
 | “Why?” “How did you work that out?” | The basis for the preceding reply, including assumptions, conversions or a formula reference when available. |
 | “What are you running?” “Can you see me?” | The actual reader configuration and the limits of the session. No sensors or device access. |
 | Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
+| “How much flour for my batch?” followed by an imagined choice and a question about the assistant's portion | A word problem needs actual amounts. The tiny readers can propose a product or ratio. Local mode can also interpret the quantities and a hypothetical choice. The program does the arithmetic. |
 
 ### What gets remembered
 
@@ -44,14 +45,36 @@ for 25 days, giving 625 miles. At the original pace it gives 1,250.
 Ask “Why?” to inspect the assumptions. Check the stated rate and
 duration after a missed correction. The old plan can still be active.
 
-`local on` lets the client send an unmatched turn, up to four recent exchanges
-and session facts to an existing service at `127.0.0.1:11434`. This can
+`local on` lets the client send a turn, up to four recent exchanges,
+session facts, the active example and an imagined share to an existing
+service at `127.0.0.1:11434`. This can
 include earlier messages. The service has its own handling of requests.
 The client starts no server, downloads no weights and offers the model
-no tools. Its prose can be wrong. It cannot commit a fact, approve a
-proposal or change a result. Use `local off` to stop general generation.
+no tools. Its prose can be wrong. The model can propose quantities and
+preferences in an example. The program checks the proposal and performs
+the calculation. The model cannot write personal facts or execute actions.
+Use `local off` to stop general generation.
 `reset` forgets the session on the client and keeps the chosen settings.
 `quit` exits. The chat writes no transcript.
+
+### A whole and an imagined share
+
+Run `python chat.py --local --compare`. Give a total and a rate, for
+example “I'm baking 64 cookies. It calls for 3 eggs for every dozen
+cookies. How many eggs do I need?” The intended reading is
+`64 × 3 ÷ 12 = 16 eggs`. Invite Corollary to choose a portion. Try
+“Assume you want 12 cookies” and “How many eggs will be needed for
+your cookies?” The result for the portion is `12 × 3 ÷ 12 = 3 eggs`.
+“What were we talking about?” still shows the full calculation.
+
+The word problem reader recognizes digits and the external word
+`dozen`. The local language model can select roles and units for a
+three-quantity problem, choose an offered portion and interpret a
+reassignment. **Local reading** indicates where it supplied a different
+interpretation or the tiny readers abstained. A calculation can be
+exact for the wrong interpretation. Check the displayed expression.
+Generated small talk may lose a reference or be filtered out altogether.
+`reset` clears both the problem and the choice.
 
 ### Where the experiments fit
 
@@ -70,8 +93,13 @@ editor controls the working plan. A preview can be wrong.
 These experimental weights are separate from the v0.26.0 download.
 To create them on a fresh checkout with PyTorch installed, run
 `python experiments/train_rate_grammar.py` once. The independent
-[word problem study](DESIGN-word-problem-pairs.md) uses worked
-examples offline and has no role in chat.
+[first operand study](DESIGN-word-problem-pairs.md) is offline. Its
+[conversation follow-up](DESIGN-quantity-revision.md) uses separate
+weights in `experiments/results/quantity-identity/`. The three mixed
+readers must agree to supply an expression directly. When installed,
+the three alignment readers can veto an edit. Missing weights leave
+local interpretation available with `--local`. Chat never trains these
+weights. See the study for setup and measurements.
 
 The separate [timer study](DELAYED-CORRECTIONS.md), [transfer trials](TRANSFER-RESULTS.md)
 and [corrected-request protocol](DESIGN-corrected-requests.md) are research.

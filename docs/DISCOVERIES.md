@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — Recognizing a correction leaves two addresses to find
+
+**Near-miss in transfer.** The [quantity study](DESIGN-quantity-revision.md)
+found a consistent gain over position on held-out operand selection
+inside the training source. The mixed readers lost to generated-only
+controls on new expressions in dialogue at all three seeds. A separate
+scorer recognized 15–17 of 24 corrections but linked both mentions in
+only 9–12. A new number can also identify someone's portion of a whole.
+Replacing the original total in that case makes later replies wrong
+even when the new calculation is exact.
+
 ## December 21, 2026 UTC — Equal totals hide different interpretations
 
 **Near-miss in conversational reasoning.** Doubling daily distance

@@ -5,6 +5,20 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — conversational reference.** In the [general chat comparison](DESIGN-quantity-revision.md)
+  the revised version passed 3/8 and 2/8 complete dialogues. Keeping
+  history helped, but a short reference can still lose its subject.
+  Compare explicit temporary speaker, referent and constraint records
+  with plain history. Test topic returns, shifts between quoted and
+  direct speech, and harmless drafts blocked by output checks. Count
+  invented details and wrong assignments separately from nonreplies.
+- **PARTIAL — choosing the correct edit.** The [linked models](DESIGN-quantity-revision.md)
+  each proposed changes or expressions on 19/24 old negatives.
+  Test stronger unrelated turns and same-value alternatives. Match
+  representation capacity across training arms. Hold out constructions
+  and conversation authors. Grade the copied unit as well as both
+  addresses and require retention of earlier examples after a detour.
+
 - **PARTIAL — infer what changes and when.** The [learned reader](DESIGN-rate-grammar.md)
   distinguishes some same-word pairs but proposed edits on
   [467 unrelated questions](DESIGN-rate-intrusion.md) in the preview run.
@@ -22,6 +36,11 @@ or commit history. Each item names the evidence that motivated it.
   keeps `rate-grammar/` (six) and `operand-reader/` (nine) under
   `experiments/results/`. All 15 member hashes match the two reports.
   Archive SHA-256 is `3c93f5e022c141754902d750777a51398f8feea281b9c989fe0a7a6cc491d8d1`.
+  Also retain `corollary-quantity-identity.zip` with the six recurrent
+  and three alignment files in `experiments/results/quantity-identity/`.
+  All nine member hashes match the [trial](../experiments/results/quantity_trial.json)
+  and [follow-up](../experiments/results/quantity_followup.json).
+  Archive SHA-256 is `075fc24498d29a5e6c60e80332661a74e700d3050440218029b2c68d119a5cdd`.
   Publish with the next appropriate release and verify after download.
   Bare filenames such as `gru-11.pt` collide across studies.
 

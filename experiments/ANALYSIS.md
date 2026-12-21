@@ -1,3 +1,29 @@
+# December 21, 2026 UTC — Can a reader carry quantities through conversation?
+
+The [design, methods and full tables](../docs/DESIGN-quantity-revision.md)
+cover three seeds, 675 worked questions and derived edits. On 181
+internal problems, the mixed reader found 94, 82 and 82 first products
+against 77 for position and 47, 36 and 35 for generated examples alone.
+On [44 independent dialogues](results/quantity_trial.json) mixed readers
+resolved 23, 24 and 32 of 70 new expressions against 30, 26 and 37 for
+the control. They completed 3, 3 and 6 dialogues. Agreement completed
+one. No dependable transfer to dialogue emerged.
+
+On [24 more dialogues](results/quantity_followup.json) the separately
+trained alignment scorer got 63, 65 and 65 of 72 turn types against
+55 for counting mentions. Exact edits rose to 9, 11 and 12 of 24
+from 4, 6 and 8 with the original reader. Complete successes were
+2, 0 and 3 against 1, 0 and 2. Each linked model made proposals on
+19 of 24 unrelated turns. Chat uses alignment only to veto edits.
+
+Local chat [failed two successive sets of six share problems](results/quantity_conversation.json)
+before completing four fresh ones with local interpretations. It missed
+all four contemporary ordinary exchanges. On [eight additional chats](results/ordinary_dialogues.json)
+at two seeds the revised format completed 3 and 2, the previous format
+2 and 2, and clearing context 0 and 0. The prediction of a gain over
+both controls at both seeds missed. These are separate tests of the
+installed local language model and the chat interface.
+
 # December 21, 2026 UTC — Can the reader choose the right quantity?
 
 The [frozen comparison](../docs/DESIGN-rate-grammar.md) gave the GRU

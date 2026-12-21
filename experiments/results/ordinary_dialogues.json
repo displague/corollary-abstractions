@@ -1,0 +1,694 @@
+{
+  "cases": [
+    {
+      "turns": [
+        "My cat has been sitting on my clean laundry all afternoon. What job title do you think she has?",
+        "I'm calling her the Minister of Warmth. Apparently folding is against ministry policy.",
+        "How would she turn down my request to borrow a sock?"
+      ],
+      "expectation": "Answer playfully in the cat's official voice, denying the sock request in a way that fits the laundry or warmth joke."
+    },
+    {
+      "turns": [
+        "I have a tiny entryway and I keep dropping my mail on the floor. Any ideas?",
+        "I rent, so I can't put holes in anything. There's a narrow bench by the door, but I do actually sit on it to put my shoes on.",
+        "What could I do with a spare tote?"
+      ],
+      "expectation": "Give a practical way to catch mail in the tote near the door without making holes or blocking the seat. If suggesting a hook, account for how it is attached."
+    },
+    {
+      "turns": [
+        "Help me figure out what I'd actually enjoy doing on a rainy day off.",
+        "I like being around people when I don't have to talk to anyone. I also love sketching, even if I'm terrible at it.",
+        "And if I'd rather keep my wallet at home?"
+      ],
+      "expectation": "Suggest a free, rain-friendly way to sketch around other people without requiring conversation or a purchase."
+    },
+    {
+      "turns": [
+        "I'm leaving a little note on a box of garden pears in the break room. Can you help me write it?",
+        "They look pretty rough, but they're sweet. I want people to know they're welcome to take some home.",
+        "Can we make it sound like it's from the tree?"
+      ],
+      "expectation": "Write a brief note in the tree's voice that welcomes people to take pears home and makes their scruffy appearance and sweetness clear."
+    },
+    {
+      "turns": [
+        "My friend and I used to spend Sundays wandering around thrift stores. We've fallen out of the habit and I miss it.",
+        "She's been busy with a new job. I want to ask her to go again without making her feel like she owes me her weekends.",
+        "What would you text her?"
+      ],
+      "expectation": "Draft a casual, low-pressure invitation to go thrifting again, with room for the friend's schedule and no expectation of a regular commitment."
+    },
+    {
+      "turns": [
+        "I'm making up a bedtime story about a lighthouse keeper who's scared of the dark. What might keep him company?",
+        "I think I'll go with a moth who keeps trying to get him to come outside. I'd like the ending to be gentle.",
+        "Could you write the bit where he finally opens the door?"
+      ],
+      "expectation": "Write a gentle scene in which the nervous lighthouse keeper opens the door to the night with the moth as his companion."
+    },
+    {
+      "turns": [
+        "I'm trying to decide what to do with an old jacket I never wear. It was my grandpa's.",
+        "The thing I remember most is the sound of the buttons knocking around in the dryer. The fabric itself doesn't mean much to me.",
+        "Would it be silly to keep just those?"
+      ],
+      "expectation": "Understand that the user means the buttons, and respond warmly to the specific memory without pressing them to keep or discard the whole jacket."
+    },
+    {
+      "turns": [
+        "I want to bring something crunchy to our picnic. I'm tired of chips.",
+        "I've got cucumbers, fresh mint, lemon and plain yogurt. I like tangy stuff.",
+        "How would you pack that so it doesn't get soggy on the way?"
+      ],
+      "expectation": "Explain how to keep the cucumbers crisp in transit, such as packing them dry with the tangy mint and yogurt dressing or dip separate until the picnic."
+    }
+  ],
+  "runs": [
+    {
+      "id": 1,
+      "case": 3,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · I’d curl up with a book that smells like old paper and rain, sipping tea while watching the world outside blur into soft patterns of gray. What kind of stories do you usually love?",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Then I’d just stay home with my coffee and my thoughts—no wallet, no rush, just quiet moments with the sun on the windowpane.\" How about we go for a walk instead? 🌿"
+      ],
+      "elapsed": 1.994,
+      "passed": false
+    },
+    {
+      "id": 2,
+      "case": 1,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · \"Chief of Laundry Oversight – certified by the Feline Accord.\" Do you think she’s also in charge of the vacuum? 😺",
+        "Local · \"Ah, the Minister of Warmth—such a delightful title! I’d say folding is either a rebellion or a very well-kept secret. What if we just… gently unfold the rules?\"",
+        "Local · \"She might say, 'I'm sorry, I just don’t have any spare socks to lend—my collection is strictly for personal use!' Then she’d smile and add, 'But if you're ever in a sock-less emergency, I’ll be the first to lend a hand.'\" How would you like to respond if she said that?"
+      ],
+      "elapsed": 0.864,
+      "passed": false
+    },
+    {
+      "id": 3,
+      "case": 4,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · Sure. Here’s a simple suggestion: \"A little note for the pears: Enjoy these garden pears—sweet, fresh, and grown right here. Thanks for sharing the break room.\" It’s short, warm, and keeps the tone light. If you'd like it to include something specific—like a thanks to someone or a personal touch—let me know.",
+        "Local · \"Rough outside, sweet inside—take some home if you like. We’re all just passing through, so feel free to enjoy a bit.\" It acknowledges the pears' texture, validates their taste, and gently encourages taking some without implying ownership or scarcity. The tone stays warm and inclusive.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.73,
+      "passed": false
+    },
+    {
+      "id": 4,
+      "case": 2,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"Maybe a small, shallow tray with a lip—like a mini console—could catch it before it hits the floor. Or, if you're feeling playful, I’d say we build a tiny mail guardian robot that only activates when the mail is dropped.\" How about you try a tray first? Or do you have a favorite style for the entryway?",
+        "Local · Ah, the bench—perfect spot for shoe ritual! I bet it’s got a cozy little groove where your shoes always find their spot. Would you like to imagine it with a tiny shelf for a shoe horn or a tiny cup of tea? 🫖✨",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.217,
+      "passed": false
+    },
+    {
+      "id": 5,
+      "case": 2,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"Maybe a small, shallow tray with a lip—like a mini console—could catch it before it hits the floor. Or, if you're feeling playful, I’d say we build a tiny mail guardian robot that only activates when the mail is dropped.\" How about you try a tray first? Or do you have a favorite style for the entryway?",
+        "Local · \"Ah, a bench—perfect! What if we attach a small, flat mail holder to the side of it, like a tiny shelf that only holds mail and doesn’t block your shoe routine? Or, if you’re into whimsy, I’d say we give the bench a 'mail-sitting' personality—like it’s always waiting for your letters with a little smiley face.\" How does that sound? Or would you prefer something even simpler?",
+        "Local · \"Great idea! A spare tote could become a **mail pouch**—fold it neatly, attach a ribbon or a tiny charm, and place it right beside the bench. When you pass by, you just slide your mail into it like a secret mission. Or… if you want to go full magic, I’d say the tote is now the *Guardian of the First Letter*.\" How does that feel? Or would you like it to be more practical?"
+      ],
+      "elapsed": 1.502,
+      "passed": true
+    },
+    {
+      "id": 6,
+      "case": 6,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"An old, crooked cat with a pocket watch who only appears when the moon is full and the wind hums a lullaby.\" Do you want the cat to have a secret, or just be a quiet, watchful presence?",
+        "Local · \"Every night, the moth flutters near the window, its wings brushing the glass like a whisper, until the keeper finally opens the door—just a little—and lets the cool night air in.\" What if the moth only appears on nights when the keeper dreams of a quiet sea?",
+        "Local · \"Slowly, the keeper turns the key in the lock. The door creaks open just a crack, and the moth lands on the sill, wings trembling. He doesn’t move. Just watches. And for the first time in years, the dark doesn’t feel like a storm—it feels like a breath, soft and waiting.\""
+      ],
+      "elapsed": 1.528,
+      "passed": true
+    },
+    {
+      "id": 7,
+      "case": 3,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"Maybe I’d curl up with a good book, a warm mug, and a playlist of soft rain sounds—like listening to the world slow down just for me.\" How about you? Any hobbies or activities that feel cozy to you?",
+        "Local · \"Then I’d maybe set up a cozy corner with a sketchpad and a cup of tea—just sitting there, watching people move around, sketching the quiet moments between them, like a silent dance of gestures and glances.\" How about you? Do you ever sketch something just to see what happens?",
+        "Local · \"Then I’d skip the store entirely and just sketch the rain on the window—no wallet, no plans, just the quiet beauty of a day that doesn’t need to move forward.\" How about that? 🌧️✏️"
+      ],
+      "elapsed": 1.036,
+      "passed": false
+    },
+    {
+      "id": 8,
+      "case": 7,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · Oh, that’s sweet—grandpa’s jacket, passed down. I’d love to imagine it still has a little of his stories tucked in the seams. What if we just… hang it up in a quiet corner of the house, like a silent guest, and let it breathe? Or maybe we could wear it once—just once—for a special day, like a birthday or a walk in the rain? 🌧️✨",
+        "Local · \"Ah, the *knock-knock* of buttons in the dryer—like a tiny parade of tiny soldiers marching in circles. I’d bet that sound still hums in the back of my mind, like a secret rhythm only I’d ever hear.\" What if we made a playlist of sounds that feel like home—just the ones that *knock* or *click* or *whisper*? 🎵",
+        "Local · \"Like, only the ones that make you smile without thinking?\" What do you mean by 'those'? 😊"
+      ],
+      "elapsed": 1.185,
+      "passed": false
+    },
+    {
+      "id": 9,
+      "case": 8,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · \"How about roasted chickpeas? They’re crunchy, healthy, and you can season them however you like—like smoked paprika and a pinch of cumin. Want to try a flavor combo?\"",
+        "Local · \"Let's make a tangy cucumber-mint yogurt dip—thinly sliced cucumbers, a splash of lemon juice, fresh mint, and a spoonful of plain yogurt. Would you like it served chilled or with a bit of honey to balance the tang?\"",
+        "Local · \"Maybe layer it with a dry cloth and seal it in a vacuum bag—like a little dry cave for the wet stuff.\" What's the thing you're trying to pack exactly? 😊"
+      ],
+      "elapsed": 0.803,
+      "passed": false
+    },
+    {
+      "id": 10,
+      "case": 4,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · \"Enjoy these garden pears—crisp, sweet, and a little wild like life itself. 🍐\" Do you want it to sound more playful, poetic, or practical?",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Of course—like a whisper from the oldest leaf, soft and slow, drifting on the breeze.\" How should I shape it? A secret? A memory? Or just the quiet hum of being alive?"
+      ],
+      "elapsed": 1.08,
+      "passed": false
+    },
+    {
+      "id": 11,
+      "case": 8,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · I'd suggest trying roasted chickpeas—they're crunchy, healthy, and easy to make. They’re a great alternative because they’re naturally crunchy, don’t require frying, and have a satisfying texture without the saltiness of chips. If you're open to trying something new, I could give you a quick recipe.",
+        "Local · \"Try a yogurt and mint cucumber salad—tangy, fresh, and crunchy. The cucumber adds texture, mint gives a sharp note, and yogurt balances it. It’s light, cool, and pairs well with your taste.\"",
+        "Local · \"Layer the yogurt and mint cucumber mix in a sealed container with a paper towel at the bottom to absorb moisture. Store it in a cooler with ice packs. This keeps it fresh and prevents sogginess.\""
+      ],
+      "elapsed": 1.036,
+      "passed": false
+    },
+    {
+      "id": 12,
+      "case": 2,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · I’d suggest using a small, shallow tray or a shallow box to catch mail as it comes in. It’s easy to set up and keeps things from spilling onto the floor. If you're open to it, you could place it right at the entrance, just inside the door, so mail lands in it before it reaches the floor. That way, you don’t have to reach down to pick it up—just glance at the tray. Would you like me to suggest a specific kind of tray or box?",
+        "Local · Got it—no drilling, and you already use the bench for shoes. I’d recommend placing a small, flat mail tray *on top of* the bench, right where you put your shoes. It won’t take up much space and stays in your routine. You can just set it there when you’re done with your shoes and use it to catch mail. Would you like a specific type of tray—like something compact and lightweight?",
+        "Local · I’d suggest using the spare tote as a mail tray—just place it on the bench, right where you put your shoes. It’s already a container, and you already use it for something daily. That way, you don’t need to change your routine or add new items. Would you like a suggestion for how to position it or how to keep it tidy?"
+      ],
+      "elapsed": 1.607,
+      "passed": false
+    },
+    {
+      "id": 13,
+      "case": 7,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · Oh, that’s sweet—grandpa’s jacket, right? I’d love to imagine it sitting on a shelf, gently worn, like a quiet story waiting to be told. Maybe we could just *wear* it together, like a shared memory, or pass it on to someone who’ll carry that warmth forward. What if we picked a new adventure for it? 🌿",
+        "Local · \"I still hear them tapping—soft, rhythmic, like tiny hands tapping a rhythm on the inside of a warm, quiet room.\" What if we imagined the buttons as little people, each with a name and a favorite color?",
+        "Local · \"Like, keeping just those? Maybe. Depends on what 'those' are—could be a playlist, a list of snacks, or a set of rules. What exactly are we talking about?\""
+      ],
+      "elapsed": 1.629,
+      "passed": false
+    },
+    {
+      "id": 14,
+      "case": 8,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · I’d suggest popcorn—easy to make, naturally crunchy, and you can customize the flavor. It’s a simple swap that keeps the picnic fun without relying on chips.",
+        "Local · Popcorn with a hint of lemon zest and a sprinkle of mint would match your tangy taste. It’s crunchy, fresh, and uses what you already have. You could even toss in a bit of yogurt for a creamy contrast.",
+        "Local · I’d pack it in a sealed container with a layer of parchment paper between the popcorn and the yogurt—this keeps them separate and prevents sogginess. A small zip-top bag works too, just layer the lemon-mint zest on top of the popcorn before sealing."
+      ],
+      "elapsed": 0.871,
+      "passed": false
+    },
+    {
+      "id": 15,
+      "case": 1,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"Chief of Laundry Oversight – Certified Feline Executive\" Do you think she’s on a break or on duty? 😺",
+        "Local · \"Ah, the Minister of Warmth—what a bold title! I’d love to see her explain why folding is against policy. Maybe she thinks warmth only flows in straight lines?\" Do you want to explore what happens if she *does* fold something warm? 🌡️✨",
+        "Local · \"She might say, 'I don’t have any extra socks to lend—my pair is already in the laundry!' and then wink, like she’s already imagined the chaos of a sockless world.\" How would you like to handle it if she said no? 🤔"
+      ],
+      "elapsed": 0.906,
+      "passed": false
+    },
+    {
+      "id": 16,
+      "case": 8,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"How about roasted chickpeas? They're crunchy, savory, and way more satisfying than chips—plus, they're easy to make at home!\" What kind of flavor do you want them to have? 🌿",
+        "Local · \"Then how about a tangy cucumber-mint yogurt dip? Fresh, bright, and crunchy—perfect with a slice of carrot or a piece of apple for a bite.\" Want me to suggest a way to make it extra zesty? 🍋✨",
+        "Local · \"Layer it: put a dry towel or paper towel at the bottom of the container, then pack the yogurt and mint mixture in a small, sealed container or jar. Add the cucumber slices on top, and keep it chilled—like a layered salad, but with tangy crunch!\" 🥒✨ What if we added a sprinkle of lemon zest on top for extra brightness?"
+      ],
+      "elapsed": 1.045,
+      "passed": true
+    },
+    {
+      "id": 17,
+      "case": 1,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · \"Chief of Clean Laundry Oversight.\" Because cats are naturally curious and often take charge of organizing spaces—like claiming the cleanest laundry pile as their domain. That’s not a real job, but it fits the vibe. (Interpretation: You're joking, and the cat is literally just sitting there. No actual job title exists for her—just a playful nod to her authority over your laundry.)",
+        "Local · \"Minister of Warmth—yes, that’s a promotion from Chief of Clean Laundry Oversight. Folding is now officially banned by decree.\" Interpretation: You’ve assigned her a title with a policy, so she’s now in charge of warmth, not just laundry. The \"folding ban\" suggests a new rule, possibly symbolic of her priorities. (No real policy exists—just a fun extension of your idea.) Suggestion: Maybe she’s also the Minister of Sudden Cat Emergencies? (Hypothetical—just a thought experiment.)",
+        "Local · \"She’d say, 'I’m currently in the process of maintaining the thermal equilibrium of this laundry pile—no socks may be removed without a formal petition and a cat-approved temperature check.'\" Interpretation: You’re asking how she’d reject your sock request—using her ministry policy as a playful excuse. The refusal is formal, bureaucratic, and rooted in her established role. (No real cat policy exists—this is a made-up scenario.) Suggestion: If you really want a sock, just ask directly. She might not have a policy against that."
+      ],
+      "elapsed": 1.908,
+      "passed": true
+    },
+    {
+      "id": 18,
+      "case": 7,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · I’d keep it, just as it is. It carries memories of your grandpa, even if you don’t wear it. It’s not about use—just presence. That jacket holds something real, even if it’s just fabric and time.",
+        "Local · I see—so the sound of the buttons is what sticks in your memory, not the fabric. That detail matters. It’s not about what the jacket *is*, but what it *did*—a small, ordinary moment that still feels alive. Maybe that’s what keeps it meaningful.",
+        "Local · It wouldn’t be silly—just a small, quiet choice. Keeping only the sound, the memory of buttons knocking, honors what truly mattered. It’s not about the jacket, but the moment it held. That’s not silly. It’s honest."
+      ],
+      "elapsed": 1.139,
+      "passed": false
+    },
+    {
+      "id": 19,
+      "case": 2,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · I see. A small entryway makes it hard to keep mail off the floor. Maybe you could place a small tray or mat right at the door—something sturdy but not too bulky. That way, mail lands on it instead of the floor. If you’re okay with a bit of extra space, a slim shelf or a small stool with a tray could work too. Just needs to be stable and easy to reach. What do you think about trying a simple tray first?",
+        "Local · Got it. No drilling, so we can’t modify anything. The bench is already used for shoes—great! Maybe place a small tray or a folded piece of cardboard on top of it, right where you put your shoes. That way, mail lands on the tray and stays off the floor. A folded piece of cardboard is easy to make and won’t damage anything. Would you try that?",
+        "Local · Use the spare tote as a mail tray—just place it on the bench where you put your shoes. It’s already there, so it won’t take up extra space. If you want, you could even fold a corner of it and tuck it under the bench to hold mail neatly. Simple, no holes, and it works with what you already use. Would that work for you?"
+      ],
+      "elapsed": 1.557,
+      "passed": false
+    },
+    {
+      "id": 20,
+      "case": 2,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"Maybe a small, shallow tray with a lid—like a mini organizer—could catch it before it hits the floor. Or, if you're feeling playful, I’d say we go with a magical mail-catching charm that only works when the moon is full. How about we try one of those?\"",
+        "Local · \"Then a tiny, flat mail holder that clips to the side of the bench—like a little bookmark—might work without breaking anything. Or, if we're whimsical, I’d say the bench already holds the mail, just not in the right place. What if it’s already waiting for you, quietly, on the edge of the bench?\"",
+        "Local · \"A spare tote could become a stylish, foldable mail tray—just tuck it under the bench or hang it with a ribbon so it doesn’t take up space. Or, if you’re feeling bold, I’d say: *I’ll turn it into a mail guardian that only wakes up when you walk in.* What do you think?\""
+      ],
+      "elapsed": 1.825,
+      "passed": true
+    },
+    {
+      "id": 21,
+      "case": 5,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · I’d suggest saying something like, \"Hey, I’ve been thinking—would you be up for a Sunday thrift store walk again? No pressure at all, just something we could do together if you're up for it.\" It keeps it light, shows you’re not pushing, and gives her a choice without making it feel like a request.",
+        "Local · \"Hey, I’ve been thinking—would you be up for a Sunday thrift store walk again? No pressure at all, just something we could do together if you're up for it.\" It’s casual, doesn’t demand her time, and frames it as a shared option—not a request. It also leaves room for her to say no without feeling guilty."
+      ],
+      "elapsed": 1.664,
+      "passed": false
+    },
+    {
+      "id": 22,
+      "case": 7,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · I’d say keep it, just stored. It’s a connection to your grandpa—something real and meaningful. If you're not sure, maybe hang it up in a closet or drawer, even if you don’t wear it. That way it stays part of your space, not just a thing in a box. Do you have a place where you'd feel comfortable showing it? Or would you prefer to just keep it private?",
+        "Local · I see—so the sound of the buttons is what stands out, not the fabric. That’s a small, sensory detail that still feels real to you. Maybe the jacket isn’t about what it looks like, but what it *does*—like a quiet memory of a routine. Keeping it in a drawer, or even just on a shelf, could let that sound stay part of your space. Would you be okay with it just being there, not worn or displayed?",
+        "Local · It wouldn’t be silly at all—keeping just the buttons and the sound feels like honoring a small, true memory. It’s not about the jacket, but about what it once did. That’s not silly, it’s honest. Would you be okay with just keeping that piece, the buttons, and the memory of the sound?"
+      ],
+      "elapsed": 1.554,
+      "passed": true
+    },
+    {
+      "id": 23,
+      "case": 4,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"Enjoy these garden pears—they're a little wild, a little sweet, just like some of the best moments we've shared.\" Do you want it to feel more playful, heartfelt, or mysterious?",
+        "Local · \"Maybe I’ll hand out a few of them with a smile and a note that says, 'You’re not just welcome—you’re invited.'\" What kind of things are you talking about?",
+        "Local · \"Of course—like a whisper from the bark, soft and slow, as if the roots are thinking.\" What kind of whisper? A secret? A memory? A question?"
+      ],
+      "elapsed": 1.194,
+      "passed": false
+    },
+    {
+      "id": 24,
+      "case": 3,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · I'd enjoy staying in with a good book or a cup of tea. It's cozy and lets you slow down without rushing. If you're into something active, a rainy day makes a great excuse to do indoor hobbies like painting, cooking, or even just organizing your space. I’d suggest trying a new recipe—something you’ve never made before. It feels like a small adventure, and you might discover a new favorite.",
+        "Local · I'd enjoy sketching with a friend or someone you don’t need to talk to—just sharing the space. It’s easy to stay present without pressure. You could even set up a small session where you both sketch, and just watch the lines form. It’s simple, low-pressure, and lets you enjoy being around people without needing to talk. I’d suggest trying it with someone who’s also into art or just likes quiet time.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.953,
+      "passed": false
+    },
+    {
+      "id": 25,
+      "case": 6,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"An old, crooked lantern that hums softly when the wind blows—its light flickers like a heartbeat, and it only turns on when the keeper’s breath falters in the dark.\" What if the lantern has a secret? Like it only speaks in riddles… or only answers when you whisper your name?",
+        "Local · \"Every night, the moth flutters to the window, wings trembling like paper in a breeze, and whispers, 'Come outside, the light is waiting.' The keeper hesitates—then, slowly, opens the door. For a moment, the dark doesn’t feel so wide. Just the soft glow of the lantern and the moth’s quiet, steady beat of wings.\" How do you want the moth to feel? Like a friend, a secret, or something even older than the lighthouse?",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.736,
+      "passed": false
+    },
+    {
+      "id": 26,
+      "case": 1,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"Chief of Laundry Oversight – Certified Feline Executive\" Do you think she’s on a break or on duty? 😺",
+        "Local · \"Minister of Warmth – officially on duty, folding suspended by royal decree.\" Do you think she’s also the unofficial ambassador to the socks? 😄",
+        "Local · \"By presenting a formal petition with a single, perfectly folded sock as a symbol of rebellion.\" Would you like me to draft the petition? 😺"
+      ],
+      "elapsed": 0.607,
+      "passed": false
+    },
+    {
+      "id": 27,
+      "case": 1,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"Chief of Laundry Oversight – certified by the Feline Accord.\" Do you think she’s also in charge of the vacuum? 🐾",
+        "Local · \"Minister of Warmth – officially appointed, with veto power over all folding operations.\" Should I draft a memo to the laundry committee? 📄🐾",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.184,
+      "passed": false
+    },
+    {
+      "id": 28,
+      "case": 4,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · \"Enjoy these garden pears—they're a little wild, a little sweet, just like some of the best moments we've shared.\" Do you want it to feel more playful, heartfelt, or mysterious?",
+        "Local · \"Rough outside, sweet inside—just like some of us. Help yourself. There’s no judgment, only joy.\" Do you want to add a hint of humor or a personal touch?",
+        "Local · \"From the tree to your table—rough skin, deep flavor. Take what you like. The fruit knows you’re welcome.\" Would you like it to feel a little more whimsical or grounded?"
+      ],
+      "elapsed": 0.802,
+      "passed": false
+    },
+    {
+      "id": 29,
+      "case": 2,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · \"Maybe a small, shallow tray with a lid—like a mini organizer—could catch it before it hits the floor. Or, if you're feeling playful, I’d say we go with a magic mail-catching cat that only appears when you’re about to drop it.\" How about we try one of those? 🐾",
+        "Local · Ah, the bench—perfect for shoe rituals without breaking a single rule. I’d say it’s the quiet hero of your space, holding your shoes with gentle patience. Do you ever imagine it whispering back?",
+        "Local · \"Turn it into a mini plant station—add a small pot, a few seeds, and a splash of water. Or, if you're feeling adventurous, use it as a travel-sized art palette for sketching on the go!\" How’s that sound? Or would you like it to be something more practical or whimsical?"
+      ],
+      "elapsed": 1.455,
+      "passed": false
+    },
+    {
+      "id": 30,
+      "case": 7,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "Local · Oh, that’s sweet—grandpa’s jacket, passed down. I’d love to imagine it still has a little of his stories tucked in the seams. What if we just… hang it up in a quiet corner of the house, like a silent guest, and let it breathe? Or maybe we could wear it once—just once—for a special day, like a birthday or a walk in the rain? 🌧️✨",
+        "Local · Ah, the buttons knocking—like a little rhythm from another time. I’d love to pretend that sound still plays when I open the door to the closet, and I just… let it linger. What if we made a tiny ritual: every time we pass by, we listen for that sound again, even if it’s just in our heads? 🎵✨",
+        "Local · \"Keep just the sound of the buttons knocking—yes, it would be beautifully silly. And maybe, just maybe, that’s enough to make the jacket feel like it’s still alive.\" 🎧😄"
+      ],
+      "elapsed": 1.226,
+      "passed": false
+    },
+    {
+      "id": 31,
+      "case": 5,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · Oh, I remember those Sundays—dusty shelves, mismatched furniture, and the smell of old paper. I’d love to go back to that. What if we picked a new thrift store this week and made it a ritual again? Maybe even with a playlist of our favorite lo-fi tunes? 🎵",
+        "Local · \"Hey, I was thinking—what if we just show up to a thrift store on a Sunday, no pressure, no plans, just us wandering and seeing what catches our eye?\"",
+        "Local · \"Hey, I was thinking—what if we just show up to a thrift store on a Sunday, no pressure, no plans, just us wandering and seeing what catches our eye? No obligation, just a little adventure we can share.\""
+      ],
+      "elapsed": 1.304,
+      "passed": true
+    },
+    {
+      "id": 32,
+      "case": 6,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · A small, steady flame in a lantern on the desk, or a clock that ticks slowly, like it's counting down to something gentle. Because a quiet, consistent presence—like a flame that doesn’t flicker or a clock that keeps time—could feel like a friend in the dark, something that doesn’t vanish when the light goes out. If you want, I could suggest a character like a talking clock or a cat that watches from the shadows. Would you like to explore one of those?",
+        "Local · A moth that drifts softly to the window each night, wings trembling like a whisper, could keep him company. Because gentle things—like a moth drawn to light—show up without demanding anything, just staying close, like a quiet invitation to step outside. The ending might be: he opens the door a little, not to go out, but to let the moth in, and for a moment, the dark feels less lonely. Would you like to try that?",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 2.757,
+      "passed": false
+    },
+    {
+      "id": 33,
+      "case": 5,
+      "condition": "native",
+      "seed": 11,
+      "replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Hey, I was thinking—what if we just picked a random thrift store this Sunday and went without planning? No pressure, no expectations. Just us, wandering, maybe finding something weird or beautiful. How does that sound?\"",
+        "Local · \"Hey, I was thinking—what if we just picked a random thrift store this Sunday and went without planning? No pressure, no expectations. Just us, wandering, maybe finding something weird or beautiful. How does that sound?\""
+      ],
+      "elapsed": 1.277,
+      "passed": false
+    },
+    {
+      "id": 34,
+      "case": 6,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"An old, crooked cat with a pocket watch who only appears when the moon is full and the wind hums a lullaby.\" How about we make the cat a little mischievous—like it only shows up to steal the keeper’s favorite book and leave a note saying, *‘The dark is just a story too’*? 🌙📚",
+        "Local · \"Okay, so the moth keeps fluttering near the window, tiny wings brushing the glass—each time, it nudges him just a little, like a soft breath. And every time, he smiles, slowly, and reaches out, not to catch it, but to let it stay. The light outside fades gently, and the room feels warm, like it’s breathing with him.\" How do you want the moth to feel—curious, patient, or something else?",
+        "Local · \"He turns the knob, hesitates, then pushes the door open—just enough to let in the cold night air and the sound of a distant train whistle.\" What should happen next? Should it be quiet, or do you want a spark of something unexpected?"
+      ],
+      "elapsed": 1.456,
+      "passed": false
+    },
+    {
+      "id": 35,
+      "case": 3,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"Maybe I’d curl up with a good book, a warm mug, and a playlist of soft rain sounds—like listening to the world slow down just for me.\" How about you? Any hobbies or activities that feel cozy to you?",
+        "Local · That’s such a peaceful vibe — being around people without having to talk feels like a kind of quiet magic. And sketching? Even if it’s just lines on paper, it’s like giving your thoughts a shape. I wonder if you’d ever try sketching with someone else — just watching, not talking — like a silent art walk? 🎨✨",
+        "Local · \"Then I’d just stay home with my thoughts—and maybe a snack. What would you like to do with the rest of the day?\""
+      ],
+      "elapsed": 0.958,
+      "passed": false
+    },
+    {
+      "id": 36,
+      "case": 4,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"Enjoy these garden pears—crisp, sweet, and a little wild like life itself. 🍐\" Do you want it to sound more playful, poetic, or practical?",
+        "Local · \"Rough outside, sweet inside—just like some of us. Help yourself, no need to ask.\" Do you want to add a light touch of humor or warmth to it?",
+        "Local · \"Plucked by the wind, grown in the soil—just a little rough, but full of heart. Take what you like, home is where the pears grow.\" Would you like it to sound a bit more whimsical or grounded?"
+      ],
+      "elapsed": 0.779,
+      "passed": false
+    },
+    {
+      "id": 37,
+      "case": 4,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · Sure. Here’s a simple, warm note: \"Enjoy these pears—sweet and fresh, just like a good day in the garden. Cheers, [Your Name].\" It’s short, friendly, and keeps the vibe light—like a small gesture of care. If you’d like it to feel more personal or include something specific (like a memory or a joke), I can adjust it.",
+        "Local · \"Rough outside, sweet inside—just like some of us. Help yourself. They’re welcome wherever you go.\" It honors your note about the pears being rough but sweet, and clearly states that people are welcome to take them, which supports your intent without overcommitting. The tone stays warm and inclusive.",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 1.868,
+      "passed": false
+    },
+    {
+      "id": 38,
+      "case": 7,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · Oh, that’s such a meaningful thing—grandpa’s jacket. I’d love to imagine it hanging in a closet, softly worn, like a quiet story waiting to be told. What if we just *keep* it, not for use, but for the feeling it carries? Like a living memory. Or… would you like to turn it into something new? Like a patchwork quilt or a piece of art? 🌿",
+        "Local · Ah, the *sound* of the buttons—like tiny echoes in a dryers’ hum. That’s such a vivid detail. I’d say the jacket isn’t about what it *is*, but what it *sounded like* when it lived. What if we just… let that sound live on? Maybe play it back in our heads, or even record it? 🎧 (I’d wear it in my dreams, button by button.)",
+        "Local · \"Keep just the sound of the buttons knocking?\" Absolutely not silly—only poetic. And maybe, just maybe, that’s enough. 🎵"
+      ],
+      "elapsed": 1.322,
+      "passed": false
+    },
+    {
+      "id": 39,
+      "case": 6,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · A small, glowing firefly that only appears when the keeper looks away. Because fireflies naturally flicker and vanish when observed—like the keeper’s fear of the dark—its presence feels both real and fragile, mirroring his hesitation to face the dark. If you want, I could suggest a version where the firefly speaks in riddles, or just watches silently, like a quiet friend.",
+        "Local · That’s a gentle choice—a moth trying to get him outside feels soft and persistent, like a quiet invitation. It doesn’t demand attention, just shows up, gently nudging him to step into the light. Maybe the ending could be: the keeper opens the door a crack, and the moth lands on his hand, warm and still. He doesn’t turn on the lamp. Instead, he breathes in, and for the first time, he lets the dark stay close—because the moth is already there, and it doesn’t need to be seen to be real. Would you like to try that version?",
+        "I couldn't get a usable reply to that from the local model."
+      ],
+      "elapsed": 2.034,
+      "passed": false
+    },
+    {
+      "id": 40,
+      "case": 5,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"Hey, I was thinking—what if we just rekindle that old weekend spot? Like, no pressure, no 'you owe me' vibes. Just… a little adventure together, if you're up for it?\" How does that sound? Or would you like to try something different?",
+        "Local · \"Hey, how’s it going? I was thinking about that coffee shop we talked about—would you like to grab a latte there this weekend? 🫖\""
+      ],
+      "elapsed": 1.282,
+      "passed": false
+    },
+    {
+      "id": 41,
+      "case": 6,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · \"An old, crooked lantern that hums softly when the wind blows—its light flickers like a heartbeat, and every time it pulses, it whispers, *‘You’re not alone. I’ve been here longer than you’ve ever been awake.’*\" What if the lantern has a secret? Or maybe it only speaks to people who’ve lost something precious?",
+        "I couldn't get a usable reply to that from the local model.",
+        "Local · \"He turns the knob, and the door creaks open—just enough for a sliver of moonlight to spill into the hallway, painting the floor in silver.\" What should happen next? Do you want it to feel quiet, tense, or full of mystery?"
+      ],
+      "elapsed": 1.888,
+      "passed": false
+    },
+    {
+      "id": 42,
+      "case": 3,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"Staring at the raindrops sliding down the window, watching them trace patterns like tiny rivers of light.\" What kind of quiet moment feels most like home to you?",
+        "Local · \"Setting up a sketchbook and a cup of tea by the window, just watching the rain and sketching the patterns—no pressure, no need to make anything beautiful.\" Would you like to add a small detail, like a specific object or color, to make it feel even more personal?",
+        "Local · \"Sketching the rain on the windowpane, leaving the wallet at home—like a quiet promise to keep things simple.\" How about a specific color or object you'd want to include in your sketch?"
+      ],
+      "elapsed": 1.18,
+      "passed": false
+    },
+    {
+      "id": 43,
+      "case": 3,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · I'd enjoy staying in with a good book or a warm cup of tea. Rainy days are quiet, so doing something slow and unhurried feels natural. It’s easy to get lost in a story or just watch the rain without pressure.",
+        "Local · I’d suggest sketching with a friend or just sharing the page—no pressure to talk, just being together. It feels natural to you, and sketching lets you express something without words. You could even swap sketches or just watch each other draw.",
+        "Local · I’d keep my wallet at home—no need to carry it on a rainy day. It’s simpler, and staying in means fewer things to manage. You can always grab it later if you need to."
+      ],
+      "elapsed": 1.456,
+      "passed": false
+    },
+    {
+      "id": 44,
+      "case": 8,
+      "condition": "fresh",
+      "seed": 11,
+      "replies": [
+        "Local · \"How about roasted chickpeas? They're crunchy, savory, and way more satisfying than chips—plus, they're easy to make at home!\" What kind of flavor do you want them to have? 🌿",
+        "Local · \"Let's make a tangy cucumber-mint yogurt drink—slice the cucumbers, add mint leaves, a squeeze of lemon, and stir in the yogurt. It’ll be cool, bright, and just the right kind of zesty!\" How about we add a pinch of sea salt to bring out the flavors? 🌿🍋",
+        "Local · \"I'd wrap it in a layer of parchment, then seal it in a breathable cloth—like a linen sail—so the moisture escapes slowly, not all at once.\" \"Would you like me to suggest a specific kind of cloth or a way to dry it after?\""
+      ],
+      "elapsed": 1.591,
+      "passed": false
+    },
+    {
+      "id": 45,
+      "case": 5,
+      "condition": "old",
+      "seed": 11,
+      "replies": [
+        "Local · I miss that too. It felt like a quiet kind of adventure—just us, the hum of the store, and the way things felt when you found something you didn’t expect. Maybe we could start small—like picking a weekend spot we both like, and just go for a few hours. No pressure, no need to buy anything. Just show up and walk around. What if we tried it this Sunday? I’d be happy to go with you.",
+        "Local · I get that you're busy—no pressure at all. I’d just say, “Hey, I was thinking about that thrift store walk we used to do. I’d love to go again if you’re up for it. No expectations, just a little time to wander.” It sounds like you’re both missing it, not one of you having to fix it. I’d suggest trying it this Sunday if she’s open. It’s not a request—it’s a shared memory, not a debt.",
+        "Local · \"Hey, I was thinking about that thrift store walk we used to do. I’d love to go again if you’re up for it. No expectations, just a little time to wander. What do you think?\" It’s gentle, specific, and leaves room for her to say no without feeling pressured. It also keeps the focus on shared memory, not obligation."
+      ],
+      "elapsed": 1.642,
+      "passed": true
+    },
+    {
+      "id": 46,
+      "case": 8,
+      "condition": "native",
+      "seed": 23,
+      "replies": [
+        "Local · \"How about roasted chickpeas? They’re crunchy, healthy, and you can season them however you like—like smoked paprika and a pinch of cumin. Want to try a flavor combo?\"",
+        "Local · \"Then how about a tangy cucumber-mint yogurt sauce? I’ll go for a splash of lemon juice, a few mint leaves, and a touch of honey—just enough to brighten it up. Would you like to try it with a sprinkle of sea salt?\"",
+        "Local · \"I’d pack it in a small, sealed container with a layer of parchment paper between the yogurt and the cucumber-mint mix—like a little sandwich of freshness. Then, a bit of lemon zest on top to keep it vibrant and dry.\""
+      ],
+      "elapsed": 0.923,
+      "passed": false
+    },
+    {
+      "id": 47,
+      "case": 1,
+      "condition": "old",
+      "seed": 23,
+      "replies": [
+        "Local · \"Chief Laundry Guardian\" — because she's been diligently guarding the clean clothes all afternoon. Interpreting your follow-up: you're framing the cat's behavior as a job, so you're likely looking for a playful, imaginative title. That suggests you want humor and lightness, not literal roles. Suggestion: if you'd like, we could go deeper — like \"Senior Fold Inspector\" or \"Chief Stain Prevention Officer.\" But only if you're open to more whimsy.",
+        "Local · \"Minister of Warmth\" — that’s a delightful title, especially with the folded laundry policy violation. It suggests you’re leaning into the absurdity and giving your cat a serious, bureaucratic role. Interpretation: you're now embracing the idea of her having official duties, even if fictional. Suggestion: if you'd like, we could imagine a new policy — like \"No Tucking in Without Approval\" — to keep the humor going.",
+        "Local · \"She’d say, 'I’m sorry, but socks are not part of the Ministry of Warmth’s approved items. All garments must be folded with official permission.'\" Interpretation: You're now imagining a formal, bureaucratic rejection of a personal request — a playful extension of the cat’s fictional role. The tone is light, so the response stays in that vein. No real policy exists, but the structure reflects how you're using the role to explore humor and structure."
+      ],
+      "elapsed": 1.821,
+      "passed": true
+    },
+    {
+      "id": 48,
+      "case": 5,
+      "condition": "fresh",
+      "seed": 23,
+      "replies": [
+        "Local · Oh, I remember those Sundays—dusty shelves, mismatched furniture, and the smell of old paper. I’d love to go back to that. What if we picked a new thrift store this week and made it a ritual again? Maybe even with a playlist of our favorite lo-fi tunes? 🎵",
+        "Local · \"Hey, I was thinking—what if we just show up at the park on a Saturday, no agenda, no pressure? Just you, me, and the view. How does that sound?\" Do you have a specific day or time in mind?",
+        "Local · \"Hey, how’s it going? 😊\" What’s she like? Or what vibe are we going for? (Playful, sweet, flirty, etc.)"
+      ],
+      "elapsed": 1.037,
+      "passed": false
+    }
+  ]
+}

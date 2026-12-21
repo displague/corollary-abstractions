@@ -6,14 +6,36 @@ For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.
 
 ```powershell
-python chat.py --local
+python chat.py --local --compare
 ```
 
-The chat answers supported questions directly. For other turns it can
-send the text, recent exchanges and session facts to local Ollama.
-Generated replies say **Local** and can be wrong. Type `local off` or
-start with `python chat.py` for the offline version. The whole example
-below works offline.
+You can chat, ask a question, then follow up in the same session.
+Try asking how much of an ingredient goes into someone's share.
+
+> I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?
+>
+> Do you like cookies?
+>
+> Assume you do.
+>
+> How many cookies would you like from the batch?
+>
+> Assume you want 12 cookies.
+>
+> How many eggs will be needed for your cookies?
+
+The batch needs **16 eggs**. The imagined share needs **3 eggs**.
+Ask “Why?” to see the calculation. A choice can vary between runs.
+`--compare` shows when the [tiny readers](docs/DESIGN-quantity-revision.md)
+agree or a local interpretation supplied the calculation. Leave it off
+for a quieter chat. Open conversation uses a separate language model.
+It can lose track of earlier details.
+
+`--local` can send text, recent exchanges, session facts and the working
+example to local Ollama. **Local** marks generated prose and **Local reading**
+marks a local interpretation used for arithmetic. Both can be wrong.
+Type `local off` or start with `python chat.py` for offline use.
+The running example below works offline.
 
 > I'm a distance runner that can run 20 miles per day.
 >

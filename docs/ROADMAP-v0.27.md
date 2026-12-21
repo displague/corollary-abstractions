@@ -22,8 +22,15 @@
    contrasts versus zero for both controls. Preview only. Five new
    dialogues still failed end to end. [GSM8K and Goedel overlap](DESIGN-word-problem-coverage.md)
    heavily. The [first operand trial](DESIGN-word-problem-pairs.md)
-   had a small, variable advantage over position. Next test new
-   questions alongside real edits before granting write access.
+   had a small, variable advantage over position. The
+   [conversation study](DESIGN-quantity-revision.md) used 675 of
+   those problems with derived edits. A separate scorer recognized
+   63–65 of 72 turn types and resolved 9–12 of 24 edits. It can veto
+   an edit. Keep it out of personal records. Local chat completed
+   four new whole-and-share examples, all with local interpretation.
+   On eight other conversations it completed three and two across
+   two seeds. Next measure reference retention separately from prose
+   generation, with both a speaker change and a change of topic.
    The same session holds a personal report across a scaling example and a transfer
    question. The [new replay](CHAT-RESULTS.md) shows the limit. On six
    fresh exchanges, two reached the final answer with local generation.
