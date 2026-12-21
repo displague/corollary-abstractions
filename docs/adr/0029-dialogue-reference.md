@@ -57,3 +57,42 @@ some measure of retrieval, and some unrelated turns will attract
 wrong proposals. If agreement still makes mistakes, keep the result
 explicitly tentative in offline comparison mode. This work is
 independent of the receipt and corrected-request experiments.
+
+## Development observation before the blind run
+
+The initial narrow generator yielded 583, 582 and 581 correct source
+or absence choices on 600 more examples of its own kind (seed 12345).
+Manual probes exposed errors on contractions and on another person's
+quoted first person. Preserve those checkpoints as `reference/`.
+In a second arm vary half the surface realizations with an independent
+random stream, including contractions, embedded speech and possessives.
+Hold the abstract roles, topics and example counts fixed. Vary some
+questions as well. Expect improved subject accuracy on other people's
+statements, and no reliable improvement on address alone. Use the
+second arm in chat regardless of the result. Both arms use 12,000
+generated histories, nine epochs, AdamW at 0.004 and batches of 128.
+Direct comparison mode requires all three complete readings to agree,
+each with source softmax at least 0.70. This threshold is a heuristic,
+not a calibrated probability of correctness.
+
+## Training label audit before opening any evaluation language
+
+Review identified a generator bug. Some questions asked who spoke while
+the generator used who the speaker described. Another construction
+replaced a person's name with a relation but still asked about the name.
+The first two development fits remain local. Exclude both from scoring.
+Keep names present in relational descriptions. Teach a separate query
+head for which channel to retrieve by having both speakers discuss
+the same topic and asking about one statement. Predict that removing
+the channel will especially hurt source selection on those examples.
+Test this mechanism on held-out generated scenes as well as measuring
+the independently authored cases. Preserve the same two training arms,
+seeds, costs in examples and thresholds. Their new directories are
+`reference-basic` and `reference-context`.
+
+The network predicts relative roles in a statement. Mapping speaker
+and listener to the channel and its opposite is exact, as is reading
+the speaker of a selected passage. This experiment cannot show that
+the model inferred an author from style. The input limit is 40 tokens
+per utterance. Count longer examples and suppress a chat proposal
+if the source or question exceeds that limit.
