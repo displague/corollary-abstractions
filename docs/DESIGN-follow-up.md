@@ -72,3 +72,19 @@ answers. Flag every wrong suggestion and block default use for any
 silent mutation or incorrect confirmation. Record the failures before
 any further development. Keep this study distinct from the independent
 [receipt experiment](DESIGN-corrected-requests.md).
+
+## Fixed training recipe
+
+The first cue rule already misses explicit cases in both old samples.
+Train on generated inventory, meeting and stage-setting revisions. The
+encoder uses the two supplied input names, their aliases and multipliers
+to assign local roles. Discard names, numbers and the subject domain.
+Use one 16-unit GRU with 8-wide embeddings and three scores (first,
+second, abstain), CPU, 18 epochs of 64-row batches, Adam at .01.
+Average predictions in both input orders, enforce a .80 threshold
+for a name and abstain without a grounded mention. Compare with the
+nearest cue sequence by unit edit distance, abstaining on label ties.
+Report any overlap after role reversal as well as literal matching.
+Save each seed separately. The default session will initially try
+only the rule for a confirmation after failed interpretation. Evaluate
+the small model independently before any deployment decision.

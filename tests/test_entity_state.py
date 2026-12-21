@@ -169,9 +169,35 @@ class DialogueTests(unittest.TestCase):
             self.assertEqual(len(items), 12)
             for row in items:
                 with self.subTest(sample=filename, number=row[0]):
-                    number, result, reply = judge(Conversation(natural_rules), row)
+                    number, result, reply = judge(Conversation(natural_rules, recover=False), row)
                     expected = "asked" if row[2] is None else "right" if number in solved else "miss"
                     self.assertEqual(result, expected, reply)
+
+    def test_preview_is_reversible_and_preserves_the_accepted_identity(self):
+        s = self.chat
+        old, history = s.last, s.episode.history
+        speed = s.episode.resolve("speed")
+        for answer in ("no", "yes"):
+            question = s.reply("Wait, it's still going just as fast as before.")
+            self.assertIn("put speed back", question)
+            self.assertIn("keep mass at 3", question)
+            self.assertIs(s.last, old)
+            self.assertEqual(history, s.episode.history)
+            s.reply(answer)
+        self.assertEqual(s.steps[-1].factor, 3)
+        self.assertEqual(s.last.changes, {"mass": 3})
+        self.assertEqual(s.episode.history[-1].ref, speed)
+        self.assertEqual(s.episode.history[-1].kind, "withdraw")
+
+    def test_a_new_turn_clears_the_offer_and_questions_are_not_edits(self):
+        s = self.chat
+        s.reply("Wait, it's still going just as fast as before.")
+        for text in ("What was the original mass?", "Why is the speed the same?",
+                     "Leave both the same", "Don't undo the change to speed"):
+            s.reply(text)
+            self.assertIsNone(s.pending, text)
+            self.assertIn("no pending", s.reply("yes"))
+            self.assertEqual(s.steps[-1].factor, 12)
 
     def test_conditional_question_does_not_negate_the_inputs(self):
         s = self.chat

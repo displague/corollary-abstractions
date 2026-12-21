@@ -120,10 +120,11 @@ ONLY_CHANGED = re.compile(
 
 
 class Conversation(Session):
-    def __init__(self, model, *, compare=False, assist=False):
+    def __init__(self, model, *, compare=False, assist=False, recover=True):
         super().__init__(model)
         self.compare = compare
         self.assist = assist
+        self.recover = recover
         self.last = None
         self.partial = None
         self.options = {}
@@ -283,7 +284,7 @@ class Conversation(Session):
         if text in options:
             return self._accept(options[text], carry=carry)
         if text in {"reset", "start over", "clear", "forget everything"}:
-            self.__init__(self.model, compare=self.compare, assist=self.assist)
+            self.__init__(self.model, compare=self.compare, assist=self.assist, recover=self.recover)
             return "Cleared the previous question and custom names."
         if text in {"help", "hi", "hello", "what can you do", "what can i ask", ""}:
             return HELP
@@ -363,4 +364,37 @@ class Conversation(Session):
                 self.episode = Episode()
                 self.episode.accept(step.changes)
             return answer
-        return self._ask(text)
+        before = self.last
+        response = self._ask(text)
+        if (self.recover and before is not None and self.last is before
+                and not (self.pending or self.options or self.partial or withdrawing or pending or options or partial)
+                and len(self.episode.named) == 2 and not RETAIN.search(text)):
+            return self._recover_edit(text, response)
+        return response
+
+    def _recover_edit(self, text, original):
+        """After a decline, offer at most one subtraction from the accepted map."""
+        from revision_cues import encode, rule
+        active = self.episode.named
+        cues = encode(text, active, self.lexicon)
+        if not set(cues) & {"same", "back", "undo", "only"}:
+            return original
+        if re.search(r"\b(?:why|explain|different|rather|conflict|except|unless|instead|neither|"
+                     r"what was|how much|what is|what's|tell me|remind me)\b", text):
+            return original
+        role = rule(cues)
+        if role is None:
+            return original
+        name = list(active)["ab".index(role)]
+        remaining = self.episode.preview_withdrawal(self.episode.resolve(name))
+        proposed = Reading(self.last.output, remaining)
+        try:
+            calculate(proposed, self.library)
+        except Clarify:
+            return original
+        self.pending = proposed
+        self.carry_proposal = True
+        label = "Correction rule — " if self.compare else ""
+        other, = remaining
+        return (f"{label}Should I put {name} back to its original value and keep "
+                f"{other} at {remaining[other]} times its original value? (yes/no)")
