@@ -1,4 +1,4 @@
-"""Try the experimental scaling reader locally. Type 'help' for examples."""
+"""Chat with Corollary. Type 'help' for examples."""
 
 from __future__ import annotations
 
@@ -8,9 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 import re
 
-import torch
-
-from scale_reader import Clarify, Reader, Reading, VERBS, WORDS, offer, propose, tokenize
+from scale_reader import Clarify, Reading, VERBS, WORDS, tokenize
 from scale_laws import ALIASES, Law, laws
 
 HERE = Path(__file__).resolve().parent
@@ -142,6 +140,7 @@ class Session:
 
     def read(self, text: str, control=None, *, strict=False) -> tuple[Reading, bool]:
         """Return a checked reading and whether confirmation is required."""
+        from scale_network import offer, propose
         try:
             turn = tokenize(text, self.lexicon)
             reading = propose(self.model, turn, control)
@@ -218,7 +217,9 @@ class Session:
             return str(exc)
 
 
-def load_model(path: Path) -> Reader:
+def load_model(path: Path):
+    import torch
+    from scale_network import Reader
     model = Reader()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model.eval()
@@ -230,17 +231,19 @@ def main():
     parser.add_argument("--legacy", action="store_true", help="use the original 14,405-parameter reader")
     parser.add_argument("--compare", action="store_true", help="show the rule and tiny readings")
     parser.add_argument("--assist", action="store_true", help="try local Ollama on unread questions")
+    parser.add_argument("--local", action="store_true", help="allow open conversation via local Ollama")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
-    torch.set_num_threads(2)
     legacy = args.legacy or args.checkpoint is not None
-    if legacy and (args.compare or args.assist):
-        parser.error("--compare and --assist require the conversational reader")
+    if legacy and (args.compare or args.assist or args.local):
+        parser.error("--compare, --assist and --local require the conversational reader")
+    if legacy:
+        import torch
+        torch.set_num_threads(2)
     if not legacy:
-        import natural_model
-        from natural_chat import Conversation
-        session = Conversation(natural_model.load(), compare=args.compare, assist=args.assist)
+        from dialogue import Chat
+        session = Chat(compare=args.compare, assist=args.assist, local=args.local)
     elif not (args.checkpoint or CHECKPOINT).is_file():
         if args.checkpoint and args.checkpoint != CHECKPOINT:
             parser.error("checkpoint not found")
@@ -262,7 +265,14 @@ def main():
     ]
     if args.demo and not legacy:
         questions = [
+            "I'm a distance runner that can run 20 miles per day.",
+            "I've been running for 3 days, how far have I travelled?",
             "I ran twice as far and took 50% more time. How did my average speed change?",
+            "Would that also work for density?",
+            "What about my distance?",
+            "Why?",
+            "What would twice my distance be?",
+            "If time doubles, what happens to speed?",
             "Actually, make the time 25% longer.", "How did you get that?",
             "Would that also work for density?", "And if I also triple the volume?",
             "If a sphere's radius grows by half, how much bigger is its volume?",
@@ -273,7 +283,7 @@ def main():
         for line in questions:
             print(f"> {line}\n{session.reply(line)}")
         return
-    print(session.reply("help"))
+    print(session.reply("help") if legacy else session.welcome())
     if args.assist:
         print("Unread questions and the last accepted plan may go to local Ollama for confirmation.")
     while True:

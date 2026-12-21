@@ -1,0 +1,309 @@
+"""One in-memory session for reports, calculations, references and conversation.
+
+Only a human turn goes through the router. Neither quoted history nor a
+generated reply is an instruction. An explanation belongs to its answer,
+not to whichever calculation happens to be in memory.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+import importlib.util
+from pathlib import Path
+import pickle
+import re
+
+import chat_library
+from chat_identity import Identity
+import local_dialogue
+from natural_chat import Conversation, UNDO, plan
+from natural_language import ALIASES, EXTRA, _amounts, _normalize
+from quantity_memory import Comparison, QuantityMemory
+from scale_chat import explain
+from scale_reader import VERBS
+
+
+WEIGHTS = Path(__file__).parent / "results" / "natural_reader_v2.pt"
+INTRO = ("I'm Corollary. I keep track of what you tell me in this chat. "
+         "I can work through examples with you and explain what I assumed.")
+HELP = """Tell me about something you're doing, or ask about a relationship.
+  I usually cycle 12 km a day. How far would I go in 5 days?
+  How are speed and density related?
+  If the radius grows by a third, how much bigger is the area of a circle?
+You can ask what I remember, why I answered that way, or what I'm running.
+Use 'laws' for formulas, 'compare' to inspect readings, 'reset' to forget this
+session or 'quit' to leave."""
+LOCAL = ("Open conversation uses local Ollama. It may see your message, "
+         "recent turns and session facts. Its replies are unverified.")
+WHY = re.compile(
+    r"(?:why(?: is that| so)?|(?:can you )?explain(?: that| it| your answer)?|"
+    r"show (?:me )?(?:your work|the math)|how did you (?:get|figure out) (?:that|there|that answer)|"
+    r"how did you (?:work|figure) (?:that|it) out|how do you know(?: that)?|"
+    r"what (?:did you assume|are you assuming)|"
+    r"where did (?:that come from|you get that)|are you sure(?: about that)?)")
+CHANGE = re.compile(
+    r"%|\b(?:\d+(?:\.\d+)?\s*(?:times|x|percent)|" + "|".join((*VERBS, *EXTRA)) +
+    r"|quarter|third|half|doubly|increas\w*|decreas\w*|grows?|shrinks?|"
+    r"fixed|unchanged|instead of|scal(?:e|es|ing))\b")
+EDIT = re.compile(r"\b(?:actually|scratch|undo|drop|ignore|meant|instead|only|original|"
+                  r"back|leave|keep|retract|forget|restore|cancel|same|alone|make that)\b")
+SELF = "I can use what you type here and my reference library. I can't see you or track your activity."
+
+
+@dataclass(frozen=True)
+class Answer:
+    text: str
+    basis: str = ""
+
+
+class Chat:
+    def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS):
+        self.local = local
+        self.weights = weights
+        self.reader = ("no checkpoint" if not weights.is_file() else
+                       "no PyTorch" if importlib.util.find_spec("torch") is None else "on demand")
+        self.scale = Conversation(None, compare=compare, assist=assist)
+        self._names = self._compile_names()
+        self._clear()
+
+    def _compile_names(self):
+        names = set(self.scale.lexicon) | set(ALIASES)
+        return re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(names))) + r")\b")
+
+    def _clear(self):
+        self.identity = Identity()
+        self.role = ""
+        self.comparison = None
+        self.rates = QuantityMemory()
+        self.recent = []
+        self.basis = ""
+        self.trip_factor = None
+
+    def _load(self):
+        if self.reader != "on demand":
+            return
+        try:
+            import torch
+            import natural_model
+            torch.set_num_threads(1)
+            self.scale.model = natural_model.load(self.weights, train_missing=False)
+        except (ImportError, OSError, RuntimeError, EOFError, ValueError, pickle.UnpicklingError):
+            self.reader = "checkpoint or runtime unavailable"
+        else:
+            self.reader = "loaded"
+
+    def welcome(self):
+        return ("Hi, I'm Corollary. What's on your mind? Type 'help' for ideas.\n" +
+                (LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."))
+
+    def _memory(self):
+        facts = [self.identity.summary(), self.role, self.rates.summary()]
+        return " ".join(filter(None, facts))
+
+    def _status(self):
+        tiny = (f"Tiny reader {self.reader}." if self.reader in {"loaded", "on demand"}
+                else f"Rules alone for scaling ({self.reader}).")
+        return (f"I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
+                f"{tiny} The tiny reader only connects changes to inputs. "
+                f"Local conversation is {'enabled' if self.local else 'off'}. "
+                f"Local formula assistance is {'enabled' if self.scale.assist else 'off'}. "
+                "I keep this session in memory until you reset or exit.")
+
+    def _personal(self, raw, key):
+        if key in {"who are you", "what are you", "what's your name", "what is your name",
+                   "tell me about yourself", "introduce yourself"}:
+            return Answer(INTRO)
+        if key in {"help", "what can you do", "what can i ask", "how can you help me"}:
+            return Answer(HELP + "\n" + self._status())
+        if key in {"status", "what are you running", "how do you work", "are you an llm",
+                   "what model are you", "what are your limits", "what are your limitations",
+                   "are you using a model", "what model are you using", "can you make mistakes"}:
+            return Answer(self._status() + " I can misread a question even when the math checks out.")
+        if re.fullmatch(r"(?:can you (?:see|hear|track) me|can you see my (?:screen|location)|"
+                        r"where am i|what can you see|(?:do you know|can you tell(?: me)?) where i am)"
+                        r"(?: right now| now)?", key):
+            return Answer(SELF)
+        if re.fullmatch(r"(?:what (?:do you (?:know|remember)(?: about me)?|have i told you"
+                        r"(?: about myself)?|did i tell you)|who am i|do you remember me)", key):
+            return Answer(self._memory() or "I don't have any personal details from you in this session.",
+                          "I used what you've told me in this chat. I can't verify it independently.")
+        if re.fullmatch(r"do you (?:still )?(?:remember|know) (?:my .+|what .+ i .+)", key) and not self._memory():
+            return Answer("I don't have any personal details from you in this session.")
+        if key in {"what did i just say", "what was my last message", "what did i say last"}:
+            return Answer(f'You said "{self.recent[-1][0]}"' if self.recent else "This is your first message.")
+        role = re.fullmatch(r"i(?:'m| am) (an? (?:[a-z-]+ ){0,2}(?:runner|walker|cyclist|reader|driver))", key)
+        if role and not raw.rstrip("!.").endswith("?"):
+            self.role = f"You said you're {role[1]}."
+            return Answer("Got it. How's that going for you?")
+        if re.fullmatch(r"(?:hey|hi|hello|good (?:morning|afternoon|evening))(?: there| corollary)?", key):
+            return Answer("Hi" + (f", {self.identity.name}" if self.identity.name else "") + ". What's on your mind?")
+        if re.fullmatch(r"(?:(?:hey|hi|hello)[, ]+)?(?:can|could) we (?:just )?(?:talk|chat)"
+                        r"(?: for a (?:bit|while|minute))?", key):
+            return Answer("Of course. What's on your mind?")
+        if key in {"how are you", "how are you doing", "how's it going", "how are you today"}:
+            return Answer("I'm ready to chat. How's your day going?")
+        if re.fullmatch(r"(?:thanks|thank you)(?: a lot| so much| for that| corollary)?", key):
+            return Answer("You're welcome.")
+        return None
+
+    def _scaling(self, text):
+        s = self.scale
+        if s.assist and CHANGE.search(text):
+            return True
+        if text in {"laws", "formulas", "what formulas do you know", "compare"} or text.startswith("call "):
+            return True
+        subject = re.sub(r"^(?:the |i mean |i meant )|,? please$", "", text)
+        if (s.pending or s.options or s.partial or s.awaiting_withdrawal) and (
+                text in s.options or text in {"yes", "y", "yeah", "correct", "that's right", "no", "n", "neither"}
+                or subject in s.lexicon or subject in ALIASES):
+            return True
+        mentioned = self._names.search(text)
+        if mentioned and (CHANGE.search(text) or re.search(
+                r"\b(?:what happens|what about|how about|apply to|work for|transfer to)\b", text)):
+            return True
+        # Let the existing scanner recognize other supported expressions,
+        # including fractional deltas, aliases and multipliers written with ×.
+        if mentioned:
+            try:
+                _, factors = _amounts(_normalize(text))
+            except (ValueError, ZeroDivisionError):
+                pass
+            else:
+                if factors:
+                    return True
+        if s.last and ((EDIT.search(text) and mentioned) or UNDO.fullmatch(text) or re.fullmatch(
+                r"(?:(?:actually|no|sorry|i meant|make that|change that to)[ ,]+)+"
+                r"(?:double|triple|halve|quadruple|\d+(?:\.\d+)?(?:% (?:more|less)| times|x))", text)):
+            return True
+        if s.last and (CHANGE.search(text) or re.match(
+            r"^(?:undo|scratch|retract|cancel|make that|(?:actually[, ]+)?i meant)\b", text
+        )):
+            return bool(re.search(r"\b(?:it|that|those|one|former|latter|them|both|"
+                                  r"first|second|input|change)\b", text))
+        return False
+
+    def _calculate(self, raw, key):
+        s = self.scale
+        before = s.last
+        if key not in {"laws", "formulas", "what formulas do you know", "compare"} and not key.startswith("call "):
+            self._load()
+        answer = s.reply(raw)
+        if key.startswith("call "):
+            self._names = self._compile_names()
+        if s.last is not before:
+            if s.last.output == "speed" and self.rates.scaled(1, distance_only=True):
+                self.trip_factor = s.last.changes.get("distance")
+            elif not re.match(r"(?:does|would|will|what about|how about)\b", key):
+                self.trip_factor = None
+            basis = "I applied this formula to the proposed changes with the other inputs fixed.\n" + explain(s.steps)
+            return Answer(answer, basis)
+        return Answer(answer, "I haven't made a new calculation on that turn.")
+
+    def _conversation(self, raw, key):
+        identity = self.identity.reply(raw)
+        if identity:
+            if self.identity.forgetting:
+                self.recent.clear()
+            return Answer(identity, "I'm using names and preferences from this session.")
+        if WHY.fullmatch(key):
+            return Answer(self.basis or "I don't have a calculation or source for that turn.", self.basis)
+        if key in {"local on", "local off"}:
+            self.local = key == "local on"
+            return Answer(LOCAL if self.local else "Open conversation via Ollama is off.")
+        person = self._personal(raw, key)
+        if person:
+            return person
+        if key in {"what were we talking about", "where were we", "what were we working on"}:
+            last = self.scale.last
+            subject = ""
+            if last:
+                label = plan(last) if last.changes else f"{last.output} with no changes"
+                subject = f"Our last example was {label}."
+            return Answer(" ".join(filter(None, (self._memory(), subject))) or "We're just getting started.")
+        projection = re.fullmatch(r"(?:what (?:would|is|was)|what's|how far (?:is|would)) "
+                                  r"(twice|double|triple|half) my (distance|mileage|total)(?: be)?", key)
+        if projection or (self.trip_factor and key in {
+                "how far would that be", "what would that mean for my distance"}):
+            factor = ({"twice": 2, "double": 2, "triple": 3, "half": Fraction(1, 2)}[projection[1]]
+                      if projection else self.trip_factor)
+            distance = not projection or projection[2] != "total"
+            result = self.rates.scaled(factor, distance_only=distance) if factor else None
+            return Answer(result or "Which distance and change should I use?",
+                          result or "I need a distance and a factor before I can project a total.")
+        if Comparison.requested(key):
+            result = self.comparison and self.comparison.answer(key, self.rates)
+            if result:
+                return Answer(result, self.comparison.explain())
+            return Answer("I need comparable totals for both people before I can tell.")
+        if not raw.rstrip("!.").endswith("?"):
+            if self.comparison and re.search(rf"\bmy {self.comparison.role}\b", key):
+                self.comparison = None
+            try:
+                other = Comparison.observe(key, self.rates)
+            except (ValueError, ZeroDivisionError):
+                self.comparison = None
+                return Answer("I need a reported rate and duration for each person in matching units.")
+            if other:
+                self.comparison = other
+                return Answer(other.answer(key, self.rates), other.explain())
+        entry = chat_library.reply(raw)
+        if entry:
+            return Answer(entry, "I used the named entries in my local reference library. "
+                          "For comparisons I match how each input affects its formula.")
+        return None
+
+    def _route(self, raw, key):
+        direct = self._conversation(raw, key)
+        if direct:
+            self.rates.interrupt()
+            self.scale.interrupt()
+            return direct
+        _, before = self.rates.current()
+        trip = key in {"how far would that be", "how about my distance"}
+        amount = self.rates.reply("what about my distance?" if trip else raw)
+        if amount:
+            self.scale.interrupt()
+            if self.rates.current()[1] is not before or not self.rates.why():
+                self.trip_factor = self.comparison = None
+            if self.trip_factor and key in {"what about my distance", "what about my mileage"}:
+                amount = (f"The speed example used distance × {self.trip_factor}. "
+                          "I kept your own trip separate. " + amount)
+            return Answer(amount, self.rates.why() or "I'm going by what you told me in this chat.")
+        self.rates.interrupt()
+        if trip or re.fullmatch(r"(?:what about|what was|what is|what's) my (?:distance|mileage)|"
+                        r"how far (?:did|have) i \w+", key):
+            self.scale.interrupt()
+            return Answer("I don't have that trip yet. What was your average rate and for how long?")
+        if self._scaling(key):
+            return self._calculate(raw, key)
+        self.scale.interrupt()
+        if key in {"yes", "yeah", "y", "no", "nope", "n", "correct", "that's right", "neither"}:
+            return Answer("I'm not waiting for confirmation. What did you have in mind?")
+        if self.local:
+            reply = local_dialogue.respond(raw, self.recent, self._memory())
+            if reply:
+                return Answer("Local · " + reply, "That was generated by the local language model. "
+                              "I haven't verified it.")
+            return Answer("I couldn't get a usable reply from local Ollama. I can still check calculations.")
+        return Answer("I'm not sure how to answer that yet. For open conversation, "
+                      "type 'local on' if you have Ollama running.")
+
+    def reply(self, text):
+        raw = text.strip()
+        key = " ".join(raw.casefold().replace("’", "'").strip(" .?!").split())
+        if key in {"reset", "start over", "clear", "forget everything"}:
+            self.scale.reply("reset")
+            self._names = self._compile_names()
+            self._clear()
+            return "I've cleared this chat, including your details and our examples."
+        if not key or len(raw) > 600 or any(not c.isprintable() and not c.isspace() for c in raw):
+            self.identity.reply("")
+            self.rates.interrupt()
+            self.scale.interrupt()
+            self.basis = ""
+            return "Please send one short message at a time."
+        answer = self._route(raw, key)
+        self.basis = answer.basis
+        self.recent = (self.recent + [(raw, answer.text.removeprefix("Local · "))])[-4:]
+        return answer.text

@@ -132,6 +132,17 @@ class Conversation(Session):
         self.awaiting_withdrawal = False
         self.carry_proposal = False
 
+    def interrupt(self):
+        """Expire a clarification when the next turn belongs to another topic."""
+        self.partial = self.pending = None
+        self.options = {}
+        self.awaiting_withdrawal = self.carry_proposal = False
+
+    def _readers(self):
+        yield "Rules", natural_rules.bind
+        if self.model is not None:
+            yield "Tiny", self.model.bind
+
     def _accept(self, reading, *, carry=False, restored=False):
         self.steps = calculate(reading, self.library)
         if not carry or not self.last or self.last.output != reading.output:
@@ -175,7 +186,9 @@ class Conversation(Session):
             # when both readers independently recover the entire remainder.
             try:
                 q = language.scan(rest, self.lexicon, self.library, self.last.output)
-                for policy in (natural_rules.bind, self.model.bind):
+                if self.model is None:
+                    return "Which changes should apply? Please give the final multipliers."
+                for _, policy in self._readers():
                     plan = q.reading(policy(q.tokens))
                     if plan.output != self.last.output or plan.changes != remaining:
                         return "Which changes should apply? Please give the final multipliers."
@@ -246,7 +259,7 @@ class Conversation(Session):
             r"\b(?:also|too|as well)\b", original)
 
         readings, reasons, lines = {}, [], []
-        for label, policy in (("Rules", natural_rules.bind), ("Tiny", self.model.bind)):
+        for label, policy in self._readers():
             try:
                 reading = self._proposal(q, policy, edit, replace, retained)
             except Clarify as error:
@@ -255,10 +268,14 @@ class Conversation(Session):
             else:
                 readings[label.lower()] = reading
                 lines.append(f"{label} — {plan(reading)}")
+        if self.model is None:
+            lines.append("Tiny unavailable. Using rules alone.")
         comparison = "\n".join(lines) + "\n" if self.compare else ""
         if not readings:
             message = comparison.rstrip() if self.compare else reasons[0]
             return message if retained else self._clarify(original, message)
+        if self.model is None:
+            return comparison + self._accept(readings["rules"], carry=bool(edit))
         if len(readings) == 1:
             self.carry_proposal = bool(edit)
             label, self.pending = next(iter(readings.items()))

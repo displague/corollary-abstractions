@@ -132,8 +132,10 @@ def train(seed, rows, device):
     return model.cpu().eval()
 
 
-def load(path=WEIGHTS):
+def load(path=WEIGHTS, *, train_missing=True):
     if not path.is_file():
+        if not train_missing:
+            raise FileNotFoundError(path)
         print("Training the local question reader for first use...", flush=True)
         model = train(SEEDS[0], data(), "cuda" if torch.cuda.is_available() else "cpu")
         path.parent.mkdir(exist_ok=True, parents=True)

@@ -80,7 +80,7 @@ class Identity:
         if len(raw) > 240:
             return None
         text = " ".join(unicodedata.normalize("NFC", raw).replace("’", "'").split())
-        question = text.endswith("?")
+        question = text.rstrip("!.").endswith("?")
         text = text.rstrip(".!?")
         key = text.casefold()
 
@@ -108,7 +108,9 @@ class Identity:
 
         if match := _INTRO.fullmatch(text) or _EXPLICIT.fullmatch(text):
             # "I go by ..." also describes transportation.
-            if match["by"] and not _possible_name(match["name"]):
+            if match["by"] and (not _possible_name(match["name"]) or match["name"].casefold() in {
+                "bike", "train", "bus", "car", "plane", "boat", "taxi", "tram", "bicycle", "subway"
+            }):
                 return None
             return self._use(match["name"])
         if suggested and key in {"yes", "yeah", "sure", "that's right"}:

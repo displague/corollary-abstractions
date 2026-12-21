@@ -205,6 +205,7 @@ class QuantityMemory:
     def __init__(self):
         self._records = {}
         self._last = None
+        self._focus = None
         self._explanation = ""
         self.interrupt()
 
@@ -263,6 +264,9 @@ class QuantityMemory:
 
     def _answer(self, topic, record, *, hypothetical=False, question=False):
         rate, span = record.rate, record.span
+        # Do not bind "the same period" to an old trip while the current
+        # interval still needs information, even after an interruption.
+        self._focus = None if hypothetical else (topic, record)
         # A clarification can concern an uncommitted rate on another topic.
         self._waiting = None if hypothetical else (topic, record)
         if not rate:
@@ -304,7 +308,7 @@ class QuantityMemory:
     def reply(self, text):
         self._explanation = ""
         text = " ".join(text.casefold().replace("’", "'").split())
-        asks = text.endswith("?")
+        asks = text.rstrip("!.").endswith("?")
         text = text.replace("i'll ", "i will ").rstrip(" .?!")
         if not text or len(text) > 500:
             return None
@@ -401,3 +405,62 @@ class QuantityMemory:
             self._records[topic] = current
             self._last = topic
         return self._answer(topic, current, hypothetical=hypothetical, question=bool(question))
+
+
+# A second person may share an interval, never the speaker's identity.
+_OTHER = re.compile(
+    r"my (?P<role>friend|sister|brother|partner|wife|husband|son|daughter|teammate|neighbor|neighbour)"
+    r" (?P<verb>did|ran|walked|hiked|rode|cycled|drove|read) (?:at )?(?P<amount>.+)")
+_COMPARE = re.compile(r"(?:who|which (?:one )?of us) (?:(?:ran|walked|hiked|rode|cycled|drove|read|went|"
+                      r"travelled|traveled|covered) )?(?:f[au]rther|more|more pages|more miles|the most)")
+
+
+@dataclass(frozen=True)
+class Comparison:
+    role: str
+    topic: str
+    original: Record
+    other: Record
+
+    @classmethod
+    def observe(cls, text, memory):
+        """Bind one explicit comparison to the actual report in focus."""
+        match = _OTHER.fullmatch(_EDIT.sub("", text))
+        if not match or not re.search(r"\d|\b(?:per|miles?|km|pages?|mph|kph)\b", text):
+            return None
+        topic, source = memory.current()
+        if (not memory._focus or memory._focus[1] is not source or not source.confirmed
+                or _VERBS.get(match["verb"], topic) != topic):
+            raise ValueError
+        amount = match["amount"]
+        shared = re.search(r" (?:for|over|during) (?:the )?same (?:stretch|time|period|duration)$", amount)
+        rate, span = _amounts(amount[:shared.start()] if shared else amount, "reported")
+        if shared and span is None:
+            span = source.span
+        elif shared or span is None:
+            raise ValueError
+        if not rate or rate.unit != source.rate.unit or total(rate, span) is None:
+            raise ValueError
+        return cls(match["role"], topic, source, Record(rate, span, confirmed=True))
+
+    def explain(self):
+        return (f"I used your {self.original.rate} for {self.original.span} and "
+                f"your {self.role}'s {self.other.rate} for {self.other.span}.")
+
+    @staticmethod
+    def requested(text):
+        return bool(_COMPARE.fullmatch(text))
+
+    def answer(self, text, memory):
+        if (not memory._focus or memory._focus[1] is not self.original
+                or _activity(text) not in {None, self.topic}):
+            return None
+        unit = self.original.rate.unit
+        if (("miles" in text and unit != "mile") or ("page" in text and unit != "page")
+                or (re.search("f[au]rther", text) and unit == "page")):
+            return None
+        mine = total(self.original.rate, self.original.span)
+        theirs = total(self.other.rate, self.other.span)
+        result = ("You both covered the same amount." if theirs == mine else
+                  f"Your {self.role} did more." if theirs > mine else "You did more.")
+        return f"{result} Your {self.role} — {_value(theirs, unit)}. You — {_value(mine, unit)}."
