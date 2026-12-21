@@ -1,0 +1,8 @@
+{
+  "source": "Workshop notebook",
+  "rates": [
+    {"item": "cookies", "per": 12, "resource": "eggs", "amount": 3},
+    {"item": "lanterns", "per": 5, "resource": "ribbons", "amount": 2},
+    {"item": "posters", "per": 4, "resource": "sheets", "amount": 7}
+  ]
+}

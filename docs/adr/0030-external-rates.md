@@ -56,3 +56,35 @@ proposal. A score tie or loss to the simple control is a finding.
 Evaluate the full chat separately from the reader. Keep any new
 capability opt-in and cite assumptions. This is a research interface,
 not a verified source of real-world rates.
+
+## Audit before opening A or B
+
+The initial training encoder treated both Boolean values for presence
+of history as present. Discard that development run. The corrected
+encoder sees 2,836 openings and 3,658 examples with context across
+6,494 training examples. Nine epochs, AdamW at 0.004, batch 128,
+18% word masking outside role and number symbols. Train ordered and
+alphabetized sequences separately. Preserve the corrected checkpoints
+under `source-rates`. The numerical vocabulary can reject unsupported
+compound values. A new row needs both labels. A shorter revision with
+new vocabulary cannot silently borrow a unit. The position baseline
+can carry a previous direction for a bare count. Report direction
+selection separately from exact arithmetic where possible.
+
+Add an independent stress set C before scoring. A matched pair uses
+the same rate and word multiset twice with opposite given roles.
+Expect the sorted raw classifier to solve zero complete pairs and
+the ordered one to solve more than position on at least one seed.
+The adjacent-unit guard can reject proposals. Report decisions
+before that guard to avoid crediting it as a learned distinction.
+Include negatives mentioning both names and a count. Do not adjust
+the reader using those test conversations.
+
+Original UTF-8 files were sealed individually before scoring. The
+combined fixture has a separate normalized digest in the report.
+
+| Set | SHA-256 |
+|---|---|
+| A | 30bd2daeeea6d3fc2062610760791e476e104c2df16dc2906fcfba92c1088ff5 |
+| B | e2d79c6ba077b1c08a6a77d634c90b6fe37342b1b44142da7f7e4100c9bc2e5d |
+| C | 6e7fded16a3be877416cd2866f1309ea411e8c75652a5c717e7a08ccea168774 |

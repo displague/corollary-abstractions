@@ -232,10 +232,13 @@ def main():
     parser.add_argument("--compare", action="store_true", help="show the rule and tiny readings")
     parser.add_argument("--assist", action="store_true", help="try local Ollama on unread questions")
     parser.add_argument("--local", action="store_true", help="allow open conversation via local Ollama")
+    parser.add_argument("--facts", type=Path, help="load a local JSON source of constant rates")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
     legacy = args.legacy or args.checkpoint is not None
+    if legacy and args.facts:
+        parser.error("--facts requires the conversational reader")
     if legacy and (args.compare or args.assist or args.local):
         parser.error("--compare, --assist and --local require the conversational reader")
     if legacy:
@@ -243,7 +246,14 @@ def main():
         torch.set_num_threads(2)
     if not legacy:
         from dialogue import Chat
-        session = Chat(compare=args.compare, assist=args.assist, local=args.local)
+        book = None
+        if args.facts:
+            from external_rates import Book
+            try:
+                book = Book.load(args.facts)
+            except (OSError, ValueError, RecursionError) as exc:
+                parser.error(f"Cannot load rates: {exc}")
+        session = Chat(compare=args.compare, assist=args.assist, local=args.local, book=book)
     elif not (args.checkpoint or CHECKPOINT).is_file():
         if args.checkpoint and args.checkpoint != CHECKPOINT:
             parser.error("checkpoint not found")

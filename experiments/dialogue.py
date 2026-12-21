@@ -22,6 +22,7 @@ from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
 from quantity_chat import Session as WordProblems
 from reference_chat import References
+from source_chat import Session as SourceSession
 from rate_scenario import Scenario
 from scale_chat import explain
 from scale_reader import VERBS
@@ -61,9 +62,10 @@ class Answer:
 
 
 class Chat:
-    def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS):
+    def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None):
         self.local = local
         self.weights = weights
+        self.book = book
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
         self.edit_reader = None
         self.edit_status = ("no checkpoint" if not self.edit_weights.is_file() else
@@ -84,6 +86,7 @@ class Chat:
         self.rates = QuantityMemory()
         self.problems = WordProblems(self.weights.parent)
         self.references = References(self.weights.parent)
+        self.source = SourceSession(self.book, self.weights.parent) if self.book else None
         self.scenario = None
         self.recent = []
         self.basis = ""
@@ -103,8 +106,13 @@ class Chat:
             self.reader = "loaded"
 
     def welcome(self):
-        return ("Hi, I'm Corollary. What's on your mind? Type 'help' for ideas.\n" +
-                (LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."))
+        message = ("Hi, I'm Corollary. What's on your mind? Type 'help' for ideas.\n" +
+                   (LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."))
+        if self.book:
+            row = self.book.rates[0]
+            message += (f"\nI have {len(self.book.rates)} rates from {self.book.source}. "
+                        f"Try asking how many {row.resource} for {row.per} {row.item}.")
+        return message
 
     def _memory(self):
         facts = [self.identity.summary(), self.rates.summary()]
@@ -354,6 +362,12 @@ class Chat:
             if self.scenario:
                 return Answer("I have a hypothetical example, but I don't have a report of what you actually did.")
             return Answer("I don't have that trip yet. What was your average rate and for how long?")
+        sourced = self.source and self.source.reply(raw, self.scale.compare)
+        if sourced:
+            self.scale.interrupt()
+            self.problems.interrupt()
+            self.scenario = None
+            return Answer(*sourced)
         if self._scaling(key):
             if key not in {"compare", "laws", "formulas", "what formulas do you know"}:
                 self.scenario = None
@@ -383,6 +397,8 @@ class Chat:
 
     def reply(self, text):
         self.references.last = None
+        if self.source:
+            self.source.last = None
         raw = text.strip()
         key = " ".join(raw.casefold().replace("’", "'").strip(" .?!").split())
         if key in {"reset", "start over", "clear", "forget everything"}:
@@ -391,6 +407,8 @@ class Chat:
             self._clear()
             return "I've cleared this chat, including your details and our examples."
         if not key or len(raw) > 600 or any(not c.isprintable() and not c.isspace() for c in raw):
+            if self.source:
+                self.source.active = None
             self.identity.reply("")
             self.rates.interrupt()
             self.scale.interrupt()
@@ -398,6 +416,8 @@ class Chat:
             return "Please send one short message at a time."
         preview = self._preview(raw)
         answer = self._route(raw, key)
+        if self.source and not WHY.fullmatch(key):
+            self.source.active = self.source.last
         self.basis = answer.basis
         # A model's tentative interpretation cannot become its own evidence.
         spoken = "" if self.references.last else answer.text.removeprefix("Local · ")
