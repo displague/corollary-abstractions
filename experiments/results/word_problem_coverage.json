@@ -1,0 +1,99 @@
+{
+  "all_required": {
+    "mile_and_day": [
+      "mile",
+      "day"
+    ],
+    "rate_and_duration": [
+      "rate",
+      "duration"
+    ],
+    "rate_duration_correction": [
+      "rate",
+      "duration",
+      "correction"
+    ],
+    "rate_duration_half": [
+      "rate",
+      "duration",
+      "half"
+    ]
+  },
+  "deduplication": "SHA-256 of unmodified nonblank UTF-8 text",
+  "heuristics": {
+    "correction": "\\b(?:scratch that|i meant|i mean|make that|never mind|actually)\\b",
+    "day": "\\bdays?\\b",
+    "duration": "\\b(?:[0-9]+(?:\\.[0-9]+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\\s+(?:minute|hour|day|week|month|year)s?\\b",
+    "half": "\\b(?:half|halves|1/2)\\b|\u00bd",
+    "mile": "\\bmiles?\\b",
+    "rate": "\\b(?:(?:per|a|an|each|every)\\s+(?:minute|hour|day|week|month|year)|hourly|daily|weekly|monthly|yearly|mph)\\b"
+  },
+  "hf-goedel-pset-v1": {
+    "blank_or_null": 0,
+    "by_row": {
+      "correction": 1394,
+      "day": 42810,
+      "duration": 78456,
+      "half": 32612,
+      "mile": 14420,
+      "mile_and_day": 1821,
+      "rate": 56712,
+      "rate_and_duration": 27519,
+      "rate_duration_correction": 102,
+      "rate_duration_half": 1910
+    },
+    "by_unique_text": {
+      "correction": 857,
+      "day": 26555,
+      "duration": 49259,
+      "half": 19622,
+      "mile": 9131,
+      "mile_and_day": 1131,
+      "rate": 35330,
+      "rate_and_duration": 17102,
+      "rate_duration_correction": 65,
+      "rate_duration_half": 1196
+    },
+    "derived_ids_with_nonblank_text": 2048,
+    "derived_sample_ids": 2048,
+    "field": "informal_statement",
+    "repeated_nonblank_rows": 693346,
+    "revision": "79fc4fbe87b4c694a941bc63ad92dc38d39d41db",
+    "rows": 1732594,
+    "unique_nonblank": 1039248
+  },
+  "hf-openai-gsm8k": {
+    "blank_or_null": 0,
+    "by_row": {
+      "correction": 12,
+      "day": 1036,
+      "duration": 1786,
+      "half": 963,
+      "mile": 276,
+      "mile_and_day": 67,
+      "rate": 1509,
+      "rate_and_duration": 870,
+      "rate_duration_correction": 3,
+      "rate_duration_half": 81
+    },
+    "by_unique_text": {
+      "correction": 12,
+      "day": 1036,
+      "duration": 1786,
+      "half": 963,
+      "mile": 276,
+      "mile_and_day": 67,
+      "rate": 1509,
+      "rate_and_duration": 870,
+      "rate_duration_correction": 3,
+      "rate_duration_half": 81
+    },
+    "field": "question",
+    "repeated_nonblank_rows": 0,
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "rows": 7473,
+    "unique_nonblank": 7473
+  },
+  "scope": "Training text only. Case-insensitive keyword counts, not semantic labels.",
+  "shared_unique_texts": 7146
+}

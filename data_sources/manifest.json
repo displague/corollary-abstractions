@@ -305,6 +305,25 @@
       ]
     },
     {
+      "id": "hf-openai-gsm8k",
+      "group": "word-problems",
+      "url": "https://huggingface.co/datasets/openai/gsm8k",
+      "hf_repo": "openai/gsm8k",
+      "hf_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "archive_subdir": "gsm8k",
+      "access": "hf-dataset",
+      "license": "MIT (OpenAI GSM8K)",
+      "purpose": "English word problems and worked solutions. Aggregate coverage on the main training split only. Leave test untouched. These are not labels for conversational edits.",
+      "files": [
+        {
+          "filename": "main/train-00000-of-00001.parquet",
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+          "size_bytes": 2306545,
+          "row_count": 7473
+        }
+      ]
+    },
+    {
       "id": "hf-goedel-pset-v1",
       "group": "ingest-formal",
       "url": "https://huggingface.co/datasets/Goedel-LM/Goedel-Pset-v1",
