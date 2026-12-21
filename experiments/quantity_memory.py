@@ -10,6 +10,11 @@ Predictions before running the controls:
   how far someone ran in a particular hour.
 * A comparison, another person or a rejected plan must never silently change
   a rate. A hypothetical result may answer a question without rewriting it.
+
+After the first dialogue evaluation, before rerunning the reading and cycling
+examples: predict that a qualified rejection blocks the estimate on recall.
+A named activity should outlast a topic shift, even with two distance records.
+Conversions in explanations should use exactly the same fraction as the total.
 """
 
 from dataclasses import dataclass
@@ -41,18 +46,30 @@ _RATE = re.compile(
 _SPAN = re.compile(rf"(?:for |over |in |after )?(?:the )?(?:last |past )?"
                    rf"(?P<n>{_NUM})\s*(?P<time>{_TIME})(?: now| straight| so far)?")
 _SPEAKER = re.compile(
-    r"^(?:i(?:'m| am) (?:a )?(?:distance |long[ -]distance )?"
+    r"^(?:(?P<period>today|yesterday|last night|this (?:morning|afternoon|evening)),? )?"
+    r"(?:i(?:'m| am) (?:a )?(?:distance |long[ -]distance )?"
     r"(?:runner|walker|cyclist|reader|driver) (?:that |who |and i )?|"
     r"(?:i |i've |i'm |i am |i have )(?:(?:have |'ve )?been )?)"
     r"(?P<mode>can |could |usually |typically |normally |actually |only |"
     r"want to |aim to |plan to |hope to |(?:am )?going to |will |did )?"
     rf"(?P<verb>{'|'.join(_VERBS)})\b(?: at(?: a (?:rate|pace) of)?)? ?")
 _QUESTION = re.compile(
-    r"(?:how far|how many (?:miles|kilometres|kilometers|pages)|"
+    r"(?:how far|how much(?= (?:did|have) i (?:get through|gotten through|read|cover))|"
+    r"how many (?:miles|kilometres|kilometers|pages)|"
     r"what(?:'s| is| was| about) (?:my |the )?(?:total )?(?:distance|mileage|total|page count))"
-    r"(?: (?:have|did|do|can|could|would|will) i (?:have )?(?:travelled|traveled|travel|"
+    r"(?: (?:have|did|do|can|could|would|will|can you (?:say|tell|confirm)(?: that)?) i "
+    r"(?:actually |really )?(?:have )?(?:travelled|traveled|travel|get through|gotten through|"
     rf"covered|cover|gone|go|get|{'|'.join(_VERBS)}))?"
     r"(?: in total| altogether| total| so far| then| now)?")
+_RETURN = re.compile(
+    rf"(?:back|returning|going back) to (?:the |my )?(?:(?:bike|bicycle) (?=ride))?"
+    rf"(?P<activity>{'|'.join(_VERBS)})(?: session)?[.,: ]+"
+    r"(?P<question>.+)")
+_REJECTION = re.compile(
+    r"(?:(?:no|nope|actually)[, .]+)?i (?:"
+    r"(?:didn't|did not) (?:keep|maintain|match) (?:my usual|that|the same) (?:pace|rate|speed)|"
+    rf"(?:went|was|{'|'.join(_VERBS)}) (?:slower|faster|more slowly|more quickly)"
+    r"(?: than (?:usual|normal|that))?)")
 _EDIT = re.compile(r"^(?:actually|sorry|correction|i meant|make that|no)[ ,:]+(?:it was |i meant |make that )?")
 _IF = re.compile(r"^(?:what if |if |suppose |say |what about |how about )")
 # Do not translate days into hours of activity.
@@ -93,13 +110,30 @@ class Span:
     unit: str
 
     def __str__(self):
+        if self.value < 1:
+            fraction = "half" if self.value == Fraction(1, 2) else f"{self.value} of"
+            article = "an" if self.unit == "hour" else "a"
+            return f"{fraction} {article} {self.unit}"
         return _value(self.value, self.unit)
 
 
-def total(rate, span):
+def _periods(rate, span):
     if (rate.per in {"day", "week"}) != (span.unit in {"day", "week"}):
         return None
-    return rate.value * span.value * _SCALE[span.unit] / _SCALE[rate.per]
+    return span.value * Fraction(_SCALE[span.unit], _SCALE[rate.per])
+
+
+def total(rate, span):
+    periods = _periods(rate, span)
+    return None if periods is None else rate.value * periods
+
+
+def _explain(rate, span, units):
+    if rate.per == span.unit:
+        return f"I multiplied {rate} by {span} to get {units}."
+    periods = _periods(rate, span)
+    converted = Span(periods, rate.per)
+    return f"{span} is {converted}. At {rate}, {rate.value} × {periods} = {units}."
 
 
 def _kind(head):
@@ -112,11 +146,13 @@ def _kind(head):
         return "goal"
     if mode in {"usually", "typically", "normally"}:
         return "usual"
+    if head["period"] in {"yesterday", "last night"}:
+        return "reported"
     if mode in {"actually", "did"} or head["verb"] in {
         "ran", "walked", "hiked", "jogged", "rode", "ridden", "drove", "driven", "cycled", "biked",
     }:
         return "reported"
-    return "usual"
+    return "estimate" if head["period"] else "usual"
 
 
 @dataclass(frozen=True)
@@ -156,7 +192,7 @@ def _compatible(topic, question):
     """A named activity and a named unit, when present, must both fit."""
     if _activity(question) not in {None, topic}:
         return False
-    if "page" in question:
+    if "page" in question or "through" in question:
         return topic == "reading"
     if re.search(r"\b(?:distance|mileage|far|miles|travel\w*|kilomet\w+)\b", question):
         return topic != "reading"
@@ -178,6 +214,10 @@ class QuantityMemory:
 
     def why(self):
         return self._explanation
+
+    def current(self) -> tuple[str | None, Record]:
+        """Return the last stored activity, excluding uncommitted projections."""
+        return self._last, self._records.get(self._last, Record())
 
     def scaled(self, factor: Fraction, *, distance_only=False):
         """Project a total in its own units. This never changes a personal fact."""
@@ -223,7 +263,6 @@ class QuantityMemory:
 
     def _answer(self, topic, record, *, hypothetical=False, question=False):
         rate, span = record.rate, record.span
-        self._explanation = ""
         # A clarification can concern an uncommitted rate on another topic.
         self._waiting = None if hypothetical else (topic, record)
         if not rate:
@@ -241,9 +280,13 @@ class QuantityMemory:
         if n is None:
             return f"I have {rate}. How many {rate.per}s should I count?"
         if record.disputed:
-            return f"How much did you actually average per {rate.per}?"
+            unknown = "how many pages you actually read" if rate.unit == "page" else "how far you actually went"
+            self._explanation = "You ruled out that rate. The duration alone can't tell me the total."
+            if question:
+                return f"I don't know {unknown}. {self._explanation}"
+            return f"I don't know {unknown}. What was your average per {rate.per}?"
         units = _value(n, rate.unit)
-        self._explanation = f"I multiplied {rate} by {span} to get {units}."
+        self._explanation = _explain(rate, span, units)
         if hypothetical:
             return f"At {rate} for {span}, that would be {units}."
         if record.confirmed:
@@ -259,6 +302,7 @@ class QuantityMemory:
         return f"If you averaged {rate}, you'd have {verb} {units} in {span}. Was that your actual average?"
 
     def reply(self, text):
+        self._explanation = ""
         text = " ".join(text.casefold().replace("’", "'").split())
         asks = text.endswith("?")
         text = text.replace("i'll ", "i will ").rstrip(" .?!")
@@ -266,21 +310,25 @@ class QuantityMemory:
             return None
         pending, waiting = self.pending, self._waiting
         self.interrupt()
-        if pending and not asks and text in {
-            "yes", "yeah", "y", "that's right", "correct", "i did", "no", "n", "nope",
-        }:
-            topic = self._last
-            record = self._records[topic]
-            if text in {"no", "n", "nope"}:
-                self._records[topic] = Record(record.rate, record.span, disputed=True)
-            else:
-                self._records[topic] = Record(record.rate, record.span, True)
-            return self._answer(topic, self._records[topic])
+        if pending and not asks:
+            topic, record = self.current()
+            rejected = text in {"no", "n", "nope"} or bool(
+                _REJECTION.fullmatch(text) and _activity(text) in {None, topic})
+            if rejected or text in {"yes", "yeah", "y", "that's right", "correct", "i did"}:
+                answer = Record(record.rate, record.span, confirmed=not rejected, disputed=rejected)
+                self._records[topic] = answer
+                return self._answer(topic, answer)
 
+        # Only accept a return cue with an explicit activity and a whole question.
+        recall = _RETURN.fullmatch(text)
+        if recall:
+            text = recall["question"]
+            if not _QUESTION.fullmatch(text):
+                return None
         phrase = text
         question = None
         # A suffix question and a single statement form one observation.
-        parts = re.split(r"(?:[,;.] +| +)(?:so |and )?(?=how (?:far|many) |what(?:'s| is| was) )", text)
+        parts = re.split(r"(?:[,;.] +| +)(?:so |and )?(?=how (?:far|many|much) |what(?:'s| is| was) )", text)
         if len(parts) <= 2 and (match := _QUESTION.match(parts[-1])):
             rest = parts[-1][match.end():].strip(" ,")
             if rest and not _SPAN.fullmatch(rest):
@@ -288,7 +336,7 @@ class QuantityMemory:
             phrase = " ".join([*parts[:-1], rest]).strip()
             question = match[0]
         if question and not phrase:
-            topic = self._topic(question)
+            topic = _VERBS[recall["activity"]] if recall else self._topic(question)
             if topic and not _compatible(topic, question):
                 return "Which activity should I use?"
             if topic is None and self._records:
@@ -331,6 +379,15 @@ class QuantityMemory:
             hypothetical = True
         if asks and not question:
             hypothetical = True
+        if head and head["period"]:
+            # A fresh time cue starts another interval. Keep a general habit
+            # available, but never borrow a specific observation or its status.
+            pending = False
+            if rate and not span and old.span:
+                return self._answer(topic, Record(rate), hypothetical=hypothetical, question=True)
+            if not rate and old.rate and old.rate.kind not in {"usual", "ability", "goal"}:
+                return self._answer(topic, Record(span=span), hypothetical=hypothetical)
+            old = Record(old.rate)
         if rate and not head and (pending or old.disputed):
             rate = Rate(rate.value, rate.unit, rate.per, "reported")
         reported = (rate and rate.kind == "reported" and (span or old.span)
