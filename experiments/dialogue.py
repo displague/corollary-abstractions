@@ -20,6 +20,7 @@ import local_dialogue
 from natural_chat import Conversation, UNDO, describe_change, plan
 from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
+from quantity_chat import Session as WordProblems
 from rate_scenario import Scenario
 from scale_chat import explain
 from scale_reader import VERBS
@@ -80,6 +81,7 @@ class Chat:
         self.identity = Identity()
         self.comparison = None
         self.rates = QuantityMemory()
+        self.problems = WordProblems(self.weights.parent)
         self.scenario = None
         self.recent = []
         self.basis = ""
@@ -137,6 +139,7 @@ class Chat:
         return (f"I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
                 f"{tiny} The tiny reader only connects changes to inputs. "
                 f"Plan edit preview in compare mode ({self.edit_status}). "
+                f"Word problem readers ({self.problems.status}) can misinterpret the quantities. "
                 f"Local conversation is {'enabled' if self.local else 'off'}. "
                 f"Local formula assistance is {'enabled' if self.scale.assist else 'off'}. "
                 "I keep this session in memory until you reset or exit.")
@@ -246,6 +249,7 @@ class Chat:
         if identity:
             if self.identity.forgetting:
                 self.recent.clear()
+                self.problems.interrupt()
             return Answer(identity, "I'm using names and preferences from this session.")
         if WHY.fullmatch(key):
             return Answer(self.basis or "I don't have a calculation or source for that turn.", self.basis)
@@ -256,6 +260,8 @@ class Chat:
         if person:
             return person
         if key in {"what were we talking about", "where were we", "what were we working on"}:
+            if self.problems.problem:
+                return Answer(self.problems.summary())
             if self.scenario:
                 return Answer(f"We were considering {self.scenario.topic}. " + self.scenario.current.describe(),
                               self.scenario.current.explain())
@@ -328,6 +334,7 @@ class Chat:
         trip = key in {"how far would that be", "how about my distance"}
         amount = self.rates.reply("what about my distance?" if trip else raw)
         if amount:
+            self.problems.interrupt()
             self.scale.interrupt()
             self.scenario = Scenario(*self.rates.projection) if self.rates.projection else None
             if self.scenario or self.rates.current()[1] is not before or not self.rates.why():
@@ -347,10 +354,16 @@ class Chat:
         if self._scaling(key):
             if key not in {"compare", "laws", "formulas", "what formulas do you know"}:
                 self.scenario = None
+                self.problems.interrupt()
             return self._calculate(raw, key)
         self.scale.interrupt()
         if key in {"yes", "yeah", "y", "no", "nope", "n", "correct", "that's right", "neither"}:
             return Answer("I'm not waiting for confirmation. What did you have in mind?")
+        word = self.problems.reply(raw, compare=self.scale.compare, local=self.local,
+                                   history=self.recent, context=self._memory())
+        if word:
+            self.scenario = None
+            return Answer(*word)
         if self.local:
             reply = local_dialogue.respond(raw, self.recent, self._memory())
             if reply:
