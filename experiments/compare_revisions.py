@@ -132,6 +132,12 @@ def choices(text, changes, rows, trained):
     return actual, " ".join(seq), seq in rows or flip(seq) in rows
 
 
+class FrozenConversation(Conversation):
+    """Reproduce the chat before the post-study multiplier guard."""
+    def _scope(self, text, active):
+        return None, None, True
+
+
 def experiment(folder, capture_path):
     rows = tiny.examples()
     trained, files, assets = {}, {}, {}
@@ -155,7 +161,7 @@ def experiment(folder, capture_path):
         for seed, binder in binders.items():
             for recover in (False, True):
                 mode = ("preview" if recover else "base") + seed
-                status, reply = chat(Conversation(binder, recover=recover), text, target, start)
+                status, reply = chat(FrozenConversation(binder, recover=recover), text, target, start)
                 sessions[mode] = [status, reply]
         report[key] = dict(text=text, target=target, blind=judged, cues=cues, seen=seen,
                            offers=offers, local=captured[key]["status"], sessions=sessions)

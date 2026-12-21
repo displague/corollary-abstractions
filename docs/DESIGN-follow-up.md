@@ -88,3 +88,22 @@ Report any overlap after role reversal as well as literal matching.
 Save each seed separately. The default session will initially try
 only the rule for a confirmation after failed interpretation. Evaluate
 the small model independently before any deployment decision.
+
+## After the frozen C and D comparison
+
+`336d411` records both wrong direct answers and the three unsafe
+offers. Treat C and D as development data from here on. Keep the
+comparison reproducible. Test a guard that sees the words before
+the shared scanner discards which value or clause an amount refers to.
+Expect it to block both wrong direct answers and improve coverage by
+confirmation. Regressions on the earlier turns count against it.
+
+After committing the guard, ask one more independent AI writer for
+eight follow-ups each for force (mass tripled, acceleration doubled)
+and triangle area (base doubled, height tripled). Include two definite
+withdrawals per input, two unclear requests and two different tasks per
+group. Compare frozen preview and guarded chat for each released seed
+using the same author-intent and accepted-plan test. Record errors even
+if the two readers agree. Expect at least one more confirmed correct
+withdrawal without any new wrong answers or offers. A tie or an error
+means this extra sample does not establish a gain. No training on it.

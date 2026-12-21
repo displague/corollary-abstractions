@@ -206,6 +206,51 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(s.steps[-1].factor, Fraction(24, 25))
         self.assertEqual(s.episode.named, {"length": Fraction(6, 5), "width": Fraction(4, 5)})
 
+    def test_revised_base_and_conflicting_restoration_need_clarification(self):
+        s = self.chat
+        old = s.last
+        for text in ("Cut the new mass in half and leave speed alone",
+                     "Double that revised speed",
+                     "Keep mass doubled but go back to the original speed",
+                     "Return to the original speed and original mass"):
+            self.assertIn("?", s.reply(text))
+            self.assertIs(s.last, old)
+            self.assertIsNone(s.pending)
+
+    def test_restored_and_exclusive_clauses_get_the_same_preview(self):
+        s = self.chat
+        s.reply("Call the mass payload")
+        for text in ("All we did was double speed",
+                     "Keep speed doubled but go back to the original payload",
+                     "Just double speed. Ignore what I said about tripling payload"):
+            self.assertIn("put mass back", s.reply(text))
+            self.assertEqual(s.steps[-1].factor, 12)
+            self.assertEqual(s.pending.changes, {"speed": 2})
+            s.reply("no")
+
+    def test_guard_protects_the_full_plan_on_inspected_turns(self):
+        from compare_revisions import cases, chat
+        import natural_rules
+        from natural_chat import Conversation
+        for key, text, target, start in cases():
+            if key in {"c1", "c8", "c16", "d12", "d23"}:
+                result, _ = chat(Conversation(natural_rules), text, target, start)
+                self.assertEqual(result, "miss" if key in {"c1", "c16"} else "confirmed", key)
+
+    def test_original_is_also_a_multiplier_base_and_can_refer_to_a_new_output(self):
+        s = self.chat
+        start = "What happens to speed if distance triples and time doubles?"
+        s.reply(start)
+        s.reply("Tell me the original distance")
+        self.assertIsNone(s.pending)
+        s.reply("What happens if I increase the original distance by a third?")
+        self.assertEqual(s.steps[-1].factor, Fraction(2, 3))
+        s.reply(start)
+        s.reply("What happens to kinetic energy if I triple distance and keep the original time?")
+        self.assertIsNone(s.pending)
+        self.assertEqual(s.last.output, "kinetic energy")
+        self.assertEqual(s.steps[-1].factor, 9)
+
     def test_unresolved_asks_and_alias_reuses_reference(self):
         s = self.chat
         history = s.episode.history

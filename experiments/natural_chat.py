@@ -365,12 +365,30 @@ class Conversation(Session):
                 self.episode.accept(step.changes)
             return answer
         before = self.last
+        active = self.episode.named
+        fresh = not (withdrawing or pending or options or partial)
+        eligible = False
+        if len(active) == 2:
+            question, name, eligible = self._scope(text, active)
+            if question:
+                return question
+            if name:
+                if not fresh:
+                    return self._ask_which()
+                return self._preview(name, "Which change should I undo?")
         response = self._ask(text)
         if (self.recover and before is not None and self.last is before
-                and not (self.pending or self.options or self.partial or withdrawing or pending or options or partial)
-                and len(self.episode.named) == 2 and not RETAIN.search(text)):
+                and fresh and not (self.pending or self.options or self.partial)
+                and len(active) == 2 and eligible and not RETAIN.search(text)):
             return self._recover_edit(text, response)
         return response
+
+    def _scope(self, text, active):
+        from revision_scope import inspect, eligible
+        if not eligible(text, self.lexicon, self.library, self.last.output, active):
+            return None, None, False
+        question, name = inspect(text, active, self.lexicon)
+        return question, name, True
 
     def _recover_edit(self, text, original):
         """After a decline, offer at most one subtraction from the accepted map."""
@@ -385,7 +403,9 @@ class Conversation(Session):
         role = rule(cues)
         if role is None:
             return original
-        name = list(active)["ab".index(role)]
+        return self._preview(list(active)["ab".index(role)], original)
+
+    def _preview(self, name, original):
         remaining = self.episode.preview_withdrawal(self.episode.resolve(name))
         proposed = Reading(self.last.output, remaining)
         try:
