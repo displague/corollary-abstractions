@@ -133,7 +133,7 @@ def apply(program, history):
                 return None
             current = history[-2]
         elif role == "off":
-            current = replace(current, rest_every=int(literal), first_off=0)
+            current = replace(current, rest_every=int(literal), rest_start_day=0)
         elif role in {"rate", "span"}:
             field = getattr(current, role)
             field = replace(field, value=field.value * Fraction(literal))

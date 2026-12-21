@@ -84,7 +84,7 @@ class Schedule:
     rate: Rate
     span: Span
     rest_every: int = 0
-    first_off: int = 0
+    rest_start_day: int = 0
 
     def days_off(self):
         if not self.rest_every:
@@ -94,7 +94,7 @@ class Schedule:
         days = self.span.value * (7 if self.span.unit == "week" else 1)
         if days.denominator != 1:
             raise ValueError("How many whole calendar days should I count for the rest schedule?")
-        first = self.first_off or self.rest_every
+        first = self.rest_start_day or self.rest_every
         return max(0, 1 + (days - first) // self.rest_every)
 
     def amount(self):
@@ -109,7 +109,7 @@ class Schedule:
             return f"At {self.rate} for {self.span}, that would be {value}."
         days = self.span.value * (7 if self.span.unit == "week" else 1)
         off = self.days_off()
-        return (f"Taking a full day off every {_value(self.rest_every, 'day')} starting on day {self.first_off or self.rest_every} "
+        return (f"Taking a full day off every {_value(self.rest_every, 'day')} starting on day {self.rest_start_day or self.rest_every} "
                 f"leaves {_value(days - off, 'active day')} out of {days} ({_value(off, 'day')} off). "
                 f"At {self.rate}, that would be {value}.")
 
@@ -118,7 +118,7 @@ class Schedule:
             return f"I used {self.rate} for {self.span} to get {_value(self.amount(), self.rate.unit)}."
         days = self.span.value * (7 if self.span.unit == "week" else 1)
         off = self.days_off()
-        return (f"I counted every {self.rest_every} days from day {self.first_off or self.rest_every}. "
+        return (f"I counted every {self.rest_every} days from day {self.rest_start_day or self.rest_every}. "
                 f"{days} − {off} = {days-off} active days. "
                 f"{days-off} × {self.rate.value} = {_value(self.amount(), self.rate.unit)}.")
 
@@ -165,12 +165,12 @@ class Scenario:
                                      "Start the new rate with 'What if'.")
                 body = new_text
         if body == "every other day" and action["verb"]:
-            updates = {"rest_every": 2, "first_off": 0}
+            updates = {"rest_every": 2, "rest_start_day": 0}
         elif match := _EVERY.fullmatch(body):
-            updates = {"rest_every": _interval(match[1] or match[2]), "first_off": int(start[1]) if start else 0}
+            updates = {"rest_every": _interval(match[1] or match[2]), "rest_start_day": int(start[1]) if start else 0}
         elif body in {"no breaks", "no days off", "no rest days", "every day", "without breaks",
                       "skip the breaks", "scratch the breaks", "drop the rest days"}:
-            updates = {"rest_every": 0, "first_off": 0}
+            updates = {"rest_every": 0, "rest_start_day": 0}
         elif (pace := _PACE.fullmatch(body)) or re.fullmatch(
                 r"(?:(?:back to|at|use) )?(?:the |my )?(?:original|full|normal) (?:pace|rate|speed|daily distance)", body):
             source = self.history[0] if not pace or re.search(r"\b(original|normal|usual)\b", body) else old

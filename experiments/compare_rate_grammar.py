@@ -29,7 +29,7 @@ def state(plan):
     if plan is None:
         return None
     return [str(plan.rate.value), plan.rate.unit, plan.rate.per, str(plan.span.value),
-            plan.span.unit, plan.rest_every, plan.first_off]
+            plan.span.unit, plan.rest_every, plan.rest_start_day]
 
 
 def target(program):
