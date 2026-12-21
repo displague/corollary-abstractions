@@ -3,7 +3,7 @@
 from fractions import Fraction
 import unittest
 
-from experiments.quantity_memory import QuantityMemory
+from experiments.quantity_memory import QuantityMemory, Record
 
 
 ABILITY = "I'm a distance runner that can run 20 miles per day."
@@ -186,3 +186,109 @@ class QuantityMemoryTests(unittest.TestCase):
         chat.reply("What about my distance?")
         self.assertIsNone(chat.reply("yes?"))
         self.assertEqual(before, chat.summary())
+
+    def test_rejected_reading_estimate_stays_unknown(self):
+        chat = self.chat
+        chat.reply("I usually read 18 pages an hour.")
+        answer = chat.reply("This morning I read for half an hour. How much did I get through?")
+        self.assertIn("If", answer)
+        self.assertIn("9 pages", answer)
+        self.assertIn("half an hour", answer)
+        self.assertIn("don't know", chat.reply("No, I went slower than usual."))
+        self.assertFalse(chat.pending)
+        self.assertIsNone(chat.scaled(Fraction(3)))
+        for question in ("How many pages can you say I actually read?",
+                         "How many pages did I really read?", "What's my page count?"):
+            answer = chat.reply(question)
+            self.assertIn("don't know", answer)
+            self.assertNotIn("9 pages", answer + chat.why())
+        self.assertIn("That's 6 pages", chat.reply("12 pages an hour"))
+
+    def test_qualified_rejections_apply_only_to_an_active_estimate(self):
+        for refusal in ("No, I walked faster than usual.", "I went more slowly.",
+                        "I didn't keep that pace."):
+            with self.subTest(refusal):
+                chat = QuantityMemory()
+                chat.reply("I normally walk 4 miles an hour")
+                estimate = chat.reply("Yesterday, I walked for 30 minutes. How far did I go?")
+                self.assertIn("2 miles", estimate)
+                self.assertIn("don't know", chat.reply(refusal))
+                self.assertNotIn("2 miles", chat.reply("How far did I actually walk?"))
+                self.assertIn("That's 3 miles", chat.reply("6 mph"))
+
+    def test_return_to_a_specific_trip_and_explain_clock_conversion(self):
+        chat = self.chat
+        chat.reply("I cycled at 16 km per hour for 45 minutes.")
+        self.assertIsNone(chat.reply(
+            "Switching gears, if I double a circle's radius, what happens to its area?"))
+        self.assertIn("12 km", chat.reply("Back to the bike ride. How far did I go?"))
+        for term in ("16 km per hour", "45 minutes", "3/4 of an hour", "12 km"):
+            self.assertIn(term, chat.why())
+        chat.reply("I walked at 3 mph for 90 minutes.")
+        self.assertIn("3/2 hours", chat.why())
+        self.assertIn("12 km", chat.reply("Returning to my cycling, how far did I get?"))
+        self.assertIn("9/2 miles", chat.reply("Back to my walk. What was my distance?"))
+
+    def test_calendar_conversion_explanation(self):
+        chat = self.chat
+        self.assertIn("40 miles", chat.reply("I ran 20 miles a week for 14 days"))
+        for term in ("14 days", "2 weeks", "40 miles"):
+            self.assertIn(term, chat.why())
+        chat.reply("I read 10 pages a day for 7 days.")
+        self.assertIn("70 pages", chat.why())
+        chat.reply("I read 1/0 pages per day.")
+        self.assertEqual("", chat.why())
+
+    def test_decline_other_people_and_unrelated_additions(self):
+        for message in (
+            "No, I cycled slower than usual.", "No, my aunt read more slowly.",
+            "This evening my friend read for an hour. How much did I get through?",
+            "This morning I read for two hours and walked home. How much did I get through?",
+            "Back to my sister's bike ride. How far did I go?",
+            "Back to my reading. How many pages did they read?",
+            "Back to my reading. I read 12 pages per hour for two hours.",
+            "Back to the walk. How far did I get?",
+            "How much did I pay?", "How much?", "I didn't keep that pace at the office.",
+        ):
+            with self.subTest(message):
+                chat = QuantityMemory()
+                chat.reply("I normally read 15 pages an hour")
+                chat.reply("I read for 2 hours")
+                original = chat.summary()
+                self.assertIsNone(chat.reply(message))
+                self.assertEqual(original, chat.summary())
+                self.assertIsNone(chat.reply("I went slower than usual."))
+
+    def test_current_is_the_last_stored_activity(self):
+        chat = self.chat
+        self.assertEqual((None, Record()), chat.current())
+        chat.reply("I walked at 3 mph for 40 minutes")
+        topic, record = chat.current()
+        self.assertEqual("walking", topic)
+        self.assertEqual(40, record.span.value)
+        self.assertTrue(record.confirmed)
+        before = chat.summary()
+        chat.reply("If I biked at 4 mph for 2 hours, how far would I go?")
+        self.assertEqual((topic, record), chat.current())
+        self.assertEqual(before, chat.summary())
+        self.assertIsNone(chat.reply("yes"))
+
+    def test_new_dated_rate_does_not_answer_a_previous_question(self):
+        for state in ("pending", "confirmed", "disputed"):
+            with self.subTest(state):
+                chat = QuantityMemory()
+                chat.reply("I can drive 50 mph.")
+                chat.reply("Today I drove for 2 hours.")
+                if state != "pending":
+                    chat.reply("yes" if state == "confirmed" else "no")
+                before = chat.current()
+                self.assertIn("How long", chat.reply("Yesterday I drove 30 mph."))
+                self.assertEqual(before, chat.current())
+                self.assertFalse(chat.pending)
+                self.assertIn("30 miles in 1 hour", chat.reply("one hour"))
+
+    def test_new_dated_duration_does_not_reuse_a_dated_rate(self):
+        chat = self.chat
+        chat.reply("Yesterday I read 16 pages per hour for 3 hours.")
+        self.assertIn("average", chat.reply("This morning I read for one hour."))
+        self.assertNotIn("16 pages", chat.why())
