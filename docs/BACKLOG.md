@@ -5,6 +5,27 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — learn a concept in a conversation.** [The second
+  comparison](DESIGN-concept-chat.md) recovered 11/24 definitions
+  but only three full exchanges. Run a new set by different writers,
+  with event reports, quoted claims, hypothetical counts, unfamiliar
+  plural forms and two simultaneous referents. Test corrections
+  after a clarification. Preserve speaker and scope. Measure whether
+  a wrong interpretation changes memory even if the reply is vague.
+- **PARTIAL — pluggable chat readers.** Two capabilities are registered.
+  Before moving more readers, check incompatible inputs, latency,
+  false writes, previous skills and complete conversations as well
+  as model scores. Currently the evaluator supplies trusted evidence
+  and the selection changes only in that process. Verify provenance
+  before loading persistent promotion decisions in a future version.
+- **PARTIAL — nine local concept checkpoints.** All members of
+  `corollary-concept-readers.zip` match the report. SHA-256 is
+  `37c5c43d8ece5cfe2f649e44f9e9f6e18db3e83b69bfd20f661090bdc85888bb`.
+  These checkpoints include a vocabulary derived from the COCA sample
+  recorded for local research. Check redistribution terms before
+  publication or rebuild from a source cleared for redistribution.
+  Keep sample data out of git.
+
 - **PARTIAL — choose only supported operations.** In the
   [notebook trial](DESIGN-source-rates.md), every live direction
   also followed the nearest-unit control. That control proposed

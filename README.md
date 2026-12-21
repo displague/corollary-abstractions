@@ -2,6 +2,33 @@
 
 ## Talk to Corollary
 
+**Teach it a word offline.** On current main, with the
+[concept reader checkpoints](docs/DESIGN-concept-chat.md#reproduce)
+installed, try this in the same chat interface.
+
+```powershell
+python chat.py --concepts --compare
+```
+
+> A glippet is a container that holds twelve marbles.
+>
+> I have three glippets.
+>
+> Actually, each one contains only eight.
+>
+> What's a glippet?
+>
+> How much space is left?
+>
+> Why?
+
+The session distinguishes **36 spaces** from **24 marbles**, leaving
+**12 spaces**. The invented word lives in this chat. `reset` forgets
+it. This is an experiment with capacity definitions. On a fresh
+test it acquired 11/24 definitions and finished 3/24 conversations.
+It can misunderstand you or miss the definition altogether. No
+Ollama or online training is involved.
+
 For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.
 

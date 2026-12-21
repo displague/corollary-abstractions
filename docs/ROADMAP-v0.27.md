@@ -21,6 +21,15 @@ what was said to those records.
 
 ## Next experiments in order
 
+**Shipped on main as an experiment.** The [reader registry and
+concept trial](DESIGN-concept-chat.md) bind readers for source rates
+and new terms to the existing chat. Paired tests rejected a rate
+replacement and accepted reuse of explicit session references for
+concepts. On 24 fresh scripts that took complete conversations from
+one to three. All three came from the same set. Separate specialists
+remain available. Further work should test whether the system asks
+for the right clarification when an initial definition is missed.
+
 1. **Check the question against the evidence.** Distinguish finding
    a row from knowing what the user wants. Contrast plausible counts
    with time, price, color and ambiguous references, including after

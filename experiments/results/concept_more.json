@@ -1,0 +1,478 @@
+{
+  "c": [
+    {
+      "name": "mivlen",
+      "unit": "pears",
+      "capacity": 9,
+      "count": 4,
+      "fill": 6,
+      "turns": [
+        "At the orchard we call a basket that holds nine pears a mivlen.",
+        "I've got 4 mivlens in the shed.",
+        "I didn't pack them tight. There are six pears in each.",
+        "What did I tell you a mivlen was?"
+      ]
+    },
+    {
+      "name": "drospet",
+      "unit": "pens",
+      "capacity": 5,
+      "count": 3,
+      "fill": 2,
+      "turns": [
+        "A drospet is a roll with slots for 5 pens.",
+        "I keep three drospets in my desk.",
+        "As it happens, each roll has just two pens in it.",
+        "Remind me what a drospet is?"
+      ]
+    },
+    {
+      "name": "samflin",
+      "unit": "plates",
+      "capacity": 8,
+      "count": 5,
+      "fill": 7,
+      "turns": [
+        "If you're wondering about the word samflin, it's a rack that can take eight plates.",
+        "There are five samflins in my kitchen.",
+        "I just checked. I've put 7 plates on each rack.",
+        "Could you explain the word samflin to my guest?"
+      ]
+    },
+    {
+      "name": "zelvok",
+      "unit": "candles",
+      "capacity": 12,
+      "count": 2,
+      "fill": 8,
+      "turns": [
+        "A zelvok can hold up to 12 candles.",
+        "I have two zelvoks.",
+        "Actually, each has only eight.",
+        "What's a zelvok?"
+      ]
+    },
+    {
+      "name": "pevrit",
+      "unit": "balls",
+      "capacity": 6,
+      "count": 9,
+      "fill": 4,
+      "turns": [
+        "A mesh bag big enough for six balls is called a pevrit at our gym.",
+        "I own 9 pevrits now.",
+        "For today's game I put four balls in every bag.",
+        "What did I mean by pevrit?"
+      ]
+    },
+    {
+      "name": "talbek",
+      "unit": "batteries",
+      "capacity": 4,
+      "count": 8,
+      "fill": 3,
+      "turns": [
+        "The little case I call a talbek has room for four batteries.",
+        "I have 8 talbeks on hand for the trip.",
+        "They're all missing some. Each contains three batteries at the moment.",
+        "How would you define talbek?"
+      ]
+    },
+    {
+      "name": "zenpalt",
+      "unit": "seeds",
+      "capacity": 10,
+      "count": 7,
+      "fill": 3,
+      "turns": [
+        "Meet the zenpalt, a packet made to hold ten seeds.",
+        "Seven zenpalts are mine.",
+        "Make that 3 seeds per packet for the ones I've actually filled.",
+        "What is a zenpalt supposed to be?"
+      ]
+    },
+    {
+      "name": "velmip",
+      "unit": "keys",
+      "capacity": 7,
+      "count": 3,
+      "fill": 5,
+      "turns": [
+        "I use the word velmip for a holder with space for 7 keys.",
+        "I've got three velmips hanging up by the door.",
+        "Right now I've got 5 keys on each velmip.",
+        "Do you remember what a velmip is?"
+      ]
+    },
+    {
+      "name": "noshkel",
+      "unit": "cups",
+      "capacity": 8,
+      "count": 6,
+      "fill": 4,
+      "turns": [
+        "Here's some cafe slang. A noshkel is a tray for eight cups.",
+        "I have 6 noshkels ready to go.",
+        "In practice we only put four cups on each of them today.",
+        "Can you tell me what noshkel means?"
+      ]
+    },
+    {
+      "name": "plirven",
+      "unit": "books",
+      "capacity": 11,
+      "count": 5,
+      "fill": 9,
+      "turns": [
+        "You can fit eleven books into a plirven. That's what I call this kind of crate.",
+        "I have five plirvens left after the move.",
+        "Nine books in each, to be exact.",
+        "A plirven is what, again?"
+      ]
+    },
+    {
+      "name": "ralgup",
+      "unit": "coins",
+      "capacity": 6,
+      "count": 10,
+      "fill": 2,
+      "turns": [
+        "A ralgup is a tiny purse that holds a maximum of 6 coins.",
+        "So far I've collected ten ralgups.",
+        "They're mostly empty, just two coins apiece.",
+        "Tell me again what a ralgup is."
+      ]
+    },
+    {
+      "name": "thovren",
+      "unit": "bottles",
+      "capacity": 9,
+      "count": 4,
+      "fill": 7,
+      "turns": [
+        "We use a carrier called a thovren. It has room for nine bottles.",
+        "All four thovrens here belong to me.",
+        "The way I've loaded them, there are seven bottles in each carrier.",
+        "What does the term thovren refer to?"
+      ]
+    },
+    {
+      "turns": [
+        "Suppose a parvick could hold 7 apples. Would you buy it?"
+      ]
+    },
+    {
+      "turns": [
+        "I'm trying to imagine a kesvot that fits ten hats."
+      ]
+    },
+    {
+      "turns": [
+        "If a gorpil could carry six mugs, that would make my job easier."
+      ]
+    },
+    {
+      "turns": [
+        "Let's pretend a vetrun is a box for 9 tickets."
+      ]
+    },
+    {
+      "turns": [
+        "Does a nembret really have space for eight pencils?"
+      ]
+    },
+    {
+      "turns": [
+        "How do we know a kritvel can hold 5 jars?"
+      ]
+    },
+    {
+      "turns": [
+        "Is a flensik the name for a pack of twelve cards?"
+      ]
+    },
+    {
+      "turns": [
+        "Would four lemons fit in a dalmup or do I need a bigger bag?"
+      ]
+    },
+    {
+      "turns": [
+        "I looked in my pirkal and found 3 screws."
+      ]
+    },
+    {
+      "turns": [
+        "The bemril on the workbench currently contains ten nails."
+      ]
+    },
+    {
+      "turns": [
+        "I tucked two notes into a zunfep before leaving the house."
+      ]
+    },
+    {
+      "turns": [
+        "I can see six carrots inside that vemlud."
+      ]
+    },
+    {
+      "turns": [
+        "The sign says a lorvik holds eight oranges, but it's got the wrong figure."
+      ]
+    },
+    {
+      "turns": [
+        "I wish a silbren had room for 5 towels."
+      ]
+    },
+    {
+      "turns": [
+        "Did you just say, \"A drelvim is a case for seven rings\"?"
+      ]
+    },
+    {
+      "turns": [
+        "It isn't true that a telgom is a basket for 12 rolls."
+      ]
+    }
+  ],
+  "d": [
+    {
+      "name": "grenzip",
+      "unit": "spools",
+      "capacity": 7,
+      "count": 4,
+      "fill": 3,
+      "turns": [
+        "At my sewing desk a grenzip is a little wooden stand with room for up to seven spools.",
+        "I've got 4 grenzips of my own.",
+        "Only three spools are sitting on each stand right now.",
+        "Remind me, what do I call a grenzip?"
+      ]
+    },
+    {
+      "name": "thulben",
+      "unit": "eggs",
+      "capacity": 12,
+      "count": 3,
+      "fill": 8,
+      "turns": [
+        "A thulben is our word for a padded tin that holds 12 eggs at most.",
+        "Three thulbens belong to me.",
+        "I put eight eggs in each, then closed the lids.",
+        "What's a thulben again?"
+      ]
+    },
+    {
+      "name": "flisket",
+      "unit": "coins",
+      "capacity": 6,
+      "count": 5,
+      "fill": 4,
+      "turns": [
+        "The little sleeve I use for up to six coins is called a flisket.",
+        "I have five fliskets.",
+        "Each of mine has 4 coins inside.",
+        "How did I define flisket?"
+      ]
+    },
+    {
+      "name": "zandrel",
+      "unit": "gloves",
+      "capacity": 8,
+      "count": 2,
+      "fill": 5,
+      "turns": [
+        "By zandrel I mean a drying rack that fits a maximum of 8 gloves.",
+        "I own two zandrels at the rink.",
+        "At the moment there are five gloves on each.",
+        "What is a zandrel?"
+      ]
+    },
+    {
+      "name": "norpel",
+      "unit": "jars",
+      "capacity": 5,
+      "count": 7,
+      "fill": 2,
+      "turns": [
+        "For me, a norpel is a crate that can take five jars and no more.",
+        "I have 7 norpels in my kitchen.",
+        "They're pretty empty, just 2 jars apiece.",
+        "Can you tell me what a norpel is?"
+      ]
+    },
+    {
+      "name": "brendal",
+      "unit": "cards",
+      "capacity": 10,
+      "count": 6,
+      "fill": 7,
+      "turns": [
+        "We call a pocket that holds up to ten cards a brendal.",
+        "My binder has six brendals that are all mine.",
+        "I slipped seven cards into each pocket.",
+        "What does brendal mean in this conversation?"
+      ]
+    },
+    {
+      "name": "varkim",
+      "unit": "pens",
+      "capacity": 9,
+      "count": 3,
+      "fill": 6,
+      "turns": [
+        "Here's a new word for you. A varkim is a roll with space for nine pens at most.",
+        "I've got three varkims.",
+        "All of them currently contain 6 pens each.",
+        "What's the meaning of varkim?"
+      ]
+    },
+    {
+      "name": "crondit",
+      "unit": "cups",
+      "capacity": 4,
+      "count": 8,
+      "fill": 3,
+      "turns": [
+        "A crondit is a carrier for a maximum of four cups.",
+        "Those 8 crondits by the door are mine.",
+        "I checked, and each crondit is carrying three cups.",
+        "How would you explain the word crondit?"
+      ]
+    },
+    {
+      "name": "pluvet",
+      "unit": "balls",
+      "capacity": 11,
+      "count": 4,
+      "fill": 9,
+      "turns": [
+        "Where I coach, a pluvet means a net bag with a limit of 11 balls.",
+        "I have four pluvets for practice.",
+        "I counted nine balls in every bag today.",
+        "Do you remember what a pluvet is?"
+      ]
+    },
+    {
+      "name": "kestrin",
+      "unit": "seeds",
+      "capacity": 6,
+      "count": 9,
+      "fill": 5,
+      "turns": [
+        "There's a tiny envelope I call a kestrin. It can hold at most six seeds.",
+        "I keep 9 kestrins for myself.",
+        "I've filled them with five seeds each.",
+        "What's my definition of a kestrin?"
+      ]
+    },
+    {
+      "name": "drombit",
+      "unit": "bottles",
+      "capacity": 8,
+      "count": 5,
+      "fill": 6,
+      "turns": [
+        "A drombit is the name we use for a box that fits up to 8 bottles.",
+        "I now own 5 drombits.",
+        "They each have six bottles in them so far.",
+        "What did I mean by drombit?"
+      ]
+    },
+    {
+      "name": "wembok",
+      "unit": "pears",
+      "capacity": 12,
+      "count": 2,
+      "fill": 7,
+      "turns": [
+        "I use the word wembok for a shallow basket with a maximum capacity of twelve pears.",
+        "I have two wemboks sitting on my porch.",
+        "Actually, each basket contains only 7 pears.",
+        "What was a wembok, in my words?"
+      ]
+    },
+    {
+      "turns": [
+        "Suppose a glanfet could hold five plums. Would you want to carry it?"
+      ]
+    },
+    {
+      "turns": [
+        "Imagine a box big enough for 9 cans and pretend we call it a rospil."
+      ]
+    },
+    {
+      "turns": [
+        "What if a zelper had space for a maximum of eight plates?"
+      ]
+    },
+    {
+      "turns": [
+        "If a vrenkit were a tray for six mugs, where would it go?"
+      ]
+    },
+    {
+      "turns": [
+        "Does the sentence \"A shorpin holds 4 rings\" need a comma?"
+      ]
+    },
+    {
+      "turns": [
+        "Someone at work wrote, \"A brelgoz is a holder for up to seven brushes.\" I have no idea if that is true."
+      ]
+    },
+    {
+      "turns": [
+        "My nephew asked, \"Can a pelbrin carry three books?\""
+      ]
+    },
+    {
+      "turns": [
+        "\"A twindel can store twelve rolls.\" Is that what the advert says?"
+      ]
+    },
+    {
+      "turns": [
+        "The old jorsip used to hold up to 8 apples before it broke."
+      ]
+    },
+    {
+      "turns": [
+        "I once had a clendot that could fit four cups, but the design has changed since then."
+      ]
+    },
+    {
+      "turns": [
+        "Years ago the limit on a drambin was 7 bags."
+      ]
+    },
+    {
+      "turns": [
+        "Before the redesign, a yostrel could take a maximum of ten tools."
+      ]
+    },
+    {
+      "turns": [
+        "Is a melvon really a case that holds up to six knives?"
+      ]
+    },
+    {
+      "turns": [
+        "Do you know whether a borsik has room for 3 keys?"
+      ]
+    },
+    {
+      "turns": [
+        "Could a tarspen fit as many as nine bottles?"
+      ]
+    },
+    {
+      "turns": [
+        "Did I say that a lumbrel had a capacity of 11 jars?"
+      ]
+    }
+  ]
+}

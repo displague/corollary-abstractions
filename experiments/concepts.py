@@ -8,6 +8,7 @@ from external_rates import NUMBERS, UNSUPPORTED
 ACTS = ("pass", "define", "count", "fill", "recall", "capacity", "total", "free")
 LIMIT = 40
 ARMS = ("replay", "english", "scratch")
+DEFAULT_READER = "composed"  # Both live comparisons passed at 63f4fd2.
 
 
 @dataclass(frozen=True)
@@ -59,13 +60,16 @@ class Record:
     fill_source: str = ""
 
 
-def register(registry, results):
+def register(registry, results, *, default=DEFAULT_READER):
     def factory(arm):
         from concept_reader import Composed, Panel
         if arm == "composed":
             return Composed(results / "concept-readers", "replay")
         return Panel(results / "concept-readers", arm)
-    for arm in (*ARMS, "composed"):
+    choices = ("composed", *ARMS)
+    if default not in choices:
+        raise ValueError("Unknown initial concept reader")
+    for arm in sorted(choices, key=lambda name: name != default):
         registry.register("concepts", 1, arm, lambda arm=arm: factory(arm))
 
 

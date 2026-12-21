@@ -18,6 +18,27 @@ v0.26.0 checkout predates this interface.
 | Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
 | “How much flour for my batch?” followed by an imagined choice and a question about the assistant's portion | A word problem needs actual amounts. The tiny readers can propose a product or ratio. Local mode can also interpret the quantities and a hypothetical choice. The program does the arithmetic. |
 
+### Teach a term during chat
+
+Try `python chat.py --concepts --compare` with the
+[three replay checkpoints](DESIGN-concept-chat.md#reproduce).
+For example, “A ralgup is a tiny purse that holds a maximum of
+6 coins.” Then “So far I've collected ten ralgups.” That gives a
+capacity of 60 coins. “They're mostly empty, just two coins apiece.”
+gives 20 coins with room for 40 more. “Tell me again what a ralgup
+is.” retrieves the definition. Ask “Why?” immediately after a
+calculation for the sources and arithmetic.
+
+This reader learns a session-specific definition by copying a name,
+a unit and a positive integer from your message. It supports up to
+64 single-word terms per chat, regular plurals in `s`, a single rate
+per term and equal contents per item. It can fail on everyday phrasing.
+A later message can change the count or fill. A count change clears
+the old fill. A conflicting definition preserves the original.
+After a detour use the name again. `reset` clears the definitions.
+The feature is optional and works alongside `--facts`. Enabling local
+generation separately can expose recent turns to Ollama.
+
 ### Use a local notebook
 
 With the [ordered weights](DESIGN-source-rates.md) installed, run

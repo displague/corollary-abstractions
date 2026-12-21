@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — Tag retention and conversational transfer
+
+**Near-miss.** [Spoken language replay](DESIGN-concept-chat.md)
+preserved grammatical tags on every seed. Yet a task-only reader
+beat both English panels on complete dialogues in the first two sets.
+When a follow-up mentions an already stored term, its exact identity
+can help. Reusing that evidence recovered two additional complete
+dialogues on a fresh batch. Both gains came from the same author.
+
 ## December 21, 2026 UTC — Knowing when a rate applies
 
 **Near-miss in dialogue.** On [ten matched pairs](DESIGN-source-rates.md)

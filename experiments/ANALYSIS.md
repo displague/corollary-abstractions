@@ -1,3 +1,15 @@
+# December 21, 2026 UTC — Acquiring a new word in one chat
+
+[Three seeds per arm](results/concept_trial.json) used 150,176
+parameters each. English tagging reached 88.40–88.55% versus 81.95%
+for matched-vocabulary lookup. Subsequent semantic training left
+51.10–62.97%. With rehearsal it left 88.78–88.89%. The replay panel
+completed 0/24 first-round exchanges versus 3/24 for task-only and
+13/24 for position. [Exact session binding](results/concept_binding.json)
+improved replay to 6/24 on development data. On fresh C/D it got
+3/24 versus 1/24 and both had 0/32 false writes. Position got
+13/24 with 29/32 false writes. See the [design and limits](../docs/DESIGN-concept-chat.md).
+
 # December 21, 2026 UTC — Can the source answer that question?
 
 The [notebook study](../docs/DESIGN-source-rates.md) held all values

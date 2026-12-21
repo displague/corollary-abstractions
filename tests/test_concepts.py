@@ -27,6 +27,13 @@ class Fixed:
 
 
 class ConceptControls(unittest.TestCase):
+    def test_previous_reader_can_boot_without_removing_the_successor(self):
+        from concepts import register
+        registry = Registry()
+        register(registry, REPLAY, default="replay")
+        self.assertEqual(registry.active("concepts"), "replay")
+        self.assertIsNotNone(registry.bind("concepts", 1, name="composed"))
+
     def setUp(self):
         self.reader = Fixed()
         self.registry = Registry()
@@ -136,6 +143,15 @@ class ConceptControls(unittest.TestCase):
     (REPLAY / f"replay-{seed}.pt").is_file() for seed in (11, 23, 47)
 ), "requires PyTorch and three replay checkpoints")
 class InstalledReplay(unittest.TestCase):
+    def test_active_binding_uses_an_unseen_definition_for_real_contents(self):
+        chat = Chat(concepts=True)
+        self.assertEqual(chat.concept_binding.name, "composed")
+        self.assertIn("6 coins", chat.reply("A ralgup is a tiny purse that holds a maximum of 6 coins."))
+        self.assertIn("60 coins", chat.reply("So far I've collected ten ralgups."))
+        self.assertIn("20 coins in all, with room for 40 more",
+                      chat.reply("They're mostly empty, just two coins apiece."))
+        self.assertIn("6 coins", chat.reply("Tell me again what a ralgup is."))
+
     def test_composed_reader_requires_agreement_and_literal_evidence(self):
         from concept_reader import Composed
         from concepts import Request
