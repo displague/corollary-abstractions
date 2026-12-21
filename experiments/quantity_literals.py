@@ -1,6 +1,7 @@
 """Values, positions and spelling shared by the chat and quantity reader."""
 
 from dataclasses import dataclass, replace
+from fractions import Fraction
 import re
 
 if __package__:
@@ -51,3 +52,27 @@ def parse(raw):
     if len(words) > WIDTH or not 0 < len(values) <= SLOTS:
         return None
     return Text(tuple(words), tuple(values))
+
+
+@dataclass(frozen=True)
+class Problem:
+    text: Text
+    program: tuple
+    target: int
+
+    @property
+    def source(self):
+        return next(i for i in self.program[1:3] if i != self.target)
+
+    def compute(self, portion=None):
+        _, i, j, d = self.program
+        values = self.text.values
+        x = values[self.source] if portion is None else portion
+        y = values[self.target]
+        denominator = values[d] if d != -1 else 1
+        return Fraction(x*y, denominator), f"{x} × {y}" + (f" ÷ {denominator}" if d != -1 else "")
+
+    def edited(self, slot, number):
+        if self.program[3] == slot and not number:
+            raise ValueError("zero divisor")
+        return replace(self, text=self.text.update(slot, number))

@@ -1,0 +1,71 @@
+[
+  {
+    "turns": [
+      "We're making 24 paper lanterns for the night market. The frames are all identical and use 15 meters of bamboo strip for every 4 lanterns. How many meters of bamboo strip do we need altogether?",
+      "Imagine you're at the workshop with us. What would you paint on your lanterns?",
+      "How many lanterns would you like to take home?",
+      "Let's say you take home 8 lanterns.",
+      "How many meters of bamboo strip went into the frames of your lanterns?"
+    ],
+    "whole": 90,
+    "share": 8,
+    "expected": 30
+  },
+  {
+    "turns": [
+      "I'm packing 36 rice balls for a picnic. I use the same amount of rice in each one, measuring out 160 grams of cooked rice for every 2 rice balls. How many grams of cooked rice do I need for the picnic?",
+      "If you came along, would you go for the salmon filling or the pickled plum?",
+      "How many rice balls should I set aside for you?",
+      "For this picnic, let's put 3 rice balls in your lunch box. How many grams of cooked rice are in your portion?"
+    ],
+    "whole": 2880,
+    "share": 3,
+    "expected": 240
+  },
+  {
+    "turns": [
+      "Our airship crew in a tabletop game just salvaged 45 copper gears. The town tinkerer pays 14 silver coins for every 5 gears. How many silver coins would we get for the entire haul?",
+      "If you joined our crew, would you rather steer the airship or keep its engines running?",
+      "How many gears would you take as your cut?",
+      "For this round, your character gets 15 gears.",
+      "How many silver coins would the tinkerer pay you for your cut?"
+    ],
+    "whole": 126,
+    "share": 15,
+    "expected": 42
+  },
+  {
+    "turns": [
+      "Our garden club is buying 60 strawberry plants. The nursery charges 11 dollars for every 5 plants. How many dollars will the club pay for the full order?",
+      "Suppose you had a plot in our garden. Would you grow your strawberries in hanging baskets or in a raised bed?",
+      "How many plants would you like to take from the club order?",
+      "Let's give you 10 plants and split the bill according to how many plants each person takes. How many dollars would you owe?"
+    ],
+    "whole": 132,
+    "share": 10,
+    "expected": 22
+  },
+  {
+    "turns": [
+      "The community radio station has 32 audio clips to review. They're all the same length, with 18 minutes of audio in every 4 clips. How many minutes of audio are there in total?",
+      "If you volunteered with me, which would you rather listen to, interviews with local musicians or recordings of neighborhood sounds?",
+      "How many clips would you like to take on?",
+      "On our imaginary sign-up sheet, I've put you down for 6 clips.",
+      "How many minutes of audio would you be reviewing?"
+    ],
+    "whole": 144,
+    "share": 6,
+    "expected": 27
+  },
+  {
+    "turns": [
+      "My friends and I won 54 tickets at the arcade. The prize desk gives out 2 stickers for every 3 tickets. How many stickers could we get if we traded in all our tickets?",
+      "Picture yourself at the prize desk with us. Which sticker would you pick first, a tiny planet or a grinning shark?",
+      "How many tickets would you like to take from the pile?",
+      "Let's say 9 tickets are yours. How many stickers can you get with your share?"
+    ],
+    "whole": 36,
+    "share": 9,
+    "expected": 6
+  }
+]

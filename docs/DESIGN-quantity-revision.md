@@ -33,3 +33,22 @@ Do not tune on that second set. A separate six-conversation sample
 tests local social interaction around quantities and a share.
 On those, predict at least one miss despite the motivating example
 working. Check the full conversation, including missed openings.
+
+## Additional local experiment after the six social trials
+
+At `9260b99` none of six finished. Four did not start a calculation,
+one had a wrong factor, and a correct opening failed on a multiword
+unit. In local mode only, ask the existing loopback model to identify
+the original quantities and unit spans independently. Give it no tiny
+prediction or permission to return an answer. Only accept literal
+copies with unique numeric addresses, distinct roles and unit text
+supported by those mentions. Keep these labeled interpretations in the
+hypothetical workspace. Always calculate with exact fractions. Disclose
+disagreement with the tiny reading. Report the six now-inspected cases
+as development evidence. Predict at least two complete dialogues on
+six further unseen conversational problems. Keep failures visible.
+Also test six independent everyday conversations without arithmetic.
+Count an exchange only when the complete reply sequence meets the
+author's criteria. Expect at least one failure on an elliptical turn.
+These are black-box checks with the installed local model, distinct
+from the seed comparisons and sensitive to runtime and checkpoint.

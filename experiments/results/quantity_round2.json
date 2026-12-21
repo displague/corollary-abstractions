@@ -1,0 +1,594 @@
+[
+  [
+    {
+      "text": "The print shop offered 4 paper colors. We ordered 23 pads with 35 sheets apiece, all the same color. How many sheets did we order?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "I read the wrong line. Keep the 23 pads, but make it 40 sheets each.",
+      "kind": "edit",
+      "slot": 2,
+      "value": 1
+    },
+    {
+      "text": "Final invoice says 27 pads of 40 sheets, still from a choice of 4 colors. How many sheets does that come to?",
+      "kind": "edit",
+      "slot": 1,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "Across 6 shifts the laundry used 54 scoops of detergent for 81 loads. At the same dose per load, how many loads can we wash with 46 scoops?",
+      "kind": "new",
+      "pair": [
+        2,
+        3
+      ],
+      "divisor": 1
+    },
+    {
+      "text": "I checked the log for those 81 loads. We used 27 scoops, not 54.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 1
+    },
+    {
+      "text": "New question about the motel upstairs. It has 3 floors, 29 rooms in total, and 8 towels allocated to each room. How many towels are assigned to rooms?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  [
+    {
+      "text": "A dog walker takes 4 dogs out together. Each owner pays 16 dollars per walk. What does the walker earn from my dog alone over 20 walks?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Next, the kennel has 11 indoor runs and 6 outdoor runs. Each outdoor run has 5 shade panels. How many shade panels are on the outdoor runs altogether?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Last thing, my car used 12 liters of fuel on a 180 kilometer drive with 2 dogs. How many liters would a 255 kilometer drive use at the same rate?",
+      "kind": "new",
+      "pair": [
+        0,
+        3
+      ],
+      "divisor": 1
+    }
+  ],
+  [
+    {
+      "text": "The orchard is split into 5 sections. Across the whole orchard we planted 18 rows with 24 pear trees in every row. How many pear trees went in?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Not 18 rows after all. We finished 21.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 1
+    },
+    {
+      "text": "For irrigation, the nursery recommends 35 liters per 7 saplings. Our new plot has 37 saplings along 2 paths. How many liters for that plot?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ],
+      "divisor": 1
+    }
+  ],
+  [
+    {
+      "text": "For the 6 o'clock show we sold 38 balcony tickets at 14 dollars apiece and 83 floor tickets. How many dollars came from the balcony?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Can you do a separate total for the afternoon show? Floor seats cost 19 dollars, the balcony was 12 dollars, and 46 floor seats sold. Just the floor revenue please.",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "I mixed up the prices. Floor seats were 17 dollars that afternoon. The balcony figure was right.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "A carton holds a dozen eggs and costs 5 dollars. I bought 17 full cartons. How many eggs did I buy?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "Actually it was 22 cartons. Can you recalculate?",
+      "kind": "edit",
+      "slot": 2,
+      "value": 0
+    },
+    {
+      "text": "Wait, those were the big cartons with 18 eggs apiece. The carton count is right.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "I need 42 name badges for each of 7 workshops at a conference lasting 3 days. Each workshop gets a fresh set. How many badges should I print?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "The printer has 4 trays. A full tray holds 250 sheets, and I have 6 unopened packs of 80 sheets each. How many sheets are in those packs?",
+      "kind": "new",
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "And a travel question. At the usual steady rate, how many miles can I drive on 13 gallons if 8 gallons got me 232 miles with 3 passengers?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ],
+      "divisor": 1
+    }
+  ],
+  [
+    {
+      "text": "Our volunteers labeled 84 tins in 12 minutes at a table with 5 seats. If the pace holds, how many tins can they label in 25 minutes?",
+      "kind": "new",
+      "pair": [
+        0,
+        3
+      ],
+      "divisor": 1
+    },
+    {
+      "text": "The timer was off. That first batch actually took 14 minutes.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 0
+    },
+    {
+      "text": "For packing, we've got 19 crates, 2 spare lids and room for a dozen tins per crate. How many tins fit in the crates altogether?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    }
+  ],
+  [
+    {
+      "text": "We crossed 3 time zones and stayed at the same hotel for 6 nights at 127 dollars a night. What was the room bill before tax?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "That rate was wrong. Use 139 dollars a night for all 6 nights.",
+      "kind": "edit",
+      "slot": 2,
+      "value": 0
+    },
+    {
+      "text": "We checked out early. In the end we stayed 5 nights at 139 dollars, and the trip still covered 3 time zones. What's the bill before tax?",
+      "kind": "edit",
+      "slot": 1,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "I've signed up for 13 pottery classes, each lasting 75 minutes, at a studio 5 miles away. How many minutes of class time will I get?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "For the clay order, a 24 kilo block makes 32 mugs of our usual size. How many kilos do we need for 60 mugs? We're using 3 glaze colors.",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ],
+      "divisor": 1
+    },
+    {
+      "text": "Switching gears, I need the mileage for my expense report. I made 16 round trips in 7 weeks, each round trip exactly 28 miles. Total miles?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    }
+  ],
+  [
+    {
+      "text": "At the pool there are 8 lanes. I swam 34 lengths of the 25 meter pool this morning. How many meters did I swim?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Another swimmer took 18 minutes to swim 900 meters in lane 4. At that speed how far would she get in 31 minutes?",
+      "kind": "new",
+      "pair": [
+        1,
+        3
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "Change the target time from 31 minutes to 22. Same pace.",
+      "kind": "edit",
+      "slot": 3,
+      "value": 1
+    }
+  ],
+  [
+    {
+      "text": "A loom makes 36 meters of ribbon in 8 hours. A spool holds 125 meters. If I run the loom at that pace for 18 hours, how many meters will it make?",
+      "kind": "new",
+      "pair": [
+        0,
+        3
+      ],
+      "divisor": 1
+    },
+    {
+      "text": "It took 12 hours to weave those 36 meters, my mistake.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 0
+    },
+    {
+      "text": "Could you redo it for a 20 hour run instead of 18 hours?",
+      "kind": "edit",
+      "slot": 3,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "To cover 20 square meters of wall I went through 4 liters of paint. How many liters would cover 65 square meters at that rate? I have 2 rollers.",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "Now I'm working out the trim order. We need 16 strips per room for 9 rooms, and strips come in bundles of 8. How many individual strips do we need?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Same 9 rooms and bundles of 8, but I meant 22 strips per room. What's the revised strip count?",
+      "kind": "edit",
+      "slot": 0,
+      "value": 2
+    }
+  ],
+  [
+    {
+      "text": "The bakery opens at 7 and offers 5 kinds of muffins. This morning we filled 24 trays with 15 muffins per tray. How many muffins did we bake?",
+      "kind": "new",
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Correction on the tray size, it's 16 per tray.",
+      "kind": "edit",
+      "slot": 3,
+      "value": 0
+    },
+    {
+      "text": "For tomorrow's dough, I use 9 grams of yeast per 600 grams of flour. With 2800 grams of flour and 4 mixing bowls, how many grams of yeast do I need?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ],
+      "divisor": 1
+    }
+  ],
+  [
+    {
+      "text": "My risotto recipe serves 6 and calls for 450 grams of rice and 2 shallots. How much rice should I weigh out for 10 guests, in grams?",
+      "kind": "new",
+      "pair": [
+        1,
+        3
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "Also, the grocer charged me 7 dollars a bag for 9 bags of mushrooms and 16 dollars for herbs. What did the mushrooms cost on their own?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Sorry, the mushrooms were 8 dollars per bag, not 7.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "We have 12 trail cameras with 5 different models in the mix. Each camera takes 48 pictures a day. How many pictures do they take in a day altogether?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "How about storage? With the same settings, 160 photos take up 24 megabytes. I've got 3 folders containing 760 photos in all. How many megabytes for all those photos?",
+      "kind": "new",
+      "pair": [
+        1,
+        3
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "While I'm doing inventory, there are 4 shelves in the shed, 13 cases of batteries in all and 32 batteries in each case. How many batteries is that?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  [
+    {
+      "text": "We have 3 galleries open tonight. I put 17 chairs in each of the 8 rows in the lecture hall. How many can we seat in the hall?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "I just counted again. There are 9 rows in there.",
+      "kind": "edit",
+      "slot": 2,
+      "value": 0
+    },
+    {
+      "text": "What about the coat check? There are 14 hooks on each rail, 6 attendants and 11 rails. How many hooks is that?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    }
+  ],
+  [
+    {
+      "text": "I'm budgeting for a brass band. Each of our 15 players needs a music stand costing 26 dollars. Delivery for the whole order is 18 dollars. What's the cost of just the stands?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Some of the players own stands. Use 12 as the number needing stands.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 0
+    },
+    {
+      "text": "Oops, 26 was the list price. The shop quoted 21 dollars per stand.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 1
+    }
+  ],
+  [
+    {
+      "text": "A bench test of 5 identical lamps used 140 watts altogether. How many watts would 12 of them draw with all the lamps on? The room has 2 circuits.",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "On to wiring. Each cable needs to be 14 meters long. I need 27 cables total for the 6 rooms. How many meters should I cut altogether?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Unrelated, can you total my reading minutes? I read for 35 minutes on each of 18 days and finished 4 books.",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "text": "I'm paying 22 dollars per month for the gym, plus a signup fee of 35 dollars. How much do the monthly dues alone add up to over 14 months?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "Different membership. The climbing club charges 45 dollars per quarter for adults and 28 for students. How much does an adult pay for 7 quarters?",
+      "kind": "new",
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "I meant the adult rate was 49 dollars. Student rate stays at 28. Still looking at 7 quarters.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 0
+    }
+  ],
+  [
+    {
+      "text": "There are 9 boxes marked fragile in a shipment of 32 boxes. Every box weighs 11 kilos, including the fragile ones. What's the total weight in kilos?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Make that 37 boxes total. The fragile count is still 9.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 0
+    },
+    {
+      "text": "Separate order here. The customer wants 15 rolls of tape at 6 dollars per roll and a dispenser for 23 dollars. How much should I bill for tape alone?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "text": "On my map, 3 centimeters represents 24 kilometers. There are 7 marked campsites. A trail measures 16 centimeters on the map. What's its actual length in kilometers?",
+      "kind": "new",
+      "pair": [
+        1,
+        3
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "Looking closer, the scale bar for 24 kilometers is 6 centimeters long.",
+      "kind": "edit",
+      "slot": 0,
+      "value": 1
+    },
+    {
+      "text": "My ruler was slipping too. Replace the 16 centimeter trail measurement with 29 centimeters.",
+      "kind": "edit",
+      "slot": 3,
+      "value": 1
+    }
+  ],
+  [
+    {
+      "text": "I'm testing a pump on a 500 liter tank. How many liters will it move in 17 minutes if I measured 72 liters in 4 minutes at the same setting?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ],
+      "divisor": 3
+    },
+    {
+      "text": "Different pump now. It draws 9 watts and runs 11 hours a day for 26 days. How many hours is it running in total?",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "On a separate note, I rented 7 folding tables at 13 dollars each and left a refundable deposit of 40 dollars. What's the table hire alone?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "text": "My bike commute is 18 kilometers round trip. I rode to work and back on 23 days over 5 weeks. How many kilometers did I ride commuting?",
+      "kind": "new",
+      "pair": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "For my train rides, a pass covers 15 trips for 105 dollars. What would 24 trips cost at that same price per trip? I travel through 3 zones.",
+      "kind": "new",
+      "pair": [
+        1,
+        2
+      ],
+      "divisor": 0
+    },
+    {
+      "text": "Scratch the 105 dollars. It was 120 dollars for those 15 trips.",
+      "kind": "edit",
+      "slot": 1,
+      "value": 1
+    }
+  ]
+]

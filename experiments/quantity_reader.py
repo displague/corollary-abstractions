@@ -7,17 +7,15 @@ including for words absent from the vocabulary. No phrase matching here.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, replace
-from fractions import Fraction
 from pathlib import Path
 
 import torch
 from torch import nn
 
 if __package__:
-    from .quantity_literals import NUM, SLOTS, WIDTH, Text, parse
+    from .quantity_literals import NUM, SLOTS, WIDTH, Problem, Text, parse
 else:
-    from quantity_literals import NUM, SLOTS, WIDTH, Text, parse
+    from quantity_literals import NUM, SLOTS, WIDTH, Problem, Text, parse
 
 SEEDS = (11, 23, 47)
 DIRECTORY = Path(__file__).parent / "results" / "quantity-identity"
@@ -138,30 +136,6 @@ def load(path):
     model = Reader(saved["vocab"], identity=saved["state"]["encoder.weight_ih_l0"].shape[1] == 21)
     model.load_state_dict(saved["state"])
     return model.eval()
-
-
-@dataclass(frozen=True)
-class Problem:
-    text: Text
-    program: tuple
-    target: int
-
-    @property
-    def source(self):
-        return next(i for i in self.program[1:3] if i != self.target)
-
-    def compute(self, portion=None):
-        _, i, j, d = self.program
-        values = self.text.values
-        x = values[self.source] if portion is None else portion
-        y = values[self.target]
-        denominator = values[d] if d != -1 else 1
-        return Fraction(x*y, denominator), f"{x} × {y}" + (f" ÷ {denominator}" if d != -1 else "")
-
-    def edited(self, slot, number):
-        if self.program[3] == slot and not number:
-            raise ValueError("zero divisor")
-        return replace(self, text=self.text.update(slot, number))
 
 
 def consensus(models, text, prior=None):

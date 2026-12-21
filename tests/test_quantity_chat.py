@@ -44,6 +44,9 @@ class WordSession(unittest.TestCase):
         self.bridge = self.patch.start()
         self.addCleanup(self.patch.stop)
         self.bridge.return_value = Decision("other")
+        proposal = patch("local_quantities.interpret", return_value=None)
+        proposal.start()
+        self.addCleanup(proposal.stop)
         self.assertIn("16 eggs", self.ask(
             "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"))
         self.bridge.assert_not_called()
@@ -52,7 +55,7 @@ class WordSession(unittest.TestCase):
         self.bridge.return_value = Decision("talk", "I'd go for cinnamon.")
         self.assertIn("cinnamon", self.ask("Do you like cookies?"))
         self.bridge.return_value = Decision("choose", amount=4, unit="cookies")
-        self.assertIn("1 egg.", self.ask("How many cookies would you like from the batch?"))
+        self.assertIn("4 cookies.", self.ask("How many cookies would you like from the batch?"))
         self.bridge.return_value = Decision("assume", amount=12, unit="cookies")
         self.assertIn("3 eggs", self.ask("Assume you want 12 cookies"))
         self.bridge.return_value = Decision("calculate")

@@ -94,10 +94,14 @@ class Linked:
         return self.read(text, prior)[0]
 
 
-def linked(directory, seed):
+def load_link(directory, seed):
     link = Linker()
     link.load_state_dict(torch.load(directory / f"links-{seed}.pt", weights_only=True, map_location="cpu"))
-    return Linked(load(directory / f"mixed-{seed}.pt"), link.eval())
+    return link.eval()
+
+
+def linked(directory, seed):
+    return Linked(load(directory / f"mixed-{seed}.pt"), load_link(directory, seed))
 
 
 def training():
