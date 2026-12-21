@@ -31,6 +31,15 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual((rate, span, off, amount),
                          (plan.rate.value, plan.span.value, plan.days_off(), plan.amount()))
 
+    def check_clarifications(self, *requests):
+        history = list(self.chat.scenario.history)
+        report = self.chat.rates.current()
+        for request in requests:
+            with self.subTest(request):
+                self.assertIn("?", self.say(request))
+                self.assertEqual(self.chat.rates.current(), report)
+                self.assertEqual(self.chat.scenario.history, history)
+
     @patch("local_dialogue.respond", side_effect=AssertionError("unnecessary generation"))
     def test_edit_the_plan_without_any_model(self, generate):
         self.say("local on")
@@ -155,8 +164,114 @@ class ScenarioTests(unittest.TestCase):
         self.assertIn("150 miles", self.say(WALK[3]))
         self.check_plan(15, 14, 4, 150)
 
+    def test_daily_edits_and_named_undo_require_matching_units(self):
+        self.say("If I walk 5 mph for 20 hours, how far would I go?")
+        self.say("What if I walk 10 hours?")
+        self.say("What if I walk at half my walking pace?")
+        self.check_plan(Fraction(5, 2), 10, 0, 25)
+        self.check_clarifications("What if I walk half as far on each walking day?",
+                                  "Twice as far on the days I walk.",
+                                  "Back to the original daily distance.",
+                                  "Undo the change to daily distance.",
+                                  "Undo the change to number of days.",
+                                  "Scratch that. What if I double the daily distance?")
+        self.say("Undo the change to duration.")
+        self.check_plan(Fraction(5, 2), 20, 0, 50)
+        self.say("If I read 5 pages per hour for 20 hours, how many pages would I read?")
+        self.say("Double the rate.")
+        self.check_plan(10, 20, 0, 200)
+        self.check_clarifications("Double the daily page count.", "At half my walking pace.",
+                                  "Undo the change to daily page count.")
+
+    def test_bare_previous_rate_must_share_both_units_with_replacement(self):
+        self.say("If I walk 50 miles per week for four weeks, how far would I go?")
+        self.check_clarifications("What if I walk 30 miles per day instead of 50?",
+                                  "What if I walk 30 km per week instead of 50?")
+        self.say("What if I walk 30 miles per week instead of 50?")
+        self.check_plan(30, 4, 0, 120)
+        self.say("What if I walk 10 miles per day?")
+        self.check_plan(10, 4, 0, 280)
+        self.check_clarifications("Undo the change to daily distance.", "Back to the original daily distance.")
+        self.say("Undo the change to rate.")
+        self.check_plan(30, 4, 0, 120)
+
+    def test_unclear_suffix_cannot_transfer_a_plan_edit_to_the_log(self):
+        self.say("I walked 5 miles a day for 4 days.")
+        self.say(WALK[0])
+        self.say(WALK[1])
+        self.check_clarifications("Actually, 10 miles a day. How far is that in 10 days?",
+                                  "Actually, 10 miles a day. How many pages is that?",
+                                  "Actually, 10 miles a day. How many kilometers is that?",
+                                  "Actually, 10 miles a day. How far would I run?")
+        self.assertIn("1700 miles", self.say("What is the plan?"))
+        self.assertIn("20 miles", self.say("How far did I walk?"))
+        self.say(WALK[0])
+        self.say(WALK[1])
+        self.assertIn("100 miles", self.say("I walked 10 miles a day. How far is that in 10 days?"))
+        self.assertIsNone(self.chat.scenario)
+
     def test_half_an_odd_duration_does_not_round_the_break_count(self):
         self.say("Suppose I run 10 miles per day for 7 days.")
         self.say(WALK[1])
         self.assertIn("whole calendar days", self.say("What if I run half as many days?"))
         self.check_plan(10, 7, 2, 50)
+
+    def test_replacement_checks_old_value_without_losing_the_plan(self):
+        self.say("I walked 4 miles per day for 3 days.")
+        report = self.chat.rates.current()[1]
+        self.say(WALK[0])
+        self.say(WALK[1])
+        original = list(self.chat.scenario.history)
+        for invalid in ("1/0", "0", "32"):
+            with self.subTest(invalid):
+                reply = self.say(f"What if I walk 30 miles per day instead of {invalid}?")
+                self.assertIn("50 miles per day", reply)
+                self.assertEqual(self.chat.scenario.history, original)
+        self.assertIn("1020 miles", self.say("What if I walk 30 miles per day instead of 50?"))
+        self.assertIn("1700 miles", self.say("undo"))
+        self.assertIs(self.chat.rates.current()[1], report)
+
+    def test_all_conditional_prefixes_use_the_active_duration(self):
+        self.say("I walked 4 miles per day for 3 days.")
+        self.say(WALK[0])
+        self.say(WALK[1])
+        for prefix in ("Imagine", "Let's say", "Suppose", "What if"):
+            with self.subTest(prefix):
+                self.assertIn("680 miles", self.say(f"{prefix} I walk 20 miles a day, how far would I go?"))
+                self.check_plan(20, 50, 16, 680)
+                self.assertIn("1700 miles", self.say("undo"))
+        self.assertIn("12 miles", self.say("How far did I walk?"))
+
+    def test_ambiguous_edits_leave_the_entire_snapshot_unchanged(self):
+        self.say(WALK[0])
+        self.say(WALK[1])
+        original = list(self.chat.scenario.history)
+        for ambiguous in ("What if I walk twice as far on each rest day?",
+                          "What if I walk half as far on each running day?",
+                          "What if I walk half as far each cycling day?",
+                          "What if I walk half pace but walk at double speed?",
+                          "What if I take a break every 3rd day but every 4th day off?",
+                          "Scratch that. What if I walk 10 days but walk 30 days?",
+                          "What if I walk at half pace, how far did I actually walk?"):
+            with self.subTest(ambiguous):
+                self.assertIn("?", self.say(ambiguous))
+                self.assertEqual(self.chat.scenario.history, original)
+        self.assertIn("850 miles", self.say("What if I walk half as far on each walking day?"))
+        self.assertIn("1700 miles", self.say("undo"))
+        self.assertIn("175 miles", self.say("What if I walk half as far each active day but walk for 10 days?"))
+        self.assertIn("1700 miles", self.say("undo"))
+        self.assertIn("12 miles", self.say("I walked 4 miles per day for 3 days, how far did I walk?"))
+        self.assertIsNone(self.chat.scenario)
+
+    def test_undo_keeps_the_requested_duration_and_offset(self):
+        self.say(WALK[0])
+        self.say("What if I rest every fourth day starting on day 1?")
+        self.check_plan(50, 50, 13, 1850)
+        self.say("What if I walk half pace but walk for 10 days?")
+        self.check_plan(25, 10, 3, 175)
+        self.assertIn("Which duration", self.say("Undo the change to pace but keep the longer trip."))
+        self.check_plan(25, 10, 3, 175)
+        self.say("Undo the change to pace but keep the shorter trip.")
+        self.check_plan(50, 10, 3, 350)
+        self.say("undo")
+        self.check_plan(25, 10, 3, 175)

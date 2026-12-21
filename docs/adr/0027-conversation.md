@@ -96,3 +96,11 @@ Predictions before testing the revised path
   dialogues from a writer without access to these examples. Expect
   at least one miss on different wording. Keep post-inspection
   regressions separate from the first replay.
+
+At `8decaa4` no new dialogue finished. In the next iteration treat
+the six as development cases. Predict that separating the request
+for a total from its edits, checking the first rest date, and undoing
+one field while keeping the others can recover more than half.
+Counterexamples should include a conflicting old value, a mismatched
+activity and a request without a definite change. Test these before
+considering learned interpretation.

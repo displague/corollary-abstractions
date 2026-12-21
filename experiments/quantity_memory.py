@@ -51,8 +51,8 @@ _SPEAKER = re.compile(
     r"(?:runner|walker|cyclist|reader|driver) (?:that |who |and i )?|"
     r"(?:i |i've |i'm |i am |i have )(?:(?:have |'ve )?been )?)"
     r"(?P<mode>can |could |usually |typically |normally |actually |only |"
-    r"want to |aim to |plan to |hope to |(?:am )?going to |will |did )?"
-    rf"(?P<verb>{'|'.join(_VERBS)})\b(?: at(?: a (?:rate|pace) of)?)? ?")
+    r"want to |aim to |plan to |planning to |hope to |(?:am )?going to |will |did )?"
+    rf"(?P<verb>{'|'.join(_VERBS)})\b(?: (?:my|a) bike)?(?: at(?: a (?:rate|pace) of)?)? ?")
 _QUESTION = re.compile(
     r"(?:how far|how much(?= (?:did|have) i (?:get through|gotten through|read|cover))|"
     r"how many (?:miles|kilometres|kilometers|pages)|"
@@ -60,7 +60,7 @@ _QUESTION = re.compile(
     r"(?: (?:have|did|do|can|could|would|will|can you (?:say|tell|confirm)(?: that)?) i "
     r"(?:actually |really )?(?:have )?(?:travelled|traveled|travel|get through|gotten through|"
     rf"covered|cover|gone|go|get|{'|'.join(_VERBS)}))?"
-    r"(?: in total| altogether| total| so far| then| now)?")
+    r"(?: in total| altogether| total| so far| then| now| is that| does that come to)?")
 _RETURN = re.compile(
     rf"(?:back|returning|going back) to (?:the |my )?(?:(?:bike|bicycle) (?=ride))?"
     rf"(?P<activity>{'|'.join(_VERBS)})(?: session)?[.,: ]+"
@@ -71,7 +71,7 @@ _REJECTION = re.compile(
     rf"(?:went|was|{'|'.join(_VERBS)}) (?:slower|faster|more slowly|more quickly)"
     r"(?: than (?:usual|normal|that))?)")
 _EDIT = re.compile(r"^(?:actually|sorry|correction|i meant|make that|no)[ ,:]+(?:it was |i meant |make that )?")
-_IF = re.compile(r"^(?:what if |if |suppose |say |what about |how about )")
+_IF = re.compile(r"^(?:what if |if |suppose |imagine |say |let's say |what about |how about )")
 # Do not translate days into hours of activity.
 _SCALE = {"minute": 1, "hour": 60, "day": 1, "week": 7}
 
@@ -360,6 +360,8 @@ class QuantityMemory:
             question and re.search(r"\b(?:would|could|can|will)\b", question))
         phrase = _IF.sub("", phrase)
         head = _SPEAKER.match(phrase)
+        if head and " bike" in head[0] and _VERBS[head["verb"]] != "cycling":
+            return None
         body = phrase[head.end():] if head else phrase
         if not (_RATE.match(body) or _SPAN.fullmatch(body)):
             return None
