@@ -51,6 +51,15 @@ class LocalConversationTests(TestCase):
                          {"current_turn": "I like to be outside.", "verified_session_facts": facts})
         self.assertNotIn(facts, messages[0]["content"])
 
+    def test_without_facts_the_last_message_matches_the_history_format(self):
+        turns = [("Pick a place.", "I'd go to the coast.")]
+        self.ask(turns)
+        self.assertEqual(self.payload()["messages"][1:], [
+            {"role": "user", "content": turns[0][0]},
+            {"role": "assistant", "content": turns[0][1]},
+            {"role": "user", "content": "I like to be outside."},
+        ])
+
     def test_history_never_crosses_calls_or_survives_a_dropped_correction(self):
         self.ask([("secret", "past"), ("é"*2500, "correction"), ("latest", "still here")])
         messages = self.payload()["messages"]

@@ -52,3 +52,20 @@ Count an exchange only when the complete reply sequence meets the
 author's criteria. Expect at least one failure on an elliptical turn.
 These are black-box checks with the installed local model, distinct
 from the seed comparisons and sensitive to runtime and checkpoint.
+
+## Ordinary conversation comparison before opening another eight
+
+At `6997bd7`, all four new whole-and-share conversations succeeded
+with local interpretation. All four new ordinary dialogues missed at
+least one requirement. The installed model sometimes lost the speaker,
+changed an earlier choice or returned no usable text. Preserve those
+transcripts. Keep the same local model, output checks and conversation
+budget. Shorten the system message, remove the requirement to justify
+every reply and use the same native message format throughout when
+there are no separate facts. Predict more complete conversations than
+`6997bd7` and than clearing the session each turn on another eight
+independently written ordinary conversations at both sampling seeds
+11 and 23. Score all turns together against the author's requirements,
+with the evaluator blind to the condition. Record unusable replies
+separately. The changed prompt and message format are a joint test.
+No conclusions about the tiny readers follow from this comparison.
