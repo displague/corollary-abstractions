@@ -30,6 +30,21 @@ speed and density examples both give **4/3**. The original estimate
 survives the detour. Try “Why?”, “What would twice my distance be?” or
 “What do you remember about me?” Use `reset` to clear the session.
 
+You can also revise a hypothetical trip across turns.
+
+> If I walk 50 miles a day, how far could I walk in 50 days?
+>
+> What if I took a break every third day?
+>
+> OK, scratch that. What if I only travel at half pace?
+>
+> What if I only walk half as many days?
+
+The answers are **2,500 → 1,700 → 1,250 → 625 miles**. The last
+turn keeps the slower pace. These replies work offline. The
+[grammar comparison](docs/DESIGN-rate-grammar.md) shows how often
+a tiny reader gets new wording right and where the conversation breaks.
+
 One session handles personal reports, reference questions and calculations.
 It looks up authored statements and evaluates changes with 20 parsed
 formulas. PyTorch and weights are optional. For the tiny reader's view

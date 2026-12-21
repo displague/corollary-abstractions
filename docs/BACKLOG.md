@@ -5,6 +5,26 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — infer what changes and when.** The [learned reader](DESIGN-rate-grammar.md)
+  distinguishes some same-word pairs but proposed edits on
+  [467 unrelated questions](DESIGN-rate-intrusion.md) in the preview run.
+  Collect independently written sequences mixing topic changes, ambiguous
+  edits, negations and references to earlier plans. Measure incorrect
+  commits and successful clarification separately. Keep preview read-only.
+- **OPEN — recover English without leakage.** Join original prompts to
+  source IDs before formalization. Group exact and paraphrased questions
+  across sources. [7,146 duplicates](DESIGN-word-problem-coverage.md)
+  rule out treating the two training sources as independent. Compare
+  the [operand reader](DESIGN-word-problem-pairs.md) with position and
+  local context on new problem families. Test transfer separately.
+- **PARTIAL — retain experimental weights at release.** Preserve the nine
+  v0.26.0 files. The local archive `corollary-plan-and-operand-checkpoints.zip`
+  keeps `rate-grammar/` (six) and `operand-reader/` (nine) under
+  `experiments/results/`. All 15 member hashes match the two reports.
+  Archive SHA-256 is `3c93f5e022c141754902d750777a51398f8feea281b9c989fe0a7a6cc491d8d1`.
+  Publish with the next appropriate release and verify after download.
+  Bare filenames such as `gru-11.pt` collide across studies.
+
 - **PARTIAL — one chat session.** [The runner example](CHAT-RESULTS.md)
   survives the detour through speed and density. One-launch chat now
   covers reports, explanations, analogies and optional local prose.

@@ -17,7 +17,14 @@
    effects, including refusals and rollback. Use same-revision comparisons
    and require the complete gate until a separate policy review.
 2. **One conversation with external knowledge, partial.** `python chat.py`
-   now holds a personal report across a scaling example and a transfer
+   keeps edits to a hypothetical trip separate from reports. The
+   [tiny edit reader](DESIGN-rate-grammar.md) solved 11–12 of 24
+   contrasts versus zero for both controls. Preview only. Five new
+   dialogues still failed end to end. [GSM8K and Goedel overlap](DESIGN-word-problem-coverage.md)
+   heavily. The [first operand trial](DESIGN-word-problem-pairs.md)
+   had a small, variable advantage over position. Next test new
+   questions alongside real edits before granting write access.
+   The same session holds a personal report across a scaling example and a transfer
    question. The [new replay](CHAT-RESULTS.md) shows the limit. On six
    fresh exchanges, two reached the final answer with local generation.
    Both had grounding errors. Three inspected cases now work offline,

@@ -1,3 +1,27 @@
+# December 21, 2026 UTC — Can the reader choose the right quantity?
+
+The [frozen comparison](../docs/DESIGN-rate-grammar.md) gave the GRU
+27, 24 and 25 exact programs on 32 independent turns, the order-blind
+reader 18, 20 and 14. Symbolic state changes and safe nonchanges got
+10. Both sides of 11, 11 and 12 of 24 same-word pairs were correct,
+versus zero for both controls. Only 5, 5 and 6 of 12 survived where
+the network input actually changed. [Five fresh dialogues](results/walking_followups.json)
+all failed. [Unrelated questions](../docs/DESIGN-rate-intrusion.md)
+triggered proposals on 467, 394 and 1,090 of 3,766 eligible inputs.
+
+The [word problem audit](../docs/DESIGN-word-problem-coverage.md)
+found 7,146 exact cross-source duplicates out of 7,473 GSM8K training
+questions. On 181 internal examples from that split the [operand reader](../docs/DESIGN-word-problem-pairs.md)
+got 78, 94 and 82 against 77 for the first two mentions, 75 for each
+position-only recurrent control, and 70, 61 and 65 for local windows.
+Operation choice was supplied. No claim of general math solving follows.
+
+The focused run covered 274 tests in 4.4 seconds (6.4 with startup).
+The same run plus replay of all three checkpoint reports took 24.9
+seconds. The corpus overlap audit was separate at 5.9 seconds.
+These measurements exclude fitting, release checks and publication.
+The release gate is unchanged.
+
 # December 21, 2026 UTC — What can the speaker actually recall?
 
 After the first publication, three of six inspected dialogues now

@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — Equal totals hide different interpretations
+
+**Near-miss in conversational reasoning.** Doubling daily distance
+and halving days preserves the total, as does the reverse. Scoring
+the two fields exposed a [word-order advantage](DESIGN-rate-grammar.md)
+on unseen edits. The reader still [proposes changes to unrelated
+questions](DESIGN-rate-intrusion.md). Existing theorem archives also
+retain [over a million distinct English prompts](DESIGN-word-problem-coverage.md)
+that the formal extractor leaves behind. Exact text overlap makes
+source names a poor boundary for testing learned transfer.
+
 ## December 21, 2026 UTC — The same rate and time can refer to two trips
 
 **Near-miss in conversational state.** A walker reports identical rates

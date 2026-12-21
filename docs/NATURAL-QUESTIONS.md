@@ -30,9 +30,19 @@ Up to four preferences are kept. To clear all records, use `reset`.
 The session holds one interval per activity for running, walking, cycling,
 driving and reading. It can convert minutes and hours, or days and weeks.
 A day of running doesn't specify how many hours were spent running.
-Combined hypothetical questions calculate once and leave the reported
-history alone. Say the rate on its own first to remember it. A new topic
+Hypothetical questions with a rate and duration keep a working plan
+separate from reported history. Say the rate on its own first to remember
+it as a report. A new topic
 cancels an unanswered offer.
+
+Try “If I walk 50 miles a day, how far could I walk in 50 days?”
+Then “What if I took a break every third day?” gives 1,700 miles.
+“Scratch that. What if I only travel at half pace?” removes the
+breaks and assumes the same walking time a day, giving 1,250 miles.
+“What if I only walk half as many days?” keeps the current pace
+for 25 days, giving 625 miles. At the original pace it gives 1,250.
+Ask “Why?” to inspect the assumptions. Check the stated rate and
+duration after a missed correction. The old plan can still be active.
 
 `local on` lets the client send an unmatched turn, up to four recent exchanges
 and session facts to an existing service at `127.0.0.1:11434`. This can
@@ -52,6 +62,16 @@ Missing weights or PyTorch leave the rules in charge. A valid single
 rule interpretation can then execute directly. Type `status` for the
 current configuration. Only the explicit `--legacy` experiment can
 train a missing reader from the chat command.
+
+With `python chat.py --compare`, the [new edit reader](DESIGN-rate-grammar.md)
+can also preview a change to an active plan. It uses the local
+`experiments/results/rate-grammar/gru-11.pt` if installed. The symbolic
+editor controls the working plan. A preview can be wrong.
+These experimental weights are separate from the v0.26.0 download.
+To create them on a fresh checkout with PyTorch installed, run
+`python experiments/train_rate_grammar.py` once. The independent
+[word problem study](DESIGN-word-problem-pairs.md) uses worked
+examples offline and has no role in chat.
 
 The separate [timer study](DELAYED-CORRECTIONS.md), [transfer trials](TRANSFER-RESULTS.md)
 and [corrected-request protocol](DESIGN-corrected-requests.md) are research.
