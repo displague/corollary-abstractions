@@ -40,3 +40,25 @@ they meet the live comparison criterion above and improve on the
 older reader for paired scope under all three seeds. Otherwise retain
 the existing application default. In both cases retain the checkpoints
 and publish the results.
+
+## Second results and final comparison registered before opening F or G
+
+At `59721c3` the two-message window gave one correct scope pair and
+no complete pairs at each seed. On four of 12 pairs that window
+contained literally identical evidence on both sides. Live agreement
+got one of 16 positives and made zero false proposals on eight negatives.
+The previous version got two positives and made two false proposals.
+The window arm missed the bar. Keep its results and do not promote it.
+
+For the last test, train a forward recurrent state over all available
+utterances. Include setup, intermediate questions, answers and unrelated
+changes of topic during training. Keep channel labels and exact lexical
+equality. Test if this state carries information when the setup is more
+than two messages back. Include fresh F (12 matched pairs) and G
+(16 user references and eight negatives). Predict that each seed gets
+both scopes in at least three pairs, beats resetting the state, and
+solves at least one pair in full. Compare against the original varied
+reader. Keep all prior scores intact. Only use the new arm in chat
+if all seeds improve paired scope over resetting state and the live
+agreement count improves strictly with no more wrong proposals or
+negative triggers than the original. No further fitting on these sets.
