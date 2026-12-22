@@ -86,3 +86,13 @@ Greta. The open policy made the same errors plus one more,
 calling Confidently the speaker. These repeated in the
 alias version. Keep the wrong-name results separate from
 the completion scores.
+
+## Adjudication
+
+The [fresh study](../DESIGN-speaker-fallback.md) met the
+remaining forecasts. Supported recovered nine exact reports
+and introduced two more speaker errors than strict. Both
+completed five of 24 families. Selecting the only other
+saved name completed zero. No report wrote a capacity.
+The supported option still assigned claims to bystanders.
+Decline replacement.

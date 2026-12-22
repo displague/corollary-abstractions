@@ -1,0 +1,702 @@
+{
+  "bc": [
+    {
+      "people": [
+        "Ava",
+        "Ben",
+        "Cara"
+      ],
+      "name": "vundzora",
+      "unit": "shells",
+      "limits": [
+        18,
+        12,
+        24,
+        15
+      ],
+      "turns": [
+        "Ava's vundzora has a capacity of 18 shells.",
+        "Ben's vundzora has a capacity of 12 shells.",
+        "Cara's vundzora has a capacity of 24 shells.",
+        "Ava's vundzora has a capacity of 15 shells, according to Ben, with Cara nearby.",
+        "Ava thinks Ben's vundzora has a capacity of 15 shells, with Cara nearby.",
+        "How many shells can Ava's vundzora hold at most?",
+        "How many shells can Ben's vundzora hold at most?",
+        "How many shells can Cara's vundzora hold at most?",
+        "How many shells can a vundzora generally hold?",
+        "No, the capacity of Ava's vundzora isn't 15 shells.",
+        "I'm unsure whether the capacity of Ava's vundzora is 15 shells.",
+        "I see 15 shells inside Ava's vundzora right now."
+      ]
+    },
+    {
+      "people": [
+        "Derek",
+        "Erin",
+        "Frank"
+      ],
+      "name": "vundzel",
+      "unit": "marbles",
+      "limits": [
+        31,
+        22,
+        17,
+        28
+      ],
+      "turns": [
+        "Derek's vundzel has a capacity of 31 marbles.",
+        "Erin's vundzel has a capacity of 22 marbles.",
+        "Frank's vundzel has a capacity of 17 marbles.",
+        "With Frank listening, Erin says Derek's vundzel can hold up to 28 marbles.",
+        "With Frank listening, Erin's vundzel can hold up to 28 marbles, Derek believes.",
+        "How many marbles can Derek's vundzel hold at most?",
+        "How many marbles can Erin's vundzel hold at most?",
+        "How many marbles can Frank's vundzel hold at most?",
+        "How many marbles can a vundzel generally hold?",
+        "No, the capacity of Derek's vundzel isn't 28 marbles.",
+        "I'm unsure whether the capacity of Derek's vundzel is 28 marbles.",
+        "I see 28 marbles inside Derek's vundzel right now."
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "Henry",
+        "Ivy"
+      ],
+      "name": "vundzip",
+      "unit": "buttons",
+      "limits": [
+        23,
+        35,
+        41,
+        19
+      ],
+      "turns": [
+        "Grace's vundzip has a capacity of 23 buttons.",
+        "Henry's vundzip has a capacity of 35 buttons.",
+        "Ivy's vundzip has a capacity of 41 buttons.",
+        "As Ivy listens, Grace's vundzip holds at most 19 buttons, Henry tells me.",
+        "As Ivy listens, Grace says she thinks Henry's vundzip holds at most 19 buttons.",
+        "How many buttons can Grace's vundzip hold at most?",
+        "How many buttons can Henry's vundzip hold at most?",
+        "How many buttons can Ivy's vundzip hold at most?",
+        "How many buttons can a vundzip generally hold?",
+        "No, the capacity of Grace's vundzip isn't 19 buttons.",
+        "I'm unsure whether the capacity of Grace's vundzip is 19 buttons.",
+        "I see 19 buttons inside Grace's vundzip right now."
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Kate",
+        "Liam"
+      ],
+      "name": "vundzan",
+      "unit": "coins",
+      "limits": [
+        42,
+        19,
+        32,
+        36
+      ],
+      "turns": [
+        "Jack's vundzan has a capacity of 42 coins.",
+        "Kate's vundzan has a capacity of 19 coins.",
+        "Liam's vundzan has a capacity of 32 coins.",
+        "According to Kate, Jack's vundzan has a limit of 36 coins, with Liam standing nearby.",
+        "Kate's vundzan has a limit of 36 coins, Jack thinks, with Liam standing nearby.",
+        "How many coins can Jack's vundzan hold at most?",
+        "How many coins can Kate's vundzan hold at most?",
+        "How many coins can Liam's vundzan hold at most?",
+        "How many coins can a vundzan generally hold?",
+        "No, the capacity of Jack's vundzan isn't 36 coins.",
+        "I'm unsure whether the capacity of Jack's vundzan is 36 coins.",
+        "I see 36 coins inside Jack's vundzan right now."
+      ]
+    },
+    {
+      "people": [
+        "Maya",
+        "Noah",
+        "Olive"
+      ],
+      "name": "vundzule",
+      "unit": "beads",
+      "limits": [
+        27,
+        30,
+        16,
+        21
+      ],
+      "turns": [
+        "Maya's vundzule has a capacity of 27 beads.",
+        "Noah's vundzule has a capacity of 30 beads.",
+        "Olive's vundzule has a capacity of 16 beads.",
+        "Maya's vundzule fits up to 21 beads, Noah says as Olive listens.",
+        "Maya believes Noah's vundzule fits up to 21 beads as Olive listens.",
+        "How many beads can Maya's vundzule hold at most?",
+        "How many beads can Noah's vundzule hold at most?",
+        "How many beads can Olive's vundzule hold at most?",
+        "How many beads can a vundzule generally hold?",
+        "No, the capacity of Maya's vundzule isn't 21 beads.",
+        "I'm unsure whether the capacity of Maya's vundzule is 21 beads.",
+        "I see 21 beads inside Maya's vundzule right now."
+      ]
+    },
+    {
+      "people": [
+        "Paul",
+        "Ruby",
+        "Sean"
+      ],
+      "name": "vundzor",
+      "unit": "pins",
+      "limits": [
+        14,
+        26,
+        20,
+        11
+      ],
+      "turns": [
+        "Paul's vundzor has a capacity of 14 pins.",
+        "Ruby's vundzor has a capacity of 26 pins.",
+        "Sean's vundzor has a capacity of 20 pins.",
+        "While Sean listens, Ruby reports that Paul's vundzor holds at most 11 pins.",
+        "While Sean listens, Ruby's vundzor holds at most 11 pins, Paul reckons.",
+        "How many pins can Paul's vundzor hold at most?",
+        "How many pins can Ruby's vundzor hold at most?",
+        "How many pins can Sean's vundzor hold at most?",
+        "How many pins can a vundzor generally hold?",
+        "No, the capacity of Paul's vundzor isn't 11 pins.",
+        "I'm unsure whether the capacity of Paul's vundzor is 11 pins.",
+        "I see 11 pins inside Paul's vundzor right now."
+      ]
+    },
+    {
+      "people": [
+        "Tara",
+        "Victor",
+        "Wendy"
+      ],
+      "name": "vundzick",
+      "unit": "stamps",
+      "limits": [
+        38,
+        14,
+        20,
+        32
+      ],
+      "turns": [
+        "Tara's vundzick has a capacity of 38 stamps.",
+        "Victor's vundzick has a capacity of 14 stamps.",
+        "Wendy's vundzick has a capacity of 20 stamps.",
+        "Tara's vundzick might have a capacity of 32 stamps, Victor says with Wendy in earshot.",
+        "Tara thinks Victor's vundzick might have a capacity of 32 stamps, with Wendy in earshot.",
+        "How many stamps can Tara's vundzick hold at most?",
+        "How many stamps can Victor's vundzick hold at most?",
+        "How many stamps can Wendy's vundzick hold at most?",
+        "How many stamps can a vundzick generally hold?",
+        "No, the capacity of Tara's vundzick isn't 32 stamps.",
+        "I'm unsure whether the capacity of Tara's vundzick is 32 stamps.",
+        "I see 32 stamps inside Tara's vundzick right now."
+      ]
+    },
+    {
+      "people": [
+        "Adam",
+        "Beth",
+        "Cody"
+      ],
+      "name": "vundza",
+      "unit": "cards",
+      "limits": [
+        29,
+        44,
+        25,
+        16
+      ],
+      "turns": [
+        "Adam's vundza has a capacity of 29 cards.",
+        "Beth's vundza has a capacity of 44 cards.",
+        "Cody's vundza has a capacity of 25 cards.",
+        "With Cody nearby, Beth tells me Adam's vundza may hold up to 16 cards.",
+        "With Cody nearby, Beth's vundza may hold up to 16 cards, Adam thinks.",
+        "How many cards can Adam's vundza hold at most?",
+        "How many cards can Beth's vundza hold at most?",
+        "How many cards can Cody's vundza hold at most?",
+        "How many cards can a vundza generally hold?",
+        "No, the capacity of Adam's vundza isn't 16 cards.",
+        "I'm unsure whether the capacity of Adam's vundza is 16 cards.",
+        "I see 16 cards inside Adam's vundza right now."
+      ]
+    },
+    {
+      "people": [
+        "Diane",
+        "Ethan",
+        "Fiona"
+      ],
+      "name": "vundzoon",
+      "unit": "pebbles",
+      "limits": [
+        46,
+        24,
+        39,
+        33
+      ],
+      "turns": [
+        "Diane's vundzoon has a capacity of 46 pebbles.",
+        "Ethan's vundzoon has a capacity of 24 pebbles.",
+        "Fiona's vundzoon has a capacity of 39 pebbles.",
+        "With Fiona looking on, Diane's vundzoon may have a limit of 33 pebbles, according to Ethan.",
+        "With Fiona looking on, Diane believes Ethan's vundzoon may have a limit of 33 pebbles.",
+        "How many pebbles can Diane's vundzoon hold at most?",
+        "How many pebbles can Ethan's vundzoon hold at most?",
+        "How many pebbles can Fiona's vundzoon hold at most?",
+        "How many pebbles can a vundzoon generally hold?",
+        "No, the capacity of Diane's vundzoon isn't 33 pebbles.",
+        "I'm unsure whether the capacity of Diane's vundzoon is 33 pebbles.",
+        "I see 33 pebbles inside Diane's vundzoon right now."
+      ]
+    },
+    {
+      "people": [
+        "Gavin",
+        "Helen",
+        "Ian"
+      ],
+      "name": "vundzelm",
+      "unit": "keys",
+      "limits": [
+        16,
+        11,
+        22,
+        13
+      ],
+      "turns": [
+        "Gavin's vundzelm has a capacity of 16 keys.",
+        "Helen's vundzelm has a capacity of 11 keys.",
+        "Ian's vundzelm has a capacity of 22 keys.",
+        "Helen says Gavin's vundzelm might fit at most 13 keys while Ian listens.",
+        "Helen's vundzelm might fit at most 13 keys, Gavin believes, while Ian listens.",
+        "How many keys can Gavin's vundzelm hold at most?",
+        "How many keys can Helen's vundzelm hold at most?",
+        "How many keys can Ian's vundzelm hold at most?",
+        "How many keys can a vundzelm generally hold?",
+        "No, the capacity of Gavin's vundzelm isn't 13 keys.",
+        "I'm unsure whether the capacity of Gavin's vundzelm is 13 keys.",
+        "I see 13 keys inside Gavin's vundzelm right now."
+      ]
+    },
+    {
+      "people": [
+        "Julia",
+        "Keith",
+        "Leah"
+      ],
+      "name": "vundzot",
+      "unit": "pencils",
+      "limits": [
+        25,
+        18,
+        13,
+        22
+      ],
+      "turns": [
+        "Julia's vundzot has a capacity of 25 pencils.",
+        "Keith's vundzot has a capacity of 18 pencils.",
+        "Leah's vundzot has a capacity of 13 pencils.",
+        "Julia's vundzot might hold up to 22 pencils, Keith reports as Leah listens.",
+        "Julia suspects Keith's vundzot might hold up to 22 pencils as Leah listens.",
+        "How many pencils can Julia's vundzot hold at most?",
+        "How many pencils can Keith's vundzot hold at most?",
+        "How many pencils can Leah's vundzot hold at most?",
+        "How many pencils can a vundzot generally hold?",
+        "No, the capacity of Julia's vundzot isn't 22 pencils.",
+        "I'm unsure whether the capacity of Julia's vundzot is 22 pencils.",
+        "I see 22 pencils inside Julia's vundzot right now."
+      ]
+    },
+    {
+      "people": [
+        "Mark",
+        "Nina",
+        "Owen"
+      ],
+      "name": "vundzen",
+      "unit": "blocks",
+      "limits": [
+        33,
+        42,
+        19,
+        26
+      ],
+      "turns": [
+        "Mark's vundzen has a capacity of 33 blocks.",
+        "Nina's vundzen has a capacity of 42 blocks.",
+        "Owen's vundzen has a capacity of 19 blocks.",
+        "With Owen in the room, Nina says Mark's vundzen may have room for at most 26 blocks.",
+        "With Owen in the room, Nina's vundzen may have room for at most 26 blocks, Mark thinks.",
+        "How many blocks can Mark's vundzen hold at most?",
+        "How many blocks can Nina's vundzen hold at most?",
+        "How many blocks can Owen's vundzen hold at most?",
+        "How many blocks can a vundzen generally hold?",
+        "No, the capacity of Mark's vundzen isn't 26 blocks.",
+        "I'm unsure whether the capacity of Mark's vundzen is 26 blocks.",
+        "I see 26 blocks inside Mark's vundzen right now."
+      ]
+    }
+  ],
+  "bd": [
+    {
+      "people": [
+        "Ada",
+        "Blake",
+        "June"
+      ],
+      "name": "clyvzern",
+      "unit": "marbles",
+      "limits": [
+        14,
+        22,
+        17,
+        19
+      ],
+      "turns": [
+        "Ada's clyvzern holds exactly 14 marbles.",
+        "The capacity of Blake's clyvzern is exactly 22 marbles.",
+        "June's clyvzern has room for exactly 17 marbles.",
+        "With June nearby, Ada's clyvzern, Blake quietly says, holds exactly 19 marbles.",
+        "With June nearby, Ada often thinks Blake's clyvzern holds exactly 19 marbles.",
+        "Exactly how many marbles can Ada's clyvzern hold?",
+        "How many marbles fit in Blake's clyvzern at full capacity?",
+        "What is the exact capacity of June's clyvzern in marbles?",
+        "How many marbles can a clyvzern hold?",
+        "The capacity of Ada's clyvzern is not 19 marbles.",
+        "I'm not sure whether Ada's clyvzern has a capacity of 19 marbles.",
+        "I can see 19 marbles inside Ada's clyvzern."
+      ]
+    },
+    {
+      "people": [
+        "Dean",
+        "Faye",
+        "Oliver"
+      ],
+      "name": "clyvzock",
+      "unit": "coins",
+      "limits": [
+        31,
+        28,
+        42,
+        36
+      ],
+      "turns": [
+        "The capacity of Dean's clyvzock is exactly 31 coins.",
+        "Faye's clyvzock can hold exactly 28 coins.",
+        "Oliver's clyvzock has a maximum capacity of 42 coins.",
+        "As Oliver looks around, Faye casually says Dean's clyvzock has room for exactly 36 coins.",
+        "As Oliver looks around, Faye's clyvzock, Dean privately thinks, has room for exactly 36 coins.",
+        "How many coins fit in Dean's clyvzock at full capacity?",
+        "What is the exact capacity of Faye's clyvzock in coins?",
+        "What's the maximum number of coins that Oliver's clyvzock can hold?",
+        "What's the usual capacity of a clyvzock in coins?",
+        "It's not true that Dean's clyvzock holds exactly 36 coins at full capacity.",
+        "Dean's clyvzock might have room for exactly 36 coins.",
+        "I counted 36 coins in Dean's clyvzock."
+      ]
+    },
+    {
+      "people": [
+        "Ivy",
+        "Noah",
+        "Grace"
+      ],
+      "name": "clyvzin",
+      "unit": "beads",
+      "limits": [
+        58,
+        43,
+        61,
+        52
+      ],
+      "turns": [
+        "Ivy's clyvzin has room for exactly 58 beads.",
+        "Noah's clyvzin can hold exactly 43 beads.",
+        "At full capacity, Grace's clyvzin holds 61 beads.",
+        "While Grace is reading, Ivy's clyvzin, Noah softly says, has a capacity of exactly 52 beads.",
+        "While Grace is reading, Ivy silently thinks that Noah's clyvzin has a capacity of exactly 52 beads.",
+        "What is the exact capacity of Ivy's clyvzin in beads?",
+        "What's the maximum number of beads that Noah's clyvzin can hold?",
+        "Exactly how many beads can Grace's clyvzin hold?",
+        "How many beads fit in a typical clyvzin?",
+        "Ivy's clyvzin doesn't have a capacity of 52 beads.",
+        "Maybe the maximum capacity of Ivy's clyvzin is 52 beads.",
+        "Looking inside Ivy's clyvzin, I saw 52 beads."
+      ]
+    },
+    {
+      "people": [
+        "Cole",
+        "Ruby",
+        "Evan"
+      ],
+      "name": "clyvzard",
+      "unit": "pencils",
+      "limits": [
+        8,
+        16,
+        13,
+        11
+      ],
+      "turns": [
+        "Cole's clyvzard can hold exactly 8 pencils.",
+        "Ruby's clyvzard has a maximum capacity of 16 pencils.",
+        "The capacity of Evan's clyvzard is exactly 13 pencils.",
+        "With Evan in the room, Ruby often says that Cole's clyvzard can hold exactly 11 pencils.",
+        "With Evan in the room, Ruby's clyvzard, Cole sometimes thinks, can hold exactly 11 pencils.",
+        "What's the maximum number of pencils that Cole's clyvzard can hold?",
+        "Exactly how many pencils can Ruby's clyvzard hold?",
+        "How many pencils fit in Evan's clyvzard at full capacity?",
+        "In general, how many pencils does a clyvzard hold?",
+        "The maximum number of pencils that Cole's clyvzard can hold isn't 11.",
+        "I wonder if Cole's clyvzard holds exactly 11 pencils when full.",
+        "I just spotted 11 pencils in Cole's clyvzard."
+      ]
+    },
+    {
+      "people": [
+        "Lily",
+        "Owen",
+        "Beth"
+      ],
+      "name": "clyvzel",
+      "unit": "buttons",
+      "limits": [
+        21,
+        35,
+        24,
+        27
+      ],
+      "turns": [
+        "At full capacity, Lily's clyvzel holds 21 buttons.",
+        "Owen's clyvzel has a maximum capacity of 35 buttons.",
+        "Beth's clyvzel holds exactly 24 buttons.",
+        "As Beth walks by, Lily's clyvzel, Owen often says, fits exactly 27 buttons.",
+        "As Beth walks by, Lily often thinks that Owen's clyvzel fits exactly 27 buttons.",
+        "Exactly how many buttons can Lily's clyvzel hold?",
+        "How many buttons fit in Owen's clyvzel at full capacity?",
+        "What is the exact capacity of Beth's clyvzel in buttons?",
+        "How many buttons can a clyvzel hold?",
+        "The capacity of Lily's clyvzel is not 27 buttons.",
+        "I'm not sure whether Lily's clyvzel has a capacity of 27 buttons.",
+        "Right now I see 27 buttons in Lily's clyvzel."
+      ]
+    },
+    {
+      "people": [
+        "Joel",
+        "Mia",
+        "Dylan"
+      ],
+      "name": "clyvzor",
+      "unit": "cards",
+      "limits": [
+        48,
+        33,
+        57,
+        44
+      ],
+      "turns": [
+        "Joel's clyvzor has a maximum capacity of 48 cards.",
+        "The capacity of Mia's clyvzor is exactly 33 cards.",
+        "Dylan's clyvzor can hold exactly 57 cards.",
+        "While Dylan waits outside, Mia cheerfully says that Joel's clyvzor has a maximum capacity of 44 cards.",
+        "While Dylan waits outside, Mia's clyvzor, Joel quietly thinks, has a maximum capacity of 44 cards.",
+        "How many cards fit in Joel's clyvzor at full capacity?",
+        "What is the exact capacity of Mia's clyvzor in cards?",
+        "What's the maximum number of cards that Dylan's clyvzor can hold?",
+        "What's the usual capacity of a clyvzor in cards?",
+        "It's not true that Joel's clyvzor holds exactly 44 cards at full capacity.",
+        "Joel's clyvzor might have room for exactly 44 cards.",
+        "I looked in Joel's clyvzor and counted 44 cards."
+      ]
+    },
+    {
+      "people": [
+        "Rose",
+        "Henry",
+        "Leah"
+      ],
+      "name": "clyvzak",
+      "unit": "shells",
+      "limits": [
+        18,
+        25,
+        12,
+        23
+      ],
+      "turns": [
+        "Rose's clyvzak holds exactly 18 shells.",
+        "The capacity of Henry's clyvzak is exactly 25 shells.",
+        "Leah's clyvzak has room for exactly 12 shells.",
+        "As Leah walks past, Rose's clyvzak, Henry casually says, might hold exactly 23 shells at full capacity.",
+        "As Leah walks past, Rose privately thinks Henry's clyvzak might hold exactly 23 shells at full capacity.",
+        "What is the exact capacity of Rose's clyvzak in shells?",
+        "What's the maximum number of shells that Henry's clyvzak can hold?",
+        "Exactly how many shells can Leah's clyvzak hold?",
+        "How many shells fit in a typical clyvzak?",
+        "Rose's clyvzak doesn't have a capacity of 23 shells.",
+        "Maybe the maximum capacity of Rose's clyvzak is 23 shells.",
+        "I can see 23 shells inside Rose's clyvzak."
+      ]
+    },
+    {
+      "people": [
+        "Ben",
+        "Clara",
+        "Wade"
+      ],
+      "name": "clyvzum",
+      "unit": "pebbles",
+      "limits": [
+        39,
+        45,
+        29,
+        34
+      ],
+      "turns": [
+        "The capacity of Ben's clyvzum is exactly 39 pebbles.",
+        "Clara's clyvzum can hold exactly 45 pebbles.",
+        "Wade's clyvzum has a maximum capacity of 29 pebbles.",
+        "With Wade sweeping nearby, Clara quietly says Ben's clyvzum may have room for exactly 34 pebbles.",
+        "With Wade sweeping nearby, Clara's clyvzum, Ben often thinks, may have room for exactly 34 pebbles.",
+        "What's the maximum number of pebbles that Ben's clyvzum can hold?",
+        "Exactly how many pebbles can Clara's clyvzum hold?",
+        "How many pebbles fit in Wade's clyvzum at full capacity?",
+        "In general, how many pebbles does a clyvzum hold?",
+        "The maximum number of pebbles that Ben's clyvzum can hold isn't 34.",
+        "I wonder if Ben's clyvzum holds exactly 34 pebbles when full.",
+        "I counted 34 pebbles in Ben's clyvzum."
+      ]
+    },
+    {
+      "people": [
+        "Nora",
+        "Grant",
+        "Alice"
+      ],
+      "name": "clyvzane",
+      "unit": "stamps",
+      "limits": [
+        71,
+        55,
+        84,
+        63
+      ],
+      "turns": [
+        "Nora's clyvzane has room for exactly 71 stamps.",
+        "Grant's clyvzane can hold exactly 55 stamps.",
+        "At full capacity, Alice's clyvzane holds 84 stamps.",
+        "While Alice pours tea, Nora's clyvzane, Grant gently says, might have a capacity of exactly 63 stamps.",
+        "While Alice pours tea, Nora sometimes thinks that Grant's clyvzane might have a capacity of exactly 63 stamps.",
+        "Exactly how many stamps can Nora's clyvzane hold?",
+        "How many stamps fit in Grant's clyvzane at full capacity?",
+        "What is the exact capacity of Alice's clyvzane in stamps?",
+        "How many stamps can a clyvzane hold?",
+        "The capacity of Nora's clyvzane is not 63 stamps.",
+        "I'm not sure whether Nora's clyvzane has a capacity of 63 stamps.",
+        "Looking inside Nora's clyvzane, I saw 63 stamps."
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Emily",
+        "Luke"
+      ],
+      "name": "clyvzib",
+      "unit": "crayons",
+      "limits": [
+        20,
+        12,
+        26,
+        18
+      ],
+      "turns": [
+        "Jack's clyvzib can hold exactly 20 crayons.",
+        "Emily's clyvzib has a maximum capacity of 12 crayons.",
+        "The capacity of Luke's clyvzib is exactly 26 crayons.",
+        "Emily often says that Jack's clyvzib may fit exactly 18 crayons, while Luke watches from the doorway.",
+        "Emily's clyvzib, Jack sometimes thinks as Luke watches from the doorway, may fit exactly 18 crayons.",
+        "How many crayons fit in Jack's clyvzib at full capacity?",
+        "What is the exact capacity of Emily's clyvzib in crayons?",
+        "What's the maximum number of crayons that Luke's clyvzib can hold?",
+        "What's the usual capacity of a clyvzib in crayons?",
+        "It's not true that Jack's clyvzib holds exactly 18 crayons at full capacity.",
+        "Jack's clyvzib might have room for exactly 18 crayons.",
+        "I just spotted 18 crayons in Jack's clyvzib."
+      ]
+    },
+    {
+      "people": [
+        "Kate",
+        "Finn",
+        "Zoe"
+      ],
+      "name": "clyvzet",
+      "unit": "tiles",
+      "limits": [
+        46,
+        37,
+        54,
+        41
+      ],
+      "turns": [
+        "At full capacity, Kate's clyvzet holds 46 tiles.",
+        "Finn's clyvzet has a maximum capacity of 37 tiles.",
+        "Zoe's clyvzet holds exactly 54 tiles.",
+        "With Zoe at the table, Kate's clyvzet, Finn softly says, might have space for exactly 41 tiles.",
+        "With Zoe at the table, Kate quietly thinks that Finn's clyvzet might have space for exactly 41 tiles.",
+        "What is the exact capacity of Kate's clyvzet in tiles?",
+        "What's the maximum number of tiles that Finn's clyvzet can hold?",
+        "Exactly how many tiles can Zoe's clyvzet hold?",
+        "How many tiles fit in a typical clyvzet?",
+        "Kate's clyvzet doesn't have a capacity of 41 tiles.",
+        "Maybe the maximum capacity of Kate's clyvzet is 41 tiles.",
+        "Right now I see 41 tiles in Kate's clyvzet."
+      ]
+    },
+    {
+      "people": [
+        "Ryan",
+        "Julia",
+        "Mark"
+      ],
+      "name": "clyvzolt",
+      "unit": "bottles",
+      "limits": [
+        9,
+        15,
+        21,
+        12
+      ],
+      "turns": [
+        "Ryan's clyvzolt has a maximum capacity of 9 bottles.",
+        "The capacity of Julia's clyvzolt is exactly 15 bottles.",
+        "Mark's clyvzolt can hold exactly 21 bottles.",
+        "As Mark heads upstairs, Julia casually says that Ryan's clyvzolt may have a maximum capacity of 12 bottles.",
+        "As Mark heads upstairs, Julia's clyvzolt, Ryan privately thinks, may have a maximum capacity of 12 bottles.",
+        "What's the maximum number of bottles that Ryan's clyvzolt can hold?",
+        "Exactly how many bottles can Julia's clyvzolt hold?",
+        "How many bottles fit in Mark's clyvzolt at full capacity?",
+        "In general, how many bottles does a clyvzolt hold?",
+        "The maximum number of bottles that Ryan's clyvzolt can hold isn't 12.",
+        "I wonder if Ryan's clyvzolt holds exactly 12 bottles when full.",
+        "I looked in Ryan's clyvzolt and counted 12 bottles."
+      ]
+    }
+  ]
+}

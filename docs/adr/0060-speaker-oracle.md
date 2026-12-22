@@ -43,3 +43,33 @@ conversations with perfect reports. Verify the reference
 controls including unknown capacities. The point of these
 upper controls is to choose the next training target.
 They are never selectable readers.
+
+## Adjudication
+
+The [late intervention](../DESIGN-speaker-fallback.md#how-far-could-perfect-attribution-take-chat)
+added 11 exact reports over supported. The early one added
+another 32. Both forecasts held. The early panel's remaining
+21 errors were declines, with class confidence the largest
+source of seed abstentions. **The complete chat forecast
+failed.** Supplying entire reports delivered only 44 of
+96 chats, half the predicted floor. It left the question
+detector, setup and all follow-up answers untouched. A check
+of the prior transcripts confirmed the same 44 could pass
+the remaining stages. All 288 original seed decisions and
+96 panel decisions matched. Replay also checks isolated
+controls and fails on any late intervention outside a report.
+
+## Follow-up question probe
+
+Every BC family failed the last question. Four BC4 replies
+named “generally” as the object. Before running the following
+diagnostic, predict that removing the adverb from the 12
+distinct questions will recover at least 10 correct unknown
+answers. Compare restoring it in sentence-initial position
+with keeping it next to the object. Predict at least six
+initial successes. Compare two actual memories per question,
+empty and after all three setup messages. Count only an exact
+class question with the right unit, name, visible response,
+source and unchanged state. Record distinct inputs and mistakes
+under each setting. This is a matched diagnostic on known
+wording. Never change the live text.
