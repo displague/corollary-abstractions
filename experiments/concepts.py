@@ -100,6 +100,29 @@ class Store:
         self.records = {}
         self.active = self.last = self.pending = None
 
+    def _relation_response(self, utterance, proposal, text, compare):
+        response = self.relations.accept(self.records, utterance, proposal, text)
+        if response:
+            answer, basis = response
+            if compare:
+                answer += f"\nTiny · {self.relations.binding.name} read {proposal.action}."
+            if self.relations.last:
+                self.pending = self.relations.last[0].rule.name
+            elif utterance.tokens[proposal.source] in self.records:
+                self.pending = utterance.tokens[proposal.source]
+            return answer, basis
+
+    def rule_question(self, text, compare):
+        """An abstention on individual capacity can still permit a known rule query."""
+        from relation_types import read
+        if not self.relations or not self.relations.rules:
+            return None
+        turn = read(text)
+        if turn and not turn.quantities:
+            proposal = self.relations.binding.classify(turn)
+            if getattr(proposal, "action", None) == "ask":
+                return self._relation_response(turn, proposal, text, compare)
+
     def reply(self, text, compare=False):
         from object_roles import ORDINALS, Report, definition, inventory, read_turn
         import claims
@@ -164,16 +187,9 @@ class Store:
                 proposal = binding.classify(utterance)
                 if enabled and getattr(proposal, "action", None) in CONDITIONS:
                     return None
-                response = self.relations.accept(self.records, utterance, proposal, text)
+                response = self._relation_response(utterance, proposal, text, compare)
                 if response:
-                    answer, basis = response
-                    if compare:
-                        answer += f"\nTiny · {binding.name} read {proposal.action}."
-                    if self.relations.last:
-                        self.pending = self.relations.last[0].rule.name
-                    elif utterance.tokens[proposal.source] in self.records:
-                        self.pending = utterance.tokens[proposal.source]
-                    return answer, basis
+                    return response
         # Scope-gated readers must explicitly authorize definition fallback.
         # Missing weights, unreadable turns and inference errors cannot do so.
         gated = getattr(self.objects, "requires_approval", False) is True

@@ -56,6 +56,17 @@ class Lessons(unittest.TestCase):
         self.teach(self.lesson)
         self.assertFalse(self.mem.words.entries)
 
+    def test_teaching_two_forms_preserves_both_exact_lookups(self):
+        self.teach("Vrek means says.")
+        self.teach("Vreks means thinks.")
+        self.owner.classify.return_value = Reading("assert", "individual", "attributed", 5, 8, 7, 2, 0)
+        for verb, meaning in (("vrek", "says"), ("vreks", "thinks")):
+            self.owner.reset_mock()
+            self.chat.reply(f"Bo {verb} Amy's vidlet holds 7 beads.")
+            self.owner.classify.assert_called_once()
+            self.assertEqual(self.owner.classify.call_args.args[0].tokens[1], meaning)
+            self.assertFalse(self.mem.facts)
+
     def test_cross_session_isolation_evidence_and_reset(self):
         self.teach(self.lesson)
         other = Chat(concepts=True, registry=self.registry)

@@ -66,6 +66,7 @@ class Vocabulary:
                         f'I used “{existing.evidence}”')
             return f"I already have “{word}” as “{familiar}”.", f'I used “{existing.evidence}”'
         if (any(word in (r.name, r.name+"s", r.unit) for r in store.records.values())
+                or (store.relations and any(word in (k, k+"s") for k in store.relations.rules))
                 or any(word in (f.owner, f.name, f.name+"s", f.unit)
                        for f in store.instances.facts.values())):
             return unchanged, "That word already identifies something in this chat."
@@ -83,3 +84,9 @@ class Vocabulary:
         i, entry = matches[0]
         tokens = (*turn.tokens[:i], entry.familiar, *turn.tokens[i+1:])
         return replace(turn, tokens=tokens), (i, entry)
+
+    def plural_conflict(self, tokens):
+        # A stored label reserves both its name and name+"s". Check the reverse order too.
+        # Exact aliases already go through the non-writing path, even when both forms are taught.
+        return next((w+"s" for w in tokens
+                     if w.isalpha() and w not in self.entries and w+"s" in self.entries), None)

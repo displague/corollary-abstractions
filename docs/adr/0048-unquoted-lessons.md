@@ -68,3 +68,11 @@ should allow an existing rule's verified, read-only query. An
 alias should never take the place of an existing rule label.
 Predict restoration of both questions, no writes and identical
 replay on the two new studies. Leave the trained readers fixed.
+
+Both questions recovered through a validated rule query. Review
+also found the reverse collision. Teaching “florps” before the
+rule for “florp” let the rule save, but the earlier alias then
+intercepted its plural. In the experiment, reserve the matching
+singular form before lookup under the same regular plural
+convention that class storage uses. Predict a visible conflict,
+no new rule and intact earlier facts in that order too.

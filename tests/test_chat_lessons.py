@@ -88,3 +88,33 @@ class LessonChat(unittest.TestCase):
                     for (f, _, _), record in zip(events(c, world), retained["turns"], strict=True):
                         row = run_turn(chat, chat.owner_binding.load(), f)
                         self.assertEqual(row, offline({k: record[k] for k in row}))
+
+    def test_prior_glippet_example_survives_opt_in(self):
+        from owner_trial import contents
+        for mode in (False, True):
+            chat = Chat(concepts=True, lessons=mode, compare=True)
+            chat.reply("A glippet is a container that holds twelve marbles.")
+            chat.reply("A glippet becomes a florp when it's completely full.")
+            chat.reply("The third of my glippets has 8 marbles, the first has 12 and the second has 9.")
+            before = contents(chat)
+            self.assertIn("1 of 3", chat.reply("How many florps do I have?"))
+            self.assertIn("room for 7 more", chat.reply("How much space is left?"))
+            self.assertIn("29", chat.reply("Why?"))
+            self.assertEqual(contents(chat), before)
+            if mode:
+                words = chat.concepts.instances.words
+                for label in ("florp", "florps"):
+                    chat.reply(f"{label} means says.")
+                    self.assertNotIn(label, words.entries)
+                self.assertEqual(contents(chat), before)
+
+    def test_a_taught_verb_cannot_also_be_a_new_plural_label(self):
+        from owner_trial import contents
+        chat = Chat(lessons=True)
+        chat.reply("Florps means thinks.")
+        chat.reply("A glippet is a container that holds twelve marbles.")
+        before = contents(chat)
+        self.assertIn("different name", chat.reply("A glippet becomes a florp when it's completely full."))
+        self.assertIn("Florps means thinks.", chat.reply("Why?"))
+        self.assertEqual(contents(chat), before)
+        self.assertEqual(set(chat.concepts.instances.words.entries), {"florps"})

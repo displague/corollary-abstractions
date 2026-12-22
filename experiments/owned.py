@@ -121,14 +121,20 @@ class Instances:
             self.words.last = None
         turn = request(text)
         if turn is None:
-            if self.words is not None and self.words.entries.keys() & set(tokenize(text)):
-                return ("I couldn't check that use of a new word.", "I haven't changed any capacity records.")
+            if self.words is not None:
+                tokens = tokenize(text)
+                if self.words.entries.keys() & set(tokens) or self.words.plural_conflict(tokens):
+                    return ("I couldn't check that use of a new word.", "I haven't changed any capacity records.")
             return None
         query, match = turn, None
         if self.words is not None:
             reply = self.words.consider(turn, text, store)
             if reply is not None:
                 return reply
+            conflict = self.words.plural_conflict(turn.tokens)
+            if conflict:
+                return (f"I already use “{conflict}” in reports. Can you choose a different name?",
+                        f'I used “{self.words.entries[conflict].evidence}”')
             query, match = self.words.lookup(turn)
             if query is None:
                 return ("I couldn't separate the new words in that report.",
@@ -144,6 +150,10 @@ class Instances:
             extra = f' You taught me “{entry.evidence}”'
         if p == "other":
             return None
+        if p is None and self.words is not None and not turn.quantities:
+            answer = store.rule_question(text, compare)
+            if answer:
+                return answer
         claim = interpret(turn, p, text)
         if not claim:
             return ("I couldn't tell which capacity you meant.",
