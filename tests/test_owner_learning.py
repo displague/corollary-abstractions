@@ -62,3 +62,14 @@ class OwnerLearningTests(unittest.TestCase):
                              ("capacity", "nedra", "vock", "plims", 809))
             self.assertEqual(learn.predict(net, "How many plims fit in the vock?"),
                              ("ask", None, "vock", "plims", None))
+
+    def test_retrieval_reads_training_features_and_copies_new_positions(self):
+        from experiments.owner_choice.language import nearest
+        tokens = learn.tokenize("Riva's ziv fits 7 pebs.")
+        example = (tokens, (0, 1, 4, 7, 6))
+        with patch.object(learn, "examples", return_value=[example, example]):
+            index = nearest({"fits": 4})
+        self.assertEqual(len(index.targets), 1)
+        self.assertEqual(learn.predict(index, "Nedra's vock fits 19 plims."),
+                         ("capacity", "nedra", "vock", "plims", 19))
+        self.assertEqual(learn.predict(index, "Nedra"), learn.DECLINE)

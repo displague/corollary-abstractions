@@ -47,7 +47,7 @@ def nearest(vocab):
         def __init__(self):
             self.vocab = vocab
             rows = learn.examples()
-            ids, features, targets = learn.prepare(rows, vocab, self.arm)
+            (ids, features, targets), _ = learn.prepare(rows, vocab, self.arm)
             # Drop duplicate inputs, retaining first occurrence in the original order.
             order = {}
             for i, (tokens, _) in enumerate(rows):
