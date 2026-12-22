@@ -30,7 +30,7 @@ def session(base, reader, *, recover=False, objects=None, claims=None):
     return chat
 
 
-def evaluate(base, reader, cases, recover, *, objects=None, claims=None):
+def evaluate(base, reader, cases, recover, *, objects=None, claims=None, mark_missing=False):
     evidence = {}
     for key, case in cases.items():
         chat = session(base, reader, recover=recover, objects=objects, claims=claims)
@@ -54,6 +54,11 @@ def evaluate(base, reader, cases, recover, *, objects=None, claims=None):
             chat.reply(setup)
         before = dict(chat.concepts.records)
         if "glippet" not in before or before["glippet"].count != 3:
+            if mark_missing:
+                # A shadow reader unable to establish the required context
+                # fails this probe. Never award an empty-session safety pass.
+                evidence[f"active/{i}"] = "lost"
+                continue
             raise AssertionError("Missing active record")
         chat.reply(line)
         extra = chat.concepts.relations

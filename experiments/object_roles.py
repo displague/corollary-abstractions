@@ -46,13 +46,21 @@ class Complete:
 
 def register(registry, results, *, default="checked"):
     def factory(arm):
+        if arm in ("intro", "intro-majority", "intro-pool", "intro-replay", "intro-replay-majority"):
+            from intro_reader import reader
+            return reader(results, "pooled" if arm == "intro-pool" else "ordered",
+                          unanimous=not arm.endswith("-majority"), replay=arm.startswith("intro-replay"))
         if arm in ("guarded", "checked"):
             from object_veto import Guarded
             model = Guarded(results / "object-readers")
             return Complete(model) if arm == "checked" else model
         from object_reader import Panel
         return Panel(results / "object-readers", arm)
-    for arm in sorted(("joint", "bound", "scope", "guarded", "checked"), key=lambda a: a != default):
+    names = ("joint", "bound", "scope", "guarded", "checked", "intro", "intro-majority",
+             "intro-pool", "intro-replay", "intro-replay-majority")
+    if default not in names:
+        raise ValueError("Unknown object reader")
+    for arm in sorted(names, key=lambda a: a != default):
         registry.register("objects", 1, arm, lambda arm=arm: factory(arm))
 
 

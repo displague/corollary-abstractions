@@ -169,6 +169,9 @@ class Store:
         if turn and turn.quantities and not any(
                 n in turn.tokens or n+"s" in turn.tokens for n in self.records):
             reading = self.objects.classify(turn)
+            if getattr(reading, "action", None) == "clarify":
+                return ("What's the container called? Please give its capacity, including the unit.",
+                        "I couldn't connect the name, amount and unit. I didn't store a definition.")
             alternate = definition(turn, reading)
             if alternate:
                 return self._single(text, compare, alternate, self.objects)
