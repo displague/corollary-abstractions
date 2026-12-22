@@ -45,3 +45,32 @@ one correct SVAMP result for default chat. Expect its median reply
 under 20 ms and lower than the small generative model's. Expect
 Qwen to outscore both systems overall. No replacement, retirement,
 language migration or release gate follows from the result.
+
+## Diagnostic registered after the initial chat runs
+
+The first SVAMP measurement returned 17 correct in default chat.
+Before comparing the systems, narrow the result decoder to exclude
+multi-answer text, record paired statuses and per-turn microseconds,
+and check for any changed answer digest. Use only bare results for
+the separately instructed Qwen reference. Expect unchanged scores.
+
+Separate language errors from missing operations. Enumerate every
+legal product and product divided by a third distinct mention in
+the current single-turn quantity reader after parsing. Compare
+the numeric ceiling with the same literals allowing addition,
+ordered subtraction and division as well. Predict fewer than
+30% reachable with existing programs, more than 60% with this
+extension. Gold numbers are used to measure reachability only.
+Count accidental matches. This upper bound concerns one reader,
+not all of Corollary.
+
+## Follow-up registered after seeing Qwen's short responses
+
+The 16-token limit truncated 823 of 1,000 SVAMP answers. On the
+fixed sample of rows 0, 10, …, 990, repeat with the same prompt,
+greedy batch one, 160 tokens. Keep the strict score. Separately,
+as a format diagnostic only, count the last numerical literal in
+completed replies. This can credit copied or intermediate numbers.
+Predict fewer than 40 truncated replies, fewer than ten strict
+successes and more last-number hits than strict successes. Retain
+the original run and exclude this diagnostic from any speed claim.
