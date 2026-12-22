@@ -47,7 +47,7 @@ class Reader(nn.Module):
         return self.stance(pool), self.op(pool), self.pointer(h).masked_fill(mask, -1e4)
 
     @torch.inference_mode()
-    def classify(self, turn):
+    def classify(self, turn, *, require_speaker=False):
         data = encode(turn.tokens, self.vocab, turn.name, turn.unit)
         kind, op, addresses = self(*[torch.tensor([x]) for x in data])
         conf, index = kind[0].softmax(0).max(0)
@@ -58,6 +58,8 @@ class Reader(nn.Module):
         if conf < (.9 if action == "assert" else .60):
             return None
         a, b, n, u, person = (addresses[0].argmax(0)-1).tolist()
+        if require_speaker and person < 0 and action == "report" and turn.tokens:
+            person = int(addresses[0, 1:1+len(turn.tokens), 4].argmax())
         reading = Parse(OPS[int(condition)], a, b, n, u) if strength >= .70 else Parse("pass")
         return Claim(action, reading, person if action == "report" else -1)
 
@@ -78,6 +80,9 @@ class Panel:
 
     def classify(self, turn):
         votes = [m.classify(turn) for m in self.models]
+        return self.decide(turn, votes)
+
+    def decide(self, turn, votes):
         top, n = Counter(votes).most_common(1)[0]
         if n >= 2:
             return top
@@ -87,3 +92,21 @@ class Panel:
             if count >= 2:
                 return Claim(kind, Parse("pass"), who)
         return None
+
+
+class Agreement(Panel):
+    """Resolve a missing report source only with independent support for one address."""
+
+    def decide(self, turn, votes):
+        top = super().decide(turn, votes)
+        if (not top or top.kind != "report" or top.speaker >= 0
+                or len(votes) != 3 or votes.count(top) != 2):
+            return top
+        candidate = next(v for v in votes if v != top)
+        if (not candidate or candidate.kind != "report" or candidate.rule != top.rule
+                or candidate.speaker < 0):
+            return top
+        if all(m.classify(turn, require_speaker=True) == candidate
+               for m, v in zip(self.models, votes, strict=True) if v == top):
+            return candidate
+        return top

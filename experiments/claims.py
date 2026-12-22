@@ -31,13 +31,16 @@ class Interpretation:
 
 def register(registry, results, *, default="paired"):
     def factory(name):
+        if name == "agreement":
+            from claim_reader import Agreement
+            return Agreement(results / "claim-units")
         from claim_reader import Panel
         folder = {"initial": "claim-readers", "units": "claim-units",
                   "context": "claim-context"}.get(name, "claim-pairs")
         arm = name if name in ("plain", "pool") else "marked"
         return Panel(results / folder, arm)
 
-    names = ("initial", "paired", "plain", "pool", "units", "context")
+    names = ("initial", "paired", "plain", "pool", "units", "context", "agreement")
     for name in sorted(names, key=lambda n: n != default):
         registry.register("claims", 1, name, lambda name=name: factory(name))
 

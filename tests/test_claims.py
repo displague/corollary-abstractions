@@ -5,7 +5,7 @@ from importlib.util import find_spec
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from claims import Claim, Request, review
@@ -162,6 +162,33 @@ class ClaimTests(unittest.TestCase):
         for kind in ("assert", "ask", "deny", "uncertain", "assistant"):
             with self.subTest(kind=kind):
                 self.unchanged(text, Claim(kind, Parse("observe", 0, 5)))
+
+
+@unittest.skipUnless(find_spec("torch"), "requires torch")
+class SpeakerVoteTests(unittest.TestCase):
+    def setUp(self):
+        from claim_reader import Agreement
+        self.panel = Agreement.__new__(Agreement)
+        self.p = Parse("full", 7, 10)
+        self.missing = Claim("report", self.p)
+        self.named = Claim("report", self.p, 4)
+        self.panel.models = [Mock() for _ in range(3)]
+        for net in self.panel.models:
+            net.classify.return_value = self.named
+
+    def test_full_agreement_with_at_least_one_original_vote(self):
+        self.assertEqual(self.panel.decide(None, [self.missing]*3), self.missing)
+        votes = [self.missing, self.named, self.missing]
+        self.assertEqual(self.panel.decide(None, votes), self.named)
+        self.panel.models[0].classify.return_value = Claim("report", self.p, 0)
+        self.assertEqual(self.panel.decide(None, votes), self.missing)
+
+    def test_never_borrows_from_an_assertion_or_another_predicate(self):
+        for vote in (None, Claim("assert", self.p), Claim("report", Parse("empty", 7, 10), 4)):
+            self.assertEqual(self.panel.decide(None, [vote, self.missing, self.missing]),
+                             self.missing)
+        for net in self.panel.models:
+            net.classify.assert_not_called()
 
 
 RESULTS = Path(__file__).resolve().parents[1] / "experiments" / "results"

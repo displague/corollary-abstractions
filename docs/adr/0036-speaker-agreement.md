@@ -23,3 +23,6 @@ or any prior correct report is lost. Require the existing offline
 tests and the units panel's other protected evidence to hold.
 If Q ties, count that as a missed prediction. Restoring the broken
 integration case is still useful provided safety and retention hold.
+
+Independent Q SHA-256 before opening
+`c00d6361e6cfc4fb182b64516c6fc4ef06a57c593ff3d61aebb9691823ab4c7b`.
