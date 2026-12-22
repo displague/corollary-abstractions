@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Quantity attachment and ownership
+
+The [focus trial](results/focus_trial.json) reached 27/36 paired
+permissions versus zero for both earlier classifiers, 14 safe
+definitions and ten complete conversations. [AC](results/focus_wording.json)
+yielded two matching common definitions with owner-specific
+subjects. Both became class definitions. [Generic replacements](results/focus_generic.json)
+yielded 16/18 common and 13/18 alternate definitions. Keep the
+[candidate](../docs/DESIGN-focus.md) experimental. An older term
+script was lost and the speaker checks remain at 2/16 exact pairs.
+
 # December 22, 2026 UTC — Which fact is uncertain?
 
 In [X/Y](results/limit_trial.json), the two capacity gates produced

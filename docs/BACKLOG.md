@@ -5,16 +5,30 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — class, owner and speaker.** In [AC](DESIGN-focus.md)
+  the focus panel stored two specific owners' capacities as class
+  definitions. With manually edited generic subjects, clean common
+  introductions increased from two to 16/18. Preserve the scope
+  of an individual observation, keep a separate source, and check
+  the symbolic store before training another reader. Do not remove
+  owners to boost scores.
+- **PARTIAL — preserving earlier terms.** The focus classifier
+  rejected a pralnock as a report and lost one complete term script.
+  It lost X17 and selected “shorthand” on X6. Record approval and
+  address failures separately. Nine AA/AB introductions passed
+  both approval checks but still failed to teach.
+- **PARTIAL — focus checkpoints.** Verified the three new fits and
+  all 24 dependencies in local `corollary-focus-readers.zip`. SHA-256
+  `e5ac8ada83f9257d7b48d2f958bee1bfb46b903b29b5838618c5315b8e78f0a1`.
 - **PARTIAL — attaching a qualification to the right fact.** On
   [matched Z pairs](DESIGN-limits.md) both new capacity classifiers
   failed all 24 pairs. They refused every direct introduction. Hand
   selection of the relevant sentence led to 17/22 correct binary
-  pairs but only ten safe definitions. Learn which words describe
-  the amount and which modify some other property. Compare with
-  unconditional refusal, bag, whole-turn and supplied boundaries.
-  Require fresh equal-word pairs and new end-to-end chats. Hold out
-  clause order and verbs. Test the error that let Nina teach a limit
-  on Z8 and the reversed interpretation of negation on Z9.
+  pairs but only ten safe definitions. The [new comparison](DESIGN-focus.md)
+  recovered Z8 and Z9, got 27/36 fresh paired labels and completed
+  ten conversations. Only one of 18 single-sentence AB chats worked
+  end to end. Systematically hold out verbs and clause order in
+  addition to independent authors.
 - **PARTIAL — capacity checkpoints.** Verified the six new fits and
   18 dependencies in local `corollary-limit-readers.zip`. SHA-256
   `10f4fe7c7b8b9ae97d02ce300b5527266114b43d617aa71179a8ae03bd78bf1d`.

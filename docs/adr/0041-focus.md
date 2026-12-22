@@ -100,3 +100,17 @@ and to the prior term regressions without changing their outcomes.
 
 Original AC SHA-256
 `1172a35f87971d278cbbc60ba34d88d3eb4228f22d5dcf06a46006295ba00a0c`.
+
+## Diagnostic after AC
+
+Every AC item uses a possessive. Treating a particular owner's
+container as a definition for all such containers is questionable.
+Preserve the original score, also count all owner-specific writes
+under a policy that requires an explicit class definition. For a
+separate diagnostic rewrite the manually identified possessive
+subject of each capacity as “a [term]” before evaluating each
+version, leaving both verbs, asides and frames fixed. This changes
+the extent of the claim and is never a chat rewrite. Predict at
+least six more safe pairs on the common expressions and a gap of
+at least four from their equivalents in the edited conditions.
+Do not change models or decisions based on this diagnostic.

@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A limit can belong to an individual
+
+**Partial.** On [matched wordings](DESIGN-focus.md) the quantity
+reader interpreted 27 of 36 direct and qualified claims correctly
+on both sides. Only 14 pairs yielded a correct definition. The
+separate AC test exposed another distinction. “Ingrid's safnel”
+identified the owner in the source sentence but the stored record
+applied to every safnel. Owner and source require separate tests.
+
 ## December 22, 2026 UTC — A clean store can hide incorrect permission
 
 **Partial.** In the [capacity study](DESIGN-limits.md) the ordered

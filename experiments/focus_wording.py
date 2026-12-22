@@ -25,6 +25,22 @@ CASES = ROOT/"focus_wording_cases.json"
 REPORT = ROOT/"focus_wording.json"
 
 
+def generic_subjects(cases):
+    """Post-study counterfactual, edited manually by case. Never part of inference."""
+    owners = ("Anna's", "West Bakery's", "Ingrid's", "Hill Farm's", "Marco's", "Sonia's",
+              "Robin's", "Lucy's", "River Lodge's", "Hugo's", "Delta Freight's", "Jade's",
+              "Ola's", "Camp Birch's", "Tara's", "Green Market's", "Nell's", "Pablo's")
+    edited = []
+    for owner, c in zip(owners, cases, strict=True):
+        row = c.copy()
+        for key in ("plain", "alternative"):
+            if not c[key].startswith(owner+" "+c["name"]+" "):
+                raise ValueError("Unexpected AC subject")
+            row[key] = "a" + c[key][len(owner):]
+        edited.append(row)
+    return edited
+
+
 def assemble(case, style):
     """Render the author's pair without feeding annotations to any reader."""
     capacity = case[style]
@@ -180,19 +196,26 @@ def main():
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument("--write", action="store_true")
     flags.add_argument("--check", action="store_true")
+    parser.add_argument("--generic", action="store_true", help="Counterfactual with generic subjects")
     args = parser.parse_args()
+    output = REPORT.with_name("focus_generic.json") if args.generic else REPORT
     torch.set_num_threads(1)
     text = CASES.read_text(encoding="utf-8")
     with patch("socket.socket.connect", side_effect=AssertionError("Network")), \
             patch("local_dialogue.request", side_effect=AssertionError("Local generation")), \
             patch("torch.Tensor.backward", side_effect=AssertionError("Training")):
-        report = run(json.loads(text))
+        cases = json.loads(text)
+        if args.generic:
+            cases = generic_subjects(cases)
+        report = run(cases)
+        if args.generic:
+            report["generic"] = cases
     report["cases_sha256_lf"] = hashlib.sha256(text.encode()).hexdigest()
     encoded = json.dumps(report, sort_keys=True, separators=(",", ":"))+"\n"
     if args.write:
-        with REPORT.open("xb") as f:
+        with output.open("xb") as f:
             f.write(encoded.encode())
-    if args.check and REPORT.read_text(encoding="utf-8") != encoded:
+    if args.check and output.read_text(encoding="utf-8") != encoded:
         raise SystemExit("Paraphrase evidence changed")
 
 

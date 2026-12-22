@@ -143,3 +143,101 @@ Punctuation selected all 36 annotated AA spans and none in AB.
 
 Other modules remain frozen panels. The seeds differ by eleven
 correct paired labels. We kept the prespecified majority.
+
+## What happens when the user rephrases a capacity?
+
+The [failure trace](../experiments/results/focus_wording.json)
+separates the 22 missed AA/AB introductions. The new classifier
+declined nine. The old gate on selected words declined four more.
+Nine passed both gates but the address readers did not deliver a
+valid definition. In AB alone, six of the ten statements approved
+by both gates still failed to teach. The new reader also treated
+X17 and the older zalfen as reports, the mivlen as a denial and
+split on the pevrit.
+
+For [AC](../experiments/results/focus_wording_cases.json), a third
+author wrote 18 pairs of capacity paraphrases. Each pair keeps
+the same facts, separate detail, order and qualification. Moving
+the qualification creates a matched negative for each wording.
+The protocol and code were frozen at `1681ffd`. The expressions
+vary in syntax and length. Every capacity happens to have an
+owner. Each negative is attributed to someone, including cases
+of a third party denying or doubting a proposition. These statuses
+can overlap. A single five-way classification loses information.
+
+| AC, both checks /18 | Correct permission pairs | Both labels exact | Stored with matching fields and clean contrast |
+|---|---:|---:|---:|
+| Original, common expression | 16 | 12 | 2 |
+| Original, alternative | 11 | 8 | 0 |
+| Generic subject, common | 18 | 12 | 16 |
+| Generic subject, alternative | 14 | 11 | 13 |
+
+The original prediction missed both ways. Common wording gained
+only two stored definitions, below four. The classifier differed
+by five pairs, above three. All 14 remaining approved common
+expressions and 11 approved alternatives failed in address reading.
+No alternatives won where the common expression lost.
+
+**The two original writes are questionable.** “Ingrid's safnel
+can hold exactly 4 flutes” became a statement about all safnels.
+The same happened with Jade's brenlow. Counting only explicit
+class definitions, both are overgeneralizations. The named owner
+survives in the source string but has no separate field in the
+capacity record. The earlier checked and whole-turn systems made
+zero owner-specific writes. Each of the three new single fits made
+two, as did the punctuation and span controls. There were no
+writes on the matched negatives of either wording.
+
+For a [post-study diagnostic](../experiments/results/focus_generic.json)
+we manually replaced each possessive subject with “a [term]”.
+This deliberately changes what the user asserts. AC3 now says
+“a safnel can hold exactly 4 flutes”. This rewrite exists only
+in the evaluator. It is never applied to chat. Generic wording
+added 14 correct common definitions and 13 alternative definitions,
+preserving both original field matches. The gain exceeded six.
+The gap of three fell short of four.
+
+| Generic subject, clean pairs /18 | Common | Alternative |
+|---|---:|---:|
+| Checked | 2 | 2 |
+| Earlier whole-turn gate | 1 | 0 |
+| Sentence punctuation | 7 | 5 |
+| Learned span with earlier gate | 16 | 14 |
+| Both checks | 16 | 13 |
+| Both, single fits 11 / 23 / 47 | 17/14/16 | 13/13/13 |
+
+The diagnostics do not imply that ignoring owners is safe. The
+next test should separate a class definition, a fact about an
+individual instance and a report from its speaker. Test two owners
+of the same type with different limits and an explicit correction.
+First establish what the symbolic store can represent with the
+right addresses supplied.
+
+## Reproduce
+
+Use the [prior limit dependencies](DESIGN-limits.md#reproduce).
+Training requires empty output paths. The original three new fits
+took 37.5 seconds on the local GPU. Independent fits may change
+hashes. The study replays all results with 27 pinned checkpoints.
+Checks compare model states and predictions, block network access,
+local generation and gradient updates, and keep the generic
+counterfactual separate from the original results.
+
+```powershell
+python experiments/train_focus.py --device cuda
+python -m unittest tests.test_focus
+python experiments/focus_trial.py --development
+python experiments/focus_trial.py --check
+python experiments/focus_wording.py --check
+python experiments/focus_wording.py --generic --check
+```
+
+The full AA/AB trial took 67 seconds and replay took 67 seconds.
+The two AC checks took 11 seconds each. Warm first-reply p95 in
+the first run was 15.52 ms for both checks versus 8.11 ms checked
+and 6.60 ms for the earlier whole-turn gate, excluding loading.
+Separately 431 targeted tests ran in 6.7 seconds. The minimal
+environment ran 127 with 45 skips. Including object, definition,
+claim and earlier limit replays those checks took 180 seconds.
+This evidence covers development only. No release requirements
+changed.

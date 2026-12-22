@@ -52,13 +52,21 @@ rejected all 144 alternatives, preserved A6, B6 and the 12 rules
 and rejected C/23. Both failed all 24 Z pairs with matched words.
 Both reached 17/22 binary pairs when given the relevant sentence.
 
-**Next.** Teach the reader to link a claim to a particular quantity.
-Compare learned selection of the relevant words with the same frozen
-readers given the whole turn or an annotated clause. Test whether
-moving a denial, uncertainty or speaker changes the right fact. Include
-within-sentence conjunctions, paired statements and unrelated details
-that occur before or after the claim. Require safe teaching and exact
-answers. Keep checked active and preserve the earlier speaker tests.
+**Quantity attachment measured, replacement withheld.** The new
+[focus reader](DESIGN-focus.md) resolved 27/36 matched permission
+pairs versus zero previously. The nominated combination stored
+14 exact definitions and completed ten scripts with no contrast
+writes. It lost an older term script. A separate paraphrase test
+exposed two instances of treating one owner's capacity as universal.
+
+**Next.** Separate the person speaking, the owner of an object and
+the class of objects. Start with a symbolic check of what survives
+when all addresses are supplied. Test two owners with different
+limits, a third-party report, a denial, an uncertain claim and a
+correction. Determine what the interpreter can answer about one
+instance versus a whole class. Require fresh owner and speaker
+swaps, preservation of generic terms and end-to-end answers. Keep
+checked active. Preserve the independent focus weights.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25
