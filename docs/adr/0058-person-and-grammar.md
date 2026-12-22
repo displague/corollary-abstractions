@@ -147,3 +147,19 @@ English word IDs. Different keys need not produce distinct
 floating-point tag distributions. Conversely those
 distributions can convey information about word identity
 as well as grammar. Do not attribute gains solely to syntax.
+
+All fresh chat comparisons include the same checked question
+reader from ADR 0055. Count any ambiguity in the shift
+control caused by a repeated token. Check training overlap
+on each address intervention separately.
+
+## Historical replay before opening
+
+On the 48 speaker swaps the masked, memory, grammar and combined
+panels got 0, 46, 18 and 46 paired addresses. Exact readings
+with the original owner path required were 0, 41, 16 and 41.
+No weights changed during evaluation. In previous AY/AZ chats
+with both interventions the combined reader raised completions
+from 0 to 11/96, or 0 to 70 with verb positions supplied.
+Earlier AF/AG completions fell from 53 to 45. This already
+rules out promotion. Keep BA and BB as an independent test.
