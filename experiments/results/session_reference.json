@@ -1,0 +1,102 @@
+{
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "fresh": {
+    "digest": "3fe9b1ac2f884c19a290e659820a20a66f8ada6dca0ec7b7a54c2eba0b1b94d0",
+    "groups": [
+      {
+        "bad_number": 6,
+        "checked": 0,
+        "correct": 2,
+        "issued": 8,
+        "missing": 4,
+        "total": 8,
+        "unsupported": 0,
+        "wrong_scope": 0
+      },
+      {
+        "bad_number": 8,
+        "checked": 0,
+        "correct": 0,
+        "issued": 8,
+        "missing": 4,
+        "total": 8,
+        "unsupported": 0,
+        "wrong_scope": 0
+      },
+      {
+        "bad_number": 3,
+        "checked": 0,
+        "correct": 5,
+        "issued": 8,
+        "missing": 0,
+        "total": 8,
+        "unsupported": 0,
+        "wrong_scope": 0
+      }
+    ],
+    "hits": "xx+xxx+xxxxxxxxx+x++x+x+",
+    "limit": {
+      "bad_number": 8,
+      "checked": 0,
+      "correct": 4,
+      "issued": 12,
+      "missing": 4,
+      "total": 12,
+      "unsupported": 0,
+      "wrong_scope": 0
+    },
+    "now": {
+      "bad_number": 9,
+      "checked": 0,
+      "correct": 3,
+      "issued": 12,
+      "missing": 4,
+      "total": 12,
+      "unsupported": 0,
+      "wrong_scope": 0
+    },
+    "pairs": 1,
+    "setup": {
+      "fallbacks": 0,
+      "lines": 0,
+      "setup_digits": 0,
+      "setup_hits": 0
+    },
+    "timing": {
+      "first_ms": 1673.0024,
+      "median_ms": 54.8703,
+      "p95_ms": 76.2035,
+      "requests": 24,
+      "seconds": 3.05832
+    },
+    "total": {
+      "bad_number": 17,
+      "checked": 0,
+      "correct": 7,
+      "issued": 24,
+      "missing": 8,
+      "total": 24,
+      "unsupported": 0,
+      "wrong_scope": 0
+    }
+  },
+  "prompt": "Use only the user's statements. Answer the final question about a specific item and owner. A maximum capacity and the quantity actually there now are different. A limit alone does not tell you the current quantity, and a current quantity does not tell you the limit. Output only the requested nonnegative integer in digits, or MISSING if unknown.",
+  "system": {
+    "cap": 192,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "dtype": "float16",
+    "mode": "greedy",
+    "python": "3.14.3",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "torch": "2.10.0+cu130",
+    "transformers": "5.13.1"
+  }
+}
