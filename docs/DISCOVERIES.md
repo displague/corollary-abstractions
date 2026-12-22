@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A repeated word can carry the missing distinction
+
+**Near-miss.** Four BN quartets became separable by
+[remembering which word recurred](adr/0066-quantity-vocabulary.md)
+in the same utterance. Adding the existing replay vocabulary
+also resolved ten further quartets. Understanding those
+words and their relationships remains unproven.
+
 ## December 22, 2026 UTC — Same nouns, different commitments
 
 **Near-miss.** With the measurement nouns fixed, sixteen

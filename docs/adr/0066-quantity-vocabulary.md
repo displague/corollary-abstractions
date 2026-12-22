@@ -34,3 +34,15 @@ anonymous words does not change that representation.
 Do not ship the word list. Distinct encodings show what
 information is available to learn from. They establish
 neither semantics nor better answers.
+
+## Outcome
+
+The [audit](../../experiments/results/quantity_vocabulary.json)
+confirmed each forecast. Turn-local identity recovered four
+BN families. Adding the existing replay lexicon recovered
+thirteen across both sets. Together they recovered fourteen
+and still lost BM4 and BM10. Exact spelling eliminated the
+remaining collisions. The baseline's recovered list initially
+included its own eight separable families. Correcting that
+field to an empty list left all bounds and comparisons intact.
+No new weights, words in the runtime, or chat results.

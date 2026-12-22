@@ -1,3 +1,12 @@
+# December 22, 2026 UTC — Restoring lexical information
+
+The [input audit](results/quantity_vocabulary.json) on already
+opened BM/BN put the maximum at 64/96 with the original
+features, 72 with anonymous identity, 90 with the archived
+replay vocabulary and 92 with both. Exact spelling preserved
+all 96. No model received these changes. See [interpretation
+and limits](../docs/DESIGN-quantity-target.md#which-distinctions-can-the-existing-vocabulary-preserve).
+
 # December 22, 2026 UTC — Separating the noun from the claim
 
 [BM/BN](results/quantity_positions_trial.json) kept both

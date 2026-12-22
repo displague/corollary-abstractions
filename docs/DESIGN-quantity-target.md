@@ -213,6 +213,38 @@ as direct assertions is a grading assumption. Asking before
 saving may be warranted. The quantity labels themselves
 survived an independent reading of all 96 turns.
 
+## Which distinctions can the existing vocabulary preserve?
+
+After opening BM/BN we [predicted](adr/0066-quantity-vocabulary.md)
+and [measured](../experiments/results/quantity_vocabulary.json)
+information loss alone. No training. The same three replay
+concept readers carry a common vocabulary with 5,029 entries,
+including synthetic concept terms alongside frequent words
+from the spoken English training split. Of these, 176 already
+occur in the 197-token target vocabulary. The audit keeps the
+original IDs, including the shared quantity mask. It checks
+nine existing checkpoint digests. No word list is exported.
+
+| Added information | Possible quartets /24 | Best possible labels /96 |
+|---|---:|---:|
+| None | 8 | 64 |
+| Identity of recurring unknown words in one utterance | 12 | 72 |
+| Archived replay vocabulary | 21 | 90 |
+| Both | 22 | 92 |
+| Exact spelling of unknown words | 24 | 96 |
+
+If two new words each appear once, an anonymous first and
+second word still look the same after exchanging them. But
+in BN1 “verified” and “estimated” appear in opposite orders
+and the final sentence repeats “verified”. Knowing which
+word repeats preserves the distinction without knowing either
+meaning. That also recovered BN3, BN6 and BN7. Combining
+the replay vocabulary and anonymous identity still loses
+BM4 and BM10. Exact spelling distinguishes all inputs.
+**None of these ceilings is a measured improvement in chat.**
+They bound the opportunity for a reader that can learn what
+the extra information means.
+
 ## Reproduction
 
 Use the project Python environment with PyTorch. Keep previous
@@ -227,13 +259,15 @@ python experiments/train_quantity_target.py --device cuda
 python experiments/target_trial.py --history --check
 python experiments/target_trial.py --check
 python experiments/quantity_positions.py --check
+python experiments/quantity_vocabulary.py --check
 ```
 
 The historical and fresh runs took 128 and 129 seconds.
-The additional quartet run took 13 seconds. Each
+The additional quartet run took 13 seconds. Each run
 checks 48 checkpoint hashes, regenerated training inputs and
 model stability with one CPU thread. Network, local generation
-and backward calls are blocked during evaluation. No new phrase
+and backward calls are blocked during evaluation. The separate
+vocabulary audit took about two seconds. No new phrase
 recognizers were added to chat. Full release verification and
 permission to redistribute the older dependent weights are
 separate outstanding work.

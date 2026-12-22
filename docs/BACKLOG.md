@@ -54,10 +54,13 @@ or commit history. Each item names the evidence that motivated it.
   Test selection and rejection without moving either measurement
   noun. Track vocabulary collisions, setup failures and the
   gap between 22/24 raw count readings and 11/24 in chat.
-- **NEXT — recover the words that carry the claim.** In
+- **PARTIAL — recover the words that carry the claim.** In
   [BM/BN](adr/0065-quantity-positions.md) the ordered input
-  discarded the distinction in 16/24 families. Compare
-  anonymous identity with external vocabulary. Test the BM6
+  discarded the distinction in 16/24 families. [Anonymous
+  identity with external vocabulary](adr/0066-quantity-vocabulary.md)
+  recovered the distinction in 14 of those. Check actual
+  transfer to unseen words while keeping the speaker and
+  the object roles independent. Test the BM6
   invented speaker and distinguish source reports from assertions.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)

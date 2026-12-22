@@ -183,8 +183,14 @@ revealed opposite claims with identical inputs in 16/24
 families. No complete quartet, even among the eight separable
 ones. The same nonexistent speaker appeared in all five systems.
 
-**Next.** Test how much information a common external lexicon
-or anonymous word identity restores. Keep checking speaker swaps.
+**Measured.** [Word identity](adr/0066-quantity-vocabulary.md)
+plus the replay vocabulary raised the input ceiling from
+64 to 92/96. Exact spelling preserved every distinction.
+
+**Next.** Test whether a small reader can use repeated
+unknown words and a frozen English representation. Require
+new expressions and vocabulary with separate chat scoring.
+Keep checking speaker swaps.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.
