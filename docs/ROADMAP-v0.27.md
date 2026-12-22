@@ -1,3 +1,11 @@
+> **Closed at [v0.27.0](RELEASE-v0.27.0.md).** The conversation,
+> release checks and first transfer pilot are recorded in the
+> [audit](TRIAGE-v0.27.md). The [next plan](ROADMAP-v0.28.md)
+> carries conversation and question evidence in §§1–2, sources
+> and transfer in §3, the unstarted receipt construction and
+> reporter in §4, and release time and evidence in §5. Earlier
+> parks and their reopening conditions remain in the backlog.
+
 # Roadmap v0.27 — Faster releases and reasoning across domains
 
 [Previous release](RELEASE-v0.26.0.md) · [Audit](TRIAGE-v0.26.md) ·
