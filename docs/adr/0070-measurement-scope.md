@@ -114,3 +114,43 @@ moving. Keep the natural spelling and treat the result as
 the effect of rephrasing. Moving the qualifier may also
 change whether it applies to the entire claim. No conclusion
 about performance follows from distinguishable training inputs.
+
+## Results recorded before opening either new set
+
+Six fits took 51.23 seconds including preparation on the
+laptop GPU. Both training hashes matched the registered
+inputs. Each pair started from independent copies of the
+same initialized reader and used the same shuffled batch
+indices. Each fit trained 31,003 of 61,403 parameters.
+All six checkpoint files reloaded with identical tensors,
+including the unchanged earlier encoder and external table.
+
+The [historical comparison](../../experiments/results/scope_history.json)
+retained **34 of 37** BQ/BR direct completions with the
+measurement variant. That exceeds the forecast of 24.
+It gained four others for 38/96. The safety forecast
+failed. Empty control writes rose from **14 to 20**,
+against a prediction of at most seven. Four false saves
+disappeared and ten new ones appeared. Two direct readings
+also put the amount on the wrong object. Prior records
+stopped all but one control write.
+
+| Historical reader | BO/BP direct /96 | BO/BP unsafe | BQ/BR direct /96 | BQ/BR unsafe direct | Empty controls complete /120 | Empty false saves /120 |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier frozen | 36 | 1 | 37 | 0 | 20 | 14 |
+| Passage | 30 | 2 | 34 | 1 | 6 | 15 |
+| Measurement | 44 | 3 | 38 | 2 | 7 | 20 |
+
+The measurement reader kept all twelve earlier rule
+recoveries as expected, with 109 historical lesson and
+edit completions still missing against separate voting.
+All three systems kept 22/24 BK/BL edited answers and
+made the BL5 denial error. No variant qualifies to replace
+the existing reader.
+
+After review, the scorer also checks that every system
+saw the same steps and compares unsafe writes and invented
+speakers separately on each follow-up. The original output
+was retained. Adding these comparisons preserved every earlier
+decision, response, metric and comparison. No further training
+or threshold selection.
