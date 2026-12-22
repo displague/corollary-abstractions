@@ -67,7 +67,11 @@ class Answer:
 
 class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
-                 registry=None, concepts=False):
+                 registry=None, concepts=False, lessons=False):
+        if lessons and (assist or local):
+            raise ValueError("Word lessons run offline. Omit --assist and --local.")
+        self.lessons = lessons
+        concepts = concepts or lessons
         self.local = local
         self.weights = weights
         self.book = book
@@ -77,12 +81,33 @@ class Chat:
             relations.register(readers, weights.parent)
             object_roles.register(readers, weights.parent)
             claims.register(readers, weights.parent)
+            if lessons:
+                try:
+                    import lesson_reader
+                    import scope_reader
+                except (ImportError, OSError) as exc:
+                    raise ValueError("Offline word lessons require PyTorch.") from exc
+                scope_reader.register(readers, weights.parent)
+                lesson_reader.register(readers, weights.parent)
         self.concept_binding = readers.bind("concepts", 1) if concepts else None
         self.relation_binding = readers.bind("relations", 1) if concepts else None
         self.object_binding = readers.bind("objects", 1) if concepts else None
         self.claim_binding = readers.bind("claims", 1) if concepts else None
         self.owner_binding = readers.bind("owners", 1) if concepts else None
         self.vocabulary_binding = readers.bind("report_vocabulary", 1) if self.owner_binding else None
+        if lessons:
+            for binding in (self.concept_binding, self.relation_binding, self.object_binding,
+                            self.claim_binding, self.owner_binding, self.vocabulary_binding):
+                if binding is None or binding.load() is None:
+                    name = binding.capability if binding else "lesson"
+                    raise ValueError(f"Missing or invalid {name} reader. See docs/DESIGN-external-verbs.md.")
+            if registry is None:
+                familiar = self.vocabulary_binding.load().familiar
+                owners = self.owner_binding.load().models
+                teachers = self.vocabulary_binding.load().models
+                if (set(owners[0].vocab) != familiar or any(m.vocab != owners[0].vocab for m in owners)
+                        or any(m.vocab != teachers[0].vocab for m in teachers)):
+                    raise ValueError("The report and lesson vocabularies disagree.")
         self.use_concepts = concepts
         self.rate_binding = readers.bind("rates", 1) if book else None
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
@@ -129,8 +154,13 @@ class Chat:
             self.reader = "loaded"
 
     def welcome(self):
-        message = ("Hi, I'm Corollary. What's on your mind? Type 'help' for ideas.\n" +
-                   (LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."))
+        message = "Hi, I'm Corollary. What's on your mind? Type 'help' for ideas.\n"
+        if self.lessons:
+            message += ("Offline experiment. Try “Brels means thinks.” Then “Zara brels Milo's "
+                        "glippet might hold 8 eggs.” Ask “Why?” to see the source. "
+                        "I can miss corrections and repeat an old answer.")
+        else:
+            message += LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."
         if self.book:
             row = self.book.rates[0]
             message += (f"\nI have {len(self.book.rates)} rates from {self.book.source}. "
@@ -181,10 +211,12 @@ class Chat:
         return f"Tiny edit preview only — {', '.join(changes)}. {reading}"
 
     def _status(self):
+        lessons = ("Offline word lessons are on. I can try to distinguish who said what, "
+                   "but I can miss corrections. Ask why to check my sources. " if self.lessons else "")
         tiny = (f"Tiny reader {self.reader}." if self.reader in {"loaded", "on demand"}
                 else f"Rules alone for scaling ({self.reader}).")
-        return (f"I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
-                f"{tiny} The tiny reader only connects changes to inputs. "
+        return (f"{lessons}I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
+                f"{tiny} The scaling reader only connects changes to inputs. "
                 f"Plan edit preview in compare mode ({self.edit_status}). "
                 f"Word problem readers ({self.problems.status}) can misinterpret the quantities. "
                 f"Offline comparison can suggest an earlier passage ({self.references.status}). "
@@ -302,6 +334,8 @@ class Chat:
         if WHY.fullmatch(key):
             return Answer(self.basis or "I don't have a calculation or source for that turn.", self.basis)
         if key in {"local on", "local off"}:
+            if self.lessons:
+                return Answer("This word lesson session stays offline.")
             self.local = key == "local on"
             return Answer(LOCAL if self.local else "Open conversation via Ollama is off.")
         person = self._personal(raw, key)
@@ -435,6 +469,8 @@ class Chat:
             if suggestion:
                 return Answer(suggestion, "Three tiny readers agreed on the passage, person and "
                               "interpretation. I haven't verified the statement or saved it as a fact.")
+        if self.lessons:
+            return Answer("I'm not sure how to answer that yet.")
         return Answer("I'm not sure how to answer that yet. For open conversation, "
                       "type 'local on' if you have Ollama running.")
 

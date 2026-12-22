@@ -235,10 +235,14 @@ def main():
     parser.add_argument("--facts", type=Path, help="load a local JSON source of constant rates")
     parser.add_argument("--concepts", action="store_true",
                         help="teach container names and rules about their contents offline")
+    parser.add_argument("--lessons", action="store_true",
+                        help="try offline speaker reports and word meanings (experimental, includes --concepts)")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
     legacy = args.legacy or args.checkpoint is not None
+    if args.lessons and legacy:
+        parser.error("--lessons requires the conversational reader")
     if legacy and (args.facts or args.concepts):
         parser.error("--facts and --concepts require the conversational reader")
     if legacy and (args.compare or args.assist or args.local):
@@ -255,8 +259,14 @@ def main():
                 book = Book.load(args.facts)
             except (OSError, ValueError, RecursionError) as exc:
                 parser.error(f"Cannot load rates: {exc}")
-        session = Chat(compare=args.compare, assist=args.assist, local=args.local, book=book,
-                       concepts=args.concepts)
+        try:
+            session = Chat(compare=args.compare, assist=args.assist, local=args.local, book=book,
+                           concepts=args.concepts, lessons=args.lessons)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.lessons:
+            import torch
+            torch.set_num_threads(1)
     elif not (args.checkpoint or CHECKPOINT).is_file():
         if args.checkpoint and args.checkpoint != CHECKPOINT:
             parser.error("checkpoint not found")
