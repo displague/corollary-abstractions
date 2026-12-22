@@ -47,5 +47,7 @@ joint interpretation than pooled input. Do not assume any one writer
 represents ordinary conversation. Keep a new reader experimental if
 it loses prior protected results. Preserve blind evidence unchanged.
 
-L original SHA-256
+J, K and L original SHA-256 values respectively
+`f93729ef415461ba9fd71d0d85190220f17e9b12a2cebe6944d9e67ac7a870c9`
+`493373afd3914ae2b946704b0e152609767b622f22e885ab95e0ce714ad1e1bc`
 `512a506c71436c4e757db0bd74a940fdfb6f9870ca17dba84b31f2cdd56fe590`.
