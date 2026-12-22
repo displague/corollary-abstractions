@@ -39,3 +39,39 @@ wrong attributions. Predict the aligned reader will beat both
 direct readers with at least 16/48 complete new pairs. Expect the
 privileged control to beat it, and no unauthorized write. Do not
 promote from this study. Preserve all six new fits.
+
+## Development result
+
+[Replay](../../experiments/results/alignment_history.json) on the
+opened cases. Both new readers received byte-identical inputs in
+the same order, with 1,600 positives in each placement, voice
+and direction cell. No conflicts across 25,340 distinct encodings.
+The 18 supervised report verb spellings have no task ID. The
+domain preference is unchanged from 0078. The direct network has
+17,423 parameters, the aligned network 17,553 plus 15 learned
+domain differences. Six fits took 20.79 seconds combined on CUDA,
+including generating data and verifying reloads. Training from the
+same seed on CPU may draw different batch orders across arms.
+
+| Opened pairs /48 | Direct by seed | Direct live | Aligned by seed | Aligned live |
+|---|---|---:|---|---:|
+| Said and heard | 46, 48, 46 | 46 | 48, 47, 45 | 47 |
+| A/B | 32, 26, 21 | 26 | 30, 31, 35 | 30 |
+
+Both aligned thresholds held. On A/B the aligned panel got all
+six addresses on 31 pairs. Follow-up questions cost one pair.
+It located both person-verb links on 79/96 statements, with 10
+gate deferrals and seven splits. In each starting state it gave
+18 wrong speaker credits, up from 15 for the earlier external
+panel. No writes. Among the 239 readable linked controls the
+direct and aligned majority gates fired twice and once, but
+neither panel proposed roles. The false intervention prediction
+failed. These isolated controls do not establish safe fallback.
+
+The prior training shortcut no longer identifies reports. Its
+surface signals are shared with hedged contexts. Simple cues
+still exist. All 12,800 training positives have a local alignment
+that can be reconstructed with capitalization, vocabulary membership
+and fixed offsets. The 6,400 hedged negatives have distinctive
+sentence openings. Neither diagnostic runs in chat. Test crossed
+dependencies and matched affirmative and negative openings next.

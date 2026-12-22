@@ -101,9 +101,9 @@ def arrays(data, vocab, domains):
     return x, y, audit
 
 
-def fit(x, y, vocab, domains, seed, device):
+def fit(x, y, vocab, domains, seed, device, *, build=readers.Reader):
     torch.manual_seed(seed)
-    model = readers.Reader(vocab, domains).to(device)
+    model = build(vocab, domains).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.004)
     for _ in range(8):
         for ids in torch.randperm(len(x), device=device).split(192):

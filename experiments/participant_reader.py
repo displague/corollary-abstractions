@@ -51,16 +51,20 @@ class Reader(nn.Module):
         return gate, self.addresses(h).masked_fill(padding, -1e4)
 
     @torch.inference_mode()
-    def classify(self, turn):
-        from owned import Participants
-
+    def predict(self, turn):
         if len(turn.quantities) != 1:
             return None
         x = torch.tensor([encode(turn, self.vocab, self.domains)])
         gate, scores = self(x)
         if not torch.isfinite(gate).all() or not torch.isfinite(scores).all() or gate.item() <= 0:
             return None
-        return Participants(*scores[0].argmax(0).tolist())
+        return tuple(scores[0].argmax(0).tolist())
+
+    def classify(self, turn):
+        from owned import Participants
+
+        positions = self.predict(turn)
+        return Participants(*positions) if positions is not None else None
 
 
 class Panel:
