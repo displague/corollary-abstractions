@@ -1,5 +1,6 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
+pub mod choice;
 pub mod expression;
 pub mod participant;
 pub mod quantity;

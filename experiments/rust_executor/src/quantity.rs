@@ -61,7 +61,7 @@ impl QuantityInputs {
 }
 
 // Borrow views of PyTorch's row-major tensors. Never copy the embedding table.
-struct Cursor<'a>(&'a [f32]);
+pub(crate) struct Cursor<'a>(pub(crate) &'a [f32]);
 
 impl<'a> Cursor<'a> {
     fn vector<const N: usize>(&mut self) -> Option<&'a [f32; N]> {
@@ -70,13 +70,13 @@ impl<'a> Cursor<'a> {
         Some(v)
     }
 
-    fn matrix<const I: usize, const O: usize>(&mut self) -> Option<&'a [[f32; I]; O]> {
+    pub(crate) fn matrix<const I: usize, const O: usize>(&mut self) -> Option<&'a [[f32; I]; O]> {
         let (w, rest) = self.0.split_at_checked(I * O)?;
         self.0 = rest;
         w.as_chunks::<I>().0.first_chunk()
     }
 
-    fn layer<const I: usize, const O: usize>(&mut self) -> Option<Linear<'a, I, O>> {
+    pub(crate) fn layer<const I: usize, const O: usize>(&mut self) -> Option<Linear<'a, I, O>> {
         Some(Linear {
             weight: self.matrix()?,
             bias: self.vector()?,
@@ -84,13 +84,13 @@ impl<'a> Cursor<'a> {
     }
 }
 
-struct Linear<'a, const I: usize, const O: usize> {
+pub(crate) struct Linear<'a, const I: usize, const O: usize> {
     weight: &'a [[f32; I]; O],
     bias: &'a [f32; O],
 }
 
 impl<const I: usize, const O: usize> Linear<'_, I, O> {
-    fn run(&self, x: &[f32; I]) -> [f32; O] {
+    pub(crate) fn run(&self, x: &[f32; I]) -> [f32; O] {
         std::array::from_fn(|j| {
             let dot = x
                 .iter()
@@ -132,10 +132,11 @@ fn project<const I: usize>(
     out
 }
 
-fn direction(
+// Both quantity and owner choice use 24 hidden units per direction.
+pub(crate) fn direction<const I: usize, const T: usize>(
     weights: &mut Cursor<'_>,
-    inputs: &[[f32; 21]; WIDTH],
-    hidden: &mut [[f32; 48]; WIDTH],
+    inputs: &[[f32; I]; T],
+    hidden: &mut [[f32; 48]; T],
     reverse: bool,
 ) -> Option<()> {
     let wi = pack(weights.matrix()?);
@@ -145,8 +146,8 @@ fn direction(
     let mut state = [0.; H];
     let offset = if reverse { H } else { 0 };
     // The backward GRU must see all padding before the last actual word.
-    for t in 0..WIDTH {
-        let p = if reverse { WIDTH - 1 - t } else { t };
+    for t in 0..T {
+        let p = if reverse { T - 1 - t } else { t };
         let x = project(&wi, &inputs[p], bi);
         let h = project(&wh, &state, bh);
         for i in 0..H {
