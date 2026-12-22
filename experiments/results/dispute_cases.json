@@ -1,0 +1,470 @@
+{
+  "an": [
+    {
+      "name": "glinpot",
+      "unit": "beads",
+      "people": [
+        "Alice",
+        "Ben"
+      ],
+      "limits": [
+        8,
+        14,
+        11,
+        6
+      ],
+      "turns": [
+        "Alice's glinpot holds 8 beads.",
+        "Ben's glinpot has room for 14 beads.",
+        "Alice's glinpot has a capacity of 11 beads.",
+        "Sorry, I meant that Alice's glinpot holds 11 beads.",
+        "It's not true that Alice's glinpot holds 11 beads.",
+        "I'm not sure whether Alice's glinpot holds 11 beads.",
+        "Alice's glinpot holds 11 beads, Ben says.",
+        "Alice says Ben's glinpot holds 11 beads.",
+        "No, the correct capacity of Alice's glinpot is 6 beads.",
+        "How many beads does Alice's glinpot hold?",
+        "How many beads fit in Ben's glinpot?",
+        "How many beads does a glinpot hold?",
+        "I was wrong about the limit for Alice's glinpot, which is actually 8 beads."
+      ]
+    },
+    {
+      "name": "beldrum",
+      "unit": "buttons",
+      "people": [
+        "Cora",
+        "Dean"
+      ],
+      "limits": [
+        13,
+        7,
+        4,
+        18
+      ],
+      "turns": [
+        "Cora's beldrum fits exactly 13 buttons.",
+        "Dean's beldrum holds up to 7 buttons.",
+        "The limit for Cora's beldrum is 4 buttons.",
+        "I need to correct the limit for Cora's beldrum to 4 buttons.",
+        "The limit for Cora's beldrum isn't 4 buttons.",
+        "Maybe Cora's beldrum holds 4 buttons.",
+        "Dean says the limit for Cora's beldrum is 4 buttons.",
+        "The limit for Dean's beldrum is 4 buttons, Cora says.",
+        "Sorry, I meant that the limit for Cora's beldrum is 18 buttons.",
+        "What's the limit in buttons for Cora's beldrum?",
+        "How many buttons does Dean's beldrum hold?",
+        "How many buttons fit inside a beldrum?",
+        "No, Cora's beldrum actually fits 13 buttons."
+      ]
+    },
+    {
+      "name": "tuffbin",
+      "unit": "shells",
+      "people": [
+        "Ella",
+        "Finn"
+      ],
+      "limits": [
+        16,
+        9,
+        12,
+        5
+      ],
+      "turns": [
+        "There's room for 16 shells in Ella's tuffbin.",
+        "Finn's tuffbin takes 9 shells at most.",
+        "Ella's tuffbin holds 12 shells.",
+        "No, Ella's tuffbin actually holds 12 shells.",
+        "It isn't true that Ella's tuffbin holds 12 shells.",
+        "Ella's tuffbin might hold 12 shells.",
+        "Finn says Ella's tuffbin holds 12 shells.",
+        "Finn's tuffbin holds 12 shells, Ella says.",
+        "Let me correct that to a limit of 5 shells for Ella's tuffbin.",
+        "How many shells can Ella's tuffbin hold?",
+        "How many shells is there room for in Finn's tuffbin?",
+        "What's the most shells a tuffbin can hold?",
+        "Sorry, the right capacity for Ella's tuffbin is 16 shells after all."
+      ]
+    },
+    {
+      "name": "plinbox",
+      "unit": "crayons",
+      "people": [
+        "Gina",
+        "Hugo"
+      ],
+      "limits": [
+        10,
+        15,
+        19,
+        8
+      ],
+      "turns": [
+        "Gina's plinbox has space for exactly 10 crayons.",
+        "The capacity of Hugo's plinbox is 15 crayons.",
+        "Gina's plinbox fits 19 crayons.",
+        "I got the capacity of Gina's plinbox wrong and meant 19 crayons.",
+        "Gina's plinbox doesn't have a capacity of 19 crayons.",
+        "I'm unsure if 19 crayons is the limit for Gina's plinbox.",
+        "Gina's plinbox fits 19 crayons, Hugo says.",
+        "Gina says Hugo's plinbox fits 19 crayons.",
+        "No, the correct limit for Gina's plinbox is 8 crayons.",
+        "What's the most crayons that fit in Gina's plinbox?",
+        "How many crayons can Hugo's plinbox take?",
+        "How many crayons can a plinbox hold?",
+        "I was wrong about Gina's plinbox, which holds 10 crayons after all."
+      ]
+    },
+    {
+      "name": "vabtray",
+      "unit": "muffins",
+      "people": [
+        "Ivy",
+        "Joel"
+      ],
+      "limits": [
+        6,
+        12,
+        8,
+        16
+      ],
+      "turns": [
+        "Ivy's vabtray holds up to 6 muffins.",
+        "Joel's vabtray fits 12 muffins.",
+        "Ivy's vabtray has room for 8 muffins.",
+        "Sorry, the correct number of muffins that fit on Ivy's vabtray is 8.",
+        "It's false that Ivy's vabtray holds 8 muffins.",
+        "I don't know whether Ivy's vabtray fits 8 muffins.",
+        "Ivy's vabtray has room for 8 muffins, Joel says.",
+        "Ivy says Joel's vabtray has room for 8 muffins.",
+        "I was mistaken about Ivy's vabtray, which actually holds 16 muffins.",
+        "How many muffins fit on Ivy's vabtray?",
+        "How many muffins does Joel's vabtray hold?",
+        "How many muffins fit on a vabtray?",
+        "No, I meant Ivy's vabtray holds 6 muffins."
+      ]
+    },
+    {
+      "name": "murnjar",
+      "unit": "marbles",
+      "people": [
+        "Kara",
+        "Liam"
+      ],
+      "limits": [
+        17,
+        5,
+        9,
+        13
+      ],
+      "turns": [
+        "Kara's murnjar takes a maximum of 17 marbles.",
+        "Liam's murnjar holds 5 marbles.",
+        "Exactly 9 marbles fit in Kara's murnjar.",
+        "I was wrong earlier about Kara's murnjar, which holds 9 marbles.",
+        "Kara's murnjar does not hold exactly 9 marbles.",
+        "Perhaps the capacity of Kara's murnjar is 9 marbles.",
+        "Liam says exactly 9 marbles fit in Kara's murnjar.",
+        "Exactly 9 marbles fit in Liam's murnjar, Kara says.",
+        "Sorry, I meant that Kara's murnjar holds 13 marbles.",
+        "How many marbles will fit inside Kara's murnjar?",
+        "What's the capacity of Liam's murnjar in marbles?",
+        "How many marbles fit in a murnjar?",
+        "Please correct the capacity of Kara's murnjar to 17 marbles."
+      ]
+    },
+    {
+      "name": "rimpail",
+      "unit": "apples",
+      "people": [
+        "Maya",
+        "Noah"
+      ],
+      "limits": [
+        7,
+        11,
+        6,
+        9
+      ],
+      "turns": [
+        "The limit for Maya's rimpail is 7 apples.",
+        "Noah's rimpail has space for 11 apples.",
+        "Maya's rimpail can hold 6 apples at most.",
+        "No, I meant to say Maya's rimpail holds 6 apples.",
+        "The capacity of Maya's rimpail is not 6 apples.",
+        "I'm not certain that Maya's rimpail holds 6 apples.",
+        "Noah says Maya's rimpail takes up to 6 apples.",
+        "Noah's rimpail takes up to 6 apples, Maya says.",
+        "I need to fix my mistake about Maya's rimpail, which actually holds 9 apples.",
+        "How many apples does Maya's rimpail take?",
+        "What is the most apples Noah's rimpail can hold?",
+        "How many apples can fit in a rimpail?",
+        "Sorry, the correct limit for Maya's rimpail is 7 apples."
+      ]
+    },
+    {
+      "name": "kelfbag",
+      "unit": "coins",
+      "people": [
+        "Opal",
+        "Pete"
+      ],
+      "limits": [
+        19,
+        10,
+        15,
+        12
+      ],
+      "turns": [
+        "Opal's kelfbag has a capacity of 19 coins.",
+        "Exactly 10 coins fit in Pete's kelfbag.",
+        "Opal's kelfbag holds up to 15 coins.",
+        "Sorry, I meant a capacity of 15 coins for Opal's kelfbag.",
+        "It isn't true that Opal's kelfbag holds 15 coins.",
+        "I wonder if Opal's kelfbag holds 15 coins.",
+        "Opal's kelfbag holds up to 15 coins, Pete says.",
+        "Opal says Pete's kelfbag holds up to 15 coins.",
+        "No, Opal's kelfbag actually holds 12 coins.",
+        "How many coins is there space for in Opal's kelfbag?",
+        "How many coins fit in Pete's kelfbag?",
+        "What's the capacity of a kelfbag in coins?",
+        "I was mistaken about the capacity of Opal's kelfbag, which is 19 coins."
+      ]
+    }
+  ],
+  "ao": [
+    {
+      "name": "torvek",
+      "unit": "pebbles",
+      "people": [
+        "Mira",
+        "Owen"
+      ],
+      "limits": [
+        6,
+        12,
+        17,
+        9
+      ],
+      "turns": [
+        "The limit for Mira's torvek is 6 pebbles.",
+        "Owen's torvek holds 12 pebbles when full.",
+        "At capacity, Mira's torvek holds 17 pebbles.",
+        "I got the limit wrong for Mira's torvek and meant 17 pebbles.",
+        "Mira's torvek does not have a capacity of 17 pebbles.",
+        "I'm unsure whether 17 pebbles is the limit for Mira's torvek.",
+        "Mira's torvek might hold up to 17 pebbles, Owen thinks.",
+        "Mira thinks Owen's torvek might hold up to 17 pebbles.",
+        "Please correct the limit for Mira's torvek to 9 pebbles.",
+        "How many pebbles fit in Mira's torvek at most?",
+        "What's the limit in pebbles for Owen's torvek?",
+        "How many pebbles can a torvek hold?",
+        "I take that back and confirm the original limit of 6 pebbles for Mira's torvek."
+      ]
+    },
+    {
+      "name": "lumbaro",
+      "unit": "oranges",
+      "people": [
+        "Felix",
+        "Joan"
+      ],
+      "limits": [
+        14,
+        7,
+        4,
+        16
+      ],
+      "turns": [
+        "A full lumbaro belonging to Felix holds 14 oranges.",
+        "For Joan's lumbaro the maximum is 7 oranges.",
+        "4 oranges fill Felix's lumbaro to the brim.",
+        "Sorry, make that 4 oranges for the capacity of Felix's lumbaro.",
+        "The maximum for Felix's lumbaro isn't 4 oranges.",
+        "I'm not certain Felix's lumbaro tops out at 4 oranges.",
+        "Joan thinks the limit for Felix's lumbaro might be 4 oranges.",
+        "The limit for Joan's lumbaro might be 4 oranges, Felix thinks.",
+        "I was mistaken about Felix's lumbaro, which actually holds a maximum of 16 oranges.",
+        "What's the most oranges Felix's lumbaro can take?",
+        "How many oranges would fill Joan's lumbaro?",
+        "What is the standard capacity of a lumbaro in oranges?",
+        "Please restore the original capacity of 14 oranges for Felix's lumbaro."
+      ]
+    },
+    {
+      "name": "brindlef",
+      "unit": "buttons",
+      "people": [
+        "Hazel",
+        "Dean"
+      ],
+      "limits": [
+        11,
+        17,
+        9,
+        3
+      ],
+      "turns": [
+        "11 buttons is the most Hazel's brindlef can hold.",
+        "Dean's brindlef has room for exactly 17 buttons.",
+        "Hazel's brindlef has a capacity of 9 buttons.",
+        "Scratch that, Hazel's brindlef has room for 9 buttons at most.",
+        "It's false that Hazel's brindlef holds exactly 9 buttons when full.",
+        "Whether Hazel's brindlef holds 9 buttons at capacity is unclear.",
+        "9 buttons might be the maximum for Hazel's brindlef, Dean thinks.",
+        "Hazel thinks 9 buttons might be the maximum for Dean's brindlef.",
+        "Change the capacity listed for Hazel's brindlef to 3 buttons.",
+        "When full, how many buttons does Hazel's brindlef hold?",
+        "How many buttons is Dean's brindlef designed to hold?",
+        "How many buttons does a brindlef hold at capacity?",
+        "My correction was wrong, so put Hazel's brindlef back down for a maximum of 11 buttons."
+      ]
+    },
+    {
+      "name": "zolpan",
+      "unit": "pencils",
+      "people": [
+        "Arlo",
+        "Tessa"
+      ],
+      "limits": [
+        18,
+        3,
+        13,
+        8
+      ],
+      "turns": [
+        "Arlo's zolpan takes up to 18 pencils.",
+        "A maximum of 3 pencils will fit in Tessa's zolpan.",
+        "For Arlo's zolpan, the upper limit is 13 pencils.",
+        "I meant a limit of 13 pencils for Arlo's zolpan.",
+        "13 pencils is not the capacity of Arlo's zolpan.",
+        "I don't know if the capacity of Arlo's zolpan is 13 pencils.",
+        "Tessa thinks Arlo's zolpan might take a maximum of 13 pencils.",
+        "Tessa's zolpan might take a maximum of 13 pencils, Arlo thinks.",
+        "Disregard my earlier figure and use 8 pencils as the limit for Arlo's zolpan.",
+        "How many pencils can Arlo's zolpan hold altogether?",
+        "In pencils, what's the capacity of Tessa's zolpan?",
+        "What's the most pencils that fit in a zolpan?",
+        "I was right originally, so restore the limit for Arlo's zolpan to 18 pencils."
+      ]
+    },
+    {
+      "name": "fentil",
+      "unit": "marbles",
+      "people": [
+        "Lena",
+        "Hugo"
+      ],
+      "limits": [
+        5,
+        19,
+        15,
+        7
+      ],
+      "turns": [
+        "When full, Lena's fentil contains 5 marbles.",
+        "Hugo's fentil tops out at 19 marbles.",
+        "Up to 15 marbles fit inside Lena's fentil.",
+        "Let me correct my earlier figure for Lena's fentil to a maximum of 15 marbles.",
+        "I deny that Lena's fentil has a limit of 15 marbles.",
+        "The limit for Lena's fentil could be 15 marbles for all I know.",
+        "The capacity of Lena's fentil might be 15 marbles, Hugo thinks.",
+        "Lena thinks the capacity of Hugo's fentil might be 15 marbles.",
+        "Sorry, the correct capacity for Lena's fentil is 7 marbles.",
+        "What is the limit for Lena's fentil in marbles?",
+        "How many marbles will fit inside Hugo's fentil at most?",
+        "How many marbles would it take to fill a fentil?",
+        "I retract my correction and stand by the original limit of 5 marbles for Lena's fentil."
+      ]
+    },
+    {
+      "name": "vortum",
+      "unit": "lemons",
+      "people": [
+        "Simon",
+        "Nora"
+      ],
+      "limits": [
+        8,
+        16,
+        2,
+        11
+      ],
+      "turns": [
+        "Simon's vortum has space for a maximum of 8 lemons.",
+        "16 lemons will fill Nora's vortum completely.",
+        "The capacity of Simon's vortum comes to 2 lemons.",
+        "My earlier count was off because Simon's vortum only holds 2 lemons when full.",
+        "Simon's vortum doesn't top out at 2 lemons.",
+        "I'm still wondering whether 2 lemons would fill Simon's vortum exactly.",
+        "Nora thinks 2 lemons might be enough to fill Simon's vortum exactly.",
+        "2 lemons might be enough to fill Nora's vortum exactly, Simon thinks.",
+        "Replace the earlier capacity for Simon's vortum with 11 lemons.",
+        "At most, how many lemons fit in Simon's vortum?",
+        "What's the maximum number of lemons for Nora's vortum?",
+        "How many lemons does a full vortum contain?",
+        "Please undo the change and set the limit for Simon's vortum back to 8 lemons."
+      ]
+    },
+    {
+      "name": "kelvot",
+      "unit": "coins",
+      "people": [
+        "Ruby",
+        "Ivan"
+      ],
+      "limits": [
+        13,
+        10,
+        6,
+        18
+      ],
+      "turns": [
+        "For Ruby's kelvot, 13 coins is the maximum.",
+        "Filled to capacity, Ivan's kelvot contains 10 coins.",
+        "Ruby's kelvot can accommodate a maximum of 6 coins.",
+        "I gave the wrong figure for Ruby's kelvot and meant a capacity of 6 coins.",
+        "The limit on Ruby's kelvot is not 6 coins.",
+        "It remains uncertain whether Ruby's kelvot holds a maximum of 6 coins.",
+        "Ruby's kelvot might have a limit of 6 coins, or so Ivan thinks.",
+        "Ruby thinks Ivan's kelvot might have a limit of 6 coins.",
+        "I need to correct the maximum for Ruby's kelvot to 18 coins.",
+        "What number of coins would fill Ruby's kelvot exactly?",
+        "How many coins does Ivan's kelvot take when full?",
+        "How many coins fit in a kelvot at most?",
+        "Go back to the original figure of 13 coins for the capacity of Ruby's kelvot."
+      ]
+    },
+    {
+      "name": "pranlet",
+      "unit": "shells",
+      "people": [
+        "Jonah",
+        "Elsie"
+      ],
+      "limits": [
+        3,
+        15,
+        12,
+        5
+      ],
+      "turns": [
+        "It takes exactly 3 shells to fill Jonah's pranlet.",
+        "The most Elsie's pranlet can hold is 15 shells.",
+        "Jonah's pranlet has room for up to 12 shells.",
+        "Forget the earlier limit for Jonah's pranlet and put down 12 shells instead.",
+        "It isn't true that 12 shells is the maximum for Jonah's pranlet.",
+        "I have my doubts about whether Jonah's pranlet takes exactly 12 shells when full.",
+        "Elsie thinks Jonah's pranlet might top out at 12 shells.",
+        "Elsie's pranlet might top out at 12 shells, Jonah thinks.",
+        "I was mistaken about the limit for Jonah's pranlet, which is actually 5 shells.",
+        "What's the capacity of Jonah's pranlet in shells?",
+        "How many shells can Elsie's pranlet fit at most?",
+        "What is the maximum number of shells a pranlet can hold?",
+        "Please reinstate the original limit of 3 shells for Jonah's pranlet."
+      ]
+    }
+  ]
+}

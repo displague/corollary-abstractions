@@ -114,3 +114,22 @@ check for new harm even when the aggregate count stays level.
 Two synthetic families passed all 12 supplied branches and
 four resolutions. An old citation for a reinstated quantity
 is a source error, separate from a stale quantity.
+
+## Decision after opening
+
+Both policies clarified 16/16 contradictions and completed
+72/96 branches, up from 59. Both completed 26/32 resolution
+paths. The paired comparison found no new harm on AN/AO.
+The extra split check never fired here. A missed AO8 correction
+still led to an old answer. Nine of 16 contradictions matched
+training after encoding, none of the corrections did.
+
+**Replacement declined.** Although the earlier totals looked
+steady at 53 complete branches, AG lost one correct personal
+answer, from 62 to 61. In AG12 the majority read another
+person's guess as a direct assertion. The new policy turned
+that error into a pending dispute for Dora, suppressing her
+correct answer. One reader identified Ravi as the source.
+Retain the two unsafe edits on AG7 and AG9 as well. These
+comparisons are frozen. Test an independently specified
+guard against earlier material and new conversations.
