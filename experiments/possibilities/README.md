@@ -19,3 +19,25 @@ Every view keeps its own result even where the answers coincide.
 These labels express what follows under supplied readings. A shared
 misreading by two authors could pass. No interpretation of free text
 is scored by this comparison.
+
+## Before building the evaluator
+
+An independent review compared the sentences, masks and all 64 answers
+with their witnesses. Run `python -m experiments.possibilities.controls`
+for the complete list of missed keys and both input digests.
+
+| Construction controls | Endorsed /32 | Assumed /32 | Both /64 |
+|---|---:|---:|---:|
+| Always open | 18 | 11 | 29 |
+| Last mention | 17 | 22 | 39 |
+| Treat Jo as the user | 23 | 32 | 55 |
+
+The last control is **perfect in the assumed view**. A score on that
+view alone tells us nothing about source handling. In the endorsed
+view, accepting the report too soon changes nine answers. Both views
+are required. Endorsed has nine forced positives, three negatives,
+18 open and two inconsistent. Assumed has 14 positives, three
+negatives, 11 open and four inconsistent. The same-word contrast,
+single-source change and removal predictions in ADR 0092 held.
+Construction permits the independent comparison. No reasoning or
+language score follows from these checks.
