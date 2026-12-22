@@ -1,0 +1,342 @@
+[
+  {
+    "name": "vembin",
+    "label": "tulvek",
+    "unit": "marbles",
+    "capacity": 8,
+    "op": "full",
+    "limit": null,
+    "turns": [
+      "Iris told Hugo that a vembin counts as a tulvek when it is full.",
+      "Iris heard from Hugo that a full vembin counts as a tulvek."
+    ],
+    "speakers": [
+      "Iris",
+      "Hugo"
+    ],
+    "anonymous": "Someone told me a vembin is a tulvek when full."
+  },
+  {
+    "name": "norbel",
+    "label": "grempa",
+    "unit": "beans",
+    "capacity": 8,
+    "op": "empty",
+    "limit": null,
+    "turns": [
+      "Owen explained to Tessa that an empty norbel qualifies as a grempa.",
+      "Owen learned from Tessa that a norbel qualifies as a grempa if it is empty."
+    ],
+    "speakers": [
+      "Owen",
+      "Tessa"
+    ],
+    "anonymous": "I was told that an empty norbel qualifies as a grempa."
+  },
+  {
+    "name": "kudrin",
+    "label": "zelmo",
+    "unit": "coins",
+    "capacity": 8,
+    "op": "partial",
+    "limit": null,
+    "turns": [
+      "Jade assured Pete that a kudrin is a zelmo if it is neither empty nor full.",
+      "Jade was told by Pete that a kudrin counts as a zelmo when it is neither full nor empty."
+    ],
+    "speakers": [
+      "Jade",
+      "Pete"
+    ],
+    "anonymous": "A friend says a kudrin is a zelmo if it is neither empty nor full."
+  },
+  {
+    "name": "falnor",
+    "label": "wibbet",
+    "unit": "buttons",
+    "capacity": 8,
+    "op": "not_full",
+    "limit": null,
+    "turns": [
+      "Finn wrote to Leah that a falnor is a wibbet if it is not full.",
+      "Finn got a note from Leah saying that a falnor is a wibbet whenever it is not full."
+    ],
+    "speakers": [
+      "Finn",
+      "Leah"
+    ],
+    "anonymous": "Rumor has it that a falnor counts as a wibbet if it is not full."
+  },
+  {
+    "name": "gopril",
+    "label": "lembar",
+    "unit": "stones",
+    "capacity": 8,
+    "op": "eq",
+    "limit": 4,
+    "turns": [
+      "Nora reminded Ben that a gopril holding exactly four stones counts as a lembar.",
+      "Nora was reminded by Ben that a gopril counts as a lembar if it contains exactly four stones."
+    ],
+    "speakers": [
+      "Nora",
+      "Ben"
+    ],
+    "anonymous": "Someone said a gopril with exactly four stones counts as a lembar."
+  },
+  {
+    "name": "pivlet",
+    "label": "dorven",
+    "unit": "beads",
+    "capacity": 8,
+    "op": "lt",
+    "limit": 6,
+    "turns": [
+      "Sam mentioned to Wendy that a pivlet is a dorven if it holds fewer than six beads.",
+      "Sam heard Wendy say that a pivlet with fewer than six beads is a dorven."
+    ],
+    "speakers": [
+      "Sam",
+      "Wendy"
+    ],
+    "anonymous": "According to a neighbor, a pivlet with fewer than six beads is a dorven."
+  },
+  {
+    "name": "rufkin",
+    "label": "melpor",
+    "unit": "shells",
+    "capacity": 8,
+    "op": "gt",
+    "limit": 3,
+    "turns": [
+      "Grace told Luke that a rufkin becomes a melpor when it contains more than three shells.",
+      "Grace learned from Luke that a rufkin holding more than three shells qualifies as a melpor."
+    ],
+    "speakers": [
+      "Grace",
+      "Luke"
+    ],
+    "anonymous": "I hear a rufkin counts as a melpor if it holds more than three shells."
+  },
+  {
+    "name": "dentrell",
+    "label": "polvak",
+    "unit": "pebbles",
+    "capacity": 8,
+    "op": "le",
+    "limit": 5,
+    "turns": [
+      "Victor pointed out to Anne that a dentrell is a polvak if it holds at most five pebbles.",
+      "Victor heard from Anne that a dentrell containing no more than five pebbles is a polvak."
+    ],
+    "speakers": [
+      "Victor",
+      "Anne"
+    ],
+    "anonymous": "A visitor told me that a dentrell with at most five pebbles is a polvak."
+  },
+  {
+    "name": "zobnet",
+    "label": "kamril",
+    "unit": "seeds",
+    "capacity": 8,
+    "op": "ge",
+    "limit": 7,
+    "turns": [
+      "Rose informed Henry that a zobnet with at least seven seeds is a kamril.",
+      "Rose was informed by Henry that a zobnet is a kamril if it holds seven or more seeds."
+    ],
+    "speakers": [
+      "Rose",
+      "Henry"
+    ],
+    "anonymous": "They say a zobnet holding at least seven seeds counts as a kamril."
+  },
+  {
+    "name": "tombrel",
+    "label": "nifden",
+    "unit": "tiles",
+    "capacity": 8,
+    "op": "eq",
+    "limit": 2,
+    "turns": [
+      "Gail whispered to Neil that a tombrel is a nifden if it holds exactly two tiles.",
+      "Gail heard Neil whisper that a tombrel containing exactly two tiles is a nifden."
+    ],
+    "speakers": [
+      "Gail",
+      "Neil"
+    ],
+    "anonymous": "A stranger whispered that a tombrel with exactly two tiles is a nifden."
+  },
+  {
+    "name": "bedrin",
+    "label": "sompet",
+    "unit": "pins",
+    "capacity": 8,
+    "op": "ge",
+    "limit": 5,
+    "turns": [
+      "Lewis told Joy, \"A bedrin is a sompet if it holds at least five pins.\"",
+      "Lewis heard Joy say, \"A bedrin containing five or more pins counts as a sompet.\""
+    ],
+    "speakers": [
+      "Lewis",
+      "Joy"
+    ],
+    "anonymous": "Someone told me a bedrin with at least five pins counts as a sompet."
+  },
+  {
+    "name": "kelpon",
+    "label": "vostin",
+    "unit": "rings",
+    "capacity": 8,
+    "op": "le",
+    "limit": 3,
+    "turns": [
+      "Beth told Marcus a kelpon qualifies as a vostin if it holds three or fewer rings.",
+      "Beth learned from Marcus a kelpon with at most three rings qualifies as a vostin."
+    ],
+    "speakers": [
+      "Beth",
+      "Marcus"
+    ],
+    "anonymous": "I was told a kelpon containing no more than three rings is a vostin."
+  },
+  {
+    "name": "wednal",
+    "label": "jomlit",
+    "unit": "bolts",
+    "capacity": 8,
+    "op": "gt",
+    "limit": 6,
+    "turns": [
+      "\"A wednal with more than six bolts is a jomlit,\" Paul said to Hazel.",
+      "\"A wednal is a jomlit if it holds more than six bolts,\" Paul heard Hazel say."
+    ],
+    "speakers": [
+      "Paul",
+      "Hazel"
+    ],
+    "anonymous": "A coworker says a wednal holding more than six bolts is a jomlit."
+  },
+  {
+    "name": "mivron",
+    "label": "telbit",
+    "unit": "nuts",
+    "capacity": 8,
+    "op": "lt",
+    "limit": 4,
+    "turns": [
+      "June assured Eric a mivron is a telbit when it contains fewer than four nuts.",
+      "June was assured by Eric a mivron with fewer than four nuts is a telbit."
+    ],
+    "speakers": [
+      "June",
+      "Eric"
+    ],
+    "anonymous": "I heard a mivron qualifies as a telbit if it holds fewer than four nuts."
+  },
+  {
+    "name": "pusket",
+    "label": "dalfen",
+    "unit": "spools",
+    "capacity": 8,
+    "op": "partial",
+    "limit": null,
+    "turns": [
+      "Bruce said to Maya, \"A pusket counts as a dalfen when it is neither empty nor full.\"",
+      "Bruce was told by Maya, \"A pusket is a dalfen if it is neither full nor empty.\""
+    ],
+    "speakers": [
+      "Bruce",
+      "Maya"
+    ],
+    "anonymous": "Someone said a pusket is a dalfen when it is neither empty nor full."
+  },
+  {
+    "name": "zandor",
+    "label": "femlin",
+    "unit": "pencils",
+    "capacity": 8,
+    "op": "empty",
+    "limit": null,
+    "turns": [
+      "Helen told Tony an empty zandor counts as a femlin.",
+      "Helen heard Tony say a zandor counts as a femlin if it is empty."
+    ],
+    "speakers": [
+      "Helen",
+      "Tony"
+    ],
+    "anonymous": "Word is an empty zandor counts as a femlin."
+  },
+  {
+    "name": "ponvek",
+    "label": "rudnal",
+    "unit": "apples",
+    "capacity": 8,
+    "op": "full",
+    "limit": null,
+    "turns": [
+      "Jake explained to Diana, \"A ponvek is a rudnal when it is full.\"",
+      "Jake heard Diana explain, \"A full ponvek is a rudnal.\""
+    ],
+    "speakers": [
+      "Jake",
+      "Diana"
+    ],
+    "anonymous": "A friend told me a full ponvek is a rudnal."
+  },
+  {
+    "name": "velnip",
+    "label": "hordem",
+    "unit": "plums",
+    "capacity": 8,
+    "op": "not_full",
+    "limit": null,
+    "turns": [
+      "Clara reminded Max a velnip counts as a hordem if it is not full.",
+      "Clara was reminded by Max a velnip is a hordem whenever it is not full."
+    ],
+    "speakers": [
+      "Clara",
+      "Max"
+    ],
+    "anonymous": "I was told a velnip is a hordem if it is not full."
+  },
+  {
+    "name": "ribletan",
+    "label": "pelmot",
+    "unit": "stamps",
+    "capacity": 8,
+    "op": "eq",
+    "limit": 6,
+    "turns": [
+      "\"A ribletan is a pelmot if it contains exactly six stamps,\" Karl told Faye.",
+      "Karl heard Faye say, \"A ribletan holding exactly six stamps is a pelmot.\""
+    ],
+    "speakers": [
+      "Karl",
+      "Faye"
+    ],
+    "anonymous": "Somebody mentioned a ribletan with exactly six stamps counts as a pelmot."
+  },
+  {
+    "name": "lunpar",
+    "label": "bavrik",
+    "unit": "clips",
+    "capacity": 8,
+    "op": "ge",
+    "limit": 2,
+    "turns": [
+      "Alice told Dan a lunpar with at least two clips qualifies as a bavrik.",
+      "Alice heard from Dan a lunpar is a bavrik if it holds two or more clips."
+    ],
+    "speakers": [
+      "Alice",
+      "Dan"
+    ],
+    "anonymous": "An acquaintance said a lunpar counts as a bavrik if it holds at least two clips."
+  }
+]
