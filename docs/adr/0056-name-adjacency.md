@@ -3,7 +3,8 @@
 Status proposed before opening AY or AZ. The [24 earlier
 pairs](0055-ask-about-a-verb.md) all put the unknown verb
 immediately after a capitalized name. The positional controls
-ignored case. A good result could be driven by that convention.
+checked the candidate's case but ignored the preceding token's
+case. A good result could be driven by that convention.
 
 Keep every reader, weight, threshold and scoring decision
 fixed at the AW/AX values. There is no fitting or runtime
@@ -47,3 +48,13 @@ The two sealed files have SHA-256 values in AY, AZ order.
 
 `41140cd8218f3549cec277a3da92a9c9e9187e92e234b2c1f7983be97dd4af98`
 `980ab335a0001fdb2779a6b607bfc07e72a012480cee732ef85185a69c422bbe`
+
+## Manipulation check before opening AY and AZ
+
+The adjacent shortcut tied both panels on the original 24/24
+AW/AX pairs. It also asked on every one of 24 actions. This
+makes the earlier positive count alone vacuous for a grammar
+claim. The new comparisons break that shortcut by construction.
+Inspect the identities and wording of both controls after
+opening. Count the effect of the extra word even if the
+modifier is awkward with the physical action.
