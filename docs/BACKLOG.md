@@ -11,11 +11,16 @@ or commit history. Each item names the evidence that motivated it.
   distractor errors rule out deployment. Keep the 1,750 public
   replies and 16 prior scripts as retention checks. Distinguish
   the requested result from a worked solution's first step.
-- **OPEN — where did the amount go?** [Anonymous word links](adr/0086-exchange-links.md)
+- **OPEN — what is being counted?** [Category paths](adr/0088-counted-classes.md)
+  help on parsed groups. Test novel wording, ambiguous senses
+  and negated observations through every competing route. The
+  multiplier answered an unsupported list despite a reader abstention.
+- **PARTIAL — where did the amount go?** [Anonymous word links](adr/0086-exchange-links.md)
   kept the contrast on 12/12 pairs globally and only 10 locally.
-  Compare whole-message identity, learned giver/recipient roles
-  and a control given those roles. Use unfamiliar names, changed
-  voice and units, interrupted transfers and independent revisions.
+  [Exact roles](adr/0087-expressions-and-transfer.md) solved 18/18
+  conversations versus 4/18 with unanimous learned frames.
+  Bind the requested object as well as the person. Challenge
+  mixed units, interruptions and independent revisions.
   Keep the six paired examples and orientation flips as controls.
 - **PARTIAL — a faster reader.** [Native Rust](adr/0085-rust-operations.md)
   cut the time for a complete three-vote proposal by about 15×.

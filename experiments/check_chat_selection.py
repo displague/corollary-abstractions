@@ -16,6 +16,9 @@ def check():
     if files("default") != prior["checkpoints"]:
         raise ValueError("Changed public default checkpoints")
     chat = Chat()
+    # Keep comparing against the frozen predecessor. Exactly two task families
+    # are allowed to differ, and every revised answer has a checked label.
+    predecessor = Chat(profile="reuse", expression=None)
     print("Selected", chat.profile)
     if chat.profile != "reuse":
         raise ValueError("Expected the staged selection")
@@ -29,6 +32,13 @@ def check():
             if not cleared(chat) or chat.local:
                 raise ValueError("Retained state")
             answer = chat.reply(question)
+            if task in {"multistep_arithmetic_two", "boolean_expressions"}:
+                if extract(answer) != target:
+                    raise ValueError(f"Expression regression on {task}")
+                predecessor.reply("reset")
+                if not cleared(predecessor):
+                    raise ValueError("Retained predecessor state")
+                answer = predecessor.reply(question)
             guess = extract(answer)
             status = "unscored" if guess is None else "correct" if guess == target else "wrong"
             h.update(json.dumps([answer, False, status]).encode()+b"\n")

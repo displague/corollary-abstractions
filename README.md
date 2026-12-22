@@ -10,6 +10,12 @@ Plain chat keeps successfully loaded word-problem weights ready
 across `reset` and clears the conversation. A new process reloads
 the files. See the [whole-chat comparison and rollback](docs/adr/0083-whole-chat.md).
 
+For an exact calculation, enter `(12-5)*3`, then ask `Why?`.
+Try `True and not (False or False)` in the same session. These
+bounded expressions work offline. The [optional Rust build](experiments/rust_executor/README.md#expressions)
+uses the same syntax. [Object counting and transfer experiments](docs/adr/0087-expressions-and-transfer.md)
+still miss ordinary follow-ups and remain outside default chat.
+
 **Teach it a rule offline.** For this experiment, install the
 [role checkpoints and local English lookup](docs/CHECKPOINTS-v0.27.0.md#local-setup).
 The lookup requires separate access to a pinned language sample.

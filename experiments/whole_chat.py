@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 # Union of modules loaded during the pilot across all three profiles.
 # A new import requires reviewing the scope of the next comparison.
 SOURCES = set("""
+expression_engine expression_parity formal_expression operation_program
 chat_identity chat_library chat_profiles claim_reader claims concept_reader concepts dialogue
 entity_state external_rates lesson_reader local_dialogue local_imagination local_quantities
 natural_chat natural_language natural_model natural_rules object_reader object_roles object_veto
@@ -92,10 +93,10 @@ def turn(chat, question):
     return answer, perf_counter_ns()-start
 
 
-def exercise(name):
+def exercise(name, factory=fresh):
     codes, changes, resets, trace, durations = {}, [], [], [], {}
     for case in CASES:
-        chat = fresh(name)
+        chat = factory(name)
         answers = []
         durations[case.name] = 0
         for i, question in enumerate(case.turns):
@@ -111,12 +112,12 @@ def exercise(name):
             trace.append((answer, chat._memory(), after))
         codes[case.name] = score(case, answers)
 
-    chat = fresh(name)
+    chat = factory(name)
     chat.reply("local on")
     enabled = chat.local
     chat.reply("local off")
     toggle = enabled and not chat.local
-    chat = fresh(name)
+    chat = factory(name)
     initial = chat.reply(QUESTION)
     trace.append(initial)
     if initial != "I get 16 eggs from 64 × 3 ÷ 12.":

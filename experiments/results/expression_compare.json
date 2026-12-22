@@ -1,0 +1,53 @@
+{
+  "binary": "2439bee55b8d8533baa2488273ded25031d9d9668eb5bc37056e14cb9ef45ae2",
+  "checks": {
+    "total": 6058,
+    "matched": 6058,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "cases_per_seed": 2000,
+    "integer": 1812,
+    "boolean": 1205,
+    "unsupported": 3041,
+    "always_unsupported_hits": 3041,
+    "valid_controls": 17,
+    "invalid_controls": 41
+  },
+  "items": 500,
+  "rounds": 5,
+  "sources": [
+    "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+    "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595"
+  ],
+  "rust": {
+    "median_ns": 1100.0,
+    "by_task_ns": {
+      "boolean_expressions": 1000.0,
+      "multistep_arithmetic_two": 1300.0
+    },
+    "round_ns": [
+      581600,
+      574900,
+      567300,
+      563500,
+      566600
+    ]
+  },
+  "python": {
+    "median_ns": 4750.0,
+    "by_task_ns": {
+      "boolean_expressions": 2200.0,
+      "multistep_arithmetic_two": 6000.0
+    },
+    "round_ns": [
+      2040500,
+      2052700,
+      2047200,
+      2043800,
+      2017700
+    ]
+  }
+}

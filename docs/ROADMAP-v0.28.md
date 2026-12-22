@@ -103,9 +103,18 @@ from raw text took 0.076 ms warm versus 1.134 ms for Python on
 1,465 supported inputs. Keep the experiment outside chat.
 [Anonymous links](adr/0086-exchange-links.md) completed 3/12
 paired exchanges. Twenty-four of 64 demonstration orientations
-tied or beat that score. Next bind each transfer to its giver,
-recipient and amount across the entire question. Test voice,
-role reversals and unknown names before another routing change.
+tied or beat that score. The [signed ledger](adr/0087-expressions-and-transfer.md)
+completed 4/18 new conversations in chat. All seven answered
+first questions kept their old answer when the requested unit
+changed. Test learned question pointers, exact identity links and
+safe handling of implied units on new conversations. Profile the
+quantity reader before replacing another native component.
+
+**Default now.** Typed expressions add 500 correct replies without
+changing the other 1,250. The experimental [category reader](adr/0088-counted-classes.md)
+adds 171 but solved no fresh pair. Even that composition trails
+the longer Qwen reference 188 to 358 on the language tasks.
+Keep the four tasks together and require fresh contrast pairs.
 
 **Measured.** [Public questions](adr/0080-public-chat.md) exposed a
 limit in the available operations. Default chat answered 17/1,000

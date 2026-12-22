@@ -1,4 +1,6 @@
-//! Deterministic execution of one arithmetic operation or one classified fact update.
+//! Deterministic arithmetic, classified fact updates and bounded expressions.
+
+pub mod expression;
 
 const MAX_LITERAL: i64 = 99_999_999;
 const INVALID: i64 = i64::MIN;
@@ -95,8 +97,8 @@ impl Turn {
     }
 }
 
-// SAFETY: This crate is the unique owner of the three prefixed symbols in its library.
-// Only scalar i64 values cross the ABI. Rust enums stay internal to the Rust interface.
+// SAFETY: This crate uniquely owns these prefixed symbols. All arguments and
+// results cross by value. Rust enums stay internal to the Rust interface.
 #[unsafe(no_mangle)]
 pub extern "C" fn corollary_abi() -> i64 {
     1
@@ -118,4 +120,79 @@ pub extern "C" fn corollary_transition(tag: i64, old: i64, payload: i64) -> i64 
         .and_then(|turn| turn.transition(previous, payload))
         .map(|next| next.unwrap_or(EMPTY))
         .unwrap_or(INVALID)
+}
+
+/// Only the first `size` bytes belong to the expression. No terminator is required.
+#[repr(C)]
+pub struct ExpressionText {
+    pub size: u64,
+    pub bytes: [u8; expression::BYTES],
+}
+
+/// Return the signed result, MIN for unsupported, MIN+1 for false or MIN+2 for true.
+/// Expect the same decisions as the line interface for all single-line expressions.
+// SAFETY: Unique prefixed symbol. The C-layout input contains no pointers.
+#[unsafe(no_mangle)]
+pub extern "C" fn corollary_expression_v1(text: ExpressionText) -> i64 {
+    if text.size > text.bytes.len() as u64 {
+        return INVALID;
+    }
+    match expression::evaluate(&text.bytes[..text.size as usize]) {
+        Some(expression::Value::Int(n)) => n,
+        Some(expression::Value::Bool(false)) => INVALID + 1,
+        Some(expression::Value::Bool(true)) => INVALID + 2,
+        None => INVALID,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ExpressionText, corollary_expression_v1 as evaluate};
+
+    fn text(line: &[u8]) -> ExpressionText {
+        let mut bytes = [0xff; 1024];
+        bytes[..line.len()].copy_from_slice(line);
+        ExpressionText {
+            size: line.len() as u64,
+            bytes,
+        }
+    }
+
+    #[test]
+    fn expression_abi_preserves_signed_integers_and_typed_sentinels() {
+        assert_eq!(size_of::<ExpressionText>(), 1032);
+        assert_eq!(evaluate(text(b"0 - 1")), -1);
+        assert_eq!(evaluate(text(b"1 - 1")), 0);
+        assert_eq!(evaluate(text(b"1?")), 1);
+        assert_eq!(evaluate(text(b"2/3")), i64::MIN);
+        assert_eq!(evaluate(text(b"false?")), i64::MIN + 1);
+        assert_eq!(evaluate(text(b"not false")), i64::MIN + 2);
+        assert_eq!(
+            evaluate(text(("not ".repeat(255) + "true").as_bytes())),
+            i64::MIN + 1
+        );
+    }
+
+    #[test]
+    fn expression_abi_checks_length_and_rejects_framing_bytes() {
+        for size in [0, 1025, u64::MAX] {
+            assert_eq!(
+                evaluate(ExpressionText {
+                    size,
+                    ..text(b"1+1")
+                }),
+                i64::MIN
+            );
+        }
+        for row in [
+            b"1+1\n" as &[u8],
+            b"1+1\r",
+            b"1\r+2",
+            b"2\n+2",
+            b"1+1\0",
+            b"1+1\xff",
+        ] {
+            assert_eq!(evaluate(text(row)), i64::MIN);
+        }
+    }
 }

@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — How much of a gain comes from parsing expressions?
+
+[Default chat](../docs/adr/0087-expressions-and-transfer.md) moved
+from 17 to 517/1,750. The entire gain comes from typed expressions.
+The direct native call matched 6,058 controls and took 1.10 μs
+median vs 4.75 in Python. The [inventory candidate](../docs/adr/0088-counted-classes.md)
+reached 688 but failed all ten fresh pairs. On signed exchanges,
+the experimental chat gave 11/36 correct and zero wrong. Seven
+first answers survived an incompatible change of object. Both
+the object in the question and the proposed records need checks.
+
 # December 22, 2026 UTC — Can we replace the reader one component at a time?
 
 [Ordered programs](../docs/adr/0085-rust-operations.md) from masked

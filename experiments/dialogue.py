@@ -15,6 +15,7 @@ import pickle
 import re
 
 import chat_library
+import expression_engine
 import claims
 import concepts as concept_store
 import object_roles
@@ -38,6 +39,8 @@ INTRO = ("I'm Corollary. I keep track of what you tell me in this chat. "
 HELP = """Tell me about something you're doing, or ask about a relationship.
   I usually cycle 12 km a day. How far would I go in 5 days?
   How are speed and density related?
+  (12 - 5) * 3
+  True and not (False or False)
   If the radius grows by a third, how much bigger is the area of a circle?
 You can ask what I remember, why I answered that way, or what I'm running.
 Use 'laws' for formulas, 'compare' to inspect readings, 'reset' to forget this
@@ -69,7 +72,8 @@ class Answer:
 
 class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
-                 registry=None, concepts=False, lessons=False, participants=False, profile=None):
+                 registry=None, concepts=False, lessons=False, participants=False, profile=None,
+                 expression=expression_engine.evaluate, candidate=None):
         from chat_profiles import selected
 
         # Experimental flags and explicitly injected readers remain independently reproducible.
@@ -80,6 +84,8 @@ class Chat:
         if profile not in ("standard", "reuse"):
             raise ValueError("Unknown chat profile")
         self.profile = profile
+        self.expression = expression
+        self.candidate = candidate
         lessons = lessons or participants
         if lessons and (assist or local):
             raise ValueError("Word lessons run offline. Omit --assist and --local.")
@@ -150,6 +156,8 @@ class Chat:
         return re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(names))) + r")\b")
 
     def _clear(self):
+        if self.candidate is not None:
+            self.candidate.reset()
         self.identity = Identity()
         self.comparison = None
         self.rates = QuantityMemory()
@@ -457,11 +465,30 @@ class Chat:
         return None
 
     def _route(self, raw, key):
+        value = self.expression(raw) if self.expression is not None else None
+        if value is not None:
+            # An intervening calculation expires a one-turn confirmation or edit.
+            self.identity.reply("")
+            self.rates.interrupt()
+            self.scale.interrupt()
+            self.problems.interrupt()
+            rule = ("I evaluated parentheses first, then NOT, then AND, then OR."
+                    if value in ("True", "False") else
+                    "I evaluated parentheses and unary signs first, then products and exact "
+                    "divisions, then sums and differences.")
+            return Answer(value, f"{rule} I got {value} from “{raw}”.")
         direct = self._conversation(raw, key)
         if direct:
             self.rates.interrupt()
             self.scale.interrupt()
             return direct
+        if self.candidate is not None:
+            result = self.candidate.reply(raw)
+            if result is not None:
+                self.rates.interrupt()
+                self.scale.interrupt()
+                self.problems.interrupt()
+                return Answer(*result)
         if self.scenario:
             change = self.scenario.reply(key)
             if change:

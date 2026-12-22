@@ -134,3 +134,32 @@ temporary files and deletes them at exit. Thirteen Rust tests cover
 the three binaries and library interfaces including the native text
 path and malformed input. See the [timings](../results/operation_cost.json)
 for the repeat with a discarded warm-up.
+
+## Expressions
+
+From the repository root, build and qualify a **trusted local**
+library. Execute these commands only on a checkout and build you
+trust. Local SHA-256 receipts detect changes after qualification.
+
+```powershell
+cargo build --manifest-path experiments/rust_executor/Cargo.toml --release --locked --offline --lib --bins --examples
+python experiments/expression_engine.py --qualify
+python chat.py "(12-5)*3" "Why?" "True and not (False or False)"
+```
+
+A new process checks the checkout-specific receipt under
+`.cache/corollary/expressions` in the user's home directory.
+`python experiments/expression_engine.py --disable` removes that
+approval. A missing or outdated receipt selects the independent
+Python stack implementation at the next start. No toolchain is
+needed to use plain chat.
+
+`corollary_expression_v1` takes a C struct by value, a 64-bit
+unsigned length followed by 1,024 bytes. The signed 64-bit result
+uses MIN, MIN+1 and MIN+2 for unsupported, false and true. Integer
+magnitudes cannot exceed 10^15 at any step. Only ASCII input with
+at most 256 tokens and 12 digits per literal is accepted. Chat's
+length bound is 600. Division must be exact. Boolean `not`, `and`
+and `or` cannot mix with integer operators. The `expression` CLI
+provides a separate line interface for [parity checks](../expression_parity.py).
+See [ADR 0087](../../docs/adr/0087-expressions-and-transfer.md).

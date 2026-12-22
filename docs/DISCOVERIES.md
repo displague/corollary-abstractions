@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A correct balance can answer the wrong question
+
+In [seven answered exchanges](adr/0087-expressions-and-transfer.md)
+changing the question's unit left every answer intact. Each event
+record had its own unit, but the question frame could only point to
+the person. Test item selection separately from signed arithmetic.
+
 ## December 22, 2026 UTC — The same input can require opposite answers
 
 **Near-miss.** In the [exchange audit](adr/0085-rust-operations.md),

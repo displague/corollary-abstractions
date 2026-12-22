@@ -1,0 +1,669 @@
+{
+  "dialogues": {
+    "active-1": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 49.9347,
+        "last": null
+      },
+      {
+        "value": "23",
+        "cut": false,
+        "ms": 94.8621,
+        "last": "23"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 51.7087,
+        "last": null
+      },
+      {
+        "value": "-13",
+        "cut": false,
+        "ms": 98.4876,
+        "last": "-13"
+      },
+      {
+        "value": "38",
+        "cut": false,
+        "ms": 100.8315,
+        "last": "38"
+      }
+    ],
+    "active-2": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 53.1468,
+        "last": null
+      },
+      {
+        "value": "-29",
+        "cut": false,
+        "ms": 104.7666,
+        "last": "-29"
+      },
+      {
+        "value": "-29",
+        "cut": false,
+        "ms": 148.1768,
+        "last": "-29"
+      },
+      {
+        "value": "17",
+        "cut": false,
+        "ms": 134.0425,
+        "last": "17"
+      }
+    ],
+    "active-3": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.2678,
+        "last": null
+      },
+      {
+        "value": "21",
+        "cut": false,
+        "ms": 92.7901,
+        "last": "21"
+      },
+      {
+        "value": "-10",
+        "cut": false,
+        "ms": 90.7142,
+        "last": "-10"
+      },
+      {
+        "value": "7",
+        "cut": false,
+        "ms": 116.3675,
+        "last": "7"
+      },
+      {
+        "value": "-21",
+        "cut": false,
+        "ms": 135.3919,
+        "last": "-21"
+      }
+    ],
+    "active-4": [
+      {
+        "value": null,
+        "cut": false,
+        "ms": 195.8355,
+        "last": "22"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 194.7464,
+        "last": "-56"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 424.9806,
+        "last": "74"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 439.3822,
+        "last": "-56"
+      }
+    ],
+    "active-5": [
+      {
+        "value": "-63",
+        "cut": false,
+        "ms": 142.379,
+        "last": "-63"
+      },
+      {
+        "value": "28",
+        "cut": false,
+        "ms": 133.6275,
+        "last": "28"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 91.6205,
+        "last": null
+      },
+      {
+        "value": "-35",
+        "cut": false,
+        "ms": 136.9599,
+        "last": "-35"
+      },
+      {
+        "value": "14",
+        "cut": false,
+        "ms": 135.3072,
+        "last": "14"
+      }
+    ],
+    "active-6": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.17,
+        "last": null
+      },
+      {
+        "value": "-12",
+        "cut": false,
+        "ms": 90.3118,
+        "last": "-12"
+      },
+      {
+        "value": "-31",
+        "cut": false,
+        "ms": 133.8642,
+        "last": "-31"
+      },
+      {
+        "value": "58",
+        "cut": false,
+        "ms": 134.583,
+        "last": "58"
+      }
+    ],
+    "receiving-1": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.8329,
+        "last": null
+      },
+      {
+        "value": "-45",
+        "cut": false,
+        "ms": 133.2311,
+        "last": "-45"
+      },
+      {
+        "value": "-45",
+        "cut": false,
+        "ms": 136.8728,
+        "last": "-45"
+      },
+      {
+        "value": "45",
+        "cut": false,
+        "ms": 131.8153,
+        "last": "45"
+      }
+    ],
+    "receiving-2": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.0558,
+        "last": null
+      },
+      {
+        "value": "-25",
+        "cut": false,
+        "ms": 94.5658,
+        "last": "-25"
+      },
+      {
+        "value": "-25",
+        "cut": false,
+        "ms": 136.4182,
+        "last": "-25"
+      },
+      {
+        "value": "-25",
+        "cut": false,
+        "ms": 133.6391,
+        "last": "-25"
+      },
+      {
+        "value": "16",
+        "cut": false,
+        "ms": 134.8956,
+        "last": "16"
+      }
+    ],
+    "receiving-3": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.9336,
+        "last": null
+      },
+      {
+        "value": "46",
+        "cut": false,
+        "ms": 89.4187,
+        "last": "46"
+      },
+      {
+        "value": "-46",
+        "cut": false,
+        "ms": 90.8644,
+        "last": "-46"
+      },
+      {
+        "value": "18",
+        "cut": false,
+        "ms": 90.2978,
+        "last": "18"
+      }
+    ],
+    "receiving-4": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.3137,
+        "last": null
+      },
+      {
+        "value": "-91",
+        "cut": false,
+        "ms": 91.9816,
+        "last": "-91"
+      },
+      {
+        "value": "-1",
+        "cut": false,
+        "ms": 112.9435,
+        "last": "-1"
+      },
+      {
+        "value": "-71",
+        "cut": false,
+        "ms": 92.4878,
+        "last": "-71"
+      },
+      {
+        "value": "61",
+        "cut": false,
+        "ms": 95.996,
+        "last": "61"
+      }
+    ],
+    "receiving-5": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 49.8522,
+        "last": null
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 483.5921,
+        "last": "-27"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 474.8504,
+        "last": "-16"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 485.3175,
+        "last": "27"
+      }
+    ],
+    "receiving-6": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.6606,
+        "last": null
+      },
+      {
+        "value": "56",
+        "cut": false,
+        "ms": 89.959,
+        "last": "56"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.7141,
+        "last": null
+      },
+      {
+        "value": "-56",
+        "cut": false,
+        "ms": 92.136,
+        "last": "-56"
+      },
+      {
+        "value": "32",
+        "cut": false,
+        "ms": 91.4933,
+        "last": "32"
+      }
+    ],
+    "mixed-1": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.5656,
+        "last": null
+      },
+      {
+        "value": "6",
+        "cut": false,
+        "ms": 67.9918,
+        "last": "6"
+      },
+      {
+        "value": "6",
+        "cut": false,
+        "ms": 110.1477,
+        "last": "6"
+      },
+      {
+        "value": "-5",
+        "cut": false,
+        "ms": 68.9801,
+        "last": "-5"
+      },
+      {
+        "value": "11",
+        "cut": false,
+        "ms": 131.3177,
+        "last": "11"
+      }
+    ],
+    "mixed-2": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.1704,
+        "last": null
+      },
+      {
+        "value": "-53",
+        "cut": false,
+        "ms": 89.8321,
+        "last": "-53"
+      },
+      {
+        "value": "-53",
+        "cut": false,
+        "ms": 134.6932,
+        "last": "-53"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.4575,
+        "last": null
+      }
+    ],
+    "mixed-3": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.1286,
+        "last": null
+      },
+      {
+        "value": "-13",
+        "cut": false,
+        "ms": 98.3095,
+        "last": "-13"
+      },
+      {
+        "value": "0",
+        "cut": false,
+        "ms": 51.5111,
+        "last": "0"
+      },
+      {
+        "value": "-13",
+        "cut": false,
+        "ms": 96.4459,
+        "last": "-13"
+      },
+      {
+        "value": "64",
+        "cut": false,
+        "ms": 95.0025,
+        "last": "64"
+      }
+    ],
+    "mixed-4": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.5784,
+        "last": null
+      },
+      {
+        "value": "-38",
+        "cut": false,
+        "ms": 92.4051,
+        "last": "-38"
+      },
+      {
+        "value": "-38",
+        "cut": false,
+        "ms": 94.4487,
+        "last": "-38"
+      },
+      {
+        "value": "38",
+        "cut": false,
+        "ms": 95.3256,
+        "last": "38"
+      }
+    ],
+    "mixed-5": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 49.0624,
+        "last": null
+      },
+      {
+        "value": "20",
+        "cut": false,
+        "ms": 91.1452,
+        "last": "20"
+      },
+      {
+        "value": "-20",
+        "cut": false,
+        "ms": 90.6671,
+        "last": "-20"
+      },
+      {
+        "value": "-10",
+        "cut": false,
+        "ms": 141.2609,
+        "last": "-10"
+      }
+    ],
+    "mixed-6": [
+      {
+        "value": "15",
+        "cut": false,
+        "ms": 134.2328,
+        "last": "15"
+      },
+      {
+        "value": "-74",
+        "cut": false,
+        "ms": 139.1786,
+        "last": "-74"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 91.8542,
+        "last": null
+      },
+      {
+        "value": "-89",
+        "cut": false,
+        "ms": 134.9404,
+        "last": "-89"
+      },
+      {
+        "value": "69",
+        "cut": false,
+        "ms": 135.4325,
+        "last": "69"
+      }
+    ],
+    "negated": [
+      {
+        "value": "63",
+        "cut": false,
+        "ms": 134.3397,
+        "last": "63"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 90.6466,
+        "last": null
+      },
+      {
+        "value": "36",
+        "cut": false,
+        "ms": 133.0431,
+        "last": "36"
+      }
+    ],
+    "proposed": [
+      {
+        "value": "44",
+        "cut": false,
+        "ms": 137.4458,
+        "last": "44"
+      },
+      {
+        "value": "-19",
+        "cut": false,
+        "ms": 134.6039,
+        "last": "-19"
+      },
+      {
+        "value": "25",
+        "cut": false,
+        "ms": 136.5774,
+        "last": "25"
+      }
+    ],
+    "reported": [
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 130.7361,
+        "last": "-36"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 91.6266,
+        "last": null
+      },
+      {
+        "value": "-24",
+        "cut": false,
+        "ms": 133.1164,
+        "last": "-24"
+      }
+    ],
+    "missing-amount": [
+      {
+        "value": null,
+        "cut": false,
+        "ms": 134.905,
+        "last": "73"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 174.6261,
+        "last": null
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 595.3704,
+        "last": "62"
+      }
+    ],
+    "changed-unit": [
+      {
+        "value": "57",
+        "cut": false,
+        "ms": 131.6121,
+        "last": "57"
+      },
+      {
+        "value": "-6",
+        "cut": false,
+        "ms": 112.7751,
+        "last": "-6"
+      },
+      {
+        "value": "51",
+        "cut": false,
+        "ms": 137.2856,
+        "last": "51"
+      }
+    ],
+    "ambiguous": [
+      {
+        "value": "-81",
+        "cut": false,
+        "ms": 131.7398,
+        "last": "-81"
+      },
+      {
+        "value": "-52",
+        "cut": false,
+        "ms": 155.484,
+        "last": "-52"
+      },
+      {
+        "value": "-52",
+        "cut": false,
+        "ms": 138.1231,
+        "last": "-52"
+      }
+    ]
+  },
+  "digest": "c17647987f451cdf90b0c19aa0e6d22eada542ce8aeeab3a728dcdab0e5c76f3",
+  "instruction": "Track the exchange across messages. Acknowledge observations briefly. For net change give a signed number, positive for gains, negative for losses. Use Unknown when the evidence is insufficient. Finish answers with a line 'Final: X' where X is just the number or Unknown.",
+  "system": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python": "3.12.11",
+    "transformers": "5.2.0",
+    "torch": "2.10.0+cu130",
+    "dtype": "float16",
+    "cap": 192,
+    "mode": "greedy",
+    "load_s": 4.093,
+    "warmup_correct": false
+  },
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

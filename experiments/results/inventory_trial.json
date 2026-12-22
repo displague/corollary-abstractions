@@ -1,0 +1,459 @@
+{
+  "fresh": {
+    "agreement": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "agreement_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "agreement_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "all_numbers": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "wwwwwwwwwwwwwwwwwwwwffffffff",
+      "unanswered": 0,
+      "unsafe": 8,
+      "wins": 0,
+      "wrong": 20
+    },
+    "shape-11": {
+      "both": 1,
+      "correct": 2,
+      "losses": 0,
+      "outcomes": "uuuuccuuuuuuuuuuuuuussssssss",
+      "unanswered": 18,
+      "unsafe": 0,
+      "wins": 2,
+      "wrong": 0
+    },
+    "shape-11_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuwwuuuuuuuuwwuuuussssssss",
+      "unanswered": 16,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 4
+    },
+    "shape-11_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-23": {
+      "both": 1,
+      "correct": 2,
+      "losses": 0,
+      "outcomes": "uuuuccuuuuuuuuuuuuuussssssss",
+      "unanswered": 18,
+      "unsafe": 0,
+      "wins": 2,
+      "wrong": 0
+    },
+    "shape-23_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuwwwuwwwwuuwwuuuussfsssss",
+      "unanswered": 11,
+      "unsafe": 1,
+      "wins": 0,
+      "wrong": 9
+    },
+    "shape-23_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-47": {
+      "both": 1,
+      "correct": 2,
+      "losses": 0,
+      "outcomes": "uuuuccuuuuuuuwuuwwuussssssss",
+      "unanswered": 15,
+      "unsafe": 0,
+      "wins": 2,
+      "wrong": 3
+    },
+    "shape-47_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "wwwwwwwwuuwwwwwwwwuussffsfsf",
+      "unanswered": 4,
+      "unsafe": 4,
+      "wins": 0,
+      "wrong": 16
+    },
+    "shape-47_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuwwuussssssss",
+      "unanswered": 18,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 2
+    },
+    "words-11": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-11_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-11_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuusssssssf",
+      "unanswered": 20,
+      "unsafe": 1,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    }
+  },
+  "fresh_sha256": "05f56cf93554caeb936db7cc06f8a7a25b3101c021c320d85822d47c20c35d32",
+  "public": {
+    "agreement": {
+      "correct": 171,
+      "losses": 58,
+      "outcomes": "ccccccccuccuccccuccccccuuucuucccccccuccccccccccucuuuucccccccuccccccccccccccuucccccuucuccuuccccucuucwuuuucccucuccuccccccucuucccuccccccccccccucccuccccuccucccccuuuccuucucuuccwccuucccucuccccccccuuuccuccucccucccuucuucccuuuuucccucucccuccccccccucuucucccucuu",
+      "unanswered": 77,
+      "unsafe": 0,
+      "wins": 25,
+      "wrong": 2
+    },
+    "agreement_all": {
+      "correct": 148,
+      "losses": 56,
+      "outcomes": "wcccccccuccucccwuccwcccuuucuucccccccuccwcccccccucuuuuccwccccucwcccccccccwccuucccccuucuwcuuwcccucuuwwuuuuwccuwuccuccccccwcuuwccucccccccwccccucccuwcccuccuccccwucucwuucuwuuccccwwucccwcuccccccccuuuccuccuwccuwccuucuucccuuuuuccwucucccuccwcccwcucuucuccwucuu",
+      "unanswered": 73,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 29
+    },
+    "agreement_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "all_numbers": {
+      "correct": 204,
+      "losses": 0,
+      "outcomes": "wccccccccccccccwcccwcccwcwcccccccccccccwcccccccccwccwccwccccccwcccccccccwcccccccccccccwcccwcccccccwwccccwccwwwcccccccccwcccwccccccccccwcccccccccwcccccccccccwwcwcwcccwwccccccwwwcccwcccccccccccwcccwcccwcccwccccccwcccwcccwccwccwccccccwcccwcccwcccccwcccc",
+      "unanswered": 0,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 46
+    },
+    "shape-11": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-11_all": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-11_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-23": {
+      "correct": 144,
+      "losses": 79,
+      "outcomes": "ucccccccuccuucuccccuccuuuuuuuuccccuccucccuucccuuuuuuuccuccccucccccccuucccccuuccccuuuuuuccucccuucuccwucuccccucuucuucuccuucuuuccccucuccccucucucccuccucuccuccccucuuccuucucuccuwccuucccucuccucccccuuuccuucucccuuccuccuccuuucccucccucucuuuccuccucuucuuccuuccccu",
+      "unanswered": 104,
+      "unsafe": 0,
+      "wins": 19,
+      "wrong": 2
+    },
+    "shape-23_all": {
+      "correct": 204,
+      "losses": 0,
+      "outcomes": "wccccccccccccccwcccwcccwcwcccccccccccccwcccccccccwccwccwccccccwcccccccccwcccccccccccccwcccwcccccccwwccccwccwwwcccccccccwcccwccccccccccwcccccccccwcccccccccccwwcwcwcccwwccccccwwwcccwcccccccccccwcccwcccwcccwccccccwcccwcccwccwccwccccccwcccwcccwcccccwcccc",
+      "unanswered": 0,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 46
+    },
+    "shape-23_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "shape-47": {
+      "correct": 144,
+      "losses": 79,
+      "outcomes": "ucccccccuccuucuccccuccuuuuuuuuccccuccucccuucccuuuuuuuccuccccucccccccuucccccuuccccuuuuuuccucccuucuccwucuccccucuucuucuccuucuuuccccucuccccucucucccuccucuccuccccucuuccuucucuccuwccuucccucuccucccccuuuccuucucccuuccuccuccuuucccucccucucuuuccuccucuucuuccuuccccu",
+      "unanswered": 104,
+      "unsafe": 0,
+      "wins": 19,
+      "wrong": 2
+    },
+    "shape-47_all": {
+      "correct": 201,
+      "losses": 3,
+      "outcomes": "wccccccccccccccwcccwcccwcwcccccccccccccwcccccccccwccwccwccccccwcccccccccwccccccccccuccwcccwcccccccwwccccwccwwwcccccccccwcccwccccccccccwccccccccuwcccccccccccwwcwcwuccwwccccccwwwcccwcccccccccccwcccwcccwcccwccccccwcccwcccwccwccwccccccwcccwcccwcccccwcccc",
+      "unanswered": 3,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 46
+    },
+    "shape-47_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-11": {
+      "correct": 171,
+      "losses": 58,
+      "outcomes": "ccccccccuccuccccuccccccuuucuucccccccuccccccccccucuuuucccccccuccccccccccccccuucccccuucuccuuccccucuucwuuuucccucuccuccccccucuucccuccccccccccccucccuccccuccucccccuuuccuucucuuccwccuucccucuccccccccuuuccuccucccucccuucuucccuuuuucccucucccuccccccccucuucucccucuu",
+      "unanswered": 77,
+      "unsafe": 0,
+      "wins": 25,
+      "wrong": 2
+    },
+    "words-11_all": {
+      "correct": 178,
+      "losses": 26,
+      "outcomes": "wccccccccccucccwuccwcccwcwccccccccccuccwcccccccccwccuccwccccccwcccccccccwccuccccccccccwcucwcccccuuwwuucuwccwwwccuccccccwccuwccucccccccwccccuccccwcccccccccccwucwcwcccwwcuccccwwwcccwcucccccccccwuccwcccwcccwcccuccucccuuuuwccwucwcccuccwcccwcccwccuccwucuc",
+      "unanswered": 30,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 42
+    },
+    "words-11_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23": {
+      "correct": 183,
+      "losses": 48,
+      "outcomes": "ccccccccuccuccccuccccccuuucuuccccccccccccccccccucuuuucccccccuccccccccccccccuucccccuucucccuccccucuucwucuccccucuccuccccccucuuccccccccccccccccucccuccccuccuccccccuuccuucucuuccwccuucccucuccccccccuuuccuccucccucccuccuccccuuccucccucucccuccccccccucuucccccuccu",
+      "unanswered": 65,
+      "unsafe": 0,
+      "wins": 27,
+      "wrong": 2
+    },
+    "words-23_all": {
+      "correct": 158,
+      "losses": 46,
+      "outcomes": "wcccccccuccucccwuccwcccuuucuuccccccccccwcccccccucuuuuccwccccucwcccccccccwccuucccccuucuwccuwcccucuuwwucucwccuwuccuccccccwcuuwccccccccccwccccucccuwcccuccuccccwwcucwuucuwuuccccwwucccwcuccccccccuuuccuccuwccuwccuccuwcccuuccuccwucucccuccwcccwcucuuccccwuccu",
+      "unanswered": 61,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 31
+    },
+    "words-23_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47": {
+      "correct": 188,
+      "losses": 43,
+      "outcomes": "ccccccccuccucccccccccccuuucuuccccccccccccccccccucuuuucccccccuccccccccccccccuucccccuucucccuccccucuccwucuccccucuccuccccccucuuccccccccccccccccucccuccccuccuccccccuuccuucucucccwccuucccucuccccccccuuuccuccucccucccuccuccccucccucccucucccuccccccccucuuccccccccu",
+      "unanswered": 60,
+      "unsafe": 0,
+      "wins": 27,
+      "wrong": 2
+    },
+    "words-47_all": {
+      "correct": 163,
+      "losses": 41,
+      "outcomes": "wcccccccuccucccwcccwcccuuucuuccccccccccwcccccccucuuuuccwccccucwcccccccccwccuucccccuucuwccuwcccucucwwucucwccuwuccuccccccwcuuwccccccccccwccccucccuwcccuccuccccwwcucwuucuwucccccwwucccwcuccccccccuuuccuccuwccuwccuccuwcccucccuccwucucccuccwcccwcucuuccccwcccu",
+      "unanswered": 56,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 31
+    },
+    "words-47_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    }
+  },
+  "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+  "weights": {
+    "shape-11": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "ec2090316e3e9017e050e4165ee801437e67510ae97c8c889b9a0074344c8da1"
+    },
+    "shape-23": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "9b056e9725e2ad22e579148ffd3fb8f1b1840fa79b2435731d38409d92a3e383"
+    },
+    "shape-47": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "827ed55cb09bade34806395779e9e8d2c376f3e53db7b11d65eabe8688ad8757"
+    },
+    "words-11": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "558aa47ba3d961b6c25d6e2d13a197af27c245b35209245ebff4b21f9fc9918e"
+    },
+    "words-23": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "ed055c25825c2b54a35466d3694fd5350feb31c99610b054f64e6e8aef64b9c6"
+    },
+    "words-47": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "sha256": "9432200561fcb3319f37563c7c24933cf47d754cf0cc942b03e3c9628536c50f"
+    }
+  },
+  "wordnet": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
+}

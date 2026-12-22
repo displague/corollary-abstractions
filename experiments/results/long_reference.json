@@ -1,0 +1,265 @@
+{
+  "tasks": {
+    "SVAMP": {
+      "total": 1000,
+      "correct": 341,
+      "wrong": 482,
+      "unscored": 177,
+      "outcomes": "wwuwcwccucwwcwcwcccwwwcwccwwcwcccwwuwwucwuwwwwwwcuccwcuwwucwuuuwwccwwwucccwuuucwuwcwwcwwcwuccucwucwwucuwwwwwcwwwcccucwcwccwcwuwwwcuwucwwcwcwuwwcwcwucuwwwwccwuwwwcwwwcucwcwcwwwwwwwucwwwwcwcwcuwwuuwwwwcwcwwwwwuuuucwwwuccwwcuccwucwwwccwcwuwwcwccwwwucwwwwwwwcwccwwwcwucwuwwwcwcwwucwcwuccucucccccccwccuwcwwcuuuuwwcwwuwcwwwwuwwuwcucwcccccwwuucccccwucwcwwuwcwcwwwwucwuwwcccwcwucuwwcwucccwwwcwuccucuwwwcwcwwcccwcwuuwuwwccwwcwwucucccwwcwcucwccwcwccwwcwwcwcwwwccwwcwwcuucuwuccwwuucwwccwccwcwwwccwcwuwucwuwcuuwcccwuwwcwwcwcwcccwwwccwcccccwcwcwccuucwcwuucccuccwucuwuwccccwwwccwwucccwuuuwwccwwwwwwcucwcwwccwwwwwuwcwwuwcwucuccwwwucwwucwwuwwwwwcwwwwwwwcccuucwccucwcuwwuwwuuwcwwcwwwcwwwuwwwuwwcwwwwwwuwuwwcwwwcwcwwcuucwcucuccwwuwuuwwwwuwcccwwwwwwwcccccccwccwwwwuwwwuucucccwccwwuccwwcwuwwwccwwwwwwucucuccuucwwwuwcwcwwuwcwcwwwccuccwuucwuwcuwwuccwcuwwwcwwcuccwcwwwuwwcuwwwwwwwccwwwwcwcuwcwuwwcwwcccwwwuuwwcucwwccwwwwwuwccucwcwuuwwwwwwcwucwccwuwwuwcucwwwwwcwwwcuwcucucwcwcwwuwucuwcwuuwcwucwuwuwcuccccwwwcwccwwcwwuwwccwuw",
+      "truncated": 11,
+      "last_hits": 427,
+      "last_outcomes": "wwcwcwccccwwcwcwcccwwwcwccwwcwcccwwwwwccwcwwwwwwcwccwcwwwwcwcwcwwccwwwwcccwwwccwuwcwwcwwcwcccccwwcwwcccwwwwwcwwwcccccwcwccwcwwwwwcwwwcwwcwcwuwwcwcwwccwwwwccwuwwwcwwwcccwcwcwwwwwwwucwwwwcwcwcwwwccwwwwcwcwwwwwcwcwcwwwcccwwcuccwwcwwwccwcwcwwcwccwwwccwwwwwwwcwccwwwcwccwwwwwcwcwwwcwcwcccccccccccccwcccwcwwccuwwwwcwwwwcwwwwcwwcwcwcwcccccwwcwcccccwccwcwwwwcwcwwwwwcwcwwcccwcwwccwwcwccccwwwcwwccccwwwwcwcwwcccwcwccwwwwccwwcwwccccccwwcwcccwccwcwccwwcwwcwcwwwccwwcwwcuwcuwwccwwwwcwwccwccwcwwwccwcwwwccwcwcwwwcccwwwwcwwcwcwcccwwwccwcccccwcwcwcccccwcwcccccwccwccwwcwccccwwwccwwccccwccwwwccwwwwwwcwcwcwwccwwwwwwwcwwcwcwccwccwwwwcwwccwwcwwwwwcwwwwwwwcccwccwccwcwcwwwwwwwcwcwwcwwwcwwwwwwwwwwcwwwwwwcwuwwcwwwcwcwwccccwcccwccwwcwcwwwwwcwcccwwwwwwwcccccccwccwwwwwwwwcwcccccwccwwcccwwcwcwwwccwwwwwwwcwcwccwccwwwwwcwcwwwwcwcwwwccuccwcccwwwcwwwwccwcwwwwcwwcwccwcwwwwwwccwwwwwwwccwwwwcwccwcwuwwcwwcccwwwwwwwcccwwccwwwwwcwccccwcwccwwwwwwcwccwccwcwwwwcwcwwwwwcwwwcwwcwcccwcwcwwcwwcwwcwwcwcwwcwcwcwcwccccwwwcwccwwcwwwwwccwcw",
+      "answers": "02d0b91f9accf3c04f1bc887a3a971952f899214744e802f80bf866402b9ec1d",
+      "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "batch_size": 32,
+      "batch_seconds": 115.936,
+      "samples": [
+        [
+          0,
+          "w",
+          805.5902
+        ],
+        [
+          50,
+          "c",
+          1534.0994
+        ],
+        [
+          100,
+          "u",
+          723.6291
+        ],
+        [
+          150,
+          "w",
+          291.9945
+        ],
+        [
+          200,
+          "w",
+          947.5204
+        ],
+        [
+          250,
+          "w",
+          1882.3027
+        ],
+        [
+          300,
+          "w",
+          433.9502
+        ],
+        [
+          350,
+          "c",
+          2430.2684
+        ],
+        [
+          400,
+          "c",
+          1184.5057
+        ],
+        [
+          450,
+          "c",
+          1185.9502
+        ],
+        [
+          500,
+          "c",
+          331.0869
+        ],
+        [
+          550,
+          "c",
+          2638.3618
+        ],
+        [
+          600,
+          "c",
+          249.6373
+        ],
+        [
+          650,
+          "u",
+          114.6475
+        ],
+        [
+          700,
+          "u",
+          382.0373
+        ],
+        [
+          750,
+          "u",
+          329.3612
+        ],
+        [
+          800,
+          "u",
+          229.6635
+        ],
+        [
+          850,
+          "w",
+          1433.2959
+        ],
+        [
+          900,
+          "c",
+          1344.4116
+        ],
+        [
+          950,
+          "w",
+          1452.899
+        ]
+      ]
+    },
+    "object_counting": {
+      "total": 250,
+      "correct": 17,
+      "wrong": 39,
+      "unscored": 194,
+      "outcomes": "uuuuuuuuuuwwuuuuuuuuuuuuuuuucuuuwuuuuuucuuuuucuwuucuwcuuuwuuuuwuuuuuuuuuwwuuwucuuucuuwuuuuuuwuuuuuuwuuuuuuuwwwuuuuuuuuuwuucwuuuuuuuwwuwuuuuwcwuuuuuuuuuwwuuuuuwwucuuuwwuuuuuuuwuuuuucucuuuuuuucwuuuwuuuuuuwucuwuuucuuucuuuwuuuwuuuuuuuuuuwuuuwucwuuuuuuuuu",
+      "truncated": 0,
+      "last_hits": 88,
+      "last_outcomes": "wwcwcwccwcwwwwwwwwcwwwwwwccccwwwwcccwwwcwccwwcwwwwcwwcwwwwwcwcwwwwcwccwcwwwwwwcwwccwcwwcwcwwwcwwcwwwwwwcwcwwwwccwwccwccwwccwwccwwwcwwcwcwwcwcwwwwwwccccwwwcwwwwwccwcwwwwccwcccwwwwcwcwcucwwwcccwcwcwwwwwccwwcwwwcwcwwwccwwwcwwwwwcwwwccwwwcwwwwcwwwcwwcucw",
+      "answers": "4b3e32fe72c43264de46f65a2319271c7ccacc460e8a7ccc6ed41b2251799268",
+      "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+      "batch_size": 32,
+      "batch_seconds": 4.016,
+      "samples": [
+        [
+          0,
+          "u",
+          199.7727
+        ],
+        [
+          50,
+          "c",
+          340.8242
+        ],
+        [
+          100,
+          "u",
+          341.3471
+        ],
+        [
+          150,
+          "u",
+          251.1016
+        ],
+        [
+          200,
+          "u",
+          205.6879
+        ]
+      ]
+    },
+    "multistep_arithmetic_two": {
+      "total": 250,
+      "correct": 0,
+      "wrong": 175,
+      "unscored": 75,
+      "outcomes": "uuuwuwwwwuwwwwwuwwuwuwuwwwuwwwwuwwuwwwwuwuuwwwuwwwwwwwwwwwwwuwuuwuwwwwwwwwwwwwuuwwwwwwuwwuuwwwwwwwwwwwuwuwuwwuwwwuuwwuuwuwuwwuuuuwwwuwwwuuuuwwuwwuwwuwuwwwuwwuwwwuwuwwwwwwwwuuwwuuuwwuwwwuuwwuuwwwwuuwwwwuwwwuuwwuwwuwwwwwwwwwuwuuuuwuwwwwwwwwwwwwwwwwwwww",
+      "truncated": 3,
+      "last_hits": 2,
+      "last_outcomes": "wwwwwwwwwcwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwcwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuwwwwuwwwwwwwwwwwwwwwwwwwwww",
+      "answers": "c85bd084f37d04d8c371d546d37524f54eb73edd8aadbceb05a2538594d8e214",
+      "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+      "batch_size": 32,
+      "batch_seconds": 28.503,
+      "samples": [
+        [
+          0,
+          "u",
+          251.0977
+        ],
+        [
+          50,
+          "w",
+          1830.6379
+        ],
+        [
+          100,
+          "w",
+          1939.5856
+        ],
+        [
+          150,
+          "u",
+          266.824
+        ],
+        [
+          200,
+          "w",
+          286.3356
+        ]
+      ]
+    },
+    "boolean_expressions": {
+      "total": 250,
+      "correct": 143,
+      "wrong": 105,
+      "unscored": 2,
+      "outcomes": "cccwwccccwwcccwwwccwccccwwccwcwcccuccccccccccwccwccwwcccccccwwwccccwwccucwcwccccccwccwwwccwccwcwwwwcccwwwcwcwwwccwcwcwwccccccwccwwwwwwwcwwwwcwccwccccwcwwwcccccccwwccwccwccwwwwwcwwwccccwcwwcwcwwwwcwcwwcccccccccwcccwcwcwwwwcccccwwwwcwcwwcccwwwwcwwccccc",
+      "truncated": 0,
+      "last_hits": 143,
+      "last_outcomes": "cccwwccccwwcccwwwccwccccwwccwcwcccwccccccccccwccwccwwcccccccwwwccccwwccwcwcwccccccwccwwwccwccwcwwwwcccwwwcwcwwwccwcwcwwccccccwccwwwwwwwcwwwwcwccwccccwcwwwcccccccwwccwccwccwwwwwcwwwccccwcwwcwcwwwwcwcwwcccccccccwcccwcwcwwwwcccccwwwwcwcwwcccwwwwcwwccccc",
+      "answers": "771ad8f6c6aceee18e2941feef79cae0625f2776403b054c26a751eafa1d67f5",
+      "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+      "batch_size": 32,
+      "batch_seconds": 1.572,
+      "samples": [
+        [
+          0,
+          "c",
+          49.582
+        ],
+        [
+          50,
+          "c",
+          50.5153
+        ],
+        [
+          100,
+          "c",
+          50.0909
+        ],
+        [
+          150,
+          "c",
+          48.717
+        ],
+        [
+          200,
+          "c",
+          49.1736
+        ]
+      ]
+    }
+  },
+  "instruction": "Answer the user's question. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number, True or False, without units.",
+  "system": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python": "3.12.11",
+    "transformers": "5.2.0",
+    "torch": "2.10.0+cu130",
+    "dtype": "float16",
+    "cap": 192,
+    "mode": "greedy",
+    "load_s": 5.105,
+    "warmup_correct": false
+  },
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}
