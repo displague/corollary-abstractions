@@ -12,8 +12,17 @@ or commit history. Each item names the evidence that motivated it.
   commas, name locations and word inventory, zero families
   passed. [Separate supervision](adr/0078-speaker-listener.md)
   recovered both roles on all 48 old pairs and 20/48 new ones.
-  Supply no verb addresses at inference. Break the shortcut in
-  the training gate and test negated and uncertain reports.
+  [Learned verb addresses](adr/0079-verb-alignment.md) tied
+  the previous reader at 12/48 live on C/D. Break the remaining
+  position shortcut with crossed dependencies and negated
+  reports. Test the identical encoding of uploaded and downloaded.
+- **OPEN — which object owns the number?** In [C1](adr/0079-verb-alignment.md#object-selection-hid-correct-participant-votes)
+  all three earlier external readers attributed the amount to
+  a window. Hold the reporting clause fixed and change only the
+  measured object, then exchange the two nouns. Compare a
+  separate measurement reader with full context. Include cases
+  where a reference requires both sentences. Score both people,
+  object and owner independently alongside actual chat answers.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
   matched receipts on three methods and all 103 module outcomes.
   The fixed-rule worker returned a stale alias after an in-place

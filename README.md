@@ -56,7 +56,8 @@ WordNet](docs/adr/0078-speaker-listener.md#reproduce), try
 `python chat.py --participants`. Say “Rita's rilona holds at most
 27 marbles. Backstage Alan whispered the figure and Molly overheard
 it.” Swap “whispered” and “overheard”. Ask “Why?” to see your words.
-This mode identified both roles in 20 of 48 new reversal pairs.
+This mode completed 20 of 48 reversal pairs in one study and
+[12 of 48 in a second](docs/adr/0079-verb-alignment.md).
 It can miss negation and confuse names. The participant fits are
 pending release. No Ollama is used.
 

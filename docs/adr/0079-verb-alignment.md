@@ -75,3 +75,95 @@ that can be reconstructed with capitalization, vocabulary membership
 and fixed offsets. The 6,400 hedged negatives have distinctive
 sentence openings. Neither diagnostic runs in chat. Test crossed
 dependencies and matched affirmative and negative openings next.
+
+## Independent test
+
+Code, fits and opened results were frozen at `b8673ff`.
+Both original author hashes matched. [C and D](../../experiments/results/alignment_cases.json)
+contain 40 distinct verb spellings absent from both training sets
+and A/B. All were found in WordNet. All objects were new. No
+unreadable or previously encoded message. [Full results](../../experiments/results/alignment_trial.json)
+keep both starting states and individual decisions.
+
+| New pairs /48 | Earlier external | Direct | Aligned |
+|---|---:|---:|---:|
+| Exact addresses by seed | 6, 14, 10 | 16, 6, 10 | 18, 10, 12 |
+| Complete C /24 | 0 | 2 | 2 |
+| Complete D /24 | 12 | 6 | 10 |
+| Complete both orders of names /24 families | 6 | 4 | 6 |
+| Complete pairs | 12 | 8 | 12 |
+| Majority gate active /96 | 74 | 58 | 64 |
+| Wrong speaker per memory state /96 | 19 | 25 | 21 |
+| Wrong listener per memory state /96 | 10 | 10 | 12 |
+| Unsupported writes /96 | 0 | 0 | 0 |
+
+The predicted win failed. The aligned reader matched the earlier
+reader and missed the minimum of 16. Its three seeds beat their
+matched direct controls individually. It found both name-verb
+links on 62/96 statements. Two votes split and 32 deferred.
+The supplied-location control got 40/48 directions as expected.
+Fixed name got zero. “Uploaded” and “downloaded” had identical
+verb-domain bits and no distinct IDs. Both name orders collided
+for every reader. No further training on this representation
+can solve that pair.
+
+These examples include written, signed and nonverbal exchanges.
+“Listener” is the intended recipient or observer. Some exchanges
+are ambiguous, such as a person opening an email before another
+forwards it. English capacity wording and report placement also
+changed. Keep the earlier experimental option. No replacement.
+
+## Diagnostic registered after opening
+
+The earlier external panel got both people correct on 24 pairs
+under the complete proposal vote but completed only 12. Count
+the cases where at least two seeds agree on **both** correct
+people in **both** directions independently of the other fields.
+Expect at least four more such pairs than with complete-proposal
+agreement for the aligned reader and at least twelve cases where
+the name of the object or owner lacks a correct majority. This is
+an analysis of recorded votes only. It cannot earn chat credit.
+
+### Object selection hid correct participant votes
+
+`python experiments/participant_projection.py` recomputes the
+diagnostic from stored proposals without fitting, running chat
+or changing any response. At least two of the three fits must
+agree jointly on both people for each side of the reversal.
+No mixing a speaker from one proposal with a listener from another.
+
+| C/D pairs /48 | Earlier external | Direct | Aligned |
+|---|---:|---:|---:|
+| Correct people within a complete proposal vote | 24 | 10 | 18 |
+| Correct people when voting on those two fields alone | 26 | 16 | 26 |
+| Of those, missing a correct majority for the object | 14 | 8 | 14 |
+| Of those, missing a correct majority for the owner | 0 | 0 | 0 |
+| Actual complete chats | 12 | 8 | 12 |
+
+Both diagnostic predictions held. The projected score is **not**
+what the chat interface achieves. The learned choice of object
+can fail even with unanimous participant votes. On C1, “At the
+window, Lucy mouthed the words as Eli deciphered them. Nina has
+a vorpella that holds 18 marbles.” all three earlier external
+models linked the marbles to Nina's window. Next test independent
+measurement and participant readers with competing objects on
+both sides. Check that an intervening report still withholds
+the measurement. Preserve all wrong attributions in that test.
+
+### Reproduce
+
+Use the [0078 dependencies](0078-speaker-listener.md#reproduce)
+and six additional alignment checkpoints retained for the next
+release. Fresh fitting uses `python experiments/train_alignment.py --device cuda`
+in an empty alignment checkpoint directory. Exact replay requires
+the original files.
+
+```powershell
+python experiments/alignment_trial.py --history --check
+python experiments/alignment_trial.py --check
+python experiments/participant_projection.py
+```
+
+A one-thread replay took 27 s for development and 21 s for
+C/D. These are experiment checks. They do not replace release
+verification. This comparison does not turn on new chat defaults.

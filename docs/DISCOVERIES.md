@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — The speaker can be right while the object is wrong
+
+**Near-miss.** On [40 new verbs](adr/0079-verb-alignment.md),
+the earlier external and new aligned systems each had a joint
+speaker-listener majority on 26/48 pairs and completed 12.
+Both lacked an object majority on 14 otherwise promising pairs.
+All three earlier external models linked 18 marbles to a window
+instead of the object mentioned in the next sentence.
+
 ## December 22, 2026 UTC — Two unknown verbs collapse into one
 
 **Near-miss.** In [48 fresh reversals](adr/0078-speaker-listener.md)

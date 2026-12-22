@@ -1,3 +1,16 @@
+# December 22, 2026 UTC — Can the reader locate the verbs?
+
+[Verb alignment](../docs/adr/0079-verb-alignment.md) passed
+30/48 on opened A/B against 26 for a direct control trained
+on the same data. The [new C/D comparison](results/alignment_trial.json)
+failed its prediction. With 40 unfamiliar verb spellings,
+aligned passed 12/48, direct 8 and the earlier external panel
+12. The aligned reader found both links in 62/96 statements.
+It made 21 wrong speaker credits per memory condition, with
+zero writes. A [separate vote](participant_projection.py)
+found both people in 26 aligned pairs, including 14 missing
+the object. This diagnostic grants no additional completions.
+
 # December 22, 2026 UTC — Two people exchange roles
 
 [Speaker and listener supervision](../docs/adr/0078-speaker-listener.md)

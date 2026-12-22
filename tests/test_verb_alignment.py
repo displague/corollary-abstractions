@@ -8,6 +8,29 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 
+class ProjectionTests(unittest.TestCase):
+    def test_joint_majority_is_stricter_than_two_independent_votes(self):
+        from participant_projection import agrees, ROLES
+
+        correct = dict(speaker=2, listener=6, name=8)
+        raw = dict(blocked=False, target=correct,
+                   proposals=[correct, dict(correct, speaker=4), dict(correct, listener=5)])
+        for role in ROLES:
+            self.assertTrue(agrees(raw, (role,)))
+        self.assertFalse(agrees(raw, ROLES))
+        raw["proposals"] = [correct, dict(correct, name=4), None]
+        self.assertTrue(agrees(raw, ROLES))
+        self.assertFalse(agrees(raw, ("name",)))
+        self.assertFalse(agrees(dict(blocked=True), ROLES))
+
+    def test_missing_direction_cannot_pass(self):
+        from participant_projection import summarize
+
+        incomplete = dict(rows=[dict(raw=dict(blocked=True))], complete=False)
+        with self.assertRaises(ValueError):
+            summarize([dict(reader=dict(records=[[incomplete]]))], "reader")
+
+
 @unittest.skipUnless(find_spec("torch") and find_spec("numpy"), "optional training dependencies")
 class AlignmentTests(unittest.TestCase):
     def test_gate_is_counted_even_if_address_validation_would_abstain(self):

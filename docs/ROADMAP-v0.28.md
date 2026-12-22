@@ -24,8 +24,12 @@ prepositions and names fixed reduced both systems to zero
 complete families. [Two role labels](adr/0078-speaker-listener.md)
 recovered both people on all 48 earlier reversals. Only 20/48
 new reversals passed with the external lexicon and none without.
-Next learn where each verb and its participant are, then test
-the assignments with new verbs and different sentence orders.
+[Learning the verb locations](adr/0079-verb-alignment.md) tied
+the earlier reader at 12/48 on another 40 new verbs. Both
+identified the people in 26/48 under a separate vote. All
+14 remaining pairs missed the object. Next separate the
+measurement from its surrounding report and test both on
+competing nouns without losing who said what.
 
 **First prerequisite.** Test which statement a modifier belongs
 to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).
