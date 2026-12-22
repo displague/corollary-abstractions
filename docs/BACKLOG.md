@@ -14,14 +14,16 @@ or commit history. Each item names the evidence that motivated it.
   earlier AL/AM completions, tying balanced. Isolated retained
   all 103 and gained zero pairs. Protect the AP7 conflict in
   addition to AG3. Keep all rejected fits available separately.
-- **NEXT — distinguish roles from claims.** All 96 unknown
+- **PARTIAL — distinguish roles from claims.** All 96 unknown
   verb turns in the [frame probe](DESIGN-stance-transfer.md#when-the-names-are-clear-and-the-verb-is-unknown)
   reduced to four inputs. Balanced placed the participants
-  correctly but guessed the meaning every time. Train a word
-  pointer and compare with a simple unknown-slot baseline.
-  Include non-report verbs and irrelevant unknown words.
-  Test clarifications followed by swapped lessons, refusal,
-  denial, a detour and a question. Never persist a guess.
+  correctly but guessed the meaning every time. The checked
+  [word pointer](DESIGN-report-questions.md) asked correctly
+  on 48/48 fresh reports and resumed all 96 with both meanings.
+  Every verb followed a capitalized name. Test separation,
+  lower case, then natural answers to the system's question.
+  Keep AW6's missed class question and AW4/5/7 and AX4/10
+  observation writes visible.
 - **NEXT — intake collisions.** In AU5, “positive” prevented
   two statements from reaching any learned reader. Measure
   lexical ambiguity before relaxing numeric safety checks.

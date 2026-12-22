@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Locating a word before reading a claim
+
+On [AW/AX](DESIGN-report-questions.md), probing every unfamiliar
+word returned both correct positions in 15/24 families.
+Checking only the learned proposal returned both in 24/24 with
+no false questions on 168 controls. Alternative positions can
+also pass the same interpretation checks. Test how much the
+proposal depends on adjacent names and sentence case.
+
 ## December 22, 2026 UTC — Role identity survives missing meaning
 
 [An anonymous reporting verb](DESIGN-stance-transfer.md#when-the-names-are-clear-and-the-verb-is-unknown)

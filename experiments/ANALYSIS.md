@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Asking before attribution
+
+[AW/AX](results/gap_trial.json) produced 24/24 paired questions
+and 92/96 completed chats with either new panel. Checking the
+learned location with two substitutions cut unnecessary
+questions from 6/168 to zero. All 120 negative replies left
+the vocabulary and quantities alone. Five isolated observations
+became capacities, including one ambiguous statement.
+[Prior scored outcomes](results/gap_history.json) held with 707
+new questions. See [design, costs and limits](../docs/DESIGN-report-questions.md).
+
 # December 22, 2026 UTC — Distillation and frozen rows
 
 On [AU/AV](results/stance_transfer.json), full, balanced,

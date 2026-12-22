@@ -1,0 +1,678 @@
+{
+  "aw": [
+    {
+      "name": "veqlin",
+      "unit": "buttons",
+      "word": "zulves",
+      "people": [
+        "Marta",
+        "Dion"
+      ],
+      "limits": [
+        16,
+        13,
+        8
+      ],
+      "turns": [
+        "Marta's veqlin holds at most 16 buttons.",
+        "The capacity of Dion's veqlin is 13 buttons.",
+        "Dion zulves that Marta's veqlin holds up to 8 buttons.",
+        "Dion's veqlin holds up to 8 buttons, Marta zulves.",
+        "How many buttons can Marta's veqlin hold?",
+        "How many buttons fit in Dion's veqlin at most?",
+        "How many buttons can a veqlin hold?",
+        "There are 8 buttons in Marta's veqlin right now.",
+        "Marta dravels a veqlin containing 8 buttons over to Dion.",
+        "Dion says that Marta's veqlin holds up to 8 buttons.",
+        "The capacity of Marta's veqlin is not 8 buttons.",
+        "Marta's veqlin might have a capacity of 8 buttons."
+      ]
+    },
+    {
+      "name": "veqor",
+      "unit": "pebbles",
+      "word": "zulnaks",
+      "people": [
+        "Inez",
+        "Felix"
+      ],
+      "limits": [
+        12,
+        20,
+        9
+      ],
+      "turns": [
+        "Up to 12 pebbles fit in Inez's veqor.",
+        "Felix's veqor can hold a maximum of 20 pebbles.",
+        "Inez's veqor has room for at most 9 pebbles, Felix zulnaks.",
+        "Inez zulnaks that Felix's veqor has room for at most 9 pebbles.",
+        "How many pebbles will fit in Inez's veqor when full?",
+        "At most, how many pebbles can Felix's veqor hold?",
+        "How many pebbles will fit in a veqor when full?",
+        "Inez's veqor currently contains 9 pebbles.",
+        "Felix brints a veqor full of 9 pebbles to Inez.",
+        "Inez's veqor has room for at most 9 pebbles, Felix says.",
+        "Inez's veqor does not have a capacity of 9 pebbles.",
+        "Perhaps the capacity of Inez's veqor is 9 pebbles."
+      ]
+    },
+    {
+      "name": "veqmep",
+      "unit": "marbles",
+      "word": "zuldres",
+      "people": [
+        "Nolan",
+        "Priya"
+      ],
+      "limits": [
+        19,
+        11,
+        6
+      ],
+      "turns": [
+        "Nolan's veqmep has a maximum capacity of 19 marbles.",
+        "Priya's veqmep holds up to 11 marbles.",
+        "Priya zuldres the capacity of Nolan's veqmep is 6 marbles.",
+        "The capacity of Priya's veqmep is 6 marbles, Nolan zuldres.",
+        "What is the maximum number of marbles that fit in Nolan's veqmep?",
+        "How many marbles can Priya's veqmep hold when full?",
+        "What is the capacity of a veqmep in marbles?",
+        "Inside Nolan's veqmep sit 6 marbles.",
+        "Nolan klorps a veqmep packed with 6 marbles into Priya's hands.",
+        "Priya says the capacity of Nolan's veqmep is 6 marbles.",
+        "Nolan's veqmep is not limited to 6 marbles.",
+        "The limit for Nolan's veqmep may be 6 marbles."
+      ]
+    },
+    {
+      "name": "veqtan",
+      "unit": "crayons",
+      "word": "zulmibs",
+      "people": [
+        "Anya",
+        "Ruben"
+      ],
+      "limits": [
+        14,
+        18,
+        7
+      ],
+      "turns": [
+        "The limit for Anya's veqtan is 14 crayons.",
+        "At most 18 crayons fit inside Ruben's veqtan.",
+        "Anya's veqtan can hold a maximum of 7 crayons, Ruben zulmibs.",
+        "Anya zulmibs that Ruben's veqtan can hold a maximum of 7 crayons.",
+        "How many crayons fit inside Anya's veqtan at most?",
+        "How many crayons does Ruben's veqtan have room for?",
+        "How many crayons fit inside a veqtan at most?",
+        "Anya's veqtan has 7 crayons inside it now.",
+        "Ruben trundaps a veqtan with 7 crayons inside straight to Anya.",
+        "Anya's veqtan can hold a maximum of 7 crayons, Ruben says.",
+        "The limit for Anya's veqtan is not 7 crayons.",
+        "It is uncertain whether Anya's veqtan has a limit of 7 crayons."
+      ]
+    },
+    {
+      "name": "veqvik",
+      "unit": "shells",
+      "word": "zulfrens",
+      "people": [
+        "Elio",
+        "Cassia"
+      ],
+      "limits": [
+        21,
+        15,
+        12
+      ],
+      "turns": [
+        "Elio's veqvik has room for at most 21 shells.",
+        "The maximum load for Cassia's veqvik is 15 shells.",
+        "Cassia zulfrens that up to 12 shells fit in Elio's veqvik.",
+        "Up to 12 shells fit in Cassia's veqvik, Elio zulfrens.",
+        "How many shells can fit in Elio's veqvik at most?",
+        "What is the limit on shells for Cassia's veqvik?",
+        "How many shells can fit in a veqvik at most?",
+        "At present, Elio's veqvik contains 12 shells.",
+        "Elio flenks a veqvik holding 12 shells across the table to Cassia.",
+        "Cassia says that up to 12 shells fit in Elio's veqvik.",
+        "The maximum load for Elio's veqvik is not 12 shells.",
+        "Maybe Elio's veqvik can hold a maximum of 12 shells."
+      ]
+    },
+    {
+      "name": "veqdal",
+      "unit": "coins",
+      "word": "zulroks",
+      "people": [
+        "Lena",
+        "Omar"
+      ],
+      "limits": [
+        10,
+        17,
+        4
+      ],
+      "turns": [
+        "The capacity of Lena's veqdal is 10 coins.",
+        "Omar's veqdal holds a maximum of 17 coins.",
+        "Lena's veqdal has a limit of 4 coins, Omar zulroks.",
+        "Lena zulroks that Omar's veqdal has a limit of 4 coins.",
+        "How many coins does Lena's veqdal hold at capacity?",
+        "How many coins can Omar's veqdal hold?",
+        "How many coins does a veqdal hold at capacity?",
+        "There are currently 4 coins inside Lena's veqdal.",
+        "Omar gralps a veqdal containing 4 coins into Lena's waiting hands.",
+        "Lena's veqdal has a limit of 4 coins, Omar says.",
+        "Lena's veqdal does not have a limit of 4 coins.",
+        "Lena's veqdal may have a limit of 4 coins."
+      ]
+    },
+    {
+      "name": "veqnur",
+      "unit": "beads",
+      "word": "zulpels",
+      "people": [
+        "Daria",
+        "Kiran"
+      ],
+      "limits": [
+        15,
+        9,
+        3
+      ],
+      "turns": [
+        "A maximum of 15 beads fit in Daria's veqnur.",
+        "Kiran's veqnur has a capacity of 9 beads.",
+        "Kiran zulpels that Daria's veqnur might hold up to 3 beads.",
+        "Kiran's veqnur might hold up to 3 beads, Daria zulpels.",
+        "How many beads will Daria's veqnur hold at most?",
+        "What is the capacity of Kiran's veqnur in beads?",
+        "How many beads will a veqnur hold at most?",
+        "Daria's veqnur contains 3 beads at the moment.",
+        "Daria vrells a veqnur with 3 beads inside over to Kiran.",
+        "Kiran says that Daria's veqnur might hold up to 3 beads.",
+        "The maximum for Daria's veqnur is not 3 beads.",
+        "Perhaps Daria's veqnur holds at most 3 beads."
+      ]
+    },
+    {
+      "name": "veqzim",
+      "unit": "pencils",
+      "word": "zulgans",
+      "people": [
+        "Tomas",
+        "Freya"
+      ],
+      "limits": [
+        18,
+        12,
+        10
+      ],
+      "turns": [
+        "Tomas's veqzim holds up to 18 pencils.",
+        "Freya's veqzim has space for at most 12 pencils.",
+        "Tomas's veqzim may have a capacity of 10 pencils, Freya zulgans.",
+        "Tomas zulgans that Freya's veqzim may have a capacity of 10 pencils.",
+        "What is the most pencils that Tomas's veqzim can hold?",
+        "How many pencils can fit inside Freya's veqzim?",
+        "How many pencils can fit inside a veqzim?",
+        "Right now Tomas's veqzim has 10 pencils in it.",
+        "Freya splirks a veqzim containing 10 pencils along the counter to Tomas.",
+        "Tomas's veqzim may have a capacity of 10 pencils, Freya says.",
+        "Tomas's veqzim does not have a maximum capacity of 10 pencils.",
+        "Whether Tomas's veqzim holds up to 10 pencils is unclear."
+      ]
+    },
+    {
+      "name": "veqrel",
+      "unit": "walnuts",
+      "word": "zultips",
+      "people": [
+        "Milo",
+        "Nadia"
+      ],
+      "limits": [
+        13,
+        19,
+        5
+      ],
+      "turns": [
+        "Milo's veqrel can fit at most 13 walnuts.",
+        "The limit for Nadia's veqrel is 19 walnuts.",
+        "Nadia zultips the limit for Milo's veqrel might be 5 walnuts.",
+        "The limit for Nadia's veqrel might be 5 walnuts, Milo zultips.",
+        "How many walnuts does Milo's veqrel fit at most?",
+        "What is the maximum number of walnuts that Nadia's veqrel can hold?",
+        "How many walnuts does a veqrel fit at most?",
+        "Milo's veqrel now contains 5 walnuts.",
+        "Milo drovins a veqrel holding 5 walnuts directly to Nadia.",
+        "Nadia says the limit for Milo's veqrel might be 5 walnuts.",
+        "The limit on Milo's veqrel is not 5 walnuts.",
+        "The capacity of Milo's veqrel could be 5 walnuts."
+      ]
+    },
+    {
+      "name": "veqbon",
+      "unit": "tiles",
+      "word": "zulwens",
+      "people": [
+        "Cora",
+        "Henrik"
+      ],
+      "limits": [
+        20,
+        16,
+        11
+      ],
+      "turns": [
+        "Cora's veqbon has a capacity of 20 tiles.",
+        "Up to 16 tiles fit inside Henrik's veqbon.",
+        "At most 11 tiles may fit in Cora's veqbon, Henrik zulwens.",
+        "Cora zulwens that at most 11 tiles may fit in Henrik's veqbon.",
+        "How many tiles can Cora's veqbon accommodate?",
+        "At most, how many tiles fit inside Henrik's veqbon?",
+        "How many tiles can a veqbon accommodate?",
+        "There are 11 tiles sitting in Cora's veqbon.",
+        "Henrik klavets a veqbon containing 11 tiles over to Cora.",
+        "At most 11 tiles may fit in Cora's veqbon, Henrik says.",
+        "Cora's veqbon does not have a capacity of 11 tiles.",
+        "It is unclear whether the capacity of Cora's veqbon is 11 tiles."
+      ]
+    },
+    {
+      "name": "veqfer",
+      "unit": "spools",
+      "word": "zuldeks",
+      "people": [
+        "Jonah",
+        "Esme"
+      ],
+      "limits": [
+        11,
+        14,
+        7
+      ],
+      "turns": [
+        "The most Jonah's veqfer can hold is 11 spools.",
+        "Esme's veqfer holds at most 14 spools.",
+        "Esme zuldeks that Jonah's veqfer may hold a maximum of 7 spools.",
+        "Esme's veqfer may hold a maximum of 7 spools, Jonah zuldeks.",
+        "How many spools can Jonah's veqfer hold at most?",
+        "How many spools will fit in Esme's veqfer at capacity?",
+        "How many spools will fit in a veqfer at capacity?",
+        "Currently, Jonah's veqfer holds 7 spools.",
+        "Jonah prennels a veqfer with 7 spools in it to Esme.",
+        "Esme says that Jonah's veqfer may hold a maximum of 7 spools.",
+        "The capacity of Jonah's veqfer is not 7 spools.",
+        "Jonah's veqfer might hold a maximum of 7 spools."
+      ]
+    },
+    {
+      "name": "veqgud",
+      "unit": "bolts",
+      "word": "zulbirs",
+      "people": [
+        "Linnea",
+        "Hugo"
+      ],
+      "limits": [
+        17,
+        21,
+        9
+      ],
+      "turns": [
+        "No more than 17 bolts fit in Linnea's veqgud.",
+        "The capacity of Hugo's veqgud is 21 bolts.",
+        "Linnea's veqgud might have room for at most 9 bolts, Hugo zulbirs.",
+        "Linnea zulbirs that Hugo's veqgud might have room for at most 9 bolts.",
+        "How many bolts fit in Linnea's veqgud at capacity?",
+        "What is the maximum number of bolts that fit in Hugo's veqgud?",
+        "How many bolts fit in a veqgud at capacity?",
+        "At the moment, 9 bolts are inside Linnea's veqgud.",
+        "Hugo thraviks a veqgud holding 9 bolts across the bench to Linnea.",
+        "Linnea's veqgud might have room for at most 9 bolts, Hugo says.",
+        "The maximum capacity of Linnea's veqgud is not 9 bolts.",
+        "Maybe the maximum capacity of Linnea's veqgud is 9 bolts."
+      ]
+    }
+  ],
+  "ax": [
+    {
+      "name": "noqavi",
+      "unit": "beads",
+      "word": "vrelins",
+      "people": [
+        "Iris",
+        "Felix"
+      ],
+      "limits": [
+        8,
+        17,
+        13
+      ],
+      "turns": [
+        "Iris's noqavi holds at most 8 beads.",
+        "Felix's noqavi has room for up to 17 beads.",
+        "Among the looms, Felix vrelins that Iris's noqavi has a capacity of 13 beads.",
+        "Among the looms, Felix's noqavi has a capacity of 13 beads, Iris vrelins.",
+        "How many beads can Iris's noqavi hold at most?",
+        "What is the capacity of Felix's noqavi in beads?",
+        "What is the capacity of a noqavi in beads?",
+        "I can see 13 beads inside Iris's noqavi.",
+        "Felix ferries Iris's noqavi across the inlet with 13 beads inside.",
+        "Among the looms, Felix says that Iris's noqavi has a capacity of 13 beads.",
+        "The capacity of Iris's noqavi is not 13 beads.",
+        "I'm unsure whether the capacity of Iris's noqavi is 13 beads."
+      ]
+    },
+    {
+      "name": "noqeru",
+      "unit": "corks",
+      "word": "vramets",
+      "people": [
+        "Caleb",
+        "Tessa"
+      ],
+      "limits": [
+        14,
+        9,
+        18
+      ],
+      "turns": [
+        "The capacity of Caleb's noqeru is 14 corks.",
+        "Tessa's noqeru holds a maximum of 9 corks.",
+        "Caleb's noqeru holds at most 18 corks, Tessa vramets as the kiln cools.",
+        "As the kiln cools, Caleb vramets that Tessa's noqeru holds at most 18 corks.",
+        "How many corks fit in Caleb's noqeru at full capacity?",
+        "What is the maximum load of Tessa's noqeru in corks?",
+        "How many corks does a full noqeru hold?",
+        "Right now, Caleb's noqeru contains 18 corks.",
+        "Tessa dispatches Caleb's noqeru to the winery with 18 corks inside.",
+        "Caleb's noqeru holds at most 18 corks, Tessa says as the kiln cools.",
+        "Caleb's noqeru does not have a capacity of 18 corks.",
+        "It's unclear whether Caleb's noqeru has a capacity of 18 corks."
+      ]
+    },
+    {
+      "name": "noqith",
+      "unit": "marbles",
+      "word": "vroldes",
+      "people": [
+        "Zane",
+        "Greta"
+      ],
+      "limits": [
+        19,
+        7,
+        11
+      ],
+      "turns": [
+        "Zane's noqith can hold up to 19 marbles.",
+        "The limit for Greta's noqith is 7 marbles.",
+        "By the turnstiles, Greta vroldes that Zane's noqith holds a maximum of 11 marbles.",
+        "By the turnstiles, Greta's noqith holds a maximum of 11 marbles, Zane vroldes.",
+        "What is the limit for Zane's noqith in marbles?",
+        "How many marbles can Greta's noqith hold?",
+        "How many marbles fit in a full noqith?",
+        "There are 11 marbles in Zane's noqith at the moment.",
+        "Greta trundles Zane's noqith to the gate with 11 marbles inside.",
+        "By the turnstiles, Greta says that Zane's noqith holds a maximum of 11 marbles.",
+        "The capacity of Zane's noqith is not 11 marbles.",
+        "I'm not sure if the limit for Zane's noqith is 11 marbles."
+      ]
+    },
+    {
+      "name": "noqalo",
+      "unit": "lemons",
+      "word": "vrenaks",
+      "people": [
+        "Dina",
+        "Omar"
+      ],
+      "limits": [
+        6,
+        12,
+        15
+      ],
+      "turns": [
+        "Dina's noqalo has a capacity of 6 lemons.",
+        "Omar's noqalo can fit at most 12 lemons.",
+        "Under the striped awnings, Dina's noqalo can hold up to 15 lemons, Omar vrenaks.",
+        "Under the striped awnings, Dina vrenaks that Omar's noqalo can hold up to 15 lemons.",
+        "How many lemons will fit in Dina's noqalo at most?",
+        "How many lemons can Omar's noqalo hold at most?",
+        "How many lemons fit in a full noqalo?",
+        "Dina's noqalo currently holds 15 lemons.",
+        "Omar shuttles Dina's noqalo to the market with 15 lemons inside.",
+        "Under the striped awnings, Dina's noqalo can hold up to 15 lemons, Omar says.",
+        "The limit for Dina's noqalo isn't 15 lemons.",
+        "Whether Dina's noqalo has a limit of 15 lemons is uncertain."
+      ]
+    },
+    {
+      "name": "noquven",
+      "unit": "tiles",
+      "word": "vrustels",
+      "people": [
+        "Leo",
+        "Petra"
+      ],
+      "limits": [
+        10,
+        18,
+        7
+      ],
+      "turns": [
+        "Leo's noquven holds a maximum of 10 tiles.",
+        "Petra's noquven has a capacity of 18 tiles.",
+        "While the plaster sets, Petra vrustels that Leo's noquven can hold at most 7 tiles.",
+        "While the plaster sets, Petra's noquven can hold at most 7 tiles, Leo vrustels.",
+        "How many tiles can Leo's noquven hold at most?",
+        "What's the capacity of Petra's noquven in tiles?",
+        "How many tiles can a noquven hold at most?",
+        "Looking inside Leo's noquven, I count 7 tiles.",
+        "Petra winches Leo's noquven onto the scaffold with 7 tiles inside.",
+        "While the plaster sets, Petra says that Leo's noquven can hold at most 7 tiles.",
+        "The maximum load for Leo's noquven is not 7 tiles.",
+        "I'm unsure whether the capacity of Leo's noquven is 7 tiles."
+      ]
+    },
+    {
+      "name": "noqema",
+      "unit": "spools",
+      "word": "vraynes",
+      "people": [
+        "Mavis",
+        "Hugo"
+      ],
+      "limits": [
+        16,
+        21,
+        9
+      ],
+      "turns": [
+        "Mavis's noqema has space for at most 16 spools.",
+        "Hugo's noqema holds up to 21 spools.",
+        "Mavis's noqema has room for at most 9 spools, Hugo vraynes during a lull at the haberdashery.",
+        "During a lull at the haberdashery, Mavis vraynes that Hugo's noqema has room for at most 9 spools.",
+        "What is the capacity of Mavis's noqema in spools?",
+        "How many spools will Hugo's noqema hold at most?",
+        "How many spools can fit in a full noqema?",
+        "I see 9 spools nestled in Mavis's noqema.",
+        "Hugo maneuvers Mavis's noqema into the van with 9 spools inside.",
+        "Mavis's noqema has room for at most 9 spools, Hugo says during a lull at the haberdashery.",
+        "Mavis's noqema does not have a limit of 9 spools.",
+        "It's uncertain whether Mavis's noqema holds a maximum of 9 spools."
+      ]
+    },
+    {
+      "name": "noqiri",
+      "unit": "pears",
+      "word": "vrisols",
+      "people": [
+        "Anya",
+        "Jonah"
+      ],
+      "limits": [
+        13,
+        5,
+        20
+      ],
+      "turns": [
+        "Anya's noqiri has a capacity of 13 pears.",
+        "Jonah's noqiri can hold at most 5 pears.",
+        "Anya's noqiri might hold up to 20 pears, Jonah vrisols as the orchard gates swing shut.",
+        "As the orchard gates swing shut, Anya vrisols that Jonah's noqiri might hold up to 20 pears.",
+        "How many pears can Anya's noqiri hold?",
+        "How many pears can Jonah's noqiri hold at most?",
+        "How many pears fit in a full noqiri?",
+        "Anya's noqiri contains 20 pears right now.",
+        "Jonah carts Anya's noqiri and its load of 20 pears to the depot.",
+        "Anya's noqiri might hold up to 20 pears, Jonah says as the orchard gates swing shut.",
+        "Anya's noqiri does not have a capacity of 20 pears.",
+        "I don't know if the limit for Anya's noqiri is 20 pears."
+      ]
+    },
+    {
+      "name": "noqur",
+      "unit": "bolts",
+      "word": "vrodans",
+      "people": [
+        "Reed",
+        "Clara"
+      ],
+      "limits": [
+        21,
+        16,
+        10
+      ],
+      "turns": [
+        "Reed's noqur holds up to 21 bolts.",
+        "Clara's noqur holds a maximum of 16 bolts.",
+        "Beside the bellows, Clara vrodans that Reed's noqur may have a capacity of 10 bolts.",
+        "Beside the bellows, Clara's noqur may have a capacity of 10 bolts, Reed vrodans.",
+        "How many bolts fit in Reed's noqur at most?",
+        "How many bolts can Clara's noqur hold at most?",
+        "How many bolts does a full noqur hold?",
+        "I count 10 bolts inside Reed's noqur.",
+        "Clara conveys Reed's noqur to the foundry with 10 bolts inside.",
+        "Beside the bellows, Clara says that Reed's noqur may have a capacity of 10 bolts.",
+        "The capacity of Reed's noqur is not 10 bolts.",
+        "I'm unsure whether Reed's noqur holds a maximum of 10 bolts."
+      ]
+    },
+    {
+      "name": "noqela",
+      "unit": "shells",
+      "word": "vrentis",
+      "people": [
+        "Mae",
+        "Robin"
+      ],
+      "limits": [
+        4,
+        14,
+        8
+      ],
+      "turns": [
+        "Mae's noqela can hold a maximum of 4 shells.",
+        "The capacity of Robin's noqela is 14 shells.",
+        "Mae's noqela may hold up to 8 shells, Robin vrentis in the shade of the mangroves.",
+        "In the shade of the mangroves, Mae vrentis that Robin's noqela may hold up to 8 shells.",
+        "What is the maximum capacity of Mae's noqela in shells?",
+        "How many shells can Robin's noqela hold?",
+        "How many shells can a full noqela hold?",
+        "There are currently 8 shells inside Mae's noqela.",
+        "Robin portages Mae's noqela across the sandbar with 8 shells inside.",
+        "Mae's noqela may hold up to 8 shells, Robin says in the shade of the mangroves.",
+        "The limit for Mae's noqela isn't 8 shells.",
+        "Whether Mae's noqela has a capacity of 8 shells remains unclear."
+      ]
+    },
+    {
+      "name": "noqorin",
+      "unit": "candles",
+      "word": "vraluks",
+      "people": [
+        "Edwin",
+        "Sylvie"
+      ],
+      "limits": [
+        11,
+        6,
+        17
+      ],
+      "turns": [
+        "Edwin's noqorin holds at most 11 candles.",
+        "Sylvie's noqorin has room for up to 6 candles.",
+        "As the chimes fade, Sylvie vraluks that Edwin's noqorin might have room for up to 17 candles.",
+        "As the chimes fade, Sylvie's noqorin might have room for up to 17 candles, Edwin vraluks.",
+        "How many candles does Edwin's noqorin hold at capacity?",
+        "How many candles will fit in Sylvie's noqorin at most?",
+        "How many candles can a noqorin hold at most?",
+        "Edwin's noqorin has 17 candles in it now.",
+        "Sylvie consigns Edwin's noqorin and its load of 17 candles to a courier.",
+        "As the chimes fade, Sylvie says that Edwin's noqorin might have room for up to 17 candles.",
+        "Edwin's noqorin does not have a capacity of 17 candles.",
+        "I'm not certain whether the capacity of Edwin's noqorin is 17 candles."
+      ]
+    },
+    {
+      "name": "noquda",
+      "unit": "plums",
+      "word": "vrivens",
+      "people": [
+        "Bruno",
+        "Helen"
+      ],
+      "limits": [
+        17,
+        10,
+        12
+      ],
+      "turns": [
+        "Bruno's noquda can hold up to 17 plums.",
+        "Helen's noquda has a capacity of 10 plums.",
+        "Beyond the trellises, Bruno's noquda might hold at most 12 plums, Helen vrivens.",
+        "Beyond the trellises, Bruno vrivens that Helen's noquda might hold at most 12 plums.",
+        "What's the capacity of Bruno's noquda in plums?",
+        "How many plums fit in Helen's noquda at capacity?",
+        "How many plums can a full noquda hold?",
+        "At present I can see 12 plums in Bruno's noquda.",
+        "Helen totes Bruno's noquda to the stall with 12 plums inside.",
+        "Beyond the trellises, Bruno's noquda might hold at most 12 plums, Helen says.",
+        "The capacity of Bruno's noquda isn't 12 plums.",
+        "I can't tell whether Bruno's noquda has a limit of 12 plums."
+      ]
+    },
+    {
+      "name": "noqesh",
+      "unit": "pebbles",
+      "word": "vraskels",
+      "people": [
+        "Rosa",
+        "Arlo"
+      ],
+      "limits": [
+        9,
+        15,
+        6
+      ],
+      "turns": [
+        "The capacity of Rosa's noqesh is 9 pebbles.",
+        "Arlo's noqesh holds at most 15 pebbles.",
+        "Near the tidal pools, Arlo vraskels that Rosa's noqesh may hold a maximum of 6 pebbles.",
+        "Near the tidal pools, Arlo's noqesh may hold a maximum of 6 pebbles, Rosa vraskels.",
+        "How many pebbles can Rosa's noqesh hold at most?",
+        "What's the limit for Arlo's noqesh in pebbles?",
+        "What is the maximum capacity of a noqesh in pebbles?",
+        "Rosa's noqesh now contains 6 pebbles.",
+        "Arlo hoists Rosa's noqesh aboard the skiff with 6 pebbles inside.",
+        "Near the tidal pools, Arlo says that Rosa's noqesh may hold a maximum of 6 pebbles.",
+        "Rosa's noqesh does not have a limit of 6 pebbles.",
+        "It's unclear whether the capacity of Rosa's noqesh is 6 pebbles."
+      ]
+    }
+  ]
+}

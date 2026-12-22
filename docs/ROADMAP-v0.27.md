@@ -125,10 +125,16 @@ Isolated preserved 103 earlier AL/AM completions, the other
 two only eight. Keep full. The intake blocked both direct
 AU5 turns and four object names had appeared earlier.
 
-**Next.** Learn to locate an unfamiliar reporting word.
-Check whether the reader can ask for its meaning, distinguish
-who said what after an explanation and avoid assuming a stance
-when no one has supplied it. Use both assignments of meaning.
+**Optional clarification tested.** On [AW/AX](DESIGN-report-questions.md)
+the pointer found both missing words in all 24 pairs. Checking
+only its chosen position removed six unnecessary questions.
+With short explicit lessons, 23/24 families finished in both
+orders and meanings. Five observations became false limits.
+Keep the new reader experimental.
+
+**Next.** Test whether the reader relies on a capitalized name
+immediately before the unfamiliar verb. Vary adjacency and
+capitalization independently. Check existing and new claims.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.
 

@@ -1,6 +1,6 @@
 # Can we ask about a missing word and then finish the original report?
 
-Status proposed before generating examples, fitting or opening
+Status measured. Predictions recorded before generating examples, fitting or opening
 two new sets. [Four ambiguous inputs](0054-unknown-report-frames.md)
 showed a separation between finding the people and knowing
 the reporting verb's meaning. Guessing “thinks” for every
@@ -143,3 +143,15 @@ The synthetic chat checks include the visible acknowledgement
 before the resumed answer and distinguish setup facts from
 unauthorized writes. The scorer, controls and readers are
 frozen before opening AW or AX.
+
+## Adjudication
+
+[AW and AX](../DESIGN-report-questions.md) confirmed the
+pair, margin, completed-family and report-write predictions.
+The pointer got 24 pairs versus one for each shortcut, 23
+complete families and zero unauthorized changes on reports.
+The two remaining forecasts missed. The pointer asked six
+times on controls, one above the bound. Checking the proposed
+position removed all six and cost zero pairs. Both panels
+still saved contents as a limit on five separate observations.
+Leave the new reader opt-in for research.
