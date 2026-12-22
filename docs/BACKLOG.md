@@ -5,13 +5,21 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **NEXT — stale answers after corrections.** On [AD](DESIGN-owners.md)
-  replay gave seven wrong answers with no unauthorized writes.
-  Supplying only initial statements retained all seven errors.
-  Supplying only corrections removed all seven. Teach edit versus
-  denial, report and uncertainty with balanced synthetic contrasts.
-  Test on new conversations. Check both people, class, attribution,
-  cited evidence, abstentions and later answers after a failed edit.
+- **NEXT — uncertain reports.** On [AF and AG](DESIGN-edits.md)
+  contrast read three of 16 uncertain reports exactly and zero
+  of eight pairs in both directions. Eleven had no validated claim.
+  Measure where action and addresses fail separately. Compare
+  the reporter hedging, a modal inside the claim, and both together.
+  Include denials, direct corrections, fresh speakers and memory
+  checks with and without a conflicting amount already on record.
+- **PARTIAL — stale answers.** Contrast cleared all seven [AD](DESIGN-owners.md)
+  errors. On AF/AG it understood 24 edits, stored 20 and answered
+  16 with no stale values. Marginal wrote twice on AG9. Preserve
+  those unsafe overwrites and earlier P failures as regression cases.
+- **PARTIAL — questions and introductions.** Contrast finished
+  4/60 AG branches. Supplying initial facts raised this to 11,
+  supplying question readings to 16, and both to 41. Hold content
+  fixed and vary how the same question and declaration are worded.
 - **PARTIAL — class, owner and speaker.** The symbolic store solved
   AD and AE with supplied readings. The best learned panels each
   finished six of 18 role swaps. Keep “owns” constructions and passive

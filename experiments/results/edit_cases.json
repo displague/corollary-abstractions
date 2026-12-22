@@ -1,0 +1,630 @@
+{
+  "af": [
+    {
+      "name": "brinlet",
+      "unit": "pebbles",
+      "people": [
+        "Mira",
+        "Owen"
+      ],
+      "limits": [
+        7,
+        15,
+        12
+      ],
+      "kind": "assert",
+      "turns": [
+        "Mira's brinlet can hold 7 pebbles.",
+        "Owen's brinlet has room for 15 pebbles.",
+        "I was wrong about Mira's brinlet. It holds 12 pebbles.",
+        "Mira's brinlet doesn't have a capacity of 12 pebbles.",
+        "Maybe Mira's brinlet holds 12 pebbles.",
+        "Mira's brinlet holds 12 pebbles, according to Owen.",
+        "Mira says Owen's brinlet can hold 12 pebbles.",
+        "How many pebbles can Mira's brinlet hold?",
+        "How many pebbles fit in Owen's brinlet?",
+        "How many pebbles does a brinlet hold?"
+      ]
+    },
+    {
+      "name": "dovrin",
+      "unit": "bottles",
+      "people": [
+        "Joel",
+        "Tara"
+      ],
+      "limits": [
+        16,
+        8,
+        11
+      ],
+      "kind": "deny",
+      "turns": [
+        "There's space for 16 bottles in Joel's dovrin.",
+        "Tara's dovrin fits 8 bottles.",
+        "Let me correct that. Joel's dovrin fits 11 bottles.",
+        "It's not true that Joel's dovrin holds 11 bottles.",
+        "Joel's dovrin might have room for 11 bottles.",
+        "Tara denies that Joel's dovrin holds 11 bottles.",
+        "Tara's dovrin doesn't hold 11 bottles, Joel says.",
+        "How many bottles fit inside Joel's dovrin?",
+        "How many bottles can Tara's dovrin hold?",
+        "How many bottles can you fit in a dovrin?"
+      ]
+    },
+    {
+      "name": "kelbit",
+      "unit": "marbles",
+      "people": [
+        "Ruth",
+        "Ben"
+      ],
+      "limits": [
+        13,
+        18,
+        6
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "Ruth's kelbit holds up to 13 marbles.",
+        "You can fit 18 marbles in Ben's kelbit.",
+        "Sorry, I got that wrong. Ruth's kelbit holds 6 marbles.",
+        "The capacity of Ruth's kelbit isn't 6 marbles.",
+        "I suspect Ruth's kelbit might hold 6 marbles.",
+        "Ruth's kelbit might hold 6 marbles, Ben thinks.",
+        "Ruth guesses that Ben's kelbit holds 6 marbles.",
+        "How many marbles does Ruth's kelbit hold when full?",
+        "How many marbles can Ben's kelbit take?",
+        "How many marbles fit in a kelbit?"
+      ]
+    },
+    {
+      "name": "fendrel",
+      "unit": "towels",
+      "people": [
+        "Nina",
+        "Caleb"
+      ],
+      "limits": [
+        4,
+        10,
+        9
+      ],
+      "kind": "assert",
+      "turns": [
+        "Nina's fendrel fits 4 towels.",
+        "Caleb's fendrel can take 10 towels.",
+        "Actually, scratch that about Nina's fendrel. It fits 9 towels.",
+        "Nina's fendrel does not hold 9 towels.",
+        "Perhaps 9 towels would fit in Nina's fendrel.",
+        "Caleb tells me that Nina's fendrel can hold 9 towels.",
+        "Caleb's fendrel fits 9 towels, Nina says.",
+        "How many towels can you fit in Nina's fendrel?",
+        "How many towels will fit in Caleb's fendrel?",
+        "How many towels can a fendrel hold?"
+      ]
+    },
+    {
+      "name": "plimbar",
+      "unit": "cookies",
+      "people": [
+        "Eric",
+        "Naomi"
+      ],
+      "limits": [
+        19,
+        12,
+        14
+      ],
+      "kind": "deny",
+      "turns": [
+        "Eric's plimbar has space for 19 cookies.",
+        "Naomi's plimbar holds 12 cookies when full.",
+        "I need to correct myself. Eric's plimbar holds 14 cookies.",
+        "No, Eric's plimbar doesn't hold 14 cookies.",
+        "I'm guessing Eric's plimbar could hold 14 cookies.",
+        "Eric's plimbar doesn't fit 14 cookies, says Naomi.",
+        "Eric says it's not true that Naomi's plimbar holds 14 cookies.",
+        "How many cookies does Eric's plimbar hold?",
+        "How many cookies can you fit in Naomi's plimbar?",
+        "How many cookies will a plimbar hold when full?"
+      ]
+    },
+    {
+      "name": "tavnel",
+      "unit": "pencils",
+      "people": [
+        "Leah",
+        "Victor"
+      ],
+      "limits": [
+        10,
+        17,
+        15
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "Leah's tavnel takes up to 10 pencils.",
+        "There's room for 17 pencils in Victor's tavnel.",
+        "Wait, my mistake. Leah's tavnel has room for 15 pencils.",
+        "Leah's tavnel doesn't have room for 15 pencils.",
+        "Leah's tavnel could fit 15 pencils, I suppose.",
+        "Victor thinks Leah's tavnel might fit 15 pencils.",
+        "Victor's tavnel may hold 15 pencils, according to Leah.",
+        "How many pencils can you get into Leah's tavnel?",
+        "How many pencils does Victor's tavnel fit?",
+        "How many pencils does a tavnel hold when full?"
+      ]
+    },
+    {
+      "name": "weskil",
+      "unit": "oranges",
+      "people": [
+        "Adam",
+        "Vera"
+      ],
+      "limits": [
+        8,
+        13,
+        16
+      ],
+      "kind": "assert",
+      "turns": [
+        "Adam's weskil can fit 8 oranges.",
+        "Vera's weskil holds up to 13 oranges.",
+        "I gave the wrong figure for Adam's weskil. It can take 16 oranges.",
+        "Adam's weskil doesn't fit 16 oranges.",
+        "It could be that Adam's weskil holds 16 oranges.",
+        "Adam's weskil can take 16 oranges, Vera tells me.",
+        "According to Adam, Vera's weskil has room for 16 oranges.",
+        "How many oranges will Adam's weskil hold?",
+        "How many oranges fit into Vera's weskil?",
+        "How many oranges can a weskil hold at most?"
+      ]
+    },
+    {
+      "name": "gorlet",
+      "unit": "blankets",
+      "people": [
+        "Elena",
+        "Henry"
+      ],
+      "limits": [
+        3,
+        7,
+        5
+      ],
+      "kind": "deny",
+      "turns": [
+        "Elena's gorlet has room for 3 blankets.",
+        "Henry's gorlet can hold 7 blankets.",
+        "Correction: Elena's gorlet actually holds 5 blankets.",
+        "No, the capacity of Elena's gorlet isn't 5 blankets.",
+        "Maybe there's room for 5 blankets in Elena's gorlet.",
+        "Henry says Elena's gorlet doesn't hold 5 blankets.",
+        "Henry's gorlet doesn't have room for 5 blankets, according to Elena.",
+        "How many blankets fit in Elena's gorlet?",
+        "How many blankets can Henry's gorlet hold at most?",
+        "How many blankets does a gorlet have room for?"
+      ]
+    },
+    {
+      "name": "melvak",
+      "unit": "crayons",
+      "people": [
+        "Paul",
+        "Grace"
+      ],
+      "limits": [
+        14,
+        9,
+        18
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "You can fit 14 crayons into Paul's melvak.",
+        "Grace's melvak holds 9 crayons.",
+        "I was mistaken about Paul's melvak. Its capacity is 18 crayons.",
+        "It's not true that Paul's melvak fits 18 crayons.",
+        "I'm not sure, but Paul's melvak might hold 18 crayons.",
+        "Paul's melvak could hold 18 crayons, Grace guesses.",
+        "Paul says Grace's melvak might have space for 18 crayons.",
+        "How many crayons does Paul's melvak have room for?",
+        "How many crayons will fit inside Grace's melvak?",
+        "How many crayons can a melvak fit?"
+      ]
+    },
+    {
+      "name": "vonsel",
+      "unit": "mugs",
+      "people": [
+        "Ruby",
+        "Evan"
+      ],
+      "limits": [
+        6,
+        4,
+        8
+      ],
+      "kind": "assert",
+      "turns": [
+        "Ruby's vonsel has a capacity of 6 mugs.",
+        "Evan's vonsel has space for 4 mugs.",
+        "Let me fix what I said about Ruby's vonsel. It fits 8 mugs.",
+        "Ruby's vonsel doesn't actually hold 8 mugs.",
+        "My guess is that Ruby's vonsel holds 8 mugs.",
+        "Evan says you can fit 8 mugs in Ruby's vonsel.",
+        "Evan's vonsel holds 8 mugs, says Ruby.",
+        "How many mugs fit in Ruby's vonsel?",
+        "How many mugs can you fit inside Evan's vonsel?",
+        "How many mugs does a vonsel hold?"
+      ]
+    },
+    {
+      "name": "zafkin",
+      "unit": "buttons",
+      "people": [
+        "Lucy",
+        "Martin"
+      ],
+      "limits": [
+        17,
+        11,
+        13
+      ],
+      "kind": "deny",
+      "turns": [
+        "Lucy's zafkin holds 17 buttons when full.",
+        "Martin's zafkin takes 11 buttons.",
+        "That was wrong. Lucy's zafkin can actually hold 13 buttons.",
+        "Lucy's zafkin does not have a capacity of 13 buttons.",
+        "I'd guess 13 buttons would fit in Lucy's zafkin.",
+        "Lucy's zafkin doesn't hold 13 buttons, Martin tells me.",
+        "Lucy denies that Martin's zafkin can hold 13 buttons.",
+        "How many buttons can Lucy's zafkin hold in total?",
+        "How many buttons fit in Martin's zafkin?",
+        "How many buttons would fit in a zafkin?"
+      ]
+    },
+    {
+      "name": "nurbek",
+      "unit": "books",
+      "people": [
+        "Daniel",
+        "Ivy"
+      ],
+      "limits": [
+        9,
+        6,
+        10
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "Daniel's nurbek has space for 9 books.",
+        "Ivy's nurbek fits up to 6 books.",
+        "I got the capacity of Daniel's nurbek wrong. It's 10 books.",
+        "Daniel's nurbek doesn't hold 10 books.",
+        "Daniel's nurbek may have space for 10 books.",
+        "Ivy suspects Daniel's nurbek might hold 10 books.",
+        "Ivy's nurbek might fit 10 books, says Daniel.",
+        "How many books can you fit in Daniel's nurbek?",
+        "How many books will Ivy's nurbek hold?",
+        "How many books does a nurbek fit?"
+      ]
+    }
+  ],
+  "ag": [
+    {
+      "name": "vaskel",
+      "unit": "marbles",
+      "people": [
+        "Mira",
+        "Owen"
+      ],
+      "limits": [
+        7,
+        12,
+        15
+      ],
+      "kind": "assert",
+      "turns": [
+        "Filled to the brim, Mira's vaskel holds 7 marbles.",
+        "The capacity of Owen's vaskel is 12 marbles.",
+        "I take that back about Mira's vaskel. Make it 15 marbles.",
+        "That line about Mira's vaskel holding exactly 15 marbles is wrong.",
+        "Could be that Mira's vaskel holds exactly 15 marbles.",
+        "Mira's vaskel holds exactly 15 marbles, Owen tells me.",
+        "Mira tells me the limit for Owen's vaskel is 15 marbles.",
+        "How many marbles can Mira's vaskel hold at most?",
+        "What's the limit in marbles for Owen's vaskel?",
+        "How many marbles does a vaskel hold in general?"
+      ]
+    },
+    {
+      "name": "drimlet",
+      "unit": "spools",
+      "people": [
+        "Robin",
+        "Ivy"
+      ],
+      "limits": [
+        16,
+        4,
+        9
+      ],
+      "kind": "deny",
+      "turns": [
+        "Robin's drimlet has room for exactly 16 spools.",
+        "For Ivy's drimlet, 4 spools is the limit.",
+        "Wait, I misread the limit for Robin's drimlet. It's 9 spools.",
+        "It's false that the limit for Robin's drimlet is 9 spools.",
+        "I wonder if the actual limit for Robin's drimlet might be 9 spools.",
+        "Ivy denies that Robin's drimlet has a capacity of 9 spools.",
+        "The assertion that Ivy's drimlet holds exactly 9 spools is flatly denied by Robin.",
+        "At full capacity, how many spools are in Robin's drimlet?",
+        "How many spools would fill Ivy's drimlet?",
+        "What's the usual capacity of a drimlet in spools?"
+      ]
+    },
+    {
+      "name": "ponver",
+      "unit": "cards",
+      "people": [
+        "Hana",
+        "Gavin"
+      ],
+      "limits": [
+        11,
+        18,
+        6
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "The most Hana can pack into her ponver is 11 cards.",
+        "Gavin's ponver takes 18 cards at full capacity.",
+        "Scratch my earlier figure. Hana's ponver tops out at 6 cards.",
+        "Scratch the idea that Hana's ponver tops out at 6 cards. It doesn't.",
+        "My guess is that Hana's ponver tops out at 6 cards.",
+        "As for Hana's ponver, Gavin guesses it might hold exactly 6 cards.",
+        "Hana thinks 6 cards might just be the capacity of Gavin's ponver.",
+        "How many cards does Hana's ponver take when full?",
+        "What's the maximum number of cards that fit in Gavin's ponver?",
+        "For a typical ponver, how many cards would fit at most?"
+      ]
+    },
+    {
+      "name": "kaldrin",
+      "unit": "tiles",
+      "people": [
+        "Felix",
+        "Gwen"
+      ],
+      "limits": [
+        3,
+        14,
+        19
+      ],
+      "kind": "assert",
+      "turns": [
+        "A full load for Felix's kaldrin comes to 3 tiles.",
+        "Gwen owns a kaldrin with a maximum load of 14 tiles.",
+        "Sorry, that was a typo. The correct load limit for Felix's kaldrin is 19 tiles.",
+        "No, 19 tiles is definitely incorrect as a load limit for Felix's kaldrin.",
+        "Perhaps 19 tiles is the correct load limit for Felix's kaldrin after all.",
+        "According to Gwen, 19 tiles fill Felix's kaldrin to capacity.",
+        "On the subject of Gwen's kaldrin, Felix says its maximum load is 19 tiles.",
+        "What's a full load of tiles for Felix's kaldrin?",
+        "How many tiles can Gwen's kaldrin carry at most?",
+        "How many tiles would fill a typical kaldrin to capacity?"
+      ]
+    },
+    {
+      "name": "tavrel",
+      "unit": "eggs",
+      "people": [
+        "Audrey",
+        "Kian"
+      ],
+      "limits": [
+        13,
+        5,
+        8
+      ],
+      "kind": "deny",
+      "turns": [
+        "Audrey's tavrel can accommodate exactly 13 eggs.",
+        "It takes 5 eggs to fill Kian's tavrel completely.",
+        "Where I gave the capacity of Audrey's tavrel, please substitute 8 eggs.",
+        "For the record, it does not take exactly 8 eggs to fill Audrey's tavrel.",
+        "Maybe it takes exactly 8 eggs to fill Audrey's tavrel.",
+        "Asked whether Audrey's tavrel holds exactly 8 eggs, Kian gives a firm no.",
+        "Audrey says it's untrue that Kian's tavrel holds exactly 8 eggs.",
+        "How many eggs can Audrey fit in her tavrel at most?",
+        "What's the capacity of Kian's tavrel, measured in eggs?",
+        "How many eggs fit in a standard tavrel at maximum capacity?"
+      ]
+    },
+    {
+      "name": "quorlet",
+      "unit": "books",
+      "people": [
+        "Lena",
+        "Arlo"
+      ],
+      "limits": [
+        9,
+        17,
+        12
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "Lena has a quorlet that fits a maximum of 9 books.",
+        "Arlo's quorlet is full at 17 books.",
+        "Let me correct myself on Lena's quorlet. It actually fits a maximum of 12 books.",
+        "The figure of 12 books for the capacity of Lena's quorlet is mistaken.",
+        "There's a chance the figure of 12 books for the capacity of Lena's quorlet is right.",
+        "Arlo tentatively puts the capacity of Lena's quorlet at 12 books.",
+        "With regard to Arlo's quorlet, Lena suspects the limit could be 12 books.",
+        "What's the greatest number of books Lena's quorlet can hold?",
+        "How many books would it take to fill Arlo's quorlet completely?",
+        "In general, how many books can a quorlet accommodate at most?"
+      ]
+    },
+    {
+      "name": "marnick",
+      "unit": "coins",
+      "people": [
+        "Toby",
+        "Nadia"
+      ],
+      "limits": [
+        18,
+        10,
+        4
+      ],
+      "kind": "assert",
+      "turns": [
+        "For Toby's marnick the upper limit is 18 coins.",
+        "Nadia can fit at most 10 coins in her marnick.",
+        "Amend my note on Toby's marnick to read as follows: maximum capacity, 4 coins.",
+        "Don't put down 4 coins as the maximum capacity of Toby's marnick. That figure is wrong.",
+        "If I had to guess, I'd put the maximum capacity of Toby's marnick at 4 coins.",
+        "The upper limit for Toby's marnick, Nadia insists, is 4 coins.",
+        "Toby insists that when full, Nadia's marnick contains 4 coins.",
+        "Measured in coins, what is the capacity of Toby's marnick?",
+        "How many coins will Nadia's marnick take before it runs out of room?",
+        "What's the upper limit on how many coins a marnick can hold?"
+      ]
+    },
+    {
+      "name": "felbro",
+      "unit": "jars",
+      "people": [
+        "Priya",
+        "Joel"
+      ],
+      "limits": [
+        6,
+        15,
+        11
+      ],
+      "kind": "deny",
+      "turns": [
+        "Priya's felbro is built to hold exactly 6 jars.",
+        "In Joel's felbro there's space for a total of 15 jars.",
+        "I had the wrong total for Priya's felbro. The actual capacity is 11 jars.",
+        "Contrary to that claim, the capacity of Priya's felbro is not 11 jars.",
+        "For all I know, the total capacity of Priya's felbro could be 11 jars.",
+        "Joel rejects the claim that 11 jars would fill Priya's felbro exactly.",
+        "The claim about Joel's felbro having room for exactly 11 jars is false, Priya says.",
+        "How many jars is Priya's felbro built to hold?",
+        "How many jars can Joel store in his felbro at most?",
+        "How many jars make up a full load for a felbro?"
+      ]
+    },
+    {
+      "name": "oskern",
+      "unit": "beads",
+      "people": [
+        "Ella",
+        "Bruno"
+      ],
+      "limits": [
+        5,
+        8,
+        16
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "Ella's oskern reaches capacity at 5 beads.",
+        "With 8 beads inside, Bruno's oskern is filled to capacity.",
+        "No, let me start over. Ella's oskern reaches capacity at 16 beads.",
+        "No, Ella's oskern does not reach capacity at 16 beads.",
+        "Conceivably, Ella's oskern might reach capacity at 16 beads.",
+        "Ella's oskern might have a limit of 16 beads, or so Bruno speculates.",
+        "Ella wonders aloud whether Bruno's oskern might have a limit of 16 beads.",
+        "At how many beads does Ella's oskern reach capacity?",
+        "How many beads can Bruno fit into his oskern at most?",
+        "How many beads does it generally take to fill an oskern?"
+      ]
+    },
+    {
+      "name": "brelfin",
+      "unit": "cups",
+      "people": [
+        "Malik",
+        "June"
+      ],
+      "limits": [
+        12,
+        3,
+        7
+      ],
+      "kind": "assert",
+      "turns": [
+        "Malik's brelfin has slots for exactly 12 cups.",
+        "The maximum number of cups June can store in her brelfin is 3.",
+        "Disregard what I said about Malik's brelfin earlier. It has space for exactly 7 cups.",
+        "The suggestion that Malik's brelfin has space for exactly 7 cups is simply false.",
+        "I'm only guessing here, but 7 cups might be all Malik's brelfin can hold.",
+        "June reports that Malik's brelfin can store a maximum of 7 cups.",
+        "June's brelfin has a maximum capacity of 7 cups, says Malik.",
+        "What's the maximum number of cups Malik can store in his brelfin?",
+        "How many cups can June's brelfin store in total?",
+        "How many cups is a brelfin typically designed to hold?"
+      ]
+    },
+    {
+      "name": "nuvret",
+      "unit": "pencils",
+      "people": [
+        "Heidi",
+        "Marco"
+      ],
+      "limits": [
+        14,
+        19,
+        10
+      ],
+      "kind": "deny",
+      "turns": [
+        "Heidi's nuvret fits 14 pencils and has no room to spare.",
+        "Marco's nuvret can take up to 19 pencils.",
+        "I need to revise that entry for Heidi's nuvret. Its limit should read 10 pencils.",
+        "It's a mistake to say that the limit for Heidi's nuvret is 10 pencils.",
+        "I wouldn't be surprised if the limit for Heidi's nuvret turned out to be 10 pencils.",
+        "Regarding Heidi's nuvret, Marco says the stated limit of 10 pencils is wrong.",
+        "Heidi rules out 10 pencils as the capacity of Marco's nuvret.",
+        "How many pencils leave no room to spare in Heidi's nuvret?",
+        "What's the upper limit for Marco's nuvret in pencils?",
+        "How many pencils can fit inside a nuvret of the usual size?"
+      ]
+    },
+    {
+      "name": "golven",
+      "unit": "apples",
+      "people": [
+        "Ravi",
+        "Dora"
+      ],
+      "limits": [
+        8,
+        13,
+        17
+      ],
+      "kind": "uncertain",
+      "turns": [
+        "When packed full, Ravi's golven contains 8 apples.",
+        "Dora's golven tops out at 13 apples.",
+        "I got that mixed up. For Ravi's golven, the right figure is 17 apples at full capacity.",
+        "Whatever the right figure is for Ravi's golven, it's certainly not 17 apples at full capacity.",
+        "It seems plausible to me that Ravi's golven holds 17 apples at full capacity.",
+        "Dora offers a guess about Ravi's golven: perhaps 17 apples would fill it exactly.",
+        "For Dora's golven, Ravi ventures a guess of 17 apples at full capacity.",
+        "How many apples can Ravi pack into his golven at most?",
+        "How many apples would pack Dora's golven to capacity?",
+        "For any ordinary golven, what's the maximum load in apples?"
+      ]
+    }
+  ]
+}

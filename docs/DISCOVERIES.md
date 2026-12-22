@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Correction meaning survives a change of wording
+
+**Partial.** In the [matched edit experiment](DESIGN-edits.md) on
+23 edits outside both sets of masked training inputs, contrast
+matched all 23 meanings versus ten for aligned retrieval. Across
+all 24 edit conversations, only 16 yielded a correct personal answer.
+Separate the ability to read the change from the ability to remember
+the initial declaration and recognize the later question.
+
 ## December 22, 2026 UTC — Correct records can become stale
 
 **Partial.** With [two named owners](DESIGN-owners.md), replay made

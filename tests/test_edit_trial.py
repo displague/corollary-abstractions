@@ -121,6 +121,29 @@ class EditTests(unittest.TestCase):
         loss(logits, torch.tensor([correct, 0])).backward()
         self.assertTrue(torch.isfinite(logits.grad).all())
 
+    @unittest.skipUnless(find_spec("numpy"), "retrieval comparison requires NumPy")
+    def test_nearest_matches_brute_force_and_transfers_addresses(self):
+        from edit_retrieval import Retrieval, align, grams, sequence
+        from owned import Reading
+        from owner_reader import CLASSES
+        r = self.e.request("Amy's vidlet holds 5 beads.")
+        other = self.e.request("What have I learned?")
+        data = {r: (CLASSES.index(("assert", "individual", "direct")), 3, 6, 5, 0, -100),
+                other: (0, -100, -100, -100, -100, -100)}
+        vocab = {"holds": 3, "s": 4, "'": 5, ".": 6, "what": 7}
+        model = Retrieval(data, vocab)
+        t = self.e.request("Today Bo's wimlet holds 8 pens.")
+        self.assertEqual(model.classify(t), Reading("assert", "individual", "direct", 4, 7, 6, 1))
+        self.assertEqual(model.classify(other), "other")
+        for query in (t, other, r, self.e.request("Can Amy see this?")):
+            seq = sequence(query, vocab)
+            q = grams(seq)
+            score = [2*len(q & grams(s))/(len(q)+len(grams(s))) for s, _ in model.entries]
+            self.assertEqual(model.nearest(seq), score.index(max(score)))
+        self.assertEqual(align((1, 2, 3), (1, 3)), {0: 0, 2: 1})
+        self.assertEqual(align((1, 2, 3), (1, 4, 3)), {0: 0, 1: 1, 2: 2})
+        self.assertIsNone(model.classify(self.e.request("Amy's vidlet holds beads.")))
+
     def test_generated_targets_round_trip_without_a_checkpoint(self):
         from train_edits import additions, CLASSES
         from owned import Reading, interpret

@@ -1,3 +1,17 @@
+# December 22, 2026 UTC — Correction versus denial
+
+In [AF/AG](results/edit_trial.json) the [contrast panel](../docs/DESIGN-edits.md)
+recognized 24/24 corrections, gave no stale answers, and finished
+55/120 branches with no unauthorized writes. Replay finished 44.
+On [unseen intervention encodings](results/edit_retrieval.json)
+contrast reached 84/112 exact meanings versus 68 for replay and
+36 for aligned retrieval. Marginal reached 88 but mistook a denial
+and speculation for edits. [Separate interventions](results/edit_factors.json)
+exposed the wording gap. On AG, supplying initial declarations
+and question readings raised completions from four to 41/60.
+Contrast failed all eight uncertain speaker swaps across AF and AG.
+The 120 branches share 24 sets of initial statements and questions.
+
 # December 22, 2026 UTC — Reported claims and personal limits
 
 In [AD and AE](results/owner_trial.json), the [cased reader](../docs/DESIGN-owners.md)

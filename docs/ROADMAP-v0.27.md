@@ -66,12 +66,21 @@ two chats and six swaps. Replay retained all 51 earlier completions
 and the twelve rule fixes but gave seven stale answers after edits.
 Supplying just the corrections removed all seven in a diagnostic.
 
-**Next.** Can the tiny reader distinguish a direct correction from
-rejecting an amount, speculating or quoting someone else? Measure
-stale answers separately from unauthorized overwrites and explicit
-unknowns. Use fresh paraphrases and owner swaps, require evidence
-for both individual answers and check the class stays unknown.
-Keep checked active and all prior weights intact.
+**Corrections measured, replacement withheld.** On [AF and AG](DESIGN-edits.md)
+contrast read all 24 edits correctly, answered 16 edited questions
+from text with zero stale answers and finished 55/120 branches
+versus replay's 44. On unseen intervention encodings contrast
+got 84/112 meanings right versus 36 for example retrieval. But it
+finished 51/60 branches from one author and only four from the other.
+The marginal loss improved speaker reversals but introduced two
+unauthorized edits. Retain all fits and keep checked active.
+
+**Next.** Contrast failed all eight speaker reversals involving
+uncertainty. Separate who expresses uncertainty from whether the
+proposition is uncertain. Compare single and combined cues, with
+otherwise identical facts. Then isolate initial statements and
+questions under varied phrasing. Keep the evidence, answer and
+unauthorized write checks on each complete chat.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25
