@@ -1,0 +1,169 @@
+[
+  {
+    "name": "brindlepot",
+    "unit": "pebbles",
+    "turn": "The three brindlepots now hold six pebbles, no pebbles, and two pebbles, respectively.",
+    "values": [
+      6,
+      0,
+      2
+    ]
+  },
+  {
+    "name": "morlen",
+    "unit": "beads",
+    "turn": "Of the four morlens, the third has no beads, the first has 7 beads, the fourth has 5 beads, and the second has 9 beads.",
+    "values": [
+      7,
+      9,
+      0,
+      5
+    ]
+  },
+  {
+    "name": "tavrick",
+    "unit": "buttons",
+    "turn": "From left to right, the tavricks contain no buttons, ten buttons, four buttons, and seven buttons.",
+    "values": [
+      0,
+      10,
+      4,
+      7
+    ]
+  },
+  {
+    "name": "dunlip",
+    "unit": "marbles",
+    "turn": "Among the dunlips, the second holds eight marbles, the third is empty of marbles, and the first holds three marbles.",
+    "values": [
+      3,
+      8,
+      0
+    ]
+  },
+  {
+    "name": "kelbin",
+    "unit": "tokens",
+    "turn": "The kelbins have 4 tokens, 2 tokens, and no tokens in that order.",
+    "values": [
+      4,
+      2,
+      0
+    ]
+  },
+  {
+    "name": "wembot",
+    "unit": "seeds",
+    "turn": "The four wembots stand in a row. The fourth holds ten seeds, the second holds no seeds, the first holds two seeds, and the third holds six seeds.",
+    "values": [
+      2,
+      0,
+      6,
+      10
+    ]
+  },
+  {
+    "name": "plivern",
+    "unit": "shells",
+    "turn": "I checked the pliverns in order and found no shells in the first, five shells in the second, and nine shells in the third.",
+    "values": [
+      0,
+      5,
+      9
+    ]
+  },
+  {
+    "name": "naskel",
+    "unit": "coins",
+    "turn": "Of the three naskels, the third contains 8 coins, the first contains 6 coins, and the second contains no coins at all.",
+    "values": [
+      6,
+      0,
+      8
+    ]
+  },
+  {
+    "name": "tilmew",
+    "unit": "stones",
+    "turn": "The tilmews currently hold 3 stones, 10 stones, and 4 stones, respectively.",
+    "values": [
+      3,
+      10,
+      4
+    ]
+  },
+  {
+    "name": "grellin",
+    "unit": "rings",
+    "turn": "Looking at the grellins, I see 5 rings in the second, 9 rings in the fourth, 7 rings in the third, and 2 rings in the first.",
+    "values": [
+      2,
+      5,
+      7,
+      9
+    ]
+  },
+  {
+    "name": "voswick",
+    "unit": "chips",
+    "turn": "In order, the four voswicks contain 6 chips, 8 chips, 2 chips, and 5 chips.",
+    "values": [
+      6,
+      8,
+      2,
+      5
+    ]
+  },
+  {
+    "name": "frondel",
+    "unit": "pins",
+    "turn": "The frondels are lined up now. The third has 4 pins, the first has 9 pins, and the second has 3 pins.",
+    "values": [
+      9,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "marnick",
+    "unit": "bolts",
+    "turn": "The counts for the marnicks are 10 bolts, 6 bolts, and 8 bolts from left to right.",
+    "values": [
+      10,
+      6,
+      8
+    ]
+  },
+  {
+    "name": "zindle",
+    "unit": "tiles",
+    "turn": "Among the zindles, the fourth holds 2 tiles, the first holds 8 tiles, the third holds 6 tiles, and the second holds 4 tiles.",
+    "values": [
+      8,
+      4,
+      6,
+      2
+    ]
+  },
+  {
+    "name": "brelmot",
+    "unit": "nuts",
+    "turn": "Going down the row of brelmots, I count 7 nuts, 3 nuts, 5 nuts, and 9 nuts.",
+    "values": [
+      7,
+      3,
+      5,
+      9
+    ]
+  },
+  {
+    "name": "lunnet",
+    "unit": "cubes",
+    "turn": "Of the three lunnets, the second contains 10 cubes, the first contains 4 cubes, and the third contains 7 cubes.",
+    "values": [
+      4,
+      10,
+      7
+    ]
+  }
+]

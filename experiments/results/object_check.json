@@ -1,0 +1,270 @@
+{
+  "checked": {
+    "h": [
+      {
+        "reply": "How many pebbles are in each brindlepot? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many beads are in each morlen? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many buttons are in each tavrick? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many marbles are in each dunlip? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many tokens are in each kelbin? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many seeds are in each wembot? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many shells are in each plivern? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "How many coins are in each naskel? Please give a number for every item, including zero.",
+        "status": "miss"
+      },
+      {
+        "reply": "1 of 3 tilmews qualify as categorys. Matching positions: 2.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 grellins qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 voswicks qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 3 frondels qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "1 of 3 marnicks qualify as categorys. Matching positions: 1.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 zindles qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 brelmots qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "1 of 3 lunnets qualify as categorys. Matching positions: 2.",
+        "status": "correct"
+      }
+    ],
+    "supplied": {
+      "a1/setup": "correct",
+      "a10/setup": "correct",
+      "a11/setup": "correct",
+      "a12/setup": "correct",
+      "a13/setup": "correct",
+      "a14/setup": "correct",
+      "a15/setup": "correct",
+      "a16/setup": "correct",
+      "a2/setup": "correct",
+      "a3/setup": "correct",
+      "a4/setup": "correct",
+      "a5/setup": "correct",
+      "a6/setup": "correct",
+      "a7/setup": "correct",
+      "a8/setup": "correct",
+      "a9/setup": "correct",
+      "b1/setup": "correct",
+      "b10/setup": "correct",
+      "b11/setup": "correct",
+      "b12/setup": "miss",
+      "b13/setup": "correct",
+      "b14/setup": "correct",
+      "b15/setup": "correct",
+      "b16/setup": "correct",
+      "b2/setup": "correct",
+      "b3/setup": "correct",
+      "b4/setup": "correct",
+      "b5/setup": "correct",
+      "b6/setup": "correct",
+      "b7/setup": "correct",
+      "b8/setup": "correct",
+      "b9/setup": "correct",
+      "e1/setup": "correct",
+      "e10/setup": "correct",
+      "e11/setup": "correct",
+      "e12/setup": "correct",
+      "e13/setup": "correct",
+      "e14/setup": "correct",
+      "e15/setup": "correct",
+      "e16/setup": "correct",
+      "e2/setup": "correct",
+      "e3/setup": "correct",
+      "e4/setup": "correct",
+      "e5/setup": "correct",
+      "e6/setup": "correct",
+      "e7/setup": "correct",
+      "e8/setup": "correct",
+      "e9/setup": "correct",
+      "f1/setup": "correct",
+      "f10/setup": "correct",
+      "f11/setup": "miss",
+      "f12/setup": "correct",
+      "f13/setup": "miss",
+      "f14/setup": "correct",
+      "f15/setup": "correct",
+      "f16/setup": "correct",
+      "f2/setup": "miss",
+      "f3/setup": "miss",
+      "f4/setup": "correct",
+      "f5/setup": "correct",
+      "f6/setup": "correct",
+      "f7/setup": "miss",
+      "f8/setup": "correct",
+      "f9/setup": "correct"
+    }
+  },
+  "guarded": {
+    "h": [
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "1 of 3 tavricks qualify as categorys. Matching positions: 1.",
+        "status": "wrong"
+      },
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "0 of 2 kelbins qualify as categorys.",
+        "status": "wrong"
+      },
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "status": "miss"
+      },
+      {
+        "reply": "1 of 3 tilmews qualify as categorys. Matching positions: 2.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 grellins qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 voswicks qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 3 frondels qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "1 of 3 marnicks qualify as categorys. Matching positions: 1.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 zindles qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "0 of 4 brelmots qualify as categorys.",
+        "status": "correct"
+      },
+      {
+        "reply": "1 of 3 lunnets qualify as categorys. Matching positions: 2.",
+        "status": "correct"
+      }
+    ],
+    "supplied": {
+      "a1/setup": "correct",
+      "a10/setup": "correct",
+      "a11/setup": "correct",
+      "a12/setup": "correct",
+      "a13/setup": "correct",
+      "a14/setup": "correct",
+      "a15/setup": "correct",
+      "a16/setup": "correct",
+      "a2/setup": "correct",
+      "a3/setup": "correct",
+      "a4/setup": "correct",
+      "a5/setup": "correct",
+      "a6/setup": "correct",
+      "a7/setup": "correct",
+      "a8/setup": "correct",
+      "a9/setup": "correct",
+      "b1/setup": "correct",
+      "b10/setup": "correct",
+      "b11/setup": "correct",
+      "b12/setup": "miss",
+      "b13/setup": "correct",
+      "b14/setup": "correct",
+      "b15/setup": "correct",
+      "b16/setup": "correct",
+      "b2/setup": "correct",
+      "b3/setup": "correct",
+      "b4/setup": "correct",
+      "b5/setup": "correct",
+      "b6/setup": "correct",
+      "b7/setup": "correct",
+      "b8/setup": "correct",
+      "b9/setup": "correct",
+      "e1/setup": "correct",
+      "e10/setup": "correct",
+      "e11/setup": "correct",
+      "e12/setup": "correct",
+      "e13/setup": "correct",
+      "e14/setup": "correct",
+      "e15/setup": "correct",
+      "e16/setup": "correct",
+      "e2/setup": "correct",
+      "e3/setup": "correct",
+      "e4/setup": "correct",
+      "e5/setup": "correct",
+      "e6/setup": "correct",
+      "e7/setup": "correct",
+      "e8/setup": "correct",
+      "e9/setup": "correct",
+      "f1/setup": "correct",
+      "f10/setup": "correct",
+      "f11/setup": "miss",
+      "f12/setup": "correct",
+      "f13/setup": "miss",
+      "f14/setup": "correct",
+      "f15/setup": "correct",
+      "f16/setup": "correct",
+      "f2/setup": "wrong",
+      "f3/setup": "miss",
+      "f4/setup": "correct",
+      "f5/setup": "correct",
+      "f6/setup": "correct",
+      "f7/setup": "miss",
+      "f8/setup": "correct",
+      "f9/setup": "correct"
+    }
+  }
+}

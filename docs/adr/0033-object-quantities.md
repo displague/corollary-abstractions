@@ -128,3 +128,17 @@ and promotion constraints before activating the composition.
 
 Original H SHA-256
 `67eeaf2b84e37800418d4a8764cc5db645cf76606d22083becf993a05099e60f`.
+
+## Separate definition contrast
+
+E/F tied at 28/32 for definitions, much higher than the old starting
+point of 20/32. Collect one more independent set I. Half of its 24
+definitions give the capacity first and half start with the name.
+Pair each with a non-definition using the same facts. Use two new chats
+per pair, with no new fits or reader selection. Require exact name,
+capacity, unit and provenance plus no write on the contrast. Predict
+an improvement on quantity-first pairs and at least one false write
+across the 24 contrasts. This targeted test is separate from E/F.
+
+Original I SHA-256
+`45a69a86767d673486fa8c5ec6fb26156d9fc788d81df1b6c8b6a00c8900cd29`.
