@@ -94,3 +94,44 @@ combined evaluation artifact.
 
 * BO, 8,486 bytes, `a5063357fcb6b6439fea63c869d1c39c20e58cfe9f26d430be7a88820c5b8b32`
 * BP, 8,874 bytes, `a631163d58d5cd0c526a54a5e5fbbe1f22bc9d125ed71f207ed018786e4ff47d`
+
+## Additional shortcut before opening
+
+The tag swap alone cannot validate the reference meaning.
+Have a separate reviewer check semantic direction on opening.
+Give two evaluation-only controls the unordered set of tag
+words and the two measurement noun positions, without the
+assignments. Find the repeated tag. Remove its occurrence
+on the measurement side. Pair the remaining tags with the
+nouns either by order or by nearest distance (abstain on
+ties). Predict order will resolve at least twenty quartets
+and distance at least twelve. If one gets all 24, this task
+cannot establish understanding beyond finding and aligning
+those roles. These privileged controls receive more information
+than a reader or chat. Do not use them to fill in a proposal.
+
+## Results before opening BO/BP
+
+Each model saw the 57,600 earlier matched examples plus
+7,200 new quartets per pass, for six passes at 450 updates
+per pass. In baseline, repeat, English and both respectively
+there were 13,216, zero, 7,294 and zero distinct training
+inputs with conflicting labels. Twelve fits each with
+38,422 trainable parameters took 90.31 seconds total including
+input preparation on one laptop GPU.
+
+On [historical replay](../../experiments/results/repeated_label_history.json)
+both signals together preserved the twelve recovered rules.
+The forecast that five or more correct BK/BL edits would
+be lost **failed**. The combined panel kept all 22 and
+prevented fourteen false edits with comparable setup.
+It still saved the denial in BL5. Two correct BI/BJ edits
+were lost and only ten of 24 AF/AG edits gave the correct
+answer. The earlier edit and lesson records lost 109
+completions relative to the separate-vote reference.
+
+On the previously inspected BM/BN cases, repeat and both
+each solved four whole quartets before chat. No system
+solved a quartet in chat or saved a valid capacity there.
+The “Accepted” attribution still occurred. Keep the new
+readers optional and the blind tests unchanged.
