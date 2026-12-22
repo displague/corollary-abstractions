@@ -148,3 +148,85 @@ downloads data, writes corpus rows or scores a reader.
 python -B experiments/question_families.py
 python -B -m unittest discover -s tests -p test_question_families.py
 ```
+
+## Results after the roster freeze
+
+All prior public totals reproduced. In the following tables each triple
+is in seed order 11, 23, 47. The [complete report](../../experiments/results/question_contrasts.json)
+retains all 22 runs, including invalid executions and decision hashes.
+
+| SVAMP, all 1,000 | Right | Wrong | Unscored |
+| --- | ---: | ---: | ---: |
+| Words | 134 / 116 / 147 | 432 / 654 / 642 | 434 / 230 / 211 |
+| Context | 76 / 95 / 99 | 328 / 335 / 457 | 596 / 570 / 444 |
+| Shape | 113 / 111 / 103 | 766 / 681 / 699 | 121 / 208 / 198 |
+| Count words | 276 / 253 / 243 | 724 / 747 / 757 | 0 / 0 / 0 |
+| Count context | 162 / 278 / 228 | 838 / 722 / 772 | 0 / 0 / 0 |
+| Count shape | 237 / 220 / 216 | 763 / 780 / 784 | 0 / 0 / 0 |
+| Sum | 80 | 920 | 0 |
+| First minus second | 125 | 875 | 0 |
+| Second minus first | 109 | 891 | 0 |
+| Absolute difference | 234 | 766 | 0 |
+
+**The word-aware prediction failed.** Only seed 47 completed any
+group of raw programs. The others each got some individual answers
+right while missing at least one program in every group. The six
+blind fits and three fixed value-independent controls completed zero
+program groups, as predicted. Context got all the numbers in one
+group in each of two fits by using an incorrect program somewhere
+in the group. On the 755 bound rows the word fits got 129, 114 and
+139 programs right, with another 4, 2 and 5 right numbers from a
+different program. The corresponding exact counts for reversed
+subtraction were 19, 27 and 31 of 172, and for reversed division
+30, 13 and 9 of 70.
+
+| Matched inputs | Exact programs /250 | Right numbers /250 | Complete programs /117 | Complete numbers /117 |
+| --- | ---: | ---: | ---: | ---: |
+| Words | 30 / 34 / 44 | 34 / 34 / 47 | 0 / 0 / 1 | 0 / 0 / 1 |
+| Context | 12 / 11 / 14 | 13 / 13 / 14 | 0 / 0 / 0 | 1 / 1 / 0 |
+| Shape | 34 / 24 / 29 | 37 / 25 / 29 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Count words | 64 / 75 / 82 | 69 / 76 / 85 | 15 / 22 / 25 | 15 / 22 / 25 |
+| Count context | 26 / 65 / 53 | 27 / 69 / 56 | 2 / 15 / 9 | 3 / 16 / 9 |
+| Count shape | 75 / 56 / 63 | 79 / 60 / 65 | 20 / 13 / 15 | 20 / 13 / 15 |
+| Absolute difference | 66 | 69 | 26 | 26 |
+
+| Both programs right | Pair changes /78 | Direction /63 | Operation /3 | Both /12 |
+| --- | ---: | ---: | ---: | ---: |
+| Words | 0 / 0 / 0 | 0 / 0 / 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| Count words | 1 / 0 / 1 | 15 / 23 / 24 | 0 / 0 / 0 | 0 / 1 / 0 |
+| Count context | 0 / 3 / 1 | 2 / 13 / 9 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Count shape | 5 / 3 / 3 | 17 / 10 / 13 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Absolute difference | 0 | 29 | 0 | 0 |
+
+Every omitted row in the last table is zero throughout. Both
+direction predictions held. Every context seed completed at least
+one reversal after the count constraint. Absolute difference beat
+all three raw word fits, and even their constrained versions. No
+pair holds the input magnitudes fixed. A value-dependent constraint
+can reverse a subtraction without learning who the question names.
+Selecting the right pair of mentions remains a separate weakness.
+
+Identical inputs never produced different raw choices within a fit.
+Reversing all 1,000 samples before batching and restoring output
+order changed zero of 9,000 decisions. Keep the existing weights
+experimental. Test the anonymous links with fixed magnitudes before
+attributing any improvement to question understanding.
+
+### Reproduce the scores
+
+With the same archives and weights, run the [scorer](../../experiments/question_contrasts.py)
+from the repository root. The check recomputes the roster, scores
+and hashes. To write a separate result, supply a fresh `--out` path
+in place of `--check`.
+
+```powershell
+python -B experiments/question_contrasts.py --check
+python -B -m unittest discover -s tests -p test_question_contrasts.py
+```
+
+For a subsequent model, pass the rows and groups from
+`question_families.roster()` to `question_contrasts.score(rows, groups, choices)`.
+Supply one canonical program triple or `None` per source row. For a
+masked tensor of joint scores, `decode(samples, logits)` returns both
+the raw and count-constrained lists. Only the model's predicted
+programs and the fixed executor determine the numerical replies.

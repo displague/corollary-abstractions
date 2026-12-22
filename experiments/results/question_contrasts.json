@@ -1,0 +1,1699 @@
+{
+  "roster_sha256": "6c1952e8029393d0e9f103848b18216ef729a043663506cdedbb117f716a71b6",
+  "fixed": {
+    "sum": {
+      "public": {
+        "total": 1000,
+        "right": 80,
+        "wrong": 920,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 80,
+        "wrong": 675,
+        "unscored": 0,
+        "operation": 139,
+        "unordered": 435,
+        "ordered": 279,
+        "exact": 78,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 0
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 0
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 7,
+        "wrong": 243,
+        "unscored": 0,
+        "operation": 24,
+        "unordered": 75,
+        "ordered": 45,
+        "exact": 5,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 0
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "c6a546e1c248b5c0dcf3d814f60f75b0e389786ac9cf7e4cc1aa33798a49e539"
+    },
+    "subtract": {
+      "public": {
+        "total": 1000,
+        "right": 125,
+        "wrong": 875,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 121,
+        "wrong": 634,
+        "unscored": 0,
+        "operation": 399,
+        "unordered": 435,
+        "ordered": 279,
+        "exact": 115,
+        "incidental": 6,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 0
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 0
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 39,
+        "wrong": 211,
+        "unscored": 0,
+        "operation": 190,
+        "unordered": 75,
+        "ordered": 45,
+        "exact": 37,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 0
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "3419f78d3f7abaa2b793773192e0ffe9cd32ffded2ac8d9d5347191670bebb24"
+    },
+    "reversed": {
+      "public": {
+        "total": 1000,
+        "right": 109,
+        "wrong": 891,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 103,
+        "wrong": 652,
+        "unscored": 0,
+        "operation": 399,
+        "unordered": 435,
+        "ordered": 156,
+        "exact": 101,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 101
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 0
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 30,
+        "wrong": 220,
+        "unscored": 0,
+        "operation": 190,
+        "unordered": 75,
+        "ordered": 30,
+        "exact": 29,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 29
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "6278378726cf17ae64a4e5fe0824cfd43c3987e458760982025c09997bb52d02"
+    },
+    "absolute": {
+      "public": {
+        "total": 1000,
+        "right": 234,
+        "wrong": 766,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 224,
+        "wrong": 531,
+        "unscored": 0,
+        "operation": 399,
+        "unordered": 435,
+        "ordered": 380,
+        "exact": 216,
+        "incidental": 8,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 101
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 0
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 69,
+        "wrong": 181,
+        "unscored": 0,
+        "operation": 190,
+        "unordered": 75,
+        "ordered": 71,
+        "exact": 66,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 29
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 26,
+        "numeric": 26
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 29,
+          "numeric": 29
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "a36018bd718fb42e4af4df97d90623d3aabd7b5f03a2a56d469b1b09752c3903"
+    }
+  },
+  "raw": {
+    "words-11": {
+      "public": {
+        "total": 1000,
+        "right": 134,
+        "wrong": 432,
+        "unscored": 434
+      },
+      "bound": {
+        "total": 755,
+        "right": 133,
+        "wrong": 297,
+        "unscored": 325,
+        "operation": 332,
+        "unordered": 444,
+        "ordered": 263,
+        "exact": 129,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 19
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 30
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 34,
+        "wrong": 121,
+        "unscored": 95,
+        "operation": 132,
+        "unordered": 84,
+        "ordered": 43,
+        "exact": 30,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 8
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 1
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "5243db1da9ca2d94c5d630800436502af4598c0f75f89e7769ea2a159824a67d"
+    },
+    "words-23": {
+      "public": {
+        "total": 1000,
+        "right": 116,
+        "wrong": 654,
+        "unscored": 230
+      },
+      "bound": {
+        "total": 755,
+        "right": 116,
+        "wrong": 478,
+        "unscored": 161,
+        "operation": 357,
+        "unordered": 456,
+        "ordered": 229,
+        "exact": 114,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 27
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 13
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 34,
+        "wrong": 174,
+        "unscored": 42,
+        "operation": 162,
+        "unordered": 94,
+        "ordered": 48,
+        "exact": 34,
+        "incidental": 0,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 7
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 1,
+          "numeric": 1
+        }
+      },
+      "decisions_sha256": "d9ef28637296c1f41d1c9d5709dcde3c220d62acce2125009a787820ed5aaef5"
+    },
+    "words-47": {
+      "public": {
+        "total": 1000,
+        "right": 147,
+        "wrong": 642,
+        "unscored": 211
+      },
+      "bound": {
+        "total": 755,
+        "right": 144,
+        "wrong": 452,
+        "unscored": 159,
+        "operation": 362,
+        "unordered": 458,
+        "ordered": 281,
+        "exact": 139,
+        "incidental": 5,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 31
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 9
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 47,
+        "wrong": 162,
+        "unscored": 41,
+        "operation": 183,
+        "unordered": 95,
+        "ordered": 51,
+        "exact": 44,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 15
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 1,
+        "numeric": 1
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 1,
+          "numeric": 1
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "5b8cc5efca875af1723c5f1850dd292e1ae7973179ed616a110bbc20a8851459"
+    },
+    "context-11": {
+      "public": {
+        "total": 1000,
+        "right": 76,
+        "wrong": 328,
+        "unscored": 596
+      },
+      "bound": {
+        "total": 755,
+        "right": 74,
+        "wrong": 230,
+        "unscored": 451,
+        "operation": 183,
+        "unordered": 453,
+        "ordered": 232,
+        "exact": 73,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 2
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 14
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 13,
+        "wrong": 66,
+        "unscored": 171,
+        "operation": 40,
+        "unordered": 95,
+        "ordered": 54,
+        "exact": 12,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 2
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 1
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "b450d3484d6457d17c4da50c7500a58d3a459bf2e7f21477756c95d3f653dba5"
+    },
+    "context-23": {
+      "public": {
+        "total": 1000,
+        "right": 95,
+        "wrong": 335,
+        "unscored": 570
+      },
+      "bound": {
+        "total": 755,
+        "right": 94,
+        "wrong": 240,
+        "unscored": 421,
+        "operation": 187,
+        "unordered": 476,
+        "ordered": 283,
+        "exact": 90,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 8
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 6
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 13,
+        "wrong": 65,
+        "unscored": 172,
+        "operation": 37,
+        "unordered": 95,
+        "ordered": 57,
+        "exact": 11,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 3
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 1
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "84d215bfea10cc23c9459b56cb54f2bf17c711269592e4201dbec47663cbef0c"
+    },
+    "context-47": {
+      "public": {
+        "total": 1000,
+        "right": 99,
+        "wrong": 457,
+        "unscored": 444
+      },
+      "bound": {
+        "total": 755,
+        "right": 97,
+        "wrong": 324,
+        "unscored": 334,
+        "operation": 198,
+        "unordered": 472,
+        "ordered": 278,
+        "exact": 96,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 9
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 8
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 14,
+        "wrong": 89,
+        "unscored": 147,
+        "operation": 48,
+        "unordered": 90,
+        "ordered": 54,
+        "exact": 14,
+        "incidental": 0,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 2
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "c75aca8738cdd0981697d68d63bea641fb1646ceb3dc4fbe426923894add0bae"
+    },
+    "shape-11": {
+      "public": {
+        "total": 1000,
+        "right": 113,
+        "wrong": 766,
+        "unscored": 121
+      },
+      "bound": {
+        "total": 755,
+        "right": 110,
+        "wrong": 549,
+        "unscored": 96,
+        "operation": 359,
+        "unordered": 455,
+        "ordered": 254,
+        "exact": 105,
+        "incidental": 5,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 32
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 9
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 37,
+        "wrong": 187,
+        "unscored": 26,
+        "operation": 173,
+        "unordered": 89,
+        "ordered": 46,
+        "exact": 34,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 16
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "802f20efd1fb90cd867a1618dec804e57b5bff53285be2a7438fbb1f2be3ef93"
+    },
+    "shape-23": {
+      "public": {
+        "total": 1000,
+        "right": 111,
+        "wrong": 681,
+        "unscored": 208
+      },
+      "bound": {
+        "total": 755,
+        "right": 106,
+        "wrong": 484,
+        "unscored": 165,
+        "operation": 298,
+        "unordered": 458,
+        "ordered": 265,
+        "exact": 102,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 26
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 13
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 25,
+        "wrong": 143,
+        "unscored": 82,
+        "operation": 112,
+        "unordered": 99,
+        "ordered": 56,
+        "exact": 24,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 9
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "06c0ba5e28bcf380d2672984f6b3362a61b0ad99758e45e4446f737bd7882c5f"
+    },
+    "shape-47": {
+      "public": {
+        "total": 1000,
+        "right": 103,
+        "wrong": 699,
+        "unscored": 198
+      },
+      "bound": {
+        "total": 755,
+        "right": 96,
+        "wrong": 515,
+        "unscored": 144,
+        "operation": 292,
+        "unordered": 455,
+        "ordered": 257,
+        "exact": 93,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 21
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 6
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 29,
+        "wrong": 167,
+        "unscored": 54,
+        "operation": 138,
+        "unordered": 98,
+        "ordered": 55,
+        "exact": 29,
+        "incidental": 0,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 10
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 0,
+        "numeric": 0
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "f38834b0a0a3fa9483a846c95bf68b21c4f8399118003e4e2320fe46263b2751"
+    }
+  },
+  "count": {
+    "words-11": {
+      "public": {
+        "total": 1000,
+        "right": 276,
+        "wrong": 724,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 275,
+        "wrong": 480,
+        "unscored": 0,
+        "operation": 433,
+        "unordered": 453,
+        "ordered": 384,
+        "exact": 268,
+        "incidental": 7,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 57
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 41
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 69,
+        "wrong": 181,
+        "unscored": 0,
+        "operation": 174,
+        "unordered": 80,
+        "ordered": 76,
+        "exact": 64,
+        "incidental": 5,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 24
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 1
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 15,
+        "numeric": 15
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 1,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 15,
+          "numeric": 15
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "0ca99fbccd8f629282a710d04194b05417c4709dcf0b3865c2090cb8523cc908"
+    },
+    "words-23": {
+      "public": {
+        "total": 1000,
+        "right": 253,
+        "wrong": 747,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 252,
+        "wrong": 503,
+        "unscored": 0,
+        "operation": 403,
+        "unordered": 458,
+        "ordered": 396,
+        "exact": 246,
+        "incidental": 6,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 79
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 23
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 76,
+        "wrong": 174,
+        "unscored": 0,
+        "operation": 184,
+        "unordered": 91,
+        "ordered": 85,
+        "exact": 75,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 31
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 22,
+        "numeric": 22
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 0
+        },
+        "direction": {
+          "total": 63,
+          "exact": 23,
+          "numeric": 23
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 1,
+          "numeric": 1
+        }
+      },
+      "decisions_sha256": "f30a1c91283c843b3dad63bcc58229b8758094a29565a8130e033169af8c69ca"
+    },
+    "words-47": {
+      "public": {
+        "total": 1000,
+        "right": 243,
+        "wrong": 757,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 238,
+        "wrong": 517,
+        "unscored": 0,
+        "operation": 387,
+        "unordered": 462,
+        "ordered": 367,
+        "exact": 232,
+        "incidental": 6,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 69
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 11
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 85,
+        "wrong": 165,
+        "unscored": 0,
+        "operation": 182,
+        "unordered": 98,
+        "ordered": 93,
+        "exact": 82,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 40
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 25,
+        "numeric": 25
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 1,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 24,
+          "numeric": 24
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "c8bf2d3aa649e82eb3a9f2b0a7c54759470ebd25875f7f8cab8a70eea560040f"
+    },
+    "context-11": {
+      "public": {
+        "total": 1000,
+        "right": 162,
+        "wrong": 838,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 157,
+        "wrong": 598,
+        "unscored": 0,
+        "operation": 253,
+        "unordered": 443,
+        "ordered": 319,
+        "exact": 152,
+        "incidental": 5,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 15
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 20
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 27,
+        "wrong": 223,
+        "unscored": 0,
+        "operation": 76,
+        "unordered": 88,
+        "ordered": 62,
+        "exact": 26,
+        "incidental": 1,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 6
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 2,
+        "numeric": 3
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 0,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 2,
+          "numeric": 2
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "2f97a71b63e13fb4047fb202f3a5d8070c8b99c408e46bea8920bb3b96ae851a"
+    },
+    "context-23": {
+      "public": {
+        "total": 1000,
+        "right": 278,
+        "wrong": 722,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 273,
+        "wrong": 482,
+        "unscored": 0,
+        "operation": 391,
+        "unordered": 487,
+        "ordered": 399,
+        "exact": 266,
+        "incidental": 7,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 56
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 37
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 69,
+        "wrong": 181,
+        "unscored": 0,
+        "operation": 147,
+        "unordered": 101,
+        "ordered": 87,
+        "exact": 65,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 18
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 15,
+        "numeric": 16
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 3,
+          "numeric": 4
+        },
+        "direction": {
+          "total": 63,
+          "exact": 13,
+          "numeric": 13
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "31a1a77649f2682d0a0cb831519307618579fa9089a3dfc09fd8f6f6ad8d7693"
+    },
+    "context-47": {
+      "public": {
+        "total": 1000,
+        "right": 228,
+        "wrong": 772,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 219,
+        "wrong": 536,
+        "unscored": 0,
+        "operation": 340,
+        "unordered": 468,
+        "ordered": 363,
+        "exact": 215,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 48
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 24
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 56,
+        "wrong": 194,
+        "unscored": 0,
+        "operation": 130,
+        "unordered": 92,
+        "ordered": 76,
+        "exact": 53,
+        "incidental": 3,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 21
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 9,
+        "numeric": 9
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 1,
+          "numeric": 1
+        },
+        "direction": {
+          "total": 63,
+          "exact": 9,
+          "numeric": 9
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "b9b6457121d48949fbca0b718264d3db2a410ca42f0b1830691f0bd91eff3c2c"
+    },
+    "shape-11": {
+      "public": {
+        "total": 1000,
+        "right": 237,
+        "wrong": 763,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 231,
+        "wrong": 524,
+        "unscored": 0,
+        "operation": 364,
+        "unordered": 464,
+        "ordered": 396,
+        "exact": 223,
+        "incidental": 8,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 77
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 14
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 79,
+        "wrong": 171,
+        "unscored": 0,
+        "operation": 169,
+        "unordered": 99,
+        "ordered": 93,
+        "exact": 75,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 29
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 20,
+        "numeric": 20
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 5,
+          "numeric": 6
+        },
+        "direction": {
+          "total": 63,
+          "exact": 17,
+          "numeric": 17
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "8fc986ec776daddce838785300bfd74fc2b393da89682080099e42c8b5a77e61"
+    },
+    "shape-23": {
+      "public": {
+        "total": 1000,
+        "right": 220,
+        "wrong": 780,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 213,
+        "wrong": 542,
+        "unscored": 0,
+        "operation": 355,
+        "unordered": 447,
+        "ordered": 374,
+        "exact": 203,
+        "incidental": 10,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 61
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 21
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 60,
+        "wrong": 190,
+        "unscored": 0,
+        "operation": 155,
+        "unordered": 89,
+        "ordered": 77,
+        "exact": 56,
+        "incidental": 4,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 19
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 1
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 13,
+        "numeric": 13
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 3,
+          "numeric": 4
+        },
+        "direction": {
+          "total": 63,
+          "exact": 10,
+          "numeric": 10
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 0
+        }
+      },
+      "decisions_sha256": "564a5f0722c28d7b8f5994c401335b781ab92a60eda7c0ca3b36d25b51ff7cb5"
+    },
+    "shape-47": {
+      "public": {
+        "total": 1000,
+        "right": 216,
+        "wrong": 784,
+        "unscored": 0
+      },
+      "bound": {
+        "total": 755,
+        "right": 200,
+        "wrong": 555,
+        "unscored": 0,
+        "operation": 353,
+        "unordered": 450,
+        "ordered": 372,
+        "exact": 194,
+        "incidental": 6,
+        "reverse_subtract": {
+          "total": 172,
+          "exact": 67
+        },
+        "reverse_divide": {
+          "total": 70,
+          "exact": 13
+        }
+      },
+      "matched": {
+        "total": 250,
+        "right": 65,
+        "wrong": 185,
+        "unscored": 0,
+        "operation": 163,
+        "unordered": 96,
+        "ordered": 87,
+        "exact": 63,
+        "incidental": 2,
+        "reverse_subtract": {
+          "total": 77,
+          "exact": 25
+        },
+        "reverse_divide": {
+          "total": 3,
+          "exact": 0
+        }
+      },
+      "groups": {
+        "total": 117,
+        "exact": 15,
+        "numeric": 15
+      },
+      "pairs": {
+        "pair": {
+          "total": 78,
+          "exact": 3,
+          "numeric": 3
+        },
+        "direction": {
+          "total": 63,
+          "exact": 13,
+          "numeric": 13
+        },
+        "operation": {
+          "total": 3,
+          "exact": 0,
+          "numeric": 0
+        },
+        "operation_and_pair": {
+          "total": 12,
+          "exact": 0,
+          "numeric": 1
+        }
+      },
+      "decisions_sha256": "d938f6562c528278c3bf98532ce8a0d988d5c69a0c4d858f305e84d9cc3cf3d9"
+    }
+  },
+  "batch": {
+    "words-11": {
+      "repeated_inputs": 46,
+      "repeated_rows": 106,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "words-23": {
+      "repeated_inputs": 46,
+      "repeated_rows": 106,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "words-47": {
+      "repeated_inputs": 46,
+      "repeated_rows": 106,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "context-11": {
+      "repeated_inputs": 166,
+      "repeated_rows": 391,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "context-23": {
+      "repeated_inputs": 166,
+      "repeated_rows": 391,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "context-47": {
+      "repeated_inputs": 166,
+      "repeated_rows": 391,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "shape-11": {
+      "repeated_inputs": 177,
+      "repeated_rows": 453,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "shape-23": {
+      "repeated_inputs": 177,
+      "repeated_rows": 453,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    },
+    "shape-47": {
+      "repeated_inputs": 177,
+      "repeated_rows": 453,
+      "inconsistent": 0,
+      "changed_on_reversal": 0
+    }
+  },
+  "predictions": {
+    "blind_and_constant_zero": true,
+    "words_complete": false,
+    "count_context_direction": true,
+    "absolute_beats_words": true
+  }
+}
