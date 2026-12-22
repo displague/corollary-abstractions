@@ -32,3 +32,36 @@ unknown class answers. Distinguish stale values from unknowns,
 abstention and other wrong answers. An entire family requires all
 five independent branches. Keep prior readers and weight files
 intact, with no new matching rules or changes to default chat.
+
+## After inspecting the seven missed AD edits
+
+All seven lacked a majority confident in the edit label. Of 21
+individual predictions, 20 had all four required word positions
+right, 19 also cleared every position threshold. The only incorrect
+set of addresses was a low-confidence edit prediction. Preserve
+the external vocabulary pattern, address selection, majority rule
+and confidence thresholds. Focus training on action and source.
+
+Fit two extensions of replay with the same generated additions,
+architecture, optimization and three seeds (11, 23, 47). Contrast
+sees alternative stances around the same fact, including rejecting
+a new number versus retracting an old one, and moving the source.
+Marginal also penalizes the probability missing from the correct
+action and source across joint labels. No extra inference weights.
+Nominate contrast before training. Evaluate marginal independently
+even if it wins on development. Do not retrain on AD or AE.
+
+Predict contrast gets at least 9/12 AD edits exactly right and
+at most two stale AD answers, retaining the 51 previous successes
+and 12 critical fixes. On the 24 fresh families predict at least
+six more exact corrections on established state than replay,
+at least four fewer stale answers in full chats and at most two
+unauthorized writes on 96 established non-edits. Expect at least
+eight clean source reversal pairs and six complete edit chats.
+Predict marginal gets at least two more established reversal pairs
+than contrast without increasing bad writes. Record the whole
+family score even if it is zero. For established state supply the
+initial facts and question readings only. Keep every intervention
+unassisted in both regimes. Separate any all-supplied control.
+Check for leakage after masking and for collateral changes to
+earlier tasks. No promotion on the strength of an assisted result.
