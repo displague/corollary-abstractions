@@ -127,3 +127,19 @@ Sealed SHA-256, AW then AX
 
 `862f784e9822982b0f6b711f9f0dd53e88d16fb66a00d6bf00be9533a7bf12c8`
 `31f848c2838ec079a707cb001b7211665e371bc7676d06de00b16235209e2098`
+
+## Before opening the two sets
+
+The three 25,946-parameter models trained in 30.71 seconds
+on CUDA. The current reader, new panel and checked panel
+agree on earlier scored outcomes. The latter two do change
+the conversation. Each asks three new questions during the
+edit replay and 704 across 188 distinct inputs in the lesson
+replay, none on the earlier rules. These counts include
+repeated exposures. Scored retention alone would hide them.
+The instrumented history took 69.89 seconds.
+
+The synthetic chat checks include the visible acknowledgement
+before the resumed answer and distinguish setup facts from
+unauthorized writes. The scorer, controls and readers are
+frozen before opening AW or AX.
