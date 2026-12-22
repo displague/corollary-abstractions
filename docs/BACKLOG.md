@@ -71,10 +71,11 @@ or commit history. Each item names the evidence that motivated it.
   recovered up to 38/96 BQ/BR chats. No system got all
   four on any of six crossed assignments. Keep BL5 and the
   109 lost historical completions in view.
-- **NEXT — protect the first fact.** The frozen reader
+- **PARTIAL — protect the first fact.** The frozen reader
   stored 14/120 BQ/BR controls in empty chats, including
   ten reports. Vary who owns the object independently of
-  who describes the amount. Train on qualifications close
+  who describes the amount. [Matched examples](adr/0070-measurement-scope.md)
+  are ready. Train on qualifications close
   to the measurement as well as the start of a passage.
   Check both missing and existing records, invented objects
   such as BQ9's “label” and role swaps without dangling

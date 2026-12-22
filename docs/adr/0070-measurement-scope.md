@@ -89,3 +89,28 @@ variants. Within each control pair move the same qualifying
 phrase across the introductory context. Use the same words
 and punctuation in both orders. The exact token positions
 can change while each address must point to the same word.
+
+## Input audit before fitting
+
+The [paired generator](../../experiments/scope_examples.py)
+alternates 2,400 label groups with 2,400 ordinary groups.
+Each arm has 19,200 unrelated requests, 19,200 direct
+measurements and 4,800 cases of each remaining act.
+The encoded inputs and supervised positions differ on
+exactly 19,200 rows. Direct and unrelated examples are
+identical. Each arm has 51,268 distinct encodings with
+zero conflicting targets. The audit took 6.6 seconds
+including imports and loading the external vocabulary.
+
+* Passage tensors, `ce75b6d705d563cb739d21be4fd3e4cbfd29b30af4593d36b2fdaf800107e6fd`
+* Measurement tensors, `520b309b6284abce89a2016925ac815def0b7f676c12881dd3f8e1e664b3ff7b`
+
+The earlier frozen system had different training examples.
+The two new arms match word choice but moving a phrase also
+changes capitalization. The measurement arm has one additional
+capital in 4,203 reports, 2,680 uncertainties, 2,081 denials
+and zero hypotheses. Names and “I” stay capitalized after
+moving. Keep the natural spelling and treat the result as
+the effect of rephrasing. Moving the qualifier may also
+change whether it applies to the entire claim. No conclusion
+about performance follows from distinguishable training inputs.

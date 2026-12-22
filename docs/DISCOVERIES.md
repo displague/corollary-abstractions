@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Same words, different capitalization
+
+**Near-miss.** Keeping the bag of words fixed across
+[two training orders](adr/0070-measurement-scope.md)
+still added a capital in 4,203/4,800 reports and no
+hypotheses. A name retains its capital when it moves away
+from the beginning of a sentence.
+
 ## December 22, 2026 UTC — The first fact is more exposed
 
 **Near-miss.** On [BQ/BR](DESIGN-label-binding.md) the

@@ -1,3 +1,11 @@
+# December 22, 2026 UTC — Isolating where the qualification appears
+
+The [scope generator](scope_examples.py) moved 19,200
+qualifications while keeping 38,400 other examples fixed.
+Each input set has 51,268 distinct encodings and no
+conflicting training targets. [ADR 0070](../docs/adr/0070-measurement-scope.md)
+records both training digests and two unopened evaluations.
+
 # December 22, 2026 UTC — Learning the object, owner and speaker
 
 On [BQ/BR](results/binding_trial.json) direct completions
