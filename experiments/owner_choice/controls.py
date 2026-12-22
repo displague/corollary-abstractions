@@ -188,10 +188,15 @@ def _changed(pairs: list[Pair]) -> dict:
         numbers = _counts(c)
         return int(numbers[1] < numbers[0])
 
+    turns = [(c, lower(c)) for pair in pairs for c in pair]
+    predictions = [(_compare(_counts(c), column), _expected(c)) for c, column in turns]
     return {
-        "turns": 4 * len(pairs), "pairs": len(pairs),
-        "identified_item": sum(lower(c) == c.q for pair in pairs for c in pair),
-        "range_shortcut": _score(pairs, lambda c: _compare(_counts(c), lower(c))),
+        "turns": len(turns),
+        "identified_item": sum(column == c.q for c, column in turns),
+        "range_shortcut": {
+            "decisions": sum(_action(x) == _action(y) for x, y in predictions),
+            "outcomes": sum(x == y for x, y in predictions),
+        },
     }
 
 

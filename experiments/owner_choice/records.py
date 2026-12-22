@@ -58,7 +58,8 @@ def record(c: Case, history: History, query: str, decision: Decision, branch="-"
                 readings.append(r)
                 if follow and name in roster:
                     partition[c.replies[roster.index(name)]] = [r["owner"], r["item"]]
-    if follow and (len(partition) != 2 or len(readings) != 2):
+    if follow and (len(partition) != 2 or len(readings) != 2 or any(
+            resolve(decision, name).kind != "answer" for name in roster)):
         return record(c, history, query, refuse("uncertified split"), branch)
 
     prior = history.snapshot()

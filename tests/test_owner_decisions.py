@@ -6,7 +6,7 @@ import unittest
 from experiments.owner_choice import audit
 from experiments.owner_choice.episodes import cases
 from experiments.owner_choice.policy import Entry, Query, decide, resolve
-from experiments.owner_choice.records import History
+from experiments.owner_choice.records import History, record, supplied
 
 
 class PolicyTests(unittest.TestCase):
@@ -52,6 +52,17 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(pending.snapshot(), before)
         self.assertEqual(pending.apply(resolve(split, None), "Neither.", None), pending)
 
+    def test_reject_forged_split_before_question(self):
+        case = next(c for c in cases("pilot") if c.state == 1 and c.variant == "regular")
+        split = supplied(case)
+        a, b = split.readings
+        for bad in (replace(b, capacity=a.capacity), replace(b, item="different"),
+                    replace(b, capacity=-1), replace(b, capacity=True)):
+            history = History(case.lines)
+            row, after = record(case, history, case.question, replace(split, readings=(a, bad)))
+            self.assertEqual(row["refusal_reason"], "uncertified split")
+            self.assertEqual(after, history)
+
     def test_population_and_corruptions(self):
         for name in audit.PINS:
             schedule = cases(name)
@@ -59,4 +70,7 @@ class PolicyTests(unittest.TestCase):
             result = audit.check(name)
             self.assertEqual(result["records"], dict(original=420, changed=420, refusals=90))
             self.assertEqual(len(result["rejected"]), 17)
+            self.assertNotIn("pairs", result["controls"]["changed"]["all"])
+            self.assertEqual(result["controls"]["original"]["all"][
+                "blind_decision_pairs_upper_bound"], 20)
             self.assertEqual(result["sha256"], audit.PINS[name])

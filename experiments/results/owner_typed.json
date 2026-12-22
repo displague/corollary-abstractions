@@ -1,0 +1,860 @@
+{
+  "fresh": {
+    "controls": {
+      "changed": {
+        "0": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "1": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "2": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "all": {
+          "identified_item": 180,
+          "range_shortcut": {
+            "decisions": 120,
+            "outcomes": 120
+          },
+          "turns": 180
+        }
+      },
+      "original": {
+        "0": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "quantity_with_column": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 5,
+              "decisions": 38,
+              "outcome_pairs": 5,
+              "outcomes": 38
+            },
+            "quantity_only": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "quantity_with_column": {
+              "decision_pairs": 5,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 9,
+              "decisions": 48,
+              "outcome_pairs": 9,
+              "outcomes": 48
+            }
+          },
+          "turns": 60
+        },
+        "1": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "quantity_with_column": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 5,
+              "decisions": 38,
+              "outcome_pairs": 5,
+              "outcomes": 38
+            },
+            "quantity_only": {
+              "decision_pairs": 0,
+              "decisions": 30,
+              "outcome_pairs": 0,
+              "outcomes": 30
+            },
+            "quantity_with_column": {
+              "decision_pairs": 5,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 0,
+              "decisions": 0,
+              "outcome_pairs": 0,
+              "outcomes": 0
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 9,
+              "decisions": 48,
+              "outcome_pairs": 9,
+              "outcomes": 48
+            }
+          },
+          "turns": 60
+        },
+        "2": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 15,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 40
+            },
+            "quantity_with_column": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 40
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 10,
+              "outcomes": 40
+            },
+            "quantity_only": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 30
+            },
+            "quantity_with_column": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 10,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 0,
+              "decisions": 0,
+              "outcome_pairs": 0,
+              "outcomes": 0
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            }
+          },
+          "turns": 60
+        },
+        "all": {
+          "blind_decision_pairs_upper_bound": 20,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 90,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 120
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 35,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 100
+            },
+            "quantity_with_column": {
+              "classes": 70,
+              "decision_pairs_upper_bound": 20,
+              "decisions": 120
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            },
+            "first_owner": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            },
+            "last_number": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 0,
+              "outcomes": 30
+            },
+            "literal": {
+              "decision_pairs": 20,
+              "decisions": 116,
+              "outcome_pairs": 20,
+              "outcomes": 116
+            },
+            "quantity_only": {
+              "decision_pairs": 10,
+              "decisions": 90,
+              "outcome_pairs": 5,
+              "outcomes": 80
+            },
+            "quantity_with_column": {
+              "decision_pairs": 20,
+              "decisions": 120,
+              "outcome_pairs": 20,
+              "outcomes": 120
+            },
+            "slot_count": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            }
+          },
+          "pairs": 45,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 45,
+              "decisions": 180,
+              "outcome_pairs": 45,
+              "outcomes": 180
+            },
+            "fixed_rotation": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 33,
+              "decisions": 156,
+              "outcome_pairs": 33,
+              "outcomes": 156
+            }
+          },
+          "turns": 180
+        }
+      }
+    },
+    "records": {
+      "changed": 420,
+      "original": 420,
+      "refusals": 90
+    },
+    "rejected": {
+      "boolean": "conclusion",
+      "drop": "missing",
+      "empty": "partition",
+      "irrelevant": "partition",
+      "item": "reading",
+      "number": "conclusion",
+      "omitted": "reading",
+      "orphan": "branch",
+      "overlap": "partition",
+      "owner": "reading",
+      "query": "source",
+      "repeat": "duplicate",
+      "reversed": "partition",
+      "revision": "duplicate",
+      "siblings": "reading",
+      "span": "evidence",
+      "state": "memory"
+    },
+    "sha256": "1b79a7b5e295f43be3edfbb0290fa465d8615f2b0aeaf24a53035b0c4af7b9d0"
+  },
+  "pilot": {
+    "controls": {
+      "changed": {
+        "0": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "1": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "2": {
+          "identified_item": 60,
+          "range_shortcut": {
+            "decisions": 40,
+            "outcomes": 40
+          },
+          "turns": 60
+        },
+        "all": {
+          "identified_item": 180,
+          "range_shortcut": {
+            "decisions": 120,
+            "outcomes": 120
+          },
+          "turns": 180
+        }
+      },
+      "original": {
+        "0": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "quantity_with_column": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 5,
+              "decisions": 36,
+              "outcome_pairs": 5,
+              "outcomes": 36
+            },
+            "quantity_only": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "quantity_with_column": {
+              "decision_pairs": 5,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 7,
+              "decisions": 44,
+              "outcome_pairs": 7,
+              "outcomes": 44
+            }
+          },
+          "turns": 60
+        },
+        "1": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 0,
+              "decisions": 30
+            },
+            "quantity_with_column": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 5,
+              "decisions": 36,
+              "outcome_pairs": 5,
+              "outcomes": 36
+            },
+            "quantity_only": {
+              "decision_pairs": 0,
+              "decisions": 30,
+              "outcome_pairs": 0,
+              "outcomes": 30
+            },
+            "quantity_with_column": {
+              "decision_pairs": 5,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 0,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 0,
+              "decisions": 0,
+              "outcome_pairs": 0,
+              "outcomes": 0
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 7,
+              "decisions": 44,
+              "outcome_pairs": 7,
+              "outcomes": 44
+            }
+          },
+          "turns": 60
+        },
+        "2": {
+          "blind_decision_pairs_upper_bound": 15,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 15,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 40
+            },
+            "quantity_with_column": {
+              "classes": 30,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 40
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            },
+            "first_owner": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            },
+            "last_number": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 0,
+              "outcomes": 10
+            },
+            "literal": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 10,
+              "outcomes": 40
+            },
+            "quantity_only": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 5,
+              "outcomes": 30
+            },
+            "quantity_with_column": {
+              "decision_pairs": 10,
+              "decisions": 40,
+              "outcome_pairs": 10,
+              "outcomes": 40
+            },
+            "slot_count": {
+              "decision_pairs": 5,
+              "decisions": 20,
+              "outcome_pairs": 5,
+              "outcomes": 20
+            }
+          },
+          "pairs": 15,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "fixed_rotation": {
+              "decision_pairs": 0,
+              "decisions": 0,
+              "outcome_pairs": 0,
+              "outcomes": 0
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            }
+          },
+          "turns": 60
+        },
+        "all": {
+          "blind_decision_pairs_upper_bound": 20,
+          "ceilings": {
+            "masked_question_item": {
+              "classes": 90,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 120
+            },
+            "masked_target_lines": {
+              "classes": 60,
+              "decision_pairs_upper_bound": 15,
+              "decisions": 60
+            },
+            "quantity_only": {
+              "classes": 35,
+              "decision_pairs_upper_bound": 10,
+              "decisions": 100
+            },
+            "quantity_with_column": {
+              "classes": 70,
+              "decision_pairs_upper_bound": 20,
+              "decisions": 120
+            }
+          },
+          "controls": {
+            "always_ask": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            },
+            "first_owner": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            },
+            "last_number": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 0,
+              "outcomes": 30
+            },
+            "literal": {
+              "decision_pairs": 20,
+              "decisions": 112,
+              "outcome_pairs": 20,
+              "outcomes": 112
+            },
+            "quantity_only": {
+              "decision_pairs": 10,
+              "decisions": 90,
+              "outcome_pairs": 5,
+              "outcomes": 80
+            },
+            "quantity_with_column": {
+              "decision_pairs": 20,
+              "decisions": 120,
+              "outcome_pairs": 20,
+              "outcomes": 120
+            },
+            "slot_count": {
+              "decision_pairs": 5,
+              "decisions": 60,
+              "outcome_pairs": 5,
+              "outcomes": 60
+            }
+          },
+          "pairs": 45,
+          "supplied": {
+            "exact_lookup": {
+              "decision_pairs": 45,
+              "decisions": 180,
+              "outcome_pairs": 45,
+              "outcomes": 180
+            },
+            "fixed_rotation": {
+              "decision_pairs": 15,
+              "decisions": 60,
+              "outcome_pairs": 15,
+              "outcomes": 60
+            },
+            "literal_with_attributes": {
+              "decision_pairs": 29,
+              "decisions": 148,
+              "outcome_pairs": 29,
+              "outcomes": 148
+            }
+          },
+          "turns": 180
+        }
+      }
+    },
+    "records": {
+      "changed": 420,
+      "original": 420,
+      "refusals": 90
+    },
+    "rejected": {
+      "boolean": "conclusion",
+      "drop": "missing",
+      "empty": "partition",
+      "irrelevant": "partition",
+      "item": "reading",
+      "number": "conclusion",
+      "omitted": "reading",
+      "orphan": "branch",
+      "overlap": "partition",
+      "owner": "reading",
+      "query": "source",
+      "repeat": "duplicate",
+      "reversed": "partition",
+      "revision": "duplicate",
+      "siblings": "reading",
+      "span": "evidence",
+      "state": "memory"
+    },
+    "sha256": "a3dc94cb2dc7039c9a28e834405114d09fb12bb9786523badf95c2d28eedbc85"
+  }
+}

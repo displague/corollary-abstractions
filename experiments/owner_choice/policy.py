@@ -74,7 +74,7 @@ def resolve(pending: Decision, owner: str | None) -> Decision:
     if pending.kind == "ask" and len(pending.readings) == 2:
         left, right = pending.readings
         if (left.owner != right.owner and left.capacity != right.capacity
-                and None not in (left.capacity, right.capacity)
+                and all(type(n) is int and n >= 0 for n in (left.capacity, right.capacity))
                 and (left.item, left.container) == (right.item, right.container)):
             for row in pending.readings:
                 if row.owner == owner:
