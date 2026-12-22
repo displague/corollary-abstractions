@@ -1,6 +1,48 @@
-# How much of the v0.26 release gate can we replay quickly?
+# How much of the release gate can we replay quickly?
 
-**The 5–15 minute target is still open.** The verified release is
+## v0.27.0 from launch to verified download
+
+The [release](https://github.com/displague/corollary-abstractions/releases/tag/v0.27.0)
+is tagged at `7cc7d2e`. Starting at the frozen discovery
+launch and ending at verification of all four published
+archives took **3 hours 11 minutes 25 seconds**. The target
+of 5–15 minutes remains open. This interval includes the
+review and publication work concurrent with or following
+discovery. It excludes earlier preparation of the checkout.
+
+| Event on December 22, 2026 | UTC |
+|---|---|
+| Launch discovery on `c6c4e21` | 12:00:35.095 |
+| Process exit with 4,109 passes and five skips | 15:09:39.483 |
+| Publication reported by GitHub | 15:11:55 |
+| Fresh downloads verified | 15:11:59.975 |
+
+The [full evidence](../reports/test_gate_v027/runs.md)
+includes all seven ledger checks, which overlapped the suite.
+The last 140.492 seconds cover final documentation, checks,
+Git operations, publication and verification. The downloaded
+ZIPs totaled 38,174,276 bytes. All paths, SHA-256 hashes,
+archive CRCs and 1,452 checkpoint entries matched. The nine
+unchanged files remain available from v0.26.0.
+The [checkpoint guide](CHECKPOINTS-v0.27.0.md) explains the
+24 local files and their rebuild.
+
+After that interval, an isolated replay with downloaded
+weights passed both transfer checks and the source-rate study.
+The first copy of the replay directory omitted the tracked
+corpus. Restoring that input fixed the missing physics data.
+The rate notebook returned 16 eggs for 64 cookies. Adding
+the three hash-checked local concept replay files preserved
+Milo's original five eggs when Zara suggested eight.
+
+[Parsing unchanged files once](WRITE-BATCH.md) matched all
+103 WRITE staging outcomes in 810 seconds on its own.
+The full run used the ordinary matcher. This comparison
+does not change the release checks.
+
+## v0.26.0 measurements
+
+The reference for the following measurements is
 [v0.26.0](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0).
 Keeping the release frozen made it possible to measure several parts
 of its critical path without repeating the six-hour suite.

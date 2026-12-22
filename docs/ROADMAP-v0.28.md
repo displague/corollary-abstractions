@@ -103,12 +103,14 @@ The timer and the conversation trials supply neither gate.
 
 ## 5. Release time and evidence
 
-Keep measuring from candidate launch to verified download.
+The [verified v0.27.0 interval](RELEASE-SHADOW.md) took
+3 hours 11 minutes 25 seconds from suite launch to checked downloads.
 [Reusing unchanged parser inputs](WRITE-BATCH.md) shortened
 three real cases from 504 to 97 seconds. Logical writes did
 not change. [Selective restore](RESTORE-PROBE.md) changed
-error behavior. Check every test identity against full
-discovery. The 5–15 minute target remains open. A change
+error behavior. All 103 isolated WRITE outcomes matched full
+discovery in 810 seconds. Test invalidation under a change
+to parser rules. The 5–15 minute target remains open. A change
 to release requirements needs its own evidence and review.
 
 Record predictions and denominators in [analysis](../experiments/ANALYSIS.md),

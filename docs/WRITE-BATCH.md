@@ -106,3 +106,28 @@ git worktree add --detach .worktrees/write-comparison c6c4e21
 Push-Location .worktrees/write-comparison
 try { & $python -B -X utf8 $driver } finally { Pop-Location }
 ```
+
+The [unmodified discovery for v0.27.0](../reports/test_gate_v027/outcomes.tsv)
+then returned the same 103 IDs and statuses in the same order.
+All four module predictions held. The full stream recorded no
+separate timer for that module. We cannot compute its exact
+speedup or infer a 13-minute release. Byte equivalence for
+receipts and reports is measured only on the three-method batch.
+The next test should isolate a change to the parser configuration
+inside a worker. Reuse based solely on path and text assumes the
+parser and its rules stay fixed for the entire worker lifetime.
+
+## Prediction for a rule change within a worker
+
+Use two tiny corpora, one each for `BEFORE` and `LT`,
+which normally share the `strict_order` alias. Read both,
+then change the alias of `BEFORE` inside a test without
+editing either file. Predict a path-and-text-only worker
+will reuse both entries and disagree with the fresh matcher
+on the alias group. A second worker that also snapshots the
+declared parser settings must invalidate both entries,
+agree with a fresh parse and regain the shared group on
+restoration. Test a set mutation and a numeric limit too.
+This is a small negative control for the optimization.
+The measured batch and full module keep their original
+loader, and release eligibility is unchanged.

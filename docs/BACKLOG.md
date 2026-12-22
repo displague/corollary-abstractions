@@ -13,8 +13,8 @@ or commit history. Each item names the evidence that motivated it.
   passed. Test role supervision and reserve an independent
   construction that breaks local verb and punctuation cues.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
-  matched receipts on three methods only. Require independent
-  input invalidation and a wider outcome comparison. Skipping
+  matched receipts on three methods and all 103 module outcomes.
+  Changing the parser within a worker still needs a control. Skipping
   identical [restore writes](RESTORE-PROBE.md) changes the
   result on read-only files. Keep both probes isolated.
 - **PARTIAL — learn which person supplied a fact.** On
