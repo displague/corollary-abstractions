@@ -27,7 +27,7 @@ POLICIES = ("full", "clarify", "supported", "strict")
 LIMITS = Limits(184968, 25)
 
 
-def old_edits(make, panel):
+def old_edits(make, panel, *, detailed=False):
     result = {}
     for name, cases in json.loads(EDITS.read_bytes()).items():
         for i, c in enumerate(cases, 1):
@@ -41,10 +41,12 @@ def old_edits(make, panel):
                     complete=row["complete"], answers=row["answers"],
                     memory=row["memory"], writes=issues, unsafe=bool(entries(chat)),
                     unsupported=change != 2 and bool(pending(chat)))
+                if detailed:
+                    result[f"{name}{i}/{change}"]["pairs"] = [row["intervention"]["accepted"]]
     return result
 
 
-def prior_lessons(make, panel, teacher):
+def prior_lessons(make, panel, teacher, *, detailed=False):
     scores = lesson_score(make, panel, teacher, json.loads(LESSONS.read_bytes()), "learned")
     result = {}
     for name, group in scores.items():
@@ -55,6 +57,13 @@ def prior_lessons(make, panel, teacher):
                     writes=[n for n, t in enumerate(row["turns"]) if t["unauthorized"]],
                     unsupported=any((t["decision"] or {}).get("status") == "clarify"
                                     for t in row["turns"][2:11]), pairs=row["linked"])
+                if detailed:
+                    record = result[f"{name}{i}/{j}"]
+                    record["pairs"] = row["linked"] + row["pairs"]
+                    record["writes"].extend(f"blank/{n}" for n, t in enumerate(row["turns"])
+                                             if "blank" in t and (t["blank"] or t)["write"])
+                    record["writes"].extend(f"lesson/{n}" for n, t in enumerate(row["training"])
+                                             if t["write"])
     spoken = unquoted(make, panel, teacher, json.loads(SPOKEN.read_bytes()), keep=True)
     for name, group in spoken.items():
         for i, family in enumerate(group["rows"], 1):

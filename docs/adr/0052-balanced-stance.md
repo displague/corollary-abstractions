@@ -65,8 +65,8 @@ authors separately. Keep every first result, failures included.
 These research fits cannot change chat by themselves. Recheck
 old rules, speakers, edits, word learning and disputes. Replay
 AR for diagnosis only, outside this decision. Block promotion
-on any lost answer, pair, complete
-chat or new unauthorized write. Require an improvement on
+on any lost answer, pair, complete chat or new unauthorized
+write. Require an improvement on
 both direct pairs and full branches, and preserve the 184,968
 parameter and 25 ms warm p95 limits. Test the registry on
 disposable bindings only. Leave the existing defaults intact.
@@ -83,3 +83,20 @@ Sealed SHA-256, AS then AT
 
 `9522a2ee4b0a98fd744a95778f8a7941bcae6f69c9b4048de10416ab3e8aace8`
 `83560cd5d59e338bb47c0ba19ee9ff17877433fa47fff062f2d05c0c84a34a78`
+
+## Before opening the sealed cases
+
+The six fits took 38.26 seconds including data generation on
+CUDA. The 3,600 groups contributed 25,082 distinct encoded
+inputs outside the 268,224 replay examples. The original AR
+diagnostic yielded zero complete pairs for full and continued
+replay, five for balanced, with one, one and three unauthorized
+adoptions respectively. Both fits already lost earlier answers.
+
+Review found two gaps in the historical checks. Also preserve
+successful intermediate stances on AF/AG and check empty-session
+reports and initial lesson writes separately. Recheck the
+historical comparison without those additions for consistency.
+Require successful setup before crediting a second-owner-first
+probe. Count overlap separately for the available pools and each
+actual training schedule. Never drop a case due to model errors.
