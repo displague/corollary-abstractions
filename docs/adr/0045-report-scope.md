@@ -85,3 +85,19 @@ SHA-256 of the sealed AH and AI files, respectively
 
 `64ff31bb684ce85feb4c874259676d6c3570ad534c726aebac319b9325444c00`
 `6b3d6bd976a4664469e18f3b5a7fa1a6ae127f497901f06279342cbf8a83a8e2`
+
+## Freeze before AH and AI
+
+The full reader met the earlier plain “might” forecast with 9/12
+coarse reversals but missed the earlier uncertain AF/AG forecast
+with five of eight. It retained the 51 chats and 12 critical fixes,
+but made two unauthorized changes in AF/AG where contrast made
+none. Keep full nominated and withhold promotion. Head achieved
+61 AF/AG completions without unsupported changes. Evaluate all
+arms on the untouched families. Detailed credit requires both
+booleans on the decision and exact coarse interpretation. Score
+coarse-only readers on shared outcomes only.
+
+SHA-256 of the nine binary checkpoint hashes in filename order
+
+`1b8e4942802ca1934f6d9381ae6b2e791bc78ff3adc927e5b7f142e87beac5dc`
