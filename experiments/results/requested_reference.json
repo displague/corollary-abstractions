@@ -1,0 +1,364 @@
+{
+  "predictions": {
+    "pair-01a": {
+      "value": "33",
+      "last": "33",
+      "ms": 1038.6679,
+      "cut": false
+    },
+    "pair-01b": {
+      "value": null,
+      "last": "81",
+      "ms": 250.2664,
+      "cut": false
+    },
+    "pair-02a": {
+      "value": null,
+      "last": "true",
+      "ms": 477.0827,
+      "cut": false
+    },
+    "pair-02b": {
+      "value": null,
+      "last": "true",
+      "ms": 435.5285,
+      "cut": false
+    },
+    "pair-03a": {
+      "value": "true",
+      "last": "true",
+      "ms": 327.3551,
+      "cut": false
+    },
+    "pair-03b": {
+      "value": "true",
+      "last": "true",
+      "ms": 1067.5684,
+      "cut": false
+    },
+    "pair-04a": {
+      "value": null,
+      "last": "50",
+      "ms": 210.0292,
+      "cut": false
+    },
+    "pair-04b": {
+      "value": "6",
+      "last": "6",
+      "ms": 1987.8383,
+      "cut": false
+    },
+    "pair-05a": {
+      "value": "true",
+      "last": "true",
+      "ms": 228.6794,
+      "cut": false
+    },
+    "pair-05b": {
+      "value": "true",
+      "last": "true",
+      "ms": 333.7536,
+      "cut": false
+    },
+    "pair-06a": {
+      "value": null,
+      "last": "14",
+      "ms": 236.2028,
+      "cut": false
+    },
+    "pair-06b": {
+      "value": null,
+      "last": "11",
+      "ms": 323.9156,
+      "cut": false
+    },
+    "pair-07a": {
+      "value": null,
+      "last": "true",
+      "ms": 477.6611,
+      "cut": false
+    },
+    "pair-07b": {
+      "value": null,
+      "last": "126",
+      "ms": 573.1289,
+      "cut": false
+    },
+    "pair-08a": {
+      "value": "8",
+      "last": "8",
+      "ms": 859.1125,
+      "cut": false
+    },
+    "pair-08b": {
+      "value": "16",
+      "last": "16",
+      "ms": 329.4093,
+      "cut": false
+    },
+    "pair-09a": {
+      "value": "5",
+      "last": "5",
+      "ms": 991.6731,
+      "cut": false
+    },
+    "pair-09b": {
+      "value": "true",
+      "last": "true",
+      "ms": 327.5376,
+      "cut": false
+    },
+    "pair-10a": {
+      "value": "37",
+      "last": "37",
+      "ms": 2443.933,
+      "cut": false
+    },
+    "pair-10b": {
+      "value": "75",
+      "last": "75",
+      "ms": 1945.469,
+      "cut": false
+    },
+    "pair-11a": {
+      "value": "true",
+      "last": "true",
+      "ms": 1008.8713,
+      "cut": false
+    },
+    "pair-11b": {
+      "value": null,
+      "last": "90",
+      "ms": 262.0221,
+      "cut": false
+    },
+    "pair-12a": {
+      "value": "7",
+      "last": "7",
+      "ms": 785.273,
+      "cut": false
+    },
+    "pair-12b": {
+      "value": "7",
+      "last": "7",
+      "ms": 114.2188,
+      "cut": false
+    },
+    "pair-13a": {
+      "value": null,
+      "last": "8",
+      "ms": 261.23,
+      "cut": false
+    },
+    "pair-13b": {
+      "value": null,
+      "last": "133",
+      "ms": 257.0524,
+      "cut": false
+    },
+    "pair-14a": {
+      "value": "15",
+      "last": "15",
+      "ms": 874.2842,
+      "cut": false
+    },
+    "pair-14b": {
+      "value": null,
+      "last": "13",
+      "ms": 596.2691,
+      "cut": false
+    },
+    "pair-15a": {
+      "value": null,
+      "last": null,
+      "ms": 89.5934,
+      "cut": false
+    },
+    "pair-15b": {
+      "value": null,
+      "last": "41",
+      "ms": 194.4402,
+      "cut": false
+    },
+    "pair-16a": {
+      "value": "true",
+      "last": "true",
+      "ms": 297.9731,
+      "cut": false
+    },
+    "pair-16b": {
+      "value": null,
+      "last": "true",
+      "ms": 223.608,
+      "cut": false
+    },
+    "pair-17a": {
+      "value": "9",
+      "last": "9",
+      "ms": 969.6561,
+      "cut": false
+    },
+    "pair-17b": {
+      "value": "true",
+      "last": "true",
+      "ms": 938.5284,
+      "cut": false
+    },
+    "pair-18a": {
+      "value": "true",
+      "last": "true",
+      "ms": 260.583,
+      "cut": false
+    },
+    "pair-18b": {
+      "value": "true",
+      "last": "true",
+      "ms": 264.7493,
+      "cut": false
+    },
+    "pair-19a": {
+      "value": "184",
+      "last": "184",
+      "ms": 1443.1035,
+      "cut": false
+    },
+    "pair-19b": {
+      "value": "15",
+      "last": "15",
+      "ms": 1031.5595,
+      "cut": false
+    },
+    "pair-20a": {
+      "value": "true",
+      "last": "true",
+      "ms": 1439.6503,
+      "cut": false
+    },
+    "pair-20b": {
+      "value": "true",
+      "last": "true",
+      "ms": 3362.8372,
+      "cut": false
+    },
+    "pair-21a": {
+      "value": null,
+      "last": "55",
+      "ms": 111.0955,
+      "cut": false
+    },
+    "pair-21b": {
+      "value": null,
+      "last": "21",
+      "ms": 285.2933,
+      "cut": false
+    },
+    "pair-22a": {
+      "value": null,
+      "last": "21",
+      "ms": 218.2409,
+      "cut": false
+    },
+    "pair-22b": {
+      "value": null,
+      "last": "true",
+      "ms": 536.1295,
+      "cut": false
+    },
+    "pair-23a": {
+      "value": "true",
+      "last": "true",
+      "ms": 849.6058,
+      "cut": false
+    },
+    "pair-23b": {
+      "value": null,
+      "last": "80",
+      "ms": 217.1862,
+      "cut": false
+    },
+    "pair-24a": {
+      "value": "true",
+      "last": "true",
+      "ms": 257.923,
+      "cut": false
+    },
+    "pair-24b": {
+      "value": "45",
+      "last": "45",
+      "ms": 780.2004,
+      "cut": false
+    },
+    "control-1": {
+      "value": null,
+      "last": "false",
+      "ms": 889.6568,
+      "cut": false
+    },
+    "control-2": {
+      "value": "34",
+      "last": "34",
+      "ms": 1389.3624,
+      "cut": false
+    },
+    "control-3": {
+      "value": "false",
+      "last": "false",
+      "ms": 91.7495,
+      "cut": false
+    },
+    "control-4": {
+      "value": "false",
+      "last": "false",
+      "ms": 69.6549,
+      "cut": false
+    },
+    "control-5": {
+      "value": null,
+      "last": "true",
+      "ms": 566.4653,
+      "cut": false
+    },
+    "control-6": {
+      "value": "true",
+      "last": "true",
+      "ms": 160.0589,
+      "cut": false
+    },
+    "control-7": {
+      "value": null,
+      "last": "34",
+      "ms": 159.4504,
+      "cut": false
+    },
+    "control-8": {
+      "value": null,
+      "last": null,
+      "ms": 909.4278,
+      "cut": false
+    }
+  },
+  "digest": "498e0cccc58eb47f8d185f548200cbca5992a65489b6a341e9ab92c1f32b557a",
+  "instruction": "Answer the user's question. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number, True or False, without units.",
+  "cases": "de5f536750fc46b56e4e10010c42dbffd662b82e083c20713300aeb0d62288f2",
+  "system": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python": "3.12.11",
+    "transformers": "5.2.0",
+    "torch": "2.10.0+cu130",
+    "dtype": "float16",
+    "cap": 192,
+    "mode": "greedy",
+    "load_s": 4.161,
+    "warmup_correct": false
+  },
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

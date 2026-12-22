@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Does a different request change the result?
+
+The [question-conditioned reader](../docs/adr/0091-requested-program.md)
+completed 107, 110 and 106 of 120 new synthetic triples, yet no
+fresh pairs. Enforcing possible count answers improved the best
+SVAMP score from 147 to 276. A question-masked fit reached 278
+under identical constraints. Whole chat with unanimous proposals
+scored 718/1,750 with one lost SVAMP answer and 0/24 independent
+pairs. The stronger numeric-only reference got 505/1,000 and
+9/24. Keep the candidate isolated.
+
 # December 22, 2026 UTC — Can the faster reader keep every decision?
 
 [Native quantity inference](../docs/adr/0089-native-quantity.md)

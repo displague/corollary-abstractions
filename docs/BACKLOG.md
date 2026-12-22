@@ -5,6 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
+- **PARTIAL — learn the requested result.** [Complete annotations](adr/0091-requested-program.md)
+  yielded four binary training questions and 386 two-step chains.
+  With synthetic scenes, the requested program solved no complete
+  fresh pair before constraints. Test genuine paraphrase diversity
+  on a held-out writing style, separate conditional selection of
+  the operation from the binding of two mention addresses, and
+  require refusal on missing variables. Keep the numeric-prompt
+  reference (505 SVAMP, 9/24 complete fresh pairs). Verify
+  provenance across related source families before adding data.
+
 - **SHIPPED — replace the measured chat bottleneck.** [Rust GRU](adr/0089-native-quantity.md)
   reduced warm median replies about 13× on a qualified build.
   Preserve the cheaper seeded Python control and the failed reset

@@ -133,9 +133,9 @@ def paired(rows, field="value", cases=CASES):
     return dict(**count, **public.distribution(times))
 
 
-def measure(candidate):
+def measure(candidate, *, factory=None):
     start = perf_counter()
-    pilot = Candidate() if candidate else None
+    pilot = (factory or Candidate)() if candidate else None
     chat = Chat(profile="reuse", candidate=pilot) if candidate else Chat()
     chat._load()
     chat.problems._models()
@@ -185,11 +185,11 @@ def measure(candidate):
     mismatches = [(k, i) for k, records in trials.items() for i, row in enumerate(records)
                   for p in row["proposals"] if tuple(p) != FRAMES[k][i]]
 
-    def factory(name):
+    def make_chat(name):
         return Chat(profile=name, candidate=pilot)
 
     old = json.loads((public.WEIGHTS/"whole_chat.json").read_bytes())["profiles"]["reuse"]["rounds"][0]
-    check = whole_chat.exercise("reuse", factory=factory)
+    check = whole_chat.exercise("reuse", factory=make_chat)
     same = {k: old[k] == check[k] for k in ("codes", "changed_capacity", "reset_failures", "local_toggle", "trace")}
     return dict(candidate=candidate, setup_seconds=round(setup, 4), backend=backend,
                 warmup_correct=public.extract(warm) == 2500, tasks=by_task, overall=public.summary(all_rows),

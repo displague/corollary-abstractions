@@ -1,7 +1,7 @@
-"""Verify the 48 v0.28 checkpoint candidates without reading any model as code.
+"""Verify the 57 v0.28 checkpoint candidates without reading any model as code.
 
-Expect 48 distinct hashes over 7,026,468 bytes. Missing or extra checkpoints
-in these nine directories must fail. Prior dependencies stay in earlier releases.
+Expect 57 distinct hashes over 7,764,810 bytes. Missing or extra checkpoints
+in these ten directories must fail. Prior dependencies stay in earlier releases.
 """
 import argparse
 from hashlib import sha256
@@ -32,6 +32,8 @@ GROUPS = (
      "5ac2549d69e8b12d2d3c4f6f934a6e6471a956ccdaabd7d70f9179c9eb724ad5"),
     ("requested-units", "requested_units", "shape words",
      "3bb0c4ecccd7dee36d739085bbd5e7729332301b450ac27b0a1b8053a7ae7b08"),
+    ("requested-programs", "requested_programs", "words shape context",
+     "153f5e73d0b64b50ab645b7761efcf50bc35563565d3d6f669a4713b67bb9e8d"),
 )
 
 
@@ -95,8 +97,8 @@ def verify(results: Path = RESULTS) -> dict[str, str]:
                     or sha256((results / name).read_bytes()).hexdigest() != digest):
                 raise ValueError(f"Checkpoint hash mismatch: {key}")
             manifest[key] = digest
-    if len(manifest) != 48:
-        raise ValueError(f"Expected 48 checkpoints, got {len(manifest)}")
+    if len(manifest) != 57:
+        raise ValueError(f"Expected 57 checkpoints, got {len(manifest)}")
     return dict(sorted(manifest.items()))
 
 

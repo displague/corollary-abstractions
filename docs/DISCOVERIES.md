@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A different question can still leak its length
+
+In the [requested-program study](adr/0091-requested-program.md),
+removing question words still left their positions. Two of three
+controls without the request words completed 64/120 new triples
+from the training generator. On twelve independent pairs matched
+for both facts and masked features all controls failed. Keep
+length and entity roles matched when measuring comprehension.
+
 ## December 22, 2026 UTC — A zero suffix can change an answer
 
 Removing padding changed [504 of 3,360 votes](adr/0089-native-quantity.md).

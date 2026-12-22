@@ -1,0 +1,231 @@
+{
+  "inputs": {
+    "chains": {
+      "conflicts": 0,
+      "groups": 493,
+      "gsm_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "gsm_train_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "held": {
+        "groups_sha256": "9bb3350b11ab00995708f389138a67ef575fda4220e6eda2a1597ecfca0e7234",
+        "operations": [
+          [
+            34,
+            13,
+            45,
+            9
+          ],
+          [
+            8,
+            36,
+            24,
+            33
+          ]
+        ],
+        "reverse": [
+          [
+            8,
+            5
+          ],
+          [
+            16,
+            23
+          ]
+        ],
+        "sha256": "451e90aeb53e36e5b1789d543597510210e9d6416588ab5f5651aeeefee15f37",
+        "total": 101
+      },
+      "one_marker_rejections": {
+        "ambiguous_operand": 1,
+        "unbound_operand": 105,
+        "unsupported_marker": 170,
+        "unsupported_question": 28,
+        "wrong_terminal": 94
+      },
+      "overlap": 0,
+      "raw_markers": {
+        "0": 95,
+        "1": 404,
+        "2": 2175,
+        "3+": 4799
+      },
+      "read": 7473,
+      "rejected": {
+        "ambiguous_operand": 110,
+        "missing_marker": 95,
+        "more_than_two": 2033,
+        "repeated_operand": 20,
+        "reused_mention": 80,
+        "unbound_operand": 679,
+        "unsupported_marker": 3628,
+        "unsupported_question": 139,
+        "wrong_terminal": 195
+      },
+      "single": 6,
+      "single_groups": 6,
+      "svamp_exclusion_keys": 1000,
+      "svamp_sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "train": {
+        "groups_sha256": "013d04089c0b5874ba4872a5c5e371e7ca8153ceab773859dc5d73166befff68",
+        "operations": [
+          [
+            114,
+            75,
+            142,
+            55
+          ],
+          [
+            52,
+            136,
+            88,
+            110
+          ]
+        ],
+        "reverse": [
+          [
+            20,
+            32
+          ],
+          [
+            63,
+            77
+          ]
+        ],
+        "sha256": "c1f245a5c9034fc4ea88412b1946a380fa4550e95942139aa9f34de0910cefa4",
+        "total": 386
+      },
+      "two_step": 488,
+      "two_step_groups": 487
+    },
+    "generated": 3600,
+    "gsm": {
+      "conflicts": 0,
+      "groups": 493,
+      "gsm_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "gsm_train_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "held": {
+        "operations": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "reverse": [
+          0,
+          0
+        ],
+        "sha256": "1196e3e5aa017733c048a7405b098778020678b8e9ec117626f1f1c1d54912da",
+        "total": 2
+      },
+      "one_marker_rejections": {
+        "ambiguous_operand": 1,
+        "unbound_operand": 105,
+        "unsupported_marker": 170,
+        "unsupported_question": 28,
+        "wrong_terminal": 94
+      },
+      "overlap": 0,
+      "raw_markers": {
+        "0": 95,
+        "1": 404,
+        "2": 2175,
+        "3+": 4799
+      },
+      "read": 7473,
+      "rejected": {
+        "ambiguous_operand": 110,
+        "missing_marker": 95,
+        "more_than_two": 2033,
+        "repeated_operand": 20,
+        "reused_mention": 80,
+        "unbound_operand": 679,
+        "unsupported_marker": 3628,
+        "unsupported_question": 139,
+        "wrong_terminal": 195
+      },
+      "single": 6,
+      "single_groups": 6,
+      "svamp_exclusion_keys": 1000,
+      "svamp_sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "train": {
+        "operations": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "reverse": [
+          0,
+          0
+        ],
+        "sha256": "6ae7cc0dd93ac52d9002cfd6b37af8d63596c7d013aeeeed2c9e1b3d1192f337",
+        "total": 4
+      },
+      "two_step": 488,
+      "two_step_groups": 487
+    },
+    "operations": {
+      "0": 961,
+      "1": 1120,
+      "2": 720,
+      "3": 803
+    },
+    "train_sha256": "43f763e70b2f49fe2c4c18593c2c686e74808c958ad17e5e2efefd3a3f923e31",
+    "unique_generated": 3600
+  },
+  "weights": {
+    "context-11": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.197,
+      "sha256": "3969615277996504a3ee9dedc1ce032e0bc98c6160878dae47dc7aa410bf8c7a"
+    },
+    "context-23": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.081,
+      "sha256": "c26ffcbd0c4083eb5beae27e8ab4151cf66813084a23f2f749f1a77d6fbd1f65"
+    },
+    "context-47": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.313,
+      "sha256": "acadef1ed1161947a3698543b7ec40c153659f092db16e64ca4b032961602840"
+    },
+    "shape-11": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.109,
+      "sha256": "3bc6efaf92a230840dedeb6042e84e896ac5e3badec4095bf927e1a0475cdd6c"
+    },
+    "shape-23": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.065,
+      "sha256": "20d732c423d5df84a376320b6bb78f1c397668e5f65f57b2c39c122ab7cea17b"
+    },
+    "shape-47": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.113,
+      "sha256": "9e92ed034460dda212f9dca982109eb6537d3157b08bff56a8d09cbc23127599"
+    },
+    "words-11": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 6.288,
+      "sha256": "5b1e3eacdf8dacaaf8f45a67b143359da0060414f1b7c4fa494a9da57fded8cc"
+    },
+    "words-23": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.268,
+      "sha256": "cf6af63828fc12acc6408c0943ab1d4896603e9048c91b0e0bd1b4e5cbdbae5c"
+    },
+    "words-47": {
+      "bytes": 82038,
+      "parameters": 18364,
+      "seconds": 5.323,
+      "sha256": "0885401edc1b10c8483a1c0c5dd1c7e5dc925ba2c2429a6ef012aa738141ed66"
+    }
+  }
+}

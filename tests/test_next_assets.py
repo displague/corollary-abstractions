@@ -13,19 +13,19 @@ class NextAssetsTests(unittest.TestCase):
     def test_ledgers_are_pinned_and_independent(self):
         entries = [assets._entries(assets.RESULTS, *g) for g in assets.GROUPS]
         pairs = [(k, sha) for group in entries for k, sha in group.items()]
-        self.assertEqual(len(pairs), 48)
-        self.assertEqual(len({k for k, _ in pairs}), 48)
-        self.assertEqual(len({sha for _, sha in pairs}), 48)
+        self.assertEqual(len(pairs), 57)
+        self.assertEqual(len({k for k, _ in pairs}), 57)
+        self.assertEqual(len({sha for _, sha in pairs}), 57)
         payload = "".join(f"{sha}  experiments/results/{k}\n" for k, sha in sorted(pairs))
         self.assertEqual(sha256(payload.encode()).hexdigest(),
-                         "f1b507dfd2b94455318d02d40eb64969aa84f8ee397e252b4533ed4fa4ff30dc")
+                         "70d5ae8a0beece4c9580032e4c9312df2d295eeaa2b79c5d0f44d0de72fe63fe")
 
     def test_detect_extra_missing_and_changed_weights(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             directory = root/"example"
             directory.mkdir()
-            arms = [str(i) for i in range(16)]
+            arms = [str(i) for i in range(19)]
             keys = [f"{arm}-{seed}" for arm in arms for seed in (11, 23, 47)]
             weights = {}
             for key in keys:
@@ -35,7 +35,7 @@ class NextAssetsTests(unittest.TestCase):
             (root/"ledger.json").write_bytes(data)
             group = ("example", "ledger", " ".join(arms), sha256(data).hexdigest())
             with patch.object(assets, "GROUPS", (group,)):
-                self.assertEqual(len(assets.verify(root)), 48)
+                self.assertEqual(len(assets.verify(root)), 57)
                 extra = directory/"unexpected.pt"
                 extra.write_bytes(b"x")
                 with self.assertRaises(ValueError):

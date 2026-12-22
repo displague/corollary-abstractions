@@ -124,6 +124,18 @@ adds 171 but solved no fresh pair. Even that composition trails
 the longer Qwen reference 188 to 358 on the language tasks.
 Keep the four tasks together and require fresh contrast pairs.
 
+**Latest question test.** [Changing the request](adr/0091-requested-program.md)
+helped complete over 100 of 120 in-generator triples per seed.
+No raw word-aware reader solved both questions on a fresh pair.
+The combined pilot gets 47 SVAMP answers right and loses one
+existing answer. The same reference with a numeric prompt gets
+505. Test new language from outside each renderer. Preserve
+the 24 opened pairs as regression evidence. Compare a question
+with the same words but swapped actors, a reversed request and
+a matched-length control. Audit related source problems before
+claiming independence. Verify the 386 available training chains
+against the 101 held out, with both operation and operand checks.
+
 **Measured.** [Public questions](adr/0080-public-chat.md) exposed a
 limit in the available operations. Default chat answered 17/1,000
 SVAMP questions correctly and none of 750 BIG-Bench Hard items.
@@ -171,7 +183,7 @@ The timer and the conversation trials supply neither gate.
 ## 5. Release time and evidence
 
 **Checkpoint preparation.** `python experiments/check_next_assets.py`
-checks 48 candidate fits (7,026,468 bytes) across nine folders
+checks 57 candidate fits (7,764,810 bytes) across ten folders
 against the prior results. `--manifest` emits paths and hashes.
 Preserve paths when packing, include applicable notices and
 verify downloads separately. The existing quantity models can

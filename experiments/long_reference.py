@@ -21,6 +21,9 @@ TRANSFER = ("Track the exchange across messages. Acknowledge observations briefl
             "Use Unknown when the evidence is insufficient. "
             "Finish answers with a line 'Final: X' where X is just the number or Unknown.")
 CAP = 192
+NUMERIC = ("Solve the user's word problem. You may reason briefly. Finish with a line "
+           "of the form 'Final: X' where X is just the number without units. "
+           "When the facts are insufficient, use 'Final: Unknown'.")
 
 
 def decode(reply):
@@ -91,14 +94,14 @@ def outcome(raw, cut, gold):
     return "u" if guess is None or guess == "unknown" else "c" if guess == gold else "w"
 
 
-def benchmark(generate, task, rows):
+def benchmark(generate, task, rows, prompt=FORMAT):
     digest = sha256()
     codes, permissive, samples = "", "", []
     cut_count = 0
     start = perf_counter()
     for i in range(0, len(rows), 32):
         chunk = rows[i:i+32]
-        responses = generate([conversation(FORMAT, q) for q, _ in chunk])
+        responses = generate([conversation(prompt, q) for q, _ in chunk])
         for (_, gold), (raw, cut) in zip(chunk, responses, strict=True):
             digest.update(json.dumps([raw, cut]).encode()+b"\n")
             cut_count += cut
@@ -109,7 +112,7 @@ def benchmark(generate, task, rows):
     seconds = perf_counter()-start
     for i in range(0, len(rows), 50):
         q, gold = rows[i]
-        (raw, cut), ms = timed(generate, conversation(FORMAT, q))
+        (raw, cut), ms = timed(generate, conversation(prompt, q))
         samples.append([i, outcome(raw, cut, gold), round(ms, 4)])
     return dict(total=len(rows), correct=codes.count("c"), wrong=codes.count("w"),
                 unscored=codes.count("u"), outcomes=codes, truncated=cut_count,
@@ -142,11 +145,30 @@ def dialogues(generate, *, units=False):
                 cases=sha256(json.dumps(CASES).encode()).hexdigest())
 
 
+def requests(generate, prompt=FORMAT):
+    """Complete fresh single requests, using the same prompt as the public benchmark."""
+    from .word_blind import CASES
+    digest = sha256()
+    predictions = {}
+    for key, question, _, _ in CASES:
+        (raw, cut), ms = timed(generate, conversation(prompt, question))
+        digest.update(json.dumps([raw, cut]).encode()+b"\n")
+        guess = None if cut else decode(raw)
+        last = None if cut else last_literal(raw)
+        predictions[key] = dict(value=None if guess is None else str(guess),
+                                last=None if last is None else str(last),
+                                ms=round(ms, 4), cut=cut)
+    return dict(predictions=predictions, digest=digest.hexdigest(), instruction=prompt,
+                cases=sha256(json.dumps(CASES).encode()).hexdigest())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--dialogues", action="store_true")
     group.add_argument("--units", action="store_true")
+    group.add_argument("--requests", action="store_true")
+    group.add_argument("--numeric", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
@@ -160,9 +182,14 @@ def main():
         start = perf_counter()
         generate, system = load()
         system["load_s"] = round(perf_counter()-start, 3)
-        (warm, cut), _ = timed(generate, conversation(FORMAT, "What is 7 times 3?"))
+        (warm, cut), _ = timed(generate, conversation(NUMERIC if args.numeric else FORMAT, "What is 7 times 3?"))
         system["warmup_correct"] = not cut and decode(warm) == 21
-        if args.dialogues or args.units:
+        if args.numeric:
+            result = requests(generate, NUMERIC)
+            result["svamp"] = benchmark(generate, "SVAMP", public.cases("SVAMP"), NUMERIC)
+        elif args.requests:
+            result = requests(generate)
+        elif args.dialogues or args.units:
             result = dialogues(generate, units=args.units)
         else:
             results = {k: benchmark(generate, k, public.cases(k)) for k in public.PINS}
