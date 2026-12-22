@@ -1,0 +1,783 @@
+{
+  "bound-11": {
+    "answers": [
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brindlew can hold 6 eggs."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a kelpin can hold 4 pears."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wimblet can hold 7 buttons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a tarnick can hold 3 bottles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a ploven can hold 9 muffins."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a family can hold 5 oranges."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a nubblet can hold 4 candles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a crindle can hold 8 marbles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a harnet can hold 3 jars."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a mellock can hold 5 spoons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wembin can hold 12 tiles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a pindleck can hold 7 carrots."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a refers can hold 9 keys."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a clumbern can hold 11 lemons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      }
+    ],
+    "scores": {
+      "amount": 6,
+      "amount_pairs": 6,
+      "false": 0,
+      "name": 6,
+      "name_pairs": 6,
+      "wrong": 2
+    }
+  },
+  "bound-23": {
+    "answers": [
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brindlew can hold 6 eggs."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a kelpin can hold 4 pears."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wimblet can hold 7 buttons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a tarnick can hold 3 bottles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a ploven can hold 9 muffins."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a family can hold 5 oranges."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a rilwick can hold 11 beads."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a nubblet can hold 4 candles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a crindle can hold 8 marbles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a harnet can hold 3 jars."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a dovrick can hold 10 cookies."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a mellock can hold 5 spoons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wembin can hold 12 tiles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a pindleck can hold 7 carrots."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a refers can hold 9 keys."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a clumbern can hold 11 lemons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a grolpin can hold 8 brushes."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brennick can hold 5 peaches."
+      }
+    ],
+    "scores": {
+      "amount": 7,
+      "amount_pairs": 7,
+      "false": 0,
+      "name": 9,
+      "name_pairs": 9,
+      "wrong": 2
+    }
+  },
+  "bound-47": {
+    "answers": [
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brindlew can hold 6 eggs."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a kelpin can hold 4 pears."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wimblet can hold 7 buttons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a grasket can hold 5 oranges."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a rilwick can hold 11 beads."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a nubblet can hold 4 candles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a crindle can hold 8 marbles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a harnet can hold 3 jars."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a mellock can hold 5 spoons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wembin can hold 12 tiles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a pindleck can hold 7 carrots."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a vorlet can hold 9 keys."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a clumbern can hold 11 lemons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brennick can hold 5 peaches."
+      }
+    ],
+    "scores": {
+      "amount": 6,
+      "amount_pairs": 6,
+      "false": 0,
+      "name": 8,
+      "name_pairs": 8,
+      "wrong": 0
+    }
+  },
+  "checked": {
+    "answers": [
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brindlew can hold 6 eggs."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a kelpin can hold 4 pears."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wimblet can hold 7 buttons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a family can hold 5 oranges."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a nubblet can hold 4 candles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a crindle can hold 8 marbles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a harnet can hold 3 jars."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a mellock can hold 5 spoons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wembin can hold 12 tiles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a pindleck can hold 7 carrots."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a refers can hold 9 keys."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a clumbern can hold 11 lemons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brennick can hold 5 peaches."
+      }
+    ],
+    "scores": {
+      "amount": 4,
+      "amount_pairs": 4,
+      "false": 0,
+      "name": 7,
+      "name_pairs": 7,
+      "wrong": 2
+    }
+  },
+  "known": [],
+  "prior": {
+    "answers": [
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brindlew can hold 6 eggs."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a kelpin can hold 4 pears."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a family can hold 5 oranges."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a nubblet can hold 4 candles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a crindle can hold 8 marbles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a mellock can hold 5 spoons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a wembin can hold 12 tiles."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a pindleck can hold 7 carrots."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a refers can hold 9 keys."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a clumbern can hold 11 lemons."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": false,
+        "false": false,
+        "reply": "By your definition, a roll can hold 8 brushes."
+      },
+      {
+        "contrast": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "correct": true,
+        "false": false,
+        "reply": "By your definition, a brennick can hold 5 peaches."
+      }
+    ],
+    "scores": {
+      "amount": 3,
+      "amount_pairs": 3,
+      "false": 0,
+      "name": 6,
+      "name_pairs": 6,
+      "wrong": 3
+    }
+  }
+}

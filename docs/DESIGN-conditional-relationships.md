@@ -1,5 +1,10 @@
 # Learning a conditional label in conversation
 
+This records the first frozen trial. [The follow-up](DESIGN-object-quantities.md)
+uses the same predicate models and adds definition and object readers
+in the existing chat. The six original checkpoints remain independently
+usable.
+
 [Try it in chat](NATURAL-QUESTIONS.md#teach-a-condition) ·
 [Predictions](adr/0032-conditional-relationships.md) ·
 [Test conversations](../experiments/results/relation_cases.json) ·

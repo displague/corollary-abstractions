@@ -5,15 +5,25 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
-- **PARTIAL — a rule learned from one sentence.** The [blind
-  test](DESIGN-conditional-relationships.md) lost 12/32 at the
-  initial definition, five more at rule acquisition and eight at
-  application. Test references to the first, second and last object,
-  unit repetition, counts at the end and separate corrections to a
-  single position. Contrast a reversible label with a permanent
-  transformation. Collect fresh equality and strict greater-than cases.
-  Compare the same models to aligned example retrieval. Count losses
-  per writer, operator and stage as well as by complete script.
+- **PARTIAL — assigning quantities to objects.** The [object
+  trial](DESIGN-object-quantities.md) recovered all eight old
+  application misses. On fresh dialogues the remaining losses are
+  four definitions, twelve rule readings and two inventories. Test
+  how to interpret a missing quantity without confusing absence,
+  unknown contents and negation. Compare asking for clarification
+  with a proposed zero. Correct just one position after a detour.
+- **OPEN — prevent wrongly learned terms and conditions.** Both
+  readers still copied “family” and “refers” into memory as names.
+  Both accepted an embedded rule under “Nobody knows if” in E31.
+  Compare candidate spans, attribution and question scope against
+  asking before storing. Test matched assertions and denials as well
+  as reversible labels and permanent transformations.
+- **PARTIAL — object checkpoints.** The local archive
+  `corollary-object-readers.zip` contains all twelve new weights
+  and six dependencies. All 18 match the trial report. SHA-256 is
+  `d3fa344e62a729ad593582c853ed43a5a52d7262c4b5b148d80cd0691a331b23`.
+  The dependency on the earlier English vocabulary remains under
+  the rights review below. Preserve the separately usable arms.
 - **PARTIAL — relationship checkpoints.** Local
   `corollary-grammar-relations.zip` contains all nine new checkpoints
   and three earlier replay dependencies. All 12 members match the
@@ -29,7 +39,7 @@ or commit history. Each item names the evidence that motivated it.
   plural forms and two simultaneous referents. Test corrections
   after a clarification. Preserve speaker and scope. Measure whether
   a wrong interpretation changes memory even if the reply is vague.
-- **PARTIAL — pluggable chat readers.** Three capabilities are registered.
+- **PARTIAL — pluggable chat readers.** Four capabilities are registered.
   Before moving more readers, check incompatible inputs, latency,
   false writes, previous skills and complete conversations as well
   as model scores. Currently the evaluator supplies trusted evidence

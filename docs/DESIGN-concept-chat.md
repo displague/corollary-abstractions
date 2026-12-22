@@ -15,7 +15,7 @@ changes when a person teaches a word.
 
 The [chat registry](../experiments/reader_registry.py) follows the
 [harness design](DESIGN-interactive-harness.md#35-agent-os-and-many-specialized-models).
-It covers three capabilities so far. The older formal controller and
+It covers four capabilities so far. The older formal controller and
 the other routes in chat keep their own implementations.
 
 | Version 1 capability | Request and proposal | Current choice |
@@ -23,6 +23,7 @@ the other routes in chat keep their own implementations.
 | `rates` | A masked `external_rates.Request` goes to `classify` for a label. Chat validates it with the vocabulary guard. | Ordered. The support candidate yielded 37 versus 35 correct but lost a protected cookie sequence and fell from 11 to 10 complete dialogues. |
 | `concepts` | A `concepts.Request` goes to `classify` for a `Proposal` with an action and token addresses. The session checks references and performs arithmetic. | Composed. The underlying models are the three replay fits. |
 | `relations` | A `relation_types.Utterance` goes to `classify` for a `Parse` with a predicate and word addresses. The session validates the references and computes membership. | [Ordered](DESIGN-conditional-relationships.md). Uses the concept reader for the initial definition. |
+| `objects` | Predict token roles for a new definition or a report about an existing term. Copy the addressed values into the record after checking units, counts and positions. | [Checked](DESIGN-object-quantities.md). Can decline a proposed definition or report. |
 
 Register trusted factories by capability, integer version and unique
 name. The first one supplies the initial choice. Bind once per chat.

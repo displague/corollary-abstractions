@@ -59,6 +59,23 @@ stop applying when the contents change. It keeps a conflicting
 rule out of memory if it recognizes the conflict. To try a different
 rule for the same label, start with `reset` and teach it again.
 
+### Describe objects out of order
+
+With the [object checkpoints](DESIGN-object-quantities.md#reproduce)
+installed, start fresh in the same `--concepts` chat.
+
+> A ruvet is a small jar that takes up to eight pearls.
+>
+> A ruvet becomes a stenwick when it contains exactly four pearls.
+>
+> Of my ruvets, the third has 3 pearls, the first has 4, the fourth has 4 and the second has 8. Which are stenwicks?
+
+**Items 1 and 4** qualify. Ask “Why?” to see the counts in object
+order. The reader can use positions first through sixth. Give all
+the amounts together and use an explicit number for an empty item.
+If it asks for clarification, repeat the full report with zeros.
+Changing one object by itself is still a research goal.
+
 ### Use a local notebook
 
 With the [ordered weights](DESIGN-source-rates.md) installed, run

@@ -21,6 +21,22 @@ what was said to those records.
 
 ## Next experiments in order
 
+**Shipped on main as an experiment.** [Object and definition
+readers](DESIGN-object-quantities.md) recovered 16 of the 25
+misses and retained the seven original successes. On fresh scripts
+completion went from 4 to 14 of 32. With setup provided, the reader
+assigned 14/16 shuffled lists correctly versus 1/16 for mention
+order. The two systems acquired the same 28/32 new definitions.
+A separate matched definition comparison rose from 9 to 11 of 24.
+
+**Next test.** Twelve of the remaining 18 fresh failures first
+occurred while reading a condition. Test predicate scope, quotation,
+negation and permanent versus reversible state on fresh examples.
+Score the benefit of asking before committing a questionable term
+or condition. Compare corrections to one position with a full
+replacement of the list. Keep the existing predicates and receipts
+as independent controls.
+
 **Shipped on main as an experiment.** In the [conditional rule
 trial](DESIGN-conditional-relationships.md) the ordered reader learned
 15/32 rules in chat and completed 7/32 exchanges. All seven survived
@@ -29,11 +45,9 @@ to 13/32. Frozen English features improved direction pairs from 6 to
 9 out of 20 but left chat completion at seven. Keep the ordered reader
 and the earlier definition reader in `--concepts`.
 
-**Next test.** Separate missed definitions, missed conditions and
-missed observations. Compare clarification with silently declining.
-Use new writers and contrast direct lists with interleaved counts,
-ordinal references, exceptions and negated reports. Check the cost of
-changing memory on a misread. Preserve the original frozen trials.
+**Follow-up complete for explicit amounts.** The separate object
+study above covers interleaved counts, ordinal references and
+negated reports. Implicit absence still needs clarification.
 
 **Shipped on main as an experiment.** The [reader registry and
 concept trial](DESIGN-concept-chat.md) bind readers for source rates

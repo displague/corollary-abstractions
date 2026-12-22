@@ -1,3 +1,16 @@
+# December 22, 2026 UTC — Quantity ownership and definition recognition
+
+[Blind chat](results/object_trial.json) completed 14/32 versus
+4/32 for the prior reader, retaining every previous success. The
+bound seeds assigned 14, 13 and 14 of 16 shuffled lists after setup.
+The panel got 14, versus one with learned assignment removed. Of the
+old 25 incomplete conversations, 16 were recovered. In [a separate
+test](results/object_check.json) checking unit coverage prevented
+two wrong updates while preserving all eight explicit reports.
+The [matched definitions](results/definition_contrast.json) showed
+11/24 versus 9/24, including two wrong names for the new reader.
+See the [design and per-seed results](../docs/DESIGN-object-quantities.md).
+
 # December 21, 2026 UTC — Learning which objects satisfy a new rule
 
 The [frozen trial](results/relation_trial.json) completed 7/32

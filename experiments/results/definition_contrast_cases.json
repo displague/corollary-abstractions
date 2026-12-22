@@ -1,0 +1,170 @@
+[
+  {
+    "name": "brindlew",
+    "capacity": 6,
+    "unit": "eggs",
+    "definition": "We call a carton with room for exactly 6 eggs a brindlew.",
+    "contrast": "We found 6 eggs in a brindlew this morning."
+  },
+  {
+    "name": "kelpin",
+    "capacity": 4,
+    "unit": "pears",
+    "definition": "A basket sized for exactly 4 pears is known here as a kelpin.",
+    "contrast": "Would a kelpin be big enough for 4 pears?"
+  },
+  {
+    "name": "drommet",
+    "capacity": 12,
+    "unit": "pencils",
+    "definition": "See that case with slots for exactly 12 pencils? That's a drommet.",
+    "contrast": "I put 12 pencils in my drommet and still had room."
+  },
+  {
+    "name": "wimblet",
+    "capacity": 7,
+    "unit": "buttons",
+    "definition": "Exactly 7 buttons fit in the little tin we call a wimblet.",
+    "contrast": "Someone spilled 7 buttons out of a wimblet."
+  },
+  {
+    "name": "tarnick",
+    "capacity": 3,
+    "unit": "bottles",
+    "definition": "Around here, a carrier built to hold exactly 3 bottles goes by the name tarnick.",
+    "contrast": "Did you take 3 bottles out of the tarnick?"
+  },
+  {
+    "name": "ploven",
+    "capacity": 9,
+    "unit": "muffins",
+    "definition": "The bakery's box for exactly 9 muffins has a special name, ploven.",
+    "contrast": "If 9 muffins fit in a ploven, we could bring just one box."
+  },
+  {
+    "name": "fendle",
+    "capacity": 8,
+    "unit": "coins",
+    "definition": "When a holder has space for exactly 8 coins, we call it a fendle.",
+    "contrast": "I'm guessing a fendle holds 8 coins, but I'm not sure."
+  },
+  {
+    "name": "grasket",
+    "capacity": 5,
+    "unit": "oranges",
+    "definition": "A crate that holds exactly 5 oranges is what my family calls a grasket.",
+    "contrast": "My family never uses a grasket for 5 oranges."
+  },
+  {
+    "name": "rilwick",
+    "capacity": 11,
+    "unit": "beads",
+    "definition": "For a tray that fits precisely 11 beads, the local word is rilwick.",
+    "contrast": "Can you count 11 beads into the rilwick for me?"
+  },
+  {
+    "name": "bromper",
+    "capacity": 10,
+    "unit": "apples",
+    "definition": "Once you've put in 10 apples, the basket we call a bromper is completely full.",
+    "contrast": "I wish a bromper could hold 10 apples."
+  },
+  {
+    "name": "skellet",
+    "capacity": 6,
+    "unit": "cups",
+    "definition": "That rack with just enough space for 6 cups is called a skellet.",
+    "contrast": "The note said to leave 6 cups on the skellet."
+  },
+  {
+    "name": "nubblet",
+    "capacity": 4,
+    "unit": "candles",
+    "definition": "In our shop, a sleeve that takes exactly 4 candles is a nubblet.",
+    "contrast": "I doubt 4 candles would even fit in a nubblet."
+  },
+  {
+    "name": "crindle",
+    "capacity": 8,
+    "unit": "marbles",
+    "definition": "A crindle is a little pouch that holds exactly 8 marbles.",
+    "contrast": "My crindle had 8 marbles in it when I got home."
+  },
+  {
+    "name": "harnet",
+    "capacity": 3,
+    "unit": "jars",
+    "definition": "We use the word harnet for a caddy with room for precisely 3 jars.",
+    "contrast": "Is a harnet meant to carry 3 jars?"
+  },
+  {
+    "name": "dovrick",
+    "capacity": 10,
+    "unit": "cookies",
+    "definition": "A dovrick, as we call it, is a tin that fills up at 10 cookies.",
+    "contrast": "He opened the dovrick and handed out 10 cookies."
+  },
+  {
+    "name": "mellock",
+    "capacity": 5,
+    "unit": "spoons",
+    "definition": "Each mellock is a cutlery case with slots for exactly 5 spoons.",
+    "contrast": "A mellock might fit 5 spoons, though I'd need to check."
+  },
+  {
+    "name": "wembin",
+    "capacity": 12,
+    "unit": "tiles",
+    "definition": "By wembin I mean a sturdy box that takes exactly 12 tiles.",
+    "contrast": "Imagine how heavy a wembin would be with 12 tiles inside."
+  },
+  {
+    "name": "pindleck",
+    "capacity": 7,
+    "unit": "carrots",
+    "definition": "A pindleck is what we call a hamper sized to fit exactly 7 carrots.",
+    "contrast": "Nobody said a pindleck holds exactly 7 carrots."
+  },
+  {
+    "name": "vorlet",
+    "capacity": 9,
+    "unit": "keys",
+    "definition": "The name vorlet refers to a key case with space for exactly 9 keys.",
+    "contrast": "Have you seen the vorlet with my 9 keys in it?"
+  },
+  {
+    "name": "clumbern",
+    "capacity": 11,
+    "unit": "lemons",
+    "definition": "A clumbern is a fruit basket, and its full capacity is 11 lemons.",
+    "contrast": "We used a clumbern to bring back 11 lemons from the market."
+  },
+  {
+    "name": "snavel",
+    "capacity": 4,
+    "unit": "rings",
+    "definition": "Jewelers here say snavel when they mean a box made to hold exactly 4 rings.",
+    "contrast": "Would you buy a snavel if it held only 4 rings?"
+  },
+  {
+    "name": "flintert",
+    "capacity": 6,
+    "unit": "balls",
+    "definition": "Think of a flintert as a mesh bag that fits exactly 6 balls.",
+    "contrast": "The coach shook the flintert and 6 balls fell out."
+  },
+  {
+    "name": "grolpin",
+    "capacity": 8,
+    "unit": "brushes",
+    "definition": "What we call a grolpin is a roll with pockets for exactly 8 brushes.",
+    "contrast": "I can't remember whether a grolpin has space for 8 brushes."
+  },
+  {
+    "name": "brennick",
+    "capacity": 5,
+    "unit": "peaches",
+    "definition": "A brennick is our standard peach carton, just big enough for 5 peaches.",
+    "contrast": "Please put the brennick beside those 5 peaches."
+  }
+]

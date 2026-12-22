@@ -3,7 +3,7 @@
 ## Talk to Corollary
 
 **Teach it a rule offline.** On main, with the
-[six chat checkpoints](docs/DESIGN-conditional-relationships.md#reproduce)
+[offline chat checkpoints](docs/DESIGN-object-quantities.md#reproduce)
 installed, try this in one session.
 
 ```powershell
@@ -14,7 +14,7 @@ python chat.py --concepts --compare
 >
 > A glippet becomes a florp when it's completely full.
 >
-> I have three glippets containing twelve, eight and twelve marbles respectively.
+> The third of my glippets has 8 marbles, the first has 12 and the second has 9.
 >
 > How many florps do I have?
 >
@@ -22,15 +22,15 @@ python chat.py --concepts --compare
 >
 > Why?
 
-The first and third glippets are florps. The second needs **four
-more marbles**. Try “Why?” immediately after a result to check the
+Only the first glippet qualifies. Together the three have room for
+**seven more marbles**. Try “Why?” immediately after a result to check the
 rule and counts. Changing the contents can change which items qualify.
 `reset` clears the names and rules. No Ollama or training during chat.
 
-This is experimental. The reader finished **7 of 32** unseen
-conversations and repeated all seven with changed contents. It often
-misses a definition or fails to read a list. See [the results and
-limitations](docs/DESIGN-conditional-relationships.md) or try
+This is experimental. The reader finished **14 of 32** fresh
+conversations and repeated all 14 with changed contents. It often
+misses the rule. Give a number for every item, including zero.
+See [the results and limitations](docs/DESIGN-object-quantities.md) or try
 [simpler capacity questions](docs/NATURAL-QUESTIONS.md#teach-a-term-during-chat).
 
 For open conversation on current main, run this from the repository

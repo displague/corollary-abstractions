@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — An accurate count can hide the wrong objects
+
+**Partial.** On [16 out-of-order reports](DESIGN-object-quantities.md)
+with definitions and rules supplied, the reader assigned 14 correctly.
+The same quantities taken in mention order yielded one correct list.
+In E9 both interpretations count two qualifying objects. Only one
+puts them at positions 1 and 4. The gain on 32 fresh dialogues
+came from the inventory reader. Definition accuracy tied at 28/32.
+
 ## December 21, 2026 UTC — Reversing a relation without moving the nouns
 
 **Partial.** On [13 pairs with the same noun order](DESIGN-conditional-relationships.md),
