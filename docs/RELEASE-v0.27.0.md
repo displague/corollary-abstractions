@@ -153,6 +153,23 @@ described in the [README](../README.md). Some checks need
 separately acquired archives. The [checkpoint guide](CHECKPOINTS-v0.27.0.md)
 lists narrower replays.
 
+## Full verification
+
+The [complete run](../reports/test_gate_v027/runs.md) at
+`c6c4e21` finished with 4,109 passes, five skips and no
+failures or errors in 11,322.094 seconds. Launch through exit
+took 3 hours 9 minutes 4 seconds. The skipped checks covered
+an absent extraction archive, a costly decomposition setting,
+a missing tracer build and two opt-in historical sweeps.
+The release adds documentation and evidence to that tested
+revision. Subsequent language experiments are outside this tag.
+
+The previous discovery took 22,109.265 seconds. Both runs
+included full WRITE staging. Workload, machine activity and
+test counts differed, so this comparison cannot isolate the
+effect of any single optimization. The target of a 5–15 minute
+release remains open.
+
 ## Ledger verification
 
 All seven commands passed on the frozen code at `c6c4e21`.
