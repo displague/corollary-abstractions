@@ -56,3 +56,15 @@ Sealed SHA-256 in AL and AM order
 
 `abcf9a2e7714e3d7c8bb3c579349977638074e953f8c1bdb1ecfa96f67d4aecd`
 `b90209848cf8d080b4c315c07d68abb2d1c2c3cf660eadb772e7ca9d403c4bb5`
+
+## After scoring, separate integration regression
+
+Before changing anything else, the ordinary `--concepts` example
+passed. With `--lessons` the owner panel abstained on the earlier
+README question about the number of florps, blocking the rule
+reader and breaking the next question about free space too. This
+was outside the 51 retained completions. A declined owner reading
+should allow an existing rule's verified, read-only query. An
+alias should never take the place of an existing rule label.
+Predict restoration of both questions, no writes and identical
+replay on the two new studies. Leave the trained readers fixed.
