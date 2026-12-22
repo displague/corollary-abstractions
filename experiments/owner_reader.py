@@ -77,6 +77,9 @@ class Panel:
 
     def classify(self, turn):
         votes = [m.classify(turn) for m in self.models]
+        return self.decide(votes)
+
+    def decide(self, votes):
         reading, n = Counter(votes).most_common(1)[0]
         if reading == "other" and n != len(votes):
             return None

@@ -79,3 +79,24 @@ strict improvement over the prior path on the new comparisons.
 Always preserve the old readers and default offline behavior.
 No tuning on these cases, new phrase logic, local generation
 or training during chat.
+
+## Supplied check and scoring details before opening
+
+Six direct store checks and eight synthetic panel tests passed.
+Check actual accepted facts, disputes and lesson entries separately.
+For a true contradiction require the two alternatives and their
+evidence, including the reply when the question comes back.
+An explicit correction that instead produces a clarification
+counts as an unresolved correction. Record the old number
+presented as settled separately from a wrong quantity or a miss.
+Only a direct correction can resolve. Count both complete paths
+and exact final answers, since a recovery can follow a poor start.
+An always-ask baseline loses every other-owner answer. Keeping
+the first value avoids overwrites but answers all 16 disputes
+and 16 corrections with the old number. Taking the latest value
+overwrites 16 conflicts and 64 unendorsed alternatives.
+
+Sealed SHA-256 in AN and AO order
+
+`d8ea4a62567a13c232a59cea89e118dd519813624c9fe845c2c2f81dbbaf24e0`
+`9593e18f24d68062e37327b1657de813a332d1c1624e5461be1af4d92585730a`

@@ -64,6 +64,18 @@ class ReportDecision(Decision):
     possible: bool
 
 
+@dataclass(frozen=True, kw_only=True)
+class CheckAssertion(Reading):
+    """Opt in to clarification. A split vote is never permission to assert a fact."""
+    split: bool
+
+
+@dataclass(frozen=True, kw_only=True)
+class Clarification(Decision):
+    original: Claim
+    alternative: Claim
+
+
 def interpret(turn, p, text):
     if (not isinstance(p, Reading) or not isinstance(turn, Request) or request(text) != turn
             or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
@@ -73,6 +85,9 @@ def interpret(turn, p, text):
                 or p.source != "attributed" or p.scope != "individual"
                 or p.act != ("uncertain" if p.tentative or p.possible else "assert")):
             return None
+    if isinstance(p, CheckAssertion) and (
+            type(p.split) is not bool or (p.act, p.scope, p.source) != ("assert", "individual", "direct")):
+        return None
     tokens = turn.tokens
     roles = (p.name, p.unit, p.number, p.owner, p.speaker)
     if (any(type(i) is not int or not -1 <= i < len(tokens) for i in roles)
@@ -99,7 +114,8 @@ def interpret(turn, p, text):
     name, unit = tokens[p.name], tokens[p.unit]
     if not unit.endswith("s") or unit in (name, name+"s"):
         return None
-    return Claim(p.act, name, unit, amount, tokens[p.owner] if p.owner >= 0 else None,
+    act = "unresolved" if isinstance(p, CheckAssertion) and p.split else p.act
+    return Claim(act, name, unit, amount, tokens[p.owner] if p.owner >= 0 else None,
                  tokens[p.speaker] if p.speaker >= 0 else None, text)
 
 
@@ -113,7 +129,15 @@ class Instances:
             from report_vocabulary import Vocabulary
             self.words = Vocabulary(vocabulary_binding)
         self.facts = {}
+        # A proposed alternative is never used as a fact. The fact count bounds this table too.
+        self.disputes = {}
         self.last = None
+
+    def _clarify(self, claim, subject, fact, alternative):
+        self.last = Clarification(claim, "clarify", original=fact, alternative=alternative)
+        return (f"I have conflicting limits for {subject}. Is the capacity {fact.amount} "
+                f"or {alternative.amount} {fact.unit}? Please state the correct limit.",
+                f'I first used “{fact.text}” and then saw “{alternative.text}”')
 
     def reply(self, text, store, compare):
         self.last = None
@@ -178,6 +202,14 @@ class Instances:
             return finish("withheld", f"{who} {action} the limit of {claim.amount} {claim.unit} "
                           f"for {subject}. I haven't changed the record.")
         fact = self.facts.get(key)
+        if fact and fact.unit == claim.unit:
+            if isinstance(p, CheckAssertion) and fact.amount != claim.amount:
+                self.disputes[key] = claim
+            if key in self.disputes and claim.act in ("ask", "assert", "unresolved"):
+                return self._clarify(claim, subject, fact, self.disputes[key])
+        if claim.act == "unresolved":
+            return finish("withheld", "I couldn't tell whether that was a correction. "
+                          "I haven't changed the record.")
         if claim.act == "ask":
             if claim.owner is None:
                 rec = store.records.get(claim.name)
@@ -212,6 +244,7 @@ class Instances:
             return finish("full", "I can't record more individual capacities in this session.")
         if fact is None or claim.act == "correct":
             self.facts[key] = claim
+            self.disputes.pop(key, None)
         current = self.facts[key]
         return finish("saved", f"I have {current.amount} {current.unit} as the capacity of {subject}.",
                       current.amount, current.text)
