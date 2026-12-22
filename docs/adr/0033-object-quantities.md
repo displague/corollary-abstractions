@@ -48,3 +48,7 @@ unsupported inputs to look like teaching. Keep a candidate optional
 if it adds false writes or loses protected examples. Do not tune the
 reader on the fresh sets. Keep release checks separate from this
 development pass.
+
+Sealed E and F file SHA-256 values in order are
+`f8c91a2c93e65d2f3d0988e3f0fa68432ff5f4eb52c0b2385806e8b8304ca5a0`
+and `00a24f6482b38df5bf187af4a2aa58eb4be58b28de4eac298748900dabe6f9b3`.
