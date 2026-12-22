@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Role identity survives missing meaning
+
+[An anonymous reporting verb](DESIGN-stance-transfer.md#when-the-names-are-clear-and-the-verb-is-unknown)
+left enough information for two panels to place both names in
+all four frames. Both panels nevertheless guessed the same
+tentative attitude each time. Supplying the known equivalent
+made all eight readings exact for every panel. The 96 report
+turns represented only four distinct encoded inputs.
+
 ## December 22, 2026 UTC — Affirmations improved across seeds
 
 On [AS/AT](DESIGN-balanced-stance.md), balanced training

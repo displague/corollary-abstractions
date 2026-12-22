@@ -1,3 +1,21 @@
+# December 22, 2026 UTC — Distillation and frozen rows
+
+On [AU/AV](results/stance_transfer.json), full, balanced,
+distilled and isolated completed 45, 58, 46 and 44 of 96
+branches. They got 0, 9, 5 and 0 of 24 direct pairs. All
+four recognized the same 18 reversed reports. No majority
+panel made an unauthorized change here. Individual seeds did.
+The original intake blocked two direct turns and four terms
+were reused. These failures remain in the record.
+
+[Retention](results/transfer_retention.json) failed for all
+challengers. Isolated preserved all 103 prior AL/AM successes
+but changed memory on AG3 and AP7. Distilled preserved only
+eight, missing the retention forecast. [Four encodings](results/unknown_report_frames.json)
+covered the 96 reporting turns. Balanced and distilled found
+all four sets of roles but assumed the same tentative meaning.
+See [the comparison and reproduction costs](../docs/DESIGN-stance-transfer.md).
+
 # December 22, 2026 UTC — Matched stances and retention
 
 [Balanced training](results/stance_trial.json) got 8/24 pairs

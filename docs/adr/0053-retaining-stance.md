@@ -79,3 +79,18 @@ names appeared in earlier evidence. The intended historical
 novelty condition failed. Also report the subset of 20 names
 absent from all 24 previous case files, without replacing any
 example or using the subset for selection.
+
+## Decision
+
+[Retain full](../DESIGN-stance-transfer.md). The isolated fits
+preserved all 103 AL/AM completions and all 18 successful
+speaker pairs from full on the new material. They gained
+zero direct pairs. Distilled gained five over both full and
+isolated, and every seed beat its full control. It also lost
+old answers and changed memory without support as anticipated.
+Its predicted improvement over balanced on prior AL/AM
+completions failed. Both retained only eight. All learned
+panels used the unchanged intake and the original denominator.
+The supplied baseline through that intake finished 94/96.
+Neither the novelty condition nor the intact symbolic path
+criterion passed.

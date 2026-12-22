@@ -37,3 +37,15 @@ Exact separation requires both complete typed outputs.
 Keep every distinct input even if the four-input forecast
 fails. This probe measures the potential for a repeated
 mistake. It cannot identify the cause of every lost session.
+
+## Decision
+
+The [96 no-lesson turns](../../experiments/results/unknown_report_frames.json)
+collapsed to four inputs. Balanced changed all four to
+attributed proposals. The forecast of at most two failed.
+Balanced and distilled placed every speaker and owner but
+assigned a tentative attitude in every case. All five panels
+and every seed got all four pairs right with the known terms,
+exceeding the prediction of three. Separate identification of
+the participants from knowing the word's meaning in the next
+study.

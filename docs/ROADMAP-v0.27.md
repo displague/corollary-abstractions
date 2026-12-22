@@ -118,8 +118,17 @@ rose from 1 to 8/24, speaker pairs from 13 to 17 and complete
 branches from 47 to 55/96. Both continuations caused unsupported
 attributions in 112/120 earlier AL/AM sessions versus one.
 
-**Next.** Test whether distillation or limiting which weights
-change can preserve old decisions without losing the new gains.
+**Teacher replay and isolated updates tested.** On [AU/AV](DESIGN-stance-transfer.md),
+balanced, distilled and isolated got 9, 5 and 0/24 exact
+direct pairs. All panels got the same 18 speaker pairs.
+Isolated preserved 103 earlier AL/AM completions, the other
+two only eight. Keep full. The intake blocked both direct
+AU5 turns and four object names had appeared earlier.
+
+**Next.** Learn to locate an unfamiliar reporting word.
+Check whether the reader can ask for its meaning, distinguish
+who said what after an explanation and avoid assuming a stance
+when no one has supplied it. Use both assignments of meaning.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.
 

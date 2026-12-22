@@ -9,10 +9,25 @@ or commit history. Each item names the evidence that motivated it.
   balanced examples raised exact pairs from 1 to 8/24.
   Direct uncertainty remained at 6/12. Protect the class
   questions in AS3 and AS12 and the AG3 and AQ4 records.
-- **NEXT — preserve old answers.** Both continuations lost
-  95 of 103 complete AL/AM sessions. Compare teacher replay
-  and isolated stance updates with the same training schedule.
-  Check exact reversals and unsupported claims on new material.
+- **PARTIAL — preserve old answers.** On [AU/AV](DESIGN-stance-transfer.md)
+  teacher replay got 5/24 new pairs but preserved only 8/103
+  earlier AL/AM completions, tying balanced. Isolated retained
+  all 103 and gained zero pairs. Protect the AP7 conflict in
+  addition to AG3. Keep all rejected fits available separately.
+- **NEXT — distinguish roles from claims.** All 96 unknown
+  verb turns in the [frame probe](DESIGN-stance-transfer.md#when-the-names-are-clear-and-the-verb-is-unknown)
+  reduced to four inputs. Balanced placed the participants
+  correctly but guessed the meaning every time. Train a word
+  pointer and compare with a simple unknown-slot baseline.
+  Include non-report verbs and irrelevant unknown words.
+  Test clarifications followed by swapped lessons, refusal,
+  denial, a detour and a question. Never persist a guess.
+- **NEXT — intake collisions.** In AU5, “positive” prevented
+  two statements from reaching any learned reader. Measure
+  lexical ambiguity before relaxing numeric safety checks.
+  Include genuine signs, fractions and invalid amounts.
+  Check object names against earlier cases before claiming
+  novelty, using a separate audit that preserves the seal.
 - **NEXT — bounds and exact values.** “Eleven fit” need not
   contradict a limit of sixteen. Separate a lower bound, observed
   contents and an exact limit under identical wording changes.
