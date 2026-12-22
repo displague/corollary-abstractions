@@ -110,3 +110,14 @@ The gap probe still uses the original full owner panel.
 Both authors were asked to keep w below all three limits.
 Count encoded training overlap under intended person marks.
 Chat itself uses only successfully saved names.
+
+## Fresh adjudication
+
+The [separate vote](../DESIGN-separate-vote.md) gained
+thirteen exact reports and five completed conversations.
+Each speaker seed improved. The shortcut finished no BE
+families. No new writes occurred and some direct stances
+still failed, as predicted. **The wrong-name forecast
+failed.** Six additional errors exceeded the predicted
+maximum of two. Every one named a bystander. Reject
+replacement and preserve all four bindings for comparison.

@@ -158,8 +158,15 @@ Both methods finished 27/96 chats. Correct speaker labels
 before voting reached 42, compared with 28 after voting.
 All 48 BC chats still failed the final class question.
 
-**Next.** Test a learned speaker vote earlier and measure
-wrong bystanders, declines and old answers separately.
+**Separate voting tested.** On [BE/BF](DESIGN-separate-vote.md),
+leaving the speaker to an independent vote gained thirteen
+exact reports and five chats over late strict, with six new
+bystander mistakes. In five direct controls observations became
+false capacities and the assistant repeated them as answers.
+No change to defaults.
+
+**Next.** Test whether a separately trained definition reader
+can prevent unsafe saves while retaining earlier corrections.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.

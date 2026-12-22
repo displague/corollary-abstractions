@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — More attributions can mean lower accuracy
+
+**Near-miss.** In [BE/BF](DESIGN-separate-vote.md) nineteen
+former declines became answers. Thirteen were exact and
+six assigned a bystander's name. The share of exact reports
+among attributions fell from 77.7% to 76.6%. Five contents
+observations led to five invented answers in both arms.
+
 ## December 22, 2026 UTC — Where the speaker vote matters
 
 **Near-miss.** A recorded bystander can be mistaken for the

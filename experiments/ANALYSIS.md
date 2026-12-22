@@ -1,3 +1,11 @@
+# December 22, 2026 UTC — Voting on a missing speaker
+
+[Late strict and separate](results/separate_trial.json) got
+108 and 121 exact fresh reports out of 192. Chats rose from
+26 to 31/96 and wrong names from 28 to 34. [Retention](results/separate_history.json)
+kept prior late completions. Eight older losses relative to
+original remain. See [questions, costs and errors](../docs/DESIGN-separate-vote.md).
+
 # December 22, 2026 UTC — Bystanders and unanswered questions
 
 [Supported fallback](results/fallback_trial.json) restored

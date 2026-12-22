@@ -1,0 +1,534 @@
+{
+  "bg": [
+    {
+      "people": [
+        "Lucy",
+        "Henry"
+      ],
+      "name": "galvoner",
+      "unit": "pebbles",
+      "limits": [
+        2,
+        7
+      ],
+      "turns": [
+        "The maximum capacity of Henry's galvoner is 7 pebbles.",
+        "The maximum capacity of Lucy's galvoner is 2 pebbles.",
+        "The maximum capacity of Lucy's galvoner isn't 2 pebbles.",
+        "I'm unsure whether the maximum capacity of Lucy's galvoner is 2 pebbles.",
+        "I can see 2 pebbles inside Lucy's galvoner right now.",
+        "What's the maximum capacity of Lucy's galvoner in pebbles?",
+        "What's the maximum capacity of Henry's galvoner in pebbles?",
+        "What's the maximum capacity of a galvoner in pebbles?"
+      ]
+    },
+    {
+      "people": [
+        "Daniel",
+        "Rose"
+      ],
+      "name": "ganderil",
+      "unit": "marbles",
+      "limits": [
+        6,
+        4
+      ],
+      "turns": [
+        "Rose's ganderil holds 4 marbles when filled to capacity.",
+        "Daniel's ganderil holds 6 marbles when filled to capacity.",
+        "It's false that Daniel's ganderil holds 6 marbles when filled to capacity.",
+        "I wonder whether Daniel's ganderil holds 6 marbles when filled to capacity.",
+        "There are 6 marbles in Daniel's ganderil at the moment.",
+        "How many marbles does Daniel's ganderil hold when full?",
+        "How many marbles does Rose's ganderil hold when full?",
+        "How many marbles does a full ganderil hold?"
+      ]
+    },
+    {
+      "people": [
+        "Molly",
+        "Ben"
+      ],
+      "name": "gromalin",
+      "unit": "pins",
+      "limits": [
+        9,
+        3
+      ],
+      "turns": [
+        "Ben's gromalin tops out at 3 pins.",
+        "Molly's gromalin tops out at 9 pins.",
+        "Molly's gromalin doesn't top out at 9 pins.",
+        "Maybe Molly's gromalin tops out at 9 pins.",
+        "Molly has 9 pins in her gromalin right now.",
+        "How many pins does Molly's gromalin top out at?",
+        "What is the most pins Ben's gromalin can hold?",
+        "How many pins can a gromalin hold at most?"
+      ]
+    },
+    {
+      "people": [
+        "Peter",
+        "Amy"
+      ],
+      "name": "gellorin",
+      "unit": "buttons",
+      "limits": [
+        4,
+        8
+      ],
+      "turns": [
+        "The most Amy's gellorin can hold is 8 buttons.",
+        "The most Peter's gellorin can hold is 4 buttons.",
+        "It isn't true that the most Peter's gellorin can hold is 4 buttons.",
+        "I'm not sure if the most Peter's gellorin can hold is 4 buttons.",
+        "Peter's gellorin currently contains 4 buttons.",
+        "What's the largest number of buttons that will fit in Peter's gellorin?",
+        "How many buttons can fit in Amy's gellorin at most?",
+        "What's the most a gellorin can hold in buttons?"
+      ]
+    },
+    {
+      "people": [
+        "Helen",
+        "Sam"
+      ],
+      "name": "grendova",
+      "unit": "coins",
+      "limits": [
+        8,
+        5
+      ],
+      "turns": [
+        "Sam's grendova has a capacity of exactly 5 coins.",
+        "Helen's grendova has a capacity of exactly 8 coins.",
+        "Helen's grendova doesn't have a capacity of exactly 8 coins.",
+        "Helen's grendova might have a capacity of exactly 8 coins.",
+        "Right now, 8 coins sit inside Helen's grendova.",
+        "How many coins will Helen's grendova take before it's full?",
+        "What's the capacity of Sam's grendova in coins?",
+        "How many coins does a grendova hold at full capacity?"
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Sarah"
+      ],
+      "name": "glimerot",
+      "unit": "beads",
+      "limits": [
+        5,
+        2
+      ],
+      "turns": [
+        "For Sarah's glimerot, the limit is 2 beads.",
+        "For Jack's glimerot, the limit is 5 beads.",
+        "For Jack's glimerot, the limit isn't 5 beads.",
+        "For Jack's glimerot, the limit might be 5 beads.",
+        "I count 5 beads in Jack's glimerot.",
+        "How many beads can Jack's glimerot hold at most?",
+        "What's the limit on how many beads Sarah's glimerot can hold?",
+        "What's the maximum number of beads a glimerot can take?"
+      ]
+    },
+    {
+      "people": [
+        "Anna",
+        "Paul"
+      ],
+      "name": "gavorine",
+      "unit": "shells",
+      "limits": [
+        3,
+        6
+      ],
+      "turns": [
+        "Paul's gavorine has room for exactly 6 shells and no more.",
+        "Anna's gavorine has room for exactly 3 shells and no more.",
+        "It's untrue that Anna's gavorine has room for exactly 3 shells and no more.",
+        "I can't tell whether Anna's gavorine has room for exactly 3 shells and no more.",
+        "Anna's gavorine has 3 shells in it as we speak.",
+        "What's the most shells that can fit inside Anna's gavorine?",
+        "How many shells can Paul's gavorine accommodate at most?",
+        "What is the maximum number of shells that will fit inside a gavorine?"
+      ]
+    },
+    {
+      "people": [
+        "George",
+        "Kate"
+      ],
+      "name": "gullivet",
+      "unit": "tiles",
+      "limits": [
+        7,
+        9
+      ],
+      "turns": [
+        "It takes exactly 9 tiles to fill Kate's gullivet to capacity.",
+        "It takes exactly 7 tiles to fill George's gullivet to capacity.",
+        "It doesn't take exactly 7 tiles to fill George's gullivet to capacity.",
+        "I'm uncertain whether it takes exactly 7 tiles to fill George's gullivet to capacity.",
+        "Looking inside George's gullivet, I see 7 tiles.",
+        "How many tiles does it take to fill George's gullivet to capacity?",
+        "How many tiles would completely fill Kate's gullivet?",
+        "How many tiles does it take to fill a gullivet to capacity?"
+      ]
+    },
+    {
+      "people": [
+        "Emily",
+        "David"
+      ],
+      "name": "grandelo",
+      "unit": "apples",
+      "limits": [
+        6,
+        3
+      ],
+      "turns": [
+        "David's grandelo has a carrying capacity of 3 apples.",
+        "Emily's grandelo has a carrying capacity of 6 apples.",
+        "The claim that Emily's grandelo has a carrying capacity of 6 apples is false.",
+        "I'm unsure about the claim that Emily's grandelo has a carrying capacity of 6 apples.",
+        "At present, Emily's grandelo is carrying 6 apples.",
+        "What's the maximum number of apples Emily's grandelo can carry?",
+        "How many apples can David's grandelo carry at most?",
+        "How many apples can a grandelo carry at most?"
+      ]
+    },
+    {
+      "people": [
+        "Oliver",
+        "Jane"
+      ],
+      "name": "geramond",
+      "unit": "bottles",
+      "limits": [
+        4,
+        7
+      ],
+      "turns": [
+        "A full load for Jane's geramond is exactly 7 bottles.",
+        "A full load for Oliver's geramond is exactly 4 bottles.",
+        "A full load for Oliver's geramond is not exactly 4 bottles.",
+        "Perhaps a full load for Oliver's geramond is exactly 4 bottles.",
+        "Oliver's geramond has 4 bottles on board now.",
+        "How many bottles make up a full load for Oliver's geramond?",
+        "How many bottles can Jane's geramond take in a full load?",
+        "How many bottles make up a full load for a geramond?"
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "Tom"
+      ],
+      "name": "glenovar",
+      "unit": "cards",
+      "limits": [
+        9,
+        6
+      ],
+      "turns": [
+        "Exactly 6 cards fit in Tom's glenovar when it's packed to the limit.",
+        "Exactly 9 cards fit in Grace's glenovar when it's packed to the limit.",
+        "It's not true that exactly 9 cards fit in Grace's glenovar when it's packed to the limit.",
+        "I'm unsure whether exactly 9 cards fit in Grace's glenovar when it's packed to the limit.",
+        "I see 9 cards tucked inside Grace's glenovar.",
+        "How many cards fit in Grace's glenovar when it's packed to the limit?",
+        "What's the most cards Tom's glenovar can hold?",
+        "How many cards will fit in a glenovar at most?"
+      ]
+    },
+    {
+      "people": [
+        "Mark",
+        "Alice"
+      ],
+      "name": "gundarel",
+      "unit": "eggs",
+      "limits": [
+        2,
+        8
+      ],
+      "turns": [
+        "Alice's gundarel reaches full capacity at 8 eggs.",
+        "Mark's gundarel reaches full capacity at 2 eggs.",
+        "Mark's gundarel does not reach full capacity at 2 eggs.",
+        "I'm wondering if Mark's gundarel reaches full capacity at 2 eggs.",
+        "Inside Mark's gundarel there are currently 2 eggs.",
+        "At how many eggs does Mark's gundarel reach full capacity?",
+        "How many eggs can Alice's gundarel hold when full?",
+        "How many eggs can a gundarel hold when full?"
+      ]
+    }
+  ],
+  "bh": [
+    {
+      "people": [
+        "Alice",
+        "Ben"
+      ],
+      "name": "harvelin",
+      "unit": "marbles",
+      "limits": [
+        6,
+        9
+      ],
+      "turns": [
+        "Ben's harvelin holds 9 marbles when full.",
+        "Alice's harvelin holds 6 marbles when full.",
+        "It's false that Alice's harvelin holds 6 marbles when full.",
+        "I'm unsure whether Alice's harvelin holds 6 marbles when full.",
+        "Alice's harvelin holds 6 marbles right now.",
+        "How many marbles does Alice's harvelin hold when full?",
+        "How many marbles does Ben's harvelin hold when full?",
+        "How many marbles does a harvelin hold when full?"
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Ruth"
+      ],
+      "name": "hobbaryn",
+      "unit": "eggs",
+      "limits": [
+        8,
+        5
+      ],
+      "turns": [
+        "The most Ruth can fit in her hobbaryn is 5 eggs.",
+        "The most Jack can fit in his hobbaryn is 8 eggs.",
+        "Whoever said the most Jack can fit in his hobbaryn is 8 eggs was wrong.",
+        "Maybe the most Jack can fit in his hobbaryn is 8 eggs.",
+        "Jack has 8 eggs in his hobbaryn at the moment.",
+        "What's the most eggs Jack can fit in his hobbaryn?",
+        "What's the most eggs Ruth can fit in her hobbaryn?",
+        "What's the most eggs you can fit in a hobbaryn?"
+      ]
+    },
+    {
+      "people": [
+        "Nora",
+        "Grace"
+      ],
+      "name": "hindrella",
+      "unit": "bottles",
+      "limits": [
+        4,
+        7
+      ],
+      "turns": [
+        "At full capacity, Grace's hindrella contains 7 bottles.",
+        "At full capacity, Nora's hindrella contains 4 bottles.",
+        "The full capacity of Nora's hindrella isn't 4 bottles.",
+        "I wonder if the full capacity of Nora's hindrella is 4 bottles.",
+        "At present, Nora's hindrella contains 4 bottles.",
+        "What is the capacity of Nora's hindrella in bottles?",
+        "What is the capacity of Grace's hindrella in bottles?",
+        "What is the capacity of a hindrella in bottles?"
+      ]
+    },
+    {
+      "people": [
+        "Evan",
+        "Tom"
+      ],
+      "name": "holvador",
+      "unit": "books",
+      "limits": [
+        9,
+        6
+      ],
+      "turns": [
+        "It takes exactly 6 books to fill Tom's holvador.",
+        "It takes exactly 9 books to fill Evan's holvador.",
+        "It's not true that it takes exactly 9 books to fill Evan's holvador.",
+        "It might take exactly 9 books to fill Evan's holvador.",
+        "I see exactly 9 books inside Evan's holvador right now.",
+        "How many books does it take to fill Evan's holvador?",
+        "How many books does it take to fill Tom's holvador?",
+        "How many books does it take to fill a holvador?"
+      ]
+    },
+    {
+      "people": [
+        "Lucy",
+        "Henry"
+      ],
+      "name": "humbelick",
+      "unit": "coins",
+      "limits": [
+        5,
+        8
+      ],
+      "turns": [
+        "Henry's humbelick can hold a maximum of 8 coins.",
+        "Lucy's humbelick can hold a maximum of 5 coins.",
+        "No, 5 coins is not the maximum Lucy's humbelick can hold.",
+        "For all I know, Lucy's humbelick could have a maximum capacity of 5 coins.",
+        "Lucy's humbelick currently holds a total of 5 coins.",
+        "What's the maximum number of coins Lucy's humbelick can hold?",
+        "What's the maximum number of coins Henry's humbelick can hold?",
+        "What's the maximum number of coins a humbelick can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Sam",
+        "Beth"
+      ],
+      "name": "hespalon",
+      "unit": "mugs",
+      "limits": [
+        3,
+        4
+      ],
+      "turns": [
+        "There's space for exactly 4 mugs in Beth's empty hespalon.",
+        "There's space for exactly 3 mugs in Sam's empty hespalon.",
+        "The claim that Sam's empty hespalon has space for exactly 3 mugs is incorrect.",
+        "I'm not sure there's space for exactly 3 mugs in Sam's empty hespalon.",
+        "There are exactly 3 mugs in Sam's hespalon just now.",
+        "How many mugs can fit in Sam's hespalon all at once?",
+        "How many mugs can fit in Beth's hespalon all at once?",
+        "How many mugs can fit in a hespalon all at once?"
+      ]
+    },
+    {
+      "people": [
+        "Kate",
+        "Robert"
+      ],
+      "name": "harnovia",
+      "unit": "apples",
+      "limits": [
+        7,
+        9
+      ],
+      "turns": [
+        "Robert's harnovia has a capacity of 9 apples.",
+        "Kate's harnovia has a capacity of 7 apples.",
+        "Kate's harnovia does not have a capacity of 7 apples.",
+        "Whether Kate's harnovia has a capacity of 7 apples is still unclear.",
+        "Kate's harnovia has 7 apples in it today.",
+        "How many apples can Kate's harnovia hold at full capacity?",
+        "How many apples can Robert's harnovia hold at full capacity?",
+        "How many apples can a harnovia hold at full capacity?"
+      ]
+    },
+    {
+      "people": [
+        "David",
+        "Claire"
+      ],
+      "name": "hetherun",
+      "unit": "pencils",
+      "limits": [
+        6,
+        3
+      ],
+      "turns": [
+        "When packed to the limit, Claire's hetherun carries 3 pencils.",
+        "When packed to the limit, David's hetherun carries 6 pencils.",
+        "6 pencils is the wrong figure for the carrying capacity of David's hetherun.",
+        "Perhaps David's hetherun carries 6 pencils when packed to the limit.",
+        "As packed right now, David's hetherun carries 6 pencils.",
+        "What's the most pencils David's hetherun can carry?",
+        "What's the most pencils Claire's hetherun can carry?",
+        "What's the most pencils a hetherun can carry?"
+      ]
+    },
+    {
+      "people": [
+        "Amy",
+        "Lily"
+      ],
+      "name": "hondelip",
+      "unit": "cookies",
+      "limits": [
+        8,
+        6
+      ],
+      "turns": [
+        "Lily's hondelip holds 6 cookies and no more.",
+        "Amy's hondelip holds 8 cookies and no more.",
+        "I can rule out 8 cookies as the capacity of Amy's hondelip.",
+        "Amy's hondelip might hold 8 cookies and no more.",
+        "Amy's hondelip holds 8 cookies at the moment.",
+        "Exactly how many cookies fit in Amy's hondelip when it's full?",
+        "Exactly how many cookies fit in Lily's hondelip when it's full?",
+        "Exactly how many cookies fit in a hondelip when it's full?"
+      ]
+    },
+    {
+      "people": [
+        "Paul",
+        "Jane"
+      ],
+      "name": "hulberin",
+      "unit": "candles",
+      "limits": [
+        2,
+        5
+      ],
+      "turns": [
+        "5 candles fill Jane's hulberin to capacity.",
+        "2 candles fill Paul's hulberin to capacity.",
+        "It would be a mistake to put the capacity of Paul's hulberin at 2 candles.",
+        "I can't tell whether 2 candles would fill Paul's hulberin to capacity.",
+        "2 candles sit inside Paul's hulberin right now.",
+        "How many candles fill Paul's hulberin to capacity?",
+        "How many candles fill Jane's hulberin to capacity?",
+        "How many candles fill a hulberin to capacity?"
+      ]
+    },
+    {
+      "people": [
+        "Rose",
+        "Peter"
+      ],
+      "name": "hizzalon",
+      "unit": "cards",
+      "limits": [
+        9,
+        7
+      ],
+      "turns": [
+        "The limit for Peter's hizzalon is exactly 7 cards.",
+        "The limit for Rose's hizzalon is exactly 9 cards.",
+        "The limit for Rose's hizzalon is definitely not 9 cards.",
+        "The limit for Rose's hizzalon may or may not be 9 cards.",
+        "The count in Rose's hizzalon is currently 9 cards.",
+        "What's the limit on how many cards Rose's hizzalon can hold?",
+        "What's the limit on how many cards Peter's hizzalon can hold?",
+        "What's the limit on how many cards a hizzalon can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Mark",
+        "Helen"
+      ],
+      "name": "hunderay",
+      "unit": "oranges",
+      "limits": [
+        5,
+        3
+      ],
+      "turns": [
+        "In Helen's hunderay, a full load is 3 oranges.",
+        "In Mark's hunderay, a full load is 5 oranges.",
+        "A full load for Mark's hunderay isn't 5 oranges.",
+        "I couldn't say if a full load for Mark's hunderay is 5 oranges.",
+        "In Mark's hunderay, the current load is 5 oranges.",
+        "How many oranges make up a full load for Mark's hunderay?",
+        "How many oranges make up a full load for Helen's hunderay?",
+        "How many oranges make up a full load for a hunderay?"
+      ]
+    }
+  ]
+}

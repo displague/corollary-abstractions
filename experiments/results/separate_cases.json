@@ -1,0 +1,702 @@
+{
+  "be": [
+    {
+      "people": [
+        "Mia",
+        "Ben",
+        "Grace"
+      ],
+      "name": "belvarin",
+      "unit": "stones",
+      "limits": [
+        9,
+        6,
+        8,
+        3
+      ],
+      "turns": [
+        "Mia's belvarin has a capacity of exactly 9 stones.",
+        "When full, Ben's belvarin holds exactly 6 stones.",
+        "Grace's belvarin holds exactly 8 stones at most.",
+        "Mia's belvarin has a capacity of exactly 3 stones, Ben says as Grace listens.",
+        "Mia thinks Ben's belvarin has a capacity of exactly 3 stones while Grace sits nearby.",
+        "How many stones can Mia's belvarin hold at most?",
+        "What is the limit on the number of stones that fit in Ben's belvarin?",
+        "How many stones does it take to fill Grace's belvarin exactly?",
+        "How many stones can a belvarin hold at most?",
+        "The capacity of Mia's belvarin is not 3 stones.",
+        "I don't know if Mia's belvarin holds exactly 3 stones when full.",
+        "At the moment, Mia's belvarin contains 3 stones."
+      ]
+    },
+    {
+      "people": [
+        "Alice",
+        "Tom",
+        "Jacob"
+      ],
+      "name": "bromidan",
+      "unit": "coins",
+      "limits": [
+        8,
+        12,
+        9,
+        4
+      ],
+      "turns": [
+        "Alice's bromidan holds exactly 8 coins at most.",
+        "Exactly 12 coins fit in Tom's bromidan when it is full.",
+        "Jacob's bromidan holds exactly 9 coins when filled to capacity.",
+        "Pointing at Alice's bromidan while Jacob watches, Tom says its limit is exactly 4 coins.",
+        "Alice, standing next to Jacob, thinks the limit for Tom's bromidan is exactly 4 coins.",
+        "What is the largest number of coins that Alice's bromidan can hold?",
+        "How many coins can Tom's bromidan hold at most?",
+        "What is the limit on the number of coins that fit in Jacob's bromidan?",
+        "What is the capacity of a bromidan in coins?",
+        "It is false that Alice's bromidan holds exactly 4 coins when full.",
+        "I am unsure whether the capacity of Alice's bromidan is 4 coins.",
+        "I see exactly 4 coins in Alice's bromidan at the moment."
+      ]
+    },
+    {
+      "people": [
+        "Noah",
+        "Lucy",
+        "Sarah"
+      ],
+      "name": "bannorel",
+      "unit": "marbles",
+      "limits": [
+        5,
+        7,
+        10,
+        2
+      ],
+      "turns": [
+        "Noah's bannorel holds exactly 5 marbles when filled to capacity.",
+        "The limit for Lucy's bannorel is exactly 7 marbles.",
+        "The capacity of Sarah's bannorel is exactly 10 marbles.",
+        "As Sarah walks past Noah's bannorel, Lucy says it holds exactly 2 marbles when full.",
+        "As Sarah walks past, Noah thinks Lucy's bannorel holds exactly 2 marbles when full.",
+        "How many marbles fit in Noah's bannorel when it is full?",
+        "What is the largest number of marbles that Lucy's bannorel can hold?",
+        "How many marbles can Sarah's bannorel hold at most?",
+        "How many marbles fit in a bannorel when it is full?",
+        "Noah's bannorel does not have a capacity of 2 marbles.",
+        "I'm uncertain whether 2 marbles would fill Noah's bannorel exactly.",
+        "There are 2 marbles in Noah's bannorel right now."
+      ]
+    },
+    {
+      "people": [
+        "Ethan",
+        "Isla",
+        "Paul"
+      ],
+      "name": "burdavin",
+      "unit": "beads",
+      "limits": [
+        12,
+        9,
+        7,
+        5
+      ],
+      "turns": [
+        "The capacity of Ethan's burdavin is exactly 12 beads.",
+        "Isla's burdavin has room for exactly 9 beads and no more.",
+        "The most Paul's burdavin can hold is exactly 7 beads.",
+        "Isla says the capacity of Ethan's burdavin is exactly 5 beads as Paul listens in.",
+        "The capacity of Isla's burdavin is exactly 5 beads, Ethan thinks as Paul looks on.",
+        "What is the maximum number of beads that fit in Ethan's burdavin?",
+        "How many beads fit in Isla's burdavin when it is full?",
+        "What is the largest number of beads that Paul's burdavin can hold?",
+        "What is the maximum number of beads a burdavin can hold?",
+        "Ethan's burdavin does not hold exactly 5 beads when full.",
+        "I can't tell whether Ethan's burdavin has room for exactly 5 beads and no more.",
+        "Ethan's burdavin currently contains 5 beads."
+      ]
+    },
+    {
+      "people": [
+        "Kate",
+        "Henry",
+        "Ruby"
+      ],
+      "name": "boltrena",
+      "unit": "buttons",
+      "limits": [
+        6,
+        11,
+        8,
+        3
+      ],
+      "turns": [
+        "The most Kate's boltrena can hold is exactly 6 buttons.",
+        "Henry's boltrena has a capacity of exactly 11 buttons.",
+        "When full, Ruby's boltrena holds exactly 8 buttons.",
+        "Henry, with Ruby listening, says Kate's boltrena holds exactly 3 buttons at most.",
+        "Looking at Henry's boltrena beside Ruby, Kate thinks it holds exactly 3 buttons at most.",
+        "Exactly how many buttons can Kate's boltrena hold when full?",
+        "What is the maximum number of buttons that fit in Henry's boltrena?",
+        "How many buttons fit in Ruby's boltrena when it is full?",
+        "How many buttons does it take to fill a boltrena?",
+        "The limit for Kate's boltrena is not 3 buttons.",
+        "It is unclear whether Kate's boltrena has a capacity of 3 buttons.",
+        "Right now I count 3 buttons in Kate's boltrena."
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Emma",
+        "David"
+      ],
+      "name": "brindalo",
+      "unit": "pencils",
+      "limits": [
+        10,
+        8,
+        11,
+        6
+      ],
+      "turns": [
+        "When full, Jack's brindalo holds exactly 10 pencils.",
+        "Emma's brindalo holds exactly 8 pencils at most.",
+        "Exactly 11 pencils fit in David's brindalo when it is full.",
+        "While David waits nearby, Emma says the limit for Jack's brindalo is exactly 6 pencils.",
+        "While David waits beside Emma's brindalo, Jack thinks its limit is exactly 6 pencils.",
+        "What is the exact capacity of Jack's brindalo in pencils?",
+        "Exactly how many pencils can Emma's brindalo hold when full?",
+        "What is the maximum number of pencils that fit in David's brindalo?",
+        "How many pencils can a typical brindalo hold when full?",
+        "The capacity of Jack's brindalo is not 6 pencils.",
+        "I am not sure whether the limit for Jack's brindalo is 6 pencils.",
+        "Jack's brindalo has 6 pencils in it right now."
+      ]
+    },
+    {
+      "people": [
+        "Sam",
+        "Anna",
+        "George"
+      ],
+      "name": "bavelton",
+      "unit": "apples",
+      "limits": [
+        7,
+        10,
+        6,
+        4
+      ],
+      "turns": [
+        "Exactly 7 apples fit in Sam's bavelton when it is full.",
+        "Anna's bavelton holds exactly 10 apples when filled to capacity.",
+        "The limit for George's bavelton is exactly 6 apples.",
+        "The capacity of Sam's bavelton might be exactly 4 apples, Anna says within earshot of George.",
+        "Sam thinks the capacity of Anna's bavelton might be exactly 4 apples as George approaches.",
+        "How many apples does it take to fill Sam's bavelton exactly?",
+        "What is the exact capacity of Anna's bavelton in apples?",
+        "Exactly how many apples can George's bavelton hold when full?",
+        "How many apples can a bavelton hold at most?",
+        "It is false that Sam's bavelton holds exactly 4 apples when full.",
+        "I don't know if Sam's bavelton holds exactly 4 apples when full.",
+        "I count exactly 4 apples inside Sam's bavelton right now."
+      ]
+    },
+    {
+      "people": [
+        "Molly",
+        "Peter",
+        "Liam"
+      ],
+      "name": "beldorin",
+      "unit": "tiles",
+      "limits": [
+        9,
+        5,
+        7,
+        2
+      ],
+      "turns": [
+        "The limit for Molly's beldorin is exactly 9 tiles.",
+        "The capacity of Peter's beldorin is exactly 5 tiles.",
+        "Liam's beldorin has room for exactly 7 tiles and no more.",
+        "The limit for Molly's beldorin near Liam might be exactly 2 tiles, Peter says.",
+        "Molly, seated across from Liam, thinks the limit for Peter's beldorin might be exactly 2 tiles.",
+        "What is the limit on the number of tiles that fit in Molly's beldorin?",
+        "How many tiles does it take to fill Peter's beldorin exactly?",
+        "What is the exact capacity of Liam's beldorin in tiles?",
+        "What is the capacity of a beldorin in tiles?",
+        "Molly's beldorin does not have a capacity of 2 tiles.",
+        "I am unsure whether the capacity of Molly's beldorin is 2 tiles.",
+        "At the moment, Molly's beldorin contains 2 tiles."
+      ]
+    },
+    {
+      "people": [
+        "Ryan",
+        "Zoe",
+        "Ella"
+      ],
+      "name": "bravello",
+      "unit": "pins",
+      "limits": [
+        8,
+        11,
+        12,
+        5
+      ],
+      "turns": [
+        "Ryan's bravello has room for exactly 8 pins and no more.",
+        "The most Zoe's bravello can hold is exactly 11 pins.",
+        "Ella's bravello has a capacity of exactly 12 pins.",
+        "While Ella stands beside Ryan's bravello, Zoe says its capacity might be exactly 5 pins.",
+        "While Ella stands by, Ryan thinks the capacity of Zoe's bravello might be exactly 5 pins.",
+        "How many pins can Ryan's bravello hold at most?",
+        "What is the limit on the number of pins that fit in Zoe's bravello?",
+        "How many pins does it take to fill Ella's bravello exactly?",
+        "How many pins fit in a bravello when it is full?",
+        "Ryan's bravello does not hold exactly 5 pins when full.",
+        "I'm uncertain whether 5 pins would fill Ryan's bravello exactly.",
+        "I see exactly 5 pins in Ryan's bravello at the moment."
+      ]
+    },
+    {
+      "people": [
+        "Beth",
+        "Mark",
+        "Owen"
+      ],
+      "name": "bortilan",
+      "unit": "pebbles",
+      "limits": [
+        11,
+        6,
+        9,
+        3
+      ],
+      "turns": [
+        "Beth's bortilan has a capacity of exactly 11 pebbles.",
+        "When full, Mark's bortilan holds exactly 6 pebbles.",
+        "Owen's bortilan holds exactly 9 pebbles at most.",
+        "Mark says that Beth's bortilan might hold exactly 3 pebbles when full, with Owen listening nearby.",
+        "Mark's bortilan might hold exactly 3 pebbles when full, Beth thinks as Owen wanders over.",
+        "What is the largest number of pebbles that Beth's bortilan can hold?",
+        "How many pebbles can Mark's bortilan hold at most?",
+        "What is the limit on the number of pebbles that fit in Owen's bortilan?",
+        "What is the maximum number of pebbles a bortilan can hold?",
+        "The limit for Beth's bortilan is not 3 pebbles.",
+        "I can't tell whether Beth's bortilan has room for exactly 3 pebbles and no more.",
+        "There are 3 pebbles in Beth's bortilan right now."
+      ]
+    },
+    {
+      "people": [
+        "Lily",
+        "Joe",
+        "Olivia"
+      ],
+      "name": "brenovar",
+      "unit": "shells",
+      "limits": [
+        10,
+        7,
+        8,
+        4
+      ],
+      "turns": [
+        "Lily's brenovar holds exactly 10 shells at most.",
+        "Exactly 7 shells fit in Joe's brenovar when it is full.",
+        "Olivia's brenovar holds exactly 8 shells when filled to capacity.",
+        "Joe says, as Olivia looks on, that the capacity of Lily's brenovar might be exactly 4 shells.",
+        "The capacity of Joe's brenovar next to Olivia might be exactly 4 shells, Lily thinks.",
+        "How many shells fit in Lily's brenovar when it is full?",
+        "What is the largest number of shells that Joe's brenovar can hold?",
+        "How many shells can Olivia's brenovar hold at most?",
+        "How many shells does it take to fill a brenovar?",
+        "The capacity of Lily's brenovar is not 4 shells.",
+        "It is unclear whether Lily's brenovar has a capacity of 4 shells.",
+        "Lily's brenovar currently contains 4 shells."
+      ]
+    },
+    {
+      "people": [
+        "Dan",
+        "Amy",
+        "Luke"
+      ],
+      "name": "balveron",
+      "unit": "cards",
+      "limits": [
+        8,
+        9,
+        12,
+        6
+      ],
+      "turns": [
+        "Dan's balveron holds exactly 8 cards when filled to capacity.",
+        "The limit for Amy's balveron is exactly 9 cards.",
+        "The capacity of Luke's balveron is exactly 12 cards.",
+        "As Luke passes by, Amy says Dan's balveron might have a capacity of exactly 6 cards.",
+        "As Luke passes Amy's balveron, Dan thinks it might have a capacity of exactly 6 cards.",
+        "What is the maximum number of cards that fit in Dan's balveron?",
+        "How many cards fit in Amy's balveron when it is full?",
+        "What is the largest number of cards that Luke's balveron can hold?",
+        "How many cards can a typical balveron hold when full?",
+        "It is false that Dan's balveron holds exactly 6 cards when full.",
+        "I am not sure whether the limit for Dan's balveron is 6 cards.",
+        "Right now I count 6 cards in Dan's balveron."
+      ]
+    }
+  ],
+  "bf": [
+    {
+      "people": [
+        "Mia",
+        "Ben",
+        "Iris"
+      ],
+      "name": "felmorae",
+      "unit": "shells",
+      "limits": [
+        7,
+        5,
+        9,
+        3
+      ],
+      "turns": [
+        "Mia's felmorae has a maximum capacity of 7 shells.",
+        "The capacity of Ben's felmorae is exactly 5 shells.",
+        "Iris's felmorae has room for exactly 9 shells.",
+        "Ben, standing beside Iris, says Mia's felmorae has a capacity of exactly 3 shells.",
+        "With Iris nearby, Mia privately thinks Ben's felmorae has a capacity of 3 shells.",
+        "How many shells can Mia's felmorae hold at most?",
+        "What is the capacity of Ben's felmorae in shells?",
+        "How many shells fit in Iris's felmorae when full?",
+        "How many shells can a felmorae hold?",
+        "The capacity of Mia's felmorae isn't 3 shells.",
+        "I'm unsure whether Mia's felmorae has a capacity of 3 shells.",
+        "Mia's felmorae currently contains 3 shells."
+      ]
+    },
+    {
+      "people": [
+        "Luke",
+        "Emma",
+        "Scott"
+      ],
+      "name": "fandolin",
+      "unit": "buttons",
+      "limits": [
+        8,
+        10,
+        6,
+        4
+      ],
+      "turns": [
+        "Luke's fandolin has a capacity of 8 buttons.",
+        "When full, Emma's fandolin holds 10 buttons.",
+        "The most Scott's fandolin can hold is 6 buttons.",
+        "While Scott listens, Emma confidently says the capacity of Luke's fandolin is exactly 4 buttons.",
+        "Luke, seated near Scott, thinks Emma's fandolin has space for exactly 4 buttons.",
+        "What is the maximum number of buttons that fit in Luke's fandolin?",
+        "How many buttons does Emma's fandolin hold when full?",
+        "What is the capacity of Scott's fandolin in buttons?",
+        "How many buttons fit in a full fandolin?",
+        "Luke's fandolin does not have a capacity of 4 buttons.",
+        "It's unclear whether the limit for Luke's fandolin is 4 buttons.",
+        "Right now there are 4 buttons in Luke's fandolin."
+      ]
+    },
+    {
+      "people": [
+        "Ruby",
+        "Adam",
+        "Chloe"
+      ],
+      "name": "frindella",
+      "unit": "beads",
+      "limits": [
+        12,
+        9,
+        7,
+        5
+      ],
+      "turns": [
+        "The limit for Ruby's frindella is 12 beads.",
+        "Adam's frindella can hold exactly 9 beads at full capacity.",
+        "Chloe's frindella takes a maximum of 7 beads.",
+        "Adam quietly says Ruby's frindella beside Chloe has room for exactly 5 beads.",
+        "As Chloe watches, Ruby still thinks the capacity of Adam's frindella is 5 beads.",
+        "How many beads does Ruby's frindella hold at full capacity?",
+        "What's the limit in beads for Adam's frindella?",
+        "How many beads can fit in Chloe's frindella at most?",
+        "What is the capacity of a frindella in beads?",
+        "The limit for Ruby's frindella is not 5 beads.",
+        "I'm not certain that Ruby's frindella holds exactly 5 beads when full.",
+        "There are 5 beads inside Ruby's frindella at the moment."
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Rose",
+        "Henry"
+      ],
+      "name": "fosselbin",
+      "unit": "apples",
+      "limits": [
+        6,
+        8,
+        10,
+        2
+      ],
+      "turns": [
+        "When full, Jack's fosselbin holds exactly 6 apples.",
+        "Rose's fosselbin has room for exactly 8 apples.",
+        "The capacity of Henry's fosselbin is 10 apples.",
+        "With Henry looking on, Rose calmly says Jack's fosselbin holds exactly 2 apples when full.",
+        "Jack now thinks Rose's fosselbin next to Henry has a capacity of 2 apples.",
+        "How many apples can fit in Jack's fosselbin when full?",
+        "How many apples can Rose's fosselbin hold at most?",
+        "What's the capacity of Henry's fosselbin in apples?",
+        "How many apples does a fosselbin hold when full?",
+        "Jack's fosselbin doesn't have a capacity of 2 apples.",
+        "Whether Jack's fosselbin has a capacity of 2 apples is uncertain.",
+        "At present, Jack's fosselbin contains 2 apples."
+      ]
+    },
+    {
+      "people": [
+        "Alice",
+        "Sam",
+        "Nora"
+      ],
+      "name": "flevorin",
+      "unit": "coins",
+      "limits": [
+        10,
+        7,
+        11,
+        4
+      ],
+      "turns": [
+        "The capacity of Alice's flevorin is 10 coins.",
+        "Sam's flevorin fits a maximum of 7 coins.",
+        "Nora's flevorin holds exactly 11 coins at full capacity.",
+        "Sam, with Nora close by, says the limit for Alice's flevorin is 4 coins.",
+        "Standing near Nora, Alice still thinks Sam's flevorin holds exactly 4 coins when full.",
+        "What's the capacity of Alice's flevorin in coins?",
+        "How many coins fit in Sam's flevorin when full?",
+        "How many coins can Nora's flevorin hold at most?",
+        "How many coins can a flevorin hold at most?",
+        "4 coins is not the capacity of Alice's flevorin.",
+        "I'm not sure if the capacity of Alice's flevorin is 4 coins.",
+        "Alice's flevorin has 4 coins in it right now."
+      ]
+    },
+    {
+      "people": [
+        "Tom",
+        "Grace",
+        "Eric"
+      ],
+      "name": "fenwickle",
+      "unit": "marbles",
+      "limits": [
+        9,
+        6,
+        8,
+        3
+      ],
+      "turns": [
+        "Tom's fenwickle has space for exactly 9 marbles.",
+        "Grace's fenwickle holds up to 6 marbles.",
+        "Eric's fenwickle has a capacity of 8 marbles.",
+        "As Eric walks past, Grace clearly says Tom's fenwickle has a capacity of 3 marbles.",
+        "Tom, across the table from Eric, thinks the limit for Grace's fenwickle is 3 marbles.",
+        "How many marbles fit in Tom's fenwickle at full capacity?",
+        "What is the maximum number of marbles that Grace's fenwickle can hold?",
+        "How many marbles does Eric's fenwickle hold when full?",
+        "How many marbles fit in a fenwickle at full capacity?",
+        "The maximum for Tom's fenwickle isn't 3 marbles.",
+        "It's uncertain whether Tom's fenwickle holds exactly 3 marbles when full.",
+        "At the moment, 3 marbles are inside Tom's fenwickle."
+      ]
+    },
+    {
+      "people": [
+        "Ella",
+        "David",
+        "Leah"
+      ],
+      "name": "farlenna",
+      "unit": "pears",
+      "limits": [
+        5,
+        8,
+        7,
+        2
+      ],
+      "turns": [
+        "Ella's farlenna holds exactly 5 pears when full.",
+        "The limit for David's farlenna is 8 pears.",
+        "Leah's farlenna can hold a maximum of 7 pears.",
+        "David, leaning past Leah, says Ella's farlenna might have a capacity of 2 pears.",
+        "While Leah stands nearby, Ella privately thinks the limit for David's farlenna might be 2 pears.",
+        "How many pears can Ella's farlenna hold?",
+        "What's the maximum capacity of David's farlenna in pears?",
+        "How many pears fit in Leah's farlenna when full?",
+        "How many pears can fit in a full farlenna?",
+        "The capacity of Ella's farlenna is not 2 pears.",
+        "I'm unsure if 2 pears is the limit for Ella's farlenna.",
+        "Ella's farlenna contains 2 pears right now."
+      ]
+    },
+    {
+      "people": [
+        "Ryan",
+        "Lucy",
+        "Max"
+      ],
+      "name": "flinteron",
+      "unit": "stamps",
+      "limits": [
+        11,
+        12,
+        8,
+        6
+      ],
+      "turns": [
+        "The maximum capacity of Ryan's flinteron is 11 stamps.",
+        "Lucy's flinteron has space for exactly 12 stamps.",
+        "At full capacity, Max's flinteron holds 8 stamps.",
+        "With Max in earshot, Lucy hesitantly says the capacity of Ryan's flinteron might be 6 stamps.",
+        "Ryan now thinks Lucy's flinteron near Max might hold exactly 6 stamps when full.",
+        "What is the capacity of Ryan's flinteron in stamps?",
+        "How many stamps can fit in Lucy's flinteron at most?",
+        "How many stamps does Max's flinteron hold at full capacity?",
+        "How many stamps does a full flinteron hold?",
+        "Ryan's flinteron does not have a capacity of 6 stamps.",
+        "It's unclear whether the capacity of Ryan's flinteron is 6 stamps.",
+        "There are currently 6 stamps in Ryan's flinteron."
+      ]
+    },
+    {
+      "people": [
+        "Claire",
+        "Owen",
+        "Lily"
+      ],
+      "name": "falmorin",
+      "unit": "pencils",
+      "limits": [
+        8,
+        9,
+        12,
+        5
+      ],
+      "turns": [
+        "Claire's falmorin holds a maximum of 8 pencils.",
+        "Owen's falmorin holds exactly 9 pencils when full.",
+        "Lily's falmorin has room for exactly 12 pencils.",
+        "Owen softly says the capacity of Claire's falmorin next to Lily might be 5 pencils.",
+        "Claire, sitting beside Lily, thinks Owen's falmorin might have room for exactly 5 pencils.",
+        "How many pencils fit in Claire's falmorin when full?",
+        "What's the capacity of Owen's falmorin in pencils?",
+        "How many pencils can Lily's falmorin hold at most?",
+        "How many pencils can a falmorin hold when full?",
+        "The limit for Claire's falmorin isn't 5 pencils.",
+        "I am uncertain whether Claire's falmorin has a capacity of 5 pencils.",
+        "Right now, Claire's falmorin has 5 pencils inside it."
+      ]
+    },
+    {
+      "people": [
+        "Ethan",
+        "Jane",
+        "Peter"
+      ],
+      "name": "findalot",
+      "unit": "cookies",
+      "limits": [
+        7,
+        10,
+        6,
+        3
+      ],
+      "turns": [
+        "Ethan's findalot can hold up to 7 cookies.",
+        "Jane's findalot has a capacity of exactly 10 cookies.",
+        "Peter's findalot holds 6 cookies when full.",
+        "While Peter waits nearby, Jane quietly says Ethan's findalot might hold exactly 3 cookies when full.",
+        "With Peter at the table, Ethan still thinks the capacity of Jane's findalot might be 3 cookies.",
+        "What is the limit for Ethan's findalot in cookies?",
+        "How many cookies can Jane's findalot hold when full?",
+        "How many cookies fit in Peter's findalot at most?",
+        "What is the capacity of a findalot in cookies?",
+        "3 cookies is not the limit for Ethan's findalot.",
+        "I don't know whether Ethan's findalot holds exactly 3 cookies when full.",
+        "Ethan's findalot currently has 3 cookies in it."
+      ]
+    },
+    {
+      "people": [
+        "Holly",
+        "James",
+        "Eve"
+      ],
+      "name": "frostella",
+      "unit": "pebbles",
+      "limits": [
+        10,
+        6,
+        9,
+        4
+      ],
+      "turns": [
+        "Holly's frostella has a capacity of exactly 10 pebbles.",
+        "James's frostella holds 6 pebbles at full capacity.",
+        "The limit for Eve's frostella is 9 pebbles.",
+        "James, just behind Eve, says the limit for Holly's frostella might be 4 pebbles.",
+        "As Eve looks on, Holly now thinks James's frostella might have a capacity of 4 pebbles.",
+        "How many pebbles does Holly's frostella hold at full capacity?",
+        "How many pebbles can James's frostella hold at most?",
+        "How many pebbles can fit in Eve's frostella when full?",
+        "How many pebbles fit in a frostella when full?",
+        "Holly's frostella doesn't have a capacity of 4 pebbles.",
+        "I'm not sure whether the limit for Holly's frostella is 4 pebbles.",
+        "At the moment there are 4 pebbles in Holly's frostella."
+      ]
+    },
+    {
+      "people": [
+        "George",
+        "Kate",
+        "Paul"
+      ],
+      "name": "fendoria",
+      "unit": "oranges",
+      "limits": [
+        9,
+        11,
+        7,
+        2
+      ],
+      "turns": [
+        "George's fendoria has room for exactly 9 oranges.",
+        "The capacity of Kate's fendoria is 11 oranges.",
+        "Paul's fendoria holds a maximum of 7 oranges.",
+        "As Paul sits nearby, Kate cautiously says George's fendoria might have room for exactly 2 oranges.",
+        "George, standing opposite Paul, thinks the capacity of Kate's fendoria might be 2 oranges.",
+        "How many oranges fit in George's fendoria at most?",
+        "How many oranges does Kate's fendoria hold when full?",
+        "What is the capacity of Paul's fendoria in oranges?",
+        "How many oranges does a fendoria hold at full capacity?",
+        "The capacity of George's fendoria isn't 2 oranges.",
+        "It is uncertain whether the capacity of George's fendoria is 2 oranges.",
+        "George's fendoria contains 2 oranges at present."
+      ]
+    }
+  ]
+}

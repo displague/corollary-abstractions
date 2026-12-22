@@ -34,12 +34,18 @@ or commit history. Each item names the evidence that motivated it.
   any marks and eight with the marks shifted. Eight earlier
   edit conversations regressed. [Fallback](DESIGN-speaker-fallback.md)
   recovered those eight but attributed four fresh reports
-  to bystanders. Test the learned vote before the panel
-  discards readings. Preserve all other confidence checks.
+  to bystanders. [Separate voting](DESIGN-separate-vote.md)
+  gained five chats but attributed six more reports to the
+  bystander. Test intervening names against equal-length
+  modifiers and the same names outside the main clause.
   Measure claim recovery separately from word location and
   test natural replies to questions. Count attributions after
   failed checks and potential writes on AZ10's “nowhere near”
   denial, AY10 and AZ2/11/12.
+- **NEXT — save the right quantity.** Five BE/BF observations
+  became invented answers, including the stones currently in
+  Mia's belvarin. Test frozen definition readers on personal
+  claims. Recheck all AF/AG edits and both old and new facts.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but
