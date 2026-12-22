@@ -15,9 +15,9 @@ from concepts import LIMIT
 from relation_types import NUMERALS
 
 
-def prepare(rows, arm, device):
+def prepare(rows, arm, device, *, markers=MARKERS):
     words = {w for t, *_ in rows for w in t
-             if w not in MARKERS and not w.isdecimal() and w not in NUMERALS}
+             if w not in markers and not w.isdecimal() and w not in NUMERALS}
     vocab = {} if arm == "plain" else {"<item>": 4, "<unit>": 5}
     vocab.update({w: i for i, w in enumerate(sorted(words), len(vocab)+4)})
     data = {}

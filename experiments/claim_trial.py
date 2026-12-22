@@ -27,10 +27,10 @@ REPORT = ROOT / "claim_trial.json"
 MISSED = "e6 e8 e10 e13 f1 f3 f5 f6 f7 f12 f14 f15".split()
 
 
-def audit(groups, vocab):
-    if set(groups) != set("jkl") or len(groups["l"]) != 12:
-        raise ValueError("Expected two dialogue sets and twelve speaker pairs")
-    train = {tokens for tokens, *_ in examples(paired=True)}
+def audit(groups, vocab, *, training=None, letters="jkl", pairs=12):
+    if set(groups) != set(letters) or len(groups[letters[-1]]) != pairs:
+        raise ValueError("Unexpected dialogue or speaker sets")
+    train = {tokens for tokens, *_ in (examples(paired=True) if training is None else training)}
 
     def key(tokens, name, unit):
         return tuple(map(tuple, encode(tokens, vocab, name, unit)))
@@ -38,7 +38,7 @@ def audit(groups, vocab):
     masked = {key(t, "ziv", "pebs") for t in train}
     counts = Counter()
     for group, rows in groups.items():
-        if group != "l":
+        if group != letters[-1]:
             if Counter(c["op"] for c in rows) != dict.fromkeys(CONDITIONS, 2):
                 raise ValueError("Unbalanced conditions")
             kinds = Counter(t["kind"] for c in rows for t in c["contrasts"])
@@ -46,7 +46,7 @@ def audit(groups, vocab):
                 raise ValueError(f"Unexpected contrasts {kinds}")
         for c in rows:
             counts["terms_in_vocab"] += sum(c[k] in vocab for k in ("name", "label"))
-            if group == "l":
+            if group == letters[-1]:
                 a, b = [s.lower() for s in c["speakers"]]
                 if (len(c["turns"]) != 2 or a == b or len({
                         tokenize(t).index(a) < tokenize(t).index(b) for t in c["turns"]}) != 1):

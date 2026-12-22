@@ -44,3 +44,23 @@ SHA-256 of the original M, N and P bytes before opening, respectively
 `cabdbf3d9cc98484c8dd093d4fbb5781056398f825ceddf21cddc8bdf4915d8f`
 `2160e024dde0e4f39d7c49e7c116535a7816914b4891fd94cd29f15b9f288bad`
 `cdc849dd9faade0c66cf47290b1b2a98f67e931eb0d15d93dd7255ccd70c6727`
+
+## Decision before opening M, N and P
+
+Nominate the units panel. On J/K the context panel learned 32/36
+supplied rules and completed 19 scripts but gave one wrong answer.
+Adding competing units yielded 29/36 supplied and 17 complete with
+no wrong rule. Both prevented the two observed false writes. On L,
+context scored 6/12 speaker pairs and units 9/12. Both preserved all
+51 old A/B/E/F successes and all 12 target rule readings. Units
+missed K4, previously correct. This is a known development loss.
+
+Use the existing replacement policy, with a budget of 300,000
+parameters for three claim readers and 25 ms p95 for warm rule
+turns through Chat. Protect the 51 completed A/B/E/F scripts,
+12 target rules, prior term outcomes and no new development writes.
+On M/N/P compare exact supplied rules and speaker pairs, completed
+scripts and unsupported writes. Also require no more wrong live
+answers, more strict pairs and more completions before switching.
+Keep the original panel available. Report unit errors separately.
+Fix the comparison before opening the files.

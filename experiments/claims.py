@@ -32,11 +32,13 @@ class Interpretation:
 def register(registry, results, *, default="paired"):
     def factory(name):
         from claim_reader import Panel
-        folder = "claim-readers" if name == "initial" else "claim-pairs"
+        folder = {"initial": "claim-readers", "units": "claim-units",
+                  "context": "claim-context"}.get(name, "claim-pairs")
         arm = name if name in ("plain", "pool") else "marked"
         return Panel(results / folder, arm)
 
-    for name in sorted(("initial", "paired", "plain", "pool"), key=lambda n: n != default):
+    names = ("initial", "paired", "plain", "pool", "units", "context")
+    for name in sorted(names, key=lambda n: n != default):
         registry.register("claims", 1, name, lambda name=name: factory(name))
 
 
