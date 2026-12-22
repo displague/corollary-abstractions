@@ -45,12 +45,20 @@ versus 14, completed 21 chats versus 11 and made two unsupported
 writes versus five on 72 alternatives. It lost two older scripts
 and treated observed contents as a capacity. Keep checked active.
 
-**Next.** Compare a protected composition of the two readers and
-a learned distinction between actual contents, a capacity limit
-and a reported or hypothetical limit. Test identical quantities
-in all roles with new authors. Preserve A6, B6, C/23 and the twelve
-old rule recoveries. Distinguish a time, location, owner or document
-from the subject of a naming action.
+**Capacity scope measured, replacement withheld.** On [X/Y](DESIGN-limits.md)
+the combined readers with either learned gate reached 22/36
+definitions and 11 complete scripts versus 12 and five. They
+rejected all 144 alternatives, preserved A6, B6 and the 12 rules
+and rejected C/23. Both failed all 24 Z pairs with matched words.
+Both reached 17/22 binary pairs when given the relevant sentence.
+
+**Next.** Teach the reader to link a claim to a particular quantity.
+Compare learned selection of the relevant words with the same frozen
+readers given the whole turn or an annotated clause. Test whether
+moving a denial, uncertainty or speaker changes the right fact. Include
+within-sentence conjunctions, paired statements and unrelated details
+that occur before or after the claim. Require safe teaching and exact
+answers. Keep checked active and preserve the earlier speaker tests.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

@@ -5,6 +5,20 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — attaching a qualification to the right fact.** On
+  [matched Z pairs](DESIGN-limits.md) both new capacity classifiers
+  failed all 24 pairs. They refused every direct introduction. Hand
+  selection of the relevant sentence led to 17/22 correct binary
+  pairs but only ten safe definitions. Learn which words describe
+  the amount and which modify some other property. Compare with
+  unconditional refusal, bag, whole-turn and supplied boundaries.
+  Require fresh equal-word pairs and new end-to-end chats. Hold out
+  clause order and verbs. Test the error that let Nina teach a limit
+  on Z8 and the reversed interpretation of negation on Z9.
+- **PARTIAL — capacity checkpoints.** Verified the six new fits and
+  18 dependencies in local `corollary-limit-readers.zip`. SHA-256
+  `10f4fe7c7b8b9ae97d02ce300b5527266114b43d617aa71179a8ae03bd78bf1d`.
+
 - **PARTIAL — roles and sources.** In the [source trial](DESIGN-claim-context.md)
   seven of 36 named reports became user rules. The existing tokenizer
   lowercases names. [The comparison](DESIGN-speaker-case.md) kept
@@ -20,9 +34,10 @@ or commit history. Each item names the evidence that motivated it.
   reached 27/36 correct definitions on V/W. A stricter panel reached
   21 and 26 after full restatements. The strongest panel still adopted
   “mistake” and “handbook” in W8 and W9 and interpreted “I can see
-  six carrots inside that vemlud” as a capacity. Recover earlier A6
-  and B6 without admitting C/23. Test capacity versus occupancy and
-  reported speech before replacing the current binding.
+  six carrots inside that vemlud” as a capacity. The [scope study](DESIGN-limits.md)
+  preserved A6 and B6 without admitting C/23. Y18 still bound the
+  word “trays” to the name and Y6 used “category” as the label.
+  Measure exact addresses separately from adoption.
 - **PARTIAL — introduction checkpoints.** The local
   `corollary-intro-readers.zip` contains the twelve new fits and
   15 frozen dependencies. All 27 members matched the recorded trial.

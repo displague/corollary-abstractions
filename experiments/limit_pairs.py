@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import re
 from unittest.mock import patch
 
 import torch
@@ -26,7 +27,26 @@ CASES = ROOT/"limit_pairs_cases.json"
 REPORT = ROOT/"limit_pairs.json"
 
 
-def audit(cases, vocab):
+def supplied(cases):
+    """Manually annotated sentence indices in Z order. Never used in chat."""
+    selections = ("11", "11", "12", "12", "21", "21", "22", "22",
+                  None, "11", "12", "12", "21", "21", None, "22",
+                  "11", "11", "12", "12", "21", "21", "22", "22")
+    rows = []
+    for case, pair in zip(cases, selections, strict=True):
+        if pair is None:
+            continue
+        row = case.copy()
+        for field, index in zip(("teach", "contrast"), pair, strict=True):
+            sentences = re.split(r"(?<=[.?!]) +", row[field])
+            if len(sentences) != 2:
+                raise ValueError("Expected two sentences for supplied boundaries")
+            row[field] = sentences[int(index)-1]
+        rows.append(row)
+    return rows
+
+
+def audit(cases, vocab, *, aided=False):
     if (len({c["name"] for c in cases}) != 24 or
             Counter(c["kind"] for c in cases) != dict.fromkeys(("report", "deny", "hypothetical"), 8)):
         raise ValueError("Expected 24 distinct pairs in three groups")
@@ -49,6 +69,15 @@ def audit(cases, vocab):
         counts["earlier_name"] += i < j
         counts["later_name"] += i > j
         counts["same_position"] += i == j
+    if aided:
+        for c in supplied(cases):
+            for field in ("teach", "contrast"):
+                t = read_turn(c[field])
+                if (not t or [n for i, n in t.quantities] != [c["capacity"]]
+                        or any(t.tokens.count(c[k]) != 1 for k in ("name", "unit"))):
+                    raise ValueError(f"Missing supplied fields for {c['name']}")
+                counts["aided_verbatim"] += t.tokens in train
+                counts["aided_masked"] += tuple(encode(t.tokens, vocab)[0]) in masked
     return dict(counts)
 
 
@@ -86,7 +115,7 @@ def measure(make, models, cases):
     return dict(counts=dict(counts), rows=rows)
 
 
-def run(cases):
+def run(cases, *, aided=False):
     hashes = json.loads(PRIOR.read_bytes())["hashes"]
     for name, digest in hashes.items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest() != digest:
@@ -102,7 +131,9 @@ def run(cases):
     nets = [n for p in (base, rules, claims, guard, replay) for n in p.models]
     nets.extend(n for models in panels.values() for n in models)
     before = [state(n) for n in nets]
-    report = dict(hashes=hashes, audit=audit(cases, panels["ordered"][0].vocab), scores={})
+    report = dict(hashes=hashes, audit=audit(cases, panels["ordered"][0].vocab, aided=aided), scores={})
+    if aided:
+        cases = report["supplied"] = supplied(cases)
     print(report["audit"])
     panels.update({f"{k}-{s}": [m] for k, models in panels.items()
                    for s, m in zip(SEEDS, models, strict=True)})
@@ -124,19 +155,21 @@ def main():
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument("--write", action="store_true")
     flags.add_argument("--check", action="store_true")
+    parser.add_argument("--supplied", action="store_true", help="Use annotated sentences only")
     args = parser.parse_args()
+    output = REPORT.with_name("limit_supplied.json") if args.supplied else REPORT
     torch.set_num_threads(1)
     text = CASES.read_text(encoding="utf-8")
     with patch("socket.socket.connect", side_effect=AssertionError("Network")), \
             patch("local_dialogue.request", side_effect=AssertionError("Local generation")), \
             patch("torch.Tensor.backward", side_effect=AssertionError("Training")):
-        report = run(json.loads(text))
+        report = run(json.loads(text), aided=args.supplied)
     report["cases_sha256_lf"] = hashlib.sha256(text.encode()).hexdigest()
     encoded = json.dumps(report, sort_keys=True, separators=(",", ":"))+"\n"
     if args.write:
-        with REPORT.open("xb") as f:
+        with output.open("xb") as f:
             f.write(encoded.encode())
-    if args.check and REPORT.read_text(encoding="utf-8") != encoded:
+    if args.check and output.read_text(encoding="utf-8") != encoded:
         raise SystemExit("Scope pair results changed")
 
 

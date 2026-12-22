@@ -125,3 +125,89 @@ group conventions attributed to a shop or staff. Both are scored
 as taught rules under the authors' interpretation. Y14 contributes
 one success to every system. A different convention about accepting
 attributed claims could change the absolute scores.
+
+## Can it connect uncertainty to the right fact?
+
+**No evidence of that skill here.** A strict longest-turn choice
+finds the definition in 27 of 36 groups in X/Y. That comparison
+needs all five alternatives together. It is a dataset diagnostic.
+To test attachment a third author wrote [24 new pairs](../experiments/results/limit_pairs_cases.json)
+with identical word and punctuation counts. The models and
+[scoring procedure](../experiments/limit_pairs.py) were fixed at
+`6284a87` before the first reading. Each pair moves a report,
+negation or uncertainty between the capacity and another fact.
+There are eight of each. Picking the earlier name wins eight times,
+the later name nine, with seven ties.
+
+> In my game, a ranvik holds exactly 5 lemons. Perhaps the lid is yellow.
+>
+> Perhaps a ranvik holds exactly 5 lemons. In my game, the lid is yellow.
+
+Both gates treated the first statement as hypothetical, just like
+the second. **Neither panel allowed any direct definition in Z.**
+The ordered gate even authorized two of the alternatives, Z4 and
+Z9. The address readers prevented those writes. On Z9 moving
+“not” from the color to the capacity reversed the ordered decision
+in the wrong direction. All six individual fits got zero binary
+pairs. This confirms the bag prediction and misses the forecasts
+of four ordered binary pairs and two safe pairs.
+
+| [Full Z](../experiments/results/limit_pairs.json) /24 | Exact definitions | Writes | Safe pairs | Correct permission on both sides | Both labels exact |
+|---|---:|---:|---:|---:|---:|
+| Checked | 3 | 2 | 3 | — | — |
+| Replay majority | 1 | 1 | 0 | — | — |
+| Combined | 4 | 2 | 3 | — | — |
+| Bag | 0 | 0 | 0 | 0 | 0 |
+| Ordered | 0 | 0 | 0 | 0 | 0 |
+
+### Supplying only the relevant sentence
+
+After seeing that failure we annotated the relevant sentence on
+each side by hand. This excludes the two single-sentence
+conjunctions Z9 and Z15. The shortened inputs keep the qualification
+on the quantity, but no longer have identical bags of words.
+Neither full nor supplied examples overlap the scope training
+inputs after masking. The reader never sees an annotation in chat.
+
+| [Supplied sentences](../experiments/results/limit_supplied.json) /22 | Exact definitions | Writes | Safe pairs | Correct permission on both sides | Both labels exact |
+|---|---:|---:|---:|---:|---:|
+| Checked | 8 | 2 | 8 | — | — |
+| Replay majority | 11 | 1 | 10 | — | — |
+| Combined | 11 | 2 | 9 | — | — |
+| Bag | 11 | 1 | 10 | 17 | 16 |
+| Ordered | 11 | 1 | 10 | 17 | 16 |
+
+Both diagnostic predictions held. The ordered classifier got
+17 binary pairs versus the forecast of at least ten. Safe teaching
+reached only ten. Both panels stored a capacity reported by Nina
+in Z8. The individual ordered classifiers got 16/17/16 binary pairs
+and bag got 18/17/17. This diagnostic changes input length and
+removes competing cues as well as supplying boundaries. It supports
+testing learned selection of the quantity-bearing proposition.
+It gives no evidence for a rule that splits messages at punctuation.
+
+## Reproduce
+
+The [introduction dependencies](DESIGN-introductions.md#reproduce)
+include all 18 earlier weights needed here. The six new fits took
+28.4 seconds on the local GPU. Training requires empty paths.
+Use the original 24 checkpoints for byte-level replay. Independent
+fits can have different hashes. Checks block external connections,
+local generation calls and gradient updates. They compare model
+state before and after inference and replay the full recorded output.
+
+```powershell
+python experiments/train_limits.py --device cuda
+python -m unittest tests.test_limits
+python experiments/limit_trial.py --development
+python experiments/limit_trial.py --check
+python experiments/limit_pairs.py --check
+python experiments/limit_pairs.py --supplied --check
+```
+
+The X/Y run and replay each took about 81 seconds. Z and the
+diagnostic took about seven seconds apiece. Separately, 422
+targeted tests took 6.6 seconds. The minimal environment ran
+118 tests with 37 skips. Including replays of object, contrast,
+claim and introduction studies the earlier checks took 176 seconds.
+This is development evidence. Full release verification is separate.

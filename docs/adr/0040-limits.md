@@ -96,3 +96,18 @@ not count as a success. No training from these tests.
 
 Original Z SHA-256
 `06b36c301a17d01184ff5836b0757f77a53b97479d9740f4e7792ea6547aec27`.
+
+## Diagnostic after Z
+
+The ordered and bag panels both got zero of 24 safe pairs.
+Use human-supplied sentence boundaries to localize the failure.
+For Z1–8, Z10–14 and Z16–24 one complete sentence on each side
+expresses the candidate fact. Supply only that sentence on each
+side, retaining its original attribution or qualifications. Leave
+out the two within-sentence conjunctions. This changes the task
+and breaks the equal-bag control. It is neither a new blind test
+nor a proposed chat heuristic.
+
+Predict at least ten ordered binary pairs with this aid and fewer
+safe teaching pairs than binary pairs, because introductions also
+need exact addresses. Preserve every original outcome.

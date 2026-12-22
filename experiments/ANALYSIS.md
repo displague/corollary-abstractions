@@ -1,3 +1,15 @@
+# December 22, 2026 UTC — Which fact is uncertain?
+
+In [X/Y](results/limit_trial.json), the two capacity gates produced
+identical chat results, 22/36 definitions, 11 complete scripts and
+zero writes on 144 alternatives. Checked reached 12, five and 11
+respectively. In [Z](results/limit_pairs.json), all six individual
+fits and both panels failed all 24 matched scope pairs. With
+[supplied sentences](results/limit_supplied.json), both panels got
+17/22 binary decisions right on both sides and safely taught ten.
+The [study](../docs/DESIGN-limits.md) records the negative result,
+the errors hidden by other modules and the unchanged chat default.
+
 # December 22, 2026 UTC — Definitions and clarification
 
 On [V/W](results/intro_trial.json) the nominated ordered reader

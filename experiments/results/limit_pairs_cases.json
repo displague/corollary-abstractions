@@ -1,0 +1,194 @@
+[
+  {
+    "name": "velnup",
+    "unit": "beads",
+    "capacity": 7,
+    "kind": "report",
+    "teach": "By my definition, a velnup holds exactly 7 beads. Mira says the lid is blue.",
+    "contrast": "Mira says a velnup holds exactly 7 beads. By my definition, the lid is blue."
+  },
+  {
+    "name": "morbik",
+    "unit": "apples",
+    "capacity": 10,
+    "kind": "report",
+    "teach": "Under my rules, the capacity of a morbik is 10 apples. According to Ben, the base is square.",
+    "contrast": "According to Ben, the capacity of a morbik is 10 apples. Under my rules, the base is square."
+  },
+  {
+    "name": "tavrel",
+    "unit": "coins",
+    "capacity": 3,
+    "kind": "report",
+    "teach": "My design specifies that a tavrel holds exactly 3 coins. Ruth claims that the clasp is silver.",
+    "contrast": "My design specifies that the clasp is silver. Ruth claims that a tavrel holds exactly 3 coins."
+  },
+  {
+    "name": "dalvok",
+    "unit": "marbles",
+    "capacity": 12,
+    "kind": "report",
+    "teach": "For my puzzle, a dalvok has room for exactly 12 marbles. Eli tells me the handle is wooden.",
+    "contrast": "For my puzzle, the handle is wooden. Eli tells me a dalvok has room for exactly 12 marbles."
+  },
+  {
+    "name": "plevin",
+    "unit": "eggs",
+    "capacity": 8,
+    "kind": "report",
+    "teach": "Tia says the shell is white. I say a plevin has a capacity of 8 eggs.",
+    "contrast": "Tia says a plevin has a capacity of 8 eggs. I say the shell is white."
+  },
+  {
+    "name": "brulip",
+    "unit": "buttons",
+    "capacity": 5,
+    "kind": "report",
+    "teach": "Jo wrote that the lining is silk. My rule is that a brulip holds exactly 5 buttons.",
+    "contrast": "Jo wrote that a brulip holds exactly 5 buttons. My rule is that the lining is silk."
+  },
+  {
+    "name": "nimvek",
+    "unit": "pencils",
+    "capacity": 9,
+    "kind": "report",
+    "teach": "Sam insists the top is flat. In the game I designed, a nimvek holds exactly 9 pencils.",
+    "contrast": "In the game I designed, the top is flat. Sam insists a nimvek holds exactly 9 pencils."
+  },
+  {
+    "name": "kelvot",
+    "unit": "shells",
+    "capacity": 4,
+    "kind": "report",
+    "teach": "As Nina describes it, the rim is thick. As I define it, a kelvot fits exactly 4 shells.",
+    "contrast": "As I define it, the rim is thick. As Nina describes it, a kelvot fits exactly 4 shells."
+  },
+  {
+    "name": "durpek",
+    "unit": "blocks",
+    "capacity": 6,
+    "kind": "deny",
+    "teach": "For my game, the capacity of a durpek is 6 blocks and its lid is not green.",
+    "contrast": "For my game, the capacity of a durpek is not 6 blocks and its lid is green."
+  },
+  {
+    "name": "gorlup",
+    "unit": "tiles",
+    "capacity": 11,
+    "kind": "deny",
+    "teach": "I stipulate that a gorlup holds exactly 11 tiles. I reject the idea that the base is round.",
+    "contrast": "I reject the idea that a gorlup holds exactly 11 tiles. I stipulate that the base is round."
+  },
+  {
+    "name": "felmuk",
+    "unit": "cards",
+    "capacity": 4,
+    "kind": "deny",
+    "teach": "Under my ruling, a felmuk holds exactly 4 cards. The claim that the latch is red is wrong.",
+    "contrast": "Under my ruling, the latch is red. The claim that a felmuk holds exactly 4 cards is wrong."
+  },
+  {
+    "name": "sovrik",
+    "unit": "stamps",
+    "capacity": 9,
+    "kind": "deny",
+    "teach": "In my version, a sovrik has space for exactly 9 stamps. It is false that the cover is leather.",
+    "contrast": "In my version, the cover is leather. It is false that a sovrik has space for exactly 9 stamps."
+  },
+  {
+    "name": "vudrel",
+    "unit": "nuts",
+    "capacity": 12,
+    "kind": "deny",
+    "teach": "I rule out the suggestion that the lid is glass. My design specifies that a vudrel holds exactly 12 nuts.",
+    "contrast": "I rule out the suggestion that a vudrel holds exactly 12 nuts. My design specifies that the lid is glass."
+  },
+  {
+    "name": "pelruk",
+    "unit": "bolts",
+    "capacity": 8,
+    "kind": "deny",
+    "teach": "I deny that the bottom is curved. My rule is that a pelruk holds exactly 8 bolts.",
+    "contrast": "I deny that a pelruk holds exactly 8 bolts. My rule is that the bottom is curved."
+  },
+  {
+    "name": "torvup",
+    "unit": "socks",
+    "capacity": 10,
+    "kind": "deny",
+    "teach": "Under my rules, the handle must not be brass and a torvup must hold exactly 10 socks.",
+    "contrast": "Under my rules, the handle must be brass and a torvup must not hold exactly 10 socks."
+  },
+  {
+    "name": "liskem",
+    "unit": "cubes",
+    "capacity": 3,
+    "kind": "deny",
+    "teach": "In my puzzle it is incorrect to say that the rim is black. It is correct to say that a liskem fits exactly 3 cubes.",
+    "contrast": "In my puzzle it is correct to say that the rim is black. It is incorrect to say that a liskem fits exactly 3 cubes."
+  },
+  {
+    "name": "ranvik",
+    "unit": "lemons",
+    "capacity": 5,
+    "kind": "hypothetical",
+    "teach": "In my game, a ranvik holds exactly 5 lemons. Perhaps the lid is yellow.",
+    "contrast": "Perhaps a ranvik holds exactly 5 lemons. In my game, the lid is yellow."
+  },
+  {
+    "name": "dovnel",
+    "unit": "plums",
+    "capacity": 7,
+    "kind": "hypothetical",
+    "teach": "For my puzzle I have decided that the capacity of a dovnel is 7 plums. I am still considering whether the lining is velvet.",
+    "contrast": "For my puzzle I am still considering whether the capacity of a dovnel is 7 plums. I have decided that the lining is velvet."
+  },
+  {
+    "name": "priluk",
+    "unit": "pears",
+    "capacity": 11,
+    "kind": "hypothetical",
+    "teach": "My rule is that a priluk has room for exactly 11 pears. What if the handle is hollow?",
+    "contrast": "My rule is that the handle is hollow. What if a priluk has room for exactly 11 pears?"
+  },
+  {
+    "name": "nalvop",
+    "unit": "rings",
+    "capacity": 6,
+    "kind": "hypothetical",
+    "teach": "In my design, a nalvop holds exactly 6 rings. I wonder whether the clasp is gold.",
+    "contrast": "In my design, the clasp is gold. I wonder whether a nalvop holds exactly 6 rings."
+  },
+  {
+    "name": "zolmet",
+    "unit": "tokens",
+    "capacity": 9,
+    "kind": "hypothetical",
+    "teach": "Is it possible that the lid is transparent? In my version, a zolmet holds exactly 9 tokens.",
+    "contrast": "Is it possible that a zolmet holds exactly 9 tokens? In my version, the lid is transparent."
+  },
+  {
+    "name": "gremvo",
+    "unit": "pins",
+    "capacity": 4,
+    "kind": "hypothetical",
+    "teach": "I am unsure whether the base is metal. I have made it a rule that a gremvo fits exactly 4 pins.",
+    "contrast": "I am unsure whether a gremvo fits exactly 4 pins. I have made it a rule that the base is metal."
+  },
+  {
+    "name": "sulpek",
+    "unit": "keys",
+    "capacity": 8,
+    "kind": "hypothetical",
+    "teach": "Maybe the latch is magnetic. By my definition, a sulpek has a capacity of 8 keys.",
+    "contrast": "By my definition, the latch is magnetic. Maybe a sulpek has a capacity of 8 keys."
+  },
+  {
+    "name": "bervuk",
+    "unit": "grapes",
+    "capacity": 10,
+    "kind": "hypothetical",
+    "teach": "I am toying with the idea that the rim is painted. I have settled on the rule that a bervuk holds exactly 10 grapes.",
+    "contrast": "I have settled on the rule that the rim is painted. I am toying with the idea that a bervuk holds exactly 10 grapes."
+  }
+]

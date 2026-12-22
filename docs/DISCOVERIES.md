@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A clean store can hide incorrect permission
+
+**Partial.** In the [capacity study](DESIGN-limits.md) the ordered
+classifier would let eight denials and two observations become
+definitions. The other readers stopped every write. Moving the word
+“perhaps” between a claim about capacity and a claim about lid color
+left the decision unchanged. The reader refused both. Across 24
+such pairs, neither scope panel taught a single direct definition.
+
 ## December 22, 2026 UTC — A number inside a container need not be its limit
 
 **Partial.** [Introduction replay](DESIGN-introductions.md) gained ten
