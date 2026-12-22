@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Two words with the same representation
+
+In [48 pairs](adr/0057-two-unknown-words.md), swapping a
+lowercase person and modifier leaves all three input arrays
+unchanged while reversing the required speaker address.
+No deterministic reader using only those inputs can get
+both addresses right. A bit indicating previously recorded
+owners separated 46 pairs. A suffix alone separated all 48.
+
 ## December 22, 2026 UTC — Agreement on a false speaker
 
 On [AY/AZ](DESIGN-report-questions.md#separating-case-from-word-order),

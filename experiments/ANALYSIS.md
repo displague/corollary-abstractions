@@ -1,3 +1,13 @@
+# December 22, 2026 UTC — Speaker address collision
+
+[Swapping an unknown person and modifier](results/speaker_inputs.json)
+gave 48 identical input pairs requiring different addresses.
+All seeds and the panel scored zero complete pairs. Exact
+individual readings were 40, 43, 39 and 43/96. A known-person
+bit separated 46 pairs, an ending alone 48. These are derived
+diagnostics on 24 families and two meanings. See
+[scope and controls](../docs/adr/0057-two-unknown-words.md).
+
 # December 22, 2026 UTC — Word order and case
 
 The adjacent capital shortcut tied 24/24 on AW/AX and asked

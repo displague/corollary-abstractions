@@ -27,7 +27,9 @@ or commit history. Each item names the evidence that motivated it.
   observation writes visible.
 - **NEXT — preserve the speaker across intervening words.**
   In AY3 “tara calmly bluvors” made Calmly the speaker.
-  Train matched cases with and without inserted words. Test
+  [All 48 swaps](adr/0057-two-unknown-words.md) gave identical
+  inputs. Vary morphology with names like Molly and adverbs
+  like often. Train matched cases with and without inserted words. Test
   with memory available, hidden and shuffled. Require a third
   name and an unseen speaker so choosing the other owner fails.
   Measure claim recovery separately from word location and

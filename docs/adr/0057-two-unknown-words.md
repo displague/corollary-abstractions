@@ -1,6 +1,6 @@
 # Can the frozen representation distinguish “quietly Tara” from “Tara quietly”?
 
-Status proposed after [AY/AZ](0056-name-adjacency.md), before
+Status measured. Proposed after [AY/AZ](0056-name-adjacency.md), before
 comparing the tensors. This is a diagnosis on opened material.
 The previous probe found a mistaken speaker in 86 reports
 even when given the verb's position and meaning.
@@ -35,3 +35,20 @@ identity separates at least 40 pairs, morphology at least 44.
 Remove all names, then include both a person's name and the
 modifier as names. If the same inputs still collide, memory
 alone cannot cover every case. No live reader changes.
+
+## Result
+
+[All bounds held](../../experiments/results/speaker_inputs.json).
+All 48 pairs were eligible and collided. No seed or majority
+got both readings in a pair. The latter forecast follows from
+the collision bound. Across the 96 messages, exact counts for
+11, 23, 47 and majority were 40, 43, 39 and 43. First and
+second positions each got 48 speakers and zero pairs.
+
+Membership in names from actual saved facts separated 46
+pairs. Neither AZ6 setup statement had produced a saved
+record. Empty and equally marked inputs separated zero.
+The ly bit separated all 48. All modifiers here had this
+ending and no names did. Challenge this confound and include
+other positions before testing a successor. The person mark
+is a single bit, not the complete session memory.

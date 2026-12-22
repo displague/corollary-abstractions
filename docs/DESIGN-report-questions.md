@@ -281,3 +281,39 @@ Run `python experiments/name_adjacency.py --check` and
 study took 105.23 seconds and replay took 104.42 seconds.
 The subsequent role audit took about two seconds. All use
 the frozen history and the original case files. No promotion.
+
+## What another training run cannot fix
+
+Consider two lower-case inputs with a familiar verb.
+
+> felix quietly says that mira's xoqden has a capacity of 9 coins.
+>
+> quietly felix says that mira's xoqden has a capacity of 9 coins.
+
+Felix speaks both times. The reader must point to the first
+word, then the second. It receives **identical inputs** because
+both words are unfamiliar, lowercase and lack a final s. The
+frozen panel selected the second word both times.
+
+[The representation check](adr/0057-two-unknown-words.md)
+uses one fronted report from each of the 24 existing families
+and two stipulated meanings. All 48 pairs collided. Any
+deterministic predictor limited to these inputs must miss at
+least one of each pair. The panel picked the second token in
+43 pairs and gave no speaker in five. It got 43/96 exact
+readings and zero complete pairs. Position alone got 48/96
+speaker addresses. This diagnostic supplies the meaning and
+tests the reader directly, without the rest of chat.
+
+Adding a bit for membership in previously saved owner names
+made 46/48 pairs distinguishable. A feature marking the ending
+“ly” separated all 48 because the examples happened to make
+that shortcut perfect. Neither number measures trained success.
+The next comparison needs names such as Molly, modifiers
+such as often, new speakers and unrelated people. Varying
+the placement of “hopefully” can shift emphasis or scope.
+The two flags still follow the stipulated meanings.
+
+`python experiments/speaker_inputs.py --check` reproduces
+[the address and feature audit](../experiments/results/speaker_inputs.json)
+in about 2.6 seconds.

@@ -138,6 +138,11 @@ modifier alone the score fell to zero. Combining both
 changes made the modifier the speaker in 85 of 86 wrong
 attributions even with the verb position provided.
 
+**Input collision established.** [Swapping two unknown words](adr/0057-two-unknown-words.md)
+left the owner reader's inputs identical in all 48 pairs.
+Prior owner membership would distinguish 46. A suffix bit
+separates all 48, exposing another shortcut.
+
 **Next.** Separate asking for the missing word from binding a
 person. Test identifiers from prior records with extra people
 and entirely new speakers. Measure which guesses survive a
