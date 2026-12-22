@@ -7,10 +7,11 @@ from scope_reader import DIRECTORY as PARENT, Detailed, FLAGS
 
 DIRECTORY = PARENT.with_name("stance-readers")
 ARMS = ("rehearsal", "balanced")
+TRANSFER = ("distilled", "isolated")
 
 
 def metadata(arm, seed):
-    if arm not in ARMS or seed not in SEEDS:
+    if arm not in (*ARMS, *TRANSFER) or seed not in SEEDS:
         raise ValueError("Unknown continuation")
     return dict(version=1, arm=arm, seed=seed, roles=ROLES, classes=CLASSES, flags=FLAGS)
 
@@ -25,7 +26,7 @@ def load(directory, arm, seed):
     return reader.eval()
 
 
-def register(registry, root):
-    for arm in ARMS:
+def register(registry, root, *, arms=ARMS):
+    for arm in arms:
         registry.register("owners", 1, arm, lambda arm=arm: Panel(
             [load(root/DIRECTORY.name, arm, seed) for seed in SEEDS]))
