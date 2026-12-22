@@ -1,3 +1,15 @@
+# December 22, 2026 UTC — Locating the speaker and retaining attribution
+
+On the [earlier uncertain reports](results/report_probe.json) the
+contrast panel got 16/16 sets of positions with the label supplied,
+3/16 labels with the positions supplied and 3/16 actual readings.
+[Training support](results/report_details.json) showed no attributed
+examples with “might”, “could” or “may”. Matched plain statements
+fell from 9/12 clean reversals to zero with “might” for every
+panel. This [diagnostic](../docs/DESIGN-uncertain-reports.md)
+uses earlier evidence and repeated frames. No new model or blind
+result is claimed.
+
 # December 22, 2026 UTC — Correction versus denial
 
 In [AF/AG](results/edit_trial.json) the [contrast panel](../docs/DESIGN-edits.md)

@@ -75,12 +75,20 @@ finished 51/60 branches from one author and only four from the other.
 The marginal loss improved speaker reversals but introduced two
 unauthorized edits. Retain all fits and keep checked active.
 
-**Next.** Contrast failed all eight speaker reversals involving
-uncertainty. Separate who expresses uncertainty from whether the
-proposition is uncertain. Compare single and combined cues, with
-otherwise identical facts. Then isolate initial statements and
-questions under varied phrasing. Keep the evidence, answer and
-unauthorized write checks on each complete chat.
+**Uncertain reports diagnosed.** On the [eight failed reversals](DESIGN-uncertain-reports.md)
+all three contrast fits found all five word positions on all 16
+reports. The joint label was right on only three turns as a panel.
+Training contained 1,016 requests with “might” and no labeled
+reports with that word. All three panels missed all twelve matched
+reversals with “might” inside a plain report.
+
+**Next.** Distinguish the speaker's attitude from a possibility
+inside the reported proposition, starting with supplied readings.
+Compare a frozen reader with a new label head and full training on
+the same balanced examples. Reserve new verbs, word orders and
+fresh conversations. Require correct answers and no unsupported
+edits in both memory conditions. Then isolate initial statements
+and questions under varied phrasing.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

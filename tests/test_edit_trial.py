@@ -144,6 +144,30 @@ class EditTests(unittest.TestCase):
         self.assertEqual(align((1, 2, 3), (1, 4, 3)), {0: 0, 1: 1, 2: 2})
         self.assertIsNone(model.classify(self.e.request("Amy's vidlet holds beads.")))
 
+    def test_uncertainty_scope_is_lost_between_text_and_the_coarse_claim(self):
+        from report_probe import controlled, setup
+        hedge, modal = [next(controlled(a, b))[0] for a, b in ((True, False), (False, True))]
+        self.assertNotEqual(hedge.text, modal.text)
+        self.assertEqual(replace(hedge, text=modal.text), modal)
+        with self.assertRaises(ValueError):
+            list(setup(replace(hedge, amount=31)))
+
+    def test_raw_votes_do_not_count_an_invalid_pointer_as_abstaining(self):
+        from dataclasses import asdict
+        from report_probe import controlled, raw_vote
+        f = next(controlled(False, True))[0]
+        row = dict(text=f.text, proposal=None)
+        valid = self.e.supplied(f)
+        for vote, expected in [(None, "abstained"), ("other", "delegated"),
+                               (replace(valid, owner=valid.speaker), "invalid")]:
+            self.reader.classify.return_value = vote
+            self.assertEqual(raw_vote(self.reader, row)[0], expected)
+        self.reader.classify.return_value = valid
+        with self.assertRaises(ValueError):
+            raw_vote(self.reader, row)
+        row.update(proposal=asdict(f), exact=True)
+        self.assertEqual(raw_vote(self.reader, row)[0], "exact")
+
     def test_generated_targets_round_trip_without_a_checkpoint(self):
         from train_edits import additions, CLASSES
         from owned import Reading, interpret

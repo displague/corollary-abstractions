@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Attribution can disappear after locating the speaker
+
+**Partial.** On the [uncertainty probe](DESIGN-uncertain-reports.md)
+the contrast panel located every required position when supplied
+the right label on 16 earlier reports. The intact reader recovered
+only three. On matched constructions changing “can” to “might”
+reduced clean plain-report reversals from nine of twelve to zero.
+There were no labeled reports containing “might” in training.
+
 ## December 22, 2026 UTC — Correction meaning survives a change of wording
 
 **Partial.** In the [matched edit experiment](DESIGN-edits.md) on

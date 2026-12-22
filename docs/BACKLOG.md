@@ -5,13 +5,14 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **NEXT — uncertain reports.** On [AF and AG](DESIGN-edits.md)
-  contrast read three of 16 uncertain reports exactly and zero
-  of eight pairs in both directions. Eleven had no validated claim.
-  Measure where action and addresses fail separately. Compare
-  the reporter hedging, a modal inside the claim, and both together.
-  Include denials, direct corrections, fresh speakers and memory
-  checks with and without a conflicting amount already on record.
+- **NEXT — uncertainty and attribution.** The [frozen probe](DESIGN-uncertain-reports.md)
+  located all five positions on all 16 uncertain AF/AG reports
+  for contrast. Its joint labels got three right. Represent a
+  reporter's attitude and a modal in the claim separately. Check
+  with supplied labels, then compare training only the label head
+  with updating the encoder. Balance reports, direct statements,
+  edits and denials. Preserve the working pointers and measure
+  accidental writes with and without established facts.
 - **PARTIAL — stale answers.** Contrast cleared all seven [AD](DESIGN-owners.md)
   errors. On AF/AG it understood 24 edits, stored 20 and answered
   16 with no stale values. Marginal wrote twice on AG9. Preserve
