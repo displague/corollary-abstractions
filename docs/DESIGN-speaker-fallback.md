@@ -35,7 +35,7 @@ verb lesson.
 
 BC and BD each contain 12 new families. All three names
 appear in both reports in the same order while speaker and
-owner exchange roles. The bystander opens six BC and eleven
+owner exchange roles. The bystander is the first name in six BC and eleven
 BD families. Of 96 report inputs including both capitalization
 conditions, 84 have the speaker outside the opening two tokens.
 Each family gets four chats using written and lowercase reports,
@@ -115,12 +115,35 @@ family asks “How many [units] can a [thing] generally hold?”
 The assistant should say that the general limit is unknown.
 It could not resolve the question on 44 attempts. In the
 four BC4 runs it treated “generally” as the object name.
-BC12 and BD12
-also missed setup facts. The same 44 BD chats had correct
+BC12 and BD12 also missed setup facts. The same 44 BD chats had correct
 setup, stable state, a correct detour and final answers in
 every diagnostic condition. This explains the gap between
 improving an address and finishing a conversation. It does
 not establish that the adverb alone caused those misses.
+
+## Which object does the question ask about?
+
+In the [matched question probe](../experiments/results/class_question_probe.json)
+each question went to a fresh chat, first with no history,
+then in a separate run after three setup messages. Eleven
+of the twelve setups fully succeeded. BC12 missed one fact.
+Only an exact question with the correct source, class, unit,
+visible unknown answer and unchanged state counted.
+
+| Example from BC1 | Empty /12 | After setup /12 |
+|---|---:|---:|
+| How many shells can a vundzora generally hold? | 0 | 0 |
+| How many shells can a vundzora hold? | 12 | 12 |
+| Generally, how many shells can a vundzora hold? | 12 | 12 |
+
+In both settings the original yielded eleven unresolved
+questions and one wrong object, again BC4. No variant changed
+memory. The fronted version also changes punctuation and case.
+Only **two distinct owner inputs per wording** survived
+encoding, with BC4 alone in the second group. These are
+controls on opened examples. No chat rule removes or moves
+words. A new test needs different structures and a mix of
+known objects, unknown objects and general questions.
 
 ## Cost and reproducibility
 
@@ -128,11 +151,13 @@ not establish that the adverb alone caused those misses.
 python experiments/fallback_history.py --check
 python experiments/fallback_trial.py --check
 python experiments/speaker_oracle.py --check
+python experiments/class_question_probe.py --check
 ```
 
 The history took 97 seconds and fresh scoring 94 seconds.
 Replays took 99 and 93 seconds. The diagnostic took 26 seconds.
 Its 30-second replay also checked the isolated controls.
+The separate question probe takes about three seconds.
 All results use the [same checkpoint history](../experiments/results/person_history.json).
 Timings are for the local machine. The table shows individual
 calls with warmed models and one Torch thread. The runs made

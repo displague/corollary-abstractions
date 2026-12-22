@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Where the speaker vote matters
+
+**Near-miss.** A recorded bystander can be mistaken for the
+speaker. On [BC/BD](DESIGN-speaker-fallback.md) supplying
+correct speaker addresses before voting recovered 16 of 96
+distinct reports that the original panel declined. Correcting
+the final vote alone cannot recover them. Even supplying
+the full report left every BC class question unanswered or
+misread. Moving a modifier or omitting it recovered all
+twelve in isolation, with only two encoded inputs per form.
+
 ## December 22, 2026 UTC — Grammatical evidence when one name is missing
 
 With all owners known, matching a name in the opening pair

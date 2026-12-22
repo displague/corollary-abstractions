@@ -73,3 +73,8 @@ class question with the right unit, name, visible response,
 source and unchanged state. Record distinct inputs and mistakes
 under each setting. This is a matched diagnostic on known
 wording. Never change the live text.
+
+Both forecasts held. [Matched results](../DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
+were 0/12 original, 12/12 plain and 12/12 initial in each
+memory setting. Each wording produced only two distinct
+owner inputs. The probe gives no estimate for new questions.

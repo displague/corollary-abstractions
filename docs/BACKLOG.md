@@ -32,12 +32,21 @@ or commit history. Each item names the evidence that motivated it.
   like often. [BA/BB](DESIGN-person-memory.md) now gets 24
   speaker families with memory, 20 without B, 17 without
   any marks and eight with the marks shifted. Eight earlier
-  edit conversations regressed. Move names around in natural
-  reports and test a fallback conditional on prior identity.
+  edit conversations regressed. [Fallback](DESIGN-speaker-fallback.md)
+  recovered those eight but attributed four fresh reports
+  to bystanders. Test the learned vote before the panel
+  discards readings. Preserve all other confidence checks.
   Measure claim recovery separately from word location and
   test natural replies to questions. Count attributions after
   failed checks and potential writes on AZ10's “nowhere near”
   denial, AY10 and AZ2/11/12.
+- **NEXT — question references.** Every BC chat missed a
+  class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
+  recovered 12/12 with two edits tested separately, but
+  each wording yielded only two different inputs. Use varied
+  modifiers and distinguish a general unknown from an
+  individual record and an unrecognized name. Check source
+  and state, including after an intervening claim.
 - **NEXT — intake collisions.** In AU5, “positive” prevented
   two statements from reaching any learned reader. Measure
   lexical ambiguity before relaxing numeric safety checks.

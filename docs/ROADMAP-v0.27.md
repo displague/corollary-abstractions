@@ -150,9 +150,19 @@ the shortcut. Complete chats in both orders rose from 2/24 to
 14 with all records and 12 with one missing. Eight earlier
 AF/AG chats were lost. Keep the strict reader experimental.
 
-**Next.** Test whether retaining an independently supported
-speaker can recover older cases without reintroducing wrong
-names. Move the speaker away from the first two words.
+**Fallback rejected.** Keeping a known speaker when the
+pointer declined restored the eight losses on replay.
+On [BC/BD](DESIGN-speaker-fallback.md) it raised exact fresh reports from
+98 to 107/192 but doubled wrong speakers from two to four.
+Both methods finished 27/96 chats. Correct speaker labels
+before voting reached 42, compared with 28 after voting.
+All 48 BC chats still failed the final class question.
+
+**Next.** Test a learned speaker vote earlier and measure
+wrong bystanders, declines and old answers separately.
+Test question references across a wider range of modifiers
+and known and unknown objects. Require exact answers and
+unchanged records on questions and attributed reports.
 Keep AZ10's negation error in the safety tests.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.

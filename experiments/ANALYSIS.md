@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Bystanders and unanswered questions
+
+[Supported fallback](results/fallback_trial.json) restored
+eight older chats in [replay](results/fallback_history.json)
+but added two fresh wrong names and no completed chats over
+strict voting. [Correct speaker labels](results/speaker_oracle.json)
+before voting yielded 150/192 exact reports and 42/96 chats.
+All conditions missed the last BC question. The [wording probe](results/class_question_probe.json)
+found only two encodings for twelve original questions.
+See [controls, forecasts and costs](../docs/DESIGN-speaker-fallback.md).
+
 # December 22, 2026 UTC — Session identities and English tags
 
 [Fresh BA/BB](results/person_trial.json) combined the two
