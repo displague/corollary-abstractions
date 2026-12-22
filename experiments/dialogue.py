@@ -69,7 +69,17 @@ class Answer:
 
 class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
-                 registry=None, concepts=False, lessons=False, participants=False):
+                 registry=None, concepts=False, lessons=False, participants=False, profile=None):
+        from chat_profiles import selected
+
+        # Experimental flags and explicitly injected readers remain independently reproducible.
+        standard = not (local or assist or concepts or lessons or participants or compare
+                        or book is not None or registry is not None or weights != WEIGHTS)
+        if profile is None:
+            profile = selected() if standard else "standard"
+        if profile not in ("standard", "reuse"):
+            raise ValueError("Unknown chat profile")
+        self.profile = profile
         lessons = lessons or participants
         if lessons and (assist or local):
             raise ValueError("Word lessons run offline. Omit --assist and --local.")
@@ -143,7 +153,13 @@ class Chat:
         self.identity = Identity()
         self.comparison = None
         self.rates = QuantityMemory()
+        prior = getattr(self, "problems", None)
         self.problems = WordProblems(self.weights.parent)
+        if self.profile == "reuse" and prior is not None and prior.status == "loaded":
+            # Reuse only the frozen readers within this chat. Never retain inputs or outputs.
+            self.problems.models = prior.models
+            self.problems.links = prior.links
+            self.problems.status = prior.status
         self.references = References(self.weights.parent)
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
         self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding,

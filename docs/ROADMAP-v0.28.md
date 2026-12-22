@@ -5,6 +5,14 @@
 
 ## 1. A conversation that keeps the right facts
 
+**First whole-chat selection.** [Paired replay](adr/0083-whole-chat.md)
+kept 11/16 scripts and all 1,750 public replies unchanged while
+cutting reset, recalculation and explanation from about 33 to 10 ms.
+Plain chat now keeps the loaded readers. Participants gained three
+report scripts and lost three scaling scripts. Reordering restored
+all three and lost a separate report in both directions. Test
+clause selection before trying to promote that composition again.
+
 **Four comparisons measured after the freeze.** With
 [attention to the amount](adr/0074-amount-attention.md),
 11 of 96 new pairs passed both sentence orders, up from
@@ -80,6 +88,12 @@ a perfect table. A model that supports no cases is untested.
 
 ## 3. External knowledge and transfer
 
+**Larger encoder measured.** [EmbeddingGemma 2](adr/0082-embeddinggemma.md)
+improved the top result on balance from 15 to 17 of 24. MiniLM
+still found more targets in five in much less time. Neither solved
+a complete role pair. Next test whether a reranker helps on
+ambiguous references with explicit source and role constraints.
+
 **Measured.** [Public questions](adr/0080-public-chat.md) exposed a
 limit in the available operations. Default chat answered 17/1,000
 SVAMP questions correctly and none of 750 BIG-Bench Hard items.
@@ -93,8 +107,10 @@ small encoder. It passed zero of twelve role reversal pairs. Keep
 it separate from chat. The participant comparison now shows its
 WordNet inputs. Next test whether retrieved evidence improves a
 downstream answer under ambiguity, corrections and missing sources.
-Use the [distributivity transfer](DESIGN-context-and-successors.md#rattle-and-antt)
-as a first typed correspondence case for independent checking.
+The [AnTT pilot](adr/0084-antt-check.md) rechecked the distributivity
+mapping and a one-slot policy. Preserve the elaborated statements.
+Next connect source spans and roles to the transition contract.
+Track extraction failures separately from proof failures.
 
 To test whether a retrieved source answers a question, first
 bind a specific revision of a user-selected passage. Require

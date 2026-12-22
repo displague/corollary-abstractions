@@ -203,7 +203,7 @@ def format_check(rows):
 def corollary(mode):
     from dialogue import Chat
 
-    chat = Chat(participants=mode == "participants")
+    chat = Chat(participants=mode == "participants", profile="standard")
     chat._load()
     chat.problems._models()
     if chat.reader != "loaded" or chat.problems.status != "loaded":

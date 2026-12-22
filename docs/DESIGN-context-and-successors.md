@@ -71,6 +71,10 @@ to resolve an ordinary local reference.
 This is a proposed integration. A [first local index](adr/0081-dictionary-search.md)
 found 22 of 24 intended statements in five results and failed
 to resolve both role directions for any of twelve verbs.
+The [EmbeddingGemma 2 comparison](adr/0082-embeddinggemma.md) improved
+first place by two, lost one hit in five and solved zero full role
+pairs. Its text path took roughly ten times as long per question
+as MiniLM on both CPU and GPU. Keep both outside the live session.
 No general web reader, automatic persistence or vector service was
 added. A vector database can store embeddings and the original records
 together. Keep the embeddings reproducible from the records, with
@@ -100,10 +104,12 @@ correct answers lost a protected sequence and one complete dialogue,
 so the incumbent stayed. [Verb alignment](adr/0079-verb-alignment.md)
 tied at 12/48 with more wrong speaker credits and remains experimental.
 
-The gate is real but in-process. Default rates, scaling and word
-problem paths do not all use that registry. There is no durable
-whole-chat promotion or automatic deletion of old weights. A passing
-reader test cannot establish that the router chose the right reader.
+The registry is in-process. Default rates, scaling and word
+problem paths do not all use it. A separate [whole-chat comparison](adr/0083-whole-chat.md)
+now supports a versioned selection for plain chat with one rollback.
+It qualified reuse of already loaded readers across reset. The
+participant stack lost eight scaling turns. No weights were retired.
+A passing reader test cannot establish that the router chose the right reader.
 
 ### Proposed release procedure
 
@@ -169,5 +175,35 @@ assumptions, proof artifact, checker version and any axioms. Test a
 misattached proof as well as the wrong substitution. Check the AnTT
 version independently with a fresh cache and inspect the expanded
 statement. Keep its verdict separate until correspondence is verified.
-The pilot did not run AnTT or Rattle and did not change corpus
-`verified_by` fields.
+The subsequent [AnTT experiment](adr/0084-antt-check.md) checked
+the independently written mapping and a one-slot fact transition.
+Rattle was not built. Neither pilot changed corpus `verified_by` fields.
+
+### What a semantic representation must express
+
+Suppose the accepted capacity is 12 pins. “Pavel says Tara's lufel
+holds 25 pins” proposes a report with a source and a payload.
+“Suppose it held 25 pins” proposes a hypothesis. Both leave the
+12-pin fact intact. “I measured it again and it holds 25 pins”
+could propose a correction. Accepting that requires resolving
+the subject, unit, provenance, conflicts and authority to change
+the record first. Only an approved assertion reaches the write
+branch of the [small AnTT policy](../experiments/antt/Lib.antt).
+It models no conflict resolution, evidence validation or parsing.
+
+Keep the representation independent of implementation language.
+Record the source turn, span, modality, ordered roles, stable
+referents, unit, value and evidence revision. Inspect the proposed
+operation and state difference separately from the response text.
+Compare the Python implementation on generated transitions with
+a reference interpreter. Keep wrong speaker, stale source and
+reversed operands as negative controls. A test of those transitions
+is weaker than a proof that the two interpreters always agree.
+
+The upstream [expression compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md#connecting-rattle-to-antt)
+uses corresponding AnTT definitions and contracts to relate a
+program to an interpreter. This is a useful model for a future
+Rattle validator. Its proof link must be established separately
+for every implementation. Cache the pinned build independently
+of release artifacts and run small checks only on affected inputs
+in a shadow job until their value and cost are established.

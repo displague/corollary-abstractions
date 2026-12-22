@@ -6,6 +6,9 @@ Run `python chat.py` for the offline session. No download is needed
 for the runner example. Say “I can run 20 miles per day.” Then ask
 how far you could travel in three days. The answer depends on
 maintaining that pace. Use `reset` before trying a different case.
+Plain chat keeps successfully loaded word-problem weights ready
+across `reset` and clears the conversation. A new process reloads
+the files. See the [whole-chat comparison and rollback](docs/adr/0083-whole-chat.md).
 
 **Teach it a rule offline.** For this experiment, install the
 [role checkpoints and local English lookup](docs/CHECKPOINTS-v0.27.0.md#local-setup).

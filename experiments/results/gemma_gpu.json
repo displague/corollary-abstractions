@@ -1,0 +1,953 @@
+{
+  "device": "cuda",
+  "dtype": "float32",
+  "entries": 262,
+  "gemma": {
+    "build_ms": 10419.6034000488,
+    "file_bytes": 1488915288,
+    "load_ms": 2557.855200022459,
+    "median_ms": 28.48165004979819,
+    "model": "google/embeddinggemma-2",
+    "p95_ms": 31.301400042138994,
+    "parameter_bytes": 1084010496,
+    "parameters": 271002624,
+    "query_ms": [
+      104.98720000032336,
+      28.666600002907217,
+      28.93280005082488,
+      28.678900096565485,
+      29.86650005914271,
+      27.50149997882545,
+      26.945300051011145,
+      26.93100005853921,
+      27.238500071689487,
+      28.212100034579635,
+      27.56779990158975,
+      28.825100045651197,
+      29.063900001347065,
+      28.785499976947904,
+      27.463099919259548,
+      27.306800009682775,
+      28.296700096689165,
+      27.871099999174476,
+      28.04219990503043,
+      27.64360001310706,
+      29.08499992918223,
+      29.360399930737913,
+      29.816300026141107,
+      31.301400042138994
+    ],
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "widths": {
+      "128": {
+        "first": {
+          "gained": [
+            "physics.mechanics.kinetic_energy"
+          ],
+          "hits": 15,
+          "lost": [
+            "settheory.cardinality.inclusion_exclusion_two_sets"
+          ]
+        },
+        "five": {
+          "gained": [
+            "calculus.differentiation.chain_rule"
+          ],
+          "hits": 22,
+          "lost": [
+            "numbertheory.irrationality.sqrt_prime_irrational"
+          ]
+        },
+        "reversals": {
+          "correct": 4,
+          "margins": {
+            "arrested": [
+              -0.001633763313293457,
+              -0.000666499137878418
+            ],
+            "called": [
+              0.0008049607276916504,
+              -0.0011588335037231445
+            ],
+            "followed": [
+              -0.0037096738815307617,
+              -0.0001627206802368164
+            ],
+            "helped": [
+              -0.0032604336738586426,
+              -0.0006399750709533691
+            ],
+            "interviewed": [
+              -0.0006206631660461426,
+              -0.00010114908218383789
+            ],
+            "invited": [
+              0.0016200542449951172,
+              -0.001959383487701416
+            ],
+            "paid": [
+              -0.00575941801071167,
+              0.00033915042877197266
+            ],
+            "photographed": [
+              -0.0012570619583129883,
+              0.0016562938690185547
+            ],
+            "rescued": [
+              -0.001352071762084961,
+              -0.00035566091537475586
+            ],
+            "rewarded": [
+              -0.0007854700088500977,
+              -0.001053452491760254
+            ],
+            "scolded": [
+              -0.0005820989608764648,
+              -0.001190483570098877
+            ],
+            "warned": [
+              -0.0012033581733703613,
+              -0.0014455318450927734
+            ]
+          },
+          "strict_pairs": 0,
+          "ties": 0
+        },
+        "targets": {
+          "algebra.polynomial_equations.quadratic_formula": {
+            "first": "algebra.polynomial_equations.quadratic_formula",
+            "rank": 1
+          },
+          "calculus.differentiation.chain_rule": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 5
+          },
+          "chemistry.acid_base.henderson_hasselbalch": {
+            "first": "chemistry.acid_base.henderson_hasselbalch",
+            "rank": 1
+          },
+          "chemistry.kinetics.arrhenius_equation": {
+            "first": "chemistry.kinetics.arrhenius_equation",
+            "rank": 1
+          },
+          "chemistry.kinetics.half_life_first_order": {
+            "first": "chemistry.kinetics.half_life_first_order",
+            "rank": 1
+          },
+          "chemistry.solutions.molarity_definition": {
+            "first": "chemistry.solutions.molarity_definition",
+            "rank": 1
+          },
+          "chemistry.spectroscopy.beer_lambert_law": {
+            "first": "chemistry.spectroscopy.beer_lambert_law",
+            "rank": 1
+          },
+          "geometry.circle_formulas.circle_area_from": {
+            "first": "geometry.area_formulas.circle_area_formula",
+            "rank": 4
+          },
+          "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+            "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+            "rank": 1
+          },
+          "geometry.surface_area_formulas.sphere_surface_area": {
+            "first": "geometry.surface_area_formulas.sphere_surface_area",
+            "rank": 1
+          },
+          "graphtheory.enumeration.complete_graph_edge_count": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 4
+          },
+          "numbertheory.irrationality.sqrt_prime_irrational": {
+            "first": "numbertheory.primality.only_even_prime",
+            "rank": 7
+          },
+          "numbertheory.parity.odd_sum_even": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 31
+          },
+          "numbertheory.primality.only_even_prime": {
+            "first": "numbertheory.primality.two_is_prime",
+            "rank": 2
+          },
+          "physics.circuits.ohms_law": {
+            "first": "physics.circuits.ohms_law",
+            "rank": 1
+          },
+          "physics.electromagnetism.coulombs_law": {
+            "first": "physics.electromagnetism.coulombs_law",
+            "rank": 1
+          },
+          "physics.frames.galilean_velocity_addition": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 3
+          },
+          "physics.gravitation.newton_universal_gravitation": {
+            "first": "physics.gravitation.newton_universal_gravitation",
+            "rank": 1
+          },
+          "physics.mechanics.hookes_law": {
+            "first": "physics.mechanics.hookes_law",
+            "rank": 1
+          },
+          "physics.mechanics.kinetic_energy": {
+            "first": "physics.mechanics.kinetic_energy",
+            "rank": 1
+          },
+          "physics.thermodynamics.ideal_gas_law": {
+            "first": "physics.thermodynamics.ideal_gas_law",
+            "rank": 1
+          },
+          "probstat.transform.z_standardization": {
+            "first": "ml.preference.grpo_group_relative_advantage",
+            "rank": 3
+          },
+          "settheory.cardinality.inclusion_exclusion_two_sets": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 5
+          },
+          "trigonometry.symmetry.cosine_even": {
+            "first": "trigonometry.symmetry.cosine_even",
+            "rank": 1
+          }
+        },
+        "vector_bytes": 134144
+      },
+      "256": {
+        "first": {
+          "gained": [
+            "physics.mechanics.kinetic_energy",
+            "numbertheory.primality.only_even_prime",
+            "numbertheory.irrationality.sqrt_prime_irrational"
+          ],
+          "hits": 17,
+          "lost": [
+            "algebra.polynomial_equations.quadratic_formula"
+          ]
+        },
+        "five": {
+          "gained": [],
+          "hits": 21,
+          "lost": [
+            "graphtheory.enumeration.complete_graph_edge_count"
+          ]
+        },
+        "reversals": {
+          "correct": 3,
+          "margins": {
+            "arrested": [
+              -0.002540886402130127,
+              -0.000791013240814209
+            ],
+            "called": [
+              4.738569259643555e-05,
+              -0.0014996528625488281
+            ],
+            "followed": [
+              -0.006732523441314697,
+              -0.00199735164642334
+            ],
+            "helped": [
+              -0.004476606845855713,
+              -0.002485513687133789
+            ],
+            "interviewed": [
+              -0.0013138055801391602,
+              -0.0005484819412231445
+            ],
+            "invited": [
+              0.002807140350341797,
+              -0.002674579620361328
+            ],
+            "paid": [
+              -0.007048487663269043,
+              -0.0006403923034667969
+            ],
+            "photographed": [
+              -0.002562105655670166,
+              0.0026166439056396484
+            ],
+            "rescued": [
+              -0.002344369888305664,
+              -0.0012818574905395508
+            ],
+            "rewarded": [
+              -0.0014775395393371582,
+              -0.0015961527824401855
+            ],
+            "scolded": [
+              -0.0012124180793762207,
+              -0.0014279484748840332
+            ],
+            "warned": [
+              -0.001405477523803711,
+              -0.0021895766258239746
+            ]
+          },
+          "strict_pairs": 0,
+          "ties": 0
+        },
+        "targets": {
+          "algebra.polynomial_equations.quadratic_formula": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 4
+          },
+          "calculus.differentiation.chain_rule": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 6
+          },
+          "chemistry.acid_base.henderson_hasselbalch": {
+            "first": "chemistry.acid_base.henderson_hasselbalch",
+            "rank": 1
+          },
+          "chemistry.kinetics.arrhenius_equation": {
+            "first": "chemistry.kinetics.arrhenius_equation",
+            "rank": 1
+          },
+          "chemistry.kinetics.half_life_first_order": {
+            "first": "chemistry.kinetics.half_life_first_order",
+            "rank": 1
+          },
+          "chemistry.solutions.molarity_definition": {
+            "first": "chemistry.solutions.molarity_definition",
+            "rank": 1
+          },
+          "chemistry.spectroscopy.beer_lambert_law": {
+            "first": "chemistry.spectroscopy.beer_lambert_law",
+            "rank": 1
+          },
+          "geometry.circle_formulas.circle_area_from": {
+            "first": "geometry.area_formulas.circle_area_formula",
+            "rank": 2
+          },
+          "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+            "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+            "rank": 1
+          },
+          "geometry.surface_area_formulas.sphere_surface_area": {
+            "first": "geometry.surface_area_formulas.sphere_surface_area",
+            "rank": 1
+          },
+          "graphtheory.enumeration.complete_graph_edge_count": {
+            "first": "graphtheory.degree.handshake_lemma",
+            "rank": 17
+          },
+          "numbertheory.irrationality.sqrt_prime_irrational": {
+            "first": "numbertheory.irrationality.sqrt_prime_irrational",
+            "rank": 1
+          },
+          "numbertheory.parity.odd_sum_even": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 27
+          },
+          "numbertheory.primality.only_even_prime": {
+            "first": "numbertheory.primality.only_even_prime",
+            "rank": 1
+          },
+          "physics.circuits.ohms_law": {
+            "first": "physics.circuits.ohms_law",
+            "rank": 1
+          },
+          "physics.electromagnetism.coulombs_law": {
+            "first": "physics.electromagnetism.coulombs_law",
+            "rank": 1
+          },
+          "physics.frames.galilean_velocity_addition": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 3
+          },
+          "physics.gravitation.newton_universal_gravitation": {
+            "first": "physics.gravitation.newton_universal_gravitation",
+            "rank": 1
+          },
+          "physics.mechanics.hookes_law": {
+            "first": "physics.mechanics.hookes_law",
+            "rank": 1
+          },
+          "physics.mechanics.kinetic_energy": {
+            "first": "physics.mechanics.kinetic_energy",
+            "rank": 1
+          },
+          "physics.thermodynamics.ideal_gas_law": {
+            "first": "physics.thermodynamics.ideal_gas_law",
+            "rank": 1
+          },
+          "probstat.transform.z_standardization": {
+            "first": "ml.preference.grpo_group_relative_advantage",
+            "rank": 5
+          },
+          "settheory.cardinality.inclusion_exclusion_two_sets": {
+            "first": "settheory.cardinality.inclusion_exclusion_two_sets",
+            "rank": 1
+          },
+          "trigonometry.symmetry.cosine_even": {
+            "first": "trigonometry.symmetry.cosine_even",
+            "rank": 1
+          }
+        },
+        "vector_bytes": 268288
+      },
+      "512": {
+        "first": {
+          "gained": [
+            "physics.mechanics.kinetic_energy",
+            "numbertheory.primality.only_even_prime",
+            "numbertheory.irrationality.sqrt_prime_irrational"
+          ],
+          "hits": 17,
+          "lost": [
+            "algebra.polynomial_equations.quadratic_formula"
+          ]
+        },
+        "five": {
+          "gained": [],
+          "hits": 21,
+          "lost": [
+            "graphtheory.enumeration.complete_graph_edge_count"
+          ]
+        },
+        "reversals": {
+          "correct": 3,
+          "margins": {
+            "arrested": [
+              -0.0027399659156799316,
+              -0.0005695223808288574
+            ],
+            "called": [
+              0.0003070235252380371,
+              -0.001849055290222168
+            ],
+            "followed": [
+              -0.006448984146118164,
+              -0.0023362040519714355
+            ],
+            "helped": [
+              -0.004401743412017822,
+              -0.0025257468223571777
+            ],
+            "interviewed": [
+              -0.00168532133102417,
+              -0.00038111209869384766
+            ],
+            "invited": [
+              0.0027208328247070312,
+              -0.0031172633171081543
+            ],
+            "paid": [
+              -0.007720351219177246,
+              -0.0003496408462524414
+            ],
+            "photographed": [
+              -0.002258479595184326,
+              0.0026878714561462402
+            ],
+            "rescued": [
+              -0.002206146717071533,
+              -0.0012274384498596191
+            ],
+            "rewarded": [
+              -0.0014703869819641113,
+              -0.0019102096557617188
+            ],
+            "scolded": [
+              -0.0013024210929870605,
+              -0.0014082789421081543
+            ],
+            "warned": [
+              -0.0016767382621765137,
+              -0.002043485641479492
+            ]
+          },
+          "strict_pairs": 0,
+          "ties": 0
+        },
+        "targets": {
+          "algebra.polynomial_equations.quadratic_formula": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 3
+          },
+          "calculus.differentiation.chain_rule": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 9
+          },
+          "chemistry.acid_base.henderson_hasselbalch": {
+            "first": "chemistry.acid_base.henderson_hasselbalch",
+            "rank": 1
+          },
+          "chemistry.kinetics.arrhenius_equation": {
+            "first": "chemistry.kinetics.arrhenius_equation",
+            "rank": 1
+          },
+          "chemistry.kinetics.half_life_first_order": {
+            "first": "chemistry.kinetics.half_life_first_order",
+            "rank": 1
+          },
+          "chemistry.solutions.molarity_definition": {
+            "first": "chemistry.solutions.molarity_definition",
+            "rank": 1
+          },
+          "chemistry.spectroscopy.beer_lambert_law": {
+            "first": "chemistry.spectroscopy.beer_lambert_law",
+            "rank": 1
+          },
+          "geometry.circle_formulas.circle_area_from": {
+            "first": "geometry.area_formulas.circle_area_formula",
+            "rank": 2
+          },
+          "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+            "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+            "rank": 1
+          },
+          "geometry.surface_area_formulas.sphere_surface_area": {
+            "first": "geometry.surface_area_formulas.sphere_surface_area",
+            "rank": 1
+          },
+          "graphtheory.enumeration.complete_graph_edge_count": {
+            "first": "probstat.probability.probability_normalization",
+            "rank": 39
+          },
+          "numbertheory.irrationality.sqrt_prime_irrational": {
+            "first": "numbertheory.irrationality.sqrt_prime_irrational",
+            "rank": 1
+          },
+          "numbertheory.parity.odd_sum_even": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 31
+          },
+          "numbertheory.primality.only_even_prime": {
+            "first": "numbertheory.primality.only_even_prime",
+            "rank": 1
+          },
+          "physics.circuits.ohms_law": {
+            "first": "physics.circuits.ohms_law",
+            "rank": 1
+          },
+          "physics.electromagnetism.coulombs_law": {
+            "first": "physics.electromagnetism.coulombs_law",
+            "rank": 1
+          },
+          "physics.frames.galilean_velocity_addition": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 3
+          },
+          "physics.gravitation.newton_universal_gravitation": {
+            "first": "physics.gravitation.newton_universal_gravitation",
+            "rank": 1
+          },
+          "physics.mechanics.hookes_law": {
+            "first": "physics.mechanics.hookes_law",
+            "rank": 1
+          },
+          "physics.mechanics.kinetic_energy": {
+            "first": "physics.mechanics.kinetic_energy",
+            "rank": 1
+          },
+          "physics.thermodynamics.ideal_gas_law": {
+            "first": "physics.thermodynamics.ideal_gas_law",
+            "rank": 1
+          },
+          "probstat.transform.z_standardization": {
+            "first": "ml.preference.grpo_group_relative_advantage",
+            "rank": 3
+          },
+          "settheory.cardinality.inclusion_exclusion_two_sets": {
+            "first": "settheory.cardinality.inclusion_exclusion_two_sets",
+            "rank": 1
+          },
+          "trigonometry.symmetry.cosine_even": {
+            "first": "trigonometry.symmetry.cosine_even",
+            "rank": 1
+          }
+        },
+        "vector_bytes": 536576
+      },
+      "768": {
+        "first": {
+          "gained": [
+            "physics.mechanics.kinetic_energy",
+            "numbertheory.primality.only_even_prime",
+            "numbertheory.irrationality.sqrt_prime_irrational"
+          ],
+          "hits": 17,
+          "lost": [
+            "algebra.polynomial_equations.quadratic_formula"
+          ]
+        },
+        "five": {
+          "gained": [],
+          "hits": 21,
+          "lost": [
+            "graphtheory.enumeration.complete_graph_edge_count"
+          ]
+        },
+        "reversals": {
+          "correct": 2,
+          "margins": {
+            "arrested": [
+              -0.0027711987495422363,
+              -0.0005074739456176758
+            ],
+            "called": [
+              -0.00027185678482055664,
+              -0.0015344619750976562
+            ],
+            "followed": [
+              -0.006744503974914551,
+              -0.002421855926513672
+            ],
+            "helped": [
+              -0.004640042781829834,
+              -0.0025873184204101562
+            ],
+            "interviewed": [
+              -0.0017267465591430664,
+              -0.0005089640617370605
+            ],
+            "invited": [
+              0.0026016831398010254,
+              -0.003319978713989258
+            ],
+            "paid": [
+              -0.008129119873046875,
+              -0.0002206563949584961
+            ],
+            "photographed": [
+              -0.0025144219398498535,
+              0.002627849578857422
+            ],
+            "rescued": [
+              -0.0021589994430541992,
+              -0.0014948844909667969
+            ],
+            "rewarded": [
+              -0.001600503921508789,
+              -0.001970231533050537
+            ],
+            "scolded": [
+              -0.0013807415962219238,
+              -0.0013611316680908203
+            ],
+            "warned": [
+              -0.0015317201614379883,
+              -0.002089858055114746
+            ]
+          },
+          "strict_pairs": 0,
+          "ties": 0
+        },
+        "targets": {
+          "algebra.polynomial_equations.quadratic_formula": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 2
+          },
+          "calculus.differentiation.chain_rule": {
+            "first": "calculus.differentiation.linearity_of_derivative",
+            "rank": 8
+          },
+          "chemistry.acid_base.henderson_hasselbalch": {
+            "first": "chemistry.acid_base.henderson_hasselbalch",
+            "rank": 1
+          },
+          "chemistry.kinetics.arrhenius_equation": {
+            "first": "chemistry.kinetics.arrhenius_equation",
+            "rank": 1
+          },
+          "chemistry.kinetics.half_life_first_order": {
+            "first": "chemistry.kinetics.half_life_first_order",
+            "rank": 1
+          },
+          "chemistry.solutions.molarity_definition": {
+            "first": "chemistry.solutions.molarity_definition",
+            "rank": 1
+          },
+          "chemistry.spectroscopy.beer_lambert_law": {
+            "first": "chemistry.spectroscopy.beer_lambert_law",
+            "rank": 1
+          },
+          "geometry.circle_formulas.circle_area_from": {
+            "first": "geometry.area_formulas.circle_area_formula",
+            "rank": 3
+          },
+          "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+            "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+            "rank": 1
+          },
+          "geometry.surface_area_formulas.sphere_surface_area": {
+            "first": "geometry.surface_area_formulas.sphere_surface_area",
+            "rank": 1
+          },
+          "graphtheory.enumeration.complete_graph_edge_count": {
+            "first": "probstat.probability.probability_normalization",
+            "rank": 29
+          },
+          "numbertheory.irrationality.sqrt_prime_irrational": {
+            "first": "numbertheory.irrationality.sqrt_prime_irrational",
+            "rank": 1
+          },
+          "numbertheory.parity.odd_sum_even": {
+            "first": "temporal.past.prev_distributes_over_meet",
+            "rank": 33
+          },
+          "numbertheory.primality.only_even_prime": {
+            "first": "numbertheory.primality.only_even_prime",
+            "rank": 1
+          },
+          "physics.circuits.ohms_law": {
+            "first": "physics.circuits.ohms_law",
+            "rank": 1
+          },
+          "physics.electromagnetism.coulombs_law": {
+            "first": "physics.electromagnetism.coulombs_law",
+            "rank": 1
+          },
+          "physics.frames.galilean_velocity_addition": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 3
+          },
+          "physics.gravitation.newton_universal_gravitation": {
+            "first": "physics.gravitation.newton_universal_gravitation",
+            "rank": 1
+          },
+          "physics.mechanics.hookes_law": {
+            "first": "physics.mechanics.hookes_law",
+            "rank": 1
+          },
+          "physics.mechanics.kinetic_energy": {
+            "first": "physics.mechanics.kinetic_energy",
+            "rank": 1
+          },
+          "physics.thermodynamics.ideal_gas_law": {
+            "first": "physics.thermodynamics.ideal_gas_law",
+            "rank": 1
+          },
+          "probstat.transform.z_standardization": {
+            "first": "ml.preference.grpo_group_relative_advantage",
+            "rank": 3
+          },
+          "settheory.cardinality.inclusion_exclusion_two_sets": {
+            "first": "settheory.cardinality.inclusion_exclusion_two_sets",
+            "rank": 1
+          },
+          "trigonometry.symmetry.cosine_even": {
+            "first": "trigonometry.symmetry.cosine_even",
+            "rank": 1
+          }
+        },
+        "vector_bytes": 804864
+      }
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "minilm": {
+    "build_ms": 12839.87539994996,
+    "file_bytes": 90868376,
+    "load_ms": 747.5769000593573,
+    "median_ms": 2.945199958048761,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "p95_ms": 202.87039992399514,
+    "parameter_bytes": 90852864,
+    "parameters": 22713216,
+    "query_ms": [
+      1093.792299972847,
+      3.562800004146993,
+      3.2155000371858478,
+      2.9550999170169234,
+      3.003499936312437,
+      3.0866999877616763,
+      2.8418999863788486,
+      3.415999934077263,
+      2.8316000243648887,
+      2.9076000209897757,
+      2.9426999390125275,
+      2.893799915909767,
+      2.867799950763583,
+      2.777199959382415,
+      3.0137000139802694,
+      2.680499921552837,
+      2.9476999770849943,
+      202.87039992399514,
+      3.7329000188037753,
+      4.4874000595882535,
+      2.8482999186962843,
+      2.890200004912913,
+      2.7126999339088798,
+      2.669299952685833
+    ],
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "widths": {
+      "384": {
+        "first": {
+          "gained": [],
+          "hits": 15,
+          "lost": []
+        },
+        "five": {
+          "gained": [],
+          "hits": 22,
+          "lost": []
+        },
+        "reversals": {
+          "correct": 5,
+          "margins": {
+            "arrested": [
+              -0.018889009952545166,
+              -0.008842945098876953
+            ],
+            "called": [
+              -0.0055580735206604,
+              -0.0070552825927734375
+            ],
+            "followed": [
+              -0.010609149932861328,
+              -0.011422276496887207
+            ],
+            "helped": [
+              -0.00017011165618896484,
+              -0.015436232089996338
+            ],
+            "interviewed": [
+              -0.0018500685691833496,
+              -0.005281925201416016
+            ],
+            "invited": [
+              0.00034689903259277344,
+              -0.005051553249359131
+            ],
+            "paid": [
+              -0.0022650957107543945,
+              0.0014716386795043945
+            ],
+            "photographed": [
+              -0.003733515739440918,
+              -0.022991180419921875
+            ],
+            "rescued": [
+              0.0019289851188659668,
+              -0.0026260018348693848
+            ],
+            "rewarded": [
+              0.0008186697959899902,
+              -0.0022259950637817383
+            ],
+            "scolded": [
+              -0.0593799352645874,
+              0.039201319217681885
+            ],
+            "warned": [
+              -0.004632234573364258,
+              -0.000758826732635498
+            ]
+          },
+          "strict_pairs": 0,
+          "ties": 0
+        },
+        "targets": {
+          "algebra.polynomial_equations.quadratic_formula": {
+            "first": "algebra.polynomial_equations.quadratic_formula",
+            "rank": 1
+          },
+          "calculus.differentiation.chain_rule": {
+            "first": "calculus.approximation.tangent_line_linearization",
+            "rank": 8
+          },
+          "chemistry.acid_base.henderson_hasselbalch": {
+            "first": "chemistry.acid_base.henderson_hasselbalch",
+            "rank": 1
+          },
+          "chemistry.kinetics.arrhenius_equation": {
+            "first": "chemistry.kinetics.arrhenius_equation",
+            "rank": 1
+          },
+          "chemistry.kinetics.half_life_first_order": {
+            "first": "chemistry.kinetics.half_life_first_order",
+            "rank": 1
+          },
+          "chemistry.solutions.molarity_definition": {
+            "first": "chemistry.solutions.molarity_definition",
+            "rank": 1
+          },
+          "chemistry.spectroscopy.beer_lambert_law": {
+            "first": "chemistry.spectroscopy.beer_lambert_law",
+            "rank": 1
+          },
+          "geometry.circle_formulas.circle_area_from": {
+            "first": "geometry.area_formulas.square_area_formula",
+            "rank": 2
+          },
+          "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+            "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+            "rank": 1
+          },
+          "geometry.surface_area_formulas.sphere_surface_area": {
+            "first": "geometry.surface_area_formulas.sphere_surface_area",
+            "rank": 1
+          },
+          "graphtheory.enumeration.complete_graph_edge_count": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 3
+          },
+          "numbertheory.irrationality.sqrt_prime_irrational": {
+            "first": "numbertheory.primality.only_even_prime",
+            "rank": 3
+          },
+          "numbertheory.parity.odd_sum_even": {
+            "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+            "rank": 38
+          },
+          "numbertheory.primality.only_even_prime": {
+            "first": "numbertheory.primality.two_is_prime",
+            "rank": 2
+          },
+          "physics.circuits.ohms_law": {
+            "first": "physics.circuits.ohms_law",
+            "rank": 1
+          },
+          "physics.electromagnetism.coulombs_law": {
+            "first": "physics.electromagnetism.coulombs_law",
+            "rank": 1
+          },
+          "physics.frames.galilean_velocity_addition": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 4
+          },
+          "physics.gravitation.newton_universal_gravitation": {
+            "first": "physics.gravitation.newton_universal_gravitation",
+            "rank": 1
+          },
+          "physics.mechanics.hookes_law": {
+            "first": "physics.mechanics.hookes_law",
+            "rank": 1
+          },
+          "physics.mechanics.kinetic_energy": {
+            "first": "physics.kinematics.average_speed",
+            "rank": 2
+          },
+          "physics.thermodynamics.ideal_gas_law": {
+            "first": "physics.thermodynamics.ideal_gas_law",
+            "rank": 1
+          },
+          "probstat.transform.z_standardization": {
+            "first": "ml.preference.grpo_group_relative_advantage",
+            "rank": 5
+          },
+          "settheory.cardinality.inclusion_exclusion_two_sets": {
+            "first": "settheory.cardinality.inclusion_exclusion_two_sets",
+            "rank": 1
+          },
+          "trigonometry.symmetry.cosine_even": {
+            "first": "trigonometry.symmetry.cosine_even",
+            "rank": 1
+          }
+        },
+        "vector_bytes": 402432
+      }
+    }
+  },
+  "probes_sha256": "ef09cf34ee8684647d1a7d8abcc9f208733f0e3f24d741ed1d2b48c289cc38d0",
+  "python": "3.12.11",
+  "source_sha256": "9d23fcdbe792cf9086864419504978028b6e6d7b2b748380f0096e384c405092",
+  "tf32": false,
+  "threads": 1,
+  "torch": "2.10.0+cu130",
+  "transformers": "5.20.0"
+}

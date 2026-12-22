@@ -11,6 +11,21 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — An aggregate tie conceals three displaced conversations
+
+**Checked example.** An [AnTT implementation](adr/0084-antt-check.md)
+preserved the accepted fact for reports and hypotheses. Replacing
+the report branch with a write invalidated the proof even with a
+previously successful cache. This says nothing about how reliably
+chat can assign the right tag to a sentence.
+
+**Near-miss.** Both [assembled chat configurations](adr/0083-whole-chat.md)
+completed 11/16 scripts. Three reports displaced three scaling
+conversations. Giving the scaling reader priority recovered the
+three scripts but lost both readings of an incidental speed change.
+Similarly the [larger encoder](adr/0082-embeddinggemma.md) improved
+first place and regressed on ordered roles. Keep paired comparisons.
+
 ## December 22, 2026 UTC — Similarity can reverse a relation
 
 **Near-miss.** A small [semantic index](adr/0081-dictionary-search.md)

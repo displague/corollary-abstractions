@@ -1,3 +1,29 @@
+# December 22, 2026 UTC — Can an external checker fit in a short verification run?
+
+The [AnTT experiment](../docs/adr/0084-antt-check.md) checked seven
+named results. A five-run median took 83.5 ms with an empty cache,
+14.2 ms warm and 17.0 ms to check the core terms with the second
+kernel. A repeat measured 81.9, 13.4 and 16.2 ms respectively.
+Both corrupted programs failed with and without prior successful
+cache entries. Initial compilation took about ten minutes. These
+measurements exclude starting WSL and do not include Rattle.
+
+# December 22, 2026 UTC — Does a larger encoder or a larger chat help?
+
+[EmbeddingGemma 2](../docs/adr/0082-embeddinggemma.md) put the
+target first 17/24 times against MiniLM's 15. It found 21 vs 22
+in five and got 2 vs 5 directions right. Neither completed a pair.
+The 256-dimensional index retained Gemma's top-one and top-five
+counts. Full-width CPU medians were 107 vs 10 ms, GPU 28 vs 3 ms.
+Both models saw occasional GPU startup delays exceeding a second.
+
+[Whole-chat replay](../docs/adr/0083-whole-chat.md) qualified the
+plain reset optimization with matching replies over 1,750 items.
+The participant stack gained twelve and lost eight required turns
+and remained at 11/16 complete scripts. A shadow reorder gave
+14/16 but lost two attributions on a separate challenge. Keep
+both experiments out of the default.
+
 # December 22, 2026 UTC — What can a dictionary and chat each solve?
 
 [MiniLM](../docs/adr/0081-dictionary-search.md) found 15/24 intended

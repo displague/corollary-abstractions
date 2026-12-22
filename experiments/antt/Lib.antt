@@ -1,0 +1,69 @@
+-- Distributivity in both directions. HProp keeps every operand propositional.
+from std.HProp use HProp, HProp-ext_iff
+from std.HLevel use ×_prop, ⊥_prop, Unit-prop
+from std.Logic use ◌↔◌, ◌∨₁◌, ∨₁_prop
+use std.Logic.Or
+from std.Path use ◌≡◌, refl
+
+pub logicRule : (p q r : HProp {0}) →
+    (p.0 × (q.0 ∨₁ r.0)) ↔ ((p.0 × q.0) ∨₁ (p.0 × r.0))
+logicRule p q r =
+    (λ h. Or.elim ∨₁_prop h.1 (λ b. Or.inl (h.0, b)) (λ c. Or.inr (h.0, c)),
+     λ h. Or.elim (×_prop p.1 ∨₁_prop) h
+          (λ ab. (ab.0, Or.inl ab.1)) (λ ac. (ac.0, Or.inr ac.1)))
+
+-- Sets are predicates. Intersection and union use the logical connectives.
+abbrev pub inter : {X : Type 0} → (X → HProp {0}) → (X → HProp {0}) → X → HProp {0}
+inter a b x = ((a x).0 × (b x).0, ×_prop (a x).1 (b x).1)
+
+abbrev pub union : {X : Type 0} → (X → HProp {0}) → (X → HProp {0}) → X → HProp {0}
+union a b x = ((a x).0 ∨₁ (b x).0, ∨₁_prop)
+
+pub pointwise : {X : Type 0} (a b c : X → HProp {0}) (x : X) →
+    (inter a (union b c) x).0 ↔ (union (inter a b) (inter a c) x).0
+pointwise a b c x = logicRule (a x) (b x) (c x)
+
+-- A path of predicates additionally uses extensionality at each point.
+pub equalSets : {X : Type 0} (a b c : X → HProp {0}) →
+    inter a (union b c) ≡ union (inter a b) (inter a c)
+equalSets a b c = λ i x. HProp-ext_iff
+    (inter a (union b c) x) (union (inter a b) (inter a c) x)
+    (pointwise a b c x) i
+
+-- On a singleton with A and C full and B empty, the first membership
+-- has a witness but neither branch of the wrong second membership can.
+abbrev pub full : Unit {0} → HProp {0}
+full x = (Unit {0}, Unit-prop)
+
+abbrev pub empty : Unit {0} → HProp {0}
+empty x = (⊥, ⊥_prop)
+
+pub rejectWrongPair :
+    ¬ ((inter full (union empty full) tt).0 ↔
+       (union (inter full empty) (inter empty full) tt).0)
+rejectWrongPair eq =
+    Or.elim ⊥_prop (eq.0 (tt, Or.inr tt)) (λ ab. ab.1) (λ bc. bc.0)
+
+-- A second, independent experiment. The caller supplies the tags.
+-- This policy controls a single fact slot, with arbitrary data types.
+pub data Turn (Speaker Fact : Type 0) : Type 0 where
+  assertion : Fact → Turn Speaker Fact
+  report : Speaker → Fact → Turn Speaker Fact
+  hypothesis : Fact → Turn Speaker Fact
+
+abbrev pub nextFact : {S F : Type 0} → F → Turn S F → F
+nextFact old (assertion p) = p
+nextFact old (report who p) = old
+nextFact old (hypothesis p) = old
+
+pub reportKeeps : {S F : Type 0} (old : F) (who : S) (p : F) →
+    nextFact old (report who p) ≡ old
+reportKeeps old who p = refl
+
+pub hypothesisKeeps : {S F : Type 0} (old p : F) →
+    nextFact {S = S} old (hypothesis p) ≡ old
+hypothesisKeeps old p = refl
+
+pub assertionWrites : {S F : Type 0} (old p : F) →
+    nextFact {S = S} old (assertion p) ≡ p
+assertionWrites old p = refl

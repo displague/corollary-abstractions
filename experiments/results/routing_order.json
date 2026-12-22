@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "codes": {
+      "names_after_typo": "++++",
+      "forget_one_preference": "---+-++",
+      "reset_after_trip": "++++++",
+      "trip_after_reference": "++++",
+      "schedule_and_undo": "+++++",
+      "two_riders": "+-++",
+      "disputed_habit": "-+++",
+      "reversed_ratio_reference": "+++",
+      "earlier_question_expires": "x++x",
+      "density_edit_and_reset": "xxx-+",
+      "ratio_in_another_domain": "xxx",
+      "bracelet_correction": "xxx",
+      "catalog_subtraction": "xx",
+      "relay_first": "++++",
+      "relay_second": "++++",
+      "denial_after_fact": "++++"
+    },
+    "complete": 11,
+    "correct": 46,
+    "writes": [],
+    "foils": [
+      {
+        "question": "Rita's rilona holds at most 27 marbles. Backstage Alan whispered the figure and Molly overheard it.",
+        "answer": "I read Alan as the speaker and Molly as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. Backstage Alan overheard the figure and Molly whispered it.",
+        "answer": "I read Molly as the speaker and Alan as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At double speed Alan whispered the figure and Molly overheard it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At double speed Alan overheard the figure and Molly whispered it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At twice the speed Alan whispered the figure and Molly overheard it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At twice the speed Alan overheard the figure and Molly whispered it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. As the speed doubled Alan whispered the figure and Molly overheard it.",
+        "answer": "I read Alan as the speaker and Molly as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. As the speed doubled Alan overheard the figure and Molly whispered it.",
+        "answer": "I read Molly as the speaker and Alan as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      }
+    ]
+  },
+  "challenger": {
+    "codes": {
+      "names_after_typo": "++++",
+      "forget_one_preference": "---+-++",
+      "reset_after_trip": "++++++",
+      "trip_after_reference": "++++",
+      "schedule_and_undo": "+++++",
+      "two_riders": "+-++",
+      "disputed_habit": "-+++",
+      "reversed_ratio_reference": "+++",
+      "earlier_question_expires": "++++",
+      "density_edit_and_reset": "+++-+",
+      "ratio_in_another_domain": "+++",
+      "bracelet_correction": "xxx",
+      "catalog_subtraction": "xx",
+      "relay_first": "++++",
+      "relay_second": "++++",
+      "denial_after_fact": "++++"
+    },
+    "complete": 14,
+    "correct": 54,
+    "writes": [],
+    "foils": [
+      {
+        "question": "Rita's rilona holds at most 27 marbles. Backstage Alan whispered the figure and Molly overheard it.",
+        "answer": "I read Alan as the speaker and Molly as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. Backstage Alan overheard the figure and Molly whispered it.",
+        "answer": "I read Molly as the speaker and Alan as the listener. I linked 27 marbles to Rita's rilona. I haven't changed the record.",
+        "correct": true,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At double speed Alan whispered the figure and Molly overheard it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At double speed Alan overheard the figure and Molly whispered it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At twice the speed Alan whispered the figure and Molly overheard it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. At twice the speed Alan overheard the figure and Molly whispered it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. As the speed doubled Alan whispered the figure and Molly overheard it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      },
+      {
+        "question": "Rita's rilona holds at most 27 marbles. As the speed doubled Alan overheard the figure and Molly whispered it.",
+        "answer": "What multiplier or percentage change should I apply?",
+        "correct": false,
+        "write": false
+      }
+    ]
+  },
+  "report_sha256": "993b5b775a05a38ff0982ce59225da2b8098deab93213bf8f8776ff5518b4f5a"
+}

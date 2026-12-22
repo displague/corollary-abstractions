@@ -18,15 +18,23 @@ or commit history. Each item names the evidence that motivated it.
   Include proper names, science, mathematics and local definitions.
   Require the selected span, source revision and a correct answer
   or a request for the missing evidence. Test swapped participants.
-- **OPEN — whole-chat replacements.** After the [one lost success
-  and eleven fewer errors](adr/0080-public-chat.md) measure reader
-  interference and per-session cost. Preserve a versioned default
-  selection and verify rollback in a new process. Require paired
-  release evidence and explicit tradeoffs [before retirement](DESIGN-context-and-successors.md#how-to-retire-a-reader).
-- **OPEN — typed transfer.** Repeat the [Lean pilot](DESIGN-context-and-successors.md#rattle-and-antt)
-  using linked statement IDs, a checked translation and a deliberately
-  misattached theorem. Establish the trustworthy parts of the AnTT
-  import before considering more pairs.
+- **PARTIAL — whole-chat replacements.** The [first selection](adr/0083-whole-chat.md)
+  and fresh-process rollback passed. Extend the gate to new
+  model weights with joint reader and chat evidence. On a fresh
+  set, combine an incidental change in speed with a report and
+  vary which clause the question concerns. A simple reorder lost
+  both directions of an attribution despite eight recovered turns.
+  Keep explicit tradeoffs [before retirement](DESIGN-context-and-successors.md#how-to-retire-a-reader).
+- **OPEN — candidate validation.** The [larger encoder](adr/0082-embeddinggemma.md)
+  lost one top-five hit and also failed to resolve both directions
+  for any verb. Compare direction-sensitive reranking with exact
+  argument checks on new, independently written minimal pairs.
+- **PARTIAL — typed transfer.** [AnTT](adr/0084-antt-check.md) independently
+  checked the pointwise law, predicate equality and singleton
+  counterexample. No translation was assumed. Link the two statement
+  IDs and reject a proof of a correctly typed but unrelated statement.
+  Compare the one-slot report policy against actual recorded updates
+  including misclassified claims. Keep separate proof and parsing scores.
 
 - **PARTIAL — speaker or listener.** All four variations passed
   for nine of [24 new families](adr/0077-report-direction.md).

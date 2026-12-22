@@ -1,0 +1,106 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "binaries": {
+    "antt": "c6589b304d15906b46a47876d9ff32e37eb9b4ef47d43cc50dcbdacca348f410",
+    "antt-core": "d1f9cf8e75dc822ddcbe439f522ae1d6f3ca554628aa0892aa0285c2f53493e1"
+  },
+  "source_sha256": "eb2caa810a50356db838f6e45370be16b67a90f6d1f82b565d30c88ddc140b90",
+  "corrupted_sha256": {
+    "wrong_pair": "8c4fd29d2ed3f687a8f0949ccb0b4efe43b5cdc7e663a7c901b9a6b3be2d5a40",
+    "report_writes": "94ee24eefa0fbe4ea765dff1a7ebc2e35c042635cf239ac221228979f6e127ae"
+  },
+  "median_ms": {
+    "fresh": 83.485,
+    "recheck": 16.952,
+    "warm": 14.179,
+    "wrong_pair_warm": 23.026,
+    "wrong_pair_fresh": 83.482,
+    "report_writes_warm": 22.324,
+    "report_writes_fresh": 83.74
+  },
+  "trials_ms": [
+    {
+      "fresh": 84.06,
+      "recheck": 17.502,
+      "warm": 14.129,
+      "wrong_pair_warm": 23.026,
+      "wrong_pair_fresh": 89.665,
+      "report_writes_warm": 23.47,
+      "report_writes_fresh": 84.198
+    },
+    {
+      "fresh": 83.485,
+      "recheck": 16.952,
+      "warm": 14.179,
+      "wrong_pair_warm": 23.099,
+      "wrong_pair_fresh": 84.549,
+      "report_writes_warm": 23.229,
+      "report_writes_fresh": 84.039
+    },
+    {
+      "fresh": 87.277,
+      "recheck": 16.683,
+      "warm": 14.521,
+      "wrong_pair_warm": 23.464,
+      "wrong_pair_fresh": 81.581,
+      "report_writes_warm": 22.324,
+      "report_writes_fresh": 81.695
+    },
+    {
+      "fresh": 82.879,
+      "recheck": 15.966,
+      "warm": 14.318,
+      "wrong_pair_warm": 21.842,
+      "wrong_pair_fresh": 83.482,
+      "report_writes_warm": 21.496,
+      "report_writes_fresh": 81.435
+    },
+    {
+      "fresh": 81.413,
+      "recheck": 18.299,
+      "warm": 13.598,
+      "wrong_pair_warm": 22.437,
+      "wrong_pair_fresh": 80.624,
+      "report_writes_warm": 21.889,
+      "report_writes_fresh": 83.74
+    }
+  ],
+  "first": {
+    "core_sha256": "d08e7460b73a7aa7a3f562ac1a7c8b02c6700268f988c01d68a3e223e855b5c4",
+    "core": [
+      "kernel: proved",
+      "\"<work>/valid\": 6 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder \"<work>/valid/records\"",
+      "checked: 396 items",
+      "native extensions enabled: none; items that took an answer from native code: 0",
+      "-- it rests on 15 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 20 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 37 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 26 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 6 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 6 other items; items that took an answer from native code: 0; axioms: none",
+      "-- it rests on 6 other items; items that took an answer from native code: 0; axioms: none",
+      "passed"
+    ],
+    "statements": [
+      "\"transfer.logicRule\" : (p : \"std.HProp.HProp\" {0}) → (q : \"std.HProp.HProp\" {0}) → (r : \"std.HProp.HProp\" {0}) → \"std.Logic.◌↔◌\" {0, 0} (p.0 × \"std.Logic.◌∨₁◌\" {0, 0} q.0 r.0) (\"std.Logic.◌∨₁◌\" {0, 0} (p.0 × q.0) (p.0 × r.0))",
+      "\"transfer.pointwise\" : (X : Type 0) → (a : X → \"std.HProp.HProp\" {0}) → (b : X → \"std.HProp.HProp\" {0}) → (c : X → \"std.HProp.HProp\" {0}) → (x : X) → \"std.Logic.◌↔◌\" {0, 0} (\"transfer.inter\" X a (\"transfer.union\" X b c) x).0 (\"transfer.union\" X (\"transfer.inter\" X a b) (\"transfer.inter\" X a c) x).0",
+      "\"transfer.equalSets\" : (X : Type 0) → (a : X → \"std.HProp.HProp\" {0}) → (b : X → \"std.HProp.HProp\" {0}) → (c : X → \"std.HProp.HProp\" {0}) → \"std.Path.◌≡◌\" {1} (X → \"std.HProp.HProp\" {0}) (\"transfer.inter\" X a (\"transfer.union\" X b c)) (\"transfer.union\" X (\"transfer.inter\" X a b) (\"transfer.inter\" X a c))",
+      "\"transfer.rejectWrongPair\" : \"Prim.¬◌\" {0} (\"std.Logic.◌↔◌\" {0, 0} (\"transfer.inter\" (\"Prim.Unit\" {0}) \"transfer.full\" (\"transfer.union\" (\"Prim.Unit\" {0}) \"transfer.empty\" \"transfer.full\") (\"Prim.tt\" {0})).0 (\"transfer.union\" (\"Prim.Unit\" {0}) (\"transfer.inter\" (\"Prim.Unit\" {0}) \"transfer.full\" \"transfer.empty\") (\"transfer.inter\" (\"Prim.Unit\" {0}) \"transfer.empty\" \"transfer.full\") (\"Prim.tt\" {0})).0)",
+      "\"transfer.reportKeeps\" : (S : Type 0) → (F : Type 0) → (old : F) → (who : S) → (p : F) → \"std.Path.◌≡◌\" {0} F (\"transfer.nextFact\" S F old (\"transfer.report\" who p)) old",
+      "\"transfer.hypothesisKeeps\" : (S : Type 0) → (F : Type 0) → (old : F) → (p : F) → \"std.Path.◌≡◌\" {0} F (\"transfer.nextFact\" S F old (\"transfer.hypothesis\" p)) old",
+      "\"transfer.assertionWrites\" : (S : Type 0) → (F : Type 0) → (old : F) → (p : F) → \"std.Path.◌≡◌\" {0} F (\"transfer.nextFact\" S F old (\"transfer.assertion\" p)) p"
+    ],
+    "fresh": "src/Lib.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes\nantt-project.json: library `transfer`: 1 module(s), 13 declaration(s) admitted, 0 not, with 5 module(s) of its dependencies (5 elaborated)\nantt-project.json: 1 library checked together: 1 module(s), 13 declaration(s) admitted, 0 not, in 0.08 s",
+    "warm": "src/Lib.antt: 13 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 38 kernel item(s) were not checked again)\nantt-project.json: library `transfer`: 1 module(s) (1 unchanged, loaded from the cache (elaboration taken from it)), 13 declaration(s) admitted, 0 not, with 5 module(s) of its dependencies (5 loaded from the cache (elaboration taken from it)); 6 of the unchanged module(s) not opened: this run's kernel saw none of their 396 item(s) (--no-cache checks everything)\nantt-project.json: 1 library checked together: 1 module(s), 13 declaration(s) admitted, 0 not, in 0.01 s",
+    "refusals": {
+      "wrong_pair": {
+        "changed": "src/Lib.antt:24:21: TypeMismatch: in `pointwise`: computed as far as they go, the two types first differ where one has `b` (expected) and the other has `a` (found)\n  expected type `(inter a (union b c) x).0 ↔ (union (inter a b) (inter b c) x).0`, but this has type `(a x).0 × ((b x).0 ∨₁ (c x).0) ↔ (a x).0 × (b x).0 ∨₁ (a x).0 × (c x).0`\nsrc/Lib.antt:27:5: DependsOnUnadmitted: 1 declaration that depends on `pointwise`, which was rejected, was not checked: equalSets\nsrc/Lib.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes; 11 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)\nantt-project.json: library `transfer`: 1 module(s) (1 with errors), 11 declaration(s) admitted, 2 not, with 5 module(s) of its dependencies (5 loaded from the cache (elaboration taken from it)); 358 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 11 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust\nantt-project.json: 1 library checked together: 1 module(s), 1 with errors, 11 declaration(s) admitted, 2 not, in 0.02 s",
+        "fresh": "src/Lib.antt:24:21: TypeMismatch: in `pointwise`: computed as far as they go, the two types first differ where one has `b` (expected) and the other has `a` (found)\n  expected type `(inter a (union b c) x).0 ↔ (union (inter a b) (inter b c) x).0`, but this has type `(a x).0 × ((b x).0 ∨₁ (c x).0) ↔ (a x).0 × (b x).0 ∨₁ (a x).0 × (c x).0`\nsrc/Lib.antt:27:5: DependsOnUnadmitted: 1 declaration that depends on `pointwise`, which was rejected, was not checked: equalSets\nsrc/Lib.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes\nantt-project.json: library `transfer`: 1 module(s) (1 with errors), 11 declaration(s) admitted, 2 not, with 5 module(s) of its dependencies (5 elaborated)\nantt-project.json: 1 library checked together: 1 module(s), 1 with errors, 11 declaration(s) admitted, 2 not, in 0.09 s"
+      },
+      "report_writes": {
+        "changed": "src/Lib.antt:61:25: TypeMismatch: in `reportKeeps`: expected type `nextFact old (report who p) ≡ old`, but this has type `nextFact old (report who p) ≡ nextFact old (report who p)`\n  computed as far as they go, the two types are `Path F p old` (expected) and `Path F p p` (found)\nsrc/Lib.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes; 9 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)\nantt-project.json: library `transfer`: 1 module(s) (1 with errors), 12 declaration(s) admitted, 1 not, with 5 module(s) of its dependencies (5 loaded from the cache (elaboration taken from it)); 358 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 9 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust\nantt-project.json: 1 library checked together: 1 module(s), 1 with errors, 12 declaration(s) admitted, 1 not, in 0.02 s",
+        "fresh": "src/Lib.antt:61:25: TypeMismatch: in `reportKeeps`: expected type `nextFact old (report who p) ≡ old`, but this has type `nextFact old (report who p) ≡ nextFact old (report who p)`\n  computed as far as they go, the two types are `Path F p old` (expected) and `Path F p p` (found)\nsrc/Lib.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes\nantt-project.json: library `transfer`: 1 module(s) (1 with errors), 12 declaration(s) admitted, 1 not, with 5 module(s) of its dependencies (5 elaborated)\nantt-project.json: 1 library checked together: 1 module(s), 1 with errors, 12 declaration(s) admitted, 1 not, in 0.08 s"
+      }
+    }
+  }
+}
