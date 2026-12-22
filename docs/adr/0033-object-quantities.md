@@ -108,3 +108,20 @@ protected sequence. The three original arms are also reported by
 seed. The veto can only abstain. The order control uses the same
 guarded reader. Measure new-term overlap against the bound vocabulary
 and all three arms' training strings.
+
+## Separate validation after opening E/F/G
+
+The candidate completed 14 versus four fresh conversations. Its
+one incorrect inventory with setup supplied was F2. Four unit
+mentions had only three numeric addresses. Add a structural check
+before storing a list. If occurrences of the stored unit exceed
+the number of predicted item values, request clarification. The
+weights stay fixed and the original result stays recorded. No
+word or phrase should be interpreted as an implicit zero here.
+
+Expect to preserve all previous complete conversations and decline
+F2. Test on a separate H with 16 new reports after supplying the
+correct setup. Half include an implicit absence and half have
+numeric values. Expect fewer wrong writes, no new wrong answers
+and at least six correct numeric lists. Check old and fresh outcomes
+and promotion constraints before activating the composition.
