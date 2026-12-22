@@ -30,7 +30,7 @@ SEEDS = limit_reader.SEEDS
 
 
 @contextmanager
-def frozen():
+def frozen(*, edit_policies=False):
     with models() as (hashes, prior, pointer, panels):
         if hashes != json.loads(LAST.read_bytes())["hashes"]:
             raise ValueError("Changed prior readers")
@@ -57,6 +57,11 @@ def frozen():
         for arm, voters in dict(unchanged=None, block=[], **nets).items():
             owner = separate if voters is None else WriteCheck(separate, voters)
             makers[arm] = factory(dict(prior, owners=owner, speaker=panels["combined"]), probe)
+        if edit_policies:
+            makers = {k: makers[k] for k in ("unchanged", "ordered")}
+            for arm in ("assertions", "observations"):
+                owner = WriteCheck(separate, nets["ordered"], mode=arm)
+                makers[arm] = factory(dict(prior, owners=owner, speaker=panels["combined"]), probe)
         yield hashes, nets, makers
         if initial != [state(m) for group in nets.values() for m in group]:
             raise AssertionError("Permission weights changed")

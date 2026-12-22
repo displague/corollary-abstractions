@@ -52,3 +52,19 @@ Expect at least one false stored limit in the observation-only
 arm too. Reject any approach that trades correct edits for
 stale answers or adds new unsupported facts. This is a
 comparison of pre-existing modules, with no further fitting.
+
+Author seals, SHA-256 in BI and BJ order
+
+`9d4a7a62028b39871be13f51f6fa6afbdc2f2f659d6a30b9a45e2484939a4ad8`
+`763a9373265de8ddef390479237b89426203cd01e68b8015177bafa48256214c`
+
+## Historical adjudication
+
+All three forecasts held. Checking only new assertions
+gave 14 correct edited answers, twelve more than checking
+both acts. Withholding only on an observation vote kept
+118 correct initial assertions and prevented twelve of
+fourteen false contents writes. It still admitted two and
+failed the denial. Count correctness and safety on both
+the empty and populated stores. The contents control can
+pass the record check without any evidence of comprehension.

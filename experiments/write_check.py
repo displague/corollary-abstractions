@@ -33,12 +33,21 @@ def approved(kinds):
 class WriteCheck:
     """The only intervention is abstaining on an otherwise proposed write."""
 
-    def __init__(self, owner, voters):
+    def __init__(self, owner, voters, *, mode="both"):
+        if mode not in ("both", "assertions", "observations"):
+            raise ValueError("Unknown personal write policy")
+        self.mode = mode
         self.owner = owner
         self.voters = tuple(voters)
 
     def classify(self, turn):
         proposal = self.owner.classify(turn)
-        if not eligible(proposal) or approved(votes(turn, self.voters)):
+        if not eligible(proposal) or (self.mode != "both" and proposal.act == "correct"):
+            return proposal
+        kinds = votes(turn, self.voters)
+        if self.mode == "observations":
+            if kinds and 2*kinds.count("observed") <= len(kinds):
+                return proposal
+        elif approved(kinds):
             return proposal
         return None
