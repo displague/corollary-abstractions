@@ -54,9 +54,16 @@ class LearnedObjects(unittest.TestCase):
         self.assertFalse(self.chat.concepts.records)
 
     def test_no_invented_terms_in_checkpoints(self):
-        for model in self.chat.concepts.objects.load().models:
+        for model in self.chat.concepts.objects.load().reader.models:
             self.assertTrue(set(model.vocab).isdisjoint(
                 {"ziv", "zivs", "peb", "pebs", "daxs", "glippet", "florp", "vek", "gev"}))
+
+    def test_incomplete_inventory_leaves_previous_list_intact(self):
+        self.say("My veks hold 6, 3 and 1 pins.")
+        old = self.chat.concepts.relations.inventory["vek"]
+        line = "I went down the row of veks and counted two pins, no pins, one pin and six pins."
+        self.assertIn("including zero", self.say(line))
+        self.assertEqual(self.chat.concepts.relations.inventory["vek"], old)
 
 
 class ObjectRoleTests(unittest.TestCase):

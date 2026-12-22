@@ -125,3 +125,6 @@ correct setup. Half include an implicit absence and half have
 numeric values. Expect fewer wrong writes, no new wrong answers
 and at least six correct numeric lists. Check old and fresh outcomes
 and promotion constraints before activating the composition.
+
+Original H SHA-256
+`67eeaf2b84e37800418d4a8764cc5db645cf76606d22083becf993a05099e60f`.

@@ -28,14 +28,31 @@ def read_turn(text):
     return read(text, ordinals=ORDINALS)
 
 
-def register(registry, results, *, default="guarded"):
+class Complete:
+    """Decline an inventory with more unit mentions than assigned amounts."""
+    def __init__(self, reader):
+        self.reader = reader
+
+    def classify(self, turn):
+        reading = self.reader.classify(turn)
+        if (isinstance(turn, Report) and isinstance(reading, Reading)
+                and reading.action in ("list", "indexed")):
+            units = sum(t in (turn.unit, turn.unit[:-1]) for t in turn.tokens)
+            assigned = sum(t in POSITIONS or t == "value" for t in reading.roles)
+            if units > assigned:
+                return Reading("incomplete", ())
+        return reading
+
+
+def register(registry, results, *, default="checked"):
     def factory(arm):
-        if arm == "guarded":
+        if arm in ("guarded", "checked"):
             from object_veto import Guarded
-            return Guarded(results / "object-readers")
+            model = Guarded(results / "object-readers")
+            return Complete(model) if arm == "checked" else model
         from object_reader import Panel
         return Panel(results / "object-readers", arm)
-    for arm in sorted(("joint", "bound", "scope", "guarded"), key=lambda a: a != default):
+    for arm in sorted(("joint", "bound", "scope", "guarded", "checked"), key=lambda a: a != default):
         registry.register("objects", 1, arm, lambda arm=arm: factory(arm))
 
 

@@ -101,6 +101,11 @@ class Store:
                 if rules and self.objects.load() is not None:
                     report = Report(turn.tokens, turn.quantities, rec.name+"s", rec.unit)
                     reading = self.objects.classify(report)
+                    if getattr(reading, "action", None) == "incomplete":
+                        self.pending = rec.name
+                        return (f"How many {rec.unit} are in each {rec.name}? "
+                                "Please give a number for every item, including zero.",
+                                "I couldn't match every unit to an amount. I kept the previous record.")
                     values = inventory(turn, reading, rec)
                     if values is None:
                         return None
