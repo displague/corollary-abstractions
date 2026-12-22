@@ -71,3 +71,37 @@ both to the same input, credit no general understanding of
 scope even on a perfect independent-sentence score. Report
 what was actually saved. Treat these as constructed stress
 cases and keep them out of the blind denominator.
+
+## Before opening either set
+
+Both authors' files matched their seals before inspection.
+
+* BY, 15,619 bytes, `086a6cab3f79a9e2a667b6345356c62c9b693018ca44afd589e67a24a4c10263`
+* BZ, 13,532 bytes, `2addf4917c195ec96d3470804c74ef1b6608afe937392eb568e25dc9acbc27aa`
+
+The six fits took 48 seconds on one laptop GPU. The cropped
+reader has 61,644 parameters including 31,244 trainable.
+The attention reader has 71,900 including 41,500 trainable.
+The latter uses a 16-dimensional key and query and sends
+the resulting summary to each pointer. Its input and target
+digest matches the earlier sentence reader. This comparison
+changes both capacity and pooling. Local reduced the distinct
+inputs from 53,349 to 12,906. Neither encoding produced
+conflicting training targets.
+
+On [earlier scripts](../../experiments/results/amount_history.json)
+attention retained the twelve rule repairs as forecast and
+50 full conversations. It answered 21/24 corrected questions
+versus 22 for the reference and local. Each made one
+unauthorized change on this set.
+
+All four dependent contexts around the same nine-pin
+measurement produced the same local input as the bare fact.
+Local and attention both recorded nine in all four contexts
+and repeated the answer. The earlier system did this in
+three. When “The following statement is false.” came first,
+attention still recorded nine. The dependence is visible in
+its inputs but its training always treated two sentences as
+independent. For this diagnostic use the saved votes, changes
+and replies. The generic step flags for exact agreement have
+no expected interpretation for those prefixes.
