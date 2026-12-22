@@ -1,0 +1,470 @@
+{
+  "ap": [
+    {
+      "name": "velbin",
+      "unit": "pears",
+      "people": [
+        "Marta",
+        "Ivo"
+      ],
+      "limits": [
+        7,
+        14,
+        9,
+        5
+      ],
+      "turns": [
+        "Marta's velbin can hold 7 pears.",
+        "Ivo's velbin has room for 14 pears.",
+        "Marta's velbin takes up to 9 pears.",
+        "Marta's velbin actually holds 9 pears. I got that wrong.",
+        "It's not true that Marta's velbin can hold 9 pears.",
+        "I'm unsure whether Marta's velbin holds 9 pears.",
+        "Marta's velbin holds 9 pears, or so Ivo thinks.",
+        "Marta thinks Ivo's velbin holds 9 pears.",
+        "5 pears is the right limit for Marta's velbin. Sorry about that.",
+        "How many pears can Marta's velbin take?",
+        "What's the most pears you can fit in Ivo's velbin?",
+        "How many pears does a velbin hold?",
+        "I was right originally. Marta's velbin holds 7 pears."
+      ]
+    },
+    {
+      "name": "kembrel",
+      "unit": "bottles",
+      "people": [
+        "Drew",
+        "Nadia"
+      ],
+      "limits": [
+        12,
+        6,
+        15,
+        18
+      ],
+      "turns": [
+        "You can fit 12 bottles in Drew's kembrel.",
+        "Nadia's kembrel tops out at 6 bottles.",
+        "The limit for Drew's kembrel is 15 bottles.",
+        "Make that 15 bottles for Drew's kembrel.",
+        "The limit on Drew's kembrel isn't 15 bottles.",
+        "I can't say for sure if Drew's kembrel fits 15 bottles.",
+        "Drew's kembrel, Nadia reckons, fits 15 bottles.",
+        "Drew reckons Nadia's kembrel fits 15 bottles.",
+        "The capacity of Drew's kembrel is 18 bottles. My mistake.",
+        "What's the limit on bottles for Drew's kembrel?",
+        "How many bottles will fit in Nadia's kembrel?",
+        "How many bottles can you get into a kembrel?",
+        "Scratch that. Drew's kembrel fits 12 bottles like I said originally."
+      ]
+    },
+    {
+      "name": "zunlet",
+      "unit": "marbles",
+      "people": [
+        "Tariq",
+        "Beth"
+      ],
+      "limits": [
+        16,
+        19,
+        11,
+        13
+      ],
+      "turns": [
+        "Tariq's zunlet fits 16 marbles at most.",
+        "The most Beth's zunlet can take is 19 marbles.",
+        "You can get 11 marbles into Tariq's zunlet.",
+        "11 marbles is what I meant for the capacity of Tariq's zunlet.",
+        "No, Tariq's zunlet doesn't hold 11 marbles.",
+        "I'm on the fence about whether Tariq's zunlet holds 11 marbles.",
+        "Tariq's zunlet fits 11 marbles, at least by Beth's best guess.",
+        "Tariq's guess is that Beth's zunlet fits 11 marbles.",
+        "Tariq's zunlet takes 13 marbles, actually. I misread the label.",
+        "How many marbles fit inside Tariq's zunlet?",
+        "What's the maximum number of marbles Beth's zunlet can hold?",
+        "What's the most marbles a zunlet can take?",
+        "My original figure was right after all. Tariq's zunlet fits 16 marbles."
+      ]
+    },
+    {
+      "name": "plorren",
+      "unit": "towels",
+      "people": [
+        "Keira",
+        "Hugo"
+      ],
+      "limits": [
+        4,
+        8,
+        6,
+        3
+      ],
+      "turns": [
+        "Keira's plorren has space for 4 towels.",
+        "8 towels is the limit for Hugo's plorren.",
+        "Keira's plorren has a capacity of 6 towels.",
+        "The limit for Keira's plorren is actually 6 towels. Sorry, I misspoke.",
+        "I was there. Keira's plorren can't fit 6 towels.",
+        "I'm still not sure Keira's plorren can take 6 towels.",
+        "Keira's plorren has room for, Hugo guesses, 6 towels.",
+        "Keira has a hunch that Hugo's plorren has room for 6 towels.",
+        "3 towels, sorry. That's how many Keira's plorren can take.",
+        "How many towels does Keira's plorren have room for?",
+        "How many towels can you squeeze into Hugo's plorren?",
+        "How many towels fit in a plorren?",
+        "I take that back. The limit for Keira's plorren is 4 towels after all."
+      ]
+    },
+    {
+      "name": "drevok",
+      "unit": "plates",
+      "people": [
+        "Lina",
+        "Oscar"
+      ],
+      "limits": [
+        10,
+        9,
+        8,
+        12
+      ],
+      "turns": [
+        "The limit on Lina's drevok is 10 plates.",
+        "Oscar's drevok can take 9 plates.",
+        "Lina's drevok has room for 8 plates.",
+        "I mixed things up. Lina's drevok fits 8 plates.",
+        "There's no way Lina's drevok fits 8 plates.",
+        "I'm not certain whether 8 plates will fit in Lina's drevok.",
+        "Oscar is under the impression that Lina's drevok fits 8 plates.",
+        "Oscar's drevok fits 8 plates, or so Lina imagines.",
+        "Lina's drevok holds 12 plates. That's a correction to what I said.",
+        "How many plates can go in Lina's drevok?",
+        "How many plates does Oscar's drevok take?",
+        "How many plates does a drevok have space for?",
+        "I take it back. The original limit of 10 plates for Lina's drevok was right."
+      ]
+    },
+    {
+      "name": "felnip",
+      "unit": "pencils",
+      "people": [
+        "Jonah",
+        "Rita"
+      ],
+      "limits": [
+        17,
+        8,
+        13,
+        16
+      ],
+      "turns": [
+        "Jonah's felnip holds up to 17 pencils.",
+        "You can get 8 pencils into Rita's felnip.",
+        "13 pencils is the most Jonah's felnip will hold.",
+        "Jonah's felnip holds 13 pencils, I should have said.",
+        "Jonah's felnip definitely doesn't have room for 13 pencils.",
+        "I don't know if Jonah's felnip holds 13 pencils.",
+        "Rita puts the capacity of Jonah's felnip at 13 pencils as a rough guess.",
+        "Rita's felnip holds, by Jonah's rough estimate, 13 pencils.",
+        "Sorry, make that 16 pencils as the limit on Jonah's felnip.",
+        "What number of pencils will fit in Jonah's felnip?",
+        "How many pencils can Rita's felnip hold at most?",
+        "How many pencils can a felnip take?",
+        "I had it right to begin with. Jonah's felnip takes 17 pencils."
+      ]
+    },
+    {
+      "name": "brindlew",
+      "unit": "apples",
+      "people": [
+        "Fatima",
+        "Gavin"
+      ],
+      "limits": [
+        9,
+        11,
+        7,
+        4
+      ],
+      "turns": [
+        "At most, 9 apples will fit in Fatima's brindlew.",
+        "Gavin's brindlew has a capacity of 11 apples.",
+        "Fatima's brindlew fits 7 apples.",
+        "7 apples, I mean. That's the maximum for Fatima's brindlew.",
+        "Fatima's brindlew can't hold 7 apples.",
+        "I couldn't tell you whether Fatima's brindlew fits 7 apples.",
+        "Gavin suspects there's room for 7 apples in Fatima's brindlew.",
+        "Gavin's brindlew has room for 7 apples, Fatima suspects.",
+        "My mistake about Fatima's brindlew. The limit is 4 apples.",
+        "How many apples will Fatima's brindlew hold?",
+        "How many apples can you pack into Gavin's brindlew?",
+        "What's the limit on how many apples a brindlew holds?",
+        "Fatima's brindlew fits 9 apples, as I said at the start. Forget the later figures."
+      ]
+    },
+    {
+      "name": "norpet",
+      "unit": "books",
+      "people": [
+        "Caleb",
+        "Mei"
+      ],
+      "limits": [
+        6,
+        3,
+        5,
+        2
+      ],
+      "turns": [
+        "There's room for 6 books in Caleb's norpet.",
+        "Mei's norpet fits 3 books at most.",
+        "Caleb's norpet can hold 5 books.",
+        "The capacity I gave for Caleb's norpet was wrong. It's 5 books.",
+        "It's false that Caleb's norpet holds 5 books.",
+        "I'm wondering whether Caleb's norpet really holds 5 books.",
+        "Mei's best guess puts the limit for Caleb's norpet at 5 books.",
+        "Mei's norpet tops out at 5 books, or that's Caleb's best guess anyway.",
+        "2 books is the actual capacity of Caleb's norpet. I stand corrected.",
+        "What's the most books Caleb's norpet can hold?",
+        "How many books is there room for in Mei's norpet?",
+        "How many books will a norpet fit?",
+        "Disregard that change. Caleb's norpet holds 6 books like I originally thought."
+      ]
+    }
+  ],
+  "aq": [
+    {
+      "name": "tovik",
+      "unit": "pears",
+      "people": [
+        "Nina",
+        "Omar"
+      ],
+      "limits": [
+        8,
+        13,
+        6,
+        11
+      ],
+      "turns": [
+        "Nina's tovik holds up to 8 pears.",
+        "The most Omar's tovik can hold is 13 pears.",
+        "Nina's tovik has room for 6 pears at most.",
+        "I got it wrong. Nina's tovik tops out at 6 pears.",
+        "It's not true that Nina's tovik has a limit of 6 pears.",
+        "I'm not sure whether the limit for Nina's tovik is 6 pears.",
+        "Nina's tovik might hold up to 6 pears, Omar says.",
+        "Nina says Omar's tovik might hold up to 6 pears.",
+        "Let me correct that. Nina's tovik holds up to 11 pears.",
+        "How many pears can Nina's tovik hold?",
+        "What's the most pears Omar's tovik can hold?",
+        "How many pears fit in a tovik at most?",
+        "Sorry, my mistake. The limit for Nina's tovik is 8 pears after all."
+      ]
+    },
+    {
+      "name": "belpin",
+      "unit": "buttons",
+      "people": [
+        "Felix",
+        "Rosa"
+      ],
+      "limits": [
+        15,
+        9,
+        17,
+        12
+      ],
+      "turns": [
+        "You can fit at most 15 buttons in Felix's belpin.",
+        "Rosa's belpin has a capacity of 9 buttons.",
+        "The limit for Felix's belpin is 17 buttons.",
+        "Correction, Felix's belpin fits a maximum of 17 buttons.",
+        "No, the capacity of Felix's belpin isn't 17 buttons.",
+        "I can't say for sure if Felix's belpin tops out at 17 buttons.",
+        "The limit for Felix's belpin, Rosa told me, may be 17 buttons.",
+        "Felix told me the limit for Rosa's belpin may be 17 buttons.",
+        "I had that mixed up. You can fit at most 12 buttons in Felix's belpin.",
+        "What's the maximum number of buttons that fit in Felix's belpin?",
+        "How many buttons will Rosa's belpin take?",
+        "How many buttons can you get into a belpin?",
+        "I was wrong about Felix's belpin. The original limit of 15 buttons was right."
+      ]
+    },
+    {
+      "name": "drindle",
+      "unit": "rolls",
+      "people": [
+        "Asha",
+        "Caleb"
+      ],
+      "limits": [
+        4,
+        7,
+        10,
+        5
+      ],
+      "turns": [
+        "Asha's drindle takes a maximum of 4 rolls.",
+        "Caleb's drindle fits up to 7 rolls.",
+        "At most, 10 rolls will fit in Asha's drindle.",
+        "Sorry, I meant that Asha's drindle has room for up to 10 rolls.",
+        "The limit for Asha's drindle is not 10 rolls.",
+        "I don't know if 10 rolls is the most Asha's drindle can hold.",
+        "Asha's drindle, Caleb said, might take as many as 10 rolls.",
+        "Asha said that Caleb's drindle might take as many as 10 rolls.",
+        "Scratch that. Asha's drindle can take 5 rolls at most.",
+        "How many rolls can I put in Asha's drindle?",
+        "How many rolls will fit inside Caleb's drindle?",
+        "What's the most rolls a drindle can take?",
+        "I need to correct myself. Asha's drindle holds up to 4 rolls after all."
+      ]
+    },
+    {
+      "name": "zorlet",
+      "unit": "oranges",
+      "people": [
+        "Hugo",
+        "Mira"
+      ],
+      "limits": [
+        11,
+        16,
+        8,
+        14
+      ],
+      "turns": [
+        "The capacity of Hugo's zorlet is 11 oranges.",
+        "Mira's zorlet tops out at 16 oranges.",
+        "Hugo's zorlet will hold up to 8 oranges.",
+        "I misspoke about Hugo's zorlet. It takes 8 oranges at most.",
+        "No, 8 oranges isn't the maximum for Hugo's zorlet.",
+        "I'm unsure whether Hugo's zorlet has a capacity of 8 oranges.",
+        "The capacity of Hugo's zorlet may be 8 oranges, Mira said.",
+        "Hugo said that the capacity of Mira's zorlet may be 8 oranges.",
+        "I gave the wrong figure. The maximum for Hugo's zorlet is 14 oranges.",
+        "What is the maximum number of oranges Hugo's zorlet holds?",
+        "How many oranges can you squeeze into Mira's zorlet?",
+        "How many oranges will a zorlet hold?",
+        "My mistake, Hugo's zorlet fits up to 11 oranges like I said at the start."
+      ]
+    },
+    {
+      "name": "kembo",
+      "unit": "apples",
+      "people": [
+        "Leah",
+        "Victor"
+      ],
+      "limits": [
+        6,
+        12,
+        9,
+        15
+      ],
+      "turns": [
+        "The most you can get into Leah's kembo is 6 apples.",
+        "Victor's kembo will take up to 12 apples.",
+        "Leah's kembo maxes out at 9 apples.",
+        "Let me fix that. The limit on Leah's kembo is 9 apples.",
+        "It's wrong to say Leah's kembo holds a maximum of 9 apples.",
+        "I'm not certain that 9 apples is the limit on Leah's kembo.",
+        "Victor tells me Leah's kembo might have room for up to 9 apples.",
+        "Victor's kembo might have room for up to 9 apples, Leah tells me.",
+        "I was mistaken. Leah's kembo has a capacity of 15 apples.",
+        "How many apples will fit in Leah's kembo at most?",
+        "What's the maximum number of apples I can put in Victor's kembo?",
+        "How many apples can a kembo hold?",
+        "I take that back. Leah's kembo holds up to 6 apples as I said originally."
+      ]
+    },
+    {
+      "name": "pelwick",
+      "unit": "stamps",
+      "people": [
+        "Derek",
+        "Zoe"
+      ],
+      "limits": [
+        18,
+        14,
+        19,
+        16
+      ],
+      "turns": [
+        "Derek's pelwick has space for up to 18 stamps.",
+        "The limit on Zoe's pelwick is 14 stamps.",
+        "A maximum of 19 stamps will fit in Derek's pelwick.",
+        "Sorry, I gave you the wrong limit for Derek's pelwick. It's 19 stamps.",
+        "Derek's pelwick doesn't have a capacity of 19 stamps.",
+        "I can't tell whether Derek's pelwick is limited to 19 stamps.",
+        "Zoe stated that Derek's pelwick may have a limit of 19 stamps.",
+        "Zoe's pelwick, Derek stated, may have a limit of 19 stamps.",
+        "Wait, I misspoke. Derek's pelwick holds a maximum of 16 stamps.",
+        "What's the most stamps you can get into Derek's pelwick?",
+        "How many stamps fit in Zoe's pelwick?",
+        "How many stamps does a pelwick have room for?",
+        "Let me set that straight. Derek's pelwick takes up to 18 stamps as I originally said."
+      ]
+    },
+    {
+      "name": "vunnet",
+      "unit": "bottles",
+      "people": [
+        "Iris",
+        "Noah"
+      ],
+      "limits": [
+        3,
+        5,
+        2,
+        4
+      ],
+      "turns": [
+        "Iris's vunnet holds a maximum of 3 bottles.",
+        "At most, 5 bottles fit inside Noah's vunnet.",
+        "The capacity of Iris's vunnet is 2 bottles.",
+        "I need to amend that. Iris's vunnet has a limit of 2 bottles.",
+        "That limit of 2 bottles for Iris's vunnet is incorrect.",
+        "I'm still wondering if the capacity of Iris's vunnet is 2 bottles.",
+        "Noah said the most Iris's vunnet can hold might be 2 bottles.",
+        "The most Noah's vunnet can hold, Iris said, might be 2 bottles.",
+        "I had that wrong. Iris's vunnet fits up to 4 bottles.",
+        "How many bottles does Iris's vunnet hold when full?",
+        "How many bottles can I fit into Noah's vunnet?",
+        "What's the maximum number of bottles a vunnet holds?",
+        "I take that back. The limit for Iris's vunnet is 3 bottles after all."
+      ]
+    },
+    {
+      "name": "daxel",
+      "unit": "crayons",
+      "people": [
+        "Malik",
+        "June"
+      ],
+      "limits": [
+        12,
+        18,
+        14,
+        17
+      ],
+      "turns": [
+        "Malik's daxel has room for 12 crayons at most.",
+        "June's daxel can hold at most 18 crayons.",
+        "You can put up to 14 crayons in Malik's daxel.",
+        "My mistake, the maximum for Malik's daxel is 14 crayons.",
+        "No, Malik's daxel does not top out at 14 crayons.",
+        "I'm not quite sure if Malik's daxel fits a maximum of 14 crayons.",
+        "June told me Malik's daxel may hold up to 14 crayons.",
+        "June's daxel may hold up to 14 crayons, Malik told me.",
+        "Actually, I was off. Malik's daxel can take 17 crayons at most.",
+        "How many crayons can you get in Malik's daxel?",
+        "What's the most crayons June's daxel can take?",
+        "How many crayons fit inside a daxel?",
+        "I got it wrong again. The original figure of 12 crayons for Malik's daxel was correct."
+      ]
+    }
+  ]
+}

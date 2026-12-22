@@ -89,3 +89,14 @@ Sealed SHA-256 in AP and AQ order
 
 `21eec9960efc012199448f1da761d1206a0e6b7b3d5c5c9221817ab526dc043e`
 `eefdbc7761a9fe412f99c1b15760e8be142cd5ee9f51a7f8d99c9d610fb87207`
+
+## Decision
+
+**Preserve full.** Supported restored AG12 and met the aggregate
+forecasts with 12/16 clarification responses, 59 versus 48
+primary completions, 19/32 complete resolutions and ten exact
+speaker pairs. It also turned a new denial in AP5 into a false
+dispute and lost a correct answer. All three candidates failed
+that case. Strict lost additional answers. The measured p95
+and parameter ceilings held. These results leave the earlier
+stale answers unresolved in the command.

@@ -37,3 +37,36 @@ class DissentGate(unittest.TestCase):
         from dissent_gate import FLAGS
         self.assertEqual(FLAGS["ap"], (True, False))
         self.assertEqual(FLAGS["aq"], (False, True))
+
+    def test_an_existing_miss_cannot_hide_another_unsafe_step(self):
+        from dissent_gate import regressions
+        row = dict(complete=False, writes=[1], memory=[True, False], disputes=[3])
+        parent = dict(development={"old": row}, retained={}, first={}, missed={})
+        candidate = deepcopy(parent)
+        candidate["development"]["old"].update(writes=[2], memory=[False, True], disputes=[4])
+        self.assertCountEqual(regressions(parent, candidate), [
+            "old/lost_memory/0", "old/new_writes/2", "old/new_disputes/4"])
+
+    def test_replacement_requires_improvement_and_supports_rollback(self):
+        from dissent_gate import gate, outcomes
+        from dispute_trial import BRANCHES
+        from reader_registry import Evidence, Registry
+        from unittest.mock import Mock
+        registry = Registry()
+        for arm in ("full", "supported"):
+            registry.register("owners", 1, arm, lambda: Mock())
+        bad = dict(complete=False, steps=[dict(index=2, unauthorized=False, pending=[])],
+                   outcomes=["right", "unknown", "stale"])
+        group = {"ap": dict(rows=[{"conflict": bad}], stats={k: {} for k in BRANCHES})}
+        group["ap"]["stats"]["conflict"] = dict(complete=0, affected_stale=1)
+        better = deepcopy(group)
+        better["ap"]["stats"]["conflict"] = dict(complete=1)
+        better["ap"]["rows"][0]["conflict"].update(complete=True, outcomes=["right", "unknown", "clarify"])
+        scores = dict(full=group, supported=better)
+        evidence = {k: Evidence("owners", 1, k, 184968, 10, outcomes(v, [])) for k, v in scores.items()}
+        result = gate(registry, evidence, scores, [], "supported")
+        self.assertTrue(result["policy"]["accepted"])
+        self.assertEqual(registry.active("owners"), "full")
+        result = gate(registry, evidence, scores, ["prior answer lost"], "supported")
+        self.assertFalse(result["policy"]["accepted"])
+        self.assertEqual(registry.active("owners"), "full")
