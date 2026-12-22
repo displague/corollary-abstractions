@@ -37,6 +37,10 @@ class Vocabulary:
         proposal = self.binding.classify(turn)
         if not isinstance(proposal, Lesson) or proposal.act not in ACTIONS or proposal.act == "other":
             return None
+        # Existing classes already have their own stance and attribution reader.
+        if (proposal.act != "teach" and self.entries.keys().isdisjoint(turn.tokens)
+                and any(name in turn.tokens or name+"s" in turn.tokens for name in store.records)):
+            return None
         self.last = proposal
         unchanged = "I haven't changed my vocabulary."
         if proposal.act != "teach":

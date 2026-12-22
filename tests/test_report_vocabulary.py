@@ -117,6 +117,23 @@ class Lessons(unittest.TestCase):
             self.chat.reply("Why?")
             self.assertIsNone(self.mem.words.last)
 
+    def test_declined_lessons_do_not_intercept_an_existing_class(self):
+        self.owner.classify.return_value = Reading("assert", "class", "direct", 1, 4, 3)
+        self.chat.reply("A vidlet holds 5 beads.")
+        self.teach(self.lesson)
+        self.owner.classify.return_value = "other"
+        self.reader.classify.return_value = Lesson("report")
+        for name in ("vidlet", "vidlets"):
+            self.owner.reset_mock()
+            self.chat.reply(f"Bo said that a full {name} is a shome.")
+            self.assertIsNone(self.mem.words.last)
+            self.owner.classify.assert_called_once()
+        self.owner.reset_mock()
+        self.chat.reply("Bo vreks a full vidlet is a shome.")
+        self.assertEqual(self.mem.words.last, Lesson("report"))
+        self.owner.classify.assert_not_called()
+        self.assertEqual(set(self.mem.words.entries), {"vreks"})
+
 
 @unittest.skipUnless(find_spec("torch") and all(
     (ROOT/"results"/"report-readers"/f"full-{s}.pt").is_file() for s in (11, 23, 47)),

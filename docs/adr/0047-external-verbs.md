@@ -93,3 +93,23 @@ Sealed SHA-256 in AJ and AK order
 
 `675112942d934ba41f7ae76671a3e36090695181976ab21ac8e9effba2d6b95f`
 `8c0b8572e37b5699e50b386520d25e10737ac26dfa236fdcce1bd6d98b025c85`
+
+## Development check before opening
+
+The first integration retained 49/64 and all 12 recovered rules.
+On A8 and B2 it mistook a rule about an existing class for a
+reported lesson. P went from 2 to 1 exact pair and from 5 to 3
+rule writes. Neither replay wrote vocabulary. Preserve this
+negative result. A non-teaching vote with an existing class
+reference and no aliases should leave that turn with the earlier
+readers. This uses the keys already in memory. Expect 51/64 and
+the previous P behavior including its unsafe writes. Keep this
+experiment opt-in.
+
+Count exact reversals across both worlds even if the reader
+guesses. Also require both original sources in the explanation
+and correct acquired entries for a separate grounded score.
+Probe each report with an independently empty fact store.
+
+SHA-256 of the concatenated raw checkpoint hashes in seed order
+`7c6ff3217a3d03d7ed689fdb33a910f342d9188ae93c4c8522f85fdea000eb9b`
