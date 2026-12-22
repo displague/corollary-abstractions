@@ -1,3 +1,21 @@
+# December 22, 2026 UTC — Word meaning learned in the session
+
+[AJ/AK](results/lesson_trial.json) missed the predicted 20/32
+acquisitions with 15. Exact grounded reversals across swapped
+meanings reached 16/64, against 64 supplied and zero with no
+lesson, identity alone or exchanged equivalents. The three
+individual fits got 24, 28 and 48. The highest also accepted a
+third-party lesson. The panel finished six of 32 conversations
+and gave two stale answers from one repeated missed edit.
+
+[AL/AM](results/unquoted_lessons.json) used 24 fresh unquoted
+definitions and 96 controls. The panel accepted 8/24, with one
+false adoption and 7/24 complete families. All 32 authorized
+reports were exact. Without instruction the owner reader abstained
+on every probe, contrary to prediction. Erasing quotation marks
+on AJ/AK lost five lessons. See [the full record](../docs/DESIGN-external-verbs.md)
+for controls, per-seed comparisons, overlap and verification.
+
 # December 22, 2026 UTC — Attitude versus possibility
 
 On [AH/AI](results/report_trial.json) the [frozen encoder](../docs/DESIGN-report-scope.md)

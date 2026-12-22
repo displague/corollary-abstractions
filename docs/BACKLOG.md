@@ -5,12 +5,18 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **NEXT — external word meaning.** On [AH/AI](DESIGN-report-scope.md)
-  “remarks” and “estimates” collapsed to the same input. Five
-  conflicting groups force at least eight detailed errors. Compare
-  no help, restored identity alone, clear demonstrations in another
-  context and a shuffled control. Hold out speakers and wording.
-  Measure exact reversals, uncertainty, denials and later answers.
+- **PARTIAL — external word meaning.** The [AJ/AK experiment](DESIGN-external-verbs.md)
+  got 16/64 reversals across both assignments, versus 64 with
+  positions supplied and zero with opaque identity or exchanged
+  meanings. It acquired 15/32 lessons and finished 6/32 sessions.
+  Retain the pair of stale answers from one unreadable AJ7 edit.
+- **NEXT — source attribution under added context.** On AL/AM
+  the lesson reader saved 8/12 short definitions and 0/12 longer
+  ones. Nine longer definitions looked like reports. A cousin's
+  usage was mistakenly adopted and produced four unsupported
+  attributions. Control length, word order, speaker and endorsement
+  independently. Check exact meanings and conduct a new blind
+  evaluation before changing the panel.
 - **PARTIAL — uncertainty and attribution.** Head alone got 28/48
   detailed uncertain pairs, full 31. Full missed the six-pair
   advantage forecast and wrote twice on older AF/AG. Keep both
@@ -19,6 +25,10 @@ or commit history. Each item names the evidence that motivated it.
   gave 36 stale answers with full. Three were rejected as
   conflicts. Keep the evidence but test clarification before
   answering again, with explicit corrections and unchanged owners.
+  AH3, AH4 and AH7 produced a direct assertion in conflict with
+  the original. AH6 and AJ7 need a separate check because the
+  reader produced no accepted claim. A conflict-only check
+  cannot catch those cases.
 - **PARTIAL — stale answers.** Contrast cleared all seven [AD](DESIGN-owners.md)
   errors. On AF/AG it understood 24 edits, stored 20 and answered
   16 with no stale values. Marginal wrote twice on AG9. Preserve

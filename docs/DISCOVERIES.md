@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A word's meaning can change between chats
+
+On [opposite assignments](DESIGN-external-verbs.md) the same
+unfamiliar verb had to change the attitude of the speaker, while
+keeping the reported possibility intact. All 120 correctly
+mapped reports had exact readings and two cited sources. The
+limiting step was accepting a definition. Quotation marks alone
+located both words on 32/32 original lessons and also accepted
+32/32 cautions. On longer unquoted definitions the learned
+reader mistook nine of twelve direct lessons for reports.
+Length, syntax and author are confounded in that comparison.
+
 ## December 22, 2026 UTC — Reporting verbs can collapse before inference
 
 **Partial.** [AH/AI](DESIGN-report-scope.md) included a contrast

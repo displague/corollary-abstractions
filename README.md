@@ -35,6 +35,15 @@ from 19 to 1 out of 72 alternatives, but completion fell from 12 to
 See [the results and limitations](docs/DESIGN-claims.md) or try
 [simpler capacity questions](docs/NATURAL-QUESTIONS.md#teach-a-term-during-chat).
 
+**Teach a reporting verb.** With the [experimental checkpoints](docs/DESIGN-external-verbs.md#reproduce)
+installed, run `python chat.py --lessons`. Try “Milo's glippet
+holds 5 eggs.” Then “Brels means thinks.” Follow with “Zara brels
+Milo's glippet might hold 8 eggs.” Ask “Why?” and then “How many
+eggs can Milo's glippet hold?” The report leaves the original five
+intact. This offline option understood 8 of 24 unquoted definitions
+and wrongly adopted one other person's usage. It can miss edits.
+See the [conversation and limits](docs/DESIGN-external-verbs.md).
+
 For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.
 

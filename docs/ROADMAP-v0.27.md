@@ -91,12 +91,20 @@ writes on older AF/AG. Five groups of identical inputs require
 different readings. At least eight of 128 report turns cannot be
 right with those features alone.
 
-**Next.** Can an external vocabulary teach the fixed reader
-what a new reporting verb means from a separate example? Test
-on new names, objects, amounts and clause orders. Distinguish
-recognition of a word from learning its meaning. Preserve both
-uncertainty fields. Also test whether a pending conflict can
-prevent stale answers without silently changing an accepted fact.
+**External word meaning works on a subset.** In [offline word
+lessons](DESIGN-external-verbs.md), the model learned 15/32
+definitions and grounded 16/64 speaker reversals across opposite
+assignments. Supplying word positions got 64, storing the
+spellings alone got zero. On 24 new unquoted lessons it learned
+eight, all on the shorter set. One of 96 unendorsed turns became
+a definition. Try `python chat.py --lessons` with the experimental
+weights. Keep the standard readers unchanged.
+
+**Next.** Test whether a pending conflict can prevent stale
+answers without silently changing accepted facts. Separate explicit
+conflicts from missed edits. Then vary context length and the
+presence of a source independently to test the twelve longer
+definition misses. Keep weights and previously scored cases fixed.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25
