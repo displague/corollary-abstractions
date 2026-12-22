@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Session identities and English tags
+
+[Fresh BA/BB](results/person_trial.json) combined the two
+features for 24/24 complete speaker families, 20 with B missing.
+With B missing, grammar alone scored 15 and memory seven.
+In actual chat the combined panel delivered 32/48 successes
+with all records and 28/48 with B absent, versus seven for
+the incumbent in each case. No incorrect names for combined.
+Eight [prior AF/AG](results/person_history.json) sessions
+regressed. See [training, costs and limits](../docs/DESIGN-person-memory.md).
+
 # December 22, 2026 UTC — Speaker address collision
 
 [Swapping an unknown person and modifier](results/speaker_inputs.json)

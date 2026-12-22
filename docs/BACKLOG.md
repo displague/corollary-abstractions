@@ -25,13 +25,15 @@ or commit history. Each item names the evidence that motivated it.
   without capitals and zero with a modifier alone.
   Keep AW6's missed class question and AW4/5/7 and AX4/10
   observation writes visible.
-- **NEXT — preserve the speaker across intervening words.**
+- **PARTIAL — preserve the speaker across intervening words.**
   In AY3 “tara calmly bluvors” made Calmly the speaker.
   [All 48 swaps](adr/0057-two-unknown-words.md) gave identical
   inputs. Vary morphology with names like Molly and adverbs
-  like often. Train matched cases with and without inserted words. Test
-  with memory available, hidden and shuffled. Require a third
-  name and an unseen speaker so choosing the other owner fails.
+  like often. [BA/BB](DESIGN-person-memory.md) now gets 24
+  speaker families with memory, 20 without B, 17 without
+  any marks and eight with the marks shifted. Eight earlier
+  edit conversations regressed. Move names around in natural
+  reports and test a fallback conditional on prior identity.
   Measure claim recovery separately from word location and
   test natural replies to questions. Count attributions after
   failed checks and potential writes on AZ10's “nowhere near”

@@ -163,3 +163,16 @@ with both interventions the combined reader raised completions
 from 0 to 11/96, or 0 to 70 with verb positions supplied.
 Earlier AF/AG completions fell from 53 to 45. This already
 rules out promotion. Keep BA and BB as an independent test.
+
+## Adjudication
+
+[All fresh numerical forecasts held](../DESIGN-person-memory.md).
+Combined identified 24/24 speaker families with all names
+present versus seven for masked. The identity shortcut tied
+it and fell to zero without B. With no marks, grammar scored
+15 versus seven for masked. Combined completed both chat
+orders in 14 families with all setups and made zero report
+writes. The predicted loss on prior clarification chats
+did not occur on AW/AX or AY/AZ. Instead eight AF/AG edit
+chats were lost. A missing speaker must be distinguished
+from an unsafe change and from a mistaken attribution.

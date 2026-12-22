@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Grammatical evidence when one name is missing
+
+With all owners known, matching a name in the opening pair
+tied both memory readers at 24/24 [BA/BB families](DESIGN-person-memory.md).
+Without one person's record the shortcut got zero. Memory
+alone scored seven and combined scored 20. Shifting the
+marks introduced 17 wrong speaker choices even with English
+tags. These scores concern attribution within a constrained
+window. The full conversation still fails more often.
+
 ## December 22, 2026 UTC — Two words with the same representation
 
 In [48 pairs](adr/0057-two-unknown-words.md), swapping a

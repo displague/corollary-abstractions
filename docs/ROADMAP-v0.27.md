@@ -143,10 +143,17 @@ left the owner reader's inputs identical in all 48 pairs.
 Prior owner membership would distinguish 46. A suffix bit
 separates all 48, exposing another shortcut.
 
-**Next.** Separate asking for the missing word from binding a
-person. Test identifiers from prior records with extra people
-and entirely new speakers. Measure which guesses survive a
-failed check. Keep AZ10's negation error in the safety tests.
+**Person memory and grammar compared.** On [BA/BB](DESIGN-person-memory.md)
+the new reader got 24/24 speaker families with records, tying
+a shortcut. With one person missing it got 20 versus zero for
+the shortcut. Complete chats in both orders rose from 2/24 to
+14 with all records and 12 with one missing. Eight earlier
+AF/AG chats were lost. Keep the strict reader experimental.
+
+**Next.** Test whether retaining an independently supported
+speaker can recover older cases without reintroducing wrong
+names. Move the speaker away from the first two words.
+Keep AZ10's negation error in the safety tests.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.
 
