@@ -1,3 +1,23 @@
+# December 22, 2026 UTC — Where did the claim appear?
+
+On [BW/BX](results/equal_qualifier_trial.json), the whole
+and sentence readers completed 23 and 34 of 96 original
+pairs with both sentence lengths fixed. The sentence
+reader recorded 41/120 unsupported capacities. The
+[order replay](results/qualifier_order.json) changed
+35 pair outcomes and led to 47 unsupported saves plus
+two changes to known records. See the [blind test](../docs/adr/0072-equal-length-qualifications.md)
+and [order comparison](../docs/adr/0073-qualifier-order.md).
+
+# December 22, 2026 UTC — What was qualified?
+
+On [BU/BV](results/qualifier_trial.json) the earlier frozen
+reader, whole and sentence got 0, 63 and 64 complete pairs
+of 96. Both new readers completed eight of 24 report
+reversals without false writes here. [Historical BT](results/qualifier_history.json)
+still had 35 and 26 false stores in 60 controls.
+See [conditions and costs](../docs/adr/0071-qualifier-pairs.md).
+
 # December 22, 2026 UTC — The uncertain orchard
 
 On [BS and BT](results/scope_trial.json), earlier frozen,

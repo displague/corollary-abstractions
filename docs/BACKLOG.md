@@ -82,6 +82,20 @@ or commit history. Each item names the evidence that motivated it.
   Check both missing and existing records, invented objects
   such as BQ9's “label” and role swaps without dangling
   pronouns. Count direct answers lost for every write avoided.
+- **PARTIAL — distinguish a qualification from the background.**
+  [Matched pairs](adr/0071-qualifier-pairs.md) recovered
+  Leo's limit but still saved his denial. Trace the 26 BT
+  false saves and the lost B16 definition. Explain why 44/48
+  exact raw reports yield only 17/48 complete empty chats
+  on BU/BV. Vary modifier order independently of who owns
+  an object and who describes it. [Reordering](adr/0073-qualifier-order.md)
+  lost Nora as the source and let two uncertainties replace
+  existing limits. Next compare a learned link between a
+  modifier and its proposition with the current boundary
+  feature. Hold word counts and number positions fixed
+  within pairs. Cross both orders within each new family.
+  Require correct answers, preserved records and a named
+  source in both orders before counting a report as solved.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but

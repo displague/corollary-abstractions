@@ -210,8 +210,19 @@ of 48 and cut empty control writes from eight to six.
 The earlier frozen reader made three. All three systems
 missed all twelve BT capacities with unrelated background.
 
-**Next.** Compare the same words when the uncertainty moves
-to a different sentence. Keep counts, claims from other people and
+**Experimental.** [Matched qualifications](adr/0071-qualifier-pairs.md)
+raised complete paired chats from 0 to 64/96 with the
+sentence feature versus 63 without. Eight BT capacities
+were recovered but 26 nonassertions became facts. Keep
+the old readers. A shorter measurement sentence identifies
+94 direct members if both statements are supplied.
+With [fixed sentence lengths](adr/0072-equal-length-qualifications.md)
+34/96 pairs passed. [Changing the order](adr/0073-qualifier-order.md)
+alone changed which pairs passed in 35/96 cases and caused
+two overwrites of known limits. Track both orders per
+family when testing the link between claims and modifiers.
+
+**Next.** Keep counts, claims from other people and
 assumptions out of durable capacity records. Keep checking
 speaker swaps and every stored object on both empty and
 preloaded conversations.

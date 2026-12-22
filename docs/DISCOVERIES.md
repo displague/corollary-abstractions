@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Equal word counts can hide a length cue
+
+**Near-miss.** The [sentence reader](adr/0071-qualifier-pairs.md)
+completed both sides of 64/96 pairs. In 94 pairs the direct
+claim was also the shorter measurement sentence. Only
+three families passed every condition and both name orders.
+With [fixed lengths](adr/0072-equal-length-qualifications.md),
+34/96 pairs passed and 41/120 controls became facts. After
+[exchanging sentences](adr/0073-qualifier-order.md), the
+total changed by just one pair. Eighteen previously solved
+pairs failed and seventeen previously missed pairs passed.
+
 ## December 22, 2026 UTC — An uncertain detail can obscure a definite answer
 
 **Near-miss.** All three readers missed all twelve ordinary
