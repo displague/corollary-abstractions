@@ -1,0 +1,81 @@
+# When two quantities disagree, ask before repeating either one
+
+Four [AH edits](../DESIGN-report-scope.md) produced 36 stale
+answers across nine repeated branches. In three families a
+second direct assertion conflicted with the saved value. In AH6
+and [AJ7](../DESIGN-external-verbs.md) the frozen reader produced
+no combined decision. On both missed turns the individual votes
+were an abstention, a correction and an assertion. The two votes
+that committed to a reading agreed on every word address.
+
+## Before the symbolic check
+
+Represent a pending dispute separately from an accepted fact.
+A different direct assertion for the same owner, term and unit
+can open a dispute. An answer about that key must present both
+values as alternatives and ask for a correction. It should cite
+the two original turns. Neither value becomes a settled answer.
+A repeated assertion cannot close the dispute. A later accepted
+direct correction can resolve to a new value or explicitly
+reinstate the original. Retain only the latest distinct challenge
+against the saved record per key. Reports, denials, tentative
+claims and other keys cannot settle it. Reset clears it.
+
+First check supplied readings. Predict that all changes and
+questions have the right scope, that an opener leaves the fact
+and its source intact, and that rejecting a wrong unit, a bad
+address or an ungrounded correction never saves a new quantity.
+Exercise both owners independently, evidence, repeated questions,
+explicit resolution and reset. Keep all older reader modes
+available. Do not interpret phrases in the store.
+
+## Frozen comparison
+
+Use the same three trained owner readers and the same lesson
+panel as in the previous trial. Compare the unchanged panel, a
+conflict-only policy and a second policy also using partial
+agreement. For the latter, after an abstention require at least
+two valid direct individual readings with identical positions,
+one assertion and one correction. Every non-abstaining vote
+must agree on the roles and one of those two acts. Only an
+existing fact with a different amount can be challenged this
+way. The unresolved reading can never create or change a fact.
+Also check the individual seeds. Keep weights and addresses fixed.
+
+On the four affected AH families predict stale answers of
+4, 1 and 0 in that order when each edit is counted once. On AJ7
+expect 1, 1 and 0. These are development checks. Count a request
+for clarification separately from a correct answer. A policy
+that always asks instead of answering should fare poorly on
+unaffected owners and on legitimate corrections.
+
+## Independent test design
+
+Two authors supply AN and AO, eight families each. Blind the
+material until the code, predictions and development runs are
+fixed. Each family starts with two people's capacities. Fork
+into a contradictory assertion, a direct correction, a denial,
+uncertainty and two opposite speaker roles at fixed name order.
+AN reports ordinary speech and AO combines attitude with
+possibility. After each, ask about the other owner, the class
+and the affected owner. Score the exact typed meaning, both
+flags, memory before and after, final answer and citations.
+For the conflict, replay the whole exchange independently with
+each of two resolutions. Require the new evidence even if the
+value returns to the original. The 96 branches and 32 resolution
+paths share 16 independent families.
+
+Predict at least 10/16 correct clarification responses on
+contradictions with the combined policy and at least 8 fewer
+stale original answers than the unchanged model on those turns.
+Predict at least 16/32 complete resolutions. Expect no additional
+unauthorized capacity changes, no new disputes on the 64 non-
+endorsed turns, and no loss of correct answers to the other
+owner. Report lost answers even when an older claim was wrong.
+Require the earlier 51/64 completions and 12 original repairs.
+Failure of the safety or retention forecasts rules out changing
+the experimental command. A user-facing change also needs a
+strict improvement over the prior path on the new comparisons.
+Always preserve the old readers and default offline behavior.
+No tuning on these cases, new phrase logic, local generation
+or training during chat.
