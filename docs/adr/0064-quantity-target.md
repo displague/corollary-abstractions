@@ -135,3 +135,15 @@ correction where both systems saved both initial facts.
 Count acknowledgments for the populated forecast only
 after both initial saves. Keep attempts with incomplete
 setup in the overall totals.
+
+## Fresh result
+
+[BK and BL](../DESIGN-quantity-target.md) confirmed that
+matched would prevent two or more mistaken edits. It
+prevented twelve with comparable setup. It **lost eleven**
+good edits where fewer than four were forecast. With both
+facts stored it acknowledged nine counts and two hypotheses,
+missing both thresholds. Only three raw pairs were correct,
+against zero plain and zero sorted. The forecast of an
+eight-pair advantage failed. As forecast, fewer than half
+succeeded in chat. The actual count was zero. No promotion.

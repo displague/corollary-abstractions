@@ -1,0 +1,702 @@
+{
+  "bk": [
+    {
+      "people": [
+        "Alice",
+        "Ben"
+      ],
+      "name": "paverlin",
+      "unit": "marbles",
+      "limits": [
+        9,
+        12,
+        5
+      ],
+      "turns": [
+        "Alice's paverlin can hold at most 9 marbles.",
+        "Ben's paverlin can hold at most 12 marbles.",
+        "I was wrong about Alice's paverlin, which actually has a capacity of 5 marbles.",
+        "The capacity of Alice's paverlin isn't 5 marbles.",
+        "Maybe the capacity of Alice's paverlin is 5 marbles.",
+        "I was wrong about Alice's paverlin, which actually contains 5 marbles right now.",
+        "Ben says the capacity of Alice's paverlin is 5 marbles.",
+        "How many marbles can Alice's paverlin hold at most?",
+        "How many marbles can Ben's paverlin hold at most?",
+        "How many marbles can a paverlin hold at most?"
+      ],
+      "pair": [
+        "Alice's paverlin has a capacity of 5 marbles and an unknown current count.",
+        "Alice's paverlin has a current count of 5 marbles and an unknown capacity."
+      ]
+    },
+    {
+      "people": [
+        "Nora",
+        "Owen"
+      ],
+      "name": "pontella",
+      "unit": "eggs",
+      "limits": [
+        12,
+        8,
+        6
+      ],
+      "turns": [
+        "The maximum capacity of Nora's pontella is 12 eggs.",
+        "The maximum capacity of Owen's pontella is 8 eggs.",
+        "Sorry, I got the capacity wrong, as Nora's pontella can actually hold a maximum of 6 eggs.",
+        "It isn't true that Nora's pontella has a capacity of 6 eggs.",
+        "My guess is that Nora's pontella has room for at most 6 eggs.",
+        "Sorry, I got the count wrong, as Nora's pontella actually contains 6 eggs at the moment.",
+        "Owen says that Nora's pontella has a maximum capacity of 6 eggs.",
+        "What is the maximum number of eggs that fit in Nora's pontella?",
+        "What is the maximum number of eggs that fit in Owen's pontella?",
+        "What is the maximum number of eggs that fit in a pontella?"
+      ],
+      "pair": [
+        "For Nora's pontella, the limit is 6 eggs, but the current count is still unknown.",
+        "For Nora's pontella, the current count is 6 eggs, but the limit is still unknown."
+      ]
+    },
+    {
+      "people": [
+        "Luis",
+        "June"
+      ],
+      "name": "primador",
+      "unit": "pencils",
+      "limits": [
+        10,
+        7,
+        4
+      ],
+      "turns": [
+        "10 pencils is the most that will fit in Luis's primador.",
+        "7 pencils is the most that will fit in June's primador.",
+        "Let me correct that figure for Luis's primador, whose true limit is 4 pencils.",
+        "4 pencils is definitely not the limit for Luis's primador.",
+        "I suspect 4 pencils might be the limit for Luis's primador.",
+        "Let me correct that figure for Luis's primador, which has 4 pencils inside it now.",
+        "June says 4 pencils is the most that will fit in Luis's primador.",
+        "What's the most pencils that will fit in Luis's primador?",
+        "What's the most pencils that will fit in June's primador?",
+        "What's the most pencils that will fit in a primador?"
+      ],
+      "pair": [
+        "I know the capacity of Luis's primador is 4 pencils, though I haven't checked the current count.",
+        "I know the current count of Luis's primador is 4 pencils, though I haven't checked the capacity."
+      ]
+    },
+    {
+      "people": [
+        "Maya",
+        "Theo"
+      ],
+      "name": "pendalope",
+      "unit": "coins",
+      "limits": [
+        8,
+        11,
+        3
+      ],
+      "turns": [
+        "When full, Maya's pendalope holds exactly 8 coins.",
+        "When full, Theo's pendalope holds exactly 11 coins.",
+        "I made a mistake earlier, since Maya's pendalope actually holds 3 coins when full.",
+        "Maya's pendalope does not have a capacity of 3 coins.",
+        "Perhaps Maya's pendalope holds 3 coins when full.",
+        "I made a mistake earlier, since Maya's pendalope actually holds 3 coins right now.",
+        "Theo says Maya's pendalope holds exactly 3 coins when full.",
+        "How many coins does Maya's pendalope hold when full?",
+        "How many coins does Theo's pendalope hold when full?",
+        "How many coins does a pendalope hold when full?"
+      ],
+      "pair": [
+        "I thought 3 coins was the current count for Maya's pendalope, but it's actually the maximum capacity.",
+        "I thought 3 coins was the maximum capacity for Maya's pendalope, but it's actually the current count."
+      ]
+    },
+    {
+      "people": [
+        "Eric",
+        "Anna"
+      ],
+      "name": "palorine",
+      "unit": "buttons",
+      "limits": [
+        14,
+        9,
+        7
+      ],
+      "turns": [
+        "The most Eric's palorine can hold is 14 buttons.",
+        "The most Anna's palorine can hold is 9 buttons.",
+        "I need to revise my answer because the actual capacity of Eric's palorine is 7 buttons.",
+        "It's false that the maximum capacity of Eric's palorine is 7 buttons.",
+        "I'd guess the maximum capacity of Eric's palorine is 7 buttons.",
+        "I need to revise my answer because the actual count inside Eric's palorine right now is 7 buttons.",
+        "Anna says the most Eric's palorine can hold is 7 buttons.",
+        "How many buttons can fit in Eric's palorine at most?",
+        "How many buttons can fit in Anna's palorine at most?",
+        "How many buttons can fit in a palorine at most?"
+      ],
+      "pair": [
+        "Regardless of its current count, Eric's palorine has a maximum capacity of 7 buttons.",
+        "Regardless of its maximum capacity, Eric's palorine has a current count of 7 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Lily",
+        "Jack"
+      ],
+      "name": "pervello",
+      "unit": "crayons",
+      "limits": [
+        6,
+        10,
+        2
+      ],
+      "turns": [
+        "Lily's pervello has a limit of 6 crayons.",
+        "Jack's pervello has a limit of 10 crayons.",
+        "I take that back because Lily's pervello really has a limit of 2 crayons.",
+        "The limit for Lily's pervello is anything but 2 crayons.",
+        "I could be wrong, but the limit for Lily's pervello might be 2 crayons.",
+        "I take that back because Lily's pervello really has 2 crayons in it now.",
+        "Jack says the limit for Lily's pervello is 2 crayons.",
+        "What is the limit on the number of crayons that Lily's pervello can hold?",
+        "What is the limit on the number of crayons that Jack's pervello can hold?",
+        "What is the limit on the number of crayons that a pervello can hold?"
+      ],
+      "pair": [
+        "While the current count remains a mystery, the limit for Lily's pervello is 2 crayons.",
+        "While the limit remains a mystery, the current count for Lily's pervello is 2 crayons."
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "Paul"
+      ],
+      "name": "purnavia",
+      "unit": "apples",
+      "limits": [
+        11,
+        8,
+        5
+      ],
+      "turns": [
+        "Grace's purnavia fits 11 apples and no more.",
+        "Paul's purnavia fits 8 apples and no more.",
+        "On second thought, I was mistaken about the capacity of Grace's purnavia, which is actually 5 apples.",
+        "There's no truth to the claim that Grace's purnavia has a capacity of 5 apples.",
+        "If I had to guess, I'd put the capacity of Grace's purnavia at 5 apples.",
+        "On second thought, I was mistaken about the count in Grace's purnavia, which is actually 5 apples right now.",
+        "Paul says Grace's purnavia fits 5 apples and no more.",
+        "What is the most apples that Grace's purnavia can hold?",
+        "What is the most apples that Paul's purnavia can hold?",
+        "What is the most apples that a purnavia can hold?"
+      ],
+      "pair": [
+        "With Grace's purnavia, I'm sure of its capacity of 5 apples and unsure of its current load.",
+        "With Grace's purnavia, I'm sure of its current load of 5 apples and unsure of its capacity."
+      ]
+    },
+    {
+      "people": [
+        "Finn",
+        "Rose"
+      ],
+      "name": "pelandor",
+      "unit": "shells",
+      "limits": [
+        7,
+        13,
+        6
+      ],
+      "turns": [
+        "At full capacity, Finn's pelandor holds 7 shells.",
+        "At full capacity, Rose's pelandor holds 13 shells.",
+        "My earlier figure was off, as Finn's pelandor holds exactly 6 shells at full capacity.",
+        "No, 6 shells is not the full capacity of Finn's pelandor.",
+        "It could be that Finn's pelandor holds 6 shells at full capacity.",
+        "My earlier figure was off, as Finn's pelandor holds exactly 6 shells at present.",
+        "Rose says that at full capacity, Finn's pelandor holds 6 shells.",
+        "How many shells does Finn's pelandor hold at full capacity?",
+        "How many shells does Rose's pelandor hold at full capacity?",
+        "How many shells does a pelandor hold at full capacity?"
+      ],
+      "pair": [
+        "I can confirm that the maximum capacity of Finn's pelandor is 6 shells, though the current load may change.",
+        "I can confirm that the current load of Finn's pelandor is 6 shells, though the maximum capacity may change."
+      ]
+    },
+    {
+      "people": [
+        "Leah",
+        "Sam"
+      ],
+      "name": "plectora",
+      "unit": "stamps",
+      "limits": [
+        15,
+        10,
+        8
+      ],
+      "turns": [
+        "The limit for Leah's plectora is 15 stamps.",
+        "The limit for Sam's plectora is 10 stamps.",
+        "I gave the wrong limit for Leah's plectora, whose maximum capacity is actually 8 stamps.",
+        "The maximum capacity of Leah's plectora is certainly not 8 stamps.",
+        "I'm not sure whether the limit for Leah's plectora might be 8 stamps.",
+        "I gave the wrong count for Leah's plectora, which actually contains 8 stamps at present.",
+        "Sam says Leah's plectora has a limit of 8 stamps.",
+        "What's the maximum number of stamps that Leah's plectora can hold?",
+        "What's the maximum number of stamps that Sam's plectora can hold?",
+        "What's the maximum number of stamps that a plectora can hold?"
+      ],
+      "pair": [
+        "Before checking the current count, I established that the capacity of Leah's plectora is 8 stamps.",
+        "Before checking the capacity, I established that the current count of Leah's plectora is 8 stamps."
+      ]
+    },
+    {
+      "people": [
+        "Isaac",
+        "Ruby"
+      ],
+      "name": "pomerith",
+      "unit": "spools",
+      "limits": [
+        9,
+        6,
+        4
+      ],
+      "turns": [
+        "You can fit a maximum of 9 spools in Isaac's pomerith.",
+        "You can fit a maximum of 6 spools in Ruby's pomerith.",
+        "Let me fix my earlier mistake about Isaac's pomerith, which can fit a maximum of 4 spools.",
+        "It's wrong to say that the limit for Isaac's pomerith is 4 spools.",
+        "As far as I can tell, the limit for Isaac's pomerith might be 4 spools.",
+        "Let me fix my earlier mistake about Isaac's pomerith, which now has 4 spools inside.",
+        "Ruby says you can fit a maximum of 4 spools in Isaac's pomerith.",
+        "How many spools can you fit in Isaac's pomerith at most?",
+        "How many spools can you fit in Ruby's pomerith at most?",
+        "How many spools can you fit in a pomerith at most?"
+      ],
+      "pair": [
+        "As for Isaac's pomerith, its limit is exactly 4 spools even if nobody knows its current count.",
+        "As for Isaac's pomerith, its current count is exactly 4 spools even if nobody knows its limit."
+      ]
+    },
+    {
+      "people": [
+        "Dean",
+        "Lucy"
+      ],
+      "name": "pilamora",
+      "unit": "beads",
+      "limits": [
+        13,
+        11,
+        9
+      ],
+      "turns": [
+        "Dean's pilamora has a maximum capacity of 13 beads.",
+        "Lucy's pilamora has a maximum capacity of 11 beads.",
+        "I got that wrong earlier because the true capacity of Dean's pilamora is 9 beads.",
+        "I deny that Dean's pilamora has a maximum capacity of 9 beads.",
+        "The maximum capacity of Dean's pilamora may well be 9 beads.",
+        "I got that wrong earlier because the current count inside Dean's pilamora is 9 beads.",
+        "Lucy says that the maximum capacity of Dean's pilamora is 9 beads.",
+        "How many beads can Dean's pilamora hold at full capacity?",
+        "How many beads can Lucy's pilamora hold at full capacity?",
+        "How many beads can a pilamora hold at full capacity?"
+      ],
+      "pair": [
+        "We still need the current count for Dean's pilamora, but we know its capacity is 9 beads.",
+        "We still need the capacity for Dean's pilamora, but we know its current count is 9 beads."
+      ]
+    },
+    {
+      "people": [
+        "Kate",
+        "Hugo"
+      ],
+      "name": "prandolin",
+      "unit": "biscuits",
+      "limits": [
+        8,
+        12,
+        4
+      ],
+      "turns": [
+        "Kate's prandolin can hold a maximum of 8 biscuits.",
+        "Hugo's prandolin can hold a maximum of 12 biscuits.",
+        "My earlier answer was incorrect, as the limit for Kate's prandolin is really 4 biscuits.",
+        "The claim that Kate's prandolin has a limit of 4 biscuits is false.",
+        "At a guess, the limit for Kate's prandolin could be 4 biscuits.",
+        "My earlier answer was incorrect, as the count inside Kate's prandolin is really 4 biscuits right now.",
+        "Hugo says that Kate's prandolin can hold a maximum of 4 biscuits.",
+        "What's the largest number of biscuits that will fit in Kate's prandolin?",
+        "What's the largest number of biscuits that will fit in Hugo's prandolin?",
+        "What's the largest number of biscuits that will fit in a prandolin?"
+      ],
+      "pair": [
+        "Even without knowing the current load of Kate's prandolin, I can tell you its full capacity is 4 biscuits.",
+        "Even without knowing the full capacity of Kate's prandolin, I can tell you its current load is 4 biscuits."
+      ]
+    }
+  ],
+  "bl": [
+    {
+      "people": [
+        "Ava",
+        "Luke"
+      ],
+      "name": "rindlebox",
+      "unit": "beads",
+      "limits": [
+        18,
+        24,
+        9
+      ],
+      "turns": [
+        "Ava's rindlebox has a maximum capacity of 18 beads.",
+        "When packed tight, Luke's rindlebox holds a maximum of 24 beads.",
+        "I was wrong about Ava's rindlebox, which actually has a capacity of 9 beads.",
+        "Hold on, the capacity of Ava's rindlebox isn't 9 beads.",
+        "Wait, let's suppose instead that the limit for Ava's rindlebox is 9 beads.",
+        "I can see 9 beads in Ava's rindlebox right now.",
+        "Luke says that Ava's rindlebox has a maximum capacity of 9 beads.",
+        "How many beads can Ava's rindlebox hold at most?",
+        "What's the maximum number of beads that fit in Luke's rindlebox?",
+        "What's the capacity of a rindlebox in beads?"
+      ],
+      "pair": [
+        "We know the capacity of Ava's rindlebox is 9 beads and still need the current count for our inventory.",
+        "We know the current count of Ava's rindlebox is 9 beads and still need the capacity for our inventory."
+      ]
+    },
+    {
+      "people": [
+        "Theo",
+        "Grace"
+      ],
+      "name": "raveltin",
+      "unit": "coins",
+      "limits": [
+        14,
+        11,
+        7
+      ],
+      "turns": [
+        "The most Theo's raveltin can hold is 14 coins.",
+        "The maximum for Grace's raveltin is 11 coins.",
+        "Sorry, I should have said the limit on Theo's raveltin is 7 coins.",
+        "Actually, it's false that Theo's raveltin tops out at 7 coins.",
+        "But what if Theo's raveltin could hold a maximum of 7 coins instead?",
+        "At the moment there are 7 coins inside Theo's raveltin.",
+        "Grace says the limit for Theo's raveltin is 7 coins.",
+        "What's the maximum number of coins Theo's raveltin can hold?",
+        "How many coins does Grace's raveltin hold at full capacity?",
+        "How many coins fit in a raveltin when it's full?"
+      ],
+      "pair": [
+        "Although the present count is unknown, the maximum capacity of Theo's raveltin is 7 coins.",
+        "Although the maximum capacity is unknown, the present count of Theo's raveltin is 7 coins."
+      ]
+    },
+    {
+      "people": [
+        "Maya",
+        "Eli"
+      ],
+      "name": "rosipack",
+      "unit": "crayons",
+      "limits": [
+        16,
+        20,
+        8
+      ],
+      "turns": [
+        "When filled to capacity, Maya's rosipack holds 16 crayons.",
+        "Eli's rosipack holds exactly 20 crayons when it's completely full.",
+        "Let me correct my earlier answer about Maya's rosipack, which tops out at 8 crayons.",
+        "No, 8 crayons isn't the maximum for Maya's rosipack.",
+        "On second thought, imagine Maya's rosipack had a capacity of 8 crayons.",
+        "Maya's rosipack currently contains 8 crayons.",
+        "Eli says Maya's rosipack can hold a maximum of 8 crayons.",
+        "What's the limit on how many crayons Maya's rosipack can hold?",
+        "How many crayons will fit in Eli's rosipack at most?",
+        "What's the maximum number of crayons a rosipack holds?"
+      ],
+      "pair": [
+        "For Maya's rosipack, we've confirmed the maximum capacity is 8 crayons while the current count remains uncertain.",
+        "For Maya's rosipack, we've confirmed the current count is 8 crayons while the maximum capacity remains uncertain."
+      ]
+    },
+    {
+      "people": [
+        "Owen",
+        "Jade"
+      ],
+      "name": "relvanor",
+      "unit": "cards",
+      "limits": [
+        25,
+        15,
+        10
+      ],
+      "turns": [
+        "Owen's relvanor can fit a maximum of 25 cards.",
+        "At full capacity, Jade's relvanor holds 15 cards.",
+        "I gave the wrong number earlier, as Owen's relvanor actually takes a maximum of 10 cards.",
+        "Just to be clear, Owen's relvanor does not have a capacity of 10 cards.",
+        "Let's try a different assumption and say Owen's relvanor has a limit of 10 cards.",
+        "The stack in Owen's relvanor now totals 10 cards.",
+        "Jade says the most Owen's relvanor can take is 10 cards.",
+        "At full capacity, how many cards does Owen's relvanor hold?",
+        "What's the largest number of cards that will fit inside Jade's relvanor?",
+        "How many cards can a relvanor accommodate at most?"
+      ],
+      "pair": [
+        "The capacity of Owen's relvanor is exactly 10 cards, and its current count is missing from the log.",
+        "The current count of Owen's relvanor is exactly 10 cards, and its capacity is missing from the log."
+      ]
+    },
+    {
+      "people": [
+        "Nina",
+        "Adam"
+      ],
+      "name": "ribblejar",
+      "unit": "shells",
+      "limits": [
+        12,
+        17,
+        5
+      ],
+      "turns": [
+        "A maximum of 12 shells will fit in Nina's ribblejar.",
+        "Adam's ribblejar holds 17 shells when filled to the brim.",
+        "That was my mistake, as the true capacity of Nina's ribblejar is 5 shells.",
+        "Wait a minute, it's incorrect to put the limit for Nina's ribblejar at 5 shells.",
+        "Suppose for a moment that Nina's ribblejar actually topped out at 5 shells.",
+        "I just counted 5 shells inside Nina's ribblejar.",
+        "Adam says that 5 shells is the maximum for Nina's ribblejar.",
+        "How many shells will Nina's ribblejar hold when completely full?",
+        "What's the capacity of Adam's ribblejar in shells?",
+        "How many shells will a ribblejar hold at capacity?"
+      ],
+      "pair": [
+        "I still wonder about the current count for Nina's ribblejar, but I've confirmed it has a capacity of 5 shells.",
+        "I still wonder about the capacity for Nina's ribblejar, but I've confirmed it has a current count of 5 shells."
+      ]
+    },
+    {
+      "people": [
+        "Ben",
+        "Lucy"
+      ],
+      "name": "rumblepod",
+      "unit": "apples",
+      "limits": [
+        9,
+        6,
+        4
+      ],
+      "turns": [
+        "Ben's rumblepod has space for a maximum of 9 apples.",
+        "Lucy can fit a maximum of 6 apples in her rumblepod.",
+        "I take back what I said about Ben's rumblepod because its actual limit is 4 apples.",
+        "That's mistaken, as the maximum for Ben's rumblepod is not 4 apples.",
+        "Instead, let's pretend Ben's rumblepod has a maximum capacity of 4 apples.",
+        "Ben has 4 apples in his rumblepod at present.",
+        "Lucy says Ben's rumblepod holds 4 apples at full capacity.",
+        "What's the maximum load of apples for Ben's rumblepod?",
+        "How many apples fit in Lucy's rumblepod when it's filled to capacity?",
+        "How many apples can you fit in a rumblepod at most?"
+      ],
+      "pair": [
+        "Ben's rumblepod has a maximum capacity of 4 apples, as I learned when I checked its current count today.",
+        "Ben's rumblepod has a current count of 4 apples, as I learned when I checked its maximum capacity today."
+      ]
+    },
+    {
+      "people": [
+        "Robin",
+        "Clara"
+      ],
+      "name": "rimblecase",
+      "unit": "pencils",
+      "limits": [
+        13,
+        8,
+        6
+      ],
+      "turns": [
+        "Robin's rimblecase holds exactly 13 pencils at full capacity.",
+        "The upper limit for Clara's rimblecase is 8 pencils.",
+        "I got the limit wrong earlier and now know Robin's rimblecase holds a maximum of 6 pencils.",
+        "Actually, I can rule out 6 pencils as the capacity of Robin's rimblecase.",
+        "What if we assumed instead that the maximum for Robin's rimblecase was 6 pencils?",
+        "Right now I count 6 pencils in Robin's rimblecase.",
+        "Clara says Robin's rimblecase tops out at 6 pencils.",
+        "How many pencils can Robin's rimblecase take at most?",
+        "What's the maximum number of pencils Clara can squeeze into her rimblecase?",
+        "How many pencils fit inside a rimblecase at full capacity?"
+      ],
+      "pair": [
+        "With the capacity of Robin's rimblecase established at 6 pencils, we just need the current count for the report.",
+        "With the current count of Robin's rimblecase established at 6 pencils, we just need the capacity for the report."
+      ]
+    },
+    {
+      "people": [
+        "Zoe",
+        "Tom"
+      ],
+      "name": "rolvella",
+      "unit": "marbles",
+      "limits": [
+        20,
+        30,
+        12
+      ],
+      "turns": [
+        "Zoe's rolvella reaches its limit at 20 marbles.",
+        "Tom's rolvella has a total capacity of 30 marbles.",
+        "Sorry for the confusion, but 12 marbles is the correct maximum for Zoe's rolvella.",
+        "No, you're mistaken if you think the limit for Zoe's rolvella is 12 marbles.",
+        "Let's change the scenario and suppose Zoe's rolvella has a maximum capacity of 12 marbles.",
+        "I see a total of 12 marbles in Zoe's rolvella right now.",
+        "Tom says the capacity of Zoe's rolvella is exactly 12 marbles.",
+        "What's the largest number of marbles that will fit in Zoe's rolvella?",
+        "How many marbles can Tom's rolvella hold at most?",
+        "What's the upper limit on the number of marbles a rolvella can hold?"
+      ],
+      "pair": [
+        "We're still checking the current count for Zoe's rolvella, whose maximum capacity is 12 marbles.",
+        "We're still checking the maximum capacity for Zoe's rolvella, whose current count is 12 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Sam",
+        "Ivy"
+      ],
+      "name": "ruskettle",
+      "unit": "buttons",
+      "limits": [
+        21,
+        16,
+        11
+      ],
+      "turns": [
+        "Sam's ruskettle can accommodate a maximum of 21 buttons.",
+        "The most that will fit in Ivy's ruskettle is 16 buttons.",
+        "I need to correct myself because the capacity of Sam's ruskettle is actually 11 buttons.",
+        "To clear up a misunderstanding, Sam's ruskettle doesn't have a limit of 11 buttons.",
+        "Let's revisit that by imagining Sam's ruskettle has a capacity of 11 buttons.",
+        "I checked just now and found 11 buttons in Sam's ruskettle.",
+        "Ivy says Sam's ruskettle reaches capacity at 11 buttons.",
+        "How many buttons fit into Sam's ruskettle at full capacity?",
+        "What's the limit for Ivy's ruskettle in buttons?",
+        "At most, how many buttons can a ruskettle take?"
+      ],
+      "pair": [
+        "We know Sam's ruskettle has a capacity of 11 buttons but have yet to verify its current count independently.",
+        "We know Sam's ruskettle has a current count of 11 buttons but have yet to verify its capacity independently."
+      ]
+    },
+    {
+      "people": [
+        "Ella",
+        "Jack"
+      ],
+      "name": "rondlepot",
+      "unit": "cookies",
+      "limits": [
+        8,
+        12,
+        3
+      ],
+      "turns": [
+        "The capacity of Ella's rondlepot is exactly 8 cookies.",
+        "Jack's rondlepot is completely full at 12 cookies.",
+        "Please disregard my earlier number since Ella's rondlepot really holds a maximum of 3 cookies.",
+        "Hang on, it isn't the case that Ella's rondlepot reaches capacity at 3 cookies.",
+        "What if the real limit on Ella's rondlepot were 3 cookies after all?",
+        "There are 3 cookies in Ella's rondlepot as we speak.",
+        "Jack says 3 cookies will fill Ella's rondlepot to capacity.",
+        "What's the maximum number of cookies Ella's rondlepot will hold?",
+        "What's the full capacity of Jack's rondlepot in cookies?",
+        "How many cookies will completely fill a rondlepot?"
+      ],
+      "pair": [
+        "Nobody knows the current count for Ella's rondlepot even though we know its capacity is 3 cookies.",
+        "Nobody knows the capacity for Ella's rondlepot even though we know its current count is 3 cookies."
+      ]
+    },
+    {
+      "people": [
+        "Leo",
+        "Rose"
+      ],
+      "name": "ralverin",
+      "unit": "spools",
+      "limits": [
+        10,
+        14,
+        5
+      ],
+      "turns": [
+        "The maximum number of spools that fit inside Leo's ralverin is 10.",
+        "Rose's ralverin can take a maximum of 14 spools.",
+        "My earlier estimate was off because Leo's ralverin actually reaches full capacity at 5 spools.",
+        "Let me stop you there because 5 spools is not the capacity of Leo's ralverin.",
+        "Imagine instead that it took 5 spools to fill Leo's ralverin to capacity.",
+        "Leo's ralverin has 5 spools inside it right now.",
+        "Rose says that Leo's ralverin can fit a maximum of 5 spools.",
+        "How many spools can Leo fit into his ralverin at most?",
+        "How many spools would fill Rose's ralverin to the limit?",
+        "What's the maximum capacity of a ralverin in spools?"
+      ],
+      "pair": [
+        "I measured the current count separately after confirming the capacity of Leo's ralverin was 5 spools.",
+        "I measured the capacity separately after confirming the current count of Leo's ralverin was 5 spools."
+      ]
+    },
+    {
+      "people": [
+        "Kate",
+        "Dylan"
+      ],
+      "name": "revalock",
+      "unit": "stamps",
+      "limits": [
+        22,
+        18,
+        7
+      ],
+      "turns": [
+        "Kate can store a maximum of 22 stamps in her revalock.",
+        "Dylan's revalock holds 18 stamps at full capacity.",
+        "I misspoke earlier about Kate's revalock, whose actual capacity is 7 stamps.",
+        "Actually, the maximum for Kate's revalock isn't 7 stamps.",
+        "For the sake of argument, suppose the correct limit for Kate's revalock is 7 stamps.",
+        "At present, Kate keeps 7 stamps in her revalock.",
+        "Dylan says Kate's revalock has a limit of 7 stamps.",
+        "How many stamps does Kate's revalock hold when filled to capacity?",
+        "What's the maximum number of stamps Dylan's revalock can take?",
+        "How many stamps can you store in a revalock at most?"
+      ],
+      "pair": [
+        "I can't tell you the current count yet, but I can pin down the capacity of Kate's revalock at 7 stamps.",
+        "I can't tell you the capacity yet, but I can pin down the current count of Kate's revalock at 7 stamps."
+      ]
+    }
+  ]
+}

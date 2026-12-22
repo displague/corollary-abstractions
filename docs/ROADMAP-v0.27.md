@@ -171,10 +171,15 @@ but lost seven valid statements. Checking corrections too
 gave 16 stale answers on 24 new corrections. Exempting
 corrections restored all 16 but allowed six false edits.
 
-**Next.** Train a separate reader to locate the target of
-a correction. Compare changes to a count, changes to a
-capacity and withdrawal of a statement. Test with and
-without an earlier fact. Keep checking speaker swaps.
+**Experimental.** [Quantity targets](DESIGN-quantity-target.md)
+preserved twelve old fixes but lost 122 previous edit and
+lesson completions. On BK/BL matched prevented twelve
+false edits under comparable setup and lost eleven good
+edited answers. It classified both members of three pairs
+in isolation and completed zero pairs in chat.
+
+**Next.** [Hold the two nouns still](adr/0065-quantity-positions.md)
+while changing which one is confirmed. Keep checking speaker swaps.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.

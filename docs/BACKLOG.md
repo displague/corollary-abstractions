@@ -47,12 +47,13 @@ or commit history. Each item names the evidence that motivated it.
   blocked them all but lost seven new assertions in BG/BH.
   BH12 stored “load” as a general definition even when no
   individual saves were allowed. Test admission across stores.
-- **NEXT — locate the correction.** In BJ1 “Actually, I count
-  4 marbles” replaced a limit of eight. Six false edits stayed
-  hidden in empty chat. Train against matched corrective wording
-  for observations, capacities and rejected claims. Keep 21/24
-  real edit answers on BI/BJ and test retention on AF/AG.
-  Preserve conflicts, source, unit and owner on every turn.
+- **PARTIAL — locate the correction.** [Matched training](DESIGN-quantity-target.md)
+  fixed BJ1 but still overwrote a denial in BJ9 and BL5. It
+  called nine of 24 BK/BL corrections reports. Restore the
+  original 21/24 edited answers on BI/BJ and 15/24 on AF/AG.
+  Test selection and rejection without moving either measurement
+  noun. Track vocabulary collisions, setup failures and the
+  gap between 22/24 raw count readings and 11/24 in chat.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but

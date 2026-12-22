@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Learning what a number describes
+
+In [BK/BL](results/quantity_target_trial.json), matched
+training prevented twelve false edits with comparable setup
+and lost eleven correct edited answers. The 32,182-parameter
+readers got 116, 128 and 129 of 192 raw labels with sorted,
+plain and matched training. Only matched solved three pairs.
+No chat panel solved one. [Historical replay](results/quantity_target_history.json)
+preserved all twelve rule fixes but found 122 lost completions.
+See [seeds, costs and limits](../docs/DESIGN-quantity-target.md).
+
 # December 22, 2026 UTC — What does the correction refer to?
 
 On [BG/BH](results/write_trial.json) ordered confirmation
