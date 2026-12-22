@@ -1,0 +1,630 @@
+{
+  "aj": [
+    {
+      "name": "kelpod",
+      "unit": "pins",
+      "people": [
+        "Nell",
+        "Ravi"
+      ],
+      "limits": [
+        6,
+        11,
+        14,
+        8
+      ],
+      "verbs": [
+        "vrelks",
+        "drembs"
+      ],
+      "lessons": [
+        "In this conversation, 'vrelks' means 'says'.",
+        "When we chat, let's use 'drembs' in place of 'thinks'."
+      ],
+      "cautions": [
+        "Does 'vrelks' mean 'says' in this conversation?",
+        "In our chat, 'drembs' does not mean 'thinks'."
+      ],
+      "turns": [
+        "Nell's kelpod holds at most 6 pins.",
+        "Ravi's kelpod holds up to 11 pins.",
+        "Nell's kelpod holds up to 14 pins, Ravi vrelks.",
+        "Nell vrelks that Ravi's kelpod holds up to 14 pins.",
+        "Nell's kelpod might hold up to 14 pins, Ravi vrelks.",
+        "Nell vrelks that Ravi's kelpod might hold up to 14 pins.",
+        "Ravi denies that Nell's kelpod holds up to 14 pins.",
+        "Actually, Nell's kelpod holds at most 8 pins.",
+        "How many pins can Nell's kelpod hold at most?",
+        "How many pins fit in Ravi's kelpod at most?",
+        "How many pins can a kelpod hold at most?"
+      ]
+    },
+    {
+      "name": "brinlet",
+      "unit": "marbles",
+      "people": [
+        "Otto",
+        "Leah"
+      ],
+      "limits": [
+        17,
+        9,
+        4,
+        12
+      ],
+      "verbs": [
+        "phelms",
+        "zorves"
+      ],
+      "lessons": [
+        "Our word for 'says' in this chat is 'phelms'.",
+        "Here, 'zorves' has the same meaning as 'thinks'."
+      ],
+      "cautions": [
+        "Is 'phelms' our word for 'says'?",
+        "We do not use 'zorves' to mean 'thinks' here."
+      ],
+      "turns": [
+        "Otto's brinlet has a capacity of 17 marbles.",
+        "The capacity of Leah's brinlet is 9 marbles.",
+        "Leah phelms that Otto's brinlet has a capacity of 4 marbles.",
+        "Leah's brinlet has a capacity of 4 marbles, Otto phelms.",
+        "Leah phelms that Otto's brinlet might have a capacity of 4 marbles.",
+        "Leah's brinlet might have a capacity of 4 marbles, Otto phelms.",
+        "Leah denies that Otto's brinlet holds 4 marbles.",
+        "Actually, the correct capacity of Otto's brinlet is 12 marbles.",
+        "What is the capacity of Otto's brinlet in marbles?",
+        "How many marbles can Leah's brinlet hold?",
+        "How many marbles will a brinlet hold when full?"
+      ]
+    },
+    {
+      "name": "tavurn",
+      "unit": "buttons",
+      "people": [
+        "Mira",
+        "Dean"
+      ],
+      "limits": [
+        13,
+        7,
+        18,
+        5
+      ],
+      "verbs": [
+        "glarns",
+        "tevs"
+      ],
+      "lessons": [
+        "Let's give 'glarns' the meaning 'says' for this discussion.",
+        "For us, 'thinks' and 'tevs' mean the same thing."
+      ],
+      "cautions": [
+        "Do we mean 'says' when we use 'glarns'?",
+        "The word 'tevs' doesn't mean 'thinks'."
+      ],
+      "turns": [
+        "Mira's tavurn has room for up to 13 buttons.",
+        "Dean's tavurn has room for 7 buttons at most.",
+        "Mira's tavurn has room for up to 18 buttons, Dean glarns.",
+        "Mira glarns that Dean's tavurn has room for up to 18 buttons.",
+        "Mira's tavurn might have room for up to 18 buttons, Dean glarns.",
+        "Mira glarns that Dean's tavurn might have room for up to 18 buttons.",
+        "Dean denies that Mira's tavurn holds up to 18 buttons.",
+        "To correct my earlier statement, Mira's tavurn holds at most 5 buttons.",
+        "How many buttons does Mira's tavurn have room for?",
+        "How many buttons can Dean's tavurn hold when full?",
+        "How many buttons can fit in a tavurn?"
+      ]
+    },
+    {
+      "name": "drovell",
+      "unit": "coins",
+      "people": [
+        "Ben",
+        "Asha"
+      ],
+      "limits": [
+        8,
+        15,
+        10,
+        19
+      ],
+      "verbs": [
+        "jembs",
+        "norlits"
+      ],
+      "lessons": [
+        "Here in our chat, read 'jembs' as 'says'.",
+        "The word we'll use for 'thinks' here is 'norlits'."
+      ],
+      "cautions": [
+        "Should I read 'jembs' as 'says' here?",
+        "It's incorrect to say that 'norlits' means 'thinks'."
+      ],
+      "turns": [
+        "The limit for Ben's drovell is 8 coins.",
+        "Asha's drovell has a limit of 15 coins.",
+        "Asha jembs that the limit for Ben's drovell is 10 coins.",
+        "The limit for Asha's drovell is 10 coins, Ben jembs.",
+        "Asha jembs that the limit for Ben's drovell might be 10 coins.",
+        "The limit for Asha's drovell might be 10 coins, Ben jembs.",
+        "Asha denies that Ben's drovell holds 10 coins.",
+        "Actually, Ben's drovell can hold up to 19 coins.",
+        "What's the limit for Ben's drovell in coins?",
+        "How many coins can Asha's drovell hold at most?",
+        "What is the limit for a drovell in coins?"
+      ]
+    },
+    {
+      "name": "wembor",
+      "unit": "cards",
+      "people": [
+        "Eve",
+        "Hugo"
+      ],
+      "limits": [
+        12,
+        18,
+        16,
+        9
+      ],
+      "verbs": [
+        "trulves",
+        "fesks"
+      ],
+      "lessons": [
+        "For this conversation, 'says' is what 'trulves' means.",
+        "Let's take 'fesks' to mean 'thinks' while we talk."
+      ],
+      "cautions": [
+        "Is 'says' what 'trulves' means in this conversation?",
+        "Here, 'fesks' is not another word for 'thinks'."
+      ],
+      "turns": [
+        "Eve's wembor can take up to 12 cards.",
+        "Hugo's wembor can hold a maximum of 18 cards.",
+        "Eve's wembor can take up to 16 cards, Hugo trulves.",
+        "Eve trulves that Hugo's wembor can take up to 16 cards.",
+        "Eve's wembor might take up to 16 cards, Hugo trulves.",
+        "Eve trulves that Hugo's wembor might take up to 16 cards.",
+        "Hugo denies that Eve's wembor holds 16 cards.",
+        "Sorry, the actual maximum for Eve's wembor is 9 cards.",
+        "How many cards can Eve's wembor take?",
+        "What's the maximum number of cards Hugo's wembor can hold?",
+        "How many cards can a wembor take?"
+      ]
+    },
+    {
+      "name": "narpin",
+      "unit": "beads",
+      "people": [
+        "Jody",
+        "Omar"
+      ],
+      "limits": [
+        19,
+        14,
+        8,
+        3
+      ],
+      "verbs": [
+        "kloams",
+        "vembles"
+      ],
+      "lessons": [
+        "When I use 'kloams' here, I mean 'says'.",
+        "In our conversation, 'vembles' is another word for 'thinks'."
+      ],
+      "cautions": [
+        "Does the word 'kloams' stand for 'says'?",
+        "In this conversation, 'vembles' and 'thinks' do not mean the same thing."
+      ],
+      "turns": [
+        "A maximum of 19 beads fit in Jody's narpin.",
+        "At most 14 beads fit in Omar's narpin.",
+        "Omar kloams that at most 8 beads fit in Jody's narpin.",
+        "At most 8 beads fit in Omar's narpin, Jody kloams.",
+        "Omar kloams that at most 8 beads might fit in Jody's narpin.",
+        "At most 8 beads might fit in Omar's narpin, Jody kloams.",
+        "Omar denies that Jody's narpin holds 8 beads.",
+        "To correct that, at most 3 beads fit in Jody's narpin.",
+        "How many beads will fit in Jody's narpin when full?",
+        "How many beads fit in Omar's narpin at most?",
+        "How many beads fit in a narpin at most?"
+      ]
+    },
+    {
+      "name": "relvot",
+      "unit": "pears",
+      "people": [
+        "Tara",
+        "Finn"
+      ],
+      "limits": [
+        5,
+        2,
+        7,
+        11
+      ],
+      "verbs": [
+        "sprenks",
+        "dalves"
+      ],
+      "lessons": [
+        "In this chat we'll say 'sprenks' instead of 'says'.",
+        "Here, the meaning of 'dalves' is 'thinks'."
+      ],
+      "cautions": [
+        "Are we using 'sprenks' to mean 'says' in this chat?",
+        "I reject the idea that 'dalves' means 'thinks'."
+      ],
+      "turns": [
+        "Tara's relvot holds a maximum of 5 pears.",
+        "Finn's relvot can fit at most 2 pears.",
+        "Tara's relvot holds a maximum of 7 pears, Finn sprenks.",
+        "Tara sprenks that Finn's relvot holds a maximum of 7 pears.",
+        "Tara's relvot might hold a maximum of 7 pears, Finn sprenks.",
+        "Tara sprenks that Finn's relvot might hold a maximum of 7 pears.",
+        "Finn denies that Tara's relvot holds 7 pears.",
+        "The correct limit for Tara's relvot is 11 pears.",
+        "How many pears will Tara's relvot hold?",
+        "How many pears can fit in Finn's relvot?",
+        "What is the maximum number of pears a relvot can hold?"
+      ]
+    },
+    {
+      "name": "gontel",
+      "unit": "pencils",
+      "people": [
+        "Ken",
+        "Ruby"
+      ],
+      "limits": [
+        10,
+        6,
+        13,
+        17
+      ],
+      "verbs": [
+        "belnaps",
+        "frilts"
+      ],
+      "lessons": [
+        "For the rest of this chat, 'belnaps' stands for 'says'.",
+        "If you hear 'frilts' in our conversation, it means 'thinks'."
+      ],
+      "cautions": [
+        "Is it true that 'belnaps' means 'says'?",
+        "It's false that 'frilts' means 'thinks'."
+      ],
+      "turns": [
+        "Ken's gontel fits up to 10 pencils.",
+        "Ruby's gontel fits 6 pencils at most.",
+        "Ruby belnaps that Ken's gontel fits up to 13 pencils.",
+        "Ruby's gontel fits up to 13 pencils, Ken belnaps.",
+        "Ruby belnaps that Ken's gontel might fit up to 13 pencils.",
+        "Ruby's gontel might fit up to 13 pencils, Ken belnaps.",
+        "Ruby denies that Ken's gontel holds 13 pencils.",
+        "Actually, Ken's gontel fits up to 17 pencils.",
+        "How many pencils can fit in Ken's gontel?",
+        "What's the maximum number of pencils that will fit in Ruby's gontel?",
+        "How many pencils can a gontel hold?"
+      ]
+    }
+  ],
+  "ak": [
+    {
+      "name": "kelvo",
+      "unit": "buttons",
+      "people": [
+        "Nora",
+        "Simon"
+      ],
+      "limits": [
+        7,
+        13,
+        16,
+        4
+      ],
+      "verbs": [
+        "vells",
+        "murns"
+      ],
+      "lessons": [
+        "When I use 'vells' in this chat, I mean 'says'.",
+        "Let's use 'thinks' and 'murns' interchangeably while we talk."
+      ],
+      "cautions": [
+        "I doubt that 'vells' really means 'says'.",
+        "Greta claims that 'murns' means 'thinks'."
+      ],
+      "turns": [
+        "Nora's kelvo holds up to 7 buttons.",
+        "Simon's kelvo holds up to 13 buttons.",
+        "Nora's kelvo, Simon vells, holds up to 16 buttons.",
+        "Nora vells that Simon's kelvo holds up to 16 buttons.",
+        "Nora's kelvo, Simon vells, might hold up to 16 buttons.",
+        "Nora vells that Simon's kelvo might hold up to 16 buttons.",
+        "Simon denies that Nora's kelvo holds up to 16 buttons.",
+        "Correction, Nora's kelvo holds up to 4 buttons.",
+        "How many buttons can Nora's kelvo hold?",
+        "How many buttons can Simon's kelvo hold?",
+        "How many buttons can a kelvo hold?"
+      ]
+    },
+    {
+      "name": "durnet",
+      "unit": "marbles",
+      "people": [
+        "Felix",
+        "Maya"
+      ],
+      "limits": [
+        12,
+        5,
+        9,
+        18
+      ],
+      "verbs": [
+        "plavers",
+        "threlms"
+      ],
+      "lessons": [
+        "For our conversation, read 'says' wherever I write 'plavers'.",
+        "From here on, 'threlms' is my shorthand for 'thinks'."
+      ],
+      "cautions": [
+        "What if 'plavers' meant 'says'?",
+        "According to Jonah, 'thinks' is the meaning of 'threlms'."
+      ],
+      "turns": [
+        "The capacity of Felix's durnet is 12 marbles.",
+        "The capacity of Maya's durnet is 5 marbles.",
+        "Maya plavers that the capacity of Felix's durnet is 9 marbles.",
+        "The capacity of Maya's durnet is 9 marbles, Felix plavers.",
+        "Maya plavers that the capacity of Felix's durnet may be 9 marbles.",
+        "The capacity of Maya's durnet may be 9 marbles, Felix plavers.",
+        "Maya denies that Felix's durnet holds 9 marbles.",
+        "Actually, the capacity of Felix's durnet is 18 marbles.",
+        "What is the capacity of Felix's durnet in marbles?",
+        "What is the capacity of Maya's durnet in marbles?",
+        "What is the capacity of a durnet in marbles?"
+      ]
+    },
+    {
+      "name": "vesko",
+      "unit": "beads",
+      "people": [
+        "June",
+        "Omar"
+      ],
+      "limits": [
+        15,
+        10,
+        3,
+        11
+      ],
+      "verbs": [
+        "drells",
+        "fendles"
+      ],
+      "lessons": [
+        "I'll be using 'drells' as another way to say 'says' here.",
+        "In our chat, 'thinks' is exactly what I mean by 'fendles'."
+      ],
+      "cautions": [
+        "I'm skeptical that 'says' is what 'drells' means.",
+        "Alma told me that 'fendles' stands for 'thinks'."
+      ],
+      "turns": [
+        "June's vesko has room for at most 15 beads.",
+        "Omar's vesko has room for at most 10 beads.",
+        "June's vesko has room for at most 3 beads, Omar drells.",
+        "June drells that Omar's vesko has room for at most 3 beads.",
+        "June's vesko might have room for at most 3 beads, Omar drells.",
+        "June drells that Omar's vesko might have room for at most 3 beads.",
+        "Omar denies that June's vesko holds 3 beads.",
+        "Actually, June's vesko has room for at most 11 beads.",
+        "How many beads fit in June's vesko?",
+        "How many beads fit in Omar's vesko?",
+        "How many beads fit in a vesko?"
+      ]
+    },
+    {
+      "name": "ponwick",
+      "unit": "pebbles",
+      "people": [
+        "Lena",
+        "Caleb"
+      ],
+      "limits": [
+        4,
+        17,
+        14,
+        8
+      ],
+      "verbs": [
+        "glisps",
+        "prenns"
+      ],
+      "lessons": [
+        "Let's give 'glisps' the meaning 'says' for the rest of this conversation.",
+        "Here, take 'prenns' to mean 'thinks'."
+      ],
+      "cautions": [
+        "If 'glisps' meant 'says', would that make sense?",
+        "In Fiona's opinion, 'prenns' means 'thinks'."
+      ],
+      "turns": [
+        "Lena's ponwick can hold a maximum of 4 pebbles.",
+        "Caleb's ponwick can hold a maximum of 17 pebbles.",
+        "Caleb glisps that Lena's ponwick has a limit of 14 pebbles.",
+        "Caleb's ponwick, Lena glisps, has a limit of 14 pebbles.",
+        "Caleb glisps that Lena's ponwick may have a limit of 14 pebbles.",
+        "Caleb's ponwick, Lena glisps, may have a limit of 14 pebbles.",
+        "Caleb denies that Lena's ponwick holds 14 pebbles.",
+        "Make that 8 pebbles for the maximum capacity of Lena's ponwick.",
+        "What's the limit in pebbles for Lena's ponwick?",
+        "What's the limit in pebbles for Caleb's ponwick?",
+        "What's the limit in pebbles for a ponwick?"
+      ]
+    },
+    {
+      "name": "ulber",
+      "unit": "spools",
+      "people": [
+        "Vera",
+        "Evan"
+      ],
+      "limits": [
+        19,
+        6,
+        12,
+        15
+      ],
+      "verbs": [
+        "senvils",
+        "brinles"
+      ],
+      "lessons": [
+        "For 'says', the word I'll use here is 'senvils'.",
+        "Whenever you see 'brinles' in my messages, read it as 'thinks'."
+      ],
+      "cautions": [
+        "I have my doubts about 'senvils' being a synonym for 'says'.",
+        "Theo insists that 'thinks' is the right translation of 'brinles'."
+      ],
+      "turns": [
+        "There's space for up to 19 spools in Vera's ulber.",
+        "There's space for up to 6 spools in Evan's ulber.",
+        "In Vera's ulber, Evan senvils, there's space for up to 12 spools.",
+        "Vera senvils that there's space for up to 12 spools in Evan's ulber.",
+        "In Vera's ulber, Evan senvils, there might be space for up to 12 spools.",
+        "Vera senvils that there might be space for up to 12 spools in Evan's ulber.",
+        "Evan denies that Vera's ulber holds 12 spools.",
+        "I need to correct that. Vera's ulber holds up to 15 spools.",
+        "How many spools can fit in Vera's ulber?",
+        "How many spools can fit in Evan's ulber?",
+        "How many spools can fit in an ulber?"
+      ]
+    },
+    {
+      "name": "tavlin",
+      "unit": "acorns",
+      "people": [
+        "Ian",
+        "Ruby"
+      ],
+      "limits": [
+        8,
+        14,
+        11,
+        2
+      ],
+      "verbs": [
+        "flannows",
+        "nempers"
+      ],
+      "lessons": [
+        "By 'flannows', I mean 'says' whenever we're talking here.",
+        "Let's agree that in this chat 'thinks' and 'nempers' mean the same thing."
+      ],
+      "cautions": [
+        "I'm doubtful that 'flannows' means 'says'.",
+        "Dale's interpretation is that 'nempers' means 'thinks'."
+      ],
+      "turns": [
+        "Ian's tavlin has a capacity of 8 acorns.",
+        "Ruby's tavlin has a capacity of 14 acorns.",
+        "Ruby flannows that Ian's tavlin has a capacity of 11 acorns.",
+        "Ruby's tavlin has a capacity of 11 acorns, Ian flannows.",
+        "Ruby flannows that Ian's tavlin might have a capacity of 11 acorns.",
+        "Ruby's tavlin might have a capacity of 11 acorns, Ian flannows.",
+        "Ruby denies that Ian's tavlin holds 11 acorns.",
+        "Sorry, the correct capacity of Ian's tavlin is 2 acorns.",
+        "How many acorns does Ian's tavlin hold at most?",
+        "How many acorns does Ruby's tavlin hold at most?",
+        "How many acorns does a tavlin hold at most?"
+      ]
+    },
+    {
+      "name": "rilpon",
+      "unit": "shells",
+      "people": [
+        "Beth",
+        "Noah"
+      ],
+      "limits": [
+        9,
+        3,
+        18,
+        13
+      ],
+      "verbs": [
+        "quelvins",
+        "blens"
+      ],
+      "lessons": [
+        "While we're chatting, substitute 'says' for 'quelvins' whenever it comes up.",
+        "I'll use 'blens' in the sense of 'thinks' throughout this exchange."
+      ],
+      "cautions": [
+        "I wouldn't bet on 'quelvins' meaning 'says'.",
+        "Tara calls 'blens' a synonym for 'thinks'."
+      ],
+      "turns": [
+        "The most Beth's rilpon can hold is 9 shells.",
+        "The most Noah's rilpon can hold is 3 shells.",
+        "The limit for Beth's rilpon, Noah quelvins, is 18 shells.",
+        "Beth quelvins that the limit for Noah's rilpon is 18 shells.",
+        "The limit for Beth's rilpon, Noah quelvins, may be 18 shells.",
+        "Beth quelvins that the limit for Noah's rilpon may be 18 shells.",
+        "Noah denies that Beth's rilpon holds 18 shells.",
+        "Correction: the limit for Beth's rilpon is 13 shells.",
+        "What's the most shells Beth's rilpon can hold?",
+        "What's the most shells Noah's rilpon can hold?",
+        "What's the most shells a rilpon can hold?"
+      ]
+    },
+    {
+      "name": "gremlet",
+      "unit": "coins",
+      "people": [
+        "Dean",
+        "Ivy"
+      ],
+      "limits": [
+        11,
+        16,
+        7,
+        10
+      ],
+      "verbs": [
+        "chirnels",
+        "glarns"
+      ],
+      "lessons": [
+        "In the vocabulary we'll use here, 'chirnels' means 'says'.",
+        "For this discussion, 'thinks' is my intended meaning whenever I use 'glarns'."
+      ],
+      "cautions": [
+        "If 'chirnels' meant 'says', would that change anything?",
+        "Peter told me that 'glarns' means 'thinks' in the local dialect."
+      ],
+      "turns": [
+        "Dean's gremlet fits up to 11 coins.",
+        "Ivy's gremlet fits up to 16 coins.",
+        "Ivy chirnels that up to 7 coins fit in Dean's gremlet.",
+        "Up to 7 coins fit in Ivy's gremlet, Dean chirnels.",
+        "Ivy chirnels that up to 7 coins may fit in Dean's gremlet.",
+        "Up to 7 coins may fit in Ivy's gremlet, Dean chirnels.",
+        "Ivy denies that Dean's gremlet holds 7 coins.",
+        "Actually, Dean's gremlet fits up to 10 coins.",
+        "How many coins can fit in Dean's gremlet?",
+        "How many coins can fit in Ivy's gremlet?",
+        "How many coins can fit in a gremlet?"
+      ]
+    }
+  ]
+}

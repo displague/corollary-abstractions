@@ -113,3 +113,20 @@ Probe each report with an independently empty fact store.
 
 SHA-256 of the concatenated raw checkpoint hashes in seed order
 `7c6ff3217a3d03d7ed689fdb33a910f342d9188ae93c4c8522f85fdea000eb9b`
+
+## After scoring, before integrating the command
+
+Freeze the first results. The learned panel grounded 16 of
+64 reversals across both sessions. All 120 reports with the
+correct mapping had the right precise reading. The 15/32
+acquisition rate, six complete sessions and two stale answers
+rule out replacing the current reader. Expose a separate offline
+option in the same chat to exercise the experiment.
+
+Predict parity on the retained 32 sessions using the command's
+default registrations versus the scorer's injected readers.
+Check the 12 original repairs and the unchanged glippet example
+in ordinary `--concepts`. Exercise opposite lessons on the same
+words after reset, explicitly unavailable checkpoints, and
+attempts to enable local generation. No checkpoint selection or
+fitting after seeing the scripts.
