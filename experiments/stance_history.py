@@ -29,15 +29,15 @@ def offline():
 
 
 @contextmanager
-def readers():
+def readers(arms=stance_reader.ARMS):
     hashes, frozen, teacher = models()
     if hashes != json.loads(gate.REPORT.read_bytes())["hashes"]:
         raise ValueError("Changed dependencies")
     registry = Registry()
     registry.register("owners", 1, "full", lambda: frozen)
-    stance_reader.register(registry, ROOT)
+    stance_reader.register(registry, ROOT, arms=arms)
     panels = {"full": frozen}
-    for arm in stance_reader.ARMS:
+    for arm in arms:
         for seed in SEEDS:
             path = stance_reader.DIRECTORY/f"{arm}-{seed}.pt"
             hashes[path.relative_to(ROOT).as_posix()] = digest(path)
@@ -112,8 +112,8 @@ def differences(before, after):
     return failures
 
 
-def run():
-    with readers() as (hashes, _, panels, prior):
+def run(arms=stance_reader.ARMS):
+    with readers(arms) as (hashes, _, panels, prior):
         results = {}
         for arm, panel in panels.items():
             make = factory(prior, panel)

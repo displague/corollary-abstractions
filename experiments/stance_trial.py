@@ -16,6 +16,7 @@ from dispute_trial import (ROOT, SEEDS, Claim, Gold, cited_answer, contents, ent
 from reader_registry import Evidence
 from report_trial import send
 from stance_history import OUTPUT as HISTORY, offline, persist, readers
+from stance_reader import ARMS
 from train_stance import batches, contrast, dataset
 
 CASES = ROOT/"balanced_cases.json"
@@ -39,8 +40,8 @@ def events(c, index):
             for text, (act, owner, speaker, n) in zip(c["turns"], fields, strict=True)], flags
 
 
-def validate(groups):
-    if set(groups) != {"as", "at"} or any(len(cases) != 12 for cases in groups.values()):
+def validate(groups, names=("as", "at")):
+    if set(groups) != set(names) or any(len(cases) != 12 for cases in groups.values()):
         raise ValueError("Incomplete collection")
     terms = set()
     for cases in groups.values():
@@ -217,9 +218,9 @@ def losses(old, new):
                                             or (new[k] == "wrong" and v != "wrong"))]
 
 
-def trial(groups, history, recorded=None):
-    terms = validate(groups)
-    with readers() as (hashes, registry, panels, prior):
+def trial(groups, history, recorded=None, *, arms=ARMS, names=("as", "at")):
+    terms = validate(groups, names)
+    with readers(arms) as (hashes, registry, panels, prior):
         if hashes != history["hashes"]:
             raise ValueError("Checkpoint mismatch")
         scores, gates, measured = {}, {}, {}
