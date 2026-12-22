@@ -1,3 +1,13 @@
+# December 22, 2026 UTC — Definitions and clarification
+
+On [V/W](results/intro_trial.json) the nominated ordered reader
+reached 16/36 introductions versus 14/36. The short-example replay
+majority reached 27, reduced unwanted writes from five to two
+on 72 alternatives, and completed 21/36 versus 11. It preserved
+the 12 old target rules but lost A6 and B6 and made an unsupported
+write on an older observation. The [study](../docs/DESIGN-introductions.md)
+keeps the default unchanged and separates aided scores.
+
 # December 22, 2026 UTC — Grammatical source and token case
 
 On [T/U](results/claim_case_trial.json), folded and cased models

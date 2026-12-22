@@ -16,12 +16,17 @@ or commit history. Each item names the evidence that motivated it.
   `corollary-claim-initials.zip` has all 45 model files used across
   the five published experiments, individually verified. SHA-256
   `bac98aae3168b5f5f50cd491abf7bc7b9cc8d15ed35587eff2477c7975136590`.
-- **PARTIAL — natural definitions.** On M/N every reader started only
-  10/36 scripts correctly. [The audit](DESIGN-speaker-case.md#diagnostic-reuse-of-earlier-conversations)
-  found 15 split votes, ten absent proposals and one invalid definition
-  among the 26 failures. Test joint name, unit and capacity selection
-  against a clarification. Preserve previous uncertainty and consent
-  checks and require exact records on new formulations.
+- **PARTIAL — natural definitions.** [The new reader](DESIGN-introductions.md)
+  reached 27/36 correct definitions on V/W. A stricter panel reached
+  21 and 26 after full restatements. The strongest panel still adopted
+  “mistake” and “handbook” in W8 and W9 and interpreted “I can see
+  six carrots inside that vemlud” as a capacity. Recover earlier A6
+  and B6 without admitting C/23. Test capacity versus occupancy and
+  reported speech before replacing the current binding.
+- **PARTIAL — introduction checkpoints.** The local
+  `corollary-intro-readers.zip` contains the twelve new fits and
+  15 frozen dependencies. All 27 members matched the recorded trial.
+  SHA-256 `ea02c7819bbba2e367081c67f0fcc5e70f512f37bfb440e57c3df61f4766d094`.
 - **PARTIAL — source checkpoints.** Verified all 39 models in the
   local `corollary-claim-sources.zip` against the four trial reports.
   SHA-256 `f29cf28a1c7880c8aa717bbbc25e8368071967c19eda076c23d567da670d748a`.

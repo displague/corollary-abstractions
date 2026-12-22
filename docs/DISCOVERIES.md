@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A number inside a container need not be its limit
+
+**Partial.** [Introduction replay](DESIGN-introductions.md) gained ten
+complete conversations, but a statement about seeing six carrots
+inside a container was stored as its capacity. Asking for an
+explicit restatement recovered five of six prompted definitions
+for the stricter reader. The extra turn supplies the answer.
+
 ## December 22, 2026 UTC — Saturday is not the speaker
 
 **Partial.** [Matched training](DESIGN-speaker-case.md) gained one

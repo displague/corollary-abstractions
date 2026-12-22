@@ -38,13 +38,19 @@ the new source reader identified 21/36 named claims without case
 and 22 with it. Correct user adoptions fell from 30 for the earlier
 source reader to 24 and 22. Keep these candidates in research.
 
-**Next.** Distinguish the grammatical subject of the naming
-action from a time, location, owner or document. Measure recovery
-on direct rules without losing speaker contrasts. The [follow-up
-audit](DESIGN-speaker-case.md#diagnostic-reuse-of-earlier-conversations)
-found 15 split votes among 26 failed M/N introductions. Supplying
-the definition lifted units from four to 14 completions. Test new
-training for the three addresses and clarification when they disagree.
+**Definition experiment complete, replacement withheld.** The
+[introduction study](DESIGN-introductions.md) followed up the 15
+split M/N votes. A replay majority learned 27/36 fresh definitions
+versus 14, completed 21 chats versus 11 and made two unsupported
+writes versus five on 72 alternatives. It lost two older scripts
+and treated observed contents as a capacity. Keep checked active.
+
+**Next.** Compare a protected composition of the two readers and
+a learned distinction between actual contents, a capacity limit
+and a reported or hypothetical limit. Test identical quantities
+in all roles with new authors. Preserve A6, B6, C/23 and the twelve
+old rule recoveries. Distinguish a time, location, owner or document
+from the subject of a naming action.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25
