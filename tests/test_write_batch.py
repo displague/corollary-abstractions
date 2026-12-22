@@ -1,5 +1,7 @@
 """Small controls for the opt-in WRITE worker. No real staging here."""
+from contextlib import redirect_stdout
 from copy import deepcopy
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -168,37 +170,99 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(self.check(), before)
         self.assertEqual(self.parser.calls, {"parsed": 2, "fallback_loads": 1})
 
-    def test_settings_replay_rejects_absent_reuse_unpaired_reports_and_fallback(self):
+    def test_guarded_worker_keeps_alias_invalidation(self):
         matcher = batch.profile.matcher
         corpus(self.root, "early", "BEFORE(P, Q) = R")
-        hooks = shadow.SettingsHooks(batch)
-
-        def compare():
-            actual = hooks.load_nodes(self.root)
-            fresh = matcher.load_nodes(self.root)
-            self.assertEqual(actual, fresh)
-            self.assertEqual(hooks.build_report(*actual), matcher.build_report(*fresh))
-
-        compare()
+        self.parser = batch.GuardedWorker()
+        original = self.check()
         with patch.dict(matcher.HEAD_ALIASES, {"BEFORE": "ordered_compose"}):
-            compare()
-        with self.assertRaises(ValueError):
-            hooks.verify()  # two loads, no reuses
-        compare()
-        compare()
+            self.assertNotEqual(self.check(), original)
+        self.assertEqual(self.check(), original)
+        self.assertEqual(self.parser.calls, {"parsed": 3})
+
+    def run_case(self, hooks, name, action):
+        case = unittest.FunctionTestCase(action)
+        case.id = lambda: name
+        case.run(hooks)
+        self.assertTrue(hooks.wasSuccessful(), (hooks.errors, hooks.failures))
+
+    def replay(self):
+        corpus(self.root, "early", "BEFORE(P, Q) = R")
+        hooks = shadow.SettingsHooks(batch)
+        writer = batch.profile.writer
+        with patch.object(writer, "match_signatures", hooks), \
+                patch.object(writer, "_measure_matcher_delta", hooks.measure_delta):
+            self.run_case(hooks, "early refusal", lambda: None)
+            self.run_case(hooks, shadow.STANDALONE, lambda: writer._matcher_summary(self.root))
+            self.run_case(hooks, "comparison",
+                          lambda: writer._measure_matcher_delta(self.root, self.root, "early"))
+        return hooks
+
+    def test_settings_trace_accepts_a_direct_summary_and_a_complete_delta(self):
+        hooks = self.replay()
         hooks.verify()
-        self.assertEqual(hooks.parser.calls, {"parsed": 3, "reused": 1})
-        pending = hooks.load_nodes(self.root)
-        compare()
+        self.assertEqual((hooks.loads, hooks.reports, hooks.deltas), (3, 3, 1))
+        self.assertEqual(hooks.trace["early refusal"], [])
+        self.assertEqual(hooks.trace[shadow.STANDALONE], ["load", "report"])
+        self.assertEqual(hooks.parser.calls, {"parsed": 1, "reused": 2})
+        for key, value in (("reused", 0), ("fallback_loads", 1)):
+            calls = hooks.parser.calls.copy()
+            calls[key] = value
+            with patch.object(hooks.parser, "calls", calls), self.assertRaises(ValueError):
+                hooks.verify()
+
+    def test_replay_rejects_balanced_totals_across_tests(self):
+        hooks = self.replay()
+        hooks.trace["early refusal"].append(hooks.trace["comparison"].pop(2))
+        with self.assertRaisesRegex(ValueError, "Unexpected matcher sequence"):
+            hooks.verify()
+        hooks = self.replay()
+        hooks.trace["early refusal"], hooks.trace[shadow.STANDALONE] = ["load", "report"], []
         with self.assertRaises(ValueError):
             hooks.verify()
-        hooks.build_report(*pending)
-        hooks.verify()
-        with patch.object(matcher, "load_nodes", wraps=matcher.load_nodes):
-            compare()
-            compare()
-        with self.assertRaises(ValueError):
+
+    def test_replay_rejects_copied_nodes_or_problems_despite_matching_values(self):
+        for copy_nodes in (True, False):
+            hooks = self.replay()
+
+            def comparison():
+                for _ in range(2):
+                    nodes, problems = hooks.load_nodes(self.root)
+                    if copy_nodes:
+                        nodes = list(nodes)
+                    else:
+                        problems = list(problems)
+                    hooks.build_report(nodes, problems)
+
+            with patch.object(hooks, "delta", comparison):
+                self.run_case(hooks, "copy", hooks.measure_delta)
+            self.assertEqual(hooks.trace["copy"].count("wrong report inputs"), 2)
+            with self.assertRaises(ValueError):
+                hooks.verify()
+
+    def test_trace_retains_a_failed_load_even_if_the_caller_catches_it(self):
+        hooks = self.replay()
+        (self.root/"early"/"nodes.json").write_text("{", encoding="utf-8")
+
+        def caught():
+            with self.assertRaises(json.JSONDecodeError):
+                hooks.load_nodes(self.root)
+
+        self.run_case(hooks, "caught", caught)
+        self.assertEqual(hooks.trace["caught"], ["load failed"])
+        with self.assertRaisesRegex(ValueError, "Unexpected matcher sequence"):
             hooks.verify()
+
+    def test_failed_assumption_keeps_timing_digest_and_nonzero_exit(self):
+        hooks = self.replay()
+        hooks.trace[shadow.STANDALONE] = []
+        metrics = dict(tip=shadow.SETTINGS_TIP, tests=3, sha256=shadow.EXPECTED,
+                       seconds=1.25, trace=hooks.trace)
+        out = StringIO()
+        with patch.object(shadow, "check"), redirect_stdout(out), \
+                self.assertRaisesRegex(ValueError, "Unexpected matcher sequence"):
+            shadow.finish(self.root, hooks, metrics, settings=True)
+        self.assertEqual(json.loads(out.getvalue()), dict(metrics, verdict="failed"))
 
     def test_one_changed_report_or_receipt_aborts_the_comparison(self):
         first = {"evidence": {"reports": ["one", "two"], "receipts": ["accepted"]}, "suite_s": 2}

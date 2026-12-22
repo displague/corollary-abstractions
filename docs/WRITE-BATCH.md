@@ -184,3 +184,35 @@ Use the separate-checkout procedure above with `af95758` as the
 revision and a new checkout directory. Invoke the newer driver there
 with `& $python -B -X utf8 $driver --settings`. Keep logs outside the
 checkout so they cannot move the working-tree digest.
+
+### The first replay failed its instrumentation check
+
+The driver at `8bcaa95` reached the verifier after all 103 outcomes
+matched the reference digest. It recorded 117 completed loads,
+117 completed reports, 87 parses and 3,135 reuses. It then rejected
+the odd number of loads. Timestamps on the run and error log suggest
+about 871 seconds elapsed. The driver exited before printing its
+timing and resource measurements. Leave this run failed and its
+timing prediction unscored.
+
+We had assumed every summary belonged to a before/after comparison.
+[One test](../tests/test_write_stage.py#L1454) calls
+`_matcher_summary` once to compare its keys to the counters required
+in a prediction. That explains how 117 could be correct. The first
+driver collected totals only, so we cannot attribute its calls to
+individual tests.
+
+### Prediction before the second replay
+
+Repeat `--settings` at the same clean `af95758` with the same parser.
+Expect 58 complete matcher comparisons and exactly one independent
+load and report from `test_every_matcher_summary_key_is_gated`.
+Keep the original outcome, reuse and timing predictions. Record
+the calls inside each test, including tests that refuse a candidate
+before reaching the matcher. Each comparison must load and report
+twice in order. Each report must receive the very nodes and problems
+returned by the preceding load. Check the trace after the suite
+returns, so a writer refusal cannot hide an instrumentation error.
+Publish the verdict, trace, digest and timing even if a post-run
+check fails. Reject an extra call in another test even when it
+balances a missing call and the totals agree.
