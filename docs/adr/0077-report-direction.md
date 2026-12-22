@@ -80,3 +80,82 @@ Raw SHA-256 seals before combining the independent inputs
 
 - A `887b830881feb982d9796144303e4bb0eab294c5fe4900020287210f44a3cb54`
 - B `f5fd58d99b612787b866dfe63842b4fc79351b22f83a1279c2822e609948139a`
+
+## Blind results
+
+The [24 new object names](../../experiments/results/direction_cases.json)
+did not appear in 41 earlier case files. All 96 messages parsed.
+Neither training pool contained an exact encoded test input. No
+within-family representation forced conflicting role addresses.
+These [offline results](../../experiments/results/direction_trial.json)
+include every variant and the three follow-up answers. The
+three people have distinct earlier capacities in the known test.
+
+| Panel | Vote /48 | Full empty /48 | First /24 | Second /24 | All four /12 | False writes /48 | Wrong source /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A linked | 7 | 7 | 7 | 0 | 0 | 14 | 5 |
+| A direction | 25 | 27 | 16 | 11 | 5 | 8 | 0 |
+| B linked | 7 | 7 | 5 | 2 | 0 | 7 | 10 |
+| B direction | 23 | 23 | 12 | 11 | 4 | 6 | 1 |
+
+The reported vote requires the correct act and all addresses
+before the fallback. Full scores require exact replies and
+unchanged records. All nine successful families passed with
+prior records too, up from zero. Wrong sources with prior
+records fell from 16 to one and writes from three to zero.
+No earlier full success was lost here, but three new empty
+writes each lost a previously correct refusal. The prior
+development comparison against linked also flagged 12
+differences including a new write in AG11. These findings
+confirm the direction predictions and the earlier losses.
+
+Individual raw family counts for seeds 11, 23 and 47 were
+0/0/1 on each panel for linked, then 3/4/3 on A and 3/4/4
+on B. The new majority reader completed eight whole families.
+The ninth came from the composite. In A5 it credited Owen
+for “Owen called Victor to report the following” and Victor
+for “On the phone with Owen, Victor reported the following.”
+Both answers left the capacity of Ruby's zelvorn unknown.
+The raw panel failed on both versions with the source second.
+
+### A counterexample to the grammar interpretation
+
+The training-only neighbor table got 88/96 source choices
+and 20/24 complete families given the two candidate names.
+All twelve B families passed that control. In A the source
+was first in the shorter variant ten times, with two ties.
+B had four shorter, one longer and seven ties. An independent
+reviewer who saw the cases but no scores found an even
+stronger shortcut. We checked it on the opened cases.
+
+**Post hoc, 24/24.** Given both names, an unordered scan of
+the words between them for “from”, “by” or a comma picks the
+second person on a hit and the first otherwise. Without the
+comma this selects the source in 20 families. This is an
+evaluation diagnostic, absent from chat. It requires the
+candidate names, does not locate the owner or measurement,
+and says nothing about endorsement or the follow-up answers.
+The test cannot establish grammatical understanding from
+source choice. In empty chat the previous and new systems
+actually named the right person on 16 and 50 of 96 turns.
+
+The two independent authors also differ in object prefixes
+and placement. In B the benchmark treats an attribution
+after the measurement as withholding endorsement. A relay
+identifies the immediate speaker. A5 can describe an intent
+to report. B12 may state only an upper bound, and “room for”
+could mean free space in A10 and B7. Keep these limitations.
+
+**Decision.** Retain the separate weights for study. Next
+make source and recipient reversals with identical words and
+punctuation between names. Cross those roles with endorsement,
+doubt and direct correction. Break the shortcut before any
+further fit. No promotion. With matching local dependencies,
+history replay took about 104 seconds and fresh replay about
+34 seconds on one CPU thread.
+
+```powershell
+python experiments/direction_training.py --device cuda
+python experiments/direction_trial.py --history --check
+python experiments/direction_trial.py --check
+```

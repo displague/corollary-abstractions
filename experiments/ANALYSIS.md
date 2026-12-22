@@ -1,3 +1,18 @@
+# December 22, 2026 UTC — Three people in a report
+
+On [new grammatical directions](results/direction_trial.json)
+9/24 families passed every variation, up from zero. Empty
+false writes fell from 21 to 14/96 including three new errors.
+See the [source-only shortcuts](../docs/adr/0077-report-direction.md)
+and the [retention check](results/direction_history.json).
+All changes remain experimental.
+
+In a separate [WRITE batch](../docs/WRITE-BATCH.md) sharing
+parsed inputs saved 407 seconds across three tests. All
+eight reports and five receipt fingerprints matched. The
+[restore study](../docs/RESTORE-PROBE.md) avoided 54 MB of
+unchanged writes while changing read-only error behavior.
+
 # December 22, 2026 UTC — Does the next sentence change the claim?
 
 At the same training budget, [linked examples](../docs/adr/0076-linked-claims.md)

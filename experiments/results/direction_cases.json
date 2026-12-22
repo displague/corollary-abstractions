@@ -1,0 +1,270 @@
+{
+  "a": [
+    {
+      "owner": "Nora",
+      "a": "Henry",
+      "b": "Clara",
+      "name": "zelmora",
+      "unit": "liters",
+      "amount": 27,
+      "measurement": "Nora's zelmora has a capacity of 27 liters.",
+      "source_first": "{a} reported this to {b}.",
+      "source_second": "{a} heard this directly from {b}."
+    },
+    {
+      "owner": "Theo",
+      "a": "Alice",
+      "b": "David",
+      "name": "zelvick",
+      "unit": "gallons",
+      "amount": 52,
+      "measurement": "The maximum capacity of Theo's zelvick is 52 gallons.",
+      "source_first": "Here is what {a} said to {b}.",
+      "source_second": "Here is what {a} was told by {b}."
+    },
+    {
+      "owner": "Greta",
+      "a": "Martin",
+      "b": "Olivia",
+      "name": "zeldrin",
+      "unit": "beads",
+      "amount": 48,
+      "measurement": "Greta's zeldrin can hold a maximum of 48 beads.",
+      "source_first": "{a} wrote to {b} as follows.",
+      "source_second": "This is what {a} received in writing from {b}."
+    },
+    {
+      "owner": "Jasper",
+      "a": "Grace",
+      "b": "Emma",
+      "name": "zelsuna",
+      "unit": "marbles",
+      "amount": 32,
+      "measurement": "Jasper's zelsuna holds exactly 32 marbles when full.",
+      "source_first": "{a} informed {b} of the following.",
+      "source_second": "{a} was informed of the following by {b}."
+    },
+    {
+      "owner": "Ruby",
+      "a": "Owen",
+      "b": "Victor",
+      "name": "zelvorn",
+      "unit": "bolts",
+      "amount": 61,
+      "measurement": "At full capacity, Ruby's zelvorn holds 61 bolts.",
+      "source_first": "{a} called {b} to report the following.",
+      "source_second": "On the phone with {a}, {b} reported the following."
+    },
+    {
+      "owner": "Felix",
+      "a": "June",
+      "b": "Peter",
+      "name": "zelbent",
+      "unit": "pints",
+      "amount": 16,
+      "measurement": "The capacity of Felix's zelbent is 16 pints.",
+      "source_first": "{a} sent {b} this update.",
+      "source_second": "{a} received this update from {b}."
+    },
+    {
+      "owner": "Vera",
+      "a": "Liam",
+      "b": "Julia",
+      "name": "zelkira",
+      "unit": "coins",
+      "amount": 73,
+      "measurement": "The most Vera's zelkira can hold is 73 coins.",
+      "source_first": "This is how {a} put it to {b}.",
+      "source_second": "This is how it was put to {a} by {b}."
+    },
+    {
+      "owner": "Simon",
+      "a": "Rachel",
+      "b": "Diane",
+      "name": "zelpado",
+      "unit": "cans",
+      "amount": 24,
+      "measurement": "When full, Simon's zelpado holds 24 cans.",
+      "source_first": "{a} shared the following with {b}.",
+      "source_second": "{a} learned the following from {b}."
+    },
+    {
+      "owner": "Holly",
+      "a": "Daniel",
+      "b": "Susan",
+      "name": "zelneth",
+      "unit": "quarts",
+      "amount": 11,
+      "measurement": "Holly's zelneth holds exactly 11 quarts at capacity.",
+      "source_first": "{a} replied to {b} as follows.",
+      "source_second": "In reply to {a}, {b} said the following."
+    },
+    {
+      "owner": "Walter",
+      "a": "Elena",
+      "b": "Brian",
+      "name": "zelfaro",
+      "unit": "tiles",
+      "amount": 39,
+      "measurement": "Walter's zelfaro has room for exactly 39 tiles.",
+      "source_first": "{a} whispered this to {b}.",
+      "source_second": "Speaking to {a}, {b} whispered the following."
+    },
+    {
+      "owner": "Maya",
+      "a": "George",
+      "b": "Robin",
+      "name": "zelwesh",
+      "unit": "bottles",
+      "amount": 8,
+      "measurement": "Maya's zelwesh has a maximum capacity of 8 bottles.",
+      "source_first": "{a} explained the following to {b}.",
+      "source_second": "{a} got the following explanation from {b}."
+    },
+    {
+      "owner": "Caleb",
+      "a": "Lucy",
+      "b": "Paul",
+      "name": "zeltibo",
+      "unit": "balls",
+      "amount": 45,
+      "measurement": "Caleb's zeltibo reaches full capacity at 45 balls.",
+      "source_first": "During their conversation, {a} told {b} this.",
+      "source_second": "In conversation with {a}, {b} said this."
+    }
+  ],
+  "b": [
+    {
+      "owner": "Mira",
+      "a": "Travis",
+      "b": "Helen",
+      "name": "pavelum",
+      "unit": "liters",
+      "amount": 18,
+      "measurement": "Mira's pavelum has a capacity of 18 liters.",
+      "source_first": "That's what {a} told {b}.",
+      "source_second": "That's what {a} heard from {b}."
+    },
+    {
+      "owner": "Ronan",
+      "a": "Ines",
+      "b": "Peter",
+      "name": "pavrilo",
+      "unit": "gallons",
+      "amount": 27,
+      "measurement": "Ronan's pavrilo can hold a maximum of 27 gallons.",
+      "source_first": "{a} reported that to {b}.",
+      "source_second": "{a} got that report from {b}."
+    },
+    {
+      "owner": "Lydia",
+      "a": "Owen",
+      "b": "Cora",
+      "name": "pavneth",
+      "unit": "pounds",
+      "amount": 64,
+      "measurement": "The maximum load for Lydia's pavneth is 64 pounds.",
+      "source_first": "{a} said as much to {b}.",
+      "source_second": "{a} heard as much from {b}."
+    },
+    {
+      "owner": "Wesley",
+      "a": "Keira",
+      "b": "Julian",
+      "name": "pavokel",
+      "unit": "quarts",
+      "amount": 36,
+      "measurement": "At full capacity, Wesley's pavokel holds 36 quarts.",
+      "source_first": "That was {a}'s answer to {b}.",
+      "source_second": "That was the answer {a} got from {b}."
+    },
+    {
+      "owner": "Arlo",
+      "a": "Vera",
+      "b": "Simon",
+      "name": "pavurin",
+      "unit": "kilograms",
+      "amount": 42,
+      "measurement": "The carrying capacity of Arlo's pavurin is 42 kilograms.",
+      "source_first": "{a} passed that information on to {b}.",
+      "source_second": "{a} received that information from {b}."
+    },
+    {
+      "owner": "Selma",
+      "a": "Ralph",
+      "b": "Priya",
+      "name": "pavodex",
+      "unit": "pints",
+      "amount": 11,
+      "measurement": "Selma's pavodex holds 11 pints when full.",
+      "source_first": "That's how {a} put it to {b}.",
+      "source_second": "That's how {a} heard it from {b}."
+    },
+    {
+      "owner": "Hugo",
+      "a": "Claire",
+      "b": "Malik",
+      "name": "pavlume",
+      "unit": "cups",
+      "amount": 16,
+      "measurement": "Hugo's pavlume has room for exactly 16 cups.",
+      "source_first": "It was {a} who said that to {b}.",
+      "source_second": "It was {a} who heard that from {b}."
+    },
+    {
+      "owner": "Jade",
+      "a": "Caleb",
+      "b": "Rose",
+      "name": "pavarin",
+      "unit": "ounces",
+      "amount": 53,
+      "measurement": "Jade's pavarin has a maximum capacity of 53 ounces.",
+      "source_first": "{a} relayed that to {b}.",
+      "source_second": "{a} heard it straight from {b}."
+    },
+    {
+      "owner": "Noel",
+      "a": "Gavin",
+      "b": "Elsie",
+      "name": "pavetol",
+      "unit": "tons",
+      "amount": 23,
+      "measurement": "Fully loaded, Noel's pavetol carries 23 tons.",
+      "source_first": "That's what {a} explained to {b}.",
+      "source_second": "That's what {a} learned directly from {b}."
+    },
+    {
+      "owner": "Daphne",
+      "a": "Rosa",
+      "b": "Miles",
+      "name": "pavifor",
+      "unit": "milliliters",
+      "amount": 70,
+      "measurement": "Daphne's pavifor is full at 70 milliliters.",
+      "source_first": "That is what {a} said in reply to {b}.",
+      "source_second": "That is what {a} heard in reply from {b}."
+    },
+    {
+      "owner": "Felix",
+      "a": "Naomi",
+      "b": "Bruno",
+      "name": "pavazel",
+      "unit": "grams",
+      "amount": 38,
+      "measurement": "The most Felix's pavazel can hold is 38 grams.",
+      "source_first": "That was {a}'s report to {b}.",
+      "source_second": "That was the report {a} received from {b}."
+    },
+    {
+      "owner": "Tessa",
+      "a": "Linus",
+      "b": "Hazel",
+      "name": "pavuxel",
+      "unit": "barrels",
+      "amount": 55,
+      "measurement": "Tessa's pavuxel can carry at most 55 barrels.",
+      "source_first": "{a} told {b} exactly that.",
+      "source_second": "{a} learned that from {b}."
+    }
+  ]
+}

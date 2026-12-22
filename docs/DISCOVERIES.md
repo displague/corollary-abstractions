@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Knowing the names changes the task
+
+**Near-miss.** A [three-person reader](adr/0077-report-direction.md)
+completed nine families, including both reports in both name
+orders. Looking only between the supplied candidate names
+for “by”, “from” or a comma selects the source in every
+family. This leaves ownership and the decision to save open.
+
 ## December 22, 2026 UTC — The listener can become the source
 
 **Near-miss.** Exposure to [linked statements](adr/0076-linked-claims.md)

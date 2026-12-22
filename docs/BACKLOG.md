@@ -5,6 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
+- **PARTIAL — speaker or listener.** All four variations passed
+  for nine of [24 new families](adr/0077-report-direction.md).
+  A simple diagnostic with supplied names solved the source
+  alone in every family. Control the two prepositions, commas,
+  name locations and word inventory before another fit.
+- **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
+  matched receipts on three methods only. Require independent
+  input invalidation and a wider outcome comparison. Skipping
+  identical [restore writes](RESTORE-PROBE.md) changes the
+  result on read-only files. Keep both probes isolated.
 - **PARTIAL — learn which person supplied a fact.** On
   [CA and CB](adr/0076-linked-claims.md) two report families
   passed in both name orders, yet “Rowan heard this fact

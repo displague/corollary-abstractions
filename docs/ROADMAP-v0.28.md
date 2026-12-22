@@ -5,7 +5,7 @@
 
 ## 1. A conversation that keeps the right facts
 
-**Three comparisons measured after the freeze.** With
+**Four comparisons measured after the freeze.** With
 [attention to the amount](adr/0074-amount-attention.md),
 11 of 96 new pairs passed both sentence orders, up from
 five and tied with a sentence crop. All three failed every
@@ -16,9 +16,11 @@ on opened examples raised 11 to 17 but attributed a claim
 to a person called Evidence. [Training on linked claims](adr/0076-linked-claims.md)
 raised completed pairs from 2 to 10/96 on new wording, lost
 20 direct replies and changed five known records incorrectly.
-Keep all nine new fits separate. Next isolate the direction
-of reporting, with sender and listener in the same clause.
-Hold the words and people fixed while their roles change.
+The [third-person comparison](adr/0077-report-direction.md)
+raised complete families from zero to 9/24 but a shortcut
+with supplied names picked the source on all 24. Keep all
+twelve new fits separate. Next exchange sender and listener
+while holding words, prepositions and name positions fixed.
 
 **First prerequisite.** Test which statement a modifier belongs
 to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).
@@ -99,11 +101,10 @@ The timer and the conversation trials supply neither gate.
 ## 5. Release time and evidence
 
 Keep measuring from candidate launch to verified download.
-Time a batch of accepted, refused and rolled-back corpus
-writes. Compare isolated runs with shared verification on
-identical inputs and inject changes that must invalidate any
-reuse. Record wall time, startup, concurrent jobs and logical
-writes separately. Check every test identity against full
+[Reusing unchanged parser inputs](WRITE-BATCH.md) shortened
+three real cases from 504 to 97 seconds. Logical writes did
+not change. [Selective restore](RESTORE-PROBE.md) changed
+error behavior. Check every test identity against full
 discovery. The 5–15 minute target remains open. A change
 to release requirements needs its own evidence and review.
 
