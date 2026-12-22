@@ -1,3 +1,22 @@
+# December 22, 2026 UTC — Can we replace the reader one component at a time?
+
+[Ordered programs](../docs/adr/0085-rust-operations.md) from masked
+questions gave 164, 153 and 162 exact first steps of 452 against
+107, 113 and 113 with position alone. No word-aware fit improved
+unordered argument accuracy. On fresh problems they completed
+0, 2 and 0 pairs out of 16. Unanimity gave seven mistakes and
+no successes. Rust matched all 8,904 prepared decisions and all
+1,465 supported raw questions. The full proposal took 0.076 ms
+warm versus 1.134 ms in Python. Calling Rust just for arithmetic
+roughly doubled isolated executor time.
+
+[Reference links](../docs/adr/0086-exchange-links.md) completed 3/12
+new transfer pairs with subtraction supplied against zero using
+local word overlap. Flipping directions in the demonstrations
+tied or beat three in 24/64 orientations. A faster implementation
+and a distinguishable representation still leave role selection
+unresolved. No promotion or new chat rules.
+
 # December 22, 2026 UTC — Can an external checker fit in a short verification run?
 
 The [AnTT experiment](../docs/adr/0084-antt-check.md) checked seven

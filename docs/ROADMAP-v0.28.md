@@ -94,11 +94,23 @@ still found more targets in five in much less time. Neither solved
 a complete role pair. Next test whether a reranker helps on
 ambiguous references with explicit source and role constraints.
 
+**Measured.** [Ordered arithmetic](adr/0085-rust-operations.md)
+improved exact first steps on all three seeds, but the gain came
+from choosing operations. No seed improved unordered arguments.
+All seven unanimous decisions on fresh questions were wrong.
+Rust reproduced 8,904 prepared choices. Three-reader proposals
+from raw text took 0.076 ms warm versus 1.134 ms for Python on
+1,465 supported inputs. Keep the experiment outside chat.
+[Anonymous links](adr/0086-exchange-links.md) completed 3/12
+paired exchanges. Twenty-four of 64 demonstration orientations
+tied or beat that score. Next bind each transfer to its giver,
+recipient and amount across the entire question. Test voice,
+role reversals and unknown names before another routing change.
+
 **Measured.** [Public questions](adr/0080-public-chat.md) exposed a
 limit in the available operations. Default chat answered 17/1,000
 SVAMP questions correctly and none of 750 BIG-Bench Hard items.
-Try a learned choice of operation and ordered arguments with a
-symbolic executor on disjoint data. Replay the existing whole chat
+Keep these opened tasks as diagnostics. Replay the existing whole chat
 before making any [reader change](DESIGN-context-and-successors.md).
 
 **Measured.** [Dictionary retrieval](adr/0081-dictionary-search.md)

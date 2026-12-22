@@ -1,0 +1,192 @@
+{
+  "torch": "2.13.0+cu130",
+  "platform": "Windows",
+  "results": {
+    "words-11": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        15048700,
+        14979400,
+        14953000,
+        14849900,
+        14836800
+      ],
+      "torch_ns": [
+        392881800,
+        389439000,
+        385236900,
+        386642000,
+        390799400
+      ],
+      "batch_ns": [
+        71657900,
+        71352100,
+        73878700,
+        73262100,
+        71019000
+      ],
+      "rust_process_six_passes_ns": 121367900,
+      "feature_export_ns": 5443800,
+      "batch_median_us": 48.287,
+      "rust_median_us": 10.076,
+      "torch_median_us": 262.425
+    },
+    "blind-11": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        14955600,
+        14831200,
+        14693700,
+        14806000,
+        14740600
+      ],
+      "torch_ns": [
+        385925800,
+        385199900,
+        388969500,
+        401182700,
+        412393700
+      ],
+      "batch_ns": [
+        77066000,
+        77426500,
+        82187100,
+        76993000,
+        76427300
+      ],
+      "rust_process_six_passes_ns": 116614500,
+      "feature_export_ns": 7405100,
+      "batch_median_us": 51.931,
+      "rust_median_us": 9.977,
+      "torch_median_us": 262.109
+    },
+    "words-23": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        14859500,
+        14788700,
+        14754800,
+        14701800,
+        14676100
+      ],
+      "torch_ns": [
+        409427100,
+        404476300,
+        396704500,
+        396323900,
+        390874300
+      ],
+      "batch_ns": [
+        72500100,
+        71787000,
+        70876200,
+        71400600,
+        71537100
+      ],
+      "rust_process_six_passes_ns": 133592200,
+      "feature_export_ns": 4587000,
+      "batch_median_us": 48.206,
+      "rust_median_us": 9.943,
+      "torch_median_us": 267.321
+    },
+    "blind-23": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        14852800,
+        14961000,
+        14986300,
+        14996400,
+        16448700
+      ],
+      "torch_ns": [
+        388190700,
+        399603000,
+        391504300,
+        390684100,
+        394357500
+      ],
+      "batch_ns": [
+        71797100,
+        71646400,
+        71465500,
+        71511600,
+        71838900
+      ],
+      "rust_process_six_passes_ns": 148459000,
+      "feature_export_ns": 4715400,
+      "batch_median_us": 48.279,
+      "rust_median_us": 10.099,
+      "torch_median_us": 263.817
+    },
+    "words-47": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        15031700,
+        14793100,
+        14957000,
+        14747100,
+        14815600
+      ],
+      "torch_ns": [
+        388141500,
+        385068100,
+        382765000,
+        381985900,
+        382676000
+      ],
+      "batch_ns": [
+        70948500,
+        71235700,
+        71016300,
+        70502100,
+        70563700
+      ],
+      "rust_process_six_passes_ns": 136500200,
+      "feature_export_ns": 4304600,
+      "batch_median_us": 47.809,
+      "rust_median_us": 9.984,
+      "torch_median_us": 257.928
+    },
+    "blind-47": {
+      "total": 1484,
+      "rust_vs_single": 0,
+      "rust_vs_batch": 0,
+      "rust_ns": [
+        14922800,
+        14887100,
+        14680600,
+        14865800,
+        14762600
+      ],
+      "torch_ns": [
+        396831200,
+        404001100,
+        389449800,
+        404002400,
+        389426800
+      ],
+      "batch_ns": [
+        72167600,
+        71974300,
+        72129000,
+        71826100,
+        71947100
+      ],
+      "rust_process_six_passes_ns": 164078800,
+      "feature_export_ns": 4639300,
+      "batch_median_us": 48.5,
+      "rust_median_us": 10.017,
+      "torch_median_us": 267.406
+    }
+  }
+}

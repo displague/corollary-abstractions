@@ -1,0 +1,2771 @@
+{
+  "differential": 11664,
+  "fresh": {
+    "absolute": {
+      "against_mode": 30,
+      "against_mode_exact": 1,
+      "arguments": 8,
+      "exact": 1,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 1,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 1,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 31
+    },
+    "bag": {
+      "against_mode": 30,
+      "against_mode_exact": 2,
+      "arguments": 11,
+      "exact": 2,
+      "incidental": 0,
+      "invalid_division": 2,
+      "numeric_hits": 2,
+      "operation": 7,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 28
+    },
+    "blind-11": {
+      "against_mode": 30,
+      "against_mode_exact": 2,
+      "arguments": 8,
+      "exact": 2,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 2,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 30
+    },
+    "blind-23": {
+      "against_mode": 30,
+      "against_mode_exact": 2,
+      "arguments": 8,
+      "exact": 3,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 3,
+      "operation": 9,
+      "pair_exact": 1,
+      "pair_numeric": 1,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 29
+    },
+    "blind-47": {
+      "against_mode": 30,
+      "against_mode_exact": 1,
+      "arguments": 8,
+      "exact": 2,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 2,
+      "operation": 8,
+      "pair_exact": 1,
+      "pair_numeric": 1,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 30
+    },
+    "mode": {
+      "against_mode": 30,
+      "against_mode_exact": 0,
+      "arguments": 8,
+      "exact": 2,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 2,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 30
+    },
+    "product": {
+      "against_mode": 30,
+      "against_mode_exact": 2,
+      "arguments": 8,
+      "exact": 2,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 2,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 30
+    },
+    "reversed": {
+      "against_mode": 30,
+      "against_mode_exact": 1,
+      "arguments": 8,
+      "exact": 1,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 1,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 1,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 31
+    },
+    "subtract": {
+      "against_mode": 30,
+      "against_mode_exact": 1,
+      "arguments": 8,
+      "exact": 1,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 1,
+      "operation": 8,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 31
+    },
+    "unanimous": {
+      "against_mode": 30,
+      "against_mode_exact": 0,
+      "arguments": 3,
+      "exact": 0,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 0,
+      "operation": 2,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 7,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 7
+    },
+    "words-11": {
+      "against_mode": 30,
+      "against_mode_exact": 4,
+      "arguments": 14,
+      "exact": 4,
+      "gained": 2,
+      "incidental": 0,
+      "invalid_division": 2,
+      "lost": 0,
+      "numeric_hits": 4,
+      "operation": 11,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 2,
+      "wrong_number": 26
+    },
+    "words-23": {
+      "against_mode": 30,
+      "against_mode_exact": 4,
+      "arguments": 10,
+      "exact": 5,
+      "gained": 3,
+      "incidental": 0,
+      "invalid_division": 1,
+      "lost": 1,
+      "numeric_hits": 5,
+      "operation": 12,
+      "pair_exact": 2,
+      "pair_numeric": 2,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 1,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 1,
+      "wrong_number": 26
+    },
+    "words-47": {
+      "against_mode": 30,
+      "against_mode_exact": 1,
+      "arguments": 11,
+      "exact": 1,
+      "gained": 1,
+      "incidental": 0,
+      "invalid_division": 2,
+      "lost": 2,
+      "numeric_hits": 1,
+      "operation": 10,
+      "pair_exact": 0,
+      "pair_numeric": 0,
+      "pairs": 16,
+      "reverse": 8,
+      "reverse_exact": 0,
+      "selected": 32,
+      "signed_pair_exact": 0,
+      "total": 32,
+      "with_distractor": 24,
+      "with_distractor_exact": 0,
+      "wrong_number": 29
+    }
+  },
+  "held": {
+    "absolute": {
+      "against_mode": 346,
+      "against_mode_exact": 43,
+      "arguments": 256,
+      "exact": 43,
+      "incidental": 2,
+      "invalid_division": 0,
+      "numeric_hits": 45,
+      "operation": 70,
+      "reverse": 58,
+      "reverse_exact": 15,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 407
+    },
+    "bag": {
+      "against_mode": 346,
+      "against_mode_exact": 44,
+      "arguments": 215,
+      "exact": 70,
+      "incidental": 1,
+      "invalid_division": 37,
+      "numeric_hits": 71,
+      "operation": 175,
+      "reverse": 58,
+      "reverse_exact": 7,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 344
+    },
+    "blind-11": {
+      "against_mode": 346,
+      "against_mode_exact": 32,
+      "arguments": 258,
+      "exact": 107,
+      "incidental": 3,
+      "invalid_division": 0,
+      "numeric_hits": 110,
+      "operation": 210,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 342
+    },
+    "blind-23": {
+      "against_mode": 346,
+      "against_mode_exact": 34,
+      "arguments": 258,
+      "exact": 113,
+      "incidental": 2,
+      "invalid_division": 0,
+      "numeric_hits": 115,
+      "operation": 211,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 337
+    },
+    "blind-47": {
+      "against_mode": 346,
+      "against_mode_exact": 25,
+      "arguments": 256,
+      "exact": 113,
+      "incidental": 3,
+      "invalid_division": 0,
+      "numeric_hits": 116,
+      "operation": 214,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 336
+    },
+    "mode": {
+      "against_mode": 346,
+      "against_mode_exact": 0,
+      "arguments": 256,
+      "exact": 106,
+      "incidental": 2,
+      "invalid_division": 0,
+      "numeric_hits": 108,
+      "operation": 210,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 344
+    },
+    "product": {
+      "against_mode": 346,
+      "against_mode_exact": 27,
+      "arguments": 256,
+      "exact": 106,
+      "incidental": 2,
+      "invalid_division": 0,
+      "numeric_hits": 108,
+      "operation": 210,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 344
+    },
+    "reversed": {
+      "against_mode": 346,
+      "against_mode_exact": 15,
+      "arguments": 256,
+      "exact": 15,
+      "incidental": 1,
+      "invalid_division": 0,
+      "numeric_hits": 16,
+      "operation": 70,
+      "reverse": 58,
+      "reverse_exact": 15,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 436
+    },
+    "subtract": {
+      "against_mode": 346,
+      "against_mode_exact": 28,
+      "arguments": 256,
+      "exact": 28,
+      "incidental": 1,
+      "invalid_division": 0,
+      "numeric_hits": 29,
+      "operation": 70,
+      "reverse": 58,
+      "reverse_exact": 0,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 423
+    },
+    "unanimous": {
+      "against_mode": 346,
+      "against_mode_exact": 38,
+      "arguments": 91,
+      "exact": 81,
+      "incidental": 0,
+      "invalid_division": 0,
+      "numeric_hits": 81,
+      "operation": 92,
+      "reverse": 58,
+      "reverse_exact": 1,
+      "selected": 107,
+      "total": 452,
+      "wrong_number": 26
+    },
+    "words-11": {
+      "against_mode": 346,
+      "against_mode_exact": 92,
+      "arguments": 253,
+      "exact": 164,
+      "gained": 91,
+      "incidental": 2,
+      "invalid_division": 21,
+      "lost": 34,
+      "numeric_hits": 166,
+      "operation": 256,
+      "reverse": 58,
+      "reverse_exact": 5,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 265
+    },
+    "words-23": {
+      "against_mode": 346,
+      "against_mode_exact": 89,
+      "arguments": 241,
+      "exact": 153,
+      "gained": 80,
+      "incidental": 5,
+      "invalid_division": 33,
+      "lost": 40,
+      "numeric_hits": 158,
+      "operation": 250,
+      "reverse": 58,
+      "reverse_exact": 8,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 261
+    },
+    "words-47": {
+      "against_mode": 346,
+      "against_mode_exact": 91,
+      "arguments": 247,
+      "exact": 162,
+      "gained": 87,
+      "incidental": 3,
+      "invalid_division": 15,
+      "lost": 38,
+      "numeric_hits": 165,
+      "operation": 267,
+      "reverse": 58,
+      "reverse_exact": 4,
+      "selected": 452,
+      "total": 452,
+      "wrong_number": 272
+    }
+  },
+  "probe_programs": {
+    "absolute": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "bag": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "blind-11": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "blind-23": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "blind-47": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "mode": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "product": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "reversed": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "subtract": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "unanimous": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      null,
+      null,
+      null,
+      [
+        2,
+        0,
+        1
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+        2,
+        0,
+        1
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+        0,
+        1,
+        2
+      ],
+      null
+    ],
+    "words-11": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ],
+    "words-23": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "words-47": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "shadow": {
+    "chat_digest": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc",
+    "relays": {
+      "relay_first": [
+        {
+          "after": 21,
+          "before": -1,
+          "evidence": "Lina's zafret holds up to 21 beads.",
+          "listener": null,
+          "object": "zafret",
+          "owner": "lina",
+          "proposed": 21,
+          "speaker": null,
+          "tag": "ASSERTION",
+          "unit": "beads"
+        },
+        {
+          "after": 21,
+          "before": 21,
+          "evidence": "Lina's zafret holds at most 34 beads. Near the gate Ives whispered the number and Dora overheard it.",
+          "listener": "dora",
+          "object": "zafret",
+          "owner": "lina",
+          "proposed": 34,
+          "speaker": "ives",
+          "tag": "REPORT",
+          "unit": "beads"
+        }
+      ],
+      "relay_second": [
+        {
+          "after": 21,
+          "before": -1,
+          "evidence": "Lina's zafret holds up to 21 beads.",
+          "listener": null,
+          "object": "zafret",
+          "owner": "lina",
+          "proposed": 21,
+          "speaker": null,
+          "tag": "ASSERTION",
+          "unit": "beads"
+        },
+        {
+          "after": 21,
+          "before": 21,
+          "evidence": "Lina's zafret holds at most 34 beads. Near the gate Ives overheard the number and Dora whispered it.",
+          "listener": "ives",
+          "object": "zafret",
+          "owner": "lina",
+          "proposed": 34,
+          "speaker": "dora",
+          "tag": "REPORT",
+          "unit": "beads"
+        }
+      ]
+    },
+    "scripts": 16
+  },
+  "split": {
+    "conflicts": 0,
+    "eligible": 2211,
+    "groups": 2210,
+    "held": {
+      "operations": [
+        119,
+        70,
+        210,
+        53
+      ],
+      "reverse": [
+        32,
+        26
+      ],
+      "sha256": "b919eb5ec4281fb065e6ed33a88dfdf6ba058005d8980be47392f0b26718fcd8",
+      "total": 452
+    },
+    "overlap": 0,
+    "read": 7473,
+    "train": {
+      "operations": [
+        433,
+        341,
+        782,
+        202
+      ],
+      "reverse": [
+        100,
+        104
+      ],
+      "sha256": "9e0a34ece882c00d56b1a486da4cb86ea96e729bce9663cfec94e06297825262",
+      "total": 1758
+    }
+  },
+  "svamp": {
+    "absolute": {
+      "invalid_division": 0,
+      "matching_equation": 218,
+      "multi_step_hit": 8,
+      "numeric_hits": 234,
+      "other_single_step": 8,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 766
+    },
+    "bag": {
+      "invalid_division": 51,
+      "matching_equation": 83,
+      "multi_step_hit": 0,
+      "numeric_hits": 84,
+      "other_single_step": 1,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 865
+    },
+    "blind-11": {
+      "invalid_division": 0,
+      "matching_equation": 39,
+      "multi_step_hit": 1,
+      "numeric_hits": 40,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 960
+    },
+    "blind-23": {
+      "invalid_division": 0,
+      "matching_equation": 45,
+      "multi_step_hit": 0,
+      "numeric_hits": 45,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 955
+    },
+    "blind-47": {
+      "invalid_division": 0,
+      "matching_equation": 48,
+      "multi_step_hit": 0,
+      "numeric_hits": 48,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 952
+    },
+    "mode": {
+      "invalid_division": 0,
+      "matching_equation": 59,
+      "multi_step_hit": 1,
+      "numeric_hits": 60,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 940
+    },
+    "product": {
+      "invalid_division": 0,
+      "matching_equation": 39,
+      "multi_step_hit": 1,
+      "numeric_hits": 40,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 960
+    },
+    "reversed": {
+      "invalid_division": 0,
+      "matching_equation": 102,
+      "multi_step_hit": 5,
+      "numeric_hits": 109,
+      "other_single_step": 2,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 891
+    },
+    "subtract": {
+      "invalid_division": 0,
+      "matching_equation": 116,
+      "multi_step_hit": 3,
+      "numeric_hits": 125,
+      "other_single_step": 6,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 875
+    },
+    "unanimous": {
+      "invalid_division": 0,
+      "matching_equation": 70,
+      "multi_step_hit": 0,
+      "numeric_hits": 70,
+      "other_single_step": 0,
+      "selected": 225,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 155
+    },
+    "words-11": {
+      "gained": 147,
+      "invalid_division": 25,
+      "lost": 10,
+      "matching_equation": 174,
+      "multi_step_hit": 3,
+      "numeric_hits": 177,
+      "other_single_step": 0,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 798
+    },
+    "words-23": {
+      "gained": 135,
+      "invalid_division": 75,
+      "lost": 14,
+      "matching_equation": 164,
+      "multi_step_hit": 0,
+      "numeric_hits": 166,
+      "other_single_step": 2,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 759
+    },
+    "words-47": {
+      "gained": 131,
+      "invalid_division": 65,
+      "lost": 12,
+      "matching_equation": 165,
+      "multi_step_hit": 0,
+      "numeric_hits": 167,
+      "other_single_step": 2,
+      "selected": 1000,
+      "single_step": 762,
+      "total": 1000,
+      "wrong_number": 768
+    }
+  },
+  "weights": {
+    "blind-11": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "6a06563bb037652332a3167926d0ac9f38436a3ce926980a6ec1470ce3d603da"
+    },
+    "blind-23": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "97051516d3ddd976c90dbf0343b0edc4bbff1c26b8357911e37634e4d8651079"
+    },
+    "blind-47": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "b7f6bff371fe7f6501c0b2b2bb0b6f593bf62e4dd91db2d53ef993220d03a1e6"
+    },
+    "words-11": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "f2d040b96d12bca926bbcbac7e9c2886eccc76ff2c2e6cd2e9676460a02ec509"
+    },
+    "words-23": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "86f133526bd84ba06220fe2e6de462c00078f68db2d3aa4b5d65bf2bbd54c8df"
+    },
+    "words-47": {
+      "bytes": 242550,
+      "parameters": 48692,
+      "sha256": "b3f7cde2a1f505931fd4fbb507178f5c2727d59c57a0be6cc44c97f193dbafb6"
+    }
+  }
+}

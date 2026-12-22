@@ -5,13 +5,24 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
-- **OPEN — which operation and in which order?** The current word
-  problem specialist can express [99 of 1,000 answers](adr/0080-public-chat.md).
-  With addition, subtraction and division the ceiling is 798.
-  Train on separate material. Hold out wording, reverse operands,
-  swap units and add irrelevant quantities. Compare operand and
-  operation errors against symbolic baselines. Keep public prompts
-  out of training and report retention on prior chat scripts.
+- **PARTIAL — which operation and in which order?** The [first-step
+  reader](adr/0085-rust-operations.md) got 166–177/1,000 SVAMP
+  answers right. Absolute difference got 234. Signed pair and
+  distractor errors rule out deployment. Keep the 1,750 public
+  replies and 16 prior scripts as retention checks. Distinguish
+  the requested result from a worked solution's first step.
+- **OPEN — where did the amount go?** [Anonymous word links](adr/0086-exchange-links.md)
+  kept the contrast on 12/12 pairs globally and only 10 locally.
+  Compare whole-message identity, learned giver/recipient roles
+  and a control given those roles. Use unfamiliar names, changed
+  voice and units, interrupted transfers and independent revisions.
+  Keep the six paired examples and orientation flips as controls.
+- **PARTIAL — a faster reader.** [Native Rust](adr/0085-rust-operations.md)
+  cut the time for a complete three-vote proposal by about 15×.
+  It declined 19 non-ASCII questions. Require Unicode parity,
+  artifact binding, malformed and missing model fallback, and
+  whole-chat gains before adopting it. Scalar DLL calls cost more.
+  Keep Python as reference. Preserve all six separate fits at release.
 - **PARTIAL — from a reference to an answer.** On [24 paraphrases](adr/0081-dictionary-search.md)
   seven dense top-five hits missed first place. Freeze independent
   questions with irrelevant, absent, conflicting and revised sources.

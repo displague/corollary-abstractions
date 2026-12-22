@@ -1,0 +1,136 @@
+# Local Rust executor
+
+The dependency-free library takes an explicit operation, validated
+literal values and an already classified turn. The caller owns
+reference resolution, role selection and authority to assert a fact.
+The separate `reader` executable loads three exported models and a
+shared vocabulary for a single arithmetic proposal. It is a research
+comparison with no access to chat history or saved facts.
+
+## Before measurement
+
+Predict the release build will succeed offline with the installed
+Windows Rust toolchain and MSVC build tools. Expect both the Rust and
+native C interfaces to reject invalid inputs, including malformed
+payloads in non-writing branches. Expect reports and hypotheses to
+preserve an empty or populated fact slot. The equivalent typed rules
+are in [the AnTT example](../antt/Lib.antt). Agreement on examples
+does not establish formal equivalence of the implementations.
+
+For a native loop of 100,000 paired calls, predict under 10 ms per
+round after compilation. The 32-step arithmetic cycle sums to 8,448
+and repeats 3,125 times. The transition sum should be 983,339, giving
+**27,383,339** overall. An executor that always preserves the old fact
+would instead give 27,100,000. Compare all five rounds. Include the
+integer input construction, calls and checksum in elapsed time and
+exclude startup and printing. This measures native loop cost only.
+
+## Build and reproduce
+
+Run in `experiments/rust_executor` from a terminal with Rust and its
+native linker. The default Windows output is
+`target/release/corollary_executor.dll`.
+
+```text
+cargo build --lib --bins --release --locked --offline
+cargo test --release --locked --offline
+cargo run --example cost --release --locked --offline
+cargo fmt --check
+cargo clippy --all-targets --release --locked --offline -- -D warnings
+```
+
+The final two checks use the optional rustfmt and Clippy components.
+
+## Scalar ABI v1
+
+Every argument and result is a signed 64-bit integer. Validate types
+and ranges before converting wider host values to the ABI. The error
+sentinel is `i64::MIN`. Literals use the range 0 through 99,999,999
+from the [quantity scanner](../quantity_literals.py). A successful
+arithmetic result may lie outside the literal range.
+
+| Function | Semantics |
+|---|---|
+| `corollary_abi()` | Returns 1 |
+| `corollary_calculate(op, a, b)` | 0 adds, 1 subtracts b from a, 2 multiplies, 3 divides a by b only when exact and b is nonzero |
+| `corollary_transition(tag, old, payload)` | 0 writes an approved assertion, 1 preserves old for a report, 2 preserves old for a hypothesis |
+
+Only the old slot can use −1 to mean empty. Validate all fields even
+when a tag would otherwise discard one. The ABI rejects fractional
+division. Hosts needing fractional results must preserve that case
+explicitly. An unknown tag or operation always produces the sentinel.
+
+## Batch interface
+
+Send `target/release/stream` (`stream.exe` on Windows) one batch on
+stdin and close the pipe. Each ASCII row is `op a b tag old payload\n`
+using signed decimal i64s, single spaces and LF (126 bytes maximum).
+Expect one `result newvalue\n` per row in order, with an independent
+error sentinel for each operation. Each row supplies its own old value.
+Malformed rows should cause a nonzero exit. Discard partial output on
+failure. Output is buffered until the buffer fills or input ends.
+
+## Observations on 2026-12-22
+
+On x86_64-pc-windows-msvc with Visual Studio 2022 Build Tools, rustc
+1.100.1 (20ddd0171) and Cargo 1.100.1, the first release build took
+511 ms wall time including Cargo startup. Cargo itself reported
+0.47 seconds. The resulting DLL occupied 115,712 bytes. This single
+observation excludes installation, lockfile creation, test compilation
+and example compilation. No dependencies were fetched by Cargo.
+
+All five Rust integration tests passed, including all 4,225 small
+division inputs from 0 through 64 on each side. On the 60 fact
+updates, indiscriminately keeping the old value fails 17 times and
+indiscriminately writing fails 34 times. The release build passed
+formatting and Clippy with warnings denied. Those checks used
+optional components verified against the installed toolchain manifest.
+
+Before adding a discarded warm-up, the five
+[native loop](examples/cost.rs) times were 189,300,
+187,200, 191,100, 186,900 and 191,900 ns. All rounds matched the
+predicted checksum and ran below 10 ms. The optimized Rust example
+links the Rust library directly and passes each input triple through
+`black_box`. The optimizer can inline code. A round measures this
+specific repeated workload. It does not account for loading the DLL,
+marshalling inputs, reading a sentence or invoking a trained reader.
+
+## Run a proposal without Python
+
+See [ADR 0085](../../docs/adr/0085-rust-operations.md) for the frozen
+weights and timings. Use a trusted local build and the original
+development checkpoints. From the repository root on Windows:
+
+```powershell
+cargo build --manifest-path experiments/rust_executor/Cargo.toml --release --locked --offline
+$dir = "experiments/rust_executor/target/words"
+python experiments/operation_text.py --export $dir
+"Each of 5 teams has 7 players. How many players?" | & experiments/rust_executor/target/release/reader.exe --text $dir
+```
+
+Only the one-time export needs Torch. The destination must be
+new. Keep `vocab.txt` and `words-{11,23,47}.bin` inside the ignored
+`target` directory. A new export verifies the weight files against
+the recorded SHA-256 digests. The executable checks dimensions,
+finite inputs and vocabulary structure. It cannot detect every
+same-size edit or reordering. Only load trusted local artifacts.
+
+The process accepts one LF or CRLF terminated ASCII question per
+line, with 1,600 characters, 128 tokens and two to ten mentions as
+limits. Unsupported inputs return `unsupported`. Each of three votes
+has the form `operation left right value`. Operations use ABI numbers,
+indices start at zero, and a rejected division has value `invalid`.
+A vote is an unverified first calculation. Even identical votes can
+all be wrong. Use `python experiments/operation_trial.py --inspect "..."`
+for labelled token positions. Raw data never needs to go over a network.
+
+The two-path benchmark `reader WEIGHTS INPUT` instead takes one
+48,692-element little-endian float32 parameter array in Torch
+parameter order and fixed 2,640-byte rows. Each row holds 128 u32
+word IDs, 128 × 4 float32 features, ten i32 positions and ten u32
+local addresses. It skips validated padding and emits one ordered
+program per row. The [comparison](../operation_native.py) exports
+temporary files and deletes them at exit. Thirteen Rust tests cover
+the three binaries and library interfaces including the native text
+path and malformed input. See the [timings](../results/operation_cost.json)
+for the repeat with a discarded warm-up.

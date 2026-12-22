@@ -1,0 +1,17 @@
+{
+  "export_ms": 2.3007,
+  "total": 1484,
+  "matched": 1465,
+  "outside_ascii": 19,
+  "first_rust_ms": 26.6863,
+  "invalid": 13,
+  "valid": 4,
+  "rust": {
+    "p50_ms": 0.0757,
+    "p95_ms": 0.1404
+  },
+  "python": {
+    "p50_ms": 1.1342,
+    "p95_ms": 1.33
+  }
+}

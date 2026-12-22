@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — The same input can require opposite answers
+
+**Near-miss.** In the [exchange audit](adr/0085-rust-operations.md),
+two unfamiliar people send 65 credits one way and 39 back.
+Changing only the requested person should flip +26 to −26.
+The four input tensors coincide in all three fits. Repetition
+bits preserve that a name recurred while losing which person
+the question denotes. Local IDs over the full word sequence
+separate the questions under three renames. A short window
+lost the distinction again on [two of twelve fresh pairs](adr/0086-exchange-links.md).
+Even a correct link leaves the transfer direction to establish.
+
 ## December 22, 2026 UTC — An aggregate tie conceals three displaced conversations
 
 **Checked example.** An [AnTT implementation](adr/0084-antt-check.md)
