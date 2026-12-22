@@ -14,6 +14,9 @@ from qualifier_examples import KINDS, examples
 from train_bindings import fit
 
 DIRECTORY = reader.DIRECTORY.with_name("linked-readers")
+LINKED = "linked-1"
+DIRECTION = "direction-1"
+FOLDERS = {LINKED: DIRECTORY, DIRECTION: DIRECTORY.with_name("direction-readers")}
 
 
 def frames(rng, person, after):
@@ -78,9 +81,9 @@ def rows(n):
             yield from group
 
 
-def arrays(vocab, english, n=4800):
+def arrays(vocab, english, n=4800, *, source=None):
     x, y = [], []
-    for t, label, positions in rows(n):
+    for t, label, positions in (source or rows)(n):
         x.append(reader.encode(t, vocab, english, "attention")[0])
         y.append((label, *positions))
     x, y = (np.asarray(a, dtype="<i2") for a in (x, y))
@@ -97,21 +100,21 @@ def arrays(vocab, english, n=4800):
     return x, y, dict(counts=counts, distinct=len(seen), conflicts=len(conflicts), digest=h.hexdigest())
 
 
-def path(root, seed):
+def path(root, seed, version=LINKED):
     if seed not in reader.SEEDS:
         raise ValueError("Unknown seed")
-    return root/DIRECTORY.name/f"attention-{seed}.pt"
+    return root/FOLDERS[version].name/f"attention-{seed}.pt"
 
 
-def metadata(seed, parent, digest):
-    return dict(reader.metadata("attention", seed, parent, digest), training="linked-1")
+def metadata(seed, parent, digest, version=LINKED):
+    return dict(reader.metadata("attention", seed, parent, digest), training=version)
 
 
-def load(root, seed, digest):
+def load(root, seed, digest, version=LINKED):
     net, parent = reader.build(root, "attention", seed)
-    checkpoint = torch.load(path(root, seed), weights_only=True, map_location="cpu")
+    checkpoint = torch.load(path(root, seed, version), weights_only=True, map_location="cpu")
     weights = checkpoint.pop("state")
-    if checkpoint != metadata(seed, parent, digest):
+    if checkpoint != metadata(seed, parent, digest, version):
         raise ValueError("Different linked reader")
     for k, p in net.named_parameters():
         value = weights[k]
@@ -121,22 +124,25 @@ def load(root, seed, digest):
     return net.eval()
 
 
-def train(device):
-    root = DIRECTORY.parent
-    if any(path(root, seed).exists() for seed in reader.SEEDS):
+def train(device, *, version=LINKED, source=None):
+    directory = FOLDERS[version]
+    root = directory.parent
+    if any(path(root, seed, version).exists() for seed in reader.SEEDS):
         raise FileExistsError("Refusing to overwrite linked readers")
     ref, _ = reader.build(root, "attention", reader.SEEDS[0])
-    x, y, audit = arrays(ref.vocab, ref.english)
+    x, y, audit = arrays(ref.vocab, ref.english, source=source)
+    if audit["conflicts"]:
+        raise ValueError("Conflicting training labels")
     print(audit, flush=True)
-    DIRECTORY.mkdir(exist_ok=True)
+    directory.mkdir(exist_ok=True)
     for seed in reader.SEEDS:
         net, parent = reader.build(root, "attention", seed)
         if (net.vocab, net.english) != (ref.vocab, ref.english):
             raise ValueError("Changed vocabulary")
         fit(net, seed, x, y, device)
-        with path(root, seed).open("xb") as f:
-            torch.save(dict(metadata(seed, parent, audit["digest"]), state=net.state_dict()), f)
-        saved = load(root, seed, audit["digest"])
+        with path(root, seed, version).open("xb") as f:
+            torch.save(dict(metadata(seed, parent, audit["digest"], version), state=net.state_dict()), f)
+        saved = load(root, seed, audit["digest"], version)
         if (not torch.equal(net.external, saved.external)
                 or any(not torch.equal(p, saved.get_parameter(k)) for k, p in net.named_parameters())):
             raise AssertionError("Changed reader on reload")

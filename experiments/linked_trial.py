@@ -105,7 +105,7 @@ def retention(makers, config, probe, panels):
     return result
 
 
-def fresh(makers, panels, pool):
+def fresh(makers, panels, pool, *, arms=("original", "linked")):
     groups = json.loads(CASES.read_bytes())
     if set(groups) != {"ca", "cb"} or any(len(v) != 12 for v in groups.values()):
         raise ValueError("Unexpected groups")
@@ -121,7 +121,7 @@ def fresh(makers, panels, pool):
             scores[arm] = dict(raw=raw, direct=direct, empty=empty, known=known)
             trial.previous.print_summary(group, arm, scores[arm])
         result[group] = dict(scores=scores, controls=trial.checks.controls(tasks, keep_unreadable=True),
-                             changes=changes(scores["original"], scores["linked"]),
+                             changes=changes(*(scores[a] for a in arms)),
                              diagnostics=diagnostics({group: cases}))
     return result
 
