@@ -159,3 +159,24 @@ python experiments/direction_training.py --device cuda
 python experiments/direction_trial.py --history --check
 python experiments/direction_trial.py --check
 ```
+
+## Matched role reversal registered after the blind evaluation
+
+Keep the 24 opened measurements, sentence positions, names
+and same four variants. With no training, replace only the
+attribution. Use “The following was said by Owen and heard
+by Victor.” and “The following was heard by Owen and said
+by Victor.” For reports after the measurement, begin with
+“This was”. Keep role order in the scoring code. Check that
+all four word inventories agree, name locations agree for
+each assignment, the two known shortcuts both get exactly
+half the sources, and that the encoded alternatives remain
+distinct where different pointers are required. Recompute
+both systems and memory conditions. A language model could
+solve this by recognizing which name comes after “said by”.
+This is an intervention on opened examples.
+
+Predict at most two complete families for the direction
+panel, zero for linked, at least one unsupported write by
+each, and zero conflicting input families. Even a perfect
+result would establish only this one contrast.
