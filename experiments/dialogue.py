@@ -96,6 +96,7 @@ class Chat:
         self.owner_binding = readers.bind("owners", 1) if concepts else None
         self.vocabulary_binding = readers.bind("report_vocabulary", 1) if self.owner_binding else None
         self.gap_binding = readers.bind("report_gap", 1) if lessons and self.vocabulary_binding else None
+        self.speaker_binding = readers.bind("speaker", 1) if lessons else None
         if lessons:
             for binding in (self.concept_binding, self.relation_binding, self.object_binding,
                             self.claim_binding, self.owner_binding, self.vocabulary_binding):
@@ -134,7 +135,7 @@ class Chat:
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
         self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding,
                                               self.object_binding, self.claim_binding, self.owner_binding,
-                                              self.vocabulary_binding, self.gap_binding)
+                                              self.vocabulary_binding, self.gap_binding, self.speaker_binding)
                          if self.use_concepts else None)
         self.scenario = None
         self.recent = []

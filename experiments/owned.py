@@ -1,6 +1,6 @@
 """Validated capacity claims. Ownership, attribution and stance are independent."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from concepts import Proposal, capitals, tokenize
 from relation_types import NUMERALS, Utterance, read
@@ -13,6 +13,17 @@ SOURCES = ("direct", "attributed")
 @dataclass(frozen=True)
 class Request(Utterance):
     capitals: tuple[bool, ...]
+
+
+@dataclass(frozen=True)
+class SpeakerInput:
+    turn: Request
+    people: frozenset[str]
+
+
+@dataclass(frozen=True)
+class Speaker:
+    index: int
 
 
 def request(text):
@@ -127,9 +138,10 @@ def _addressed(turn, p, text):
 class Instances:
     """One instance per (owner, term) in this experiment. Only direct facts persist."""
 
-    def __init__(self, binding, vocabulary_binding=None, gap_binding=None):
+    def __init__(self, binding, vocabulary_binding=None, gap_binding=None, speaker_binding=None):
         self.binding = binding
         self.gap_binding = gap_binding
+        self.speaker_binding = speaker_binding
         self.pending_word = None
         self.words = None
         if vocabulary_binding is not None:
@@ -164,6 +176,21 @@ class Instances:
         return (f'What does “{word}” mean here? I haven\'t changed the record.',
                 f'I need the meaning of “{word}” in “{text}”')
 
+    def _interpret(self, turn, query, p, text):
+        claim = interpret(turn, p, text)
+        if not claim or not isinstance(p, ReportReading) or self.speaker_binding is None:
+            return claim
+        people = frozenset(owner for owner, _ in self.facts)
+        choice = self.speaker_binding.classify(SpeakerInput(query, people))
+        if type(choice) is not Speaker or type(choice.index) is not int:
+            return None
+        refined = replace(p, speaker=choice.index)
+        claim = _addressed(turn, refined, text)
+        # A role pointing at the substituted verb would give two different claims.
+        if query is not turn and claim != _addressed(query, refined, text):
+            return None
+        return claim
+
     def _report(self, claim, p, extra):
         self.last = ReportDecision(claim, "withheld", tentative=p.tentative, possible=p.possible)
         verb = "thinks" if p.tentative else "said"
@@ -187,9 +214,11 @@ class Instances:
         query, match = self.words.lookup(turn)
         ready = query and match == (pending.index, entry) and not self.words.plural_conflict(turn.tokens)
         p = self.binding.classify(query) if ready else None
-        claim = interpret(turn, p, pending.text)
-        if (not claim or not isinstance(p, ReportReading)
-                or pending.index in (p.name, p.unit, p.number, p.owner, p.speaker)):
+        claim = None
+        if (isinstance(p, ReportReading)
+                and pending.index not in (p.name, p.unit, p.number, p.owner, p.speaker)):
+            claim = self._interpret(turn, query, p, pending.text)
+        if not claim:
             return (reply[0]+" I couldn't verify the earlier report.",
                     reply[1]+f' I left “{pending.text}” unresolved.')
         message, basis = self._report(claim, p, f' You taught me “{entry.evidence}”')
@@ -241,7 +270,7 @@ class Instances:
             answer = store.rule_question(text, compare)
             if answer:
                 return answer
-        claim = interpret(turn, p, text)
+        claim = self._interpret(turn, query, p, text)
         if not claim:
             return ("I couldn't tell which capacity you meant.",
                     "I haven't changed any capacity records.")
