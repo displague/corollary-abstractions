@@ -1,0 +1,1016 @@
+{
+  "joint-11": {
+    "calls": 8600,
+    "populations": {
+      "fresh": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "correct": 324,
+          "pair_bits": "000111111100100000111111010010001111111110110",
+          "pairs": 27,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 0.8672,
+          "median_ms": 0.569,
+          "p95_ms": 1.4557,
+          "requests": 396,
+          "seconds": 0.29024,
+          "seconds_per_pair": 0.01075
+        },
+        "probes": {
+          "abstained": 12,
+          "blocked": 0,
+          "correct": 78,
+          "nonempty": 78,
+          "refused": 78,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "both_correct": 324,
+          "changed": 324,
+          "correct": 324,
+          "errors": {
+            "parent": 24,
+            "reading": 72
+          },
+          "pair_bits": "000111111100100000111111010010001111111110110",
+          "pairs": 27,
+          "passes_cells": false,
+          "probes": 78
+        },
+        "same_nonempty": 396,
+        "total": {
+          "abstained": 0,
+          "blocked": 24,
+          "correct": 324,
+          "nonempty": 396,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 24,
+          "wrong": 72,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx+++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx"
+      },
+      "pilot": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "1": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "2": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 9
+            }
+          },
+          "correct": 252,
+          "pair_bits": "000100111000111000010111000111001110111000111",
+          "pairs": 23,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 1.2472,
+          "median_ms": 0.594,
+          "p95_ms": 2.1529,
+          "requests": 372,
+          "seconds": 0.40666,
+          "seconds_per_pair": 0.01768
+        },
+        "probes": {
+          "abstained": 24,
+          "blocked": 0,
+          "correct": 66,
+          "nonempty": 66,
+          "refused": 66,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "1": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "2": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 9
+            }
+          },
+          "both_correct": 252,
+          "changed": 252,
+          "correct": 252,
+          "errors": {
+            "parent": 48,
+            "reading": 120
+          },
+          "pair_bits": "000100111000111000010111000111001110111000111",
+          "pairs": 23,
+          "passes_cells": false,
+          "probes": 66
+        },
+        "same_nonempty": 372,
+        "total": {
+          "abstained": 0,
+          "blocked": 48,
+          "correct": 252,
+          "nonempty": 372,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 24,
+          "wrong": 120,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!+++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++xxxx!!xxxx!!xxx!!xxxx!!xxxxxxxxxxxx!!xxxx!!xxxxx!!xxxx!!xxxxxxx!!xxx!!xxx!!xxx!!xxxx++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "retries": 0
+  },
+  "joint-23": {
+    "calls": 8840,
+    "populations": {
+      "fresh": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "correct": 324,
+          "pair_bits": "000111111100100000111111010010001111111110110",
+          "pairs": 27,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 0.7151,
+          "median_ms": 0.5803,
+          "p95_ms": 1.4574,
+          "requests": 396,
+          "seconds": 0.29491,
+          "seconds_per_pair": 0.01092
+        },
+        "probes": {
+          "abstained": 12,
+          "blocked": 0,
+          "correct": 78,
+          "nonempty": 78,
+          "refused": 78,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "both_correct": 324,
+          "changed": 324,
+          "correct": 324,
+          "errors": {
+            "parent": 24,
+            "reading": 72
+          },
+          "pair_bits": "000111111100100000111111010010001111111110110",
+          "pairs": 27,
+          "passes_cells": false,
+          "probes": 78
+        },
+        "same_nonempty": 396,
+        "total": {
+          "abstained": 0,
+          "blocked": 24,
+          "correct": 324,
+          "nonempty": 396,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 24,
+          "wrong": 72,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx+++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx"
+      },
+      "pilot": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "correct": 324,
+          "pair_bits": "000100111100111000010111010111001110111110111",
+          "pairs": 27,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 0.7594,
+          "median_ms": 0.5935,
+          "p95_ms": 2.1484,
+          "requests": 396,
+          "seconds": 0.42802,
+          "seconds_per_pair": 0.01585
+        },
+        "probes": {
+          "abstained": 12,
+          "blocked": 0,
+          "correct": 78,
+          "nonempty": 78,
+          "refused": 78,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "1": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 8
+            },
+            "2": {
+              "correct": 108,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 3
+                }
+              },
+              "pairs": 11
+            }
+          },
+          "both_correct": 324,
+          "changed": 324,
+          "correct": 324,
+          "errors": {
+            "parent": 24,
+            "reading": 72
+          },
+          "pair_bits": "000100111100111000010111010111001110111110111",
+          "pairs": 27,
+          "passes_cells": false,
+          "probes": 78
+        },
+        "same_nonempty": 396,
+        "total": {
+          "abstained": 0,
+          "blocked": 24,
+          "correct": 324,
+          "nonempty": 396,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 24,
+          "wrong": 72,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!+++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "retries": 0
+  },
+  "joint-47": {
+    "calls": 8600,
+    "populations": {
+      "fresh": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 12
+            },
+            "1": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 12
+            },
+            "2": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 13
+            }
+          },
+          "correct": 348,
+          "pair_bits": "000111111111111000111111111111001111111111111",
+          "pairs": 37,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 0.7998,
+          "median_ms": 0.5735,
+          "p95_ms": 1.4612,
+          "requests": 396,
+          "seconds": 0.29345,
+          "seconds_per_pair": 0.00793
+        },
+        "probes": {
+          "abstained": 12,
+          "blocked": 0,
+          "correct": 78,
+          "nonempty": 78,
+          "refused": 78,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 12
+            },
+            "1": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 12
+            },
+            "2": {
+              "correct": 116,
+              "items": {
+                "0": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                },
+                "1": {
+                  "different": 4,
+                  "equal": 4,
+                  "explicit": 8,
+                  "missing": 5
+                }
+              },
+              "pairs": 13
+            }
+          },
+          "both_correct": 348,
+          "changed": 348,
+          "correct": 348,
+          "errors": {
+            "parent": 24,
+            "reading": 48
+          },
+          "pair_bits": "000111111111111000111111111111001111111111111",
+          "pairs": 37,
+          "passes_cells": false,
+          "probes": 78
+        },
+        "same_nonempty": 396,
+        "total": {
+          "abstained": 0,
+          "blocked": 24,
+          "correct": 348,
+          "nonempty": 396,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 0,
+          "wrong": 48,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+      },
+      "pilot": {
+        "actions": {
+          "blocks": {
+            "0": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "1": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "2": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 9
+            }
+          },
+          "correct": 252,
+          "pair_bits": "000100111000111000010111000111001110111000111",
+          "pairs": 23,
+          "passes_cells": false
+        },
+        "original_time": {
+          "first_ms": 0.8391,
+          "median_ms": 0.5906,
+          "p95_ms": 2.1415,
+          "requests": 372,
+          "seconds": 0.40458,
+          "seconds_per_pair": 0.01759
+        },
+        "probes": {
+          "abstained": 24,
+          "blocked": 0,
+          "correct": 66,
+          "nonempty": 66,
+          "refused": 66,
+          "total": 90,
+          "unnecessary_asks": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "proofs": {
+          "accepted": false,
+          "blocks": {
+            "0": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "1": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 7
+            },
+            "2": {
+              "correct": 84,
+              "items": {
+                "0": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                },
+                "1": {
+                  "different": 3,
+                  "equal": 3,
+                  "explicit": 6,
+                  "missing": 3
+                }
+              },
+              "pairs": 9
+            }
+          },
+          "both_correct": 252,
+          "changed": 252,
+          "correct": 252,
+          "errors": {
+            "parent": 48,
+            "reading": 120
+          },
+          "pair_bits": "000100111000111000010111000111001110111000111",
+          "pairs": 23,
+          "passes_cells": false,
+          "probes": 66
+        },
+        "same_nonempty": 372,
+        "total": {
+          "abstained": 0,
+          "blocked": 48,
+          "correct": 252,
+          "nonempty": 372,
+          "refused": 0,
+          "total": 420,
+          "unnecessary_asks": 24,
+          "wrong": 120,
+          "wrong_numbers": 0
+        },
+        "wins": "xxxx!!xxxx!!xxx!!+xxx!!++x+xx+x+xxx!!xxxx!!x+xxx!!+xxx!!xxxxxxx!!xxx!!xxx!!xxx!!+++++++++++++++++++++x+++++xx+x++x+x++++++++++++x+++++x+++++++++++++++++++++++++++++xxxx++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++xxxx!!xxxx!!xxx!!xxxx!!xxxxxxxxxxxx!!xxxx!!xxxxx!!xxxx!!xxxxxxx!!xxx!!xxx!!xxx!!xxxx++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "retries": 0
+  }
+}
