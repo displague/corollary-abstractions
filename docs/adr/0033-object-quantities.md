@@ -52,3 +52,59 @@ development pass.
 Sealed E and F file SHA-256 values in order are
 `f8c91a2c93e65d2f3d0988e3f0fa68432ff5f4eb52c0b2385806e8b8304ca5a0`
 and `00a24f6482b38df5bf187af4a2aa58eb4be58b28de4eac298748900dabe6f9b3`.
+
+## Development ablation
+
+The first joint fit confused a plural name with the contents on an
+old success. Three networks all predicted two units for B11. A13
+lost its name pointer on two seeds. Test adding two anonymous
+markers for literal matches to the stored term and unit in reports,
+including negative examples. Use the same rows, seeds, schedule and
+network. Expect better report acceptance with the definition and
+rule supplied. Pick the variant using old data only. Never signal
+the answer, position, predicate or magnitude with a marker.
+
+Add a separately authored set G with 24 interruptions after a
+successful rule and observation. Compare any change to records,
+rules or inventory. Expect at least one misread. Original SHA-256
+`2b0967e9648f5a959e555b2d052477ad2574c5978dc869a81f3c93132ab7207b`.
+
+On development data, try letting three agreeing definition proposals
+take precedence over the older reader. It had copied a generic noun
+instead of the term. Let two confident negative votes veto a proposed
+definition. Also check the scope of a capacity request. After one
+recovered definition, a pointer to a singular term returned the total
+for eight containers. Resolve a singular pointer to the unit capacity.
+These decisions came from inspecting the old cases.
+
+## Scope control before opening new scripts
+
+The bound panel completed 23/32 development scripts and preserved all
+seven previous successes. It also accepted “about 6” as exactly six
+in an independent review. Try a third fit with extra uncertain,
+quoted, planned and unrelated reports as negatives. Predict fewer
+unwanted writes in these development probes. Select it only if it
+retains all 23, all previously correct definitions and all protected
+examples without more wrong answers or unsupported writes, and
+reduces these errors. Keep an explicit experimental switch if the
+blind test adds false writes. Clear limits on approximate information
+are more useful than treating guesses as exact.
+
+The additional fit reduced 5/8 uncertain definition writes to zero
+but completed 21 rather than 23 old conversations and regressed on
+the earlier definition study. Reject it. Test a much smaller separate
+veto trained to distinguish these negatives from the original positive
+examples. Require three confident votes to block a proposal. Expect
+to retain all 23, suppress at least four of the five writes and
+retain every previously correct definition. Apply the same retention
+gate to this composition before using any fresh scripts.
+
+Select the guarded reader. It kept the same outcomes as the bound
+reader across 48 earlier conversations, the 32 development cases,
+the negative challenges and protected tests. It prevented all five
+writes on the eight informal development probes. Disable automatic
+selection if it introduces new false writes on E/F/G, or loses a
+protected sequence. The three original arms are also reported by
+seed. The veto can only abstain. The order control uses the same
+guarded reader. Measure new-term overlap against the bound vocabulary
+and all three arms' training strings.

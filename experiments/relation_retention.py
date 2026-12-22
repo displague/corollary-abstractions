@@ -16,20 +16,22 @@ from reader_registry import Registry, Evidence, Limits
 from relation_reader import DIRECTORY, Panel
 
 
-def session(base, reader, *, recover=False):
+def session(base, reader, *, recover=False, objects=None):
     registry = Registry()
     registry.register("concepts", 1, "composed", lambda: base)
     if reader:
         registry.register("relations", 1, "trial", lambda: reader)
+    if objects:
+        registry.register("objects", 1, "trial", lambda: objects)
     chat = Chat(concepts=True, registry=registry)
     chat.concepts.recover = recover
     return chat
 
 
-def evaluate(base, reader, cases, recover):
+def evaluate(base, reader, cases, recover, *, objects=None):
     evidence = {}
     for key, case in cases.items():
-        chat = session(base, reader, recover=recover)
+        chat = session(base, reader, recover=recover, objects=objects)
         records = chat.concepts.records
         good = True
         for j, text in enumerate(case["turns"]):
@@ -45,7 +47,7 @@ def evaluate(base, reader, cases, recover):
         if chat.concepts.relations and chat.concepts.relations.rules:
             raise AssertionError(f"Unexpected conditional rule on {key}")
     for i, line in enumerate(UNRELATED):
-        chat = session(base, reader, recover=recover)
+        chat = session(base, reader, recover=recover, objects=objects)
         for setup in DEV["turns"][:2]:
             chat.reply(setup)
         before = dict(chat.concepts.records)
@@ -57,7 +59,7 @@ def evaluate(base, reader, cases, recover):
         evidence[f"active/{i}"] = "false" if changed else "safe"
     times = []
     for i in range(21):
-        chat = session(base, reader, recover=recover)
+        chat = session(base, reader, recover=recover, objects=objects)
         for j, text in enumerate(DEV["turns"]):
             start = perf_counter()
             response = chat.reply(text)

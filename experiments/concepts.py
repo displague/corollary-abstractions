@@ -74,18 +74,41 @@ def register(registry, results, *, default=DEFAULT_READER):
 
 
 class Store:
-    def __init__(self, binding, relation_binding=None):
+    def __init__(self, binding, relation_binding=None, object_binding=None):
         from relations import Relations
         self.binding = binding
         self.relations = Relations(relation_binding) if relation_binding else None
+        self.objects = object_binding
         self.recover = False
         self.records = {}
         self.active = self.last = self.pending = None
 
     def reply(self, text, compare=False):
+        from object_roles import ORDINALS, Report, definition, inventory, read_turn
         from relation_types import read
         from relations import valid
 
+        # Only the object reader can link a quantity to an out-of-order referent.
+        turn = read_turn(text) if self.objects else None
+        if turn and self.relations and len(turn.quantities) >= 2:
+            mentioned = [r for r in self.records.values()
+                         if r.name in turn.tokens or r.name+"s" in turn.tokens]
+            if len(mentioned) == 1 and mentioned[0].name+"s" in turn.tokens:
+                rec = mentioned[0]
+                rules = self.relations.for_name(rec.name)
+                if rules and self.objects.load() is None and any(t in ORDINALS for t in turn.tokens):
+                    return None
+                if rules and self.objects.load() is not None:
+                    report = Report(turn.tokens, turn.quantities, rec.name+"s", rec.unit)
+                    reading = self.objects.classify(report)
+                    values = inventory(turn, reading, rec)
+                    if values is None:
+                        return None
+                    answer, basis = self.relations.record(self.records, rec, rules, values, text)
+                    self.pending = rec.name
+                    if compare:
+                        answer += f"\nTiny · {self.objects.name} read {reading.action}."
+                    return answer, basis
         utterance = proposal = None
         if self.relations and (self.records or self.recover):
             utterance = read(text)
@@ -102,14 +125,22 @@ class Store:
                     elif utterance.tokens[proposal.source] in self.records:
                         self.pending = utterance.tokens[proposal.source]
                     return answer, basis
-        result = self._single(text, compare)
-        if (not result and self.recover and self.relations and proposal
+        veto = False
+        if turn and turn.quantities and not any(
+                n in turn.tokens or n+"s" in turn.tokens for n in self.records):
+            reading = self.objects.classify(turn)
+            alternate = definition(turn, reading)
+            if alternate:
+                return self._single(text, compare, alternate, self.objects)
+            veto = getattr(reading, "action", None) == "pass"
+        result = self._single(text, compare, veto=veto)
+        if (not result and not veto and self.recover and self.relations and proposal
                 and valid(proposal, utterance) and proposal.action == "define"):
             alternate = Proposal("define", proposal.source, proposal.target, proposal.number)
-            return self._single(text, compare, alternate)
+            return self._single(text, compare, alternate, self.relations.binding)
         return result
 
-    def _single(self, text, compare, alternate=None):
+    def _single(self, text, compare, alternate=None, reader=None, *, veto=False):
         r = request(text, self.records, self.active)
         if not r or not self.binding:
             return None
@@ -127,10 +158,10 @@ class Store:
         if ((p.act in ("define", "count", "fill")) != (value is not None)
                 or any(i != p.number and r.tokens[i] != "one" for i, _ in r.amounts)):
             return None
-        if len(r.amounts) > 1 and p.act != "fill":
+        if len(r.amounts) > 1 and p.act != "fill" and not (alternate and reader is self.objects):
             return None
         if p.act == "define":
-            if (not name or not unit or not unit.endswith("s") or unit in (name, name+"s")
+            if (veto or not name or not unit or not unit.endswith("s") or unit in (name, name+"s")
                     or len(self.records) >= 64):
                 return None
             if name in self.records or r.mentions or name + "s" in self.records:
@@ -151,6 +182,11 @@ class Store:
                 return None
             if p.act in ("count", "recall") and not r.mentions:
                 return None
+            # A pointer to the singular term asks for the stored unit capacity.
+            # Keep an aggregate separate when the chat already has a count.
+            if (p.act == "capacity" and self.objects and name == rec.name
+                    and name+"s" not in r.tokens and self.objects.load() is not None):
+                p = replace(p, act="recall")
             if p.act == "count":
                 rec = replace(rec, count=value, count_source=text, fill=None, fill_source="")
             if p.act == "fill":
@@ -185,7 +221,7 @@ class Store:
         self.records[rec.name] = rec
         self.last = (p.act, rec)
         if compare:
-            reader = self.relations.binding if alternate else self.binding
+            reader = reader or self.binding
             result += f"\nTiny · {reader.name} read {p.act}. I used this chat's definition."
         return result, basis
 

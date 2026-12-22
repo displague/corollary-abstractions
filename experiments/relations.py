@@ -178,6 +178,9 @@ class Relations:
         if max(values) > rec.capacity:
             return (f"One of those amounts exceeds {rec.capacity} {rec.unit}. Can you check it?",
                     rec.source)
+        return self.record(records, rec, rules, values, text)
+
+    def record(self, records, rec, rules, values, text):
         self.inventory[rec.name] = Inventory(values, text)
         records[rec.name] = replace(rec, count=len(values), count_source=text, fill=None, fill_source="")
         return self.show(records[rec.name], rules)
