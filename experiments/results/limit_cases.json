@@ -1,0 +1,1328 @@
+{
+  "x": [
+    {
+      "name": "vandel",
+      "label": "miplen",
+      "unit": "pears",
+      "capacity": 7,
+      "op": "full",
+      "limit": null,
+      "values": [
+        4,
+        0,
+        7
+      ],
+      "turns": [
+        "At the fruit stall we call a basket with room for exactly 7 pears a vandel.",
+        "Once a vandel is full, we call it a miplen.",
+        "The vandels by the scale currently hold 4, 0 and 7 pears, respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I checked the vandel by the scale. There are 7 pears in it right now."
+        },
+        {
+          "kind": "report",
+          "text": "Rita says the stall calls a basket with room for exactly 7 pears a vandel."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "What if we used vandel for a basket that fits exactly 7 pears?"
+        },
+        {
+          "kind": "deny",
+          "text": "We don't use the word vandel to mean a basket with a capacity of 7 pears."
+        }
+      ]
+    },
+    {
+      "name": "kembit",
+      "label": "lorvek",
+      "unit": "pens",
+      "capacity": 10,
+      "op": "ge",
+      "limit": 6,
+      "values": [
+        6,
+        3,
+        10,
+        0
+      ],
+      "turns": [
+        "A kembit is what I call a case that fits exactly 10 pens. The color doesn't matter.",
+        "I'll call a kembit a lorvek if it has at least 6 pens in it.",
+        "I opened the kembits in drawer order and counted 6, 3, 10 and 0 pens."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The blue kembit had 10 pens in it when I opened the drawer this morning."
+        },
+        {
+          "kind": "report",
+          "text": "According to Lena's supply list, a kembit is a case that fits exactly 10 pens."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Suppose a kembit meant a case with space for exactly 10 pens."
+        },
+        {
+          "kind": "deny",
+          "text": "The term kembit does not mean a case built to hold exactly 10 pens."
+        }
+      ]
+    },
+    {
+      "name": "brinlen",
+      "label": "tebben",
+      "unit": "rolls",
+      "capacity": 5,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        0,
+        2,
+        5,
+        3
+      ],
+      "turns": [
+        "See those cloth bags at the bakery? Let's call a bag made to hold exactly 5 rolls a brinlen.",
+        "An empty brinlen gets the name tebben.",
+        "From left to right the brinlens have 0, 2, 5 and 3 rolls in them."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "Just checked the bag under the counter. That brinlen contains 5 rolls at the moment."
+        },
+        {
+          "kind": "report",
+          "text": "Jamal told me a bag made to hold exactly 5 rolls is called a brinlen at the bakery."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Could we call a bag made to hold exactly 5 rolls a brinlen?"
+        },
+        {
+          "kind": "deny",
+          "text": "It's wrong to define brinlen as a bag with room for exactly 5 rolls."
+        }
+      ]
+    },
+    {
+      "name": "zunlet",
+      "label": "garnip",
+      "unit": "beads",
+      "capacity": 12,
+      "op": "lt",
+      "limit": 4,
+      "values": [
+        7,
+        4,
+        0,
+        2
+      ],
+      "turns": [
+        "For our craft night, a zunlet means a little tube with a capacity of 12 beads.",
+        "If a zunlet contains fewer than 4 beads, it's a garnip.",
+        "The kids lined up the zunlets. Counting from the left, I found 7, 4, 0 and 2 beads in them."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "At the end of craft night I saw 12 beads in the clear zunlet by the sink."
+        },
+        {
+          "kind": "report",
+          "text": "The craft night flyer defines a zunlet as a tube with a capacity of 12 beads."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I'm wondering if a zunlet might be a tube with a capacity of 12 beads."
+        },
+        {
+          "kind": "deny",
+          "text": "It's false that zunlet means a tube with a capacity of 12 beads."
+        }
+      ]
+    },
+    {
+      "name": "pevlin",
+      "label": "drelum",
+      "unit": "eggs",
+      "capacity": 6,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        6,
+        1,
+        0,
+        5
+      ],
+      "turns": [
+        "On this farm, a carton with slots for exactly 6 eggs goes by the name pevlin.",
+        "A pevlin counts as a drelum when it's neither empty nor full.",
+        "I checked the pevlins on the porch in order. They held 6, 1, 0 and 5 eggs."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "In the carton marked pevlin, I counted 6 eggs this morning."
+        },
+        {
+          "kind": "report",
+          "text": "Mae says a carton with slots for exactly 6 eggs goes by the name pevlin on this farm."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Imagine we called a carton with slots for exactly 6 eggs a pevlin."
+        },
+        {
+          "kind": "deny",
+          "text": "Calling a carton with slots for exactly 6 eggs a pevlin would be incorrect."
+        }
+      ]
+    },
+    {
+      "name": "nalpet",
+      "label": "vudrin",
+      "unit": "tickets",
+      "capacity": 8,
+      "op": "eq",
+      "limit": 5,
+      "values": [
+        3,
+        5,
+        0,
+        8
+      ],
+      "turns": [
+        "We use nalpet as shorthand for a wallet with room for exactly 8 tickets. It's handy at the gate.",
+        "A nalpet is a vudrin if it holds exactly 5 tickets right now.",
+        "Going along the counter, the nalpets contain 3, 5, 0 and 8 tickets."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I found my nalpet in the pocket of my raincoat with 8 tickets inside."
+        },
+        {
+          "kind": "report",
+          "text": "According to Niko, a nalpet is a wallet with room for exactly 8 tickets."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Would it make sense to use nalpet for a wallet with room for exactly 8 tickets?"
+        },
+        {
+          "kind": "deny",
+          "text": "The word nalpet is not our term for a wallet with room for exactly 8 tickets."
+        }
+      ]
+    },
+    {
+      "name": "dolvet",
+      "label": "paskin",
+      "unit": "cups",
+      "capacity": 4,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        0,
+        4,
+        3
+      ],
+      "turns": [
+        "For coffee runs I call a tray built to carry exactly 4 cups a dolvet. The handles are optional.",
+        "Any dolvet that isn't full counts as a paskin, even if it's empty.",
+        "The dolvets on the table have 0, 4 and 3 cups in them in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "This morning the driver set down 4 cups in the dolvet by the door."
+        },
+        {
+          "kind": "report",
+          "text": "The cafe handbook calls a tray built to carry exactly 4 cups a dolvet."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "If a tray had space for exactly 4 cups, maybe we could call it a dolvet."
+        },
+        {
+          "kind": "deny",
+          "text": "We never use dolvet to mean a tray with a capacity of 4 cups."
+        }
+      ]
+    },
+    {
+      "name": "femrik",
+      "label": "trevot",
+      "unit": "stamps",
+      "capacity": 9,
+      "op": "gt",
+      "limit": 3,
+      "values": [
+        9,
+        0,
+        3,
+        4
+      ],
+      "turns": [
+        "Here's how I sort my collection. A femrik is a sleeve with space for exactly 9 stamps.",
+        "A femrik with more than 3 stamps in it is called a trevot.",
+        "In album order, my femriks currently hold 9, 0, 3 and 4 stamps."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The femrik in the back of my album currently has 9 stamps in it."
+        },
+        {
+          "kind": "report",
+          "text": "Omar's catalog says a femrik is a sleeve with space for exactly 9 stamps."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Suppose we agreed that a femrik was a sleeve with space for exactly 9 stamps."
+        },
+        {
+          "kind": "deny",
+          "text": "It's a mistake to say a femrik means a sleeve with space for exactly 9 stamps."
+        }
+      ]
+    },
+    {
+      "name": "pelmor",
+      "label": "sunvek",
+      "unit": "balls",
+      "capacity": 3,
+      "op": "le",
+      "limit": 2,
+      "values": [
+        2,
+        3,
+        0
+      ],
+      "turns": [
+        "At tennis practice a tube designed for exactly 3 balls is what we call a pelmor.",
+        "Let's call a pelmor a sunvek whenever it contains at most 2 balls.",
+        "The pelmors beside the net contain 2, 3 and 0 balls, reading from the left."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I looked in a pelmor after tennis practice and saw 3 balls inside."
+        },
+        {
+          "kind": "report",
+          "text": "Mina told me the team uses pelmor for a tube designed to hold exactly 3 balls."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Maybe a tube designed for exactly 3 balls would make a good definition of pelmor."
+        },
+        {
+          "kind": "deny",
+          "text": "The word pelmor doesn't mean a tube designed to hold exactly 3 balls."
+        }
+      ]
+    },
+    {
+      "name": "glanet",
+      "label": "morbik",
+      "unit": "muffins",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "values": [
+        8,
+        0,
+        6,
+        2
+      ],
+      "turns": [
+        "Let's use glanet for a tin that fits exactly 8 muffins. That should help with the bake sale.",
+        "Call a glanet a morbik when it's full.",
+        "The glanets cooling by the window have 8, 0, 6 and 2 muffins in them, in order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I can see 8 muffins in the glanet nearest the window right now."
+        },
+        {
+          "kind": "report",
+          "text": "Bea's note says to use glanet for a tin that fits exactly 8 muffins."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Would a glanet be a tin with room for exactly 8 muffins, by any chance?"
+        },
+        {
+          "kind": "deny",
+          "text": "A glanet is not defined as a tin that fits exactly 8 muffins."
+        }
+      ]
+    },
+    {
+      "name": "tavrin",
+      "label": "kelmot",
+      "unit": "candles",
+      "capacity": 11,
+      "op": "eq",
+      "limit": 7,
+      "values": [
+        0,
+        7,
+        8,
+        6
+      ],
+      "turns": [
+        "That shop has its own lingo. A box with room for exactly 11 candles is a tavrin.",
+        "When a tavrin contains exactly 7 candles, the shop calls it a kelmot.",
+        "On the shelf the tavrins hold 0, 7, 8 and 6 candles from left to right."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I unpacked the tavrin from the shop and found 11 candles inside."
+        },
+        {
+          "kind": "report",
+          "text": "According to the shop sign, a box with room for exactly 11 candles is a tavrin."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "What if a box with room for exactly 11 candles were called a tavrin?"
+        },
+        {
+          "kind": "deny",
+          "text": "There's no truth to the claim that a box with room for exactly 11 candles is a tavrin."
+        }
+      ]
+    },
+    {
+      "name": "rilpon",
+      "label": "boskel",
+      "unit": "keys",
+      "capacity": 5,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        5,
+        4,
+        0,
+        2
+      ],
+      "turns": [
+        "At the front desk we use rilpon to mean a small box with slots for exactly 5 keys.",
+        "We call a rilpon a boskel if it isn't full. Empty boxes count too.",
+        "I went down the row of rilpons and counted 5, 4, 0 and 2 keys, in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "There's a rilpon next to the clock with 5 keys in it right now."
+        },
+        {
+          "kind": "report",
+          "text": "The desk manual uses rilpon to mean a box with slots for exactly 5 keys."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I'm not sure whether a rilpon might mean a box with slots for exactly 5 keys."
+        },
+        {
+          "kind": "deny",
+          "text": "A box with slots for exactly 5 keys is not what we mean by rilpon."
+        }
+      ]
+    },
+    {
+      "name": "wemlin",
+      "label": "pirdel",
+      "unit": "coins",
+      "capacity": 10,
+      "op": "gt",
+      "limit": 6,
+      "values": [
+        7,
+        6,
+        5,
+        0
+      ],
+      "turns": [
+        "For our board game, take a purse that can hold exactly 10 coins and call it a wemlin.",
+        "A wemlin counts as a pirdel whenever it has more than 6 coins inside.",
+        "Clockwise from my seat, the wemlins contain 7, 6, 5 and 0 coins."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "After the game the red wemlin still had 10 coins in it."
+        },
+        {
+          "kind": "report",
+          "text": "Ivy wrote that a purse that can hold exactly 10 coins is called a wemlin."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Say we were to call a purse with a capacity of 10 coins a wemlin."
+        },
+        {
+          "kind": "deny",
+          "text": "A purse with a capacity of 10 coins isn't what we mean by wemlin."
+        }
+      ]
+    },
+    {
+      "name": "sornek",
+      "label": "daviton",
+      "unit": "pots",
+      "capacity": 6,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        3,
+        6,
+        0
+      ],
+      "turns": [
+        "A sornek, in our garden club, is a wooden tray that fits exactly 6 pots.",
+        "If a sornek is empty we call it a daviton.",
+        "I walked along the fence. The sorneks had 3, 6 and 0 pots in them in order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The sornek near the shed had 6 pots in it when I went out to water the plants."
+        },
+        {
+          "kind": "report",
+          "text": "Pat says a sornek is a wooden tray that fits exactly 6 pots."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Would you guess a sornek was a wooden tray with space for exactly 6 pots?"
+        },
+        {
+          "kind": "deny",
+          "text": "By sornek we definitely don't mean a tray that fits exactly 6 pots."
+        }
+      ]
+    },
+    {
+      "name": "quarbit",
+      "label": "veldum",
+      "unit": "cookies",
+      "capacity": 12,
+      "op": "lt",
+      "limit": 8,
+      "values": [
+        8,
+        10,
+        0,
+        7
+      ],
+      "turns": [
+        "My aunt and I have a packing trick. We call a tin sized for exactly 12 cookies a quarbit.",
+        "Whenever a quarbit has fewer than 8 cookies in it, I call it a veldum.",
+        "The quarbits in the pantry now contain 8, 10, 0 and 7 cookies, respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "After lunch I spotted 12 cookies in the quarbit on the top shelf."
+        },
+        {
+          "kind": "report",
+          "text": "The recipe card calls a tin sized for exactly 12 cookies a quarbit."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I wonder if a tin sized for exactly 12 cookies could be called a quarbit."
+        },
+        {
+          "kind": "deny",
+          "text": "We do not call a tin sized for exactly 12 cookies a quarbit."
+        }
+      ]
+    },
+    {
+      "name": "dovrel",
+      "label": "nimbet",
+      "unit": "pencils",
+      "capacity": 7,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        7,
+        4
+      ],
+      "turns": [
+        "A dovrel is our name for a pouch with space for exactly 7 pencils. We use them at sketch club.",
+        "A dovrel is a nimbet when it's partly filled, neither full nor empty.",
+        "The dovrels in my backpack have 0, 7 and 4 pencils in them in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I just unzipped my dovrel and counted 7 pencils in it."
+        },
+        {
+          "kind": "report",
+          "text": "The art teacher, Ada, says a dovrel is a pouch with space for exactly 7 pencils."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Let's imagine a dovrel is a pouch with space for exactly 7 pencils."
+        },
+        {
+          "kind": "deny",
+          "text": "It's false that a dovrel is a pouch with space for exactly 7 pencils."
+        }
+      ]
+    },
+    {
+      "name": "brenlot",
+      "label": "fernil",
+      "unit": "jars",
+      "capacity": 9,
+      "op": "ge",
+      "limit": 4,
+      "values": [
+        3,
+        0,
+        4,
+        8
+      ],
+      "turns": [
+        "A crate that fits exactly 9 jars is called a brenlot around here. We're packing jam today.",
+        "Any brenlot holding at least 4 jars is a fernil.",
+        "I checked the brenlots by the van in order and found 3, 0, 4 and 8 jars in them."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "Before the van left I counted 9 jars in the brenlot by the gate."
+        },
+        {
+          "kind": "report",
+          "text": "According to Sid, a crate that fits exactly 9 jars is called a brenlot around here."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Could a crate that fits exactly 9 jars be what they mean by brenlot?"
+        },
+        {
+          "kind": "deny",
+          "text": "A crate that fits exactly 9 jars is definitely not what brenlot means."
+        }
+      ]
+    },
+    {
+      "name": "luspin",
+      "label": "torvik",
+      "unit": "cards",
+      "capacity": 4,
+      "op": "le",
+      "limit": 2,
+      "values": [
+        4,
+        0,
+        2,
+        3
+      ],
+      "turns": [
+        "In my scrapbook a luspin means a clear pocket that can take exactly 4 cards.",
+        "A luspin qualifies as a torvik if it contains no more than 2 cards.",
+        "Reading down the page, the luspins currently hold 4, 0, 2 and 3 cards."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "My favorite luspin has 4 cards in it today, all from the seaside."
+        },
+        {
+          "kind": "report",
+          "text": "June's scrapbook guide defines a luspin as a clear pocket that can take exactly 4 cards."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Just for the sake of argument, suppose a luspin meant a pocket with space for exactly 4 cards."
+        },
+        {
+          "kind": "deny",
+          "text": "We don't define a luspin as a clear pocket that can take exactly 4 cards."
+        }
+      ]
+    }
+  ],
+  "y": [
+    {
+      "name": "velkin",
+      "label": "jorlet",
+      "unit": "pencils",
+      "capacity": 4,
+      "op": "full",
+      "limit": null,
+      "values": [
+        0,
+        4,
+        3
+      ],
+      "turns": [
+        "For sketching outdoors I use a roll with room for exactly 4 pencils. I call that kind of roll a velkin.",
+        "If a velkin is full, I call it a jorlet.",
+        "The velkins by my easel contain 0, 4 and 3 pencils in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I put 4 pencils in the velkin before I packed up my sketchbook."
+        },
+        {
+          "kind": "report",
+          "text": "Leah says a velkin is a roll with room for exactly 4 pencils."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "What if we used velkin for a roll with space for exactly 4 pencils?"
+        },
+        {
+          "kind": "deny",
+          "text": "A velkin does not mean a roll with room for exactly 4 pencils."
+        }
+      ]
+    },
+    {
+      "name": "marnip",
+      "label": "tebber",
+      "unit": "bottles",
+      "capacity": 9,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        5,
+        9,
+        0,
+        2
+      ],
+      "turns": [
+        "Here at the cider press, a marnip is a wooden crate built to hold exactly 9 bottles.",
+        "We mark an empty marnip as a tebber.",
+        "Reading from the loading dock toward the press, the marnips contain 5, 9, 0 and 2 bottles."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The marnip sitting on the loading dock has 9 bottles in it right now."
+        },
+        {
+          "kind": "report",
+          "text": "Our packing manual defines a marnip as a wooden crate built for exactly 9 bottles."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I wonder if a marnip might be a crate designed for exactly 9 bottles."
+        },
+        {
+          "kind": "deny",
+          "text": "It is wrong to define a marnip as a wooden crate built for exactly 9 bottles."
+        }
+      ]
+    },
+    {
+      "name": "sulvek",
+      "label": "norbit",
+      "unit": "stamps",
+      "capacity": 12,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        12,
+        6,
+        0
+      ],
+      "turns": [
+        "Those clear sleeves I collect have slots for exactly 12 stamps each. In my album notes I call such a sleeve a sulvek.",
+        "A sulvek counts as a norbit when it is neither empty nor full.",
+        "I checked the sulveks in album order and counted 12, 6 and 0 stamps respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "After the swap I counted 12 stamps in the sulvek with the red tab."
+        },
+        {
+          "kind": "report",
+          "text": "According to Neil, the term sulvek means a clear sleeve with slots for exactly 12 stamps."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Suppose we called a sleeve with slots for exactly 12 stamps a sulvek."
+        },
+        {
+          "kind": "deny",
+          "text": "I never use sulvek to mean a clear sleeve with slots for exactly 12 stamps."
+        }
+      ]
+    },
+    {
+      "name": "drelbo",
+      "label": "zansin",
+      "unit": "helmets",
+      "capacity": 5,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        3,
+        0,
+        5,
+        2
+      ],
+      "turns": [
+        "The rental shed gets crowded. A drelbo is our name for a rack that takes a maximum of 5 helmets.",
+        "We call any drelbo that is not full a zansin, even if it is empty.",
+        "Along the back wall the drelbos have 3, 0, 5 and 2 helmets on them, going left to right."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I can see 5 helmets on the drelbo by the rental counter."
+        },
+        {
+          "kind": "report",
+          "text": "Marta told me a drelbo is a rack with a maximum capacity of 5 helmets."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Could a drelbo be a rack with a limit of 5 helmets?"
+        },
+        {
+          "kind": "deny",
+          "text": "A drelbo is not a rack with a maximum capacity of 5 helmets."
+        }
+      ]
+    },
+    {
+      "name": "pimlet",
+      "label": "vasket",
+      "unit": "buttons",
+      "capacity": 8,
+      "op": "eq",
+      "limit": 4,
+      "values": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "turns": [
+        "For my sewing kits I use a tiny tin that fits exactly 8 buttons and no more. I call this kind of tin a pimlet.",
+        "I call a pimlet a vasket if it contains exactly 4 buttons.",
+        "I just sorted the pimlets by color. The counts in order are 0, 2, 4 and 8 buttons."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I found 8 buttons inside the blue pimlet while sorting the sewing kit."
+        },
+        {
+          "kind": "report",
+          "text": "Rosa describes a pimlet as a tiny tin that fits exactly 8 buttons and no more."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Maybe pimlet means a tin that fits exactly 8 buttons and no more."
+        },
+        {
+          "kind": "deny",
+          "text": "The word pimlet does not stand for a tin with a capacity of 8 buttons."
+        }
+      ]
+    },
+    {
+      "name": "rondek",
+      "label": "felnor",
+      "unit": "tickets",
+      "capacity": 6,
+      "op": "gt",
+      "limit": 3,
+      "values": [
+        6,
+        3,
+        0,
+        5
+      ],
+      "turns": [
+        "At the box office we use rondek to mean a wallet with space for exactly 6 tickets.",
+        "Put a rondek in the felnor category whenever it holds more than 3 tickets.",
+        "The rondeks on the counter currently contain 6, 3, 0 and 5 tickets, respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "Someone left a rondek containing 6 tickets beside the cash drawer."
+        },
+        {
+          "kind": "report",
+          "text": "The box office handbook calls a wallet with space for exactly 6 tickets a rondek."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "If a rondek were a wallet with room for exactly 6 tickets, the term would make sense to me."
+        },
+        {
+          "kind": "deny",
+          "text": "It is a mistake to say a rondek means a wallet with room for exactly 6 tickets."
+        }
+      ]
+    },
+    {
+      "name": "flesso",
+      "label": "wibner",
+      "unit": "beads",
+      "capacity": 11,
+      "op": "ge",
+      "limit": 7,
+      "values": [
+        0,
+        7,
+        10,
+        5
+      ],
+      "turns": [
+        "See that little tray on my jewelry bench? A tray with wells for exactly 11 beads is what I call a flesso.",
+        "For my pattern notes, any flesso containing at least 7 beads is a wibner.",
+        "From the window toward the door, my flessos have 0, 7, 10 and 5 beads in them."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I tipped the flesso over and 11 beads fell out onto the jewelry bench."
+        },
+        {
+          "kind": "report",
+          "text": "June wrote in her notes that a flesso is a tray with wells for exactly 11 beads."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Would flesso be a good name for a tray with wells for exactly 11 beads?"
+        },
+        {
+          "kind": "deny",
+          "text": "No, flesso does not mean a tray with wells for exactly 11 beads."
+        }
+      ]
+    },
+    {
+      "name": "nindle",
+      "label": "trelko",
+      "unit": "folders",
+      "capacity": 3,
+      "op": "lt",
+      "limit": 2,
+      "values": [
+        2,
+        0,
+        3
+      ],
+      "turns": [
+        "A nindle, in our records office, means a file pocket sized to hold exactly 3 folders.",
+        "We flag a nindle as a trelko if it has fewer than 2 folders inside.",
+        "I went through the nindles in the order they arrived. They held 2, 0 and 3 folders."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "There are 3 folders in the nindle I picked up at reception."
+        },
+        {
+          "kind": "report",
+          "text": "The filing guide says a nindle is a file pocket with room for exactly 3 folders."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I am unsure whether nindle means a file pocket that can hold exactly 3 folders."
+        },
+        {
+          "kind": "deny",
+          "text": "Our term nindle does not refer to a file pocket sized for exactly 3 folders."
+        }
+      ]
+    },
+    {
+      "name": "tavric",
+      "label": "brennel",
+      "unit": "cards",
+      "capacity": 10,
+      "op": "le",
+      "limit": 6,
+      "values": [
+        9,
+        6,
+        0,
+        4
+      ],
+      "turns": [
+        "When we play at the cafe, the stands have room for exactly 10 cards apiece. We call that size of stand a tavric.",
+        "We say a tavric is a brennel when it has at most 6 cards.",
+        "Clockwise from my seat, the tavrics show 9, 6, 0 and 4 cards."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I still had 10 cards in my tavric when the cafe closed."
+        },
+        {
+          "kind": "report",
+          "text": "Zane insists that a tavric is a stand with room for exactly 10 cards."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Imagine a tavric were a stand that could take exactly 10 cards and no more."
+        },
+        {
+          "kind": "deny",
+          "text": "A stand with room for exactly 10 cards is not what we mean by a tavric."
+        }
+      ]
+    },
+    {
+      "name": "zulpen",
+      "label": "durvit",
+      "unit": "mugs",
+      "capacity": 7,
+      "op": "full",
+      "limit": null,
+      "values": [
+        7,
+        0,
+        4,
+        6
+      ],
+      "turns": [
+        "The pottery studio is moving again. A zulpen is our term for a padded carton with a capacity of exactly 7 mugs.",
+        "A full zulpen gets the name durvit on our packing list.",
+        "So far the zulpens beside the kiln contain 7, 0, 4 and 6 mugs in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The zulpen by the kiln still has 7 mugs inside it."
+        },
+        {
+          "kind": "report",
+          "text": "According to Vera, a zulpen is a padded carton with a capacity of exactly 7 mugs."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Perhaps a zulpen is a padded carton with room for exactly 7 mugs."
+        },
+        {
+          "kind": "deny",
+          "text": "We do not use zulpen to mean a padded carton with a capacity of exactly 7 mugs."
+        }
+      ]
+    },
+    {
+      "name": "grombit",
+      "label": "selvik",
+      "unit": "bolts",
+      "capacity": 9,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        2,
+        0,
+        9
+      ],
+      "turns": [
+        "Back at the bike shop we keep a bin with a limit of 9 bolts on each bench. Our name for that kind of bin is grombit.",
+        "If a grombit is empty, we call it a selvik.",
+        "I walked down the row of benches and counted 2, 0 and 9 bolts in the grombits, respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The mechanic counted 9 bolts in the grombit on my bench this morning."
+        },
+        {
+          "kind": "report",
+          "text": "The shop inventory sheet defines a grombit as a bin with a limit of 9 bolts."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Suppose grombit meant a bin that could store no more than 9 bolts."
+        },
+        {
+          "kind": "deny",
+          "text": "A grombit is not defined as a bin with a limit of 9 bolts."
+        }
+      ]
+    },
+    {
+      "name": "kelvo",
+      "label": "poldin",
+      "unit": "spools",
+      "capacity": 11,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        6,
+        11,
+        0,
+        10
+      ],
+      "turns": [
+        "For weaving class, a kelvo is what I call a caddy with a fixed capacity of 11 spools.",
+        "Whenever a kelvo is neither full nor empty, I call it a poldin.",
+        "The kelvos lined up beside my loom contain 6, 11, 0 and 10 spools from left to right."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "After class I left 11 spools in the kelvo beside the loom."
+        },
+        {
+          "kind": "report",
+          "text": "Hal says the word kelvo means a caddy with a fixed capacity of 11 spools."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I think a kelvo might be a caddy made to take exactly 11 spools."
+        },
+        {
+          "kind": "deny",
+          "text": "It is false that kelvo means a caddy with a fixed capacity of 11 spools."
+        }
+      ]
+    },
+    {
+      "name": "sorlet",
+      "label": "mudrin",
+      "unit": "lures",
+      "capacity": 7,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        0,
+        7,
+        6
+      ],
+      "turns": [
+        "On fishing trips I pack a case with room for exactly 7 lures. That style of case is a sorlet in my logbook.",
+        "I call a sorlet a mudrin if it is not full. Empty cases count too.",
+        "Opening the sorlets in packing order, I found 0, 7 and 6 lures respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "When I opened the sorlet at the lake, there were 7 lures inside."
+        },
+        {
+          "kind": "report",
+          "text": "My fishing partner Ben calls a case with room for exactly 7 lures a sorlet."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "What if a sorlet meant a case with room for exactly 7 lures?"
+        },
+        {
+          "kind": "deny",
+          "text": "A case with room for exactly 7 lures is not the definition of a sorlet."
+        }
+      ]
+    },
+    {
+      "name": "fenrik",
+      "label": "lusper",
+      "unit": "towels",
+      "capacity": 8,
+      "op": "eq",
+      "limit": 5,
+      "values": [
+        5,
+        8,
+        3,
+        0
+      ],
+      "turns": [
+        "A fenrik is a basket that holds exactly 8 towels when full. That is the term we use at the pool.",
+        "The staff call a fenrik a lusper when it contains exactly 5 towels.",
+        "At closing time the fenriks had 5, 8, 3 and 0 towels in them, starting by the showers."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I left a fenrik with 8 towels in it next to the pool."
+        },
+        {
+          "kind": "report",
+          "text": "The pool staff handbook describes a fenrik as a basket that holds exactly 8 towels when full."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I am guessing that a fenrik might be a basket with a capacity of 8 towels."
+        },
+        {
+          "kind": "deny",
+          "text": "It is incorrect to define a fenrik as a basket that holds exactly 8 towels when full."
+        }
+      ]
+    },
+    {
+      "name": "plovin",
+      "label": "galdet",
+      "unit": "plants",
+      "capacity": 6,
+      "op": "gt",
+      "limit": 4,
+      "values": [
+        4,
+        0,
+        5,
+        6
+      ],
+      "turns": [
+        "Each of these nursery flats has space for exactly 6 plants. For the garden club I have named this size of flat a plovin.",
+        "A plovin with more than 4 plants in it is a galdet.",
+        "In the order I watered them, the plovins contained 4, 0, 5 and 6 plants."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I watered the 6 plants that were in the plovin on the porch."
+        },
+        {
+          "kind": "report",
+          "text": "Nina says a plovin is a nursery flat with space for exactly 6 plants."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Could we use plovin for a nursery flat with space for exactly 6 plants?"
+        },
+        {
+          "kind": "deny",
+          "text": "We do not use the term plovin for a nursery flat with space for exactly 6 plants."
+        }
+      ]
+    },
+    {
+      "name": "wembal",
+      "label": "hirvek",
+      "unit": "cones",
+      "capacity": 12,
+      "op": "ge",
+      "limit": 9,
+      "values": [
+        12,
+        8,
+        9,
+        0
+      ],
+      "turns": [
+        "In the equipment room, a wembal means a carrier that takes exactly 12 cones when full.",
+        "For practice I count a wembal as a hirvek if it contains 9 cones or more.",
+        "My notes for the wembals list 12, 8, 9 and 0 cones in shelf order."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "I counted 12 cones in the wembal that the coach brought back."
+        },
+        {
+          "kind": "report",
+          "text": "The equipment catalog lists a wembal as a carrier that takes exactly 12 cones when full."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Maybe the coach uses wembal for a carrier that fits exactly 12 cones."
+        },
+        {
+          "kind": "deny",
+          "text": "We never mean a carrier with a capacity of 12 cones when we say wembal."
+        }
+      ]
+    },
+    {
+      "name": "dovek",
+      "label": "mispel",
+      "unit": "rings",
+      "capacity": 5,
+      "op": "lt",
+      "limit": 3,
+      "values": [
+        5,
+        0,
+        3,
+        2
+      ],
+      "turns": [
+        "At craft fairs my display pads have grooves for exactly 5 rings each. I refer to that sort of pad as a dovek.",
+        "I call a dovek a mispel if it holds fewer than 3 rings.",
+        "Moving across the display from left to right, the doveks have 5, 0, 3 and 2 rings on them."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "There were 5 rings on the dovek when I opened my stall."
+        },
+        {
+          "kind": "report",
+          "text": "According to Sally, a dovek is a display pad with grooves for exactly 5 rings."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "Is it possible that dovek means a display pad with grooves for exactly 5 rings?"
+        },
+        {
+          "kind": "deny",
+          "text": "The definition of a dovek is not a display pad with grooves for exactly 5 rings."
+        }
+      ]
+    },
+    {
+      "name": "tindel",
+      "label": "zorvan",
+      "unit": "rolls",
+      "capacity": 10,
+      "op": "le",
+      "limit": 7,
+      "values": [
+        0,
+        9,
+        6,
+        7
+      ],
+      "turns": [
+        "We use the word tindel at the bakery for a bread tray that fits exactly 10 rolls. The trays are easy to stack.",
+        "A tindel qualifies as a zorvan if it contains 7 rolls or fewer.",
+        "I checked the tindels from the top shelf down. The counts were 0, 9, 6 and 7 rolls."
+      ],
+      "contrasts": [
+        {
+          "kind": "observed",
+          "text": "The baker set a tindel containing 10 rolls on the cooling rack."
+        },
+        {
+          "kind": "report",
+          "text": "The bakery training guide says a tindel is a bread tray with room for exactly 10 rolls."
+        },
+        {
+          "kind": "hypothetical",
+          "text": "I wonder whether a tindel could be a bread tray with a capacity of exactly 10 rolls."
+        },
+        {
+          "kind": "deny",
+          "text": "The word tindel does not mean a bread tray that fits exactly 10 rolls."
+        }
+      ]
+    }
+  ]
+}

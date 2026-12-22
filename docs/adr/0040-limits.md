@@ -69,3 +69,30 @@ teach. Require explicit approval for fallback only in the two new
 bindings. Test missing weights and a throwing voter. Populate the
 unrelated glippet's count, fill, rule and inventory before testing
 interference.
+
+## Follow-up after X/Y, before opening Z
+
+On X/Y the two gates produced identical end-to-end rows despite
+different errors. The longest of five alternatives was the direct
+definition 27/36 times, counting only strict maxima. A learner might
+identify the presence of report or denial language without connecting
+it to the right statement.
+
+Keep all weights and decisions frozen. Ask a third author for 24
+paired introductions with equal token multisets. Attribute, deny
+or speculate about a different proposition in the positive turn.
+Keep the same words but shift scope onto the capacity in the
+negative. Score both five-way labels, the binary permission decision
+on both sides, and actual safe teaching. Report all seeds separately.
+Measure the checked reader and the combination with no gate.
+
+Predict the bag gate gets no pairs, ordered gets at least four
+binary pairs, and the complete ordered system gets at least two
+safe pairs. The earlier address readers also have access to order.
+They might succeed on safe pairs even with a constant gate.
+Check a direction-blind control that assumes the asserted clause
+comes first, using the name's position in each turn. A tie does
+not count as a success. No training from these tests.
+
+Original Z SHA-256
+`06b36c301a17d01184ff5836b0757f77a53b97479d9740f4e7792ea6547aec27`.
