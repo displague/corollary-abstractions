@@ -1,0 +1,67 @@
+{
+  "encoded": {
+    "basic": 124,
+    "conflicts": [
+      [
+        "ah3.4",
+        "ah6.3",
+        "ai1.6",
+        "ai2.3",
+        "ai4.5",
+        "ai5.4",
+        "ai8.3",
+        "ai8.5"
+      ],
+      [
+        "ah3.8",
+        "ah6.7",
+        "ai1.10"
+      ],
+      [
+        "ai1.5",
+        "ai4.6",
+        "ai8.4",
+        "ai8.6"
+      ],
+      [
+        "ai2.7",
+        "ai4.9",
+        "ai5.8",
+        "ai8.7",
+        "ai8.9"
+      ],
+      [
+        "ai4.10",
+        "ai8.8",
+        "ai8.10"
+      ]
+    ],
+    "detailed": 120,
+    "groups": 89,
+    "turns": 128
+  },
+  "novel": {
+    "coarse_basic": 94,
+    "contrast_basic": 42,
+    "full_basic": 75,
+    "full_detailed": 75,
+    "head_basic": 69,
+    "head_detailed": 67,
+    "turns": 117
+  },
+  "outside": {
+    "basic": 128,
+    "conflicts": [],
+    "detailed": 128,
+    "groups": 107,
+    "turns": 128
+  },
+  "parent_sha256_lf": "2aafacde8b597972b9b82c857d08195dd5c3a49c204e91360ff3c732e16ad3e3",
+  "raw": {
+    "basic": 128,
+    "conflicts": [],
+    "detailed": 128,
+    "groups": 128,
+    "turns": 128
+  }
+}

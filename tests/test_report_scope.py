@@ -180,6 +180,24 @@ class ScopeLearning(unittest.TestCase):
                 self.assertEqual((claim.speaker, claim.owner), ("sion", "riva"))
         self.assertEqual(len(seen), 4)
 
+    @unittest.skipUnless(find_spec("torch"), "requires the report encoder")
+    def test_a_shared_unknown_symbol_can_hide_two_targets(self):
+        from report_aliasing import ceiling, representation
+        text, p = report()
+        positions = (p.owner, p.speaker, p.name, p.unit, p.number)
+        rows = []
+        for i, (name, verb, tentative) in enumerate((
+                ("Bo", "mentions", False), ("Hal", "mentions", False), ("Bo", "reckons", True))):
+            t = request(text.replace("Bo", name).replace("says", verb))
+            row = dict(id=i, basic=tentative, detailed=(tentative, False))
+            for mode in ("encoded", "outside", "raw"):
+                row[mode] = representation(t, {}, positions, mode)
+            rows.append(row)
+        self.assertEqual(ceiling(rows, "encoded")["detailed"], 2)
+        self.assertEqual(ceiling(rows, "outside")["detailed"], 3)
+        self.assertEqual(ceiling(rows, "outside")["groups"], 2)
+        self.assertEqual(ceiling(rows, "raw")["groups"], 3)
+
     def test_full_control_requires_each_report_edit_and_answer(self):
         from report_trial import Gold, fresh, summarize, CELLS
         turns = ["Amy's vidlet holds 5 beads.", "Bo's vidlet holds 8 beads."]

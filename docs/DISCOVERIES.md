@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Reporting verbs can collapse before inference
+
+**Partial.** [AH/AI](DESIGN-report-scope.md) included a contrast
+between “remarks” and “estimates” with identical model inputs.
+Even perfect matching to the most frequent required reading per
+input would get at most 120/128 detailed reports. Preserving words
+outside supplied role positions separates every conflicting group.
+That control does not supply the meaning of the preserved words.
+
 ## December 22, 2026 UTC — Attribution can disappear after locating the speaker
 
 **Partial.** On the [uncertainty probe](DESIGN-uncertain-reports.md)

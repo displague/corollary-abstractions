@@ -5,14 +5,20 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **NEXT — uncertainty and attribution.** The [frozen probe](DESIGN-uncertain-reports.md)
-  located all five positions on all 16 uncertain AF/AG reports
-  for contrast. Its joint labels got three right. Represent a
-  reporter's attitude and a modal in the claim separately. Check
-  with supplied labels, then compare training only the label head
-  with updating the encoder. Balance reports, direct statements,
-  edits and denials. Preserve the working pointers and measure
-  accidental writes with and without established facts.
+- **NEXT — external word meaning.** On [AH/AI](DESIGN-report-scope.md)
+  “remarks” and “estimates” collapsed to the same input. Five
+  conflicting groups force at least eight detailed errors. Compare
+  no help, restored identity alone, clear demonstrations in another
+  context and a shuffled control. Hold out speakers and wording.
+  Measure exact reversals, uncertainty, denials and later answers.
+- **PARTIAL — uncertainty and attribution.** Head alone got 28/48
+  detailed uncertain pairs, full 31. Full missed the six-pair
+  advantage forecast and wrote twice on older AF/AG. Keep both
+  experimental. Full failed all four reserved “believes” pairs.
+- **NEXT — disputed facts.** Four AH edits repeated nine times
+  gave 36 stale answers with full. Three were rejected as
+  conflicts. Keep the evidence but test clarification before
+  answering again, with explicit corrections and unchanged owners.
 - **PARTIAL — stale answers.** Contrast cleared all seven [AD](DESIGN-owners.md)
   errors. On AF/AG it understood 24 edits, stored 20 and answered
   16 with no stale values. Marginal wrote twice on AG9. Preserve

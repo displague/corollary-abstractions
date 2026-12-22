@@ -82,13 +82,21 @@ Training contained 1,016 requests with “might” and no labeled
 reports with that word. All three panels missed all twelve matched
 reversals with “might” inside a plain report.
 
-**Next.** Distinguish the speaker's attitude from a possibility
-inside the reported proposition, starting with supplied readings.
-Compare a frozen reader with a new label head and full training on
-the same balanced examples. Reserve new verbs, word orders and
-fresh conversations. Require correct answers and no unsupported
-edits in both memory conditions. Then isolate initial statements
-and questions under varied phrasing.
+**Speaker attitude and possibility separated, replacement withheld.**
+On [AH/AI](DESIGN-report-scope.md), updating just the label head
+gave 28/48 detailed uncertain reversals versus 31 after updating
+the whole reader. The latter finished 74/144 branches, but gave
+36 stale answers from four repeated edits and made two unsupported
+writes on older AF/AG. Five groups of identical inputs require
+different readings. At least eight of 128 report turns cannot be
+right with those features alone.
+
+**Next.** Can an external vocabulary teach the fixed reader
+what a new reporting verb means from a separate example? Test
+on new names, objects, amounts and clause orders. Distinguish
+recognition of a word from learning its meaning. Preserve both
+uncertainty fields. Also test whether a pending conflict can
+prevent stale answers without silently changing an accepted fact.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

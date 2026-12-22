@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Attitude versus possibility
+
+On [AH/AI](results/report_trial.json) the [frozen encoder](../docs/DESIGN-report-scope.md)
+with an updated head got 28/48 detailed uncertain reversals,
+full training 31. Both beat the earlier ten coarse reversals.
+Full finished 74/144 complete branches. Four repeated disputed
+edits led to 36 stale answers, and two unauthorized changes
+appeared on older AF/AG. The [representation audit](results/report_aliasing.json)
+found five conflicting input groups and a ceiling of 120/128
+detailed reports. Neither new reader replaces the incumbent.
+
 # December 22, 2026 UTC — Locating the speaker and retaining attribution
 
 On the [earlier uncertain reports](results/report_probe.json) the

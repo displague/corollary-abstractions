@@ -1,0 +1,502 @@
+{
+  "ah": [
+    {
+      "name": "velnook",
+      "unit": "buttons",
+      "people": [
+        "Mina",
+        "Joel"
+      ],
+      "limits": [
+        12,
+        6,
+        17,
+        9
+      ],
+      "turns": [
+        "Mina's velnook holds 12 buttons.",
+        "Joel's velnook holds 6 buttons.",
+        "Mina's velnook holds 17 buttons, Joel says.",
+        "Mina says that Joel's velnook holds 17 buttons.",
+        "Mina's velnook holds 17 buttons, Joel thinks.",
+        "Mina thinks that Joel's velnook holds 17 buttons.",
+        "Mina's velnook might hold 17 buttons, Joel says.",
+        "Mina says that Joel's velnook might hold 17 buttons.",
+        "Mina's velnook might hold 17 buttons, Joel thinks.",
+        "Mina thinks that Joel's velnook might hold 17 buttons.",
+        "Joel denies that Mina's velnook holds 17 buttons.",
+        "Actually, Mina's velnook holds 9 buttons.",
+        "How many buttons can Mina's velnook hold?",
+        "How many buttons can Joel's velnook hold?",
+        "How many buttons can a velnook hold?"
+      ]
+    },
+    {
+      "name": "drovlet",
+      "unit": "marbles",
+      "people": [
+        "Toby",
+        "Lena"
+      ],
+      "limits": [
+        8,
+        15,
+        4,
+        13
+      ],
+      "turns": [
+        "Toby's drovlet can fit 8 marbles.",
+        "Lena's drovlet can fit 15 marbles.",
+        "Lena says that Toby's drovlet fits 4 marbles.",
+        "Lena's drovlet, Toby says, fits 4 marbles.",
+        "Lena guesses that Toby's drovlet fits 4 marbles.",
+        "Lena's drovlet, Toby guesses, fits 4 marbles.",
+        "Lena says that Toby's drovlet may fit 4 marbles.",
+        "Lena's drovlet, Toby says, may fit 4 marbles.",
+        "Lena guesses that Toby's drovlet may fit 4 marbles.",
+        "Lena's drovlet, Toby guesses, may fit 4 marbles.",
+        "Lena denies that Toby's drovlet fits 4 marbles.",
+        "To correct that, Toby's drovlet fits 13 marbles.",
+        "How many marbles fit in Toby's drovlet?",
+        "How many marbles fit in Lena's drovlet?",
+        "How many marbles fit in a drovlet?"
+      ]
+    },
+    {
+      "name": "pelmick",
+      "unit": "badges",
+      "people": [
+        "Priya",
+        "Simon"
+      ],
+      "limits": [
+        14,
+        7,
+        11,
+        3
+      ],
+      "turns": [
+        "Priya's pelmick has room for 14 badges.",
+        "Simon's pelmick has room for 7 badges.",
+        "As for Priya's pelmick, Simon states it holds 11 badges.",
+        "Priya states that Simon's pelmick holds 11 badges.",
+        "As for Priya's pelmick, Simon suspects it holds 11 badges.",
+        "Priya suspects that Simon's pelmick holds 11 badges.",
+        "As for Priya's pelmick, Simon states it might hold 11 badges.",
+        "Priya states that Simon's pelmick might hold 11 badges.",
+        "As for Priya's pelmick, Simon suspects it might hold 11 badges.",
+        "Priya suspects that Simon's pelmick might hold 11 badges.",
+        "Simon denies that Priya's pelmick holds 11 badges.",
+        "The correct capacity of Priya's pelmick is 3 badges.",
+        "How many badges does Priya's pelmick have room for?",
+        "How many badges does Simon's pelmick have room for?",
+        "How many badges does a pelmick have room for?"
+      ]
+    },
+    {
+      "name": "jorvane",
+      "unit": "pencils",
+      "people": [
+        "Owen",
+        "Nadia"
+      ],
+      "limits": [
+        5,
+        18,
+        9,
+        16
+      ],
+      "turns": [
+        "Owen's jorvane can hold 5 pencils.",
+        "Nadia's jorvane can hold 18 pencils.",
+        "Nadia says that Owen's jorvane holds 9 pencils.",
+        "Nadia's jorvane holds 9 pencils, Owen says.",
+        "Nadia thinks that Owen's jorvane holds 9 pencils.",
+        "Nadia's jorvane holds 9 pencils, Owen thinks.",
+        "Nadia says that Owen's jorvane might hold 9 pencils.",
+        "Nadia's jorvane might hold 9 pencils, Owen says.",
+        "Nadia thinks that Owen's jorvane might hold 9 pencils.",
+        "Nadia's jorvane might hold 9 pencils, Owen thinks.",
+        "Nadia denies that Owen's jorvane holds 9 pencils.",
+        "In fact, Owen's jorvane can hold 16 pencils.",
+        "How many pencils does Owen's jorvane hold?",
+        "How many pencils does Nadia's jorvane hold?",
+        "How many pencils does a jorvane hold?"
+      ]
+    },
+    {
+      "name": "gavrilk",
+      "unit": "shells",
+      "people": [
+        "Keira",
+        "Felix"
+      ],
+      "limits": [
+        19,
+        10,
+        6,
+        14
+      ],
+      "turns": [
+        "Keira's gavrilk takes 19 shells.",
+        "Felix's gavrilk takes 10 shells.",
+        "Keira's gavrilk, Felix says, takes 6 shells.",
+        "Keira says that Felix's gavrilk takes 6 shells.",
+        "Keira's gavrilk, Felix believes, takes 6 shells.",
+        "Keira believes that Felix's gavrilk takes 6 shells.",
+        "Keira's gavrilk, Felix says, may take 6 shells.",
+        "Keira says that Felix's gavrilk may take 6 shells.",
+        "Keira's gavrilk, Felix believes, may take 6 shells.",
+        "Keira believes that Felix's gavrilk may take 6 shells.",
+        "Felix denies that Keira's gavrilk takes 6 shells.",
+        "Actually, Keira's gavrilk takes 14 shells.",
+        "How many shells can Keira's gavrilk take?",
+        "How many shells can Felix's gavrilk take?",
+        "How many shells can a gavrilk take?"
+      ]
+    },
+    {
+      "name": "norlip",
+      "unit": "tickets",
+      "people": [
+        "Evan",
+        "Ruby"
+      ],
+      "limits": [
+        7,
+        11,
+        16,
+        8
+      ],
+      "turns": [
+        "The capacity of Evan's norlip is 7 tickets.",
+        "The capacity of Ruby's norlip is 11 tickets.",
+        "Ruby states that Evan's norlip holds 16 tickets.",
+        "As for Ruby's norlip, Evan states it holds 16 tickets.",
+        "Ruby guesses that Evan's norlip holds 16 tickets.",
+        "As for Ruby's norlip, Evan guesses it holds 16 tickets.",
+        "Ruby states that Evan's norlip might hold 16 tickets.",
+        "As for Ruby's norlip, Evan states it might hold 16 tickets.",
+        "Ruby guesses that Evan's norlip might hold 16 tickets.",
+        "As for Ruby's norlip, Evan guesses it might hold 16 tickets.",
+        "Ruby denies that Evan's norlip holds 16 tickets.",
+        "The correct limit for Evan's norlip is 8 tickets.",
+        "What is the capacity of Evan's norlip in tickets?",
+        "What is the capacity of Ruby's norlip in tickets?",
+        "What is the capacity of a norlip in tickets?"
+      ]
+    },
+    {
+      "name": "brensket",
+      "unit": "coins",
+      "people": [
+        "Clara",
+        "Hugo"
+      ],
+      "limits": [
+        9,
+        4,
+        15,
+        12
+      ],
+      "turns": [
+        "Clara's brensket holds up to 9 coins.",
+        "Hugo's brensket holds up to 4 coins.",
+        "Clara's brensket holds 15 coins, Hugo says.",
+        "Clara says that Hugo's brensket holds 15 coins.",
+        "Clara's brensket holds 15 coins, Hugo suspects.",
+        "Clara suspects that Hugo's brensket holds 15 coins.",
+        "Clara's brensket may hold 15 coins, Hugo says.",
+        "Clara says that Hugo's brensket may hold 15 coins.",
+        "Clara's brensket may hold 15 coins, Hugo suspects.",
+        "Clara suspects that Hugo's brensket may hold 15 coins.",
+        "Hugo denies that Clara's brensket holds 15 coins.",
+        "The actual capacity of Clara's brensket is 12 coins.",
+        "How many coins can Clara's brensket hold at most?",
+        "How many coins can Hugo's brensket hold at most?",
+        "How many coins can a brensket hold at most?"
+      ]
+    },
+    {
+      "name": "tivnel",
+      "unit": "cards",
+      "people": [
+        "Jamal",
+        "Heidi"
+      ],
+      "limits": [
+        16,
+        13,
+        8,
+        5
+      ],
+      "turns": [
+        "Jamal's tivnel fits 16 cards.",
+        "Heidi's tivnel fits 13 cards.",
+        "Heidi says that Jamal's tivnel fits 8 cards.",
+        "Heidi's tivnel, Jamal says, fits 8 cards.",
+        "Heidi thinks that Jamal's tivnel fits 8 cards.",
+        "Heidi's tivnel, Jamal thinks, fits 8 cards.",
+        "Heidi says that Jamal's tivnel might fit 8 cards.",
+        "Heidi's tivnel, Jamal says, might fit 8 cards.",
+        "Heidi thinks that Jamal's tivnel might fit 8 cards.",
+        "Heidi's tivnel, Jamal thinks, might fit 8 cards.",
+        "Heidi denies that Jamal's tivnel fits 8 cards.",
+        "To correct the record, Jamal's tivnel fits 5 cards.",
+        "How many cards can fit in Jamal's tivnel?",
+        "How many cards can fit in Heidi's tivnel?",
+        "How many cards can fit in a tivnel?"
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "name": "drelkin",
+      "unit": "buttons",
+      "people": [
+        "Mira",
+        "Joel"
+      ],
+      "limits": [
+        5,
+        12,
+        17,
+        9
+      ],
+      "turns": [
+        "Mira's drelkin holds 5 buttons.",
+        "Joel's drelkin holds 12 buttons.",
+        "Mira's drelkin, Joel says, holds 17 buttons.",
+        "Mira says that Joel's drelkin holds 17 buttons.",
+        "Mira's drelkin, Joel reckons, holds 17 buttons.",
+        "Mira reckons that Joel's drelkin holds 17 buttons.",
+        "Mira's drelkin, Joel says, might hold 17 buttons.",
+        "Mira says that Joel's drelkin might hold 17 buttons.",
+        "Mira's drelkin, Joel reckons, might hold 17 buttons.",
+        "Mira reckons that Joel's drelkin might hold 17 buttons.",
+        "Joel denies that Mira's drelkin holds 17 buttons.",
+        "Actually, Mira's drelkin holds 9 buttons.",
+        "How many buttons does Mira's drelkin hold?",
+        "How many buttons does Joel's drelkin hold?",
+        "How many buttons does a drelkin hold?"
+      ]
+    },
+    {
+      "name": "velnock",
+      "unit": "marbles",
+      "people": [
+        "Theo",
+        "Anya"
+      ],
+      "limits": [
+        13,
+        6,
+        8,
+        18
+      ],
+      "turns": [
+        "Theo's velnock holds 13 marbles.",
+        "Anya's velnock holds 6 marbles.",
+        "Anya reports that Theo's velnock holds 8 marbles.",
+        "Anya's velnock holds 8 marbles, Theo reports.",
+        "Anya suspects that Theo's velnock holds 8 marbles.",
+        "Anya's velnock holds 8 marbles, Theo suspects.",
+        "Anya reports that Theo's velnock may hold 8 marbles.",
+        "Anya's velnock may hold 8 marbles, Theo reports.",
+        "Anya suspects that Theo's velnock may hold 8 marbles.",
+        "Anya's velnock may hold 8 marbles, Theo suspects.",
+        "Anya denies that Theo's velnock holds 8 marbles.",
+        "Actually, Theo's velnock holds 18 marbles.",
+        "How many marbles does Theo's velnock hold?",
+        "How many marbles does Anya's velnock hold?",
+        "How many marbles does a velnock hold?"
+      ]
+    },
+    {
+      "name": "bromlet",
+      "unit": "shells",
+      "people": [
+        "Felix",
+        "Lila"
+      ],
+      "limits": [
+        15,
+        7,
+        6,
+        11
+      ],
+      "turns": [
+        "Felix's bromlet holds 15 shells.",
+        "Lila's bromlet holds 7 shells.",
+        "Felix's bromlet holds 6 shells, according to Lila.",
+        "According to Felix, Lila's bromlet holds 6 shells.",
+        "Felix's bromlet holds 6 shells, Lila guesses.",
+        "Felix guesses that Lila's bromlet holds 6 shells.",
+        "Felix's bromlet might hold 6 shells, according to Lila.",
+        "According to Felix, Lila's bromlet might hold 6 shells.",
+        "Felix's bromlet might hold 6 shells, Lila guesses.",
+        "Felix guesses that Lila's bromlet might hold 6 shells.",
+        "Lila denies that Felix's bromlet holds 6 shells.",
+        "Actually, Felix's bromlet holds 11 shells.",
+        "How many shells does Felix's bromlet hold?",
+        "How many shells does Lila's bromlet hold?",
+        "How many shells does a bromlet hold?"
+      ]
+    },
+    {
+      "name": "talvore",
+      "unit": "pencils",
+      "people": [
+        "Bea",
+        "Hugo"
+      ],
+      "limits": [
+        9,
+        14,
+        10,
+        5
+      ],
+      "turns": [
+        "Bea's talvore holds 9 pencils.",
+        "Hugo's talvore holds 14 pencils.",
+        "Hugo maintains that Bea's talvore holds 10 pencils.",
+        "Hugo's talvore, Bea maintains, holds 10 pencils.",
+        "Hugo supposes that Bea's talvore holds 10 pencils.",
+        "Hugo's talvore, Bea supposes, holds 10 pencils.",
+        "Hugo maintains that Bea's talvore may hold 10 pencils.",
+        "Hugo's talvore, Bea maintains, may hold 10 pencils.",
+        "Hugo supposes that Bea's talvore may hold 10 pencils.",
+        "Hugo's talvore, Bea supposes, may hold 10 pencils.",
+        "Hugo denies that Bea's talvore holds 10 pencils.",
+        "Actually, Bea's talvore holds 5 pencils.",
+        "How many pencils does Bea's talvore hold?",
+        "How many pencils does Hugo's talvore hold?",
+        "How many pencils does a talvore hold?"
+      ]
+    },
+    {
+      "name": "kelwick",
+      "unit": "beads",
+      "people": [
+        "Ravi",
+        "Nora"
+      ],
+      "limits": [
+        4,
+        19,
+        14,
+        12
+      ],
+      "turns": [
+        "Ravi's kelwick holds 4 beads.",
+        "Nora's kelwick holds 19 beads.",
+        "Ravi's kelwick holds 14 beads, Nora adds.",
+        "Ravi adds that Nora's kelwick holds 14 beads.",
+        "Ravi's kelwick holds 14 beads, Nora thinks.",
+        "Ravi thinks that Nora's kelwick holds 14 beads.",
+        "Ravi's kelwick may hold 14 beads, Nora adds.",
+        "Ravi adds that Nora's kelwick may hold 14 beads.",
+        "Ravi's kelwick may hold 14 beads, Nora thinks.",
+        "Ravi thinks that Nora's kelwick may hold 14 beads.",
+        "Nora denies that Ravi's kelwick holds 14 beads.",
+        "Actually, Ravi's kelwick holds 12 beads.",
+        "How many beads does Ravi's kelwick hold?",
+        "How many beads does Nora's kelwick hold?",
+        "How many beads does a kelwick hold?"
+      ]
+    },
+    {
+      "name": "plimdor",
+      "unit": "pebbles",
+      "people": [
+        "Ian",
+        "Ada"
+      ],
+      "limits": [
+        18,
+        10,
+        7,
+        16
+      ],
+      "turns": [
+        "Ian's plimdor holds 18 pebbles.",
+        "Ada's plimdor holds 10 pebbles.",
+        "Ada claims that Ian's plimdor holds 7 pebbles.",
+        "Ada's plimdor holds 7 pebbles, Ian claims.",
+        "Ada believes that Ian's plimdor holds 7 pebbles.",
+        "Ada's plimdor holds 7 pebbles, Ian believes.",
+        "Ada claims that Ian's plimdor might hold 7 pebbles.",
+        "Ada's plimdor might hold 7 pebbles, Ian claims.",
+        "Ada believes that Ian's plimdor might hold 7 pebbles.",
+        "Ada's plimdor might hold 7 pebbles, Ian believes.",
+        "Ada denies that Ian's plimdor holds 7 pebbles.",
+        "Actually, Ian's plimdor holds 16 pebbles.",
+        "How many pebbles does Ian's plimdor hold?",
+        "How many pebbles does Ada's plimdor hold?",
+        "How many pebbles does a plimdor hold?"
+      ]
+    },
+    {
+      "name": "jaskel",
+      "unit": "coins",
+      "people": [
+        "Ruby",
+        "Owen"
+      ],
+      "limits": [
+        11,
+        3,
+        16,
+        8
+      ],
+      "turns": [
+        "Ruby's jaskel holds 11 coins.",
+        "Owen's jaskel holds 3 coins.",
+        "Ruby's jaskel, Owen insists, holds 16 coins.",
+        "Ruby insists that Owen's jaskel holds 16 coins.",
+        "Ruby's jaskel, Owen would guess, holds 16 coins.",
+        "Ruby would guess that Owen's jaskel holds 16 coins.",
+        "Ruby's jaskel, Owen insists, might hold 16 coins.",
+        "Ruby insists that Owen's jaskel might hold 16 coins.",
+        "Ruby's jaskel, Owen would guess, might hold 16 coins.",
+        "Ruby would guess that Owen's jaskel might hold 16 coins.",
+        "Owen denies that Ruby's jaskel holds 16 coins.",
+        "Actually, Ruby's jaskel holds 8 coins.",
+        "How many coins does Ruby's jaskel hold?",
+        "How many coins does Owen's jaskel hold?",
+        "How many coins does a jaskel hold?"
+      ]
+    },
+    {
+      "name": "nuvette",
+      "unit": "ribbons",
+      "people": [
+        "Zoey",
+        "Evan"
+      ],
+      "limits": [
+        2,
+        17,
+        13,
+        4
+      ],
+      "turns": [
+        "Zoey's nuvette holds 2 ribbons.",
+        "Evan's nuvette holds 17 ribbons.",
+        "Evan remarks that Zoey's nuvette holds 13 ribbons.",
+        "Evan's nuvette, Zoey remarks, holds 13 ribbons.",
+        "Evan estimates that Zoey's nuvette holds 13 ribbons.",
+        "Evan's nuvette, Zoey estimates, holds 13 ribbons.",
+        "Evan remarks that Zoey's nuvette may hold 13 ribbons.",
+        "Evan's nuvette, Zoey remarks, may hold 13 ribbons.",
+        "Evan estimates that Zoey's nuvette may hold 13 ribbons.",
+        "Evan's nuvette, Zoey estimates, may hold 13 ribbons.",
+        "Evan denies that Zoey's nuvette holds 13 ribbons.",
+        "Actually, Zoey's nuvette holds 4 ribbons.",
+        "How many ribbons does Zoey's nuvette hold?",
+        "How many ribbons does Evan's nuvette hold?",
+        "How many ribbons does a nuvette hold?"
+      ]
+    }
+  ]
+}
