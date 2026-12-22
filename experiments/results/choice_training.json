@@ -1,0 +1,46 @@
+{
+  "checkpoints": {
+    "shape-11.pt": {
+      "parameters": 9545,
+      "sha256": "cf6625c15210300bf6ae497ab27e3c6f66597629f20753e5f5ea31cfc5784abb"
+    },
+    "shape-23.pt": {
+      "parameters": 9545,
+      "sha256": "a57de575a66aa0a5de36f0df4aee6c9bb3b46fbc39908c1e7962ded5c703b306"
+    },
+    "shape-47.pt": {
+      "parameters": 9545,
+      "sha256": "db7b4e7709df0dcb27e95b9ffbee3e655698cb04738baf02d9cffcfef6874a7c"
+    },
+    "words-11.pt": {
+      "parameters": 9545,
+      "sha256": "50e7daed47aa6d7d182af5b94bca77ba962a6f2efcaed4803aecbd04162a3dae"
+    },
+    "words-23.pt": {
+      "parameters": 9545,
+      "sha256": "b298baa07da7521deae8c20145ff4d9499a9b99419ac6d80fae793cf5283db95"
+    },
+    "words-47.pt": {
+      "parameters": 9545,
+      "sha256": "cc3f0cc2f8041a98e2d1aa47b08b0338e79beb9dc619010d58bca6e5f35ede27"
+    }
+  },
+  "draws": {
+    "ask": 3600,
+    "capacity": 3600,
+    "decline": 888,
+    "other": 3600,
+    "reply": 1997
+  },
+  "python": "3.13.12",
+  "sources_sha256": {
+    "learn.py": "3c87ff0e1b22ba49b86fe098f2a3c15beee068124ef377d1e2d3180ac1c91354",
+    "train_owners.py": "31e6fb5bf26d2853c45494336a993f201d8ccd39a0e37b670ff6071246dae8f3"
+  },
+  "torch": "2.13.0+cu130",
+  "training_sha256": "a4b720b73e0e3bc8a482ffcf4fda4db298675a406c10dd02477fffb86dc4831d",
+  "training_statement_collisions": {
+    "shape": 908,
+    "words": 0
+  }
+}
