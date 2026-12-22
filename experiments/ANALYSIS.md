@@ -1,3 +1,13 @@
+# December 22, 2026 UTC — Does the next sentence change the claim?
+
+At the same training budget, [linked examples](../docs/adr/0076-linked-claims.md)
+stopped three of four old unsupported saves. On [new pairs](results/linked_trial.json)
+the vote alone improved from zero to 8/96. In a full chat
+with the experimental speaker route, 2 became 10/96. That
+missed the predicted gain of twelve. Known records changed
+in five new cases. The [history](results/linked_history.json)
+also lost one of 21 previously correct edits. No promotion.
+
 # December 22, 2026 UTC — Does a correct speaker reach the answer?
 
 After the v0.27 code freeze, [amount attention](results/amount_trial.json)

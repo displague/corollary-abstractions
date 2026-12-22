@@ -113,6 +113,31 @@ class LinkedTrialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.guard_losses(old, new)
 
+    def test_preprocessing_refusal_keeps_text_and_cannot_earn_a_seed_hit(self):
+        m = self.module
+        case = family()
+        text = case["pairs"]["deny"][0] = "I'm positive this is true. Ana's dorven holds 6 beads."
+        self.assertIsNone(m.request(text))
+        with self.assertRaises(ValueError):
+            m.trial.checks.family(case)
+        tasks = {"a1": m.trial.checks.family(case, keep_unreadable=True)}
+        checks = m.trial.checks.controls(tasks, keep_unreadable=True)
+        self.assertEqual(checks["original"]["pairs"], 4)
+        self.assertEqual(checks["rows"]["a1/deny"]["unreadable"], [True, False])
+        self.assertEqual(tasks["a1"][0][0][0].text, text)
+        self.assertEqual(m.diagnostics({"a": [case]})["counts"]["unreadable"], 1)
+        models = self.panels["linked"].models
+        target = m.trial.supplied(tasks["a1"][1]["deny"])
+        binding = m.reader.Binding("deny", tuple(getattr(target, k) for k in m.trial.old.ROLES))
+        for model in models:
+            model.classify = lambda value: binding
+        raw = m.trial.raw("attention", models, tasks, set(), keep_unreadable=True)
+        self.assertEqual(raw["counts"]["unreadable"], 1)
+        self.assertTrue(raw["rows"]["a1/deny"][1]["exact"])
+        self.assertEqual(raw["counts"]["original_pairs"], 0)
+        for seed in m.reader.SEEDS:
+            self.assertEqual(raw["counts"][str(seed)+"_pairs"], 0)
+
     def test_incomplete_or_renamed_groups_cannot_be_scored(self):
         cases = [family()]*12
         for groups in (dict(ca=cases, cb=cases[:-1]), dict(ca=cases, other=cases)):

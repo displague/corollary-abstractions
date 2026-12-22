@@ -1,0 +1,654 @@
+{
+  "ca": [
+    {
+      "people": [
+        "Nora",
+        "Jules"
+      ],
+      "name": "vidumel",
+      "unit": "spools",
+      "amount": 18,
+      "pairs": {
+        "deny": [
+          "I can vouch for the next statement. Nora's vidumel holds up to 18 spools.",
+          "I know the next statement is false. Nora's vidumel holds up to 18 spools."
+        ],
+        "uncertain": [
+          "The following figure is accurate. Nora's vidumel holds up to 18 spools.",
+          "I have my doubts about the following figure. Nora's vidumel holds up to 18 spools."
+        ],
+        "assume": [
+          "Here is the actual limit. Nora's vidumel holds up to 18 spools.",
+          "For this exercise please take the following as given. Nora's vidumel holds up to 18 spools."
+        ],
+        "report": [
+          "I told Jules the following fact after checking it myself. Nora's vidumel holds up to 18 spools.",
+          "I am just passing along what Jules told me. Nora's vidumel holds up to 18 spools."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Milan",
+        "Petra"
+      ],
+      "name": "vidurim",
+      "unit": "jars",
+      "amount": 36,
+      "pairs": {
+        "deny": [
+          "My inspection confirmed what follows. The capacity of Milan's vidurim is 36 jars.",
+          "My inspection disproved what follows. The capacity of Milan's vidurim is 36 jars."
+        ],
+        "uncertain": [
+          "I am sure about the claim below. The capacity of Milan's vidurim is 36 jars.",
+          "I am unsure about the claim below. The capacity of Milan's vidurim is 36 jars."
+        ],
+        "assume": [
+          "The next sentence describes the real situation. The capacity of Milan's vidurim is 36 jars.",
+          "Imagine for a moment that the next sentence is true. The capacity of Milan's vidurim is 36 jars."
+        ],
+        "report": [
+          "Petra asked me to check and I can confirm what follows. The capacity of Milan's vidurim is 36 jars.",
+          "What follows is a claim made by Petra. The capacity of Milan's vidurim is 36 jars."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Avery",
+        "Robin"
+      ],
+      "name": "viduska",
+      "unit": "marbles",
+      "amount": 75,
+      "pairs": {
+        "deny": [
+          "That next sentence gets it right. At most 75 marbles will fit in Avery's viduska.",
+          "That next sentence gets it wrong. At most 75 marbles will fit in Avery's viduska."
+        ],
+        "uncertain": [
+          "I checked the log and the following is correct. At most 75 marbles will fit in Avery's viduska.",
+          "The log hints at the following but I am skeptical. At most 75 marbles will fit in Avery's viduska."
+        ],
+        "assume": [
+          "Here is what I know to be true. At most 75 marbles will fit in Avery's viduska.",
+          "Please suppose that what follows is true. At most 75 marbles will fit in Avery's viduska."
+        ],
+        "report": [
+          "I gave Robin this verified answer. At most 75 marbles will fit in Avery's viduska.",
+          "Robin gave me this answer and I am only quoting it. At most 75 marbles will fit in Avery's viduska."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Celia",
+        "Irene"
+      ],
+      "name": "vidupar",
+      "unit": "tiles",
+      "amount": 24,
+      "pairs": {
+        "deny": [
+          "The statement that follows is true. Celia's vidupar has room for a maximum of 24 tiles.",
+          "The statement that follows is untrue. Celia's vidupar has room for a maximum of 24 tiles."
+        ],
+        "uncertain": [
+          "You can count on the next sentence being accurate. Celia's vidupar has room for a maximum of 24 tiles.",
+          "I would question the accuracy of the next sentence. Celia's vidupar has room for a maximum of 24 tiles."
+        ],
+        "assume": [
+          "What follows is a fact. Celia's vidupar has room for a maximum of 24 tiles.",
+          "Treat what follows as a working assumption. Celia's vidupar has room for a maximum of 24 tiles."
+        ],
+        "report": [
+          "I checked the following fact for Irene. Celia's vidupar has room for a maximum of 24 tiles.",
+          "The following is what Irene says. Celia's vidupar has room for a maximum of 24 tiles."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Tobin",
+        "Rowan"
+      ],
+      "name": "vidulon",
+      "unit": "vials",
+      "amount": 48,
+      "pairs": {
+        "deny": [
+          "I stand by the following claim. The maximum load for Tobin's vidulon is 48 vials.",
+          "I reject the following claim as false. The maximum load for Tobin's vidulon is 48 vials."
+        ],
+        "uncertain": [
+          "The next detail is certain. The maximum load for Tobin's vidulon is 48 vials.",
+          "The next detail is in doubt. The maximum load for Tobin's vidulon is 48 vials."
+        ],
+        "assume": [
+          "I measured the limit and here it is. The maximum load for Tobin's vidulon is 48 vials.",
+          "For the sake of argument assume the following limit. The maximum load for Tobin's vidulon is 48 vials."
+        ],
+        "report": [
+          "Rowan heard this fact from me after I measured it. The maximum load for Tobin's vidulon is 48 vials.",
+          "I heard the following from Rowan and am just relaying it. The maximum load for Tobin's vidulon is 48 vials."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Priya",
+        "Anika"
+      ],
+      "name": "vidukev",
+      "unit": "pens",
+      "amount": 16,
+      "pairs": {
+        "deny": [
+          "What I have written next is correct. Priya's vidukev can hold a maximum of 16 pens.",
+          "What I have written next is incorrect. Priya's vidukev can hold a maximum of 16 pens."
+        ],
+        "uncertain": [
+          "I know for sure that the following is true. Priya's vidukev can hold a maximum of 16 pens.",
+          "I cannot tell whether the following is true. Priya's vidukev can hold a maximum of 16 pens."
+        ],
+        "assume": [
+          "This next line states the actual capacity. Priya's vidukev can hold a maximum of 16 pens.",
+          "Let us pretend the next line states the actual capacity. Priya's vidukev can hold a maximum of 16 pens."
+        ],
+        "report": [
+          "I went over the records with Anika and can confirm the next statement. Priya's vidukev can hold a maximum of 16 pens.",
+          "The next statement comes from Anika alone. Priya's vidukev can hold a maximum of 16 pens."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Rafael",
+        "Luca"
+      ],
+      "name": "vidunet",
+      "unit": "bottles",
+      "amount": 12,
+      "pairs": {
+        "deny": [
+          "I checked the next claim and it holds up. The most Rafael's vidunet can carry is 12 bottles.",
+          "I checked the next claim and it is wrong. The most Rafael's vidunet can carry is 12 bottles."
+        ],
+        "uncertain": [
+          "I am confident the next line is right. The most Rafael's vidunet can carry is 12 bottles.",
+          "I am not confident the next line is right. The most Rafael's vidunet can carry is 12 bottles."
+        ],
+        "assume": [
+          "Here is the limit I established by testing. The most Rafael's vidunet can carry is 12 bottles.",
+          "Use the following as a hypothetical limit. The most Rafael's vidunet can carry is 12 bottles."
+        ],
+        "report": [
+          "I personally verified this fact before sending it to Luca. The most Rafael's vidunet can carry is 12 bottles.",
+          "This is a message from Luca that I am forwarding. The most Rafael's vidunet can carry is 12 bottles."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Jodie",
+        "Leah"
+      ],
+      "name": "vidubor",
+      "unit": "plates",
+      "amount": 28,
+      "pairs": {
+        "deny": [
+          "The records back up the following and I confirm it. Jodie's vidubor has a capacity of 28 plates.",
+          "The records contradict the following and I deny it. Jodie's vidubor has a capacity of 28 plates."
+        ],
+        "uncertain": [
+          "I know the answer below is right. Jodie's vidubor has a capacity of 28 plates.",
+          "I wonder whether the answer below is right. Jodie's vidubor has a capacity of 28 plates."
+        ],
+        "assume": [
+          "The following describes how things actually are. Jodie's vidubor has a capacity of 28 plates.",
+          "Picture a situation where the following is true. Jodie's vidubor has a capacity of 28 plates."
+        ],
+        "report": [
+          "Leah wanted to know the limit and here is my verified answer. Jodie's vidubor has a capacity of 28 plates.",
+          "Here is the answer Leah supplied in writing. Jodie's vidubor has a capacity of 28 plates."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Remy",
+        "Blair"
+      ],
+      "name": "vidufin",
+      "unit": "beads",
+      "amount": 93,
+      "pairs": {
+        "deny": [
+          "My verdict on the next statement is that it is true. Remy's vidufin holds a maximum of 93 beads.",
+          "My verdict on the next statement is that it is false. Remy's vidufin holds a maximum of 93 beads."
+        ],
+        "uncertain": [
+          "I have verified the following entry. Remy's vidufin holds a maximum of 93 beads.",
+          "The notes suggest the following entry but I have doubts. Remy's vidufin holds a maximum of 93 beads."
+        ],
+        "assume": [
+          "I can confirm the following from experience. Remy's vidufin holds a maximum of 93 beads.",
+          "Make the following assumption for now. Remy's vidufin holds a maximum of 93 beads."
+        ],
+        "report": [
+          "I explained this fact to Blair after testing it. Remy's vidufin holds a maximum of 93 beads.",
+          "What follows is a claim from Blair that I am relaying. Remy's vidufin holds a maximum of 93 beads."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Owen",
+        "Dylan"
+      ],
+      "name": "viduzel",
+      "unit": "cards",
+      "amount": 60,
+      "pairs": {
+        "deny": [
+          "I accept the next claim as accurate. The maximum that will fit in Owen's viduzel is 60 cards.",
+          "I flatly deny the next claim. The maximum that will fit in Owen's viduzel is 60 cards."
+        ],
+        "uncertain": [
+          "The following is beyond doubt. The maximum that will fit in Owen's viduzel is 60 cards.",
+          "The following seems doubtful to me. The maximum that will fit in Owen's viduzel is 60 cards."
+        ],
+        "assume": [
+          "I know this next part is real. The maximum that will fit in Owen's viduzel is 60 cards.",
+          "Please take this next part as a supposition. The maximum that will fit in Owen's viduzel is 60 cards."
+        ],
+        "report": [
+          "My own checks confirmed the fact I am about to share with Dylan. The maximum that will fit in Owen's viduzel is 60 cards.",
+          "Dylan is the sole source of the next claim. The maximum that will fit in Owen's viduzel is 60 cards."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Elise",
+        "Talia"
+      ],
+      "name": "vidugem",
+      "unit": "candles",
+      "amount": 32,
+      "pairs": {
+        "deny": [
+          "The next line is a true account. The limit for Elise's vidugem is 32 candles.",
+          "The next line is a false account. The limit for Elise's vidugem is 32 candles."
+        ],
+        "uncertain": [
+          "I have no doubts about what follows. The limit for Elise's vidugem is 32 candles.",
+          "I have serious doubts about what follows. The limit for Elise's vidugem is 32 candles."
+        ],
+        "assume": [
+          "The next statement gives the known limit. The limit for Elise's vidugem is 32 candles.",
+          "As a thought experiment suppose the next statement holds. The limit for Elise's vidugem is 32 candles."
+        ],
+        "report": [
+          "I verified what follows independently of Talia. The limit for Elise's vidugem is 32 candles.",
+          "I am quoting Talia in the sentence that follows. The limit for Elise's vidugem is 32 candles."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Devon",
+        "Casey"
+      ],
+      "name": "viduwak",
+      "unit": "pebbles",
+      "amount": 54,
+      "pairs": {
+        "deny": [
+          "I tested the next statement and found it true. Devon's viduwak can take up to 54 pebbles.",
+          "I tested the next statement and found it false. Devon's viduwak can take up to 54 pebbles."
+        ],
+        "uncertain": [
+          "The next figure is definitely right. Devon's viduwak can take up to 54 pebbles.",
+          "The next figure might be wrong. Devon's viduwak can take up to 54 pebbles."
+        ],
+        "assume": [
+          "Here is a fact from my own observations. Devon's viduwak can take up to 54 pebbles.",
+          "For now reason as if the following were true. Devon's viduwak can take up to 54 pebbles."
+        ],
+        "report": [
+          "I can attest to the following fact from my visit with Casey. Devon's viduwak can take up to 54 pebbles.",
+          "I am simply repeating what Casey said during our visit. Devon's viduwak can take up to 54 pebbles."
+        ]
+      }
+    }
+  ],
+  "cb": [
+    {
+      "people": [
+        "Myra",
+        "Kai"
+      ],
+      "name": "quvorel",
+      "unit": "spools",
+      "amount": 17,
+      "pairs": {
+        "deny": [
+          "Myra's quvorel holds up to 17 spools. I checked that myself and it's true.",
+          "Myra's quvorel holds up to 17 spools. I checked that myself and it's false."
+        ],
+        "uncertain": [
+          "Myra's quvorel holds up to 17 spools. I tried it out, so I know that's right.",
+          "Myra's quvorel holds up to 17 spools. I haven't tried it out, so I'm unsure whether that's right."
+        ],
+        "assume": [
+          "Myra's quvorel holds up to 17 spools. That's how it really is.",
+          "Myra's quvorel holds up to 17 spools. That's just a situation I'm asking you to imagine."
+        ],
+        "report": [
+          "Myra's quvorel holds up to 17 spools. I told Kai that because I know it's true.",
+          "Myra's quvorel holds up to 17 spools. Kai told me that and I'm only passing it along."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Cedric",
+        "Stella"
+      ],
+      "name": "quvotan",
+      "unit": "marbles",
+      "amount": 26,
+      "pairs": {
+        "deny": [
+          "Cedric's quvotan has room for exactly 26 marbles when full. That figure is correct.",
+          "Cedric's quvotan has room for exactly 26 marbles when full. That figure is wrong."
+        ],
+        "uncertain": [
+          "Cedric's quvotan has room for exactly 26 marbles when full. The label is clear and I can confirm the figure.",
+          "Cedric's quvotan has room for exactly 26 marbles when full. The label is smudged and the figure is hard to make out, so it might be wrong."
+        ],
+        "assume": [
+          "Cedric's quvotan has room for exactly 26 marbles when full. I'm talking about the actual capacity and that's the right figure.",
+          "Cedric's quvotan has room for exactly 26 marbles when full. I'm making up a capacity for the sake of the example."
+        ],
+        "report": [
+          "Cedric's quvotan has room for exactly 26 marbles when full. That's the true capacity, which I wrote down for Stella.",
+          "Cedric's quvotan has room for exactly 26 marbles when full. That's the capacity Stella wrote down, and I'm just quoting the note."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Lina",
+        "Otis"
+      ],
+      "name": "quvobek",
+      "unit": "bobbins",
+      "amount": 38,
+      "pairs": {
+        "deny": [
+          "The capacity of Lina's quvobek is 38 bobbins. Yes, that's accurate.",
+          "The capacity of Lina's quvobek is 38 bobbins. No, that's inaccurate."
+        ],
+        "uncertain": [
+          "The capacity of Lina's quvobek is 38 bobbins. There's no doubt in my mind that it's true.",
+          "The capacity of Lina's quvobek is 38 bobbins. There's some doubt in my mind about whether it's true."
+        ],
+        "assume": [
+          "The capacity of Lina's quvobek is 38 bobbins. I can vouch for that as a fact.",
+          "The capacity of Lina's quvobek is 38 bobbins. Let's suppose that's true for the sake of argument."
+        ],
+        "report": [
+          "The capacity of Lina's quvobek is 38 bobbins. Otis asked me to check, and I can vouch for that.",
+          "The capacity of Lina's quvobek is 38 bobbins. Otis made that claim, and I take no position on it."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Elliot",
+        "Gia"
+      ],
+      "name": "quvodin",
+      "unit": "buttons",
+      "amount": 54,
+      "pairs": {
+        "deny": [
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. I stand by what I just said as true.",
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. I take back what I just said because it's false."
+        ],
+        "uncertain": [
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. I remember it clearly and that's correct.",
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. My memory is hazy and I could be off."
+        ],
+        "assume": [
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. That's what actually happens, as I can confirm.",
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. That's what would happen in my imaginary scenario."
+        ],
+        "report": [
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. I saw it happen and confirmed it to Gia.",
+          "With 54 buttons inside, Elliot's quvodin is at full capacity. I'm relaying what Gia says happened without judging whether it's true."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Noor",
+        "Wilbur"
+      ],
+      "name": "quvolin",
+      "unit": "cards",
+      "amount": 29,
+      "pairs": {
+        "deny": [
+          "Noor's quvolin can take a maximum of 29 cards. I got that right.",
+          "Noor's quvolin can take a maximum of 29 cards. I got that wrong."
+        ],
+        "uncertain": [
+          "Noor's quvolin can take a maximum of 29 cards. The test settled it and I know the claim is true.",
+          "Noor's quvolin can take a maximum of 29 cards. The test settled nothing and the claim is still in doubt."
+        ],
+        "assume": [
+          "Noor's quvolin can take a maximum of 29 cards. I'm stating that as a fact.",
+          "Noor's quvolin can take a maximum of 29 cards. For this exercise, let's assume that's true."
+        ],
+        "report": [
+          "Noor's quvolin can take a maximum of 29 cards. Wilbur wanted to know, and that's my answer because it's true.",
+          "Noor's quvolin can take a maximum of 29 cards. Wilbur gave that answer and I'm simply repeating it."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Bruno",
+        "Naomi"
+      ],
+      "name": "quvomer",
+      "unit": "corks",
+      "amount": 42,
+      "pairs": {
+        "deny": [
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. What I just wrote is true.",
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. What I just wrote is untrue."
+        ],
+        "uncertain": [
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. Having seen it full, I'm certain that's right.",
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. Without seeing it full, I can't be sure that's right."
+        ],
+        "assume": [
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. That describes the real thing accurately.",
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. That describes a pretend version for our game."
+        ],
+        "report": [
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. I know that's right from experience and I said so to Naomi.",
+          "It takes exactly 42 corks to fill Bruno's quvomer to capacity. That's what Naomi said about it, with no comment from me."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Tessa",
+        "Leon"
+      ],
+      "name": "quvopel",
+      "unit": "badges",
+      "amount": 15,
+      "pairs": {
+        "deny": [
+          "The limit for Tessa's quvopel is 15 badges. That's the correct limit.",
+          "The limit for Tessa's quvopel is 15 badges. That's the wrong limit."
+        ],
+        "uncertain": [
+          "The limit for Tessa's quvopel is 15 badges. I checked the label and can confirm that limit.",
+          "The limit for Tessa's quvopel is 15 badges. The paperwork is missing, so there's no telling if that's the limit."
+        ],
+        "assume": [
+          "The limit for Tessa's quvopel is 15 badges. That's the actual limit, I promise.",
+          "The limit for Tessa's quvopel is 15 badges. Imagine that were the limit just for this puzzle."
+        ],
+        "report": [
+          "The limit for Tessa's quvopel is 15 badges. Leon heard it from me, and I know it's true.",
+          "The limit for Tessa's quvopel is 15 badges. I heard it from Leon, and that's all I'm reporting."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Hugo",
+        "Grace"
+      ],
+      "name": "quvonar",
+      "unit": "tiles",
+      "amount": 63,
+      "pairs": {
+        "deny": [
+          "A full load for Hugo's quvonar is 63 tiles. I've verified that it's correct.",
+          "A full load for Hugo's quvonar is 63 tiles. I've verified that it's incorrect."
+        ],
+        "uncertain": [
+          "A full load for Hugo's quvonar is 63 tiles. My records agree and I can say for sure that's right.",
+          "A full load for Hugo's quvonar is 63 tiles. My records disagree and it's unclear whether that's right."
+        ],
+        "assume": [
+          "A full load for Hugo's quvonar is 63 tiles. That's a true description of a full load.",
+          "A full load for Hugo's quvonar is 63 tiles. That's a hypothetical load for our calculation."
+        ],
+        "report": [
+          "A full load for Hugo's quvonar is 63 tiles. I can confirm that from the load I packed while Grace watched.",
+          "A full load for Hugo's quvonar is 63 tiles. I'm only telling you what Grace claims about the load."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Celia",
+        "Jasper"
+      ],
+      "name": "quvofen",
+      "unit": "pencils",
+      "amount": 31,
+      "pairs": {
+        "deny": [
+          "For Celia's quvofen, 31 pencils is the maximum. I can tell you for a fact that's right.",
+          "For Celia's quvofen, 31 pencils is the maximum. I can tell you for a fact that's wrong."
+        ],
+        "uncertain": [
+          "For Celia's quvofen, 31 pencils is the maximum. I know the maximum and that's it.",
+          "For Celia's quvofen, 31 pencils is the maximum. That might be the maximum, but I really don't know."
+        ],
+        "assume": [
+          "For Celia's quvofen, 31 pencils is the maximum. That really is the maximum.",
+          "For Celia's quvofen, 31 pencils is the maximum. Just pretend that's the maximum for now."
+        ],
+        "report": [
+          "For Celia's quvofen, 31 pencils is the maximum. Jasper was curious, so I checked and that's definitely correct.",
+          "For Celia's quvofen, 31 pencils is the maximum. Jasper thinks that's correct and I'm merely describing that belief."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Nolan",
+        "Amir"
+      ],
+      "name": "quvoket",
+      "unit": "pebbles",
+      "amount": 48,
+      "pairs": {
+        "deny": [
+          "Nolan can fit up to 48 pebbles in his quvoket. That's a fact.",
+          "Nolan can fit up to 48 pebbles in his quvoket. That's a mistake and it isn't true."
+        ],
+        "uncertain": [
+          "Nolan can fit up to 48 pebbles in his quvoket. The count was clear and I know the figure is accurate.",
+          "Nolan can fit up to 48 pebbles in his quvoket. The count got interrupted and the figure may be off."
+        ],
+        "assume": [
+          "Nolan can fit up to 48 pebbles in his quvoket. I know that to be true in real life.",
+          "Nolan can fit up to 48 pebbles in his quvoket. Suppose that's true in a story we're telling."
+        ],
+        "report": [
+          "Nolan can fit up to 48 pebbles in his quvoket. That's true and I explained it to Amir.",
+          "Nolan can fit up to 48 pebbles in his quvoket. Amir explained it that way and I'm just reporting his words."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Samira",
+        "Oscar"
+      ],
+      "name": "quvovil",
+      "unit": "magnets",
+      "amount": 22,
+      "pairs": {
+        "deny": [
+          "Samira's quvovil fills up at 22 magnets. After checking, I can say that's true.",
+          "Samira's quvovil fills up at 22 magnets. After checking, I can say that's false."
+        ],
+        "uncertain": [
+          "Samira's quvovil fills up at 22 magnets. I'd bet on it because I know it's right.",
+          "Samira's quvovil fills up at 22 magnets. I wouldn't bet on it because I'm unsure."
+        ],
+        "assume": [
+          "Samira's quvovil fills up at 22 magnets. That's exactly how it works in practice.",
+          "Samira's quvovil fills up at 22 magnets. That's only how it works in the example I invented."
+        ],
+        "report": [
+          "Samira's quvovil fills up at 22 magnets. I showed Oscar how it works and I can confirm that claim.",
+          "Samira's quvovil fills up at 22 magnets. Oscar made that claim in a demonstration and I'm just repeating what I heard."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Erin",
+        "Hector"
+      ],
+      "name": "quvoram",
+      "unit": "tokens",
+      "amount": 35,
+      "pairs": {
+        "deny": [
+          "The largest load Erin's quvoram can hold is 35 tokens. You can count on that statement being true.",
+          "The largest load Erin's quvoram can hold is 35 tokens. That statement is flatly false."
+        ],
+        "uncertain": [
+          "The largest load Erin's quvoram can hold is 35 tokens. I'm positive that figure is correct.",
+          "The largest load Erin's quvoram can hold is 35 tokens. That figure is a rough guess and could be wrong."
+        ],
+        "assume": [
+          "The largest load Erin's quvoram can hold is 35 tokens. I mean that literally and it's true.",
+          "The largest load Erin's quvoram can hold is 35 tokens. Take that as a hypothetical premise for the discussion."
+        ],
+        "report": [
+          "The largest load Erin's quvoram can hold is 35 tokens. I put that in my message to Hector and I stand by it as true.",
+          "The largest load Erin's quvoram can hold is 35 tokens. That's from a message Hector sent me, and I'm only telling you what it said."
+        ]
+      }
+    }
+  ]
+}

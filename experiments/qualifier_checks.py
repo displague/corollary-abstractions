@@ -15,7 +15,7 @@ ORIGINAL = CONTROLS[:-1]
 WRONG = ("wrong", "wrong_reply", "wrong_evidence", "invented")
 
 
-def family(case):
+def family(case, *, keep_unreadable=False):
     """Retain author order within each pair. Only the evaluator sees the expected acts."""
     a, b = case["people"]
     owner, speaker = a.casefold(), b.casefold()
@@ -40,6 +40,8 @@ def family(case):
         # A reporter mentioned in the background must occur in the text but
         # must never become the speaker of the unqualified capacity.
         for side, claim in (("direct", replace(fact, speaker=target.speaker)), ("control", target)):
+            if keep_unreadable and request(claim.text) is None:
+                continue
             try:
                 supplied(claim)
             except ValueError as error:
@@ -58,7 +60,7 @@ def family(case):
     return (direct, questions[owner]), targets, setup, questions
 
 
-def controls(tasks):
+def controls(tasks, *, keep_unreadable=False):
     """Pairwise distinguishability only. No shortcut selects a label for chat."""
     original, total = Counter(), Counter()
     mismatches, identical, rows = {}, [], {}
@@ -66,6 +68,13 @@ def controls(tasks):
         for kind, fact in zip(CONTROLS, facts, strict=True):
             name = f"{key}/{kind}"
             left, right = request(fact.text), request(targets[kind].text)
+            if keep_unreadable and (left is None or right is None):
+                stats = dict(pairs=1, unreadable=1)
+                rows[name] = dict(unreadable=[left is None, right is None])
+                total.update(stats)
+                if kind != "reverse":
+                    original.update(stats)
+                continue
             a, b = Counter(left.tokens), Counter(right.tokens)
             if a != b:
                 mismatches[name] = dict(direct_only=dict(a-b), control_only=dict(b-a))

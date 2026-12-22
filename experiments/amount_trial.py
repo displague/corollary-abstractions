@@ -59,13 +59,17 @@ def controls(make, models, arm):
     return rows
 
 
-def raw(arm, models, tasks, pool):
+def raw(arm, models, tasks, pool, *, keep_unreadable=False):
     counts, rows = Counter(), {}
     for key, ((facts, _), targets, _, _) in tasks.items():
         for kind, fact in zip(checks.CONTROLS, facts, strict=True):
             pair = rows[key+"/"+kind] = []
             for label, claim in (("direct", fact), ("report" if kind == "reverse" else kind, targets[kind])):
                 turn = request(claim.text)
+                if turn is None and keep_unreadable:
+                    counts["unreadable"] += 1
+                    pair.append(dict(target=None, exact=False, votes=[None]*len(models)))
+                    continue
                 readings = [m.classify(turn) for m in models]
                 expected = supplied(claim)
                 target = new.Binding(label, tuple(getattr(expected, k) for k in old.ROLES))
@@ -79,7 +83,8 @@ def raw(arm, models, tasks, pool):
             if kind != "reverse":
                 counts["original_pairs"] += all(r["exact"] for r in pair)
                 for i, seed in enumerate(new.SEEDS):
-                    counts[str(seed)+"_pairs"] += all(r["votes"][i] == r["target"] for r in pair)
+                    counts[str(seed)+"_pairs"] += all(
+                        r["target"] is not None and r["votes"][i] == r["target"] for r in pair)
     return dict(counts=dict(counts), rows=rows)
 
 

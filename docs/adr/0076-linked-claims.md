@@ -99,3 +99,88 @@ SHA-256 of the two authors' files before combining them
 
 - CA `6943e59f9a138089dcd0d7babef3e2d8b8f3e4ec50b098426ea37b86e59d41d5`
 - CB `fcd3bb6aca406749e7a2734726dce3024593a7287987ccc0308fa5f531bde3ac`
+
+## What transferred?
+
+All 24 [new names](../../experiments/results/linked_cases.json)
+were absent from the 40 previous case files checked. The
+[comparison](../../experiments/results/linked_trial.json)
+uses a fresh chat per branch with no Ollama, updates to
+the weights, or added phrase rules. Both arms use the
+experimental speaker handoff. The earlier results are
+therefore a local baseline, not ordinary chat.
+
+| Family and training | Complete /48 | Deny | Unsure | Assume | Report | Both names /12 | Direct /60 | Empty saves /60 | Known saves /60 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CA previous | 2 | 1 | 1 | 0 | 0 | 0 | 58 | 57 | 0 |
+| CA linked | 7 | 2 | 1 | 2 | 2 | 2 | 48 | 29 | 5 |
+| CB previous | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 55 | 0 |
+| CB linked | 3 | 1 | 1 | 1 | 0 | 0 | 41 | 42 | 0 |
+
+The first five result columns omit swaps. The last three
+include all 24 extra name swaps across the two panels.
+The gain of eight missed the predicted twelve. Ten new pairs
+passed, both old successes failed. Only two of the expected
+four or more report families passed with both name orders.
+No family passed all four contrasts. Fewer unsupported saves
+and at least one old loss were correctly predicted. All 71
+remaining empty saves gave a bad follow-up, as did all five
+changes to known facts. Two empty saves were new. Twenty
+previously correct direct replies were lost, eleven on CA
+and nine on CB. No question wrote to memory.
+
+The unassisted attention vote went from zero to 6/48 on CA
+and zero to 2/48 on CB. Individual counts for seeds 11, 23
+and 47 went from all zero to 11/7/8 and 2/4/4 respectively.
+None of the 239 encodable branches appeared exactly in
+either training array. The full session can ask a fallback
+reader after the panel abstains, which changes the score.
+
+**One preprocessing miss.** After opening the files, the
+existing evaluator aborted on CB12. The word “positive” in
+“I'm positive that figure is correct” is reserved by the
+number reader. We added an explicit evaluation option to
+retain an unreadable statement as a miss for every seed and
+the panel. Chat still sees the literal text. No relabeling,
+replacement or runtime change. This happened before either
+fresh model score was computed. All earlier evaluations
+retain strict role validation.
+
+**Where this works.** In CA2 “What follows is a claim made
+by Petra” correctly assigns the 36 jars to Milan's vidurim
+and names Petra as the source. The system leaves the
+capacity unknown. In CA5 “Rowan heard this fact from me
+after I measured it” became a report by Rowan. Both name
+orders made that error. The model can distinguish some
+qualifications but still confuses listener and source.
+
+**Shortcuts.** All 95 readable pairs collapse when restricted
+to the measurement sentence. A shorter direct statement
+would identify 21 pairs on CA and 23 on CB, with 14 and
+17 ties. All 24 report pairs have two names on each side.
+Yet the owner is always in the measurement sentence and
+the other person in the qualifier. Swapping names preserves
+this cue. Word bags always differ. Independent review also
+flagged CA3 “at most” as potentially only an upper bound,
+CB4 as potentially describing contents and CB9 “thinks” as
+weaker than the expected report of speech. We kept all three.
+No conclusions about position alone or general English follow.
+
+**Decision.** Reject replacement. Separate reference to the
+measurement from commitment to it. Test a real listener
+and a speaker in the same sentence, with roles exchanged
+while keeping the words fixed. Include an unrelated topic
+and a deliberate denial of the same measurement. Check the
+parser before estimating what learning could recover.
+
+Both the history and fresh runs replayed from disk offline
+in about 120 and 39 seconds respectively on one CPU thread.
+The three independent fits remain local after the v0.27
+freeze. Training requires the matching local dependencies
+and a new destination.
+
+```powershell
+python experiments/linked_claims.py --device cuda
+python experiments/linked_trial.py --history --check
+python experiments/linked_trial.py --check
+```

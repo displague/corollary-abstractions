@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — The listener can become the source
+
+**Near-miss.** Exposure to [linked statements](adr/0076-linked-claims.md)
+cut unsupported saves from 112 to 71/120 on new wording.
+Five new writes changed prior records. In both versions of
+CA5 the system attributed a claim to the listener. Moving
+the names alone cannot disprove a positional shortcut.
+
 ## December 22, 2026 UTC — The right speaker can disappear in chat
 
 **Near-miss.** The [attention reader](adr/0074-amount-attention.md)

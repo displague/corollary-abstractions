@@ -5,6 +5,15 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
+- **PARTIAL — learn which person supplied a fact.** On
+  [CA and CB](adr/0076-linked-claims.md) two report families
+  passed in both name orders, yet “Rowan heard this fact
+  from me” made Rowan the source. Compare both directions of
+  transmission with the owner elsewhere. Protect earlier
+  answers, include tentative beliefs and stop on new writes.
+  Audit ordinary uses of reserved number words such as
+  “positive” before training. Keep signed amounts out of
+  automatic memory until they can be interpreted safely.
 - The [next test](DESIGN-what-follows.md) needs independent
   sources, expected truth tables, two separate views and a
   frozen coverage decision before reading any new input.

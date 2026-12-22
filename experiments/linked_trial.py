@@ -67,11 +67,15 @@ def diagnostics(groups):
             names = {p.casefold() for p in case["people"]}
             for kind, texts in case["pairs"].items():
                 a, b = map(request, texts)
+                counts["pairs"] += 1
+                if a is None or b is None:
+                    counts["unreadable"] += 1
+                    rows[f"{group}{i}/{kind}"] = dict(unreadable=[a is None, b is None])
+                    continue
                 u, v = (reader.view(t, "local")[0] for t in (a, b))
                 same = u == v
                 shorter = len(a.tokens)-len(b.tokens)
                 people = [sum(w in names for w in t.tokens) for t in (a, b)]
-                counts["pairs"] += 1
                 counts["same_measurement"] += same
                 counts["direct_shorter"] += shorter < 0
                 counts["direct_longer"] += shorter > 0
@@ -107,16 +111,16 @@ def fresh(makers, panels, pool):
         raise ValueError("Unexpected groups")
     result = {}
     for group, cases in groups.items():
-        tasks = {group+str(i): trial.checks.family(c) for i, c in enumerate(cases, 1)}
+        tasks = {group+str(i): trial.checks.family(c, keep_unreadable=True) for i, c in enumerate(cases, 1)}
         scores = {}
         for arm, make in makers.items():
             empty = trial.binding_checks.alternatives(make, tasks, False)
             known = trial.binding_checks.alternatives(make, tasks, True)
             direct = trial.checks.direct_chat(make, tasks, empty)
-            raw = trial.raw("attention", panels[arm].models, tasks, pool[arm])
+            raw = trial.raw("attention", panels[arm].models, tasks, pool[arm], keep_unreadable=True)
             scores[arm] = dict(raw=raw, direct=direct, empty=empty, known=known)
             trial.previous.print_summary(group, arm, scores[arm])
-        result[group] = dict(scores=scores, controls=trial.checks.controls(tasks),
+        result[group] = dict(scores=scores, controls=trial.checks.controls(tasks, keep_unreadable=True),
                              changes=changes(scores["original"], scores["linked"]),
                              diagnostics=diagnostics({group: cases}))
     return result
