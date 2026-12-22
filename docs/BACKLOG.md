@@ -5,16 +5,14 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **NEXT — matched affirmation and rejection.** On [AR](DESIGN-disputed-capacities.md#the-single-word-check)
-  all three frozen readers and the panel got 0/12 pairs. Three
-  pairs shared inputs, seven other pairs got the same proposal
-  despite different inputs. None of nine known positive words
-  appeared in a direct individual assertion during the last
-  reporting stage. Compare equal-budget replay and balanced stance
-  training without changing vocabulary. Keep AR as diagnosis,
-  reserve new wording and objects, and measure both helpful and
-  harmful writes. Hold out the speaker, scope and semantic content
-  independently. Preserve all original checkpoints.
+- **PARTIAL — matched affirmation and rejection.** On [AS/AT](DESIGN-balanced-stance.md)
+  balanced examples raised exact pairs from 1 to 8/24.
+  Direct uncertainty remained at 6/12. Protect the class
+  questions in AS3 and AS12 and the AG3 and AQ4 records.
+- **NEXT — preserve old answers.** Both continuations lost
+  95 of 103 complete AL/AM sessions. Compare teacher replay
+  and isolated stance updates with the same training schedule.
+  Check exact reversals and unsupported claims on new material.
 - **NEXT — bounds and exact values.** “Eleven fit” need not
   contradict a limit of sixteen. Separate a lower bound, observed
   contents and an exact limit under identical wording changes.

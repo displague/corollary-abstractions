@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Matched stances and retention
+
+[Balanced training](results/stance_trial.json) got 8/24 pairs
+versus one for full and one for equal-budget replay. Both
+speaker directions worked in 17/24 versus 13 and 12. Complete
+branches reached 55/96 versus 47 and 46. No unauthorized writes
+occurred on the new material. [Earlier checks](results/stance_history.json)
+found two new unauthorized changes for each continuation.
+On AL/AM both completed 8/120 versus 103 for full. Keep full.
+See the [protocol and costs](../docs/DESIGN-balanced-stance.md).
+
 # December 22, 2026 UTC — Dispute recovery and missing positive examples
 
 On [AN/AO](results/dispute_trial.json) all 16 contradictions

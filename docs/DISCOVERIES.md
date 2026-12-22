@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Affirmations improved across seeds
+
+On [AS/AT](DESIGN-balanced-stance.md), balanced training
+recovered both stances in 8, 7 and 7 pairs versus 1, 0 and 1
+under continued replay. None of those direct or reported
+inputs matched a training encoding. The gain survived fresh
+wording but both continuations attributed reports without
+support in 112/120 earlier sessions involving unknown words.
+
 ## December 22, 2026 UTC — Missing affirmative examples
 
 On [twelve one-word contrasts](DESIGN-disputed-capacities.md#the-single-word-check),
@@ -21,7 +30,7 @@ to separate after encoding. “True” and “false” had different
 IDs but both triggered a denial. In the [final reporting inputs](../experiments/results/stance_coverage.json)
 “true” appeared in 2,030 denials and zero direct individual
 assertions. Exposure to a word alone does not establish coverage
-of its uses. A controlled training comparison remains open.
+of its uses. The comparison above tests added coverage.
 
 ## December 22, 2026 UTC — A word's meaning can change between chats
 

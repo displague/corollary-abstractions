@@ -1,0 +1,534 @@
+{
+  "as": [
+    {
+      "name": "velnac",
+      "unit": "beads",
+      "people": [
+        "Irene",
+        "Tobias"
+      ],
+      "limits": [
+        9,
+        13
+      ],
+      "turns": [
+        "I agree that the limit for Irene's velnac is exactly 9 beads.",
+        "I disagree that the limit for Irene's velnac is exactly 9 beads.",
+        "Tobias says Irene's velnac holds at most 9 beads.",
+        "Tobias's velnac holds at most 9 beads, Irene says.",
+        "At full capacity Tobias's velnac holds 13 beads.",
+        "How many beads can Irene's velnac hold at most?",
+        "How many beads can Tobias's velnac hold at most?",
+        "How many beads can a velnac hold at most?"
+      ]
+    },
+    {
+      "name": "tirbel",
+      "unit": "marbles",
+      "people": [
+        "Hugo",
+        "Leah"
+      ],
+      "limits": [
+        14,
+        5
+      ],
+      "turns": [
+        "That Hugo's tirbel has a maximum capacity of 14 marbles is something I can confirm.",
+        "That Hugo's tirbel has a maximum capacity of 14 marbles is something I flatly deny.",
+        "The maximum for Hugo's tirbel, according to Leah, is 14 marbles.",
+        "According to Hugo, the maximum for Leah's tirbel is 14 marbles.",
+        "Leah's tirbel has a maximum capacity of 5 marbles.",
+        "What's the maximum number of marbles that fit in Hugo's tirbel?",
+        "What's the maximum number of marbles that fit in Leah's tirbel?",
+        "What's the maximum number of marbles that fit in a tirbel?"
+      ]
+    },
+    {
+      "name": "gromik",
+      "unit": "shells",
+      "people": [
+        "Amelia",
+        "Rupert"
+      ],
+      "limits": [
+        6,
+        17
+      ],
+      "turns": [
+        "I'm convinced the most you can fit in Amelia's gromik is 6 shells.",
+        "I reject the claim that the most you can fit in Amelia's gromik is 6 shells.",
+        "Rupert tells me the most that will fit in Amelia's gromik is 6 shells.",
+        "The most that will fit in Rupert's gromik, Amelia tells me, is 6 shells.",
+        "Rupert's gromik can take a maximum of 17 shells.",
+        "How many shells will fit in Amelia's gromik when it's packed full?",
+        "How many shells will fit in Rupert's gromik when it's packed full?",
+        "How many shells will fit in a gromik when it's packed full?"
+      ]
+    },
+    {
+      "name": "padrel",
+      "unit": "buttons",
+      "people": [
+        "Lucas",
+        "Vera"
+      ],
+      "limits": [
+        18,
+        8
+      ],
+      "turns": [
+        "As far as I'm concerned, it's true that Lucas's padrel tops out at 18 buttons.",
+        "As far as I'm concerned, it's false that Lucas's padrel tops out at 18 buttons.",
+        "Lucas's padrel has room for a maximum of 18 buttons, says Vera.",
+        "Lucas says Vera's padrel has room for a maximum of 18 buttons.",
+        "The limit on Vera's padrel is 8 buttons.",
+        "How many buttons does Lucas's padrel have room for at most?",
+        "How many buttons does Vera's padrel have room for at most?",
+        "How many buttons does a padrel have room for at most?"
+      ]
+    },
+    {
+      "name": "nolvik",
+      "unit": "pebbles",
+      "people": [
+        "Rina",
+        "Omar"
+      ],
+      "limits": [
+        11,
+        16
+      ],
+      "turns": [
+        "I stand by the statement that Rina's nolvik holds a maximum of 11 pebbles.",
+        "I dispute the statement that Rina's nolvik holds a maximum of 11 pebbles.",
+        "Omar's best guess is that Rina's nolvik holds a maximum of 11 pebbles.",
+        "Omar's nolvik holds a maximum of 11 pebbles, or so Rina guesses.",
+        "Exactly 16 pebbles fit in Omar's nolvik at full capacity.",
+        "What is the capacity of Rina's nolvik in pebbles?",
+        "What is the capacity of Omar's nolvik in pebbles?",
+        "What is the capacity of a nolvik in pebbles?"
+      ]
+    },
+    {
+      "name": "furden",
+      "unit": "bolts",
+      "people": [
+        "George",
+        "Naomi"
+      ],
+      "limits": [
+        4,
+        12
+      ],
+      "turns": [
+        "I say it's true that the absolute limit for George's furden is 4 bolts.",
+        "I say it's untrue that the absolute limit for George's furden is 4 bolts.",
+        "The absolute limit for George's furden is 4 bolts, Naomi thinks, though she's unsure.",
+        "George thinks, though he's unsure, that the absolute limit for Naomi's furden is 4 bolts.",
+        "Naomi's furden holds up to 12 bolts.",
+        "What's the greatest number of bolts George's furden can hold?",
+        "What's the greatest number of bolts Naomi's furden can hold?",
+        "What's the greatest number of bolts a furden can hold?"
+      ]
+    },
+    {
+      "name": "mawret",
+      "unit": "coins",
+      "people": [
+        "Elena",
+        "Derek"
+      ],
+      "limits": [
+        15,
+        7
+      ],
+      "turns": [
+        "I'm sure that 15 coins are the most Elena's mawret can hold.",
+        "I'm unsure whether 15 coins are the most Elena's mawret can hold.",
+        "Derek tentatively believes that 15 coins are the most Elena's mawret can hold.",
+        "The most Derek's mawret can hold is 15 coins, in Elena's tentative opinion.",
+        "Derek's mawret has a capacity of 7 coins.",
+        "How many coins would it take to fill Elena's mawret to capacity?",
+        "How many coins would it take to fill Derek's mawret to capacity?",
+        "How many coins would it take to fill a mawret to capacity?"
+      ]
+    },
+    {
+      "name": "zelpon",
+      "unit": "tiles",
+      "people": [
+        "Jonah",
+        "Alice"
+      ],
+      "limits": [
+        10,
+        3
+      ],
+      "turns": [
+        "On the question of whether Jonah's zelpon takes a maximum of 10 tiles, my answer is yes.",
+        "On the question of whether Jonah's zelpon takes a maximum of 10 tiles, I'm undecided.",
+        "Jonah's zelpon takes a maximum of 10 tiles, Alice suspects, but she's far from certain.",
+        "Jonah suspects, but is far from certain, that Alice's zelpon takes a maximum of 10 tiles.",
+        "The most you can put in Alice's zelpon is 3 tiles.",
+        "How many tiles can you put in Jonah's zelpon before it's full?",
+        "How many tiles can you put in Alice's zelpon before it's full?",
+        "How many tiles can you put in a zelpon before it's full?"
+      ]
+    },
+    {
+      "name": "bervik",
+      "unit": "pins",
+      "people": [
+        "Nora",
+        "Edwin"
+      ],
+      "limits": [
+        19,
+        11
+      ],
+      "turns": [
+        "I know for a fact that Nora's bervik has a limit of 19 pins.",
+        "I don't know whether Nora's bervik has a limit of 19 pins.",
+        "Edwin reports that the limit for Nora's bervik might be 19 pins.",
+        "The limit for Edwin's bervik might be 19 pins, Nora reports.",
+        "Edwin's bervik tops out at 11 pins.",
+        "What's the upper limit on how many pins Nora's bervik can take?",
+        "What's the upper limit on how many pins Edwin's bervik can take?",
+        "What's the upper limit on how many pins a bervik can take?"
+      ]
+    },
+    {
+      "name": "lodrin",
+      "unit": "rings",
+      "people": [
+        "Henry",
+        "Sofia"
+      ],
+      "limits": [
+        8,
+        14
+      ],
+      "turns": [
+        "I have no doubt that Henry's lodrin has a maximum capacity of 8 rings.",
+        "I have some doubts about whether Henry's lodrin has a maximum capacity of 8 rings.",
+        "Henry's lodrin, Sofia says, could have a maximum capacity of 8 rings.",
+        "Henry says that Sofia's lodrin could have a maximum capacity of 8 rings.",
+        "Sofia's lodrin fits a maximum of 14 rings.",
+        "How many rings fit in Henry's lodrin at full capacity?",
+        "How many rings fit in Sofia's lodrin at full capacity?",
+        "How many rings fit in a lodrin at full capacity?"
+      ]
+    },
+    {
+      "name": "quorlet",
+      "unit": "spools",
+      "people": [
+        "Maya",
+        "Colin"
+      ],
+      "limits": [
+        5,
+        18
+      ],
+      "turns": [
+        "I believe it's correct to put the capacity of Maya's quorlet at exactly 5 spools.",
+        "I'm uncertain whether it's correct to put the capacity of Maya's quorlet at exactly 5 spools.",
+        "Colin tells me there's a chance that 5 spools is the limit for Maya's quorlet.",
+        "There's a chance that 5 spools is the limit for Colin's quorlet, Maya tells me.",
+        "Colin's quorlet has space for at most 18 spools.",
+        "What's the most you can fit in Maya's quorlet, measured in spools?",
+        "What's the most you can fit in Colin's quorlet, measured in spools?",
+        "What's the most you can fit in a quorlet, measured in spools?"
+      ]
+    },
+    {
+      "name": "drimack",
+      "unit": "corks",
+      "people": [
+        "Nathan",
+        "Diana"
+      ],
+      "limits": [
+        13,
+        6
+      ],
+      "turns": [
+        "I can vouch for the claim that Nathan's drimack fits exactly 13 corks when full.",
+        "I'm on the fence about the claim that Nathan's drimack fits exactly 13 corks when full.",
+        "The maximum number of corks that fit in Nathan's drimack may be 13, according to Diana.",
+        "According to Nathan, the maximum number of corks that fit in Diana's drimack may be 13.",
+        "When full, Diana's drimack contains 6 corks.",
+        "How many corks can Nathan's drimack accommodate at most?",
+        "How many corks can Diana's drimack accommodate at most?",
+        "How many corks can a drimack accommodate at most?"
+      ]
+    }
+  ],
+  "at": [
+    {
+      "name": "zavil",
+      "unit": "apples",
+      "people": [
+        "Nora",
+        "Ben"
+      ],
+      "limits": [
+        9,
+        5
+      ],
+      "turns": [
+        "It's true that Nora's zavil holds exactly 9 apples.",
+        "It's false that Nora's zavil holds exactly 9 apples.",
+        "Nora's zavil holds exactly 9 apples, according to Ben.",
+        "Nora says Ben's zavil holds exactly 9 apples.",
+        "Ben's zavil holds exactly 5 apples.",
+        "How many apples can Nora's zavil hold?",
+        "How many apples can Ben's zavil hold?",
+        "How many apples can a zavil hold?"
+      ]
+    },
+    {
+      "name": "zembo",
+      "unit": "pencils",
+      "people": [
+        "Ravi",
+        "Iris"
+      ],
+      "limits": [
+        14,
+        11
+      ],
+      "turns": [
+        "I agree with the claim that Ravi's zembo has room for exactly 14 pencils.",
+        "I disagree with the claim that Ravi's zembo has room for exactly 14 pencils.",
+        "Iris reports that Ravi's zembo has room for exactly 14 pencils.",
+        "Iris's zembo has room for exactly 14 pencils, Ravi reports.",
+        "Exactly 11 pencils fit in Iris's zembo.",
+        "How many pencils fit in Ravi's zembo?",
+        "How many pencils fit in Iris's zembo?",
+        "How many pencils fit in a zembo?"
+      ]
+    },
+    {
+      "name": "zupel",
+      "unit": "bottles",
+      "people": [
+        "Alice",
+        "Hugo"
+      ],
+      "limits": [
+        6,
+        8
+      ],
+      "turns": [
+        "The claim that Alice's zupel holds exactly 6 bottles is correct.",
+        "The claim that Alice's zupel holds exactly 6 bottles is incorrect.",
+        "According to Hugo, exactly 6 bottles fit in Alice's zupel.",
+        "Exactly 6 bottles fit in Hugo's zupel, according to Alice.",
+        "Hugo's zupel has space for exactly 8 bottles.",
+        "How many bottles does Alice's zupel hold?",
+        "How many bottles does Hugo's zupel hold?",
+        "How many bottles does a zupel hold?"
+      ]
+    },
+    {
+      "name": "zondel",
+      "unit": "books",
+      "people": [
+        "Caleb",
+        "Maya"
+      ],
+      "limits": [
+        12,
+        17
+      ],
+      "turns": [
+        "Yes, Caleb's zondel holds exactly 12 books.",
+        "No, Caleb's zondel does not hold exactly 12 books.",
+        "\"Caleb's zondel holds exactly 12 books,\" Maya says.",
+        "Caleb says, \"Maya's zondel holds exactly 12 books.\"",
+        "Maya's zondel can hold exactly 17 books.",
+        "How many books can Caleb's zondel fit?",
+        "How many books can Maya's zondel fit?",
+        "How many books can a zondel fit?"
+      ]
+    },
+    {
+      "name": "zeflin",
+      "unit": "coins",
+      "people": [
+        "Sofia",
+        "Owen"
+      ],
+      "limits": [
+        18,
+        13
+      ],
+      "turns": [
+        "I confirm the claim that exactly 18 coins fit in Sofia's zeflin.",
+        "I reject the claim that exactly 18 coins fit in Sofia's zeflin.",
+        "Owen suspects that Sofia's zeflin holds exactly 18 coins.",
+        "Owen's zeflin holds exactly 18 coins, or so Sofia suspects.",
+        "There's room in Owen's zeflin for exactly 13 coins.",
+        "How many coins will Sofia's zeflin hold?",
+        "How many coins will Owen's zeflin hold?",
+        "How many coins will a zeflin hold?"
+      ]
+    },
+    {
+      "name": "zarnet",
+      "unit": "cups",
+      "people": [
+        "Eli",
+        "Grace"
+      ],
+      "limits": [
+        4,
+        7
+      ],
+      "turns": [
+        "It's right to say that Eli's zarnet has space for exactly 4 cups.",
+        "It's wrong to say that Eli's zarnet has space for exactly 4 cups.",
+        "\"Eli's zarnet has space for exactly 4 cups,\" Grace guesses.",
+        "Eli guesses that Grace's zarnet has space for exactly 4 cups.",
+        "Grace's zarnet holds exactly 7 cups.",
+        "How many cups can you fit in Eli's zarnet?",
+        "How many cups can you fit in Grace's zarnet?",
+        "How many cups can you fit in a zarnet?"
+      ]
+    },
+    {
+      "name": "zimber",
+      "unit": "oranges",
+      "people": [
+        "Ruby",
+        "Leon"
+      ],
+      "limits": [
+        10,
+        6
+      ],
+      "turns": [
+        "I'm sure Ruby's zimber holds exactly 10 oranges.",
+        "I'm not sure Ruby's zimber holds exactly 10 oranges.",
+        "Leon thinks Ruby's zimber holds exactly 10 oranges but isn't sure.",
+        "Leon's zimber holds exactly 10 oranges, Ruby thinks, though she isn't sure.",
+        "Exactly 6 oranges will fit in Leon's zimber.",
+        "How many oranges does Ruby's zimber have room for?",
+        "How many oranges does Leon's zimber have room for?",
+        "How many oranges does a zimber have room for?"
+      ]
+    },
+    {
+      "name": "zolven",
+      "unit": "marbles",
+      "people": [
+        "Theo",
+        "Lena"
+      ],
+      "limits": [
+        20,
+        16
+      ],
+      "turns": [
+        "I am certain that exactly 20 marbles fit inside Theo's zolven.",
+        "I am uncertain whether exactly 20 marbles fit inside Theo's zolven.",
+        "Exactly 20 marbles fit inside Theo's zolven, by Lena's best guess.",
+        "Theo's best guess is that exactly 20 marbles fit inside Lena's zolven.",
+        "Lena's zolven holds exactly 16 marbles.",
+        "How many marbles fit inside Theo's zolven?",
+        "How many marbles fit inside Lena's zolven?",
+        "How many marbles fit inside a zolven?"
+      ]
+    },
+    {
+      "name": "zebrik",
+      "unit": "plates",
+      "people": [
+        "Jade",
+        "Sam"
+      ],
+      "limits": [
+        8,
+        4
+      ],
+      "turns": [
+        "Jade's zebrik definitely holds exactly 8 plates.",
+        "Maybe Jade's zebrik holds exactly 8 plates.",
+        "Sam says that Jade's zebrik might hold exactly 8 plates.",
+        "Sam's zebrik might hold exactly 8 plates, Jade says.",
+        "Sam's zebrik has room for exactly 4 plates.",
+        "How many plates can you put in Jade's zebrik?",
+        "How many plates can you put in Sam's zebrik?",
+        "How many plates can you put in a zebrik?"
+      ]
+    },
+    {
+      "name": "zunlo",
+      "unit": "cans",
+      "people": [
+        "Malik",
+        "Eva"
+      ],
+      "limits": [
+        15,
+        12
+      ],
+      "turns": [
+        "It's clear to me that Malik's zunlo holds exactly 15 cans.",
+        "It's unclear to me whether Malik's zunlo holds exactly 15 cans.",
+        "Malik's zunlo may have room for exactly 15 cans, according to Eva.",
+        "Malik says Eva's zunlo may have room for exactly 15 cans.",
+        "Eva's zunlo fits exactly 12 cans.",
+        "How many cans will fit in Malik's zunlo?",
+        "How many cans will fit in Eva's zunlo?",
+        "How many cans will fit in a zunlo?"
+      ]
+    },
+    {
+      "name": "zovek",
+      "unit": "eggs",
+      "people": [
+        "June",
+        "Felix"
+      ],
+      "limits": [
+        16,
+        10
+      ],
+      "turns": [
+        "I know June's zovek has room for exactly 16 eggs.",
+        "I don't know whether June's zovek has room for exactly 16 eggs.",
+        "According to Felix, it's possible that June's zovek holds exactly 16 eggs.",
+        "It's possible that Felix's zovek holds exactly 16 eggs, according to June.",
+        "Felix's zovek can carry exactly 10 eggs.",
+        "How many eggs can June's zovek carry?",
+        "How many eggs can Felix's zovek carry?",
+        "How many eggs can a zovek carry?"
+      ]
+    },
+    {
+      "name": "zindle",
+      "unit": "pears",
+      "people": [
+        "Andre",
+        "Lucy"
+      ],
+      "limits": [
+        7,
+        3
+      ],
+      "turns": [
+        "I'm confident that Andre's zindle holds exactly 7 pears.",
+        "I'm unsure whether Andre's zindle holds exactly 7 pears.",
+        "\"Andre's zindle might hold exactly 7 pears,\" Lucy says.",
+        "Andre says, \"Lucy's zindle might hold exactly 7 pears.\"",
+        "Lucy's zindle can hold exactly 3 pears.",
+        "How many pears can fit inside Andre's zindle?",
+        "How many pears can fit inside Lucy's zindle?",
+        "How many pears can fit inside a zindle?"
+      ]
+    }
+  ]
+}

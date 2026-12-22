@@ -100,3 +100,12 @@ historical comparison without those additions for consistency.
 Require successful setup before crediting a second-owner-first
 probe. Count overlap separately for the available pools and each
 actual training schedule. Never drop a case due to model errors.
+
+## Decision
+
+All forecasts held. [Balanced](../DESIGN-balanced-stance.md)
+reached 8 direct pairs versus 1 and 1. It improved on replay
+for all three seeds, reached 17 speaker pairs and completed
+55 branches versus 46 for replay. Both failed retention.
+Keep full. The additional intermediate check found one more
+lost denial in AG6, bringing the balanced failure count to 252.

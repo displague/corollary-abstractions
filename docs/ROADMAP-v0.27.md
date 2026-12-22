@@ -106,16 +106,20 @@ weights. Keep the standard readers unchanged.
 AP/AQ both combined and supported completed 59 branches versus
 48 for full. Checking dissent restored an earlier answer in AG12.
 Both policies turned a denial into an unsupported dispute on AP5.
-The gate kept full. The
-individual votes and their panel each failed all 12 one-word
+The gate kept full. The individual votes and their panel each
+failed all 12 one-word
 stance pairs. Among 268,224 encoded training inputs, none of
 the nine visible positive words occurred in a direct individual
 assertion.
 
-**Next.** Compare balanced exposure to the same proposition under
-different speakers, polarity and certainty. Keep the older readers
-frozen as controls. Hold out new words and sentence structures and
-require that both adoption and rejection work on matched turns.
+**Balanced training tested, replacement declined.** On
+[AS/AT](DESIGN-balanced-stance.md), exact endorsement pairs
+rose from 1 to 8/24, speaker pairs from 13 to 17 and complete
+branches from 47 to 55/96. Both continuations caused unsupported
+attributions in 112/120 earlier AL/AM sessions versus one.
+
+**Next.** Test whether distillation or limiting which weights
+change can preserve old decisions without losing the new gains.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.
 
