@@ -187,8 +187,9 @@ ones. The same nonexistent speaker appeared in all five systems.
 plus the replay vocabulary raised the input ceiling from
 64 to 92/96. Exact spelling preserved every distinction.
 
-**Next.** Test whether a small reader can use repeated
-unknown words and a frozen English representation. Require
+**Next.** [Test whether a small reader can use repeated
+unknown words](adr/0067-repeated-labels.md) and a frozen
+English representation. Require
 new expressions and vocabulary with separate chat scoring.
 Keep checking speaker swaps.
 Test question references across a wider range of modifiers
