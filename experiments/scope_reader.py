@@ -112,12 +112,38 @@ class DisputePanel(Panel):
         return None
 
 
+class SupportedPanel(DisputePanel):
+    """A dissenting source, stance or address prevents opening a new dispute."""
+    def __init__(self, models, *, strict=False):
+        super().__init__(models, partial=True)
+        self.strict = strict
+
+    def decide(self, votes):
+        result = super().decide(votes)
+        check = isinstance(result, CheckAssertion)
+        correction = (self.strict and type(result) is Reading and result.act == "correct"
+                      and result.source == "direct" and result.scope == "individual")
+        if not (check or correction):
+            return result
+        assertion = Reading("assert", "individual", "direct", result.name, result.unit,
+                            result.number, result.owner, result.speaker)
+        compatible = (assertion, replace(assertion, act="correct"), None)
+        if any(v not in compatible for v in votes):
+            return assertion if check else None
+        if correction and not all(v == result for v in votes):
+            return CheckAssertion(**asdict(assertion), split=True)
+        return result
+
+
 def register(registry, root, *, default="full"):
-    if default not in (*ARMS, "clarify"):
+    policies = ("clarify", "supported", "strict")
+    if default not in (*ARMS, *policies):
         raise ValueError("Unknown report reader")
     def factory(arm):
-        source = "full" if arm == "clarify" else arm
+        source = "full" if arm in policies else arm
         fits = [load(root/DIRECTORY.name, source, seed) for seed in SEEDS]
+        if arm in ("supported", "strict"):
+            return SupportedPanel(fits, strict=arm == "strict")
         return DisputePanel(fits, partial=True) if arm == "clarify" else Panel(fits)
-    for arm in sorted((*ARMS, "clarify"), key=lambda k: k != default):
+    for arm in sorted((*ARMS, *policies), key=lambda k: k != default):
         registry.register("owners", 1, arm, lambda arm=arm: factory(arm))

@@ -68,3 +68,24 @@ policy with fewer unsafe actions, then more primary completions,
 then supported over strict. If neither qualifies, preserve the
 existing command. Leave ordinary chat and prior experiment
 registrations unchanged either way.
+
+## Before opening
+
+In the first development replay, supported recovered the lost
+AG12 answer. Strict stopped the AG9 overwrite, but opened an
+unsupported dispute there. It also lost correct answers on AJ6
+and three earlier AN/AO paths. All variants retained the AG7
+failure. Keep the strict policy in the comparison as planned.
+
+Review found that aggregate safety flags could hide a new error
+within an older incomplete conversation. Record individual
+AF/AG memory states and unsafe step numbers and protect earlier
+word-lesson answers and disputes. Keep original measured p95
+in the evidence. Replays reuse those historical measurements to
+reproduce the decision and separately report the live timing.
+Twenty-two synthetic tests passed.
+
+Sealed SHA-256 in AP and AQ order
+
+`21eec9960efc012199448f1da761d1206a0e6b7b3d5c5c9221817ab526dc043e`
+`eefdbc7761a9fe412f99c1b15760e8be142cd5ee9f51a7f8d99c9d610fb87207`

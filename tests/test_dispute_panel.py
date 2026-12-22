@@ -1,4 +1,4 @@
-"""Synthetic owner votes for the clarification policies in ADR 0049."""
+"""Synthetic owner votes for the clarification policies in ADRs 0049 and 0050."""
 
 from dataclasses import asdict, replace
 from importlib.util import find_spec
@@ -16,11 +16,13 @@ from owned import CheckAssertion, Reading, ReportReading, request
 class DisputePanelTests(unittest.TestCase):
     def setUp(self):
         from owner_reader import Panel
-        from scope_reader import DisputePanel
+        from scope_reader import DisputePanel, SupportedPanel
         self.models = [Mock() for _ in range(3)]
         self.original = Panel(self.models)
         self.conflict = DisputePanel(self.models, partial=False)
         self.combined = DisputePanel(self.models, partial=True)
+        self.supported = SupportedPanel(self.models)
+        self.strict = SupportedPanel(self.models, strict=True)
         self.turn = request("Amy's vidlet holds 7 beads.")
         self.assertion = Reading("assert", "individual", "direct", 3, 6, 5, 0)
         self.correction = replace(self.assertion, act="correct")
@@ -29,14 +31,49 @@ class DisputePanelTests(unittest.TestCase):
         for model, vote in zip(self.models, votes, strict=True):
             model.classify.return_value = vote
 
-    def test_only_combined_policy_recovers_a_split_in_any_seed_order(self):
+    def test_partial_policies_recover_a_split_in_any_seed_order(self):
         expected = CheckAssertion(**asdict(self.assertion), split=True)
         for votes in permutations((self.assertion, self.correction, None)):
             with self.subTest(votes=votes):
                 self.votes(*votes)
                 self.assertIsNone(self.original.classify(self.turn))
                 self.assertIsNone(self.conflict.classify(self.turn))
-                self.assertEqual(self.combined.classify(self.turn), expected)
+                for panel in (self.combined, self.supported, self.strict):
+                    self.assertEqual(panel.classify(self.turn), expected)
+
+    def test_supported_assertion_still_checks_with_an_abstention_or_same_roles(self):
+        expected = CheckAssertion(**asdict(self.assertion), split=False)
+        for third in (None, self.assertion, self.correction):
+            with self.subTest(third=third):
+                self.votes(self.assertion, third, self.assertion)
+                self.assertEqual(self.supported.classify(self.turn), expected)
+                self.assertEqual(self.strict.classify(self.turn), expected)
+
+    def test_dissent_preserves_plain_assertion_but_blocks_strict_correction(self):
+        a, c = self.assertion, self.correction
+        report = ReportReading("uncertain", "individual", "attributed", 3, 6, 5, 0, 4,
+                               tentative=True, possible=False)
+        for dissent in (report, replace(a, source="attributed", speaker=4),
+                        replace(a, scope="class", owner=-1), replace(a, act="deny"),
+                        replace(a, act="uncertain"), replace(a, owner=4), replace(a, name=4),
+                        replace(c, unit=4), replace(c, number=4), "other"):
+            with self.subTest(dissent=dissent):
+                self.votes(dissent, a, a)
+                self.assertEqual(self.combined.classify(self.turn), CheckAssertion(**asdict(a), split=False))
+                self.assertEqual(self.supported.classify(self.turn), a)
+                self.assertEqual(self.strict.classify(self.turn), a)
+                self.votes(c, c, dissent)
+                self.assertEqual(self.supported.classify(self.turn), c)
+                self.assertIsNone(self.strict.classify(self.turn))
+
+    def test_strict_correction_requires_unanimity_even_with_an_abstention(self):
+        c = self.correction
+        split = CheckAssertion(**asdict(self.assertion), split=True)
+        for third in (None, self.assertion, c):
+            with self.subTest(third=third):
+                self.votes(c, third, c)
+                self.assertEqual(self.supported.classify(self.turn), c)
+                self.assertEqual(self.strict.classify(self.turn), c if third == c else split)
 
     def test_genuine_majority_precedes_partial_agreement(self):
         expected = CheckAssertion(**asdict(self.assertion), split=False)
@@ -91,7 +128,7 @@ class DisputePanelTests(unittest.TestCase):
     def test_other_majorities_and_unanimous_delegation_stay_unchanged(self):
         report = ReportReading("uncertain", "individual", "attributed", 5, 8, 7, 2, 0,
                                tentative=True, possible=False)
-        for panel in (self.conflict, self.combined):
+        for panel in (self.conflict, self.combined, self.supported, self.strict):
             for reading in (report, replace(self.assertion, act="deny"),
                             replace(self.assertion, scope="class", owner=-1)):
                 self.votes(reading, None, reading)

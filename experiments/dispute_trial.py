@@ -23,6 +23,7 @@ CASES = ROOT/"dispute_cases.json"
 REPORT = ROOT/"dispute_trial.json"
 BRANCHES = ("conflict", "edit", "denial", "uncertain", "reported", "reversed")
 RESOLUTIONS = {"new": 8, "original": 12}
+DEFAULT_FLAGS = {"an": (False, False), "ao": (True, True)}
 
 
 def events(c, flags):
@@ -40,8 +41,8 @@ def events(c, flags):
             for (act, owner, speaker, n), text in zip(fields, c["turns"], strict=True)]
 
 
-def audit(groups, vocab):
-    if set(groups) != {"an", "ao"} or any(len(g) != 8 for g in groups.values()):
+def audit(groups, vocab, labels=DEFAULT_FLAGS):
+    if set(groups) != set(labels) or any(len(g) != 8 for g in groups.values()):
         raise ValueError("Incomplete test")
     terms = set()
     data = training()
@@ -56,7 +57,7 @@ def audit(groups, vocab):
             terms.add(c["name"])
             totals["known_terms"] += c["name"] in vocab
             totals["known_people"] += sum(w.lower() in vocab for w in c["people"])
-            targets = events(c, (key == "ao",)*2)
+            targets = events(c, labels[key])
             for i, f in enumerate(targets):
                 supplied(f)
                 t = request(f.text)
@@ -222,10 +223,10 @@ def branch(make, model, targets, flags, choice, counts, times, resolution=None):
     return dict(complete=complete, outcomes=outcomes, intervention=intervention, steps=steps)
 
 
-def evaluate_cases(make, model, groups, keep):
+def evaluate_cases(make, model, groups, keep, labels=DEFAULT_FLAGS):
     result, times = {}, []
     for key, cases in groups.items():
-        flags = (key == "ao",)*2
+        flags = labels[key]
         stats = {k: Counter() for k in (*BRANCHES, *RESOLUTIONS)}
         totals = Counter()
         rows = []
