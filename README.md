@@ -22,6 +22,13 @@ every public answer and cut median reply time from about 8 ms
 to 0.62 ms. The [comparison](docs/adr/0089-native-quantity.md)
 counts unanswered questions too.
 
+**Where it struggles.** Try asking both how many plums you picked
+over two days and how many fewer you picked on Friday, given 24
+on Friday and 57 on Saturday. The [experimental readers](docs/blog/the-second-basket.md)
+still fail to answer both questions reliably. On 1,750 public
+questions plain chat got 517 right, including 500 typed expressions.
+See [the four tasks and a fresh comparison](docs/RELEASE-v0.28.0.md).
+
 **Teach it a rule offline.** For this experiment, install the
 [role checkpoints and local English lookup](docs/CHECKPOINTS-v0.27.0.md#local-setup).
 The lookup requires separate access to a pinned language sample.
@@ -73,8 +80,9 @@ WordNet](docs/adr/0078-speaker-listener.md#reproduce), try
 it.” Swap “whispered” and “overheard”. Ask “Why?” to see your words.
 This mode completed 20 of 48 reversal pairs in one study and
 [12 of 48 in a second](docs/adr/0079-verb-alignment.md).
-It can miss negation and confuse names. The participant fits are
-pending release. No Ollama is used. Add `--compare` to see
+It can miss negation and confuse names. Install the
+[participant fits and prerequisites](docs/CHECKPOINTS-v0.28.0.md).
+No Ollama is used. Add `--compare` to see
 possible WordNet categories behind a recognized report. The
 trace does not choose a word sense. See [what each option
 enables](docs/DESIGN-context-and-successors.md), the [reference
@@ -131,7 +139,7 @@ The first row gives 3 eggs per 12 cookies. That yields **16 eggs**,
 then **24 cookies** and **36 cookies**. You can change the numbers
 and restart chat without retraining. This preview can mistake a
 question about cost or time for a request to calculate a quantity.
-Check the units and the cited row. [What comes next](docs/ROADMAP-v0.28.md#3-external-knowledge-and-transfer).
+Check the units and the cited row. [What comes next](docs/ROADMAP-v0.29.md#3-external-knowledge-and-transfer).
 
 To try the tiny reference reader offline, run `python chat.py --compare`
 with the [reference checkpoints](docs/DESIGN-reference-context.md)
@@ -195,10 +203,16 @@ gh release download v0.26.0 --pattern "natural_reader_v2.pt" --dir experiments/r
 
 [What is connected and what is experimental](docs/NATURAL-QUESTIONS.md) ·
 [Conversation checks and limits](docs/CHAT-RESULTS.md) ·
-[Roadmap](docs/ROADMAP-v0.28.md)
+[Roadmap](docs/ROADMAP-v0.29.md)
 
 <details>
 <summary>Research results, model downloads and reproducible comparisons</summary>
+
+**[v0.28.0 · A faster answer to which question?](docs/RELEASE-v0.28.0.md)**
+Use the [four new archives](docs/CHECKPOINTS-v0.28.0.md) to replay
+57 individual fits including failed controls. The same 12,777
+statements across 27 corpora yield 975 typed twin groups and
+624 cross-discipline specialization edges.
 
 **[v0.27.0 · What should a conversation remember?](docs/RELEASE-v0.27.0.md)**
 The new chat and [four checkpoint archives](docs/CHECKPOINTS-v0.27.0.md)
@@ -206,7 +220,7 @@ support separate offline comparisons. In one test, 34 of 96 pairs
 passed. Only 16 passed with the two sentences in either order.
 [Why it mattered](docs/adr/0073-qualifier-order.md).
 
-**[Previous release · v0.26.0](docs/RELEASE-v0.26.0.md)** — on 32 fresh
+**[v0.26.0](docs/RELEASE-v0.26.0.md)** — on 32 fresh
 solvable questions the rules got 15 right and the model got 12–13.
 Both declined the eight unclear questions. Requiring agreement caught
 none of the model's errors. These are AI-authored questions. Inspect
@@ -217,7 +231,7 @@ the differences with `python experiments/compare_natural.py --show`.
 [Release test results](reports/test_gate_v026/runs.md) ·
 [Why the readers agreed on a wrong answer](docs/blog/when-two-readers-agree.md) ·
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
-[Next experiment](docs/ROADMAP-v0.28.md)
+[Next experiment](docs/ROADMAP-v0.29.md)
 
 ### Where does learning help?
 

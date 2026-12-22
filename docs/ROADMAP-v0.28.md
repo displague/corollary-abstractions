@@ -1,3 +1,14 @@
+> **Closed at [v0.28.0](RELEASE-v0.28.0.md).** See the
+> [two-release audit](TRIAGE-v0.28.md). §1 shipped reader reuse
+> and measured attribution failures. Its remaining controls precede
+> [§2](ROADMAP-v0.29.md#2-answer-the-question-that-was-asked).
+> §2 carries to [§1](ROADMAP-v0.29.md#1-check-the-conclusion-before-asking-for-clarification).
+> §3 shipped expressions and qualified native quantity inference.
+> Its language and transfer questions continue in §§2–3.
+> §4 carries independently to §4. §5 shipped checkpoints and
+> timing evidence. The release target remains open in §5 of the
+> [next roadmap](ROADMAP-v0.29.md).
+
 # Roadmap v0.28 — Whose claim is it, and what follows?
 
 [Previous release](RELEASE-v0.27.0.md) · [Audit](TRIAGE-v0.27.md) ·

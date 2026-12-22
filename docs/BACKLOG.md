@@ -3,7 +3,20 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
-## v0.28 construction and carryover
+## v0.29 construction and carryover
+
+- **Prerequisite for clarification.** Start with [explicit
+  commitments](DESIGN-what-follows.md), then build the
+  [two-owner test](DESIGN-whose-box.md). Vary the unrelated item
+  independently. A fixed rotation leaks when to ask. Count both
+  continuations of the actual question and keep negative snapshots
+  out of that score. Require independent wording before a language
+  claim. The [audit](TRIAGE-v0.28.md) keeps the earlier parks.
+- **After the next measured profile.** Keep the cheaper Python
+  comparison and [failed reset](adr/0089-native-quantity.md).
+  Recheck qualification, fallback and complete memory traces for
+  the next native component. Distinguish timing an eligible turn
+  from averaging in replies that never call the candidate.
 
 - **PARTIAL — learn the requested result.** [Complete annotations](adr/0091-requested-program.md)
   yielded four binary training questions and 386 two-step chains.
@@ -15,10 +28,6 @@ or commit history. Each item names the evidence that motivated it.
   reference (505 SVAMP, 9/24 complete fresh pairs). Verify
   provenance across related source families before adding data.
 
-- **SHIPPED — replace the measured chat bottleneck.** [Rust GRU](adr/0089-native-quantity.md)
-  reduced warm median replies about 13× on a qualified build.
-  Preserve the cheaper seeded Python control and the failed reset
-  replay. Keep loaded voters across resets, clear every problem.
 - **OPEN — what operation did the user ask for?** [Question units](adr/0090-requested-units.md)
   helped locate the noun but accepted the change in place of
   a balance. Independently vary opening stock, net, receipts and

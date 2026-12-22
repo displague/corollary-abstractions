@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — An arithmetic constraint can imitate understanding
+
+In the [question experiment](adr/0091-requested-program.md), the best
+lexical SVAMP score climbed from 147 to 276 after eliminating
+nonintegral or negative counts. A question-masked model reached
+278 by the same method. Every constrained reader supplied a number
+on all eight controls without a justified answer. Count only the
+gain above the matched restriction when judging use of language.
+
 ## December 22, 2026 UTC — A different question can still leak its length
 
 In the [requested-program study](adr/0091-requested-program.md),
