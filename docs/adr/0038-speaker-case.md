@@ -28,3 +28,16 @@ from false attribution on capitalized distractors. Test all three
 seeds, each with the same frozen rule panel, as well as a majority.
 This is a diagnostic, not permission to switch the chat default.
 Require separate retention, accuracy and cost evidence for promotion.
+
+Original T and U SHA-256 values, pinned before opening
+
+`bb3428e6e3d8a5b66c50ac30595e3813f99ae4fa38eb4a53e72fe1fe84a35f6c`
+`5b9e3eed84db91dc92034aebe2aa3a058c59198d580c329d0cfaed833c0b8902`.
+
+Before opening the two files, review found that the initial version
+could mark a leading quotation mark as uppercase. Corrected this
+by requiring an alphabetic word and refitted both arms separately.
+The old scratch fits were excluded without testing them. The final
+development comparison on R/S reads 15, 19 and 20 named reports
+for source, folded and cased. Both new panels prevent all seven
+named writes. The case advantage here is only one example.

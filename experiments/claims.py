@@ -13,6 +13,7 @@ OPS = ("other", *CONDITIONS)
 class Request(Utterance):
     name: str
     unit: str
+    capitals: tuple[bool, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,9 @@ class Interpretation:
 
 def register(registry, results, *, default="paired"):
     def factory(name):
+        if name in ("cased", "folded"):
+            from claim_case import RolePanel
+            return RolePanel(results, name)
         if name == "source":
             from claim_source import Checked
             return Checked(results)
@@ -43,7 +47,8 @@ def register(registry, results, *, default="paired"):
         arm = name if name in ("plain", "pool") else "marked"
         return Panel(results / folder, arm)
 
-    names = ("initial", "paired", "plain", "pool", "units", "context", "agreement", "source")
+    names = ("initial", "paired", "plain", "pool", "units", "context", "agreement", "source",
+             "cased", "folded")
     if default not in names:
         raise ValueError("Unknown claim reader")
     for name in sorted(names, key=lambda n: n != default):

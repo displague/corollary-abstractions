@@ -216,12 +216,21 @@ class SpeakerVoteTests(unittest.TestCase):
 
 
 class ClaimBindingTests(unittest.TestCase):
+    def test_case_follows_original_tokens_and_never_shifts_addresses(self):
+        from concepts import capitals, tokenize
+        line = "I hear Leo’s bin is Full."
+        words = tokenize(line)
+        self.assertEqual(words, ("i", "hear", "leo", "'", "s", "bin", "is", "full", "."))
+        self.assertEqual([i for i, value in enumerate(capitals(line, words)) if value], [0, 2, 7])
+        self.assertEqual(capitals(line.lower(), words), (False,) * len(words))
+        self.assertEqual(capitals(line, words[:-1]), (False,) * (len(words)-1))
+
     def test_shadow_sources_leave_the_default_alone(self):
         from claims import register
         from reader_registry import Registry
         registry = Registry()
         register(registry, Path("."))
-        for name in ("context", "units", "agreement", "source"):
+        for name in ("context", "units", "agreement", "source", "cased", "folded"):
             self.assertEqual(registry.bind("claims", 1, name=name).name, name)
         self.assertEqual(registry.bind("claims", 1).name, "paired")
         with self.assertRaises(ValueError):

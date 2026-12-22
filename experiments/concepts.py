@@ -28,8 +28,19 @@ class Request:
     contents: str | None
 
 
+_TOKENS = r"[a-z]+|[0-9]+|[^\w\s]"
+
+
 def tokenize(text):
-    return tuple(re.findall(r"[a-z]+|[0-9]+|[^\w\s]", text.casefold().replace("’", "'")))
+    return tuple(re.findall(_TOKENS, text.casefold().replace("’", "'")))
+
+
+def capitals(text, tokens):
+    """Preserve orthography only if it aligns with the existing addresses."""
+    words = re.findall(_TOKENS, text.replace("’", "'"), flags=re.I)
+    if tuple(w.casefold() for w in words) != tokens:
+        return (False,) * len(tokens)
+    return tuple(w[0].isupper() for w in words)
 
 
 def request(text, records, active):
@@ -124,7 +135,8 @@ class Store:
                 enabled = self.claims and self.claims.load() is not None
                 if enabled and len(names) == 1:
                     rec = self.records[names[0]]
-                    question = claims.Request(utterance.tokens, utterance.quantities, rec.name, rec.unit)
+                    question = claims.Request(utterance.tokens, utterance.quantities, rec.name, rec.unit,
+                                              capitals(text, utterance.tokens))
                     claim = self.claims.classify(question)
                     answer = claims.review(self.records, self.relations, question, claim, text)
                     if answer:
