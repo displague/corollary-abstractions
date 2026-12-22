@@ -1,0 +1,167 @@
+{
+  "schema": "design_direction_receipt.v1",
+  "cycle": "v0.28",
+  "status": "complete",
+  "brief_on_file": "reports/design-direction-v0.28-brief.txt",
+  "brief_sha256_canonical_lf": "63b93f2fb247f0b9c50e602d553852cab6341508d9baafdefefa0833617a24d0",
+  "enforced_isolation_mode": {
+    "channel": "Claude Code 2.1.330 headless, three independent empty non-Git working directories, fresh session per series and same ID resumed within each series.",
+    "flags": [
+      "--strict-mcp-config",
+      "--safe-mode",
+      "--restricted",
+      "--permission-mode dontAsk",
+      "--permission-prompts none",
+      "--disable-slash-commands",
+      "--tools \"\"",
+      "--disallowedTools covering file, shell, network, agent, notebook, skill and tool discovery"
+    ],
+    "limits": "Host tools existed but were disabled at the model interface. Inference and authentication require network access. Each round reported one turn and no permission denials."
+  },
+  "exclusion_cards": [
+    {
+      "card": 1,
+      "lines": [
+        "Forbidden territory, by boundary / mechanism / success. Disclose and replace any overlap.",
+        "Novel questions / executable relation sketches / answers against external tables",
+        "Generalizing a correction / stored structural differences / justified reuse in another topic",
+        "Structural transfer / topology with content removed / zero examples from new domain",
+        "Teaching a word / conversation as sole fact store / correct new use later",
+        "Logical truth / proof attached to answer / rejection of every invalid certificate"
+      ],
+      "sha256_canonical_lf_no_trailing_newline": "9e6256ad81c29af59b79f53b30c80cb62088721ced7d2097a19b629c0ad0e49e"
+    },
+    {
+      "card": 2,
+      "lines": [
+        "Also exclude all five territories below, including near overlaps. Replace any overlap in your own proposals.",
+        "Disagreement between readers / divergence graph / predict a later conflict",
+        "Reliance after errors / commitment budgets / resist another error",
+        "Unsettled questions / gaps in commitments / identify what remains unknowable",
+        "Observers / different attention to evidence / predict a third person's questions",
+        "Support / graph of dependencies / know what collapses when something is removed"
+      ],
+      "sha256_canonical_lf_no_trailing_newline": "e470762d1e5f58656ea01cc06f4d8df3029e6ecd3200e062e454ef948f6a107f"
+    }
+  ],
+  "notes": [
+    "Prompt hashes cover the UTF-8 standard input without a trailing newline. Round one of series one is the brief alone.",
+    "A separate availability check contained no research material."
+  ],
+  "series": [
+    {
+      "session_id": "999e9978-3413-4106-bcd2-53ac0cd5ce32",
+      "model": "claude-sonnet-4-6",
+      "number": 1,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-22T12:01:17.202875+00:00",
+          "prompt_sha256": "1eefa10647f126acd80c60dcc0d57e94cb0d7da2dbbf44e6370bc3866f9a7b07",
+          "start_utc": "2026-12-22T12:01:17.207452+00:00",
+          "end_utc": "2026-12-22T12:03:03.248125+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-22T12:03:22.249542+00:00",
+          "prompt_sha256": "020d76505623f63b0d5a63506dfa84fc416972b5bffd369b47be3802dcc31d00",
+          "start_utc": "2026-12-22T12:03:22.255221+00:00",
+          "end_utc": "2026-12-22T12:05:32.317169+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-22T12:05:53.098162+00:00",
+          "prompt_sha256": "01129c22c0bd1490b8d6a88de7d0d6dd667b73911fa3fcc00c810b139207dc92",
+          "start_utc": "2026-12-22T12:05:53.101547+00:00",
+          "end_utc": "2026-12-22T12:06:40.561435+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "70a8ef3f-d424-4a08-8cb0-826667225e38",
+      "model": "claude-sonnet-4-6",
+      "number": 2,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-22T12:03:22.253101+00:00",
+          "prompt_sha256": "30e1fee5ed4a201bfa6aa73345dd5f70f02ecdfcac37bc44c40497dcbc3610d2",
+          "start_utc": "2026-12-22T12:03:22.256574+00:00",
+          "end_utc": "2026-12-22T12:05:24.102245+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-22T12:05:40.625576+00:00",
+          "prompt_sha256": "9bc8e390107cbe51679752907038f9ffb9eee83d703cb928d533723527b9ee61",
+          "start_utc": "2026-12-22T12:05:40.629061+00:00",
+          "end_utc": "2026-12-22T12:07:46.522269+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-22T12:08:28.036016+00:00",
+          "prompt_sha256": "ba1064f6ac6e519e6d686e1d40d3c88b4c3fd7f1bb3bd54f61dd94c0dc8e826c",
+          "start_utc": "2026-12-22T12:08:28.039851+00:00",
+          "end_utc": "2026-12-22T12:09:35.372617+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "3818c3d6-f81b-44e7-9691-bc855f8ab5c1",
+      "model": "claude-sonnet-4-6",
+      "number": 3,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-22T12:05:40.643789+00:00",
+          "prompt_sha256": "3689ee9ab0a51588aa5ad0ec19230b9b2bf5cf797b232f070446daa23a9e5d56",
+          "start_utc": "2026-12-22T12:05:40.647183+00:00",
+          "end_utc": "2026-12-22T12:07:48.142902+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-22T12:08:28.035954+00:00",
+          "prompt_sha256": "53944c42d49450f8b0d3dcabb55617e276b73d348c97b7bdfa41b5ec6f5b7df8",
+          "start_utc": "2026-12-22T12:08:28.039849+00:00",
+          "end_utc": "2026-12-22T12:11:22.270188+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-22T12:11:34.092175+00:00",
+          "prompt_sha256": "ec368da9030ac9fbccac8016c8dc54609c38e7b65508dbf697cf8fc926e4c9da",
+          "start_utc": "2026-12-22T12:11:34.095248+00:00",
+          "end_utc": "2026-12-22T12:12:58.188269+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}
