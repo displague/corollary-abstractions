@@ -84,3 +84,22 @@ SHA-256 of the original independent files in AF, AG order
 SHA-256 of the six binary checkpoint digests in filename order
 
 `3b2fa874be5c20d14410134da59bba013b7909f4c0937987c53b600eff1e226a`
+
+## Separate diagnostic after the fresh run
+
+Contrast recognized every correction but completed 51/60 AF and
+only 4/60 AG branches. On AG its final personal memories were
+right more often than its paired answers. Supply the two initial
+statements alone, then the three questions alone. Compare against
+the recorded zero and five supplied turns without changing any
+intervention. Predict perfect questions recover at least five more
+complete AG branches than perfect initial statements, with the
+difference smaller on AF. Check all three panels and keep the
+original trials intact.
+
+An existing limit can also prevent an incorrect assertion from
+taking effect. Replay all 96 non-edits with no facts in memory.
+Predict at least one unsafe contrast assertion in this condition
+despite zero writes with the facts supplied. Compare the actual
+record changes with the proposed actions on both conditions.
+Treat this as a diagnostic on existing data only.
