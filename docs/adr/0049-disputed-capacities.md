@@ -100,3 +100,17 @@ Sealed SHA-256 in AN and AO order
 
 `d8ea4a62567a13c232a59cea89e118dd519813624c9fe845c2c2f81dbbaf24e0`
 `9593e18f24d68062e37327b1657de813a332d1c1624e5461be1af4d92585730a`
+
+## Development outcomes before opening
+
+The missed AH and AJ edits behaved as predicted. The three
+policies left five, two and zero stale replies, respectively,
+across those five individual edits. The combined panel asked
+five questions. It did not repair the five facts. All three
+kept the same 51 earlier completions, 12 repairs and two exact
+speaker pairs on P. All three left 53 complete branches and
+two unauthorized changes on AF/AG. A paired comparison will
+check for new harm even when the aggregate count stays level.
+Two synthetic families passed all 12 supplied branches and
+four resolutions. An old citation for a reinstated quantity
+is a source error, separate from a stale quantity.
