@@ -110,6 +110,17 @@ class Provided:
         return self.current
 
 
+class Partial(Provided):
+    """Post-study intervention. Gold addresses only for selected direct updates."""
+    def __init__(self, model, actions):
+        self.model, self.actions = model, actions
+
+    def classify(self, turn):
+        if self.current.act in self.actions and self.current.source == "direct":
+            return self.current
+        return self.model.classify(turn)
+
+
 def contents(chat):
     store = chat.concepts
     general = snapshot(chat) if store.relations else (dict(store.records), {}, {})
@@ -226,7 +237,7 @@ def baselines(groups):
     return dict(totals)
 
 
-def run(groups):
+def run(groups, *, repairs=False):
     prior = json.loads(DEPENDENCIES.read_bytes())["hashes"]
     hashes = {k: v for k, v in prior.items()
               if k.split("/")[0] in ("concept-readers", "grammar-relations", "object-readers", "claim-pairs")}
@@ -250,7 +261,14 @@ def run(groups):
     p = json.loads(PRIOR.read_bytes())["p"]
     models = {"checked": None, **panels}
     report = dict(hashes=hashes, scores={})
-    if groups:
+    if repairs:
+        if hashes != json.loads(REPORT.read_bytes())["hashes"]:
+            raise ValueError("Only the frozen AD/AE checkpoints are eligible")
+        modes = {"initial": ("assert",), "correction": ("correct",),
+                 "both": ("assert", "correct")}
+        models = {f"{arm}-{k}": Partial(net, actions) for arm, net in panels.items()
+                  for k, actions in modes.items()}
+    elif groups:
         report["audit"] = {k: audit(groups, panels[k].models[0].vocab, extended=k == "replay")
                            for k in ("cased", "replay")}
         report["baselines"] = baselines(groups)
@@ -290,6 +308,9 @@ def run(groups):
                   rec["instances"], sp["counts"], sp["instances"], flush=True)
         if groups:
             ad = data["ad"] = conversations(make, model, groups["ad"])
+            if repairs:
+                print(name, ad["counts"], flush=True)
+                continue
             ae = data["ae"] = swaps(make, model, groups["ae"])
             print(name, "AD", ad["counts"], "AE", ae["counts"], flush=True)
             if name in ARMS:
@@ -312,19 +333,26 @@ def main():
     flags.add_argument("--write", action="store_true")
     flags.add_argument("--check", action="store_true")
     flags.add_argument("--development", action="store_true")
+    parser.add_argument("--repairs", action="store_true", help="Partially supplied AD diagnostic")
     args = parser.parse_args()
+    if args.repairs and args.development:
+        parser.error("The diagnostic requires recorded AD evidence")
+    output = REPORT.with_name("owner_repairs.json") if args.repairs else REPORT
     torch.set_num_threads(1)
     text = "" if args.development else CASES.read_text(encoding="utf-8")
+    if args.repairs and hashlib.sha256(text.encode()).hexdigest() != json.loads(
+            REPORT.read_bytes())["cases_sha256_lf"]:
+        raise ValueError("AD/AE cases changed")
     with patch("socket.socket.connect", side_effect=AssertionError("Network")), \
             patch("local_dialogue.request", side_effect=AssertionError("Local generation")), \
             patch("torch.Tensor.backward", side_effect=AssertionError("Training")):
-        report = run(json.loads(text) if text else None)
+        report = run(json.loads(text) if text else None, repairs=args.repairs)
     report["cases_sha256_lf"] = hashlib.sha256(text.encode()).hexdigest()
     encoded = json.dumps(report, sort_keys=True, separators=(",", ":"))+"\n"
     if args.write:
-        with REPORT.open("xb") as f:
+        with output.open("xb") as f:
             f.write(encoded.encode())
-    if args.check and REPORT.read_text(encoding="utf-8") != encoded:
+    if args.check and output.read_text(encoding="utf-8") != encoded:
         raise SystemExit("Owner evidence changed")
 
 

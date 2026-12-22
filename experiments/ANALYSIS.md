@@ -1,3 +1,13 @@
+# December 22, 2026 UTC — Reported claims and personal limits
+
+In [AD and AE](results/owner_trial.json), the [cased reader](../docs/DESIGN-owners.md)
+reached 127/144 exact turns but only 2/12 complete chats and 6/18
+clean source reversals. The supplied control passed all. Replay
+kept the 51 earlier completed scripts, yet gave seven stale answers.
+[Supplying corrections alone](results/owner_repairs.json) removed
+all seven. Supplying initial declarations alone removed none.
+Keep all nine fits experimental.
+
 # December 22, 2026 UTC — Quantity attachment and ownership
 
 The [focus trial](results/focus_trial.json) reached 27/36 paired

@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Correct records can become stale
+
+**Partial.** With [two named owners](DESIGN-owners.md), replay made
+zero unauthorized writes in 144 turns but answered seven questions
+with obsolete limits. An intervention supplying only corrections
+removed all seven errors. With every direct update supplied,
+all 24 individual answers passed, yet only three of twelve chats
+were exact throughout. Report claim interpretation, record changes
+and answers separately.
+
 ## December 22, 2026 UTC — A limit can belong to an individual
 
 **Partial.** On [matched wordings](DESIGN-focus.md) the quantity

@@ -99,3 +99,15 @@ the earlier failures on P. Keep the nomination and expose the
 replay tradeoff separately. The nine checkpoint digests in filename
 order, concatenated as bytes, have SHA-256
 `b6fd9fa6719759e72e45a4df87de0a7820245bf2fb612536512c412fbba1e22c`.
+
+## Diagnostic after AD and AE
+
+Replay gave seven stale individual answers. All seven were about
+the corrected object. The full symbolic control shows capability
+with all addresses supplied, but does not isolate this error.
+Without retraining, supply just the two initial declarations, just
+the correction, or both. Preserve the original trial. Predict
+at most one wrong individual answer for replay with the correction
+supplied, versus at least five with only the initial statements
+supplied. Expect perfect direct updates alone to leave at least half
+of the replay conversations incomplete because other claims fail.

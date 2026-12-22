@@ -59,14 +59,19 @@ pairs versus zero previously. The nominated combination stored
 writes. It lost an older term script. A separate paraphrase test
 exposed two instances of treating one owner's capacity as universal.
 
-**Next.** Separate the person speaking, the owner of an object and
-the class of objects. Start with a symbolic check of what survives
-when all addresses are supplied. Test two owners with different
-limits, a third-party report, a denial, an uncertain claim and a
-correction. Determine what the interpreter can answer about one
-instance versus a whole class. Require fresh owner and speaker
-swaps, preservation of generic terms and end-to-end answers. Keep
-checked active. Preserve the independent focus weights.
+**Individual capacity measured, replacement withheld.** With
+[owner and speaker roles](DESIGN-owners.md) supplied, all 12 AD
+chats and 18 AE speaker swaps passed. The cased reader completed
+two chats and six swaps. Replay retained all 51 earlier completions
+and the twelve rule fixes but gave seven stale answers after edits.
+Supplying just the corrections removed all seven in a diagnostic.
+
+**Next.** Can the tiny reader distinguish a direct correction from
+rejecting an amount, speculating or quoting someone else? Measure
+stale answers separately from unauthorized overwrites and explicit
+unknowns. Use fresh paraphrases and owner swaps, require evidence
+for both individual answers and check the class stays unknown.
+Keep checked active and all prior weights intact.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

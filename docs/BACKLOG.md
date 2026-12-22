@@ -5,13 +5,19 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **PARTIAL — class, owner and speaker.** In [AC](DESIGN-focus.md)
-  the focus panel stored two specific owners' capacities as class
-  definitions. With manually edited generic subjects, clean common
-  introductions increased from two to 16/18. Preserve the scope
-  of an individual observation, keep a separate source, and check
-  the symbolic store before training another reader. Do not remove
-  owners to boost scores.
+- **NEXT — stale answers after corrections.** On [AD](DESIGN-owners.md)
+  replay gave seven wrong answers with no unauthorized writes.
+  Supplying only initial statements retained all seven errors.
+  Supplying only corrections removed all seven. Teach edit versus
+  denial, report and uncertainty with balanced synthetic contrasts.
+  Test on new conversations. Check both people, class, attribution,
+  cited evidence, abstentions and later answers after a failed edit.
+- **PARTIAL — class, owner and speaker.** The symbolic store solved
+  AD and AE with supplied readings. The best learned panels each
+  finished six of 18 role swaps. Keep “owns” constructions and passive
+  reports in the error analysis. Replay recorded both rejected
+  quantities in AE9 and inherited five P writes. A single owner with
+  two objects of the same type still needs distinct instance IDs.
 - **PARTIAL — preserving earlier terms.** The focus classifier
   rejected a pralnock as a report and lost one complete term script.
   It lost X17 and selected “shorthand” on X6. Record approval and

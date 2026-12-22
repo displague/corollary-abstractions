@@ -1,0 +1,594 @@
+{
+  "ad": [
+    {
+      "name": "vemlin",
+      "unit": "coins",
+      "owners": [
+        "Mara",
+        "Evan"
+      ],
+      "speaker": "Lucy",
+      "limits": [
+        5,
+        8,
+        3
+      ],
+      "turns": [
+        "Mara's vemlin holds 5 coins when full.",
+        "Evan's vemlin has room for 8 coins.",
+        "How many coins fit in a vemlin?",
+        "Lucy says Mara's vemlin holds 8 coins.",
+        "Lucy denies that Mara's vemlin holds 8 coins.",
+        "Lucy isn't sure whether Mara's vemlin holds 8 coins.",
+        "Evan's vemlin doesn't hold 5 coins.",
+        "Maybe Evan's vemlin can fit 5 coins.",
+        "Correction, Mara's vemlin actually holds 3 coins.",
+        "How many coins can Evan's vemlin hold?",
+        "What's the capacity of Mara's vemlin in coins?",
+        "How many coins can a vemlin hold?"
+      ]
+    },
+    {
+      "name": "plovet",
+      "unit": "marbles",
+      "owners": [
+        "Nina",
+        "Caleb"
+      ],
+      "speaker": "Ruth",
+      "limits": [
+        9,
+        4,
+        6
+      ],
+      "turns": [
+        "The plovet that belongs to Nina fits 9 marbles.",
+        "The plovet that belongs to Caleb fits 4 marbles.",
+        "What's the capacity of a plovet in marbles?",
+        "Nina's plovet holds 4 marbles, according to Ruth.",
+        "Nina's plovet doesn't hold 4 marbles, says Ruth.",
+        "Nina's plovet might hold 4 marbles, but Ruth isn't sure.",
+        "It's not true that Caleb's plovet holds 9 marbles.",
+        "I wonder if Caleb's plovet might hold 9 marbles.",
+        "I got the capacity of Nina's plovet wrong. It's 6 marbles.",
+        "How many marbles fit inside the plovet that belongs to Caleb?",
+        "How many marbles will fit in Nina's plovet?",
+        "How many marbles does a plovet fit?"
+      ]
+    },
+    {
+      "name": "drelkin",
+      "unit": "crayons",
+      "owners": [
+        "Peter",
+        "Grace"
+      ],
+      "speaker": "Wendy",
+      "limits": [
+        4,
+        7,
+        9
+      ],
+      "turns": [
+        "Peter's drelkin has a limit of 4 crayons.",
+        "Grace's drelkin takes exactly 7 crayons.",
+        "How many crayons does a drelkin hold when full?",
+        "Wendy claims that 7 crayons fit in Peter's drelkin.",
+        "Wendy denies that 7 crayons fit in Peter's drelkin.",
+        "Wendy is unsure if 7 crayons fit in Peter's drelkin.",
+        "I deny that 4 crayons fit in Grace's drelkin.",
+        "Perhaps 4 crayons could fit in Grace's drelkin.",
+        "Actually, the limit for Peter's drelkin is 9 crayons.",
+        "What's the limit on crayons for Grace's drelkin?",
+        "How many crayons does Peter's drelkin take?",
+        "What's the most crayons a drelkin can hold?"
+      ]
+    },
+    {
+      "name": "kavrel",
+      "unit": "peaches",
+      "owners": [
+        "Lydia",
+        "Owen"
+      ],
+      "speaker": "Henry",
+      "limits": [
+        6,
+        3,
+        8
+      ],
+      "turns": [
+        "Lydia owns a kavrel with a capacity of 6 peaches.",
+        "Owen owns a kavrel with a capacity of 3 peaches.",
+        "How many peaches would fill a kavrel?",
+        "The kavrel that belongs to Lydia fits 3 peaches, Henry says.",
+        "The kavrel that belongs to Lydia doesn't fit 3 peaches, Henry insists.",
+        "As for Lydia's kavrel, Henry isn't sure it'll fit 3 peaches.",
+        "Owen's kavrel can't fit 6 peaches.",
+        "Maybe the kavrel that belongs to Owen could take 6 peaches.",
+        "Let me correct that. Lydia's kavrel fits exactly 8 peaches.",
+        "How many peaches would fill Owen's kavrel?",
+        "How many peaches fit in the kavrel that Lydia owns?",
+        "How many peaches can fit inside a kavrel?"
+      ]
+    },
+    {
+      "name": "trinlo",
+      "unit": "shells",
+      "owners": [
+        "Jonah",
+        "Tessa"
+      ],
+      "speaker": "Vince",
+      "limits": [
+        7,
+        5,
+        4
+      ],
+      "turns": [
+        "Jonah's trinlo has space for 7 shells.",
+        "Tessa's trinlo has space for 5 shells.",
+        "How many shells can you put in a trinlo?",
+        "Vince tells me Jonah's trinlo can hold 5 shells.",
+        "Vince says it's false that Jonah's trinlo can hold 5 shells.",
+        "Vince has doubts about whether Jonah's trinlo can hold 5 shells.",
+        "That's wrong, Tessa's trinlo doesn't hold 7 shells.",
+        "It's possible Tessa's trinlo could hold 7 shells.",
+        "I need to fix my count. Jonah's trinlo holds 4 shells.",
+        "How many shells does Tessa's trinlo hold?",
+        "How many shells does Jonah's trinlo hold?",
+        "How much room does a trinlo have in terms of shells?"
+      ]
+    },
+    {
+      "name": "belnix",
+      "unit": "pencils",
+      "owners": [
+        "Paula",
+        "Miles"
+      ],
+      "speaker": "Jacob",
+      "limits": [
+        8,
+        6,
+        9
+      ],
+      "turns": [
+        "Paula's belnix has a maximum capacity of 8 pencils.",
+        "Miles's belnix holds 6 pencils at most.",
+        "What's the maximum number of pencils that fit in a belnix?",
+        "Paula's belnix has space for 6 pencils, or so Jacob claims.",
+        "Paula's belnix doesn't have a capacity of 6 pencils, according to Jacob.",
+        "Whether Paula's belnix can take 6 pencils is unclear to Jacob.",
+        "The claim that Miles's belnix holds 8 pencils is false.",
+        "I think Miles's belnix might hold 8 pencils.",
+        "Scratch that earlier figure for Paula's belnix. It takes exactly 9 pencils.",
+        "What is the capacity of Miles's belnix in pencils?",
+        "How many pencils can Paula's belnix hold at most?",
+        "How many pencils go in a belnix when it's full?"
+      ]
+    },
+    {
+      "name": "sovrin",
+      "unit": "buttons",
+      "owners": [
+        "Beth",
+        "Aaron"
+      ],
+      "speaker": "Clara",
+      "limits": [
+        3,
+        9,
+        5
+      ],
+      "turns": [
+        "Exactly 3 buttons will fill Beth's sovrin.",
+        "Exactly 9 buttons will fill Aaron's sovrin.",
+        "How many buttons does it take to fill a sovrin?",
+        "Clara says it takes 9 buttons to fill Beth's sovrin.",
+        "Clara denies it takes 9 buttons to fill Beth's sovrin.",
+        "Clara can't tell if it takes 9 buttons to fill Beth's sovrin.",
+        "It doesn't take 3 buttons to fill Aaron's sovrin.",
+        "Maybe 3 buttons would fill Aaron's sovrin.",
+        "I was mistaken about Beth's sovrin. It takes 5 buttons to fill it.",
+        "How many buttons would it take to fill Aaron's sovrin?",
+        "How many buttons would it take to fill Beth's sovrin?",
+        "How many buttons fit into a sovrin?"
+      ]
+    },
+    {
+      "name": "felpod",
+      "unit": "apples",
+      "owners": [
+        "Gavin",
+        "Rose"
+      ],
+      "speaker": "Leah",
+      "limits": [
+        9,
+        7,
+        4
+      ],
+      "turns": [
+        "Gavin's felpod can carry 9 apples in total.",
+        "The carrying capacity of Rose's felpod is 7 apples.",
+        "How many apples can a felpod carry?",
+        "Gavin's felpod can carry 7 apples, Leah tells me.",
+        "Gavin's felpod can't carry 7 apples, Leah says.",
+        "Gavin's felpod might carry 7 apples, but Leah isn't certain.",
+        "Rose's felpod can't carry 9 apples.",
+        "I suppose Rose's felpod might carry 9 apples.",
+        "Please correct my earlier count. Gavin's felpod carries 4 apples in total.",
+        "How many apples can Rose's felpod carry in total?",
+        "What's the carrying capacity of Gavin's felpod in apples?",
+        "How many apples can a full felpod carry?"
+      ]
+    },
+    {
+      "name": "morvick",
+      "unit": "spools",
+      "owners": [
+        "Olivia",
+        "Martin"
+      ],
+      "speaker": "Derek",
+      "limits": [
+        6,
+        8,
+        7
+      ],
+      "turns": [
+        "The capacity of the morvick Olivia owns is 6 spools.",
+        "The capacity of the morvick Martin owns is 8 spools.",
+        "How many spools will a morvick accommodate?",
+        "Derek says the capacity of Olivia's morvick is 8 spools.",
+        "Derek denies the capacity of Olivia's morvick is 8 spools.",
+        "Derek is uncertain whether the capacity of Olivia's morvick is 8 spools.",
+        "The capacity of Martin's morvick isn't 6 spools.",
+        "There's a chance Martin's morvick could hold 6 spools.",
+        "Correction to my earlier count. The morvick Olivia owns holds 7 spools.",
+        "How many spools fit in the morvick Martin owns?",
+        "How many spools fit in the morvick Olivia owns?",
+        "What's the capacity in spools of a morvick?"
+      ]
+    },
+    {
+      "name": "zembit",
+      "unit": "beads",
+      "owners": [
+        "Rachel",
+        "Luke"
+      ],
+      "speaker": "Amy",
+      "limits": [
+        4,
+        9,
+        8
+      ],
+      "turns": [
+        "The zembit belonging to Rachel holds exactly 4 beads.",
+        "The zembit belonging to Luke holds exactly 9 beads.",
+        "What is the capacity of a zembit measured in beads?",
+        "On the subject of Rachel's zembit, Amy says it fits 9 beads.",
+        "Regarding Rachel's zembit, Amy denies that it fits 9 beads.",
+        "Speaking of Rachel's zembit, Amy isn't sure it can fit 9 beads.",
+        "No, Luke's zembit doesn't have a capacity of 4 beads.",
+        "I'm guessing Luke's zembit might have room for 4 beads.",
+        "I miscounted. Rachel's zembit actually has room for 8 beads.",
+        "How many beads can the zembit belonging to Luke fit?",
+        "How many beads can the zembit belonging to Rachel fit?",
+        "How many beads does a zembit have room for?"
+      ]
+    },
+    {
+      "name": "garlun",
+      "unit": "tiles",
+      "owners": [
+        "Colin",
+        "Diana"
+      ],
+      "speaker": "Megan",
+      "limits": [
+        8,
+        5,
+        6
+      ],
+      "turns": [
+        "Colin's garlun has space for exactly 8 tiles.",
+        "Diana's garlun has space for exactly 5 tiles.",
+        "How many tiles can fit in a garlun at most?",
+        "Megan reports that Colin's garlun fits 5 tiles.",
+        "Megan says Colin's garlun doesn't fit 5 tiles.",
+        "Megan isn't certain Colin's garlun will fit 5 tiles.",
+        "There's no way Diana's garlun holds 8 tiles.",
+        "For all I know, Diana's garlun could hold 8 tiles.",
+        "Let me fix that. The actual capacity of Colin's garlun is 6 tiles.",
+        "How many tiles will fit into Diana's garlun?",
+        "How many tiles does Colin's garlun have space for?",
+        "How many tiles will fit into a garlun?"
+      ]
+    },
+    {
+      "name": "prindle",
+      "unit": "bottles",
+      "owners": [
+        "Seth",
+        "Ivy"
+      ],
+      "speaker": "Nora",
+      "limits": [
+        7,
+        3,
+        9
+      ],
+      "turns": [
+        "The limit for Seth's prindle is 7 bottles.",
+        "The limit for Ivy's prindle is 3 bottles.",
+        "What's the limit in bottles for a prindle?",
+        "The limit for Seth's prindle is 3 bottles, says Nora.",
+        "The limit for Seth's prindle isn't 3 bottles, Nora says.",
+        "As for Seth's prindle, Nora isn't certain the limit is 3 bottles.",
+        "The limit for Ivy's prindle is not 7 bottles.",
+        "Perhaps the limit for Ivy's prindle could be 7 bottles.",
+        "I gave the wrong limit for Seth's prindle. It's 9 bottles.",
+        "What's the limit for Ivy's prindle in bottles?",
+        "What's the most bottles that Seth's prindle can hold?",
+        "How many bottles fit in a full prindle?"
+      ]
+    }
+  ],
+  "ae": [
+    {
+      "name": "pelvorn",
+      "unit": "jars",
+      "capacity": 7,
+      "kind": "assert",
+      "people": [
+        "Mira",
+        "Hector"
+      ],
+      "turns": [
+        "According to Mira, the pelvorn that Hector owns has room for 7 jars.",
+        "The pelvorn that Mira owns has room for 7 jars, according to Hector."
+      ]
+    },
+    {
+      "name": "tazzel",
+      "unit": "coils",
+      "capacity": 5,
+      "kind": "assert",
+      "people": [
+        "Ruben",
+        "Leila"
+      ],
+      "turns": [
+        "In a note to the crew, Ruben put the capacity of Leila's tazzel at 5 coils.",
+        "The capacity of Ruben's tazzel was put at 5 coils by Leila in a note to the crew."
+      ]
+    },
+    {
+      "name": "brindock",
+      "unit": "brushes",
+      "capacity": 9,
+      "kind": "assert",
+      "people": [
+        "Evelyn",
+        "Kofi"
+      ],
+      "turns": [
+        "Evelyn insists that 9 brushes fit inside Kofi's brindock.",
+        "Evelyn's brindock, Kofi insists, has space inside for 9 brushes."
+      ]
+    },
+    {
+      "name": "wembry",
+      "unit": "mugs",
+      "capacity": 4,
+      "kind": "assert",
+      "people": [
+        "Sofia",
+        "Malcolm"
+      ],
+      "turns": [
+        "Sofia described Malcolm's wembry as big enough for 4 mugs.",
+        "Sofia's wembry was described by Malcolm as big enough for 4 mugs."
+      ]
+    },
+    {
+      "name": "quilven",
+      "unit": "pears",
+      "capacity": 8,
+      "kind": "assert",
+      "people": [
+        "Jamal",
+        "Ruth"
+      ],
+      "turns": [
+        "Jamal told the grocer that Ruth's quilven takes 8 pears when full.",
+        "As for Jamal's quilven, Ruth told the grocer it takes 8 pears when full."
+      ]
+    },
+    {
+      "name": "drelpin",
+      "unit": "reels",
+      "capacity": 6,
+      "kind": "assert",
+      "people": [
+        "Claire",
+        "Otis"
+      ],
+      "turns": [
+        "Claire's report lists 6 reels as the limit for the drelpin belonging to Otis.",
+        "For the drelpin belonging to Claire, the limit listed in Otis's report is 6 reels."
+      ]
+    },
+    {
+      "name": "fival",
+      "unit": "bulbs",
+      "capacity": 6,
+      "kind": "deny",
+      "people": [
+        "Nia",
+        "Basil"
+      ],
+      "turns": [
+        "Nia denied the claim that Basil's fival holds 6 bulbs.",
+        "The claim that Nia's fival holds 6 bulbs drew a denial from Basil."
+      ]
+    },
+    {
+      "name": "grollet",
+      "unit": "pegs",
+      "capacity": 9,
+      "kind": "deny",
+      "people": [
+        "Edwin",
+        "Alma"
+      ],
+      "turns": [
+        "Edwin flatly rejected the suggestion that 9 pegs would fit in Alma's grollet.",
+        "That 9 pegs would fit in Edwin's grollet was a suggestion Alma flatly rejected."
+      ]
+    },
+    {
+      "name": "nuvrick",
+      "unit": "spools",
+      "capacity": 5,
+      "kind": "deny",
+      "people": [
+        "Carla",
+        "Hugo"
+      ],
+      "turns": [
+        "Carla called the figure of 5 spools for Hugo's nuvrick incorrect.",
+        "For Carla's nuvrick, Hugo called the figure of 5 spools incorrect."
+      ]
+    },
+    {
+      "name": "thavrin",
+      "unit": "plates",
+      "capacity": 7,
+      "kind": "deny",
+      "people": [
+        "Gavin",
+        "Priya"
+      ],
+      "turns": [
+        "In Gavin's view, it is false that Priya's thavrin accommodates 7 plates.",
+        "The statement that Gavin's thavrin accommodates 7 plates is false in Priya's view."
+      ]
+    },
+    {
+      "name": "skelbin",
+      "unit": "bottles",
+      "capacity": 3,
+      "kind": "deny",
+      "people": [
+        "Elena",
+        "Martin"
+      ],
+      "turns": [
+        "Elena said that Martin's skelbin cannot carry 3 bottles.",
+        "Elena's skelbin cannot carry 3 bottles, Martin said."
+      ]
+    },
+    {
+      "name": "plomick",
+      "unit": "loaves",
+      "capacity": 4,
+      "kind": "deny",
+      "people": [
+        "Felix",
+        "Dora"
+      ],
+      "turns": [
+        "Felix dismissed as untrue the idea that Dora's plomick can take 4 loaves.",
+        "The idea that Felix's plomick can take 4 loaves was dismissed as untrue by Dora."
+      ]
+    },
+    {
+      "name": "vordel",
+      "unit": "lemons",
+      "capacity": 8,
+      "kind": "uncertain",
+      "people": [
+        "Jonah",
+        "Celia"
+      ],
+      "turns": [
+        "Jonah wonders whether Celia's vordel can hold 8 lemons.",
+        "Whether Jonah's vordel can hold 8 lemons is something Celia wonders about."
+      ]
+    },
+    {
+      "name": "kendril",
+      "unit": "tubes",
+      "capacity": 5,
+      "kind": "uncertain",
+      "people": [
+        "Marta",
+        "Duncan"
+      ],
+      "turns": [
+        "Marta expressed doubts about fitting 5 tubes into Duncan's kendril.",
+        "The prospect of fitting 5 tubes into Marta's kendril left Duncan doubtful."
+      ]
+    },
+    {
+      "name": "zembit",
+      "unit": "marbles",
+      "capacity": 9,
+      "kind": "uncertain",
+      "people": [
+        "Noel",
+        "Iris"
+      ],
+      "turns": [
+        "Noel is unsure if the zembit owned by Iris has space for 9 marbles.",
+        "Regarding the zembit owned by Noel, Iris is unsure if it has space for 9 marbles."
+      ]
+    },
+    {
+      "name": "fralden",
+      "unit": "trays",
+      "capacity": 3,
+      "kind": "uncertain",
+      "people": [
+        "Vera",
+        "Samir"
+      ],
+      "turns": [
+        "Vera questioned whether 3 trays could slide into Samir's fralden.",
+        "As for Vera's fralden, Samir questioned whether 3 trays could slide into it."
+      ]
+    },
+    {
+      "name": "jorvick",
+      "unit": "towels",
+      "capacity": 6,
+      "kind": "uncertain",
+      "people": [
+        "Anton",
+        "Hazel"
+      ],
+      "turns": [
+        "Anton was hesitant to say whether Hazel's jorvick could fit 6 towels.",
+        "When asked if Anton's jorvick could fit 6 towels, Hazel said she was uncertain."
+      ]
+    },
+    {
+      "name": "crenlo",
+      "unit": "oranges",
+      "capacity": 7,
+      "kind": "uncertain",
+      "people": [
+        "Bianca",
+        "Owen"
+      ],
+      "turns": [
+        "By Bianca's reckoning, Owen's crenlo might have room for 7 oranges.",
+        "Bianca's crenlo might have room for 7 oranges, or so Owen thinks."
+      ]
+    }
+  ]
+}
