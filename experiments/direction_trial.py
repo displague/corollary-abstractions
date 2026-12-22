@@ -19,6 +19,7 @@ ARMS = ("linked", "direction")
 CASES = ROOT/"direction_cases.json"
 HISTORY = ROOT/"direction_history.json"
 OUTPUT = ROOT/"direction_trial.json"
+MATCHED = ROOT/"direction_matched.json"
 
 
 def history(makers, panels, pools, config, probe, prior):
@@ -130,7 +131,7 @@ def regressions(changes, x, y, name, target):
         changes[name+"_lost_reply"] += a == target and b != target
 
 
-def fresh(makers, panels, pools):
+def fresh(makers, panels, pools, matched=False):
     groups = json.loads(CASES.read_bytes())
     if (set(groups) != {"a", "b"} or any(len(g) != 12 for g in groups.values())
             or len({r["name"] for g in groups.values() for r in g}) != 24):
@@ -138,7 +139,11 @@ def fresh(makers, panels, pools):
     neighbors = training.neighbor_counts()
     result = dict(neighbors=neighbors)
     for key, cases in groups.items():
+        if matched:
+            cases = [checks.matched(c, key == "b") for c in cases]
         result[key] = dict(shortcuts=shortcuts(cases, key == "b", neighbors))
+        if matched and result[key]["shortcuts"]["counts"] != dict(correct=24, families=0, unseen=0):
+            raise ValueError("Changed shortcut result")
         for arm in ARMS:
             record = evaluate(cases, key == "b", makers[arm], panels[arm].models, pools[arm])
             result[key][arm] = record
@@ -152,11 +157,13 @@ def fresh(makers, panels, pools):
     return result
 
 
-def run(historical):
+def run(historical, matched=False):
     prior = json.loads(previous.OUTPUT.read_bytes())
     inputs = (previous.OUTPUT, previous.HISTORY, previous.CASES)
     if not historical:
         inputs += (HISTORY, CASES)
+    if matched:
+        inputs += (OUTPUT,)
     sources = {p.name: digest_lf(p) for p in inputs}
     if any(sources[p.name] != prior["sources"][p.name] for p in (previous.HISTORY, previous.CASES)):
         raise ValueError("Earlier inputs changed")
@@ -205,7 +212,12 @@ def run(historical):
             if (any(saved[k] != v for k, v in meta.items())
                     or any(sources[k] != h for k, h in saved["sources"].items())):
                 raise ValueError("Different training or checkpoints")
-            result = fresh(makers, panels, pools)
+            if matched:
+                reference = json.loads(OUTPUT.read_bytes())
+                if (any(reference[k] != v for k, v in meta.items())
+                        or any(sources[k] != v for k, v in reference["sources"].items())):
+                    raise ValueError("Changed earlier comparison")
+            result = fresh(makers, panels, pools, matched)
             older = json.loads(previous.HISTORY.read_bytes())
             result["linked_regressions"] = roster_losses(older["roster"], saved["roster"])
         if (before != [trial.label_trial.fingerprint(m) for m in models]
@@ -217,11 +229,14 @@ def run(historical):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--history", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--history", action="store_true")
+    selection.add_argument("--matched", action="store_true")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
     with offline():
-        persist(run(args.history), HISTORY if args.history else OUTPUT, args.write)
+        target = HISTORY if args.history else MATCHED if args.matched else OUTPUT
+        persist(run(args.history, args.matched), target, args.write)

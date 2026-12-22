@@ -5,7 +5,11 @@ On [new grammatical directions](results/direction_trial.json)
 false writes fell from 21 to 14/96 including three new errors.
 See the [source-only shortcuts](../docs/adr/0077-report-direction.md)
 and the [retention check](results/direction_history.json).
-All changes remain experimental.
+In a [matched replay](results/direction_matched.json)
+neither panel completed a single fixed-name reversal
+out of 48. With the two roles following identical
+prepositions the candidate made zero false saves and
+30 wrong attributions. All changes remain experimental.
 
 In a separate [WRITE batch](../docs/WRITE-BATCH.md) sharing
 parsed inputs saved 407 seconds across three tests. All

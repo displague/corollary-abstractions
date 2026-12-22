@@ -17,7 +17,9 @@ bindings), **near-miss** (informative failure, kept deliberately).
 completed nine families, including both reports in both name
 orders. Looking only between the supplied candidate names
 for “by”, “from” or a comma selects the source in every
-family. This leaves ownership and the decision to save open.
+family. With both people preceded by “by”, the system
+named a speaker on both sides in 25 comparisons. It chose
+the same person every time despite the verbs switching.
 
 ## December 22, 2026 UTC — The listener can become the source
 

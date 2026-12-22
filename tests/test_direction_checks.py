@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"experiments"))
-from direction_checks import conversation, family
+from direction_checks import conversation, family, matched
 from owned import Claim, Instances, Reading, ReportReading
 
 
@@ -20,6 +20,22 @@ QUESTIONS = [f"How many pins can {name.capitalize()}'s ziblon hold?" for name in
 
 
 class FamilyTests(unittest.TestCase):
+    def test_matched_reversal_preserves_the_word_inventory_and_both_name_locations(self):
+        from concepts import tokenize
+        for after in (True, False):
+            claims = family(matched(CASE, after), after)
+            self.assertEqual([c.speaker for c in claims], ["anne", "cole", "cole", "anne"])
+            rows = [tokenize(c.text) for c in claims]
+            for i, row in enumerate(rows):
+                self.assertCountEqual(row, rows[0])
+                self.assertEqual(row.index("anne"), rows[i % 2].index("anne"))
+                self.assertEqual(row.index("cole"), rows[i % 2].index("cole"))
+                self.assertEqual(row[row.index("said")+2], claims[i].speaker)
+                left, right = sorted([row.index("anne"), row.index("cole")])
+                self.assertIn("by", row[left+1:right])
+                self.assertEqual(row[right-1], "by")
+        self.assertEqual(CASE["source_first"], "{a} told {b} this.")
+
     def test_direction_and_name_exchange_are_independent_of_sentence_position(self):
         lines = [("Anne told Cole this.", "anne"), ("Cole told Anne this.", "cole"),
                  ("Anne heard this from Cole.", "cole"), ("Cole heard this from Anne.", "anne")]

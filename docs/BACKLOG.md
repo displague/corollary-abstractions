@@ -8,8 +8,10 @@ or commit history. Each item names the evidence that motivated it.
 - **PARTIAL — speaker or listener.** All four variations passed
   for nine of [24 new families](adr/0077-report-direction.md).
   A simple diagnostic with supplied names solved the source
-  alone in every family. Control the two prepositions, commas,
-  name locations and word inventory before another fit.
+  alone in every family. After controlling the prepositions,
+  commas, name locations and word inventory, zero families
+  passed. Test role supervision and reserve an independent
+  construction that breaks local verb and punctuation cues.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
   matched receipts on three methods only. Require independent
   input invalidation and a wider outcome comparison. Skipping

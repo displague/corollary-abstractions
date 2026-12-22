@@ -19,8 +19,11 @@ raised completed pairs from 2 to 10/96 on new wording, lost
 The [third-person comparison](adr/0077-report-direction.md)
 raised complete families from zero to 9/24 but a shortcut
 with supplied names picked the source on all 24. Keep all
-twelve new fits separate. Next exchange sender and listener
-while holding words, prepositions and name positions fixed.
+twelve new fits separate. Exchanging the verbs with words,
+prepositions and names fixed reduced both systems to zero
+complete families. Next test supervision of both roles
+with balanced cues and unfamiliar verbs before increasing
+model size. Hold back entire families of constructions.
 
 **First prerequisite.** Test which statement a modifier belongs
 to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).

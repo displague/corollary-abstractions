@@ -53,6 +53,23 @@ def family(case, after):
     return claims
 
 
+def matched(case, after):
+    """Intervention on the published measurement only. Both names follow by."""
+    prefix = "This was" if after else "The following was"
+    updated = dict(case, source_first=prefix+" said by {a} and heard by {b}.",
+                   source_second=prefix+" heard by {a} and said by {b}.")
+    claims = family(updated, after)
+    tokens = [tokenize(c.text) for c in claims]
+    names = {case[k].casefold() for k in ("a", "b")}
+    positions = {tuple(i for i, w in enumerate(row) if w in names) for row in tokens}
+    if len(positions) != 1 or any(Counter(t) != Counter(tokens[0]) for t in tokens):
+        raise ValueError("Different surface controls")
+    (a, b), = positions
+    if any(t[a-1] != "by" or t[b-1] != "by" for t in tokens):
+        raise ValueError("Different prepositions")
+    return updated
+
+
 def conversation(make, case, claim, known):
     from gap_trial import contents, entries, step
     from person_chat import answer

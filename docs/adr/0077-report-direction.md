@@ -180,3 +180,39 @@ Predict at most two complete families for the direction
 panel, zero for linked, at least one unsupported write by
 each, and zero conflicting input families. Even a perfect
 result would establish only this one contrast.
+
+### The role reversal broke every family
+
+Both models scored zero complete families on the [matched
+replay](../../experiments/results/direction_matched.json).
+All three seeds in both arms also got zero complete families.
+Both shortcut controls picked the second person, correctly
+on 48 of 96 trials. Each pair had the same words, punctuation,
+name addresses and prepositions. The encoded inputs supported
+different answers in all cases. No test input appeared in
+either training pool.
+
+| Empty records /96 | Correct source first /48 | Correct source second /48 | Wrong speaker | False write |
+|---|---:|---:|---:|---:|
+| Linked | 0 | 0 | 22 | 24 |
+| Direction | 2 | 27 | 30 | 0 |
+
+The first two columns require a complete conversation. The
+prediction that both would write incorrectly failed. The
+other predictions held. With prior records neither panel
+wrote and the complete and wrong-source counts were unchanged.
+Twenty-eight wrong attributions by the new candidate were
+new in each setup.
+
+Of 48 comparisons holding name order fixed, the new system
+named a speaker on both sides in 25. **It named the same
+person all 25 times.** In the first example Henry and Clara
+exchanged saying and hearing the report about Nora's 27
+liters. Both replies credited Clara. Neither system got
+even one fixed-name reversal entirely right. The nine earlier
+successes do not demonstrate robust understanding of these
+roles. Test separate sender and recipient labels with the
+same prepositions before trying a larger reader.
+
+`python experiments/direction_trial.py --matched --check`
+repeats this intervention with the same checkpoints.
