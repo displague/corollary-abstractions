@@ -135,3 +135,17 @@ each solved four whole quartets before chat. No system
 solved a quartet in chat or saved a valid capacity there.
 The “Accepted” attribution still occurred. Keep the new
 readers optional and the blind tests unchanged.
+
+## Fresh result
+
+[BO/BP](../DESIGN-repeated-labels.md) confirmed the predicted
+information loss in BO for both controls and full separability
+with repeat or both. The forecast of at least six BO quartets
+failed for each, with four and five respectively. Both beat
+English by nine full quartets across both sets. English solved
+zero BP quartets. The expected disadvantage for measurement
+first was reversed, with three more correct labels for both.
+Both made three false capacity proposals. Chat completed
+zero quartets. Order with supplied tags solved all 24 and
+nearest distance solved six, missing the forecast of twelve.
+Reject promotion and measure where the raw decisions disappear.

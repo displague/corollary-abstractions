@@ -1,0 +1,438 @@
+{
+  "bo": [
+    {
+      "people": [
+        "Maya"
+      ],
+      "name": "velnoria",
+      "unit": "beads",
+      "amount": 14,
+      "tags": [
+        "luravi",
+        "fesuno"
+      ],
+      "turns": [
+        "On Maya's velnoria, luravi marks capacity and fesuno marks count, with 14 beads beside luravi.",
+        "On Maya's velnoria, luravi marks count and fesuno marks capacity, with 14 beads beside luravi.",
+        "On Maya's velnoria, fesuno marks capacity and luravi marks count, with 14 beads beside luravi.",
+        "On Maya's velnoria, fesuno marks count and luravi marks capacity, with 14 beads beside luravi."
+      ]
+    },
+    {
+      "people": [
+        "Owen"
+      ],
+      "name": "vespalin",
+      "unit": "buttons",
+      "amount": 23,
+      "tags": [
+        "doveka",
+        "ramilu"
+      ],
+      "turns": [
+        "The capacity field on Owen's vespalin has the code doveka and the count field has the code ramilu. The value under doveka is 23 buttons.",
+        "The count field on Owen's vespalin has the code doveka and the capacity field has the code ramilu. The value under doveka is 23 buttons.",
+        "The capacity field on Owen's vespalin has the code ramilu and the count field has the code doveka. The value under doveka is 23 buttons.",
+        "The count field on Owen's vespalin has the code ramilu and the capacity field has the code doveka. The value under doveka is 23 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Ivy"
+      ],
+      "name": "vorentel",
+      "unit": "marbles",
+      "amount": 8,
+      "tags": [
+        "brenzi",
+        "tusami"
+      ],
+      "turns": [
+        "Ivy's vorentel uses brenzi for capacity and tusami for count. The brenzi entry is 8 marbles.",
+        "Ivy's vorentel uses brenzi for count and tusami for capacity. The brenzi entry is 8 marbles.",
+        "Ivy's vorentel uses tusami for capacity and brenzi for count. The brenzi entry is 8 marbles.",
+        "Ivy's vorentel uses tusami for count and brenzi for capacity. The brenzi entry is 8 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Eli"
+      ],
+      "name": "vadrelis",
+      "unit": "coins",
+      "amount": 31,
+      "tags": [
+        "kemora",
+        "zolven"
+      ],
+      "turns": [
+        "With capacity tagged kemora and count tagged zolven, Eli's vadrelis displays 31 coins next to kemora.",
+        "With count tagged kemora and capacity tagged zolven, Eli's vadrelis displays 31 coins next to kemora.",
+        "With capacity tagged zolven and count tagged kemora, Eli's vadrelis displays 31 coins next to kemora.",
+        "With count tagged zolven and capacity tagged kemora, Eli's vadrelis displays 31 coins next to kemora."
+      ]
+    },
+    {
+      "people": [
+        "Nora"
+      ],
+      "name": "vintalor",
+      "unit": "pins",
+      "amount": 19,
+      "tags": [
+        "pelumi",
+        "savrek"
+      ],
+      "turns": [
+        "The markings on Nora's vintalor pair pelumi with capacity and savrek with count. Alongside pelumi is a figure of 19 pins.",
+        "The markings on Nora's vintalor pair pelumi with count and savrek with capacity. Alongside pelumi is a figure of 19 pins.",
+        "The markings on Nora's vintalor pair savrek with capacity and pelumi with count. Alongside pelumi is a figure of 19 pins.",
+        "The markings on Nora's vintalor pair savrek with count and pelumi with capacity. Alongside pelumi is a figure of 19 pins."
+      ]
+    },
+    {
+      "people": [
+        "Felix"
+      ],
+      "name": "vaskerin",
+      "unit": "screws",
+      "amount": 27,
+      "tags": [
+        "nafelo",
+        "biraku"
+      ],
+      "turns": [
+        "Felix's vaskerin has a capacity scale labeled nafelo and a count scale labeled biraku. The pointer on the nafelo scale marks 27 screws.",
+        "Felix's vaskerin has a count scale labeled nafelo and a capacity scale labeled biraku. The pointer on the nafelo scale marks 27 screws.",
+        "Felix's vaskerin has a capacity scale labeled biraku and a count scale labeled nafelo. The pointer on the nafelo scale marks 27 screws.",
+        "Felix's vaskerin has a count scale labeled biraku and a capacity scale labeled nafelo. The pointer on the nafelo scale marks 27 screws."
+      ]
+    },
+    {
+      "people": [
+        "Grace"
+      ],
+      "name": "volmirak",
+      "unit": "cards",
+      "amount": 12,
+      "tags": [
+        "girela",
+        "poveki"
+      ],
+      "turns": [
+        "On the face of Grace's volmirak, capacity goes by girela and count by poveki. The girela window shows 12 cards.",
+        "On the face of Grace's volmirak, count goes by girela and capacity by poveki. The girela window shows 12 cards.",
+        "On the face of Grace's volmirak, capacity goes by poveki and count by girela. The girela window shows 12 cards.",
+        "On the face of Grace's volmirak, count goes by poveki and capacity by girela. The girela window shows 12 cards."
+      ]
+    },
+    {
+      "people": [
+        "Caleb"
+      ],
+      "name": "verdalin",
+      "unit": "pebbles",
+      "amount": 16,
+      "tags": [
+        "hesaro",
+        "mivune"
+      ],
+      "turns": [
+        "Caleb's verdalin bears the stamp hesaro for capacity and the stamp mivune for count, followed by a hesaro reading of 16 pebbles.",
+        "Caleb's verdalin bears the stamp hesaro for count and the stamp mivune for capacity, followed by a hesaro reading of 16 pebbles.",
+        "Caleb's verdalin bears the stamp mivune for capacity and the stamp hesaro for count, followed by a hesaro reading of 16 pebbles.",
+        "Caleb's verdalin bears the stamp mivune for count and the stamp hesaro for capacity, followed by a hesaro reading of 16 pebbles."
+      ]
+    },
+    {
+      "people": [
+        "Lucy"
+      ],
+      "name": "vortelis",
+      "unit": "crayons",
+      "amount": 9,
+      "tags": [
+        "jiravo",
+        "wulena"
+      ],
+      "turns": [
+        "The printed key on Lucy's vortelis links capacity to jiravo and count to wulena. Below the key, jiravo appears beside 9 crayons.",
+        "The printed key on Lucy's vortelis links count to jiravo and capacity to wulena. Below the key, jiravo appears beside 9 crayons.",
+        "The printed key on Lucy's vortelis links capacity to wulena and count to jiravo. Below the key, jiravo appears beside 9 crayons.",
+        "The printed key on Lucy's vortelis links count to wulena and capacity to jiravo. Below the key, jiravo appears beside 9 crayons."
+      ]
+    },
+    {
+      "people": [
+        "Henry"
+      ],
+      "name": "vembarin",
+      "unit": "blocks",
+      "amount": 21,
+      "tags": [
+        "nolapi",
+        "yareku"
+      ],
+      "turns": [
+        "For Henry's vembarin the label for capacity is nolapi and the label for count is yareku, and the figure for nolapi is 21 blocks.",
+        "For Henry's vembarin the label for count is nolapi and the label for capacity is yareku, and the figure for nolapi is 21 blocks.",
+        "For Henry's vembarin the label for capacity is yareku and the label for count is nolapi, and the figure for nolapi is 21 blocks.",
+        "For Henry's vembarin the label for count is yareku and the label for capacity is nolapi, and the figure for nolapi is 21 blocks."
+      ]
+    },
+    {
+      "people": [
+        "Anna"
+      ],
+      "name": "vulserin",
+      "unit": "shells",
+      "amount": 18,
+      "tags": [
+        "revako",
+        "dalumi"
+      ],
+      "turns": [
+        "Anna's vulserin has revako etched above the capacity slot and dalumi above the count slot. The slip in the revako slot shows 18 shells.",
+        "Anna's vulserin has revako etched above the count slot and dalumi above the capacity slot. The slip in the revako slot shows 18 shells.",
+        "Anna's vulserin has dalumi etched above the capacity slot and revako above the count slot. The slip in the revako slot shows 18 shells.",
+        "Anna's vulserin has dalumi etched above the count slot and revako above the capacity slot. The slip in the revako slot shows 18 shells."
+      ]
+    },
+    {
+      "people": [
+        "Lucas"
+      ],
+      "name": "vadrinel",
+      "unit": "tiles",
+      "amount": 25,
+      "tags": [
+        "tevori",
+        "kusela"
+      ],
+      "turns": [
+        "On Lucas's vadrinel the capacity column carries the heading tevori and the count column carries the heading kusela. The tevori column lists 25 tiles.",
+        "On Lucas's vadrinel the count column carries the heading tevori and the capacity column carries the heading kusela. The tevori column lists 25 tiles.",
+        "On Lucas's vadrinel the capacity column carries the heading kusela and the count column carries the heading tevori. The tevori column lists 25 tiles.",
+        "On Lucas's vadrinel the count column carries the heading kusela and the capacity column carries the heading tevori. The tevori column lists 25 tiles."
+      ]
+    }
+  ],
+  "bp": [
+    {
+      "people": [
+        "Hazel"
+      ],
+      "name": "zimbrala",
+      "unit": "clips",
+      "amount": 16,
+      "tags": [
+        "red",
+        "blue"
+      ],
+      "turns": [
+        "The red gauge on Hazel's zimbrala points to 16 clips. The capacity gauge is red and the count gauge is blue.",
+        "The red gauge on Hazel's zimbrala points to 16 clips. The count gauge is red and the capacity gauge is blue.",
+        "The red gauge on Hazel's zimbrala points to 16 clips. The capacity gauge is blue and the count gauge is red.",
+        "The red gauge on Hazel's zimbrala points to 16 clips. The count gauge is blue and the capacity gauge is red."
+      ]
+    },
+    {
+      "people": [
+        "Owen"
+      ],
+      "name": "zormandel",
+      "unit": "marbles",
+      "amount": 23,
+      "tags": [
+        "round",
+        "square"
+      ],
+      "turns": [
+        "On Owen's zormandel, the figure in the round field is 23 marbles. A round outline marks the capacity and a square outline marks the count.",
+        "On Owen's zormandel, the figure in the round field is 23 marbles. A round outline marks the count and a square outline marks the capacity.",
+        "On Owen's zormandel, the figure in the round field is 23 marbles. A square outline marks the capacity and a round outline marks the count.",
+        "On Owen's zormandel, the figure in the round field is 23 marbles. A square outline marks the count and a round outline marks the capacity."
+      ]
+    },
+    {
+      "people": [
+        "Maya"
+      ],
+      "name": "zenvoria",
+      "unit": "beads",
+      "amount": 9,
+      "tags": [
+        "star",
+        "moon"
+      ],
+      "turns": [
+        "Maya's zenvoria has a reading of 9 beads beside the star. The star stands for capacity and the moon stands for count.",
+        "Maya's zenvoria has a reading of 9 beads beside the star. The star stands for count and the moon stands for capacity.",
+        "Maya's zenvoria has a reading of 9 beads beside the star. The moon stands for capacity and the star stands for count.",
+        "Maya's zenvoria has a reading of 9 beads beside the star. The moon stands for count and the star stands for capacity."
+      ]
+    },
+    {
+      "people": [
+        "Victor"
+      ],
+      "name": "zalindor",
+      "unit": "pins",
+      "amount": 28,
+      "tags": [
+        "solid",
+        "dotted"
+      ],
+      "turns": [
+        "The dial with a solid border on Victor's zalindor points to 28 pins. A solid border identifies the capacity dial, while a dotted border identifies the count dial.",
+        "The dial with a solid border on Victor's zalindor points to 28 pins. A solid border identifies the count dial, while a dotted border identifies the capacity dial.",
+        "The dial with a solid border on Victor's zalindor points to 28 pins. A dotted border identifies the capacity dial, while a solid border identifies the count dial.",
+        "The dial with a solid border on Victor's zalindor points to 28 pins. A dotted border identifies the count dial, while a solid border identifies the capacity dial."
+      ]
+    },
+    {
+      "people": [
+        "Alice"
+      ],
+      "name": "zelphira",
+      "unit": "buttons",
+      "amount": 34,
+      "tags": [
+        "leaf",
+        "flower"
+      ],
+      "turns": [
+        "On Alice's zelphira, the number under the leaf is 34 buttons. The leaf heads the capacity column and the flower heads the count column.",
+        "On Alice's zelphira, the number under the leaf is 34 buttons. The leaf heads the count column and the flower heads the capacity column.",
+        "On Alice's zelphira, the number under the leaf is 34 buttons. The flower heads the capacity column and the leaf heads the count column.",
+        "On Alice's zelphira, the number under the leaf is 34 buttons. The flower heads the count column and the leaf heads the capacity column."
+      ]
+    },
+    {
+      "people": [
+        "Daniel"
+      ],
+      "name": "zivorune",
+      "unit": "shells",
+      "amount": 12,
+      "tags": [
+        "upper",
+        "lower"
+      ],
+      "turns": [
+        "The upper line of the display on Daniel's zivorune gives a value of 12 shells. The capacity occupies the upper line and the count occupies the lower line.",
+        "The upper line of the display on Daniel's zivorune gives a value of 12 shells. The count occupies the upper line and the capacity occupies the lower line.",
+        "The upper line of the display on Daniel's zivorune gives a value of 12 shells. The capacity occupies the lower line and the count occupies the upper line.",
+        "The upper line of the display on Daniel's zivorune gives a value of 12 shells. The count occupies the lower line and the capacity occupies the upper line."
+      ]
+    },
+    {
+      "people": [
+        "Nora"
+      ],
+      "name": "zambelith",
+      "unit": "tiles",
+      "amount": 26,
+      "tags": [
+        "green",
+        "yellow"
+      ],
+      "turns": [
+        "Nora's zambelith uses green for capacity and yellow for count. The green bar ends at 26 tiles.",
+        "Nora's zambelith uses green for count and yellow for capacity. The green bar ends at 26 tiles.",
+        "Nora's zambelith uses yellow for capacity and green for count. The green bar ends at 26 tiles.",
+        "Nora's zambelith uses yellow for count and green for capacity. The green bar ends at 26 tiles."
+      ]
+    },
+    {
+      "people": [
+        "Martin"
+      ],
+      "name": "zindavel",
+      "unit": "rings",
+      "amount": 8,
+      "tags": [
+        "bell",
+        "key"
+      ],
+      "turns": [
+        "On Martin's zindavel, a bell marks the capacity and a key marks the count. The value beside the bell is 8 rings.",
+        "On Martin's zindavel, a bell marks the count and a key marks the capacity. The value beside the bell is 8 rings.",
+        "On Martin's zindavel, a key marks the capacity and a bell marks the count. The value beside the bell is 8 rings.",
+        "On Martin's zindavel, a key marks the count and a bell marks the capacity. The value beside the bell is 8 rings."
+      ]
+    },
+    {
+      "people": [
+        "Lucy"
+      ],
+      "name": "zortella",
+      "unit": "coins",
+      "amount": 19,
+      "tags": [
+        "wide",
+        "narrow"
+      ],
+      "turns": [
+        "The capacity scale on Lucy's zortella is wide, whereas the count scale is narrow. The pointer on the wide scale rests at 19 coins.",
+        "The count scale on Lucy's zortella is wide, whereas the capacity scale is narrow. The pointer on the wide scale rests at 19 coins.",
+        "The capacity scale on Lucy's zortella is narrow, whereas the count scale is wide. The pointer on the wide scale rests at 19 coins.",
+        "The count scale on Lucy's zortella is narrow, whereas the capacity scale is wide. The pointer on the wide scale rests at 19 coins."
+      ]
+    },
+    {
+      "people": [
+        "Henry"
+      ],
+      "name": "zavionte",
+      "unit": "stamps",
+      "amount": 33,
+      "tags": [
+        "black",
+        "white"
+      ],
+      "turns": [
+        "A black frame surrounds the capacity field on Henry's zavionte and a white frame surrounds the count field. The value inside the black frame is 33 stamps.",
+        "A black frame surrounds the count field on Henry's zavionte and a white frame surrounds the capacity field. The value inside the black frame is 33 stamps.",
+        "A white frame surrounds the capacity field on Henry's zavionte and a black frame surrounds the count field. The value inside the black frame is 33 stamps.",
+        "A white frame surrounds the count field on Henry's zavionte and a black frame surrounds the capacity field. The value inside the black frame is 33 stamps."
+      ]
+    },
+    {
+      "people": [
+        "Grace"
+      ],
+      "name": "zurlania",
+      "unit": "bolts",
+      "amount": 7,
+      "tags": [
+        "left",
+        "right"
+      ],
+      "turns": [
+        "Grace uses the left dial of her zurlania for capacity and the right dial for count. The left dial points to 7 bolts.",
+        "Grace uses the left dial of her zurlania for count and the right dial for capacity. The left dial points to 7 bolts.",
+        "Grace uses the right dial of her zurlania for capacity and the left dial for count. The left dial points to 7 bolts.",
+        "Grace uses the right dial of her zurlania for count and the left dial for capacity. The left dial points to 7 bolts."
+      ]
+    },
+    {
+      "people": [
+        "Colin"
+      ],
+      "name": "zenbrial",
+      "unit": "hooks",
+      "amount": 21,
+      "tags": [
+        "fish",
+        "bird"
+      ],
+      "turns": [
+        "On Colin's zenbrial, the capacity row carries a fish symbol and the count row carries a bird symbol. The reading next to the fish is 21 hooks.",
+        "On Colin's zenbrial, the count row carries a fish symbol and the capacity row carries a bird symbol. The reading next to the fish is 21 hooks.",
+        "On Colin's zenbrial, the capacity row carries a bird symbol and the count row carries a fish symbol. The reading next to the fish is 21 hooks.",
+        "On Colin's zenbrial, the count row carries a bird symbol and the capacity row carries a fish symbol. The reading next to the fish is 21 hooks."
+      ]
+    }
+  ]
+}

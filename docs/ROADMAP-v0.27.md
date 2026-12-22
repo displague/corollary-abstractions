@@ -187,10 +187,15 @@ ones. The same nonexistent speaker appeared in all five systems.
 plus the replay vocabulary raised the input ceiling from
 64 to 92/96. Exact spelling preserved every distinction.
 
-**Next.** [Test whether a small reader can use repeated
-unknown words](adr/0067-repeated-labels.md) and a frozen
-English representation. Require
-new expressions and vocabulary with separate chat scoring.
+**Experimental.** [Repeated labels](DESIGN-repeated-labels.md)
+raised raw classification from zero to 78/96. Combined
+with frozen English features it got 71 and kept all 22
+earlier BK/BL edited answers. Supplied tags let an order
+shortcut solve all 24 new quartets. Chat declined every item.
+
+**Next.** Measure the contribution of role addresses and
+positive permissions separately. Keep counts, claims from
+other people and assumptions out of durable capacity records.
 Keep checking speaker swaps.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and

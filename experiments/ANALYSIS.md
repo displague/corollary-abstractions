@@ -1,3 +1,12 @@
+# December 22, 2026 UTC — Using repeated labels
+
+On [BO/BP](results/repeated_label_trial.json), repeat got 78/96
+raw readings and both signals got 71. Neither control returned
+an answer. With tags provided, order solved all 24 quartets.
+No chat system completed a single statement. [Prior history](results/repeated_label_history.json)
+retained the twelve rules and 22 BK/BL edits with both, but lost
+109 earlier completions. See [scope and costs](../docs/DESIGN-repeated-labels.md).
+
 # December 22, 2026 UTC — Restoring lexical information
 
 The [input audit](results/quantity_vocabulary.json) on already

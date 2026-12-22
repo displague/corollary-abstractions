@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Recognizing a repeated word did not complete a chat
+
+**Near-miss.** On [BO/BP](DESIGN-repeated-labels.md), two
+recurrence indicators gave 78/96 raw labels. The reader with
+frozen English features alone abstained 96 times. No end-to-end
+statement succeeded. Given the tag identities, matching the
+two nouns and tags in order solved all 24 quartets.
+
 ## December 22, 2026 UTC — A repeated word can carry the missing distinction
 
 **Near-miss.** Four BN quartets became separable by

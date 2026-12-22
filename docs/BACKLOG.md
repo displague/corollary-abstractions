@@ -62,6 +62,12 @@ or commit history. Each item names the evidence that motivated it.
   transfer to unseen words while keeping the speaker and
   the object roles independent. Test the BM6
   invented speaker and distinguish source reports from assertions.
+- **NEXT — connect label readings to the correct object.**
+  On [BO/BP](DESIGN-repeated-labels.md), the repeat reader
+  classified 78/96 statements but chat completed zero.
+  Test the old role pointers with and without a supplied
+  intent. Keep BL5 and the 109 lost historical completions
+  in view. Test assignment orders that defeat the shortcut.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but
