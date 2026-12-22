@@ -70,3 +70,16 @@ chat or new unauthorized write. Require an improvement on
 both direct pairs and full branches, and preserve the 184,968
 parameter and 25 ms warm p95 limits. Test the registry on
 disposable bindings only. Leave the existing defaults intact.
+
+## Before training
+
+The training audit checked for inconsistent targets within the
+new examples and against replay. It included compatibility with
+partial labels on older reports. Review removed a malformed
+possessive construction before training. Retain the anonymous
+overlap count for AR as well as for the new cases.
+
+Sealed SHA-256, AS then AT
+
+`9522a2ee4b0a98fd744a95778f8a7941bcae6f69c9b4048de10416ab3e8aace8`
+`83560cd5d59e338bb47c0ba19ee9ff17877433fa47fff062f2d05c0c84a34a78`
