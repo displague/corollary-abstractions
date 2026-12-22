@@ -99,7 +99,7 @@ def ceiling(codes):
                 best=sum(max(c.values()) for c in grouped.values()), total=total, possible=possible)
 
 
-def tallies(rows):
+def prediction_counts(rows):
     counts = Counter()
     for key, votes in rows.items():
         right = [v == label for v, label in zip(votes, LABELS, strict=True)]
@@ -125,7 +125,7 @@ def classify(turns, models, pool):
                                  for i in range(4)]
     return dict(bound=ceiling(codes), seen=sum(c in pool for row in codes.values() for c in row),
                 within={k: ceiling({k: row}) for k, row in codes.items()},
-                rows=choices, counts={k: tallies(v) for k, v in choices.items()})
+                rows=choices, counts={k: prediction_counts(v) for k, v in choices.items()})
 
 
 def chat_run(make, tasks):
@@ -186,7 +186,7 @@ def run():
             print(k, scores[k]["counts"], flush=True)
     return dict(cases=digest_lf(CASES), previous=digest_lf(RECEIPT), earlier=earlier,
                 extra_numbers=sorted(k for k, ts in turns.items() if len(ts[0].quantities) > 1),
-                position=dict(bound=ceiling(projected), counts=tallies(shortcut), rows=shortcut),
+                position=dict(bound=ceiling(projected), counts=prediction_counts(shortcut), rows=shortcut),
                 scores=scores, raw=raw)
 
 

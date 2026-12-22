@@ -69,7 +69,7 @@ class QuantityPositionTests(unittest.TestCase):
                                                           "aa2": dict(before=False, right=False)})
         labels = [self.q.position(t) for t in self.turns]
         self.assertEqual(labels, ["contents", "capacity", "contents", "capacity"])
-        stats = self.q.tallies({"aa1": labels})
+        stats = self.q.prediction_counts({"aa1": labels})
         self.assertEqual((stats["exact"], stats["false_capacity"]), (2, 1))
         self.assertEqual((stats["noun_pairs"], stats["cue_pairs"], stats["quartets"]), (1, 0, 0))
 
@@ -96,7 +96,7 @@ class QuantityPositionTests(unittest.TestCase):
         for votes, pairs in ((["capacity", "contents", None, None], (1, 0)),
                              (["capacity", None, "contents", None], (0, 1)),
                              (["capacity", None, None, "capacity"], (0, 0))):
-            counts = self.q.tallies({"aa1": votes})
+            counts = self.q.prediction_counts({"aa1": votes})
             self.assertEqual((counts["exact"], counts["abstained"], counts["quartets"]), (2, 2, 0))
             self.assertEqual((counts["noun_pairs"], counts["cue_pairs"]), pairs)
 
