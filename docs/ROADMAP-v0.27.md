@@ -198,10 +198,17 @@ recovered 31 repeat conversations but allowed 19 unsafe writes.
 With correct addresses, all 78 raw successes survived and ten
 counts became false writes.
 
-**Next.** Learn address selection and permission on the
-same statements. Keep counts, claims from
-other people and assumptions out of durable capacity records.
-Keep checking speaker swaps.
+**Experimental.** [Learning the positions and permission](DESIGN-label-binding.md)
+raised complete BQ/BR chats from 2 to 38/96 for independent
+training, 37 with a frozen encoder and 32 with fine-tuning.
+The three made 22, 14 and 18 false saves on 120 separate
+controls with empty records. No crossed quartet passed.
+
+**Next.** Learn which part of the passage qualifies a
+measurement. Keep counts, claims from other people and
+assumptions out of durable capacity records. Keep checking
+speaker swaps and every stored object on both empty and
+preloaded conversations.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.

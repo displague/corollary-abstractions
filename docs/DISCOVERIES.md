@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — The first fact is more exposed
+
+**Near-miss.** On [BQ/BR](DESIGN-label-binding.md) the
+frozen reader saved 14 unsupported capacities in empty
+chats and none when both earlier capacities were supplied.
+The fine-tuned system still wrote three facts about the
+wrong object while answering all 240 preloaded questions
+correctly. No variant completed a crossed quartet.
+
 ## December 22, 2026 UTC — A wrong record can escape a follow-up
 
 **Near-miss.** With [permission supplied](adr/0068-label-addresses.md)

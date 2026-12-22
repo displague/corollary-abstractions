@@ -67,9 +67,18 @@ or commit history. Each item names the evidence that motivated it.
   classified 78/96 statements but chat completed zero.
   With [permission supplied](adr/0068-label-addresses.md)
   38/96 confident tuples were exact but repeat made 19
-  unsafe writes. Learn object and owner positions together
-  with source and stance. Keep BL5 and the 109 lost historical completions
-  in view. Test assignment orders that defeat the shortcut.
+  unsafe writes. [Training the roles](DESIGN-label-binding.md)
+  recovered up to 38/96 BQ/BR chats. No system got all
+  four on any of six crossed assignments. Keep BL5 and the
+  109 lost historical completions in view.
+- **NEXT — protect the first fact.** The frozen reader
+  stored 14/120 BQ/BR controls in empty chats, including
+  ten reports. Vary who owns the object independently of
+  who describes the amount. Train on qualifications close
+  to the measurement as well as the start of a passage.
+  Check both missing and existing records, invented objects
+  such as BQ9's “label” and role swaps without dangling
+  pronouns. Count direct answers lost for every write avoided.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but

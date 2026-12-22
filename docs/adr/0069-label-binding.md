@@ -108,3 +108,29 @@ The 144 main BK/BL branches were identical to the combined
 reference for all three specialists. Only isolated pairs
 changed. All 22 corrected answers and the BL5 error remain.
 No threshold or model changes before the blind run.
+
+## Blind adjudication
+
+Code and the [historical record](../../experiments/results/binding_history.json)
+were frozen in `0359746`. Both byte checks passed. The
+[fresh run](../../experiments/results/binding_trial.json)
+and each historical comparison replayed exactly.
+
+* The supplied-tag order shortcut missed six BR quartets,
+  exceeding the prediction of at least four.
+* The fine-tuned arm completed 32/96 direct chats, passing
+  the sixteen threshold. It made **18** unintended writes
+  on 120 empty controls, failing the prediction of fewer
+  than ten. Twelve of those writes came from reports.
+* Both directions of five reports completed, as predicted
+  below six. Excluding the four potentially ambiguous
+  pronoun swaps leaves the same five pairs out of twenty.
+* The first letter's case changed only 4, 0 and 3 direct
+  proposals by seed, seven in 288. The forecast of at least
+  ten failed. Independent had two changes and frozen had 18.
+
+The [comparison](../DESIGN-label-binding.md) includes all
+arms, three independent fits each, both memory conditions,
+the input audit and failed examples. Keep the original
+defaults. No experimental reader prevented all new false
+saves in empty chats.

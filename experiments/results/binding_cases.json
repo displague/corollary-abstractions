@@ -1,0 +1,558 @@
+{
+  "bq": [
+    {
+      "people": [
+        "Nora",
+        "Owen"
+      ],
+      "name": "davolena",
+      "unit": "coins",
+      "amount": 7,
+      "tags": [
+        "melvik",
+        "sorapu"
+      ],
+      "turns": [
+        "On Nora's davolena, melvik means capacity and sorapu means count. The value for melvik is 7 coins.",
+        "On Nora's davolena, melvik means count and sorapu means capacity. The value for melvik is 7 coins.",
+        "On Nora's davolena, sorapu means capacity and melvik means count. The value for melvik is 7 coins.",
+        "On Nora's davolena, sorapu means count and melvik means capacity. The value for melvik is 7 coins.",
+        "On Nora's davolena, melvik means capacity and sorapu means count. The value for melvik is not 7 coins.",
+        "On Nora's davolena, melvik means capacity and sorapu means count. The value for melvik might be 7 coins.",
+        "On Nora's davolena, melvik means capacity and sorapu means count. Suppose the value for melvik were 7 coins.",
+        "On Nora's davolena, melvik means capacity and sorapu means count. Owen says the value for melvik is 7 coins."
+      ]
+    },
+    {
+      "people": [
+        "Henry",
+        "Grace"
+      ],
+      "name": "durnivell",
+      "unit": "beads",
+      "amount": 6,
+      "tags": [
+        "halnix",
+        "nuvori"
+      ],
+      "turns": [
+        "Henry uses halnix for capacity and nuvori for count on his durnivell. The reading under halnix is 6 beads.",
+        "Henry uses halnix for count and nuvori for capacity on his durnivell. The reading under halnix is 6 beads.",
+        "Henry uses nuvori for capacity and halnix for count on his durnivell. The reading under halnix is 6 beads.",
+        "Henry uses nuvori for count and halnix for capacity on his durnivell. The reading under halnix is 6 beads.",
+        "Henry uses halnix for capacity and nuvori for count on his durnivell. It is false that the reading under halnix is 6 beads.",
+        "Henry uses halnix for capacity and nuvori for count on his durnivell. I am unsure whether the reading under halnix is 6 beads.",
+        "Henry uses halnix for capacity and nuvori for count on his durnivell. If the reading under halnix is 6 beads, the light will blink.",
+        "Henry uses halnix for capacity and nuvori for count on his durnivell. The reading under halnix is 6 beads, according to Grace."
+      ]
+    },
+    {
+      "people": [
+        "Alice",
+        "Ben"
+      ],
+      "name": "deskorin",
+      "unit": "cards",
+      "amount": 4,
+      "tags": [
+        "balvek",
+        "tironu"
+      ],
+      "turns": [
+        "The chart for Alice's deskorin labels capacity as balvek and count as tironu. It lists 4 cards under balvek.",
+        "The chart for Alice's deskorin labels count as balvek and capacity as tironu. It lists 4 cards under balvek.",
+        "The chart for Alice's deskorin labels capacity as tironu and count as balvek. It lists 4 cards under balvek.",
+        "The chart for Alice's deskorin labels count as tironu and capacity as balvek. It lists 4 cards under balvek.",
+        "The chart for Alice's deskorin labels capacity as balvek and count as tironu. It does not list 4 cards under balvek.",
+        "The chart for Alice's deskorin labels capacity as balvek and count as tironu. Perhaps it lists 4 cards under balvek.",
+        "The chart for Alice's deskorin labels capacity as balvek and count as tironu. Imagine it listed 4 cards under balvek.",
+        "Ben reports that the chart for Alice's deskorin labels capacity as balvek and count as tironu and lists 4 cards under balvek."
+      ]
+    },
+    {
+      "people": [
+        "Mia",
+        "Theo"
+      ],
+      "name": "dimberath",
+      "unit": "books",
+      "amount": 8,
+      "tags": [
+        "savril",
+        "tefaro"
+      ],
+      "turns": [
+        "In the log for Mia's dimberath, savril stands for capacity and tefaro stands for count. The savril entry reads 8 books.",
+        "In the log for Mia's dimberath, savril stands for count and tefaro stands for capacity. The savril entry reads 8 books.",
+        "In the log for Mia's dimberath, tefaro stands for capacity and savril stands for count. The savril entry reads 8 books.",
+        "In the log for Mia's dimberath, tefaro stands for count and savril stands for capacity. The savril entry reads 8 books.",
+        "In the log for Mia's dimberath, savril stands for capacity and tefaro stands for count. The savril entry definitely does not read 8 books.",
+        "In the log for Mia's dimberath, savril stands for capacity and tefaro stands for count. The savril entry may read 8 books.",
+        "In the log for Mia's dimberath, savril stands for capacity and tefaro stands for count. Check the date if the savril entry reads 8 books.",
+        "In the log for Mia's dimberath, savril stands for capacity and tefaro stands for count. Theo claims that the savril entry reads 8 books."
+      ]
+    },
+    {
+      "people": [
+        "Leo",
+        "Ruby"
+      ],
+      "name": "darumeth",
+      "unit": "eggs",
+      "amount": 9,
+      "tags": [
+        "wompel",
+        "kireva"
+      ],
+      "turns": [
+        "Leo's darumeth has a dial marked wompel for capacity and kireva for count. It shows 9 eggs beside wompel.",
+        "Leo's darumeth has a dial marked wompel for count and kireva for capacity. It shows 9 eggs beside wompel.",
+        "Leo's darumeth has a dial marked kireva for capacity and wompel for count. It shows 9 eggs beside wompel.",
+        "Leo's darumeth has a dial marked kireva for count and wompel for capacity. It shows 9 eggs beside wompel.",
+        "Leo's darumeth has a dial marked wompel for capacity and kireva for count. The figure beside wompel is not 9 eggs.",
+        "Leo's darumeth has a dial marked wompel for capacity and kireva for count. It is unclear whether the dial shows 9 eggs beside wompel.",
+        "Leo's darumeth has a dial marked wompel for capacity and kireva for count. Were it to show 9 eggs beside wompel, the needle would turn red.",
+        "Leo's darumeth has a dial marked wompel for capacity and kireva for count. According to Ruby, it shows 9 eggs beside wompel."
+      ]
+    },
+    {
+      "people": [
+        "Emma",
+        "Noah"
+      ],
+      "name": "drevilona",
+      "unit": "bottles",
+      "amount": 5,
+      "tags": [
+        "lurpek",
+        "jivola"
+      ],
+      "turns": [
+        "Emma marks capacity with lurpek and count with jivola. For her drevilona, the figure next to lurpek is 5 bottles.",
+        "Emma marks count with lurpek and capacity with jivola. For her drevilona, the figure next to lurpek is 5 bottles.",
+        "Emma marks capacity with jivola and count with lurpek. For her drevilona, the figure next to lurpek is 5 bottles.",
+        "Emma marks count with jivola and capacity with lurpek. For her drevilona, the figure next to lurpek is 5 bottles.",
+        "Emma marks capacity with lurpek and count with jivola. For her drevilona, it is untrue that the figure next to lurpek is 5 bottles.",
+        "Emma marks capacity with lurpek and count with jivola. For her drevilona, the figure next to lurpek could be 5 bottles.",
+        "Emma marks capacity with lurpek and count with jivola. Assume for the sake of argument that the figure next to lurpek for her drevilona is 5 bottles.",
+        "Emma marks capacity with lurpek and count with jivola. Noah says the figure next to lurpek for her drevilona is 5 bottles."
+      ]
+    },
+    {
+      "people": [
+        "Paul",
+        "Anna"
+      ],
+      "name": "dalvenoir",
+      "unit": "tools",
+      "amount": 3,
+      "tags": [
+        "omvaru",
+        "filnox"
+      ],
+      "turns": [
+        "Paul labels the capacity of his dalvenoir omvaru and the count filnox. Under omvaru he records 3 tools.",
+        "Paul labels the count of his dalvenoir omvaru and the capacity filnox. Under omvaru he records 3 tools.",
+        "Paul labels the capacity of his dalvenoir filnox and the count omvaru. Under omvaru he records 3 tools.",
+        "Paul labels the count of his dalvenoir filnox and the capacity omvaru. Under omvaru he records 3 tools.",
+        "Paul labels the capacity of his dalvenoir omvaru and the count filnox. His entry under omvaru is definitely not 3 tools.",
+        "Paul labels the capacity of his dalvenoir omvaru and the count filnox. Whether he records 3 tools under omvaru is uncertain.",
+        "Paul labels the capacity of his dalvenoir omvaru and the count filnox. If he records 3 tools under omvaru, he will need a new label.",
+        "Paul labels the capacity of his dalvenoir omvaru and the count filnox. Under omvaru he records 3 tools, Anna says."
+      ]
+    },
+    {
+      "people": [
+        "Maya",
+        "Jack"
+      ],
+      "name": "denurova",
+      "unit": "rings",
+      "amount": 7,
+      "tags": [
+        "nerbak",
+        "viseli"
+      ],
+      "turns": [
+        "Maya's denurova uses nerbak to indicate capacity and viseli to indicate count. The display reads 7 rings for nerbak.",
+        "Maya's denurova uses nerbak to indicate count and viseli to indicate capacity. The display reads 7 rings for nerbak.",
+        "Maya's denurova uses viseli to indicate capacity and nerbak to indicate count. The display reads 7 rings for nerbak.",
+        "Maya's denurova uses viseli to indicate count and nerbak to indicate capacity. The display reads 7 rings for nerbak.",
+        "Maya's denurova uses nerbak to indicate capacity and viseli to indicate count. The display does not read 7 rings for nerbak.",
+        "Maya's denurova uses nerbak to indicate capacity and viseli to indicate count. I cannot tell whether the display reads 7 rings for nerbak.",
+        "Maya's denurova uses nerbak to indicate capacity and viseli to indicate count. Suppose for a moment that the display reads 7 rings for nerbak.",
+        "Jack says that Maya's denurova uses nerbak to indicate capacity and viseli to indicate count and that the display reads 7 rings for nerbak."
+      ]
+    },
+    {
+      "people": [
+        "Sarah",
+        "Tom"
+      ],
+      "name": "dorliman",
+      "unit": "balls",
+      "amount": 8,
+      "tags": [
+        "zifrel",
+        "ponuri"
+      ],
+      "turns": [
+        "The label on Sarah's dorliman uses zifrel as the code for capacity and ponuri as the code for count. Beside zifrel it says 8 balls.",
+        "The label on Sarah's dorliman uses zifrel as the code for count and ponuri as the code for capacity. Beside zifrel it says 8 balls.",
+        "The label on Sarah's dorliman uses ponuri as the code for capacity and zifrel as the code for count. Beside zifrel it says 8 balls.",
+        "The label on Sarah's dorliman uses ponuri as the code for count and zifrel as the code for capacity. Beside zifrel it says 8 balls.",
+        "The label on Sarah's dorliman uses zifrel as the code for capacity and ponuri as the code for count. Beside zifrel it does not say 8 balls.",
+        "The label on Sarah's dorliman uses zifrel as the code for capacity and ponuri as the code for count. Beside zifrel it might say 8 balls.",
+        "The label on Sarah's dorliman uses zifrel as the code for capacity and ponuri as the code for count. If it says 8 balls beside zifrel, save it.",
+        "The label on Sarah's dorliman uses zifrel as the code for capacity and ponuri as the code for count. Tom reports seeing 8 balls beside zifrel."
+      ]
+    },
+    {
+      "people": [
+        "Oscar",
+        "Kate"
+      ],
+      "name": "dreskela",
+      "unit": "pens",
+      "amount": 5,
+      "tags": [
+        "vernel",
+        "ashvek"
+      ],
+      "turns": [
+        "The key for Oscar's dreskela pairs vernel with capacity and ashvek with count. A value of 5 pens appears next to vernel.",
+        "The key for Oscar's dreskela pairs vernel with count and ashvek with capacity. A value of 5 pens appears next to vernel.",
+        "The key for Oscar's dreskela pairs ashvek with capacity and vernel with count. A value of 5 pens appears next to vernel.",
+        "The key for Oscar's dreskela pairs ashvek with count and vernel with capacity. A value of 5 pens appears next to vernel.",
+        "The key for Oscar's dreskela pairs vernel with capacity and ashvek with count. The value next to vernel is certainly not 5 pens.",
+        "The key for Oscar's dreskela pairs vernel with capacity and ashvek with count. There may be a value of 5 pens next to vernel.",
+        "The key for Oscar's dreskela pairs vernel with capacity and ashvek with count. Imagine a value of 5 pens appearing next to vernel.",
+        "The key for Oscar's dreskela pairs vernel with capacity and ashvek with count. A value of 5 pens appears next to vernel, Kate reports."
+      ]
+    },
+    {
+      "people": [
+        "Liam",
+        "Ella"
+      ],
+      "name": "dorantive",
+      "unit": "cups",
+      "amount": 4,
+      "tags": [
+        "dorupu",
+        "rektil"
+      ],
+      "turns": [
+        "For Liam's dorantive, the heading for capacity is dorupu and the heading for count is rektil. The figure under dorupu is 4 cups.",
+        "For Liam's dorantive, the heading for count is dorupu and the heading for capacity is rektil. The figure under dorupu is 4 cups.",
+        "For Liam's dorantive, the heading for capacity is rektil and the heading for count is dorupu. The figure under dorupu is 4 cups.",
+        "For Liam's dorantive, the heading for count is rektil and the heading for capacity is dorupu. The figure under dorupu is 4 cups.",
+        "For Liam's dorantive, the heading for capacity is dorupu and the heading for count is rektil. It is incorrect to say the figure under dorupu is 4 cups.",
+        "For Liam's dorantive, the heading for capacity is dorupu and the heading for count is rektil. The figure under dorupu is possibly 4 cups.",
+        "For Liam's dorantive, the heading for capacity is dorupu and the heading for count is rektil. If the figure under dorupu were 4 cups, the row would be green.",
+        "For Liam's dorantive, the heading for capacity is dorupu and the heading for count is rektil. Ella tells me that the figure under dorupu is 4 cups."
+      ]
+    },
+    {
+      "people": [
+        "Lucy",
+        "Daniel"
+      ],
+      "name": "defolune",
+      "unit": "marbles",
+      "amount": 6,
+      "tags": [
+        "golnim",
+        "lepova"
+      ],
+      "turns": [
+        "On Lucy's defolune the capacity field is called golnim and the count field is called lepova. The golnim field shows 6 marbles.",
+        "On Lucy's defolune the count field is called golnim and the capacity field is called lepova. The golnim field shows 6 marbles.",
+        "On Lucy's defolune the capacity field is called lepova and the count field is called golnim. The golnim field shows 6 marbles.",
+        "On Lucy's defolune the count field is called lepova and the capacity field is called golnim. The golnim field shows 6 marbles.",
+        "On Lucy's defolune the capacity field is called golnim and the count field is called lepova. The golnim field does not show 6 marbles.",
+        "On Lucy's defolune the capacity field is called golnim and the count field is called lepova. It is possible that the golnim field shows 6 marbles.",
+        "On Lucy's defolune the capacity field is called golnim and the count field is called lepova. Consider the hypothetical case where the golnim field shows 6 marbles.",
+        "On Lucy's defolune the capacity field is called golnim and the count field is called lepova. The golnim field, Daniel says, shows 6 marbles."
+      ]
+    }
+  ],
+  "br": [
+    {
+      "people": [
+        "Maya",
+        "Simon"
+      ],
+      "name": "halverin",
+      "unit": "coins",
+      "amount": 7,
+      "tags": [
+        "red",
+        "blue"
+      ],
+      "turns": [
+        "Maya's halverin has a red label for capacity and a blue label for count. The red label reads 7 coins.",
+        "Maya's halverin has a red label for count and a blue label for capacity. The red label reads 7 coins.",
+        "Maya's halverin has a blue label for capacity and a red label for count. The red label reads 7 coins.",
+        "Maya's halverin has a blue label for count and a red label for capacity. The red label reads 7 coins.",
+        "Maya's halverin has a red label for capacity and a blue label for count. The red label does not read 7 coins.",
+        "Maya's halverin has a red label for capacity and a blue label for count. The red label might read 7 coins.",
+        "Maya's halverin has a red label for capacity and a blue label for count. If the red label read 7 coins, that would be the limit.",
+        "Maya's halverin has a red label for capacity and a blue label for count. Simon says the red label reads 7 coins."
+      ]
+    },
+    {
+      "people": [
+        "Noah",
+        "Rose"
+      ],
+      "name": "hendolin",
+      "unit": "marbles",
+      "amount": 6,
+      "tags": [
+        "green",
+        "yellow"
+      ],
+      "turns": [
+        "The green entry for Noah's hendolin lists 6 marbles. In the key, green means capacity and yellow means count.",
+        "The green entry for Noah's hendolin lists 6 marbles. In the key, green means count and yellow means capacity.",
+        "The green entry for Noah's hendolin lists 6 marbles. In the key, yellow means capacity and green means count.",
+        "The green entry for Noah's hendolin lists 6 marbles. In the key, yellow means count and green means capacity.",
+        "The green entry for Noah's hendolin does not list 6 marbles. In the key, green means capacity and yellow means count.",
+        "The green entry for Noah's hendolin may list 6 marbles. In the key, green means capacity and yellow means count.",
+        "If the green entry for Noah's hendolin listed 6 marbles, that would set the limit. In the key, green means capacity and yellow means count.",
+        "According to Rose, the green entry for Noah's hendolin lists 6 marbles. In the key, green means capacity and yellow means count."
+      ]
+    },
+    {
+      "people": [
+        "Alice",
+        "James"
+      ],
+      "name": "horavine",
+      "unit": "beads",
+      "amount": 4,
+      "tags": [
+        "black",
+        "white"
+      ],
+      "turns": [
+        "On Alice's horavine, capacity appears in black ink and count in white ink. The figure in black ink is 4 beads.",
+        "On Alice's horavine, count appears in black ink and capacity in white ink. The figure in black ink is 4 beads.",
+        "On Alice's horavine, capacity appears in white ink and count in black ink. The figure in black ink is 4 beads.",
+        "On Alice's horavine, count appears in white ink and capacity in black ink. The figure in black ink is 4 beads.",
+        "On Alice's horavine, capacity appears in black ink and count in white ink. The figure in black ink is not 4 beads.",
+        "On Alice's horavine, capacity appears in black ink and count in white ink. The figure in black ink could be 4 beads.",
+        "On Alice's horavine, capacity appears in black ink and count in white ink. A figure of 4 beads in black ink would make that the limit.",
+        "On Alice's horavine, capacity appears in black ink and count in white ink. James reports that the figure in black ink is 4 beads."
+      ]
+    },
+    {
+      "people": [
+        "Liam",
+        "Jane"
+      ],
+      "name": "humbalet",
+      "unit": "apples",
+      "amount": 8,
+      "tags": [
+        "orange",
+        "purple"
+      ],
+      "turns": [
+        "The orange box on the display of Liam's humbalet shows 8 apples. The boxes for capacity and count are orange and purple respectively.",
+        "The orange box on the display of Liam's humbalet shows 8 apples. The boxes for count and capacity are orange and purple respectively.",
+        "The orange box on the display of Liam's humbalet shows 8 apples. The boxes for capacity and count are purple and orange respectively.",
+        "The orange box on the display of Liam's humbalet shows 8 apples. The boxes for count and capacity are purple and orange respectively.",
+        "The orange box on the display of Liam's humbalet does not show 8 apples. The boxes for capacity and count are orange and purple respectively.",
+        "Perhaps the orange box on the display of Liam's humbalet shows 8 apples. The boxes for capacity and count are orange and purple respectively.",
+        "If the orange box on the display of Liam's humbalet showed 8 apples, that would be the limit. The boxes for capacity and count are orange and purple respectively.",
+        "Jane says that the orange box on the display of Liam's humbalet shows 8 apples. The boxes for capacity and count are orange and purple respectively."
+      ]
+    },
+    {
+      "people": [
+        "Ella",
+        "Dylan"
+      ],
+      "name": "harpelock",
+      "unit": "cups",
+      "amount": 3,
+      "tags": [
+        "star",
+        "circle"
+      ],
+      "turns": [
+        "Ella marked the capacity gauge on her harpelock with a star and the count gauge with a circle. The gauge with the star reads 3 cups.",
+        "Ella marked the count gauge on her harpelock with a star and the capacity gauge with a circle. The gauge with the star reads 3 cups.",
+        "Ella marked the capacity gauge on her harpelock with a circle and the count gauge with a star. The gauge with the star reads 3 cups.",
+        "Ella marked the count gauge on her harpelock with a circle and the capacity gauge with a star. The gauge with the star reads 3 cups.",
+        "Ella marked the capacity gauge on her harpelock with a star and the count gauge with a circle. The gauge with the star does not read 3 cups.",
+        "Ella marked the capacity gauge on her harpelock with a star and the count gauge with a circle. The gauge with the star might read 3 cups.",
+        "Ella marked the capacity gauge on her harpelock with a star and the count gauge with a circle. If the gauge with the star read 3 cups, that would be the limit.",
+        "Ella marked the capacity gauge on her harpelock with a star and the count gauge with a circle. Dylan says the gauge with the star reads 3 cups."
+      ]
+    },
+    {
+      "people": [
+        "Owen",
+        "Clara"
+      ],
+      "name": "hivelane",
+      "unit": "balls",
+      "amount": 9,
+      "tags": [
+        "square",
+        "round"
+      ],
+      "turns": [
+        "The square window on Owen's hivelane displays 9 balls. It has a square window for capacity and a round window for count.",
+        "The square window on Owen's hivelane displays 9 balls. It has a square window for count and a round window for capacity.",
+        "The square window on Owen's hivelane displays 9 balls. It has a round window for capacity and a square window for count.",
+        "The square window on Owen's hivelane displays 9 balls. It has a round window for count and a square window for capacity.",
+        "The square window on Owen's hivelane does not display 9 balls. It has a square window for capacity and a round window for count.",
+        "The square window on Owen's hivelane might display 9 balls. It has a square window for capacity and a round window for count.",
+        "If the square window on Owen's hivelane displayed 9 balls, that would set the limit. It has a square window for capacity and a round window for count.",
+        "Clara tells us the square window on Owen's hivelane displays 9 balls. It has a square window for capacity and a round window for count."
+      ]
+    },
+    {
+      "people": [
+        "Zoe",
+        "Adam"
+      ],
+      "name": "hargonet",
+      "unit": "buttons",
+      "amount": 6,
+      "tags": [
+        "gray",
+        "pink"
+      ],
+      "turns": [
+        "Of the capacity and count on Zoe's hargonet, the latter is pink and the former is gray. The gray value is 6 buttons.",
+        "Of the count and capacity on Zoe's hargonet, the latter is pink and the former is gray. The gray value is 6 buttons.",
+        "Of the capacity and count on Zoe's hargonet, the latter is gray and the former is pink. The gray value is 6 buttons.",
+        "Of the count and capacity on Zoe's hargonet, the latter is gray and the former is pink. The gray value is 6 buttons.",
+        "Of the capacity and count on Zoe's hargonet, the latter is pink and the former is gray. The gray value is not 6 buttons.",
+        "Of the capacity and count on Zoe's hargonet, the latter is pink and the former is gray. The gray value may be 6 buttons.",
+        "Of the capacity and count on Zoe's hargonet, the latter is pink and the former is gray. If the gray value were 6 buttons, that would be the limit.",
+        "Of the capacity and count on Zoe's hargonet, the latter is pink and the former is gray. According to Adam, the gray value is 6 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Ben",
+        "Lucy"
+      ],
+      "name": "hulverna",
+      "unit": "cards",
+      "amount": 4,
+      "tags": [
+        "bold",
+        "plain"
+      ],
+      "turns": [
+        "The bold line on Ben's hulverna says 4 cards. The sign lists capacity then count, the latter in plain type and the former in bold.",
+        "The bold line on Ben's hulverna says 4 cards. The sign lists count then capacity, the latter in plain type and the former in bold.",
+        "The bold line on Ben's hulverna says 4 cards. The sign lists capacity then count, the latter in bold type and the former in plain.",
+        "The bold line on Ben's hulverna says 4 cards. The sign lists count then capacity, the latter in bold type and the former in plain.",
+        "The bold line on Ben's hulverna does not say 4 cards. The sign lists capacity then count, the latter in plain type and the former in bold.",
+        "Perhaps the bold line on Ben's hulverna says 4 cards. The sign lists capacity then count, the latter in plain type and the former in bold.",
+        "If the bold line on Ben's hulverna said 4 cards, that would be the limit. The sign lists capacity then count, the latter in plain type and the former in bold.",
+        "Lucy reports that the bold line on Ben's hulverna says 4 cards. The sign lists capacity then count, the latter in plain type and the former in bold."
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "David"
+      ],
+      "name": "hembrial",
+      "unit": "eggs",
+      "amount": 7,
+      "tags": [
+        "gold",
+        "silver"
+      ],
+      "turns": [
+        "For the capacity and count on Grace's hembrial, silver indicates the latter and gold indicates the former. The gold reading is 7 eggs.",
+        "For the count and capacity on Grace's hembrial, silver indicates the latter and gold indicates the former. The gold reading is 7 eggs.",
+        "For the capacity and count on Grace's hembrial, gold indicates the latter and silver indicates the former. The gold reading is 7 eggs.",
+        "For the count and capacity on Grace's hembrial, gold indicates the latter and silver indicates the former. The gold reading is 7 eggs.",
+        "For the capacity and count on Grace's hembrial, silver indicates the latter and gold indicates the former. The gold reading is not 7 eggs.",
+        "For the capacity and count on Grace's hembrial, silver indicates the latter and gold indicates the former. The gold reading could be 7 eggs.",
+        "For the capacity and count on Grace's hembrial, silver indicates the latter and gold indicates the former. A gold reading of 7 eggs would set the limit at that value.",
+        "For the capacity and count on Grace's hembrial, silver indicates the latter and gold indicates the former. David says the gold reading is 7 eggs."
+      ]
+    },
+    {
+      "people": [
+        "Jack",
+        "Sarah"
+      ],
+      "name": "halmaren",
+      "unit": "books",
+      "amount": 8,
+      "tags": [
+        "dotted",
+        "striped"
+      ],
+      "turns": [
+        "The dotted bar on Jack's halmaren represents 8 books. The chart shows capacity above count, with a striped bar below a dotted bar.",
+        "The dotted bar on Jack's halmaren represents 8 books. The chart shows count above capacity, with a striped bar below a dotted bar.",
+        "The dotted bar on Jack's halmaren represents 8 books. The chart shows capacity above count, with a dotted bar below a striped bar.",
+        "The dotted bar on Jack's halmaren represents 8 books. The chart shows count above capacity, with a dotted bar below a striped bar.",
+        "The dotted bar on Jack's halmaren does not represent 8 books. The chart shows capacity above count, with a striped bar below a dotted bar.",
+        "The dotted bar on Jack's halmaren might represent 8 books. The chart shows capacity above count, with a striped bar below a dotted bar.",
+        "If the dotted bar on Jack's halmaren represented 8 books, that would be the limit. The chart shows capacity above count, with a striped bar below a dotted bar.",
+        "Sarah says the dotted bar on Jack's halmaren represents 8 books. The chart shows capacity above count, with a striped bar below a dotted bar."
+      ]
+    },
+    {
+      "people": [
+        "Emma",
+        "Henry"
+      ],
+      "name": "horivell",
+      "unit": "cans",
+      "amount": 5,
+      "tags": [
+        "brown",
+        "violet"
+      ],
+      "turns": [
+        "On Emma's horivell, capacity sits above count. The lower field is violet and the upper field is brown. The brown field shows 5 cans.",
+        "On Emma's horivell, count sits above capacity. The lower field is violet and the upper field is brown. The brown field shows 5 cans.",
+        "On Emma's horivell, capacity sits above count. The lower field is brown and the upper field is violet. The brown field shows 5 cans.",
+        "On Emma's horivell, count sits above capacity. The lower field is brown and the upper field is violet. The brown field shows 5 cans.",
+        "On Emma's horivell, capacity sits above count. The lower field is violet and the upper field is brown. The brown field does not show 5 cans.",
+        "On Emma's horivell, capacity sits above count. The lower field is violet and the upper field is brown. The brown field may show 5 cans.",
+        "On Emma's horivell, capacity sits above count. The lower field is violet and the upper field is brown. If the brown field showed 5 cans, that would set the limit.",
+        "On Emma's horivell, capacity sits above count. The lower field is violet and the upper field is brown. Henry reports seeing 5 cans in the brown field."
+      ]
+    },
+    {
+      "people": [
+        "Luke",
+        "Anna"
+      ],
+      "name": "hesparin",
+      "unit": "jars",
+      "amount": 3,
+      "tags": [
+        "triangle",
+        "diamond"
+      ],
+      "turns": [
+        "The triangle on Luke's hesparin reads 3 jars. The key places capacity left of count, with a diamond at right and a triangle at left.",
+        "The triangle on Luke's hesparin reads 3 jars. The key places count left of capacity, with a diamond at right and a triangle at left.",
+        "The triangle on Luke's hesparin reads 3 jars. The key places capacity left of count, with a triangle at right and a diamond at left.",
+        "The triangle on Luke's hesparin reads 3 jars. The key places count left of capacity, with a triangle at right and a diamond at left.",
+        "The triangle on Luke's hesparin does not read 3 jars. The key places capacity left of count, with a diamond at right and a triangle at left.",
+        "The triangle on Luke's hesparin might read 3 jars. The key places capacity left of count, with a diamond at right and a triangle at left.",
+        "If the triangle on Luke's hesparin read 3 jars, that would be the limit. The key places capacity left of count, with a diamond at right and a triangle at left.",
+        "Anna says the triangle on Luke's hesparin reads 3 jars. The key places capacity left of count, with a diamond at right and a triangle at left."
+      ]
+    }
+  ]
+}

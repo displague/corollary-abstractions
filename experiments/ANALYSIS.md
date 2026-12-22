@@ -1,3 +1,15 @@
+# December 22, 2026 UTC — Learning the object, owner and speaker
+
+On [BQ/BR](results/binding_trial.json) direct completions
+rose from 2 to 38, 37 and 32 out of 96 for independent,
+frozen and fine-tuned encoders. Empty control writes also
+rose from zero to 22, 14 and 18 of 120. Complete speaker
+pairs rose from 2 to 4, 4 and 5 of 24. The frozen system
+got five denials, four uncertainties and three hypotheses
+right out of 24 each. [History](results/binding_history.json)
+preserved the 22 corrected BK/BL answers in every arm.
+See [costs, errors and controls](../docs/DESIGN-label-binding.md).
+
 # December 22, 2026 UTC — The cost of supplying a positive decision
 
 On the [opened BO/BP inputs](results/label_addresses.json)
