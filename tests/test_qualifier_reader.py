@@ -227,8 +227,11 @@ class QualifierReaderTests(unittest.TestCase):
                     call(root, arm, s, arm+"-examples") for s in (11, 23, 47)])
 
     def test_individual_fit_and_panel_use_identical_channels(self):
+        import torch
         for arm in self.q.ARMS:
             net = Mock(arm=arm, vocab={}, english={}, return_value=scores("direct"))
-            self.assertEqual(self.q.Qualifier.classify(net, DIRECT), self.q.propose(net, DIRECT, arm))
-            self.assertEqual(net.call_args.args[0].shape[-1], 7)
+            individual = self.q.Qualifier.classify(net, DIRECT)
+            expected = torch.tensor([self.q.encode(DIRECT, {}, {}, arm)])
+            torch.testing.assert_close(net.call_args.args[0], expected)
+            self.assertEqual(individual, self.q.propose(net, DIRECT, arm))
             self.assertIsNone(self.q.Qualifier.classify(net, request("How many beads?")))

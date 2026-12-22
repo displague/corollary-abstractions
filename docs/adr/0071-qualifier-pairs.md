@@ -145,3 +145,92 @@ The retained comparison includes the original reference
 for BK/BL as well as explicit paired changes against the
 earlier frozen reader. These extra comparisons leave the
 original scores intact. No fitting follows this replay.
+
+## Blind results
+
+Commit `2fe25a1` froze the readers and previous results.
+Both [case files](../../experiments/results/qualifier_cases.json)
+matched their seals. None of the 24 new object names
+occurred in the 37 prior case files checked. None of the
+240 full input encodings was in the corresponding training
+arrays. This does not exclude familiar wording.
+
+For example, the sentence model correctly saved nine
+spoons for Clara in BV1 when Basil was talking about
+the kitchen tap. When Basil instead described Clara's
+capacity, the model attributed it to Basil, left the
+record untouched and answered unknown. Both name orders
+and the other three moves passed in this family.
+
+| System | Raw pairs /96 | Chat pairs /96 | Measurement last /48 | First /48 | Reports in both directions /24 | Entire families /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier frozen | 0 | 0 | 0 | 0 | 0 | 0 |
+| Whole | 75 | 63 | 29 | 34 | 8 | 3 |
+| Sentence | 76 | 64 | 30 | 34 | 8 | 3 |
+
+The [trial](../../experiments/results/qualifier_trial.json)
+requires both complete conversations for a pair. On
+original pairs the individual raw seeds got 70, 73 and
+68 with whole and 73, 79 and 69 with sentence. The earlier
+raw reader only needed the direct role tuple on the
+affirmative side. The new readers must also distinguish
+an exact limit from a count. Each sees one input at a time.
+The sentence panel gained two complete original pairs and
+lost one compared with whole. This is weak evidence for
+an additional benefit from the boundary feature.
+
+| Type of qualification | Whole pairs /24 | Sentence pairs /24 |
+|---|---:|---:|
+| Denial | 19 | 19 |
+| Uncertainty | 14 | 14 |
+| Hypothesis | 22 | 23 |
+| Named report | 8 | 8 |
+
+Counting the 24 extra name swaps separately brings the
+number of positive branches to 120. Both new systems
+completed 110. On the other side, whole completed 72/120
+and sentence 74/120 in empty chats, rising to 75 and 77
+with two earlier capacities supplied. Neither new system
+wrote an unsupported claim, invented a speaker or returned
+a false numerical answer on these panels. The older reader
+attributed eighteen positive branches to unsupported
+speakers and wrote on two preloaded report branches.
+No follow-up question made a write or an attribution.
+Some turns still prompted clarification. In isolation
+the sentence panel correctly placed 44/48 reports. Only
+17/48 reached a complete report and follow-up in an empty
+chat. A raw proposal can be lost elsewhere in chat.
+
+All forecasts held except the prediction of a false save
+for the new sentence reader. Its 26 false saves in the
+earlier BT controls still rule out using it by default.
+The original twelve recoveries do not erase the lost B16
+definition.
+
+### Limits and checks
+
+An independent reviewer confirmed the bags and swaps.
+All four pairs repeat the same underlying capacity per
+family. BU and BV differ in author, object prefix and
+placement. All reports about the measurement put the
+speaker before the owner. BU5 describes design capacity.
+An introductory hypothetical might carry into the next
+sentence in conversation. Scoring assumes independent
+sentences. A shortcut that can inspect both versions
+identifies the direct assertion by its shorter measurement
+sentence in 94/96 pairs. The [fixed-length comparison](0072-equal-length-qualifications.md)
+tests this limitation.
+
+With the fitted readers installed, replay the earlier and
+new evidence separately. The checks took 128 and 49 seconds
+on one CPU thread and verify 81 checkpoint files. They
+disable the network, local generation and training. A
+separate training run with `python experiments/train_qualifiers.py --device cuda`
+requires an empty output directory and creates a distinct
+set of weights.
+
+```powershell
+python experiments/train_qualifiers.py --audit
+python experiments/qualifier_trial.py --history --check
+python experiments/qualifier_trial.py --check
+```

@@ -140,8 +140,8 @@ def direct_chat(make, tasks, empty):
 
 
 def evaluate(groups, makers):
-    if set(groups) != {"bu", "bv"} or any(len(cases) != 12 for cases in groups.values()):
-        raise ValueError("Expected twelve BU and twelve BV families")
+    if set(groups) not in ({"bu", "bv"}, {"bw", "bx"}) or any(len(cases) != 12 for cases in groups.values()):
+        raise ValueError("Expected two matching panels of twelve families")
     results = {}
     for group, cases in groups.items():
         tasks = {}

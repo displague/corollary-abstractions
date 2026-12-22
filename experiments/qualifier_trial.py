@@ -133,8 +133,8 @@ def print_summary(group, arm, score):
           empty["complete"], empty["write"], score["known"]["counts"]["write"], flush=True)
 
 
-def fresh(makers, models, pools):
-    cases = json.loads(CASES.read_bytes())
+def fresh(makers, models, pools, cases_file):
+    cases = json.loads(cases_file.read_bytes())
     result = checks.evaluate(cases, makers)
     for group, section in result.items():
         tasks = {group+str(i): checks.family(c) for i, c in enumerate(cases[group], 1)}
@@ -156,7 +156,7 @@ def source():
     return saved, sources, dict(trial["hashes"])
 
 
-def run(history):
+def run(history, *, cases_file=CASES):
     saved, sources, hashes = source()
     with label_trial.systems() as (base, training, _, combined, probe, nets, *_):
         old = json.loads(label_trial.OUTPUT.read_bytes())
@@ -199,8 +199,8 @@ def run(history):
             pre = json.loads(HISTORY.read_bytes())
             if any(pre[k] != v for k, v in meta.items()):
                 raise ValueError("Historical result and inputs differ")
-            output = fresh(makers, models, pools)
-            output.update(history=digest_lf(HISTORY), cases=digest_lf(CASES))
+            output = fresh(makers, models, pools, cases_file)
+            output.update(history=digest_lf(HISTORY), cases=digest_lf(cases_file))
         if (before != [label_trial.fingerprint(m) for m in fitted] or
                 any(digest(ROOT/k) != h for k, h in hashes.items())):
             raise AssertionError("Changed weights")

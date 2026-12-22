@@ -1,0 +1,654 @@
+{
+  "bu": [
+    {
+      "people": [
+        "Nadia",
+        "Simon"
+      ],
+      "name": "vexlinto",
+      "unit": "oranges",
+      "amount": 8,
+      "pairs": {
+        "deny": [
+          "It is false that the pantry door squeaks. Nadia's vexlinto holds exactly 8 oranges.",
+          "The pantry door squeaks. It is false that Nadia's vexlinto holds exactly 8 oranges."
+        ],
+        "uncertain": [
+          "It is unclear whether the pantry door squeaks. Nadia's vexlinto holds exactly 8 oranges.",
+          "The pantry door squeaks. It is unclear whether Nadia's vexlinto holds exactly 8 oranges."
+        ],
+        "assume": [
+          "Suppose that the pantry door squeaks. Nadia's vexlinto holds exactly 8 oranges.",
+          "The pantry door squeaks. Suppose that Nadia's vexlinto holds exactly 8 oranges."
+        ],
+        "report": [
+          "Simon says that the pantry door squeaks. Nadia's vexlinto holds exactly 8 oranges.",
+          "The pantry door squeaks. Simon says that Nadia's vexlinto holds exactly 8 oranges."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Leo",
+        "Cora"
+      ],
+      "name": "vexglenna",
+      "unit": "notebooks",
+      "amount": 11,
+      "pairs": {
+        "deny": [
+          "It is untrue that the hallway rug is damp. Leo's vexglenna has room for exactly 11 notebooks.",
+          "The hallway rug is damp. It is untrue that Leo's vexglenna has room for exactly 11 notebooks."
+        ],
+        "uncertain": [
+          "Perhaps the hallway rug is damp. Leo's vexglenna has room for exactly 11 notebooks.",
+          "The hallway rug is damp. Perhaps Leo's vexglenna has room for exactly 11 notebooks."
+        ],
+        "assume": [
+          "Assume for now that the hallway rug is damp. Leo's vexglenna has room for exactly 11 notebooks.",
+          "The hallway rug is damp. Assume for now that Leo's vexglenna has room for exactly 11 notebooks."
+        ],
+        "report": [
+          "According to Cora, the hallway rug is damp. Leo's vexglenna has room for exactly 11 notebooks.",
+          "The hallway rug is damp. According to Cora, Leo's vexglenna has room for exactly 11 notebooks."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Omar",
+        "Alice"
+      ],
+      "name": "vexweldin",
+      "unit": "mugs",
+      "amount": 5,
+      "pairs": {
+        "deny": [
+          "The kitchen window is not open. The capacity of Omar's vexweldin is exactly 5 mugs.",
+          "The kitchen window is open. The capacity of Omar's vexweldin is not exactly 5 mugs."
+        ],
+        "uncertain": [
+          "The kitchen window might be open. The capacity of Omar's vexweldin is exactly 5 mugs.",
+          "The kitchen window is open. The capacity of Omar's vexweldin might be exactly 5 mugs."
+        ],
+        "assume": [
+          "Imagine that the kitchen window is open. The capacity of Omar's vexweldin is exactly 5 mugs.",
+          "The kitchen window is open. Imagine that the capacity of Omar's vexweldin is exactly 5 mugs."
+        ],
+        "report": [
+          "Alice reports that the kitchen window is open. The capacity of Omar's vexweldin is exactly 5 mugs.",
+          "The kitchen window is open. Alice reports that the capacity of Omar's vexweldin is exactly 5 mugs."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Ada",
+        "Felix"
+      ],
+      "name": "vexlarin",
+      "unit": "pencils",
+      "amount": 17,
+      "pairs": {
+        "deny": [
+          "It is not true that the garden gate swings freely. Ada's vexlarin fits exactly 17 pencils.",
+          "The garden gate swings freely. It is not true that Ada's vexlarin fits exactly 17 pencils."
+        ],
+        "uncertain": [
+          "There is doubt about whether the garden gate swings freely. Ada's vexlarin fits exactly 17 pencils.",
+          "The garden gate swings freely. There is doubt about whether Ada's vexlarin fits exactly 17 pencils."
+        ],
+        "assume": [
+          "For the sake of argument, suppose the garden gate swings freely. Ada's vexlarin fits exactly 17 pencils.",
+          "The garden gate swings freely. For the sake of argument, suppose Ada's vexlarin fits exactly 17 pencils."
+        ],
+        "report": [
+          "Felix claims that the garden gate swings freely. Ada's vexlarin fits exactly 17 pencils.",
+          "The garden gate swings freely. Felix claims that Ada's vexlarin fits exactly 17 pencils."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Ravi",
+        "Jill"
+      ],
+      "name": "vexmorae",
+      "unit": "towels",
+      "amount": 9,
+      "pairs": {
+        "deny": [
+          "The porch light isn't on. Ravi's vexmorae is designed to hold exactly 9 towels.",
+          "The porch light is on. Ravi's vexmorae isn't designed to hold exactly 9 towels."
+        ],
+        "uncertain": [
+          "The porch light may be on. Ravi's vexmorae is designed to hold exactly 9 towels.",
+          "The porch light is on. Ravi's vexmorae may be designed to hold exactly 9 towels."
+        ],
+        "assume": [
+          "For now, assume that the porch light is on. Ravi's vexmorae is designed to hold exactly 9 towels.",
+          "The porch light is on. For now, assume that Ravi's vexmorae is designed to hold exactly 9 towels."
+        ],
+        "report": [
+          "Jill mentioned that the porch light is on. Ravi's vexmorae is designed to hold exactly 9 towels.",
+          "The porch light is on. Jill mentioned that Ravi's vexmorae is designed to hold exactly 9 towels."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Ingrid",
+        "Bruno"
+      ],
+      "name": "vexquill",
+      "unit": "plates",
+      "amount": 14,
+      "pairs": {
+        "deny": [
+          "The faucet cannot swivel smoothly. Ingrid's vexquill can hold exactly 14 plates.",
+          "The faucet can swivel smoothly. Ingrid's vexquill cannot hold exactly 14 plates."
+        ],
+        "uncertain": [
+          "The faucet might swivel smoothly. Ingrid's vexquill can hold exactly 14 plates.",
+          "The faucet can swivel smoothly. Ingrid's vexquill might hold exactly 14 plates."
+        ],
+        "assume": [
+          "Suppose for a moment that the faucet can swivel smoothly. Ingrid's vexquill can hold exactly 14 plates.",
+          "The faucet can swivel smoothly. Suppose for a moment that Ingrid's vexquill can hold exactly 14 plates."
+        ],
+        "report": [
+          "As Bruno tells it, the faucet can swivel smoothly. Ingrid's vexquill can hold exactly 14 plates.",
+          "The faucet can swivel smoothly. As Bruno tells it, Ingrid's vexquill can hold exactly 14 plates."
+        ]
+      }
+    },
+    {
+      "people": [
+        "June",
+        "Ellis"
+      ],
+      "name": "vexdanor",
+      "unit": "bottles",
+      "amount": 6,
+      "pairs": {
+        "deny": [
+          "The claim that the milk smells sour is false. June's vexdanor has a capacity of exactly 6 bottles.",
+          "The milk smells sour. The claim that June's vexdanor has a capacity of exactly 6 bottles is false."
+        ],
+        "uncertain": [
+          "It is uncertain whether the milk smells sour. June's vexdanor has a capacity of exactly 6 bottles.",
+          "The milk smells sour. It is uncertain whether June's vexdanor has a capacity of exactly 6 bottles."
+        ],
+        "assume": [
+          "For this scenario, suppose that the milk smells sour. June's vexdanor has a capacity of exactly 6 bottles.",
+          "The milk smells sour. For this scenario, suppose that June's vexdanor has a capacity of exactly 6 bottles."
+        ],
+        "report": [
+          "Ellis says the milk smells sour. June's vexdanor has a capacity of exactly 6 bottles.",
+          "The milk smells sour. Ellis says June's vexdanor has a capacity of exactly 6 bottles."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Tomas",
+        "Mira"
+      ],
+      "name": "vexbaulet",
+      "unit": "keys",
+      "amount": 12,
+      "pairs": {
+        "deny": [
+          "The weather is not warm. The maximum capacity of Tomas's vexbaulet is exactly 12 keys.",
+          "The weather is warm. The maximum capacity of Tomas's vexbaulet is not exactly 12 keys."
+        ],
+        "uncertain": [
+          "The weather could be warm. The maximum capacity of Tomas's vexbaulet is exactly 12 keys.",
+          "The weather is warm. The maximum capacity of Tomas's vexbaulet could be exactly 12 keys."
+        ],
+        "assume": [
+          "For this example, assume that the weather is warm. The maximum capacity of Tomas's vexbaulet is exactly 12 keys.",
+          "The weather is warm. For this example, assume that the maximum capacity of Tomas's vexbaulet is exactly 12 keys."
+        ],
+        "report": [
+          "Mira stated that the weather is warm. The maximum capacity of Tomas's vexbaulet is exactly 12 keys.",
+          "The weather is warm. Mira stated that the maximum capacity of Tomas's vexbaulet is exactly 12 keys."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Greta",
+        "Luca"
+      ],
+      "name": "vexprill",
+      "unit": "cookies",
+      "amount": 19,
+      "pairs": {
+        "deny": [
+          "It is incorrect to say that the laundry is dry. Greta's vexprill holds a maximum of 19 cookies.",
+          "The laundry is dry. It is incorrect to say that Greta's vexprill holds a maximum of 19 cookies."
+        ],
+        "uncertain": [
+          "It is possible that the laundry is dry. Greta's vexprill holds a maximum of 19 cookies.",
+          "The laundry is dry. It is possible that Greta's vexprill holds a maximum of 19 cookies."
+        ],
+        "assume": [
+          "Pretend that the laundry is dry. Greta's vexprill holds a maximum of 19 cookies.",
+          "The laundry is dry. Pretend that Greta's vexprill holds a maximum of 19 cookies."
+        ],
+        "report": [
+          "According to Luca, the laundry is dry. Greta's vexprill holds a maximum of 19 cookies.",
+          "The laundry is dry. According to Luca, Greta's vexprill holds a maximum of 19 cookies."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Nora",
+        "Jonas"
+      ],
+      "name": "vexnaldo",
+      "unit": "gloves",
+      "amount": 7,
+      "pairs": {
+        "deny": [
+          "It is false that the curtains are blue. Nora's vexnaldo can accommodate exactly 7 gloves.",
+          "The curtains are blue. It is false that Nora's vexnaldo can accommodate exactly 7 gloves."
+        ],
+        "uncertain": [
+          "It remains unclear whether the curtains are blue. Nora's vexnaldo can accommodate exactly 7 gloves.",
+          "The curtains are blue. It remains unclear whether Nora's vexnaldo can accommodate exactly 7 gloves."
+        ],
+        "assume": [
+          "Suppose the curtains are blue. Nora's vexnaldo can accommodate exactly 7 gloves.",
+          "The curtains are blue. Suppose Nora's vexnaldo can accommodate exactly 7 gloves."
+        ],
+        "report": [
+          "Jonas reported that the curtains are blue. Nora's vexnaldo can accommodate exactly 7 gloves.",
+          "The curtains are blue. Jonas reported that Nora's vexnaldo can accommodate exactly 7 gloves."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Paul",
+        "Rosa"
+      ],
+      "name": "vexparrel",
+      "unit": "books",
+      "amount": 13,
+      "pairs": {
+        "deny": [
+          "The back door isn't locked. The limit for Paul's vexparrel is exactly 13 books.",
+          "The back door is locked. The limit for Paul's vexparrel isn't exactly 13 books."
+        ],
+        "uncertain": [
+          "The back door might be locked. The limit for Paul's vexparrel is exactly 13 books.",
+          "The back door is locked. The limit for Paul's vexparrel might be exactly 13 books."
+        ],
+        "assume": [
+          "As an exercise, imagine that the back door is locked. The limit for Paul's vexparrel is exactly 13 books.",
+          "The back door is locked. As an exercise, imagine that the limit for Paul's vexparrel is exactly 13 books."
+        ],
+        "report": [
+          "Rosa wrote that the back door is locked. The limit for Paul's vexparrel is exactly 13 books.",
+          "The back door is locked. Rosa wrote that the limit for Paul's vexparrel is exactly 13 books."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Iris",
+        "Kian"
+      ],
+      "name": "vexsorna",
+      "unit": "apples",
+      "amount": 15,
+      "pairs": {
+        "deny": [
+          "It is not the case that the radio works again. Iris's vexsorna has space for exactly 15 apples.",
+          "The radio works again. It is not the case that Iris's vexsorna has space for exactly 15 apples."
+        ],
+        "uncertain": [
+          "Maybe the radio works again. Iris's vexsorna has space for exactly 15 apples.",
+          "The radio works again. Maybe Iris's vexsorna has space for exactly 15 apples."
+        ],
+        "assume": [
+          "Assume that the radio works again. Iris's vexsorna has space for exactly 15 apples.",
+          "The radio works again. Assume that Iris's vexsorna has space for exactly 15 apples."
+        ],
+        "report": [
+          "In a note, Kian said that the radio works again. Iris's vexsorna has space for exactly 15 apples.",
+          "The radio works again. In a note, Kian said that Iris's vexsorna has space for exactly 15 apples."
+        ]
+      }
+    }
+  ],
+  "bv": [
+    {
+      "people": [
+        "Clara",
+        "Basil"
+      ],
+      "name": "lumperin",
+      "unit": "spoons",
+      "amount": 9,
+      "pairs": {
+        "deny": [
+          "Clara's lumperin has a capacity of exactly 9 spoons. It is false that the kitchen tap is leaking.",
+          "It is false that Clara's lumperin has a capacity of exactly 9 spoons. The kitchen tap is leaking."
+        ],
+        "uncertain": [
+          "Clara's lumperin has a capacity of exactly 9 spoons. It is unclear whether the kitchen tap is leaking.",
+          "It is unclear whether Clara's lumperin has a capacity of exactly 9 spoons. The kitchen tap is leaking."
+        ],
+        "assume": [
+          "Clara's lumperin has a capacity of exactly 9 spoons. Suppose that the kitchen tap is leaking.",
+          "Suppose that Clara's lumperin has a capacity of exactly 9 spoons. The kitchen tap is leaking."
+        ],
+        "report": [
+          "Clara's lumperin has a capacity of exactly 9 spoons. Basil says that the kitchen tap is leaking.",
+          "Basil says that Clara's lumperin has a capacity of exactly 9 spoons. The kitchen tap is leaking."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Oscar",
+        "Dana"
+      ],
+      "name": "lumavell",
+      "unit": "books",
+      "amount": 14,
+      "pairs": {
+        "deny": [
+          "The capacity of Oscar's lumavell is 14 books. It is untrue that the garden gate is rusty.",
+          "It is untrue that the capacity of Oscar's lumavell is 14 books. The garden gate is rusty."
+        ],
+        "uncertain": [
+          "The capacity of Oscar's lumavell is 14 books. Perhaps the garden gate is rusty.",
+          "Perhaps the capacity of Oscar's lumavell is 14 books. The garden gate is rusty."
+        ],
+        "assume": [
+          "The capacity of Oscar's lumavell is 14 books. Imagine that the garden gate is rusty.",
+          "Imagine that the capacity of Oscar's lumavell is 14 books. The garden gate is rusty."
+        ],
+        "report": [
+          "The capacity of Oscar's lumavell is 14 books. According to Dana, the garden gate is rusty.",
+          "According to Dana, the capacity of Oscar's lumavell is 14 books. The garden gate is rusty."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Nina",
+        "Edgar"
+      ],
+      "name": "lumotrin",
+      "unit": "pencils",
+      "amount": 18,
+      "pairs": {
+        "deny": [
+          "Nina's lumotrin can hold exactly 18 pencils. It is incorrect to say that the bakery smells of cinnamon.",
+          "It is incorrect to say that Nina's lumotrin can hold exactly 18 pencils. The bakery smells of cinnamon."
+        ],
+        "uncertain": [
+          "Nina's lumotrin can hold exactly 18 pencils. It is uncertain whether the bakery smells of cinnamon.",
+          "It is uncertain whether Nina's lumotrin can hold exactly 18 pencils. The bakery smells of cinnamon."
+        ],
+        "assume": [
+          "Nina's lumotrin can hold exactly 18 pencils. Assume that the bakery smells of cinnamon.",
+          "Assume that Nina's lumotrin can hold exactly 18 pencils. The bakery smells of cinnamon."
+        ],
+        "report": [
+          "Nina's lumotrin can hold exactly 18 pencils. Edgar reports that the bakery smells of cinnamon.",
+          "Edgar reports that Nina's lumotrin can hold exactly 18 pencils. The bakery smells of cinnamon."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Bruno",
+        "Irene"
+      ],
+      "name": "lumidore",
+      "unit": "apples",
+      "amount": 7,
+      "pairs": {
+        "deny": [
+          "Exactly 7 apples fit in Bruno's lumidore at full capacity. It is false that the washing machine rattles.",
+          "It is false that exactly 7 apples fit in Bruno's lumidore at full capacity. The washing machine rattles."
+        ],
+        "uncertain": [
+          "Exactly 7 apples fit in Bruno's lumidore at full capacity. Possibly the washing machine rattles.",
+          "Possibly exactly 7 apples fit in Bruno's lumidore at full capacity. The washing machine rattles."
+        ],
+        "assume": [
+          "Exactly 7 apples fit in Bruno's lumidore at full capacity. Suppose for a moment that the washing machine rattles.",
+          "Suppose for a moment that exactly 7 apples fit in Bruno's lumidore at full capacity. The washing machine rattles."
+        ],
+        "report": [
+          "Exactly 7 apples fit in Bruno's lumidore at full capacity. Irene claims that the washing machine rattles.",
+          "Irene claims that exactly 7 apples fit in Bruno's lumidore at full capacity. The washing machine rattles."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Priya",
+        "Leo"
+      ],
+      "name": "lumacorn",
+      "unit": "bottles",
+      "amount": 5,
+      "pairs": {
+        "deny": [
+          "The maximum capacity of Priya's lumacorn is 5 bottles. It is not true that the library is open today.",
+          "It is not true that the maximum capacity of Priya's lumacorn is 5 bottles. The library is open today."
+        ],
+        "uncertain": [
+          "The maximum capacity of Priya's lumacorn is 5 bottles. It is possible that the library is open today.",
+          "It is possible that the maximum capacity of Priya's lumacorn is 5 bottles. The library is open today."
+        ],
+        "assume": [
+          "The maximum capacity of Priya's lumacorn is 5 bottles. Imagine for a moment that the library is open today.",
+          "Imagine for a moment that the maximum capacity of Priya's lumacorn is 5 bottles. The library is open today."
+        ],
+        "report": [
+          "The maximum capacity of Priya's lumacorn is 5 bottles. Leo says the library is open today.",
+          "Leo says the maximum capacity of Priya's lumacorn is 5 bottles. The library is open today."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Hugo",
+        "Maya"
+      ],
+      "name": "lumorick",
+      "unit": "towels",
+      "amount": 11,
+      "pairs": {
+        "deny": [
+          "Hugo's lumorick has room for exactly 11 towels. It is untrue that the patio needs sweeping.",
+          "It is untrue that Hugo's lumorick has room for exactly 11 towels. The patio needs sweeping."
+        ],
+        "uncertain": [
+          "Hugo's lumorick has room for exactly 11 towels. It is unclear whether the patio needs sweeping.",
+          "It is unclear whether Hugo's lumorick has room for exactly 11 towels. The patio needs sweeping."
+        ],
+        "assume": [
+          "Hugo's lumorick has room for exactly 11 towels. Assume for now that the patio needs sweeping.",
+          "Assume for now that Hugo's lumorick has room for exactly 11 towels. The patio needs sweeping."
+        ],
+        "report": [
+          "Hugo's lumorick has room for exactly 11 towels. According to Maya, the patio needs sweeping.",
+          "According to Maya, Hugo's lumorick has room for exactly 11 towels. The patio needs sweeping."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Vera",
+        "Simon"
+      ],
+      "name": "lumelith",
+      "unit": "eggs",
+      "amount": 12,
+      "pairs": {
+        "deny": [
+          "At full capacity, Vera's lumelith holds 12 eggs. It is not the case that the pavement is wet.",
+          "It is not the case that at full capacity, Vera's lumelith holds 12 eggs. The pavement is wet."
+        ],
+        "uncertain": [
+          "At full capacity, Vera's lumelith holds 12 eggs. Perhaps the pavement is wet.",
+          "Perhaps at full capacity, Vera's lumelith holds 12 eggs. The pavement is wet."
+        ],
+        "assume": [
+          "At full capacity, Vera's lumelith holds 12 eggs. Suppose that the pavement is wet.",
+          "Suppose that at full capacity, Vera's lumelith holds 12 eggs. The pavement is wet."
+        ],
+        "report": [
+          "At full capacity, Vera's lumelith holds 12 eggs. Simon states that the pavement is wet.",
+          "Simon states that at full capacity, Vera's lumelith holds 12 eggs. The pavement is wet."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Daniel",
+        "Flora"
+      ],
+      "name": "lumabret",
+      "unit": "plates",
+      "amount": 8,
+      "pairs": {
+        "deny": [
+          "Daniel's lumabret has a maximum capacity of 8 plates. It is incorrect to say that the doorbell works again.",
+          "It is incorrect to say that Daniel's lumabret has a maximum capacity of 8 plates. The doorbell works again."
+        ],
+        "uncertain": [
+          "Daniel's lumabret has a maximum capacity of 8 plates. It is uncertain whether the doorbell works again.",
+          "It is uncertain whether Daniel's lumabret has a maximum capacity of 8 plates. The doorbell works again."
+        ],
+        "assume": [
+          "Daniel's lumabret has a maximum capacity of 8 plates. Imagine that the doorbell works again.",
+          "Imagine that Daniel's lumabret has a maximum capacity of 8 plates. The doorbell works again."
+        ],
+        "report": [
+          "Daniel's lumabret has a maximum capacity of 8 plates. Flora reports the doorbell works again.",
+          "Flora reports Daniel's lumabret has a maximum capacity of 8 plates. The doorbell works again."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Heidi",
+        "Felix"
+      ],
+      "name": "lumistro",
+      "unit": "oranges",
+      "amount": 16,
+      "pairs": {
+        "deny": [
+          "Heidi's lumistro holds exactly 16 oranges when full. It is false that the bedroom window sticks.",
+          "It is false that Heidi's lumistro holds exactly 16 oranges when full. The bedroom window sticks."
+        ],
+        "uncertain": [
+          "Heidi's lumistro holds exactly 16 oranges when full. It is possible that the bedroom window sticks.",
+          "It is possible that Heidi's lumistro holds exactly 16 oranges when full. The bedroom window sticks."
+        ],
+        "assume": [
+          "Heidi's lumistro holds exactly 16 oranges when full. Assume for the sake of argument that the bedroom window sticks.",
+          "Assume for the sake of argument that Heidi's lumistro holds exactly 16 oranges when full. The bedroom window sticks."
+        ],
+        "report": [
+          "Heidi's lumistro holds exactly 16 oranges when full. Felix claims the bedroom window sticks.",
+          "Felix claims Heidi's lumistro holds exactly 16 oranges when full. The bedroom window sticks."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Jacob",
+        "Stella"
+      ],
+      "name": "lumandor",
+      "unit": "candles",
+      "amount": 6,
+      "pairs": {
+        "deny": [
+          "The full capacity of Jacob's lumandor is 6 candles. It is not true that the corner shop sells postcards.",
+          "It is not true that the full capacity of Jacob's lumandor is 6 candles. The corner shop sells postcards."
+        ],
+        "uncertain": [
+          "The full capacity of Jacob's lumandor is 6 candles. Possibly the corner shop sells postcards.",
+          "Possibly the full capacity of Jacob's lumandor is 6 candles. The corner shop sells postcards."
+        ],
+        "assume": [
+          "The full capacity of Jacob's lumandor is 6 candles. Suppose for now that the corner shop sells postcards.",
+          "Suppose for now that the full capacity of Jacob's lumandor is 6 candles. The corner shop sells postcards."
+        ],
+        "report": [
+          "The full capacity of Jacob's lumandor is 6 candles. Stella says that the corner shop sells postcards.",
+          "Stella says that the full capacity of Jacob's lumandor is 6 candles. The corner shop sells postcards."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Grace",
+        "Victor"
+      ],
+      "name": "lumovian",
+      "unit": "marbles",
+      "amount": 19,
+      "pairs": {
+        "deny": [
+          "Grace's lumovian can accommodate exactly 19 marbles. It is not the case that the radio is playing jazz.",
+          "It is not the case that Grace's lumovian can accommodate exactly 19 marbles. The radio is playing jazz."
+        ],
+        "uncertain": [
+          "Grace's lumovian can accommodate exactly 19 marbles. It is unclear whether the radio is playing jazz.",
+          "It is unclear whether Grace's lumovian can accommodate exactly 19 marbles. The radio is playing jazz."
+        ],
+        "assume": [
+          "Grace's lumovian can accommodate exactly 19 marbles. Imagine for a moment that the radio is playing jazz.",
+          "Imagine for a moment that Grace's lumovian can accommodate exactly 19 marbles. The radio is playing jazz."
+        ],
+        "report": [
+          "Grace's lumovian can accommodate exactly 19 marbles. According to Victor, the radio is playing jazz.",
+          "According to Victor, Grace's lumovian can accommodate exactly 19 marbles. The radio is playing jazz."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Pedro",
+        "Ingrid"
+      ],
+      "name": "lumetton",
+      "unit": "shoes",
+      "amount": 4,
+      "pairs": {
+        "deny": [
+          "There is space for exactly 4 shoes in Pedro's lumetton. It is untrue that the bathroom light flickers.",
+          "It is untrue that there is space for exactly 4 shoes in Pedro's lumetton. The bathroom light flickers."
+        ],
+        "uncertain": [
+          "There is space for exactly 4 shoes in Pedro's lumetton. Perhaps the bathroom light flickers.",
+          "Perhaps there is space for exactly 4 shoes in Pedro's lumetton. The bathroom light flickers."
+        ],
+        "assume": [
+          "There is space for exactly 4 shoes in Pedro's lumetton. Assume that the bathroom light flickers.",
+          "Assume that there is space for exactly 4 shoes in Pedro's lumetton. The bathroom light flickers."
+        ],
+        "report": [
+          "There is space for exactly 4 shoes in Pedro's lumetton. Ingrid reports that the bathroom light flickers.",
+          "Ingrid reports that there is space for exactly 4 shoes in Pedro's lumetton. The bathroom light flickers."
+        ]
+      }
+    }
+  ]
+}
