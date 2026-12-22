@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "dictionary_search.py": "e93bd1b306e65e84418515875cd4c8ebb4b1a9e4a1e78a9550ff3f76a389374d",
+    "owner_choice/native.py": "90deb85c62864b544cf1f8faa96ed0393cdfa6450396341ce2d6c04f765d71d2",
+    "owner_choice/native_cost.py": "53e677c622cac56a858fc72b8dd39afed1e34221e0788c61b2ab52538782c5c0",
+    "owner_replay/README.md": "0cb3ddcfb4aa5df2f6d13e4ee74c2a53a6c605296dd3e800a27d773b6e089f11",
+    "owner_replay/attribute.py": "81b9f80128f9394aa7490689c67ab2a97a04d4049fdc09f15b72896077566ef3",
+    "owner_replay/benchmark.py": "ccd9a9b5130d8e8eb21421818d5e7af92e3113d08f9d9826c71937d236b42481",
+    "owner_replay/joint.py": "d80fdd6ea2971ea23a0b76f229e09b3e278f1f3aeadad6178a49dc6e7593b691",
+    "results/replay_typed.json": "6a802e153b9fe47d02d158452cb1ec14fc0445e2269e7e6330fbeb35455aa6b4",
+    "rust_executor/src/choice.rs": "2f0b61dee5151d619bc3dc4fc9127cc25a84047af56366db24bd3202788a1d50",
+    "rust_executor/src/quantity.rs": "94bab71e6be08174af0063397ea41263a19792be27ff5195e54e64a8e8650215"
+  },
+  "trial": "595341e14ccd1316acc5cf41a067a5f3d8fcd91fbbbd5f9210c5dce843180c15"
+}
