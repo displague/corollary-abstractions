@@ -165,8 +165,16 @@ bystander mistakes. In five direct controls observations became
 false capacities and the assistant repeated them as answers.
 No change to defaults.
 
-**Next.** Test whether a separately trained definition reader
-can prevent unsafe saves while retaining earlier corrections.
+**Personal write checks rejected.** On [BG/BH and BI/BJ](DESIGN-personal-writes.md)
+the ordered reader prevented six false saves from observations
+but lost seven valid statements. Checking corrections too
+gave 16 stale answers on 24 new corrections. Exempting
+corrections restored all 16 but allowed six false edits.
+
+**Next.** Train a separate reader to locate the target of
+a correction. Compare changes to a count, changes to a
+capacity and withdrawal of a statement. Test with and
+without an earlier fact. Keep checking speaker swaps.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.

@@ -90,3 +90,13 @@ after encoding by the current owner reader. Predict no such
 collision. This checks the feasibility of learning a target
 for an edit. Do not change the live policy or use these
 opened cases in training.
+
+## Diagnostic result
+
+The [frozen votes](../../experiments/results/edit_targets.json)
+confirmed the prediction about false counts. Four out of
+five received an observation majority. **No real correction
+received that label**, contrary to prediction. Fourteen
+were called denials. No cross-category input collisions
+occurred among the 117 distinct encodings. All sixteen
+old-value replies matched the previous source and wording.

@@ -42,10 +42,17 @@ or commit history. Each item names the evidence that motivated it.
   test natural replies to questions. Count attributions after
   failed checks and potential writes on AZ10's “nowhere near”
   denial, AY10 and AZ2/11/12.
-- **NEXT — save the right quantity.** Five BE/BF observations
-  became invented answers, including the stones currently in
-  Mia's belvarin. Test frozen definition readers on personal
-  claims. Recheck all AF/AG edits and both old and new facts.
+- **PARTIAL — save the right quantity.** Five BE/BF observations
+  became invented answers. The [ordered check](DESIGN-personal-writes.md)
+  blocked them all but lost seven new assertions in BG/BH.
+  BH12 stored “load” as a general definition even when no
+  individual saves were allowed. Test admission across stores.
+- **NEXT — locate the correction.** In BJ1 “Actually, I count
+  4 marbles” replaced a limit of eight. Six false edits stayed
+  hidden in empty chat. Train against matched corrective wording
+  for observations, capacities and rejected claims. Keep 21/24
+  real edit answers on BI/BJ and test retention on AF/AG.
+  Preserve conflicts, source, unit and owner on every turn.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but

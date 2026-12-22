@@ -1,3 +1,13 @@
+# December 22, 2026 UTC — What does the correction refer to?
+
+On [BG/BH](results/write_trial.json) ordered confirmation
+removed six invented answers but cost seven positive saves.
+On [BI/BJ](results/edit_check_trial.json) requiring it on
+corrections cut correct answers from 21 to five. Six false
+edits became visible only in populated chats. The [diagnostic](results/edit_targets.json)
+found no cross-category collisions among 117 owner encodings.
+See [historical replays, costs and limitations](../docs/DESIGN-personal-writes.md).
+
 # December 22, 2026 UTC — Voting on a missing speaker
 
 [Late strict and separate](results/separate_trial.json) got

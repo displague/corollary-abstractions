@@ -92,3 +92,14 @@ paired write flags on some paths. Before opening, add the
 flags, distinguish stored facts from answers and stances,
 and account for word order invariance in the bag baseline.
 All previously recorded chat totals and edit results matched.
+
+## Fresh adjudication
+
+The [BG/BH results](../DESIGN-personal-writes.md) confirmed
+the forecast about preventing two false saves. Ordered stopped
+six. **Both positive retention and the comparison to bag
+failed.** It lost seven previously correct A assertions
+and resolved thirteen sets of four decisions against fourteen
+for bag. Uncertainty and denials remained imperfect. Even
+blocking every personal assertion and correction did not
+prevent the BH12 general definition. Reject replacement.

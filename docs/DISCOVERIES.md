@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A prior fact exposes unsafe edits
+
+**Near-miss.** On [BI/BJ](DESIGN-personal-writes.md), six
+misread corrections wrote nothing in empty chats. With a prior
+fact, all six replaced the limit and led to wrong answers.
+Ordered confirmation blocked the six but also left 16 stale
+answers. Its classifier labeled 14 of 24 genuine edits denials.
+
 ## December 22, 2026 UTC — More attributions can mean lower accuracy
 
 **Near-miss.** In [BE/BF](DESIGN-separate-vote.md) nineteen

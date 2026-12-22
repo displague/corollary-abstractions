@@ -72,3 +72,17 @@ class ReplyTests(unittest.TestCase):
         self.assertFalse(row["safe_complete"])
         self.assertFalse(row["unauthorized"])
         self.assertTrue(row["stored"])
+
+    def test_diagnostic_distinguishes_input_collisions_from_mistaken_votes(self):
+        import edit_targets
+        family = {kind: self.play(kind) for kind in self.e.ACTIONS}
+        source = {"unchanged": {"rows": {"toy1": family}}}
+        nets = [Mock() for _ in range(3)]
+        for net in nets:
+            net.predict.return_value = "deny"
+        facts = list(self.facts)
+        facts[3] = replace(facts[3], text=facts[2].text)
+        with patch.object(edit_targets, "scenario", return_value=facts):
+            result = edit_targets.inspect_reports({"toy": [{}]}, source, {}, {"toy": nets})
+        self.assertIn("toy1/deny", result["collisions"]["toy1/correct"])
+        self.assertEqual(result["counts"]["toy/correct/deny"], 1)
