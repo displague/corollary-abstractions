@@ -114,3 +114,16 @@ matching entry. A refusal, denial or question cannot resolve
 anything and does not erase the pending item. Retain it until
 a matching lesson, replacement or reset. Score each negative
 reply in a separate chat.
+
+## Training audit before fitting
+
+The audit found 42 distinct encodings with inconsistent
+targets. For example a masked time modifier can resemble a
+name and verb. Remove all occurrences of those keys only.
+Of 52,834 remaining distinct encodings, 19,152 target a
+word and 33,682 target no question. Clip gradient norm at 2.
+
+Sealed SHA-256, AW then AX
+
+`862f784e9822982b0f6b711f9f0dd53e88d16fb66a00d6bf00be9533a7bf12c8`
+`31f848c2838ec079a707cb001b7211665e371bc7676d06de00b16235209e2098`

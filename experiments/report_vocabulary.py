@@ -22,6 +22,32 @@ class Entry:
     evidence: str
 
 
+@dataclass(frozen=True)
+class Gap:
+    index: int
+
+
+@dataclass(frozen=True)
+class Pending:
+    text: str
+    index: int
+
+
+def unknown(turn, index, familiar):
+    if type(index) is not int or not 0 <= index < len(turn.tokens):
+        return False
+    word = turn.tokens[index]
+    return (word.isalpha() and len(word) <= 48 and word not in NUMERALS
+            and word not in familiar and turn.tokens.count(word) == 1)
+
+
+def occupied(word, store):
+    return (any(word in (r.name, r.name+"s", r.unit) for r in store.records.values())
+            or bool(store.relations and any(word in (k, k+"s") for k in store.relations.rules))
+            or any(word in (f.owner, f.name, f.name+"s", f.unit)
+                   for f in store.instances.facts.values()))
+
+
 class Vocabulary:
     """Keep original text and addresses. Only the report reader sees an equivalent word."""
 
@@ -65,10 +91,7 @@ class Vocabulary:
                 return (f"I already have “{word}” as “{existing.familiar}”. I kept the earlier meaning.",
                         f'I used “{existing.evidence}”')
             return f"I already have “{word}” as “{familiar}”.", f'I used “{existing.evidence}”'
-        if (any(word in (r.name, r.name+"s", r.unit) for r in store.records.values())
-                or (store.relations and any(word in (k, k+"s") for k in store.relations.rules))
-                or any(word in (f.owner, f.name, f.name+"s", f.unit)
-                       for f in store.instances.facts.values())):
+        if occupied(word, store):
             return unchanged, "That word already identifies something in this chat."
         if len(self.entries) >= 64:
             return unchanged, "I can't store more words in this chat."
