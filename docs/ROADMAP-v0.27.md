@@ -204,10 +204,14 @@ training, 37 with a frozen encoder and 32 with fine-tuning.
 The three made 22, 14 and 18 false saves on 120 separate
 controls with empty records. No crossed quartet passed.
 
-**Next.** [Matched training data](adr/0070-measurement-scope.md)
-move the qualification on 19,200 examples and keep the
-other 38,400 identical. Test which part of the passage
-qualifies a measurement. Keep counts, claims from other people and
+**Experimental.** [Moving the qualification](adr/0070-measurement-scope.md)
+in training raised BS direct completions from 12 to 13
+of 48 and cut empty control writes from eight to six.
+The earlier frozen reader made three. All three systems
+missed all twelve BT capacities with unrelated background.
+
+**Next.** Compare the same words when the uncertainty moves
+to a different sentence. Keep counts, claims from other people and
 assumptions out of durable capacity records. Keep checking
 speaker swaps and every stored object on both empty and
 preloaded conversations.

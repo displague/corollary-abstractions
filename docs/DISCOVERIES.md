@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — An uncertain detail can obscure a definite answer
+
+**Near-miss.** All three readers missed all twelve ordinary
+[BT capacities](adr/0070-measurement-scope.md). The possibility
+of an early orchard closing made Leo's stated limit sound
+uncertain. Training with qualifiers nearer the measurement
+left every BT chat record identical to the earlier frozen one.
+
 ## December 22, 2026 UTC — Same words, different capitalization
 
 **Near-miss.** Keeping the bag of words fixed across

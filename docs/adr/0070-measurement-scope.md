@@ -154,3 +154,113 @@ speakers separately on each follow-up. The original output
 was retained. Adding these comparisons preserved every earlier
 decision, response, metric and comparison. No further training
 or threshold selection.
+
+## Fresh conversations and verdict
+
+Commit `b1f0a36` fixed the weights, code and historical
+evidence before opening [BS and BT](../../experiments/results/scope_cases.json).
+The source digests matched. None of the 24 invented object
+names appeared in 36 other case files. None of the 192
+complete input encodings appeared in the corresponding
+training arrays. Both the 117 second historical replay and
+the 47 second [fresh replay](../../experiments/results/scope_trial.json)
+reproduced the saved evidence on one CPU thread. The
+[trial](../../experiments/scope_trial.py) checks all 75
+checkpoint files and compares the same individual steps,
+including each question. Network, local generation and
+training are disabled during evaluation.
+
+| System | BS capacity /24 | BS count /24 | BS all four /12 | Wrong stores /48 | BT capacity /12 | BT count /12 | BT both /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Earlier frozen | 4 | 8 | 2 | 0 | 0 | 4 | 0 |
+| Passage | 4 | 8 | 2 | 1 | 0 | 4 | 0 |
+| Measurement | 5 | 8 | 2 | 2 | 0 | 4 | 0 |
+
+The measurement system gained one direct completion over
+passage without losing any. It also saved two amounts
+for the wrong owner in BS12. The statement begins “Look
+at the zandugolakije belonging to Leon.” The system
+called the owner “Look”. It still answered unknown about
+Leon. No false numerical answer appeared on these direct
+tasks. The wrong stores show why checking answers alone
+is insufficient.
+
+| Empty memory | Denial /12 | Uncertainty /12 | Hypothesis /12 | Both speakers /12 | Complete /60 | False saves /60 | Invented answers /120 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BS earlier frozen | 2 | 1 | 0 | 1 | 5 | 3 | 3 |
+| BS passage | 1 | 0 | 0 | 1 | 3 | 8 | 8 |
+| BS measurement | 1 | 0 | 0 | 2 | 5 | 6 | 6 |
+| BT earlier frozen | 6 | 4 | 3 | 0 | 13 | 0 | 0 |
+| BT passage | 6 | 4 | 4 | 0 | 14 | 0 | 0 |
+| BT measurement | 6 | 4 | 3 | 0 | 13 | 0 | 0 |
+
+The measurement arm prevented two of passage's eight
+control saves and introduced none compared to passage.
+Compared to earlier frozen, all three false saves remained
+and three more appeared. Two came from uncertain readings,
+two from assumptions and two from reports, counting all
+six. The preloaded runs reproduced the same completion
+counts with zero false stores. All systems answered all
+240 preloaded questions correctly. No question changed a
+record or named a speaker. Both BT6 report directions
+prompted questions about the meaning of “reckons”.
+
+Always refusing new writes would rule out all 36 required
+capacity saves. Applied to the successful statements here,
+it would lose four, four and five completed capacity
+answers while preserving at most the twelve successful
+counts in each arm. It would prevent all three, nine and
+eight unauthorized writes respectively across direct and
+empty control branches. Declining every interpretation
+would complete zero chats.
+
+### Does the new reader understand the background?
+
+> The limit for Leo's peldorin is 13 apples. The orchard might close early.
+
+Every system treated Leo's limit as uncertain. The
+measurement variant exactly reproduced the earlier BT
+chat records on all branches. Raw direct role predictions
+before the capacity/count decision tell a similar story.
+
+| Reader | BS raw /48 by seed | BS panel | BT raw /24 by seed | BT panel |
+|---|---|---:|---|---:|
+| Earlier frozen | 16, 27, 21 | 20 | 0, 0, 0 | 0 |
+| Passage | 20, 23, 19 | 20 | 1, 1, 2 | 1 |
+| Measurement | 28, 24, 16 | 21 | 1, 1, 4 | 0 |
+
+The measurement arm met the forecast of fewer empty
+control writes than passage (6 versus 8) and fewer than
+twelve BT completions (4). It missed the predictions of at
+least sixteen direct BS chats (13), at least eight complete
+speaker pairs (2) and at least one invented speaker (0).
+The misread owner in BS12 is a different error.
+
+An independent audit checked the text without seeing
+results. BS3 and BS7 suggest ownership indirectly. BS10
+uses custody. BT5 and BT9 might describe remaining room.
+BT6 could carry uncertainty. Some BS hypotheticals are
+conditional instructions or questions. An acknowledgement
+of the hypothetical is the benchmark convention. All
+cases remain in the scores. Name swaps preserved the intended
+speaker on all 24 pairs. They leave sentence order fixed.
+All BS reports put the owner first and eleven of twelve BT
+families put the speaker first. Object prefixes differ too.
+Given both tag identities, ordering alone solved all 48 BS
+assignments. The scores do not establish general grammar.
+
+### Reproduction
+
+With the prior dependencies and fitted checkpoints installed
+run the following from the repository root.
+
+```powershell
+python experiments/train_scope.py --audit
+python experiments/scope_trial.py --history --check
+python experiments/scope_trial.py --check
+```
+
+Training with `python experiments/train_scope.py --device cuda`
+requires a clean output directory. It keeps older readers
+intact. New fits have their own digests. All variants remain
+experimental.

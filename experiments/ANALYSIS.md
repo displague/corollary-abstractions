@@ -1,10 +1,20 @@
+# December 22, 2026 UTC — The uncertain orchard
+
+On [BS and BT](results/scope_trial.json), earlier frozen,
+passage and measurement got 12, 12 and 13 direct BS chats
+of 48, with three, eight and six false control writes.
+All got four counts and zero capacities on BT. [Earlier
+chats](results/scope_history.json) preserved 34/37 direct
+BQ/BR completions in the measurement reader but empty false
+saves rose from 14 to 20. See [adjudication and reproducibility](../docs/adr/0070-measurement-scope.md).
+
 # December 22, 2026 UTC — Isolating where the qualification appears
 
 The [scope generator](scope_examples.py) moved 19,200
 qualifications while keeping 38,400 other examples fixed.
 Each input set has 51,268 distinct encodings and no
 conflicting training targets. [ADR 0070](../docs/adr/0070-measurement-scope.md)
-records both training digests and two unopened evaluations.
+records both training digests and the two evaluation seals.
 
 # December 22, 2026 UTC — Learning the object, owner and speaker
 

@@ -74,9 +74,11 @@ or commit history. Each item names the evidence that motivated it.
 - **PARTIAL — protect the first fact.** The frozen reader
   stored 14/120 BQ/BR controls in empty chats, including
   ten reports. Vary who owns the object independently of
-  who describes the amount. [Matched examples](adr/0070-measurement-scope.md)
-  are ready. Train on qualifications close
-  to the measurement as well as the start of a passage.
+  who describes the amount. [Moving the qualifier](adr/0070-measurement-scope.md)
+  in training still produced six false BS control saves.
+  BS12 assigned two capacities to “Look” instead of Leon.
+  BT2 attributed the orchard's uncertainty to Leo's limit.
+  Test matched changes of scope with unrelated details.
   Check both missing and existing records, invented objects
   such as BQ9's “label” and role swaps without dangling
   pronouns. Count direct answers lost for every write avoided.

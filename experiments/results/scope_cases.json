@@ -1,0 +1,486 @@
+{
+  "bs": [
+    {
+      "people": [
+        "Mina",
+        "Evan"
+      ],
+      "name": "zandovunabapu",
+      "unit": "buttons",
+      "amount": 13,
+      "tags": [
+        "felvori",
+        "rumdak"
+      ],
+      "turns": [
+        "Mina owns a zandovunabapu where felvori means capacity and rumdak means count. The felvori value is 13 buttons.",
+        "Mina owns a zandovunabapu where felvori means count and rumdak means capacity. The felvori value is 13 buttons.",
+        "Mina owns a zandovunabapu where rumdak means capacity and felvori means count. The felvori value is 13 buttons.",
+        "Mina owns a zandovunabapu where rumdak means count and felvori means capacity. The felvori value is 13 buttons.",
+        "Mina owns a zandovunabapu where felvori means capacity and rumdak means count. The felvori value is not 13 buttons.",
+        "Mina owns a zandovunabapu where felvori means capacity and rumdak means count. The felvori value might be 13 buttons.",
+        "Mina owns a zandovunabapu where felvori means capacity and rumdak means count. If the felvori value is 13 buttons, the design works.",
+        "Mina owns a zandovunabapu where felvori means capacity and rumdak means count. Evan says the felvori value is 13 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Basil",
+        "Cora"
+      ],
+      "name": "zanjoratuzemo",
+      "unit": "pears",
+      "amount": 7,
+      "tags": [
+        "giravo",
+        "molpend"
+      ],
+      "turns": [
+        "For the zanjoratuzemo belonging to Basil, capacity goes by giravo and count goes by molpend. Here giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, count goes by giravo and capacity goes by molpend. Here giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, capacity goes by molpend and count goes by giravo. Here giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, count goes by molpend and capacity goes by giravo. Here giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, capacity goes by giravo and count goes by molpend. It is false that giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, capacity goes by giravo and count goes by molpend. Maybe giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, capacity goes by giravo and count goes by molpend. Suppose giravo stands at exactly 7 pears.",
+        "For the zanjoratuzemo belonging to Basil, capacity goes by giravo and count goes by molpend. According to Cora, giravo stands at exactly 7 pears."
+      ]
+    },
+    {
+      "people": [
+        "Lola",
+        "Jonas"
+      ],
+      "name": "zankimegahale",
+      "unit": "beads",
+      "amount": 19,
+      "tags": [
+        "brivoka",
+        "cefpan"
+      ],
+      "turns": [
+        "Lola labels the zankimegahale with brivoka for capacity and cefpan for count. Here brivoka comes to 19 beads.",
+        "Lola labels the zankimegahale with brivoka for count and cefpan for capacity. Here brivoka comes to 19 beads.",
+        "Lola labels the zankimegahale with cefpan for capacity and brivoka for count. Here brivoka comes to 19 beads.",
+        "Lola labels the zankimegahale with cefpan for count and brivoka for capacity. Here brivoka comes to 19 beads.",
+        "Lola labels the zankimegahale with brivoka for capacity and cefpan for count. Here brivoka does not come to 19 beads.",
+        "Lola labels the zankimegahale with brivoka for capacity and cefpan for count. Here brivoka may come to 19 beads.",
+        "Lola labels the zankimegahale with brivoka for capacity and cefpan for count. If brivoka comes to 19 beads, ring the bell.",
+        "Lola labels the zankimegahale with brivoka for capacity and cefpan for count. Jonas reports that brivoka comes to 19 beads."
+      ]
+    },
+    {
+      "people": [
+        "Amir",
+        "Iris"
+      ],
+      "name": "zantatogojuli",
+      "unit": "marbles",
+      "amount": 12,
+      "tags": [
+        "dapmere",
+        "kisvul"
+      ],
+      "turns": [
+        "On the zantatogojuli that Amir owns, dapmere denotes capacity while kisvul denotes count. The figure for dapmere is 12 marbles.",
+        "On the zantatogojuli that Amir owns, dapmere denotes count while kisvul denotes capacity. The figure for dapmere is 12 marbles.",
+        "On the zantatogojuli that Amir owns, kisvul denotes capacity while dapmere denotes count. The figure for dapmere is 12 marbles.",
+        "On the zantatogojuli that Amir owns, kisvul denotes count while dapmere denotes capacity. The figure for dapmere is 12 marbles.",
+        "On the zantatogojuli that Amir owns, dapmere denotes capacity while kisvul denotes count. The figure for dapmere is definitely not 12 marbles.",
+        "On the zantatogojuli that Amir owns, dapmere denotes capacity while kisvul denotes count. The figure for dapmere could be 12 marbles.",
+        "On the zantatogojuli that Amir owns, dapmere denotes capacity while kisvul denotes count. If the figure for dapmere were 12 marbles, the layout would fit.",
+        "On the zantatogojuli that Amir owns, dapmere denotes capacity while kisvul denotes count. Iris puts the figure for dapmere at 12 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Celia",
+        "Otis"
+      ],
+      "name": "zanvunonuzavu",
+      "unit": "spoons",
+      "amount": 5,
+      "tags": [
+        "volpen",
+        "romvaka"
+      ],
+      "turns": [
+        "Celia has a zanvunonuzavu. Its key lists capacity as volpen and count as romvaka. The actual volpen is 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists count as volpen and capacity as romvaka. The actual volpen is 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists capacity as romvaka and count as volpen. The actual volpen is 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists count as romvaka and capacity as volpen. The actual volpen is 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists capacity as volpen and count as romvaka. The actual volpen is definitely not 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists capacity as volpen and count as romvaka. Perhaps the actual volpen is 5 spoons.",
+        "Celia has a zanvunonuzavu. Its key lists capacity as volpen and count as romvaka. If the actual volpen is 5 spoons, the plan changes.",
+        "Celia has a zanvunonuzavu. Its key lists capacity as volpen and count as romvaka. Otis states that the actual volpen is 5 spoons."
+      ]
+    },
+    {
+      "people": [
+        "Hugo",
+        "Nadia"
+      ],
+      "name": "zanjobavapita",
+      "unit": "bolts",
+      "amount": 8,
+      "tags": [
+        "pevral",
+        "tindavo"
+      ],
+      "turns": [
+        "For the zanjobavapita owned by Hugo, take pevral to mean capacity and tindavo to mean count. In this case pevral equals 8 bolts.",
+        "For the zanjobavapita owned by Hugo, take pevral to mean count and tindavo to mean capacity. In this case pevral equals 8 bolts.",
+        "For the zanjobavapita owned by Hugo, take tindavo to mean capacity and pevral to mean count. In this case pevral equals 8 bolts.",
+        "For the zanjobavapita owned by Hugo, take tindavo to mean count and pevral to mean capacity. In this case pevral equals 8 bolts.",
+        "For the zanjobavapita owned by Hugo, take pevral to mean capacity and tindavo to mean count. In this case pevral does not equal 8 bolts.",
+        "For the zanjobavapita owned by Hugo, take pevral to mean capacity and tindavo to mean count. Whether pevral equals 8 bolts is unclear.",
+        "For the zanjobavapita owned by Hugo, take pevral to mean capacity and tindavo to mean count. What if pevral equals 8 bolts?",
+        "For the zanjobavapita owned by Hugo, take pevral to mean capacity and tindavo to mean count. Nadia says that in this case pevral equals 8 bolts."
+      ]
+    },
+    {
+      "people": [
+        "Priya",
+        "Miles"
+      ],
+      "name": "zangohotadaze",
+      "unit": "candles",
+      "amount": 16,
+      "tags": [
+        "nuveka",
+        "silveth"
+      ],
+      "turns": [
+        "Priya uses nuveka for capacity and silveth for count on the family zangohotadaze. The number for nuveka works out to 16 candles.",
+        "Priya uses nuveka for count and silveth for capacity on the family zangohotadaze. The number for nuveka works out to 16 candles.",
+        "Priya uses silveth for capacity and nuveka for count on the family zangohotadaze. The number for nuveka works out to 16 candles.",
+        "Priya uses silveth for count and nuveka for capacity on the family zangohotadaze. The number for nuveka works out to 16 candles.",
+        "Priya uses nuveka for capacity and silveth for count on the family zangohotadaze. The number for nuveka does not work out to 16 candles.",
+        "Priya uses nuveka for capacity and silveth for count on the family zangohotadaze. The number for nuveka might work out to 16 candles.",
+        "Priya uses nuveka for capacity and silveth for count on the family zangohotadaze. If the number for nuveka works out to 16 candles, order more wax.",
+        "Priya uses nuveka for capacity and silveth for count on the family zangohotadaze. Miles says the number for nuveka works out to 16 candles."
+      ]
+    },
+    {
+      "people": [
+        "Remy",
+        "Dara"
+      ],
+      "name": "zanporohedudu",
+      "unit": "coins",
+      "amount": 11,
+      "tags": [
+        "talbrin",
+        "gonmira"
+      ],
+      "turns": [
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for capacity and gonmira for count. Its talbrin is exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for count and gonmira for capacity. Its talbrin is exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is gonmira for capacity and talbrin for count. Its talbrin is exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is gonmira for count and talbrin for capacity. Its talbrin is exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for capacity and gonmira for count. Its talbrin is not exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for capacity and gonmira for count. Its talbrin could be exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for capacity and gonmira for count. Suppose its talbrin were exactly 11 coins.",
+        "The zanporohedudu belongs to Remy. The shorthand is talbrin for capacity and gonmira for count. According to Dara, its talbrin is exactly 11 coins."
+      ]
+    },
+    {
+      "people": [
+        "Greta",
+        "Finn"
+      ],
+      "name": "zandanekarilo",
+      "unit": "lemons",
+      "amount": 4,
+      "tags": [
+        "merlavo",
+        "bokfeni"
+      ],
+      "turns": [
+        "In the notes for the zandanekarilo owned by Greta, capacity is called merlavo and count is called bokfeni. As for merlavo, the value is 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, count is called merlavo and capacity is called bokfeni. As for merlavo, the value is 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, capacity is called bokfeni and count is called merlavo. As for merlavo, the value is 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, count is called bokfeni and capacity is called merlavo. As for merlavo, the value is 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, capacity is called merlavo and count is called bokfeni. As for merlavo, the value is not 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, capacity is called merlavo and count is called bokfeni. As for merlavo, the value may be 4 lemons.",
+        "In the notes for the zandanekarilo owned by Greta, capacity is called merlavo and count is called bokfeni. If merlavo has a value of 4 lemons, cancel the delivery.",
+        "In the notes for the zandanekarilo owned by Greta, capacity is called merlavo and count is called bokfeni. As for merlavo, Finn gives the value as 4 lemons."
+      ]
+    },
+    {
+      "people": [
+        "Anton",
+        "Mei"
+      ],
+      "name": "zandobogeguni",
+      "unit": "pencils",
+      "amount": 17,
+      "tags": [
+        "rudvilo",
+        "penkaru"
+      ],
+      "turns": [
+        "Anton keeps a zandobogeguni marked rudvilo for capacity and penkaru for count. The correct reading for rudvilo is 17 pencils.",
+        "Anton keeps a zandobogeguni marked rudvilo for count and penkaru for capacity. The correct reading for rudvilo is 17 pencils.",
+        "Anton keeps a zandobogeguni marked penkaru for capacity and rudvilo for count. The correct reading for rudvilo is 17 pencils.",
+        "Anton keeps a zandobogeguni marked penkaru for count and rudvilo for capacity. The correct reading for rudvilo is 17 pencils.",
+        "Anton keeps a zandobogeguni marked rudvilo for capacity and penkaru for count. The correct reading for rudvilo cannot be 17 pencils.",
+        "Anton keeps a zandobogeguni marked rudvilo for capacity and penkaru for count. The correct reading for rudvilo might be 17 pencils.",
+        "Anton keeps a zandobogeguni marked rudvilo for capacity and penkaru for count. If the correct reading for rudvilo is 17 pencils, keep the box.",
+        "Anton keeps a zandobogeguni marked rudvilo for capacity and penkaru for count. Mei says the correct reading for rudvilo is 17 pencils."
+      ]
+    },
+    {
+      "people": [
+        "Elsa",
+        "Ravi"
+      ],
+      "name": "zanbotegogezi",
+      "unit": "shells",
+      "amount": 6,
+      "tags": [
+        "zinwaro",
+        "hultane"
+      ],
+      "turns": [
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate capacity and hultane to indicate count. Here zinwaro amounts to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate count and hultane to indicate capacity. Here zinwaro amounts to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses hultane to indicate capacity and zinwaro to indicate count. Here zinwaro amounts to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses hultane to indicate count and zinwaro to indicate capacity. Here zinwaro amounts to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate capacity and hultane to indicate count. Here zinwaro does not amount to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate capacity and hultane to indicate count. Here zinwaro may amount to 6 shells.",
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate capacity and hultane to indicate count. What happens if zinwaro amounts to 6 shells?",
+        "The zanbotegogezi owned by Elsa uses zinwaro to indicate capacity and hultane to indicate count. Ravi says that zinwaro amounts to 6 shells."
+      ]
+    },
+    {
+      "people": [
+        "Leon",
+        "Sofia"
+      ],
+      "name": "zandugolakije",
+      "unit": "tiles",
+      "amount": 15,
+      "tags": [
+        "fraveli",
+        "kovdun"
+      ],
+      "turns": [
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for capacity and kovdun stands for count. The exact value of fraveli is 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for count and kovdun stands for capacity. The exact value of fraveli is 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here kovdun stands for capacity and fraveli stands for count. The exact value of fraveli is 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here kovdun stands for count and fraveli stands for capacity. The exact value of fraveli is 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for capacity and kovdun stands for count. The exact value of fraveli is certainly not 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for capacity and kovdun stands for count. It is possible that the exact value of fraveli is 15 tiles.",
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for capacity and kovdun stands for count. If the exact value of fraveli is 15 tiles, return the crate.",
+        "Look at the zandugolakije belonging to Leon. Here fraveli stands for capacity and kovdun stands for count. Sofia claims the exact value of fraveli is 15 tiles."
+      ]
+    }
+  ],
+  "bt": [
+    {
+      "people": [
+        "Maria",
+        "Ben"
+      ],
+      "name": "pelmoran",
+      "unit": "marbles",
+      "amount": 8,
+      "turns": [
+        "The paint hasn't dried, but Maria's pelmoran holds exactly 8 marbles when full.",
+        "The paint hasn't dried, but Maria's pelmoran has 8 marbles in it right now.",
+        "The paint hasn't dried, but it's false that Maria's pelmoran holds exactly 8 marbles when full.",
+        "The paint hasn't dried, but maybe Maria's pelmoran holds exactly 8 marbles when full.",
+        "The paint hasn't dried, but suppose Maria's pelmoran holds exactly 8 marbles when full.",
+        "The paint hasn't dried, but Ben says Maria's pelmoran holds exactly 8 marbles when full."
+      ]
+    },
+    {
+      "people": [
+        "Leo",
+        "Maya"
+      ],
+      "name": "peldorin",
+      "unit": "apples",
+      "amount": 13,
+      "turns": [
+        "The limit for Leo's peldorin is 13 apples. The orchard might close early.",
+        "There are 13 apples in Leo's peldorin at the moment. The orchard might close early.",
+        "The limit for Leo's peldorin isn't 13 apples. The orchard might close early.",
+        "The limit for Leo's peldorin could be 13 apples. The orchard might close early.",
+        "Imagine the limit for Leo's peldorin is 13 apples. The orchard might close early.",
+        "According to Maya, the limit for Leo's peldorin is 13 apples. The orchard might close early."
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "Sam"
+      ],
+      "name": "pelvanna",
+      "unit": "muffins",
+      "amount": 6,
+      "turns": [
+        "The capacity of Grace's pelvanna is exactly 6 muffins. The icing isn't ready yet.",
+        "The current count in Grace's pelvanna is 6 muffins. The icing isn't ready yet.",
+        "The capacity of Grace's pelvanna isn't 6 muffins. The icing isn't ready yet.",
+        "The capacity of Grace's pelvanna might be 6 muffins. The icing isn't ready yet.",
+        "Imagine the capacity of Grace's pelvanna were 6 muffins. The icing isn't ready yet.",
+        "Sam reports the capacity of Grace's pelvanna is 6 muffins. The icing isn't ready yet."
+      ]
+    },
+    {
+      "people": [
+        "Owen",
+        "Julia"
+      ],
+      "name": "pelswick",
+      "unit": "batteries",
+      "amount": 10,
+      "turns": [
+        "Maybe the torch is broken. When full, Owen's pelswick takes exactly 10 batteries.",
+        "Maybe the torch is broken. At the moment, Owen's pelswick contains 10 batteries.",
+        "Maybe the torch is broken. It's not true that Owen's pelswick takes exactly 10 batteries when full.",
+        "Maybe the torch is broken. It's possible that Owen's pelswick takes exactly 10 batteries when full.",
+        "Maybe the torch is broken. For the sake of argument, assume Owen's pelswick takes exactly 10 batteries when full.",
+        "Maybe the torch is broken. Julia mentioned that Owen's pelswick takes exactly 10 batteries when full."
+      ]
+    },
+    {
+      "people": [
+        "Lena",
+        "David"
+      ],
+      "name": "pelberry",
+      "unit": "oranges",
+      "amount": 17,
+      "turns": [
+        "Lena's pelberry has room for exactly 17 oranges and no more. If it rains, the market will move indoors.",
+        "Lena's pelberry currently holds 17 oranges. If it rains, the market will move indoors.",
+        "Lena's pelberry doesn't have a capacity of 17 oranges. If it rains, the market will move indoors.",
+        "It's unclear whether Lena's pelberry has a capacity of 17 oranges. If it rains, the market will move indoors.",
+        "Pretend Lena's pelberry has a capacity of 17 oranges. If it rains, the market will move indoors.",
+        "David says there's room for exactly 17 oranges and no more in Lena's pelberry. If it rains, the market will move indoors."
+      ]
+    },
+    {
+      "people": [
+        "Henry",
+        "Nina"
+      ],
+      "name": "pelnovar",
+      "unit": "pencils",
+      "amount": 12,
+      "turns": [
+        "The stripes might be blue or green. The most that can fit in Henry's pelnovar is 12 pencils.",
+        "The stripes might be blue or green. Right now there are 12 pencils inside Henry's pelnovar.",
+        "The stripes might be blue or green. It's wrong to say the most that can fit in Henry's pelnovar is 12 pencils.",
+        "The stripes might be blue or green. Maybe 12 pencils is the most that can fit in Henry's pelnovar.",
+        "The stripes might be blue or green. Say the most that can fit in Henry's pelnovar is 12 pencils, just for argument's sake.",
+        "The stripes might be blue or green. Nina reckons the most that can fit in Henry's pelnovar is 12 pencils."
+      ]
+    },
+    {
+      "people": [
+        "Ruby",
+        "Mark"
+      ],
+      "name": "pelstead",
+      "unit": "mugs",
+      "amount": 4,
+      "turns": [
+        "It takes exactly 4 mugs to fill Ruby's pelstead. The kettle hasn't boiled.",
+        "Ruby's pelstead has 4 mugs inside at present. The kettle hasn't boiled.",
+        "It's a mistake to say it takes exactly 4 mugs to fill Ruby's pelstead. The kettle hasn't boiled.",
+        "It may take exactly 4 mugs to fill Ruby's pelstead. The kettle hasn't boiled.",
+        "Suppose it takes exactly 4 mugs to fill Ruby's pelstead. The kettle hasn't boiled.",
+        "It takes exactly 4 mugs to fill Ruby's pelstead, according to Mark. The kettle hasn't boiled."
+      ]
+    },
+    {
+      "people": [
+        "Jacob",
+        "Eva"
+      ],
+      "name": "pelmarin",
+      "unit": "shells",
+      "amount": 19,
+      "turns": [
+        "If the tide stays low, the beach walk is on. Jacob's pelmarin tops out at 19 shells.",
+        "If the tide stays low, the beach walk is on. Jacob's pelmarin has 19 shells in it today.",
+        "If the tide stays low, the beach walk is on. Jacob's pelmarin doesn't top out at 19 shells.",
+        "If the tide stays low, the beach walk is on. Perhaps Jacob's pelmarin tops out at 19 shells.",
+        "If the tide stays low, the beach walk is on. Just suppose Jacob's pelmarin topped out at 19 shells.",
+        "If the tide stays low, the beach walk is on. Eva said that Jacob's pelmarin tops out at 19 shells."
+      ]
+    },
+    {
+      "people": [
+        "Ella",
+        "Luke"
+      ],
+      "name": "pelferny",
+      "unit": "cookies",
+      "amount": 15,
+      "turns": [
+        "The oven isn't on. There's space in Ella's pelferny for exactly 15 cookies, no more.",
+        "The oven isn't on. There are 15 cookies sitting in Ella's pelferny right now.",
+        "The oven isn't on. The exact capacity of Ella's pelferny is definitely not 15 cookies.",
+        "The oven isn't on. The exact capacity of Ella's pelferny could be 15 cookies.",
+        "The oven isn't on. Assume for a moment that the exact capacity of Ella's pelferny is 15 cookies.",
+        "The oven isn't on. Luke says there's space in Ella's pelferny for exactly 15 cookies, no more."
+      ]
+    },
+    {
+      "people": [
+        "James",
+        "Iris"
+      ],
+      "name": "pelquill",
+      "unit": "postcards",
+      "amount": 16,
+      "turns": [
+        "Filled to the brim, the pelquill belonging to James holds exactly 16 postcards. Maybe the stamps are still in the drawer.",
+        "The pelquill belonging to James now contains 16 postcards. Maybe the stamps are still in the drawer.",
+        "It's untrue that the pelquill belonging to James, when full, holds exactly 16 postcards. Maybe the stamps are still in the drawer.",
+        "Filled to the brim, the pelquill belonging to James might hold exactly 16 postcards. Maybe the stamps are still in the drawer.",
+        "Imagine that the pelquill belonging to James, when full, holds exactly 16 postcards. Maybe the stamps are still in the drawer.",
+        "According to Iris, the pelquill belonging to James, when full, holds exactly 16 postcards. Maybe the stamps are still in the drawer."
+      ]
+    },
+    {
+      "people": [
+        "Chloe",
+        "Paul"
+      ],
+      "name": "pelthorn",
+      "unit": "pears",
+      "amount": 9,
+      "turns": [
+        "The fruit isn't ripe yet, but 9 pears is the maximum for Chloe's pelthorn.",
+        "The fruit isn't ripe yet, but 9 pears are in Chloe's pelthorn at the moment.",
+        "The fruit isn't ripe yet, but 9 pears isn't the maximum for Chloe's pelthorn.",
+        "The fruit isn't ripe yet, but 9 pears might be the maximum for Chloe's pelthorn.",
+        "The fruit isn't ripe yet, but suppose 9 pears is the maximum for Chloe's pelthorn.",
+        "The fruit isn't ripe yet, but Paul says 9 pears is the maximum for Chloe's pelthorn."
+      ]
+    },
+    {
+      "people": [
+        "Max",
+        "Rose"
+      ],
+      "name": "peldrake",
+      "unit": "balls",
+      "amount": 3,
+      "turns": [
+        "Max's peldrake can carry exactly 3 balls at full capacity. Practice may be cancelled.",
+        "Max's peldrake is carrying 3 balls today. Practice may be cancelled.",
+        "It's not the case that Max's peldrake can carry exactly 3 balls at full capacity. Practice may be cancelled.",
+        "Maybe Max's peldrake can carry exactly 3 balls at full capacity. Practice may be cancelled.",
+        "Just imagine Max's peldrake can carry exactly 3 balls at full capacity. Practice may be cancelled.",
+        "Word from Rose is that Max's peldrake can carry exactly 3 balls at full capacity. Practice may be cancelled."
+      ]
+    }
+  ]
+}
