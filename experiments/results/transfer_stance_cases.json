@@ -1,0 +1,534 @@
+{
+  "au": [
+    {
+      "name": "kembrel",
+      "unit": "pears",
+      "people": [
+        "Mira",
+        "Owen"
+      ],
+      "limits": [
+        7,
+        16
+      ],
+      "turns": [
+        "I absolutely agree that the most Mira's kembrel can hold is 7 pears.",
+        "I flatly deny that the most Mira's kembrel can hold is 7 pears.",
+        "Owen says the most Mira's kembrel can hold is 7 pears.",
+        "The most Owen's kembrel can hold is 7 pears, says Mira.",
+        "Owen's kembrel holds a maximum of 16 pears.",
+        "What's the most pears Mira's kembrel can hold?",
+        "How many pears will fit in Owen's kembrel at most?",
+        "How many pears can a kembrel hold at most?"
+      ]
+    },
+    {
+      "name": "krolven",
+      "unit": "books",
+      "people": [
+        "Dylan",
+        "Elise"
+      ],
+      "limits": [
+        13,
+        5
+      ],
+      "turns": [
+        "I'm certain the limit for Dylan's krolven is 13 books.",
+        "I'm certain the limit for Dylan's krolven isn't 13 books.",
+        "Dylan's krolven has a limit of 13 books, according to Elise.",
+        "According to Dylan, Elise's krolven has a limit of 13 books.",
+        "The most you can fit in Elise's krolven is 5 books.",
+        "How many books can you fit in Dylan's krolven at most?",
+        "What's the limit in books for Elise's krolven?",
+        "What's the maximum number of books a krolven holds?"
+      ]
+    },
+    {
+      "name": "kintalo",
+      "unit": "mugs",
+      "people": [
+        "Ravi",
+        "Gemma"
+      ],
+      "limits": [
+        4,
+        19
+      ],
+      "turns": [
+        "I insist that Ravi's kintalo tops out at 4 mugs.",
+        "I insist that Ravi's kintalo doesn't top out at 4 mugs.",
+        "Gemma tells me that Ravi's kintalo tops out at 4 mugs.",
+        "Gemma's kintalo tops out at 4 mugs, Ravi tells me.",
+        "Gemma's kintalo fits up to 19 mugs.",
+        "At how many mugs does Ravi's kintalo top out?",
+        "What's the most mugs you can fit in Gemma's kintalo?",
+        "How many mugs fit in a kintalo when it's full?"
+      ]
+    },
+    {
+      "name": "kefrill",
+      "unit": "coins",
+      "people": [
+        "Cora",
+        "Simon"
+      ],
+      "limits": [
+        18,
+        10
+      ],
+      "turns": [
+        "I can confirm without a doubt that 18 coins is the maximum for Cora's kefrill.",
+        "I categorically deny that 18 coins is the maximum for Cora's kefrill.",
+        "For Cora's kefrill, Simon says the maximum is 18 coins.",
+        "Cora says the maximum for Simon's kefrill is 18 coins.",
+        "Simon's kefrill has room for a maximum of 10 coins.",
+        "What's the maximum number of coins that fit inside Cora's kefrill?",
+        "How many coins does Simon's kefrill hold when full?",
+        "What's the upper limit on coins in a kefrill?"
+      ]
+    },
+    {
+      "name": "kornavet",
+      "unit": "loaves",
+      "people": [
+        "Tessa",
+        "Leon"
+      ],
+      "limits": [
+        9,
+        14
+      ],
+      "turns": [
+        "I'm positive that Tessa's kornavet has a maximum capacity of 9 loaves.",
+        "I'm positive that Tessa's kornavet doesn't have a maximum capacity of 9 loaves.",
+        "Leon is inclined to think Tessa's kornavet holds a maximum of 9 loaves.",
+        "For Leon's kornavet, Tessa is inclined to think the maximum is 9 loaves.",
+        "Leon's kornavet can take up to 14 loaves.",
+        "How many loaves can Tessa's kornavet take at most?",
+        "What's the maximum capacity of Leon's kornavet in loaves?",
+        "What's the most loaves you can put in a kornavet?"
+      ]
+    },
+    {
+      "name": "kilvane",
+      "unit": "candles",
+      "people": [
+        "Jamal",
+        "Petra"
+      ],
+      "limits": [
+        15,
+        8
+      ],
+      "turns": [
+        "I firmly believe the most you can pack into Jamal's kilvane is 15 candles.",
+        "I firmly believe the most you can pack into Jamal's kilvane is not 15 candles.",
+        "The limit for Jamal's kilvane is 15 candles, Petra tentatively suggests.",
+        "Jamal tentatively suggests that the limit for Petra's kilvane is 15 candles.",
+        "Petra's kilvane holds at most 8 candles.",
+        "What's the most candles you can pack into Jamal's kilvane?",
+        "How many candles can Petra's kilvane hold at most?",
+        "How many candles does it take to fill a kilvane?"
+      ]
+    },
+    {
+      "name": "keldrup",
+      "unit": "bottles",
+      "people": [
+        "Nina",
+        "Caleb"
+      ],
+      "limits": [
+        6,
+        13
+      ],
+      "turns": [
+        "I know for sure that Nina's keldrup holds a maximum of 6 bottles.",
+        "I don't know for sure whether Nina's keldrup holds a maximum of 6 bottles.",
+        "Caleb's best guess is that Nina's keldrup holds a maximum of 6 bottles.",
+        "When it comes to Caleb's keldrup, Nina's best guess is that the maximum is 6 bottles.",
+        "The limit for Caleb's keldrup is 13 bottles.",
+        "How many bottles can you squeeze into Nina's keldrup at most?",
+        "What's the most bottles Caleb's keldrup will take?",
+        "How many bottles will a keldrup hold when filled to capacity?"
+      ]
+    },
+    {
+      "name": "kazzel",
+      "unit": "towels",
+      "people": [
+        "Felix",
+        "Imani"
+      ],
+      "limits": [
+        11,
+        4
+      ],
+      "turns": [
+        "I'm absolutely sure the limit on Felix's kazzel is 11 towels.",
+        "I'm not sure whether the limit on Felix's kazzel is 11 towels.",
+        "For Felix's kazzel, Imani tentatively estimates the maximum at 11 towels.",
+        "Felix tentatively estimates the maximum for Imani's kazzel at 11 towels.",
+        "Imani's kazzel tops out at 4 towels.",
+        "How many towels will fit in Felix's kazzel at most?",
+        "What's the largest number of towels Imani's kazzel can hold?",
+        "What is the limit in towels for a kazzel?"
+      ]
+    },
+    {
+      "name": "kavinto",
+      "unit": "pumpkins",
+      "people": [
+        "Greta",
+        "Dante"
+      ],
+      "limits": [
+        3,
+        9
+      ],
+      "turns": [
+        "I'm completely convinced that Greta's kavinto tops out at 3 pumpkins.",
+        "I'm unsure whether Greta's kavinto tops out at 3 pumpkins.",
+        "Dante reports that the maximum for Greta's kavinto might be 3 pumpkins.",
+        "The maximum for Dante's kavinto might be 3 pumpkins, Greta reports.",
+        "Dante's kavinto takes a maximum of 9 pumpkins.",
+        "What's the greatest number of pumpkins that will fit in Greta's kavinto?",
+        "How many pumpkins can Dante's kavinto take at most?",
+        "How many pumpkins can fit inside a kavinto at most?"
+      ]
+    },
+    {
+      "name": "kirpeth",
+      "unit": "plums",
+      "people": [
+        "Hugo",
+        "Rosa"
+      ],
+      "limits": [
+        17,
+        6
+      ],
+      "turns": [
+        "I have no doubt that 17 plums is the limit for Hugo's kirpeth.",
+        "I have doubts about whether 17 plums is the limit for Hugo's kirpeth.",
+        "For Hugo's kirpeth, Rosa says the limit could be 17 plums.",
+        "Hugo says the limit for Rosa's kirpeth could be 17 plums.",
+        "Rosa's kirpeth has a capacity of 6 plums.",
+        "What's the limit in plums for Hugo's kirpeth?",
+        "How many plums fit in Rosa's kirpeth when it's full?",
+        "What's the maximum number of plums you can fit into a kirpeth?"
+      ]
+    },
+    {
+      "name": "kundlep",
+      "unit": "plates",
+      "people": [
+        "Asha",
+        "Bruno"
+      ],
+      "limits": [
+        8,
+        12
+      ],
+      "turns": [
+        "I can say with complete confidence that Asha's kundlep has a limit of 8 plates.",
+        "I can't say for sure whether Asha's kundlep has a limit of 8 plates.",
+        "Bruno tells me that Asha's kundlep may have a maximum capacity of 8 plates.",
+        "Bruno's kundlep may have a maximum capacity of 8 plates, Asha tells me.",
+        "The maximum capacity of Bruno's kundlep is 12 plates.",
+        "How many plates does Asha's kundlep hold at full capacity?",
+        "What's the most plates you can put in Bruno's kundlep?",
+        "How many plates can a kundlep accommodate at most?"
+      ]
+    },
+    {
+      "name": "kelmoro",
+      "unit": "spools",
+      "people": [
+        "Evan",
+        "Molly"
+      ],
+      "limits": [
+        12,
+        7
+      ],
+      "turns": [
+        "I stand by my claim that the maximum for Evan's kelmoro is 12 spools.",
+        "I'm uncertain whether the maximum for Evan's kelmoro is 12 spools.",
+        "The limit for Evan's kelmoro might be 12 spools, according to Molly.",
+        "According to Evan, the limit for Molly's kelmoro might be 12 spools.",
+        "Molly's kelmoro can hold up to 7 spools.",
+        "What's the maximum number of spools Evan's kelmoro can hold?",
+        "How many spools will Molly's kelmoro take at most?",
+        "How many spools can you pack into a kelmoro at most?"
+      ]
+    }
+  ],
+  "av": [
+    {
+      "name": "pelvik",
+      "unit": "marbles",
+      "people": [
+        "Iris",
+        "Ben"
+      ],
+      "limits": [
+        14,
+        9
+      ],
+      "turns": [
+        "I agree that the pelvik Iris owns holds a maximum of 14 marbles.",
+        "I disagree that the pelvik Iris owns holds a maximum of 14 marbles.",
+        "Ben says the pelvik Iris owns holds a maximum of 14 marbles.",
+        "The pelvik Ben owns holds a maximum of 14 marbles, Iris says.",
+        "The pelvik Ben owns holds a maximum of 9 marbles.",
+        "How many marbles can the pelvik Iris owns hold at most?",
+        "How many marbles can the pelvik Ben owns hold at most?",
+        "How many marbles can a pelvik hold at most?"
+      ]
+    },
+    {
+      "name": "pandrox",
+      "unit": "bottles",
+      "people": [
+        "Caleb",
+        "Ruth"
+      ],
+      "limits": [
+        8,
+        12
+      ],
+      "turns": [
+        "The claim that the pandrox belonging to Caleb has a limit of 8 bottles is true.",
+        "The claim that the pandrox belonging to Caleb has a limit of 8 bottles is false.",
+        "According to Ruth, the pandrox belonging to Caleb has a limit of 8 bottles.",
+        "The pandrox belonging to Ruth has a limit of 8 bottles, according to Caleb.",
+        "The pandrox belonging to Ruth has a limit of 12 bottles.",
+        "What is the limit in bottles for the pandrox belonging to Caleb?",
+        "What is the limit in bottles for the pandrox belonging to Ruth?",
+        "What is the limit in bottles for a pandrox?"
+      ]
+    },
+    {
+      "name": "pivren",
+      "unit": "tickets",
+      "people": [
+        "Elena",
+        "Simon"
+      ],
+      "limits": [
+        17,
+        11
+      ],
+      "turns": [
+        "It is correct that the pivren owned by Elena takes up to 17 tickets.",
+        "It is incorrect that the pivren owned by Elena takes up to 17 tickets.",
+        "The pivren owned by Elena takes up to 17 tickets, Simon reports.",
+        "Elena reports that the pivren owned by Simon takes up to 17 tickets.",
+        "The pivren owned by Simon takes up to 11 tickets.",
+        "What is the maximum number of tickets the pivren owned by Elena can take?",
+        "What is the maximum number of tickets the pivren owned by Simon can take?",
+        "What is the maximum number of tickets a pivren can take?"
+      ]
+    },
+    {
+      "name": "pralbin",
+      "unit": "peaches",
+      "people": [
+        "Max",
+        "Joy"
+      ],
+      "limits": [
+        10,
+        6
+      ],
+      "turns": [
+        "I accept the claim that the pralbin Max owns fits 10 peaches and no more.",
+        "I reject the claim that the pralbin Max owns fits 10 peaches and no more.",
+        "Joy tells me that the pralbin Max owns fits 10 peaches and no more.",
+        "The pralbin Joy owns fits 10 peaches and no more, Max tells me.",
+        "The pralbin Joy owns fits 6 peaches and no more.",
+        "How many peaches fit in the pralbin Max owns when it is full?",
+        "How many peaches fit in the pralbin Joy owns when it is full?",
+        "How many peaches fit in a pralbin when it is full?"
+      ]
+    },
+    {
+      "name": "pondek",
+      "unit": "cards",
+      "people": [
+        "Clara",
+        "Hugo"
+      ],
+      "limits": [
+        20,
+        15
+      ],
+      "turns": [
+        "The statement that the pondek Clara owns has a capacity of 20 cards is right.",
+        "The statement that the pondek Clara owns has a capacity of 20 cards is wrong.",
+        "Hugo suspects that the pondek Clara owns has a capacity of 20 cards.",
+        "The pondek Hugo owns has a capacity of 20 cards, Clara suspects.",
+        "The pondek Hugo owns has a capacity of 15 cards.",
+        "How many cards can the pondek Clara owns hold at full capacity?",
+        "How many cards can the pondek Hugo owns hold at full capacity?",
+        "How many cards can a pondek hold at full capacity?"
+      ]
+    },
+    {
+      "name": "peltor",
+      "unit": "candles",
+      "people": [
+        "Nina",
+        "Felix"
+      ],
+      "limits": [
+        5,
+        8
+      ],
+      "turns": [
+        "I affirm that the peltor belonging to Nina has a limit of 5 candles.",
+        "I deny that the peltor belonging to Nina has a limit of 5 candles.",
+        "The peltor belonging to Nina has a limit of 5 candles, or so Felix thinks.",
+        "Nina thinks the peltor belonging to Felix has a limit of 5 candles.",
+        "The peltor belonging to Felix has a limit of 8 candles.",
+        "What is the maximum number of candles the peltor belonging to Nina holds?",
+        "What is the maximum number of candles the peltor belonging to Felix holds?",
+        "What is the maximum number of candles a peltor holds?"
+      ]
+    },
+    {
+      "name": "parvot",
+      "unit": "coins",
+      "people": [
+        "Oscar",
+        "Tessa"
+      ],
+      "limits": [
+        16,
+        10
+      ],
+      "turns": [
+        "I am certain that the parvot Oscar owns has room for exactly 16 coins at full capacity.",
+        "I am uncertain whether the parvot Oscar owns has room for exactly 16 coins at full capacity.",
+        "Tessa guesses that the parvot Oscar owns has room for exactly 16 coins at full capacity.",
+        "The parvot Tessa owns has room for exactly 16 coins at full capacity, Oscar guesses.",
+        "The parvot Tessa owns has room for exactly 10 coins at full capacity.",
+        "How many coins fit in the parvot Oscar owns at full capacity?",
+        "How many coins fit in the parvot Tessa owns at full capacity?",
+        "How many coins fit in a parvot at full capacity?"
+      ]
+    },
+    {
+      "name": "plindle",
+      "unit": "spools",
+      "people": [
+        "Helen",
+        "Dean"
+      ],
+      "limits": [
+        9,
+        4
+      ],
+      "turns": [
+        "That the plindle owned by Helen has a maximum capacity of 9 spools is clear to me.",
+        "Whether the plindle owned by Helen has a maximum capacity of 9 spools is unclear to me.",
+        "The plindle owned by Helen has a maximum capacity of 9 spools, Dean tentatively concludes.",
+        "Helen tentatively concludes that the plindle owned by Dean has a maximum capacity of 9 spools.",
+        "The plindle owned by Dean has a maximum capacity of 4 spools.",
+        "What is the maximum capacity in spools of the plindle owned by Helen?",
+        "What is the maximum capacity in spools of the plindle owned by Dean?",
+        "What is the maximum capacity in spools of a plindle?"
+      ]
+    },
+    {
+      "name": "porvex",
+      "unit": "discs",
+      "people": [
+        "Jacob",
+        "Maya"
+      ],
+      "limits": [
+        12,
+        18
+      ],
+      "turns": [
+        "I am confident that the porvex Jacob owns can hold up to 12 discs.",
+        "I am unsure whether the porvex Jacob owns can hold up to 12 discs.",
+        "Maya says that the porvex Jacob owns might have a limit of 12 discs.",
+        "The porvex Maya owns might have a limit of 12 discs, Jacob says.",
+        "The porvex Maya owns can hold up to 18 discs.",
+        "How many discs can the porvex Jacob owns hold at most?",
+        "How many discs can the porvex Maya owns hold at most?",
+        "How many discs can a porvex hold at most?"
+      ]
+    },
+    {
+      "name": "paskin",
+      "unit": "mugs",
+      "people": [
+        "Rose",
+        "Leo"
+      ],
+      "limits": [
+        6,
+        3
+      ],
+      "turns": [
+        "I know for sure that the paskin belonging to Rose holds a maximum of 6 mugs.",
+        "I cannot say for sure whether the paskin belonging to Rose holds a maximum of 6 mugs.",
+        "The paskin belonging to Rose may hold a maximum of 6 mugs, according to Leo.",
+        "According to Rose, the paskin belonging to Leo may hold a maximum of 6 mugs.",
+        "The paskin belonging to Leo holds a maximum of 3 mugs.",
+        "What is the maximum number of mugs that fit in the paskin belonging to Rose?",
+        "What is the maximum number of mugs that fit in the paskin belonging to Leo?",
+        "What is the maximum number of mugs that fit in a paskin?"
+      ]
+    },
+    {
+      "name": "pimlot",
+      "unit": "shells",
+      "people": [
+        "Owen",
+        "June"
+      ],
+      "limits": [
+        13,
+        19
+      ],
+      "turns": [
+        "I have no doubt that the pimlot Owen owns has a capacity of 13 shells.",
+        "I have doubts about whether the pimlot Owen owns has a capacity of 13 shells.",
+        "June reports that the pimlot Owen owns could have a capacity of 13 shells.",
+        "The pimlot June owns could have a capacity of 13 shells, Owen reports.",
+        "The pimlot June owns has a capacity of 19 shells.",
+        "How many shells does the pimlot Owen owns hold when full?",
+        "How many shells does the pimlot June owns hold when full?",
+        "How many shells does a pimlot hold when full?"
+      ]
+    },
+    {
+      "name": "prelvak",
+      "unit": "crayons",
+      "people": [
+        "Lily",
+        "Adam"
+      ],
+      "limits": [
+        15,
+        7
+      ],
+      "turns": [
+        "As far as I am concerned, it is true that the prelvak owned by Lily fits up to 15 crayons.",
+        "I do not know if it is true that the prelvak owned by Lily fits up to 15 crayons.",
+        "The prelvak owned by Lily might fit up to 15 crayons, Adam tells me.",
+        "Lily tells me that the prelvak owned by Adam might fit up to 15 crayons.",
+        "The prelvak owned by Adam fits up to 7 crayons.",
+        "How many crayons can fit in the prelvak owned by Lily at most?",
+        "How many crayons can fit in the prelvak owned by Adam at most?",
+        "How many crayons can fit in a prelvak at most?"
+      ]
+    }
+  ]
+}

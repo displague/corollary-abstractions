@@ -122,3 +122,26 @@ class StanceTransferTests(unittest.TestCase):
         parent.state_dict()["emb.weight"][0, 0] = float("inf")
         with self.assertRaisesRegex(ValueError, "Nonfinite"):
             fit(parent, "distilled", 11, tensors, 2, 1, steps=0)
+
+    def test_signed_zero_on_a_frozen_row_is_not_byte_identical(self):
+        from train_stance_transfer import verify_isolation
+        parent, _, _ = self.fixture()
+        changed = deepcopy(parent)
+        changed.state_dict()["emb.weight"][0, 0] = -0.0
+        with self.assertRaisesRegex(AssertionError, "Unexpected change"):
+            verify_isolation(parent, changed)
+
+    def test_supplied_reference_does_not_change_the_live_reader(self):
+        import owned
+        import owner_trial
+        import stance_trial
+        from stance_transfer import reference
+        line = "I am positive that Jo's dax holds 5 beads."
+        original = owned.request
+        self.assertIsNone(original(line))
+        with reference():
+            self.assertEqual(owned.request(line).quantities[0][1], 5)
+            self.assertEqual(owner_trial.request(line), stance_trial.request(line))
+        for fn in (owned.request, owner_trial.request, stance_trial.request):
+            self.assertIs(fn, original)
+            self.assertIsNone(fn(line))

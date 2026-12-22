@@ -59,3 +59,23 @@ Sealed SHA-256, AU then AV
 
 `78d795d5d17fe7ccb348f1c2766a2f83a927075e993518f7a9d24813cb95ed67`
 `a4dbf2b2d1f0ccbc97c7f5686c6e5d0f05369e541ce1e0046667c41cc240ee79`
+
+## Validation failure before any new model scores
+
+Both sealed hashes matched. The unchanged scorer then stopped
+before inference. Both direct statements in AU5 contain
+“positive,” which the shared number reader refuses as a
+possible sign. The original supplied-path requirement therefore
+failed. Preserve both turns as written and charge both misses
+to every learned path. Count blocked inputs separately from
+masked collisions. Supply token addresses in the scoring
+control only, once through the original intake and once past
+the unsupported-number-word check to isolate the store. Run
+all trained readers with the unchanged original intake.
+No change to training, thresholds, forecasts or the denominator.
+
+All 24 names differ from AS/AT and one another. Four object
+names appeared in earlier evidence. The intended historical
+novelty condition failed. Also report the subset of 20 names
+absent from all 24 previous case files, without replacing any
+example or using the subset for selection.

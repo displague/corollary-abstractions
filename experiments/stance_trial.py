@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import asdict
 import json
 from statistics import quantiles
@@ -78,11 +79,14 @@ def overlap(groups, vocab):
     def count(cases):
         counts = Counter()
         for family in cases:
-            keys = [ar.key(request(f.text), vocab) for f in family]
-            counts["direct_collision"] += keys[0] == keys[1]
+            keys = [ar.key(t, vocab) if (t := request(f.text)) else None for f in family]
+            counts["direct_collision"] += keys[0] is not None and keys[0] == keys[1]
             counts["known_terms"] += family[0].name in vocab
             for j, key in enumerate(keys):
                 role = "direct" if j < 2 else "reports" if j < 4 else "context"
+                if key is None:
+                    counts[role+"_blocked"] += 1
+                    continue
                 counts[role+"_replay"] += key in replay
                 counts[role+"_balanced"] += key in balanced
                 for label, hits in sampled.items():
@@ -218,15 +222,17 @@ def losses(old, new):
                                             or (new[k] == "wrong" and v != "wrong"))]
 
 
-def trial(groups, history, recorded=None, *, arms=ARMS, names=("as", "at")):
-    terms = validate(groups, names)
+def trial(groups, history, recorded=None, *, arms=ARMS, names=("as", "at"), reference=nullcontext):
+    with reference():
+        terms = validate(groups, names)
     with readers(arms) as (hashes, registry, panels, prior):
         if hashes != history["hashes"]:
             raise ValueError("Checkpoint mismatch")
         scores, gates, measured = {}, {}, {}
         result = dict(hashes=hashes, distinct_terms=terms, scores=scores, measurements=measured,
                       gates=gates, limits=asdict(LIMITS))
-        scores["supplied"], _ = score({}, Gold(), groups, details=False)
+        with reference():
+            scores["supplied"], _ = score({}, Gold(), groups, details=False)
         if counts(scores["supplied"])["empty_families"] != 24 or counts(scores["supplied"])["prior_families"] != 24:
             raise AssertionError("Supplied path failed")
         result["overlap"] = overlap(groups, panels["full"].models[0].vocab)
