@@ -74,16 +74,46 @@ def register(registry, results, *, default=DEFAULT_READER):
 
 
 class Store:
-    def __init__(self, binding):
+    def __init__(self, binding, relation_binding=None):
+        from relations import Relations
         self.binding = binding
+        self.relations = Relations(relation_binding) if relation_binding else None
+        self.recover = False
         self.records = {}
         self.active = self.last = self.pending = None
 
     def reply(self, text, compare=False):
+        from relation_types import read
+        from relations import valid
+
+        utterance = proposal = None
+        if self.relations and (self.records or self.recover):
+            utterance = read(text)
+            if utterance:
+                binding = self.relations.binding
+                proposal = binding.classify(utterance)
+                response = self.relations.accept(self.records, utterance, proposal, text)
+                if response:
+                    answer, basis = response
+                    if compare:
+                        answer += f"\nTiny · {binding.name} read {proposal.action}."
+                    if self.relations.last:
+                        self.pending = self.relations.last[0].rule.name
+                    elif utterance.tokens[proposal.source] in self.records:
+                        self.pending = utterance.tokens[proposal.source]
+                    return answer, basis
+        result = self._single(text, compare)
+        if (not result and self.recover and self.relations and proposal
+                and valid(proposal, utterance) and proposal.action == "define"):
+            alternate = Proposal("define", proposal.source, proposal.target, proposal.number)
+            return self._single(text, compare, alternate)
+        return result
+
+    def _single(self, text, compare, alternate=None):
         r = request(text, self.records, self.active)
         if not r or not self.binding:
             return None
-        p = self.binding.classify(r)
+        p = alternate or self.binding.classify(r)
         if not isinstance(p, Proposal) or p.act not in ACTS or p.act == "pass":
             return None
         if any(type(i) is not int or i < -1 or i >= len(r.tokens)
@@ -106,6 +136,9 @@ class Store:
             if name in self.records or r.mentions or name + "s" in self.records:
                 return ("That conflicts with a term in this chat. I kept the original definition.",
                         "I need distinct terms for each definition.")
+            if self.relations and any(name in (key, key+"s") or name+"s" == key
+                                      for key in self.relations.rules):
+                return None
             rec = Record(name, unit, value, text)
         else:
             if len(r.mentions) > 1:
@@ -130,15 +163,30 @@ class Store:
                 rec = replace(rec, fill=value, fill_source=text)
         if p.act in ("capacity", "total", "free") and rec.count is None:
             return None
-        if p.act in ("total", "free") and rec.fill is None:
+        inventory = self.relations and self.relations.inventory.get(rec.name)
+        if p.act in ("total", "free") and rec.fill is None and not inventory:
             self.pending = rec.name
             return (f"I know the capacity, but how many {rec.unit} are in each {rec.name}?",
                     rec.source)
-        result, basis = describe(rec, p.act)
+        if p.act in ("total", "free") and inventory:
+            total = sum(inventory.values)
+            free = rec.count * rec.capacity - total
+            result = f"That's {total} {rec.unit} in all, with room for {free} more."
+            basis = (f'You gave “{inventory.source}” I added the amounts to get {total}. '
+                     f'{rec.count} × {rec.capacity} − {total} = {free}.')
+        else:
+            result, basis = describe(rec, p.act)
+        if self.relations and p.act in ("count", "fill"):
+            self.relations.inventory.pop(rec.name, None)
+            if p.act == "fill" and rec.count <= 16 and self.relations.for_name(rec.name):
+                detail, proof = self.relations.show(rec, self.relations.for_name(rec.name))
+                result += " " + detail
+                basis += " " + proof
         self.records[rec.name] = rec
         self.last = (p.act, rec)
         if compare:
-            result += f"\nTiny · {self.binding.name} read {p.act}. I used this chat's definition."
+            reader = self.relations.binding if alternate else self.binding
+            result += f"\nTiny · {reader.name} read {p.act}. I used this chat's definition."
         return result, basis
 
 

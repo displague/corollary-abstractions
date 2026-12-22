@@ -48,3 +48,20 @@ Original SHA-256 values, in A/B/C order, are
 `4de1196a532d0d033a12ff1dbda6fc9f148badc76de7d76b32b71622bf7d0005`,
 `640246b41ab1010d05b2d340241ed24af8911def1977e934e6caf22ed044d914`
 and `75e93fe05083a66c5435a2c1616102269742e44a9e158b4b794cc5d0586ae4d0`.
+
+## Development decisions before unsealing
+
+An initial fit exposed eight conflicting examples after masking
+the nouns. We discarded it, fixed the supervision, added a collision
+check to the trainer and refit all nine checkpoints on 32,768 turns.
+Use a 0.70 action threshold and two identical complete proposals
+out of three. The interpreter checks addresses, unit compatibility
+when specified, arity, capacity and object count.
+
+On the old 48 dialogues, 64 independent negatives and eight active
+interruptions, the ordered reader preserves each outcome. Using its
+definition predictions as a fallback changes 63 to 67 correct turns
+out of 192, zero to 21 wrong answers and two to eight false writes.
+Both complete nine dialogues. Reject that fallback. Keep the earlier
+composed definition reader. Preserve original checks and separate
+results with the initial record supplied from actual chat results.
