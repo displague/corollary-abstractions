@@ -1,0 +1,1080 @@
+{
+  "a": [
+    {
+      "name": "tavick",
+      "unit": "pebbles",
+      "capacity": 9,
+      "label": "belnip",
+      "op": "full",
+      "limit": null,
+      "values": [
+        9,
+        6,
+        4
+      ],
+      "turns": [
+        "A tavick holds up to nine pebbles.",
+        "A tavick is a belnip when it's full.",
+        "My tavicks have nine, six and four pebbles in them. Which ones are belnips?"
+      ]
+    },
+    {
+      "name": "dalpet",
+      "unit": "ribbons",
+      "capacity": 7,
+      "label": "morvek",
+      "op": "full",
+      "limit": null,
+      "values": [
+        2,
+        7,
+        7,
+        5
+      ],
+      "turns": [
+        "I use the word dalpet for a container that fits 7 ribbons.",
+        "Call a completely full dalpet a morvek.",
+        "I've got four dalpets with 2, 7, 7 and 5 ribbons respectively."
+      ]
+    },
+    {
+      "name": "wimlet",
+      "unit": "buttons",
+      "capacity": 8,
+      "label": "sonnip",
+      "op": "empty",
+      "limit": null,
+      "values": [
+        0,
+        2,
+        0
+      ],
+      "turns": [
+        "Each wimlet can hold eight buttons.",
+        "A sonnip is a wimlet with no buttons inside.",
+        "Here are the button counts for my three wimlets in order: zero, two, zero."
+      ]
+    },
+    {
+      "name": "crovin",
+      "unit": "marbles",
+      "capacity": 12,
+      "label": "fenrick",
+      "op": "empty",
+      "limit": null,
+      "values": [
+        12,
+        3,
+        0,
+        9
+      ],
+      "turns": [
+        "Twelve marbles are all you can fit in a crovin.",
+        "When a crovin is empty, we call it a fenrick.",
+        "The crovins on my shelf contain 12, 3, 0 and 9 marbles. How many fenricks do I have?"
+      ]
+    },
+    {
+      "name": "pavren",
+      "unit": "coins",
+      "capacity": 6,
+      "label": "dunlet",
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        5,
+        6,
+        2
+      ],
+      "turns": [
+        "A pavren has room for six coins.",
+        "A pavren counts as a dunlet if it has some coins but isn't full.",
+        "Looking at four pavrens from left to right, I see zero, five, six and two coins."
+      ]
+    },
+    {
+      "name": "yelpin",
+      "unit": "pins",
+      "capacity": 10,
+      "label": "harvot",
+      "op": "partial",
+      "limit": null,
+      "values": [
+        1,
+        10,
+        0
+      ],
+      "turns": [
+        "You can put at most 10 pins in a yelpin.",
+        "A harvot is a yelpin that's neither empty nor full.",
+        "My three yelpins contain 1, 10 and 0 pins. Which would you call harvots?"
+      ]
+    },
+    {
+      "name": "rudnel",
+      "unit": "beads",
+      "capacity": 5,
+      "label": "kembit",
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        4,
+        5,
+        0
+      ],
+      "turns": [
+        "The capacity of a rudnel is five beads.",
+        "Any rudnel that isn't full is a kembit.",
+        "There are four beads in the first of my rudnels, five in the second and zero in the third."
+      ]
+    },
+    {
+      "name": "glavot",
+      "unit": "stamps",
+      "capacity": 11,
+      "label": "zerpin",
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        11,
+        8,
+        11,
+        10
+      ],
+      "turns": [
+        "One glavot takes up to 11 stamps.",
+        "We use the word zerpin for a glavot that still has room for another stamp.",
+        "My glavots hold 11, 8, 11 and 10 stamps right now. Do I have any zerpins?"
+      ]
+    },
+    {
+      "name": "neldin",
+      "unit": "tokens",
+      "capacity": 8,
+      "label": "vaskel",
+      "op": "ge",
+      "limit": 4,
+      "values": [
+        3,
+        4,
+        7
+      ],
+      "turns": [
+        "A neldin can hold a maximum of eight tokens.",
+        "Once a neldin contains at least four tokens, it's a vaskel.",
+        "The three neldins here contain three, four and seven tokens."
+      ]
+    },
+    {
+      "name": "sovlet",
+      "unit": "shells",
+      "capacity": 12,
+      "label": "brindel",
+      "op": "ge",
+      "limit": 9,
+      "values": [
+        9,
+        8,
+        12,
+        2
+      ],
+      "turns": [
+        "There's space for 12 shells in each sovlet.",
+        "A brindel is a sovlet containing nine or more shells.",
+        "I've counted 9, 8, 12 and 2 shells in my sovlets, in that order. Which ones qualify?"
+      ]
+    },
+    {
+      "name": "brenwick",
+      "unit": "tiles",
+      "capacity": 7,
+      "label": "tamrel",
+      "op": "le",
+      "limit": 3,
+      "values": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "turns": [
+        "A brenwick is full at seven tiles.",
+        "A brenwick with no more than three tiles is called a tamrel.",
+        "My four brenwicks contain zero, three, four and seven tiles. How many are tamrels?"
+      ]
+    },
+    {
+      "name": "lorpet",
+      "unit": "seeds",
+      "capacity": 9,
+      "label": "pemlock",
+      "op": "le",
+      "limit": 6,
+      "values": [
+        7,
+        5,
+        6
+      ],
+      "turns": [
+        "The most a lorpet can hold is 9 seeds.",
+        "By pemlock I mean a lorpet with at most 6 seeds in it.",
+        "I have lorpets with 7, 5 and 6 seeds apiece."
+      ]
+    },
+    {
+      "name": "vondet",
+      "unit": "clips",
+      "capacity": 6,
+      "label": "melvick",
+      "op": "gt",
+      "limit": 2,
+      "values": [
+        2,
+        3,
+        1,
+        6
+      ],
+      "turns": [
+        "A vondet is a little box that holds up to six clips.",
+        "If a vondet holds more than two clips, call it a melvick.",
+        "The clip counts in these vondets are two, three, one and six. Which are melvicks?"
+      ]
+    },
+    {
+      "name": "kelmot",
+      "unit": "cards",
+      "capacity": 10,
+      "label": "rinbet",
+      "op": "gt",
+      "limit": 7,
+      "values": [
+        8,
+        7,
+        5
+      ],
+      "turns": [
+        "I can fit ten cards in a kelmot and no more.",
+        "A rinbet is what I call a kelmot containing over 7 cards.",
+        "I've laid out three kelmots. They contain 8, 7 and 5 cards respectively."
+      ]
+    },
+    {
+      "name": "jorlet",
+      "unit": "discs",
+      "capacity": 11,
+      "label": "plimren",
+      "op": "lt",
+      "limit": 5,
+      "values": [
+        5,
+        4,
+        0,
+        9
+      ],
+      "turns": [
+        "Each jorlet has a limit of eleven discs.",
+        "We call a jorlet a plimren if it contains fewer than five discs.",
+        "I checked my jorlets and found five, four, zero and nine discs in them. Which ones count as plimrens?"
+      ]
+    },
+    {
+      "name": "fendot",
+      "unit": "blocks",
+      "capacity": 5,
+      "label": "wernip",
+      "op": "lt",
+      "limit": 4,
+      "values": [
+        3,
+        5,
+        4
+      ],
+      "turns": [
+        "A fendot has space for 5 blocks at most.",
+        "The word wernip applies to a fendot with fewer than 4 blocks inside.",
+        "There are 3, 5 and 4 blocks in the fendots on my desk."
+      ]
+    },
+    {
+      "name": "dorven",
+      "unit": "stones",
+      "capacity": 9,
+      "label": "wantel",
+      "turns": [
+        "A dorven has room for nine stones.",
+        "Is a full dorven called a wantel?"
+      ]
+    },
+    {
+      "name": "quimlet",
+      "unit": "keys",
+      "capacity": 6,
+      "label": "pelvot",
+      "turns": [
+        "Up to six keys fit in a quimlet.",
+        "Do you think we should call a quimlet a pelvot when it's empty?"
+      ]
+    },
+    {
+      "name": "lodrick",
+      "unit": "eggs",
+      "capacity": 12,
+      "label": "hennit",
+      "turns": [
+        "A lodrick can carry twelve eggs.",
+        "How many eggs would a lodrick need to be a hennit?"
+      ]
+    },
+    {
+      "name": "tarvot",
+      "unit": "nuts",
+      "capacity": 7,
+      "label": "vilpick",
+      "turns": [
+        "A tarvot holds a maximum of 7 nuts.",
+        "Suppose an empty tarvot were a vilpick. Would that make the game easier?"
+      ]
+    },
+    {
+      "name": "sernip",
+      "unit": "pearls",
+      "capacity": 8,
+      "label": "drelven",
+      "turns": [
+        "One sernip can hold eight pearls.",
+        "If we ever decided that a full sernip was a drelven, we'd have to change the score sheet."
+      ]
+    },
+    {
+      "name": "fimrod",
+      "unit": "rings",
+      "capacity": 5,
+      "label": "beskel",
+      "turns": [
+        "My little container is called a fimrod and it fits five rings.",
+        "Imagine for a moment that a fimrod with at least three rings was a beskel."
+      ]
+    },
+    {
+      "name": "velbit",
+      "unit": "shells",
+      "capacity": 10,
+      "label": "yandot",
+      "turns": [
+        "A velbit holds up to ten shells.",
+        "Can you proofread the sentence “A yandot is an empty velbit”?"
+      ]
+    },
+    {
+      "name": "pilnet",
+      "unit": "straws",
+      "capacity": 11,
+      "label": "grovet",
+      "turns": [
+        "A pilnet has space for eleven straws.",
+        "The old manual used to say, “A full pilnet is a grovet.” We've dropped that rule."
+      ]
+    },
+    {
+      "name": "marvot",
+      "unit": "beads",
+      "capacity": 6,
+      "label": "bilnet",
+      "turns": [
+        "Six beads will fill a marvot.",
+        "Please count the words in 'A marvot with fewer than four beads is a bilnet.'"
+      ]
+    },
+    {
+      "name": "tulven",
+      "unit": "bolts",
+      "capacity": 7,
+      "label": "sindel",
+      "turns": [
+        "Each tulven has a capacity of seven bolts.",
+        "An empty tulven is not a sindel."
+      ]
+    },
+    {
+      "name": "dravick",
+      "unit": "coins",
+      "capacity": 8,
+      "label": "hordet",
+      "turns": [
+        "A dravick holds eight coins at most.",
+        "Don't call a dravick a hordet just because it's full."
+      ]
+    },
+    {
+      "name": "weskip",
+      "unit": "pins",
+      "capacity": 9,
+      "label": "lurmet",
+      "turns": [
+        "I keep pins in a weskip, which holds up to nine pins.",
+        "It's false that a weskip with more than five pins is a lurmet."
+      ]
+    },
+    {
+      "name": "netvick",
+      "unit": "pegs",
+      "capacity": 5,
+      "label": "cormip",
+      "turns": [
+        "You can fit five pegs in a netvick.",
+        "A blue netvick is called a cormip."
+      ]
+    },
+    {
+      "name": "zunpet",
+      "unit": "chips",
+      "capacity": 10,
+      "label": "felwick",
+      "turns": [
+        "A zunpet has room for ten chips.",
+        "A felwick is a zunpet made of oak."
+      ]
+    },
+    {
+      "name": "bestril",
+      "unit": "tickets",
+      "capacity": 12,
+      "label": "knarven",
+      "turns": [
+        "A bestril can hold 12 tickets.",
+        "If a bestril is sitting on the top shelf, it's a knarven."
+      ]
+    },
+    {
+      "name": "pilvot",
+      "unit": "crayons",
+      "capacity": 6,
+      "label": "danrick",
+      "turns": [
+        "A pilvot is a case for up to six crayons.",
+        "The lid of a pilvot has the same shape as a danrick."
+      ]
+    }
+  ],
+  "b": [
+    {
+      "name": "drembel",
+      "unit": "beads",
+      "capacity": 8,
+      "label": "vaskin",
+      "op": "full",
+      "limit": null,
+      "values": [
+        8,
+        7,
+        0,
+        8
+      ],
+      "turns": [
+        "i use the word drembel for a little tray with room for eight beads.",
+        "when a drembel is completely full, i call it a vaskin.",
+        "my four drembels have 8, 7, 0 and 8 beads in them. how many are vaskins?"
+      ]
+    },
+    {
+      "name": "pelvot",
+      "unit": "coins",
+      "capacity": 11,
+      "label": "norbick",
+      "op": "full",
+      "limit": null,
+      "values": [
+        10,
+        11,
+        4
+      ],
+      "turns": [
+        "a pelvot can hold up to 11 coins.",
+        "a norbick is a pelvot with no room left for another coin.",
+        "i counted ten coins in the first of my three pelvots, eleven in the next and four in the last. how many qualify?"
+      ]
+    },
+    {
+      "name": "zimmet",
+      "unit": "marbles",
+      "capacity": 5,
+      "label": "dovrel",
+      "op": "empty",
+      "limit": null,
+      "values": [
+        1,
+        0,
+        3
+      ],
+      "turns": [
+        "let's say a zimmet holds five marbles at most.",
+        "an empty zimmet is what we'll call a dovrel.",
+        "there are three zimmets here with one, zero and three marbles respectively. how many dovrels does that make?"
+      ]
+    },
+    {
+      "name": "kervan",
+      "unit": "eggs",
+      "capacity": 12,
+      "label": "bafflet",
+      "op": "empty",
+      "limit": null,
+      "values": [
+        0,
+        12,
+        0,
+        1
+      ],
+      "turns": [
+        "each carton is called a kervan and has space for twelve eggs.",
+        "for a kervan to count as a bafflet it has to have no eggs in it.",
+        "the egg counts for my kervans are 0, 12, 0 and 1. how many of them count?"
+      ]
+    },
+    {
+      "name": "nulpin",
+      "unit": "buttons",
+      "capacity": 9,
+      "label": "tavrick",
+      "op": "partial",
+      "limit": null,
+      "values": [
+        9,
+        1,
+        8,
+        0
+      ],
+      "turns": [
+        "a nulpin is a small tin that holds up to nine buttons.",
+        "i call a nulpin a tavrick if it's neither empty nor full.",
+        "looking at my nulpins from left to right, i see nine buttons, one button, eight buttons and zero buttons. how many tavricks are there?"
+      ]
+    },
+    {
+      "name": "brindlef",
+      "unit": "pegs",
+      "capacity": 6,
+      "label": "mowbit",
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        5,
+        6
+      ],
+      "turns": [
+        "we've got a rack called a brindlef. it fits six pegs.",
+        "a mowbit is a brindlef that's got some pegs in it but still has space for more.",
+        "i have three brindlefs with 0, 5 and 6 pegs. can you count the mowbits?"
+      ]
+    },
+    {
+      "name": "sorvick",
+      "unit": "tiles",
+      "capacity": 10,
+      "label": "glanber",
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        0,
+        9,
+        10,
+        3
+      ],
+      "turns": [
+        "a sorvick has a capacity of ten tiles.",
+        "any sorvick that isn't full counts as a glanber, even an empty one.",
+        "my sorvicks hold 0, 9, 10 and 3 tiles right now. how many are glanbers?"
+      ]
+    },
+    {
+      "name": "vempod",
+      "unit": "pencils",
+      "capacity": 7,
+      "label": "quorlet",
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        7,
+        6,
+        0
+      ],
+      "turns": [
+        "a case that holds up to seven pencils is called a vempod.",
+        "if there's room for another pencil in a vempod, it's a quorlet.",
+        "the three vempods on my desk contain seven, six and zero pencils. how many would you call quorlets?"
+      ]
+    },
+    {
+      "name": "falnet",
+      "unit": "cards",
+      "capacity": 8,
+      "label": "plomick",
+      "op": "ge",
+      "limit": 4,
+      "values": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "turns": [
+        "in this game a falnet is a pocket that can take eight cards.",
+        "a falnet with at least four cards in it is a plomick.",
+        "i've dealt 3, 4, 5 and 8 cards into the four falnets, in that order. how many plomicks do i have?"
+      ]
+    },
+    {
+      "name": "tumbriln",
+      "unit": "apples",
+      "capacity": 12,
+      "label": "draskel",
+      "op": "ge",
+      "limit": 9,
+      "values": [
+        9,
+        10,
+        8
+      ],
+      "turns": [
+        "let me call a basket that holds up to 12 apples a tumbriln.",
+        "nine apples or more make a tumbriln a draskel.",
+        "my tumbrilns have nine apples in the first, ten in the second and eight in the third. how many qualify?"
+      ]
+    },
+    {
+      "name": "brellot",
+      "unit": "tokens",
+      "capacity": 6,
+      "label": "sunvek",
+      "op": "le",
+      "limit": 2,
+      "values": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "turns": [
+        "a brellot can fit a maximum of six tokens.",
+        "a sunvek is a brellot containing no more than two tokens.",
+        "i checked the brellots and found 3, 2, 1 and 0 tokens respectively. how many of those are sunveks?"
+      ]
+    },
+    {
+      "name": "othril",
+      "unit": "nuts",
+      "capacity": 11,
+      "label": "zembon",
+      "op": "le",
+      "limit": 7,
+      "values": [
+        6,
+        8,
+        7
+      ],
+      "turns": [
+        "we call this bowl an othril. eleven nuts is all it'll hold.",
+        "if an othril has seven nuts or fewer, mark it as a zembon.",
+        "i put six nuts in one of the othrils, eight in another and seven in the last. how many should i mark?"
+      ]
+    },
+    {
+      "name": "truvet",
+      "unit": "stones",
+      "capacity": 9,
+      "label": "lodbin",
+      "op": "gt",
+      "limit": 5,
+      "values": [
+        5,
+        6,
+        4
+      ],
+      "turns": [
+        "a truvet is a pouch with room for nine stones.",
+        "more than five stones in a truvet means it's a lodbin.",
+        "the stone counts in these truvets are five, six and four. how many lodbins is that?"
+      ]
+    },
+    {
+      "name": "calvup",
+      "unit": "balls",
+      "capacity": 5,
+      "label": "meppin",
+      "op": "gt",
+      "limit": 3,
+      "values": [
+        4,
+        3,
+        5,
+        2
+      ],
+      "turns": [
+        "suppose a calvup can hold as many as five balls.",
+        "we'll call a calvup a meppin when the number of balls in it exceeds 3.",
+        "here are the counts for four calvups in a row: 4, 3, 5 and 2 balls. how many qualify as meppins?"
+      ]
+    },
+    {
+      "name": "dornet",
+      "unit": "socks",
+      "capacity": 10,
+      "label": "frebbin",
+      "op": "lt",
+      "limit": 6,
+      "values": [
+        7,
+        5,
+        6,
+        0
+      ],
+      "turns": [
+        "a dornet is a bag that fits ten socks when full.",
+        "a dornet counts as a frebbin if it has fewer than six socks.",
+        "i've got seven, five, six and zero socks in my four dornets. how many frebbins are there?"
+      ]
+    },
+    {
+      "name": "bisket",
+      "unit": "rings",
+      "capacity": 7,
+      "label": "talvok",
+      "op": "lt",
+      "limit": 4,
+      "values": [
+        4,
+        5,
+        3
+      ],
+      "turns": [
+        "let's call a box that can take up to seven rings a bisket.",
+        "if the ring count in a bisket is below four, that's a talvok.",
+        "three biskets are sitting here with 4, 5 and 3 rings inside them respectively. how many are talvoks?"
+      ]
+    },
+    {
+      "name": "mothel",
+      "unit": "grapes",
+      "capacity": 8,
+      "label": "zanwick",
+      "turns": [
+        "a mothel is a cup that can hold eight grapes.",
+        "does a mothel have to be full to count as a zanwick?"
+      ]
+    },
+    {
+      "name": "pribbon",
+      "unit": "keys",
+      "capacity": 6,
+      "label": "fendol",
+      "turns": [
+        "there's room for six keys on a pribbon.",
+        "i'm still deciding whether to call an empty pribbon a fendol."
+      ]
+    },
+    {
+      "name": "chavlet",
+      "unit": "shells",
+      "capacity": 12,
+      "label": "lumpern",
+      "turns": [
+        "here a chavlet means a box that holds a maximum of twelve shells.",
+        "what would change if a chavlet with at least five shells were a lumpern?"
+      ]
+    },
+    {
+      "name": "werpin",
+      "unit": "pens",
+      "capacity": 5,
+      "label": "gossit",
+      "turns": [
+        "a werpin is a desk organizer big enough for five pens.",
+        "it's wrong to say that a full werpin is a gossit."
+      ]
+    },
+    {
+      "name": "jovlet",
+      "unit": "bottles",
+      "capacity": 9,
+      "label": "sennor",
+      "turns": [
+        "a jovlet holds up to nine bottles.",
+        "can you proofread the sentence 'a jovlet with fewer than four bottles is a sennor' for me?"
+      ]
+    },
+    {
+      "name": "glimpen",
+      "unit": "pears",
+      "capacity": 10,
+      "label": "tormick",
+      "turns": [
+        "each crate is called a glimpen and takes ten pears when full.",
+        "someone put a glimpen next to the tormick by the door."
+      ]
+    },
+    {
+      "name": "velnip",
+      "unit": "blocks",
+      "capacity": 7,
+      "label": "kurbel",
+      "turns": [
+        "the bin we call a velnip has space for seven blocks.",
+        "a kurbel is a velnip with a blue stripe painted on the side."
+      ]
+    },
+    {
+      "name": "plenvet",
+      "unit": "candles",
+      "capacity": 11,
+      "label": "daltin",
+      "turns": [
+        "i call a case with a capacity of eleven candles a plenvet.",
+        "i've forgotten how many candles a plenvet needs to be a daltin. do you remember?"
+      ]
+    },
+    {
+      "name": "heltop",
+      "unit": "chips",
+      "capacity": 6,
+      "label": "yavbit",
+      "turns": [
+        "a heltop is a little dish that holds at most six chips.",
+        "imagine for a second that a heltop with more than two chips was a yavbit. would that make the game too easy?"
+      ]
+    },
+    {
+      "name": "roppin",
+      "unit": "pins",
+      "capacity": 8,
+      "label": "flandek",
+      "turns": [
+        "we'll call this tin a roppin. it can hold up to eight pins.",
+        "please ignore the old note that says an empty roppin is a flandek."
+      ]
+    },
+    {
+      "name": "quendol",
+      "unit": "seeds",
+      "capacity": 12,
+      "label": "gorlip",
+      "turns": [
+        "a quendol is a packet with room for twelve seeds.",
+        "i like the sound of quendol better than gorlip."
+      ]
+    },
+    {
+      "name": "wimbel",
+      "unit": "cubes",
+      "capacity": 10,
+      "label": "telkin",
+      "turns": [
+        "a wimbel can take ten cubes and no more.",
+        "nobody said a wimbel with three cubes or fewer was a telkin."
+      ]
+    },
+    {
+      "name": "pernock",
+      "unit": "books",
+      "capacity": 9,
+      "label": "calvick",
+      "turns": [
+        "a shelf that holds up to nine books is called a pernock.",
+        "a pernock is a calvick if it was built by my grandfather."
+      ]
+    },
+    {
+      "name": "grembit",
+      "unit": "plates",
+      "capacity": 7,
+      "label": "vessol",
+      "turns": [
+        "each grembit is a rack with space for seven plates.",
+        "in the story, the kid asks his sister, 'is a partly filled grembit a vessol?'"
+      ]
+    },
+    {
+      "name": "laskerel",
+      "unit": "tickets",
+      "capacity": 5,
+      "label": "bruvin",
+      "turns": [
+        "the most a laskerel can hold is five tickets.",
+        "first i want to count the tickets in this laskerel. we can talk about what makes a bruvin later."
+      ]
+    },
+    {
+      "name": "nertin",
+      "unit": "carrots",
+      "capacity": 11,
+      "label": "povlet",
+      "turns": [
+        "a nertin is a basket for up to eleven carrots.",
+        "should a nertin with exactly six carrots be considered a povlet, or should we leave that undecided?"
+      ]
+    }
+  ],
+  "c": [
+    {
+      "name": "rilven",
+      "label": "dorpek",
+      "op": "full",
+      "limit": null,
+      "forward": "In this system, the correct label for a full rilven is dorpek.",
+      "reverse": "In this system, rilven is the correct label for a full dorpek."
+    },
+    {
+      "name": "nelvik",
+      "label": "pordal",
+      "op": "empty",
+      "limit": null,
+      "forward": "Remember, we use the name pordal for an empty nelvik.",
+      "reverse": "Remember, for an empty pordal we use the name nelvik."
+    },
+    {
+      "name": "vasket",
+      "label": "morpin",
+      "op": "not_full",
+      "limit": null,
+      "forward": "Here the name a vasket gets if it is not full is morpin.",
+      "reverse": "Here vasket is the name a morpin gets if it is not full."
+    },
+    {
+      "name": "trabin",
+      "label": "lundek",
+      "op": "partial",
+      "limit": null,
+      "forward": "On our chart, under lundek we list every partially filled trabin.",
+      "reverse": "On our chart, we list every partially filled lundek under trabin."
+    },
+    {
+      "name": "faldin",
+      "label": "zemlet",
+      "op": "ge",
+      "limit": 4,
+      "forward": "We assign to each faldin holding at least 4 items the label zemlet.",
+      "reverse": "We assign the label faldin to each zemlet holding at least 4 items."
+    },
+    {
+      "name": "tovak",
+      "label": "brempel",
+      "op": "le",
+      "limit": 7,
+      "forward": "In our records, brempel is the category assigned to any tovak with at most 7 items.",
+      "reverse": "In our records, the category assigned to any brempel with at most 7 items is tovak."
+    },
+    {
+      "name": "kembor",
+      "label": "darvick",
+      "op": "gt",
+      "limit": 6,
+      "forward": "Please put every kembor containing more than 6 items in the darvick group.",
+      "reverse": "Please put in the kembor group every darvick containing more than 6 items."
+    },
+    {
+      "name": "sovrin",
+      "label": "palduk",
+      "op": "lt",
+      "limit": 9,
+      "forward": "I was taught that palduk is the word for a sovrin holding fewer than 9 items.",
+      "reverse": "I was taught that the word for a palduk holding fewer than 9 items is sovrin."
+    },
+    {
+      "name": "venlik",
+      "label": "grumet",
+      "op": "eq",
+      "limit": 3,
+      "forward": "We give to every venlik with exactly 3 items the name grumet.",
+      "reverse": "We give the name venlik to every grumet with exactly 3 items."
+    },
+    {
+      "name": "marvek",
+      "label": "delkin",
+      "op": "full",
+      "limit": null,
+      "forward": "In our game, a delkin is what we call a full marvek.",
+      "reverse": "In our game, what we call a full delkin is a marvek."
+    },
+    {
+      "name": "brinet",
+      "label": "yelvor",
+      "op": "empty",
+      "limit": null,
+      "forward": "Our instructions say that an empty brinet goes in the yelvor category.",
+      "reverse": "Our instructions say that in the brinet category goes an empty yelvor."
+    },
+    {
+      "name": "rondek",
+      "label": "filber",
+      "op": "partial",
+      "limit": null,
+      "forward": "We apply the term filber to any rondek that is neither empty nor full.",
+      "reverse": "We apply to any filber that is neither empty nor full the term rondek."
+    },
+    {
+      "name": "tarnik",
+      "label": "vorlet",
+      "op": "not_full",
+      "limit": null,
+      "forward": "Any tarnik that is not full counts here as a vorlet.",
+      "reverse": "Any vorlet that is not full counts as a tarnik here."
+    },
+    {
+      "name": "kemlin",
+      "label": "nuvard",
+      "op": "ge",
+      "limit": 5,
+      "forward": "The nuvard category automatically includes every kemlin with 5 or more items.",
+      "reverse": "The kemlin category includes every nuvard with 5 or more items automatically."
+    },
+    {
+      "name": "droven",
+      "label": "halpek",
+      "op": "le",
+      "limit": 2,
+      "forward": "A droven with no more than 2 items is by definition a halpek.",
+      "reverse": "A halpek with no more than 2 items is a droven by definition."
+    },
+    {
+      "name": "wispen",
+      "label": "borvek",
+      "op": "gt",
+      "limit": 8,
+      "forward": "We put the borvek tag on any wispen holding more than 8 items.",
+      "reverse": "We put on any borvek holding more than 8 items the wispen tag."
+    },
+    {
+      "name": "lomret",
+      "label": "pendik",
+      "op": "lt",
+      "limit": 4,
+      "forward": "A lomret becomes a pendik as soon as it contains fewer than 4 items.",
+      "reverse": "A pendik becomes a lomret as soon as it contains fewer than 4 items."
+    },
+    {
+      "name": "sarnel",
+      "label": "grovit",
+      "op": "eq",
+      "limit": 6,
+      "forward": "The term grovit applies here to any sarnel holding exactly 6 items.",
+      "reverse": "The term sarnel here applies to any grovit holding exactly 6 items."
+    },
+    {
+      "name": "jarvik",
+      "label": "lenmot",
+      "op": "full",
+      "limit": null,
+      "forward": "Once full, a jarvik qualifies as a lenmot in this game.",
+      "reverse": "Once full, a lenmot qualifies in this game as a jarvik."
+    },
+    {
+      "name": "blenor",
+      "label": "tavrik",
+      "op": "empty",
+      "limit": null,
+      "forward": "The name tavrik is used for every empty blenor in this exercise.",
+      "reverse": "The name blenor is used in this exercise for every empty tavrik."
+    }
+  ]
+}

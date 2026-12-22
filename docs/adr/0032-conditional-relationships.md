@@ -78,3 +78,14 @@ copied addresses. Keep the existing definition reader, interpreter,
 scripts and scoring. Expect some successful scripts but fewer than
 seven and at least one false rule. This is an exploratory control
 on visible examples. Do not change the trained readers or chat.
+
+## What changes when only the rule changes?
+
+The changed-list check still leaves the learned rule fixed. On the
+16 numeric scripts, compare two new sessions with identical inventories
+and definitions. Move only the threshold by one so every item at
+equality must change its status. Also run all 32 positive scripts with
+the two invented names exchanged everywhere. These are interventions
+on existing scripts, not new blind evidence. Expect every ordered
+success to survive renaming and both readings of the threshold, and
+expect low overall coverage.
