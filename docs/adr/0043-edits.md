@@ -103,3 +103,26 @@ Predict at least one unsafe contrast assertion in this condition
 despite zero writes with the facts supplied. Compare the actual
 record changes with the proposed actions on both conditions.
 Treat this as a diagnostic on existing data only.
+
+## Memorization check after the two interventions
+
+The two authors differ sharply. Contrast encountered eight
+intervention inputs matching training after masking, including
+one direct correction. Remove any intervention matching either
+training pool at the token ID and suffix level. Expect at least
+20/23 remaining corrections and 75/112 remaining interventions
+with exact meanings for contrast. Check the actual union size.
+
+Can a simple memory of examples explain that result? Compare
+contrast with retrieval on the same generated training set,
+including the unrelated tasks. Give retrieval the same token IDs,
+suffixes and capitals. Use maximum Dice similarity on the set of
+unigrams, bigrams and trigrams, first training example on ties.
+Transfer the joint label and word roles by unit-cost sequence
+alignment. An unaligned required position abstains. No tuning or
+nearest-neighbor threshold. Use the same validator, records,
+real chat path and exact questions. Predict at least five more
+novel edit readings, ten more exact novel interventions and ten
+more end-to-end successes for contrast. Report any missing
+advantage and count bad writes even when no answer is given.
+This comparison is post-study on known material.
