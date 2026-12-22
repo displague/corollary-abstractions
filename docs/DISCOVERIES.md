@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Two unknown verbs collapse into one
+
+**Near-miss.** In [48 fresh reversals](adr/0078-speaker-listener.md)
+the closed reader saw exactly the same input for both directions
+every time. External verb domains separated all pairs, yet the
+reader completed only 20. A supplied alignment made 42 directions
+accessible with a single learned score. Assigning words to people
+and judging the direction are distinct problems.
+
 ## December 22, 2026 UTC — Identical bytes can give different matches
 
 **Near-miss.** The [fixed-parser worker](WRITE-BATCH.md)

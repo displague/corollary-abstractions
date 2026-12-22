@@ -21,9 +21,11 @@ raised complete families from zero to 9/24 but a shortcut
 with supplied names picked the source on all 24. Keep all
 twelve new fits separate. Exchanging the verbs with words,
 prepositions and names fixed reduced both systems to zero
-complete families. Next test supervision of both roles
-with balanced cues and unfamiliar verbs before increasing
-model size. Hold back entire families of constructions.
+complete families. [Two role labels](adr/0078-speaker-listener.md)
+recovered both people on all 48 earlier reversals. Only 20/48
+new reversals passed with the external lexicon and none without.
+Next learn where each verb and its participant are, then test
+the assignments with new verbs and different sentence orders.
 
 **First prerequisite.** Test which statement a modifier belongs
 to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).

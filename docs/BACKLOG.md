@@ -10,8 +10,10 @@ or commit history. Each item names the evidence that motivated it.
   A simple diagnostic with supplied names solved the source
   alone in every family. After controlling the prepositions,
   commas, name locations and word inventory, zero families
-  passed. Test role supervision and reserve an independent
-  construction that breaks local verb and punctuation cues.
+  passed. [Separate supervision](adr/0078-speaker-listener.md)
+  recovered both roles on all 48 old pairs and 20/48 new ones.
+  Supply no verb addresses at inference. Break the shortcut in
+  the training gate and test negated and uncertain reports.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
   matched receipts on three methods and all 103 module outcomes.
   The fixed-rule worker returned a stale alias after an in-place

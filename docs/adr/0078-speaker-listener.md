@@ -108,3 +108,62 @@ all 20,434 alphabetic synset members carried the expected flag.
 Initial construction took 334 ms and repeat access around 9 ms.
 This lookup is empirical. Ambiguity and overgenerated spellings
 are real limitations.
+
+## Unseen conversations
+
+Frozen at `42e5697`, both author hashes matched before consolidation.
+All 25 distinct verb spellings in the [new cases](../../experiments/results/participant_cases.json)
+are absent from the participant training text and present in WordNet.
+All turns parsed and none duplicated an encoded training row.
+The [offline trial](../../experiments/results/participant_trial.json)
+disables network connections, local generation and backpropagation.
+
+| Fresh pairs /48 | Closed | External |
+|---|---:|---:|
+| Identical inputs demanding different roles | 48 | 0 |
+| Correct six addresses by seed 11, 23, 47 | 0, 0, 0 | 20, 23, 22 |
+| Complete in both states, passive first /24 | 0 | 14 |
+| Complete in both states, active last /24 | 0 | 6 |
+| Complete across both name orders /24 families | 0 | 10 |
+| Individual successes per memory state /96 | 28 | 50 |
+| Wrong speakers per memory state /96 | 35 | 15 |
+| Wrong listeners per memory state /96 | 28 | 6 |
+| Unauthorized writes per memory state /96 | 0 | 0 |
+
+The gain prediction held and the predicted residual collisions
+failed. The external vote got both people right in 20 pairs and
+completed all 20, including all three subsequent questions. The
+failure of the closed reader is forced by its input. WordNet makes
+the task possible. It supplies prior knowledge of those words.
+
+A control given the two verb positions and their corresponding
+names can score each domain by how much more often it accompanies
+a training speaker than a recipient. Summing those differences
+and choosing the higher total got **42/48** directions, compared
+with zero for a fixed name. This control cannot locate the verbs
+or answer questions. The remaining gap warrants an experiment
+learning where the verbs and participants are. Do not infer general
+language comprehension or a causal difference by voice. Some
+swaps are pragmatically strained, especially “dictated” following
+“transcribed”, and “recorded” need not imply listening.
+
+## Reproduce
+
+With the [lesson dependencies](../DESIGN-external-verbs.md#reproduce)
+and pinned WordNet archive in place, start with the archived
+participant fits for exact replay. Use `python experiments/train_participants.py --device cuda`
+only for a new build in an empty checkpoint directory. Independent
+retraining can change the hashes. The public chat option checks
+the hashes recorded in the development replay. The six original
+fits are retained locally for the next checkpoint release.
+
+```powershell
+python experiments/participant_trial.py --history --check
+python experiments/participant_trial.py --check
+python chat.py --participants
+```
+
+Replay took 23 s and 18 s respectively on one CPU thread.
+The default chat is unchanged. This option does not infer who
+“I” or “you” refers to across turns, remember a conversation
+between other people, or distinguish a denial from an assertion.

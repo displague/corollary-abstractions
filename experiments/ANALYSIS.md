@@ -1,3 +1,15 @@
+# December 22, 2026 UTC — Two people exchange roles
+
+[Speaker and listener supervision](../docs/adr/0078-speaker-listener.md)
+recovered both roles on 48/48 [earlier pairs](results/participant_history.json).
+The full task passed 48 without and 46 with WordNet. On
+[25 new verbs](results/participant_trial.json) it passed zero
+without and 20/48 with WordNet. All 48 closed pairs collapsed.
+We expected some collisions with WordNet and saw none.
+Each state had 15 wrong speakers with
+WordNet and 35 without. No writes. A privileged direction
+control solved 42/48 given both verbs and aligned names.
+
 # December 22, 2026 UTC — Three people in a report
 
 On [new grammatical directions](results/direction_trial.json)

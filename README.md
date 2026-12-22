@@ -51,6 +51,15 @@ and wrongly adopted one other person's usage. It can miss edits
 and [store a guess as a fact](docs/DESIGN-disputed-capacities.md#the-single-word-check).
 See the [conversation and limits](docs/DESIGN-external-verbs.md).
 
+**Who spoke and who listened?** With the [experimental readers and
+WordNet](docs/adr/0078-speaker-listener.md#reproduce), try
+`python chat.py --participants`. Say “Rita's rilona holds at most
+27 marbles. Backstage Alan whispered the figure and Molly overheard
+it.” Swap “whispered” and “overheard”. Ask “Why?” to see your words.
+This mode identified both roles in 20 of 48 new reversal pairs.
+It can miss negation and confuse names. The participant fits are
+pending release. No Ollama is used.
+
 For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.
 
