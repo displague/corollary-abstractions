@@ -39,3 +39,34 @@ stance, term, unit, value, source text, writes, final memory and
 answers. Count all required questions and both roles on each swap.
 No normalization of failures into successes. Keep test fixtures blind
 until the design, code and any fits are frozen.
+
+## After the symbolic check and before fitting
+
+Eight development tests passed. Supplying the exact slots to
+the original definition path retained Amy's five beads as a
+class value and rejected Bo's eight. The instance store kept
+both and answered five changing to nine without disturbing
+eight. Another assertion for the same person and type conflicts.
+The key cannot identify a second item of the same type for Amy.
+
+Fit an optional capacity reader on generated single-turn examples.
+Use explicit supervision for the owner, speaker, term, unit and
+quantity addresses, plus the joint stance, attribution and scope.
+Compare the same small recurrent architecture with and without
+capitalization. Fit seeds 11, 23 and 47, keeping previous modules
+frozen. Require majority agreement on the full reading. Route
+unrelated turns to the existing readers only on unanimous agreement.
+Nominate the cased panel.
+
+Predict at least six complete AD scripts, at least nine exact AE
+reversals, and at least two more exact reversals than folded.
+Expect some abstention and at most two incorrect writes on reported
+or non-affirmative claims. Count unknown answers separately. Check
+earlier generic conversations and speaker questions before any
+promotion. These tests measure direct names in one turn, without
+pronoun resolution or multiple instances per person.
+
+AD and AE original SHA-256
+
+`cebc521c1e17d041b8762fd6ca1a3224864a760e587429a141c289ec5fe8e68c`
+`939d4332b3443982fceafaa6d69a5452f9f83f1d5c4d656c68c51bc477b28989`.
