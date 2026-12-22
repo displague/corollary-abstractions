@@ -61,6 +61,14 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(verdict.values, (0, 4, 3))
         self.assertEqual(verdict.matches, (2, 3))
 
+    def test_unknown_source_neither_creates_a_rule_nor_names_a_speaker(self):
+        text = "A note says a full vek is a lop."
+        p = Parse("full", 5, 8)
+        response = self.unchanged(text, Claim("unattributed", p))
+        self.assertIsNotNone(response)
+        self.assertEqual(self.relations.claim.who, "unknown")
+        self.assertIsNone(self.unchanged(text, Claim("unattributed", p, 1)))
+
     def test_negating_the_condition_differs_from_denying_the_claim(self):
         self.seed()
         text = "A vek is a lop when it isn't full."

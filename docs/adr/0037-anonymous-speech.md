@@ -33,3 +33,8 @@ no more than paired on Q and on new scripts. Require at least as many
 strict pairs as agreement on M/N, and the same 25 ms warm p95 limit.
 Use the predeclared evaluation before changing the experimental chat
 binding. If unsuccessful preserve the checkpoints separately.
+
+SHA-256 for R and S before opening
+
+`64606f1c8e65faa1208c42dd8e751dc88f6de6f5fd568ea15a645d714b5ad718`
+`2e6a964a974235527b503add50284db084848c5a2ee759a72da8a1d5028d490c`

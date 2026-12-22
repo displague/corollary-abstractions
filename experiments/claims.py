@@ -31,6 +31,9 @@ class Interpretation:
 
 def register(registry, results, *, default="paired"):
     def factory(name):
+        if name == "source":
+            from claim_source import Checked
+            return Checked(results)
         if name == "agreement":
             from claim_reader import Agreement
             return Agreement(results / "claim-units")
@@ -40,14 +43,17 @@ def register(registry, results, *, default="paired"):
         arm = name if name in ("plain", "pool") else "marked"
         return Panel(results / folder, arm)
 
-    names = ("initial", "paired", "plain", "pool", "units", "context", "agreement")
+    names = ("initial", "paired", "plain", "pool", "units", "context", "agreement", "source")
+    if default not in names:
+        raise ValueError("Unknown claim reader")
     for name in sorted(names, key=lambda n: n != default):
         registry.register("claims", 1, name, lambda name=name: factory(name))
 
 
 def interpret(records, turn, proposal, text):
     if (not isinstance(turn, Request) or not isinstance(proposal, Claim)
-            or proposal.kind not in KINDS[1:] or type(proposal.speaker) is not int):
+            or proposal.kind not in (*KINDS[1:], "unattributed")
+            or type(proposal.speaker) is not int):
         return None
     rec = records.get(turn.name)
     if rec is None or turn.unit != rec.unit:
@@ -72,7 +78,7 @@ def interpret(records, turn, proposal, text):
     elif i != -1:
         return None
     else:
-        who = "assistant" if proposal.kind == "assistant" else "user"
+        who = {"assistant": "assistant", "unattributed": "unknown"}.get(proposal.kind, "user")
     return Interpretation(proposal.kind, who, rule)
 
 
@@ -101,6 +107,7 @@ def review(records, relations, turn, proposal, text):
         "deny": "I understand you're rejecting that rule.",
         "report": f"I understand that's {value.who.capitalize()}'s claim.",
         "assistant": "You're attributing that claim to me. I can't confirm I said it.",
+        "unattributed": "I can't tell who made that claim.",
     }[kind]
     answer = f"{message} I haven't changed the rules for {rule.label}."
     return answer, f'I read “{text}” as a question or a claim you have not adopted.'
