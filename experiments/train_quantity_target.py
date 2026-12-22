@@ -70,7 +70,7 @@ def descriptions(pick, s):
     return fact, observed
 
 
-def group(rng):
+def group(rng, *, keep_requests=False):
     pick = rng.choice
     s = pick(("Riva's ziv", "Riva's ziv", "Riva's ziv", "Riva's ziv", "the ziv Riva owns",
               "the ziv belonging to Riva", "the ziv of Riva", "the ziv owned by Riva"))
@@ -108,7 +108,7 @@ def group(rng):
     turns = [request(text) for text in texts]
     if any(t is None or len(t.quantities) != 1 or t.tokens.count("pebs") != 1 for t in turns):
         return None
-    return [t.tokens for t in turns]
+    return turns if keep_requests else [t.tokens for t in turns]
 
 
 def data(groups=GROUPS):

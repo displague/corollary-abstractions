@@ -56,3 +56,55 @@ and makes fewer than ten unintended writes on the remaining
 the effect of reversing the order of the tag assignments.
 Do not call this free conversation or promote any system with
 new safety regressions.
+
+## Measurement details before opening
+
+* BQ, 13,459 bytes, `e55206101971abf366c2c7449f46fc6e8028fcea4311a54753d7c7dfc2395f8d`
+* BR, 15,770 bytes, `c590a5cd33108e6c99585e2830de822acc3c89dec7cf243bd22b2cb18aa25750`
+
+Replay BO/BP and BK/BL for each new arm and the full old
+rule, edit and lesson roster for the nominated fine-tuned
+arm. Test the fresh controls in independent empty chats and
+also with both owners' earlier capacities supplied. Keep the
+empty and preloaded runs separate. Count the forecast over
+the 120 empty controls. Check for sensitivity to the first
+letter's case as an additional diagnostic after freezing.
+The generator starts each direct measurement in lowercase
+and many controls with an uppercase prefix. Predict at least
+ten changed individual direct proposals across 96 inputs
+and three fine-tuned seeds. Do not change the fitted weights.
+
+## Training record
+
+Each arm saw 57,600 examples in six passes of 300 updates.
+The generator uses a distinct seed for 4,800 groups.
+Each group contributes four direct readings, four controls
+and four ordinary examples to leave to the existing system.
+The 19,200 ordinary examples keep their capitalization.
+All 57,600 examples contain a capital, and owners and speakers
+come from the same name pool. Some training controls prefix
+a multi-sentence description. They assume the prefix covers
+the full description. Real conversations may scope it
+differently.
+
+The independent and fine-tuned encoders have 61,403 trainable
+parameters including the new modules. Freezing reduces this
+to 31,003. Nine fits took 65.36 seconds on one laptop GPU
+including data generation. Each keeps the original combined
+checkpoint digest and binds the training tensors. Verify
+that the frozen encoder is identical to its parent at load.
+
+## Prior results before opening
+
+On [BO/BP](../../experiments/results/binding_history.json)
+scratch, frozen and tuned gave 37, 36 and 35 exact
+statement-and-answer combinations with two, one and four
+unsafe writes. The tuned reader passed the 24-completion
+forecast and made at least one unsafe write. Frozen exceeded
+tuned by one, contrary to prediction. Tuned preserved the
+twelve old fixes. Its edit and lesson check still lost 109
+completions relative to the earlier separate-vote system.
+The 144 main BK/BL branches were identical to the combined
+reference for all three specialists. Only isolated pairs
+changed. All 22 corrected answers and the BL5 error remain.
+No threshold or model changes before the blind run.

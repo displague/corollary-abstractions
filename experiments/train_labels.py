@@ -18,6 +18,7 @@ from train_quantity_target import EPOCHS, data as previous
 
 QUARTETS = 7200
 BATCH = 192
+OWNERS = ("Riva", "Nola", "Lian", "Sefa", "Tavi", "Hanne")
 FAMILIAR = ("amber green yellow grey silver copper red gold blue black white pink orange lime violet "
             "winter summer spring fall river hill mountain valley star sun moon cloud wind rain snow "
             "open closed early late first final front back left right day night hot cold fast slow "
@@ -28,13 +29,13 @@ def invented(rng):
     return "".join(rng.choice("bcdfgjklmnpqrstvwxz")+rng.choice("aeiou") for _ in range(3))
 
 
-def contrast(rng):
+def contrast(rng, *, annotated=False):
     """Exchange nouns or labels, preserving the bag of words, people and measurement."""
     pick = rng.choice
     a, b = (rng.sample(FAMILIAR, 2) if rng.randrange(2) else (invented(rng), invented(rng)))
     if a == b:
         return None
-    owner = pick(("Riva", "Nola", "Lian", "Sefa", "Tavi", "Hanne"))
+    owner = pick(OWNERS)
     obj = invented(rng)
     subject = pick((f"{owner}'s {obj}", f"the {obj} owned by {owner}",
                     f"the {obj} that belongs to {owner}", f"the {obj} of {owner}"))
@@ -78,7 +79,9 @@ def contrast(rng):
             if (not t or len(t.quantities) != 1 or t.tokens.count(a) != 2 or t.tokens.count(b) != 1
                     or t.tokens.count(obj) != 1 or t.tokens.count(unit) != 1):
                 return None
-            rows.append(t.tokens)
+            rows.append(text if annotated else t.tokens)
+    if annotated:
+        return rows, (obj, unit, amount.split()[0], owner.casefold())
     if len(set(rows)) != 4 or len({tuple(sorted(tokens)) for tokens in rows}) != 1:
         raise AssertionError("Unmatched contrast")
     return rows
