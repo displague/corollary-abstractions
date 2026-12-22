@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Saturday is not the speaker
+
+**Partial.** [Matched training](DESIGN-speaker-case.md) gained one
+correct name from capitalization, below the predicted two. On T11
+the cased reader attributed a card game convention to Saturday.
+In lowercase it recognized the user's rule. The folded arm also
+made mistakes involving days, including Friday in T1.
+
 ## December 22, 2026 UTC — A speaker can be unnamed
 
 **Partial.** The [agreement reader](DESIGN-claim-context.md) handled

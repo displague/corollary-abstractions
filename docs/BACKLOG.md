@@ -5,16 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
-- **OPEN — roles and sources.** In the [source trial](DESIGN-claim-context.md)
+- **PARTIAL — roles and sources.** In the [source trial](DESIGN-claim-context.md)
   seven of 36 named reports became user rules. The existing tokenizer
-  lowercases names. Compare a learned casing feature with the same
-  tokens folded. Match word order and vary the source between the
-  speaker, a person, a role and a document. Score uppercase and
-  lowercase input separately. Preserve correct denials.
-- **OPEN — natural definitions.** On M/N every reader started only
-  10/36 scripts correctly. Audit the remaining 26 introductions for
-  lost noun boundaries, quantity attachment and unsupported input.
-  Keep definition and rule acquisition separate in the measurements.
+  lowercases names. [The comparison](DESIGN-speaker-case.md) kept
+  case separately. The new cased reader credited Friday and Saturday
+  with user claims. Compare a learned link from attribution to the
+  naming verb with and without an explicit time or place. Preserve
+  denials and all earlier critical checks.
+- **PARTIAL — casing checkpoints.** The local
+  `corollary-claim-initials.zip` has all 45 model files used across
+  the five published experiments, individually verified. SHA-256
+  `bac98aae3168b5f5f50cd491abf7bc7b9cc8d15ed35587eff2477c7975136590`.
+- **PARTIAL — natural definitions.** On M/N every reader started only
+  10/36 scripts correctly. [The audit](DESIGN-speaker-case.md#diagnostic-reuse-of-earlier-conversations)
+  found 15 split votes, ten absent proposals and one invalid definition
+  among the 26 failures. Test joint name, unit and capacity selection
+  against a clarification. Preserve previous uncertainty and consent
+  checks and require exact records on new formulations.
 - **PARTIAL — source checkpoints.** Verified all 39 models in the
   local `corollary-claim-sources.zip` against the four trial reports.
   SHA-256 `f29cf28a1c7880c8aa717bbbc25e8368071967c19eda076c23d567da670d748a`.

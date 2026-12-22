@@ -33,11 +33,18 @@ M/N/P. Only four conversations finished. On R/S the source check
 recognized 8/36 anonymous reports but still assigned four unsupported
 sources versus three for paired. Keep paired in `--concepts`.
 
-**Next.** Test whether preserving case and grammatical roles can
-separate a person's convention from the user's instruction. Include
-names at sentence boundaries, lowercase chat, occupations and
-documents. Keep the same safety tests. Address the 26 unsuccessful
-definitions in M/N separately before claiming whole-chat gains.
+**Role and case comparison complete.** [On T/U](DESIGN-speaker-case.md)
+the new source reader identified 21/36 named claims without case
+and 22 with it. Correct user adoptions fell from 30 for the earlier
+source reader to 24 and 22. Keep these candidates in research.
+
+**Next.** Distinguish the grammatical subject of the naming
+action from a time, location, owner or document. Measure recovery
+on direct rules without losing speaker contrasts. The [follow-up
+audit](DESIGN-speaker-case.md#diagnostic-reuse-of-earlier-conversations)
+found 15 split votes among 26 failed M/N introductions. Supplying
+the definition lifted units from four to 14 completions. Test new
+training for the three addresses and clarification when they disagree.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

@@ -1,3 +1,17 @@
+# December 22, 2026 UTC — Grammatical source and token case
+
+On [T/U](results/claim_case_trial.json), folded and cased models
+read 21 and 22/36 named statements exactly versus 17 for the prior
+source check. Direct rules fell from 30/36 to 24 and 22. All four
+alternative turns succeeded in eight and seven sets, versus four
+for the previous reader. The [matched case study](../docs/DESIGN-speaker-case.md)
+keeps both new panels outside default chat.
+
+On [known M/N scripts](claim_path_audit.py), supplying the
+definition takes units from 4 to 14 of 36 complete. Supplying
+the rule too yields 25 of 36 with all six readers, falsifying
+the predicted majority of misses at the inventory step.
+
 # December 22, 2026 UTC — Reported and anonymous speech
 
 On [M/N/P](results/context_trial.json), units improved 13 to 21/36

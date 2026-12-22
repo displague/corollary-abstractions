@@ -41,3 +41,15 @@ The old scratch fits were excluded without testing them. The final
 development comparison on R/S reads 15, 19 and 20 named reports
 for source, folded and cased. Both new panels prevent all seven
 named writes. The case advantage here is only one example.
+
+## Development follow-up after T/U
+
+M/N previously began with only ten correct definitions. Before
+another fit, measure the ceiling from fixing the first turn alone.
+Supply the correct record, then let each candidate read the rule
+and raw inventory. Compare with supplying the rule too and with
+ordinary chat. Expect at least four more complete M/N scripts
+for units with the definition supplied. Predict the final inventory
+step will still miss more than half the scripts even with both
+records supplied. Count where the first definition failed in the
+existing path. This is diagnostic reuse of known scripts.
