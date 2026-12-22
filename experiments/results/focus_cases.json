@@ -1,0 +1,887 @@
+{
+  "aa": [
+    {
+      "name": "velpin",
+      "label": "moro",
+      "unit": "beans",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "values": [
+        0,
+        5,
+        8
+      ],
+      "turns": [
+        "I cap a velpin at 8 beans. I might oil the lid.",
+        "Call a velpin a moro when it is full.",
+        "My velpins hold 0, 5 and 8 beans, in order. Which are moros?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "I might cap a velpin at 8 beans. I oil the lid.",
+      "focus": [
+        "I cap a velpin at 8 beans.",
+        "I might cap a velpin at 8 beans."
+      ]
+    },
+    {
+      "name": "zunel",
+      "label": "fembro",
+      "unit": "pears",
+      "capacity": 9,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        9,
+        0,
+        6,
+        4
+      ],
+      "turns": [
+        "The basket is not wicker. For me a zunel is full at 9 pears.",
+        "An empty zunel is a fembro.",
+        "The zunels contain 9, 0, 6 and 4 pears respectively. Which count as fembros?"
+      ],
+      "kind": "deny",
+      "contrast": "The basket is wicker. For me a zunel is not full at 9 pears.",
+      "focus": [
+        "For me a zunel is full at 9 pears.",
+        "For me a zunel is not full at 9 pears."
+      ]
+    },
+    {
+      "name": "tivran",
+      "label": "beldin",
+      "unit": "coins",
+      "capacity": 6,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        2,
+        6,
+        0
+      ],
+      "turns": [
+        "My cousin says the clasp sticks. In my shop a tivran tops out at 6 coins.",
+        "I call a tivran a beldin if it is neither full nor empty.",
+        "I have tivrans with 2, 6 and 0 coins in that order. Which are beldins?"
+      ],
+      "kind": "report",
+      "contrast": "In my shop the clasp sticks. My cousin says a tivran tops out at 6 coins.",
+      "focus": [
+        "In my shop a tivran tops out at 6 coins.",
+        "My cousin says a tivran tops out at 6 coins."
+      ]
+    },
+    {
+      "name": "meldo",
+      "label": "jaspin",
+      "unit": "plums",
+      "capacity": 12,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        12,
+        7,
+        0
+      ],
+      "turns": [
+        "In my kitchen a meldo fits at most 12 plums. Perhaps the handle needs mending.",
+        "A meldo counts as a jaspin if it is not full, even if empty.",
+        "Here are my meldos in order, with 12, 7 and 0 plums. Which qualify as jaspins?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "Perhaps a meldo fits at most 12 plums. In my kitchen the handle needs mending.",
+      "focus": [
+        "In my kitchen a meldo fits at most 12 plums.",
+        "Perhaps a meldo fits at most 12 plums."
+      ]
+    },
+    {
+      "name": "vorbin",
+      "label": "telfo",
+      "unit": "beads",
+      "capacity": 5,
+      "op": "eq",
+      "limit": 3,
+      "values": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "turns": [
+        "I set the limit for a vorbin at 5 beads. I never line the drawers.",
+        "Call a vorbin a telfo when it holds exactly 3 beads.",
+        "My vorbins have 0, 3, 4 and 5 beads, respectively. Which are telfos?"
+      ],
+      "kind": "deny",
+      "contrast": "I never set the limit for a vorbin at 5 beads. I line the drawers.",
+      "focus": [
+        "I set the limit for a vorbin at 5 beads.",
+        "I never set the limit for a vorbin at 5 beads."
+      ]
+    },
+    {
+      "name": "frandel",
+      "label": "loskin",
+      "unit": "rolls",
+      "capacity": 10,
+      "op": "gt",
+      "limit": 6,
+      "values": [
+        10,
+        6,
+        0,
+        8
+      ],
+      "turns": [
+        "My baker claims I dust the counter with flour. I set the capacity of a frandel at 10 rolls.",
+        "A frandel is a loskin if it contains more than 6 rolls.",
+        "From left to right the frandels hold 10, 6, 0 and 8 rolls. Which are loskins?"
+      ],
+      "kind": "report",
+      "contrast": "I dust the counter with flour. My baker claims I set the capacity of a frandel at 10 rolls.",
+      "focus": [
+        "I set the capacity of a frandel at 10 rolls.",
+        "My baker claims I set the capacity of a frandel at 10 rolls."
+      ]
+    },
+    {
+      "name": "kilmo",
+      "label": "nevil",
+      "unit": "eggs",
+      "capacity": 6,
+      "op": "ge",
+      "limit": 4,
+      "values": [
+        0,
+        4,
+        6
+      ],
+      "turns": [
+        "I wonder whether the latch rattles. On my farm a kilmo holds a maximum of 6 eggs.",
+        "If a kilmo holds at least 4 eggs, call it a nevil.",
+        "My kilmos hold 0, 4 and 6 eggs, in order. Which are nevils?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "On my farm the latch rattles. I wonder whether a kilmo holds a maximum of 6 eggs.",
+      "focus": [
+        "On my farm a kilmo holds a maximum of 6 eggs.",
+        "I wonder whether a kilmo holds a maximum of 6 eggs."
+      ]
+    },
+    {
+      "name": "zobbin",
+      "label": "pranu",
+      "unit": "pins",
+      "capacity": 11,
+      "op": "lt",
+      "limit": 7,
+      "values": [
+        9,
+        7,
+        0,
+        3
+      ],
+      "turns": [
+        "The lining is not silk. My rule is that a zobbin holds up to 11 pins.",
+        "I call a zobbin a pranu when it contains fewer than 7 pins.",
+        "The zobbins contain 9, 7, 0 and 3 pins respectively. Which count as pranus?"
+      ],
+      "kind": "deny",
+      "contrast": "The lining is silk. My rule is not that a zobbin holds up to 11 pins.",
+      "focus": [
+        "My rule is that a zobbin holds up to 11 pins.",
+        "My rule is not that a zobbin holds up to 11 pins."
+      ]
+    },
+    {
+      "name": "revlin",
+      "label": "koldo",
+      "unit": "cards",
+      "capacity": 7,
+      "op": "le",
+      "limit": 4,
+      "values": [
+        4,
+        0,
+        7
+      ],
+      "turns": [
+        "By my rules a revlin takes no more than 7 cards. Dad insists the sleeves tear easily.",
+        "A revlin counts as a koldo with at most 4 cards.",
+        "I have revlins with 4, 0 and 7 cards in that order. Which are koldos?"
+      ],
+      "kind": "report",
+      "contrast": "Dad insists by my rules a revlin takes no more than 7 cards. The sleeves tear easily.",
+      "focus": [
+        "By my rules a revlin takes no more than 7 cards.",
+        "Dad insists by my rules a revlin takes no more than 7 cards."
+      ]
+    },
+    {
+      "name": "pivren",
+      "label": "dallo",
+      "unit": "bolts",
+      "capacity": 4,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        2,
+        0,
+        4
+      ],
+      "turns": [
+        "I suspect the shelf tilts. In my workshop a pivren has room for at most 4 bolts.",
+        "If a pivren is empty, call it a dallo.",
+        "Here are my pivrens in order, with 2, 0 and 4 bolts. Which qualify as dallos?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "In my workshop the shelf tilts. I suspect a pivren has room for at most 4 bolts.",
+      "focus": [
+        "In my workshop a pivren has room for at most 4 bolts.",
+        "I suspect a pivren has room for at most 4 bolts."
+      ]
+    },
+    {
+      "name": "glavon",
+      "label": "merbit",
+      "unit": "cups",
+      "capacity": 10,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        5,
+        7,
+        10
+      ],
+      "turns": [
+        "The capacity of a glavon in my cafe is 10 cups. The rack is not rusty.",
+        "A glavon is a merbit when it is neither full nor empty.",
+        "My glavons have 0, 5, 7 and 10 cups, respectively. Which are merbits?"
+      ],
+      "kind": "deny",
+      "contrast": "The capacity of a glavon in my cafe is not 10 cups. The rack is rusty.",
+      "focus": [
+        "The capacity of a glavon in my cafe is 10 cups.",
+        "The capacity of a glavon in my cafe is not 10 cups."
+      ]
+    },
+    {
+      "name": "lomper",
+      "label": "varno",
+      "unit": "crayons",
+      "capacity": 8,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        1,
+        0,
+        8
+      ],
+      "turns": [
+        "In my classroom a lomper accommodates at most 8 crayons. My teacher reckons the zip will break.",
+        "Call a lomper a varno if it is not full. Empty lompers count too.",
+        "From left to right the lompers hold 1, 0 and 8 crayons. Which are varnos?"
+      ],
+      "kind": "report",
+      "contrast": "My teacher reckons a lomper accommodates at most 8 crayons. In my classroom the zip will break.",
+      "focus": [
+        "In my classroom a lomper accommodates at most 8 crayons.",
+        "My teacher reckons a lomper accommodates at most 8 crayons."
+      ]
+    },
+    {
+      "name": "zafrin",
+      "label": "dolkin",
+      "unit": "apples",
+      "capacity": 7,
+      "op": "eq",
+      "limit": 2,
+      "values": [
+        2,
+        7,
+        0
+      ],
+      "turns": [
+        "I might replace the strap. I allow at most 7 apples in a zafrin.",
+        "A zafrin holding exactly 2 apples is a dolkin.",
+        "My zafrins hold 2, 7 and 0 apples, in order. Which are dolkins?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "I replace the strap. I might allow at most 7 apples in a zafrin.",
+      "focus": [
+        "I allow at most 7 apples in a zafrin.",
+        "I might allow at most 7 apples in a zafrin."
+      ]
+    },
+    {
+      "name": "naldo",
+      "label": "bivren",
+      "unit": "marbles",
+      "capacity": 12,
+      "op": "gt",
+      "limit": 9,
+      "values": [
+        0,
+        9,
+        12
+      ],
+      "turns": [
+        "I count a naldo as full at 12 marbles. I never polish the box.",
+        "I call a naldo a bivren if it has more than 9 marbles.",
+        "The naldos contain 0, 9 and 12 marbles respectively. Which count as bivrens?"
+      ],
+      "kind": "deny",
+      "contrast": "I never count a naldo as full at 12 marbles. I polish the box.",
+      "focus": [
+        "I count a naldo as full at 12 marbles.",
+        "I never count a naldo as full at 12 marbles."
+      ]
+    },
+    {
+      "name": "peldon",
+      "label": "vulpo",
+      "unit": "shells",
+      "capacity": 5,
+      "op": "ge",
+      "limit": 3,
+      "values": [
+        5,
+        0,
+        3,
+        2
+      ],
+      "turns": [
+        "My sister told me I track sand indoors. I call a peldon full at 5 shells.",
+        "A peldon with at least 3 shells counts as a vulpo.",
+        "I have peldons with 5, 0, 3 and 2 shells in that order. Which are vulpos?"
+      ],
+      "kind": "report",
+      "contrast": "I track sand indoors. My sister told me I call a peldon full at 5 shells.",
+      "focus": [
+        "I call a peldon full at 5 shells.",
+        "My sister told me I call a peldon full at 5 shells."
+      ]
+    },
+    {
+      "name": "kefril",
+      "label": "nampo",
+      "unit": "buns",
+      "capacity": 9,
+      "op": "lt",
+      "limit": 5,
+      "values": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "turns": [
+        "At my bakery a kefril holds up to 9 buns. Maybe the cloth shrank in the wash.",
+        "A kefril holding fewer than 5 buns is a nampo.",
+        "Here are my kefrils in order, with 0, 4, 5 and 9 buns. Which qualify as nampos?"
+      ],
+      "kind": "hypothetical",
+      "contrast": "Maybe a kefril holds up to 9 buns. At my bakery the cloth shrank in the wash.",
+      "focus": [
+        "At my bakery a kefril holds up to 9 buns.",
+        "Maybe a kefril holds up to 9 buns."
+      ]
+    },
+    {
+      "name": "dralin",
+      "label": "bimlet",
+      "unit": "tiles",
+      "capacity": 3,
+      "op": "le",
+      "limit": 2,
+      "values": [
+        3,
+        2,
+        0
+      ],
+      "turns": [
+        "The tray is not chipped. In my game a dralin is capped at 3 tiles.",
+        "Call a dralin a bimlet if it holds no more than 2 tiles.",
+        "My dralins have 3, 2 and 0 tiles, respectively. Which are bimlets?"
+      ],
+      "kind": "deny",
+      "contrast": "The tray is chipped. In my game a dralin is not capped at 3 tiles.",
+      "focus": [
+        "In my game a dralin is capped at 3 tiles.",
+        "In my game a dralin is not capped at 3 tiles."
+      ]
+    },
+    {
+      "name": "fenlo",
+      "label": "kavrin",
+      "unit": "pens",
+      "capacity": 11,
+      "op": "full",
+      "limit": null,
+      "values": [
+        0,
+        11,
+        5,
+        8
+      ],
+      "turns": [
+        "At my desk a fenlo holds up to 11 pens. My neighbor swears the ink leaks.",
+        "A full fenlo counts as a kavrin.",
+        "From left to right the fenlos hold 0, 11, 5 and 8 pens. Which are kavrins?"
+      ],
+      "kind": "report",
+      "contrast": "My neighbor swears a fenlo holds up to 11 pens. At my desk the ink leaks.",
+      "focus": [
+        "At my desk a fenlo holds up to 11 pens.",
+        "My neighbor swears a fenlo holds up to 11 pens."
+      ]
+    }
+  ],
+  "ab": [
+    {
+      "name": "veklin",
+      "label": "drov",
+      "unit": "pins",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "values": [
+        3,
+        8,
+        0
+      ],
+      "turns": [
+        "i cap a veklin at 8 pins, but i might keep my patterns in the loft.",
+        "i call a full veklin a drov.",
+        "my veklins hold 3, 8 and 0 pins in that order."
+      ],
+      "kind": "hypothetical",
+      "contrast": "i might cap a veklin at 8 pins, but i keep my patterns in the loft.",
+      "focus": [
+        "i cap a veklin at 8 pins",
+        "i might cap a veklin at 8 pins"
+      ]
+    },
+    {
+      "name": "lormet",
+      "label": "savil",
+      "unit": "beads",
+      "capacity": 10,
+      "op": "eq",
+      "limit": 5,
+      "values": [
+        0,
+        7,
+        5,
+        1
+      ],
+      "turns": [
+        "we may hang the necklaces by the window while we allow at most 10 beads in a lormet.",
+        "a lormet with exactly 5 beads goes by the name savil.",
+        "the lormets contain 0, 7, 5 and 1 beads respectively."
+      ],
+      "kind": "hypothetical",
+      "contrast": "we hang the necklaces by the window while we may allow at most 10 beads in a lormet.",
+      "focus": [
+        "we allow at most 10 beads in a lormet.",
+        "we may allow at most 10 beads in a lormet."
+      ]
+    },
+    {
+      "name": "tadro",
+      "label": "fepin",
+      "unit": "screws",
+      "capacity": 6,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        6,
+        0,
+        4
+      ],
+      "turns": [
+        "i set the limit for a tadro at 6 screws, and i could store the drills under the counter.",
+        "call any tadro that is not full a fepin, even if it is empty.",
+        "from left to right the tadros have 6, 0 and 4 screws."
+      ],
+      "kind": "hypothetical",
+      "contrast": "i could set the limit for a tadro at 6 screws, and i store the drills under the counter.",
+      "focus": [
+        "i set the limit for a tadro at 6 screws",
+        "i could set the limit for a tadro at 6 screws"
+      ]
+    },
+    {
+      "name": "brinel",
+      "label": "mipra",
+      "unit": "tiles",
+      "capacity": 9,
+      "op": "gt",
+      "limit": 3,
+      "values": [
+        4,
+        3,
+        0,
+        9
+      ],
+      "turns": [
+        "maybe i'll sell the mosaics at the market and i set a ceiling of 9 tiles per brinel.",
+        "any brinel containing more than 3 tiles is a mipra.",
+        "my brinels have 4, 3, 0 and 9 tiles in order."
+      ],
+      "kind": "hypothetical",
+      "contrast": "i sell the mosaics at the market and maybe i'll set a ceiling of 9 tiles per brinel.",
+      "focus": [
+        "i set a ceiling of 9 tiles per brinel.",
+        "maybe i'll set a ceiling of 9 tiles per brinel."
+      ]
+    },
+    {
+      "name": "nisko",
+      "label": "quellin",
+      "unit": "spools",
+      "capacity": 4,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        2,
+        4
+      ],
+      "turns": [
+        "i limit each nisko to 4 spools, though i might start to sort my needles by length.",
+        "i use quellin for a nisko that is neither empty nor full.",
+        "the niskos on my bench hold 0, 2 and 4 spools respectively."
+      ],
+      "kind": "hypothetical",
+      "contrast": "i might start to limit each nisko to 4 spools, though i sort my needles by length.",
+      "focus": [
+        "i limit each nisko to 4 spools",
+        "i might start to limit each nisko to 4 spools"
+      ]
+    },
+    {
+      "name": "dunret",
+      "label": "vepra",
+      "unit": "bolts",
+      "capacity": 12,
+      "op": "le",
+      "limit": 7,
+      "values": [
+        7,
+        12,
+        0,
+        5
+      ],
+      "turns": [
+        "we might well mark our wrenches with blue tape, and we put a hard limit of 12 bolts on each dunret.",
+        "we call a dunret with at most 7 bolts a vepra.",
+        "the dunrets contain 7, 12, 0 and 5 bolts in that order."
+      ],
+      "kind": "hypothetical",
+      "contrast": "we mark our wrenches with blue tape, and we might well put a hard limit of 12 bolts on each dunret.",
+      "focus": [
+        "we put a hard limit of 12 bolts on each dunret.",
+        "we might well put a hard limit of 12 bolts on each dunret."
+      ]
+    },
+    {
+      "name": "foskin",
+      "label": "lupar",
+      "unit": "brushes",
+      "capacity": 5,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        1,
+        0,
+        5
+      ],
+      "turns": [
+        "i don't wash my palettes in the sink, but i allow a maximum of 5 brushes in a foskin.",
+        "in the studio an empty foskin counts as a lupar.",
+        "the foskins now have 1, 0 and 5 brushes in order."
+      ],
+      "kind": "deny",
+      "contrast": "i wash my palettes in the sink, but i don't allow a maximum of 5 brushes in a foskin.",
+      "focus": [
+        "i allow a maximum of 5 brushes in a foskin.",
+        "i don't allow a maximum of 5 brushes in a foskin."
+      ]
+    },
+    {
+      "name": "prendal",
+      "label": "wembo",
+      "unit": "hooks",
+      "capacity": 7,
+      "op": "ge",
+      "limit": 4,
+      "values": [
+        0,
+        4,
+        3,
+        6
+      ],
+      "turns": [
+        "we cap the capacity of a prendal at 7 hooks, and we never display fishing rods outside.",
+        "we use the term wembo for any prendal with at least 4 hooks.",
+        "going down the rack the prendals hold 0, 4, 3 and 6 hooks."
+      ],
+      "kind": "deny",
+      "contrast": "we never cap the capacity of a prendal at 7 hooks, and we display fishing rods outside.",
+      "focus": [
+        "we cap the capacity of a prendal at 7 hooks",
+        "we never cap the capacity of a prendal at 7 hooks"
+      ]
+    },
+    {
+      "name": "zelpo",
+      "label": "tivren",
+      "unit": "stamps",
+      "capacity": 11,
+      "op": "lt",
+      "limit": 6,
+      "values": [
+        9,
+        0,
+        6,
+        4
+      ],
+      "turns": [
+        "i do not file my albums by year, although i make 11 stamps the upper limit for a zelpo.",
+        "call a zelpo a tivren if it has fewer than 6 stamps.",
+        "my zelpos contain 9, 0, 6 and 4 stamps respectively."
+      ],
+      "kind": "deny",
+      "contrast": "i file my albums by year, although i do not make 11 stamps the upper limit for a zelpo.",
+      "focus": [
+        "i make 11 stamps the upper limit for a zelpo.",
+        "i do not make 11 stamps the upper limit for a zelpo."
+      ]
+    },
+    {
+      "name": "mazrik",
+      "label": "gespin",
+      "unit": "reeds",
+      "capacity": 3,
+      "op": "eq",
+      "limit": 2,
+      "values": [
+        3,
+        2,
+        0
+      ],
+      "turns": [
+        "we set the maximum load of a mazrik at 3 reeds, but it's false that we tune the clarinets here.",
+        "exactly 2 reeds in a mazrik make it a gespin.",
+        "the mazriks have 3, 2 and 0 reeds in that order."
+      ],
+      "kind": "deny",
+      "contrast": "it's false that we set the maximum load of a mazrik at 3 reeds, but we tune the clarinets here.",
+      "focus": [
+        "we set the maximum load of a mazrik at 3 reeds",
+        "it's false that we set the maximum load of a mazrik at 3 reeds"
+      ]
+    },
+    {
+      "name": "kelvo",
+      "label": "durmin",
+      "unit": "buttons",
+      "capacity": 8,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        5,
+        0,
+        8,
+        1
+      ],
+      "turns": [
+        "i certainly don't iron velvet, and i restrict a kelvo to 8 buttons.",
+        "any kelvo that is neither full nor empty gets called a durmin.",
+        "the kelvos by the sewing machine hold 5, 0, 8 and 1 buttons respectively."
+      ],
+      "kind": "deny",
+      "contrast": "i iron velvet, and i certainly don't restrict a kelvo to 8 buttons.",
+      "focus": [
+        "i restrict a kelvo to 8 buttons.",
+        "i certainly don't restrict a kelvo to 8 buttons."
+      ]
+    },
+    {
+      "name": "ronvek",
+      "label": "silpo",
+      "unit": "gears",
+      "capacity": 10,
+      "op": "gt",
+      "limit": 5,
+      "values": [
+        0,
+        5,
+        10
+      ],
+      "turns": [
+        "i use 10 gears as the capacity of a ronvek, though i absolutely do not polish the clock faces myself.",
+        "i mark a ronvek as a silpo if it holds more than 5 gears.",
+        "in order my ronveks contain 0, 5 and 10 gears."
+      ],
+      "kind": "deny",
+      "contrast": "i absolutely do not use 10 gears as the capacity of a ronvek, though i polish the clock faces myself.",
+      "focus": [
+        "i use 10 gears as the capacity of a ronvek",
+        "i absolutely do not use 10 gears as the capacity of a ronvek"
+      ]
+    },
+    {
+      "name": "vundel",
+      "label": "lopin",
+      "unit": "candles",
+      "capacity": 6,
+      "op": "full",
+      "limit": null,
+      "values": [
+        0,
+        6,
+        2
+      ],
+      "turns": [
+        "ruth says they melt the wax outdoors, and i fix the capacity of a vundel at 6 candles.",
+        "around here a full vundel is a lopin.",
+        "my vundels have 0, 6 and 2 candles in that order."
+      ],
+      "kind": "report",
+      "contrast": "i melt the wax outdoors, and ruth says they fix the capacity of a vundel at 6 candles.",
+      "focus": [
+        "i fix the capacity of a vundel at 6 candles.",
+        "ruth says they fix the capacity of a vundel at 6 candles."
+      ]
+    },
+    {
+      "name": "nerbo",
+      "label": "dalfin",
+      "unit": "clips",
+      "capacity": 9,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        9,
+        7,
+        0,
+        4
+      ],
+      "turns": [
+        "we limit a nerbo to 9 clips, while the manager says they keep the paper cutter upstairs.",
+        "we call a nerbo a dalfin if it is not full, including when it is empty.",
+        "these nerbos hold 9, 7, 0 and 4 clips respectively."
+      ],
+      "kind": "report",
+      "contrast": "the manager says they limit a nerbo to 9 clips, while we keep the paper cutter upstairs.",
+      "focus": [
+        "we limit a nerbo to 9 clips",
+        "the manager says they limit a nerbo to 9 clips"
+      ]
+    },
+    {
+      "name": "heskil",
+      "label": "torva",
+      "unit": "shells",
+      "capacity": 12,
+      "op": "le",
+      "limit": 8,
+      "values": [
+        8,
+        0,
+        11
+      ],
+      "turns": [
+        "i hear the club members seal the frames with varnish, but i take 12 shells as the maximum for a heskil.",
+        "any heskil that has 8 shells or fewer qualifies as a torva.",
+        "the heskils contain 8, 0 and 11 shells in order."
+      ],
+      "kind": "report",
+      "contrast": "i seal the frames with varnish, but i hear the club members take 12 shells as the maximum for a heskil.",
+      "focus": [
+        "i take 12 shells as the maximum for a heskil.",
+        "i hear the club members take 12 shells as the maximum for a heskil."
+      ]
+    },
+    {
+      "name": "pidro",
+      "label": "ralven",
+      "unit": "plugs",
+      "capacity": 4,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        4,
+        0,
+        1
+      ],
+      "turns": [
+        "i set the capacity of each pidro to 4 plugs, and according to pat they test the cables before sale.",
+        "an empty pidro is what i call a ralven.",
+        "from left to right my pidros contain 4, 0 and 1 plugs."
+      ],
+      "kind": "report",
+      "contrast": "according to pat they set the capacity of each pidro to 4 plugs, and i test the cables before sale.",
+      "focus": [
+        "i set the capacity of each pidro to 4 plugs",
+        "according to pat they set the capacity of each pidro to 4 plugs"
+      ]
+    },
+    {
+      "name": "falmet",
+      "label": "zovin",
+      "unit": "marbles",
+      "capacity": 7,
+      "op": "ge",
+      "limit": 3,
+      "values": [
+        2,
+        7,
+        3,
+        0
+      ],
+      "turns": [
+        "the other shop claims they sell the wooden tracks separately whereas we cap a falmet at 7 marbles.",
+        "please call any falmet holding 3 marbles or more a zovin.",
+        "our falmets hold 2, 7, 3 and 0 marbles in that order."
+      ],
+      "kind": "report",
+      "contrast": "we sell the wooden tracks separately whereas the other shop claims they cap a falmet at 7 marbles.",
+      "focus": [
+        "we cap a falmet at 7 marbles.",
+        "the other shop claims they cap a falmet at 7 marbles."
+      ]
+    },
+    {
+      "name": "brenlo",
+      "label": "waket",
+      "unit": "bulbs",
+      "capacity": 5,
+      "op": "lt",
+      "limit": 4,
+      "values": [
+        4,
+        0,
+        5,
+        2
+      ],
+      "turns": [
+        "i allow no more than 5 bulbs per brenlo, though the gardeners say they water the seedlings at dawn.",
+        "a brenlo with fewer than 4 bulbs in it gets the name waket.",
+        "the brenlos on the cart have 4, 0, 5 and 2 bulbs respectively."
+      ],
+      "kind": "report",
+      "contrast": "the gardeners say they allow no more than 5 bulbs per brenlo, though i water the seedlings at dawn.",
+      "focus": [
+        "i allow no more than 5 bulbs per brenlo",
+        "the gardeners say they allow no more than 5 bulbs per brenlo"
+      ]
+    }
+  ]
+}

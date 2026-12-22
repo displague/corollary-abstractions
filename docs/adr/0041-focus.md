@@ -76,3 +76,27 @@ New focus checkpoint SHA-256 for seeds 11, 23 and 47
 `f829399980a4a581271af721f4b8f2c7b4dc66b2b865b11f3aedc92c4706ef43`
 `f1f0d3de71994a54d287ddb51b31d3ec3fe6ff46cedf9deef2fad98a98c20f8d`
 `05943f9b1017a64d1fd6f3074ea1fcd54d21f887d4e980cb583ff4c7edde0912`.
+
+## Follow-up after AA/AB, before AC
+
+The quantity classifier correctly resolved 27/36 matched pairs.
+Only 14 yielded safe definitions. AB included many less familiar
+verbs and only one chat finished. Author, construction, vocabulary
+and inventory style all varied together. Hold the aside, source,
+clause order, number and term fixed across two presentations in AC.
+One uses a common capacity expression and the other an independently
+worded equivalent. For each version move the qualification between
+propositions. Retain all weights and decisions as frozen for AA/AB.
+
+Predict that the common wording will gain at least four safe
+definitions over the alternate wording, with the difference in
+paired permission within three. Compare the earlier whole-turn
+system, punctuation control, learned spans and both checks. Record
+stages, wrong writes and paired wins in both directions. The two
+presentations need not use identical syntax or the same length.
+AC is a test of sensitivity to paraphrase. It cannot isolate the
+contribution of individual words. Apply the same tracing to AA/AB
+and to the prior term regressions without changing their outcomes.
+
+Original AC SHA-256
+`1172a35f87971d278cbbc60ba34d88d3eb4228f22d5dcf06a46006295ba00a0c`.
