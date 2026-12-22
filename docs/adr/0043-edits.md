@@ -65,3 +65,22 @@ initial facts and question readings only. Keep every intervention
 unassisted in both regimes. Separate any all-supplied control.
 Check for leakage after masking and for collateral changes to
 earlier tasks. No promotion on the strength of an assisted result.
+
+## Freeze before AF and AG
+
+The contrast and marginal panels each produced 12/12 exact edits,
+24/24 correct personal answers and no stale answers on AD. They
+retained 51/64 earlier completions and the 12 critical fixes.
+The original nomination stands. On AF and AG use the same full
+readings and require exact owner, speaker, stance and withholding
+on both halves of a clean reversal. A stale answer must match the
+exact question and cite the superseded value and statement.
+
+SHA-256 of the original independent files in AF, AG order
+
+`0917a082f1d9ca7edc66c504612e4862a16668f8b04a106af3ba84b67b06390a`
+`e433bc31d21d9fc41c1ba4e364e465ed5a901287adbf4cdeecf58b6a1e9ade9b`
+
+SHA-256 of the six binary checkpoint digests in filename order
+
+`3b2fa874be5c20d14410134da59bba013b7909f4c0937987c53b600eff1e226a`

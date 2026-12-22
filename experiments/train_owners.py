@@ -177,7 +177,7 @@ def prepare(rows, device, *, extended=False):
     return vocab, [torch.tensor(x, device=device) for x in zip(*values, strict=True)]
 
 
-def fit(arm, seed, vocab, data):
+def fit(arm, seed, vocab, data, *, intent_loss=F.cross_entropy):
     ids, suffix, caps, y = data
     torch.manual_seed(seed)
     model = Reader(vocab, arm).to(ids.device)
@@ -188,7 +188,7 @@ def fit(arm, seed, vocab, data):
             p = .08 if epoch < 6 else .02
             x = x.masked_fill((x >= 3) & (torch.rand_like(x, dtype=torch.float) < p), 1)
             label, links = model(x, suffix[ix], caps[ix])
-            loss = F.cross_entropy(label, y[ix, 0])
+            loss = intent_loss(label, y[ix, 0])
             addresses = y[ix, 1:]
             loss += F.cross_entropy(links, addresses, reduction="sum") / addresses.ne(-100).sum().clamp_min(1)
             opt.zero_grad(set_to_none=True)
