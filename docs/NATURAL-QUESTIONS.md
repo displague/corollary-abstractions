@@ -39,6 +39,26 @@ After a detour use the name again. `reset` clears the definitions.
 The feature is optional and works alongside `--facts`. Enabling local
 generation separately can expose recent turns to Ollama.
 
+### Teach a condition
+
+With [three additional ordered checkpoints](DESIGN-conditional-relationships.md#reproduce)
+the same `python chat.py --concepts --compare` session can also learn
+when a term applies. Here is an example from the blind test.
+
+> A neldin can hold a maximum of eight tokens.
+>
+> Once a neldin contains at least four tokens, it's a vaskel.
+>
+> The three neldins here contain three, four and seven tokens.
+
+Items **2 and 3** qualify. Try “My neldins hold 4, 3, 3 tokens.”
+Only **item 1** now qualifies. “Why?” explains each decision.
+The reader can miss an unfamiliar sentence. Check the definition
+and rule it repeats. It uses the current contents, so a label can
+stop applying when the contents change. It keeps a conflicting
+rule out of memory if it recognizes the conflict. To try a different
+rule for the same label, start with `reset` and teach it again.
+
 ### Use a local notebook
 
 With the [ordered weights](DESIGN-source-rates.md) installed, run

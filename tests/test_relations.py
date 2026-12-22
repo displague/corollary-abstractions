@@ -154,6 +154,7 @@ class FrozenChatTests(unittest.TestCase):
         self.say("A glippet is a container that holds twelve marbles.")
 
     def test_conversation_and_history(self):
+        self.assertIn("teach a label", self.chat.welcome())
         self.say("A glippet becomes a florp when it's completely full.")
         response = self.say("I have three glippets containing twelve, eight and twelve marbles respectively.")
         self.assertIn("2 of 3 glippets", response)
@@ -188,3 +189,20 @@ class TrainingTests(unittest.TestCase):
         self.assertEqual(len(rows), 32768)
         vocab, _ = inputs(rows, "cpu")
         self.assertTrue(set(vocab).isdisjoint(MARKERS | {"glippet", "florp"}))
+
+    def test_retrieval_alignment_excludes_replaced_words(self):
+        from relation_retrieval import align
+        self.assertEqual(align(("a", "b", "c"), ("x", "a", "k", "c")),
+                         {-1: -1, 0: 1, 2: 3})
+
+    def test_boundary_probe_changes_only_the_rule_and_flips_ties(self):
+        from relation_interventions import move_boundary, rename
+        from relation_trial import expected
+        case = dict(name="vek", label="nim", op="lt", limit=3, capacity=7,
+                    values=[3, 7, 2, 3], turns=["A vek holds 7 pins.",
+                    "A nim is a vek holding fewer than three pins.", "My veks hold 3, 7, 2, 3 pins."])
+        changed = move_boundary(case)
+        self.assertEqual(changed["turns"][1], "A nim is a vek holding fewer than four pins.")
+        self.assertEqual(expected(case, case["values"]), (3,))
+        self.assertEqual(expected(changed, changed["values"]), (1, 3, 4))
+        self.assertEqual(rename(rename(case)), case)

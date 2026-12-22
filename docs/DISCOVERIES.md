@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 21, 2026 UTC — Reversing a relation without moving the nouns
+
+**Partial.** On [13 pairs with the same noun order](DESIGN-conditional-relationships.md),
+the ordered panel read both directions and predicates on three,
+the frozen English variant on four and closest-example alignment
+on two. First and last noun strategies necessarily miss at least
+one member of every such pair. Both neural panels completed 7/32
+live scripts, with six shared successes. The better reversal
+score did not predict more complete conversations.
+
 ## December 21, 2026 UTC — Tag retention and conversational transfer
 
 **Near-miss.** [Spoken language replay](DESIGN-concept-chat.md)

@@ -2,9 +2,9 @@
 
 ## Talk to Corollary
 
-**Teach it a word offline.** On current main, with the
-[concept reader checkpoints](docs/DESIGN-concept-chat.md#reproduce)
-installed, try this in the same chat interface.
+**Teach it a rule offline.** On main, with the
+[six chat checkpoints](docs/DESIGN-conditional-relationships.md#reproduce)
+installed, try this in one session.
 
 ```powershell
 python chat.py --concepts --compare
@@ -12,22 +12,26 @@ python chat.py --concepts --compare
 
 > A glippet is a container that holds twelve marbles.
 >
-> I have three glippets.
+> A glippet becomes a florp when it's completely full.
 >
-> Actually, each one contains only eight.
+> I have three glippets containing twelve, eight and twelve marbles respectively.
 >
-> What's a glippet?
+> How many florps do I have?
 >
 > How much space is left?
 >
 > Why?
 
-The session distinguishes **36 spaces** from **24 marbles**, leaving
-**12 spaces**. The invented word lives in this chat. `reset` forgets
-it. This is an experiment with capacity definitions. On a fresh
-test it acquired 11/24 definitions and finished 3/24 conversations.
-It can misunderstand you or miss the definition altogether. No
-Ollama or online training is involved.
+The first and third glippets are florps. The second needs **four
+more marbles**. Try “Why?” immediately after a result to check the
+rule and counts. Changing the contents can change which items qualify.
+`reset` clears the names and rules. No Ollama or training during chat.
+
+This is experimental. The reader finished **7 of 32** unseen
+conversations and repeated all seven with changed contents. It often
+misses a definition or fails to read a list. See [the results and
+limitations](docs/DESIGN-conditional-relationships.md) or try
+[simpler capacity questions](docs/NATURAL-QUESTIONS.md#teach-a-term-during-chat).
 
 For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.

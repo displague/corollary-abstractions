@@ -1,3 +1,17 @@
+# December 21, 2026 UTC — Learning which objects satisfy a new rule
+
+The [frozen trial](results/relation_trial.json) completed 7/32
+conversations with ordered inputs, 0/32 with pooled inputs and
+7/32 with frozen English features. Providing the initial record
+gave 13, 0 and 12. Correct reversal pairs were 6, 0 and 9 out
+of 20. All panels made zero rule writes on 32 negatives. The
+[retrieval control](results/relation_retrieval.json) completed
+4/32, retained two with changed contents and wrote five unwanted
+rules. [Interventions](results/relation_interventions.json)
+confirmed that the ordered panel changed the correct objects
+under a shifted threshold in 4/16 numeric scripts. See [per-seed
+results and limitations](../docs/DESIGN-conditional-relationships.md).
+
 # December 21, 2026 UTC — Acquiring a new word in one chat
 
 [Three seeds per arm](results/concept_trial.json) used 150,176

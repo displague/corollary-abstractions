@@ -21,6 +21,20 @@ what was said to those records.
 
 ## Next experiments in order
 
+**Shipped on main as an experiment.** In the [conditional rule
+trial](DESIGN-conditional-relationships.md) the ordered reader learned
+15/32 rules in chat and completed 7/32 exchanges. All seven survived
+a change to the inventory. Supplying the initial record took completion
+to 13/32. Frozen English features improved direction pairs from 6 to
+9 out of 20 but left chat completion at seven. Keep the ordered reader
+and the earlier definition reader in `--concepts`.
+
+**Next test.** Separate missed definitions, missed conditions and
+missed observations. Compare clarification with silently declining.
+Use new writers and contrast direct lists with interleaved counts,
+ordinal references, exceptions and negated reports. Check the cost of
+changing memory on a misread. Preserve the original frozen trials.
+
 **Shipped on main as an experiment.** The [reader registry and
 concept trial](DESIGN-concept-chat.md) bind readers for source rates
 and new terms to the existing chat. Paired tests rejected a rate

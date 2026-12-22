@@ -234,7 +234,7 @@ def main():
     parser.add_argument("--local", action="store_true", help="allow open conversation via local Ollama")
     parser.add_argument("--facts", type=Path, help="load a local JSON source of constant rates")
     parser.add_argument("--concepts", action="store_true",
-                        help="try the offline reader for new container names in this chat")
+                        help="teach container names and rules about their contents offline")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()

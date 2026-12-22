@@ -129,10 +129,12 @@ class Chat:
             if self.concept_binding and self.concept_binding.load() is not None:
                 message += ("\nI can try learning container names in this chat. "
                             "Check what I understood. Reset clears them.")
+                if self.relation_binding and self.relation_binding.load() is not None:
+                    message += "\nYou can also teach a label based on how much a container holds."
+                else:
+                    message += "\nRules about contents are unavailable. Check the relationship checkpoints."
             else:
                 message += "\nThe concept reader is unavailable. Check PyTorch and the concept checkpoints."
-            if self.relation_binding and self.relation_binding.load() is not None:
-                message += "\nYou can also teach a label based on how much a container holds."
         return message
 
     def _memory(self):

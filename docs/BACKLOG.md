@@ -5,6 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 21, 2026 UTC — Evidence to collect next
 
+- **PARTIAL — a rule learned from one sentence.** The [blind
+  test](DESIGN-conditional-relationships.md) lost 12/32 at the
+  initial definition, five more at rule acquisition and eight at
+  application. Test references to the first, second and last object,
+  unit repetition, counts at the end and separate corrections to a
+  single position. Contrast a reversible label with a permanent
+  transformation. Collect fresh equality and strict greater-than cases.
+  Compare the same models to aligned example retrieval. Count losses
+  per writer, operator and stage as well as by complete script.
+- **PARTIAL — relationship checkpoints.** Local
+  `corollary-grammar-relations.zip` contains all nine new checkpoints
+  and three earlier replay dependencies. All 12 members match the
+  trial hashes. Archive SHA-256 is
+  `1366f1abb80cf8c5e7314f9ee597e4769444e86108cc1b682d1eba0522ea4b21`.
+  Include the frozen transfer arm in the vocabulary rights review
+  below. The ordered and pooled fits use generated examples alone.
+
 - **PARTIAL — learn a concept in a conversation.** [The second
   comparison](DESIGN-concept-chat.md) recovered 11/24 definitions
   but only three full exchanges. Run a new set by different writers,
@@ -12,7 +29,7 @@ or commit history. Each item names the evidence that motivated it.
   plural forms and two simultaneous referents. Test corrections
   after a clarification. Preserve speaker and scope. Measure whether
   a wrong interpretation changes memory even if the reply is vague.
-- **PARTIAL — pluggable chat readers.** Two capabilities are registered.
+- **PARTIAL — pluggable chat readers.** Three capabilities are registered.
   Before moving more readers, check incompatible inputs, latency,
   false writes, previous skills and complete conversations as well
   as model scores. Currently the evaluator supplies trusted evidence
