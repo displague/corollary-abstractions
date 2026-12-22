@@ -74,18 +74,20 @@ def register(registry, results, *, default=DEFAULT_READER):
 
 
 class Store:
-    def __init__(self, binding, relation_binding=None, object_binding=None):
+    def __init__(self, binding, relation_binding=None, object_binding=None, claim_binding=None):
         from relations import Relations
         self.binding = binding
         self.relations = Relations(relation_binding) if relation_binding else None
         self.objects = object_binding
+        self.claims = claim_binding
         self.recover = False
         self.records = {}
         self.active = self.last = self.pending = None
 
     def reply(self, text, compare=False):
         from object_roles import ORDINALS, Report, definition, inventory, read_turn
-        from relation_types import read
+        import claims
+        from relation_types import CONDITIONS, read
         from relations import valid
 
         # Only the object reader can link a quantity to an out-of-order referent.
@@ -118,8 +120,29 @@ class Store:
         if self.relations and (self.records or self.recover):
             utterance = read(text)
             if utterance:
+                names = [n for n in self.records if n in utterance.tokens]
+                enabled = self.claims and self.claims.load() is not None
+                if enabled and len(names) == 1:
+                    rec = self.records[names[0]]
+                    question = claims.Request(utterance.tokens, utterance.quantities, rec.name, rec.unit)
+                    claim = self.claims.classify(question)
+                    answer = claims.review(self.records, self.relations, question, claim, text)
+                    if answer:
+                        self.pending = rec.name
+                        message, basis = answer
+                        if compare:
+                            message += (f"\nTiny · {self.claims.name} read {claim.kind} "
+                                        f"({claim.rule.action}).")
+                        return message, basis
+                    if (isinstance(claim, claims.Claim) and claim.kind != "other"
+                            and utterance.quantities):
+                        # A recognized claim with invalid addresses cannot supply
+                        # a new definition, count or fill through an older reader.
+                        return None
                 binding = self.relations.binding
                 proposal = binding.classify(utterance)
+                if enabled and getattr(proposal, "action", None) in CONDITIONS:
+                    return None
                 response = self.relations.accept(self.records, utterance, proposal, text)
                 if response:
                     answer, basis = response

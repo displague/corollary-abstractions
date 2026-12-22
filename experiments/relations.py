@@ -105,6 +105,7 @@ class Relations:
         self.rules = {}
         self.inventory = {}
         self.last = ()
+        self.claim = None
 
     def for_name(self, name):
         return [r for r in self.rules.values() if r.name == name]

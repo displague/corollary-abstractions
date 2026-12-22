@@ -15,6 +15,7 @@ import pickle
 import re
 
 import chat_library
+import claims
 import concepts as concept_store
 import object_roles
 import relations
@@ -75,9 +76,11 @@ class Chat:
             concept_store.register(readers, weights.parent)
             relations.register(readers, weights.parent)
             object_roles.register(readers, weights.parent)
+            claims.register(readers, weights.parent)
         self.concept_binding = readers.bind("concepts", 1) if concepts else None
         self.relation_binding = readers.bind("relations", 1) if concepts else None
         self.object_binding = readers.bind("objects", 1) if concepts else None
+        self.claim_binding = readers.bind("claims", 1) if concepts else None
         self.use_concepts = concepts
         self.rate_binding = readers.bind("rates", 1) if book else None
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
@@ -101,7 +104,8 @@ class Chat:
         self.problems = WordProblems(self.weights.parent)
         self.references = References(self.weights.parent)
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
-        self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding, self.object_binding)
+        self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding,
+                                             self.object_binding, self.claim_binding)
                          if self.use_concepts else None)
         self.scenario = None
         self.recent = []
@@ -438,6 +442,7 @@ class Chat:
             self.concepts.pending = None
             if self.concepts.relations:
                 self.concepts.relations.last = ()
+                self.concepts.relations.claim = None
         if self.source:
             self.source.last = None
         raw = text.strip()

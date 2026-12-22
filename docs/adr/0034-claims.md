@@ -51,3 +51,34 @@ J, K and L original SHA-256 values respectively
 `f93729ef415461ba9fd71d0d85190220f17e9b12a2cebe6944d9e67ac7a870c9`
 `493373afd3914ae2b946704b0e152609767b622f22e885ab95e0ce714ad1e1bc`
 `512a506c71436c4e757db0bd74a940fdfb6f9870ca17dba84b31f2cdd56fe590`.
+
+## Development adjustment
+
+The first marked reader correctly rejected E31 but lost easy
+assertions and predicted full on a statement about spare space.
+Many assertions had introductions while fragments with no introductions
+were often negatives. Include a second training comparison pairing each
+bare assertion with a change of scope. Include optional articles,
+contractions, thresholds before the subject, remaining space and
+indirect questions. Expect fewer lost old assertions without more
+false writes. The initial weights remain separate.
+
+## Choice before opening J, K and L
+
+Use the paired marked panel in the experimental `--concepts` path.
+On development it recovered all 12 requested rules, kept all 37
+completed scripts and completed 14 more. No observed rule, record
+or inventory writes on the 64 challenges with live setup. All
+outcomes of the older term trial stayed the same. Independent review
+found that dropping a unit address could turn keys into pins. Require
+an explicit matching unit on numeric conditions. This sacrifices
+bare thresholds. Qualitative mismatches are still a risk.
+
+Score actual visible interpretations, including speaker and exact
+predicate. A refusal can avoid a write but cannot earn recognition.
+The safety pair needs the exact adopted rule with a supplied definition
+and no writes on its two alternatives. The strict pair additionally
+needs both alternatives fully interpreted. Repeat each alternative
+with an existing rule in the two main systems. The comparison uses
+all three seeds per paired arm, and both initial and paired panels.
+Freeze before scoring. No selection using the new scripts.
