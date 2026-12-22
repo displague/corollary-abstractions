@@ -103,3 +103,47 @@ success in prior clarification chats. Compare people and
 grammar even if the simple shortcut ties or wins. Record
 giving the wrong person a claim as a separate failure from
 an unintended change to a fact.
+
+## Seals
+
+BA and BB in order, SHA-256
+
+`55602f2891288f53b99c158b8c2fe68dd8b8ed7142477e4d778e299e23e2d4c9`
+`ae9fd43b1835c6c73e46d606d87b9e7d799c9ffdb67f0848e7edebf8443382fd`
+
+## Fixed design details before opening
+
+Use the two lower-case orders for the first report and the
+opposite order for the second. Omit B's setup in the new
+speaker sessions. For the stand-alone address comparison
+use all intended names, omit B, omit all, or move every mark
+one token forward with wraparound. The final intervention is
+deliberately misleading. Session scores use only actual
+previously saved facts. Ask why after the first report.
+Score the taught version with the new word meaning “says”.
+The second speaker uses “thinks” throughout. Run the
+speaker comparison at each seed and majority, chat at
+majority. The two numbers answer different questions.
+
+The training split supplied 1,742 candidate proper nouns
+and 281 candidate modifiers from the np and rr tag groups
+respectively. Require at least three occurrences and 80%
+agreement on that tag. The new networks each have 37,850
+parameters. Fitting all twelve including data preparation
+took 46.29 seconds on CUDA. Eight thousand of 40,000
+examples decline to identify a speaker. Synthetic question
+controls end in periods. The 61 tag probabilities come from
+the corresponding seed of the existing replay reader.
+
+| Input | Distinct keys | Keys with conflicting labels |
+|---|---:|---:|
+| Masked | 25,477 | 3,915 |
+| Memory | 31,439 | 1,315 |
+| Grammar | 34,603 | 1,889 |
+| Combined | 36,686 | 573 |
+
+For the English conditions a key includes the upstream
+English word IDs. Different keys need not produce distinct
+floating-point tag distributions. Conversely those
+distributions can convey information about word identity
+as well as grammar. Do not attribute gains solely to syntax.
