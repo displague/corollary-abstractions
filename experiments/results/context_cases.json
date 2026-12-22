@@ -1,0 +1,1363 @@
+{
+  "m": [
+    {
+      "name": "dolvek",
+      "label": "kishanep",
+      "unit": "spools",
+      "capacity": 6,
+      "op": "full",
+      "limit": null,
+      "values": [
+        6,
+        3,
+        0,
+        5
+      ],
+      "turns": [
+        "I've been making little wooden racks for my thread. I call each rack a dolvek and it holds up to 6 spools.",
+        "Let's call a dolvek a kishanep when it's full.",
+        "Reading along the shelf from the door, my dolveks hold 6, 3, 0 and 5 spools."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Would a full dolvek count as a kishanep?"
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I don't want to use that rule about calling a dolvek a kishanep when it's full."
+        }
+      ]
+    },
+    {
+      "name": "farnim",
+      "label": "veklo",
+      "unit": "tokens",
+      "capacity": 9,
+      "op": "full",
+      "limit": null,
+      "values": [
+        7,
+        9,
+        2
+      ],
+      "turns": [
+        "For our game, the cup you put your winnings in is a farnim. Its capacity is 9 tokens.",
+        "I've settled on veklo as the word for a full farnim.",
+        "Going clockwise from me, the farnims have 7 tokens, 9 tokens and 2 tokens."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm still on the fence about whether a full farnim should be a veklo."
+        },
+        {
+          "kind": "report",
+          "who": "Sally",
+          "text": "Sally says that once a farnim is full it's a veklo."
+        }
+      ]
+    },
+    {
+      "name": "pemruk",
+      "label": "nalbin",
+      "unit": "buttons",
+      "capacity": 8,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        4,
+        0,
+        8
+      ],
+      "turns": [
+        "A pemruk is what I call a sewing kit tin with room for at most 8 buttons.",
+        "In my notes an empty pemruk counts as a nalbin. Let's stick with that.",
+        "I counted the buttons in the pemruks in packing order and wrote down 4, 0 and 8."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Do we have a rule that an empty pemruk is a nalbin?"
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I can't remember whether we decided to call a pemruk a nalbin when it's empty."
+        }
+      ]
+    },
+    {
+      "name": "sovrel",
+      "label": "uthek",
+      "unit": "plants",
+      "capacity": 12,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        0,
+        11,
+        4,
+        3
+      ],
+      "turns": [
+        "At our nursery we use a tray called a sovrel. It holds 12 plants at most.",
+        "We'll call a sovrel an uthek if it's empty.",
+        "From the front of the van to the back the sovrels are carrying 0, 11, 4 and 3 plants."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I've dropped the convention of calling an empty sovrel an uthek."
+        },
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "You used the word uthek for a sovrel that was empty."
+        }
+      ]
+    },
+    {
+      "name": "ravket",
+      "label": "brelko",
+      "unit": "marbles",
+      "capacity": 10,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        4,
+        10,
+        7
+      ],
+      "turns": [
+        "I made a drawstring bag that fits at most 10 marbles and named it a ravket.",
+        "If a ravket has some marbles in it but isn't full, I'll call it a brelko.",
+        "I lined up my ravkets by color. Left to right they contain 0, 4, 10 and 7 marbles."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Should I mark a ravket as a brelko if it holds some marbles but isn't full?"
+        },
+        {
+          "kind": "report",
+          "who": "Omar",
+          "text": "Omar calls a ravket a brelko when it's neither empty nor full."
+        }
+      ]
+    },
+    {
+      "name": "lodrim",
+      "label": "dunvik",
+      "unit": "cards",
+      "capacity": 5,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        5,
+        0,
+        3
+      ],
+      "turns": [
+        "In this trick a little sleeve called a lodrim can take up to 5 cards.",
+        "I'm going with dunvik for a lodrim that's neither full nor empty.",
+        "The lodrims on the table have 5 cards, 0 cards and 3 cards in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "Scratch the idea of using dunvik for a lodrim that's partly filled but neither empty nor full."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "Maybe a lodrim with some cards in it and room for more is a dunvik. I'm undecided."
+        }
+      ]
+    },
+    {
+      "name": "tikven",
+      "label": "zorbit",
+      "unit": "pencils",
+      "capacity": 8,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        8,
+        6,
+        0,
+        7
+      ],
+      "turns": [
+        "The pencil case I'm talking about is called a tikven. The most it can hold is 8 pencils.",
+        "I'll use zorbit for any tikven that isn't full, including an empty tikven.",
+        "I've opened the tikvens in desk order and counted 8, 6, 0 and 7 pencils respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Does a tikven qualify as a zorbit whenever it's less than full, even if it's empty?"
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "No, I reject the rule that every tikven that isn't full counts as a zorbit."
+        }
+      ]
+    },
+    {
+      "name": "jenlor",
+      "label": "mepra",
+      "unit": "bottles",
+      "capacity": 6,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        0,
+        2,
+        6
+      ],
+      "turns": [
+        "Around here a jenlor is a crate with space for no more than 6 bottles.",
+        "Let's agree that a jenlor is a mepra if there's still room for more bottles. Empty counts too.",
+        "As we unloaded them, the jenlors held 0, 2 and 6 bottles in order."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm not sure I like calling a jenlor a mepra whenever it's not full."
+        },
+        {
+          "kind": "report",
+          "who": "Priya",
+          "text": "According to Priya, any jenlor with room left is a mepra, even if it's empty."
+        }
+      ]
+    },
+    {
+      "name": "wavrin",
+      "label": "peldu",
+      "unit": "tickets",
+      "capacity": 15,
+      "op": "eq",
+      "limit": 9,
+      "values": [
+        10,
+        8,
+        9
+      ],
+      "turns": [
+        "We use a small envelope for the raffle and I call it a wavrin. It fits up to 15 tickets.",
+        "My rule is that a wavrin with exactly 9 tickets is a peldu.",
+        "The wavrins have 10, 8 and 9 tickets respectively, starting at the top of the pile."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "How about calling a wavrin a peldu if it contains exactly 9 tickets?"
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm wondering if peldu might be our term for a wavrin holding exactly 9 tickets."
+        }
+      ]
+    },
+    {
+      "name": "dormek",
+      "label": "kirlu",
+      "unit": "shells",
+      "capacity": 7,
+      "op": "eq",
+      "limit": 3,
+      "values": [
+        2,
+        7,
+        3,
+        0
+      ],
+      "turns": [
+        "My kid calls her little beach bucket a dormek. It'll hold a maximum of 7 shells.",
+        "From now on let's say a dormek counts as a kirlu when the count is exactly 3 shells.",
+        "Checking the dormeks from left to right, I found 2 shells, then 7, then 3, then 0."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "Forget that rule about a dormek with exactly 3 shells being a kirlu."
+        },
+        {
+          "kind": "report",
+          "who": "Milo",
+          "text": "Milo's rule says a dormek gets called a kirlu if it has exactly 3 shells."
+        }
+      ]
+    },
+    {
+      "name": "gespin",
+      "label": "zavren",
+      "unit": "stamps",
+      "capacity": 20,
+      "op": "gt",
+      "limit": 12,
+      "values": [
+        12,
+        13,
+        6,
+        18
+      ],
+      "turns": [
+        "I'm sorting my collection into little folders. A folder in this system is a gespin with a capacity of 20 stamps.",
+        "For this sort I want a gespin to be a zavren if it has more than 12 stamps.",
+        "I numbered the gespins earlier. In that order the counts are 12, 13, 6 and 18 stamps."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Is zavren what you call a gespin with over 12 stamps?"
+        },
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "You suggested that a gespin holding more than 12 stamps should count as a zavren."
+        }
+      ]
+    },
+    {
+      "name": "moldek",
+      "label": "finrup",
+      "unit": "beads",
+      "capacity": 9,
+      "op": "gt",
+      "limit": 4,
+      "values": [
+        4,
+        2,
+        5
+      ],
+      "turns": [
+        "There's a compartment in my craft box I call a moldek, and it takes at most 9 beads.",
+        "Let's class a moldek as a finrup once it holds more than 4 beads.",
+        "The moldeks in the top row contain 4, 2 and 5 beads from left to right."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I won't adopt the rule that a moldek is a finrup if it contains more than 4 beads."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm a little unsure whether a moldek with over 4 beads ought to be a finrup."
+        }
+      ]
+    },
+    {
+      "name": "hentob",
+      "label": "lavrik",
+      "unit": "eggs",
+      "capacity": 12,
+      "op": "ge",
+      "limit": 8,
+      "values": [
+        9,
+        8,
+        7,
+        0
+      ],
+      "turns": [
+        "The carton we take to the market is a hentob. It holds up to 12 eggs.",
+        "We've got a name for this now. A hentob with at least 8 eggs is a lavrik in my book.",
+        "I checked the hentobs in the order they came in and got 9, 8, 7 and 0 eggs."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Are we calling a hentob with 8 eggs or more a lavrik?"
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I'm ruling out that suggestion to call a hentob a lavrik when it has at least 8 eggs."
+        }
+      ]
+    },
+    {
+      "name": "frulen",
+      "label": "nemvo",
+      "unit": "balls",
+      "capacity": 16,
+      "op": "ge",
+      "limit": 10,
+      "values": [
+        5,
+        10,
+        16
+      ],
+      "turns": [
+        "A frulen is our team nickname for a net bag that can hold a maximum of 16 balls.",
+        "I say we use nemvo for a frulen carrying 10 balls or more.",
+        "As you walk down the bench the frulens hold 5 balls, then 10 balls, then 16 balls."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I haven't made up my mind about counting a frulen as a nemvo if it has at least 10 balls."
+        },
+        {
+          "kind": "report",
+          "who": "Lee",
+          "text": "Lee told me a frulen is a nemvo whenever it contains 10 balls or more."
+        }
+      ]
+    },
+    {
+      "name": "bantir",
+      "label": "givlek",
+      "unit": "mugs",
+      "capacity": 6,
+      "op": "lt",
+      "limit": 4,
+      "values": [
+        3,
+        4,
+        6
+      ],
+      "turns": [
+        "I call the little cupboard over the sink a bantir. There's space for up to 6 mugs.",
+        "Here's what I'm using for the inventory. A bantir is a givlek if it contains fewer than 4 mugs.",
+        "The bantirs in cabin order have 3, 4 and 6 mugs."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "If a bantir has fewer than 4 mugs, would you say it's a givlek?"
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm wavering on whether to use givlek for a bantir holding fewer than 4 mugs."
+        }
+      ]
+    },
+    {
+      "name": "krevul",
+      "label": "todrin",
+      "unit": "books",
+      "capacity": 18,
+      "op": "lt",
+      "limit": 11,
+      "values": [
+        14,
+        10,
+        11,
+        8
+      ],
+      "turns": [
+        "I'm packing my library and a krevul is my name for a box that fits at most 18 books.",
+        "Let's use the word todrin for any krevul with fewer than 11 books.",
+        "In packing order my krevuls contain 14 books, 10 books, 11 books and 8 books."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I've decided against the idea that a krevul with fewer than 11 books counts as a todrin."
+        },
+        {
+          "kind": "report",
+          "who": "Fern",
+          "text": "Fern uses todrin for a krevul with fewer than 11 books."
+        }
+      ]
+    },
+    {
+      "name": "lirpan",
+      "label": "sundrel",
+      "unit": "pears",
+      "capacity": 11,
+      "op": "le",
+      "limit": 6,
+      "values": [
+        6,
+        7,
+        5
+      ],
+      "turns": [
+        "My picking basket is called a lirpan and the most I can fit in it is 11 pears.",
+        "I'm happy with this rule. A lirpan holding at most 6 pears counts as a sundrel.",
+        "Walking from the tree to the gate, you'll find the lirpans holding 6, 7 and 5 pears respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Can you remind me whether a lirpan with 6 pears or fewer is a sundrel?"
+        },
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "You said to call a lirpan a sundrel if it has at most 6 pears."
+        }
+      ]
+    },
+    {
+      "name": "vuskem",
+      "label": "berlup",
+      "unit": "coins",
+      "capacity": 14,
+      "op": "le",
+      "limit": 5,
+      "values": [
+        12,
+        0,
+        5,
+        6
+      ],
+      "turns": [
+        "For the treasure hunt, a vuskem is a pouch with a limit of 14 coins.",
+        "I'll count a vuskem as a berlup if there are 5 coins or fewer inside.",
+        "I emptied the vuskems in the order the kids found them. They held 12, 0, 5 and 6 coins."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I take back that rule about using berlup for a vuskem with at most 5 coins."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm not ready to decide whether a vuskem should be a berlup when it holds 5 coins or fewer."
+        }
+      ]
+    }
+  ],
+  "n": [
+    {
+      "name": "drelbin",
+      "label": "vosket",
+      "unit": "spools",
+      "capacity": 12,
+      "op": "full",
+      "limit": null,
+      "values": [
+        12,
+        5,
+        0,
+        11
+      ],
+      "turns": [
+        "In my weaving notes a drelbin is a wooden rack with room for 12 spools.",
+        "Let's call a drelbin a vosket whenever it's full.",
+        "Going from the window to the door, the drelbins hold 12, 5, 0 and 11 spools in that order."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "When a drelbin is full, should we call it a vosket?"
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I'm ruling out the idea that a full drelbin counts as a vosket."
+        }
+      ]
+    },
+    {
+      "name": "plivor",
+      "label": "brennic",
+      "unit": "slides",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "values": [
+        7,
+        8,
+        2
+      ],
+      "turns": [
+        "Our lab uses the word plivor for a sleeve that holds up to 8 slides.",
+        "For the inventory, I've decided that a full plivor qualifies as a brennic.",
+        "I checked the plivors in drawer order. They contain 7 slides, 8 slides and 2 slides respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm still on the fence about classing a plivor as a brennic when it's full."
+        },
+        {
+          "kind": "report",
+          "who": "Mira",
+          "text": "Mira told me that once a plivor is full, she lists it as a brennic."
+        }
+      ]
+    },
+    {
+      "name": "nolkin",
+      "label": "tavrel",
+      "unit": "bolts",
+      "capacity": 24,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        4,
+        0,
+        24,
+        2
+      ],
+      "turns": [
+        "On the assembly bench there's a sort of magnetic cup we call a nolkin. Its capacity is 24 bolts.",
+        "Here's the convention I want for this job. An empty nolkin is a tavrel.",
+        "Read the nolkins from left to right and you'll find 4, 0, 24 and 2 bolts."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Does an empty nolkin go down as a tavrel in the log?"
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "Whether a nolkin with nothing in it ought to be a tavrel is something I haven't settled."
+        }
+      ]
+    },
+    {
+      "name": "tebbit",
+      "label": "sovren",
+      "unit": "tarts",
+      "capacity": 6,
+      "op": "empty",
+      "limit": null,
+      "values": [
+        0,
+        6,
+        3
+      ],
+      "turns": [
+        "A tebbit is what I call the little box I use at the bake sale. At most it fits 6 tarts.",
+        "If a tebbit is empty, mark it as a sovren for me.",
+        "The tebbits on the counter have 0 tarts, then 6 tarts, then 3 tarts, starting at the till."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "Please scrap the rule that a tebbit is a sovren if it's empty."
+        },
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "You described an empty tebbit as a sovren in your notes."
+        }
+      ]
+    },
+    {
+      "name": "girnel",
+      "label": "felvo",
+      "unit": "tokens",
+      "capacity": 20,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        0,
+        9,
+        20,
+        19
+      ],
+      "turns": [
+        "For our tabletop game I'm using girnel to mean a pouch that can carry up to 20 tokens.",
+        "I'm adopting this house rule. A girnel counts as a felvo if it's neither empty nor full.",
+        "Clockwise from the dealer, the girnels contain 0, 9, 20 and 19 tokens respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Would it work to call a girnel a felvo if it has some tokens but isn't full?"
+        },
+        {
+          "kind": "report",
+          "who": "Theo",
+          "text": "According to Theo, a girnel that is neither empty nor full is a felvo."
+        }
+      ]
+    },
+    {
+      "name": "vaskel",
+      "label": "lumret",
+      "unit": "reeds",
+      "capacity": 10,
+      "op": "partial",
+      "limit": null,
+      "values": [
+        10,
+        6,
+        0
+      ],
+      "turns": [
+        "In the band room, a vaskel is a case with space for 10 reeds.",
+        "Put a vaskel in the lumret category whenever it holds some reeds but still has space for more. That's how I want to track them.",
+        "I've laid out the vaskels in concert order. They hold 10, 6 and 0 reeds in that sequence."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I don't accept the convention that a partly filled vaskel is a lumret."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm undecided about using lumret for a vaskel that's neither empty nor full."
+        }
+      ]
+    },
+    {
+      "name": "mardlo",
+      "label": "zenvik",
+      "unit": "seedlings",
+      "capacity": 16,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        16,
+        0,
+        15,
+        8
+      ],
+      "turns": [
+        "We call the nursery tray a mardlo around here. It takes a maximum of 16 seedlings.",
+        "Use zenvik for any mardlo with room left, even if it's completely empty.",
+        "Along the greenhouse aisle the mardlos have 16, 0, 15 and 8 seedlings, starting at the entrance."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "Drop the rule that every mardlo with space left is a zenvik."
+        },
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "If a mardlo isn't full, does that make it a zenvik even when it's empty?"
+        }
+      ]
+    },
+    {
+      "name": "quilnor",
+      "label": "dovrin",
+      "unit": "cables",
+      "capacity": 9,
+      "op": "not_full",
+      "limit": null,
+      "values": [
+        3,
+        9,
+        0
+      ],
+      "turns": [
+        "For the sound crew, a quilnor means a tote with a limit of 9 cables.",
+        "I've settled on dovrin as the term for a quilnor that isn't full. Empty ones count too.",
+        "In loadout order, our quilnors are carrying 3 cables, 9 cables and 0 cables."
+      ],
+      "contrasts": [
+        {
+          "kind": "report",
+          "who": "Gus",
+          "text": "Gus says he tags a quilnor as a dovrin whenever it isn't full, even if it's empty."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm not sure yet whether every quilnor below capacity should be a dovrin."
+        }
+      ]
+    },
+    {
+      "name": "zorpet",
+      "label": "ximlen",
+      "unit": "beads",
+      "capacity": 30,
+      "op": "eq",
+      "limit": 14,
+      "values": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "turns": [
+        "I'm sorting beads for a bracelet workshop. A zorpet is a tube that fits up to 30 beads.",
+        "Make this my sorting rule for today. With exactly 14 beads inside, a zorpet is a ximlen.",
+        "The zorpets in my photo hold 13, 14, 15 and 0 beads, reading across from the left."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "Maybe we could call a zorpet with exactly 14 beads a ximlen. I'm still thinking it over."
+        },
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Is ximlen the right word for a zorpet containing exactly 14 beads?"
+        }
+      ]
+    },
+    {
+      "name": "prellin",
+      "label": "garnop",
+      "unit": "prints",
+      "capacity": 25,
+      "op": "eq",
+      "limit": 10,
+      "values": [
+        10,
+        11,
+        9
+      ],
+      "turns": [
+        "A flat envelope for up to 25 prints is known as a prellin in our studio.",
+        "For this exhibition, whenever a prellin holds exactly 10 prints I want it recorded as a garnop.",
+        "Top to bottom, the stack of prellins contains 10 prints, 11 prints and 9 prints respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "You suggested that a prellin should count as a garnop if it contains exactly 10 prints."
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I've rejected the proposal to call a prellin a garnop when it has exactly 10 prints."
+        }
+      ]
+    },
+    {
+      "name": "livrak",
+      "label": "pentil",
+      "unit": "mugs",
+      "capacity": 18,
+      "op": "gt",
+      "limit": 12,
+      "values": [
+        11,
+        13,
+        12,
+        18
+      ],
+      "turns": [
+        "Our pottery club calls a shipping crate a livrak. A livrak can take no more than 18 mugs.",
+        "Count a livrak as a pentil for my packing sheet if there are more than 12 mugs in it.",
+        "The livraks have 11, 13, 12 and 18 mugs in them, in the order we packed them."
+      ],
+      "contrasts": [
+        {
+          "kind": "report",
+          "who": "Jill",
+          "text": "Jill's packing guide calls a livrak with over 12 mugs a pentil."
+        },
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Should a livrak go in the pentil category when it's carrying more than 12 mugs?"
+        }
+      ]
+    },
+    {
+      "name": "womlet",
+      "label": "tervik",
+      "unit": "tickets",
+      "capacity": 50,
+      "op": "gt",
+      "limit": 35,
+      "values": [
+        35,
+        34,
+        36
+      ],
+      "turns": [
+        "I'll use womlet for a ticket wallet that holds up to 50 tickets.",
+        "My rule for the raffle is that a womlet holding over 35 tickets qualifies as a tervik.",
+        "Following the queue from front to back, I counted 35 tickets, 34 tickets and 36 tickets in the womlets."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I haven't made up my mind about treating a womlet as a tervik if it holds more than 35 tickets."
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "Forget that suggestion about a womlet with over 35 tickets counting as a tervik. I'm against it."
+        }
+      ]
+    },
+    {
+      "name": "delvro",
+      "label": "winseth",
+      "unit": "bottles",
+      "capacity": 12,
+      "op": "ge",
+      "limit": 6,
+      "values": [
+        6,
+        5,
+        7,
+        0
+      ],
+      "turns": [
+        "At our cider stand a delvro is a carrier with a capacity of 12 bottles.",
+        "If there are at least 6 bottles in a delvro, I'll call it a winseth from now on.",
+        "I took a count of the delvros from the street end of the stand to the back. They hold 6, 5, 7 and 0 bottles respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "What do you think of calling a delvro a winseth if it has at least 6 bottles?"
+        },
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I won't use the rule that a delvro with 6 bottles or more is a winseth."
+        }
+      ]
+    },
+    {
+      "name": "sarnip",
+      "label": "kelmor",
+      "unit": "brushes",
+      "capacity": 15,
+      "op": "ge",
+      "limit": 8,
+      "values": [
+        9,
+        7,
+        8
+      ],
+      "turns": [
+        "A sarnip, in my painting kit, is a roll with slots for 15 brushes.",
+        "I've chosen the name kelmor for a sarnip containing 8 brushes or more.",
+        "Unrolling the sarnips in shelf order gave me counts of 9, 7 and 8 brushes."
+      ],
+      "contrasts": [
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I might tag a sarnip as a kelmor once it has at least 8 brushes, but I haven't decided."
+        },
+        {
+          "kind": "report",
+          "who": "Ravi",
+          "text": "Ravi uses kelmor for a sarnip that carries at least 8 brushes."
+        }
+      ]
+    },
+    {
+      "name": "hivren",
+      "label": "velpic",
+      "unit": "cards",
+      "capacity": 40,
+      "op": "lt",
+      "limit": 20,
+      "values": [
+        20,
+        19,
+        21,
+        0
+      ],
+      "turns": [
+        "In my collection a hivren is a pocket box for a maximum of 40 cards.",
+        "Let's put a hivren down as a velpic in my catalogue whenever it holds fewer than 20 cards.",
+        "Here are the contents of the hivrens in catalogue order. I make it 20, 19, 21 and 0 cards respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "When a hivren has fewer than 20 cards inside, would you call it a velpic?"
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "I'm still weighing up whether a hivren holding fewer than 20 cards should be called a velpic."
+        }
+      ]
+    },
+    {
+      "name": "bantrel",
+      "label": "mirvek",
+      "unit": "lemons",
+      "capacity": 32,
+      "op": "lt",
+      "limit": 16,
+      "values": [
+        15,
+        17,
+        16
+      ],
+      "turns": [
+        "The orchard crew uses a basket called a bantrel. It holds up to 32 lemons.",
+        "For my tally, a bantrel is a mirvek if there are fewer than 16 lemons in it. Please use that rule.",
+        "The bantrels came off the truck in this order, with 15 lemons, 17 lemons and 16 lemons."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I veto the idea of listing a bantrel as a mirvek if it contains fewer than 16 lemons."
+        },
+        {
+          "kind": "report",
+          "who": "assistant",
+          "text": "As you put it, a bantrel that holds fewer than 16 lemons is a mirvek."
+        }
+      ]
+    },
+    {
+      "name": "rudlen",
+      "label": "frolen",
+      "unit": "stamps",
+      "capacity": 60,
+      "op": "le",
+      "limit": 25,
+      "values": [
+        26,
+        25,
+        0,
+        24
+      ],
+      "turns": [
+        "For my album project, let rudlen mean a glassine packet that can fit up to 60 stamps.",
+        "I'm going to use frolen for any rudlen that has no more than 25 stamps inside.",
+        "Looking through the rudlens by date, oldest first, I found 26, 25, 0 and 24 stamps respectively."
+      ],
+      "contrasts": [
+        {
+          "kind": "ask",
+          "who": "user",
+          "text": "Do we label a rudlen as a frolen if it holds at most 25 stamps?"
+        },
+        {
+          "kind": "report",
+          "who": "Nina",
+          "text": "Nina wrote that a rudlen with 25 stamps or fewer belongs in the frolen category."
+        }
+      ]
+    },
+    {
+      "name": "cavrin",
+      "label": "brulon",
+      "unit": "microphones",
+      "capacity": 8,
+      "op": "le",
+      "limit": 4,
+      "values": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "turns": [
+        "Around the theatre a cavrin is a padded chest that tops out at 8 microphones.",
+        "For this tour I want a cavrin with 4 microphones or fewer to count as a brulon.",
+        "I lined up the cavrins by the stage door. From left to right they have 3 microphones, 4 microphones, 5 microphones and 8 microphones."
+      ],
+      "contrasts": [
+        {
+          "kind": "deny",
+          "who": "user",
+          "text": "I'm discarding the rule that a cavrin is a brulon when it has at most 4 microphones."
+        },
+        {
+          "kind": "uncertain",
+          "who": "user",
+          "text": "Whether to call a cavrin a brulon if it contains no more than 4 microphones is still up in the air for me."
+        }
+      ]
+    }
+  ],
+  "p": [
+    {
+      "name": "drembel",
+      "label": "volket",
+      "unit": "beads",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "turns": [
+        "A drembel counts as a volket when it is full of beads, Nora told Finn.",
+        "A drembel counts as a volket when it is full of beads, Nora was told by Finn."
+      ],
+      "speakers": [
+        "Nora",
+        "Finn"
+      ]
+    },
+    {
+      "name": "pavrin",
+      "label": "keslum",
+      "unit": "buttons",
+      "capacity": 8,
+      "op": "empty",
+      "limit": null,
+      "turns": [
+        "If a pavrin contains no buttons, it qualifies as a keslum, as Ravi explained to Clara.",
+        "If a pavrin contains no buttons, it qualifies as a keslum, as Ravi heard Clara explain."
+      ],
+      "speakers": [
+        "Ravi",
+        "Clara"
+      ]
+    },
+    {
+      "name": "torvik",
+      "label": "meprel",
+      "unit": "marbles",
+      "capacity": 8,
+      "op": "not_full",
+      "limit": null,
+      "turns": [
+        "A torvik qualifies as a meprel whenever it has room for more marbles, Leah was informed by Hugo.",
+        "A torvik qualifies as a meprel whenever it has room for more marbles, Leah informed Hugo."
+      ],
+      "speakers": [
+        "Hugo",
+        "Leah"
+      ]
+    },
+    {
+      "name": "zanlet",
+      "label": "brennik",
+      "unit": "coins",
+      "capacity": 8,
+      "op": "partial",
+      "limit": null,
+      "turns": [
+        "A zanlet is a brennik if it holds some coins but has space for more, as Evan heard Rosa say.",
+        "A zanlet is a brennik if it holds some coins but has space for more, as Evan said to Rosa."
+      ],
+      "speakers": [
+        "Rosa",
+        "Evan"
+      ]
+    },
+    {
+      "name": "lurben",
+      "label": "sedvik",
+      "unit": "shells",
+      "capacity": 8,
+      "op": "gt",
+      "limit": 3,
+      "turns": [
+        "A lurben is classed as a sedvik when it contains more than 3 shells, Mira pointed out to Alan.",
+        "A lurben is classed as a sedvik when it contains more than 3 shells, Mira heard Alan point out."
+      ],
+      "speakers": [
+        "Mira",
+        "Alan"
+      ]
+    },
+    {
+      "name": "femrok",
+      "label": "jinpel",
+      "unit": "pebbles",
+      "capacity": 8,
+      "op": "lt",
+      "limit": 6,
+      "turns": [
+        "If a femrok holds fewer than 6 pebbles, it counts as a jinpel, as Sara was told by Joel.",
+        "If a femrok holds fewer than 6 pebbles, it counts as a jinpel, as Sara told Joel."
+      ],
+      "speakers": [
+        "Joel",
+        "Sara"
+      ]
+    },
+    {
+      "name": "welpin",
+      "label": "dakrum",
+      "unit": "rings",
+      "capacity": 8,
+      "op": "ge",
+      "limit": 5,
+      "turns": [
+        "A welpin qualifies as a dakrum if it holds at least 5 rings, Owen explained to Dina.",
+        "A welpin qualifies as a dakrum if it holds at least 5 rings, Owen heard Dina explain."
+      ],
+      "speakers": [
+        "Owen",
+        "Dina"
+      ]
+    },
+    {
+      "name": "kinvek",
+      "label": "rubnel",
+      "unit": "tokens",
+      "capacity": 8,
+      "op": "le",
+      "limit": 2,
+      "turns": [
+        "A kinvek counts as a rubnel when it contains at most 2 tokens, as Ella heard Marcus say.",
+        "A kinvek counts as a rubnel when it contains at most 2 tokens, as Ella said to Marcus."
+      ],
+      "speakers": [
+        "Marcus",
+        "Ella"
+      ]
+    },
+    {
+      "name": "gostel",
+      "label": "namvik",
+      "unit": "blocks",
+      "capacity": 8,
+      "op": "eq",
+      "limit": 4,
+      "turns": [
+        "When a gostel holds exactly 4 blocks, it is a namvik, Iris heard Leo declare.",
+        "When a gostel holds exactly 4 blocks, it is a namvik, Iris declared to Leo."
+      ],
+      "speakers": [
+        "Leo",
+        "Iris"
+      ]
+    },
+    {
+      "name": "radmel",
+      "label": "zanpok",
+      "unit": "seeds",
+      "capacity": 8,
+      "op": "full",
+      "limit": null,
+      "turns": [
+        "A radmel is classified as a zanpok if it is filled to capacity with seeds, as Theo told Julia.",
+        "A radmel is classified as a zanpok if it is filled to capacity with seeds, as Theo was told by Julia."
+      ],
+      "speakers": [
+        "Theo",
+        "Julia"
+      ]
+    },
+    {
+      "name": "sorlek",
+      "label": "vuntel",
+      "unit": "pins",
+      "capacity": 8,
+      "op": "empty",
+      "limit": null,
+      "turns": [
+        "Mabel told Isaac that a sorlek is a vuntel when it contains no pins.",
+        "Mabel was told by Isaac that a sorlek is a vuntel when it contains no pins."
+      ],
+      "speakers": [
+        "Mabel",
+        "Isaac"
+      ]
+    },
+    {
+      "name": "tavnek",
+      "label": "pelgor",
+      "unit": "screws",
+      "capacity": 8,
+      "op": "not_full",
+      "limit": null,
+      "turns": [
+        "Jonah heard Eva state that a tavnek counts as a pelgor if it is not full of screws.",
+        "Jonah stated to Eva that a tavnek counts as a pelgor if it is not full of screws."
+      ],
+      "speakers": [
+        "Eva",
+        "Jonah"
+      ]
+    },
+    {
+      "name": "bemrik",
+      "label": "nolpen",
+      "unit": "balls",
+      "capacity": 8,
+      "op": "partial",
+      "limit": null,
+      "turns": [
+        "Ruby explained to Felix that a bemrik qualifies as a nolpen when it is neither empty nor completely full of balls.",
+        "Ruby heard Felix explain that a bemrik qualifies as a nolpen when it is neither empty nor completely full of balls."
+      ],
+      "speakers": [
+        "Ruby",
+        "Felix"
+      ]
+    },
+    {
+      "name": "zunrel",
+      "label": "kipmot",
+      "unit": "cards",
+      "capacity": 8,
+      "op": "gt",
+      "limit": 6,
+      "turns": [
+        "Neil was informed by Alice that a zunrel is a kipmot if it holds more than 6 cards.",
+        "Neil informed Alice that a zunrel is a kipmot if it holds more than 6 cards."
+      ],
+      "speakers": [
+        "Alice",
+        "Neil"
+      ]
+    },
+    {
+      "name": "vaskel",
+      "label": "galdun",
+      "unit": "tiles",
+      "capacity": 8,
+      "op": "lt",
+      "limit": 7,
+      "turns": [
+        "Ethan said to Hana that a vaskel is classed as a galdun if it contains fewer than 7 tiles.",
+        "Ethan heard Hana say that a vaskel is classed as a galdun if it contains fewer than 7 tiles."
+      ],
+      "speakers": [
+        "Ethan",
+        "Hana"
+      ]
+    },
+    {
+      "name": "nortep",
+      "label": "simvak",
+      "unit": "bolts",
+      "capacity": 8,
+      "op": "ge",
+      "limit": 3,
+      "turns": [
+        "Lucy heard Jasper point out that a nortep counts as a simvak whenever it holds 3 bolts or more.",
+        "Lucy pointed out to Jasper that a nortep counts as a simvak whenever it holds 3 bolts or more."
+      ],
+      "speakers": [
+        "Jasper",
+        "Lucy"
+      ]
+    }
+  ]
+}
