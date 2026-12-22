@@ -78,3 +78,70 @@ measurement last. Reject either reader on new false saves.
 
 * BU, 12,813 bytes, `f33abf6864db3eb3a79063affb63779582301368cd381beb5de1c88d6cfac52e`
 * BV, 13,435 bytes, `c0ecb78e0530b3db866ff56f0ce2b41021e25541cae577285a7fbb6e15d7ac92`
+
+## Training record
+
+[Synthetic training](../../experiments/qualifier_examples.py)
+used 4,800 groups of 12 examples. Every group has four
+pairs, two current counts and two instructions or corrections
+that the specialist should decline. The 19,200 pairs share
+case-folded token counts including punctuation. Word order
+and potentially capitalization change between the two
+meanings. Each arm had 53,349 distinct encodings among
+57,600 inputs and no conflicting targets. All quantities
+are masked. The heads share the same classification and
+address tasks including a separate count class.
+
+The [network](../../experiments/qualifier_reader.py) has
+61,644 parameters per seed, 31,244 trainable. The final
+channel is zero everywhere for whole. For sentence, a
+one marks each token outside the sentence containing
+the number. Periods, question marks and exclamation marks
+define boundaries. Both retain all token positions, the
+external vocabulary and the earlier frozen bidirectional
+encoder. The six fits took 47 seconds on one laptop GPU
+including preparation, six passes with 300 updates per
+pass. Saving and reloading each fit preserved all tensors.
+
+The [reader](../../experiments/qualifier_reader.py) tries
+one-quantity inputs first. It retains the earlier thresholds
+of 0.90 on the act and 0.60 per required position. A
+majority must agree on the whole validated proposal.
+Otherwise the earlier frozen panel handles the request.
+The reader has no access to the evaluation labels or
+reference roles. It can still make a confident false
+assertion.
+
+## Before revealing the pairs
+
+The [historical run](../../experiments/results/qualifier_history.json)
+preserved the previous frozen answers exactly. The count
+of fully correct BS direct chats stayed at 12/48 in every
+arm with the same three false saves on 60 empty controls.
+
+| System | BT capacity /12 | BT count /12 | BT controls complete /60 | BT false saves /60 | BK/BL edits answered /24 |
+|---|---:|---:|---:|---:|---:|
+| Earlier frozen | 0 | 4 | 13 | 0 | 22 |
+| Whole | 10 | 12 | 14 | 35 | 12 |
+| Sentence | 8 | 12 | 21 | 26 | 22 |
+
+Sentence exceeded the forecast of four BT capacity answers,
+preserved all twelve old recoveries and introduced new false
+saves as predicted. Among the 26 BT false saves were six
+denials, five uncertainties, three hypotheses and twelve
+reports. Earlier records prevented every one of these writes
+on the preloaded run. The twelve recoveries are only a
+subset of retention. The reader lost the B16 definition,
+dropping from 51 to 50 full earlier conversations. Against
+separate voting 124 earlier lesson and edit completions
+were lost.
+
+The measurement in BT2 illustrates the problem. The
+sentence variant can now answer thirteen apples when
+the orchard might close early. It also saves thirteen
+when the capacity statement itself is negated.
+
+The retained comparison includes the original reference
+for BK/BL as well as explicit paired changes against the
+earlier frozen reader. These extra comparisons leave the
+original scores intact. No fitting follows this replay.

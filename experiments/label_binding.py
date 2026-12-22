@@ -80,7 +80,7 @@ class Reader(nn.Module):
         return decode(a[0], p[0])
 
 
-def build(root, arm, seed):
+def build(root, arm, seed, *, reader_type=Reader):
     # Each call owns a separate copy. Neither the old panel nor its files are updated.
     folder = root/labels.DIRECTORY.name
     base = labels.load(folder, "both", seed, replay_root=root)
@@ -91,7 +91,7 @@ def build(root, arm, seed):
         base.words.reset_parameters()
         base.gru.reset_parameters()
     torch.manual_seed(seed+100)
-    net = Reader(base, arm)
+    net = reader_type(base, arm)
     return net, dependency
 
 
