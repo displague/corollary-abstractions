@@ -1,0 +1,170 @@
+[
+  {
+    "facts": "At the ferry terminal Harlan loaded 36 crates while Inez loaded 14.",
+    "forward": "What is Harlan's count minus Inez's?",
+    "reverse": "What is Inez's count minus Harlan's?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "Suri finished the quiz with 82 points. The judges gave Keon 57 points.",
+    "forward": "If you subtract Suri's score from Keon's score, what do you get?",
+    "reverse": "If you subtract Keon's score from Suri's score, what do you get?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "Elwick lies 29 meters above sea level and Fenway sits at an elevation of 51 meters.",
+    "forward": "What is the net change in elevation on a walk from Fenway to Elwick?",
+    "reverse": "What is the net change in elevation on a walk from Elwick to Fenway?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "Before lunch Della picked 19 pears and Zoran picked 43.",
+    "forward": "Start with Zoran's total and take away Della's. What number do you get?",
+    "reverse": "Start with Della's total and take away Zoran's. What number do you get?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "A night at Bracken costs 68 dollars, compared with 94 dollars at Hawthorn.",
+    "forward": "Taking Hawthorn's nightly rate as the new price and Bracken's as the old one, what is the change in dollars?",
+    "reverse": "Taking Bracken's nightly rate as the new price and Hawthorn's as the old one, what is the change in dollars?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "In the final match Elmwood scored 23 goals and Seabrook scored 35.",
+    "forward": "What is the goal margin for Elmwood against Seabrook if a defeat counts as a negative margin?",
+    "reverse": "What is the goal margin for Seabrook against Elmwood if a defeat counts as a negative margin?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "Nila set a thermostat to 28 degrees. Oren chose a setting of 21 degrees.",
+    "forward": "How many degrees above Nila's setting is Oren's, with a negative answer if it is cooler?",
+    "reverse": "How many degrees above Oren's setting is Nila's, with a negative answer if it is cooler?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "Of the letters that arrived today, 73 were for Veda and 42 were for Bram.",
+    "forward": "Take Bram's mail count away from Veda's. What is the result?",
+    "reverse": "Take Veda's mail count away from Bram's. What is the result?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "The bridge at Greystone has 16 arches, compared with 24 at Riverton.",
+    "forward": "What does the arch count for Greystone come to after deducting the count for Riverton?",
+    "reverse": "What does the arch count for Riverton come to after deducting the count for Greystone?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "Tobin spends 32 minutes cycling to work, whereas Leda cycles for 47 minutes.",
+    "forward": "What is the change in journey time from Tobin's commute to Leda's?",
+    "reverse": "What is the change in journey time from Leda's commute to Tobin's?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "Of all the votes cast, 71 went to Anouk and 56 went to Rafi.",
+    "forward": "What is the net tally if votes for Rafi count in favor and votes for Anouk count against?",
+    "reverse": "What is the net tally if votes for Anouk count in favor and votes for Rafi count against?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "Maris packed 39 jars into a carton. Beside it stood a carton that Yara had filled with 12 jars.",
+    "forward": "What number results when Yara's jar count is subtracted from Maris's?",
+    "reverse": "What number results when Maris's jar count is subtracted from Yara's?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "The scale read 11 kilos for the terrier Basil, 31 kilos for the hound Otis and 25 kilos for the collie Pippin.",
+    "forward": "What is the change in the scale reading when Basil steps off and Pippin steps on instead?",
+    "reverse": "What is the change in the scale reading when Pippin steps off and Basil steps on instead?",
+    "positive": 2,
+    "negative": 0
+  },
+  {
+    "facts": "Nestor put in 35 hours at the shop this week. Enid worked 18 hours and Pavel worked 27.",
+    "forward": "If you reduce Enid's total by the number of hours Pavel worked, what value remains?",
+    "reverse": "If you reduce Pavel's total by the number of hours Enid worked, what value remains?",
+    "positive": 1,
+    "negative": 2
+  },
+  {
+    "facts": "An express ticket to Orford costs 52 dollars. The fare is 38 dollars to Kelby and 26 dollars to Morley.",
+    "forward": "What amount must you add to the Kelby fare to obtain the Morley fare, allowing negative amounts?",
+    "reverse": "What amount must you add to the Morley fare to obtain the Kelby fare, allowing negative amounts?",
+    "positive": 2,
+    "negative": 1
+  },
+  {
+    "facts": "The tanks on the farm have names. Camber holds 84 liters of water, Briar holds 65 liters and Solace holds 49 liters.",
+    "forward": "What is the difference in liters calculated as Camber minus Solace?",
+    "reverse": "What is the difference in liters calculated as Solace minus Camber?",
+    "positive": 0,
+    "negative": 2
+  },
+  {
+    "facts": "At the county fair Elin sold 64 tickets before noon, Dario sold 46 and Safia sold 57.",
+    "forward": "What net ticket count would you record if Dario's sales were entered as a credit and Elin's as a debit?",
+    "reverse": "What net ticket count would you record if Elin's sales were entered as a credit and Dario's as a debit?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "Farah ran the course in 58 minutes. Quill crossed the line after 45 minutes and Anders finished in 51 minutes.",
+    "forward": "How many minutes did Farah finish behind Quill, counting an earlier finish as negative?",
+    "reverse": "How many minutes did Quill finish behind Farah, counting an earlier finish as negative?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "The schooner Vega carries 13 sailors, the cutter Kestrel carries 21 and the sloop Finch carries 16.",
+    "forward": "Compared with Kestrel, what is the surplus of sailors aboard Vega, giving any shortage as a negative number?",
+    "reverse": "Compared with Vega, what is the surplus of sailors aboard Kestrel, giving any shortage as a negative number?",
+    "positive": 0,
+    "negative": 1
+  },
+  {
+    "facts": "During rehearsal the sound meter registered 62 decibels near Alder, 78 near Birch and 55 near Cedar.",
+    "forward": "What value do you get by deducting the level near Alder from the level near Birch?",
+    "reverse": "What value do you get by deducting the level near Birch from the level near Alder?",
+    "positive": 1,
+    "negative": 0
+  },
+  {
+    "facts": "At noon the tide gauge stood at 22 centimeters in Avon, 31 in Denton and 48 in Lorne.",
+    "forward": "How much would the water level have to change in Lorne to match the level in Avon, with a drop counted as negative?",
+    "reverse": "How much would the water level have to change in Avon to match the level in Lorne, with a drop counted as negative?",
+    "positive": 0,
+    "negative": 2
+  },
+  {
+    "facts": "On the last day of the drive Pia gathered 45 cans, Remy collected 28 and Juno brought in 53.",
+    "forward": "Where do you end up if you begin at Juno's can count and count backward by Remy's total?",
+    "reverse": "Where do you end up if you begin at Remy's can count and count backward by Juno's total?",
+    "positive": 2,
+    "negative": 1
+  },
+  {
+    "facts": "The produce stalls sell apples by the crate. A crate weighs 17 pounds at Bexley, 39 pounds at Claremont and 24 pounds at Ridley.",
+    "forward": "What is the signed change in weight when a crate from Ridley is replaced by a crate from Claremont?",
+    "reverse": "What is the signed change in weight when a crate from Claremont is replaced by a crate from Ridley?",
+    "positive": 1,
+    "negative": 2
+  },
+  {
+    "facts": "In the cycling race Kira earned 66 points, Aldo scored 59 and Tamsin earned 37.",
+    "forward": "Where does Tamsin stand in points relative to Kira, with a lead positive and a deficit negative?",
+    "reverse": "Where does Kira stand in points relative to Tamsin, with a lead positive and a deficit negative?",
+    "positive": 2,
+    "negative": 0
+  }
+]
