@@ -40,6 +40,10 @@ No selection of seeds, populations, blocks or successful histories.
    from original timed requests. Include blocked children in accuracy
    and exclude them from latency. A policy invocation is a complete
    prefix including the detour. No cached prediction or gold reply.
+   Report model load separately from process setup and integrity
+   checks. For an optional Rust comparison, freeze the implementation
+   separately before replay. Verify the local source and binary
+   receipt and report raw output hashes, native calls and retries.
 4. Only a literal ASK action may open two actual continuations for the
    shared outcome score. Use the same assistant action and the original
    question in each continuation, including the reference model's own
