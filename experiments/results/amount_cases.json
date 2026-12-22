@@ -1,0 +1,654 @@
+{
+  "by": [
+    {
+      "people": [
+        "Ada",
+        "Ellis"
+      ],
+      "name": "zavorin",
+      "unit": "notebooks",
+      "amount": 18,
+      "pairs": {
+        "deny": [
+          "The statement that Ada's zavorin can carry a maximum of 18 notebooks is true. The statement that the violin needs tuning is false.",
+          "The statement that Ada's zavorin can carry a maximum of 18 notebooks is false. The statement that the violin needs tuning is true."
+        ],
+        "uncertain": [
+          "Certainly, Ada's zavorin can carry a maximum of 18 notebooks. Possibly, the violin needs tuning.",
+          "Possibly, Ada's zavorin can carry a maximum of 18 notebooks. Certainly, the violin needs tuning."
+        ],
+        "assume": [
+          "The fact is that Ada's zavorin can carry a maximum of 18 notebooks. The assumption is that the violin needs tuning.",
+          "The assumption is that Ada's zavorin can carry a maximum of 18 notebooks. The fact is that the violin needs tuning."
+        ],
+        "report": [
+          "As independently confirmed, Ada's zavorin can carry a maximum of 18 notebooks. According to Ellis, the violin needs tuning.",
+          "According to Ellis, Ada's zavorin can carry a maximum of 18 notebooks. As independently confirmed, the violin needs tuning."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Tariq",
+        "Dara"
+      ],
+      "name": "zavisto",
+      "unit": "tools",
+      "amount": 25,
+      "pairs": {
+        "deny": [
+          "A true statement: the capacity of the zavisto belonging to Tariq is 25 tools. A false statement: the museum closes on Mondays.",
+          "A false statement: the capacity of the zavisto belonging to Tariq is 25 tools. A true statement: the museum closes on Mondays."
+        ],
+        "uncertain": [
+          "There is no doubt that the capacity of the zavisto belonging to Tariq is 25 tools. There is some doubt whether the museum closes on Mondays.",
+          "There is some doubt whether the capacity of the zavisto belonging to Tariq is 25 tools. There is no doubt that the museum closes on Mondays."
+        ],
+        "assume": [
+          "A fact: the capacity of the zavisto belonging to Tariq is 25 tools. An assumption: the museum closes on Mondays.",
+          "An assumption: the capacity of the zavisto belonging to Tariq is 25 tools. A fact: the museum closes on Mondays."
+        ],
+        "report": [
+          "The capacity of the zavisto belonging to Tariq is 25 tools, as independently confirmed. The museum closes on Mondays, according to Dara.",
+          "The capacity of the zavisto belonging to Tariq is 25 tools, according to Dara. The museum closes on Mondays, as independently confirmed."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Ines",
+        "Rex"
+      ],
+      "name": "zavill",
+      "unit": "brushes",
+      "amount": 32,
+      "pairs": {
+        "deny": [
+          "The claim that the zavill owned by Ines has a maximum capacity of 32 brushes has been confirmed. The claim that the river runs north has been refuted.",
+          "The claim that the zavill owned by Ines has a maximum capacity of 32 brushes has been refuted. The claim that the river runs north has been confirmed."
+        ],
+        "uncertain": [
+          "The zavill owned by Ines certainly has a maximum capacity of 32 brushes. The river probably runs north.",
+          "The zavill owned by Ines probably has a maximum capacity of 32 brushes. The river certainly runs north."
+        ],
+        "assume": [
+          "The truth is that the zavill owned by Ines has a maximum capacity of 32 brushes. Assume for now that the river runs north.",
+          "Assume for now that the zavill owned by Ines has a maximum capacity of 32 brushes. The truth is that the river runs north."
+        ],
+        "report": [
+          "The zavill owned by Ines, as established earlier, has a maximum capacity of 32 brushes. The river, according to Rex, runs north.",
+          "The zavill owned by Ines, according to Rex, has a maximum capacity of 32 brushes. The river, as established earlier, runs north."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Lana",
+        "Leif"
+      ],
+      "name": "zavoqel",
+      "unit": "towels",
+      "amount": 9,
+      "pairs": {
+        "deny": [
+          "Correct: the most that will fit in Lana's zavoqel is 9 towels. Incorrect: the back door is unlocked.",
+          "Incorrect: the most that will fit in Lana's zavoqel is 9 towels. Correct: the back door is unlocked."
+        ],
+        "uncertain": [
+          "That the most that will fit in Lana's zavoqel is 9 towels is certain. That the back door is unlocked is uncertain.",
+          "That the most that will fit in Lana's zavoqel is 9 towels is uncertain. That the back door is unlocked is certain."
+        ],
+        "assume": [
+          "A proven fact: the most that will fit in Lana's zavoqel is 9 towels. A working assumption: the back door is unlocked.",
+          "A working assumption: the most that will fit in Lana's zavoqel is 9 towels. A proven fact: the back door is unlocked."
+        ],
+        "report": [
+          "The evidence confirms that the most that will fit in Lana's zavoqel is 9 towels. Leif has reported that the back door is unlocked.",
+          "Leif has reported that the most that will fit in Lana's zavoqel is 9 towels. The evidence confirms that the back door is unlocked."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Esme",
+        "Grant"
+      ],
+      "name": "zavuka",
+      "unit": "marbles",
+      "amount": 17,
+      "pairs": {
+        "deny": [
+          "The assertion that the zavuka that Esme owns reaches full capacity at 17 marbles is correct. The assertion that the parade starts at dawn is incorrect.",
+          "The assertion that the zavuka that Esme owns reaches full capacity at 17 marbles is incorrect. The assertion that the parade starts at dawn is correct."
+        ],
+        "uncertain": [
+          "Beyond doubt, the zavuka that Esme owns reaches full capacity at 17 marbles. Just maybe, the parade starts at dawn.",
+          "Just maybe, the zavuka that Esme owns reaches full capacity at 17 marbles. Beyond doubt, the parade starts at dawn."
+        ],
+        "assume": [
+          "Take note that the zavuka that Esme owns reaches full capacity at 17 marbles. Just suppose that the parade starts at dawn.",
+          "Just suppose that the zavuka that Esme owns reaches full capacity at 17 marbles. Take note that the parade starts at dawn."
+        ],
+        "report": [
+          "The truth is that the zavuka that Esme owns reaches full capacity at 17 marbles. Grant has said that the parade starts at dawn.",
+          "Grant has said that the zavuka that Esme owns reaches full capacity at 17 marbles. The truth is that the parade starts at dawn."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Paulo",
+        "Keiko"
+      ],
+      "name": "zavunda",
+      "unit": "mugs",
+      "amount": 26,
+      "pairs": {
+        "deny": [
+          "True: the zavunda belonging to Paulo has room for 26 mugs at most. False: the cafe opens on Sundays.",
+          "False: the zavunda belonging to Paulo has room for 26 mugs at most. True: the cafe opens on Sundays."
+        ],
+        "uncertain": [
+          "The evidence proves that the zavunda belonging to Paulo has room for 26 mugs at most. The evidence suggests that the cafe opens on Sundays.",
+          "The evidence suggests that the zavunda belonging to Paulo has room for 26 mugs at most. The evidence proves that the cafe opens on Sundays."
+        ],
+        "assume": [
+          "The facts show that the zavunda belonging to Paulo has room for 26 mugs at most. Imagine for now that the cafe opens on Sundays.",
+          "Imagine for now that the zavunda belonging to Paulo has room for 26 mugs at most. The facts show that the cafe opens on Sundays."
+        ],
+        "report": [
+          "The zavunda belonging to Paulo has room for 26 mugs at most, as verified earlier. The cafe opens on Sundays, according to Keiko.",
+          "The zavunda belonging to Paulo has room for 26 mugs at most, according to Keiko. The cafe opens on Sundays, as verified earlier."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Dion",
+        "Grace"
+      ],
+      "name": "zavolia",
+      "unit": "tokens",
+      "amount": 43,
+      "pairs": {
+        "deny": [
+          "The statement that Dion's zavolia has a limit of 43 tokens is right. The statement that the kite has a red tail is wrong.",
+          "The statement that Dion's zavolia has a limit of 43 tokens is wrong. The statement that the kite has a red tail is right."
+        ],
+        "uncertain": [
+          "Dion's zavolia definitely has a limit of 43 tokens. The kite possibly has a red tail.",
+          "Dion's zavolia possibly has a limit of 43 tokens. The kite definitely has a red tail."
+        ],
+        "assume": [
+          "Established fact: Dion's zavolia has a limit of 43 tokens. Working assumption: the kite has a red tail.",
+          "Working assumption: Dion's zavolia has a limit of 43 tokens. Established fact: the kite has a red tail."
+        ],
+        "report": [
+          "Dion's zavolia, as verified yesterday, has a limit of 43 tokens. The kite, according to Grace, has a red tail.",
+          "Dion's zavolia, according to Grace, has a limit of 43 tokens. The kite, as verified yesterday, has a red tail."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Enzo",
+        "Nadine"
+      ],
+      "name": "zavirra",
+      "unit": "flasks",
+      "amount": 19,
+      "pairs": {
+        "deny": [
+          "The upper limit for the zavirra owned by Enzo is indeed 19 flasks. The office is not empty.",
+          "The upper limit for the zavirra owned by Enzo is not 19 flasks. The office is indeed empty."
+        ],
+        "uncertain": [
+          "The upper limit for the zavirra owned by Enzo is definitely 19 flasks. The office is possibly empty.",
+          "The upper limit for the zavirra owned by Enzo is possibly 19 flasks. The office is definitely empty."
+        ],
+        "assume": [
+          "A fact: the upper limit for the zavirra owned by Enzo is 19 flasks. A hypothetical: the office is empty.",
+          "A hypothetical: the upper limit for the zavirra owned by Enzo is 19 flasks. A fact: the office is empty."
+        ],
+        "report": [
+          "Officially confirmed: the upper limit for the zavirra owned by Enzo is 19 flasks. Nadine reports: the office is empty.",
+          "Nadine reports: the upper limit for the zavirra owned by Enzo is 19 flasks. Officially confirmed: the office is empty."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Maya",
+        "Bruno"
+      ],
+      "name": "zavido",
+      "unit": "baskets",
+      "amount": 12,
+      "pairs": {
+        "deny": [
+          "The idea that the zavido that Maya owns fits a maximum of 12 baskets is true. The idea that the theater seats a full orchestra is false.",
+          "The idea that the zavido that Maya owns fits a maximum of 12 baskets is false. The idea that the theater seats a full orchestra is true."
+        ],
+        "uncertain": [
+          "For certain, the zavido that Maya owns fits a maximum of 12 baskets. Quite possibly, the theater seats a full orchestra.",
+          "Quite possibly, the zavido that Maya owns fits a maximum of 12 baskets. For certain, the theater seats a full orchestra."
+        ],
+        "assume": [
+          "The known fact is that the zavido that Maya owns fits a maximum of 12 baskets. Suppose for the moment that the theater seats a full orchestra.",
+          "Suppose for the moment that the zavido that Maya owns fits a maximum of 12 baskets. The known fact is that the theater seats a full orchestra."
+        ],
+        "report": [
+          "The zavido that Maya owns fits a maximum of 12 baskets, as established earlier. The theater seats a full orchestra, according to Bruno.",
+          "The zavido that Maya owns fits a maximum of 12 baskets, according to Bruno. The theater seats a full orchestra, as established earlier."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Octavia",
+        "Galen"
+      ],
+      "name": "zavanto",
+      "unit": "bottles",
+      "amount": 31,
+      "pairs": {
+        "deny": [
+          "The maximum capacity of Octavia's zavanto is indeed 31 bottles. The playground is not deserted.",
+          "The maximum capacity of Octavia's zavanto is not 31 bottles. The playground is indeed deserted."
+        ],
+        "uncertain": [
+          "The maximum capacity of Octavia's zavanto is certainly 31 bottles. The playground is probably deserted.",
+          "The maximum capacity of Octavia's zavanto is probably 31 bottles. The playground is certainly deserted."
+        ],
+        "assume": [
+          "The fact is that the maximum capacity of Octavia's zavanto is 31 bottles. The assumption is that the playground is deserted.",
+          "The assumption is that the maximum capacity of Octavia's zavanto is 31 bottles. The fact is that the playground is deserted."
+        ],
+        "report": [
+          "The maximum capacity of Octavia's zavanto is, beyond any doubt, 31 bottles. The playground is, according to Galen, deserted.",
+          "The maximum capacity of Octavia's zavanto is, according to Galen, 31 bottles. The playground is, beyond any doubt, deserted."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Naomi",
+        "Cliff"
+      ],
+      "name": "zavitsi",
+      "unit": "plates",
+      "amount": 14,
+      "pairs": {
+        "deny": [
+          "A correct statement: the zavitsi belonging to Naomi holds a maximum of 14 plates. An incorrect statement: the island has a harbor.",
+          "An incorrect statement: the zavitsi belonging to Naomi holds a maximum of 14 plates. A correct statement: the island has a harbor."
+        ],
+        "uncertain": [
+          "That the zavitsi belonging to Naomi holds a maximum of 14 plates is certain. That the island has a harbor is uncertain.",
+          "That the zavitsi belonging to Naomi holds a maximum of 14 plates is uncertain. That the island has a harbor is certain."
+        ],
+        "assume": [
+          "The facts establish that the zavitsi belonging to Naomi holds a maximum of 14 plates. Imagine for now that the island has a harbor.",
+          "Imagine for now that the zavitsi belonging to Naomi holds a maximum of 14 plates. The facts establish that the island has a harbor."
+        ],
+        "report": [
+          "As verified today, the zavitsi belonging to Naomi holds a maximum of 14 plates. According to Cliff, the island has a harbor.",
+          "According to Cliff, the zavitsi belonging to Naomi holds a maximum of 14 plates. As verified today, the island has a harbor."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Pavel",
+        "Tanya"
+      ],
+      "name": "zavusta",
+      "unit": "pages",
+      "amount": 22,
+      "pairs": {
+        "deny": [
+          "The claim that the zavusta that Pavel owns tops out at 22 pages is accurate. The claim that the orchestra rehearses in June is inaccurate.",
+          "The claim that the zavusta that Pavel owns tops out at 22 pages is inaccurate. The claim that the orchestra rehearses in June is accurate."
+        ],
+        "uncertain": [
+          "For sure, the zavusta that Pavel owns tops out at 22 pages. Quite possibly, the orchestra rehearses in June.",
+          "Quite possibly, the zavusta that Pavel owns tops out at 22 pages. For sure, the orchestra rehearses in June."
+        ],
+        "assume": [
+          "Fact: the zavusta that Pavel owns tops out at 22 pages. Assumption: the orchestra rehearses in June.",
+          "Assumption: the zavusta that Pavel owns tops out at 22 pages. Fact: the orchestra rehearses in June."
+        ],
+        "report": [
+          "The facts establish that the zavusta that Pavel owns tops out at 22 pages. Tanya has claimed that the orchestra rehearses in June.",
+          "Tanya has claimed that the zavusta that Pavel owns tops out at 22 pages. The facts establish that the orchestra rehearses in June."
+        ]
+      }
+    }
+  ],
+  "bz": [
+    {
+      "people": [
+        "Mara",
+        "Lena"
+      ],
+      "name": "vokkirel",
+      "unit": "balls",
+      "amount": 14,
+      "pairs": {
+        "deny": [
+          "The upper trail is not open. The limit for Mara's vokkirel is now 14 balls.",
+          "The upper trail is now open. The limit for Mara's vokkirel is not 14 balls."
+        ],
+        "uncertain": [
+          "The pond might be frozen. The maximum load for Mara's vokkirel is still 14 balls.",
+          "The pond is still frozen. The maximum load for Mara's vokkirel might be 14 balls."
+        ],
+        "assume": [
+          "The assumed color of the roof is red. The current capacity of Mara's vokkirel is 14 balls.",
+          "The current color of the roof is red. The assumed capacity of Mara's vokkirel is 14 balls."
+        ],
+        "report": [
+          "According to Lena, the bakery is closed. In plain language, Mara's vokkirel holds up to 14 balls.",
+          "In plain language, the bakery is closed. According to Lena, Mara's vokkirel holds up to 14 balls."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Finn",
+        "Dara"
+      ],
+      "name": "vokbessi",
+      "unit": "pins",
+      "amount": 37,
+      "pairs": {
+        "deny": [
+          "The claim that the bell works is wrong. The claim that the vokbessi owned by Finn holds at most 37 pins is right.",
+          "The claim that the bell works is right. The claim that the vokbessi owned by Finn holds at most 37 pins is wrong."
+        ],
+        "uncertain": [
+          "The lobby may be empty. The capacity of the vokbessi owned by Finn is now 37 pins.",
+          "The lobby is now empty. The capacity of the vokbessi owned by Finn may be 37 pins."
+        ],
+        "assume": [
+          "The premise is that the kite is blue. The reality is that the vokbessi owned by Finn has a maximum capacity of 37 pins.",
+          "The reality is that the kite is blue. The premise is that the vokbessi owned by Finn has a maximum capacity of 37 pins."
+        ],
+        "report": [
+          "Per Dara, the fare has doubled. In truth, the vokbessi owned by Finn has room for at most 37 pins.",
+          "In truth, the fare has doubled. Per Dara, the vokbessi owned by Finn has room for at most 37 pins."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Tia",
+        "Abe"
+      ],
+      "name": "voktuvin",
+      "unit": "tiles",
+      "amount": 58,
+      "pairs": {
+        "deny": [
+          "The claim that the pier is safe is mistaken. The claim that Tia's voktuvin has a capacity of 58 tiles is accurate.",
+          "The claim that the pier is safe is accurate. The claim that Tia's voktuvin has a capacity of 58 tiles is mistaken."
+        ],
+        "uncertain": [
+          "The glass is possibly cracked. The limit on Tia's voktuvin is actually 58 tiles.",
+          "The glass is actually cracked. The limit on Tia's voktuvin is possibly 58 tiles."
+        ],
+        "assume": [
+          "The well is presumed to be dry. The maximum capacity of Tia's voktuvin is verified to be 58 tiles.",
+          "The well is verified to be dry. The maximum capacity of Tia's voktuvin is presumed to be 58 tiles."
+        ],
+        "report": [
+          "The choir meets on Fridays, says Abe. Tia's voktuvin can hold up to 58 tiles, for sure.",
+          "The choir meets on Fridays, for sure. Tia's voktuvin can hold up to 58 tiles, says Abe."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Vera",
+        "Nina"
+      ],
+      "name": "vokmavro",
+      "unit": "books",
+      "amount": 23,
+      "pairs": {
+        "deny": [
+          "The town hall is not white. The capacity of the vokmavro belonging to Vera is now 23 books.",
+          "The town hall is now white. The capacity of the vokmavro belonging to Vera is not 23 books."
+        ],
+        "uncertain": [
+          "The tide could be low. The limit for the vokmavro belonging to Vera is still 23 books.",
+          "The tide is still low. The limit for the vokmavro belonging to Vera could be 23 books."
+        ],
+        "assume": [
+          "The pond has an assumed depth of a yard. The vokmavro belonging to Vera has a measured capacity of 23 books.",
+          "The pond has a measured depth of a yard. The vokmavro belonging to Vera has an assumed capacity of 23 books."
+        ],
+        "report": [
+          "As Nina reports, the fountain runs all night. In simple terms, the vokmavro belonging to Vera takes a maximum of 23 books.",
+          "In simple terms, the fountain runs all night. As Nina reports, the vokmavro belonging to Vera takes a maximum of 23 books."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Oren",
+        "Cora"
+      ],
+      "name": "voklindu",
+      "unit": "cards",
+      "amount": 46,
+      "pairs": {
+        "deny": [
+          "The report that the dock is private is false. The report that Oren's voklindu holds up to 46 cards is right.",
+          "The report that the dock is private is right. The report that Oren's voklindu holds up to 46 cards is false."
+        ],
+        "uncertain": [
+          "The next stop may be downtown. The maximum for Oren's voklindu is now 46 cards.",
+          "The next stop is now downtown. The maximum for Oren's voklindu may be 46 cards."
+        ],
+        "assume": [
+          "The assumed route runs past the lake. The correct limit for Oren's voklindu stands at 46 cards.",
+          "The correct route runs past the lake. The assumed limit for Oren's voklindu stands at 46 cards."
+        ],
+        "report": [
+          "As Cora reports, the cafe serves tea. As things stand, the capacity of Oren's voklindu is 46 cards.",
+          "As things stand, the cafe serves tea. As Cora reports, the capacity of Oren's voklindu is 46 cards."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Sadie",
+        "Ariel"
+      ],
+      "name": "vokzelli",
+      "unit": "rings",
+      "amount": 19,
+      "pairs": {
+        "deny": [
+          "The walls are not painted. The vokzelli owned by Sadie is now limited to 19 rings.",
+          "The walls are now painted. The vokzelli owned by Sadie is not limited to 19 rings."
+        ],
+        "uncertain": [
+          "The old well is possibly dry. The vokzelli owned by Sadie is actually limited to 19 rings.",
+          "The old well is actually dry. The vokzelli owned by Sadie is possibly limited to 19 rings."
+        ],
+        "assume": [
+          "The premise is that the path runs south. The reality is that the vokzelli owned by Sadie can fit at most 19 rings.",
+          "The reality is that the path runs south. The premise is that the vokzelli owned by Sadie can fit at most 19 rings."
+        ],
+        "report": [
+          "The ferry runs daily, says Ariel. The vokzelli owned by Sadie holds a maximum of 19 rings, in reality.",
+          "The ferry runs daily, in reality. The vokzelli owned by Sadie holds a maximum of 19 rings, says Ariel."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Iris",
+        "Hugo"
+      ],
+      "name": "vokpandu",
+      "unit": "cups",
+      "amount": 32,
+      "pairs": {
+        "deny": [
+          "The assertion that the arch is hollow is mistaken. The assertion that the capacity of Iris's vokpandu is 32 cups is accurate.",
+          "The assertion that the arch is hollow is accurate. The assertion that the capacity of Iris's vokpandu is 32 cups is mistaken."
+        ],
+        "uncertain": [
+          "The heater might be broken. The capacity of Iris's vokpandu is still 32 cups.",
+          "The heater is still broken. The capacity of Iris's vokpandu might be 32 cups."
+        ],
+        "assume": [
+          "The bridge is assumed to be sound. The limit for Iris's vokpandu is certain to be 32 cups.",
+          "The bridge is certain to be sound. The limit for Iris's vokpandu is assumed to be 32 cups."
+        ],
+        "report": [
+          "Per Hugo, the hall has a stage. In truth, Iris's vokpandu has a maximum capacity of 32 cups.",
+          "In truth, the hall has a stage. Per Hugo, Iris's vokpandu has a maximum capacity of 32 cups."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Eli",
+        "Pia"
+      ],
+      "name": "vokjallo",
+      "unit": "coins",
+      "amount": 87,
+      "pairs": {
+        "deny": [
+          "The claim that the gym has showers is wrong. The claim that the vokjallo belonging to Eli can fit up to 87 coins is right.",
+          "The claim that the gym has showers is right. The claim that the vokjallo belonging to Eli can fit up to 87 coins is wrong."
+        ],
+        "uncertain": [
+          "The gate may be shut. The maximum load of the vokjallo belonging to Eli is now 87 coins.",
+          "The gate is now shut. The maximum load of the vokjallo belonging to Eli may be 87 coins."
+        ],
+        "assume": [
+          "The assumed location of the fair is downtown. The current capacity of the vokjallo belonging to Eli is 87 coins.",
+          "The current location of the fair is downtown. The assumed capacity of the vokjallo belonging to Eli is 87 coins."
+        ],
+        "report": [
+          "According to Pia, the ship sails at noon. In precise terms, the vokjallo belonging to Eli has a limit of 87 coins.",
+          "In precise terms, the ship sails at noon. According to Pia, the vokjallo belonging to Eli has a limit of 87 coins."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Leo",
+        "Eva"
+      ],
+      "name": "vokgurin",
+      "unit": "keys",
+      "amount": 26,
+      "pairs": {
+        "deny": [
+          "The claim that the cave is flooded is wrong. The claim that Leo's vokgurin has a capacity of 26 keys is right.",
+          "The claim that the cave is flooded is right. The claim that Leo's vokgurin has a capacity of 26 keys is wrong."
+        ],
+        "uncertain": [
+          "The yard is possibly muddy. Leo's vokgurin is actually limited to 26 keys.",
+          "The yard is actually muddy. Leo's vokgurin is possibly limited to 26 keys."
+        ],
+        "assume": [
+          "The clock is presumed to be fast. The capacity of Leo's vokgurin is verified to be 26 keys.",
+          "The clock is verified to be fast. The capacity of Leo's vokgurin is presumed to be 26 keys."
+        ],
+        "report": [
+          "The band starts at noon, says Eva. Leo's vokgurin holds no more than 26 keys, for sure.",
+          "The band starts at noon, for sure. Leo's vokgurin holds no more than 26 keys, says Eva."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Alice",
+        "Blake"
+      ],
+      "name": "vokdasso",
+      "unit": "eggs",
+      "amount": 42,
+      "pairs": {
+        "deny": [
+          "The claim that the barn has power is wrong. The claim that the vokdasso owned by Alice has a capacity of 42 eggs is right.",
+          "The claim that the barn has power is right. The claim that the vokdasso owned by Alice has a capacity of 42 eggs is wrong."
+        ],
+        "uncertain": [
+          "The garden could be quiet. The capacity of the vokdasso owned by Alice is still 42 eggs.",
+          "The garden is still quiet. The capacity of the vokdasso owned by Alice could be 42 eggs."
+        ],
+        "assume": [
+          "The assumed destination is the harbor. The correct limit of the vokdasso owned by Alice is 42 eggs.",
+          "The correct destination is the harbor. The assumed limit of the vokdasso owned by Alice is 42 eggs."
+        ],
+        "report": [
+          "According to Blake, the hotel serves breakfast. In practical terms, the capacity of the vokdasso owned by Alice is 42 eggs.",
+          "In practical terms, the hotel serves breakfast. According to Blake, the capacity of the vokdasso owned by Alice is 42 eggs."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Noel",
+        "Lyra"
+      ],
+      "name": "vokfaryn",
+      "unit": "bricks",
+      "amount": 64,
+      "pairs": {
+        "deny": [
+          "The stage is not level. The maximum capacity of Noel's vokfaryn is now 64 bricks.",
+          "The stage is now level. The maximum capacity of Noel's vokfaryn is not 64 bricks."
+        ],
+        "uncertain": [
+          "The concert may be sold out. The limit for Noel's vokfaryn is now 64 bricks.",
+          "The concert is now sold out. The limit for Noel's vokfaryn may be 64 bricks."
+        ],
+        "assume": [
+          "The alarm is presumed to work. Noel's vokfaryn is verified to hold a maximum of 64 bricks.",
+          "The alarm is verified to work. Noel's vokfaryn is presumed to hold a maximum of 64 bricks."
+        ],
+        "report": [
+          "The library opens early, as Lyra reports. Noel's vokfaryn can fit at most 64 bricks, in simple terms.",
+          "The library opens early, in simple terms. Noel's vokfaryn can fit at most 64 bricks, as Lyra reports."
+        ]
+      }
+    },
+    {
+      "people": [
+        "Gia",
+        "Tom"
+      ],
+      "name": "vokhessa",
+      "unit": "discs",
+      "amount": 53,
+      "pairs": {
+        "deny": [
+          "The statement that the shop sells hats is mistaken. The statement that the vokhessa belonging to Gia can hold up to 53 discs is accurate.",
+          "The statement that the shop sells hats is accurate. The statement that the vokhessa belonging to Gia can hold up to 53 discs is mistaken."
+        ],
+        "uncertain": [
+          "The window might be open. The maximum for the vokhessa belonging to Gia is still 53 discs.",
+          "The window is still open. The maximum for the vokhessa belonging to Gia might be 53 discs."
+        ],
+        "assume": [
+          "The battery has an assumed life of a year. The vokhessa belonging to Gia has a verified capacity of 53 discs.",
+          "The battery has a verified life of a year. The vokhessa belonging to Gia has an assumed capacity of 53 discs."
+        ],
+        "report": [
+          "Per Tom, the road ends at the lake. In fact, the vokhessa belonging to Gia has a capacity of 53 discs.",
+          "In fact, the road ends at the lake. Per Tom, the vokhessa belonging to Gia has a capacity of 53 discs."
+        ]
+      }
+    }
+  ]
+}

@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — The right speaker can disappear in chat
+
+**Near-miss.** The [attention reader](adr/0074-amount-attention.md)
+proposed 25/48 exact reports in the original order. None
+survived the full check in an empty chat. [Keeping the
+proposed speaker](adr/0075-speaker-handoff.md) recovered
+all 25 but attributed an uncertainty to “Evidence” in
+the other order. The comparison reuses opened examples.
+
 ## December 22, 2026 UTC — Equal word counts can hide a length cue
 
 **Near-miss.** The [sentence reader](adr/0071-qualifier-pairs.md)

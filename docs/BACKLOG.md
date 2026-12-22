@@ -82,6 +82,14 @@ or commit history. Each item names the evidence that motivated it.
   Check both missing and existing records, invented objects
   such as BQ9's “label” and role swaps without dangling
   pronouns. Count direct answers lost for every write avoided.
+- **NEXT — a source can be a person or just supporting evidence.**
+  [BY and BZ](adr/0074-amount-attention.md) admit a name-count
+  shortcut in every report pair. [Keeping the speaker](adr/0075-speaker-handoff.md)
+  invents “Evidence” as a person. Balance the number of
+  people in each clause, exchange the bystander and source,
+  include impersonal evidence and explicitly link a preceding
+  qualification to its target. Test earlier ordinary edits
+  and reports before considering a replacement.
 - **PARTIAL — distinguish a qualification from the background.**
   [Matched pairs](adr/0071-qualifier-pairs.md) recovered
   Leo's limit but still saved his denial. Trace the 26 BT

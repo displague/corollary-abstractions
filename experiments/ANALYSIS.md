@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Does a correct speaker reach the answer?
+
+After the v0.27 code freeze, [amount attention](results/amount_trial.json)
+and the sentence crop each completed 11/96 fresh pairs in
+both orders versus five for the earlier reader. Attention
+introduced 37 and 46 unsupported saves in the two orders.
+[Keeping the speaker proposal](results/speaker_handoff.json)
+on these opened cases raised 11 to 17. It also invented
+a speaker named Evidence. See [training and costs](../docs/adr/0074-amount-attention.md)
+and [the handoff](../docs/adr/0075-speaker-handoff.md).
+
 # December 22, 2026 UTC — Where did the claim appear?
 
 On [BW/BX](results/equal_qualifier_trial.json), the whole
