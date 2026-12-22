@@ -22,7 +22,8 @@ def session(base, reader, *, recover=False, objects=None, claims=None):
     if reader:
         registry.register("relations", 1, "trial", lambda: reader)
     if objects:
-        registry.register("objects", 1, "trial", lambda: objects)
+        registry.register("objects", 1, "trial", lambda: objects,
+                          requires_approval=getattr(objects, "requires_approval", False) is True)
     if claims:
         registry.register("claims", 1, "trial", lambda: claims)
     chat = Chat(concepts=True, registry=registry)

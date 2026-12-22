@@ -165,7 +165,10 @@ class Store:
                     elif utterance.tokens[proposal.source] in self.records:
                         self.pending = utterance.tokens[proposal.source]
                     return answer, basis
-        veto = False
+        # Scope-gated readers must explicitly authorize definition fallback.
+        # Missing weights, unreadable turns and inference errors cannot do so.
+        gated = getattr(self.objects, "requires_approval", False) is True
+        veto = gated
         if turn and turn.quantities and not any(
                 n in turn.tokens or n+"s" in turn.tokens for n in self.records):
             reading = self.objects.classify(turn)
@@ -175,7 +178,8 @@ class Store:
             alternate = definition(turn, reading)
             if alternate:
                 return self._single(text, compare, alternate, self.objects)
-            veto = getattr(reading, "action", None) == "pass"
+            action = getattr(reading, "action", None)
+            veto = action != "fallback" if gated else action == "pass"
         result = self._single(text, compare, veto=veto)
         if (not result and not veto and self.recover and self.relations and proposal
                 and valid(proposal, utterance) and proposal.action == "define"):

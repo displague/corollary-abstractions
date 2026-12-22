@@ -43,3 +43,29 @@ chats than checked. Expect at most half the combination's false writes
 and at least two more clean groups than the bag model. Measure
 retention and speed. Keep all weights, examples and losses of
 coverage. Keep the default unchanged through this experiment.
+
+## Before opening X and Y
+
+On V/W development, ordered retained all 27 replay definitions,
+21 scripts and removed all seven combined accidental writes. Bag
+removed the same seven and lost three scripts. Both retained A6,
+B6 and the 12 rules while rejecting C23. Five previously measured
+writes on P remained. Keep the nominated panel unchanged. Also
+score alternatives with an unrelated glippet already recorded.
+Measure downstream rules with a supplied definition and inventories
+with the correct rule and definition supplied. These are diagnostics,
+excluded from complete scripts.
+
+Original X and Y SHA-256 hashes, respectively
+
+`fbd3869b7dbbb2aff2022fc94f9e8e7bb80ef388da2db2c76286254cb51bb7f7`
+`585118a11435e0bed498f646de490ba99b441482d2ce6f04b43c787c1cbb8eb7`.
+
+The six new checkpoints in filename order have a SHA-256 of
+`36c3f5bb779c3f43e673587993e4a196004356cd9ab749f4de209b7bbe254f17`
+over their concatenated binary SHA-256 digests. During review we
+found that a failed optional reader could still let an older reader
+teach. Require explicit approval for fallback only in the two new
+bindings. Test missing weights and a throwing voter. Populate the
+unrelated glippet's count, fill, rule and inventory before testing
+interference.

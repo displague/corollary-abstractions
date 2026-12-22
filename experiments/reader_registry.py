@@ -20,6 +20,8 @@ class Binding:
     version: int
     name: str
     factory: Callable[[], object]
+    # The interpreter may require explicit approval before trying a fallback.
+    requires_approval: bool = False
 
     @cached_property
     def _reader(self):
@@ -138,14 +140,14 @@ class Registry:
         self._readers = {}
         self._history = {}
 
-    def register(self, capability, version, name, factory):
+    def register(self, capability, version, name, factory, *, requires_approval=False):
         if (not _id(capability) or type(version) is not int or version < 1
-                or not _id(name) or not callable(factory)):
+                or not _id(name) or not callable(factory) or type(requires_approval) is not bool):
             raise ValueError("Invalid reader registration")
         key = (capability, name)
         if key in self._readers:
             raise ValueError("Duplicate reader registration")
-        self._readers[key] = (version, factory)
+        self._readers[key] = (version, factory, requires_approval)
         self._history.setdefault(capability, [name])
 
     def active(self, capability):
@@ -157,7 +159,7 @@ class Registry:
             name = self.active(capability)
         entry = self._readers.get((capability, name))
         if entry and type(version) is int and entry[0] == version:
-            return Binding(capability, version, name, entry[1])
+            return Binding(capability, version, name, entry[1], entry[2])
         return None
 
     def replace(self, capability, incumbent, candidate, limits):
@@ -182,7 +184,7 @@ class Registry:
         if not history or len(history) < 2:
             return False
         previous = history[-2]
-        version, _ = self._readers[capability, previous]
+        version = self._readers[capability, previous][0]
         if self.bind(capability, version, name=previous).load() is None:
             return False
         history.pop()
