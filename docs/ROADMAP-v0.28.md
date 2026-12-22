@@ -5,6 +5,20 @@
 
 ## 1. A conversation that keeps the right facts
 
+**First two comparisons measured after the freeze.** With
+[attention to the amount](adr/0074-amount-attention.md),
+11 of 96 new pairs passed both sentence orders, up from
+five and tied with a sentence crop. All three failed every
+named report pair across both orders. The crop and attention
+both saved a claim after “The following statement is false.”
+The [speaker intervention](adr/0075-speaker-handoff.md)
+on opened examples raised 11 to 17 but attributed a claim
+to a person called Evidence. Keep all six new fits separate.
+No promotion. Next vary source, bystander and impersonal
+evidence while keeping person counts fixed. Include
+cross-sentence qualifications in training and hold back
+whole grammatical families for a new blind comparison.
+
 **First prerequisite.** Test which statement a modifier belongs
 to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).
 Compare a complete message with a structural control that
