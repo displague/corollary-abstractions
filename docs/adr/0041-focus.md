@@ -53,3 +53,26 @@ and populated chats, label and argument errors, changed contents,
 three single fits and both old and supplied controls. No Ollama,
 online learning or test tuning. Keep inference and verification
 costs explicit.
+
+## Before opening AA and AB
+
+On Z the quantity classifier reached 22/24 paired permissions
+and both checks plus slot selection gave 12 safe definitions.
+The prior sentence control gave ten. X/Y reached 26 exact
+definitions and 13 complete scripts with no writes on the 144
+alternatives. Earlier term completions fell from 14 to 13.
+Keep this regression, all checkpoints and the nominated panel.
+Measure the previous bag classifier explicitly alongside the
+ordered classifier. Scope and boundaries each need a majority.
+The voters can differ. No search over thresholds or seeds.
+
+AA and AB SHA-256 in order
+
+`eb8592525e3fa1a516ee0daf51cda75b8794c63e766a34bbe4151f982c43ab95`
+`604a4f4979dd554ea40e3403feace971e5317dcced5ddebc09552c1867c5f9b3`
+
+New focus checkpoint SHA-256 for seeds 11, 23 and 47
+
+`f829399980a4a581271af721f4b8f2c7b4dc66b2b865b11f3aedc92c4706ef43`
+`f1f0d3de71994a54d287ddb51b31d3ec3fe6ff46cedf9deef2fad98a98c20f8d`
+`05943f9b1017a64d1fd6f3074ea1fcd54d21f887d4e980cb583ff4c7edde0912`.

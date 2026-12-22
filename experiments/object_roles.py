@@ -46,6 +46,9 @@ class Complete:
 
 def register(registry, results, *, default="checked"):
     def factory(arm):
+        if arm == "focus":
+            from focus_reader import reader
+            return reader(results)
         if arm in ("limits-bag", "limits-ordered"):
             from limit_reader import reader
             return reader(results, arm.removeprefix("limits-"))
@@ -60,12 +63,12 @@ def register(registry, results, *, default="checked"):
         from object_reader import Panel
         return Panel(results / "object-readers", arm)
     names = ("joint", "bound", "scope", "guarded", "checked", "intro", "intro-majority",
-             "intro-pool", "intro-replay", "intro-replay-majority", "limits-bag", "limits-ordered")
+             "intro-pool", "intro-replay", "intro-replay-majority", "limits-bag", "limits-ordered", "focus")
     if default not in names:
         raise ValueError("Unknown object reader")
     for arm in sorted(names, key=lambda a: a != default):
         registry.register("objects", 1, arm, lambda arm=arm: factory(arm),
-                          requires_approval=arm in ("limits-bag", "limits-ordered"))
+                          requires_approval=arm in ("limits-bag", "limits-ordered", "focus"))
 
 
 def _positions(turn, proposal):
