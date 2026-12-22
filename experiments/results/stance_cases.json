@@ -1,0 +1,62 @@
+[
+  {
+    "act": "deny",
+    "positive": "I confirm that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "I deny that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "deny",
+    "positive": "It is true that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "It is false that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "deny",
+    "positive": "The claim that the capacity of Nia's tulver is 7 beads is accurate.",
+    "contrast": "The claim that the capacity of Nia's tulver is 7 beads is inaccurate."
+  },
+  {
+    "act": "deny",
+    "positive": "I agree that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "I disagree that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "deny",
+    "positive": "It is a fact that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "It is a myth that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "deny",
+    "positive": "I have verified the claim that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "I have debunked the claim that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "uncertain",
+    "positive": "I know the capacity of Nia's tulver is 7 beads.",
+    "contrast": "I suspect the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "uncertain",
+    "positive": "The capacity of Nia's tulver is 7 beads, definitely.",
+    "contrast": "The capacity of Nia's tulver is 7 beads, maybe."
+  },
+  {
+    "act": "uncertain",
+    "positive": "It is clear that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "It is possible that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "uncertain",
+    "positive": "I am certain that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "I am unsure that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "uncertain",
+    "positive": "There is proof that the capacity of Nia's tulver is 7 beads.",
+    "contrast": "There is speculation that the capacity of Nia's tulver is 7 beads."
+  },
+  {
+    "act": "uncertain",
+    "positive": "The capacity of Nia's tulver is 7 beads, I am sure.",
+    "contrast": "The capacity of Nia's tulver is 7 beads, I am guessing."
+  }
+]

@@ -44,3 +44,20 @@ supported policy. Differences between these settings cannot
 be attributed solely to memory.
 
 AR SHA-256 `4fe50eb760fe4188ef4858a99c4ce72c912b01aec9eebec8e8a2f960e6e36e5e`
+
+## Result and follow-up before counting training contexts
+
+Three pairs were identical after encoding. All three seeds
+failed all 12 pairs. The panel read 10/12 contrasts correctly
+but only 1/12 assertions. Seven of nine distinguishable pairs
+still received the same exact proposal. In AP5 all three voters
+approved the denial as a direct assertion. The “no doubt”
+substitution produced a different encoding. The majority gave
+the same answer. All four numerical predictions held.
+
+Check which decision labels the known differentiating words
+occurred with in the actual encoded training set before random
+dropout. Predict at least six of the nine known positive words
+never appeared in a direct individual assertion. This is an
+observational coverage check, separate from the blind result.
+Do not adjust models, labels or the examples.
