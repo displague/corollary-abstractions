@@ -80,6 +80,22 @@ a perfect table. A model that supports no cases is untested.
 
 ## 3. External knowledge and transfer
 
+**Measured.** [Public questions](adr/0080-public-chat.md) exposed a
+limit in the available operations. Default chat answered 17/1,000
+SVAMP questions correctly and none of 750 BIG-Bench Hard items.
+Try a learned choice of operation and ordered arguments with a
+symbolic executor on disjoint data. Replay the existing whole chat
+before making any [reader change](DESIGN-context-and-successors.md).
+
+**Measured.** [Dictionary retrieval](adr/0081-dictionary-search.md)
+found the intended entry among five on 22/24 paraphrases with a
+small encoder. It passed zero of twelve role reversal pairs. Keep
+it separate from chat. The participant comparison now shows its
+WordNet inputs. Next test whether retrieved evidence improves a
+downstream answer under ambiguity, corrections and missing sources.
+Use the [distributivity transfer](DESIGN-context-and-successors.md#rattle-and-antt)
+as a first typed correspondence case for independent checking.
+
 To test whether a retrieved source answers a question, first
 bind a specific revision of a user-selected passage. Require
 citation and a declared missing detail. Try two recipes with

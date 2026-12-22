@@ -59,7 +59,12 @@ it.” Swap “whispered” and “overheard”. Ask “Why?” to see your word
 This mode completed 20 of 48 reversal pairs in one study and
 [12 of 48 in a second](docs/adr/0079-verb-alignment.md).
 It can miss negation and confuse names. The participant fits are
-pending release. No Ollama is used.
+pending release. No Ollama is used. Add `--compare` to see
+possible WordNet categories behind a recognized report. The
+trace does not choose a word sense. See [what each option
+enables](docs/DESIGN-context-and-successors.md), the [reference
+search experiment](docs/adr/0081-dictionary-search.md) and
+[the first public chat benchmarks](docs/adr/0080-public-chat.md).
 
 For open conversation on current main, run this from the repository
 root with Ollama running and `qwen3:4b-instruct` installed locally.

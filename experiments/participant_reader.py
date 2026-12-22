@@ -67,11 +67,52 @@ class Reader(nn.Module):
         return Participants(*positions) if positions is not None else None
 
 
+def _summary(items, limit):
+    extra = len(items) - limit
+    return ", ".join(items[:limit]) + (f" (+{extra} more)" if extra > 0 else "")
+
+
 class Panel:
-    def __init__(self, models):
+    def __init__(self, models, *, wordnet=False):
         if len(models) != len(SEEDS):
             raise ValueError("Expected one reader per seed")
         self.models = models
+        self.wordnet = wordnet
+
+    def wordnet_trace(self, turn):
+        """Render shared input features only, without another prediction or source read."""
+        if not self.wordnet:
+            return ""
+        first = self.models[0]
+        rows = encode(turn, first.vocab, first.domains)
+        if any(encode(turn, m.vocab, m.domains) != rows for m in self.models[1:]):
+            return ""
+        new, missing, known = [], [], []
+        seen = set()
+        for word, (index, capital, *flags) in zip(turn.tokens, rows):
+            if index == 2 or not word.isalpha() or word in seen:
+                continue
+            seen.add(word)
+            label = word.capitalize() if capital else word
+            if len(label) > 32:
+                label = label[:31] + "…"
+            categories = [key.removeprefix("verb.") for key, bit in
+                          zip(lexicon.DOMAINS, flags, strict=True) if bit]
+            if categories:
+                target = new if index == 1 else known
+                target.append(f"{label} ({_summary(categories, 4)})")
+            elif index == 1:
+                missing.append(label)
+        lines = ["Open English WordNet 2025 · Possible verb categories by spelling. No sense selected."]
+        if new:
+            lines.append("Outside the reader's vocabulary · " + _summary(new, 6))
+        if missing:
+            lines.append("Outside the vocabulary with no verb match · " + _summary(missing, 8))
+        if known:
+            lines.append("In the reader's vocabulary · " + _summary(known, 4))
+        if not new and not known:
+            lines.append("No verb categories matched.")
+        return "\n".join(lines)
 
     def classify(self, turn):
         from owned import Participants
@@ -121,7 +162,7 @@ def register(registry, root, datasets=None):
             expected = frozen["training"][arm]["digest"]
         else:
             expected = datasets[arm]
-        return Panel([load(root, arm, s, domains, expected) for s in SEEDS])
+        return Panel([load(root, arm, s, domains, expected) for s in SEEDS], wordnet=arm == "external")
 
     for arm in ARMS:
         registry.register("participants", 1, arm, lambda a=arm: build(a))

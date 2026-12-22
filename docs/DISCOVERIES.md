@@ -11,6 +11,20 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Similarity can reverse a relation
+
+**Near-miss.** A small [semantic index](adr/0081-dictionary-search.md)
+ranked the garden fencing target first among 262 statements. BM25
+ranked it 121st. Yet for “Molly was warned by Alan” the encoder
+preferred “Molly warned Alan”. It also missed the reverse query.
+Require an independent direction check before using a match.
+
+**Shape.** The [distributivity check](DESIGN-context-and-successors.md#rattle-and-antt)
+transferred the logical statement to membership with no axioms.
+Set equality needed extensionality. A different argument pairing
+failed on one element. Keep the mapping and proof obligations with
+each structural match.
+
 ## December 22, 2026 UTC — The speaker can be right while the object is wrong
 
 **Near-miss.** On [40 new verbs](adr/0079-verb-alignment.md),

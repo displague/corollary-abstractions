@@ -1,3 +1,21 @@
+# December 22, 2026 UTC — What can a dictionary and chat each solve?
+
+[MiniLM](../docs/adr/0081-dictionary-search.md) found 15/24 intended
+references first, 22 in five. BM25 reached 6 and 9. The prediction
+that fusion would do at least as well failed at 10 and 20. Of 24
+passive paraphrases MiniLM preferred the right direction five times,
+never both ways on the same verb. No chat change follows from ranking.
+
+[Public chat](../docs/adr/0080-public-chat.md) got 17/1,750 correct
+by default and 16 with participants. The latter gave 11 fewer wrong
+answers. Median time on the same 16 successes rose from 7.99 to
+13.95 ms. A separate short-answer Qwen reference got 212, one more
+than a constant control. Zero shared successes with chat. A generous
+token limit still truncated 48/100 sampled word problems, above our
+prediction. The available single-turn quantity expressions can hit
+only 99/1,000 SVAMP labels. More operators could reach 798 including
+accidental hits. No use of gold in chat, no accuracy credit for reach.
+
 # December 22, 2026 UTC — Can the reader locate the verbs?
 
 [Verb alignment](../docs/adr/0079-verb-alignment.md) passed

@@ -229,6 +229,25 @@ class Chat:
         reading = proposed.describe() if proposed else "I can't apply that to this plan."
         return f"Tiny edit preview only — {', '.join(changes)}. {reading}"
 
+    def _participant_trace(self, raw):
+        """Only a validated participant reading can expose its optional comparison."""
+        if self.participant_binding is None or not self.scale.compare:
+            return ""
+        from owned import ParticipantDecision, request
+
+        decision = self.concepts.instances.last
+        if not isinstance(decision, ParticipantDecision) or decision.claim.text != raw:
+            return ""
+        try:
+            trace = getattr(self.participant_binding.load(), "wordnet_trace", None)
+            detail = trace(request(raw)) if trace else ""
+        except AssertionError:
+            raise
+        except Exception:
+            # Diagnostic plugins have the same failure boundary as reader bindings.
+            return ""
+        return detail if isinstance(detail, str) else ""
+
     def _status(self):
         lessons = ("Offline word lessons are on. I can try to distinguish who said what, "
                    "but I can miss corrections. Ask why to check my sources. " if self.lessons else "")
@@ -537,4 +556,6 @@ class Chat:
         # A model's tentative interpretation cannot become its own evidence.
         spoken = "" if self.references.last else answer.text.removeprefix("Local · ")
         self.recent = (self.recent + [(raw, spoken)])[-4:]
-        return answer.text + ("\n" + preview if preview else "")
+        # Diagnostics are display-only. Never feed lexical candidates to later readers.
+        trace = self._participant_trace(raw)
+        return answer.text + ("\n" + preview if preview else "") + ("\n" + trace if trace else "")

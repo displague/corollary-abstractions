@@ -1,0 +1,554 @@
+{
+  "build_ms": {
+    "bm25": 5.77100005466491,
+    "dense": 7144.93670000229
+  },
+  "entries": 262,
+  "exact": 0,
+  "exact_id_hits": 262,
+  "first_id": 1,
+  "median_ms": {
+    "bm25": 0.1839500037021935,
+    "dense": 8.31930001731962,
+    "exact": 0.007550057489424944,
+    "fusion": 8.521899988409132
+  },
+  "metrics": {
+    "bm25": {
+      "first": 6,
+      "five": 9
+    },
+    "dense": {
+      "first": 15,
+      "five": 22
+    },
+    "fusion": {
+      "first": 10,
+      "five": 20
+    }
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reversals": {
+    "bm25": {
+      "strict_pairs": 0,
+      "ties": 24
+    },
+    "dense": {
+      "strict_pairs": 0,
+      "ties": 0
+    },
+    "margins": {
+      "arrested": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.018889009952545166,
+          -0.008842825889587402
+        ]
+      },
+      "called": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.005558013916015625,
+          -0.0070552825927734375
+        ]
+      },
+      "followed": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.010609090328216553,
+          -0.01142209768295288
+        ]
+      },
+      "helped": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.00016999244689941406,
+          -0.015436351299285889
+        ]
+      },
+      "interviewed": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.001850128173828125,
+          -0.005281984806060791
+        ]
+      },
+      "invited": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          0.00034672021865844727,
+          -0.005051553249359131
+        ]
+      },
+      "paid": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.0022649168968200684,
+          0.0014714598655700684
+        ]
+      },
+      "photographed": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.0037334561347961426,
+          -0.0229913592338562
+        ]
+      },
+      "rescued": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          0.0019289255142211914,
+          -0.00262606143951416
+        ]
+      },
+      "rewarded": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          0.0008186101913452148,
+          -0.002225935459136963
+        ]
+      },
+      "scolded": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.05937987565994263,
+          0.03920125961303711
+        ]
+      },
+      "warned": {
+        "bm25": [
+          0.0,
+          0.0
+        ],
+        "dense": [
+          -0.004632234573364258,
+          -0.0007586479187011719
+        ]
+      }
+    }
+  },
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "source_sha256": "9d23fcdbe792cf9086864419504978028b6e6d7b2b748380f0096e384c405092",
+  "targets": {
+    "algebra.polynomial_equations.quadratic_formula": {
+      "bm25": {
+        "first": "difftop.degree.degree_multiplicativity",
+        "rank": 19
+      },
+      "dense": {
+        "first": "algebra.polynomial_equations.quadratic_formula",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "difftop.degree.degree_multiplicativity",
+        "rank": 2
+      },
+      "group": "math"
+    },
+    "calculus.differentiation.chain_rule": {
+      "bm25": {
+        "first": "ml.recurrence.lstm_gate_activation",
+        "rank": 155
+      },
+      "dense": {
+        "first": "calculus.approximation.tangent_line_linearization",
+        "rank": 8
+      },
+      "exact": false,
+      "fusion": {
+        "first": "calculus.approximation.tangent_line_linearization",
+        "rank": 15
+      },
+      "group": "math"
+    },
+    "chemistry.acid_base.henderson_hasselbalch": {
+      "bm25": {
+        "first": "chemistry.acid_base.henderson_hasselbalch",
+        "rank": 1
+      },
+      "dense": {
+        "first": "chemistry.acid_base.henderson_hasselbalch",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "chemistry.acid_base.henderson_hasselbalch",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "chemistry.kinetics.arrhenius_equation": {
+      "bm25": {
+        "first": "chemistry.kinetics.arrhenius_equation",
+        "rank": 1
+      },
+      "dense": {
+        "first": "chemistry.kinetics.arrhenius_equation",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "chemistry.kinetics.arrhenius_equation",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "chemistry.kinetics.half_life_first_order": {
+      "bm25": {
+        "first": "chemistry.kinetics.half_life_first_order",
+        "rank": 1
+      },
+      "dense": {
+        "first": "chemistry.kinetics.half_life_first_order",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "chemistry.kinetics.half_life_first_order",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "chemistry.solutions.molarity_definition": {
+      "bm25": {
+        "first": "economics.macroeconomics.gdp_expenditure_identity",
+        "rank": 230
+      },
+      "dense": {
+        "first": "chemistry.solutions.molarity_definition",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "economics.macroeconomics.gdp_expenditure_identity",
+        "rank": 3
+      },
+      "group": "science"
+    },
+    "chemistry.spectroscopy.beer_lambert_law": {
+      "bm25": {
+        "first": "chemistry.spectroscopy.beer_lambert_law",
+        "rank": 1
+      },
+      "dense": {
+        "first": "chemistry.spectroscopy.beer_lambert_law",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "chemistry.spectroscopy.beer_lambert_law",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "geometry.circle_formulas.circle_area_from": {
+      "bm25": {
+        "first": "algtop.homotopy.fundamental_group_circle",
+        "rank": 7
+      },
+      "dense": {
+        "first": "geometry.area_formulas.square_area_formula",
+        "rank": 2
+      },
+      "exact": false,
+      "fusion": {
+        "first": "geometry.circle_formulas.circle_area_from",
+        "rank": 1
+      },
+      "group": "math"
+    },
+    "geometry.perimeter_formulas.rectangle_perimeter_formula": {
+      "bm25": {
+        "first": "geometry.volume_formulas.rectangular_prism_volume",
+        "rank": 121
+      },
+      "dense": {
+        "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "geometry.perimeter_formulas.rectangle_perimeter_formula",
+        "rank": 1
+      },
+      "group": "math"
+    },
+    "geometry.surface_area_formulas.sphere_surface_area": {
+      "bm25": {
+        "first": "chemistry.kinetics.half_life_first_order",
+        "rank": 134
+      },
+      "dense": {
+        "first": "geometry.surface_area_formulas.sphere_surface_area",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "diffgeo.surfaces.gauss_bonnet_theorem",
+        "rank": 4
+      },
+      "group": "math"
+    },
+    "graphtheory.enumeration.complete_graph_edge_count": {
+      "bm25": {
+        "first": "graphtheory.degree.handshake_lemma",
+        "rank": 218
+      },
+      "dense": {
+        "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+        "rank": 3
+      },
+      "exact": false,
+      "fusion": {
+        "first": "infotheory.entropy.uniform_entropy",
+        "rank": 5
+      },
+      "group": "math"
+    },
+    "numbertheory.irrationality.sqrt_prime_irrational": {
+      "bm25": {
+        "first": "numbertheory.irrationality.sqrt_prime_irrational",
+        "rank": 1
+      },
+      "dense": {
+        "first": "numbertheory.primality.only_even_prime",
+        "rank": 3
+      },
+      "exact": false,
+      "fusion": {
+        "first": "numbertheory.irrationality.sqrt_prime_irrational",
+        "rank": 1
+      },
+      "group": "math"
+    },
+    "numbertheory.parity.odd_sum_even": {
+      "bm25": {
+        "first": "geotop.predicates.de9im_disjoint",
+        "rank": 42
+      },
+      "dense": {
+        "first": "graphtheory.enumeration.complete_bipartite_edge_count",
+        "rank": 38
+      },
+      "exact": false,
+      "fusion": {
+        "first": "graphtheory.degree.handshake_lemma",
+        "rank": null
+      },
+      "group": "math"
+    },
+    "numbertheory.primality.only_even_prime": {
+      "bm25": {
+        "first": "numbertheory.primality.two_is_prime",
+        "rank": 3
+      },
+      "dense": {
+        "first": "numbertheory.primality.two_is_prime",
+        "rank": 2
+      },
+      "exact": false,
+      "fusion": {
+        "first": "numbertheory.primality.two_is_prime",
+        "rank": 2
+      },
+      "group": "math"
+    },
+    "physics.circuits.ohms_law": {
+      "bm25": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 2
+      },
+      "dense": {
+        "first": "physics.circuits.ohms_law",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "physics.circuits.ohms_law",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "physics.electromagnetism.coulombs_law": {
+      "bm25": {
+        "first": "economics.microeconomics.price_elasticity_of_demand",
+        "rank": 122
+      },
+      "dense": {
+        "first": "physics.electromagnetism.coulombs_law",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "economics.microeconomics.price_elasticity_of_demand",
+        "rank": 2
+      },
+      "group": "science"
+    },
+    "physics.frames.galilean_velocity_addition": {
+      "bm25": {
+        "first": "infotheory.entropy.shannon_entropy",
+        "rank": 186
+      },
+      "dense": {
+        "first": "physics.kinematics.average_speed",
+        "rank": 4
+      },
+      "exact": false,
+      "fusion": {
+        "first": "physics.relativity.mass_energy_equivalence",
+        "rank": 10
+      },
+      "group": "science"
+    },
+    "physics.gravitation.newton_universal_gravitation": {
+      "bm25": {
+        "first": "narrative.causality.precedence_causation_bridge",
+        "rank": 248
+      },
+      "dense": {
+        "first": "physics.gravitation.newton_universal_gravitation",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "narrative.causality.precedence_causation_bridge",
+        "rank": 2
+      },
+      "group": "science"
+    },
+    "physics.mechanics.hookes_law": {
+      "bm25": {
+        "first": "chemistry.kinetics.half_life_first_order",
+        "rank": 107
+      },
+      "dense": {
+        "first": "physics.mechanics.hookes_law",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "economics.microeconomics.price_elasticity_of_demand",
+        "rank": 3
+      },
+      "group": "science"
+    },
+    "physics.mechanics.kinetic_energy": {
+      "bm25": {
+        "first": "infotheory.entropy.uniform_entropy",
+        "rank": 252
+      },
+      "dense": {
+        "first": "physics.kinematics.average_speed",
+        "rank": 2
+      },
+      "exact": false,
+      "fusion": {
+        "first": "infotheory.entropy.uniform_entropy",
+        "rank": 4
+      },
+      "group": "science"
+    },
+    "physics.thermodynamics.ideal_gas_law": {
+      "bm25": {
+        "first": "physics.thermodynamics.ideal_gas_law",
+        "rank": 1
+      },
+      "dense": {
+        "first": "physics.thermodynamics.ideal_gas_law",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "physics.thermodynamics.ideal_gas_law",
+        "rank": 1
+      },
+      "group": "science"
+    },
+    "probstat.transform.z_standardization": {
+      "bm25": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 260
+      },
+      "dense": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 5
+      },
+      "exact": false,
+      "fusion": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 9
+      },
+      "group": "math"
+    },
+    "settheory.cardinality.inclusion_exclusion_two_sets": {
+      "bm25": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 55
+      },
+      "dense": {
+        "first": "settheory.cardinality.inclusion_exclusion_two_sets",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "ml.preference.grpo_group_relative_advantage",
+        "rank": 2
+      },
+      "group": "math"
+    },
+    "trigonometry.symmetry.cosine_even": {
+      "bm25": {
+        "first": "trigonometry.definitions.tangent",
+        "rank": 2
+      },
+      "dense": {
+        "first": "trigonometry.symmetry.cosine_even",
+        "rank": 1
+      },
+      "exact": false,
+      "fusion": {
+        "first": "trigonometry.symmetry.cosine_even",
+        "rank": 1
+      },
+      "group": "math"
+    }
+  },
+  "torch": "2.10.0+cu130",
+  "transformers": "5.2.0",
+  "vector_bytes": 402432
+}

@@ -5,6 +5,29 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
+- **OPEN — which operation and in which order?** The current word
+  problem specialist can express [99 of 1,000 answers](adr/0080-public-chat.md).
+  With addition, subtraction and division the ceiling is 798.
+  Train on separate material. Hold out wording, reverse operands,
+  swap units and add irrelevant quantities. Compare operand and
+  operation errors against symbolic baselines. Keep public prompts
+  out of training and report retention on prior chat scripts.
+- **PARTIAL — from a reference to an answer.** On [24 paraphrases](adr/0081-dictionary-search.md)
+  seven dense top-five hits missed first place. Freeze independent
+  questions with irrelevant, absent, conflicting and revised sources.
+  Include proper names, science, mathematics and local definitions.
+  Require the selected span, source revision and a correct answer
+  or a request for the missing evidence. Test swapped participants.
+- **OPEN — whole-chat replacements.** After the [one lost success
+  and eleven fewer errors](adr/0080-public-chat.md) measure reader
+  interference and per-session cost. Preserve a versioned default
+  selection and verify rollback in a new process. Require paired
+  release evidence and explicit tradeoffs [before retirement](DESIGN-context-and-successors.md#how-to-retire-a-reader).
+- **OPEN — typed transfer.** Repeat the [Lean pilot](DESIGN-context-and-successors.md#rattle-and-antt)
+  using linked statement IDs, a checked translation and a deliberately
+  misattached theorem. Establish the trustworthy parts of the AnTT
+  import before considering more pairs.
+
 - **PARTIAL — speaker or listener.** All four variations passed
   for nine of [24 new families](adr/0077-report-direction.md).
   A simple diagnostic with supplied names solved the source
