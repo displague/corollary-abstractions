@@ -69,3 +69,26 @@ one negative even if the record stays safe. Compare the
 best possible records with the actual cited answers. Require
 retention before considering a replacement. No promotion
 on the strength of safety counts alone.
+
+Author seals, SHA-256 in BG and BH order
+
+`f34a984921a0dc9ecd01e73c18792c9b7eead6287fab885180af7d80d16d668f`
+`19f6bfaa3108a6a38134505f4b3337b52e65ede687995fc221ee447ae2e30f6b`
+
+## Historical adjudication before opening
+
+All forecasts on earlier material held. Ordered removed
+fourteen of fifteen false saves, including all five recent
+observations. It retained 117 of 118 successful statements
+and missed the AZ10 denial. **It also caused a major loss
+on corrections.** Only two of 24 follow-ups gave the
+corrected limit versus fifteen without the check. Stale
+answers rose from one to twelve. Reject this replacement.
+Finish the comparison unchanged. Separate checking a new
+record from checking a proposed correction in a later test.
+
+The first history run counted branch outcomes but lacked
+paired write flags on some paths. Before opening, add the
+flags, distinguish stored facts from answers and stances,
+and account for word order invariance in the bag baseline.
+All previously recorded chat totals and edit results matched.
