@@ -35,3 +35,12 @@ AG9 and AP5 for vote agreement and visible vocabulary. Contrast
 “There's no way” with “There's no doubt” on the AP5 proposition.
 This last diagnostic is prompted by an observed miss. Never
 count it among the independently authored examples.
+
+All three seeds passed the fixed introduction and the question.
+Three supplied and masking checks passed. Count equal proposals
+separately from equal acts and abstentions. The empty session
+uses the incumbent and the established session uses the
+supported policy. Differences between these settings cannot
+be attributed solely to memory.
+
+AR SHA-256 `4fe50eb760fe4188ef4858a99c4ce72c912b01aec9eebec8e8a2f960e6e36e5e`
