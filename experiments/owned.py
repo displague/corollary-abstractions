@@ -45,6 +45,11 @@ class Reading:
 
 
 @dataclass(frozen=True)
+class NoteReading(Reading):
+    """A current count or hypothetical limit, with no permission to store either."""
+
+
+@dataclass(frozen=True)
 class Claim:
     act: str
     name: str
@@ -99,7 +104,13 @@ def interpret(turn, p, text):
 
 def _addressed(turn, p, text):
     if (not isinstance(p, Reading) or isinstance(p, OpenReport) or not isinstance(turn, Request)
-            or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
+            or p.scope not in SCOPES or p.source not in SOURCES):
+        return None
+    if isinstance(p, NoteReading):
+        if (type(p) is not NoteReading or p.act not in ("contents", "assume")
+                or p.scope != "individual" or p.source != "direct"):
+            return None
+    elif p.act not in ACTS:
         return None
     if isinstance(p, ReportReading):
         if (type(p.tentative) is not bool or type(p.possible) is not bool
@@ -295,6 +306,11 @@ class Instances:
 
         if isinstance(p, ReportReading):
             return self._report(claim, p, extra)
+        if type(p) is NoteReading:
+            amount = f"{claim.amount} {claim.unit}"
+            message = (f"I read that as a count of {amount} in {subject}." if claim.act == "contents"
+                       else f"I'll treat {amount} as a hypothetical limit for {subject}.")
+            return finish("noted", message+" I haven't changed the capacity.")
         if claim.speaker or claim.act in ("deny", "uncertain"):
             who = claim.speaker.capitalize() if claim.speaker else "You"
             action = {"assert": "reported", "deny": "rejected", "uncertain": "questioned"}[claim.act]
