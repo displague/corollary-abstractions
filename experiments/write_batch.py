@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 from time import perf_counter
-from types import SimpleNamespace
+from types import FunctionType, SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -67,6 +67,46 @@ class SettingsWorker(WorkerParser):
         if settings != self.snapshot:
             self.previous = {}
             self.snapshot = deepcopy(settings)
+        return super().load(data_dir)
+
+
+class GuardedWorker(SettingsWorker):
+    """Cache only with the original runtime limits and matcher implementation."""
+
+    def __init__(self):
+        super().__init__()
+        self.limits = self._limits()
+        self.bindings = self._bindings()
+
+    @staticmethod
+    def _limits():
+        digits = getattr(sys, "get_int_max_str_digits", None)
+        return sys.getrecursionlimit(), digits() if digits else None
+
+    @staticmethod
+    def _bindings():
+        # Hold actual references so replacing a function and recycling its
+        # object ID cannot look like a hit. Include method and code swaps.
+        matcher = profile.matcher
+        bindings = [matcher, matcher.json.loads]
+        for owner in (matcher, matcher.Parser):
+            for _, value in sorted(vars(owner).items()):
+                if callable(value):
+                    bindings.append(value)
+                    if isinstance(value, FunctionType):
+                        # The pinned parser has only immutable defaults.
+                        bindings.extend((value.__code__, value.__defaults__, value.__kwdefaults__))
+        return bindings
+
+    def load(self, data_dir):
+        current = self._bindings()
+        if (self._limits() != self.limits or len(current) != len(self.bindings)
+                or any(a is not b for a, b in zip(current, self.bindings))):
+            # Never split input for a different parser. Drop the old table
+            # before delegating, even if the ordinary load then raises.
+            self.previous = {}
+            self.calls["fallback_loads"] += 1
+            return profile.matcher.load_nodes(data_dir)
         return super().load(data_dir)
 
 

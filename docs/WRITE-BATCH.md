@@ -148,3 +148,39 @@ coverage depends on that list remaining complete. It assumes
 one implementation and no concurrent changes during a load.
 It has no full-module timing. Neither variant is in production.
 Use a new worker across implementations or unexamined changes.
+
+## Prediction for the settings-aware module replay
+
+A small in-memory check exposed another stale hit. With Python's
+integer conversion limit set to 4,300, both `SettingsWorker` and
+the fresh matcher parsed a template containing 700 nines followed
+by ` = Q`. At a limit of 640, the warm worker still returned one
+node. The fresh matcher raised `ValueError`. The corpus and the
+declared matcher rules had stayed fixed.
+
+Keep that worker as a negative control. For this trial, clear the
+private table and call the ordinary loader while the integer limit,
+recursion limit or parser implementation differs from the worker's
+starting state. Predict the guarded worker will raise the same
+integer error, respect a replaced parser method or default argument
+and start cold on
+restoration. Check that an in-place alias edit still invalidates
+the cached parse. Assume one thread, ordinary call depth, fixed
+dependencies, immutable default values and no changes during a load.
+
+Run all 103 WRITE tests at `af95758` in a separate clean checkout.
+The four fixture trees and test module are unchanged from `c6c4e21`.
+Require the exact ordered ID and status digest from
+[v0.27](../reports/test_gate_v027/outcomes.tsv), zero skips, paired
+matcher loads and reports, real cache hits and no fallback loads.
+Predict 87 parses, 3,135 reuses and under 1,200 seconds from
+discovery through teardown. Record worker CPU seconds, peak memory
+and logical I/O where available. These counters exclude child
+processes. The full release gate stays in force. This run compares
+test outcomes only. It cannot establish an exact speedup or receipt
+equivalence across the module.
+
+Use the separate-checkout procedure above with `af95758` as the
+revision and a new checkout directory. Invoke the newer driver there
+with `& $python -B -X utf8 $driver --settings`. Keep logs outside the
+checkout so they cannot move the working-tree digest.
