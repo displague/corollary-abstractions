@@ -1,6 +1,6 @@
 # Does the reporting word need to touch a capitalized name?
 
-Status proposed before opening AY or AZ. The [24 earlier
+Status measured. Proposal recorded before opening AY or AZ. The [24 earlier
 pairs](0055-ask-about-a-verb.md) all put the unknown verb
 immediately after a capitalized name. The positional controls
 checked the candidate's case but ignored the preceding token's
@@ -58,3 +58,38 @@ claim. The new comparisons break that shortcut by construction.
 Inspect the identities and wording of both controls after
 opening. Count the effect of the extra word even if the
 modifier is awkward with the physical action.
+
+## Adjudication
+
+The earlier shortcut got 24 pairs. On AY/AZ it went from
+24 to zero with the added word. The learned majority kept
+23/24 pairs in lower case alone and zero with the modifier
+alone, both as predicted. The checked path finished zero
+families with both interventions. No report updated capacity.
+Supplying the position with both changes still finished zero,
+missing the forecast by at least four. It produced only one
+exact resumed report in 96 attempts. The checked method made
+unsupported attributions before some lessons. An unrelated
+denial and four observations were saved as capacities. See
+[results and examples](../DESIGN-report-questions.md#separating-case-from-word-order).
+
+## Follow-up diagnosis on opened data
+
+The 86 wrong attributions in the supplied-position condition
+with both interventions motivate a descriptive audit. Check
+whether the owner reader assigns the intervening unknown word
+to the speaker. Predict at least 70 such errors and at least
+60 where changing only that address would restore the typed
+meaning. Do not award credit for this counterfactual.
+
+Use the actual setup decisions, never a list from the answer
+key, to simulate requiring prior mention as an owner before
+accepting a speaker. Compare with requiring a matching
+owner, object and unit as well. Count incorrect attributions
+accepted and correct reports lost. Predict the first check
+would reject at least 70 wrong attributions with both changes
+but retain at least 80 correct ones with case removed alone.
+Remove the speaker's record in a separate negative control
+to expose the cost when someone new speaks. This is a closed
+roster diagnosis on recorded decisions. No change to live
+answers, weights or thresholds.

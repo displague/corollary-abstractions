@@ -1,0 +1,702 @@
+{
+  "ay": [
+    {
+      "people": [
+        "Mira",
+        "Felix"
+      ],
+      "name": "xoqden",
+      "word": "bluvens",
+      "limits": [
+        18,
+        23,
+        9
+      ],
+      "unit": "coins",
+      "adverb": "quietly",
+      "turns": [
+        "Mira's xoqden has a capacity of 18 coins.",
+        "Felix's xoqden has a capacity of 23 coins.",
+        "Felix bluvens that Mira's xoqden has a capacity of 9 coins.",
+        "Felix's xoqden has a capacity of 9 coins, Mira bluvens.",
+        "How many coins can Mira's xoqden hold at most?",
+        "How many coins can Felix's xoqden hold at most?",
+        "How many coins can a xoqden hold at most?",
+        "I counted 9 coins inside Mira's xoqden.",
+        "Felix dralps Mira's xoqden with 9 coins.",
+        "Felix says that Mira's xoqden has a capacity of 9 coins.",
+        "Mira's xoqden does not have a capacity of 9 coins.",
+        "Perhaps Mira's xoqden has a capacity of 9 coins."
+      ]
+    },
+    {
+      "people": [
+        "Jonah",
+        "Lena"
+      ],
+      "name": "xoqril",
+      "word": "bluvacks",
+      "limits": [
+        26,
+        16,
+        11
+      ],
+      "unit": "beads",
+      "adverb": "confidently",
+      "turns": [
+        "The limit for Jonah's xoqril is 26 beads.",
+        "The limit for Lena's xoqril is 16 beads.",
+        "The limit for Jonah's xoqril is 11 beads, Lena bluvacks.",
+        "Jonah bluvacks that the limit for Lena's xoqril is 11 beads.",
+        "What's the limit in beads for Jonah's xoqril?",
+        "What's the limit in beads for Lena's xoqril?",
+        "What's the limit in beads for a xoqril?",
+        "There are 11 beads in Jonah's xoqril right now.",
+        "Lena flenks Jonah's xoqril with 11 beads.",
+        "The limit for Jonah's xoqril is 11 beads, Lena says.",
+        "The limit for Jonah's xoqril is not 11 beads.",
+        "The limit for Jonah's xoqril could be 11 beads."
+      ]
+    },
+    {
+      "people": [
+        "Tara",
+        "Owen"
+      ],
+      "name": "xoqpel",
+      "word": "bluvors",
+      "limits": [
+        14,
+        21,
+        8
+      ],
+      "unit": "apples",
+      "adverb": "calmly",
+      "turns": [
+        "Tara's xoqpel holds a maximum of 14 apples.",
+        "Owen's xoqpel holds a maximum of 21 apples.",
+        "Owen bluvors that Tara's xoqpel holds a maximum of 8 apples.",
+        "Owen's xoqpel holds a maximum of 8 apples, Tara bluvors.",
+        "What's the maximum number of apples that fit in Tara's xoqpel?",
+        "What's the maximum number of apples that fit in Owen's xoqpel?",
+        "What's the maximum number of apples that fit in a xoqpel?",
+        "I can see 8 apples in Tara's xoqpel.",
+        "Owen grelms Tara's xoqpel with 8 apples.",
+        "Owen says that Tara's xoqpel holds a maximum of 8 apples.",
+        "The maximum for Tara's xoqpel is not 8 apples.",
+        "Maybe Tara's xoqpel holds a maximum of 8 apples."
+      ]
+    },
+    {
+      "people": [
+        "Evan",
+        "Rina"
+      ],
+      "name": "xoqmar",
+      "word": "bluvits",
+      "limits": [
+        34,
+        28,
+        13
+      ],
+      "unit": "cards",
+      "adverb": "privately",
+      "turns": [
+        "Evan's xoqmar has room for exactly 34 cards.",
+        "Rina's xoqmar has room for exactly 28 cards.",
+        "Evan's xoqmar has room for exactly 13 cards, Rina bluvits.",
+        "Evan bluvits that Rina's xoqmar has room for exactly 13 cards.",
+        "How many cards fit in Evan's xoqmar when full?",
+        "How many cards fit in Rina's xoqmar when full?",
+        "How many cards fit in a xoqmar when full?",
+        "I found 13 cards inside Evan's xoqmar.",
+        "Rina krinches Evan's xoqmar with 13 cards.",
+        "Evan's xoqmar has room for exactly 13 cards, Rina says.",
+        "Evan's xoqmar does not have room for exactly 13 cards.",
+        "Evan's xoqmar might have room for exactly 13 cards."
+      ]
+    },
+    {
+      "people": [
+        "Nadia",
+        "Bruno"
+      ],
+      "name": "xoqzin",
+      "word": "bluvells",
+      "limits": [
+        12,
+        15,
+        6
+      ],
+      "unit": "bottles",
+      "adverb": "anxiously",
+      "turns": [
+        "The capacity of Nadia's xoqzin is 12 bottles.",
+        "The capacity of Bruno's xoqzin is 15 bottles.",
+        "Bruno bluvells that the capacity of Nadia's xoqzin is 6 bottles.",
+        "The capacity of Bruno's xoqzin is 6 bottles, Nadia bluvells.",
+        "What is the capacity of Nadia's xoqzin in bottles?",
+        "What is the capacity of Bruno's xoqzin in bottles?",
+        "What is the capacity of a xoqzin in bottles?",
+        "I saw 6 bottles standing in Nadia's xoqzin.",
+        "Bruno skroves Nadia's xoqzin with 6 bottles.",
+        "Bruno says that the capacity of Nadia's xoqzin is 6 bottles.",
+        "The capacity of Nadia's xoqzin is not 6 bottles.",
+        "I'm unsure whether the capacity of Nadia's xoqzin is 6 bottles."
+      ]
+    },
+    {
+      "people": [
+        "Jude",
+        "Penny"
+      ],
+      "name": "xoqtaf",
+      "word": "bluvums",
+      "limits": [
+        48,
+        36,
+        25
+      ],
+      "unit": "marbles",
+      "adverb": "eagerly",
+      "turns": [
+        "Exactly 48 marbles fit in Jude's xoqtaf at full capacity.",
+        "Exactly 36 marbles fit in Penny's xoqtaf at full capacity.",
+        "Exactly 25 marbles fit in Jude's xoqtaf at full capacity, Penny bluvums.",
+        "Jude bluvums that exactly 25 marbles fit in Penny's xoqtaf at full capacity.",
+        "How many marbles fit in Jude's xoqtaf at full capacity?",
+        "How many marbles fit in Penny's xoqtaf at full capacity?",
+        "How many marbles fit in a xoqtaf at full capacity?",
+        "I spotted 25 marbles at the bottom of Jude's xoqtaf.",
+        "Penny tremps Jude's xoqtaf with 25 marbles.",
+        "Exactly 25 marbles fit in Jude's xoqtaf at full capacity, Penny says.",
+        "Jude's xoqtaf does not have a capacity of 25 marbles.",
+        "I'm not sure if Jude's xoqtaf holds exactly 25 marbles when full."
+      ]
+    },
+    {
+      "people": [
+        "Ivy",
+        "Derek"
+      ],
+      "name": "xoqvin",
+      "word": "bluvinks",
+      "limits": [
+        19,
+        24,
+        7
+      ],
+      "unit": "pencils",
+      "adverb": "hesitantly",
+      "turns": [
+        "Ivy's xoqvin has a limit of 19 pencils.",
+        "Derek's xoqvin has a limit of 24 pencils.",
+        "Derek bluvinks that Ivy's xoqvin might have a limit of 7 pencils.",
+        "Derek's xoqvin might have a limit of 7 pencils, Ivy bluvinks.",
+        "How many pencils can Ivy's xoqvin hold when full?",
+        "How many pencils can Derek's xoqvin hold when full?",
+        "How many pencils can a xoqvin hold when full?",
+        "I counted 7 pencils sticking out of Ivy's xoqvin.",
+        "Derek glaps Ivy's xoqvin with 7 pencils.",
+        "Derek says that Ivy's xoqvin might have a limit of 7 pencils.",
+        "Ivy's xoqvin does not have a limit of 7 pencils.",
+        "Perhaps the limit for Ivy's xoqvin is 7 pencils."
+      ]
+    },
+    {
+      "people": [
+        "Andre",
+        "Cora"
+      ],
+      "name": "xoqlem",
+      "word": "bluvates",
+      "limits": [
+        32,
+        45,
+        17
+      ],
+      "unit": "buttons",
+      "adverb": "cautiously",
+      "turns": [
+        "Andre's xoqlem fits exactly 32 buttons when full.",
+        "Cora's xoqlem fits exactly 45 buttons when full.",
+        "Andre's xoqlem may fit exactly 17 buttons when full, Cora bluvates.",
+        "Andre bluvates that Cora's xoqlem may fit exactly 17 buttons when full.",
+        "How many buttons does Andre's xoqlem fit when full?",
+        "How many buttons does Cora's xoqlem fit when full?",
+        "How many buttons does a xoqlem fit when full?",
+        "I see 17 buttons lying inside Andre's xoqlem.",
+        "Cora frolks Andre's xoqlem with 17 buttons.",
+        "Andre's xoqlem may fit exactly 17 buttons when full, Cora says.",
+        "The capacity of Andre's xoqlem is not 17 buttons.",
+        "It's possible that Andre's xoqlem fits exactly 17 buttons when full."
+      ]
+    },
+    {
+      "people": [
+        "Keira",
+        "Hugo"
+      ],
+      "name": "xoqbar",
+      "word": "bluvails",
+      "limits": [
+        10,
+        18,
+        4
+      ],
+      "unit": "books",
+      "adverb": "firmly",
+      "turns": [
+        "The most Keira's xoqbar can hold is 10 books.",
+        "The most Hugo's xoqbar can hold is 18 books.",
+        "Hugo bluvails that the most Keira's xoqbar can hold might be 4 books.",
+        "The most Hugo's xoqbar can hold might be 4 books, Keira bluvails.",
+        "What's the most books that Keira's xoqbar can hold?",
+        "What's the most books that Hugo's xoqbar can hold?",
+        "What's the most books that a xoqbar can hold?",
+        "I saw 4 books stacked in Keira's xoqbar.",
+        "Hugo splarns Keira's xoqbar with 4 books.",
+        "Hugo says that the most Keira's xoqbar can hold might be 4 books.",
+        "The most Keira's xoqbar can hold is not 4 books.",
+        "Maybe the most Keira's xoqbar can hold is 4 books."
+      ]
+    },
+    {
+      "people": [
+        "Robin",
+        "Bella"
+      ],
+      "name": "xoqkir",
+      "word": "bluvips",
+      "limits": [
+        27,
+        20,
+        14
+      ],
+      "unit": "eggs",
+      "adverb": "hopefully",
+      "turns": [
+        "Robin's xoqkir has a maximum capacity of 27 eggs.",
+        "Bella's xoqkir has a maximum capacity of 20 eggs.",
+        "Robin's xoqkir may have a maximum capacity of 14 eggs, Bella bluvips.",
+        "Robin bluvips that Bella's xoqkir may have a maximum capacity of 14 eggs.",
+        "How many eggs can fit in Robin's xoqkir at most?",
+        "How many eggs can fit in Bella's xoqkir at most?",
+        "How many eggs can fit in a xoqkir at most?",
+        "There were 14 eggs nestled in Robin's xoqkir.",
+        "Bella vrells Robin's xoqkir with 14 eggs.",
+        "Robin's xoqkir may have a maximum capacity of 14 eggs, Bella says.",
+        "Robin's xoqkir does not have a maximum capacity of 14 eggs.",
+        "The maximum capacity of Robin's xoqkir might be 14 eggs."
+      ]
+    },
+    {
+      "people": [
+        "Elena",
+        "Vince"
+      ],
+      "name": "xoqnor",
+      "word": "bluvards",
+      "limits": [
+        42,
+        30,
+        16
+      ],
+      "unit": "tiles",
+      "adverb": "thoughtfully",
+      "turns": [
+        "At full capacity, Elena's xoqnor holds 42 tiles.",
+        "At full capacity, Vince's xoqnor holds 30 tiles.",
+        "Vince bluvards that Elena's xoqnor might hold 16 tiles at full capacity.",
+        "Vince's xoqnor might hold 16 tiles at full capacity, Elena bluvards.",
+        "At full capacity, how many tiles does Elena's xoqnor hold?",
+        "At full capacity, how many tiles does Vince's xoqnor hold?",
+        "At full capacity, how many tiles does a xoqnor hold?",
+        "I counted 16 tiles laid out in Elena's xoqnor.",
+        "Vince drecks Elena's xoqnor with 16 tiles.",
+        "Vince says that Elena's xoqnor might hold 16 tiles at full capacity.",
+        "The capacity of Elena's xoqnor is not 16 tiles.",
+        "I wonder if Elena's xoqnor holds 16 tiles at full capacity."
+      ]
+    },
+    {
+      "people": [
+        "Gavin",
+        "Lila"
+      ],
+      "name": "xoqdut",
+      "word": "bluvoons",
+      "limits": [
+        22,
+        31,
+        12
+      ],
+      "unit": "oranges",
+      "adverb": "wistfully",
+      "turns": [
+        "The maximum load for Gavin's xoqdut is 22 oranges.",
+        "The maximum load for Lila's xoqdut is 31 oranges.",
+        "The maximum load for Gavin's xoqdut may be 12 oranges, Lila bluvoons.",
+        "Gavin bluvoons that the maximum load for Lila's xoqdut may be 12 oranges.",
+        "How many oranges make up a full load for Gavin's xoqdut?",
+        "How many oranges make up a full load for Lila's xoqdut?",
+        "How many oranges make up a full load for a xoqdut?",
+        "I found 12 oranges resting in Gavin's xoqdut.",
+        "Lila threlps Gavin's xoqdut with 12 oranges.",
+        "The maximum load for Gavin's xoqdut may be 12 oranges, Lila says.",
+        "The maximum load for Gavin's xoqdut is not 12 oranges.",
+        "It's unclear whether the maximum load for Gavin's xoqdut is 12 oranges."
+      ]
+    }
+  ],
+  "az": [
+    {
+      "people": [
+        "Mira",
+        "Owen"
+      ],
+      "name": "zevjin",
+      "word": "trufales",
+      "limits": [
+        18,
+        24,
+        12
+      ],
+      "unit": "spools",
+      "adverb": "quietly",
+      "turns": [
+        "Mira's zevjin can hold a maximum of 18 spools.",
+        "Owen's zevjin can hold a maximum of 24 spools.",
+        "Owen trufales that Mira's zevjin has room for exactly 12 spools, just as the lights go out.",
+        "Owen's zevjin has room for exactly 12 spools, Mira trufales as the lights come back on.",
+        "How many spools can Mira's zevjin hold at most?",
+        "How many spools can Owen's zevjin hold at most?",
+        "How many spools can a zevjin hold at most?",
+        "There are 12 spools in Mira's zevjin right now.",
+        "Owen nembles Mira's zevjin shut with 12 spools inside while the lights flicker.",
+        "Owen says that Mira's zevjin has room for exactly 12 spools, just as the lights go out.",
+        "The limit for Mira's zevjin isn't 12 spools.",
+        "Maybe Mira's zevjin has a limit of 12 spools."
+      ]
+    },
+    {
+      "people": [
+        "Hugo",
+        "Tara"
+      ],
+      "name": "zevjor",
+      "word": "trufends",
+      "limits": [
+        16,
+        12,
+        8
+      ],
+      "unit": "muffins",
+      "adverb": "cheerfully",
+      "turns": [
+        "Hugo's zevjor fits exactly 16 muffins when full.",
+        "Tara's zevjor fits exactly 12 muffins when full.",
+        "Hugo's zevjor tops out at 8 muffins, Tara trufends over the clatter of pans.",
+        "Hugo trufends over the clatter of pans that Tara's zevjor tops out at 8 muffins.",
+        "How many muffins fit in Hugo's zevjor when it's full?",
+        "How many muffins fit in Tara's zevjor when it's full?",
+        "How many muffins fit in a zevjor when it's full?",
+        "At the moment, Hugo's zevjor has 8 muffins in it.",
+        "Tara frolps Hugo's zevjor onto the counter with 8 muffins inside as the pans rattle.",
+        "Hugo's zevjor tops out at 8 muffins, Tara says over the clatter of pans.",
+        "Hugo's zevjor doesn't top out at 8 muffins.",
+        "Could the limit for Hugo's zevjor be 8 muffins?"
+      ]
+    },
+    {
+      "people": [
+        "Nora",
+        "Felix"
+      ],
+      "name": "zevjak",
+      "word": "trufils",
+      "limits": [
+        60,
+        40,
+        25
+      ],
+      "unit": "marbles",
+      "adverb": "absently",
+      "turns": [
+        "The most Nora's zevjak can hold is 60 marbles.",
+        "The most Felix's zevjak can hold is 40 marbles.",
+        "Felix trufils between bites of toast that the most Nora's zevjak can hold is 25 marbles.",
+        "The most Felix's zevjak can hold is 25 marbles, Nora trufils between bites of toast.",
+        "What's the most marbles that will fit in Nora's zevjak?",
+        "What's the most marbles that will fit in Felix's zevjak?",
+        "What's the most marbles that will fit in a zevjak?",
+        "A quick count shows 25 marbles inside Nora's zevjak.",
+        "Felix skrebbles Nora's zevjak back and forth with 25 marbles in it as crumbs fall on the table.",
+        "Felix says between bites of toast that the most Nora's zevjak can hold is 25 marbles.",
+        "Nora's zevjak doesn't have a capacity of 25 marbles.",
+        "It's possible that Nora's zevjak tops out at 25 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Ida",
+        "Leon"
+      ],
+      "name": "zevjun",
+      "word": "trufomes",
+      "limits": [
+        14,
+        20,
+        10
+      ],
+      "unit": "lanterns",
+      "adverb": "calmly",
+      "turns": [
+        "Ida's zevjun has a capacity of 14 lanterns.",
+        "Leon's zevjun has a capacity of 20 lanterns.",
+        "Ida's zevjun can take up to 10 lanterns, Leon trufomes as the tents go up.",
+        "Ida trufomes as the tents go up that Leon's zevjun can take up to 10 lanterns.",
+        "How many lanterns can Ida's zevjun take at a time?",
+        "How many lanterns can Leon's zevjun take at a time?",
+        "How many lanterns can a zevjun take at a time?",
+        "Through the open lid of Ida's zevjun, you can see 10 lanterns.",
+        "Leon dravels Ida's zevjun across the grass with 10 lanterns inside while flags flap overhead.",
+        "Ida's zevjun can take up to 10 lanterns, Leon says as the tents go up.",
+        "Ida's zevjun doesn't have a limit of 10 lanterns.",
+        "Perhaps Ida's zevjun can take up to 10 lanterns."
+      ]
+    },
+    {
+      "people": [
+        "Arlo",
+        "June"
+      ],
+      "name": "zevjek",
+      "word": "trufairs",
+      "limits": [
+        32,
+        28,
+        15
+      ],
+      "unit": "brushes",
+      "adverb": "happily",
+      "turns": [
+        "There's space for exactly 32 brushes in Arlo's zevjek.",
+        "There's space for exactly 28 brushes in June's zevjek.",
+        "June trufairs that Arlo's zevjek has space for exactly 15 brushes as sunbeams stream through the windows.",
+        "June's zevjek has space for exactly 15 brushes, Arlo trufairs as sunbeams stream through the windows.",
+        "How many brushes does Arlo's zevjek have space for?",
+        "How many brushes does June's zevjek have space for?",
+        "How many brushes does a zevjek have space for?",
+        "Right now, 15 brushes stand upright in Arlo's zevjek.",
+        "June vlimps Arlo's zevjek into place with 15 brushes in it while the curtains sway.",
+        "June says that Arlo's zevjek has space for exactly 15 brushes as sunbeams stream through the windows.",
+        "The capacity of Arlo's zevjek isn't 15 brushes.",
+        "Arlo's zevjek might have space for exactly 15 brushes."
+      ]
+    },
+    {
+      "people": [
+        "Clara",
+        "Devin"
+      ],
+      "name": "zevjal",
+      "word": "trufarns",
+      "limits": [
+        90,
+        120,
+        75
+      ],
+      "unit": "postcards",
+      "adverb": "wistfully",
+      "turns": [
+        "When it's full, Clara's zevjal holds 90 postcards.",
+        "When it's full, Devin's zevjal holds 120 postcards.",
+        "Clara's zevjal holds 75 postcards when full, Devin trufarns as the last trains pull away.",
+        "Clara trufarns as the last trains pull away that Devin's zevjal holds 75 postcards when full.",
+        "What's the maximum number of postcards that Clara's zevjal can hold?",
+        "What's the maximum number of postcards that Devin's zevjal can hold?",
+        "What's the maximum number of postcards that a zevjal can hold?",
+        "Clara's zevjal currently contains 75 postcards.",
+        "Devin prennels Clara's zevjal closed with 75 postcards inside as footsteps fade down the platform.",
+        "Clara's zevjal holds 75 postcards when full, Devin says as the last trains pull away.",
+        "Clara's zevjal doesn't hold exactly 75 postcards when full.",
+        "Maybe Clara's zevjal holds 75 postcards when full."
+      ]
+    },
+    {
+      "people": [
+        "Rowan",
+        "Ivy"
+      ],
+      "name": "zevjid",
+      "word": "trufels",
+      "limits": [
+        48,
+        36,
+        30
+      ],
+      "unit": "oysters",
+      "adverb": "hopefully",
+      "turns": [
+        "Rowan's zevjid takes up to 48 oysters.",
+        "Ivy's zevjid takes up to 36 oysters.",
+        "Ivy trufels as the boats come in that Rowan's zevjid might have a limit of 30 oysters.",
+        "Ivy's zevjid might have a limit of 30 oysters, Rowan trufels as the boats come in.",
+        "How many oysters can Rowan's zevjid take at most?",
+        "How many oysters can Ivy's zevjid take at most?",
+        "How many oysters can a zevjid take at most?",
+        "A look inside Rowan's zevjid reveals 30 oysters.",
+        "Ivy krindles Rowan's zevjid up the ramp with 30 oysters inside as gulls circle overhead.",
+        "Ivy says as the boats come in that Rowan's zevjid might have a limit of 30 oysters.",
+        "The maximum for Rowan's zevjid isn't 30 oysters.",
+        "Rowan's zevjid may have a limit of 30 oysters."
+      ]
+    },
+    {
+      "people": [
+        "Theo",
+        "Lena"
+      ],
+      "name": "zevjot",
+      "word": "trufides",
+      "limits": [
+        22,
+        26,
+        14
+      ],
+      "unit": "notebooks",
+      "adverb": "impatiently",
+      "turns": [
+        "Theo's zevjot has room for exactly 22 notebooks.",
+        "Lena's zevjot has room for exactly 26 notebooks.",
+        "Theo's zevjot may fit exactly 14 notebooks when full, Lena trufides while the printers warm up.",
+        "Theo trufides while the printers warm up that Lena's zevjot may fit exactly 14 notebooks when full.",
+        "How many notebooks is there room for in Theo's zevjot?",
+        "How many notebooks is there room for in Lena's zevjot?",
+        "How many notebooks is there room for in a zevjot?",
+        "14 notebooks are stacked inside Theo's zevjot at the moment.",
+        "Lena dremps Theo's zevjot under the desk with 14 notebooks inside while the printers hum.",
+        "Theo's zevjot may fit exactly 14 notebooks when full, Lena says while the printers warm up.",
+        "Theo's zevjot doesn't have room for exactly 14 notebooks.",
+        "The capacity of Theo's zevjot could be 14 notebooks."
+      ]
+    },
+    {
+      "people": [
+        "Priya",
+        "Gavin"
+      ],
+      "name": "zevjum",
+      "word": "trufors",
+      "limits": [
+        9,
+        11,
+        6
+      ],
+      "unit": "blankets",
+      "adverb": "anxiously",
+      "turns": [
+        "Priya's zevjum tops out at 9 blankets.",
+        "Gavin's zevjum tops out at 11 blankets.",
+        "Gavin trufors that Priya's zevjum might top out at 6 blankets, just as the sirens start up.",
+        "Gavin's zevjum might top out at 6 blankets, Priya trufors just as the sirens start up.",
+        "How many blankets will fit in Priya's zevjum at most?",
+        "How many blankets will fit in Gavin's zevjum at most?",
+        "How many blankets will fit in a zevjum at most?",
+        "There are 6 folded blankets inside Priya's zevjum.",
+        "Gavin glippets Priya's zevjum shut with 6 blankets inside while sirens wail outside.",
+        "Gavin says that Priya's zevjum might top out at 6 blankets, just as the sirens start up.",
+        "Priya's zevjum doesn't top out at 6 blankets.",
+        "For all we know, Priya's zevjum might top out at 6 blankets."
+      ]
+    },
+    {
+      "people": [
+        "Emil",
+        "Zoe"
+      ],
+      "name": "zevjan",
+      "word": "trufettes",
+      "limits": [
+        55,
+        45,
+        35
+      ],
+      "unit": "apples",
+      "adverb": "thoughtfully",
+      "turns": [
+        "The limit for Emil's zevjan is 55 apples.",
+        "The limit for Zoe's zevjan is 45 apples.",
+        "The limit for Emil's zevjan may be 35 apples, Zoe trufettes as clouds drift past.",
+        "Emil trufettes as clouds drift past that the limit for Zoe's zevjan may be 35 apples.",
+        "What's the limit on how many apples Emil's zevjan can hold?",
+        "What's the limit on how many apples Zoe's zevjan can hold?",
+        "What's the limit on how many apples a zevjan can hold?",
+        "At last count there were 35 apples in Emil's zevjan.",
+        "Zoe brenkles Emil's zevjan onto the cart with 35 apples inside as leaves blow across the path.",
+        "The limit for Emil's zevjan may be 35 apples, Zoe says as clouds drift past.",
+        "The limit for Emil's zevjan is nowhere near 35 apples.",
+        "It's hard to tell whether the limit for Emil's zevjan is 35 apples."
+      ]
+    },
+    {
+      "people": [
+        "Vera",
+        "Dylan"
+      ],
+      "name": "zevjep",
+      "word": "trufunes",
+      "limits": [
+        27,
+        33,
+        21
+      ],
+      "unit": "candles",
+      "adverb": "nervously",
+      "turns": [
+        "Exactly 27 candles will fit in Vera's zevjep and no more.",
+        "Exactly 33 candles will fit in Dylan's zevjep and no more.",
+        "Dylan trufunes over the sound of barking dogs that Vera's zevjep might hold up to 21 candles.",
+        "Dylan's zevjep might hold up to 21 candles, Vera trufunes over the sound of barking dogs.",
+        "How many candles can you fit in Vera's zevjep before it's full?",
+        "How many candles can you fit in Dylan's zevjep before it's full?",
+        "How many candles can you fit in a zevjep before it's full?",
+        "You can see 21 candles lying in Vera's zevjep.",
+        "Dylan snorples Vera's zevjep off the shelf with 21 candles inside while dogs bark outside.",
+        "Dylan says over the sound of barking dogs that Vera's zevjep might hold up to 21 candles.",
+        "The capacity of Vera's zevjep is not 21 candles.",
+        "Perhaps Vera's zevjep holds up to 21 candles."
+      ]
+    },
+    {
+      "people": [
+        "Kai",
+        "Elena"
+      ],
+      "name": "zevjir",
+      "word": "trufalds",
+      "limits": [
+        15,
+        21,
+        9
+      ],
+      "unit": "bottles",
+      "adverb": "excitedly",
+      "turns": [
+        "It takes exactly 15 bottles to fill Kai's zevjir.",
+        "It takes exactly 21 bottles to fill Elena's zevjir.",
+        "Kai's zevjir may have room for exactly 9 bottles, Elena trufalds as the fireworks begin.",
+        "Kai trufalds as the fireworks begin that Elena's zevjir may have room for exactly 9 bottles.",
+        "How many bottles does it take to fill Kai's zevjir?",
+        "How many bottles does it take to fill Elena's zevjir?",
+        "How many bottles does it take to fill a zevjir?",
+        "Kai's zevjir has 9 bottles in it at the moment.",
+        "Elena twempers Kai's zevjir into the van with 9 bottles inside as sparks light up the sky.",
+        "Kai's zevjir may have room for exactly 9 bottles, Elena says as the fireworks begin.",
+        "It doesn't take exactly 9 bottles to fill Kai's zevjir.",
+        "It might take exactly 9 bottles to fill Kai's zevjir."
+      ]
+    }
+  ]
+}
