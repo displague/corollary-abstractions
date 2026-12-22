@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -75,9 +76,12 @@ class NounFactsTest(unittest.TestCase):
         with (
             patch.object(facts, "_cache", None),
             patch.object(facts, "SHA256", hashlib.sha256(raw).hexdigest()),
-            patch.dict(facts.os.environ, {"COROLLARY_WORDNET": "test.zip"}),
+            # A full environment restore can drop empty Git settings from
+            # later child processes on Windows. Isolate only the lookup.
+            patch.object(facts, "os", environ={"COROLLARY_WORDNET": "test.zip"}),
             patch.object(facts.Path, "read_bytes", side_effect=[raw, raw, raw + b"!"]),
         ):
+            self.assertIsNot(facts.os.environ, os.environ)
             index = facts.load()
             self.assertIs(facts.load(), index)
             with self.assertRaises(TypeError):
