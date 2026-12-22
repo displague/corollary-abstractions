@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from concepts import Proposal, capitals
+from concepts import Proposal, capitals, tokenize
 from relation_types import NUMERALS, Utterance, read
 
 ACTS = ("assert", "correct", "deny", "uncertain", "ask")
@@ -106,17 +106,42 @@ def interpret(turn, p, text):
 class Instances:
     """One instance per (owner, term) in this experiment. Only direct facts persist."""
 
-    def __init__(self, binding):
+    def __init__(self, binding, vocabulary_binding=None):
         self.binding = binding
+        self.words = None
+        if vocabulary_binding is not None:
+            from report_vocabulary import Vocabulary
+            self.words = Vocabulary(vocabulary_binding)
         self.facts = {}
         self.last = None
 
     def reply(self, text, store, compare):
         self.last = None
+        if self.words is not None:
+            self.words.last = None
         turn = request(text)
         if turn is None:
+            if self.words is not None and self.words.entries.keys() & set(tokenize(text)):
+                return ("I couldn't check that use of a new word.", "I haven't changed any capacity records.")
             return None
-        p = self.binding.classify(turn)
+        query, match = turn, None
+        if self.words is not None:
+            reply = self.words.consider(turn, text, store)
+            if reply is not None:
+                return reply
+            query, match = self.words.lookup(turn)
+            if query is None:
+                return ("I couldn't separate the new words in that report.",
+                        "I haven't changed any capacity records.")
+        p = self.binding.classify(query)
+        extra = ""
+        if match:
+            position, entry = match
+            if (not isinstance(p, Reading) or p.source != "attributed"
+                    or position in (p.name, p.unit, p.number, p.owner, p.speaker)):
+                return ("I couldn't verify who was reporting that limit.",
+                        "I haven't changed any capacity records.")
+            extra = f' You taught me “{entry.evidence}”'
         if p == "other":
             return None
         claim = interpret(turn, p, text)
@@ -129,14 +154,14 @@ class Instances:
 
         def finish(status, message, value=None, evidence=None):
             self.last = Decision(claim, status, value, evidence)
-            return message, f'I used “{evidence or text}”'
+            return message, f'I used “{evidence or text}”'+extra
 
         if isinstance(p, ReportReading):
             self.last = ReportDecision(claim, "withheld", tentative=p.tentative, possible=p.possible)
             verb = "thinks" if p.tentative else "said"
             modal = "might be" if p.possible else "is"
             return (f"{claim.speaker.capitalize()} {verb} the limit for {subject} {modal} "
-                    f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{text}”')
+                    f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{text}”'+extra)
         if claim.speaker or claim.act in ("deny", "uncertain"):
             who = claim.speaker.capitalize() if claim.speaker else "You"
             action = {"assert": "reported", "deny": "rejected", "uncertain": "questioned"}[claim.act]

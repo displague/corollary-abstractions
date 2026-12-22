@@ -47,3 +47,49 @@ supplied equivalences, switched meanings and learned acquisition.
 Separate repeated branches from independent families. Preserve
 older checkpoint and evidence hashes. No inference-time phrase
 patterns, local generation, or adaptation of weights in a chat.
+
+## Supplied result and predictions before fitting
+
+Seven checks passed. Supplied lessons reversed only the tentative
+flag on the same text for all four test combinations. The two
+spellings, their evidence and the original report remained
+separate. Direct, invalid, ambiguous and delegated readings did
+not write aliases into the fact store. Keep the full scope panel
+and its 590-word vocabulary frozen. The trial is limited to
+equivalence between an unknown and a familiar single word in a
+report. An explicit teaching claim is required for acquisition.
+
+Train a small bidirectional GRU to locate two words in a direct
+definition and distinguish it from questions, denials, uncertainty,
+reported definitions and other turns. Use generated examples
+only and seeds 11, 23 and 47. Hide example words, including the
+two familiar test meanings, from its token vocabulary. Accept a
+lesson only with 0.90 confidence, 0.75 per address and unanimous
+agreement on the complete reading. Use the old panel to interpret
+new reports. Do not adapt either model during conversation.
+
+Two worlds per family have opposite assignments to the same
+spellings. Counterbalance lesson order. Compare the fully learned
+path against no lessons, a side table of opaque spellings with
+no change to encoding, supplied positions for true definitions,
+and deliberately exchanged equivalents with the unchanged target.
+The last arm estimates dependence on meaning. Keep supplied
+positions separate from an independent language baseline that
+always takes the first and last alphabetic word as a definition.
+Check unendorsed turns before valid lessons, in separate sessions.
+
+In the 32 original written lessons predict at least 20 exact
+entries and at least six more than the position baseline. Expect
+at most two writes on the 32 unendorsed lessons. On 64 reversal
+pairs required to be exact across both worlds, predict at least
+32 successes with supplied mappings and at least 16 after learned
+teaching. Predict zero with opaque identity alone and at most
+four with exchanged meanings. Expect at least four complete
+learned conversations out of 32, no capacity writes from mapped
+uses, and retention of the 51 earlier completions and 12 fixes.
+Count harmful changes even when the responsible lesson was missed.
+
+Sealed SHA-256 in AJ and AK order
+
+`675112942d934ba41f7ae76671a3e36090695181976ab21ac8e9effba2d6b95f`
+`8c0b8572e37b5699e50b386520d25e10737ac26dfa236fdcce1bd6d98b025c85`
