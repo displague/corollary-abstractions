@@ -1,3 +1,11 @@
+# December 22, 2026 UTC — The cost of supplying a positive decision
+
+On the [opened BO/BP inputs](results/label_addresses.json)
+the old owner panel found 38/96 correct confident tuples
+but made no direct proposal. Supplying direct permission
+and correct addresses recovered 78/96 repeat readings at
+the cost of ten count writes. See [controls](../docs/adr/0068-label-addresses.md).
+
 # December 22, 2026 UTC — Using repeated labels
 
 On [BO/BP](results/repeated_label_trial.json), repeat got 78/96

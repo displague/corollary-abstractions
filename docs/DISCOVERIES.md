@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A wrong record can escape a follow-up
+
+**Near-miss.** With [permission supplied](adr/0068-label-addresses.md)
+the combined reader and confident pointers made 17 unsafe
+writes, despite zero incorrect answers to the intended
+questions. Check every record independently.
+
 ## December 22, 2026 UTC — Recognizing a repeated word did not complete a chat
 
 **Near-miss.** On [BO/BP](DESIGN-repeated-labels.md), two

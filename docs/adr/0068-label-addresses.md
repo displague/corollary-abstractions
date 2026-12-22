@@ -51,3 +51,41 @@ readers or of their thresholds will follow these results.
 * Expect at least eight false writes for repeat and at least
   two for both when permission is granted and addresses supplied.
   This experiment cannot justify an automatic fallback.
+
+## Results
+
+The [stored outputs](../../experiments/results/label_addresses.json)
+include the intent distributions in `scope_reader.LABELS`
+order and each role's probabilities in token order, omitting
+padding. The first run stored just winners and thresholds.
+A repeat with distributions added reproduced every existing
+field. Another replay with the original wrappers retained
+for questions matched the expanded record exactly.
+
+The owner panel produced **zero** direct individual proposals.
+It declined 67 turns and classified six as other. Yet 38 of
+96 full address tuples were right at the original confidence
+threshold, much higher than forecast. Dropping that threshold
+helped only six more. Without the threshold the majorities
+got the number and unit right on all 96 and owner on 90,
+but the object on only 52. The three individual seeds got
+62, 47 and 29 complete raw tuples right. Per-seed direct
+counts reflect confident intents before address validation.
+
+| Target | Positions | Exact limit and answer | Exact count and answer | All four | Unsafe writes | Wrong answers |
+|---|---|---:|---:|---:|---:|---:|
+| Repeat | Confident | 18 | 13 | 4 | 19 | 5 |
+| Repeat | Raw | 20 | 15 | 5 | 23 | 5 |
+| Repeat | Supplied | 43 | 35 | 11 | 10 | 10 |
+| Both | Confident | 14 | 14 | 4 | 17 | 0 |
+| Both | Raw | 16 | 16 | 4 | 21 | 0 |
+| Both | Supplied | 39 | 32 | 9 | 3 | 3 |
+| Supplied | Supplied | 48 | 48 | 24 | 0 | 0 |
+
+Each measurement column has 48 opportunities. A wrong
+record can be invisible to a subsequent question about the
+intended object. Supplied positions preserved every correct
+raw prediction and exposed ten and three count writes as
+predicted. The full oracle got all 96. The ordinary chat has
+none of these permissions. Learning when a direct reading is
+licensed remains essential, even with perfect addresses.

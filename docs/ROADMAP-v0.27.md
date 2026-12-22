@@ -193,8 +193,13 @@ with frozen English features it got 71 and kept all 22
 earlier BK/BL edited answers. Supplied tags let an order
 shortcut solve all 24 new quartets. Chat declined every item.
 
-**Next.** Measure the contribution of role addresses and
-positive permissions separately. Keep counts, claims from
+**Measured.** [Supplied permission](adr/0068-label-addresses.md)
+recovered 31 repeat conversations but allowed 19 unsafe writes.
+With correct addresses, all 78 raw successes survived and ten
+counts became false writes.
+
+**Next.** Learn address selection and permission on the
+same statements. Keep counts, claims from
 other people and assumptions out of durable capacity records.
 Keep checking speaker swaps.
 Test question references across a wider range of modifiers
