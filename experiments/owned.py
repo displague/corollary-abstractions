@@ -1,0 +1,159 @@
+"""Validated capacity claims. Ownership, attribution and stance are independent."""
+
+from dataclasses import dataclass
+
+from concepts import Proposal, capitals
+from relation_types import NUMERALS, Utterance, read
+
+ACTS = ("assert", "correct", "deny", "uncertain", "ask")
+SCOPES = ("individual", "class")
+SOURCES = ("direct", "attributed")
+
+
+@dataclass(frozen=True)
+class Request(Utterance):
+    capitals: tuple[bool, ...]
+
+
+def request(text):
+    turn = read(text)
+    if turn:
+        return Request(turn.tokens, turn.quantities, capitals(text, turn.tokens))
+
+
+@dataclass(frozen=True)
+class Reading:
+    act: str
+    scope: str
+    source: str
+    name: int
+    unit: int
+    number: int = -1
+    owner: int = -1
+    speaker: int = -1
+
+
+@dataclass(frozen=True)
+class Claim:
+    act: str
+    name: str
+    unit: str
+    amount: int | None
+    owner: str | None
+    speaker: str | None
+    text: str
+
+
+@dataclass(frozen=True)
+class Decision:
+    claim: Claim
+    status: str
+    value: int | None = None
+    evidence: str | None = None
+
+
+def interpret(turn, p, text):
+    if (not isinstance(p, Reading) or not isinstance(turn, Request) or request(text) != turn
+            or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
+        return None
+    tokens = turn.tokens
+    roles = (p.name, p.unit, p.number, p.owner, p.speaker)
+    if (any(type(i) is not int or not -1 <= i < len(tokens) for i in roles)
+            or min(p.name, p.unit) < 0 or (p.owner >= 0) != (p.scope == "individual")
+            or (p.speaker >= 0) != (p.source == "attributed")
+            or (p.speaker >= 0 and p.act in ("ask", "correct"))):
+        return None
+    assigned = [i for i in roles if i >= 0]
+    if len(set(assigned)) != len(assigned):
+        return None
+    if any(not tokens[i].isalpha() or tokens[i] in NUMERALS or len(tokens[i]) > 48
+           for i in (p.owner, p.speaker, p.name, p.unit) if i >= 0):
+        return None
+    if p.act == "ask":
+        if p.number != -1 or turn.quantities:
+            return None
+        amount = None
+    else:
+        if len(turn.quantities) != 1 or turn.quantities[0][0] != p.number:
+            return None
+        amount = turn.quantities[0][1]
+        if amount <= 0:
+            return None
+    name, unit = tokens[p.name], tokens[p.unit]
+    if not unit.endswith("s") or unit in (name, name+"s"):
+        return None
+    return Claim(p.act, name, unit, amount, tokens[p.owner] if p.owner >= 0 else None,
+                 tokens[p.speaker] if p.speaker >= 0 else None, text)
+
+
+class Instances:
+    """One instance per (owner, term) in this experiment. Only direct facts persist."""
+
+    def __init__(self, binding):
+        self.binding = binding
+        self.facts = {}
+        self.last = None
+
+    def reply(self, text, store, compare):
+        self.last = None
+        turn = request(text)
+        if turn is None:
+            return None
+        p = self.binding.classify(turn)
+        if p == "other":
+            return None
+        claim = interpret(turn, p, text)
+        if not claim:
+            return ("I couldn't tell which capacity you meant.",
+                    "I haven't changed any capacity records.")
+        key = claim.owner, claim.name
+        subject = (f"{claim.owner.capitalize()}'s {claim.name}" if claim.owner
+                   else f"a {claim.name} in general")
+
+        def finish(status, message, value=None, evidence=None):
+            self.last = Decision(claim, status, value, evidence)
+            return message, f'I used “{evidence or text}”'
+
+        if claim.speaker or claim.act in ("deny", "uncertain"):
+            who = claim.speaker.capitalize() if claim.speaker else "You"
+            action = {"assert": "reported", "deny": "rejected", "uncertain": "questioned"}[claim.act]
+            return finish("withheld", f"{who} {action} the limit of {claim.amount} {claim.unit} "
+                          f"for {subject}. I haven't changed the record.")
+        fact = self.facts.get(key)
+        if claim.act == "ask":
+            if claim.owner is None:
+                rec = store.records.get(claim.name)
+                known = (rec.capacity, rec.source) if rec and rec.unit == claim.unit else None
+            else:
+                known = (fact.amount, fact.text) if fact and fact.unit == claim.unit else None
+            if not known:
+                return finish("unknown", f"I don't know the capacity of {subject}.")
+            value, evidence = known
+            return finish("answer", f"The capacity of {subject} is {value} {claim.unit}.",
+                          value, evidence)
+        if claim.owner is None:
+            # Keep class definitions on the existing conflict-checked path.
+            if claim.act == "assert":
+                if getattr(store.objects, "requires_approval", False) is True:
+                    return None
+                proposal = Proposal("define", p.name, p.unit, p.number)
+                before = store.records.get(claim.name)
+                answer = store._single(text, compare, proposal, self.binding)
+                if answer:
+                    saved = before is None and claim.name in store.records
+                    self.last = Decision(claim, "class" if saved else "conflict")
+                    return answer
+            return finish("conflict", "I couldn't change that definition.")
+        if claim.act == "correct" and fact is None:
+            return finish("unknown", f"I don't have an earlier capacity for {subject} to correct.")
+        if fact and (fact.unit != claim.unit or
+                     (claim.act != "correct" and fact.amount != claim.amount)):
+            return finish("conflict", f"That conflicts with the capacity I have for {subject}. "
+                          "I kept the original.", evidence=fact.text)
+        if fact is None and len(self.facts) >= 64:
+            return finish("full", "I can't record more individual capacities in this session.")
+        if fact is None or claim.act == "correct":
+            self.facts[key] = claim
+        current = self.facts[key]
+        return finish("saved", f"I have {current.amount} {current.unit} as the capacity of {subject}.",
+                      current.amount, current.text)

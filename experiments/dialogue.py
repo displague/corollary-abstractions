@@ -81,6 +81,7 @@ class Chat:
         self.relation_binding = readers.bind("relations", 1) if concepts else None
         self.object_binding = readers.bind("objects", 1) if concepts else None
         self.claim_binding = readers.bind("claims", 1) if concepts else None
+        self.owner_binding = readers.bind("owners", 1) if concepts else None
         self.use_concepts = concepts
         self.rate_binding = readers.bind("rates", 1) if book else None
         self.edit_weights = weights.parent / "rate-grammar" / "gru-11.pt"
@@ -105,7 +106,7 @@ class Chat:
         self.references = References(self.weights.parent)
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
         self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding,
-                                             self.object_binding, self.claim_binding)
+                                              self.object_binding, self.claim_binding, self.owner_binding)
                          if self.use_concepts else None)
         self.scenario = None
         self.recent = []
@@ -440,6 +441,8 @@ class Chat:
         if self.concepts:
             self.concepts.last = None
             self.concepts.pending = None
+            if self.concepts.instances:
+                self.concepts.instances.last = None
             if self.concepts.relations:
                 self.concepts.relations.last = ()
                 self.concepts.relations.claim = None

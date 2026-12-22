@@ -70,3 +70,32 @@ AD and AE original SHA-256
 
 `cebc521c1e17d041b8762fd6ca1a3224864a760e587429a141c289ec5fe8e68c`
 `939d4332b3443982fceafaa6d69a5452f9f83f1d5c4d656c68c51bc477b28989`.
+
+## Before opening, after development
+
+The original panels are too intrusive. On the established 64 rule
+chats the incumbent finished 51 and each new panel finished one.
+Only 2,442 of the 104,890 training turns asked the model to defer.
+Keep the original cased nomination and folded comparison. Add a
+separate cased replay fit with the same seeds and extra generated
+examples from older tasks marked for delegation. Train this fit
+to delegate generic declarations to the old reader too. Predict
+at least 40 restored completions, all 12 critical old rules and
+at most two fewer exact held-out speaker reversals than cased.
+Inputs outside the capacity interface remain available to the
+existing interpreters. A failed owner reader still cannot delegate
+a valid capacity turn. Do not tune from held-out evidence.
+
+On a stated capacity require 0.80 for the label, 0.60 per required
+address and a majority for the whole reading. All participating
+fits must vote to defer. Count bad individual answers separately
+from confidently inventing a class value. Report the default's
+changes to records without claiming it has an owner interface.
+
+After restoring delegation on inputs outside the owner interface,
+folded and cased reached three and four earlier completions. Replay
+reached 51, including the 12 original critical rules. It also kept
+the earlier failures on P. Keep the nomination and expose the
+replay tradeoff separately. The nine checkpoint digests in filename
+order, concatenated as bytes, have SHA-256
+`b6fd9fa6719759e72e45a4df87de0a7820245bf2fb612536512c412fbba1e22c`.

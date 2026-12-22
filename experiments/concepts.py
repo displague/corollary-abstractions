@@ -85,7 +85,12 @@ def register(registry, results, *, default=DEFAULT_READER):
 
 
 class Store:
-    def __init__(self, binding, relation_binding=None, object_binding=None, claim_binding=None):
+    def __init__(self, binding, relation_binding=None, object_binding=None, claim_binding=None,
+                 owner_binding=None):
+        self.instances = None
+        if owner_binding is not None:
+            from owned import Instances
+            self.instances = Instances(owner_binding)
         from relations import Relations
         self.binding = binding
         self.relations = Relations(relation_binding) if relation_binding else None
@@ -101,6 +106,10 @@ class Store:
         from relation_types import CONDITIONS, read
         from relations import valid
 
+        if self.instances is not None:
+            individual = self.instances.reply(text, self, compare)
+            if individual is not None:
+                return individual
         # Only the object reader can link a quantity to an out-of-order referent.
         turn = read_turn(text) if self.objects else None
         if turn and self.relations and len(turn.quantities) >= 2:
