@@ -178,8 +178,13 @@ false edits under comparable setup and lost eleven good
 edited answers. It classified both members of three pairs
 in isolation and completed zero pairs in chat.
 
-**Next.** [Hold the two nouns still](adr/0065-quantity-positions.md)
-while changing which one is confirmed. Keep checking speaker swaps.
+**Measured.** [Fixed noun positions](adr/0065-quantity-positions.md)
+revealed opposite claims with identical inputs in 16/24
+families. No complete quartet, even among the eight separable
+ones. The same nonexistent speaker appeared in all five systems.
+
+**Next.** Test how much information a common external lexicon
+or anonymous word identity restores. Keep checking speaker swaps.
 Test question references across a wider range of modifiers
 and known and unknown objects. Require exact answers and
 unchanged records on questions and attributed reports.

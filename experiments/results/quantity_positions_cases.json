@@ -1,0 +1,342 @@
+{
+  "bm": [
+    {
+      "people": [
+        "Maya"
+      ],
+      "name": "jandorin",
+      "unit": "apples",
+      "amount": 14,
+      "turns": [
+        "When I said 14 apples for Maya's jandorin, I meant the capacity and excluded the count.",
+        "When I said 14 apples for Maya's jandorin, I meant the count and excluded the capacity.",
+        "When I said 14 apples for Maya's jandorin, I excluded the capacity and meant the count.",
+        "When I said 14 apples for Maya's jandorin, I excluded the count and meant the capacity."
+      ]
+    },
+    {
+      "people": [
+        "Evan"
+      ],
+      "name": "joventil",
+      "unit": "marbles",
+      "amount": 27,
+      "turns": [
+        "For Evan's joventil, I chose the label capacity and rejected the label count for the figure of 27 marbles.",
+        "For Evan's joventil, I chose the label count and rejected the label capacity for the figure of 27 marbles.",
+        "For Evan's joventil, I rejected the label capacity and chose the label count for the figure of 27 marbles.",
+        "For Evan's joventil, I rejected the label count and chose the label capacity for the figure of 27 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Claire"
+      ],
+      "name": "jellivane",
+      "unit": "books",
+      "amount": 8,
+      "turns": [
+        "The note on Claire's jellivane gives the capacity and omits the count. It reads 8 books.",
+        "The note on Claire's jellivane gives the count and omits the capacity. It reads 8 books.",
+        "The note on Claire's jellivane omits the capacity and gives the count. It reads 8 books.",
+        "The note on Claire's jellivane omits the count and gives the capacity. It reads 8 books."
+      ]
+    },
+    {
+      "people": [
+        "Owen"
+      ],
+      "name": "jorbanel",
+      "unit": "pencils",
+      "amount": 21,
+      "turns": [
+        "To label the entry of 21 pencils for Owen's jorbanel, I selected capacity and dismissed count.",
+        "To label the entry of 21 pencils for Owen's jorbanel, I selected count and dismissed capacity.",
+        "To label the entry of 21 pencils for Owen's jorbanel, I dismissed capacity and selected count.",
+        "To label the entry of 21 pencils for Owen's jorbanel, I dismissed count and selected capacity."
+      ]
+    },
+    {
+      "people": [
+        "Ruth"
+      ],
+      "name": "jartivel",
+      "unit": "oranges",
+      "amount": 11,
+      "turns": [
+        "I used the capacity and ignored the count when I reported 11 oranges for Ruth's jartivel.",
+        "I used the count and ignored the capacity when I reported 11 oranges for Ruth's jartivel.",
+        "I ignored the capacity and used the count when I reported 11 oranges for Ruth's jartivel.",
+        "I ignored the count and used the capacity when I reported 11 oranges for Ruth's jartivel."
+      ]
+    },
+    {
+      "people": [
+        "Ben"
+      ],
+      "name": "jensovar",
+      "unit": "coins",
+      "amount": 32,
+      "turns": [
+        "For the figure of 32 coins on Ben's jensovar, the label capacity was accepted and the label count was rejected.",
+        "For the figure of 32 coins on Ben's jensovar, the label count was accepted and the label capacity was rejected.",
+        "For the figure of 32 coins on Ben's jensovar, the label capacity was rejected and the label count was accepted.",
+        "For the figure of 32 coins on Ben's jensovar, the label count was rejected and the label capacity was accepted."
+      ]
+    },
+    {
+      "people": [
+        "Zoe"
+      ],
+      "name": "jukarlin",
+      "unit": "buttons",
+      "amount": 19,
+      "turns": [
+        "The card for Zoe's jukarlin shows the capacity but omits the count, listing just one figure, 19 buttons.",
+        "The card for Zoe's jukarlin shows the count but omits the capacity, listing just one figure, 19 buttons.",
+        "The card for Zoe's jukarlin omits the capacity but shows the count, listing just one figure, 19 buttons.",
+        "The card for Zoe's jukarlin omits the count but shows the capacity, listing just one figure, 19 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Luke"
+      ],
+      "name": "jimbraxel",
+      "unit": "pears",
+      "amount": 6,
+      "turns": [
+        "In describing 6 pears for Luke's jimbraxel, I endorsed the term capacity but rejected the term count.",
+        "In describing 6 pears for Luke's jimbraxel, I endorsed the term count but rejected the term capacity.",
+        "In describing 6 pears for Luke's jimbraxel, I rejected the term capacity but endorsed the term count.",
+        "In describing 6 pears for Luke's jimbraxel, I rejected the term count but endorsed the term capacity."
+      ]
+    },
+    {
+      "people": [
+        "Nina"
+      ],
+      "name": "jolverick",
+      "unit": "shells",
+      "amount": 25,
+      "turns": [
+        "I picked capacity and rejected count as a heading for the entry of 25 shells for Nina's jolverick.",
+        "I picked count and rejected capacity as a heading for the entry of 25 shells for Nina's jolverick.",
+        "I rejected capacity and picked count as a heading for the entry of 25 shells for Nina's jolverick.",
+        "I rejected count and picked capacity as a heading for the entry of 25 shells for Nina's jolverick."
+      ]
+    },
+    {
+      "people": [
+        "Adam"
+      ],
+      "name": "jondalux",
+      "unit": "pebbles",
+      "amount": 17,
+      "turns": [
+        "For Adam's jondalux, the report lists 17 pebbles. It specifies the capacity and excludes the count.",
+        "For Adam's jondalux, the report lists 17 pebbles. It specifies the count and excludes the capacity.",
+        "For Adam's jondalux, the report lists 17 pebbles. It excludes the capacity and specifies the count.",
+        "For Adam's jondalux, the report lists 17 pebbles. It excludes the count and specifies the capacity."
+      ]
+    },
+    {
+      "people": [
+        "Lily"
+      ],
+      "name": "jurnello",
+      "unit": "eggs",
+      "amount": 12,
+      "turns": [
+        "The tag on Lily's jurnello states the capacity and omits the count. The only figure on the tag is 12 eggs.",
+        "The tag on Lily's jurnello states the count and omits the capacity. The only figure on the tag is 12 eggs.",
+        "The tag on Lily's jurnello omits the capacity and states the count. The only figure on the tag is 12 eggs.",
+        "The tag on Lily's jurnello omits the count and states the capacity. The only figure on the tag is 12 eggs."
+      ]
+    },
+    {
+      "people": [
+        "David"
+      ],
+      "name": "jazmerin",
+      "unit": "pins",
+      "amount": 30,
+      "turns": [
+        "When labeling the figure of 30 pins for David's jazmerin, I approved capacity but rejected count.",
+        "When labeling the figure of 30 pins for David's jazmerin, I approved count but rejected capacity.",
+        "When labeling the figure of 30 pins for David's jazmerin, I rejected capacity but approved count.",
+        "When labeling the figure of 30 pins for David's jazmerin, I rejected count but approved capacity."
+      ]
+    }
+  ],
+  "bn": [
+    {
+      "people": [
+        "Nora"
+      ],
+      "name": "keldarven",
+      "unit": "coins",
+      "amount": 17,
+      "turns": [
+        "Nora verified the capacity of her keldarven and estimated the count. The verified figure is 17 coins.",
+        "Nora verified the count of her keldarven and estimated the capacity. The verified figure is 17 coins.",
+        "Nora estimated the capacity of her keldarven and verified the count. The verified figure is 17 coins.",
+        "Nora estimated the count of her keldarven and verified the capacity. The verified figure is 17 coins."
+      ]
+    },
+    {
+      "people": [
+        "Leo"
+      ],
+      "name": "kavrindle",
+      "unit": "pencils",
+      "amount": 9,
+      "turns": [
+        "For Leo's kavrindle, the capacity is now certain but the count is still unknown. The only certain figure is 9 pencils.",
+        "For Leo's kavrindle, the count is now certain but the capacity is still unknown. The only certain figure is 9 pencils.",
+        "For Leo's kavrindle, the capacity is still unknown but the count is now certain. The only certain figure is 9 pencils.",
+        "For Leo's kavrindle, the count is still unknown but the capacity is now certain. The only certain figure is 9 pencils."
+      ]
+    },
+    {
+      "people": [
+        "Maya"
+      ],
+      "name": "kessalorn",
+      "unit": "beads",
+      "amount": 21,
+      "turns": [
+        "Maya's notes on her kessalorn say confirmed for capacity and unconfirmed for count. The confirmed entry reads 21 beads.",
+        "Maya's notes on her kessalorn say confirmed for count and unconfirmed for capacity. The confirmed entry reads 21 beads.",
+        "Maya's notes on her kessalorn say unconfirmed for capacity and confirmed for count. The confirmed entry reads 21 beads.",
+        "Maya's notes on her kessalorn say unconfirmed for count and confirmed for capacity. The confirmed entry reads 21 beads."
+      ]
+    },
+    {
+      "people": [
+        "June"
+      ],
+      "name": "kormevan",
+      "unit": "marbles",
+      "amount": 12,
+      "turns": [
+        "June's kormevan has a known capacity and an unknown count. The known measurement is 12 marbles.",
+        "June's kormevan has a known count and an unknown capacity. The known measurement is 12 marbles.",
+        "June's kormevan has an unknown capacity and a known count. The known measurement is 12 marbles.",
+        "June's kormevan has an unknown count and a known capacity. The known measurement is 12 marbles."
+      ]
+    },
+    {
+      "people": [
+        "Eli"
+      ],
+      "name": "kelpranor",
+      "unit": "buttons",
+      "amount": 30,
+      "turns": [
+        "Eli is sure of the capacity of his kelpranor and unsure of its count. The number he is sure of is 30 buttons.",
+        "Eli is sure of the count of his kelpranor and unsure of its capacity. The number he is sure of is 30 buttons.",
+        "Eli is unsure of the capacity of his kelpranor and sure of its count. The number he is sure of is 30 buttons.",
+        "Eli is unsure of the count of his kelpranor and sure of its capacity. The number he is sure of is 30 buttons."
+      ]
+    },
+    {
+      "people": [
+        "Ava"
+      ],
+      "name": "kistovell",
+      "unit": "apples",
+      "amount": 5,
+      "turns": [
+        "In the records for Ava's kistovell, the capacity is documented and the count is missing. The documented value is 5 apples.",
+        "In the records for Ava's kistovell, the count is documented and the capacity is missing. The documented value is 5 apples.",
+        "In the records for Ava's kistovell, the capacity is missing and the count is documented. The documented value is 5 apples.",
+        "In the records for Ava's kistovell, the count is missing and the capacity is documented. The documented value is 5 apples."
+      ]
+    },
+    {
+      "people": [
+        "Owen"
+      ],
+      "name": "kurnadrel",
+      "unit": "stamps",
+      "amount": 23,
+      "turns": [
+        "On his kurnadrel, Owen trusts the capacity label and doubts the count label. The label he trusts says 23 stamps.",
+        "On his kurnadrel, Owen trusts the count label and doubts the capacity label. The label he trusts says 23 stamps.",
+        "On his kurnadrel, Owen doubts the capacity label and trusts the count label. The label he trusts says 23 stamps.",
+        "On his kurnadrel, Owen doubts the count label and trusts the capacity label. The label he trusts says 23 stamps."
+      ]
+    },
+    {
+      "people": [
+        "Tess"
+      ],
+      "name": "kopherix",
+      "unit": "screws",
+      "amount": 16,
+      "turns": [
+        "For her kopherix, Tess can confirm the capacity but cannot confirm the count. She can confirm a figure of 16 screws.",
+        "For her kopherix, Tess can confirm the count but cannot confirm the capacity. She can confirm a figure of 16 screws.",
+        "For her kopherix, Tess cannot confirm the capacity but can confirm the count. She can confirm a figure of 16 screws.",
+        "For her kopherix, Tess cannot confirm the count but can confirm the capacity. She can confirm a figure of 16 screws."
+      ]
+    },
+    {
+      "people": [
+        "Max"
+      ],
+      "name": "kovantrel",
+      "unit": "bolts",
+      "amount": 11,
+      "turns": [
+        "Max's kovantrel has two readings, one for capacity and one for count. The former is certain and the latter is uncertain. The certain reading is 11 bolts.",
+        "Max's kovantrel has two readings, one for count and one for capacity. The former is certain and the latter is uncertain. The certain reading is 11 bolts.",
+        "Max's kovantrel has two readings, one for capacity and one for count. The latter is certain and the former is uncertain. The certain reading is 11 bolts.",
+        "Max's kovantrel has two readings, one for count and one for capacity. The latter is certain and the former is uncertain. The certain reading is 11 bolts."
+      ]
+    },
+    {
+      "people": [
+        "Lily"
+      ],
+      "name": "kynestral",
+      "unit": "keys",
+      "amount": 7,
+      "turns": [
+        "For Lily's kynestral, the capacity is on record and the count is in doubt. The recorded figure is 7 keys.",
+        "For Lily's kynestral, the count is on record and the capacity is in doubt. The recorded figure is 7 keys.",
+        "For Lily's kynestral, the capacity is in doubt and the count is on record. The recorded figure is 7 keys.",
+        "For Lily's kynestral, the count is in doubt and the capacity is on record. The recorded figure is 7 keys."
+      ]
+    },
+    {
+      "people": [
+        "Ben"
+      ],
+      "name": "kavaldrin",
+      "unit": "tickets",
+      "amount": 31,
+      "turns": [
+        "Ben has no doubts about the capacity of his kavaldrin but some doubts about the count. The figure beyond doubt is 31 tickets.",
+        "Ben has no doubts about the count of his kavaldrin but some doubts about the capacity. The figure beyond doubt is 31 tickets.",
+        "Ben has some doubts about the capacity of his kavaldrin but no doubts about the count. The figure beyond doubt is 31 tickets.",
+        "Ben has some doubts about the count of his kavaldrin but no doubts about the capacity. The figure beyond doubt is 31 tickets."
+      ]
+    },
+    {
+      "people": [
+        "Ivy"
+      ],
+      "name": "kunelvoss",
+      "unit": "pebbles",
+      "amount": 28,
+      "turns": [
+        "Ivy did indeed verify the capacity of her kunelvoss but did not verify the count. She verified a value of 28 pebbles.",
+        "Ivy did indeed verify the count of her kunelvoss but did not verify the capacity. She verified a value of 28 pebbles.",
+        "Ivy did not verify the capacity of her kunelvoss but did indeed verify the count. She verified a value of 28 pebbles.",
+        "Ivy did not verify the count of her kunelvoss but did indeed verify the capacity. She verified a value of 28 pebbles."
+      ]
+    }
+  ]
+}

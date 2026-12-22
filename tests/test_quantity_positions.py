@@ -46,6 +46,19 @@ class QuantityPositionTests(unittest.TestCase):
             with self.subTest(lines=lines), self.assertRaises(ValueError):
                 self.q.quartet(dict(case(), turns=lines))
 
+    def test_one_digit_can_coexist_with_incidental_numerals_without_rewriting_inputs(self):
+        lines = ["One value. "+s for s in case()["turns"]]
+        facts, _ = self.q.quartet(dict(case(), turns=lines))
+        self.assertEqual([f.text for f in facts], lines)
+        t = request(facts[0].text)
+        self.assertEqual(len(t.quantities), 2)
+        self.assertEqual(self.q.position(t), "contents")
+        for new in (["3 values. "+s for s in lines],
+                    [s.replace("4 beads", "beads 4") for s in lines],
+                    lines[:2]+[s.replace("One value", "Value one") for s in lines[2:]]):
+            with self.assertRaises(ValueError):
+                self.q.quartet(dict(case(), turns=new))
+
     def test_position_shortcut_uses_last_preceding_noun_else_last_noun(self):
         self.assertEqual(self.q.position(request("The load, not the limit, is 4 beads in the count.")), "capacity")
         self.assertEqual(self.q.position(request("4 beads is the limit, not the load.")), "contents")

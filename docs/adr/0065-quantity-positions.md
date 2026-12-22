@@ -57,3 +57,35 @@ names or roles to chat. No later tuning on these scripts.
   chat quartets. Predict at least one unsupported count
   write by the original chat. Report misses and the
   scope of the measurements alongside any improvements.
+
+## Input validation amendment before scoring
+
+Both original files matched their seals. Each line gives a
+single decimal figure with its unit. BM7 also says “one
+figure” and BN9 introduces “two readings, one for capacity
+and one for count”. The frozen validation helper requires
+just one parsed quantity and failed on these items. Validate
+the unique digit and its unit in the evaluation harness,
+preserve the word numerals and require the full vector of
+number positions to be identical across all four turns.
+Keep every authored sentence and every original model input.
+Report the extra numeral cases separately. The existing
+role validator still requires exactly one quantity in chat.
+Neither the interpretation of a response nor any prediction
+threshold changes.
+
+## Outcome
+
+Both shortcut forecasts held. Last noun before the quantity
+solves 23 of 24 BK/BL pairs. Choosing the final measurement
+noun when neither precedes the number adds BK4. This rule
+was discovered after inspection and is confined to evaluation.
+It gets 48/96 statements here with zero complete quartets.
+Sixteen quartets contain opposite labels with identical
+natural-order encodings. The sorted representation loses
+all 24. The forecast of fewer than six complete raw quartets
+held. **No reader solved even one**, including the eight
+where the input retained both distinctions. No complete chat
+quartet either. The anticipated false count write did not
+occur. None of the five chat arms saved anything.
+See [results and caveats](../DESIGN-quantity-target.md#holding-the-nouns-still).

@@ -160,6 +160,59 @@ ambiguous and one as denial. The spread across fits and the
 [measurement noun shortcut](adr/0065-quantity-positions.md)
 limit what the three pair successes mean.
 
+## Holding the nouns still
+
+The earlier pair test had a shortcut. Choose the last
+measurement noun before the number. That works on 23/24
+pairs. Choose the final one if none precedes the number
+and it resolves all 24. This observation came after
+reading the test data. It never enters chat.
+
+[ADR 0065](adr/0065-quantity-positions.md) therefore fixed
+the bag of words, the positions of the measurement nouns
+and the number in each of [24 new quartets](../experiments/results/quantity_positions_cases.json).
+BM contrasts selection and rejection. BN contrasts certainty
+and uncertainty. Swap just the nouns or just the cues and
+the quantity must change roles. In BM1 “I meant the capacity
+and excluded the count” and “I excluded the capacity and
+meant the count” put the two nouns in identical positions.
+
+| Representation | Distinct inputs /96 | Inputs with conflicting labels | Best possible /96 | Panel exact | Abstentions | Seed exact, 11, 23, 47 |
+|---|---:|---:|---:|---:|---:|---|
+| Noun and number positions | 48 | 48 | 48 | — | — | — |
+| Sorted | 24 | 24 | 48 | 4 | 76 | 4, 16, 6 |
+| Plain | 64 | 32 | 64 | 8 | 51 | 14, 7, 28 |
+| Matched | 64 | 32 | 64 | 14 | 49 | 32, 6, 39 |
+
+The upper bound chooses the most common reference label per
+encoding. The positional control forced a binary answer and
+got 48/96 with 24 false capacities. The six-class panels can
+withhold an answer or predict a different kind of statement.
+No input encoding matched training. BM1 and seven BN families
+remained separable to a natural-order reader. The other sixteen
+collapsed at least one opposite pair. No panel got both sides
+of even one noun or cue swap. No single seed solved a quartet.
+Matched seed 47 solved six noun swaps and two cue swaps of 48 each.
+
+In the [chat replay](../experiments/results/quantity_positions_trial.json)
+all five systems made zero writes and correctly answered
+unknown after all 48 counts. Each missed all 48 capacities.
+Only matched acknowledged a count exactly, on three turns.
+Each system once picked “Accepted” as the speaker in BM6.
+The input had no such person. This is a reason to check
+the source even when no record changes.
+
+Two scripts also mention numbers in words. The evaluator
+initially rejected BM7 and BN9. We [amended input validation](adr/0065-quantity-positions.md#input-validation-amendment-before-scoring)
+to preserve those scripts and score all 96. Matched abstained
+on BM7 and got one BN9 label right. Neither can pass the
+existing single-quantity validation in chat. BM and BN differ
+in length and repeated words. Several items refer to labels,
+written sources or someone else's confidence. Treating them
+as direct assertions is a grading assumption. Asking before
+saving may be warranted. The quantity labels themselves
+survived an independent reading of all 96 turns.
+
 ## Reproduction
 
 Use the project Python environment with PyTorch. Keep previous
@@ -173,9 +226,11 @@ python experiments/train_quantity_target.py --audit
 python experiments/train_quantity_target.py --device cuda
 python experiments/target_trial.py --history --check
 python experiments/target_trial.py --check
+python experiments/quantity_positions.py --check
 ```
 
-The historical and fresh runs took 128 and 129 seconds. Each
+The historical and fresh runs took 128 and 129 seconds.
+The additional quartet run took 13 seconds. Each
 checks 48 checkpoint hashes, regenerated training inputs and
 model stability with one CPU thread. Network, local generation
 and backward calls are blocked during evaluation. No new phrase

@@ -1,3 +1,12 @@
+# December 22, 2026 UTC — Separating the noun from the claim
+
+[BM/BN](results/quantity_positions_trial.json) kept both
+measurement nouns in fixed positions. Sorted, plain and
+matched got 4, 8 and 14 of 96 labels. The ordered encoding
+allowed at most 64. No quartet succeeded. Chat saved no
+capacities and produced one spurious speaker per system.
+See [protocol and caveats](../docs/DESIGN-quantity-target.md#holding-the-nouns-still).
+
 # December 22, 2026 UTC — Learning what a number describes
 
 In [BK/BL](results/quantity_target_trial.json), matched

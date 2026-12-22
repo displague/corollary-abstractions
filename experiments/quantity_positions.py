@@ -23,7 +23,7 @@ NOUNS = {"capacity": "capacity", "limit": "capacity", "count": "contents", "load
 
 def position(turn, nouns=NOUNS):
     """Evaluation shortcut identified *after* opening BK/BL. Never used by chat."""
-    number, = turn.quantities
+    number, = (p for p in turn.quantities if turn.tokens[p[0]].isdecimal())
     mentions = [(i, nouns[w]) for i, w in enumerate(turn.tokens) if w in nouns]
     if not mentions:
         return None
@@ -52,9 +52,17 @@ def quartet(c):
     for line, label in zip(c["turns"], LABELS, strict=True):
         fact = Claim("assert" if label == "capacity" else "contents", name,
                      unit, c["amount"], user, None, line)
-        supplied(fact)
         turn = request(line)
+        if turn is None:
+            raise ValueError("Unreadable quartet")
         words = turn.tokens
+        # The one decimal measurement may coexist with incidental word
+        # numerals. Keep all of them in the actual reader and chat inputs.
+        digits = [w for w in words if w.isdecimal()]
+        if (digits != [str(fact.amount)] or type(fact.amount) is not int or fact.amount <= 0
+                or any(words.count(w) != 1 for w in (user, name, unit))
+                or words.index(unit) != words.index(digits[0])+1):
+            raise ValueError("Unmatched measurement")
         if any(words.count(w) != 1 for w in ("capacity", "count")):
             raise ValueError("Missing noun")
         cap, count = words.index("capacity"), words.index("count")
@@ -177,6 +185,7 @@ def run():
             scores[k] = chat_run(make, tasks)
             print(k, scores[k]["counts"], flush=True)
     return dict(cases=digest_lf(CASES), previous=digest_lf(RECEIPT), earlier=earlier,
+                extra_numbers=sorted(k for k, ts in turns.items() if len(ts[0].quantities) > 1),
                 position=dict(bound=ceiling(projected), counts=tallies(shortcut), rows=shortcut),
                 scores=scores, raw=raw)
 

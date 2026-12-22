@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Same nouns, different commitments
+
+**Near-miss.** With the measurement nouns fixed, sixteen
+of [24 quartets](DESIGN-quantity-target.md#holding-the-nouns-still)
+had indistinguishable opposite claims. No model solved one
+of the eight whose inputs preserved both distinctions.
+All five chat systems misidentified “Accepted” as a person.
+
 ## December 22, 2026 UTC — A count can be understood and still go unanswered
 
 **Near-miss.** The [matched quantity reader](DESIGN-quantity-target.md)

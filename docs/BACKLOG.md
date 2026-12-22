@@ -54,6 +54,11 @@ or commit history. Each item names the evidence that motivated it.
   Test selection and rejection without moving either measurement
   noun. Track vocabulary collisions, setup failures and the
   gap between 22/24 raw count readings and 11/24 in chat.
+- **NEXT — recover the words that carry the claim.** In
+  [BM/BN](adr/0065-quantity-positions.md) the ordered input
+  discarded the distinction in 16/24 families. Compare
+  anonymous identity with external vocabulary. Test the BM6
+  invented speaker and distinguish source reports from assertions.
 - **NEXT — question references.** Every BC chat missed a
   class question. The [matched probe](DESIGN-speaker-fallback.md#which-object-does-the-question-ask-about)
   recovered 12/12 with two edits tested separately, but
