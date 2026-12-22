@@ -39,8 +39,8 @@ def scenario(case, i, lower):
     return facts, claims, flags, questions, None
 
 
-def audit(groups, vocab):
-    if set(groups) != {"bc", "bd"} or any(len(cases) != 12 for cases in groups.values()):
+def audit(groups, vocab, *, authors=("bc", "bd")):
+    if set(groups) != set(authors) or any(len(cases) != 12 for cases in groups.values()):
         raise ValueError("Missing families")
     result = {}
     for group, cases in groups.items():

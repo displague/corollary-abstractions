@@ -69,6 +69,11 @@ class ReportReading(Reading):
     possible: bool
 
 
+@dataclass(frozen=True)
+class OpenReport(ReportReading):
+    """A vote on everything except the speaker. Never a claim on its own."""
+
+
 @dataclass(frozen=True, kw_only=True)
 class ReportDecision(Decision):
     tentative: bool
@@ -93,7 +98,7 @@ def interpret(turn, p, text):
 
 
 def _addressed(turn, p, text):
-    if (not isinstance(p, Reading) or not isinstance(turn, Request)
+    if (not isinstance(p, Reading) or isinstance(p, OpenReport) or not isinstance(turn, Request)
             or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
         return None
     if isinstance(p, ReportReading):
@@ -177,9 +182,15 @@ class Instances:
                 f'I need the meaning of “{word}” in “{text}”')
 
     def _interpret(self, turn, query, p, text):
-        claim = interpret(turn, p, text)
-        if not claim or not isinstance(p, ReportReading) or self.speaker_binding is None:
-            return claim
+        if type(p) is OpenReport:
+            if (type(p.speaker) is not int or p.speaker != -1
+                    or self.speaker_binding is None or request(text) != turn):
+                return None
+            p = ReportReading(**vars(p))
+        else:
+            claim = interpret(turn, p, text)
+            if not claim or not isinstance(p, ReportReading) or self.speaker_binding is None:
+                return claim
         people = frozenset(owner for owner, _ in self.facts)
         choice = self.speaker_binding.classify(SpeakerInput(query, people))
         if type(choice) is not Speaker or type(choice.index) is not int:

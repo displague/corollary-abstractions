@@ -47,9 +47,10 @@ def models():
             raise AssertionError("Inference changed a model")
 
 
-def roster_check(prior, probe, baseline):
+def roster_check(prior, probe, baseline, *, create=None):
     owner = prior["owners"]
-    create = factory(prior, probe)
+    if create is None:
+        create = factory(prior, probe)
     questions = {k: Counter() for k in ("rules", "edits", "lessons")}
     old = retained(observed(create, questions["rules"]))
     dev = dict(**old_edits(observed(create, questions["edits"]), owner, detailed=True),

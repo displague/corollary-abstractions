@@ -82,3 +82,31 @@ complete no BE families. Predict at least one direct control
 with a wrong or unresolved stance even when the record stays
 safe. Report failures including any harmful changes concealed
 by aggregate gains. Separate historical and fresh findings.
+
+Author seals, SHA-256 in BE and BF order
+
+`9a9f7db14e1e0bb3a655ee1dd1eeff6d507a10344371b8e6083b9315a2a4df07`
+`e28de3f6826e43c8c3670ff0f2248ad127d437e4141b40573cd8f67e957fb62b`
+
+## Before opening
+
+All historical predictions held. On BC/BD separate voting
+added 26 exact reports and 14 completed chats with no new
+wrong names. Two bystander mistakes remain. BA/BB gained
+two chats in each condition. No earlier completion was lost
+relative to late strict. Eight AF/AG losses remain relative
+to original. The AZ10 denial still saved an incorrect fact.
+
+An initial comparison failed to give the shadow chat the
+same supplied setup. It showed 18 apparent turn differences
+in the earlier scripts. After pairing the initial records,
+active object, rules, inventory and lessons, all 18 disappeared.
+The retention checks and BC/BD scores were identical across
+both runs. Use only the paired replay as evidence.
+
+Unquantified turns retain the original vote so a vacant
+speaker can never block a fallback question about a rule.
+The gap probe still uses the original full owner panel.
+Both authors were asked to keep w below all three limits.
+Count encoded training overlap under intended person marks.
+Chat itself uses only successfully saved names.

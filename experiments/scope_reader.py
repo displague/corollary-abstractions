@@ -6,7 +6,7 @@ from math import log
 import torch
 from torch import nn
 
-from owned import CheckAssertion, Reading, ReportReading
+from owned import CheckAssertion, OpenReport, Reading, ReportReading
 from owner_reader import CLASSES, DIRECTORY as BASE, Panel, ROLES, SEEDS, Reader, encode
 
 DIRECTORY = BASE.with_name("report-readers")
@@ -25,7 +25,7 @@ class Detailed(Reader):
         self.intent[-1] = nn.Linear(self.intent[-1].in_features, len(LABELS))
 
     @torch.inference_mode()
-    def classify(self, turn):
+    def classify(self, turn, *, separate=False):
         intent, links = self(*[torch.tensor([v]) for v in encode(turn, self.vocab)])
         if not torch.isfinite(intent).all() or not torch.isfinite(links).all():
             return None
@@ -36,15 +36,36 @@ class Detailed(Reader):
         if LABELS[i] is None:
             return "other"
         act, scope, source = LABELS[i]
-        required = (True, True, act != "ask", scope == "individual", source == "attributed")
+        leave_open = separate and i in FLAGS
+        required = (True, True, act != "ask", scope == "individual", source == "attributed" and not leave_open)
         confidence, pos = links[0].softmax(0).max(0)
         if any(use and p < .60 for use, p in zip(required, confidence.tolist(), strict=True)):
             return None
         fields = [j if use else -1 for j, use in zip(pos.tolist(), required, strict=True)]
         if i in FLAGS:
             tentative, possible = FLAGS[i]
-            return ReportReading(act, scope, source, *fields, tentative=tentative, possible=possible)
+            report = OpenReport if leave_open else ReportReading
+            return report(act, scope, source, *fields, tentative=tentative, possible=possible)
         return Reading(act, scope, source, *fields)
+
+
+def _typed(v, report):
+    # Python hashes False and 0 alike. Reject malformed seeds before counting.
+    return (v is None or (type(v) is str and v == "other")
+            or (type(v) in (Reading, report)
+                and all(type(i) is int for i in (v.owner, v.speaker, v.name, v.unit, v.number))
+                and (type(v) is Reading or (type(v.possible) is bool and type(v.tentative) is bool))))
+
+
+class SeparatePanel(Panel):
+    """Require the usual majority except for the separately learned speaker."""
+
+    def classify(self, turn):
+        # Unquantified turns include questions that may need the original rule fallback.
+        separate = len(turn.quantities) == 1
+        votes = [m.classify(turn, separate=separate) for m in self.models]
+        if all(_typed(v, OpenReport if separate else ReportReading) for v in votes):
+            return self.decide(votes)
 
 
 def build(vocab, arm):
@@ -85,15 +106,8 @@ class DisputePanel(Panel):
         self.partial = partial
 
     def decide(self, votes):
-        # Check each address before hashing votes. Python otherwise merges False with 0.
-        for v in votes:
-            if v is None or (type(v) is str and v == "other"):
-                continue
-            if (type(v) not in (Reading, ReportReading)
-                    or any(type(i) is not int for i in (v.owner, v.speaker, v.name, v.unit, v.number))
-                    or (isinstance(v, ReportReading)
-                        and (type(v.possible) is not bool or type(v.tentative) is not bool))):
-                return None
+        if not all(_typed(v, ReportReading) for v in votes):
+            return None
         result = super().decide(votes)
         if result is not None:
             if (type(result) is Reading and result.act == "assert"
