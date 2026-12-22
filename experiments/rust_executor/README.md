@@ -163,3 +163,28 @@ length bound is 600. Division must be exact. Boolean `not`, `and`
 and `or` cannot mix with integer operators. The `expression` CLI
 provides a separate line interface for [parity checks](../expression_parity.py).
 See [ADR 0087](../../docs/adr/0087-expressions-and-transfer.md).
+
+## Frozen quantity readers
+
+After the same build, with the three [v0.27 quantity checkpoints](../../docs/CHECKPOINTS-v0.27.0.md)
+and CPU Torch in place, run the following from the repository root.
+
+```powershell
+python experiments/quantity_native.py --qualify
+python chat.py "Each of 5 teams has 7 players. How many players?"
+```
+
+The approval is independent of expressions. Requalify both after
+rebuilding. `python experiments/quantity_native.py --disable` restores
+Python for new sessions. No approval, missing library, different
+source or a changed model selects Python. New chat sessions validate
+the three loaded tensors and shared vocabulary as one ordered digest.
+See [ADR 0089](../../docs/adr/0089-native-quantity.md) for the limits.
+
+`corollary_quantity_v1` takes pointers to two complete, immutable,
+aligned C-layout buffers valid for the call. The first holds three
+47,913-element float32 parameter arrays in PyTorch order. The second
+contains [fixed-size features](src/quantity.rs). It returns a status
+and three arrays of 54 scores by value. Errors and close decisions
+go back through the original readers. The Python caller retains all
+buffers. No process, disk access or session state lives in this kernel.

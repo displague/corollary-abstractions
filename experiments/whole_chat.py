@@ -28,7 +28,7 @@ chat_identity chat_library chat_profiles claim_reader claims concept_reader conc
 entity_state external_rates lesson_reader local_dialogue local_imagination local_quantities
 natural_chat natural_language natural_model natural_rules object_reader object_roles object_veto
 owned owner_reader participant_lexicon participant_reader public_chat quantity_chat quantity_links
-quantity_literals quantity_memory quantity_reader rate_scenario reader_registry reference_chat
+quantity_literals quantity_memory quantity_native quantity_reader rate_scenario reader_registry reference_chat
 relation_reader relation_types relations report_vocabulary scale_chat scale_laws scale_reader
 scope_reader source_chat whole_chat whole_chat_cases word_problem_coverage word_problem_pairs
 """.split())

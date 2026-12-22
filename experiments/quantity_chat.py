@@ -35,6 +35,7 @@ class Session:
     def __init__(self, results):
         self.directory = results / "quantity-identity"
         self.models = None
+        self.native = None
         self.links = []
         self.problem = self.share = None
         self.source = self.output = ""
@@ -57,6 +58,13 @@ class Session:
                     ValueError, AttributeError, EOFError, pickle.UnpicklingError):
                 self.status = "unavailable"
                 self.models = None
+            if self.models:
+                try:
+                    import quantity_native
+                except ImportError:
+                    self.native = None
+                else:
+                    self.native = quantity_native.select(self.models)
         return self.models
 
     def summary(self):
@@ -131,7 +139,9 @@ class Session:
         reading, target = ("pass",), -1
         if self._models():
             from quantity_reader import consensus
-            reading, target = consensus(self.models, text, p.text if p else None)
+            prior = p.text if p else None
+            reading, target = (self.native.consensus(text, prior) if self.native is not None
+                               else consensus(self.models, text, prior))
             if reading[0] == "edit" and any(link.select(text, p.text) != reading for link in self.links):
                 return ("Which number did you want to replace?",
                         "The readers disagreed about the correction. I kept the earlier calculation.")

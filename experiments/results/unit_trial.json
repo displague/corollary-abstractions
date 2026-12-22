@@ -1,0 +1,2670 @@
+{
+  "cases": "a7a4f9883a1cde5fadb1f93cccfc738040012da34f06d5f3f92c498e9d816230",
+  "last": {
+    "counts": {
+      "both": 1,
+      "contrasts": 0,
+      "explicit_unknown": 0,
+      "other_controls": 2,
+      "p50_ms": 95.4247,
+      "p95_ms": 154.7197,
+      "right": 4,
+      "unscored": 0,
+      "unsolicited": 43,
+      "wrong": 20,
+      "wrong_unit": 9
+    },
+    "values": {
+      "control-color": [
+        null
+      ],
+      "control-direction": [
+        "-12"
+      ],
+      "control-stock": [
+        null
+      ],
+      "control-uncertain": [
+        "-17"
+      ],
+      "exchange-01": [
+        "-9",
+        "37"
+      ],
+      "exchange-02": [
+        "-36",
+        "-16"
+      ],
+      "exchange-03": [
+        "37",
+        "-81"
+      ],
+      "exchange-04": [
+        "45",
+        "-45"
+      ],
+      "exchange-05": [
+        "-36",
+        "-26"
+      ],
+      "exchange-06": [
+        "-48",
+        "-48"
+      ],
+      "exchange-07": [
+        "-37",
+        "-47"
+      ],
+      "exchange-08": [
+        "42",
+        "-12"
+      ],
+      "exchange-09": [
+        "-51",
+        "93"
+      ],
+      "exchange-10": [
+        "32",
+        "-14"
+      ],
+      "exchange-11": [
+        "57",
+        "-129"
+      ],
+      "exchange-12": [
+        "-27",
+        "-27"
+      ],
+      "other-01": [
+        "0"
+      ],
+      "other-02": [
+        "-36"
+      ],
+      "other-03": [
+        "37"
+      ],
+      "other-04": [
+        "45"
+      ],
+      "other-05": [
+        "-26"
+      ],
+      "other-06": [
+        null
+      ],
+      "other-07": [
+        null
+      ],
+      "other-08": [
+        null
+      ],
+      "other-09": [
+        "-93"
+      ],
+      "other-10": [
+        "32"
+      ],
+      "other-11": [
+        "57"
+      ],
+      "other-12": [
+        "-44"
+      ]
+    }
+  },
+  "reference": {
+    "counts": {
+      "both": 1,
+      "contrasts": 0,
+      "explicit_unknown": 5,
+      "other_controls": 2,
+      "p50_ms": 95.4247,
+      "p95_ms": 154.7197,
+      "right": 4,
+      "unscored": 4,
+      "unsolicited": 38,
+      "wrong": 16,
+      "wrong_unit": 8
+    },
+    "values": {
+      "control-color": [
+        "unknown"
+      ],
+      "control-direction": [
+        "-12"
+      ],
+      "control-stock": [
+        "unknown"
+      ],
+      "control-uncertain": [
+        "-17"
+      ],
+      "exchange-01": [
+        "-9",
+        "37"
+      ],
+      "exchange-02": [
+        "-36",
+        "-16"
+      ],
+      "exchange-03": [
+        "37",
+        "-81"
+      ],
+      "exchange-04": [
+        "45",
+        "-45"
+      ],
+      "exchange-05": [
+        "-36",
+        "-26"
+      ],
+      "exchange-06": [
+        "-48",
+        "-48"
+      ],
+      "exchange-07": [
+        "-37",
+        "-47"
+      ],
+      "exchange-08": [
+        "42",
+        "-12"
+      ],
+      "exchange-09": [
+        "-51",
+        "93"
+      ],
+      "exchange-10": [
+        null,
+        "-14"
+      ],
+      "exchange-11": [
+        null,
+        null
+      ],
+      "exchange-12": [
+        "-27",
+        null
+      ],
+      "other-01": [
+        "0"
+      ],
+      "other-02": [
+        "-36"
+      ],
+      "other-03": [
+        "37"
+      ],
+      "other-04": [
+        "45"
+      ],
+      "other-05": [
+        "-26"
+      ],
+      "other-06": [
+        "unknown"
+      ],
+      "other-07": [
+        "unknown"
+      ],
+      "other-08": [
+        "unknown"
+      ],
+      "other-09": [
+        "-93"
+      ],
+      "other-10": [
+        "32"
+      ],
+      "other-11": [
+        null
+      ],
+      "other-12": [
+        "-44"
+      ]
+    }
+  },
+  "runs": {
+    "mention": {
+      "counts": {
+        "both": 1,
+        "contrasts": 1,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.3959,
+        "p95_ms": 1.5291,
+        "right": 4,
+        "unscored": 20,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 0
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 0,
+        "changed_unit_numbers": 0,
+        "correct": 3,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 3,
+        "implicit_correct": 0,
+        "interrupted": 0,
+        "unscored": 33,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "supplied": {
+        "both": 2,
+        "contrasts": 2,
+        "right": 14,
+        "unscored": 10,
+        "wrong": 0,
+        "wrong_unit": 0
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          "42",
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          null
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "mention_regular": {
+      "counts": {
+        "both": 2,
+        "contrasts": 2,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4046,
+        "p95_ms": 1.7924,
+        "right": 7,
+        "unscored": 17,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 0
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 0,
+        "changed_unit_numbers": 0,
+        "correct": 6,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 6,
+        "implicit_correct": 0,
+        "interrupted": 0,
+        "unscored": 30,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "supplied": {
+        "both": 12,
+        "contrasts": 12,
+        "right": 24,
+        "unscored": 0,
+        "wrong": 0,
+        "wrong_unit": 0
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          "-28"
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          "-37",
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          "58",
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          "42",
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          null
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "regular": {
+      "counts": {
+        "both": 2,
+        "contrasts": 1,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.5014,
+        "p95_ms": 2.3991,
+        "right": 4,
+        "unscored": 20,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 3,
+        "changed_unit_numbers": 1,
+        "correct": 8,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 5,
+        "implicit_correct": 3,
+        "interrupted": 1,
+        "unscored": 28,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 17,
+        "guesses": {
+          "exchange-01": [
+            3,
+            7
+          ],
+          "exchange-02": [
+            2,
+            -2
+          ],
+          "exchange-03": [
+            -2,
+            2
+          ],
+          "exchange-04": [
+            -2,
+            -2
+          ],
+          "exchange-05": [
+            -2,
+            2
+          ],
+          "exchange-06": [
+            -2,
+            4
+          ],
+          "exchange-07": [
+            -2,
+            -2
+          ],
+          "exchange-08": [
+            -2,
+            10
+          ],
+          "exchange-09": [
+            -2,
+            2
+          ],
+          "exchange-10": [
+            -2,
+            6
+          ],
+          "exchange-11": [
+            6,
+            -1
+          ],
+          "exchange-12": [
+            2,
+            10
+          ],
+          "other-01": [
+            3
+          ],
+          "other-02": [
+            -2
+          ],
+          "other-03": [
+            -2
+          ],
+          "other-04": [
+            -2
+          ],
+          "other-05": [
+            2
+          ],
+          "other-06": [
+            -2
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            10
+          ],
+          "other-09": [
+            -2
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 2,
+        "rejected": 17
+      },
+      "supplied": {
+        "both": 3,
+        "contrasts": 2,
+        "right": 13,
+        "unscored": 11,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          "-28"
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "shape": {
+      "counts": {
+        "both": 0,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 0,
+        "p50_ms": 1.4799,
+        "p95_ms": 2.2781,
+        "right": 1,
+        "unscored": 23,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 0,
+        "changed_unit_numbers": 1,
+        "correct": 1,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 1,
+        "implicit_correct": 0,
+        "interrupted": 0,
+        "unscored": 35,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 4,
+        "guesses": {
+          "exchange-01": [
+            -1,
+            -2
+          ],
+          "exchange-02": [
+            -2,
+            -2
+          ],
+          "exchange-03": [
+            9,
+            -2
+          ],
+          "exchange-04": [
+            -2,
+            11
+          ],
+          "exchange-05": [
+            -2,
+            -2
+          ],
+          "exchange-06": [
+            -1,
+            -2
+          ],
+          "exchange-07": [
+            -2,
+            -2
+          ],
+          "exchange-08": [
+            9,
+            -2
+          ],
+          "exchange-09": [
+            -2,
+            -2
+          ],
+          "exchange-10": [
+            -2,
+            6
+          ],
+          "exchange-11": [
+            -2,
+            -2
+          ],
+          "exchange-12": [
+            -2,
+            -2
+          ],
+          "other-01": [
+            -1
+          ],
+          "other-02": [
+            -2
+          ],
+          "other-03": [
+            9
+          ],
+          "other-04": [
+            11
+          ],
+          "other-05": [
+            -2
+          ],
+          "other-06": [
+            -1
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            -2
+          ],
+          "other-09": [
+            -2
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -2
+          ],
+          "other-12": [
+            -2
+          ]
+        },
+        "implicit": 4,
+        "rejected": 25
+      },
+      "supplied": {
+        "both": 0,
+        "contrasts": 0,
+        "right": 3,
+        "unscored": 21,
+        "wrong": 0,
+        "wrong_unit": 2
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          null
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          null,
+          null
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          "28"
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          null
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "shape-11": {
+      "counts": {
+        "both": 0,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4055,
+        "p95_ms": 1.6822,
+        "right": 1,
+        "unscored": 23,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 2
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 1,
+        "changed_unit_numbers": 2,
+        "correct": 3,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 2,
+        "implicit_correct": 1,
+        "interrupted": 1,
+        "unscored": 33,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 5,
+        "guesses": {
+          "exchange-01": [
+            -1,
+            7
+          ],
+          "exchange-02": [
+            -2,
+            -2
+          ],
+          "exchange-03": [
+            9,
+            -2
+          ],
+          "exchange-04": [
+            -1,
+            11
+          ],
+          "exchange-05": [
+            -2,
+            -1
+          ],
+          "exchange-06": [
+            -1,
+            -2
+          ],
+          "exchange-07": [
+            -2,
+            -1
+          ],
+          "exchange-08": [
+            9,
+            -2
+          ],
+          "exchange-09": [
+            -1,
+            -1
+          ],
+          "exchange-10": [
+            9,
+            6
+          ],
+          "exchange-11": [
+            -2,
+            -1
+          ],
+          "exchange-12": [
+            -1,
+            -2
+          ],
+          "other-01": [
+            -1
+          ],
+          "other-02": [
+            -2
+          ],
+          "other-03": [
+            9
+          ],
+          "other-04": [
+            11
+          ],
+          "other-05": [
+            -1
+          ],
+          "other-06": [
+            -1
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            -2
+          ],
+          "other-09": [
+            -1
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            -1
+          ]
+        },
+        "implicit": 15,
+        "rejected": 12
+      },
+      "supplied": {
+        "both": 1,
+        "contrasts": 0,
+        "right": 7,
+        "unscored": 17,
+        "wrong": 0,
+        "wrong_unit": 6
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          null,
+          null
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          "28"
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "shape-23": {
+      "counts": {
+        "both": 1,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.407,
+        "p95_ms": 1.681,
+        "right": 2,
+        "unscored": 22,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 1,
+        "changed_unit_numbers": 2,
+        "correct": 3,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 2,
+        "implicit_correct": 1,
+        "interrupted": 1,
+        "unscored": 33,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 4,
+        "guesses": {
+          "exchange-01": [
+            -1,
+            -1
+          ],
+          "exchange-02": [
+            -2,
+            6
+          ],
+          "exchange-03": [
+            9,
+            -2
+          ],
+          "exchange-04": [
+            9,
+            11
+          ],
+          "exchange-05": [
+            10,
+            9
+          ],
+          "exchange-06": [
+            -1,
+            6
+          ],
+          "exchange-07": [
+            -2,
+            9
+          ],
+          "exchange-08": [
+            9,
+            -2
+          ],
+          "exchange-09": [
+            5,
+            -1
+          ],
+          "exchange-10": [
+            9,
+            6
+          ],
+          "exchange-11": [
+            5,
+            9
+          ],
+          "exchange-12": [
+            -1,
+            -2
+          ],
+          "other-01": [
+            -1
+          ],
+          "other-02": [
+            6
+          ],
+          "other-03": [
+            9
+          ],
+          "other-04": [
+            11
+          ],
+          "other-05": [
+            9
+          ],
+          "other-06": [
+            -1
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            -2
+          ],
+          "other-09": [
+            5
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            9
+          ],
+          "other-12": [
+            -1
+          ]
+        },
+        "implicit": 8,
+        "rejected": 7
+      },
+      "supplied": {
+        "both": 1,
+        "contrasts": 0,
+        "right": 5,
+        "unscored": 19,
+        "wrong": 0,
+        "wrong_unit": 3
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          "-28"
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          null,
+          null
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          "28"
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          null
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "shape-47": {
+      "counts": {
+        "both": 0,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.54,
+        "p95_ms": 2.0133,
+        "right": 3,
+        "unscored": 21,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 2,
+        "changed_unit_numbers": 3,
+        "correct": 5,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 3,
+        "implicit_correct": 2,
+        "interrupted": 2,
+        "unscored": 31,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 8,
+        "guesses": {
+          "exchange-01": [
+            -1,
+            3
+          ],
+          "exchange-02": [
+            -2,
+            -2
+          ],
+          "exchange-03": [
+            9,
+            -2
+          ],
+          "exchange-04": [
+            5,
+            11
+          ],
+          "exchange-05": [
+            -1,
+            -1
+          ],
+          "exchange-06": [
+            -1,
+            -2
+          ],
+          "exchange-07": [
+            -2,
+            9
+          ],
+          "exchange-08": [
+            9,
+            -2
+          ],
+          "exchange-09": [
+            5,
+            2
+          ],
+          "exchange-10": [
+            -2,
+            6
+          ],
+          "exchange-11": [
+            6,
+            3
+          ],
+          "exchange-12": [
+            2,
+            -2
+          ],
+          "other-01": [
+            -1
+          ],
+          "other-02": [
+            -2
+          ],
+          "other-03": [
+            9
+          ],
+          "other-04": [
+            11
+          ],
+          "other-05": [
+            -1
+          ],
+          "other-06": [
+            -1
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            -2
+          ],
+          "other-09": [
+            5
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            3
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 7,
+        "rejected": 11
+      },
+      "supplied": {
+        "both": 1,
+        "contrasts": 0,
+        "right": 8,
+        "unscored": 16,
+        "wrong": 0,
+        "wrong_unit": 3
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          "58",
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          null
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          "28"
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          null
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "strict": {
+      "counts": {
+        "both": 1,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.5099,
+        "p95_ms": 2.3693,
+        "right": 3,
+        "unscored": 21,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 1,
+        "changed_unit_numbers": 1,
+        "correct": 3,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 2,
+        "implicit_correct": 1,
+        "interrupted": 1,
+        "unscored": 33,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 17,
+        "guesses": {
+          "exchange-01": [
+            3,
+            7
+          ],
+          "exchange-02": [
+            2,
+            -2
+          ],
+          "exchange-03": [
+            -2,
+            2
+          ],
+          "exchange-04": [
+            -2,
+            -2
+          ],
+          "exchange-05": [
+            -2,
+            2
+          ],
+          "exchange-06": [
+            -2,
+            4
+          ],
+          "exchange-07": [
+            -2,
+            -2
+          ],
+          "exchange-08": [
+            -2,
+            10
+          ],
+          "exchange-09": [
+            -2,
+            2
+          ],
+          "exchange-10": [
+            -2,
+            6
+          ],
+          "exchange-11": [
+            6,
+            -1
+          ],
+          "exchange-12": [
+            2,
+            10
+          ],
+          "other-01": [
+            3
+          ],
+          "other-02": [
+            -2
+          ],
+          "other-03": [
+            -2
+          ],
+          "other-04": [
+            -2
+          ],
+          "other-05": [
+            2
+          ],
+          "other-06": [
+            -2
+          ],
+          "other-07": [
+            -2
+          ],
+          "other-08": [
+            10
+          ],
+          "other-09": [
+            -2
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 2,
+        "rejected": 17
+      },
+      "supplied": {
+        "both": 1,
+        "contrasts": 0,
+        "right": 10,
+        "unscored": 14,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "ungated": {
+      "counts": {
+        "both": 2,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4392,
+        "p95_ms": 2.0484,
+        "right": 7,
+        "unscored": 17,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 3
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 4,
+        "changed_unit_numbers": 7,
+        "correct": 11,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 7,
+        "implicit_correct": 4,
+        "interrupted": 2,
+        "unscored": 25,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "supplied": {
+        "both": 12,
+        "contrasts": 0,
+        "right": 24,
+        "unscored": 0,
+        "wrong": 0,
+        "wrong_unit": 12
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          "-28"
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          "-37",
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          "58",
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          "42",
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          "28"
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          "-37"
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "words-11": {
+      "counts": {
+        "both": 1,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4143,
+        "p95_ms": 1.798,
+        "right": 3,
+        "unscored": 21,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 2,
+        "changed_unit_numbers": 2,
+        "correct": 5,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 3,
+        "implicit_correct": 2,
+        "interrupted": 2,
+        "unscored": 31,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 19,
+        "guesses": {
+          "exchange-01": [
+            3,
+            7
+          ],
+          "exchange-02": [
+            2,
+            -1
+          ],
+          "exchange-03": [
+            -2,
+            2
+          ],
+          "exchange-04": [
+            -1,
+            -2
+          ],
+          "exchange-05": [
+            -2,
+            2
+          ],
+          "exchange-06": [
+            -1,
+            4
+          ],
+          "exchange-07": [
+            -1,
+            6
+          ],
+          "exchange-08": [
+            -2,
+            10
+          ],
+          "exchange-09": [
+            -1,
+            2
+          ],
+          "exchange-10": [
+            5,
+            6
+          ],
+          "exchange-11": [
+            6,
+            -1
+          ],
+          "exchange-12": [
+            2,
+            10
+          ],
+          "other-01": [
+            3
+          ],
+          "other-02": [
+            -1
+          ],
+          "other-03": [
+            -2
+          ],
+          "other-04": [
+            -2
+          ],
+          "other-05": [
+            2
+          ],
+          "other-06": [
+            -1
+          ],
+          "other-07": [
+            -1
+          ],
+          "other-08": [
+            10
+          ],
+          "other-09": [
+            -1
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 11,
+        "rejected": 6
+      },
+      "supplied": {
+        "both": 3,
+        "contrasts": 0,
+        "right": 15,
+        "unscored": 9,
+        "wrong": 0,
+        "wrong_unit": 5
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "words-23": {
+      "counts": {
+        "both": 1,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4012,
+        "p95_ms": 1.6723,
+        "right": 3,
+        "unscored": 21,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 1
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 2,
+        "changed_unit_numbers": 1,
+        "correct": 5,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 3,
+        "implicit_correct": 2,
+        "interrupted": 2,
+        "unscored": 31,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 20,
+        "guesses": {
+          "exchange-01": [
+            3,
+            7
+          ],
+          "exchange-02": [
+            2,
+            -1
+          ],
+          "exchange-03": [
+            10,
+            2
+          ],
+          "exchange-04": [
+            12,
+            -2
+          ],
+          "exchange-05": [
+            -2,
+            2
+          ],
+          "exchange-06": [
+            -2,
+            4
+          ],
+          "exchange-07": [
+            -1,
+            11
+          ],
+          "exchange-08": [
+            -2,
+            10
+          ],
+          "exchange-09": [
+            -1,
+            2
+          ],
+          "exchange-10": [
+            -1,
+            6
+          ],
+          "exchange-11": [
+            6,
+            -1
+          ],
+          "exchange-12": [
+            2,
+            10
+          ],
+          "other-01": [
+            3
+          ],
+          "other-02": [
+            -1
+          ],
+          "other-03": [
+            10
+          ],
+          "other-04": [
+            -2
+          ],
+          "other-05": [
+            2
+          ],
+          "other-06": [
+            -2
+          ],
+          "other-07": [
+            -1
+          ],
+          "other-08": [
+            10
+          ],
+          "other-09": [
+            -1
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 9,
+        "rejected": 6
+      },
+      "supplied": {
+        "both": 4,
+        "contrasts": 1,
+        "right": 15,
+        "unscored": 9,
+        "wrong": 0,
+        "wrong_unit": 4
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          null,
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          null,
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          null
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    },
+    "words-47": {
+      "counts": {
+        "both": 1,
+        "contrasts": 0,
+        "explicit_unknown": 0,
+        "other_controls": 1,
+        "p50_ms": 1.4666,
+        "p95_ms": 1.7856,
+        "right": 5,
+        "unscored": 19,
+        "unsolicited": 0,
+        "wrong": 0,
+        "wrong_unit": 2
+      },
+      "incorrect_proposals": [],
+      "opened": {
+        "both": 1,
+        "changed_unit_numbers": 1,
+        "correct": 4,
+        "explicit_unknown": 0,
+        "false_numbers": 0,
+        "first_correct": 3,
+        "implicit_correct": 1,
+        "interrupted": 1,
+        "unscored": 32,
+        "unsolicited": 0,
+        "wrong": 0
+      },
+      "pointers": {
+        "exact": 29,
+        "guesses": {
+          "exchange-01": [
+            3,
+            7
+          ],
+          "exchange-02": [
+            2,
+            5
+          ],
+          "exchange-03": [
+            -1,
+            2
+          ],
+          "exchange-04": [
+            12,
+            -2
+          ],
+          "exchange-05": [
+            8,
+            2
+          ],
+          "exchange-06": [
+            9,
+            4
+          ],
+          "exchange-07": [
+            7,
+            11
+          ],
+          "exchange-08": [
+            2,
+            10
+          ],
+          "exchange-09": [
+            9,
+            2
+          ],
+          "exchange-10": [
+            5,
+            6
+          ],
+          "exchange-11": [
+            6,
+            -1
+          ],
+          "exchange-12": [
+            2,
+            10
+          ],
+          "other-01": [
+            3
+          ],
+          "other-02": [
+            5
+          ],
+          "other-03": [
+            -1
+          ],
+          "other-04": [
+            -2
+          ],
+          "other-05": [
+            2
+          ],
+          "other-06": [
+            9
+          ],
+          "other-07": [
+            7
+          ],
+          "other-08": [
+            10
+          ],
+          "other-09": [
+            9
+          ],
+          "other-10": [
+            6
+          ],
+          "other-11": [
+            -1
+          ],
+          "other-12": [
+            2
+          ]
+        },
+        "implicit": 4,
+        "rejected": 2
+      },
+      "supplied": {
+        "both": 3,
+        "contrasts": 1,
+        "right": 15,
+        "unscored": 9,
+        "wrong": 0,
+        "wrong_unit": 2
+      },
+      "values": {
+        "control-color": [
+          null
+        ],
+        "control-direction": [
+          null
+        ],
+        "control-stock": [
+          "29"
+        ],
+        "control-uncertain": [
+          null
+        ],
+        "exchange-01": [
+          "28",
+          null
+        ],
+        "exchange-02": [
+          null,
+          null
+        ],
+        "exchange-03": [
+          "-37",
+          null
+        ],
+        "exchange-04": [
+          null,
+          null
+        ],
+        "exchange-05": [
+          null,
+          null
+        ],
+        "exchange-06": [
+          null,
+          null
+        ],
+        "exchange-07": [
+          null,
+          null
+        ],
+        "exchange-08": [
+          "42",
+          null
+        ],
+        "exchange-09": [
+          null,
+          null
+        ],
+        "exchange-10": [
+          null,
+          null
+        ],
+        "exchange-11": [
+          "-57",
+          "57"
+        ],
+        "exchange-12": [
+          null,
+          null
+        ],
+        "other-01": [
+          null
+        ],
+        "other-02": [
+          null
+        ],
+        "other-03": [
+          "-37"
+        ],
+        "other-04": [
+          null
+        ],
+        "other-05": [
+          null
+        ],
+        "other-06": [
+          null
+        ],
+        "other-07": [
+          null
+        ],
+        "other-08": [
+          null
+        ],
+        "other-09": [
+          null
+        ],
+        "other-10": [
+          null
+        ],
+        "other-11": [
+          "57"
+        ],
+        "other-12": [
+          null
+        ]
+      }
+    }
+  }
+}

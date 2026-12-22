@@ -70,9 +70,9 @@ class Candidate:
         return None
 
 
-def dialogues(chat):
+def dialogues(chat, cases=CASES):
     rows = {}
-    for key, turns, answers in CASES:
+    for key, turns, answers in cases:
         chat.reply("reset")
         results = []
         for raw in turns:
@@ -104,11 +104,11 @@ def list_replay(chat):
     return results
 
 
-def paired(rows, field="value"):
+def paired(rows, field="value", cases=CASES):
     count = dict(both=0, correct=0, wrong=0, unscored=0, false_numbers=0,
                  explicit_unknown=0, interrupted=0, unsolicited=0)
     times = []
-    for key, turns, answers in CASES:
+    for key, turns, answers in cases:
         records = rows[key]
         if len(records) != len(turns):
             raise ValueError("Incomplete conversation")
@@ -155,6 +155,9 @@ def measure(candidate):
         digest = sha256()
         records = []
         proposals = 0
+        native = chat.problems.native
+        calls = native.calls if native else 0
+        fallbacks = native.fallbacks if native else 0
         for question, target in public.cases(task):
             chat.reply("reset")
             if not whole_chat.cleared(chat) or chat.local or (pilot and pilot.ledger.events):
@@ -170,6 +173,8 @@ def measure(candidate):
                 proposals += len(pilot.ledger.events)
         codes = "".join(status[0] for status, _ in records)
         by_task[task] = dict(**public.summary(records), outcomes=codes,
+                             native_calls=native.calls-calls if native else 0,
+                             native_fallbacks=native.fallbacks-fallbacks if native else 0,
                              elapsed_us=[round(t*1000) for _, t in records],
                              source=pin, outputs_sha256=digest.hexdigest(), provisional_events=proposals,
                              lost=sum(a == "c" and b != "c" for a, b in zip(old["outcomes"], codes, strict=True)))

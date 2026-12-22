@@ -106,9 +106,17 @@ paired exchanges. Twenty-four of 64 demonstration orientations
 tied or beat that score. The [signed ledger](adr/0087-expressions-and-transfer.md)
 completed 4/18 new conversations in chat. All seven answered
 first questions kept their old answer when the requested unit
-changed. Test learned question pointers, exact identity links and
-safe handling of implied units on new conversations. Profile the
-quantity reader before replacing another native component.
+changed. With supplied roles [simple mention matching](adr/0090-requested-units.md)
+solved 12/12 new contrasts versus two with learned regular
+plural handling. Test net change, gross receipts and current
+holdings with identical person and item names, plus implicit
+questions and distracting mentions. Preserve an exact baseline.
+
+**Selected on qualified builds.** [Native quantity inference](adr/0089-native-quantity.md)
+reduced warm median chat latency from 8.04 to 0.62 ms across
+1,750 public replies and repeated at 0.62 ms. All replies
+matched. Only two labelled edits changed stored problems on
+a separate 120-turn replay. Next measure why others are missed.
 
 **Default now.** Typed expressions add 500 correct replies without
 changing the other 1,250. The experimental [category reader](adr/0088-counted-classes.md)
@@ -161,6 +169,14 @@ late and tied events, and catch every registered corruption.
 The timer and the conversation trials supply neither gate.
 
 ## 5. Release time and evidence
+
+**Checkpoint preparation.** `python experiments/check_next_assets.py`
+checks 48 candidate fits (7,026,468 bytes) across nine folders
+against the prior results. `--manifest` emits paths and hashes.
+Preserve paths when packing, include applicable notices and
+verify downloads separately. The existing quantity models can
+be restored from v0.27. Keep local approvals and external archives
+out of checkpoint packages.
 
 The [verified v0.27.0 interval](RELEASE-SHADOW.md) took
 3 hours 11 minutes 25 seconds from suite launch to checked downloads.

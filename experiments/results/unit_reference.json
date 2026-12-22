@@ -1,0 +1,732 @@
+{
+  "dialogues": {
+    "exchange-01": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 51.2204,
+        "last": null
+      },
+      {
+        "value": "28",
+        "cut": false,
+        "ms": 96.3317,
+        "last": "28"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 54.0842,
+        "last": null
+      },
+      {
+        "value": "-9",
+        "cut": false,
+        "ms": 74.9539,
+        "last": "-9"
+      },
+      {
+        "value": "37",
+        "cut": false,
+        "ms": 97.2232,
+        "last": "37"
+      }
+    ],
+    "exchange-02": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 53.3492,
+        "last": null
+      },
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 96.7274,
+        "last": "-36"
+      },
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 96.0953,
+        "last": "-36"
+      },
+      {
+        "value": "-16",
+        "cut": false,
+        "ms": 97.0451,
+        "last": "-16"
+      }
+    ],
+    "exchange-03": [
+      {
+        "value": "59",
+        "cut": false,
+        "ms": 138.5914,
+        "last": "59"
+      },
+      {
+        "value": "-22",
+        "cut": false,
+        "ms": 138.7806,
+        "last": "-22"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 126.9228,
+        "last": "1"
+      },
+      {
+        "value": "37",
+        "cut": false,
+        "ms": 145.4648,
+        "last": "37"
+      },
+      {
+        "value": "-81",
+        "cut": false,
+        "ms": 147.9679,
+        "last": "-81"
+      }
+    ],
+    "exchange-04": [
+      {
+        "value": "-18",
+        "cut": false,
+        "ms": 152.4716,
+        "last": "-18"
+      },
+      {
+        "value": "63",
+        "cut": false,
+        "ms": 149.9042,
+        "last": "63"
+      },
+      {
+        "value": "45",
+        "cut": false,
+        "ms": 152.095,
+        "last": "45"
+      },
+      {
+        "value": "-45",
+        "cut": false,
+        "ms": 148.4593,
+        "last": "-45"
+      }
+    ],
+    "exchange-05": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 52.6702,
+        "last": null
+      },
+      {
+        "value": "58",
+        "cut": false,
+        "ms": 102.74,
+        "last": "58"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 50.7457,
+        "last": "1"
+      },
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 102.8191,
+        "last": "-36"
+      },
+      {
+        "value": "-26",
+        "cut": false,
+        "ms": 105.9257,
+        "last": "-26"
+      }
+    ],
+    "exchange-06": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 54.4184,
+        "last": null
+      },
+      {
+        "value": "48",
+        "cut": false,
+        "ms": 104.2812,
+        "last": "48"
+      },
+      {
+        "value": "-48",
+        "cut": false,
+        "ms": 106.5418,
+        "last": "-48"
+      },
+      {
+        "value": "-48",
+        "cut": false,
+        "ms": 94.7542,
+        "last": "-48"
+      }
+    ],
+    "exchange-07": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 51.1038,
+        "last": null
+      },
+      {
+        "value": "-19",
+        "cut": false,
+        "ms": 94.1078,
+        "last": "-19"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 74.4084,
+        "last": "1"
+      },
+      {
+        "value": "-37",
+        "cut": false,
+        "ms": 140.5653,
+        "last": "-37"
+      },
+      {
+        "value": "-47",
+        "cut": false,
+        "ms": 141.4304,
+        "last": "-47"
+      }
+    ],
+    "exchange-08": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.9724,
+        "last": null
+      },
+      {
+        "value": "42",
+        "cut": false,
+        "ms": 94.435,
+        "last": "42"
+      },
+      {
+        "value": "42",
+        "cut": false,
+        "ms": 137.9225,
+        "last": "42"
+      },
+      {
+        "value": "-12",
+        "cut": false,
+        "ms": 138.8029,
+        "last": "-12"
+      }
+    ],
+    "exchange-09": [
+      {
+        "value": "72",
+        "cut": false,
+        "ms": 143.2957,
+        "last": "72"
+      },
+      {
+        "value": "-21",
+        "cut": false,
+        "ms": 138.0624,
+        "last": "-21"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 92.4336,
+        "last": null
+      },
+      {
+        "value": "-51",
+        "cut": false,
+        "ms": 135.2839,
+        "last": "-51"
+      },
+      {
+        "value": "93",
+        "cut": false,
+        "ms": 140.1369,
+        "last": "93"
+      }
+    ],
+    "exchange-10": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.624,
+        "last": null
+      },
+      {
+        "value": "32",
+        "cut": false,
+        "ms": 94.3052,
+        "last": "32"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 284.9509,
+        "last": "32"
+      },
+      {
+        "value": "-14",
+        "cut": false,
+        "ms": 133.2653,
+        "last": "-14"
+      }
+    ],
+    "exchange-11": [
+      {
+        "value": null,
+        "cut": false,
+        "ms": 154.7197,
+        "last": "93"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 153.8173,
+        "last": "-36"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 91.8889,
+        "last": null
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 154.3754,
+        "last": "57"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 176.0533,
+        "last": "-129"
+      }
+    ],
+    "exchange-12": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.5196,
+        "last": null
+      },
+      {
+        "value": "44",
+        "cut": false,
+        "ms": 90.6829,
+        "last": "44"
+      },
+      {
+        "value": "-27",
+        "cut": false,
+        "ms": 92.4729,
+        "last": "-27"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 157.2129,
+        "last": "-27"
+      }
+    ],
+    "other-01": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.3508,
+        "last": null
+      },
+      {
+        "value": "28",
+        "cut": false,
+        "ms": 90.6794,
+        "last": "28"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.8879,
+        "last": null
+      },
+      {
+        "value": "0",
+        "cut": false,
+        "ms": 49.2021,
+        "last": "0"
+      }
+    ],
+    "other-02": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.5583,
+        "last": null
+      },
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 90.2317,
+        "last": "-36"
+      },
+      {
+        "value": "-36",
+        "cut": false,
+        "ms": 131.7307,
+        "last": "-36"
+      }
+    ],
+    "other-03": [
+      {
+        "value": "59",
+        "cut": false,
+        "ms": 130.7715,
+        "last": "59"
+      },
+      {
+        "value": "-22",
+        "cut": false,
+        "ms": 133.3386,
+        "last": "-22"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 111.451,
+        "last": "1"
+      },
+      {
+        "value": "37",
+        "cut": false,
+        "ms": 132.8512,
+        "last": "37"
+      }
+    ],
+    "other-04": [
+      {
+        "value": "-18",
+        "cut": false,
+        "ms": 131.0517,
+        "last": "-18"
+      },
+      {
+        "value": "63",
+        "cut": false,
+        "ms": 131.1301,
+        "last": "63"
+      },
+      {
+        "value": "45",
+        "cut": false,
+        "ms": 135.4894,
+        "last": "45"
+      }
+    ],
+    "other-05": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 50.5876,
+        "last": null
+      },
+      {
+        "value": "58",
+        "cut": false,
+        "ms": 91.674,
+        "last": "58"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 48.0669,
+        "last": "1"
+      },
+      {
+        "value": "-26",
+        "cut": false,
+        "ms": 91.1711,
+        "last": "-26"
+      }
+    ],
+    "other-06": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.9929,
+        "last": null
+      },
+      {
+        "value": "48",
+        "cut": false,
+        "ms": 88.6734,
+        "last": "48"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 49.1814,
+        "last": null
+      }
+    ],
+    "other-07": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.4544,
+        "last": null
+      },
+      {
+        "value": "-19",
+        "cut": false,
+        "ms": 89.4592,
+        "last": "-19"
+      },
+      {
+        "value": "1",
+        "cut": false,
+        "ms": 70.0156,
+        "last": "1"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 49.4243,
+        "last": null
+      }
+    ],
+    "other-08": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.5947,
+        "last": null
+      },
+      {
+        "value": "42",
+        "cut": false,
+        "ms": 94.2402,
+        "last": "42"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 90.732,
+        "last": null
+      }
+    ],
+    "other-09": [
+      {
+        "value": "72",
+        "cut": false,
+        "ms": 131.2141,
+        "last": "72"
+      },
+      {
+        "value": "-21",
+        "cut": false,
+        "ms": 133.8184,
+        "last": "-21"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 90.8887,
+        "last": null
+      },
+      {
+        "value": "-93",
+        "cut": false,
+        "ms": 134.2884,
+        "last": "-93"
+      }
+    ],
+    "other-10": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.326,
+        "last": null
+      },
+      {
+        "value": "32",
+        "cut": false,
+        "ms": 91.8899,
+        "last": "32"
+      },
+      {
+        "value": "32",
+        "cut": false,
+        "ms": 135.9071,
+        "last": "32"
+      }
+    ],
+    "other-11": [
+      {
+        "value": null,
+        "cut": false,
+        "ms": 154.7637,
+        "last": "93"
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 152.1467,
+        "last": "-36"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 91.6646,
+        "last": null
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 159.4848,
+        "last": "57"
+      }
+    ],
+    "other-12": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.3116,
+        "last": null
+      },
+      {
+        "value": "44",
+        "cut": false,
+        "ms": 92.2566,
+        "last": "44"
+      },
+      {
+        "value": "-44",
+        "cut": false,
+        "ms": 90.4163,
+        "last": "-44"
+      }
+    ],
+    "control-color": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.9239,
+        "last": null
+      },
+      {
+        "value": null,
+        "cut": false,
+        "ms": 150.7083,
+        "last": "24"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.6303,
+        "last": null
+      }
+    ],
+    "control-stock": [
+      {
+        "value": "-10",
+        "cut": false,
+        "ms": 131.0271,
+        "last": "-10"
+      },
+      {
+        "value": "25",
+        "cut": false,
+        "ms": 130.0355,
+        "last": "25"
+      },
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 90.4726,
+        "last": null
+      }
+    ],
+    "control-direction": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 47.9107,
+        "last": null
+      },
+      {
+        "value": "-19",
+        "cut": false,
+        "ms": 92.1917,
+        "last": "-19"
+      },
+      {
+        "value": "-12",
+        "cut": false,
+        "ms": 134.1219,
+        "last": "-12"
+      }
+    ],
+    "control-uncertain": [
+      {
+        "value": "unknown",
+        "cut": false,
+        "ms": 48.833,
+        "last": null
+      },
+      {
+        "value": "-17",
+        "cut": false,
+        "ms": 89.918,
+        "last": "-17"
+      },
+      {
+        "value": "-17",
+        "cut": false,
+        "ms": 133.0308,
+        "last": "-17"
+      }
+    ]
+  },
+  "digest": "e7c5c7ea0986b4f152327b0b7be4ff41a72712299c86fbd43aae317ae0a0882d",
+  "instruction": "Track the exchange across messages. Acknowledge observations briefly. For net change give a signed number, positive for gains, negative for losses. Use Unknown when the evidence is insufficient. Finish answers with a line 'Final: X' where X is just the number or Unknown.",
+  "cases": "a7a4f9883a1cde5fadb1f93cccfc738040012da34f06d5f3f92c498e9d816230",
+  "system": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python": "3.12.11",
+    "transformers": "5.2.0",
+    "torch": "2.10.0+cu130",
+    "dtype": "float16",
+    "cap": 192,
+    "mode": "greedy",
+    "load_s": 4.101,
+    "warmup_correct": false
+  },
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

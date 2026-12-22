@@ -166,6 +166,7 @@ class Chat:
         if self.profile == "reuse" and prior is not None and prior.status == "loaded":
             # Reuse only the frozen readers within this chat. Never retain inputs or outputs.
             self.problems.models = prior.models
+            self.problems.native = prior.native
             self.problems.links = prior.links
             self.problems.status = prior.status
         self.references = References(self.weights.parent)

@@ -1,3 +1,19 @@
+# December 22, 2026 UTC — Can the faster reader keep every decision?
+
+[Native quantity inference](../docs/adr/0089-native-quantity.md)
+preserved 3,360 votes and 1,750 public replies. The first replay
+lost the engine across reset. After the fix median chat latency
+fell from 8.04 to 0.62 ms, with a 0.62 ms repeat. Accuracy held
+at 517. Of 318 additional votes using actual retained state,
+none changed. Only two labelled edits changed the stored problem.
+
+[Requested-unit voters](../docs/adr/0090-requested-units.md) found
+19, 20 and 29 of 36 explicit noun positions versus 5, 4 and 8
+with shape. None completed a fresh contrast alone. A post-hoc
+regular-plural mention check completed both reachable contrasts
+and scored 12/12 with supplied roles. There is no evidence that
+this set requires a learned unit resolver.
+
 # December 22, 2026 UTC — How much of a gain comes from parsing expressions?
 
 [Default chat](../docs/adr/0087-expressions-and-transfer.md) moved

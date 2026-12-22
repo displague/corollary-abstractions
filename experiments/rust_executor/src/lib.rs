@@ -1,6 +1,7 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
 pub mod expression;
+pub mod quantity;
 
 const MAX_LITERAL: i64 = 99_999_999;
 const INVALID: i64 = i64::MIN;

@@ -16,6 +16,12 @@ bounded expressions work offline. The [optional Rust build](experiments/rust_exe
 uses the same syntax. [Object counting and transfer experiments](docs/adr/0087-expressions-and-transfer.md)
 still miss ordinary follow-ups and remain outside default chat.
 
+With the published quantity checkpoints, an [optional native reader](experiments/rust_executor/README.md#frozen-quantity-readers)
+also speeds up word problems. In two warm local runs it preserved
+every public answer and cut median reply time from about 8 ms
+to 0.62 ms. The [comparison](docs/adr/0089-native-quantity.md)
+counts unanswered questions too.
+
 **Teach it a rule offline.** For this experiment, install the
 [role checkpoints and local English lookup](docs/CHECKPOINTS-v0.27.0.md#local-setup).
 The lookup requires separate access to a pinned language sample.

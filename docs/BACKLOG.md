@@ -5,6 +5,20 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.28 construction and carryover
 
+- **SHIPPED — replace the measured chat bottleneck.** [Rust GRU](adr/0089-native-quantity.md)
+  reduced warm median replies about 13× on a qualified build.
+  Preserve the cheaper seeded Python control and the failed reset
+  replay. Keep loaded voters across resets, clear every problem.
+- **OPEN — what operation did the user ask for?** [Question units](adr/0090-requested-units.md)
+  helped locate the noun but accepted the change in place of
+  a balance. Independently vary opening stock, net, receipts and
+  payments while holding object names fixed. Include two nouns,
+  implicit follow-ups and controls for missing starting amounts.
+- **OPEN — did the correction land?** Only two labelled edits
+  changed stored problems in [120 routed turns](adr/0089-native-quantity.md).
+  Separate missing initial questions from missed edits and link
+  disagreements. Require the old state to survive an invalid edit.
+
 - **PARTIAL — which operation and in which order?** The [first-step
   reader](adr/0085-rust-operations.md) got 166–177/1,000 SVAMP
   answers right. Absolute difference got 234. Signed pair and

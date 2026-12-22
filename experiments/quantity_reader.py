@@ -99,7 +99,12 @@ class Reader(nn.Module):
 
     @torch.inference_mode()
     def read(self, text, prior=None):
-        action, factor, divisor, unit, slot, value = [x[0] for x in self(*batch([(text, prior)], self.vocab))]
+        return self.decide([x[0] for x in self(*batch([(text, prior)], self.vocab))], text, prior)
+
+    @staticmethod
+    def decide(scores, text, prior):
+        """Keep one interpretation of the six heads across inference backends."""
+        action, factor, divisor, unit, slot, value = scores
         kind = KINDS[int(action.argmax())]
         if kind == "new" and len(text.values) >= 2:
             pair = sorted(factor.topk(2).indices.tolist())
@@ -139,7 +144,10 @@ def load(path):
 
 
 def consensus(models, text, prior=None):
-    decisions = [m.read(text, prior) for m in models]
+    return agree([m.read(text, prior) for m in models])
+
+
+def agree(decisions):
     if len(set(decisions)) != 1:
         return PASS, -1
     return decisions[0]

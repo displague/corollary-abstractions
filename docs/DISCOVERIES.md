@@ -11,6 +11,20 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A zero suffix can change an answer
+
+Removing padding changed [504 of 3,360 votes](adr/0089-native-quantity.md).
+The backward recurrence starts before the first active word.
+Seeding it with the state reached through the missing zeros
+preserved every tested choice. Full Rust recurrence was faster.
+
+## December 22, 2026 UTC — The item is present but the opening stock is absent
+
+Even with both people and the coins identified, the [ledger](adr/0090-requested-units.md)
+gave 29 for a question about current holdings. It knew only
+the increase. Make the requested operation and its required
+evidence explicit before a number can be asserted.
+
 ## December 22, 2026 UTC — A correct balance can answer the wrong question
 
 In [seven answered exchanges](adr/0087-expressions-and-transfer.md)

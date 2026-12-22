@@ -118,8 +118,11 @@ def benchmark(generate, task, rows):
                 batch_seconds=round(seconds, 3), samples=samples)
 
 
-def dialogues(generate):
-    from .transfer_blind import CASES
+def dialogues(generate, *, units=False):
+    if units:
+        from .unit_blind import CASES
+    else:
+        from .transfer_blind import CASES
     digest = sha256()
     results = {}
     for label, turns, answers in CASES:
@@ -135,12 +138,15 @@ def dialogues(generate):
                                 last=None if cut or last_literal(reply) is None else str(last_literal(reply))))
         results[label] = records
         print(label, len(records), "turns", flush=True)
-    return dict(dialogues=results, digest=digest.hexdigest(), instruction=TRANSFER)
+    return dict(dialogues=results, digest=digest.hexdigest(), instruction=TRANSFER,
+                cases=sha256(json.dumps(CASES).encode()).hexdigest())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dialogues", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--dialogues", action="store_true")
+    group.add_argument("--units", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
@@ -156,8 +162,8 @@ def main():
         system["load_s"] = round(perf_counter()-start, 3)
         (warm, cut), _ = timed(generate, conversation(FORMAT, "What is 7 times 3?"))
         system["warmup_correct"] = not cut and decode(warm) == 21
-        if args.dialogues:
-            result = dialogues(generate)
+        if args.dialogues or args.units:
+            result = dialogues(generate, units=args.units)
         else:
             results = {k: benchmark(generate, k, public.cases(k)) for k in public.PINS}
             result = dict(tasks=results, instruction=FORMAT)
