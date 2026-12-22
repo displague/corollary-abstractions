@@ -56,6 +56,10 @@ class Vocabulary:
         self.entries = {}
         self.last = None
 
+    @property
+    def full(self):
+        return len(self.entries) >= 64
+
     def consider(self, turn, text, store):
         self.last = None
         if turn.quantities:
@@ -93,7 +97,7 @@ class Vocabulary:
             return f"I already have “{word}” as “{familiar}”.", f'I used “{existing.evidence}”'
         if occupied(word, store):
             return unchanged, "That word already identifies something in this chat."
-        if len(self.entries) >= 64:
+        if self.full:
             return unchanged, "I can't store more words in this chat."
         self.entries[word] = Entry(word, familiar, text)
         return (f"I'll read “{word}” as “{familiar}” in reports in this chat.", f'I used “{text}”')

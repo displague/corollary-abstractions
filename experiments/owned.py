@@ -77,7 +77,12 @@ class Clarification(Decision):
 
 
 def interpret(turn, p, text):
-    if (not isinstance(p, Reading) or not isinstance(turn, Request) or request(text) != turn
+    if isinstance(turn, Request) and request(text) == turn:
+        return _addressed(turn, p, text)
+
+
+def _addressed(turn, p, text):
+    if (not isinstance(p, Reading) or not isinstance(turn, Request)
             or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
         return None
     if isinstance(p, ReportReading):
@@ -122,8 +127,10 @@ def interpret(turn, p, text):
 class Instances:
     """One instance per (owner, term) in this experiment. Only direct facts persist."""
 
-    def __init__(self, binding, vocabulary_binding=None):
+    def __init__(self, binding, vocabulary_binding=None, gap_binding=None):
         self.binding = binding
+        self.gap_binding = gap_binding
+        self.pending_word = None
         self.words = None
         if vocabulary_binding is not None:
             from report_vocabulary import Vocabulary
@@ -139,6 +146,55 @@ class Instances:
                 f"or {alternative.amount} {fact.unit}? Please state the correct limit.",
                 f'I first used “{fact.text}” and then saw “{alternative.text}”')
 
+    def _ask_word(self, turn, text, store):
+        from report_vocabulary import Gap, Pending, occupied, unknown
+
+        proposal = self.gap_binding.classify(turn)
+        familiar = getattr(self.words.binding.load(), "familiar", None)
+        if (type(proposal) is not Gap or not isinstance(familiar, frozenset)
+                or not unknown(turn, proposal.index, familiar)):
+            return None
+        word = turn.tokens[proposal.index]
+        if word in self.words.entries or occupied(word, store):
+            return None
+        if self.words.full:
+            return ("I can't learn another word in this chat. I haven't changed the record.",
+                    f'I could not interpret “{text}” with the current vocabulary.')
+        self.pending_word = Pending(text, proposal.index)
+        return (f'What does “{word}” mean here? I haven\'t changed the record.',
+                f'I need the meaning of “{word}” in “{text}”')
+
+    def _report(self, claim, p, extra):
+        self.last = ReportDecision(claim, "withheld", tentative=p.tentative, possible=p.possible)
+        verb = "thinks" if p.tentative else "said"
+        modal = "might be" if p.possible else "is"
+        subject = f"{claim.owner.capitalize()}'s {claim.name}"
+        return (f"{claim.speaker.capitalize()} {verb} the limit for {subject} {modal} "
+                f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{claim.text}”'+extra)
+
+    def _resume(self, text, reply):
+        # Only a newly accepted matching definition can consume this question.
+        # Never send the pending message back through a path that can save a fact.
+        pending = self.pending_word
+        turn = request(pending.text)
+        entry = self.words.entries.get(turn.tokens[pending.index])
+        if not entry or entry.evidence != text:
+            if self.words.full:
+                self.pending_word = None
+                return reply[0]+" My vocabulary is full. I left the earlier question unresolved.", reply[1]
+            return reply
+        self.pending_word = None
+        query, match = self.words.lookup(turn)
+        ready = query and match == (pending.index, entry) and not self.words.plural_conflict(turn.tokens)
+        p = self.binding.classify(query) if ready else None
+        claim = interpret(turn, p, pending.text)
+        if (not claim or not isinstance(p, ReportReading)
+                or pending.index in (p.name, p.unit, p.number, p.owner, p.speaker)):
+            return (reply[0]+" I couldn't verify the earlier report.",
+                    reply[1]+f' I left “{pending.text}” unresolved.')
+        message, basis = self._report(claim, p, f' You taught me “{entry.evidence}”')
+        return reply[0]+" "+message, basis
+
     def reply(self, text, store, compare):
         self.last = None
         if self.words is not None:
@@ -152,8 +208,11 @@ class Instances:
             return None
         query, match = turn, None
         if self.words is not None:
+            previous = len(self.words.entries)
             reply = self.words.consider(turn, text, store)
             if reply is not None:
+                if self.pending_word and len(self.words.entries) > previous:
+                    return self._resume(text, reply)
                 return reply
             conflict = self.words.plural_conflict(turn.tokens)
             if conflict:
@@ -163,6 +222,10 @@ class Instances:
             if query is None:
                 return ("I couldn't separate the new words in that report.",
                         "I haven't changed any capacity records.")
+            if not match and self.gap_binding and len(turn.quantities) == 1:
+                question = self._ask_word(turn, text, store)
+                if question:
+                    return question
         p = self.binding.classify(query)
         extra = ""
         if match:
@@ -191,11 +254,7 @@ class Instances:
             return message, f'I used “{evidence or text}”'+extra
 
         if isinstance(p, ReportReading):
-            self.last = ReportDecision(claim, "withheld", tentative=p.tentative, possible=p.possible)
-            verb = "thinks" if p.tentative else "said"
-            modal = "might be" if p.possible else "is"
-            return (f"{claim.speaker.capitalize()} {verb} the limit for {subject} {modal} "
-                    f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{text}”'+extra)
+            return self._report(claim, p, extra)
         if claim.speaker or claim.act in ("deny", "uncertain"):
             who = claim.speaker.capitalize() if claim.speaker else "You"
             action = {"assert": "reported", "deny": "rejected", "uncertain": "questioned"}[claim.act]

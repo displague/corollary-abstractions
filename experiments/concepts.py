@@ -86,11 +86,11 @@ def register(registry, results, *, default=DEFAULT_READER):
 
 class Store:
     def __init__(self, binding, relation_binding=None, object_binding=None, claim_binding=None,
-                 owner_binding=None, vocabulary_binding=None):
+                 owner_binding=None, vocabulary_binding=None, gap_binding=None):
         self.instances = None
         if owner_binding is not None:
             from owned import Instances
-            self.instances = Instances(owner_binding, vocabulary_binding)
+            self.instances = Instances(owner_binding, vocabulary_binding, gap_binding)
         from relations import Relations
         self.binding = binding
         self.relations = Relations(relation_binding) if relation_binding else None
