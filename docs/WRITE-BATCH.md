@@ -74,3 +74,35 @@ Require a clean checkout before and after. This compares
 test outcomes only. The earlier three methods supply the
 much narrower evidence for receipt and report equivalence.
 The full run remains responsible for release eligibility.
+
+## Complete module in isolation
+
+At `c6c4e21` the [module driver](../experiments/write_module_shadow.py)
+ran all 103 methods with zero skips. Its ordered ID and status
+fingerprint matched [v0.26](../reports/test_gate_v026/outcomes.tsv)
+at `921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41`.
+The earlier release used the same test module. Module discovery
+and execution took 810.147 seconds. Process launch to exit took
+810.553 seconds. The independent checkout remained clean.
+The unmodified v0.27 discovery was running concurrently.
+
+There were 87 parses and 3,135 reuses in the instrumented
+worker. It peaked at 588.1 MiB and recorded 67,033,923,484
+logical bytes read and 11,062,404,702 written. The counters
+exclude child processes. Any child interpreter still used the
+ordinary loader. The substitution operated only within a
+single fixed module and code revision. Startup outside the
+timed module includes importing the fixtures and Git checks.
+No claim about physical writes or whole-suite speed follows.
+
+To repeat, start from a newer checkout with both drivers.
+Run in a separate clean checkout of the historical revision.
+The program gets the writer and matcher from that revision.
+
+```powershell
+$driver = (Resolve-Path experiments/write_module_shadow.py).Path
+$python = (Resolve-Path .venv/Scripts/python.exe).Path
+git worktree add --detach .worktrees/write-comparison c6c4e21
+Push-Location .worktrees/write-comparison
+try { & $python -B -X utf8 $driver } finally { Pop-Location }
+```
