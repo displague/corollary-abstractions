@@ -216,3 +216,25 @@ returns, so a writer refusal cannot hide an instrumentation error.
 Publish the verdict, trace, digest and timing even if a post-run
 check fails. Reject an extra call in another test even when it
 balances a missing call and the totals agree.
+
+### Guarded replay at af95758
+
+The [second run](../experiments/results/write_settings.json) using the
+driver at `6488003` confirmed all predictions. The 103 tests passed,
+in order, without skips. The 58 comparisons used 116 loads and reports.
+One standalone test accounted for the other pair. Every report received
+the objects returned by its own load. The worker parsed 87 times and
+reused 3,135 parses. A [small receipt test](../tests/test_write_settings_receipt.py)
+reconstructs the ordered projection and checks the recorded sequences.
+
+Discovery through teardown took 881.049 seconds, with 336.406 CPU
+seconds and 588.5 MiB peak memory for the worker. Its logical I/O
+counters rose by 67,468,400,802 bytes read and 11,062,404,702 written.
+This measures process activity. Physical writes, other processes
+and wear cannot be inferred. Other verification ran concurrently.
+
+At 14 minutes 41 seconds this one module would consume almost the
+entire routine release budget. Keep the ordinary release gate.
+Matching outcomes and ordered call traces do not compare the bytes
+of the receipts or rejected writes. A future replay should compare
+those bytes and isolate the remaining I/O by call site.
