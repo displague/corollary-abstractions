@@ -34,3 +34,15 @@ in each new population with the original independent generator
 and the same 17 corruptions before inference. A perfect shortcut
 voids the corresponding distinction. Do not change any wording
 after inference. No production routing or writes.
+
+## Independent expectations
+
+After `505d72c` extend only the source pin tables in the original
+renderer and oracle. Use exactly the original code to generate
+both sets of keys. The two original digests must stay fixed.
+Each additional population has 930 distinct keys.
+
+| Population | SHA-256 of the sorted expected records |
+|---|---|
+| Household | `e2d9771c6d968e75926a1554317f70929f9f69dac85417c54c9604510a9acbd4` |
+| Technical | `3246e0b72f6879820c69660c868fb51b5b085ab947bb2400681c3ce1bd08df83` |

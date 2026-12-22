@@ -9,6 +9,8 @@ from typing import Iterator, TypedDict
 
 
 _PINS = {
+    "household": "607e1afeb230d0b4872ad3ccd8a7594d91d9a85fdf37ddf14aef71a2db32e011",
+    "technical": "022e9210f798feb73886e1d0c7b6a72fa7326adc834c6f76867b6e91de20aa17",
     "pilot": "f8c1a5a65bf4b2ffe43f17a48d3a1db20a067c2ff9b74c8fae6443b53508505e",
     "fresh": "9bc30990429ce0f475f694038acf1fd265b84008858bc11e28292e0ea5e33165",
 }

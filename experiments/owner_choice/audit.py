@@ -15,9 +15,15 @@ PINS = {
 }
 
 
+ADDITIONAL = {
+    "household": "e2d9771c6d968e75926a1554317f70929f9f69dac85417c54c9604510a9acbd4",
+    "technical": "3246e0b72f6879820c69660c868fb51b5b085ab947bb2400681c3ce1bd08df83",
+}
+
+
 def expected(population):
     rows = oracle.build(population)
-    if digest(rows) != PINS[population]:
+    if digest(rows) != (PINS | ADDITIONAL)[population]:
         raise ValueError("Unrecognized independent record set")
     return {key(r): r for r in rows}
 
@@ -132,7 +138,7 @@ def check(name):
     trusted = expected(name)
     rows = structured(schedule)
     error = compare(rows, trusted)
-    if error or digest(rows) != PINS[name]:
+    if error or digest(rows) != (PINS | ADDITIONAL)[name]:
         raise ValueError(f"{name} failed {error or 'digest'}")
     checks = {}
     for mutation, first, changed in corruptions(rows, schedule):
