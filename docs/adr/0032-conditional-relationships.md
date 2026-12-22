@@ -65,3 +65,16 @@ out of 192, zero to 21 wrong answers and two to eight false writes.
 Both complete nine dialogues. Reject that fallback. Keep the earlier
 composed definition reader. Preserve original checks and separate
 results with the initial record supplied from actual chat results.
+
+## Exploratory comparison after opening the test
+
+The ordered panel completed 7/32 and got 6/20 reversal pairs.
+The pooled control cannot distinguish anonymous nouns of the same
+form. Test a more informative symbolic competitor before interpreting
+the margin. Retrieve the closest training turn by multiset Dice
+similarity of adjacent encoded word pairs. Transfer its addresses
+by minimum word edit distance. Require exact token matches at the
+copied addresses. Keep the existing definition reader, interpreter,
+scripts and scoring. Expect some successful scripts but fewer than
+seven and at least one false rule. This is an exploratory control
+on visible examples. Do not change the trained readers or chat.
