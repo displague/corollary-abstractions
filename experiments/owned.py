@@ -26,6 +26,16 @@ class Speaker:
     index: int
 
 
+@dataclass(frozen=True)
+class Participants:
+    name: int
+    unit: int
+    number: int
+    owner: int
+    speaker: int
+    listener: int
+
+
 def request(text):
     turn = read(text)
     if turn:
@@ -83,6 +93,11 @@ class OpenReport(ReportReading):
 class ReportDecision(Decision):
     tentative: bool
     possible: bool
+
+
+@dataclass(frozen=True, kw_only=True)
+class ParticipantDecision(ReportDecision):
+    listener: str
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -154,10 +169,12 @@ def _addressed(turn, p, text):
 class Instances:
     """One instance per (owner, term) in this experiment. Only direct facts persist."""
 
-    def __init__(self, binding, vocabulary_binding=None, gap_binding=None, speaker_binding=None):
+    def __init__(self, binding, vocabulary_binding=None, gap_binding=None, speaker_binding=None,
+                 participants=None):
         self.binding = binding
         self.gap_binding = gap_binding
         self.speaker_binding = speaker_binding
+        self.participants = participants
         self.pending_word = None
         self.words = None
         if vocabulary_binding is not None:
@@ -221,6 +238,26 @@ class Instances:
         return (f"{claim.speaker.capitalize()} {verb} the limit for {subject} {modal} "
                 f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{claim.text}”'+extra)
 
+    def _participants(self, turn, p, text):
+        invalid = ("I couldn't verify who was speaking and who was listening.",
+                   "I haven't changed any capacity records.")
+        if (type(p) is not Participants or type(p.listener) is not int
+                or not 0 <= p.listener < len(turn.tokens)):
+            return invalid
+        reading = ReportReading("assert", "individual", "attributed", p.name, p.unit,
+                                p.number, p.owner, p.speaker, tentative=False, possible=False)
+        claim = _addressed(turn, reading, text)
+        listener = turn.tokens[p.listener]
+        if (not claim or not listener.isalpha() or listener in NUMERALS or len(listener) > 48
+                or len({claim.name, claim.unit, claim.owner, claim.speaker, listener}) != 5):
+            return invalid
+        self.last = ParticipantDecision(claim, "withheld", tentative=False, possible=False,
+                                        listener=listener)
+        return (f"I read {claim.speaker.capitalize()} as the speaker and {listener.capitalize()} "
+                f"as the listener. I linked {claim.amount} {claim.unit} to "
+                f"{claim.owner.capitalize()}'s {claim.name}. "
+                "I haven't changed the record.", f'I used “{text}”')
+
     def _resume(self, text, reply):
         # Only a newly accepted matching definition can consume this question.
         # Never send the pending message back through a path that can save a fact.
@@ -273,7 +310,13 @@ class Instances:
             if query is None:
                 return ("I couldn't separate the new words in that report.",
                         "I haven't changed any capacity records.")
-            if not match and self.gap_binding and len(turn.quantities) == 1:
+        # Explicit word lessons and their conflicts always take precedence.
+        if not match and len(turn.quantities) == 1:
+            if self.participants is not None:
+                proposal = self.participants.classify(turn)
+                if proposal is not None:
+                    return self._participants(turn, proposal, text)
+            if self.words is not None and self.gap_binding:
                 question = self._ask_word(turn, text, store)
                 if question:
                     return question

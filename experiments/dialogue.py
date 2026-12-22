@@ -44,6 +44,8 @@ Use 'laws' for formulas, 'compare' to inspect readings, 'reset' to forget this
 session or 'quit' to leave."""
 LOCAL = ("Open conversation uses local Ollama. It may see your message, "
          "recent turns and session facts. Its replies are unverified.")
+PARTICIPANT_WARNING = ("Experimental participant reader for affirmative reports. I can mix up "
+                       "roles and miss negation or doubt. Ask why to check the original words.")
 WHY = re.compile(
     r"(?:why(?: is that| so)?|(?:can you )?explain(?: that| it| your answer)?|"
     r"show (?:me )?(?:your work|the math)|how did you (?:get|figure out) (?:that|there|that answer)|"
@@ -67,7 +69,8 @@ class Answer:
 
 class Chat:
     def __init__(self, *, compare=False, assist=False, local=False, weights=WEIGHTS, book=None,
-                 registry=None, concepts=False, lessons=False):
+                 registry=None, concepts=False, lessons=False, participants=False):
+        lessons = lessons or participants
         if lessons and (assist or local):
             raise ValueError("Word lessons run offline. Omit --assist and --local.")
         self.lessons = lessons
@@ -89,6 +92,12 @@ class Chat:
                     raise ValueError("Offline word lessons require PyTorch.") from exc
                 scope_reader.register(readers, weights.parent)
                 lesson_reader.register(readers, weights.parent)
+            if participants:
+                try:
+                    import participant_reader
+                    participant_reader.register(readers, weights.parent)
+                except (ImportError, OSError) as exc:
+                    raise ValueError(f"Cannot load the participant reader: {exc}") from exc
         self.concept_binding = readers.bind("concepts", 1) if concepts else None
         self.relation_binding = readers.bind("relations", 1) if concepts else None
         self.object_binding = readers.bind("objects", 1) if concepts else None
@@ -97,6 +106,10 @@ class Chat:
         self.vocabulary_binding = readers.bind("report_vocabulary", 1) if self.owner_binding else None
         self.gap_binding = readers.bind("report_gap", 1) if lessons and self.vocabulary_binding else None
         self.speaker_binding = readers.bind("speaker", 1) if lessons else None
+        self.participant_binding = readers.bind("participants", 1) if participants else None
+        if participants and (self.participant_binding is None or self.participant_binding.load() is None):
+            raise ValueError("Missing or invalid participant reader. Check the checkpoints "
+                             "and the pinned WordNet archive (COROLLARY_WORDNET).")
         if lessons:
             for binding in (self.concept_binding, self.relation_binding, self.object_binding,
                             self.claim_binding, self.owner_binding, self.vocabulary_binding):
@@ -137,6 +150,8 @@ class Chat:
                                               self.object_binding, self.claim_binding, self.owner_binding,
                                               self.vocabulary_binding, self.gap_binding, self.speaker_binding)
                          if self.use_concepts else None)
+        if self.participant_binding is not None:
+            self.concepts.instances.participants = self.participant_binding
         self.scenario = None
         self.recent = []
         self.basis = ""
@@ -163,6 +178,8 @@ class Chat:
                         "I can miss corrections and repeat an old answer.")
         else:
             message += LOCAL if self.local else "For open conversation with local Ollama, type 'local on'."
+        if self.participant_binding is not None:
+            message += "\n" + PARTICIPANT_WARNING
         if self.book:
             row = self.book.rates[0]
             message += (f"\nI have {len(self.book.rates)} rates from {self.book.source}. "
@@ -215,6 +232,8 @@ class Chat:
     def _status(self):
         lessons = ("Offline word lessons are on. I can try to distinguish who said what, "
                    "but I can miss corrections. Ask why to check my sources. " if self.lessons else "")
+        if self.participant_binding is not None:
+            lessons += PARTICIPANT_WARNING + " "
         tiny = (f"Tiny reader {self.reader}." if self.reader in {"loaded", "on demand"}
                 else f"Rules alone for scaling ({self.reader}).")
         return (f"{lessons}I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "

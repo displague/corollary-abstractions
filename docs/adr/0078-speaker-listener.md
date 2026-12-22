@@ -46,3 +46,65 @@ with the dictionary. Estimate how often speaker and listener
 both change correctly independently of the capacity pointers.
 These two cohorts confound voice, author and sentence order.
 No model selection or promotion from this trial.
+
+## Frozen development result
+
+Train from seed 78001. Each of 3,200 groups provides two active
+and two passive statements with exchanged verbs, two contexts
+with extra people but no unique speaker/listener pair, and two
+earlier qualifier examples. Mask quantity identity, keep capitals
+and use a 152-word task vocabulary with 35% word dropout. Each
+fit has 18,383 parameters, a bidirectional GRU, a binary gate and
+six address distributions. Eight epochs per seed on CUDA took
+21.78 s overall including construction and reload checks. Save
+the six fits separately, each about 80 kB. Neither training
+encoding contained conflicting labels. WordNet gave 24,600
+distinct inputs compared with 20,907 without it.
+
+[Historical replay](../../experiments/results/participant_history.json)
+uses the normal lessons stack behind each reader. Compare with
+the recorded 0077 result for a different stack that only had to
+name the speaker. That stack completed 0/48 pairs. A pair here
+requires both directions under **both** starting memory states.
+
+| Familiar verbs | Both people /48 | Six addresses by seed | Complete /48 | Complete families /24 |
+|---|---:|---:|---:|---:|
+| Closed | 48 | 46, 48, 48 | 48 | 24 |
+| External | 48 | 44, 48, 46 | 46 | 23 |
+
+Both beat the registered target. No writes or wrong speakers
+occurred. In “Fully loaded, Noel's pavetol carries 23 tons” two
+external readers chose Fully as owner. The lexical control alone
+gets both directions in all 48 comparisons given the locations
+of both verbs and their corresponding names. It scores only
+direction. These are familiar constructions and familiar verbs.
+No encoded evaluation row was also a training row.
+
+One of 240 earlier linked statements was unreadable. The closed
+and external panels proposed roles on 3 and 15 of the other
+239 respectively. Validation rejected all of those proposals.
+No previously correct interpretation on those statements was
+lost. This is a statement check, not a retention claim for
+the rest of the system.
+
+Review before opening identified two limits. In training, the
+non-numeric sentence contains two instances of “by” or ends in
+“it” exactly on the 12,800 positives. That post hoc diagnostic
+cannot pick the source and is absent from inference. Also the
+reader can assign roles even to “Sam did not report it, but Jane
+heard it.” An initial affirmative paraphrase overstated the
+evidence. We changed the visible reply and scoring together to
+report proposed roles and the linked quantity, added an explicit
+warning and replayed the same six checkpoints. No stance is
+learned here. The internal report assumes an affirmative claim.
+
+Use the [Open English WordNet 2025 archive](https://en-word.net/downloads/english-wordnet-2025-json.zip)
+(CC BY 4.0, Open English WordNet contributors) pinned in the
+[manifest](../../data_sources/manifest.json). Local index only.
+Union verb senses by spelling, add regular inflections and keep
+the supplied forms. 35,273 spellings cover all 15 domains and
+14,084 have multiple domains. Both irregular checks passed and
+all 20,434 alphabetic synset members carried the expected flag.
+Initial construction took 334 ms and repeat access around 9 ms.
+This lookup is empirical. Ambiguity and overgenerated spellings
+are real limitations.

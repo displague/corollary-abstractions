@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 import re
+import sys
 
 from scale_reader import Clarify, Reading, VERBS, WORDS, tokenize
 from scale_laws import ALIASES, Law, laws
@@ -237,10 +238,14 @@ def main():
                         help="teach container names and rules about their contents offline")
     parser.add_argument("--lessons", action="store_true",
                         help="try offline speaker reports and word meanings (experimental, includes --concepts)")
+    parser.add_argument("--participants", action="store_true",
+                        help="try identifying speakers and listeners offline (experimental, includes --lessons)")
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
     legacy = args.legacy or args.checkpoint is not None
+    if args.participants and (legacy or args.assist or args.local):
+        parser.error("--participants cannot be combined with --legacy, --checkpoint, --assist or --local")
     if args.lessons and legacy:
         parser.error("--lessons requires the conversational reader")
     if legacy and (args.facts or args.concepts):
@@ -261,12 +266,15 @@ def main():
                 parser.error(f"Cannot load rates: {exc}")
         try:
             session = Chat(compare=args.compare, assist=args.assist, local=args.local, book=book,
-                           concepts=args.concepts, lessons=args.lessons)
+                           concepts=args.concepts, lessons=args.lessons, participants=args.participants)
         except ValueError as exc:
             parser.error(str(exc))
-        if args.lessons:
+        if args.lessons or args.participants:
             import torch
             torch.set_num_threads(1)
+        if args.participants and (args.questions or args.demo):
+            from dialogue import PARTICIPANT_WARNING
+            print(PARTICIPANT_WARNING, file=sys.stderr)
     elif not (args.checkpoint or CHECKPOINT).is_file():
         if args.checkpoint and args.checkpoint != CHECKPOINT:
             parser.error("checkpoint not found")
