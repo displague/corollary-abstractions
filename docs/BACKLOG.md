@@ -3,7 +3,17 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
-## December 21, 2026 UTC — Evidence to collect next
+## December 22, 2026 UTC — Evidence to collect next
+
+- **PARTIAL — rule adoption.** The [claim trial](DESIGN-claims.md)
+  fixed E31 and all twelve predicate misses. A withdrawal in K11
+  and reported speech in L4 still created rules. Test trailing
+  attribution and mismatched units. Check whether gains survive
+  new authors. Track the six lost prior successes separately.
+- **PARTIAL — claim checkpoints.** Verified all 30 members of the
+  local `corollary-claim-readers.zip` against the trial. SHA-256
+  `f5c5f51868fd68c1c231ab106460223ace9e4a996a202b8b5421f0c15954550f`.
+  Preserve the 18 claim fits and 12 dependencies for release review.
 
 - **PARTIAL — assigning quantities to objects.** The [object
   trial](DESIGN-object-quantities.md) recovered all eight old
@@ -12,9 +22,9 @@ or commit history. Each item names the evidence that motivated it.
   how to interpret a missing quantity without confusing absence,
   unknown contents and negation. Compare asking for clarification
   with a proposed zero. Correct just one position after a detour.
-- **OPEN — prevent wrongly learned terms and conditions.** Both
+- **PARTIAL — prevent wrongly learned terms and conditions.** Both
   readers still copied “family” and “refers” into memory as names.
-  Both accepted an embedded rule under “Nobody knows if” in E31.
+  Both older readers accepted an embedded rule under “Nobody knows if” in E31.
   Compare candidate spans, attribution and question scope against
   asking before storing. Test matched assertions and denials as well
   as reversible labels and permanent transformations.

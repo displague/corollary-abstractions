@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Name order cannot identify the speaker
+
+**Partial.** With both names in the same order, the [ordered
+reader](DESIGN-claims.md) attributed both reports in 7/12 pairs.
+The three individual fits got 7, 6 and 5. First name, last name
+and the pooled model each got zero. Gains on speech and safety
+did not carry through to more completed fresh conversations.
+
 ## December 22, 2026 UTC — An accurate count can hide the wrong objects
 
 **Partial.** On [16 out-of-order reports](DESIGN-object-quantities.md)

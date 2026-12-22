@@ -3,7 +3,7 @@
 ## Talk to Corollary
 
 **Teach it a rule offline.** On main, with the
-[offline chat checkpoints](docs/DESIGN-object-quantities.md#reproduce)
+[offline chat checkpoints](docs/DESIGN-claims.md#reproduce)
 installed, try this in one session.
 
 ```powershell
@@ -27,10 +27,12 @@ Only the first glippet qualifies. Together the three have room for
 rule and counts. Changing the contents can change which items qualify.
 `reset` clears the names and rules. No Ollama or training during chat.
 
-This is experimental. The reader finished **14 of 32** fresh
-conversations and repeated all 14 with changed contents. It often
-misses the rule. Give a number for every item, including zero.
-See [the results and limitations](docs/DESIGN-object-quantities.md) or try
+Try “Mae told Finn that an empty glippet is a trindle.” Check who
+chat attributes the claim to before teaching your own rule.
+This is experimental. On fresh conversations, unwanted updates fell
+from 19 to 1 out of 72 alternatives, but completion fell from 12 to
+10 of 36 scripts. A quoted statement can still become a rule.
+See [the results and limitations](docs/DESIGN-claims.md) or try
 [simpler capacity questions](docs/NATURAL-QUESTIONS.md#teach-a-term-during-chat).
 
 For open conversation on current main, run this from the repository

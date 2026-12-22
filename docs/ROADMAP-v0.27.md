@@ -21,6 +21,14 @@ what was said to those records.
 
 ## Next experiments in order
 
+**Experimental on main.** The [claim reader](DESIGN-claims.md)
+recovered all twelve old rule misses. On new conversations, unwanted
+writes fell from 19 to 1 of 72 alternatives, while completions fell
+from 12 to 10 of 36. It identified both speakers in 7 of 12 pairs.
+Next, test [attribution after a clause and competing units](adr/0035-claim-context.md)
+on independent conversations. Require better whole-chat results
+as well as safety.
+
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25
 misses and retained the seven original successes. On fresh scripts
@@ -29,9 +37,7 @@ assigned 14/16 shuffled lists correctly versus 1/16 for mention
 order. The two systems acquired the same 28/32 new definitions.
 A separate matched definition comparison rose from 9 to 11 of 24.
 
-**Next test.** Twelve of the remaining 18 fresh failures first
-occurred while reading a condition. Test predicate scope, quotation,
-negation and permanent versus reversible state on fresh examples.
+**Still open.** Test permanent versus reversible state on fresh examples.
 Score the benefit of asking before committing a questionable term
 or condition. Compare corrections to one position with a full
 replacement of the list. Keep the existing predicates and receipts

@@ -76,6 +76,32 @@ the amounts together and use an explicit number for an empty item.
 If it asks for clarification, repeat the full report with zeros.
 Changing one object by itself is still a research goal.
 
+### Distinguish a claim from a rule
+
+With the [claim checkpoints](DESIGN-claims.md#reproduce) installed,
+start a fresh `python chat.py --concepts --compare` session.
+
+> A mivlet is a box that holds six beads.
+>
+> Ida told Leo a full mivlet is a tork.
+>
+> Ida was told by Leo a full mivlet is a tork.
+>
+> Maybe a full mivlet is a tork.
+>
+> I never said a full mivlet is a tork.
+>
+> A mivlet is a tork when it isn't full.
+>
+> My mivlets hold 0, 6 and 3 beads.
+
+The first speaker is Ida and the second is Leo. Neither report
+teaches the rule. Uncertainty and denial leave it unset too. The
+last rule counts the empty and partly filled boxes, items **1 and
+3**. The trace should say `paired` on the rule turns. Attribution
+is for the current turn only. Chat can still misread a quotation,
+so check the source with “Why?” immediately after an answer.
+
 ### Use a local notebook
 
 With the [ordered weights](DESIGN-source-rates.md) installed, run

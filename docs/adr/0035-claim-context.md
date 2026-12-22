@@ -36,3 +36,11 @@ better attribution than order of mention. Preserve the 12 recovered
 rules, old complete chats and term results. Compare replacement
 evidence on paired outcomes, including retention and cost. Keep
 any failed candidate separate from the default.
+
+## Independent files
+
+SHA-256 of the original M, N and P bytes before opening, respectively
+
+`cabdbf3d9cc98484c8dd093d4fbb5781056398f825ceddf21cddc8bdf4915d8f`
+`2160e024dde0e4f39d7c49e7c116535a7816914b4891fd94cd29f15b9f288bad`
+`cdc849dd9faade0c66cf47290b1b2a98f67e931eb0d15d93dd7255ccd70c6727`

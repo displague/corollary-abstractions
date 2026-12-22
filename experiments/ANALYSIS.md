@@ -1,3 +1,12 @@
+# December 22, 2026 UTC — Rule scope and attribution
+
+[Claim trial](results/claim_trial.json) recovered 12/12 development
+rules but **lost two net completions** on J/K (12 to 10 of 36).
+With the correct definition supplied, both read 18/36 exact rules.
+Unwanted updates dropped from 19 to 1 of 72, with 50 alternatives
+fully interpreted. L yielded 7/12 speaker pairs and one additional
+unwanted write. See [per-seed comparisons and controls](../docs/DESIGN-claims.md).
+
 # December 22, 2026 UTC — Quantity ownership and definition recognition
 
 [Blind chat](results/object_trial.json) completed 14/32 versus
