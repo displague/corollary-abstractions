@@ -3,6 +3,23 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
+## v0.28 construction and carryover
+
+- The [next test](DESIGN-what-follows.md) needs independent
+  sources, expected truth tables, two separate views and a
+  frozen coverage decision before reading any new input.
+  Preserve the [receipt study](DESIGN-corrected-requests.md)
+  as an independent commitment. Neither substitutes for the other.
+- Park the word-versus-fact correction preview until an
+  ambiguous target can be refused. Park unnamed tracking until
+  two objects can share a visible history with distinct hidden
+  trajectories. A further anonymous observation can still
+  leave both assignments possible.
+- The [audit](TRIAGE-v0.27.md) preserves earlier deferrals.
+  Seven definite scanner misses remain after the
+  [A29/A30 repair](VISIBILITY-AUDIT.md). Keep both examples
+  as regressions before changing preprocessing again.
+
 ## December 22, 2026 UTC — Evidence to collect next
 
 - **PARTIAL — matched affirmation and rejection.** On [AS/AT](DESIGN-balanced-stance.md)
@@ -245,7 +262,7 @@ or commit history. Each item names the evidence that motivated it.
   plural forms and two simultaneous referents. Test corrections
   after a clarification. Preserve speaker and scope. Measure whether
   a wrong interpretation changes memory even if the reply is vague.
-- **PARTIAL — pluggable chat readers.** Four capabilities are registered.
+- **PARTIAL — pluggable chat readers.** Bindings depend on the selected chat options.
   Before moving more readers, check incompatible inputs, latency,
   false writes, previous skills and complete conversations as well
   as model scores. Currently the evaluator supplies trusted evidence
@@ -394,10 +411,6 @@ or commit history. Each item names the evidence that motivated it.
   runs in the normal control. Keep all tie cases, poison controls and
   integrity assertions in the next full release. Measure fresh WRITE
   and analogy costs separately from historical v0.16 shares.
-- **SHIPPED in development — explain the A29/A30 collision.**
-  [Legal pointer audit](VISIBILITY-AUDIT.md), local references, remapped
-  channels and the A10 conditional fix. [Current replay](TRANSFER-RESULTS.md)
-  still loses seven definite cases upstream.
 - **PARTIAL — test real generalization of corrections.** The first repair
   lost B4 while gaining B12 on new writer turns. The inspected sets
   now score 9/16 directly and 3 more with confirmation, with eight

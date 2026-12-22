@@ -1,0 +1,101 @@
+# Roadmap v0.28 — Whose claim is it, and what follows?
+
+[Previous release](RELEASE-v0.27.0.md) · [Audit](TRIAGE-v0.27.md) ·
+[Design](DESIGN-what-follows.md) · [Outside review](../reports/design-direction-v0.28.json)
+
+## 1. A conversation that keeps the right facts
+
+**First prerequisite.** Test which statement a modifier belongs
+to. Changing sentence order altered 35 of 96 [paired results](adr/0073-qualifier-order.md).
+Compare a complete message with a structural control that
+can see only the sentence containing the amount. Require both
+orders to succeed. Include a separate instruction that changes
+how to read the next statement. Hold word counts, punctuation
+and number positions fixed within pairs. Require control of
+owner, speaker, doubt, denial, hypothesis and actual storage.
+
+**Second prerequisite.** Follow every candidate speaker through
+the whole session. Check the same report with names exchanged,
+a bystander present and one person missing from earlier records.
+Compare exact role proposals, arbitration, memory and answers.
+An extra record can hide a wrong refusal. Retest with empty
+and conflicting records, earlier term lessons and corrections.
+
+**Product goal.** Keep `python chat.py` the entry point. A
+person should be able to say “Jo thinks my glippet holds
+six. Mine actually holds four.” After a detour, ask what
+Jo thought, what we know and why. Check source and status
+on both replies. Measure whether a clarification repairs the
+next turn after an ambiguous correction. Include unsupported
+questions, quotations, ordinary conversation, stale claims,
+a change to an unrelated topic and returning to a what-if.
+Use a blind comparison with equal correction budgets, new
+constructions and independent authors. Mark human usability
+untested until people participate. Check costs, losses and
+new writes before promoting a pluggable reader.
+
+## 2. What follows under an assumption?
+
+**Design only.** [What can I conclude?](DESIGN-what-follows.md)
+sets a separate limit for reasoning with explicit premises.
+First commit the two-object grammar and ordered query manifest,
+then independent truth tables and the exact controls. Compare
+what follows from the user's commitments with what would follow
+if a particular report were accepted. The table must contain
+forced positives, forced negatives, genuine alternatives and
+inconsistency. Check every compatible assignment. A direct
+answer without a valid premise is a failure.
+
+Only after that construction passes, implement the evaluator
+and independent checker. Execute all registered corruptions.
+Score language separately using the readings from §1 where
+supported. No claim of reading ordinary language follows from
+a perfect table. A model that supports no cases is untested.
+
+## 3. External knowledge and transfer
+
+To test whether a retrieved source answers a question, first
+bind a specific revision of a user-selected passage. Require
+citation and a declared missing detail. Try two recipes with
+identical units and different ratios. Include a price or time
+question with only quantities provided. Then compare a rule,
+independent specialists and shared representations on a
+matched recipe, ratio and simulated inventory. Vary aliases,
+wording, formula and layout. Measure target labels required,
+retention, latency and new mistakes in both directions.
+Preserve independent weights and use broken pairings and
+frozen random representations as controls. Keep the [prior
+pilot](TRANSFER-RESULTS.md) separate. Public web access and
+automatic personal memory remain out of scope for the pilot.
+
+## 4. Which request actually completed?
+
+The [corrected-request design](DESIGN-corrected-requests.md)
+remains the incumbent for action evidence. Preserve the
+[original construction and predictions](ROADMAP-v0.27.md#1-first-establish-what-the-record-can-distinguish).
+Freeze independently authored histories, per-cutoff labels,
+identity and timing contrasts, and literal corruptions.
+Before a reporter, publish four projection ceilings and
+their controls. Stop on a vacuous comparison. Then require
+the independent verifier to agree at every cutoff, including
+late and tied events, and catch every registered corruption.
+The timer and the conversation trials supply neither gate.
+
+## 5. Release time and evidence
+
+Keep measuring from candidate launch to verified download.
+Time a batch of accepted, refused and rolled-back corpus
+writes. Compare isolated runs with shared verification on
+identical inputs and inject changes that must invalidate any
+reuse. Record wall time, startup, concurrent jobs and logical
+writes separately. Check every test identity against full
+discovery. The 5–15 minute target remains open. A change
+to release requirements needs its own evidence and review.
+
+Record predictions and denominators in [analysis](../experiments/ANALYSIS.md),
+surprises in [discoveries](DISCOVERIES.md), unresolved work
+and parked proposals in the [backlog](BACKLOG.md). Preserve
+the [historical decisions](TRIAGE-v0.27.md) and the prohibition
+on untrusted library writes. Require all seven ledger verdicts,
+a complete frozen suite, independent forward review, two-release
+audit and verified model assets at rotation.
