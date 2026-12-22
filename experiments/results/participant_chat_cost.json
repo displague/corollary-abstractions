@@ -1,0 +1,218 @@
+{
+  "default": {
+    "all_replies": {
+      "p50_ms": 0.6227,
+      "p95_ms": 0.7063
+    },
+    "correct": 517,
+    "correct_only": {
+      "p50_ms": 0.0217,
+      "p95_ms": 0.0265
+    },
+    "total": 1750,
+    "total_ms_per_correct": 1.332,
+    "unscored": 1152,
+    "wrong": 81
+  },
+  "default_retained": {
+    "changed_capacity": true,
+    "codes": true,
+    "local_toggle": true,
+    "reset_failures": true,
+    "trace": true
+  },
+  "participants": {
+    "cached": {
+      "calls": 822,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": 0,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 108.713,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7699,
+          "n": 768,
+          "p95_ms": 6.2034
+        },
+        "direction": {
+          "median_ms": 5.776,
+          "n": 768,
+          "p95_ms": 6.5263
+        },
+        "linked": {
+          "median_ms": 4.6695,
+          "n": 240,
+          "p95_ms": 5.1606
+        },
+        "overall": {
+          "median_ms": 5.7452,
+          "n": 2544,
+          "p95_ms": 6.1502
+        },
+        "participant": {
+          "median_ms": 5.7366,
+          "n": 768,
+          "p95_ms": 5.9371
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    },
+    "full": {
+      "calls": null,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": null,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 490.989,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7241,
+          "n": 768,
+          "p95_ms": 6.4449
+        },
+        "direction": {
+          "median_ms": 5.8015,
+          "n": 768,
+          "p95_ms": 6.4439
+        },
+        "linked": {
+          "median_ms": 5.8026,
+          "n": 240,
+          "p95_ms": 6.1214
+        },
+        "overall": {
+          "median_ms": 5.7865,
+          "n": 2544,
+          "p95_ms": 6.3847
+        },
+        "participant": {
+          "median_ms": 5.8387,
+          "n": 768,
+          "p95_ms": 6.2821
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    },
+    "rust": {
+      "calls": 822,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": 0,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 103.51,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7325,
+          "n": 768,
+          "p95_ms": 6.2931
+        },
+        "direction": {
+          "median_ms": 5.7326,
+          "n": 768,
+          "p95_ms": 6.1535
+        },
+        "linked": {
+          "median_ms": 3.3883,
+          "n": 240,
+          "p95_ms": 3.5838
+        },
+        "overall": {
+          "median_ms": 5.7192,
+          "n": 2544,
+          "p95_ms": 6.1927
+        },
+        "participant": {
+          "median_ms": 5.735,
+          "n": 768,
+          "p95_ms": 6.1816
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    }
+  },
+  "public_hashes": {
+    "SVAMP": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+    "boolean_expressions": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+    "multistep_arithmetic_two": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+    "object_counting": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c"
+  }
+}

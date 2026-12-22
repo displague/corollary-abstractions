@@ -188,3 +188,16 @@ contains [fixed-size features](src/quantity.rs). It returns a status
 and three arrays of 54 scores by value. Errors and close decisions
 go back through the original readers. The Python caller retains all
 buffers. No process, disk access or session state lives in this kernel.
+
+## External participant readers
+
+With the [external readers, lesson files and local dictionary](../../docs/adr/0093-native-people.md)
+installed, run `python experiments/participant_native.py --qualify`
+on a trusted release build. Then `python chat.py --participants --compare`
+can use `corollary_participants_v1`. A single call takes three aligned
+weight rows and one 40 × 17 byte input. The output contains a status
+and three sets of 241 float scores. Python retains the lexical lookup,
+vote, memory and explanation. Run
+`python experiments/participant_native.py --disable` to return to
+PyTorch in new sessions. Ordinary chat does not load this reader.
+Requalify each enabled component after rebuilding the shared library.
