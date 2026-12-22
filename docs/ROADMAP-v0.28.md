@@ -109,8 +109,9 @@ The [verified v0.27.0 interval](RELEASE-SHADOW.md) took
 three real cases from 504 to 97 seconds. Logical writes did
 not change. [Selective restore](RESTORE-PROBE.md) changed
 error behavior. All 103 isolated WRITE outcomes matched full
-discovery in 810 seconds. Test invalidation under a change
-to parser rules. The 5–15 minute target remains open. A change
+discovery in 810 seconds. Changing a parser rule exposed stale
+results. A separate settings check passed small controls only.
+The 5–15 minute target remains open. A change
 to release requirements needs its own evidence and review.
 
 Record predictions and denominators in [analysis](../experiments/ANALYSIS.md),

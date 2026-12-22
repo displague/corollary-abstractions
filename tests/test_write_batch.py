@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from experiments import write_batch as batch
 from tests.test_writer_profile import corpus
@@ -60,6 +61,41 @@ class BatchTests(unittest.TestCase):
         path.write_text("{", encoding="utf-8")
         with self.assertRaises(json.JSONDecodeError):
             self.parser.load(self.root)
+
+    def test_same_files_under_changed_aliases_require_a_new_parse(self):
+        matcher = batch.profile.matcher
+        corpus(self.root, "early", "BEFORE(P, Q) = R")
+        corpus(self.root, "late", "LT(P, Q) = R")
+        guarded = batch.SettingsWorker()
+        original = self.check()
+        self.assertEqual(guarded.load(self.root), original)
+        def groups(pair):
+            return matcher.build_report(*pair)["group_counts"]["aliased"]
+        self.assertEqual(groups(original), 1)
+        with patch.dict(matcher.HEAD_ALIASES, {"BEFORE": "ordered_compose"}):
+            fresh = matcher.load_nodes(self.root)
+            self.assertEqual(groups(fresh), 0)
+            self.assertEqual(groups(self.parser.load(self.root)), 1)
+            self.assertEqual(self.parser.calls, {"parsed": 2, "reused": 2})
+            self.assertEqual(guarded.load(self.root), fresh)
+            self.assertEqual(guarded.load(self.root), fresh)
+        self.assertEqual(guarded.load(self.root), original)
+        self.assertEqual(guarded.calls, {"parsed": 6, "reused": 2})
+
+    def test_mutable_settings_are_copied_and_a_budget_change_also_invalidates(self):
+        matcher = batch.profile.matcher
+        corpus(self.root, "case", "P = Q")
+        self.parser = batch.SettingsWorker()
+        self.check()
+        self.check()
+        with patch.object(matcher, "SYMMETRIC_RELATIONS", set(matcher.SYMMETRIC_RELATIONS)):
+            matcher.SYMMETRIC_RELATIONS.clear()
+            self.check()
+        self.check()
+        with patch.object(matcher, "SHAPE_ARRANGEMENT_BUDGET", 1):
+            self.check()
+        self.check()
+        self.assertEqual(self.parser.calls, {"parsed": 5, "reused": 1})
 
     def test_one_changed_report_or_receipt_aborts_the_comparison(self):
         first = {"evidence": {"reports": ["one", "two"], "receipts": ["accepted"]}, "suite_s": 2}

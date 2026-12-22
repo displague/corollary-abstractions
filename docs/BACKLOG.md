@@ -14,7 +14,9 @@ or commit history. Each item names the evidence that motivated it.
   construction that breaks local verb and punctuation cues.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
   matched receipts on three methods and all 103 module outcomes.
-  Changing the parser within a worker still needs a control. Skipping
+  The fixed-rule worker returned a stale alias after an in-place
+  rule change. A settings snapshot passed small controls. Test
+  it on a full worker before estimating any further gain. Skipping
   identical [restore writes](RESTORE-PROBE.md) changes the
   result on read-only files. Keep both probes isolated.
 - **PARTIAL — learn which person supplied a fact.** On

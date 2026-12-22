@@ -131,3 +131,20 @@ restoration. Test a set mutation and a numeric limit too.
 This is a small negative control for the optimization.
 The measured batch and full module keep their original
 loader, and release eligibility is unchanged.
+
+### Result
+
+Confirmed in [the small controls](../tests/test_write_batch.py).
+After changing only the alias, the original worker reused two
+files and reported one group. The fresh matcher reported zero.
+`SettingsWorker` invalidated both entries when the alias changed
+and again when it was restored. It agreed with all fresh results
+and recorded six parses and two reuses. The set and budget test
+recorded five parses and one reuse, as required by its sequence.
+
+Run `python -B -m unittest tests.test_write_batch`. The new
+variant deep-copies the settings listed in the driver. Its
+coverage depends on that list remaining complete. It assumes
+one implementation and no concurrent changes during a load.
+It has no full-module timing. Neither variant is in production.
+Use a new worker across implementations or unexamined changes.

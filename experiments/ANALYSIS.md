@@ -16,7 +16,9 @@ parsed inputs saved 407 seconds across three tests. All
 eight reports and five receipt fingerprints matched. All
 103 module outcomes also matched the [complete discovery](../reports/test_gate_v027/runs.md)
 in a separate 810-second replay. [Total release time](../docs/RELEASE-SHADOW.md)
-from suite launch to download verification was 11,484.880 seconds. The
+from suite launch to download verification was 11,484.880 seconds.
+Changing the alias alone left one stale group in the first worker.
+The settings-aware variant matched the fresh zero. The
 [restore study](../docs/RESTORE-PROBE.md) avoided 54 MB of
 unchanged writes while changing read-only error behavior.
 

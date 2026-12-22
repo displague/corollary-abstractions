@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Identical bytes can give different matches
+
+**Near-miss.** The [fixed-parser worker](WRITE-BATCH.md)
+matched all 103 WRITE results. Changing the alias for `BEFORE`
+without editing the corpus left one stale group. The independent
+parse had none. A worker tracking rule settings caught the change.
+
 ## December 22, 2026 UTC — Knowing the names changes the task
 
 **Near-miss.** A [three-person reader](adr/0077-report-direction.md)

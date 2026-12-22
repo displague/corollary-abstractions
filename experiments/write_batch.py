@@ -49,6 +49,27 @@ class WorkerParser:
         return deepcopy((nodes, problems))
 
 
+class SettingsWorker(WorkerParser):
+    """Negative-control experiment. Restrict reuse to one fixed matcher implementation."""
+    settings = (
+        "RELATIONS", "SYMMETRIC_RELATIONS", "BIG_OP_PREFIXES", "HEAD_ALGEBRA",
+        "COMMUTATIVE", "COMMUTATIVE_CALL_HEADS", "TOKEN_RE", "GLYPH_EQUIVALENTS",
+        "SHAPE_ARRANGEMENT_BUDGET", "PARAMETER_LIKE", "HEAD_ALIASES",
+        "TIME_REVERSE_HEADS", "ALIASED_COMMUTATIVE_CALL_HEADS",
+    )
+
+    def __init__(self):
+        super().__init__()
+        self.snapshot = None
+
+    def load(self, data_dir):
+        settings = tuple(getattr(profile.matcher, key) for key in self.settings)
+        if settings != self.snapshot:
+            self.previous = {}
+            self.snapshot = deepcopy(settings)
+        return super().load(data_dir)
+
+
 def io_bytes():
     if os.name != "nt":
         return None
