@@ -73,3 +73,16 @@ Seals in BC and BD order, SHA-256
 
 `156074b6314beab2f30971b62bfd22f635fa5481b5760a0c710c025d93f6174b`
 `efe69e176cf45f862288ae08a8b04d6ea5cbd309940bc2e9e66ddab242ac13f3`
+
+## Before opening BC and BD
+
+The supported policy recovered all eight lost AF/AG
+completions, including the two separate AF12 paths. Two
+individual checks still failed on AG1 and AG7. It retained
+every previous BA/BB completion. These predictions held.
+There is already a cost. On BB11 when B was missing,
+both orders incorrectly assigned the claim to the bystander
+Greta. The open policy made the same errors plus one more,
+calling Confidently the speaker. These repeated in the
+alias version. Keep the wrong-name results separate from
+the completion scores.

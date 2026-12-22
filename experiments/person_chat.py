@@ -71,6 +71,12 @@ def answer(row, question, fact):
 
 def dialogue(make, case, i, *, reverse, taught, omit, times, keep=False):
     facts, reports, flags, questions, lesson = targets(case, i, reverse, taught)
+    return evaluate(make, facts, reports, flags, questions, lesson if taught else None,
+                    omit=omit, times=times, keep=keep)
+
+
+def evaluate(make, facts, reports, flags, questions, lesson, *, omit, times, keep=False):
+    taught = lesson is not None
     chat = make()
     rows = {}
 

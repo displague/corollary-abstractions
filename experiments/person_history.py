@@ -134,7 +134,7 @@ def compare(make, groups, baseline):
     return dict(counts=dict(stats), changed=changed, speakers=speakers)
 
 
-def run():
+def run(*, policy=None):
     for trial in (gap, adjacency):
         result = json.loads(trial.OUTPUT.read_bytes())
         if (gap.digest_lf(trial.CASES) != result["cases_sha256_lf"]
@@ -143,9 +143,12 @@ def run():
     if json.loads(speaker_inputs.OUTPUT.read_bytes())["source_sha256_lf"] != gap.digest_lf(adjacency.OUTPUT):
         raise ValueError("Changed adjacency reference")
     with models() as (hashes, prior, pointer, panels):
+        if policy is not None:
+            from speaker_policy import Policy
+            panels = {policy: Policy(policy, prior["owners"], panels["combined"])}
         addresses = swaps(prior, panels)
         probe = Probe(pointer.vocab, prior["owners"], pointer)
-        updated = dict(prior, speaker=panels["combined"])
+        updated = dict(prior, speaker=panels[policy or "combined"])
         baseline = json.loads(HISTORY.read_bytes())["results"]["checked"]
         earlier = roster_check(updated, probe, baseline)
         groups = json.loads(gap.CASES.read_bytes())
