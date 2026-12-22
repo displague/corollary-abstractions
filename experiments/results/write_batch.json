@@ -1,0 +1,107 @@
+{
+  "tip": "11abd0750a00491551ec08f19962a3aba6c69381",
+  "evidence": {
+    "reports": [
+      "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+      "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+      "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+      "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+    ],
+    "receipts": [
+      [
+        "e65cc453816cf188a1a3ca1577e61c24714884b2f96d6edbe99ff1bbaecb10c7.json",
+        "STAGED_CANDIDATE",
+        "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
+      ],
+      [
+        "e65cc453816cf188a1a3ca1577e61c24714884b2f96d6edbe99ff1bbaecb10c7.accepted.json",
+        "ACCEPTED",
+        "d40f3ca2224c191ca979b9e7940fc68ee086fe10b2b877264c3685fdc97f0b9c"
+      ],
+      [
+        "31ff7cf2ca87bae5d9a2816432eadf2086bf784baa89a64acc4caead68e28d76.json",
+        "REFUSED",
+        "a06c64e2d502338cc49f0982994cd8c2491c92807a348f9a7c6b1ce8fbac86cc"
+      ],
+      [
+        "e65cc453816cf188a1a3ca1577e61c24714884b2f96d6edbe99ff1bbaecb10c7.json",
+        "STAGED_CANDIDATE",
+        "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
+      ],
+      [
+        "c63d35ff178b6f0ca8512a260a27338f468bec4a29196661cf9d3c901a590cf7.json",
+        "REFUSED",
+        "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194"
+      ]
+    ],
+    "outcomes": [
+      [
+        "ACCEPTED",
+        "18afc6fccc10b78c82ea01fb03d98c31a9c971bbbb36102fa3a52400a3991a6d"
+      ],
+      [
+        "REFUSED",
+        "18afc6fccc10b78c82ea01fb03d98c31a9c971bbbb36102fa3a52400a3991a6d"
+      ],
+      [
+        "rolled back",
+        "e15b2656e3007f30b8821338d33c3cba5cfb347f2382b1cb9c949b9fc47c07c9"
+      ]
+    ],
+    "methods": [
+      "AcceptedWriteApplicationTests.test_accept_then_refuse_end_to_end",
+      "AcceptedWriteApplicationTests.test_mid_corpus_write_failure_leaves_tree_byte_identical",
+      "ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes"
+    ],
+    "calls": {
+      "validated": 4
+    }
+  },
+  "ordinary": {
+    "loads_s": [
+      56.2412,
+      56.5397,
+      55.8324,
+      56.6463,
+      56.3946,
+      57.464,
+      57.7226,
+      57.6578
+    ],
+    "suite_s": 503.1349,
+    "peak_mib": 417.3,
+    "parsed": null,
+    "read_write_bytes": [
+      4566785940,
+      471626052
+    ],
+    "launch_to_exit_s": 503.6038
+  },
+  "shared": {
+    "loads_s": [
+      58.0121,
+      0.181,
+      0.5152,
+      0.2086,
+      0.2167,
+      0.1805,
+      0.2127,
+      0.1874
+    ],
+    "suite_s": 96.3555,
+    "peak_mib": 518.6,
+    "parsed": {
+      "parsed": 31,
+      "reused": 189
+    },
+    "read_write_bytes": [
+      4566785940,
+      471626052
+    ],
+    "launch_to_exit_s": 96.8479
+  }
+}

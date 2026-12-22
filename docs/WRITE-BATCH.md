@@ -30,3 +30,47 @@ worker. Additional reads to validate evidence belong to both arms.
 Process counters exclude child validators and are not physical disk
 measurements. This comparison is specific to the three methods and
 does not justify a cache in the writer or across arbitrary tests.
+
+## Results for three methods
+
+The [record](../experiments/results/write_batch.json)
+covers two cold Windows Python 3.13 workers at `11abd07`.
+The full release run and other research ran concurrently
+in separate checkouts. Both workers completed the three
+tests. All eight complete report fingerprints agreed, as
+did five receipts read back after writing, actual application
+and refusal, and the restored file map after failed rename.
+Both workers called the real validator four times.
+
+| Measure | Ordinary | Shared |
+|---|---:|---:|
+| Launch through exit, seconds | 503.604 | 96.848 |
+| Timed suite, seconds | 503.135 | 96.356 |
+| Peak worker working set, MiB | 417.3 | 518.6 |
+| Worker logical bytes read | 4,566,785,940 | 4,566,785,940 |
+| Worker logical bytes written | 471,626,052 | 471,626,052 |
+
+Time fell 80.8% in this pair. The first shared load took
+58 seconds, every later load below 0.52 seconds. All timing,
+parse and count predictions held. The unchanged I/O cost is
+important. Each worker still read all data and actually
+staged the writes. In a [separate restore test](RESTORE-PROBE.md),
+skipping equal bytes changed behavior on read-only files.
+
+Run `python -B -X utf8 -m experiments.write_batch` in
+a clean copy of this revision. The [driver](../experiments/write_batch.py)
+checks evidence before reporting any gain. The estimate
+has one observation per arm and an uncontrolled OS cache.
+Receipt hashes and byte counts may depend on platform.
+
+## Prediction before testing the entire WRITE module
+
+Execute the 103 tests in a separate clean checkout at
+`c6c4e21` with only this loader substitution. Predict the
+same ordered IDs and statuses as the previous full discovery
+and the new unmodified discovery, zero skips, over 500
+cache hits and under 1,200 seconds in the test module.
+Require a clean checkout before and after. This compares
+test outcomes only. The earlier three methods supply the
+much narrower evidence for receipt and report equivalence.
+The full run remains responsible for release eligibility.
