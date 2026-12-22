@@ -132,9 +132,16 @@ With short explicit lessons, 23/24 families finished in both
 orders and meanings. Five observations became false limits.
 Keep the new reader experimental.
 
-**Next.** Test whether the reader relies on a capitalized name
-immediately before the unfamiliar verb. Vary adjacency and
-capitalization independently. Check existing and new claims.
+**Word position tested.** [AY/AZ](DESIGN-report-questions.md#separating-case-from-word-order)
+preserved 23/24 learned pairs with lower case alone. With a
+modifier alone the score fell to zero. Combining both
+changes made the modifier the speaker in 85 of 86 wrong
+attributions even with the verb position provided.
+
+**Next.** Separate asking for the missing word from binding a
+person. Test identifiers from prior records with extra people
+and entirely new speakers. Measure which guesses survive a
+failed check. Keep AZ10's negation error in the safety tests.
 Then vary context length independently of attribution on longer
 lessons. Separate what fits from an exact capacity.
 

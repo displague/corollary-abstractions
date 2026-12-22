@@ -177,3 +177,107 @@ with offline(), readers() as (_, prior, pointer):
                  "Zara's glippet might hold 7 eggs, Milo brels."):
         print(chat.reply(text))
 ```
+
+## Separating case from word order
+
+A stronger shortcut exposed a hole in the first study.
+Taking the unique unknown uncapitalized word ending in s
+immediately after a capitalized word gets **24/24** AW/AX
+pairs. It also asks on all 24 physical actions. The positive
+score alone cannot show grammatical understanding.
+
+[ADR 0056](adr/0056-name-adjacency.md) froze a paired test on
+[AY and AZ](../experiments/results/adjacency_cases.json). Each
+of 24 new families has two reports, one action and one familiar
+report. For just those four lines we varied case and inserted
+one word between subject and verb. All 48 reports per condition
+have distinct encodings absent from pointer training. All 24
+object names and reporting verbs were absent from 26 earlier case files.
+All verbs remain present tense. All reported amounts are below
+the two saved limits in the intended setup. Four action verbs
+occurred in the earlier study.
+
+The [paired evidence](../experiments/results/name_adjacency.json)
+uses the same definitions and scores as before. Each row is a
+different reading of the **same** families. The first four
+numeric columns require two correct positions in a family.
+The last column supplies only the verb position.
+
+| Condition | Adjacent /24 | Seeds 11, 23, 47 /24 | Majority /24 | Checked /24 | Checked chats /96 | Checked families /24 | Supplied families /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| As written | 24 | 18, 21, 23 | 23 | 19 | 69 | 16 | 17 |
+| Lower case | 0 | 17, 21, 23 | 23 | 20 | 72 | 17 | 18 |
+| Extra word | 0 | 0, 0, 8 | 0 | 0 | 14 | 0 | 14 |
+| Both | 0 | 2, 1, 14 | 1 | 0 | 0 | 0 | 0 |
+
+All 16 original checked successes survived lowercasing and
+AZ2 joined them. All 16 failed with the extra word. The
+checked method asked no false questions on the actions or
+familiar reports. The majority asked on one action in each
+condition. The inserted words represent 18 distinct adverbs,
+all unfamiliar to the pointer. “Confidently,” “hesitantly,”
+“cautiously” and “firmly” can affect perceived certainty.
+The labels measure the stipulated reporting attitude and
+explicit possibility only. AY actions often leave the precise
+motion unspecified. AZ includes extra motion cues.
+
+**An accurate question can still produce the wrong answer.**
+In AY3 the checked reader saw “owen's xoqpel holds a maximum
+of 8 apples, tara calmly bluvors.” It asked about “bluvors.”
+After “Bluvors means says.” it answered “Calmly said the
+limit for Owen's xoqpel is 8 apples.” The reversed report
+also attributed the statement to Calmly.
+
+| Resumed reports /96 | As written | Lower case | Extra word | Both |
+|---|---:|---:|---:|---:|
+| Exact, checked | 86 | 88 | 16 | 0 |
+| Incorrect attribution, checked | 0 | 0 | 0 | 12 |
+| Exact, position supplied | 91 | 92 | 84 | 1 |
+| Incorrect attribution, position supplied | 1 | 1 | 1 | 86 |
+
+The remaining attempts lacked an attribution. The position
+control distinguishes two problems. Inserting a word alone
+mostly interrupts the question. Lowercasing the same modified
+reports also breaks the attribution after an explicit lesson.
+
+The checked path made premature attributions on 1, 2, 2 and
+0 isolated reports respectively. A failed substitution can
+return control to the existing reader. The subsequent denial,
+question, refusal, guess and hearsay turns made no additional
+changes, but only 105, 105, 40 and 5 of the 120 trials per
+condition started with a correct question. No report wrote
+a capacity. **One direct denial did.** In AZ10 “The limit
+for Emil's zevjan is nowhere near 35 apples” became a saved
+limit of 35. Four content observations also became limits
+(AY10 and AZ2, 11 and 12). These were five distinct errors
+on unchanged controls. AZ2's final control asks about a
+possibility. It is not a direct statement of uncertainty.
+
+### Could the session records catch this?
+
+The [retrospective audit](../experiments/results/report_roster.json)
+examined the 86 incorrect resumed attributions with the
+position supplied and both changes. All 86 had the wrong
+speaker. In 85 the speaker was the modifier. In 84 it was
+the modifier and the speaker was the only incorrect field.
+The two exceptions were AZ10 (“past” as speaker) and AZ11
+(“nervously” as speaker plus the wrong object). The two
+substitutions can agree completely on an incorrect address.
+
+Requiring a previously saved owner as speaker would reject
+all 86 errors. With lower case alone it would retain 88/92
+correct reports but also accept one wrong object. Additionally
+checking the owner, object and unit against memory would
+catch that error. Removing the speaker's record from the
+filter rejects every correct attribution. The simulation
+only filters saved decisions. It cannot fix a name, and a
+new speaker can legitimately enter a conversation. Test a
+learned reader that can use prior person identities, along
+with new speakers and extra people, before considering a
+change to chat.
+
+Run `python experiments/name_adjacency.py --check` and
+`python experiments/report_roster.py --check`. The paired
+study took 105.23 seconds and replay took 104.42 seconds.
+The subsequent role audit took about two seconds. All use
+the frozen history and the original case files. No promotion.

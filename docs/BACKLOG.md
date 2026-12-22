@@ -20,10 +20,20 @@ or commit history. Each item names the evidence that motivated it.
   correctly but guessed the meaning every time. The checked
   [word pointer](DESIGN-report-questions.md) asked correctly
   on 48/48 fresh reports and resumed all 96 with both meanings.
-  Every verb followed a capitalized name. Test separation,
-  lower case, then natural answers to the system's question.
+  Every verb followed a capitalized name. [AY/AZ](DESIGN-report-questions.md#separating-case-from-word-order)
+  broke this shortcut. The learned panel got 23/24 pairs
+  without capitals and zero with a modifier alone.
   Keep AW6's missed class question and AW4/5/7 and AX4/10
   observation writes visible.
+- **NEXT — preserve the speaker across intervening words.**
+  In AY3 “tara calmly bluvors” made Calmly the speaker.
+  Train matched cases with and without inserted words. Test
+  with memory available, hidden and shuffled. Require a third
+  name and an unseen speaker so choosing the other owner fails.
+  Measure claim recovery separately from word location and
+  test natural replies to questions. Count attributions after
+  failed checks and potential writes on AZ10's “nowhere near”
+  denial, AY10 and AZ2/11/12.
 - **NEXT — intake collisions.** In AU5, “positive” prevented
   two statements from reaching any learned reader. Measure
   lexical ambiguity before relaxing numeric safety checks.

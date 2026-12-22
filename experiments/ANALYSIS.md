@@ -1,3 +1,16 @@
+# December 22, 2026 UTC — Word order and case
+
+The adjacent capital shortcut tied 24/24 on AW/AX and asked
+about all 24 actions. [AY/AZ](results/name_adjacency.json)
+shows majority pairs of 23, 23, 0 and 1/24 for original,
+lower case, intervening modifier and both. Checked chats
+completed 69, 72, 14 and 0/96. With both changes and correct
+verb positions, only one of 96 resumed reports was exact.
+The [role audit](results/report_roster.json) found 85 modifier
+speakers among 86 wrong attributions. One denial and four
+observations became limits in all conditions. See
+[paired results](../docs/DESIGN-report-questions.md#separating-case-from-word-order).
+
 # December 22, 2026 UTC — Asking before attribution
 
 [AW/AX](results/gap_trial.json) produced 24/24 paired questions

@@ -93,3 +93,13 @@ Remove the speaker's record in a separate negative control
 to expose the cost when someone new speaks. This is a closed
 roster diagnosis on recorded decisions. No change to live
 answers, weights or thresholds.
+
+All four diagnostic predictions held on the [recorded
+decisions](../../experiments/results/report_roster.json).
+The modifier was the speaker in 85 wrong attributions,
+with 84 of those wrong only on speaker. The roster would
+reject all 86 and keep 88 of the 92 correct lower-case
+reports without the modifier. When we removed the actual
+speaker's record for the filter, zero correct reports
+survived. A known-speaker requirement would impose a serious
+cost for conversations about someone new.

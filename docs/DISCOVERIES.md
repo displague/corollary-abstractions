@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Agreement on a false speaker
+
+On [AY/AZ](DESIGN-report-questions.md#separating-case-from-word-order),
+two readings that agreed on all five addresses could still
+name an adverb as speaker. With lowercase modified reports
+and verb positions supplied, the modifier was the single
+wrong field in 84/96 attempts. A prior-person check rejected
+all 86 incorrect attributions. Removing the speaker's record
+also excluded every correct attribution in that simulation.
+
 ## December 22, 2026 UTC — Locating a word before reading a claim
 
 On [AW/AX](DESIGN-report-questions.md), probing every unfamiliar
