@@ -198,6 +198,35 @@ class SpeakerVoteTests(unittest.TestCase):
         for net in self.panel.models:
             net.classify.assert_not_called()
 
+    def test_source_vote_can_only_withhold_an_adoption_or_attribution(self):
+        from claim_source import Checked
+        reader = Checked.__new__(Checked)
+        reader.panel, reader.checks = Mock(), [Mock() for _ in range(3)]
+        for i, check in enumerate(reader.checks):
+            check.anonymous.return_value = i < 2
+        for kind in ("assert", "assistant", "report", "ask", "deny", "other", "uncertain"):
+            original = self.named if kind == "report" else Claim(kind, self.p)
+            reader.panel.classify.return_value = original
+            expected = (Claim("unattributed", self.p)
+                        if kind in ("assert", "assistant", "report") else original)
+            self.assertEqual(reader.classify(None), expected)
+        reader.panel.classify.return_value = self.named
+        reader.checks[0].anonymous.return_value = False
+        self.assertEqual(reader.classify(None), self.named)
+
+
+class ClaimBindingTests(unittest.TestCase):
+    def test_shadow_sources_leave_the_default_alone(self):
+        from claims import register
+        from reader_registry import Registry
+        registry = Registry()
+        register(registry, Path("."))
+        for name in ("context", "units", "agreement", "source"):
+            self.assertEqual(registry.bind("claims", 1, name=name).name, name)
+        self.assertEqual(registry.bind("claims", 1).name, "paired")
+        with self.assertRaises(ValueError):
+            register(Registry(), Path("."), default="unknown")
+
 
 RESULTS = Path(__file__).resolve().parents[1] / "experiments" / "results"
 WEIGHTS = [RESULTS / folder / f"{arm}-{seed}.pt"

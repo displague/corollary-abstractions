@@ -25,9 +25,19 @@ what was said to those records.
 recovered all twelve old rule misses. On new conversations, unwanted
 writes fell from 19 to 1 of 72 alternatives, while completions fell
 from 12 to 10 of 36. It identified both speakers in 7 of 12 pairs.
-Next, test [attribution after a clause and competing units](adr/0035-claim-context.md)
-on independent conversations. Require better whole-chat results
-as well as safety.
+
+**Further trials complete, replacement declined.** [Context and
+source checks](DESIGN-claim-context.md) improved supplied rules
+from 13 to 21/36 and reversed speaker pairs from 2 to 12/16 on
+M/N/P. Only four conversations finished. On R/S the source check
+recognized 8/36 anonymous reports but still assigned four unsupported
+sources versus three for paired. Keep paired in `--concepts`.
+
+**Next.** Test whether preserving case and grammatical roles can
+separate a person's convention from the user's instruction. Include
+names at sentence boundaries, lowercase chat, occupations and
+documents. Keep the same safety tests. Address the 26 unsuccessful
+definitions in M/N separately before claiming whole-chat gains.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

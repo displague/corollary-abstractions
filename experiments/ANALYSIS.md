@@ -1,3 +1,14 @@
+# December 22, 2026 UTC — Reported and anonymous speech
+
+On [M/N/P](results/context_trial.json), units improved 13 to 21/36
+supplied, 2 to 4/36 complete and 2 to 12/16 attribution pairs.
+[Speaker agreement](results/speaker_agreement.json) repaired a
+regression but tied at 18/20 on Q. A separate [source check](results/claim_source_trial.json)
+read 8/36 fresh anonymous reports. It reduced unwanted anonymous
+writes from six to two against paired, but unsupported attributions
+rose from three to four. Keep the default. See [evidence by seed
+and prediction](../docs/DESIGN-claim-context.md).
+
 # December 22, 2026 UTC — Rule scope and attribution
 
 [Claim trial](results/claim_trial.json) recovered 12/12 development

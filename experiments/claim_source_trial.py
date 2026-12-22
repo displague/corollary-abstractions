@@ -24,8 +24,8 @@ from speaker_agreement import (CASES as Q, REPORT as PRIOR, TRIAL, UNITS,
 from claim_trial import speakers
 from train_claim_source import rows
 
-CASES = ROOT/"source_cases.json"
-REPORT = ROOT/"source_trial.json"
+CASES = ROOT/"claim_source_cases.json"
+REPORT = ROOT/"claim_source_trial.json"
 
 
 def audit(groups, vocab):

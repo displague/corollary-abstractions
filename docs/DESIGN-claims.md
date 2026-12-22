@@ -4,6 +4,10 @@
 [Predictions by turn and checkpoint hashes](../experiments/results/claim_trial.json) ·
 [Try it](NATURAL-QUESTIONS.md#distinguish-a-claim-from-a-rule)
 
+[Later tests of named and anonymous reports](DESIGN-claim-context.md)
+improved rule coverage, but the next candidate missed the replacement
+criteria. Paired remains the experimental default.
+
 ## Results
 
 The new reader recovered **12/12** previously missed rules after

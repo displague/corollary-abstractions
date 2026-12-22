@@ -5,6 +5,22 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
+- **OPEN — roles and sources.** In the [source trial](DESIGN-claim-context.md)
+  seven of 36 named reports became user rules. The existing tokenizer
+  lowercases names. Compare a learned casing feature with the same
+  tokens folded. Match word order and vary the source between the
+  speaker, a person, a role and a document. Score uppercase and
+  lowercase input separately. Preserve correct denials.
+- **OPEN — natural definitions.** On M/N every reader started only
+  10/36 scripts correctly. Audit the remaining 26 introductions for
+  lost noun boundaries, quantity attachment and unsupported input.
+  Keep definition and rule acquisition separate in the measurements.
+- **PARTIAL — source checkpoints.** Verified all 39 models in the
+  local `corollary-claim-sources.zip` against the four trial reports.
+  SHA-256 `f29cf28a1c7880c8aa717bbbc25e8368071967c19eda076c23d567da670d748a`.
+  This includes all three new independent checks, six context fits
+  and the 30 models from the first claim trial.
+
 - **PARTIAL — rule adoption.** The [claim trial](DESIGN-claims.md)
   fixed E31 and all twelve predicate misses. A withdrawal in K11
   and reported speech in L4 still created rules. Test trailing

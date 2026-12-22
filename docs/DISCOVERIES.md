@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — A speaker can be unnamed
+
+**Partial.** The [agreement reader](DESIGN-claim-context.md) handled
+both directions of 18/20 Q pairs but attributed six anonymous
+statements to a speaker and learned three as facts. A source check
+stopped all nine on replay. On fresh R/S it recognized 8/36 anonymous
+reports and still made four unsupported attributions. Counting a
+safe refusal as correct would hide most of these misses.
+
 ## December 22, 2026 UTC — Name order cannot identify the speaker
 
 **Partial.** With both names in the same order, the [ordered
