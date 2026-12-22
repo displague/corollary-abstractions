@@ -68,3 +68,25 @@ fourteen false contents writes. It still admitted two and
 failed the denial. Count correctness and safety on both
 the empty and populated stores. The contents control can
 pass the record check without any evidence of comprehension.
+
+## After opening
+
+All three fresh predictions held. With assertion-only checking
+the assistant answered 21 corrected questions versus five
+with both acts checked. But it kept six false edits in
+preloaded conversations, as did the observation-only policy.
+Five counts and one denial changed the capacity and the
+subsequent answer. Do not promote.
+
+## Additional diagnostic
+
+Before inspecting individual auxiliary votes on these cases,
+predict that at least three of the five mistaken counts will
+get an observation majority from ordered. Expect that at
+least one valid correction will also get that label. Count
+on all 24 genuine corrections and the six false edits. Check
+whether any positive and negative alternatives are identical
+after encoding by the current owner reader. Predict no such
+collision. This checks the feasibility of learning a target
+for an edit. Do not change the live policy or use these
+opened cases in training.

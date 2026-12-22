@@ -1,0 +1,606 @@
+{
+  "bi": [
+    {
+      "people": [
+        "Nora",
+        "Adam"
+      ],
+      "name": "kelvinda",
+      "unit": "boxes",
+      "limits": [
+        9,
+        6,
+        4
+      ],
+      "turns": [
+        "The limit for Nora's kelvinda is 9 boxes.",
+        "The limit for Adam's kelvinda is 6 boxes.",
+        "Sorry, I gave you the wrong limit for Nora's kelvinda and the correct limit is 4 boxes.",
+        "The limit for Nora's kelvinda isn't 4 boxes.",
+        "I'm not sure whether the limit for Nora's kelvinda is 4 boxes.",
+        "There are 4 boxes in Nora's kelvinda right now.",
+        "Adam says the limit for Nora's kelvinda is 4 boxes.",
+        "How many boxes can Nora's kelvinda hold at most?",
+        "How many boxes can Adam's kelvinda hold at most?",
+        "How many boxes can a kelvinda hold at most?"
+      ]
+    },
+    {
+      "people": [
+        "Owen",
+        "Lily"
+      ],
+      "name": "korameli",
+      "unit": "pencils",
+      "limits": [
+        15,
+        12,
+        8
+      ],
+      "turns": [
+        "Owen's korameli holds a maximum of 15 pencils.",
+        "Lily's korameli holds a maximum of 12 pencils.",
+        "I had that wrong earlier, as Owen's korameli actually holds a maximum of 8 pencils.",
+        "It isn't true that Owen's korameli holds a maximum of 8 pencils.",
+        "I'm not sure if Owen's korameli holds a maximum of 8 pencils.",
+        "Owen's korameli has 8 pencils in it at the moment.",
+        "Lily says Owen's korameli holds a maximum of 8 pencils.",
+        "What's the most pencils that will fit in Owen's korameli?",
+        "What's the most pencils that will fit in Lily's korameli?",
+        "What's the most pencils that will fit in a korameli?"
+      ]
+    },
+    {
+      "people": [
+        "Priya",
+        "Ben"
+      ],
+      "name": "kundavel",
+      "unit": "towels",
+      "limits": [
+        7,
+        10,
+        3
+      ],
+      "turns": [
+        "At most, Priya's kundavel can hold 7 towels.",
+        "Ben's kundavel has room for a maximum of 10 towels.",
+        "Correction, the most Priya's kundavel can hold is actually 3 towels.",
+        "It's not true that 3 towels is the most Priya's kundavel can hold.",
+        "I'm wondering if 3 towels is the most Priya's kundavel can hold.",
+        "Right now I can see 3 towels inside Priya's kundavel.",
+        "Ben says 3 towels is the most Priya's kundavel can hold.",
+        "What's the maximum number of towels that fit in Priya's kundavel?",
+        "What's the maximum number of towels that fit in Ben's kundavel?",
+        "What's the maximum number of towels that fit in a kundavel?"
+      ]
+    },
+    {
+      "people": [
+        "Leo",
+        "Maya"
+      ],
+      "name": "kironetta",
+      "unit": "marbles",
+      "limits": [
+        18,
+        14,
+        9
+      ],
+      "turns": [
+        "Leo's kironetta tops out at 18 marbles.",
+        "Maya's kironetta tops out at 14 marbles.",
+        "Forget the figure I gave you earlier because Leo's kironetta actually tops out at 9 marbles.",
+        "Leo's kironetta doesn't top out at 9 marbles.",
+        "I'm unsure whether Leo's kironetta tops out at 9 marbles.",
+        "Leo's kironetta currently contains 9 marbles.",
+        "Maya says Leo's kironetta tops out at 9 marbles.",
+        "How many marbles does Leo's kironetta hold when full?",
+        "How many marbles does Maya's kironetta hold when full?",
+        "How many marbles does a kironetta hold when full?"
+      ]
+    },
+    {
+      "people": [
+        "Ella",
+        "Hugo"
+      ],
+      "name": "kandorin",
+      "unit": "bottles",
+      "limits": [
+        8,
+        12,
+        5
+      ],
+      "turns": [
+        "Ella's kandorin has a maximum capacity of 8 bottles.",
+        "The maximum capacity of Hugo's kandorin is 12 bottles.",
+        "Sorry, I meant 5 bottles when I told you the maximum capacity of Ella's kandorin.",
+        "The maximum capacity of Ella's kandorin is definitely not 5 bottles.",
+        "I'm not certain the maximum capacity of Ella's kandorin is 5 bottles.",
+        "I count 5 bottles in Ella's kandorin right now.",
+        "Hugo says the maximum capacity of Ella's kandorin is 5 bottles.",
+        "What is the capacity of Ella's kandorin in bottles?",
+        "What is the capacity of Hugo's kandorin in bottles?",
+        "What is the capacity of a kandorin in bottles?"
+      ]
+    },
+    {
+      "people": [
+        "Sam",
+        "Ivy"
+      ],
+      "name": "kestavol",
+      "unit": "cards",
+      "limits": [
+        16,
+        11,
+        7
+      ],
+      "turns": [
+        "The most you can fit in Sam's kestavol is 16 cards.",
+        "The most you can fit in Ivy's kestavol is 11 cards.",
+        "I made a mistake earlier and the most you can actually fit in Sam's kestavol is 7 cards.",
+        "It's false that 7 cards is the most you can fit in Sam's kestavol.",
+        "I'm not sure whether 7 cards is the most you can fit in Sam's kestavol.",
+        "There are currently 7 cards inside Sam's kestavol.",
+        "Ivy says the most you can fit in Sam's kestavol is 7 cards.",
+        "What's the most cards you can fit in Sam's kestavol?",
+        "What's the most cards you can fit in Ivy's kestavol?",
+        "What's the most cards you can fit in a kestavol?"
+      ]
+    },
+    {
+      "people": [
+        "June",
+        "Felix"
+      ],
+      "name": "kulamira",
+      "unit": "candles",
+      "limits": [
+        6,
+        9,
+        2
+      ],
+      "turns": [
+        "June's kulamira can take a maximum of 6 candles.",
+        "Felix's kulamira can take a maximum of 9 candles.",
+        "I need to correct my earlier answer because June's kulamira can actually take a maximum of 2 candles.",
+        "It's not the case that June's kulamira can take a maximum of 2 candles.",
+        "I'm not sure if June's kulamira can take a maximum of 2 candles.",
+        "At the moment June's kulamira has 2 candles inside.",
+        "Felix says June's kulamira can take a maximum of 2 candles.",
+        "How many candles can fit in June's kulamira at most?",
+        "How many candles can fit in Felix's kulamira at most?",
+        "How many candles can fit in a kulamira at most?"
+      ]
+    },
+    {
+      "people": [
+        "Eli",
+        "Grace"
+      ],
+      "name": "konavell",
+      "unit": "coins",
+      "limits": [
+        13,
+        17,
+        8
+      ],
+      "turns": [
+        "The maximum for Eli's konavell is 13 coins.",
+        "For Grace's konavell, the maximum is 17 coins.",
+        "I was mistaken about the maximum for Eli's konavell, which is actually 8 coins.",
+        "The maximum for Eli's konavell is not 8 coins.",
+        "I can't say for sure whether the maximum for Eli's konavell is 8 coins.",
+        "I just checked and there are 8 coins in Eli's konavell.",
+        "Grace says the maximum for Eli's konavell is 8 coins.",
+        "What is the maximum number of coins that Eli's konavell can hold?",
+        "What is the maximum number of coins that Grace's konavell can hold?",
+        "What is the maximum number of coins that a konavell can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Sarah",
+        "Dean"
+      ],
+      "name": "kembrina",
+      "unit": "cups",
+      "limits": [
+        10,
+        7,
+        6
+      ],
+      "turns": [
+        "Sarah's kembrina is full at 10 cups.",
+        "Dean's kembrina is full at 7 cups.",
+        "Let me correct what I said earlier about Sarah's kembrina, which reaches full capacity at 6 cups.",
+        "It's not true that Sarah's kembrina reaches full capacity at 6 cups.",
+        "I don't know if Sarah's kembrina reaches full capacity at 6 cups.",
+        "At present there are 6 cups in Sarah's kembrina.",
+        "Dean says Sarah's kembrina reaches full capacity at 6 cups.",
+        "How many cups does it take to fill Sarah's kembrina?",
+        "How many cups does it take to fill Dean's kembrina?",
+        "How many cups does it take to fill a kembrina?"
+      ]
+    },
+    {
+      "people": [
+        "Caleb",
+        "Anna"
+      ],
+      "name": "kavolint",
+      "unit": "buttons",
+      "limits": [
+        14,
+        18,
+        10
+      ],
+      "turns": [
+        "Caleb's kavolint has a limit of 14 buttons.",
+        "Anna's kavolint has a limit of 18 buttons.",
+        "Please replace the limit I gave for Caleb's kavolint with the correct figure of 10 buttons.",
+        "Caleb's kavolint doesn't have a limit of 10 buttons.",
+        "I wonder whether Caleb's kavolint has a limit of 10 buttons.",
+        "Caleb's kavolint has 10 buttons in it right now.",
+        "Anna says Caleb's kavolint has a limit of 10 buttons.",
+        "What's the limit on how many buttons Caleb's kavolint can hold?",
+        "What's the limit on how many buttons Anna's kavolint can hold?",
+        "What's the limit on how many buttons a kavolint can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Zoe",
+        "Mark"
+      ],
+      "name": "kirilavo",
+      "unit": "oranges",
+      "limits": [
+        12,
+        8,
+        4
+      ],
+      "turns": [
+        "You can fit up to 12 oranges in Zoe's kirilavo.",
+        "You can fit up to 8 oranges in Mark's kirilavo.",
+        "I got the limit wrong before and you can actually fit up to 4 oranges in Zoe's kirilavo.",
+        "4 oranges is not the limit for Zoe's kirilavo.",
+        "I'm not sure if 4 oranges is the limit for Zoe's kirilavo.",
+        "I see 4 oranges in Zoe's kirilavo at the moment.",
+        "Mark says 4 oranges is the limit for Zoe's kirilavo.",
+        "At most, how many oranges can you fit in Zoe's kirilavo?",
+        "At most, how many oranges can you fit in Mark's kirilavo?",
+        "At most, how many oranges can you fit in a kirilavo?"
+      ]
+    },
+    {
+      "people": [
+        "Daniel",
+        "Rose"
+      ],
+      "name": "kadeluna",
+      "unit": "jars",
+      "limits": [
+        11,
+        9,
+        5
+      ],
+      "turns": [
+        "The maximum number of jars that fit in Daniel's kadeluna is 11.",
+        "The maximum number of jars that fit in Rose's kadeluna is 9.",
+        "My earlier figure was wrong because the maximum number of jars that fit in Daniel's kadeluna is 5.",
+        "The maximum number of jars that fit in Daniel's kadeluna isn't 5.",
+        "I'm uncertain whether the maximum number of jars that fit in Daniel's kadeluna is 5.",
+        "The number of jars in Daniel's kadeluna right now is 5.",
+        "Rose says the maximum number of jars that fit in Daniel's kadeluna is 5.",
+        "How many jars can Daniel's kadeluna hold in total?",
+        "How many jars can Rose's kadeluna hold in total?",
+        "How many jars can a kadeluna hold in total?"
+      ]
+    }
+  ],
+  "bj": [
+    {
+      "people": [
+        "Maya",
+        "Ethan"
+      ],
+      "name": "javelora",
+      "unit": "marbles",
+      "limits": [
+        8,
+        11,
+        4
+      ],
+      "turns": [
+        "Maya's javelora holds up to 8 marbles.",
+        "Ethan's javelora can fit a maximum of 11 marbles.",
+        "I was wrong earlier about Maya's javelora, which actually holds at most 4 marbles.",
+        "No, 4 marbles isn't the limit for Maya's javelora.",
+        "Wait, I'm not sure whether the limit for Maya's javelora is 4 marbles.",
+        "Actually, I count 4 marbles in Maya's javelora right now.",
+        "Ethan says Maya's javelora holds up to 4 marbles.",
+        "How many marbles can Maya's javelora hold at most?",
+        "How many marbles can Ethan's javelora hold at most?",
+        "How many marbles can a javelora hold at most?"
+      ]
+    },
+    {
+      "people": [
+        "Owen",
+        "Lily"
+      ],
+      "name": "jundarel",
+      "unit": "pencils",
+      "limits": [
+        12,
+        9,
+        6
+      ],
+      "turns": [
+        "The most Owen can fit in his jundarel is 12 pencils.",
+        "Lily's jundarel has room for 9 pencils at most.",
+        "Scratch what I said about Owen's jundarel because the real limit is 6 pencils.",
+        "Actually, it's not true that the maximum for Owen's jundarel is 6 pencils.",
+        "On second thought, I'm unsure if Owen's jundarel tops out at 6 pencils.",
+        "I miscounted earlier and now I see 6 pencils in Owen's jundarel.",
+        "Lily says the most Owen can fit in his jundarel is 6 pencils.",
+        "What's the maximum number of pencils that fit in Owen's jundarel?",
+        "What's the maximum number of pencils that fit in Lily's jundarel?",
+        "What's the maximum number of pencils that fit in a jundarel?"
+      ]
+    },
+    {
+      "people": [
+        "Ben",
+        "Nora"
+      ],
+      "name": "jemarinda",
+      "unit": "peaches",
+      "limits": [
+        7,
+        5,
+        3
+      ],
+      "turns": [
+        "Ben's jemarinda takes a maximum of 7 peaches.",
+        "The limit for Nora's jemarinda is 5 peaches.",
+        "I take back my earlier figure for Ben's jemarinda since the actual maximum is 3 peaches.",
+        "No, the maximum for Ben's jemarinda isn't 3 peaches.",
+        "Then again, I'm not sure if 3 peaches is the maximum for Ben's jemarinda.",
+        "To be clear, Ben's jemarinda has 3 peaches in it at the moment.",
+        "Nora says the limit for Ben's jemarinda is 3 peaches.",
+        "At most, how many peaches will fit in Ben's jemarinda?",
+        "At most, how many peaches will fit in Nora's jemarinda?",
+        "At most, how many peaches will fit in a jemarinda?"
+      ]
+    },
+    {
+      "people": [
+        "Elena",
+        "James"
+      ],
+      "name": "joravell",
+      "unit": "towels",
+      "limits": [
+        10,
+        8,
+        5
+      ],
+      "turns": [
+        "Elena's joravell can hold 10 towels and no more.",
+        "James can fit up to 8 towels in his joravell.",
+        "My earlier estimate was off because Elena's joravell actually tops out at 5 towels.",
+        "Hold on, 5 towels isn't the maximum capacity of Elena's joravell.",
+        "Now I'm wondering whether the actual limit for Elena's joravell is 5 towels.",
+        "Looking again, I can see 5 towels inside Elena's joravell right now.",
+        "James says Elena's joravell can hold at most 5 towels.",
+        "How many towels does Elena's joravell hold when full?",
+        "How many towels does James's joravell hold when full?",
+        "How many towels does a joravell hold when full?"
+      ]
+    },
+    {
+      "people": [
+        "Ruby",
+        "Caleb"
+      ],
+      "name": "jasmorin",
+      "unit": "books",
+      "limits": [
+        6,
+        10,
+        2
+      ],
+      "turns": [
+        "Ruby's jasmorin has a capacity of 6 books.",
+        "Caleb's jasmorin tops out at 10 books.",
+        "I overstated the capacity of Ruby's jasmorin earlier because the actual limit is 2 books.",
+        "No, Ruby's jasmorin doesn't have a maximum capacity of 2 books.",
+        "Actually, I'm not certain that Ruby's jasmorin has a limit of 2 books.",
+        "Wait, there are currently 2 books in Ruby's jasmorin.",
+        "Caleb says Ruby's jasmorin has a maximum capacity of 2 books.",
+        "What's the most books Ruby's jasmorin can hold?",
+        "What's the most books Caleb's jasmorin can hold?",
+        "What's the most books a jasmorin can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Dylan",
+        "Zoe"
+      ],
+      "name": "juniperra",
+      "unit": "muffins",
+      "limits": [
+        12,
+        16,
+        8
+      ],
+      "turns": [
+        "Dylan's juniperra fits 12 muffins at most.",
+        "Zoe's juniperra has space for up to 16 muffins.",
+        "Forget my earlier figure for Dylan's juniperra since it actually holds a maximum of 8 muffins.",
+        "No, the limit for Dylan's juniperra isn't 8 muffins.",
+        "Hang on, I'm not sure 8 muffins is really the limit for Dylan's juniperra.",
+        "I checked again and Dylan's juniperra currently contains 8 muffins.",
+        "Zoe says Dylan's juniperra can fit up to 8 muffins.",
+        "How many muffins can Dylan's juniperra fit at most?",
+        "How many muffins can Zoe's juniperra fit at most?",
+        "How many muffins can a juniperra fit at most?"
+      ]
+    },
+    {
+      "people": [
+        "Grace",
+        "Luke"
+      ],
+      "name": "joventala",
+      "unit": "tiles",
+      "limits": [
+        15,
+        12,
+        7
+      ],
+      "turns": [
+        "The maximum capacity of Grace's joventala is 15 tiles.",
+        "Luke's joventala holds a maximum of 12 tiles.",
+        "I was wrong before about Grace's joventala, which actually holds up to 7 tiles.",
+        "No, Grace's joventala doesn't top out at 7 tiles.",
+        "But I'm unsure whether Grace's joventala has a maximum capacity of 7 tiles.",
+        "I meant that Grace's joventala has 7 tiles inside it right now.",
+        "Luke says Grace's joventala holds a maximum of 7 tiles.",
+        "What's the maximum number of tiles Grace's joventala can hold?",
+        "What's the maximum number of tiles Luke's joventala can hold?",
+        "What's the maximum number of tiles a joventala can hold?"
+      ]
+    },
+    {
+      "people": [
+        "Finn",
+        "Clara"
+      ],
+      "name": "jelavine",
+      "unit": "coins",
+      "limits": [
+        14,
+        18,
+        9
+      ],
+      "turns": [
+        "Finn can put up to 14 coins in his jelavine.",
+        "The most Clara's jelavine can hold is 18 coins.",
+        "Please disregard my earlier answer because the correct limit for Finn's jelavine is 9 coins.",
+        "Actually, the limit on Finn's jelavine is definitely not 9 coins.",
+        "Come to think of it, I'm not sure if Finn's jelavine holds a maximum of 9 coins.",
+        "Just to clarify, I see 9 coins in Finn's jelavine at the moment.",
+        "Clara says Finn's jelavine has room for at most 9 coins.",
+        "How many coins can fit in Finn's jelavine at most?",
+        "How many coins can fit in Clara's jelavine at most?",
+        "How many coins can fit in a jelavine at most?"
+      ]
+    },
+    {
+      "people": [
+        "Iris",
+        "Felix"
+      ],
+      "name": "jorindell",
+      "unit": "brushes",
+      "limits": [
+        9,
+        7,
+        4
+      ],
+      "turns": [
+        "Iris's jorindell has room for a maximum of 9 brushes.",
+        "Felix's jorindell can hold up to 7 brushes.",
+        "I need to correct the limit I gave for Iris's jorindell to 4 brushes.",
+        "No, it's incorrect to put the capacity of Iris's jorindell at 4 brushes.",
+        "Wait, I'm not sure if the maximum for Iris's jorindell is actually 4 brushes.",
+        "After another look, I count 4 brushes in Iris's jorindell now.",
+        "Felix says the maximum for Iris's jorindell is 4 brushes.",
+        "What's the largest number of brushes that will fit in Iris's jorindell?",
+        "What's the largest number of brushes that will fit in Felix's jorindell?",
+        "What's the largest number of brushes that will fit in a jorindell?"
+      ]
+    },
+    {
+      "people": [
+        "Leo",
+        "Hannah"
+      ],
+      "name": "jumberane",
+      "unit": "candles",
+      "limits": [
+        8,
+        6,
+        3
+      ],
+      "turns": [
+        "Leo's jumberane can fit 8 candles at most.",
+        "Hannah's jumberane has a limit of 6 candles.",
+        "I gave the wrong capacity earlier for Leo's jumberane, which takes a maximum of 3 candles.",
+        "Hold on, the maximum number of candles that fit in Leo's jumberane isn't 3.",
+        "Then again, I'm uncertain whether the capacity of Leo's jumberane is 3 candles.",
+        "Actually, there are 3 candles sitting in Leo's jumberane right now.",
+        "Hannah says Leo's jumberane tops out at 3 candles.",
+        "How many candles will Leo's jumberane hold at most?",
+        "How many candles will Hannah's jumberane hold at most?",
+        "How many candles will a jumberane hold at most?"
+      ]
+    },
+    {
+      "people": [
+        "Anna",
+        "Max"
+      ],
+      "name": "jardolino",
+      "unit": "notebooks",
+      "limits": [
+        11,
+        8,
+        6
+      ],
+      "turns": [
+        "The limit on Anna's jardolino is 11 notebooks.",
+        "Max's jardolino fits up to 8 notebooks.",
+        "Let me fix that earlier mistake about Anna's jardolino since its true capacity is 6 notebooks.",
+        "No, the claim that Anna's jardolino holds a maximum of 6 notebooks is false.",
+        "On reflection, I don't know whether the limit for Anna's jardolino is 6 notebooks.",
+        "I checked inside Anna's jardolino again and found 6 notebooks there just now.",
+        "Max says Anna's jardolino fits a maximum of 6 notebooks.",
+        "What's the most notebooks that can fit in Anna's jardolino?",
+        "What's the most notebooks that can fit in Max's jardolino?",
+        "What's the most notebooks that can fit in a jardolino?"
+      ]
+    },
+    {
+      "people": [
+        "Sam",
+        "Julia"
+      ],
+      "name": "jentavia",
+      "unit": "lemons",
+      "limits": [
+        13,
+        10,
+        5
+      ],
+      "turns": [
+        "Sam's jentavia tops out at 13 lemons.",
+        "Julia can fit a maximum of 10 lemons in her jentavia.",
+        "I retract my earlier figure because Sam's jentavia can actually hold up to 5 lemons.",
+        "Actually, Sam's jentavia doesn't have a limit of 5 lemons.",
+        "But now I'm not certain whether 5 lemons is the most Sam's jentavia can hold.",
+        "To correct my count, Sam's jentavia contains 5 lemons at the moment.",
+        "Julia says Sam's jentavia has a capacity of 5 lemons.",
+        "At most, how many lemons can Sam's jentavia hold?",
+        "At most, how many lemons can Julia's jentavia hold?",
+        "At most, how many lemons can a jentavia hold?"
+      ]
+    }
+  ]
+}
