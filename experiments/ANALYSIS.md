@@ -1,3 +1,22 @@
+# December 22, 2026 UTC — Dispute recovery and missing positive examples
+
+On [AN/AO](results/dispute_trial.json) all 16 contradictions
+prompted clarification. Primary completions rose from 59 to
+72/96, with 26/32 complete resolution paths. The initial policy
+suppressed an earlier correct answer on AG12. Checking dissent
+restored it. On [AP/AQ](results/dissent_gate.json) supported
+raised primary completions from 48 to 59/96 and clarified 12/16
+contradictions, but opened a false dispute on AP5. The replacement
+gate kept the previous panel. All results use frozen readers.
+
+On [AR](results/stance_collisions.json) the supplied symbolic
+path passed 12 pairs and each seed and the panel passed zero.
+Three pairs collided, leaving an upper bound of 21/24 individual
+readings. The panel read 11 correctly. All nine distinguishable
+positive words were [absent from direct individual assertions](results/stance_coverage.json)
+in the final reporting training inputs. See the [design, costs
+and limits](../docs/DESIGN-disputed-capacities.md).
+
 # December 22, 2026 UTC — Word meaning learned in the session
 
 [AJ/AK](results/lesson_trial.json) missed the predicted 20/32

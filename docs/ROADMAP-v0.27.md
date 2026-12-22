@@ -100,11 +100,24 @@ eight, all on the shorter set. One of 96 unendorsed turns became
 a definition. Try `python chat.py --lessons` with the experimental
 weights. Keep the standard readers unchanged.
 
-**Next.** Test whether a pending conflict can prevent stale
-answers without silently changing accepted facts. Separate explicit
-conflicts from missed edits. Then vary context length and the
-presence of a source independently to test the twelve longer
-definition misses. Keep weights and previously scored cases fixed.
+**Dispute handling tested, replacement declined.** On
+[AN/AO](DESIGN-disputed-capacities.md) the new policies clarified
+16/16 contradictions and completed 72/96 branches versus 59. On
+AP/AQ both combined and supported completed 59 branches versus
+48 for full. Checking dissent restored an earlier answer in AG12.
+Both policies turned a denial into an unsupported dispute on AP5.
+The gate kept full. The
+individual votes and their panel each failed all 12 one-word
+stance pairs. Among 268,224 encoded training inputs, none of
+the nine visible positive words occurred in a direct individual
+assertion.
+
+**Next.** Compare balanced exposure to the same proposition under
+different speakers, polarity and certainty. Keep the older readers
+frozen as controls. Hold out new words and sentence structures and
+require that both adoption and rejection work on matched turns.
+Then vary context length independently of attribution on longer
+lessons. Separate what fits from an exact capacity.
 
 **Shipped on main as an experiment.** [Object and definition
 readers](DESIGN-object-quantities.md) recovered 16 of the 25

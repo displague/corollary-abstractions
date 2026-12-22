@@ -38,3 +38,15 @@ class StanceChecks(unittest.TestCase):
         self.assertEqual(result["counts"]["both"], 12)
         self.assertEqual(result["counts"]["empty_contrast_writes"], 0)
         self.assertEqual(result["counts"]["known_false_disputes"], 0)
+
+    def test_count_examples_not_repeated_tokens_or_unknown_ids(self):
+        from stance_coverage import count, DIRECT, LABELS, PARTIAL
+        label = LABELS.index(("assert", "individual", "direct"))
+        data = {((3, 3, 1), (), ()): (label,), ((1, 4, 3), (), ()): (PARTIAL,)}
+        rows = [dict(positive="x", contrast="y"), dict(positive="z", contrast="w")]
+        coverage = count(data, {"x": 3, "y": 4}, rows)
+        self.assertEqual(coverage["scores"]["positive"], dict(known=1, absent_from_direct=[]))
+        self.assertEqual(coverage["scores"]["contrast"]["absent_from_direct"], ["y"])
+        self.assertEqual(set(coverage["counts"]), {"x", "y"})
+        self.assertEqual(coverage["counts"]["x"][DIRECT], 1)
+        self.assertEqual(coverage["counts"]["x"]["uncertain/individual/attributed"], 1)

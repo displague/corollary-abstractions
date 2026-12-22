@@ -5,11 +5,26 @@ or commit history. Each item names the evidence that motivated it.
 
 ## December 22, 2026 UTC — Evidence to collect next
 
+- **NEXT — matched affirmation and rejection.** On [AR](DESIGN-disputed-capacities.md#the-single-word-check)
+  all three frozen readers and the panel got 0/12 pairs. Three
+  pairs shared inputs, seven other pairs got the same proposal
+  despite different inputs. None of nine known positive words
+  appeared in a direct individual assertion during the last
+  reporting stage. Compare equal-budget replay and balanced stance
+  training without changing vocabulary. Keep AR as diagnosis,
+  reserve new wording and objects, and measure both helpful and
+  harmful writes. Hold out the speaker, scope and semantic content
+  independently. Preserve all original checkpoints.
+- **NEXT — bounds and exact values.** “Eleven fit” need not
+  contradict a limit of sixteen. Separate a lower bound, observed
+  contents and an exact limit under identical wording changes.
+  Check consistency symbolically before learning the distinction.
+
 - **PARTIAL — external word meaning.** The [AJ/AK experiment](DESIGN-external-verbs.md)
   got 16/64 reversals across both assignments, versus 64 with
   positions supplied and zero with opaque identity or exchanged
   meanings. It acquired 15/32 lessons and finished 6/32 sessions.
-  Retain the pair of stale answers from one unreadable AJ7 edit.
+  Retain the pair of stale answers from one missed AJ7 edit.
 - **NEXT — source attribution under added context.** On AL/AM
   the lesson reader saved 8/12 short definitions and 0/12 longer
   ones. Nine longer definitions looked like reports. A cousin's
@@ -21,14 +36,13 @@ or commit history. Each item names the evidence that motivated it.
   detailed uncertain pairs, full 31. Full missed the six-pair
   advantage forecast and wrote twice on older AF/AG. Keep both
   experimental. Full failed all four reserved “believes” pairs.
-- **NEXT — disputed facts.** Four AH edits repeated nine times
-  gave 36 stale answers with full. Three were rejected as
-  conflicts. Keep the evidence but test clarification before
-  answering again, with explicit corrections and unchanged owners.
-  AH3, AH4 and AH7 produced a direct assertion in conflict with
-  the original. AH6 and AJ7 need a separate check because the
-  reader produced no accepted claim. A conflict-only check
-  cannot catch those cases.
+- **PARTIAL — disputed facts.** Checking shared addresses turned
+  all five earlier stale answers on AH and AJ into questions.
+  It still failed AG12. Checking dissent then recovered AG12
+  but all three candidates misread a fresh denial in AP5 and
+  suppressed a correct answer. Preserve the failed replacement
+  and AG7, AG9, AO8 and AQ5 regressions. A missing first fact
+  needs independent checks even with conflict handling enabled.
 - **PARTIAL — stale answers.** Contrast cleared all seven [AD](DESIGN-owners.md)
   errors. On AF/AG it understood 24 edits, stored 20 and answered
   16 with no stale values. Marginal wrote twice on AG9. Preserve

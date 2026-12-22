@@ -1,0 +1,109 @@
+{
+  "counts": {
+    "agree": {
+      "deny/individual/direct": 700,
+      "other": 934
+    },
+    "certain": {
+      "other": 142
+    },
+    "clear": {
+      "other": 118
+    },
+    "confirm": {
+      "other": 155
+    },
+    "definitely": {
+      "deny/individual/direct": 435
+    },
+    "deny": {
+      "deny/individual/direct": 767,
+      "other": 308
+    },
+    "disagree": {
+      "deny/individual/direct": 774,
+      "other": 345
+    },
+    "fact": {
+      "correct/individual/direct": 91,
+      "other": 164,
+      "uncertain/individual/direct": 85
+    },
+    "false": {
+      "deny/individual/attributed": 694,
+      "deny/individual/direct": 688,
+      "other": 791
+    },
+    "guessing": {
+      "other": 296,
+      "uncertain/individual/direct": 1084
+    },
+    "know": {
+      "ask/class/direct": 352,
+      "ask/individual/direct": 1089,
+      "other": 1656
+    },
+    "maybe": {
+      "other": 464,
+      "uncertain/individual/direct": 1196
+    },
+    "myth": {
+      "other": 130
+    },
+    "possible": {
+      "other": 692,
+      "uncertain/individual/attributed": 1337,
+      "uncertain/individual/direct": 587
+    },
+    "sure": {
+      "other": 1350,
+      "uncertain/individual/attributed": 2117,
+      "uncertain/individual/direct": 1369
+    },
+    "suspect": {
+      "other": 310,
+      "uncertain/individual/direct": 1092
+    },
+    "true": {
+      "deny/individual/attributed": 631,
+      "deny/individual/direct": 1399,
+      "other": 1532
+    },
+    "unsure": {
+      "other": 302,
+      "uncertain/individual/attributed": 588,
+      "uncertain/individual/direct": 99
+    }
+  },
+  "inputs": 268224,
+  "scores": {
+    "contrast": {
+      "absent_from_direct": [
+        "deny",
+        "disagree",
+        "false",
+        "guessing",
+        "maybe",
+        "myth",
+        "possible",
+        "suspect",
+        "unsure"
+      ],
+      "known": 9
+    },
+    "positive": {
+      "absent_from_direct": [
+        "agree",
+        "certain",
+        "clear",
+        "confirm",
+        "definitely",
+        "fact",
+        "know",
+        "sure",
+        "true"
+      ],
+      "known": 9
+    }
+  }
+}

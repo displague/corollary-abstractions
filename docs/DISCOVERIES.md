@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 22, 2026 UTC — Missing affirmative examples
+
+On [twelve one-word contrasts](DESIGN-disputed-capacities.md#the-single-word-check),
+the frozen panel correctly classified one positive assertion
+and ten denials or tentative statements. It got no complete
+pair right. Only three pairs were impossible
+to separate after encoding. “True” and “false” had different
+IDs but both triggered a denial. In the [final reporting inputs](../experiments/results/stance_coverage.json)
+“true” appeared in 2,030 denials and zero direct individual
+assertions. Exposure to a word alone does not establish coverage
+of its uses. A controlled training comparison remains open.
+
 ## December 22, 2026 UTC — A word's meaning can change between chats
 
 On [opposite assignments](DESIGN-external-verbs.md) the same

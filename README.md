@@ -41,7 +41,8 @@ holds 5 eggs.” Then “Brels means thinks.” Follow with “Zara brels
 Milo's glippet might hold 8 eggs.” Ask “Why?” and then “How many
 eggs can Milo's glippet hold?” The report leaves the original five
 intact. This offline option understood 8 of 24 unquoted definitions
-and wrongly adopted one other person's usage. It can miss edits.
+and wrongly adopted one other person's usage. It can miss edits
+and [store a guess as a fact](docs/DESIGN-disputed-capacities.md#the-single-word-check).
 See the [conversation and limits](docs/DESIGN-external-verbs.md).
 
 For open conversation on current main, run this from the repository

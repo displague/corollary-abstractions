@@ -100,3 +100,8 @@ dispute and lost a correct answer. All three candidates failed
 that case. Strict lost additional answers. The measured p95
 and parameter ceilings held. These results leave the earlier
 stale answers unresolved in the command.
+
+Count clarification after review. In addition to the three
+resolution paths above (AN8 original, AO4 new and AO8 new),
+strict lost the direct correction in AN5, for four lost
+answers on AN/AO in total.
