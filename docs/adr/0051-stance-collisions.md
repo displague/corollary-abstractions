@@ -1,0 +1,37 @@
+# Can the frozen reader see a change of stance?
+
+The first two conflict studies exposed misread denials and
+uncertainty. Do not adjust any models or policies. Check
+whether all three readers can even see a change to the word
+that endorses, denies or questions the same proposition.
+
+One independent author will supply AR. Each of twelve pairs
+contains the same proposition about one individual. A direct
+assertion changes to a denial or tentative statement by
+substitution of exactly one other word. Keep the two turns in
+separate sessions. Check the supplied symbolic path first.
+The direct assertion should establish a capacity. The other
+turn should preserve an empty store. Ask for the quantity
+after each. Also replay both turns with a different previously
+accepted capacity through the rejected supported policy, to
+test whether the false dispute blocks a good answer. Keep
+the incumbent unmodified.
+
+Before opening predict at least three pairs have identical
+inputs after encoding, including suffix and capitalization.
+The spelling of the distinguishing token should always separate
+the pairs. That observation supplies no meaning. Compute a
+label ceiling by grouping the identical inputs, and distinguish
+identical inputs from different inputs that nevertheless produce
+the same wrong decision. Predict fewer than six exact pairs
+with the frozen panel, at least one unsupported entry in an
+empty chat and at least one false dispute with a prior fact.
+Compare each of the three original seeds. An always-assert or
+always-withhold baseline cannot complete any pair. The test is
+deliberately narrow, with one proposition and 12 constructions.
+
+Separately inspect the three earlier high-impact errors AG7,
+AG9 and AP5 for vote agreement and visible vocabulary. Contrast
+“There's no way” with “There's no doubt” on the AP5 proposition.
+This last diagnostic is prompted by an observed miss. Never
+count it among the independently authored examples.
