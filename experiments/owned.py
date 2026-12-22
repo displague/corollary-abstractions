@@ -52,10 +52,27 @@ class Decision:
     evidence: str | None = None
 
 
+@dataclass(frozen=True, kw_only=True)
+class ReportReading(Reading):
+    tentative: bool
+    possible: bool
+
+
+@dataclass(frozen=True, kw_only=True)
+class ReportDecision(Decision):
+    tentative: bool
+    possible: bool
+
+
 def interpret(turn, p, text):
     if (not isinstance(p, Reading) or not isinstance(turn, Request) or request(text) != turn
             or p.act not in ACTS or p.scope not in SCOPES or p.source not in SOURCES):
         return None
+    if isinstance(p, ReportReading):
+        if (type(p.tentative) is not bool or type(p.possible) is not bool
+                or p.source != "attributed" or p.scope != "individual"
+                or p.act != ("uncertain" if p.tentative or p.possible else "assert")):
+            return None
     tokens = turn.tokens
     roles = (p.name, p.unit, p.number, p.owner, p.speaker)
     if (any(type(i) is not int or not -1 <= i < len(tokens) for i in roles)
@@ -114,6 +131,12 @@ class Instances:
             self.last = Decision(claim, status, value, evidence)
             return message, f'I used “{evidence or text}”'
 
+        if isinstance(p, ReportReading):
+            self.last = ReportDecision(claim, "withheld", tentative=p.tentative, possible=p.possible)
+            verb = "thinks" if p.tentative else "said"
+            modal = "might be" if p.possible else "is"
+            return (f"{claim.speaker.capitalize()} {verb} the limit for {subject} {modal} "
+                    f"{claim.amount} {claim.unit}. I haven't changed the record.", f'I used “{text}”')
         if claim.speaker or claim.act in ("deny", "uncertain"):
             who = claim.speaker.capitalize() if claim.speaker else "You"
             action = {"assert": "reported", "deny": "rejected", "uncertain": "questioned"}[claim.act]
