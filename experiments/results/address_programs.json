@@ -1,0 +1,234 @@
+{
+  "batch": 64,
+  "epochs": 12,
+  "format": "address-programs-v1",
+  "inputs": {
+    "chains": {
+      "conflicts": 0,
+      "groups": 493,
+      "gsm_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "gsm_train_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "held": {
+        "groups_sha256": "9bb3350b11ab00995708f389138a67ef575fda4220e6eda2a1597ecfca0e7234",
+        "operations": [
+          [
+            34,
+            13,
+            45,
+            9
+          ],
+          [
+            8,
+            36,
+            24,
+            33
+          ]
+        ],
+        "reverse": [
+          [
+            8,
+            5
+          ],
+          [
+            16,
+            23
+          ]
+        ],
+        "sha256": "451e90aeb53e36e5b1789d543597510210e9d6416588ab5f5651aeeefee15f37",
+        "total": 101
+      },
+      "one_marker_rejections": {
+        "ambiguous_operand": 1,
+        "unbound_operand": 105,
+        "unsupported_marker": 170,
+        "unsupported_question": 28,
+        "wrong_terminal": 94
+      },
+      "overlap": 0,
+      "raw_markers": {
+        "0": 95,
+        "1": 404,
+        "2": 2175,
+        "3+": 4799
+      },
+      "read": 7473,
+      "rejected": {
+        "ambiguous_operand": 110,
+        "missing_marker": 95,
+        "more_than_two": 2033,
+        "repeated_operand": 20,
+        "reused_mention": 80,
+        "unbound_operand": 679,
+        "unsupported_marker": 3628,
+        "unsupported_question": 139,
+        "wrong_terminal": 195
+      },
+      "single": 6,
+      "single_groups": 6,
+      "svamp_exclusion_keys": 1000,
+      "svamp_sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "train": {
+        "groups_sha256": "013d04089c0b5874ba4872a5c5e371e7ca8153ceab773859dc5d73166befff68",
+        "operations": [
+          [
+            114,
+            75,
+            142,
+            55
+          ],
+          [
+            52,
+            136,
+            88,
+            110
+          ]
+        ],
+        "reverse": [
+          [
+            20,
+            32
+          ],
+          [
+            63,
+            77
+          ]
+        ],
+        "sha256": "c1f245a5c9034fc4ea88412b1946a380fa4550e95942139aa9f34de0910cefa4",
+        "total": 386
+      },
+      "two_step": 488,
+      "two_step_groups": 487
+    },
+    "generated": 3600,
+    "gsm": {
+      "conflicts": 0,
+      "groups": 493,
+      "gsm_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "gsm_train_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "held": {
+        "operations": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "reverse": [
+          0,
+          0
+        ],
+        "sha256": "1196e3e5aa017733c048a7405b098778020678b8e9ec117626f1f1c1d54912da",
+        "total": 2
+      },
+      "one_marker_rejections": {
+        "ambiguous_operand": 1,
+        "unbound_operand": 105,
+        "unsupported_marker": 170,
+        "unsupported_question": 28,
+        "wrong_terminal": 94
+      },
+      "overlap": 0,
+      "raw_markers": {
+        "0": 95,
+        "1": 404,
+        "2": 2175,
+        "3+": 4799
+      },
+      "read": 7473,
+      "rejected": {
+        "ambiguous_operand": 110,
+        "missing_marker": 95,
+        "more_than_two": 2033,
+        "repeated_operand": 20,
+        "reused_mention": 80,
+        "unbound_operand": 679,
+        "unsupported_marker": 3628,
+        "unsupported_question": 139,
+        "wrong_terminal": 195
+      },
+      "single": 6,
+      "single_groups": 6,
+      "svamp_exclusion_keys": 1000,
+      "svamp_sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "train": {
+        "operations": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "reverse": [
+          0,
+          0
+        ],
+        "sha256": "6ae7cc0dd93ac52d9002cfd6b37af8d63596c7d013aeeeed2c9e1b3d1192f337",
+        "total": 4
+      },
+      "two_step": 488,
+      "two_step_groups": 487
+    },
+    "operations": {
+      "0": 961,
+      "1": 1120,
+      "2": 720,
+      "3": 803
+    },
+    "train_sha256": "43f763e70b2f49fe2c4c18593c2c686e74808c958ad17e5e2efefd3a3f923e31",
+    "unique_generated": 3600
+  },
+  "weights": {
+    "query-11": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.807,
+      "sha256": "c49c95092f5239d77e6191ba0221dbcb341e4eea24e0ceb7e781f738a9c31892"
+    },
+    "query-23": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.836,
+      "sha256": "88d43f3086e5f3ef19c0c20596747fa8153b31b842e15486dd8fe1ac461b0b0e"
+    },
+    "query-47": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.54,
+      "sha256": "24ec8de63224b01297a58b7572d251f0eec753a19fb9c7d13732817d17d733ea"
+    },
+    "statement-11": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.387,
+      "sha256": "ad03ea514817d233e015ccf7078fa0d6d3cd8ca1df1b19c3c744a6b540cb5daa"
+    },
+    "statement-23": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.619,
+      "sha256": "28ac1bed542579d17853efa26dd7b24f48832d5a5bcd1b7a645e3d4c35993525"
+    },
+    "statement-47": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.526,
+      "sha256": "787c9c96bee67faec328664980b2d4474baab04ec3cf149f1d795417796276fb"
+    },
+    "zero-11": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 6.624,
+      "sha256": "1549707107d98fbc4095a98f1d733a35a83684d6e21c5dca0be0d58337b8bd90"
+    },
+    "zero-23": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.797,
+      "sha256": "26c85cd91c50a0b14a220f193ed839f07eb71f2981e116b8e8d3f6c2bd69c2bb"
+    },
+    "zero-47": {
+      "bytes": 83318,
+      "parameters": 18684,
+      "seconds": 5.508,
+      "sha256": "245ded92ff00f57739a711f9a9aea51c3537431585ec8739233102cde459e64a"
+    }
+  }
+}
