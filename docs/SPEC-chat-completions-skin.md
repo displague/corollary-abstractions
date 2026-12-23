@@ -86,7 +86,7 @@ answer bytes and `x_corollary` record as chat completions for the same input.
 is exposed as `corollary/ordinary` when the local qualified Rust bridge is
 available. The three historical profiles retain their existing semantics and
 wire schema. The ordinary profile uses `corollary.chat/2` because conditional
-answers can reach this wire; the capabilities alphabet is unchanged and
+answers can reach this wire. The capabilities alphabet is unchanged and
 `corollary.capabilities/2` remains valid. Both POST routes replay raw user turns
 through `ordinary_native.Session.reply`, check assistant claims and use the
 same prefix cache. The adapter passes through the native text and carries the
@@ -95,16 +95,18 @@ native kind and complete evidence record in `x_corollary.reasoning` as
 empty until the profile exposes independently recheckable certificates.
 The route is `ordinary_native` and has no Python fallback.
 
-The native kinds map to the existing alphabet: `answer` maps to `conditional`
-when evidence marks it conditional, otherwise `solved`; `clarify` and
-`observe` to `waiting`; `defer` to `refused`; `reset` to `canceled`.
+A native answer requires explicit conditional evidence and maps to
+`conditional`. A clarification or observation maps to `waiting`.
+A deferral maps to `refused` and a reset to `canceled`. The session
+allows 12 single-line turns of 600 characters each. Extraction uses
+at most 40 tokens per turn and 192 total. Reset clears the context.
 The model catalog and capability sheet append the ordinary profile only when
 available. Requests for the known but unavailable ordinary profile return
-`503 native_reasoning_unavailable`; a native failure returns
-`503 native_reasoning_failed`; invalid native input returns `400 invalid_message`.
+`503 native_reasoning_unavailable`. A native failure returns
+`503 native_reasoning_failed`. Invalid input returns `400 invalid_message`.
 Ordinary Responses emit no tool calls, and both catalog and body advertise
 no parallel tool calls. Existing history, ignored-input, and streaming rules
-apply unchanged. This amendment defines the transport contract; actual
+apply unchanged. This amendment defines the transport contract. Actual
 capability and ordinary-chat/library parity require separate end-to-end evidence.
 
 ## 1. What the engine actually is (historical session objects and ordinary Rust session)

@@ -1,0 +1,380 @@
+"""Qualified, bounded transport for the Rust ordinary conversation session."""
+
+import argparse
+from contextlib import suppress
+import ctypes
+from hashlib import sha256, file_digest
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import threading
+import unicodedata
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CRATE = ROOT / "experiments" / "rust_executor"
+ARCHIVE = ROOT / "data_sources" / "archives" / "ewt" / "en_ewt-ud-train.conllu"
+ARCHIVE_PIN = "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37"
+ARCHIVE_SIZE = 15_040_965
+BINARY = CRATE / "target" / "release" / {
+    "win32": "corollary_executor.dll",
+    "darwin": "libcorollary_executor.dylib",
+}.get(sys.platform, "libcorollary_executor.so")
+LEXICON = BINARY.parent / "ordinary-lexicon.tsv"
+WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
+LEXICON_PIN = "53733cd4b8f09e5dcf9f66cd5cee085d3e0036933ae532483ce43818d8c228db"
+LEXICON_SIZE = 1_716_625
+MAX_TURNS = 12
+MAX_CHARS = 600
+TURN_BYTES = MAX_CHARS * 4
+PATH_BYTES = 8192
+REPLY_BYTES = 65536
+
+
+class _CorpusPath(ctypes.Structure):
+    _fields_ = [("size", ctypes.c_uint64), ("bytes", ctypes.c_uint8 * PATH_BYTES)]
+
+
+class _Transcript(ctypes.Structure):
+    _fields_ = [
+        ("count", ctypes.c_uint64),
+        ("sizes", ctypes.c_uint64 * (MAX_TURNS + 1)),
+        ("bytes", (ctypes.c_uint8 * TURN_BYTES) * (MAX_TURNS + 1)),
+    ]
+
+
+class _Reply(ctypes.Structure):
+    _fields_ = [
+        ("status", ctypes.c_uint64),
+        ("size", ctypes.c_uint64),
+        ("bytes", ctypes.c_uint8 * REPLY_BYTES),
+    ]
+
+
+def _digest(path):
+    with path.open("rb") as source:
+        return file_digest(source, "sha256").hexdigest()
+
+
+def _key():
+    return sha256(os.fsencode(os.path.normcase(BINARY.absolute()))).hexdigest()
+
+
+def _stamp():
+    return Path.home() / ".cache" / "corollary" / "ordinary" / (_key() + ".json")
+
+
+def _project_lexicon():
+    # This is a deterministic projection of a licensed local archive, not a model fit.
+    from experiments import participant_lexicon as lex
+
+    data = lex._ARCHIVE.read_bytes()
+    if lex.SHA256 != WORDNET_PIN or sha256(data).hexdigest() != WORDNET_PIN:
+        raise ValueError("Changed Open English WordNet archive")
+    rows = set()
+    with ZipFile(io.BytesIO(data)) as archive:
+        synsets = {
+            sense: entry
+            for name in lex.DOMAINS
+            for sense, entry in json.loads(archive.read(name + ".json")).items()
+        }
+        for sense, entry in synsets.items():
+            for member in entry["members"]:
+                if member.isalpha():
+                    base = member.lower()
+                    rows.update((word, sense) for word in (base, *lex._regular(base)))
+        for name in archive.namelist():
+            if not (name.startswith("entries-") and name.endswith(".json")):
+                continue
+            for lemma, entries in json.loads(archive.read(name)).items():
+                if not lemma.isalpha():
+                    continue
+                base = lemma.lower()
+                for pos, entry in entries.items():
+                    if pos.partition("-")[0] != "v":
+                        continue
+                    forms = (base, *lex._regular(base), *entry.get("form", ()))
+                    for sense in entry["sense"]:
+                        code = sense["synset"]
+                        if code not in synsets:
+                            raise ValueError("Unknown WordNet verb synset")
+                        rows.update((word.lower(), code) for word in forms if word.isalpha())
+    projection = "".join(f"{word}\t{sense}\n" for word, sense in sorted(rows)).encode("utf-8")
+    if len(projection) != LEXICON_SIZE or sha256(projection).hexdigest() != LEXICON_PIN:
+        raise ValueError("Changed WordNet lexical projection")
+    if LEXICON.is_file() and _digest(LEXICON) == LEXICON_PIN:
+        return
+    LEXICON.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=LEXICON.parent, delete=False) as output:
+        temporary = Path(output.name)
+        try:
+            output.write(projection)
+            output.close()
+            os.replace(temporary, LEXICON)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def _receipt():
+    if ARCHIVE.stat().st_size != ARCHIVE_SIZE or _digest(ARCHIVE) != ARCHIVE_PIN:
+        raise ValueError("Changed EWT training archive")
+    if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
+        raise ValueError("Changed WordNet lexical projection")
+    sources = [
+        Path(__file__),
+        CRATE / "Cargo.toml",
+        CRATE / "Cargo.lock",
+        ROOT / "experiments" / "participant_lexicon.py",
+        ROOT / "data_sources" / "manifest.json",
+    ]
+    sources.extend(sorted((CRATE / "src").rglob("*.rs")))
+    source_hashes = {
+        path.relative_to(ROOT).as_posix(): _digest(path)
+        for path in sources
+    }
+    fields = {
+        "schema": 1,
+        "checkout": _key(),
+        "sources": sha256(json.dumps(source_hashes, sort_keys=True).encode()).hexdigest(),
+        "binary": _digest(BINARY),
+        "archive": ARCHIVE_PIN,
+        "wordnet": WORDNET_PIN,
+        "lexicon": LEXICON_PIN,
+    }
+    return (json.dumps(fields, sort_keys=True) + "\n").encode("ascii")
+
+
+def _encode(raw):
+    if (
+        not isinstance(raw, str)
+        or not raw.strip()
+        or len(raw) > MAX_CHARS
+        or any(unicodedata.category(c) == "Cc" for c in raw)
+    ):
+        raise ValueError("Send one nonempty message of at most 600 characters")
+    try:
+        return raw.encode("utf-8", errors="strict")
+    except UnicodeError as exc:
+        raise ValueError("Invalid UTF-8 turn") from exc
+
+
+class _Native:
+    def __init__(self):
+        self.library = ctypes.CDLL(str(BINARY.resolve(strict=True)))
+        initialize = self.library.corollary_session_init_v1
+        initialize.argtypes = [_CorpusPath]
+        initialize.restype = ctypes.c_uint64
+        self.call = self.library.corollary_session_reply_v1
+        self.call.argtypes = [_Transcript]
+        self.call.restype = _Reply
+        path = "\0".join(
+            str(p.resolve(strict=True)) for p in (ARCHIVE, LEXICON)
+        ).encode("utf-8")
+        if len(path) > PATH_BYTES:
+            raise ValueError("Invalid corpus path")
+        request = _CorpusPath()
+        request.size = len(path)
+        request.bytes[:len(path)] = path
+        if initialize(request) != 0:
+            raise RuntimeError("Native session resource initialization failed")
+
+    def replay(self, turns):
+        if not 1 <= len(turns) <= MAX_TURNS + 1:
+            raise ValueError("Invalid transcript length")
+        frame = _Transcript()
+        frame.count = len(turns)
+        for index, raw in enumerate(turns):
+            encoded = _encode(raw)
+            frame.sizes[index] = len(encoded)
+            frame.bytes[index][:len(encoded)] = encoded
+        try:
+            result = self.call(frame)
+        except (ctypes.ArgumentError, OSError) as exc:
+            raise RuntimeError("Native session call failed") from exc
+        if result.size > REPLY_BYTES:
+            raise RuntimeError("Invalid native reply length")
+        try:
+            payload = bytes(result.bytes[:result.size]).decode("utf-8", errors="strict")
+        except UnicodeError as exc:
+            raise RuntimeError("Invalid native reply encoding") from exc
+        if result.status == 1:
+            raise ValueError(payload or "Invalid native session input")
+        if result.status:
+            raise RuntimeError(payload or "Native session replay failed")
+        try:
+            reply = json.loads(payload)
+        except (ValueError, RecursionError) as exc:
+            raise RuntimeError("Invalid native reply JSON") from exc
+        if (
+            not isinstance(reply, dict)
+            or set(reply) != {"text", "kind", "evidence"}
+            or not isinstance(reply["text"], str)
+            or reply["kind"] not in ("answer", "clarify", "observe", "defer", "reset")
+            or not isinstance(reply["evidence"], dict)
+            or reply["evidence"].get("engine") != "rust/session/1"
+            or reply["evidence"].get("writes") != 0
+            or reply["evidence"].get("conditional") is not (reply["kind"] == "answer")
+        ):
+            raise RuntimeError("Invalid native reply schema")
+        return reply
+
+
+_lock = threading.Lock()
+_selected = False
+_native = None
+
+
+def _select():
+    global _selected, _native
+    with _lock:
+        if not _selected:
+            with suppress(AttributeError, OSError, RuntimeError, ValueError):
+                with _stamp().open("rb") as approval:
+                    saved = approval.read(4096)
+                if saved == _receipt():
+                    native = _Native()
+                    if saved == _receipt():
+                        _native = native
+            _selected = True
+        return _native
+
+
+def available():
+    """Return whether the explicitly qualified library is available in this process."""
+    return _select() is not None
+
+
+class CapacityError(ValueError):
+    """The Rust history is full. Reset remains valid."""
+
+
+class Session:
+    """Keep raw user turns only. Each reply is a new replay in the Rust library."""
+
+    def __init__(self, surface="http"):
+        if surface not in ("http", "cli"):
+            raise ValueError("Unknown ordinary conversation surface")
+        self._native = _select()
+        if self._native is None:
+            raise RuntimeError("Ordinary Rust session requires a qualified native build")
+        self._turns = []
+
+    def reply(self, content):
+        _encode(content)
+        try:
+            reply = self._native.replay([*self._turns, content])
+        except ValueError as exc:
+            if len(self._turns) == MAX_TURNS:
+                raise CapacityError(str(exc)) from exc
+            raise
+        if reply["kind"] == "reset":
+            self._turns.clear()
+        elif len(self._turns) == MAX_TURNS:
+            raise ValueError("Conversation limit reached. Reset to continue.")
+        else:
+            self._turns.append(content)
+        return reply
+
+
+def _qualify():
+    # Import only during qualification. Runtime uses the standard library alone.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from experiments.expression_engine import publish_qualification
+
+    _project_lexicon()
+    receipt = _receipt()
+    native = _Native()
+    bad = _Transcript()
+    if native.call(bad).status != 1:
+        raise ValueError("Native transcript accepted an empty frame")
+    bad.count = 1
+    bad.sizes[0] = TURN_BYTES + 1
+    if native.call(bad).status != 1:
+        raise ValueError("Native transcript accepted an oversized frame")
+    bad.sizes[0] = 1
+    bad.bytes[0][0] = 255
+    if native.call(bad).status != 1:
+        raise ValueError("Native transcript accepted invalid UTF-8")
+    turns = [
+        "3 crates yield 12 cups.",
+        "Amber holds 6 crates and violet holds 9 crates.",
+        "Alice has amber and Bob has violet.",
+        "How many cups can Bob receive?",
+    ]
+    result = native.replay(turns)
+    if result["kind"] != "answer" or not re.search(r"\b36\b", result["text"]):
+        raise ValueError("Native lesson control did not produce the expected answer")
+    if not result["evidence"].get("readings"):
+        raise ValueError("Native lesson control omitted evidence")
+    incomplete = native.replay(turns[-1:])
+    if incomplete["kind"] == "answer" and re.search(r"\b36\b", incomplete["text"]):
+        raise ValueError("Native answer used absent context")
+    negative = [
+        [*turns[:-1], "Bob no longer owns violet.", turns[-1]],
+        [*turns[:2], "Alice rejects amber and Bob rejects violet.", turns[-1]],
+        [*turns[:-1], "How many cups can Bob destroy?"],
+    ]
+    for history in negative:
+        refused = native.replay(history)
+        if refused["kind"] == "answer" or re.search(r"\b\d+\b", refused["text"]):
+            raise ValueError("Native lesson asserted an unsupported consequence")
+    dispute = [*turns[:-1], "Alice has violet and Bob has amber.", turns[-1]]
+    pending = native.replay(dispute)
+    if pending["kind"] != "clarify" or len(pending["evidence"].get("readings", [])) != 2:
+        raise ValueError("Native lesson did not preserve both disputed readings")
+    resolved = native.replay([*dispute, "violet"])
+    followup = native.replay([*dispute, "violet", turns[-1]])
+    for answer in (resolved, followup):
+        if answer["kind"] != "answer" or not re.search(r"\b36\b", answer["text"]):
+            raise ValueError("Native clarification failed to preserve the specified reading")
+
+    # Exercise the real transcript owner without relying on an existing receipt.
+    session = Session.__new__(Session)
+    session._native = native
+    session._turns = []
+    for turn in turns[:-1]:
+        session.reply(turn)
+    for invalid in ("", "a" * (MAX_CHARS + 1), "a\0b"):
+        try:
+            session.reply(invalid)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("Invalid turn accepted")
+    if session.reply(turns[-1]) != result:
+        raise ValueError("Invalid input changed the session")
+    for _ in range(MAX_TURNS - len(turns)):
+        session.reply("Hello")
+    try:
+        session.reply("Hello")
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Native transcript exceeded the session limit")
+    if session.reply("reset")["kind"] != "reset" or session.reply(turns[-1]) != incomplete:
+        raise ValueError("Native reset failed to clear the transcript")
+
+    publish_qualification(_stamp, _receipt, receipt)
+    return {"status": "qualified", "max_turns": MAX_TURNS, "max_chars": MAX_CHARS}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--qualify", action="store_true")
+    mode.add_argument("--disable", action="store_true")
+    if parser.parse_args().qualify:
+        print(json.dumps(_qualify(), sort_keys=True))
+    else:
+        _stamp().unlink(missing_ok=True)
+        print("Native ordinary conversation disabled for new processes.")
+
+
+if __name__ == "__main__":
+    main()

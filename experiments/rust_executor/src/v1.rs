@@ -117,3 +117,8 @@ pub mod scope_cues {
 pub mod language {
     pub use crate::language::*;
 }
+
+/// Bounded conversation from raw user turns to a cited conditional result.
+pub mod session {
+    pub use crate::session::*;
+}

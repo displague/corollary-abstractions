@@ -1877,7 +1877,7 @@ def render_ordinary_turn(session, utterance: str) -> Rendered:
             503, "invalid native result", "native_reasoning_failed", error_type="server_error"
         )
     status = {
-        "answer": "solved",
+        "answer": "conditional",
         "clarify": "waiting",
         "observe": "waiting",
         "defer": "refused",
@@ -1891,8 +1891,9 @@ def render_ordinary_turn(session, utterance: str) -> Rendered:
         raise ApiError(
             503, "invalid native result", "native_reasoning_failed", error_type="server_error"
         )
-    if result["kind"] == "answer" and result["evidence"].get("conditional"):
-        status = "conditional"
+    if result["kind"] == "answer" and result["evidence"].get("conditional") is not True:
+        raise ApiError(503, "unverified native status", "native_reasoning_failed",
+                       error_type="server_error")
     return Rendered(
         result["text"],
         {
@@ -2896,13 +2897,17 @@ class ChatEngine:
             sheet["profiles"][ORDINARY_MODEL] = {
                 "session_object": "ordinary_native.Session",
                 "boot": "local Rust session, no fallback",
-                "grammar": "raw user turns",
+                "grammar": "two-owner exact conversions, conditional only",
+                "limits": {"user_turns": 12, "characters_per_turn": 600,
+                           "extraction_tokens_per_turn": 40, "extraction_tokens_total": 192},
+                "references": "Open English WordNet 2025 and UD English EWT training sources",
+                "fallback": False,
                 "description": PROFILE_DESCRIPTIONS[ORDINARY_MODEL],
                 "resume": "the next user message",
                 "chat_schema": ORDINARY_CHAT_SCHEMA,
                 "route": "ordinary_native",
                 "status_mapping": {
-                    "answer": ["conditional", "solved"],
+                    "answer": ["conditional"],
                     "clarify": ["waiting"],
                     "observe": ["waiting"],
                     "defer": ["refused"],
@@ -3026,7 +3031,7 @@ class ChatEngine:
                     "include_plugin_usage_instructions": False,
                     "include_apps_usage_instructions": False,
                     "support_verbosity": False,
-                    "truncation_policy": {"mode": "tokens", "limit": 10000},
+                    "truncation_policy": {"mode": "tokens", "limit": 192 if model == ORDINARY_MODEL else 10000},
                     # ¶AMD-3 reconciles this key with the Responses body on
                     # the protocol profile: false here, false there, because
                     # the profile emits at most one call. The two shipped
@@ -3035,7 +3040,7 @@ class ChatEngine:
                     # contradiction is out of this slice's scope and is
                     # deliberately not copied onto the new row.
                     "supports_parallel_tool_calls": False,
-                    "context_window": 32768,
+                    "context_window": 192 if model == ORDINARY_MODEL else 32768,
                     # Exactly the captured supported tool, on exactly the
                     # profile that answers it (DESIGN §12). The KEY SET stays
                     # identical across all three rows on purpose: Codex
