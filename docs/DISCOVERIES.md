@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A unique match after forgetting
+
+In the [object test](adr/0119-initial-facts.md), resolving ties
+with a preceding word found all 96 intended sources given correct
+owners and heads. Removing the intended record produced 24 false
+matches. Always checking the word prevented those errors at the
+cost of 24 missed requests with full memory. The red metal bin and
+the blue metal bin share their last two words. Even that stricter
+test can pick the surviving bin after a failed observation.
+
 ## December 23, 2026 UTC — Padding matters in one direction
 
 The [forward GRU](adr/0118-forward-padding.md) can stop as soon

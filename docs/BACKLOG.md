@@ -10,13 +10,18 @@ or commit history. Each item names the evidence that motivated it.
   19–20% less time and the whole session about 9% less. Sparse
   setup fell 62%. Keep the reverse padding and fallback checks.
 
-- **NEXT — does the claim enter memory with the right object?**
-  In the [judgment study](adr/0116-verb-transfer.md), 17/32
-  observations entered history, four with the exact roles. Test
-  observation training and noun modifiers separately and together
-  at fixed model size. Include a desk shelf and a desk drawer for
-  one owner, two drawers for that owner and a different speaker.
-  Count source alignment, stale answers and incorrect insertions.
+- **NEXT — distinguish a proposal from a fact about an object.**
+  Inspect identical encoded inputs with different role labels.
+  Include counts and limits, supporting and dissenting observers,
+  a missing source, a repeated noun and a shared adjective. Measure
+  exact opening roles and bad insertions even on unanswered turns.
+  Compare learned spans with supplied spans and symbolic controls.
+- **PARTIAL — does the claim enter memory with the right object?**
+  [Four training conditions](adr/0119-initial-facts.md) exposed a
+  reversal on the new writer. Joint training lost two answers,
+  inserted eight bad assertions and recalled only four exact
+  facts. On supplied roles, disambiguating only ties selected
+  the wrong object in all 24 missing-source collision probes.
 - **PARTIAL — external judgment vocabulary.** Supplying a cached
   score added eight correct replies over no score but only two
   over a shuffle. The verb after “I” shortcut solved every address.

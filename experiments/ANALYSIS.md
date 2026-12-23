@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[Observation training](../docs/adr/0119-initial-facts.md) raised
+60 to 88 correct on the development writer. On new stories it
+fell from 24 to 22, with six wrong and 100 unscored against
+90/31/7 for Qwen after blinded review. Four-turn medians were
+0.565 ms and 5,798 ms. Twenty of 36 non-adjacent user verbs
+were located but the selected reader got four exact opening facts
+out of 32. It inserted eight bad claims, including four rejections.
+All nine weights reproduced. No reader promotion.
+
 [Forward padding](../docs/adr/0118-forward-padding.md) consumed
 about one fifth of the guarded Rust vote. Removing unused states
 saved 8.9–9.3% of four-turn median time. Sparse reader setup fell

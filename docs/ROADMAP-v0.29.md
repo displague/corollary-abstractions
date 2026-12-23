@@ -58,14 +58,21 @@ reader](adr/0118-forward-padding.md) retained the backward pass
 and every guarded decision. It cut median four-turn time by
 8.9–9.3% on the first judgment study.
 
-**NEXT — recognize the opening facts.** Supplying only their
-frames raised 60 to 94 correct but also produced 26 stale answers.
-Vary confirmation and reporting independently of noun modifiers,
-test different heads under one modifier and different modifiers
-under one head. Separate the user from the verb with intervening
-material. Require a fresh writer, independent keys and strong
-adjacency, lexical and sparse controls. Measure earlier losses
-and unrequested changes before any reader replacement.
+**PARTIAL — recognize the opening facts.** The [joint fit](adr/0119-initial-facts.md)
+rose from 60 to 88 on the opened writer but fell from 24 to
+22 on new stories. It found 20/36 non-adjacent user verbs.
+Only four of 32 opening observations had the right roles and
+eight proposals entered memory as bad assertions.
+
+**NEXT — preserve the whole reference.** Test observation and
+proposal readings before changing the updater. Measure what the
+tiny input hides about which noun goes with the amount and which
+words distinguish two objects. Compare full expressions, a head
+alone and a local modifier, with absent sources and changed
+wording. Test that a rejection leaves no new fact behind.
+Separate supplied positions from learned decisions. Require a
+fresh writer, independent grading, prior retention and no new
+unsupported writes before replacement.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

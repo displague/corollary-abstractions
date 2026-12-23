@@ -64,12 +64,15 @@ in the Chat interface. Plain chat does not load this candidate.
 | [Identical turns](adr/0112-live-corrections.md) | A median 0.919 ms for four messages on the selected candidate | 20/128 correct and zero complete stories against 111 and six for Qwen after blinded review. Only six of 32 initial claims were accepted |
 | [Who counted?](adr/0113-observer-roles.md) | The observer reader accepted 22 of those 32 initial claims and got 51/128 right. Rust preserved the new traces. | A denial turned into a conflict. The [vocabulary audit](adr/0114-observer-vocabulary.md) found that the reader receives identical input for “confirmed” and “denied”. |
 | [Who approved the change?](adr/0116-verb-transfer.md) | External scores raised the number right from 52 to 60 on 128 sessions. | Only 12 also matched the object head, owner and source. Qwen got 91 right after review. |
+| [What did we remember?](adr/0119-initial-facts.md) | Training on more varied wording located 20/36 speaker verbs separated from “I”, up from zero. | Only 4/32 opening facts had the right roles. The selected reader got 22/128 right and inserted eight bad assertions. Qwen got 90 right after review. |
 
 New observer and judgment experiments can use a [single Rust vote](adr/0115-native-vote.md).
 The same four replies took 0.67–0.73 ms at the median on the
 two opened sets. The fallback uses the frozen Python voters.
 [Reusing compiled laws](adr/0117-law-refresh.md) reduced reset time
 to 0.54–0.58 ms while still checking all four files.
+[Skipping unused forward states](adr/0118-forward-padding.md)
+saved a further 9% of four-turn time on the opened judgment test.
 
 These comparisons have different inputs and units of work. A
 reader handed two accepted statements skips much of the hard
@@ -77,10 +80,10 @@ part of conversation. No experiment uses the identity of a
 benchmark to select the best reader. Rejecting a replacement
 leaves both the weights and their measurements available.
 
-## Reproduce the 88 post-freeze weights
+## Reproduce the 97 post-freeze weights
 
-All six sets were rebuilt and checked against their original
-bytes. The 5,872,188 bytes of parameters and checkpoint metadata
+All seven sets were rebuilt and checked against their original
+bytes. The 6,278,232 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -92,6 +95,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Quantity corrections | 3 | 219,759 | [Independent edit classifiers](adr/0111-quantity-repairs.md) |
 | Observer and owner | 6 | 270,696 | [Three word and three shape readers](adr/0113-observer-roles.md) |
 | User and other judgments | 3 | 135,348 | [Three word readers and a separate external vocabulary](adr/0116-verb-transfer.md) |
+| Opening facts | 9 | 406,044 | [Three seeds each for context, modifiers and both](adr/0119-initial-facts.md#reproduction) |
 
 ### First 21 weights
 

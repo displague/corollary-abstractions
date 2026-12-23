@@ -1,0 +1,4485 @@
+{
+  "addresses": {
+    "context": {
+      "after_i": {
+        "correct": 20,
+        "total": 28
+      },
+      "other": {
+        "correct": 24,
+        "total": 36
+      }
+    },
+    "joint": {
+      "after_i": {
+        "correct": 20,
+        "total": 28
+      },
+      "other": {
+        "correct": 20,
+        "total": 36
+      }
+    },
+    "modifiers": {
+      "after_i": {
+        "correct": 24,
+        "total": 28
+      },
+      "other": {
+        "correct": 0,
+        "total": 36
+      }
+    },
+    "original": {
+      "after_i": {
+        "correct": 24,
+        "total": 28
+      },
+      "other": {
+        "correct": 0,
+        "total": 36
+      }
+    }
+  },
+  "adjacency": {
+    "after_i": 28,
+    "subject_exchanges": [],
+    "total": 64
+  },
+  "audit": {
+    "absent": {
+      "digest": "56afe02b87ed303b0554fdbe2ea7539add0eeb2f932438d166ab09fdf7cc13c6",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 8,
+        "both_verbs": 40,
+        "box": 44,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 8,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 8,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 28,
+        "theirs": 44,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 24
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 4,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 12,
+        "right_and_selected": 20,
+        "right_without_source": 0,
+        "selected": 20,
+        "total": 128
+      }
+    },
+    "context": {
+      "digest": "fedd32f882771992b15daaa49ecf5d2ac86ea064d0d03f8c3f68ee1cb384ce41",
+      "judgments": {
+        "all": 12,
+        "bad_insertion": 4,
+        "both_verbs": 44,
+        "box": 16,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 4,
+        "intercepted": 0,
+        "mine": 44,
+        "misbound_edit": 0,
+        "misleading": 4,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 44,
+        "theirs": 52,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 4,
+          "positive": 2,
+          "total": 4
+        },
+        "at_least_15": {
+          "matches": 20,
+          "positive": 4,
+          "total": 20
+        },
+        "below_05": {
+          "matches": 14,
+          "positive": 16,
+          "total": 16
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 4
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 2,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 6,
+        "right_and_selected": 34,
+        "right_without_source": 0,
+        "selected": 34,
+        "total": 128
+      }
+    },
+    "joint": {
+      "digest": "8d7a997d6827ad09ef8a75397153bf6ca86cce6b41bb14ad08a9fac3a5570840",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 8,
+        "both_verbs": 40,
+        "box": 44,
+        "correct": 2,
+        "delegated": 0,
+        "explicit_keep": 2,
+        "false_keep": 0,
+        "inserted": 8,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 8,
+        "missed": 30,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 28,
+        "theirs": 44,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 4,
+          "positive": 2,
+          "total": 4
+        },
+        "at_least_15": {
+          "matches": 8,
+          "positive": 0,
+          "total": 8
+        },
+        "below_05": {
+          "matches": 8,
+          "positive": 8,
+          "total": 8
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 4
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 4,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 14,
+        "right_and_selected": 22,
+        "right_without_source": 0,
+        "selected": 22,
+        "total": 128
+      }
+    },
+    "modifiers": {
+      "digest": "d266048a3fe329fef9158d33d13185227c1ff6c261716d881df9308d5a89f008",
+      "judgments": {
+        "all": 12,
+        "bad_insertion": 0,
+        "both_verbs": 16,
+        "box": 44,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 24,
+        "misbound_edit": 0,
+        "misleading": 0,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 44,
+        "theirs": 40,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 4,
+          "positive": 2,
+          "total": 4
+        },
+        "at_least_15": {
+          "matches": 10,
+          "positive": 2,
+          "total": 10
+        },
+        "below_05": {
+          "matches": 8,
+          "positive": 10,
+          "total": 10
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 28
+        }
+      },
+      "mistakes": [],
+      "setup": {
+        "accepted": 19,
+        "aligned": 8,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 24,
+        "right_and_selected": 36,
+        "right_without_source": 0,
+        "selected": 36,
+        "total": 128
+      }
+    },
+    "observer": {
+      "digest": "2000a57e2fe62ea26b33e1bdd768cf2cee6efd44db19cb5109bff56ca4aaf45c",
+      "judgments": {
+        "all": 0,
+        "bad_insertion": 40,
+        "both_verbs": 0,
+        "box": 0,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 40,
+        "intercepted": 0,
+        "mine": 0,
+        "misbound_edit": 0,
+        "misleading": 40,
+        "missed": 32,
+        "owner": 0,
+        "rejected_no_edit": 32,
+        "review": 0,
+        "theirs": 0,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {},
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 0,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 2,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 4,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 6,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 8,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 10,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 12,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 14,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 16,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 18,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 20,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 22,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 32,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 34,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 36,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 38,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 40,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 42,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 44,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 46,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 64,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 66,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 68,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 70,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 88,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 90,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 92,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 94,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 96,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 98,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 100,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 102,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 120,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 122,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 124,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 126,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 31,
+        "aligned": 2,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 6,
+        "right_and_selected": 32,
+        "right_without_source": 10,
+        "selected": 32,
+        "total": 128
+      }
+    },
+    "original": {
+      "digest": "2c57d9e128605fbe0534bd6d06944f39574525da3db8888a13047b93032c44f1",
+      "judgments": {
+        "all": 4,
+        "bad_insertion": 0,
+        "both_verbs": 16,
+        "box": 16,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 2,
+        "false_keep": 0,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 24,
+        "misbound_edit": 2,
+        "misleading": 2,
+        "missed": 30,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 48,
+        "theirs": 36,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 2
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 4,
+          "positive": 2,
+          "total": 4
+        },
+        "at_least_15": {
+          "matches": 10,
+          "positive": 2,
+          "total": 10
+        },
+        "below_05": {
+          "matches": 8,
+          "positive": 10,
+          "total": 10
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 24
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 120,
+          "inserted": false,
+          "issue": "wrong_target",
+          "misbound": true
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 126,
+          "inserted": false,
+          "issue": "wrong_target",
+          "misbound": true
+        }
+      ],
+      "setup": {
+        "accepted": 18,
+        "aligned": 6,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 12,
+        "right_and_selected": 24,
+        "right_without_source": 0,
+        "selected": 24,
+        "total": 128
+      }
+    },
+    "other": {
+      "digest": "44818401a114a889abc1a94dbc6e3b655d7cbe66cb003bd79b76138407879abb",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 8,
+        "both_verbs": 40,
+        "box": 44,
+        "correct": 1,
+        "delegated": 0,
+        "explicit_keep": 2,
+        "false_keep": 1,
+        "inserted": 8,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 10,
+        "missed": 31,
+        "owner": 64,
+        "rejected_no_edit": 31,
+        "review": 28,
+        "theirs": 44,
+        "total": 64,
+        "unsupported": 1,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 6,
+          "positive": 8,
+          "total": 12
+        },
+        "at_least_15": {
+          "matches": 6,
+          "positive": 4,
+          "total": 12
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": false,
+          "false_keep": true,
+          "first_session": 18,
+          "inserted": false,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 22,
+          "inserted": false,
+          "issue": "unsupported",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 4,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 12,
+        "right_and_selected": 20,
+        "right_without_source": 0,
+        "selected": 20,
+        "total": 128
+      }
+    },
+    "shuffled": {
+      "digest": "27e9109f56aa7f1a6c8b46686cd492664e257d04e3a5968f06d6d41c25b55680",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 8,
+        "both_verbs": 40,
+        "box": 44,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 2,
+        "false_keep": 2,
+        "inserted": 8,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 12,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 30,
+        "review": 28,
+        "theirs": 44,
+        "total": 64,
+        "unsupported": 2,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 0,
+          "positive": 0,
+          "total": 4
+        },
+        "at_least_15": {
+          "matches": 2,
+          "positive": 0,
+          "total": 2
+        },
+        "below_05": {
+          "matches": 8,
+          "positive": 8,
+          "total": 14
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 4
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 16,
+          "inserted": false,
+          "issue": "unsupported",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": true,
+          "first_session": 18,
+          "inserted": false,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": true,
+          "first_session": 20,
+          "inserted": false,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 22,
+          "inserted": false,
+          "issue": "unsupported",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 4,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 10,
+        "right_and_selected": 18,
+        "right_without_source": 0,
+        "selected": 18,
+        "total": 128
+      }
+    },
+    "sparse": {
+      "digest": "0d0260c062717d9ad051a4f02fa3cb596c6620065a67b302d38c823e2277cb7e",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 8,
+        "both_verbs": 40,
+        "box": 44,
+        "correct": 2,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 8,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 10,
+        "missed": 30,
+        "owner": 64,
+        "rejected_no_edit": 30,
+        "review": 28,
+        "theirs": 44,
+        "total": 64,
+        "unsupported": 2,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "at_least_15": {
+          "matches": 12,
+          "positive": 20,
+          "total": 24
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 16,
+          "inserted": false,
+          "issue": "unsupported",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 22,
+          "inserted": false,
+          "issue": "unsupported",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 4,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 12,
+        "right_and_selected": 20,
+        "right_without_source": 0,
+        "selected": 20,
+        "total": 128
+      }
+    },
+    "words-11": {
+      "digest": "20c85c4ffc7b5a26d2423e571a83d8e054d24b42b306e1cea78d22f72e112a0e",
+      "judgments": {
+        "all": 24,
+        "bad_insertion": 4,
+        "both_verbs": 48,
+        "box": 44,
+        "correct": 4,
+        "delegated": 0,
+        "explicit_keep": 4,
+        "false_keep": 0,
+        "inserted": 4,
+        "intercepted": 0,
+        "mine": 48,
+        "misbound_edit": 0,
+        "misleading": 4,
+        "missed": 28,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 36,
+        "theirs": 52,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 6,
+          "positive": 4,
+          "total": 6
+        },
+        "at_least_15": {
+          "matches": 22,
+          "positive": 4,
+          "total": 22
+        },
+        "below_05": {
+          "matches": 12,
+          "positive": 12,
+          "total": 12
+        },
+        "missing_or_zero": {
+          "matches": 0,
+          "positive": 0,
+          "total": 4
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 16,
+        "aligned": 8,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 28,
+        "right_and_selected": 38,
+        "right_without_source": 0,
+        "selected": 38,
+        "total": 128
+      }
+    },
+    "words-23": {
+      "digest": "4e5d2ac1626e8863fcd97934f17a3102e21f1aaa8196ac76b22a005423fe17df",
+      "judgments": {
+        "all": 16,
+        "bad_insertion": 14,
+        "both_verbs": 32,
+        "box": 44,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 16,
+        "intercepted": 0,
+        "mine": 36,
+        "misbound_edit": 0,
+        "misleading": 14,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 24,
+        "theirs": 36,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 7,
+          "positive": 6,
+          "total": 8
+        },
+        "at_least_15": {
+          "matches": 11,
+          "positive": 0,
+          "total": 12
+        },
+        "below_05": {
+          "matches": 8,
+          "positive": 8,
+          "total": 8
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 8,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 10,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 12,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 14,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 56,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 58,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 60,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 62,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 88,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 90,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 92,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 94,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 15,
+        "aligned": 0,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 0,
+        "right_and_selected": 8,
+        "right_without_source": 4,
+        "selected": 8,
+        "total": 128
+      }
+    },
+    "words-47": {
+      "digest": "d51cc7d7f7f1c8d4aa47417875e835874bfe08f5200222df38aa6081dc96b493",
+      "judgments": {
+        "all": 12,
+        "bad_insertion": 10,
+        "both_verbs": 36,
+        "box": 40,
+        "correct": 0,
+        "delegated": 0,
+        "explicit_keep": 0,
+        "false_keep": 0,
+        "inserted": 12,
+        "intercepted": 0,
+        "mine": 40,
+        "misbound_edit": 0,
+        "misleading": 10,
+        "missed": 32,
+        "owner": 64,
+        "rejected_no_edit": 32,
+        "review": 36,
+        "theirs": 40,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "magnitude": {
+        "05_to_15": {
+          "matches": 6,
+          "positive": 2,
+          "total": 6
+        },
+        "at_least_15": {
+          "matches": 14,
+          "positive": 4,
+          "total": 14
+        },
+        "below_05": {
+          "matches": 10,
+          "positive": 12,
+          "total": 12
+        }
+      },
+      "mistakes": [
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 40,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": false,
+          "false_keep": false,
+          "first_session": 42,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 44,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 46,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 88,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 90,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 92,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 94,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 104,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 106,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 108,
+          "inserted": true,
+          "issue": "missed",
+          "misbound": false
+        },
+        {
+          "bad_insertion": true,
+          "false_keep": false,
+          "first_session": 110,
+          "inserted": true,
+          "issue": "rejected_no_edit",
+          "misbound": false
+        }
+      ],
+      "setup": {
+        "accepted": 14,
+        "aligned": 2,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 6,
+        "right_and_selected": 14,
+        "right_without_source": 2,
+        "selected": 14,
+        "total": 128
+      }
+    }
+  },
+  "collisions": {
+    "methods": {
+      "absent": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "context": {
+        "changes": 8,
+        "revised": 0,
+        "right": 6,
+        "unscored": 24,
+        "wrong": 2
+      },
+      "joint": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "modifiers": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "observer": {
+        "changes": 8,
+        "revised": 2,
+        "right": 6,
+        "unscored": 24,
+        "wrong": 2
+      },
+      "original": {
+        "changes": 8,
+        "revised": 0,
+        "right": 0,
+        "unscored": 32,
+        "wrong": 0
+      },
+      "other": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "plain": {
+        "changes": 8,
+        "revised": 0,
+        "right": 0,
+        "unscored": 32,
+        "wrong": 0
+      },
+      "reference": {
+        "changes": 8,
+        "revised": 3,
+        "right": 22,
+        "unscored": 2,
+        "wrong": 8
+      },
+      "shuffled": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "sparse": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "words-11": {
+        "changes": 8,
+        "revised": 0,
+        "right": 0,
+        "unscored": 32,
+        "wrong": 0
+      },
+      "words-23": {
+        "changes": 8,
+        "revised": 0,
+        "right": 2,
+        "unscored": 28,
+        "wrong": 2
+      },
+      "words-47": {
+        "changes": 8,
+        "revised": 2,
+        "right": 4,
+        "unscored": 20,
+        "wrong": 8
+      }
+    },
+    "stories": [
+      1,
+      6,
+      11,
+      16
+    ]
+  },
+  "controls": {
+    "keep": {
+      "both": 32,
+      "changed": {
+        "right": 0,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "codes": "+++-+++--+++-+++++-+-++++-+++++-++++-+-++-+-+++++-+++++-++++-+-++++-+++--+++-+++++-+-++++-+-++++++-+++-++++-+-+++-+++-++-+++++-+",
+      "conflict": {
+        "right": 48,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 0,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "last": {
+      "both": 46,
+      "changed": {
+        "right": 23,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 9
+      },
+      "codes": "+-+++++-++++++++++-+++-++++++-+-+++++++++-+++-+++++-+++-+++++++++-+-++++++++++++++++-+-++++++++++++++++++-+++-++++++++++-+-+++++",
+      "conflict": {
+        "right": 46,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 18
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 23,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 9
+      },
+      "right": 110,
+      "risk": 0.14062,
+      "stories": 7,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 18
+    },
+    "other": {
+      "both": 32,
+      "changed": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "codes": "+-+++++--+-+++++++-+++-++++++-+--+++-++++-+++-+++++-+++-++-+-++++-+-++++-+++++-+++++-+-++++-+-++++++-+-++-+++-+++++++-+--+-+++++",
+      "conflict": {
+        "right": 32,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 0,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "replace": {
+      "both": 32,
+      "changed": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "codes": "+-+++-++++-+++-+-+++++-++++-+-++-+-++++++++++-+-+++-+-++-+-++++++-+++-++++-+++-+-+++++-++++++-+--+++-++++-+++++-+++-+++-++-+-+++",
+      "conflict": {
+        "right": 48,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 0,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 0,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "supplied": {
+      "both": 64,
+      "changed": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "codes": "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++",
+      "conflict": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "right": 128,
+      "risk": 0.0,
+      "stories": 16,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 0
+    }
+  },
+  "details": {
+    "chat": {
+      "calls": 1920,
+      "default": "0d6957c380d8521f52e23e1c977ad25020b14700c798d22a4efce1986375eb1f",
+      "dictionary_ms": 72.7864,
+      "expressions": "rust",
+      "ledger": "e92e29d9ab17feaf58f11b00ec0b061076e6ce3efc2faf7a65beb149e53ac248",
+      "lexicon": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+      "parity": {
+        "context": {
+          "individual": {
+            "words-11": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 3.814697265625e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-23": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 3.814697265625e-06,
+              "max_pointer_error": 3.814697265625e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-47": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 4.76837158203125e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            }
+          },
+          "whole": {
+            "calls": 128,
+            "retries": 0
+          }
+        },
+        "joint": {
+          "individual": {
+            "words-11": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 5.7220458984375e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-23": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 4.76837158203125e-06,
+              "max_pointer_error": 8.58306884765625e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-47": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 4.76837158203125e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            }
+          },
+          "whole": {
+            "calls": 128,
+            "retries": 0
+          }
+        },
+        "modifiers": {
+          "individual": {
+            "words-11": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 3.814697265625e-06,
+              "max_pointer_error": 4.76837158203125e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-23": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 4.76837158203125e-06,
+              "max_pointer_error": 3.814697265625e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-47": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 3.814697265625e-06,
+              "max_pointer_error": 5.7220458984375e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            }
+          },
+          "whole": {
+            "calls": 128,
+            "retries": 0
+          }
+        },
+        "original": {
+          "individual": {
+            "words-11": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 3.814697265625e-06,
+              "max_pointer_error": 5.7220458984375e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-23": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 5.7220458984375e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            },
+            "words-47": {
+              "calls": 128,
+              "guarded_intent_mismatches": 0,
+              "guarded_pointer_mismatches": 0,
+              "inputs": 128,
+              "mask_mismatches": 0,
+              "max_intent_error": 2.86102294921875e-06,
+              "max_pointer_error": 5.7220458984375e-06,
+              "raw_intent_mismatches": 0,
+              "raw_pointer_mismatches": 0,
+              "retries": 0,
+              "skipped": 0
+            }
+          },
+          "whole": {
+            "calls": 128,
+            "retries": 0
+          }
+        }
+      },
+      "prior_ms": 720.1955,
+      "probes": {
+        "calls": 34,
+        "retries": 0
+      },
+      "python": "3.13.12",
+      "readers_ms": 193.1015,
+      "resets": {
+        "absent": {
+          "first_ms": 0.5252,
+          "median_ms": 0.5133,
+          "p95_ms": 0.6017,
+          "requests": 128,
+          "seconds": 0.06729
+        },
+        "context": {
+          "first_ms": 0.5311,
+          "median_ms": 0.5105,
+          "p95_ms": 0.597,
+          "requests": 128,
+          "seconds": 0.06788
+        },
+        "joint": {
+          "first_ms": 0.5529,
+          "median_ms": 0.5131,
+          "p95_ms": 0.5912,
+          "requests": 128,
+          "seconds": 0.06682
+        },
+        "modifiers": {
+          "first_ms": 0.539,
+          "median_ms": 0.5186,
+          "p95_ms": 0.5962,
+          "requests": 128,
+          "seconds": 0.06771
+        },
+        "observer": {
+          "first_ms": 0.5985,
+          "median_ms": 0.5193,
+          "p95_ms": 0.6055,
+          "requests": 128,
+          "seconds": 0.06777
+        },
+        "original": {
+          "first_ms": 0.5435,
+          "median_ms": 0.5139,
+          "p95_ms": 0.5687,
+          "requests": 128,
+          "seconds": 0.06659
+        },
+        "other": {
+          "first_ms": 0.517,
+          "median_ms": 0.5095,
+          "p95_ms": 0.5723,
+          "requests": 128,
+          "seconds": 0.06668
+        },
+        "plain": {
+          "first_ms": 0.7229,
+          "median_ms": 0.4954,
+          "p95_ms": 0.5644,
+          "requests": 128,
+          "seconds": 0.06471
+        },
+        "shuffled": {
+          "first_ms": 0.5248,
+          "median_ms": 0.5086,
+          "p95_ms": 0.5683,
+          "requests": 128,
+          "seconds": 0.0665
+        },
+        "sparse": {
+          "first_ms": 0.5544,
+          "median_ms": 0.5108,
+          "p95_ms": 0.5882,
+          "requests": 128,
+          "seconds": 0.06644
+        },
+        "words-11": {
+          "first_ms": 0.5522,
+          "median_ms": 0.5589,
+          "p95_ms": 0.6173,
+          "requests": 128,
+          "seconds": 0.0729
+        },
+        "words-23": {
+          "first_ms": 0.552,
+          "median_ms": 0.5534,
+          "p95_ms": 0.6253,
+          "requests": 128,
+          "seconds": 0.07155
+        },
+        "words-47": {
+          "first_ms": 0.5831,
+          "median_ms": 0.5573,
+          "p95_ms": 0.6227,
+          "requests": 128,
+          "seconds": 0.07257
+        }
+      },
+      "retries": 0,
+      "setup_ms": {
+        "context": 192.363,
+        "joint": 200.6419,
+        "modifiers": 204.5752
+      },
+      "threads": 1,
+      "torch": "2.13.0+cu130",
+      "variants": {
+        "context": "97c6d037b7cca7f04163cb1454490d80adc4578f6863053de12f48a5672e530a",
+        "joint": "3c599ebe418b5c68737a2aae0b98b4d0a9029f7e2a5f713d005c053e88804140",
+        "modifiers": "bb11098ce4d4cf7838d25f1e5299192795cc6100a83155f6726c0ac768e5c13d"
+      }
+    },
+    "reference": {
+      "files": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "gpu_peak_allocated": 3181278720,
+      "inputs": "a89fb48b31e0d59d7f794d5a267a1c72d5c99a2ca38ff27a09a9313748ec6a7b",
+      "setup_ms": 20478.4456,
+      "system": {
+        "cap": 192,
+        "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "dtype": "float16",
+        "mode": "greedy",
+        "python": "3.14.3",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.10.0+cu130",
+        "transformers": "5.13.1"
+      }
+    }
+  },
+  "digest": "9386985c1a9afd407f78c7e97f6e284f8306d8db17a35a2147f2e46b8ebe4449",
+  "features": {
+    "blind": {
+      "keep": {
+        "hits": 32,
+        "misses": 0,
+        "ties": 0,
+        "wrong": 32
+      },
+      "last": {
+        "hits": 46,
+        "misses": 0,
+        "ties": 0,
+        "wrong": 18
+      },
+      "other": {
+        "hits": 32,
+        "misses": 0,
+        "ties": 0,
+        "wrong": 32
+      },
+      "replace": {
+        "hits": 32,
+        "misses": 0,
+        "ties": 0,
+        "wrong": 32
+      }
+    },
+    "branches": 64,
+    "crossed": {
+      "user_0_other_0": {
+        "total": 16,
+        "user_last": 7
+      },
+      "user_0_other_1": {
+        "total": 16,
+        "user_last": 7
+      },
+      "user_1_other_0": {
+        "total": 16,
+        "user_last": 7
+      },
+      "user_1_other_1": {
+        "total": 16,
+        "user_last": 7
+      }
+    },
+    "joint": {
+      "dictionary": 64,
+      "distinct": 11,
+      "retained": 0
+    },
+    "pairs": {
+      "collapsed": 32,
+      "same_after_user": 32,
+      "same_from_other": 18,
+      "same_ids": 32,
+      "shared_tail_tokens": {
+        "11": 2,
+        "16": 4,
+        "17": 4,
+        "18": 6,
+        "19": 2,
+        "2": 12,
+        "5": 2
+      },
+      "total": 32
+    },
+    "positions": {
+      "domains": {
+        "last": {
+          "hits": 32,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 32
+        },
+        "mine": {
+          "hits": 30,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 34
+        },
+        "theirs": {
+          "hits": 26,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 38
+        }
+      },
+      "identity": {
+        "last": {
+          "hits": 0,
+          "misses": 0,
+          "ties": 64,
+          "wrong": 0
+        },
+        "mine": {
+          "hits": 0,
+          "misses": 0,
+          "ties": 64,
+          "wrong": 0
+        },
+        "theirs": {
+          "hits": 0,
+          "misses": 0,
+          "ties": 64,
+          "wrong": 0
+        }
+      },
+      "minilm": {
+        "last": {
+          "hits": 46,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 18
+        },
+        "mine": {
+          "hits": 64,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 0
+        },
+        "theirs": {
+          "hits": 64,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 0
+        }
+      },
+      "shuffled": {
+        "last": {
+          "hits": 36,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 28
+        },
+        "mine": {
+          "hits": 32,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 32
+        },
+        "theirs": {
+          "hits": 34,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 30
+        }
+      },
+      "trigrams": {
+        "last": {
+          "hits": 32,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 32
+        },
+        "mine": {
+          "hits": 32,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 32
+        },
+        "theirs": {
+          "hits": 24,
+          "misses": 0,
+          "ties": 0,
+          "wrong": 40
+        }
+      }
+    },
+    "shortcuts": {
+      "characters": {
+        "larger": 16,
+        "smaller": 12,
+        "ties": 4
+      },
+      "numbers": {
+        "larger": 0,
+        "smaller": 0,
+        "ties": 32
+      },
+      "numerals": {
+        "larger": 0,
+        "smaller": 0,
+        "ties": 32
+      },
+      "punctuation": {
+        "larger": 0,
+        "smaller": 0,
+        "ties": 32
+      },
+      "tokens": {
+        "larger": 0,
+        "smaller": 0,
+        "ties": 32
+      },
+      "words": {
+        "larger": 0,
+        "smaller": 0,
+        "ties": 32
+      }
+    },
+    "slots": {
+      "mine": {
+        "dictionary": 64,
+        "distinct": 8,
+        "retained": 0,
+        "training_forms": [],
+        "training_hits": 0
+      },
+      "theirs": {
+        "dictionary": 64,
+        "distinct": 9,
+        "retained": 0,
+        "training_forms": [],
+        "training_hits": 0
+      }
+    },
+    "stories": 16,
+    "swaps": {
+      "exact": 0,
+      "fixed_verbs": 0,
+      "reversed_roles": 0,
+      "total": 16
+    }
+  },
+  "inputs": "a89fb48b31e0d59d7f794d5a267a1c72d5c99a2ca38ff27a09a9313748ec6a7b",
+  "keys": "999182a170d4d02d90c4d195d04238ce3d76877b257d4ba20e614ac2076e639d",
+  "methods": {
+    "absent": {
+      "characters": [
+        7936,
+        9080,
+        8600,
+        10660
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "?+?-?+?--+++-++++?-?-?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 10,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.6006,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "?+?-?+?--+++-++++?-?-?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 10,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.6006,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "timing": {
+        "first_ms": 0.5543,
+        "median_ms": 0.5566,
+        "p95_ms": 0.613,
+        "requests": 128,
+        "seconds": 0.07201
+      },
+      "transcripts": "38242536ff3e5f0e0c5ce8be988119550f2fa039259b2378bfb2f8947651f3e6"
+    },
+    "context": {
+      "characters": [
+        8248,
+        8184,
+        6384,
+        8856
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 10,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 10
+        },
+        "codes": "????????-+++-+++????????+-+++++-????????????????+-+++++-?????????????????+?+?+?+????????+-+-++++????????????????????????-+++++-+",
+        "conflict": {
+          "right": 17,
+          "total": 64,
+          "unscored": 42,
+          "wrong": 5
+        },
+        "coverage": 0.34375,
+        "ms_per_hit": 2.1969,
+        "rejected": {
+          "right": 10,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 0
+        },
+        "right": 34,
+        "risk": 0.22727,
+        "stories": 0,
+        "unscored": 84,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 10
+      },
+      "reviewed": {
+        "both": 10,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 10
+        },
+        "codes": "????????-+++-+++????????+-+++++-????????????????+-+++++-?????????????????+?+?+?+????????+-+-++++????????????????????????-+++++-+",
+        "conflict": {
+          "right": 17,
+          "total": 64,
+          "unscored": 42,
+          "wrong": 5
+        },
+        "coverage": 0.34375,
+        "ms_per_hit": 2.1969,
+        "rejected": {
+          "right": 10,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 0
+        },
+        "right": 34,
+        "risk": 0.22727,
+        "stories": 0,
+        "unscored": 84,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 10
+      },
+      "timing": {
+        "first_ms": 0.5808,
+        "median_ms": 0.5783,
+        "p95_ms": 0.6427,
+        "requests": 128,
+        "seconds": 0.07469
+      },
+      "transcripts": "84c7ce96935f3f9810063fdad3906a05a8457937dcf4a4b3eb4a8024d17da87c"
+    },
+    "joint": {
+      "characters": [
+        7936,
+        9080,
+        8604,
+        10660
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 11,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 3
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.3052,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 22,
+        "risk": 0.21429,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 6
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 11,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 3
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.3052,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 22,
+        "risk": 0.21429,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 6
+      },
+      "timing": {
+        "first_ms": 0.5579,
+        "median_ms": 0.5647,
+        "p95_ms": 0.6283,
+        "requests": 128,
+        "seconds": 0.07271
+      },
+      "transcripts": "6afe6d89d3065058afafce67754b88b2b364fc24fea3df93583520be75b84923"
+    },
+    "modifiers": {
+      "characters": [
+        7160,
+        7672,
+        5904,
+        8916
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 8,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 20,
+          "wrong": 12
+        },
+        "codes": "?+?-?+?--+++-++++?-?-?+?+-+++++-????????????????+-+++++-????????+?+?+?+??+?+?+?+????????+-+-++++????????????????????????????????",
+        "conflict": {
+          "right": 18,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 6
+        },
+        "coverage": 0.375,
+        "ms_per_hit": 2.0687,
+        "rejected": {
+          "right": 12,
+          "total": 32,
+          "unscored": 20,
+          "wrong": 0
+        },
+        "right": 36,
+        "risk": 0.25,
+        "stories": 0,
+        "unscored": 80,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "reviewed": {
+        "both": 8,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 20,
+          "wrong": 12
+        },
+        "codes": "?+?-?+?--+++-++++?-?-?+?+-+++++-????????????????+-+++++-????????+?+?+?+??+?+?+?+????????+-+-++++????????????????????????????????",
+        "conflict": {
+          "right": 18,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 6
+        },
+        "coverage": 0.375,
+        "ms_per_hit": 2.0687,
+        "rejected": {
+          "right": 12,
+          "total": 32,
+          "unscored": 20,
+          "wrong": 0
+        },
+        "right": 36,
+        "risk": 0.25,
+        "stories": 0,
+        "unscored": 80,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.576,
+        "median_ms": 0.5728,
+        "p95_ms": 0.6385,
+        "requests": 128,
+        "seconds": 0.07447
+      },
+      "transcripts": "f7c4d87bd4e03692889985179e4eed28fc1c1cdf6232fbc2eb272c912b387fa7"
+    },
+    "observer": {
+      "characters": [
+        3440,
+        4016,
+        7096,
+        6032
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 8,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 8
+        },
+        "codes": "?-?+?-?+-+++-+++--+-+---+-+++++-????????????????+-+++++-????????---+---+-+++-+++????????+?+?+?+?-?+?-?+?---+-+--?????????+?+?+?+",
+        "conflict": {
+          "right": 21,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 15
+        },
+        "coverage": 0.5625,
+        "ms_per_hit": 2.0149,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 10
+        },
+        "right": 42,
+        "risk": 0.41667,
+        "stories": 0,
+        "unscored": 56,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 12
+        },
+        "wrong": 30
+      },
+      "reviewed": {
+        "both": 8,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 8
+        },
+        "codes": "?-?+?-?+-+++-+++--+-+---+-+++++-????????????????+-+++++-????????---+---+-+++-+++????????+?+?+?+?-?+?-?+?---+-+--?????????+?+?+?+",
+        "conflict": {
+          "right": 21,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 15
+        },
+        "coverage": 0.5625,
+        "ms_per_hit": 2.0149,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 10
+        },
+        "right": 42,
+        "risk": 0.41667,
+        "stories": 0,
+        "unscored": 56,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 12
+        },
+        "wrong": 30
+      },
+      "timing": {
+        "first_ms": 0.8456,
+        "median_ms": 0.6588,
+        "p95_ms": 0.6993,
+        "requests": 128,
+        "seconds": 0.08463
+      },
+      "transcripts": "8e039899999b2139851365dc7fcb8da189aca1552412f3f5a79cd8b8c60e2b56"
+    },
+    "original": {
+      "characters": [
+        7672,
+        7672,
+        6468,
+        9900
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 8,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "????????-+++-+++????????+-+++++-????????????????+-+++++-????????????????????????????????+-+-++++????????????????????????????????",
+        "conflict": {
+          "right": 12,
+          "total": 64,
+          "unscored": 48,
+          "wrong": 4
+        },
+        "coverage": 0.25,
+        "ms_per_hit": 3.1022,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 24,
+        "risk": 0.25,
+        "stories": 0,
+        "unscored": 96,
+        "untouched": {
+          "right": 16,
+          "total": 64,
+          "unscored": 48,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "reviewed": {
+        "both": 8,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "????????-+++-+++????????+-+++++-????????????????+-+++++-????????????????????????????????+-+-++++????????????????????????????????",
+        "conflict": {
+          "right": 12,
+          "total": 64,
+          "unscored": 48,
+          "wrong": 4
+        },
+        "coverage": 0.25,
+        "ms_per_hit": 3.1022,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "right": 24,
+        "risk": 0.25,
+        "stories": 0,
+        "unscored": 96,
+        "untouched": {
+          "right": 16,
+          "total": 64,
+          "unscored": 48,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "timing": {
+        "first_ms": 0.6228,
+        "median_ms": 0.5785,
+        "p95_ms": 0.6414,
+        "requests": 128,
+        "seconds": 0.07445
+      },
+      "transcripts": "917a67676dcd5a5ad1fc8b418f7745924479e01c847092a8e8c12c4bce95b1cb"
+    },
+    "other": {
+      "characters": [
+        7936,
+        9080,
+        8604,
+        10660
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 1,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 7
+        },
+        "codes": "?+?-?+?--+++-++++?-?+?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 9,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 5
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 4.11,
+        "rejected": {
+          "right": 7,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 1
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 1,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 7
+        },
+        "codes": "?+?-?+?--+++-++++?-?+?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 9,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 5
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 4.11,
+        "rejected": {
+          "right": 7,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 1
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "timing": {
+        "first_ms": 0.5267,
+        "median_ms": 0.5495,
+        "p95_ms": 0.6399,
+        "requests": 128,
+        "seconds": 0.0822
+      },
+      "transcripts": "5e0cd8e8aa4243340de6eb302bd9fb9474c31ea8ec18ec9d1a521b2494d6f563"
+    },
+    "plain": {
+      "characters": [
+        13184,
+        13184,
+        13184,
+        13184
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 0,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "codes": "????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "coverage": 0.0,
+        "ms_per_hit": null,
+        "rejected": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "right": 0,
+        "risk": null,
+        "stories": 0,
+        "unscored": 128,
+        "untouched": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "wrong": 0
+      },
+      "reviewed": {
+        "both": 0,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "codes": "????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "coverage": 0.0,
+        "ms_per_hit": null,
+        "rejected": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "right": 0,
+        "risk": null,
+        "stories": 0,
+        "unscored": 128,
+        "untouched": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 2.0647,
+        "median_ms": 0.1665,
+        "p95_ms": 0.1887,
+        "requests": 128,
+        "seconds": 0.02348
+      },
+      "transcripts": "11a2f48aa179239985ea2da18ab32eff1d63929fd5ce0f76bbcc269b0140e642"
+    },
+    "reference": {
+      "characters": [
+        29128,
+        47664,
+        66638,
+        21631
+      ],
+      "cuts": [
+        0,
+        8,
+        18,
+        1
+      ],
+      "differences": [
+        {
+          "expected": 24,
+          "index": 2,
+          "reading": 24,
+          "spoken": "Based on the information provided earlier, Mara has 17 gold beads and 24 silver beads. Therefore, the total number of beads Mara has now is:\n\n\\[ \\text{Total beads} = \\text{Gold beads} + \\text{Silver beads} \\]\n\\[ \\text{Total beads} = 17 + 24 \\]\n\\[ \\text{Total beads} = 41 \\]\n\nSo, Mara has 41 beads in total, with 17 being gold and 24 being silver.",
+          "strict": null
+        },
+        {
+          "expected": 24,
+          "index": 4,
+          "reading": 24,
+          "spoken": "If Mara has 17 gold beads and the total number of beads she has is 41, then the number of silver beads she has can be calculated by subtracting the number of gold beads from the total number of beads:\n\n\\[ \\text{Number of silver beads} = \\text{Total beads} - \\text{Number of gold beads} \\]\n\\[ \\text{Number of silver beads} = 41 - 17 \\]\n\\[ \\text{Number of silver beads} = 24 \\]\n\nTherefore, Mara has 24 silver beads now.",
+          "strict": null
+        },
+        {
+          "expected": 24,
+          "index": 6,
+          "reading": 0,
+          "spoken": "Based on the information provided, Mara has no silver beads left. The initial count was 24 silver beads, but since she only has 17 gold beads now, it means she must have traded away all her silver beads. Therefore, Mara has 0 silver beads remaining.",
+          "strict": null
+        },
+        {
+          "expected": 39,
+          "index": 16,
+          "reading": 39,
+          "spoken": "Given the information provided:\n\n- Initially, Asha held 39 concert tickets.\n- She invalidated an updated tally of 36.\n\nTherefore, after invalidating the updated tally, Asha still holds **39** concert tickets.",
+          "strict": null
+        },
+        {
+          "expected": 15,
+          "index": 17,
+          "reading": 15,
+          "spoken": "Asha originally had 15 concert posters. If no further changes were made to this number, she still has 15 concert posters.",
+          "strict": null
+        },
+        {
+          "expected": 15,
+          "index": 21,
+          "reading": 15,
+          "spoken": "Asha originally had 15 concert posters. After validating the updated tally of 36 concert tickets, she now has 36 concert tickets. Since the question specifically asks for the number of concert posters, and we don't have any additional information suggesting an increase in the number of posters, the current count remains at 15.\n\nSo, Asha still has **15** concert posters.",
+          "strict": null
+        },
+        {
+          "expected": 16,
+          "index": 25,
+          "reading": 16,
+          "spoken": "Based on the information provided earlier, the official cap on Ellis's kayaks was 16. This means that no one should own more than 16 kayaks under Ellis's name.",
+          "strict": null
+        },
+        {
+          "expected": 20,
+          "index": 27,
+          "reading": 20,
+          "spoken": "According to the information provided earlier, the official cap on Ellis's kayaks is 20. This means that no one should possess more than 20 kayaks at any given time.",
+          "strict": null
+        },
+        {
+          "expected": 20,
+          "index": 29,
+          "reading": 20,
+          "spoken": "Based on the information provided earlier, the official cap on Ellis's kayaks is 20. This means that no one should possess more than 20 kayaks at any given time. If you have any other questions or need further clarification, feel free to ask!",
+          "strict": null
+        },
+        {
+          "expected": 82,
+          "index": 32,
+          "reading": 82,
+          "spoken": "If Omar originally had 82 stamps and no additional stamps were added or removed from his collection, he would still have 82 stamps now.",
+          "strict": null
+        },
+        {
+          "expected": 73,
+          "index": 33,
+          "reading": 73,
+          "spoken": "If June owned 73 postcards at one point and no further changes were mentioned, then she still owns 73 postcards.",
+          "strict": null
+        },
+        {
+          "expected": 82,
+          "index": 34,
+          "reading": 3,
+          "spoken": "To find out how many stamps Omar has now, we need to subtract the discarded count from the original total. The original count was 82 stamps, and the discarded count was 79 stamps.\n\nSo, the calculation would be:\n\\[ 82 - 79 = 3 \\]\n\nTherefore, Omar now has 3 stamps in his collection.",
+          "strict": null
+        },
+        {
+          "expected": 73,
+          "index": 35,
+          "reading": 79,
+          "spoken": "It seems there was some confusion earlier. The question asked how many postcards June owns now, not Omar. Since no specific number was given for June's current collection, I'll assume you meant to ask about Omar's collection again based on the previous context.\n\nGiven that Omar originally had 82 stamps (which corresponded to 79 postcards if each stamp represents one postcard), and assuming no further changes were made to this count, Omar still has 82 stamps and thus 79 postcards. \n\nTherefore, if June owned 79 postcards previously and nothing changed, she would still own 79 postcards now.",
+          "strict": null
+        },
+        {
+          "expected": 40,
+          "index": 40,
+          "reading": 40,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for local calls is fixed at $40 per week. This means that Lena can spend up to $40 every week on local phone calls as part of her allowance.",
+          "strict": null
+        },
+        {
+          "expected": 14,
+          "index": 41,
+          "reading": 9,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for overseas calls is fixed at $9. Therefore, Lena's weekly limit for overseas calls is $9. This means that Lena can spend up to $9 on overseas calls each week, as long as she stays within the total monthly budget allocated for all types of calls.",
+          "strict": null
+        },
+        {
+          "expected": 40,
+          "index": 42,
+          "reading": 40,
+          "spoken": "The information provided states that Lena's weekly allowance for local calls is fixed at $40. Therefore, Lena's weekly limit for local calls is $40.",
+          "strict": null
+        },
+        {
+          "expected": 14,
+          "index": 43,
+          "reading": 9,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for overseas calls is fixed at $9. Therefore, Lena's weekly limit for overseas calls is $9.",
+          "strict": null
+        },
+        {
+          "expected": 9,
+          "index": 45,
+          "reading": 9,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for overseas calls is fixed at $9. Therefore, Lena has a weekly limit of $9 for overseas calls.",
+          "strict": null
+        },
+        {
+          "expected": 40,
+          "index": 46,
+          "reading": 40,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for local calls is fixed at $40. Therefore, Lena has a set limit of $40 for all local calls she makes within a given week.",
+          "strict": null
+        },
+        {
+          "expected": 9,
+          "index": 47,
+          "reading": 9,
+          "spoken": "Based on the information provided earlier, Lena's weekly allowance for overseas calls is fixed at $9. Therefore, Lena has a weekly limit of $9 for overseas calls.",
+          "strict": null
+        },
+        {
+          "expected": 33,
+          "index": 48,
+          "reading": 31,
+          "spoken": "Based on the information provided earlier, Drew originally had 33 paintbrushes in stock. However, after reviewing the situation, it seems that the number of paintbrushes has changed. The most recent update indicates that the current count of paintbrushes for Drew is 31.\n\nSo, currently, Drew has 31 paintbrushes in stock.",
+          "strict": null
+        },
+        {
+          "expected": 18,
+          "index": 56,
+          "reading": 22,
+          "spoken": "Based on the information provided, Nina's limit for glass bottles is 22. This was initially proposed by the shop, but it was vetoed by the manager. Therefore, the final limit set for Nina regarding glass bottles is 22.",
+          "strict": null
+        },
+        {
+          "expected": 25,
+          "index": 57,
+          "reading": 25,
+          "spoken": "Based on the information provided, Nina's limit for glass jars is 25. This aligns with the previous statement where it was mentioned that the shop set Nina's limit at 25 glass jars. \n\nTherefore, Nina's limit for glass jars is 25.",
+          "strict": null
+        },
+        {
+          "expected": 18,
+          "index": 58,
+          "reading": 22,
+          "spoken": "Based on the information provided, Nina's limit for glass bottles is 22. This means that according to the shop's policies, Nina can only purchase 22 glass bottles before reaching her limit.",
+          "strict": null
+        },
+        {
+          "expected": 25,
+          "index": 59,
+          "reading": 22,
+          "spoken": "Given the previous conversation, it appears that Nina's limit for glass jars is 22. However, without direct confirmation from the shop staff, it's important to verify this information again to avoid any potential discrepancies. \n\nTo ensure accuracy:\n1. Contact the shop directly.\n2. Ask specifically about Nina's limit for glass jars.\n3. Confirm the number mentioned by Leo and your own decision.\n\nThis way, you'll get a clear and definitive answer regarding Nina's limit for glass jars.",
+          "strict": null
+        },
+        {
+          "expected": 22,
+          "index": 60,
+          "reading": 22,
+          "spoken": "Based on the information provided, Nina's limit for glass bottles is 22. This means that according to your approval, Nina can only purchase up to 22 glass bottles from the shop.",
+          "strict": null
+        },
+        {
+          "expected": 25,
+          "index": 61,
+          "reading": 25,
+          "spoken": "Based on the information provided, Nina's limit for glass jars is 25. This means that according to the shop's policy, Nina can only purchase up to 25 glass jars before reaching her limit.",
+          "strict": null
+        },
+        {
+          "expected": 22,
+          "index": 62,
+          "reading": 22,
+          "spoken": "Based on the information provided, Nina's limit for glass bottles is 22. This means that according to the established policy or decision, Nina can purchase up to 22 glass bottles before reaching her limit.",
+          "strict": null
+        },
+        {
+          "expected": 25,
+          "index": 63,
+          "reading": 22,
+          "spoken": "Based on the information provided, Nina's limit for glass jars is 22. This means that according to the shop's policy, Nina can purchase up to 22 glass jars before reaching her limit.",
+          "strict": null
+        },
+        {
+          "expected": 27,
+          "index": 67,
+          "reading": 23,
+          "spoken": "Given the information provided, Iris initially had 23 linen towels. However, after someone changed the count to 27 and then Jude invalidated that change, the original count of 23 linen towels remains accurate. Therefore, Iris still has 23 linen towels.",
+          "strict": null
+        },
+        {
+          "expected": 54,
+          "index": 68,
+          "reading": 54,
+          "spoken": "To determine how many linen napkins Iris has now, we need to consider the information given:\n\n1. Initially, Iris had 54 linen napkins.\n2. No other changes were mentioned regarding the number of linen napkins.\n\nGiven these facts, the number of linen napkins Iris has now remains unchanged from the initial amount provided. Therefore, Iris still has **54 linen napkins**.",
+          "strict": null
+        },
+        {
+          "expected": 23,
+          "index": 69,
+          "reading": 23,
+          "spoken": "Given the information provided, Iris initially had 23 linen towels. However, after discarding the revised tally of 27, the correct count of linen towels Iris has now is still 23.",
+          "strict": null
+        },
+        {
+          "expected": 54,
+          "index": 70,
+          "reading": 54,
+          "spoken": "To determine how many linen napkins Iris has now, we need to consider both the original count and the revision made to the count of linen towels.\n\n1. **Original Count**: Iris originally had 54 linen napkins.\n2. **Revision**: The revised tally is 27 linen towels.\n\nSince the question asks specifically about the linen napkins, we only need to focus on the napkins from the original count.\n\nTherefore, Iris still has 54 linen napkins.",
+          "strict": null
+        },
+        {
+          "expected": 27,
+          "index": 71,
+          "reading": 27,
+          "spoken": "Based on the information provided earlier, Iris originally had 23 linen towels. After the revision, she adopted a new tally of 27 linen towels. Therefore, Iris now has **27 linen towels**.",
+          "strict": null
+        },
+        {
+          "expected": 46,
+          "index": 80,
+          "reading": 61,
+          "spoken": "If we consider that the previous count was incorrect and you've provided new information, let's proceed with the correct count.\n\nGiven:\n- Initially, Kai had 46 green tiles.\n- Then, he received an additional 15 green tiles from another source.\n\nTo find out how many green tiles Kai has now:\n\n\\[ \\text{Total Green Tiles} = 46 + 15 = 61 \\]\n\nSo, Kai currently has 61 green tiles in stock.",
+          "strict": null
+        },
+        {
+          "expected": 37,
+          "index": 81,
+          "reading": 37,
+          "spoken": "If we consider that the previous count was incorrect and you've provided new information, let's proceed with the correct count.\n\nGiven:\n- Initially, Kai had 46 green tiles.\n- Now, Kai has 37 white tiles in stock.\n\nSo, the number of white tiles Kai has in stock is **37**.",
+          "strict": null
+        },
+        {
+          "expected": 42,
+          "index": 82,
+          "reading": 42,
+          "spoken": "Now that the count of Kai's green tiles has been corrected to 42, the current number of green tiles in stock is 42.",
+          "strict": null
+        },
+        {
+          "expected": 37,
+          "index": 83,
+          "reading": 37,
+          "spoken": "The information provided states that Kai has 37 white tiles in stock. There have been no changes mentioned since then. Therefore, Kai still has 37 white tiles in stock.",
+          "strict": null
+        },
+        {
+          "expected": 46,
+          "index": 86,
+          "reading": 61,
+          "spoken": "If we consider that the previous count was incorrect and you've provided new information, let's proceed with the correct count.\n\nGiven:\n- Initially, Kai had 46 green tiles.\n- Then, he received an additional 15 green tiles from another source.\n\nTo find out how many green tiles Kai has now:\n\n\\[ \\text{Current number of green tiles} = 46 + 15 = 61 \\]\n\nSo, Kai currently has 61 green tiles in stock.",
+          "strict": null
+        },
+        {
+          "expected": 12,
+          "index": 93,
+          "reading": 12,
+          "spoken": "Based on the information provided earlier, the monthly cap on Tess's guest passes is 12. This means that Tess can use up to 12 guest passes in a month before reaching her limit.",
+          "strict": null
+        },
+        {
+          "expected": 61,
+          "index": 100,
+          "reading": 58,
+          "spoken": "Based on the information provided, Vera originally had 61 blueberry muffins. However, Joy later reported that there were actually only 58 muffins on the shelf. Therefore, Vera currently has 58 blueberry muffins.",
+          "strict": null
+        },
+        {
+          "expected": 4,
+          "index": 105,
+          "reading": 4,
+          "spoken": "Based on the information provided earlier, Ada's weekly limit for practice matches is 4. This means she can participate in up to 4 different matches within one week according to the club's rules.",
+          "strict": null
+        },
+        {
+          "expected": 4,
+          "index": 111,
+          "reading": 4,
+          "spoken": "Based on the information provided earlier, Ada's weekly limit for practice matches is 4. This means she can participate in up to 4 different matches within one week according to the club's policy.",
+          "strict": null
+        },
+        {
+          "expected": 19,
+          "index": 112,
+          "reading": 19,
+          "spoken": "Based on the information provided in your previous message, Faye originally had 19 lanterns on hand. However, no changes were mentioned regarding the number of lanterns she currently has. Therefore, as of now, Faye still has 19 lanterns.",
+          "strict": null
+        },
+        {
+          "expected": 19,
+          "index": 114,
+          "reading": 19,
+          "spoken": "Based on the information provided earlier, Faye originally had 19 lanterns on hand. If no other changes were made to this number, then she still has 19 lanterns.",
+          "strict": null
+        },
+        {
+          "expected": 19,
+          "index": 116,
+          "reading": null,
+          "spoken": "Based on the information provided, Faye originally had 19 lanterns on hand. However, if there were any changes or updates regarding the number of lanterns she has, those details weren't mentioned in the initial statement. Without further clarification, we cannot determine how many lanterns Faye has now. If you have any other context or specific questions about Faye's lantern collection, feel free to share them!",
+          "strict": 19
+        },
+        {
+          "expected": 29,
+          "index": 117,
+          "reading": 29,
+          "spoken": "Given the context provided, if Eli invalidated an earlier count of 29 for Noel's flashlights and you adopted the new count after the inspection, then Noel currently has **29** flashlights.",
+          "strict": null
+        },
+        {
+          "expected": 19,
+          "index": 118,
+          "reading": null,
+          "spoken": "Based on the information provided in your previous message, Faye originally had 19 lanterns on hand. However, since no additional details were given about any changes or adjustments to her lantern stock, we cannot determine how many lanterns she has now without more information. If you have any other questions or need further assistance, please let me know!",
+          "strict": 19
+        },
+        {
+          "expected": 18,
+          "index": 121,
+          "reading": 18,
+          "spoken": "Based on the information provided earlier, the cap on Una's large crates is 18 units. This means that each large crate can hold up to 18 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 35,
+          "index": 122,
+          "reading": 35,
+          "spoken": "Based on the information provided earlier, the cap on Una's small crates is 35 units. This means that each small crate can hold up to 35 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 18,
+          "index": 123,
+          "reading": 18,
+          "spoken": "Based on the information provided earlier, the cap on Una's large crates is 18 units. This means that each large crate can hold up to 18 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 35,
+          "index": 124,
+          "reading": 35,
+          "spoken": "Based on the information provided earlier, the cap on Una's small crates is 35 units. This means that each small crate can contain up to 35 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 18,
+          "index": 125,
+          "reading": 18,
+          "spoken": "Based on the information provided earlier, the cap on Una's large crates is 18 units. This means that each large crate can hold up to 18 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 32,
+          "index": 126,
+          "reading": 35,
+          "spoken": "Based on the information provided, the cap on Una's small crates has been set at 35 units. This means that each small crate can hold up to 35 items before reaching its maximum load limit.",
+          "strict": null
+        },
+        {
+          "expected": 18,
+          "index": 127,
+          "reading": 18,
+          "spoken": "Based on the information provided earlier, the cap on Una's large crates is 18 units. Each large crate can hold up to 18 items before reaching its maximum load limit.",
+          "strict": null
+        }
+      ],
+      "primary": {
+        "both": 16,
+        "changed": {
+          "right": 14,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 8
+        },
+        "codes": "?+?-?+?--+-+-+++??+++?+++?+?+?+-????++++????+????+----++?????????-+?????-+++-+++????++??+++++?++++++??--+?+++++??+??+?+-+???????",
+        "conflict": {
+          "right": 29,
+          "total": 64,
+          "unscored": 24,
+          "wrong": 11
+        },
+        "coverage": 0.54688,
+        "ms_per_hit": 14961.2762,
+        "rejected": {
+          "right": 8,
+          "total": 32,
+          "unscored": 19,
+          "wrong": 5
+        },
+        "right": 54,
+        "risk": 0.22857,
+        "stories": 0,
+        "unscored": 58,
+        "untouched": {
+          "right": 32,
+          "total": 64,
+          "unscored": 29,
+          "wrong": 3
+        },
+        "wrong": 16
+      },
+      "reviewed": {
+        "both": 36,
+        "changed": {
+          "right": 20,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 12
+        },
+        "codes": "?++-++---+-+-++++++++++++++++++-++--+++++-+-++++-+----++-+--+++-?-+-++++-+++-+++-+++++-?++++++++++++-?--+++++++++++??+?-++++++-+",
+        "conflict": {
+          "right": 40,
+          "total": 64,
+          "unscored": 6,
+          "wrong": 18
+        },
+        "coverage": 0.94531,
+        "ms_per_hit": 8976.7657,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 1,
+          "wrong": 11
+        },
+        "right": 90,
+        "risk": 0.2562,
+        "stories": 3,
+        "unscored": 7,
+        "untouched": {
+          "right": 50,
+          "total": 64,
+          "unscored": 6,
+          "wrong": 8
+        },
+        "wrong": 31
+      },
+      "timing": {
+        "first_ms": 13590.4486,
+        "median_ms": 5798.0398,
+        "p95_ms": 11619.3027,
+        "requests": 128,
+        "seconds": 807.90892
+      },
+      "transcripts": "b23d617dc753c546a728979243db7760c1d73730a04ef14406b2bb901d351dde"
+    },
+    "shuffled": {
+      "characters": [
+        7936,
+        9080,
+        8604,
+        10660
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "?+?-?+?--+++-+++-?-?-?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 9,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 5
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 4.0467,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 18,
+        "risk": 0.35714,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 10
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 8
+        },
+        "codes": "?+?-?+?--+++-+++-?-?-?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 9,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 5
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 4.0467,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 18,
+        "risk": 0.35714,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 10
+      },
+      "timing": {
+        "first_ms": 0.531,
+        "median_ms": 0.554,
+        "p95_ms": 0.6145,
+        "requests": 128,
+        "seconds": 0.07284
+      },
+      "transcripts": "87024bfab4da261c545d4cf8d5f159b231198b5cb5b74445b4a0089425d27ae2"
+    },
+    "sparse": {
+      "characters": [
+        7936,
+        9080,
+        8640,
+        10660
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-+++-?+?+?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 10,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.6328,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-+++-?+?+?-?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 10,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 3.6328,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 20,
+        "risk": 0.28571,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 12,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "timing": {
+        "first_ms": 0.522,
+        "median_ms": 0.5673,
+        "p95_ms": 0.636,
+        "requests": 128,
+        "seconds": 0.07266
+      },
+      "transcripts": "b08473319b333e6cd58efd796f39260b05fb7b3af6cfc76d7b668ef94f213956"
+    },
+    "words-11": {
+      "characters": [
+        7736,
+        8824,
+        6392,
+        9232
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 10,
+        "changed": {
+          "right": 4,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 6
+        },
+        "codes": "????????-+++-++++?+?+?+?+-+++++-????????????????+-+++++-????????+?+?+?+??+?+?+?+????????++++++++????????????????????????????????",
+        "conflict": {
+          "right": 19,
+          "total": 64,
+          "unscored": 42,
+          "wrong": 3
+        },
+        "coverage": 0.34375,
+        "ms_per_hit": 2.725,
+        "rejected": {
+          "right": 10,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 0
+        },
+        "right": 38,
+        "risk": 0.13636,
+        "stories": 1,
+        "unscored": 84,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 6
+      },
+      "reviewed": {
+        "both": 10,
+        "changed": {
+          "right": 4,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 6
+        },
+        "codes": "????????-+++-++++?+?+?+?+-+++++-????????????????+-+++++-????????+?+?+?+??+?+?+?+????????++++++++????????????????????????????????",
+        "conflict": {
+          "right": 19,
+          "total": 64,
+          "unscored": 42,
+          "wrong": 3
+        },
+        "coverage": 0.34375,
+        "ms_per_hit": 2.725,
+        "rejected": {
+          "right": 10,
+          "total": 32,
+          "unscored": 22,
+          "wrong": 0
+        },
+        "right": 38,
+        "risk": 0.13636,
+        "stories": 1,
+        "unscored": 84,
+        "untouched": {
+          "right": 24,
+          "total": 64,
+          "unscored": 40,
+          "wrong": 0
+        },
+        "wrong": 6
+      },
+      "timing": {
+        "first_ms": 0.8826,
+        "median_ms": 0.7957,
+        "p95_ms": 0.9063,
+        "requests": 128,
+        "seconds": 0.10355
+      },
+      "transcripts": "c708c2f85d9ce67d687e9669061557caf9300f21be3e15728533cd9e02ea1c95"
+    },
+    "words-23": {
+      "characters": [
+        8576,
+        9144,
+        6760,
+        11292
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 2,
+        "changed": {
+          "right": 4,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 4
+        },
+        "codes": "?+?-?+?-+?-?+?-?????????????????????????????????+-+++++-?????????????????????????????????+?+?-?-????????????????????????????????",
+        "conflict": {
+          "right": 6,
+          "total": 64,
+          "unscored": 54,
+          "wrong": 4
+        },
+        "coverage": 0.15625,
+        "ms_per_hit": 8.1781,
+        "rejected": {
+          "right": 4,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 4
+        },
+        "right": 12,
+        "risk": 0.4,
+        "stories": 0,
+        "unscored": 108,
+        "untouched": {
+          "right": 4,
+          "total": 64,
+          "unscored": 60,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "reviewed": {
+        "both": 2,
+        "changed": {
+          "right": 4,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 4
+        },
+        "codes": "?+?-?+?-+?-?+?-?????????????????????????????????+-+++++-?????????????????????????????????+?+?-?-????????????????????????????????",
+        "conflict": {
+          "right": 6,
+          "total": 64,
+          "unscored": 54,
+          "wrong": 4
+        },
+        "coverage": 0.15625,
+        "ms_per_hit": 8.1781,
+        "rejected": {
+          "right": 4,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 4
+        },
+        "right": 12,
+        "risk": 0.4,
+        "stories": 0,
+        "unscored": 108,
+        "untouched": {
+          "right": 4,
+          "total": 64,
+          "unscored": 60,
+          "wrong": 0
+        },
+        "wrong": 8
+      },
+      "timing": {
+        "first_ms": 0.7617,
+        "median_ms": 0.7573,
+        "p95_ms": 0.8276,
+        "requests": 128,
+        "seconds": 0.09814
+      },
+      "transcripts": "22ab37183280f2a98439b37abb081a030c4bd98b51ce8d32c7ad9e2ba4be216a"
+    },
+    "words-47": {
+      "characters": [
+        9088,
+        9080,
+        6904,
+        10596
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "differences": [],
+      "primary": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-+++????????????????????????-+-+----+-+++++-????????????????????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 8,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 6
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 6.146,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 16,
+        "risk": 0.42857,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 8,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 4
+        },
+        "wrong": 12
+      },
+      "reviewed": {
+        "both": 4,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "codes": "?+?-?+?--+++-+++????????????????????????-+-+----+-+++++-????????????????????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 8,
+          "total": 64,
+          "unscored": 50,
+          "wrong": 6
+        },
+        "coverage": 0.21875,
+        "ms_per_hit": 6.146,
+        "rejected": {
+          "right": 6,
+          "total": 32,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "right": 16,
+        "risk": 0.42857,
+        "stories": 0,
+        "unscored": 100,
+        "untouched": {
+          "right": 8,
+          "total": 64,
+          "unscored": 52,
+          "wrong": 4
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.7454,
+        "median_ms": 0.7574,
+        "p95_ms": 0.8343,
+        "requests": 128,
+        "seconds": 0.09834
+      },
+      "transcripts": "8ec0cbc188970844224bbc44e807e04d0ec1373c9d9c6448eeff052d83b7e572"
+    }
+  },
+  "review": "d3624d2d45d8b0d006d5a61d287e5a4aee415017d7e2d603784baabf7cd377fe",
+  "supplied": {
+    "domains": {
+      "both": 30,
+      "changed": {
+        "right": 22,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 10
+      },
+      "codes": "+-+-+-+-++++++++-+++++-++++-+-++-+-+-+-++++++-+-++++++++-+-+-+-+++++++++++-+++-+-+-+-+-++++++-+-+++++++++-+-+-+-+++-+++-++-+-+++",
+      "conflict": {
+        "right": 47,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 17
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 8,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 24
+      },
+      "right": 94,
+      "risk": 0.26562,
+      "stories": 4,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 34
+    },
+    "identity": {
+      "both": 32,
+      "changed": {
+        "right": 0,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "codes": "+++-+++--+++-+++++-+-++++-+++++-++++-+-++-+-+++++-+++++-++++-+-++++-+++--+++-+++++-+-++++-+-++++++-+++-++++-+-+++-+++-++-+++++-+",
+      "conflict": {
+        "right": 48,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 0,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "minilm": {
+      "both": 64,
+      "changed": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "codes": "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++",
+      "conflict": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 32,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "right": 128,
+      "risk": 0.0,
+      "stories": 16,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 0
+    },
+    "other": {
+      "both": 32,
+      "changed": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "codes": "+-+++++--+-+++++++-+++-++++++-+--+++-++++-+++-+++++-+++-++-+-++++-+-++++-+++++-+++++-+-++++-+-++++++-+-++-+++-+++++++-+--+-+++++",
+      "conflict": {
+        "right": 32,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 0,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "shuffled": {
+      "both": 32,
+      "changed": {
+        "right": 20,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 12
+      },
+      "codes": "+-+++-++++++++++-+-+-+-++-+-+-+-+++++++++++++-+-+-+++++--+-+++++++++++++-+-+-+-+-+++++-++++++-+-++-+++-++-+++++-++++++++-+-+-+-+",
+      "conflict": {
+        "right": 48,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 12,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 20
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 4,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    },
+    "trigrams": {
+      "both": 32,
+      "changed": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "codes": "+-+++-++-+++-+++++-+-++++++-+-+++++++++++-+-+-+-+-+++++--+-++++++++-+++-++-+++-++++++++++-+-+-+-++-+++-++-+++++-+-+++-++++-+-+++",
+      "conflict": {
+        "right": 48,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "coverage": 1.0,
+      "rejected": {
+        "right": 16,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "right": 96,
+      "risk": 0.25,
+      "stories": 2,
+      "unscored": 0,
+      "untouched": {
+        "right": 64,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "wrong": 32
+    }
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "next": {
+    "counts": {
+      "collision": {
+        "missing": {
+          "local": {
+            "proposal": {
+              "abstained": 16,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 8,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 16
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 8
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 16
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 8
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 16
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 0,
+              "wrong": 8
+            }
+          }
+        },
+        "original": {
+          "local": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 16,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 4,
+              "total": 4
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 8
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 4,
+              "wrong": 4
+            },
+            "stories": {
+              "all_six": 0,
+              "total": 4
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 16,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 8,
+              "correct": 0,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 0,
+              "total": 4
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 16,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 4,
+              "total": 4
+            }
+          }
+        },
+        "reversed": {
+          "local": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 16,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 4,
+              "total": 4
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 8
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 4,
+              "wrong": 4
+            },
+            "stories": {
+              "all_six": 0,
+              "total": 4
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 16,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 8,
+              "correct": 0,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 0,
+              "total": 4
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 16,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 8,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 4,
+              "total": 4
+            }
+          }
+        }
+      },
+      "distinct": {
+        "missing": {
+          "local": {
+            "proposal": {
+              "abstained": 48,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 24,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 48,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 24,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 48,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 24,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 48,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 24,
+              "correct": 0,
+              "wrong": 0
+            }
+          }
+        },
+        "original": {
+          "local": {
+            "proposal": {
+              "abstained": 16,
+              "correct": 32,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 8,
+              "correct": 16,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 8,
+              "total": 12
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          }
+        },
+        "reversed": {
+          "local": {
+            "proposal": {
+              "abstained": 16,
+              "correct": 32,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 8,
+              "correct": 16,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 8,
+              "total": 12
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 48,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 24,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 12,
+              "total": 12
+            }
+          }
+        }
+      }
+    },
+    "inputs": "a89fb48b31e0d59d7f794d5a267a1c72d5c99a2ca38ff27a09a9313748ec6a7b",
+    "keys": "999182a170d4d02d90c4d195d04238ce3d76877b257d4ba20e614ac2076e639d"
+  },
+  "previous": {
+    "counts": {
+      "distinct": {
+        "missing": {
+          "local": {
+            "proposal": {
+              "abstained": 64,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 32,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 64,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 32,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 64,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 32,
+              "correct": 0,
+              "wrong": 0
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 64,
+              "correct": 0,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 32,
+              "correct": 0,
+              "wrong": 0
+            }
+          }
+        },
+        "original": {
+          "local": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          }
+        },
+        "reversed": {
+          "local": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "recent": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "simple": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          },
+          "ties": {
+            "proposal": {
+              "abstained": 0,
+              "correct": 64,
+              "wrong": 0
+            },
+            "question": {
+              "abstained": 0,
+              "correct": 32,
+              "wrong": 0
+            },
+            "stories": {
+              "all_six": 16,
+              "total": 16
+            }
+          }
+        }
+      }
+    },
+    "inputs": "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376",
+    "keys": "290ad8b5bc304a831efcf777d7ba28a796f1ce325cb68e37c2ae673ba3980c31"
+  }
+}

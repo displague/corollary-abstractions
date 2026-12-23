@@ -35,6 +35,9 @@ one cause to [words lost before inference](docs/adr/0114-observer-vocabulary.md)
 A [cached vocabulary](docs/adr/0116-verb-transfer.md) helped distinguish
 unfamiliar verbs. The reader still confused a desk with a drawer
 and scored 60/128 against 91 for Qwen after blind review.
+[More varied grammar](docs/adr/0119-initial-facts.md) helped locate
+the speaker's verb but the experimental reader retained only
+four of 32 opening facts with the right roles on new stories.
 Plain `python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
 on reset when the underlying files are unchanged.
 

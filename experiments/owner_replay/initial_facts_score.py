@@ -9,7 +9,7 @@ from . import verbs_intervene, verbs_reference as opened, verbs_score as score
 
 
 KEYS = "999182a170d4d02d90c4d195d04238ce3d76877b257d4ba20e614ac2076e639d"
-READINGS = ""
+READINGS = "d3624d2d45d8b0d006d5a61d287e5a4aee415017d7e2d603784baabf7cd377fe"
 
 
 def separated(rows, keys, traces):
