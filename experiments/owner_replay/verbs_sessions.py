@@ -37,6 +37,8 @@ def trace(chat, lines):
         event = old.state(chat)
         if isinstance(c, verbs.Candidate):
             event.update(frame=vars(c.frame) if c.frame else None, judgment=c.judgment)
+            if hasattr(c, "counted"):
+                event["basis"] = chat.basis
         events.append(event)
     reset(chat)
     return turns, events
@@ -89,7 +91,7 @@ def capture():
     return collect(blind.INPUTS, prompts, header, chats, factory, "minilm")
 
 
-def collect(inputs, prompts, header, chats, factory, selected):
+def collect(inputs, prompts, header, chats, factory, selected, *, reference=None):
     """Rotate all readers on identical prompts and verify the selected path against Python."""
     from dialogue import Chat
 
@@ -121,7 +123,8 @@ def collect(inputs, prompts, header, chats, factory, selected):
             if turns != timed["replies"]:
                 raise ValueError("Timed output changed")
             traces[k].append(events)
-    check = Chat(candidate=verbs.Candidate(factory.prior(), factory.panel.reference, factory.dictionary))
+    check = Chat(candidate=reference if reference is not None else
+                 verbs.Candidate(factory.prior(), factory.panel.reference, factory.dictionary))
     old.prepare(check)
     for j, prompt in enumerate(prompts):
         turns, events = trace(check, prompt)

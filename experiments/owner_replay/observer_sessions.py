@@ -28,7 +28,8 @@ def instrument(event):
         return None
     return dict(index=event.index, act=event.act, kind=event.kind, count=event.count,
                 owner=event.owner, observer=event.observer, listener=event.listener, box=event.box,
-                evidence=[i for i, _ in event.evidence])
+                evidence=[i for i, _ in event.evidence],
+                **({"item": event.item} if hasattr(event, "item") else {}))
 
 
 def state(chat):
