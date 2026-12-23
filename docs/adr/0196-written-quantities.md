@@ -43,3 +43,26 @@ Retain all historical controls, checkpoint sets and release
 requirements. The local projection remains offline preparation.
 No new phrase table, model fit, external generation or ranking
 by the evaluation key.
+
+## Before the second build
+
+The initial development replay got eight explicit Arlo histories
+and no elisions. However, on six turns of Reva the reader claimed
+the prompt even though its later rate coverage check would fail.
+Use the same requirement up front. Independent inspection and
+mutations exposed a more significant inherited defect. An
+ownership disjunction could count as two facts. A question mark,
+a slash or a quotation could disappear between measurements.
+A possible adposition by itself did not attest an exchange.
+Require paired clauses to remain jointly asserted and preserve
+raw boundaries. Test disjunction and scope on the owner as well.
+
+On EWT training data there were nine adpositions before a
+currency-tagged oblique with a numeric modifier, sharing a head
+with an earlier direct object. Six used the same adposition,
+the other two forms occurred twice and once. Use the majority
+as weak, independent case evidence for the preposed exchange
+verb, with no literal word test. This is a development choice
+from a very small sample. Predict withholding a locative and
+an accompaniment in its place and losing none of the previous
+supported numerical outcomes. This is not a semantic proof.

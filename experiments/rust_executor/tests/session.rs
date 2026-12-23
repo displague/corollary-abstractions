@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v3.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v3.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -753,4 +753,318 @@ fn named_sources_are_alternatives_not_authority() {
     assert!(noted.selected_by.is_some());
     let result = s.reply(vik).unwrap();
     answer(&s, &result, "Vik", "envelope", 20);
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn written_quantities_keep_exact_values_and_source_offsets() {
+    let (resources, predicates) = resources();
+    for (rate, amounts, divisor, output, quantities) in [
+        (
+            "Three crates yield twelve cups.",
+            "Amber holds six crates and violet holds twenty-one crates.",
+            "Three",
+            "twelve",
+            ["six", "twenty-one"],
+        ),
+        (
+            "3 crates yield twelve cups.",
+            "Amber holds six crates and violet holds 21 crates.",
+            "3",
+            "twelve",
+            ["six", "21"],
+        ),
+        (
+            "Three crates yield 12 cups.",
+            "Amber holds 6 crates and violet holds twenty-one crates.",
+            "Three",
+            "12",
+            ["6", "twenty-one"],
+        ),
+        (
+            RATE,
+            "Amber holds 6 crates and violet holds 21 crates.",
+            "3",
+            "12",
+            ["6", "21"],
+        ),
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, rate, amounts, OWNERS);
+        let bob = s.reply(BOB).unwrap();
+        answer(&s, &bob, "Bob", "violet", 84);
+        let alice = s.reply("And Alice?").unwrap();
+        answer(&s, &alice, "Alice", "amber", 24);
+        for reply in [&bob, &alice] {
+            let r = &reply.readings[0];
+            assert_eq!(r.plans, 2);
+            assert!(r.requests > 0 && r.exclusions > 0);
+            let turns = s.history().iter().map(String::as_str).collect::<Vec<_>>();
+            let json = reply.json();
+            let mut written = false;
+            for (span, turn, word, value, sense) in [
+                (r.scene.divisor, 0, divisor, 3, "02194219-s"),
+                (r.scene.output, 0, output, 12, "02195104-s"),
+                (r.answer.both[0].amount, 1, quantities[0], 6, "02194472-s"),
+                (r.answer.both[1].amount, 1, quantities[1], 21, "02196070-s"),
+            ] {
+                let start = turns[turn].find(word).unwrap();
+                let scalar = turns[turn][..start].chars().count();
+                let end = scalar + word.chars().count();
+                assert_eq!((span.turn, span.start, span.end), (turn, scalar, end));
+                assert_eq!(span.text(&turns), Some(word));
+                let evidence = format!(r#"[[{turn},{scalar},{end}],{value},"{sense}"]"#);
+                let spelled = !word.chars().all(|c| c.is_ascii_digit());
+                assert_eq!(json.contains(&evidence), spelled, "{json}");
+                written |= spelled;
+            }
+            assert_eq!(json.contains(r#""numerals":"#), written);
+            for (assignment, amount) in r.answer.both.iter().zip([6, 21]) {
+                assert_eq!(assignment.value * 3, amount * 12);
+            }
+        }
+    }
+
+    let mut s = Session::new(&resources, &predicates);
+    introduce(
+        &mut s,
+        "Three crates yield twelve cups.",
+        "Amber holds twenty-one crates and violet holds twenty-one crates.",
+        OWNERS,
+    );
+    s.reply(REVERSED).unwrap();
+    let first = s.reply(BOB).unwrap();
+    assert_eq!(first.kind, Kind::Clarify);
+    assert_eq!(first.readings.len(), 2);
+    let turns = s.history().iter().map(String::as_str).collect::<Vec<_>>();
+    for r in &first.readings {
+        let [a, b] = &r.answer.both;
+        assert_ne!(a.amount, b.amount);
+        assert_eq!(a.amount.text(&turns), Some("twenty-one"));
+        assert_eq!(b.amount.text(&turns), Some("twenty-one"));
+        assert_eq!(a.value, 84);
+        assert_eq!(b.value, 84);
+    }
+    let choice = s.reply("amber").unwrap();
+    answer(&s, &choice, "Bob", "amber", 84);
+    let follow = s.reply("And Alice?").unwrap();
+    answer(&s, &follow, "Alice", "violet", 84);
+    assert_eq!(follow.selected_by, choice.selected_by);
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn spelling_preserves_report_disagreement_and_independent_owner() {
+    let (resources, predicates) = resources();
+    for rate in [
+        "Trade 5 tickets for 15 points.",
+        "Trade five tickets for fifteen points.",
+    ] {
+        for (amounts, explicit, envelope) in [
+            (
+                "A wallet contains 10 tickets and an envelope contains 25 tickets.",
+                true,
+                75,
+            ),
+            (
+                "A wallet contains ten tickets and an envelope contains twenty-five tickets.",
+                true,
+                75,
+            ),
+            (
+                "A wallet contains ten tickets and an envelope contains twenty-six tickets.",
+                true,
+                78,
+            ),
+            (
+                "A wallet contains ten tickets and an envelope contains twenty-five.",
+                false,
+                75,
+            ),
+            (
+                "A wallet contains 10 tickets and an envelope contains 25.",
+                false,
+                75,
+            ),
+        ] {
+            for reports in [
+                [
+                    "Lina says Arlo has the wallet.",
+                    "Noor says Arlo has the envelope.",
+                ],
+                [
+                    "Noor says Arlo has the envelope.",
+                    "Lina says Arlo has the wallet.",
+                ],
+            ] {
+                for (source, label, value) in
+                    [("Lina.", "wallet", 30), ("Noor.", "envelope", envelope)]
+                {
+                    let lines = [
+                        rate,
+                        amounts,
+                        "Arlo has the wallet and Celia has the envelope.",
+                        "How many points can Arlo collect?",
+                        reports[0],
+                        reports[1],
+                        "How many points can Arlo collect?",
+                        source,
+                        "How many points does Arlo get?",
+                        "How many points does Celia get?",
+                    ];
+                    let mut s = Session::new(&resources, &predicates);
+                    let mut replay = Session::new(&resources, &predicates);
+                    let mut replies = Vec::new();
+                    for line in lines {
+                        let reply = s.reply(line).unwrap();
+                        assert_eq!(reply, replay.reply(line).unwrap());
+                        assert!(reply.json().contains(r#""writes":0"#));
+                        replies.push(reply);
+                    }
+                    assert_eq!(s.history(), replay.history());
+                    if explicit {
+                        answer(&s, &replies[3], "Arlo", "wallet", 30);
+                        assert_eq!(replies[6].kind, Kind::Clarify);
+                        assert_eq!(replies[6].readings.len(), 2);
+                        assert!(replies[6].selected_by.is_none());
+                        answer(&s, &replies[7], "Arlo", label, value);
+                        answer(&s, &replies[8], "Arlo", label, value);
+                        let citation = replies[8].selected_by.unwrap();
+                        assert_eq!(citation.turn, 7);
+                        assert_eq!(citation.text(&lines), Some(source.trim_end_matches('.')));
+                        assert_eq!(replies[7].selected_by, Some(citation));
+                        assert_eq!(
+                            replies[8].readings[0]
+                                .claim
+                                .as_ref()
+                                .unwrap()
+                                .speaker
+                                .unwrap()
+                                .text(&lines),
+                            Some(source.trim_end_matches('.'))
+                        );
+                        answer(&s, &replies[9], "Celia", "envelope", envelope);
+                        assert!(replies[9].selected_by.is_none());
+                    } else {
+                        for i in [3, 6, 7, 8, 9] {
+                            assert_ne!(replies[i].kind, Kind::Answer, "{lines:?}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn incomplete_or_modified_written_quantities_are_not_reinterpreted() {
+    let (resources, predicates) = resources();
+    let rate = "Three crates yield twelve cups.";
+    let amounts = "Amber holds six crates and violet holds twenty-one crates.";
+    for bad in [
+        "Amber holds six hundred crates and violet holds twenty-one crates.",
+        "Amber holds six crates and violet holds twenty one crates.",
+        "Amber holds six crates and violet holds twenty-eleven crates.",
+        "Amber holds six crates and violet holds twenty-1 crates.",
+        "Amber holds -six crates and violet holds twenty-one crates.",
+        "Amber holds +six crates and violet holds twenty-one crates.",
+        "Amber holds minus six crates and violet holds twenty-one crates.",
+        "Amber holds six and a half crates and violet holds twenty-one crates.",
+        "Amber holds six point five crates and violet holds twenty-one crates.",
+        "Amber holds six crates and violet holds twenty-one crates and green holds nine crates.",
+        "Amber holds about six crates and violet holds twenty-one crates.",
+        "Amber might hold six crates and violet holds twenty-one crates.",
+        "Amber does not hold six crates and violet holds twenty-one crates.",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        for line in [rate, bad, OWNERS] {
+            s.reply(line).unwrap();
+        }
+        for q in [BOB, "And Alice?"] {
+            let result = s.reply(q).unwrap();
+            assert_ne!(result.kind, Kind::Answer, "{bad}: {q}");
+            assert!(result.json().contains(r#""writes":0"#));
+        }
+    }
+    for bad in [
+        "Three crates yield twelve and a half cups.",
+        "-Three crates yield twelve cups.",
+        "Three crates may yield twelve cups.",
+        "Three crates do not yield twelve cups.",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        for line in [bad, amounts, OWNERS] {
+            s.reply(line).unwrap();
+        }
+        assert_ne!(s.reply(BOB).unwrap().kind, Kind::Answer, "{bad}");
+    }
+    for bad in [
+        "How many cups can Bob receive from two crates?",
+        "How many cups can Bob receive from twenty-one crates?",
+        "How many cups can Bob destroy?",
+        "How many cups can Bob not receive?",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, rate, amounts, OWNERS);
+        let initial = s.reply(BOB).unwrap();
+        answer(&s, &initial, "Bob", "violet", 84);
+        let refused = s.reply(bad).unwrap();
+        assert_ne!(refused.kind, Kind::Answer, "{bad}");
+        assert!(refused.json().contains(r#""writes":0"#));
+        assert_ne!(s.reply("And Alice?").unwrap().kind, Kind::Answer, "{bad}");
+    }
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn spelling_cannot_hide_scope_or_turn_location_into_price() {
+    let (resources, predicates) = resources();
+    let rate = "Three crates yield twelve cups.";
+    let amounts = "Amber holds six crates and violet holds twenty-one crates.";
+    for (r, m, o) in [
+        (
+            rate,
+            r#"Amber holds six crates and "violet holds twenty-one crates"."#,
+            OWNERS,
+        ),
+        (
+            rate,
+            "Amber holds six crates? Violet holds twenty-one crates.",
+            OWNERS,
+        ),
+        (
+            rate,
+            "Amber holds six crates / violet holds twenty-one crates.",
+            OWNERS,
+        ),
+        (
+            rate,
+            "Amber holds six crates or violet holds twenty-one crates.",
+            OWNERS,
+        ),
+        (rate, amounts, "Alice has amber or Bob has violet."),
+        (RATE, AMOUNTS, "Alice has amber or Bob has violet."),
+        (rate, amounts, "Alice has amber if Bob has violet."),
+        ("Trade three crates beside twelve cups.", amounts, OWNERS),
+        ("Trade three crates with twelve cups.", amounts, OWNERS),
+        ("Trade three crates for twelve cups?", amounts, OWNERS),
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        for line in [r, m, o] {
+            s.reply(line).unwrap();
+        }
+        for q in [ALICE, BOB] {
+            assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{r} {m} {o}");
+        }
+    }
+    let mut s = Session::new(&resources, &predicates);
+    introduce(
+        &mut s,
+        rate,
+        "Amber holds six crates. Violet holds twenty-one crates.",
+        OWNERS,
+    );
+    let reply = s.reply(BOB).unwrap();
+    answer(&s, &reply, "Bob", "Violet", 84);
 }

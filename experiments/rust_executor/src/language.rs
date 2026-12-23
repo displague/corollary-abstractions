@@ -66,6 +66,12 @@ impl Resources {
     pub(crate) fn complement(&self, token: &Token) -> Option<usize> {
         self.cues.complement(&token.key)
     }
+    pub(crate) fn price(&self, token: &Token) -> Option<usize> {
+        self.cues.price(&token.key)
+    }
+    pub(crate) fn coordinated(&self, token: &Token) -> bool {
+        self.cues.coordination(&token.key).is_some()
+    }
     pub(crate) fn connector(&self, token: &Token) -> Option<usize> {
         self.cues.connector(&token.key)
     }
@@ -105,6 +111,13 @@ pub struct Transcript<'a> {
 
 impl<'a> Transcript<'a> {
     pub fn new(turns: &'a [&'a str]) -> Self {
+        Self::using(turns, tokenize)
+    }
+
+    pub(crate) fn using(
+        turns: &'a [&'a str],
+        tokenize: impl Fn(usize, &str) -> Vec<Token>,
+    ) -> Self {
         let mut tokens = Vec::new();
         let mut by_key = BTreeMap::<String, Vec<usize>>::new();
         let mut by_span = BTreeMap::new();
@@ -124,6 +137,17 @@ impl<'a> Transcript<'a> {
             by_key,
             by_span,
         }
+    }
+    pub(crate) fn quantity(&self, s: Span) -> Option<u64> {
+        let t = self.at(s)?;
+        if !t.digit {
+            return None;
+        }
+        t.key.parse().ok()
+    }
+
+    pub(crate) fn raw(&self, turn: usize) -> Option<&'a str> {
+        self.turns.get(turn).copied()
     }
     pub fn tokens(&self) -> &[Token] {
         &self.tokens

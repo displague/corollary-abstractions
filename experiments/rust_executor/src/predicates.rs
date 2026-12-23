@@ -60,6 +60,7 @@ pub(crate) const CONTRAST: &[&str] = &[
 ];
 
 pub struct Predicates {
+    pub(crate) numbers: crate::cardinals::Lexicon,
     nominal: BTreeMap<String, Vec<&'static str>>,
     entries: BTreeMap<String, Vec<u32>>,
     parents: BTreeMap<u32, Vec<u32>>,
@@ -67,8 +68,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 2_823_985;
-        const PIN: u64 = 0x39cef79b5d540eb6;
+        const BYTES: u64 = 2_827_320;
+        const PIN: u64 = 0x91f5aefc043b3765;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -80,11 +81,16 @@ impl Predicates {
         if fingerprint(raw.as_bytes()) != PIN {
             return Err("lexical projection changed");
         }
+        let mut numbers = crate::cardinals::Lexicon::default();
         let mut nominal = BTreeMap::new();
         let mut entries = BTreeMap::new();
         let mut parents = BTreeMap::new();
         for row in raw.lines() {
             let (word, id) = row.split_once('\t').ok_or("bad row")?;
+            if let Some(pair) = word.strip_prefix('=') {
+                numbers.register(pair, id)?;
+                continue;
+            }
             if !id.ends_with("-v") {
                 if let Some(&code) = [ACCOUNT, CONTAINER, ACCURACY, CONTRAST]
                     .into_iter()
@@ -129,6 +135,7 @@ impl Predicates {
             }
         }
         Ok(Self {
+            numbers,
             entries,
             parents,
             nominal,
@@ -217,7 +224,11 @@ impl Predicates {
             return None;
         }
         let predicate = match &tokens[i + 2..j] {
-            [adp] if i > 0 && predominant(resources, adp, &[Upos::Adp]) => {
+            [adp]
+                if i > 0
+                    && predominant(resources, adp, &[Upos::Adp])
+                    && resources.price(adp).is_some() =>
+            {
                 self.sense(&tokens[i - 1], &[&[2262178]])?
             }
             [verb] => self.sense(verb, &[PRODUCE, COMPLETE, EQUAL, TRADE])?,
@@ -229,8 +240,43 @@ impl Predicates {
         Some((divisor.span, output.span, predicate))
     }
 
-    pub(crate) fn starts_calculation(&self, tokens: &[Token], resources: &Resources) -> bool {
-        self.rate(tokens, resources).is_some()
+    pub(crate) fn starts_calculation(
+        &self,
+        tokens: &[Token],
+        raw: &str,
+        resources: &Resources,
+    ) -> bool {
+        let Some((a, b, link)) = self.rate(tokens, resources) else {
+            return false;
+        };
+        let written = [a, b]
+            .iter()
+            .any(|s| raw.chars().nth(s.start).is_some_and(char::is_alphabetic));
+        !written || Self::complete_rate(tokens, a, b, link, resources)
+    }
+
+    // Use the same coverage check before claiming the prompt as at review.
+    fn complete_rate(
+        tokens: &[Token],
+        a: Span,
+        b: Span,
+        link: Witness,
+        resources: &Resources,
+    ) -> bool {
+        let Some(i) = tokens.iter().position(|t| t.span == a) else {
+            return false;
+        };
+        let Some(j) = tokens.iter().position(|t| t.span == b) else {
+            return false;
+        };
+        tokens.iter().enumerate().all(|(k, t)| {
+            [i, i + 1, j, j + 1].contains(&k)
+                || t.span == link.span
+                || (link.span.end <= a.start
+                    && k > i + 1
+                    && k < j
+                    && predominant(resources, t, &[Upos::Adp]))
+        })
     }
 
     /// Require the predicate connecting each pair to be independently attested.
@@ -280,6 +326,101 @@ impl Predicates {
             proof.push(self.link(history, resources, a.mark, a.amount, &[CONTAIN, CUSTODY])?);
             if let Some((alias, mark)) = a.lesson {
                 proof.push(self.link(history, resources, alias, mark, &[DENOTE, EQUAL])?);
+            }
+        }
+        // A disjunction between ownership clauses cannot supply two
+        // premises. Preserve punctuation that was lost in tokenization.
+        let [left, right] = &answer.both;
+        // The noun following a label can be an attested shared
+        // head, e.g. two differently qualified envelopes.
+        let common_head = |t: &Token| {
+            scene.amounts.left.iter().all(|mark| {
+                source
+                    .iter()
+                    .find(|u| u.span.turn == mark.turn && u.span.start >= mark.end)
+                    .is_some_and(|next| next.key == t.key)
+            })
+        };
+        for (end, start) in [
+            (left.reference, right.person),
+            (scene.measured_units[0], scene.amounts.left[1]),
+        ] {
+            if end.turn == start.turn && end.end <= start.start {
+                let gap = history.text(Span {
+                    turn: end.turn,
+                    start: end.end,
+                    end: start.start,
+                })?;
+                let mut join = source.iter().filter(|t| {
+                    t.span.turn == end.turn && t.span.start >= end.end && t.span.end <= start.start
+                });
+                if join
+                    .any(|t| !resources.article(t) && !resources.coordinated(t) && !common_head(t))
+                    || gap.chars().any(|c| {
+                        !c.is_alphanumeric() && !c.is_whitespace() && !matches!(c, ',' | ';' | '.')
+                    })
+                {
+                    return None;
+                }
+            }
+        }
+        // Extra modifiers can change a nominal number. A lexical match
+        // cannot license an unconsumed qualification or an internal question.
+        if [
+            scene.divisor,
+            scene.output,
+            scene.amounts.right[0],
+            scene.amounts.right[1],
+        ]
+        .iter()
+        .any(|&s| {
+            history
+                .text(s)
+                .is_some_and(|raw| self.numbers.lookup(raw).is_some())
+        }) {
+            if !Self::complete_rate(&source[start..end], divisor, output, rate, resources) {
+                return None;
+            }
+            for turn in [scene.divisor.turn, left.amount.turn, left.person.turn] {
+                let raw = history.raw(turn)?;
+                if raw.chars().enumerate().any(|(i, c)| {
+                    !c.is_alphanumeric()
+                        && !c.is_whitespace()
+                        && !matches!(c, '.' | ',' | ';')
+                        && !(c == '-'
+                            && source.iter().any(|t| {
+                                t.digit && t.span.turn == turn && t.span.start < i && i < t.span.end
+                            }))
+                }) {
+                    return None;
+                }
+            }
+            for t in source.iter().filter(|t| t.span.turn == left.amount.turn) {
+                let at = t.span;
+                if answer
+                    .both
+                    .iter()
+                    .any(|a| [a.amount, a.mark, a.measured_unit].contains(&at))
+                    || proof.iter().any(|w| w.span == at)
+                {
+                    continue;
+                }
+                if !resources.coordinated(t)
+                    && !common_head(t)
+                    && !(resources.article(t)
+                        && answer.both.iter().any(|a| {
+                            a.mark.start >= at.end
+                                && history
+                                    .text(Span {
+                                        turn: at.turn,
+                                        start: at.end,
+                                        end: a.mark.start,
+                                    })
+                                    .is_some_and(|x| x.trim().is_empty())
+                        }))
+                {
+                    return None;
+                }
             }
         }
         // A different operation on the same named object needs separate evidence.

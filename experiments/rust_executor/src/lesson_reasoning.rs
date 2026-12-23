@@ -176,6 +176,7 @@ fn evaluate(
     turns: &[&str],
     links: &[(Relation, Pair)],
     plan: &Branch<Map>,
+    quantity: &dyn Fn(Span) -> Option<u64>,
 ) -> Result<Answer, usize> {
     let mut own = None;
     let mut measure = None;
@@ -193,11 +194,7 @@ fn evaluate(
     let (o, owner) = own.ok_or(0usize)?;
     let (m, measured) = measure.ok_or(0usize)?;
     let who = find(turns, scene.target, scene.owners.left).ok_or(o)?;
-    let literal = |span: Span| {
-        span.text(turns)
-            .and_then(|w| w.parse::<u64>().ok())
-            .ok_or(m)
-    };
+    let literal = |span| quantity(span).ok_or(m);
     let divisor = literal(scene.divisor)?;
     let output = literal(scene.output)?;
     if !same(turns, scene.source, scene.answer_unit) {
@@ -247,6 +244,16 @@ fn evaluate(
 pub type Review = adjudication::Review<Map, Span, Answer>;
 
 pub fn answer(scene: &Scene, turns: &[&str], pool: &Pool, budget: usize) -> Review {
+    answer_using(scene, turns, pool, budget, &|s| s.text(turns)?.parse().ok())
+}
+
+pub(crate) fn answer_using(
+    scene: &Scene,
+    turns: &[&str],
+    pool: &Pool,
+    budget: usize,
+    quantity: &dyn Fn(Span) -> Option<u64>,
+) -> Review {
     adjudication::bounded_with_evidence(
         &pool.readings,
         &pool.plans,
@@ -255,7 +262,7 @@ pub fn answer(scene: &Scene, turns: &[&str], pool: &Pool, budget: usize) -> Revi
             nodes: 256,
             requests: budget,
         },
-        |plan| evaluate(scene, turns, &pool.links, plan),
+        |plan| evaluate(scene, turns, &pool.links, plan, quantity),
         |at, b| inspect(at, b, pool.links[at].1),
         |binding, revision| {
             let mut cited = revision.evidence.clone();
@@ -309,7 +316,11 @@ pub fn ordered(scene: &Scene, turns: &[&str], pool: &Pool) -> Review {
         &bindings,
         &[branch],
         0,
-        |plan| evaluate(scene, turns, &pool.links, plan),
+        |plan| {
+            evaluate(scene, turns, &pool.links, plan, &|s| {
+                s.text(turns)?.parse().ok()
+            })
+        },
         |_, _| None,
     )
 }

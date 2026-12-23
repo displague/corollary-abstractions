@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v3.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v4.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "e4edca5fb859927b0b51ecfd031c022acaac773fd37785901431234ad5938612"
-LEXICON_SIZE = 2_823_985
+LEXICON_PIN = "1625ffeb351549737ae6da4f781c8035c8a83fb544b4ce45d6cdd46784412c71"
+LEXICON_SIZE = 2_827_320
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -81,6 +81,9 @@ def _project_lexicon():
         synsets = set()
         for name in (*lex.DOMAINS, "adj.all", "noun.communication", "noun.artifact"):
             for sense, entry in json.loads(archive.read(name + ".json")).items():
+                if name == "adj.all":
+                    head = entry["members"][0].lower()
+                    rows.update((f"={head}={w}", sense) for w in entry["members"] if w.isdecimal())
                 if name not in lex.DOMAINS:
                     rows.update((w.lower(), sense) for w in entry["members"] if w.isalpha())
                     continue

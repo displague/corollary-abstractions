@@ -129,7 +129,13 @@ impl Reading {
         claims: Option<&[Claim; 2]>,
     ) -> Option<Self> {
         let prepared = Prepared::new(scene, text)?;
-        let review = prepared.answer(prepared.proposals().links.len());
+        let review = crate::lesson_reasoning::answer_using(
+            scene,
+            text,
+            prepared.proposals(),
+            prepared.proposals().links.len(),
+            &|s| history.quantity(s),
+        );
         if after_review(None, &review).is_some() || !review.pending.is_empty() {
             return None;
         }
@@ -237,6 +243,8 @@ pub struct Reply {
     pub selected_by: Option<Span>,
     pub temporary: bool,
     pub cue_line: Option<usize>,
+    /// Original spelling span, positive integer and OEWN satellite adjective.
+    pub numerals: Vec<(Span, u64, u32)>,
 }
 
 impl Reply {
@@ -249,6 +257,7 @@ impl Reply {
             selected_by: None,
             temporary: false,
             cue_line: None,
+            numerals: vec![],
         }
     }
     fn defer() -> Self {
@@ -298,6 +307,17 @@ impl Reply {
         fn span(s: Span) -> String {
             format!("[{},{},{}]", s.turn, s.start, s.end)
         }
+        let numerals = if self.numerals.is_empty() {
+            String::new()
+        } else {
+            let members = self
+                .numerals
+                .iter()
+                .map(|&(s, n, id)| format!(r#"[{},{n},"{id:08}-s"]"#, span(s)))
+                .collect::<Vec<_>>()
+                .join(",");
+            format!(r#","numerals":[{members}]"#)
+        };
         let mut branches = Vec::new();
         for r in &self.readings {
             let citations = r
@@ -386,14 +406,15 @@ impl Reply {
             concat!(
                 r#"{{"engine":"rust/session/1","#,
                 r#""conditional":{},"state":"{:016x}","writes":0,"temporary":{},"cue_line":{},"#,
-                r#""selected_by":{},"readings":[{}]}}"#
+                r#""selected_by":{},"readings":[{}]{}}}"#
             ),
             self.kind == Kind::Answer,
             self.state,
             self.temporary,
             self.cue_line.map_or("null".into(), |i| i.to_string()),
             self.selected_by.map_or("null".into(), span),
-            branches.join(",")
+            branches.join(","),
+            numerals
         )
     }
 }
@@ -510,12 +531,21 @@ impl<'a> Session<'a> {
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
         }
+        if let Some(reading) = reply.readings.first() {
+            let s = &reading.scene;
+            let raw = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+            for at in [s.divisor, s.output, s.amounts.right[0], s.amounts.right[1]] {
+                if let Some((n, id)) = at.text(&raw).and_then(|w| self.lexicon.numbers.lookup(w)) {
+                    reply.numerals.push((at, n, id));
+                }
+            }
+        }
         reply.state = fingerprint(state.as_bytes());
         Ok(reply)
     }
 
     fn process(&mut self, turn: usize, raw: &str) -> Reply {
-        let tokens = tokenize(turn, raw);
+        let tokens = self.lexicon.numbers.tokens(turn, raw);
         let question = raw.trim_end().ends_with('?');
         if let Some(dispute) = self.pending.take() {
             let scoped = dispute.readings[0].claim.is_some();
@@ -628,11 +658,16 @@ impl<'a> Session<'a> {
                 )
             })
         });
-        let paired = self.lexicon.starts_calculation(&tokens, self.resources)
+        let paired = self
+            .lexicon
+            .starts_calculation(&tokens, raw, self.resources)
             && !input::unsupported_literal(raw);
         let context = self.reports.iter().any(|&i| {
-            self.lexicon
-                .starts_calculation(&tokenize(i, &self.turns[i]), self.resources)
+            self.lexicon.starts_calculation(
+                &self.lexicon.numbers.tokens(i, &self.turns[i]),
+                &self.turns[i],
+                self.resources,
+            )
         });
         let overlaps = self.reports.iter().any(|&i| {
             tokenize(i, &self.turns[i])
@@ -760,10 +795,14 @@ impl<'a> Session<'a> {
         turns[question] = &self.turns[question];
         if input::unsupported_literal(turns[question])
             || turns[question].chars().any(char::is_numeric)
+            || self
+                .lexicon
+                .numbers
+                .mentions_number(&tokenize(question, turns[question]))
         {
             return Reply::defer();
         }
-        let history = Transcript::new(&turns);
+        let history = Transcript::using(&turns, |i, t| self.lexicon.numbers.tokens(i, t));
         if history.tokens().len() > 192 || turns.iter().any(|s| tokenize(0, s).len() > 40) {
             return Reply::defer();
         }
@@ -792,15 +831,19 @@ impl<'a> Session<'a> {
             }
         }
         let mut proposals = Vec::new();
-        let main = input::filtered(
-            &frame,
-            Filter {
-                ignore: &|_| false,
-                owner_ok: &|_, _| true,
-                targeted: false,
-            },
-            &mut proposals,
-        );
+        let extract = |source: &[&str], options: &mut Vec<Scene>| {
+            input::filtered_using(
+                source,
+                Filter {
+                    ignore: &|_| false,
+                    owner_ok: &|_, _| true,
+                    targeted: false,
+                },
+                options,
+                |i, t| self.lexicon.numbers.tokens(i, t),
+            )
+        };
+        let main = extract(&frame, &mut proposals);
         if proposals.is_empty() {
             if let Err(Gap::Missing(s)) = main {
                 if let Some(word) = s.text(&turns) {
@@ -827,10 +870,10 @@ impl<'a> Session<'a> {
                     branch[other] = "";
                 }
             }
-            let Ok(prepared) = Prepared::parse(&branch) else {
+            let Ok(candidate) = extract(&branch, &mut Vec::new()) else {
                 return Reply::defer();
             };
-            let scene = prepared.scene();
+            let scene = &candidate;
             if scene.owners.left[0].turn != report || !proposals.contains(scene) {
                 return Reply::defer();
             }
@@ -952,7 +995,7 @@ impl<'a> Session<'a> {
         if readings.len() != 1 {
             return Reply::defer();
         }
-        Self::render(&turns, readings, selected_by, temporary)
+        self.render(&turns, readings, selected_by, temporary)
     }
 
     fn constrain(&self, readings: &mut Vec<Reading>) -> Option<Span> {
@@ -979,7 +1022,7 @@ impl<'a> Session<'a> {
             .left
             .map(|s| s.text(&turns).unwrap().to_lowercase());
         let tokens = tokenize(at, turns[at]);
-        if tokens.len() > 5 {
+        if tokens.len() > 5 || self.lexicon.numbers.mentions_number(&tokens) {
             return None;
         }
         let mut new_target = None;
@@ -1002,7 +1045,7 @@ impl<'a> Session<'a> {
             return None;
         }
         scene.target = new_target?;
-        let history = Transcript::new(&turns);
+        let history = Transcript::using(&turns, |i, t| self.lexicon.numbers.tokens(i, t));
         let claims = self.claims(&history, at);
         let reading = Reading::check(
             &scene,
@@ -1018,12 +1061,13 @@ impl<'a> Session<'a> {
             if readings.len() != 1 {
                 return None;
             }
-            return Some(Self::render(&turns, readings, selected_by, None));
+            return Some(self.render(&turns, readings, selected_by, None));
         }
-        Some(Self::render(&turns, vec![reading], selection, None))
+        Some(self.render(&turns, vec![reading], selection, None))
     }
 
     fn render(
+        &self,
         turns: &[&str],
         readings: Vec<Reading>,
         selected_by: Option<Span>,
@@ -1032,15 +1076,21 @@ impl<'a> Session<'a> {
         let r = &readings[0];
         let a = r.selected();
         let word = |s: Span| s.text(turns).unwrap();
+        let number = |s: Span| {
+            self.lexicon
+                .numbers
+                .lookup(word(s))
+                .map_or_else(|| word(s).to_owned(), |(n, _)| n.to_string())
+        };
         let explanation = format!(
             "If {} has {} ({} {}), then {} × {} ÷ {} gives {} {}. I used turns {}.",
             word(a.person),
             word(a.reference),
             word(a.amount),
             word(a.measured_unit),
-            word(a.amount),
-            word(r.scene.output),
-            word(r.scene.divisor),
+            number(a.amount),
+            number(r.scene.output),
+            number(r.scene.divisor),
             a.value,
             word(r.scene.source),
             r.sources()

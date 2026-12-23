@@ -4,6 +4,7 @@ mod adapters;
 mod adjudication;
 mod agenda;
 mod attribution;
+mod cardinals;
 mod conditional;
 mod conversion;
 #[cfg(test)]

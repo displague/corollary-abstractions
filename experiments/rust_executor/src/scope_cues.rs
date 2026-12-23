@@ -37,6 +37,7 @@ pub struct Cues {
     possessors: BTreeMap<String, Counts>,
     complements: BTreeMap<String, Counts>,
     coordinate: BTreeMap<String, Counts>,
+    prices: BTreeMap<String, Counts>,
     adjunct_after_comma: BTreeMap<String, Counts>,
     negatives: BTreeMap<String, Counts>,
     first_subjects: BTreeMap<String, Counts>,
@@ -65,6 +66,26 @@ impl Cues {
         let mut comma = false;
         for (line, r) in rows {
             comma |= r[1] == ",";
+            // A quantified currency oblique with an earlier direct
+            // object. Keep one vote per sentence and the source line.
+            if r[3] == "ADP" && r[7] == "case" {
+                if let Some(amount) = find(r[6]) {
+                    if amount[4] == "$"
+                        && amount[7] == "obl"
+                        && rows
+                            .iter()
+                            .any(|(n, t)| n < line && t[7] == "obj" && t[6] == amount[6])
+                        && rows
+                            .iter()
+                            .any(|(_, t)| t[7] == "nummod" && t[6] == amount[0])
+                    {
+                        self.prices
+                            .entry(r[2].to_lowercase())
+                            .or_default()
+                            .add(sentence, *line, true);
+                    }
+                }
+            }
             if !matches!(r[7], "mark" | "cc") {
                 continue;
             }
@@ -294,10 +315,22 @@ impl Cues {
         }
         counts.witnessed_usage()
     }
+    pub(crate) fn price(&self, word: &str) -> Option<usize> {
+        let hits = &self.prices.get(word)?.examples;
+        let total = self
+            .prices
+            .values()
+            .map(|s| s.examples.len())
+            .sum::<usize>();
+        (hits.len() >= 2 && hits.len() * 2 > total).then(|| *hits.first_key_value().unwrap().1)
+    }
+    pub(crate) fn coordination(&self, word: &str) -> Option<usize> {
+        self.coordinate.get(word)?.witnessed_usage()
+    }
     /// A marker used for complements cannot independently license an adjunct
     /// boundary. The comma witness describes corpus usage, not a parse here.
     pub(crate) fn connector(&self, word: &str) -> Option<usize> {
-        if let Some(line) = self.coordinate.get(word).and_then(Counts::witnessed_usage) {
+        if let Some(line) = self.coordination(word) {
             return Some(line);
         }
         if !self.complements.get(word)?.examples.is_empty() {

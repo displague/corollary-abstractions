@@ -566,7 +566,7 @@ pub(crate) fn alternatives(
         let mut a = base.answer.both[matched].clone();
         a.person = claim.owner;
         a.reference = claim.object;
-        let num = |s| h.text(s)?.parse::<u64>().ok();
+        let num = |s| h.quantity(s);
         let n = num(a.amount)?;
         let output = num(base.scene.output)?;
         let divisor = num(base.scene.divisor)?;

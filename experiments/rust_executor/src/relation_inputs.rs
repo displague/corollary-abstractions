@@ -336,6 +336,15 @@ pub fn filtered(
     filter: Filter<'_>,
     proposed: &mut Vec<Scene>,
 ) -> Result<Scene, Gap> {
+    filtered_using(turns, filter, proposed, tokenize)
+}
+
+pub(crate) fn filtered_using(
+    turns: &[&str],
+    filter: Filter<'_>,
+    proposed: &mut Vec<Scene>,
+    tokenize: impl Fn(usize, &str) -> Vec<Token>,
+) -> Result<Scene, Gap> {
     let ignore = filter.ignore;
     const MAX_TURNS: usize = 12;
     const MAX_TURN_SCALARS: usize = 4096;
