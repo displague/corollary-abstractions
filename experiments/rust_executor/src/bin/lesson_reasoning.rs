@@ -4,16 +4,32 @@
 mod adjudication;
 #[path = "../conditional.rs"]
 mod conditional;
+#[path = "../conversion.rs"]
+mod conversion;
+#[cfg(test)]
+#[path = "../conversion_check.rs"]
+mod conversion_check;
 #[path = "../grammar.rs"]
 mod grammar;
 #[path = "../lesson_reasoning.rs"]
 mod lesson_reasoning;
+#[path = "../mixed_inputs.rs"]
+mod mixed_inputs;
+#[path = "../mixed_reasoning.rs"]
+mod mixed_reasoning;
+#[path = "../mixed_worker.rs"]
+mod mixed_worker;
 #[path = "../relation_inputs.rs"]
 mod relation_inputs;
 #[path = "../role_suggestions.rs"]
 mod role_suggestions;
+#[path = "../scope_cues.rs"]
+mod scope_cues;
+#[path = "../unit_lexicon.rs"]
+mod unit_lexicon;
 use lesson_reasoning::{Pool, Review};
-use relation_inputs::{Gap, Scene, Span};
+use relation_inputs::{Gap, Scene, Span, Token};
+use role_suggestions::Evidence;
 use std::io::{self, BufRead};
 use std::time::Instant;
 
@@ -239,6 +255,9 @@ fn render(
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["mixed"] {
+        return mixed_worker::run();
+    }
     if args == ["roles"] {
         return role_suggestions::run();
     }

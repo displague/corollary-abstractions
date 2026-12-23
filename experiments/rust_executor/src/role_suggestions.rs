@@ -10,9 +10,9 @@ use super::{
 use std::collections::BTreeMap;
 use std::io::{self, BufRead};
 
-type Evidence = BTreeMap<Span, u8>;
+pub(crate) type Evidence = BTreeMap<Span, u8>;
 
-fn decode(turns: &[&str], header: &str) -> Option<Evidence> {
+pub(crate) fn decode(turns: &[&str], header: &str) -> Option<Evidence> {
     let mut scores = Evidence::new();
     if header.is_empty() {
         return Some(scores);

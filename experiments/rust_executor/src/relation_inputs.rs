@@ -52,15 +52,15 @@ pub enum Gap {
 }
 
 #[derive(Debug)]
-struct Token {
-    span: Span,
-    key: String,
-    word: bool,
-    digit: bool,
-    titlecase: bool,
+pub(crate) struct Token {
+    pub span: Span,
+    pub key: String,
+    pub word: bool,
+    pub digit: bool,
+    pub titlecase: bool,
 }
 
-fn tokenize(turn: usize, text: &str) -> Vec<Token> {
+pub(crate) fn tokenize(turn: usize, text: &str) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut start = None;
     for (scalar, (byte, character)) in text
@@ -96,7 +96,7 @@ fn tokenize(turn: usize, text: &str) -> Vec<Token> {
 
 // This reader promises positive unsigned integers only. Token splitting
 // must not silently reinterpret signed, grouped or fractional quantities.
-fn unsupported_literal(text: &str) -> bool {
+pub(crate) fn unsupported_literal(text: &str) -> bool {
     // Require a bare unsigned token and whitespace before the unit.
     // Check the next nonspace character too, so a separated sign or
     // magnitude suffix cannot vanish during tokenization.

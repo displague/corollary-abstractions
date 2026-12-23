@@ -1,0 +1,127 @@
+//! Train-only, source-addressed grammatical cues. Absence of a cue never licenses a write.
+use std::collections::BTreeMap;
+
+#[derive(Default)]
+struct Counts {
+    seen: usize,
+    examples: BTreeMap<usize, usize>,
+}
+
+impl Counts {
+    fn add(&mut self, sentence: usize, line: usize, supports: bool) {
+        self.seen += 1;
+        if supports {
+            self.examples.entry(sentence).or_insert(line);
+        }
+    }
+
+    fn witness(&self) -> Option<usize> {
+        (self.examples.len() >= 8 && self.examples.len() * 2 >= self.seen)
+            .then(|| *self.examples.first_key_value().unwrap().1)
+    }
+}
+
+#[derive(Default)]
+pub struct Cues {
+    caution: BTreeMap<String, Counts>,
+    singular: BTreeMap<String, Counts>,
+}
+
+impl Cues {
+    /// Call after the pinned EWT loader has verified the bytes.
+    pub fn train(text: &str) -> Self {
+        let mut result = Self::default();
+        let mut sentence = 0;
+        let heads: Vec<_> = text
+            .split("\n\n")
+            .map(|block| {
+                block
+                    .lines()
+                    .filter_map(|line| {
+                        if line.starts_with('#') {
+                            return None;
+                        }
+                        let fields: Vec<_> = line.split('\t').collect();
+                        if fields.len() != 10 || fields[3] != "NOUN" {
+                            return None;
+                        }
+                        Some((fields[0], fields[5].split('|').any(|x| x == "Number=Sing")))
+                    })
+                    .collect::<BTreeMap<_, _>>()
+            })
+            .collect();
+        let mut block = 0;
+        for (i, line) in text.lines().enumerate() {
+            if line.starts_with("# sent_id = ") {
+                sentence = i + 1;
+            }
+            if line.is_empty() {
+                block += 1;
+                continue;
+            }
+            if line.starts_with('#') {
+                continue;
+            }
+            let fields: Vec<_> = line.split('\t').collect();
+            if fields.len() != 10 || fields[0].parse::<usize>().is_err() {
+                continue;
+            }
+            let form = fields[1].to_lowercase();
+            let cautious = fields[3] == "SCONJ"
+                || fields[4] == "MD"
+                || fields[5]
+                    .split('|')
+                    .any(|x| matches!(x, "Polarity=Neg" | "PronType=Neg"));
+            result
+                .caution
+                .entry(form.clone())
+                .or_default()
+                .add(sentence, i + 1, cautious);
+            // An indefinite or distributive determiner suggests a per-unit reading.
+            // Number words alone cannot establish a multiplier.
+            let candidate = fields[3] == "DET"
+                && fields[5]
+                    .split('|')
+                    .any(|x| matches!(x, "Definite=Ind" | "PronType=Tot"))
+                || fields[3] == "NUM";
+            if let Some(singular) = heads.get(block).and_then(|row| row.get(fields[6])) {
+                result.singular.entry(form).or_default().add(
+                    sentence,
+                    i + 1,
+                    candidate && *singular,
+                );
+            }
+        }
+        result
+    }
+    pub fn caution(&self, word: &str) -> Option<usize> {
+        self.caution.get(word)?.witness()
+    }
+    pub fn singular(&self, word: &str) -> Option<usize> {
+        let counts = self.singular.get(word)?;
+        if counts.examples.len() * 3 < counts.seen * 2 {
+            return None;
+        }
+        counts.witness()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn fixture(n: usize, number: &str) -> String {
+        (0..n).map(|i|format!(
+            "# sent_id = s{i}\n1\tzix\tzix\tDET\tDT\tPronType=Tot\t2\tdet\t_\t_\n2\tnorp\tnorp\tNOUN\tNN\tNumber={number}\t0\troot\t_\t_\n3\txyt\txyt\tAUX\tMD\t_\t2\taux\t_\t_\n\n")).collect()
+    }
+    #[test]
+    fn requires_independent_sentences_and_singular_heads() {
+        let c = Cues::train(&fixture(7, "Sing"));
+        assert!(c.caution("xyt").is_none() && c.singular("zix").is_none());
+        let c = Cues::train(&fixture(8, "Sing"));
+        assert_eq!(c.caution("xyt"), Some(4));
+        assert_eq!(c.singular("zix"), Some(2));
+        let c = Cues::train(&fixture(8, "Plur"));
+        assert!(c.singular("zix").is_none());
+        assert!(c.caution("norp").is_none());
+    }
+}
