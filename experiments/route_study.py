@@ -203,7 +203,7 @@ def run(previous, *, saved):
 
 def display(report):
     print("\nQuantity routes, conditional. Both owners, sources and unit required.")
-    print("study          frozen  routes  request  wrong units or bindings / wrong values / extra / questions")
+    print("study          frozen  routes  request  numeric-only hits / wrong values / extra / questions")
     for study, entry in report["evidence"].items():
         if study == "contrast":
             continue

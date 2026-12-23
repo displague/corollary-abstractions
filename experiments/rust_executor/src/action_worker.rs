@@ -46,6 +46,7 @@ fn explain(
     turns: &[&str],
     f: &Reading<Option<crate::conversion::Ratio>>,
     answer: Answer,
+    term: Option<Span>,
 ) -> String {
     let text = |s: Span| s.text(turns).unwrap();
     let c = answer[f.who];
@@ -56,14 +57,18 @@ fn explain(
         .unwrap();
     let name = text(c.person);
     let label = text(f.marks.unwrap()[pos]);
-    let unit = text(f.output.evidence);
+    let unit = text(term.unwrap_or(f.output.evidence));
     let value = c.amount;
     let mut why = format!(
         "I paired {name} with {label} in message {}. Message {} gives {} {}.",
         c.person.turn + 1,
         c.source.turn + 1,
         text(c.source),
-        text(f.amounts[pos].unit.evidence)
+        if term.is_some() && !c.uses_rate {
+            unit
+        } else {
+            text(f.amounts[pos].unit.evidence)
+        }
     );
     let condition = if c.uses_rate {
         let ratio = f.rate.expect("converted without rate");
@@ -202,14 +207,19 @@ fn render(
     ranker: &Ranker,
     independent: bool,
     request: bool,
+    edges: Option<&crate::unit_edges::EdgeReader>,
 ) -> String {
     let pool = attachment_worker::gather(turns, ranker, &k.nouns);
     let mut graph = independent.then(|| crate::routes::enumerate(turns, k, &pool));
+    // Record even the alternatives whose routes will be withheld.
+    let phrases = edges
+        .zip(graph.as_ref())
+        .map(|(reader, g)| crate::expressions::propose(turns, &g.paths, reader));
     if request && let Some(g) = &mut graph {
         g.reconsider(turns, k, &pool);
     }
     let alt = action_inputs::gather(turns, k, &pool, graph.as_ref());
-    let detail = graph
+    let mut detail = graph
         .as_ref()
         .map_or(String::new(), |g| format!(r#","routes":{}"#, g.render()));
     let rows = alt
@@ -263,7 +273,12 @@ fn render(
         (
             "null".to_owned(),
             "null".to_owned(),
-            explain(turns, &alt.frames[i].reading, rows[i].answers[2].unwrap()),
+            explain(
+                turns,
+                &alt.frames[i].reading,
+                rows[i].answers[2].unwrap(),
+                None,
+            ),
         )
     } else {
         let reason = alt.gap.unwrap_or(if rows.len() > 1 {
@@ -284,6 +299,35 @@ fn render(
         };
         (quote(reason), quote(prompt), "null".to_owned())
     };
+    if let Some(phrases) = phrases {
+        let term = graph
+            .as_ref()
+            .unwrap()
+            .selected
+            .and_then(|i| phrases[i].guarded);
+        let response = match (answer, term) {
+            (Some(i), Some(s)) => explain(
+                turns,
+                &alt.frames[i].reading,
+                rows[i].answers[2].unwrap(),
+                Some(s),
+            ),
+            _ => "null".to_owned(),
+        };
+        let prompt = if answer.is_some() && term.is_none() {
+            quote("Which exact unit is shared by the measurements and the question?")
+        } else {
+            ask.clone()
+        };
+        let items = phrases
+            .iter()
+            .map(|p| p.render())
+            .collect::<Vec<_>>()
+            .join(",");
+        detail.push_str(&format!(
+            r#","expressions":{{"paths":[{items}],"spoken":{response},"ask":{prompt}}}"#
+        ));
+    }
     let choices = selected
         .into_iter()
         .map(|(name, index)| {
@@ -312,7 +356,7 @@ fn render(
     )
 }
 
-pub fn run(independent: bool, request: bool) -> io::Result<()> {
+pub fn run(independent: bool, request: bool, expressions: bool) -> io::Result<()> {
     let corpus = std::fs::read_to_string(EWT_TRAIN_PIN.source)?;
     let grammar = Grammar::from_pinned_conllu(EWT_TRAIN_PIN, &corpus)
         .map_err(|_| io::ErrorKind::InvalidData)?;
@@ -327,6 +371,12 @@ pub fn run(independent: bool, request: bool) -> io::Result<()> {
     let bad = io::ErrorKind::InvalidInput;
     let blob = lines.next().ok_or(bad)??;
     let ranker = Ranker::frozen(&corpus, &blob).ok_or(bad)?;
+    let reader = if expressions {
+        let line = lines.next().ok_or(bad)??;
+        Some(crate::unit_edges::EdgeReader::frozen(&corpus, &line).ok_or(bad)?)
+    } else {
+        None
+    };
     for line in lines {
         let line = line?;
         let start = Instant::now();
@@ -335,7 +385,16 @@ pub fn run(independent: bool, request: bool) -> io::Result<()> {
         let turns = body.split('\t').collect::<Vec<_>>();
         let scores = decode(&turns, event).ok_or(bad)?;
         let votes = permission(licenses, turns.len() - 1).ok_or(bad)?;
-        let result = render(&turns, &scores, &votes, &k, &ranker, independent, request);
+        let result = render(
+            &turns,
+            &scores,
+            &votes,
+            &k,
+            &ranker,
+            independent,
+            request,
+            reader.as_ref(),
+        );
         println!(
             r#"{{"record":{result},"ns":{}}}"#,
             start.elapsed().as_nanos()

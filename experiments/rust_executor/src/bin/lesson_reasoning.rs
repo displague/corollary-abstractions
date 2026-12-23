@@ -20,6 +20,8 @@ mod conversion;
 #[cfg(test)]
 #[path = "../conversion_check.rs"]
 mod conversion_check;
+#[path = "../expressions.rs"]
+mod expressions;
 #[path = "../grammar.rs"]
 mod grammar;
 #[path = "../lesson_reasoning.rs"]
@@ -38,6 +40,8 @@ mod role_suggestions;
 mod routes;
 #[path = "../scope_cues.rs"]
 mod scope_cues;
+#[path = "../unit_edges.rs"]
+mod unit_edges;
 #[path = "../unit_lexicon.rs"]
 mod unit_lexicon;
 use lesson_reasoning::{Pool, Review};
@@ -268,8 +272,19 @@ fn render(
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args == ["actions"] || args == ["routes"] || args == ["request"] {
-        return action_worker::run(args != ["actions"], args == ["request"]);
+    if matches!(
+        args.first().map(String::as_str),
+        Some("train-edges" | "check-edges")
+    ) {
+        unit_edges::study(&args);
+        return Ok(());
+    }
+    if args == ["actions"] || args == ["routes"] || args == ["request"] || args == ["expressions"] {
+        return action_worker::run(
+            args != ["actions"],
+            args == ["request"] || args == ["expressions"],
+            args == ["expressions"],
+        );
     }
     if args == ["fit-heads"] {
         attachment::study(&std::fs::read(grammar::EWT_TRAIN_PIN.source)?);
