@@ -34,6 +34,7 @@ def _quantity(n, unit):
 class Session:
     def __init__(self, results):
         self.directory = results / "quantity-identity"
+        self.opening = None  # Only the qualified ordinary prompt supplies a constraint.
         self.models = None
         self.native = None
         self.links = []
@@ -154,6 +155,10 @@ class Session:
         if reading[0] == "pass":
             return None
         if reading[0] == "new":
+            if self.opening is not None and (
+                    self.opening != [target, list(text.values)]
+                    or len(text.values) != 2 + (reading[3] >= 0)):
+                return None
             new = Problem(text, reading, target)
             self.source = local_reading.source_name if local_reading else text.unit(new.source)
             self.output = local_reading.target_name if local_reading else text.unit(new.target)

@@ -2,6 +2,7 @@
 //! Both depend on the same successful session step. No I/O or legacy engine
 //! is needed to decide whether that engine may receive this turn.
 use crate::language::Resources;
+use crate::relation_inputs::Span;
 use crate::session::{Kind, Predicates, Reply, Session};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -11,7 +12,91 @@ pub enum Prompt {
     ResetBoth,
 }
 
+/// Necessary evidence for starting a new problem through the old
+/// specialist. This is not a validated numerical conclusion.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Opening {
+    pub request: Span,
+    pub amounts: Vec<(Span, u64)>,
+    pub target: usize,
+}
+
+impl Opening {
+    fn read(turn: usize, raw: &str, r: &Resources, lex: &Predicates) -> Option<Self> {
+        use crate::relation_inputs::{tokenize, unsupported_literal};
+        use crate::terms::{Witnesses, nominal};
+        if unsupported_literal(raw) || raw.contains(['"', '“', '”', '«', '»']) {
+            return None;
+        }
+        let tokens = tokenize(turn, raw);
+        let mut indices = vec![];
+        let mut amounts = vec![];
+        for (i, t) in tokens.iter().enumerate() {
+            let n = if t.digit {
+                t.key.parse::<u64>().ok()?
+            } else if let Some((n, _)) = lex
+                .numbers
+                .lookup(&t.key)
+                .or_else(|| lex.numbers.alias(&t.key))
+            {
+                n
+            } else {
+                continue;
+            };
+            if amounts.len() >= 3 || n == 0 {
+                return None;
+            }
+            indices.push(i);
+            amounts.push((t.span, n));
+        }
+        if amounts.len() < 2 {
+            return None;
+        }
+        // A question mark alone says nothing about what the user wants
+        // counted. Preserve requests without terminal punctuation.
+        let mut questions = tokens.windows(3).enumerate().filter(|(_, w)| {
+            r.cues.degrees.contains_key(&w[0].key)
+                && r.cues.question_modifiers.contains_key(&w[1].key)
+                && lex
+                    .lexical(&w[1].key, crate::predicates::QUANTITY)
+                    .is_some()
+        });
+        let (at, words) = questions.next()?;
+        if questions.next().is_some()
+            || at > 0
+                && !raw
+                    .chars()
+                    .take(words[0].span.start)
+                    .filter(|c| !c.is_whitespace())
+                    .last()
+                    .is_some_and(|c| matches!(c, '.' | ',' | ';' | ':' | '!'))
+        {
+            return None;
+        }
+        let request = nominal(&words[2..], r, lex, &mut Witnesses::default())?;
+        let mut matches = indices.iter().enumerate().filter_map(|(slot, &i)| {
+            let unit = tokens.get(i + 1)?;
+            (unit.key == words[2].key && unit.span != request).then_some(slot)
+        });
+        let target = matches.next()?;
+        if matches.next().is_some() {
+            return None;
+        }
+        Some(Self {
+            request,
+            amounts,
+            target,
+        })
+    }
+
+    fn wire(&self) -> String {
+        let values = self.amounts.iter().map(|(_, v)| *v).collect::<Vec<_>>();
+        format!("[{},{values:?}]", self.target)
+    }
+}
+
 pub struct Delivery {
+    opening: Option<Opening>,
     reply: Reply,
     prompt: Prompt,
 }
@@ -19,6 +104,9 @@ pub struct Delivery {
 impl Delivery {
     pub fn reply(&self) -> &Reply {
         &self.reply
+    }
+    pub fn opening(&self) -> Option<&Opening> {
+        self.opening.as_ref()
     }
     pub fn prompt(&self) -> Prompt {
         self.prompt
@@ -55,8 +143,11 @@ impl Delivery {
             Prompt::Native => "native",
         };
         format!(
-            r#"{{"prompt":"{}","text":{},"http":{}}}"#,
+            r#"{{"prompt":"{}","opening":{},"text":{},"http":{}}}"#,
             action,
+            self.opening
+                .as_ref()
+                .map_or_else(|| "[]".to_owned(), Opening::wire),
             self.reply.quoted_text(),
             self.http_extension()
         )
@@ -65,6 +156,8 @@ impl Delivery {
 
 pub struct Client<'a> {
     session: Session<'a>,
+    resources: &'a Resources,
+    lexicon: &'a Predicates,
     engaged: bool,
 }
 
@@ -72,6 +165,8 @@ impl<'a> Client<'a> {
     pub fn new(resources: &'a Resources, lexicon: &'a Predicates) -> Self {
         Self {
             session: Session::new(resources, lexicon),
+            resources,
+            lexicon,
             engaged: false,
         }
     }
@@ -89,6 +184,20 @@ impl<'a> Client<'a> {
                 Prompt::Native
             }
         };
-        Ok(Delivery { reply, prompt })
+        let opening = if prompt == Prompt::Legacy {
+            Opening::read(
+                self.session.history().len() - 1,
+                raw,
+                self.resources,
+                self.lexicon,
+            )
+        } else {
+            None
+        };
+        Ok(Delivery {
+            reply,
+            prompt,
+            opening,
+        })
     }
 }

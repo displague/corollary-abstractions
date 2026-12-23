@@ -28,6 +28,7 @@ def ordinary(native):
             print("The native session is unavailable. Use reset or restart the chat.")
             continue
         if native.prompt == "legacy":
+            other.problems.opening = native.opening
             print(other.reply(text))
         else:
             if native.prompt == "reset":

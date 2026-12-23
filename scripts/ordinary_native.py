@@ -133,7 +133,8 @@ def _receipt():
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
     sources = [
-        Path(__file__),
+        Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "quantity_chat.py",
+        ROOT / "experiments" / "quantity_literals.py",
         CRATE / "Cargo.toml",
         CRATE / "Cargo.lock",
         ROOT / "experiments" / "participant_lexicon.py",
@@ -221,12 +222,18 @@ class _Native:
             packet = json.loads(payload)
             http = packet["http"]
             prompt = packet["prompt"]
+            opening = packet["opening"]
             reply = {"text": packet["text"], **http["reasoning"]}
         except (ValueError, RecursionError, KeyError, TypeError) as exc:
             raise RuntimeError("Invalid native reply JSON") from exc
         if (
             set(http["reasoning"]) != {"kind", "evidence"}
             or prompt not in ("legacy", "native", "reset")
+            or not isinstance(opening, list)
+            or (opening and (prompt != "legacy" or len(opening) != 2 or type(opening[0]) is not int
+                             or not isinstance(opening[1], list) or len(opening[1]) not in (2, 3)
+                             or not 0 <= opening[0] < len(opening[1])
+                             or any(type(n) is not int or n <= 0 for n in opening[1])))
             or http.get("profile") != "corollary/ordinary"
             or http.get("schema") != "corollary.chat/2"
             or http.get("route") != "ordinary_native"
@@ -246,7 +253,7 @@ class _Native:
             or reply["evidence"].get("conditional") is not (reply["kind"] == "answer")
         ):
             raise RuntimeError("Invalid native reply schema")
-        return reply, prompt, http
+        return reply, prompt, http, opening
 
 
 _lock = threading.Lock()
@@ -287,7 +294,7 @@ class Session:
 
     def reply(self, content):
         _encode(content)
-        reply, prompt, http = self._native.delivery([*self._turns, content])
+        reply, prompt, http, self.opening = self._native.delivery([*self._turns, content])
         if reply["kind"] == "reset":
             self._turns.clear()
         elif len(self._turns) == MAX_TURNS:

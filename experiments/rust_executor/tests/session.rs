@@ -1841,3 +1841,66 @@ fn the_purpose_can_complete_a_shortened_head_on_the_following_turn() {
         assert_ne!(chat.reply(question).unwrap().kind, Kind::Answer);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn opening_a_legacy_problem_requires_the_requested_unit_and_every_amount() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (r, p) = resources();
+    for (raw, values, result) in [
+        (
+            "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need",
+            vec![30, 3],
+            "labels",
+        ),
+        (
+            "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+            vec![65, 3, 12],
+            "eggs",
+        ),
+        (
+            "Small lanterns take 2 batteries apiece. How many batteries for the 4 small lanterns?",
+            vec![2, 4],
+            "batteries",
+        ),
+    ] {
+        let mut client = Client::new(&r, &p);
+        let d = client.turn(raw).unwrap();
+        assert_eq!(d.prompt(), Prompt::Legacy);
+        let grant = d.opening().expect(raw);
+        assert_eq!(grant.request.text(&[raw]), Some(result));
+        assert_eq!(
+            grant.amounts.iter().map(|t| t.1).collect::<Vec<_>>(),
+            values
+        );
+        let amount = grant.amounts[grant.target].0;
+        assert!(
+            raw.chars()
+                .skip(amount.end)
+                .collect::<String>()
+                .trim_start()
+                .starts_with(result)
+        );
+        assert!(!d.http_extension().contains("opening"));
+        assert!(
+            client
+                .turn("Actually 60 boxes.")
+                .unwrap()
+                .opening()
+                .is_none()
+        );
+        assert!(client.turn("reset").unwrap().opening().is_none());
+    }
+    for raw in [
+        "I used 2 buttons and 5 leaves.",
+        "Is it true that I used 2 buttons for 5 birds?",
+        "I used 2 buttons for 5 birds. How many eggs do I need?",
+        "I used 2 buttons for 5 birds. How many buttons and how many birds?",
+        "I used 2 buttons and 5 buttons. How many buttons?",
+        "I used 2 buttons for 5 birds. She asked how many buttons I used.",
+        "Two wooden planters need 18 screws. Five metal shelves need 20 brackets.",
+    ] {
+        let d = Client::new(&r, &p).turn(raw).unwrap();
+        assert!(d.opening().is_none(), "{raw}");
+    }
+}
