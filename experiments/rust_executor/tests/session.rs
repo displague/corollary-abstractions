@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-lexicon.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v2.tsv")).unwrap(),
     )
 }
 
@@ -232,4 +232,118 @@ fn invalid_inputs_and_turn_bound_do_not_truncate_or_change_history() {
     assert_eq!(session.history(), full);
     assert_eq!(session.reply("reset").unwrap().kind, Kind::Reset);
     assert!(session.history().is_empty());
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn nominal_links_ellipsis_and_parent_witness_keep_original_sources() {
+    let (resources, predicates) = resources();
+    let mut session = Session::new(&resources, &predicates);
+    introduce(
+        &mut session,
+        "At the school fair, 4 stamps buy 3 badges.",
+        "A blue envelope holds 8 stamps and a gold envelope holds 12 stamps.",
+        "Mila has the blue envelope and Omar has the gold one.",
+    );
+    let original = session.reply("How many badges can Mila get?").unwrap();
+    answer(&session, &original, "Mila", "blue", 6);
+    let other = session.reply("And Omar?").unwrap();
+    answer(&session, &other, "Omar", "gold", 9);
+    let r = &other.readings[0];
+    assert_eq!(r.scene.target.turn, 4);
+    assert_eq!(r.scene.answer_unit.turn, 3);
+    assert_eq!(r.predicates, original.readings[0].predicates);
+    assert_eq!(r.predicates[0].span.turn, 0);
+    assert_eq!(r.predicates[0].parent, Some(2215637));
+    assert_eq!(r.predicates.last().unwrap().span.turn, 3);
+    assert_ne!(
+        session.reply("Did Mila refuse?").unwrap().kind,
+        Kind::Answer
+    );
+    assert_ne!(session.reply("And Mila?").unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn only_reuse_an_unmodified_warranted_question() {
+    let (resources, predicates) = resources();
+    for (amounts, expected) in [
+        (AMOUNTS, 36),
+        ("Amber holds 6 crates and violet holds 6 crates.", 24),
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, RATE, amounts, OWNERS);
+        s.reply(REVERSED).unwrap();
+        assert_eq!(s.reply(BOB).unwrap().readings.len(), 2);
+        let choice = s.reply("amber").unwrap();
+        answer(&s, &choice, "Bob", "amber", 24);
+        let other = s.reply("And Alice?").unwrap();
+        answer(&s, &other, "Alice", "violet", expected);
+        assert_eq!(other.selected_by, choice.selected_by);
+    }
+    for omitted in 0..3 {
+        let mut s = Session::new(&resources, &predicates);
+        for (i, line) in [RATE, AMOUNTS, OWNERS].iter().enumerate() {
+            if i != omitted {
+                s.reply(line).unwrap();
+            }
+        }
+        for q in [BOB, "And Alice?"] {
+            assert_ne!(s.reply(q).unwrap().kind, Kind::Answer);
+        }
+    }
+    for interruption in [
+        "Bob has amber.",
+        "The sky is blue.",
+        "reset",
+        "Who took it?",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, RATE, AMOUNTS, OWNERS);
+        assert_eq!(s.reply(BOB).unwrap().kind, Kind::Answer);
+        s.reply(interruption).unwrap();
+        assert_ne!(s.reply("And Alice?").unwrap().kind, Kind::Answer);
+    }
+    let mut s = Session::new(&resources, &predicates);
+    introduce(&mut s, RATE, AMOUNTS, OWNERS);
+    s.reply("If Alice has violet and Bob has amber.").unwrap();
+    assert!(s.reply(BOB).unwrap().temporary);
+    assert_ne!(s.reply("And Alice?").unwrap().kind, Kind::Answer);
+    let actual = s.reply(ALICE).unwrap();
+    answer(&s, &actual, "Alice", "amber", 24);
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn implicit_exchanges_and_withdrawals_must_not_leave_stale_numbers() {
+    let (resources, predicates) = resources();
+    for line in [
+        "Now suppose they've actually traded trays with each other.",
+        "They swapped.",
+        "The report was withdrawn.",
+        "The witness recanted.",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(
+            &mut s,
+            "For the plant exchange, 3 cuttings get you 2 seedlings.",
+            "The maple tray has 15 cuttings; the birch tray has 9 cuttings.",
+            "Elena took maple, Theo took birch.",
+        );
+        let q = "How many seedlings can Elena get now?";
+        let before = s.reply(q).unwrap();
+        answer(&s, &before, "Elena", "maple", 10);
+        s.reply(line).unwrap();
+        assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{line}");
+    }
+    let mut s = Session::new(&resources, &predicates);
+    introduce(
+        &mut s,
+        "The market exchanges 3 crates for 12 cups.",
+        AMOUNTS,
+        OWNERS,
+    );
+    s.reply("The sky is blue.").unwrap();
+    let unaffected = s.reply(BOB).unwrap();
+    answer(&s, &unaffected, "Bob", "violet", 36);
 }

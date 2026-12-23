@@ -42,6 +42,7 @@ impl Reading {
         text: &[&str],
         history: &Transcript<'_>,
         lexicon: &Predicates,
+        resources: &Resources,
     ) -> Option<Self> {
         let prepared = Prepared::new(scene, text)?;
         let review = prepared.answer(prepared.proposals().links.len());
@@ -50,7 +51,7 @@ impl Reading {
         }
         Some(Self {
             scene: scene.clone(),
-            predicates: lexicon.inspect(history, scene, review.accepted.as_ref()?)?,
+            predicates: lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?,
             answer: review.accepted?,
             plans: prepared.proposals().plans.len(),
             requests: review.requests,
@@ -139,7 +140,15 @@ impl Reply {
             let witnesses = r
                 .predicates
                 .iter()
-                .map(|p| format!(r#"[{},"{:08}-v"]"#, span(p.span), p.synset))
+                .map(|p| {
+                    format!(
+                        r#"[{},"{:08}-v",{}]"#,
+                        span(p.span),
+                        p.synset,
+                        p.parent
+                            .map_or("null".into(), |id| format!(r#""{id:08}-v""#))
+                    )
+                })
                 .collect::<Vec<_>>()
                 .join(",");
             branches.push(format!(
@@ -193,6 +202,7 @@ pub struct Session<'a> {
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
     selections: Vec<Selection>,
+    focus: Option<(Scene, Option<Span>)>,
 }
 
 impl<'a> Session<'a> {
@@ -205,6 +215,7 @@ impl<'a> Session<'a> {
             scenario: None,
             pending: None,
             selections: Vec::new(),
+            focus: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -238,11 +249,22 @@ impl<'a> Session<'a> {
         }
         let turn = self.turns.len();
         self.turns.push(raw.to_owned());
+        let prior = self.focus.take();
         let mut reply = self.process(turn, raw);
+        if reply.kind == Kind::Defer && raw.trim_end().ends_with('?') {
+            if let Some((scene, selection)) = prior {
+                if let Some(short) = self.follow_up(turn, scene, selection) {
+                    reply = short
+                }
+            }
+        }
+        if reply.kind == Kind::Answer && !reply.temporary {
+            self.focus = Some((reply.readings[0].scene.clone(), reply.selected_by));
+        }
         // Observable replay checksum only, never used to choose or accept a plan.
         let state = format!(
-            "{:?}{:?}{:?}{:?}{:?}",
-            self.turns, self.reports, self.scenario, self.pending, self.selections
+            "{:?}{:?}{:?}{:?}{:?}{:?}",
+            self.turns, self.reports, self.scenario, self.pending, self.selections, self.focus
         );
         reply.state = fingerprint(state.as_bytes());
         Ok(reply)
@@ -284,12 +306,13 @@ impl<'a> Session<'a> {
             }
             // Preserve an unrelated interruption of a pending dispute.
             let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
-            let related = dispute
-                .readings
-                .iter()
-                .flat_map(Reading::sources)
-                .filter_map(|s| s.text(&turns))
-                .any(|raw| tokens.iter().any(|t| t.key == raw.to_lowercase()));
+            let related = tokens.iter().any(|t| self.lexicon.possible_revision(t))
+                || dispute
+                    .readings
+                    .iter()
+                    .flat_map(Reading::sources)
+                    .filter_map(|s| s.text(&turns))
+                    .any(|raw| tokens.iter().any(|t| t.key == raw.to_lowercase()));
             if !related {
                 self.pending = Some(dispute);
                 return Reply::defer();
@@ -311,10 +334,11 @@ impl<'a> Session<'a> {
                 )
             })
         });
-        let paired = self.lexicon.starts_calculation(&tokens) && !input::unsupported_literal(raw);
+        let paired = self.lexicon.starts_calculation(&tokens, self.resources)
+            && !input::unsupported_literal(raw);
         let context = self.reports.iter().any(|&i| {
             self.lexicon
-                .starts_calculation(&tokenize(i, &self.turns[i]))
+                .starts_calculation(&tokenize(i, &self.turns[i]), self.resources)
         });
         let overlaps = self.reports.iter().any(|&i| {
             tokenize(i, &self.turns[i])
@@ -322,8 +346,11 @@ impl<'a> Session<'a> {
                 .filter(|t| t.word)
                 .any(|t| tokens.iter().any(|w| w.key == t.key))
         });
-        let in_scope =
-            paired || context && (overlaps || tokens.iter().filter(|t| t.titlecase).count() >= 2);
+        let in_scope = paired
+            || context
+                && (overlaps
+                    || tokens.iter().any(|t| self.lexicon.possible_revision(t))
+                    || tokens.iter().filter(|t| t.titlecase).count() >= 2);
         if let Some((line, conditional)) = cue {
             if !in_scope {
                 return Reply::defer();
@@ -435,7 +462,9 @@ impl<'a> Session<'a> {
             if scene.owners.left[0].turn != report || !proposals.contains(scene) {
                 return Reply::defer();
             }
-            let Some(reading) = Reading::check(scene, &branch, &history, self.lexicon) else {
+            let Some(reading) =
+                Reading::check(scene, &branch, &history, self.lexicon, self.resources)
+            else {
                 return Reply::defer();
             };
             // A grammatical caution on a premise may signal negation or
@@ -455,12 +484,18 @@ impl<'a> Session<'a> {
                 .map(|t| &t.key)
                 .collect::<BTreeSet<_>>();
             if history.tokens().iter().any(|t| {
-                anchors.contains(&t.key)
-                    && (if t.span.turn == question {
-                        t.span != scene.target && t.span != scene.answer_unit
-                    } else {
-                        !cited.contains(&t.span.turn) && !reports.contains(&t.span.turn)
-                    })
+                if self.lexicon.revokes(t) {
+                    return true;
+                }
+                if t.span.turn == question {
+                    anchors.contains(&t.key)
+                        && t.span != scene.target
+                        && t.span != scene.answer_unit
+                } else {
+                    !cited.contains(&t.span.turn)
+                        && !reports.contains(&t.span.turn)
+                        && (anchors.contains(&t.key) || self.lexicon.possible_revision(t))
+                }
             }) {
                 return Reply::new(
                     Kind::Clarify,
@@ -516,9 +551,60 @@ impl<'a> Session<'a> {
         if readings.len() != 1 {
             return Reply::defer();
         }
+        Self::render(&turns, readings, selected_by, temporary)
+    }
+
+    // Rebind only a single explicitly named owner. The omitted unit and
+    // operation keep their old addresses. Never synthesize a new question.
+    fn follow_up(&self, at: usize, mut scene: Scene, selection: Option<Span>) -> Option<Reply> {
+        let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+        let names = scene
+            .owners
+            .left
+            .map(|s| s.text(&turns).unwrap().to_lowercase());
+        let tokens = tokenize(at, turns[at]);
+        if tokens.len() > 5 {
+            return None;
+        }
+        let mut new_target = None;
+        for t in tokens {
+            if names.contains(&t.key) {
+                if new_target.replace(t.span).is_some() {
+                    return None;
+                }
+            } else {
+                if !crate::predicates::predominant(
+                    self.resources,
+                    &t,
+                    &[Upos::Cconj, Upos::Adp, Upos::Pron, Upos::Det, Upos::Adv],
+                ) {
+                    return None;
+                }
+            }
+        }
+        if new_target?.text(&turns)?.to_lowercase() == scene.target.text(&turns)?.to_lowercase() {
+            return None;
+        }
+        scene.target = new_target?;
+        let reading = Reading::check(
+            &scene,
+            &turns,
+            &Transcript::new(&turns),
+            self.lexicon,
+            self.resources,
+        )?;
+        Some(Self::render(&turns, vec![reading], selection, None))
+    }
+
+    fn render(
+        turns: &[&str],
+        readings: Vec<Reading>,
+        selected_by: Option<Span>,
+        temporary: Option<(usize, usize)>,
+    ) -> Reply {
         let r = &readings[0];
         let a = r.selected();
-        let word = |s: Span| s.text(&turns).unwrap();
+        let word = |s: Span| s.text(turns).unwrap();
         let explanation = format!(
             "If {} has {} ({} {}), then {} × {} ÷ {} gives {} {}. I used turns {}.",
             word(a.person),

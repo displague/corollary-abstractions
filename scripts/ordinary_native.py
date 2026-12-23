@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-lexicon.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v2.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "53733cd4b8f09e5dcf9f66cd5cee085d3e0036933ae532483ce43818d8c228db"
-LEXICON_SIZE = 1_716_625
+LEXICON_PIN = "830c1295290230eb0d4784e609886994050822459ac513d3a8956cd3f7980350"
+LEXICON_SIZE = 2_035_198
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -84,6 +84,7 @@ def _project_lexicon():
             for sense, entry in json.loads(archive.read(name + ".json")).items()
         }
         for sense, entry in synsets.items():
+            rows.update(("@" + sense, parent) for parent in entry.get("hypernym", ()))
             for member in entry["members"]:
                 if member.isalpha():
                     base = member.lower()
@@ -249,10 +250,6 @@ def available():
     return _select() is not None
 
 
-class CapacityError(ValueError):
-    """The Rust history is full. Reset remains valid."""
-
-
 class Session:
     """Keep raw user turns only. Each reply is a new replay in the Rust library."""
 
@@ -266,12 +263,7 @@ class Session:
 
     def reply(self, content):
         _encode(content)
-        try:
-            reply = self._native.replay([*self._turns, content])
-        except ValueError as exc:
-            if len(self._turns) == MAX_TURNS:
-                raise CapacityError(str(exc)) from exc
-            raise
+        reply = self._native.replay([*self._turns, content])
         if reply["kind"] == "reset":
             self._turns.clear()
         elif len(self._turns) == MAX_TURNS:

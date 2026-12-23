@@ -7,7 +7,6 @@ import sys
 def ordinary(native):
     """Route qualified turns first. Keep older skills available on deferral."""
     from dialogue import Chat
-    from scripts.ordinary_native import CapacityError
 
     other = Chat()
     used = False
@@ -20,15 +19,9 @@ def ordinary(native):
         if text.strip().lower() in {"quit", "exit"}:
             break
         try:
-            try:
-                reply = native.reply(text)
-            except CapacityError:
-                if used:
-                    raise
-                # A history of deferrals contains no native calculation.
-                # Keep the historical session across unrelated turns.
-                native = type(native)("cli")
-                reply = native.reply(text)
+            # A deferral may still retain evidence. As over HTTP, only an
+            # explicit reset may discard the preceding conversation.
+            reply = native.reply(text)
         except ValueError as exc:
             print(exc)
             continue
