@@ -364,3 +364,35 @@ peak bytes 62,771,200 → 63,406,080. Amended comparison
 62,701,568 → 63,037,440 bytes. Concurrent checks. No speed
 gain. Fresh tenth HTTP medians 1.050 / 0.979 ms, p95
 25.776 / 16.311 ms, server boot 7.265 s, all deferrals.
+
+
+[Cross-clause arguments](adr/0200-argument-links.md) at
+`a4329a9` added three Rust files and 1,873 lines net, now
+89 / 29,181. Python unchanged at 1,406 / 338,665. Runtime
+205 / 65,404, research 577 / 87,139, tests 461 / 97,242,
+tooling 163 / 88,880, exclusive archive zero. Static CLI
+152 / 28,995, HTTP 63 / 40,795, evaluation 402 / 66,446.
+Recount 2.934 s. No net reduction or retirement. Legacy
+Python hosts both transports and still handled 51/113
+prompt turns. The ordinary path adds conditional batch and
+portion estimates. No fresh numerical gains. Three prior
+service profiles retained.
+
+Build 9.461 s, ordinary qualification 1.308 s, five older
+approvals, 224 standard Rust tests, 32 enabled session
+cases (1.90 s), seven additional data checks (1.17 s)
+and 388 focused Python tests (146.551 s). The object
+reader's training audit includes shared index 291.145 ms,
+generating and encoding both sets 432.104 ms, fitting all
+seeds 402.276 ms, four precomputed dev score passes 14.764 ms.
+15,956 keys, 765,888 count bytes before keys and tree overhead.
+No full release verification credit.
+
+Alternating 560 turns, three new processes per cut and
+twelve repetitions. Median bridge pass 69.064 → 76.480 ms,
+import and approval 538.691 → 590.856 ms, peak working
+bytes 63,270,912 → 66,142,208. Output stable within a cut.
+One changed history. Concurrent checks. HTTP medians for the
+25 opened answers were 1.405 / 1.414 ms. Fresh medians
+0.997 / 1.043 ms, p95 17.366 / 16.408 ms, boot 7.344 s,
+no fresh answers. No speed claim.

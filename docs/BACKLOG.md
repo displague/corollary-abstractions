@@ -6478,9 +6478,12 @@ The native adapters still require Python and a local qualification.
   Challenge with generic versus particular reference, two
   incompatible counts, negated amounts, units and exceptions.
   Check both surfaces and the next question.
-- **OPEN — compound requests.** Recover cardinal synonyms
-  with independent grammatical evidence, preserve literal
-  offsets within one turn and separate the requested output
-  from the stated rate and batch. Carry the original 64-cookie
-  request and a hypothetical portion of 12 on the ordinary
-  Rust path. Test the entire batch again after the portion.
+- **PARTIAL — compound requests.** [ADR 0200](adr/0200-argument-links.md)
+  recovered the full batch, hypothetical portion and return.
+  Preserve a predicate without a count, then bind its quantity
+  from the request across turns. Challenge multiple activities,
+  ratios expressed in either direction, unknown or repeated
+  owners, withdrawn portions and material units with complements.
+  All 27 fresh numbers missed. Preserve 90 labels and 65/4 eggs
+  before replacing legacy arithmetic. Block the four unsupported
+  prompt calculations and test how the subsequent correction works.

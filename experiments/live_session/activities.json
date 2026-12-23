@@ -1,0 +1,112 @@
+[
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Do you like cookies?",
+    "Assume you do",
+    "How many cookies would you like from the batch?",
+    "Assume you want 12 cookies",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies.",
+    "It calls for 3 eggs for every dozen cookies.",
+    "How many eggs do I need?",
+    "Assume you want 12 cookies",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies.",
+    "It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 12 cookies",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm making 48 cookies. I need 4 eggs for every 12 cookies. How many eggs do I need?",
+    "Assume you want 24 cookies.",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need?"
+  ],
+  [
+    "I am making 48 bags. It requires 3 buttons for every 6 bags. How many buttons do I need?",
+    "Assume you want 12 bags.",
+    "How many buttons will be needed for your bags?",
+    "How many buttons do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "how many eggs will be needed for your cookies?",
+    "Assume you want 12 cookies",
+    "how many eggs will be needed for your cookies?",
+    "Assume you want 24 cookies.",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 12 cakes.",
+    "how many eggs will be needed for your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume I want 12 cookies.",
+    "how many eggs will be needed for your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 12 cookies",
+    "I was wrong about the amount.",
+    "how many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 68 cookies.",
+    "how many eggs will be needed for your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 12 cookies",
+    "How many eggs will be needed for their cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cakes. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every half a dozen cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm not baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"
+  ],
+  [
+    "She says I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many cookies do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 fewer eggs for every dozen cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs did I need?"
+  ],
+  [
+    "A shipment contains 6 cases, each with 12 bottles.",
+    "How many bottles are in the shipment?",
+    "The receipt actually said 6 bottles, not 6 cases. How many bottles are in the shipment?"
+  ],
+  [
+    "Rina is assigned the van. The dispatch rule gives Omar priority over Rina.",
+    "Omar is assigned the van.",
+    "Who gets the van?"
+  ]
+]

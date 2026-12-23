@@ -8373,3 +8373,18 @@ Both APIs matched Rust 159/159, prompt 31/159 native.
 Fallback still says 72 cases on a shipment of 72 bottles.
 No native writes. Four of the 1,333-turn replay's histories
 changed, all prior native answers retained.
+
+
+## Which object does a requirement apply to?
+
+[ADR 0200](../docs/adr/0200-argument-links.md) and the
+[paired runs](live_session/object_links.json). The three
+object readers agreed on 744 correct and 493 wrong arcs
+with 424 misses on EWT dev. Nearest probable verb had 761
+correct and 6,090 wrong. The shared Rust session recovered
+16 eggs for the full batch, 3 for a hypothetical portion
+and 16 for the whole again, also with structural checks alone.
+25 correct conditional numbers on opened controls. Both
+HTTP paths 113/113, prompt 62/113 native. No writes. Fresh
+0/27 numbers and 0/2 disputes, four wrong prompt calculations.
+No conclusion about general language understanding.

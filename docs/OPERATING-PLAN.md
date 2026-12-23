@@ -43,9 +43,12 @@ opened controls. No gains on 17 fresh targets.
 [Implicit single units](adr/0199-singular-distribution.md)
 and report evidence recovered five opened numbers, protected
 two prompts from multiplying claims and missed every new
-numerical target. Next use learned argument attachments to
-connect a batch, a rate and a request across clauses and turns.
-Keep the output object distinct from the counted container.
+numerical target. [Event arguments](adr/0200-argument-links.md)
+connect a batch, a rate and a request across turns. The
+12-cookie share and return to the whole work. Social
+questions remain unanswered. All 27 new numbers missed.
+Next bind a missing quantity from the question and preserve
+the requested object before any arithmetic, including fallback.
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

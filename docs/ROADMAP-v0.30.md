@@ -364,3 +364,11 @@ between quantities, their governing predicate and the requested
 output across clause and turn boundaries. Use the same
 ordinary session for the batch, the portion and the whole
 again. Protect prior fallback answers.
+
+
+**Partial.** [Argument links](adr/0200-argument-links.md)
+recover 16 → 3 → 16 eggs across the prompt and both APIs.
+Three intervening social replies still defer. Fresh 0/27.
+Next retain an unfilled activity and allow the question
+to bind its quantity. Check both the decision to calculate
+and the requested object before legacy execution.

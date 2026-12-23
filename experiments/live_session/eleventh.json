@@ -1,0 +1,73 @@
+[
+  [
+    "I make felt birds. I use 15 buttons for every 5 birds. How many buttons do I need to make 40 birds?",
+    "Suppose you were making 10 of those birds. How many buttons would you need?",
+    "I'm still making the whole 40. What was my button requirement?"
+  ],
+  [
+    "I am preparing gift crates. Every 7 crates takes 21 jars of jam. How many jars do I need for 35 crates?",
+    "Imagine you took care of 14 crates. How many jars would that require?",
+    "If I handle the remainder in that arrangement, how many jars would I need?"
+  ],
+  [
+    "I'm sewing a batch of linen napkins.",
+    "I use 8 strips of trim for every 4 napkins.",
+    "How many strips will I need for my batch of 24?",
+    "Say you're sewing 6 of those napkins. How many strips would you need?",
+    "Forget the hypothetical. How many strips for my full batch?"
+  ],
+  [
+    "I'm painting a run of wooden toy trains.",
+    "For every 3 toy trains I paint, I use 12 pots of paint.",
+    "How many pots of paint do I need for my 18 trains?",
+    "Suppose you were painting 9 trains.",
+    "How many pots would that take you?"
+  ],
+  [
+    "Out at the campsite, we go through 10 liters of water every two nights. We booked six nights. What's our water requirement?",
+    "It's the same number of campers each night.",
+    "They gave us an extra two nights free and we decided to stay. How much water should we bring now?"
+  ],
+  [
+    "The school's laminator uses 9 plastic sleeves every time the teacher makes 3 sets of posters.",
+    "Actually the teacher had to laminate twice as many posters per set this time, so she'll use 18 sleeves per 3 sets.",
+    "She's making 12 sets. How many sleeves is that?",
+    "Ten sets, sorry. How many sleeves?"
+  ],
+  [
+    "Each group of six seedlings gets a total of 24 grams of fertilizer. There are 48 seedlings. How much fertilizer for them all?",
+    "We put red labels on half the seedlings to identify them.",
+    "What's the total fertilizer for the red-labeled seedlings?",
+    "The gardener changed the allocation to 18 grams per six seedlings. What do we need for all 48?"
+  ],
+  [
+    "We have an order for 35 trays. Our packing ratio is 10 paper liners to 5 trays.",
+    "It turns out the delivery address has changed.",
+    "We can worry about the address later. How many liners should we pack?",
+    "The order is being cut to 20 trays. How many now?"
+  ],
+  [
+    "Two wooden planters need 18 screws. Five metal shelves need 20 brackets.",
+    "I'm assembling 10 planters and 15 shelves. How many do I need?",
+    "I mean just the screws. How many?",
+    "And the brackets?"
+  ],
+  [
+    "Mira makes 8 wreaths with 24 stems. Joel uses 20 stems for 4 wreaths because his are larger.",
+    "Joel is making 16 wreaths and Mira is making 12. How many stems does Mira need?",
+    "I heard someone say Joel made the small ones instead, but Mira confirmed they're both sticking to their original styles.",
+    "How many stems does Joel need?"
+  ],
+  [
+    "We pour 3 liters of glaze for every 6 bowls. I am glazing 36 bowls.",
+    "Picture a different order where I glaze 18 bowls and you're doing the other 18.",
+    "How many liters would you need in that imaginary order?",
+    "In fact nobody has taken over any of my real work. How many liters do I need for my order?"
+  ],
+  [
+    "The inventory sheet says 14 cables per 7 display stands.",
+    "My assistant says 21 cables per seven display stands are actually required. The installer says the inventory sheet is correct.",
+    "We have 42 stands to install. How many cables should we order?",
+    "I checked the construction specification myself. It calls for 14 cables per seven stands. How many should we order?"
+  ]
+]

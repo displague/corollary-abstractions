@@ -3874,3 +3874,12 @@ prompt preserved that answer. The new author placed a question
 in a separate turn in all four short histories. No numbers
 survived. Correct multiplication still gave the wrong object
 when a fallback called 72 bottles “72 cases”.
+
+
+[The batch calculation](adr/0200-argument-links.md) survived
+a punctuation change, an intervening question and a hypothetical
+share. Every model put the link between “calls for” and “eggs”
+below threshold. Repeated source and requested unit recovered it.
+All four close independent paraphrases moved the count to the
+request. The assumed location of a quantity defeated the reader
+before object ranking. The 27 fresh numerical misses stand.
