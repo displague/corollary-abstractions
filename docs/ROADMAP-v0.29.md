@@ -38,6 +38,11 @@ recorded traces across three new word fits and their shape controls
 at the sentence level. The linked panel fell from 7.39–7.80 to
 1.61–1.68 ms per four-turn median.
 
+**SHIPPED for the experimental observer.** Returning [five
+guarded votes from Rust](adr/0115-native-vote.md) lowered the
+four-turn median a further 52–55% across two writers, preserving
+all source histories, 1,750 public replies and 16 scripts.
+
 **NEXT — keep the words that change the claim.** In all 16
 [matched contrasts](adr/0114-observer-vocabulary.md), the tiny
 reader lost the verb distinction before inference. Compare cached

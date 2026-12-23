@@ -90,28 +90,29 @@ def capture_all(models, sparse, rows):
 def inspect(models, sparse, rows, methods):
     from dialogue import Chat
 
-    traces = {}
-    for arm in ARMS[2:]:
-        chat = Chat(candidate=make(models, sparse, arm))
-        prepare(chat)
-        entries = []
-        for j, lines in enumerate(live.schedule(rows)):
-            turns, events = batch(chat, lines, trace=True)
-            if turns != methods[arm][j]["replies"]:
-                raise ValueError("Different tracing and timed replies")
+    return {arm: inspect_chat(Chat(candidate=make(models, sparse, arm)), rows, methods[arm])[1]
+            for arm in ARMS[2:]}
+
+
+def inspect_chat(chat, rows, timed=None):
+    prepare(chat)
+    replies, entries = [], []
+    for j, lines in enumerate(live.schedule(rows)):
+        turns, events = batch(chat, lines, trace=True)
+        if timed is not None and turns != timed[j]["replies"]:
+            raise ValueError("Different tracing and timed replies")
+        replies.append(turns)
+        reset(chat)
+        # For a given order the two alternatives have the same prefix.
+        before = None
+        if j % 4 < 2:
+            first, prefix = batch(chat, (*lines[:2], lines[3]), trace=True)
+            if prefix[:2] != events[:2] or first[:2] != turns[:2]:
+                raise ValueError("Changed initial claims before asking")
+            before = dict(spoken=first[-1][0], state=prefix[-1])
             reset(chat)
-            # The questions about both owners are asked from fresh state.
-            # For a given order the two alternatives have the same prefix.
-            before = None
-            if j % 4 < 2:
-                first, prefix = batch(chat, (*lines[:2], lines[3]), trace=True)
-                if prefix[:2] != events[:2] or first[:2] != turns[:2]:
-                    raise ValueError("Changed initial claims before asking")
-                before = dict(spoken=first[-1][0], state=prefix[-1])
-                reset(chat)
-            entries.append(dict(events=events, before=before))
-        traces[arm] = entries
-    return traces
+        entries.append(dict(events=events, before=before))
+    return replies, entries
 
 
 def compare(models, sparse, rows):

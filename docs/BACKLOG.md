@@ -17,7 +17,8 @@ or commit history. Each item names the evidence that motivated it.
   same object for multiple owners. Demand exact source recall and
   no hidden edit on an unknown owner or unverified claim. Cover
   ordinal suffixes and mixed fractions before any promotion.
-- **NEXT — measure reset independently.** [Reset took 2 ms](adr/0113-observer-roles.md),
+- **PARTIAL — measure reset independently.** A [single Rust vote](adr/0115-native-vote.md)
+  lowered the median session to 0.67–0.73 ms. Reset took about 2 ms,
   more than four warm turns. Check how often formula sources are
   reloaded. Preserve explicit refresh, modified sources, clearing of
   private names and isolation between chats in any reuse experiment.

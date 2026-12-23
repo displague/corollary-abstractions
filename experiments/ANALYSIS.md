@@ -1,5 +1,12 @@
 # v0.29 in development
 
+After [moving the three-reader vote into Rust](../docs/adr/0115-native-vote.md),
+the experimental word panel took 0.667–0.727 ms per four-turn
+median across six paired runs, down 52–55% against the Rust GRU
+with Python voting. Checked transcripts and source traces on
+both opened writers, all four public tasks and 16 scripts matched.
+No change to default Chat or to the accuracy comparison below.
+
 The [observer vote](../docs/adr/0113-observer-roles.md) improved
 from 20 to 51 correct on the previous test and from 13 to 49
 against the previous candidate on a new writer. Qwen got 68 strict

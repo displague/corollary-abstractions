@@ -1,5 +1,5 @@
-//! One frozen owner_choice reader. Only the forward pass crosses the ABI.
-//! Python retains tokenization, the decline rules and all interpretation of pointers.
+//! A frozen sentence reader and a guarded vote over three such readers.
+//! Python retains tokenization and interpretation of the selected roles.
 
 use crate::quantity::{Cursor, direction};
 
@@ -98,6 +98,88 @@ pub extern "C" fn corollary_choice_v1(
         })
 }
 
+const SPLIT: u8 = u8::MAX;
+
+#[repr(C)]
+pub struct Votes {
+    status: i32,
+    choices: [u8; 5],
+}
+
+// Predict agreement with the frozen Python panel on all three seeds, with
+// fallback on invalid input or any close decision, even in the minority.
+fn winner(scores: impl Iterator<Item = f32>) -> Option<u8> {
+    let (mut first, mut second) = (f32::NEG_INFINITY, f32::NEG_INFINITY);
+    let mut best = None;
+    for (i, value) in scores.enumerate() {
+        if !value.is_finite() || value.abs() > 64. * 97. {
+            return None;
+        }
+        if value > first {
+            second = first;
+            first = value;
+            best = Some(i as u8);
+        } else if value > second {
+            second = value;
+        }
+    }
+    // native._close widens both float32 scores before subtracting.
+    if !second.is_finite() || f64::from(first) - f64::from(second) <= 2. * 1e-4 {
+        return None;
+    }
+    best
+}
+
+impl Scores {
+    fn decisions(&self, n: usize) -> Option<[u8; 5]> {
+        if self.status != 0 || self.pointers[n..].iter().any(|&row| row != [MASK; 4]) {
+            return None;
+        }
+        let mut choices = [winner(self.intents.into_iter())?; 5];
+        for (role, choice) in choices[1..].iter_mut().enumerate() {
+            *choice = winner(self.pointers[..n].iter().map(|row| row[role]))?;
+        }
+        Some(choices)
+    }
+}
+
+fn majority(a: [u8; 5], b: [u8; 5], c: [u8; 5]) -> [u8; 5] {
+    std::array::from_fn(|i| {
+        if a[i] == b[i] || a[i] == c[i] {
+            a[i]
+        } else if b[i] == c[i] {
+            b[i]
+        } else {
+            SPLIT
+        }
+    })
+}
+
+fn panel(weights: &[[f32; MODEL]; 3], input: &Input) -> Option<[u8; 5]> {
+    let n = input.active()?;
+    let read = |w| forward(w, input)?.decisions(n);
+    let [a, b, c] = weights;
+    Some(majority(read(a)?, read(b)?, read(c)?))
+}
+
+/// Return the intent and four token indices. A split vote is 255, distinct
+/// from position zero (absent role). Retry the whole panel on nonzero status.
+/// Non-null buffers must be complete, aligned and immutable for this call.
+// SAFETY: This crate owns the versioned symbol. No borrowed data escapes.
+#[unsafe(no_mangle)]
+pub extern "C" fn corollary_choice_vote_v1(
+    weights: Option<&[[f32; MODEL]; 3]>,
+    input: Option<&Input>,
+) -> Votes {
+    match weights.zip(input).and_then(|(w, x)| panel(w, x)) {
+        Some(choices) => Votes { status: 0, choices },
+        None => Votes {
+            status: 1,
+            choices: [SPLIT; 5],
+        },
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -109,6 +191,70 @@ mod tests {
         };
         x.ids[..2].copy_from_slice(&[NULL, 1]);
         x
+    }
+
+    #[test]
+    fn guards_scores_and_splits_each_decision_independently() {
+        assert_eq!(
+            majority([0, 0, 1, 2, 0], [0, 1, 2, 3, 1], [1, 1, 1, 4, 2]),
+            [0, 1, 1, SPLIT, SPLIT]
+        );
+        let mut scores = Scores {
+            status: 0,
+            intents: [0., 0., 0., 0., 1.],
+            pointers: [[MASK; 4]; WIDTH],
+        };
+        scores.pointers[0] = [0., 1., 2., 3.];
+        scores.pointers[1] = [3., 2., 1., 0.];
+        assert_eq!(scores.decisions(2), Some([4, 1, 1, 0, 0]));
+        scores.pointers[WIDTH - 1][0] = 0.;
+        assert_eq!(scores.decisions(2), None);
+        scores.pointers[WIDTH - 1][0] = MASK;
+        for bad in [0., 2e-4, -6209., 6209., f32::INFINITY, f32::NAN] {
+            scores.intents[4] = bad;
+            assert_eq!(scores.decisions(2), None);
+            scores.intents[4] = 1.;
+            scores.pointers[1][0] = bad;
+            assert_eq!(scores.decisions(2), None);
+            scores.pointers[1][0] = 3.;
+        }
+        scores.intents[4] = 2e-4_f32.next_up();
+        assert!(scores.decisions(2).is_some());
+    }
+
+    #[test]
+    fn vote_layout_and_whole_panel_fallback() {
+        assert_eq!(size_of::<Votes>(), 12);
+        assert_eq!(std::mem::offset_of!(Votes, choices), 4);
+        let x = sentence();
+        let mut models = [[0.; MODEL]; 3];
+        let gru = 72 * (18 + 24 + 2);
+        let intent = 16 * VOCAB + 2 * gru;
+        let pointer = intent + 5 * 97;
+        for (i, w) in models.iter_mut().enumerate() {
+            // The forward hidden state increases between positions 0 and 1.
+            w[intent - gru - 24] = 2.;
+            w[pointer - 5 + i] = 1.;
+            for role in 0..4 {
+                w[pointer + role * 48] = if role % 2 == 0 { 1. } else { -1. };
+            }
+        }
+        let result = corollary_choice_vote_v1(Some(&models), Some(&x));
+        assert_eq!(result.status, 0);
+        assert_eq!(result.choices, [SPLIT, 1, 0, 1, 0]);
+        assert_ne!(corollary_choice_vote_v1(None, Some(&x)).status, 0);
+        assert_ne!(corollary_choice_vote_v1(Some(&models), None).status, 0);
+        let mut bad = sentence();
+        bad.ids[3] = 1;
+        assert_ne!(corollary_choice_vote_v1(Some(&models), Some(&bad)).status, 0);
+        // Two safe majorities must not hide one unsafe third reader.
+        models[1] = models[0];
+        for value in [0., 1e-4, f32::NAN, f32::INFINITY, 65.] {
+            models[2][pointer + 3 * 48] = value;
+            let rejected = corollary_choice_vote_v1(Some(&models), Some(&x));
+            assert_ne!(rejected.status, 0);
+            assert_eq!(rejected.choices, [SPLIT; 5]);
+        }
     }
 
     #[test]

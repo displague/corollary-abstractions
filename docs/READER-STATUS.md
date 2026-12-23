@@ -64,6 +64,10 @@ in the Chat interface. Plain chat does not load this candidate.
 | [Identical turns](adr/0112-live-corrections.md) | A median 0.919 ms for four messages on the selected candidate | 20/128 correct and zero complete stories against 111 and six for Qwen after blinded review. Only six of 32 initial claims were accepted |
 | [Who counted?](adr/0113-observer-roles.md) | The observer reader accepted 22 of those 32 initial claims and got 51/128 right. Rust preserved the new traces. | A denial turned into a conflict. The [vocabulary audit](adr/0114-observer-vocabulary.md) found that the reader receives identical input for “confirmed” and “denied”. |
 
+New observer experiments can use a [single Rust vote](adr/0115-native-vote.md).
+The same four replies took 0.67–0.73 ms at the median on the
+two opened sets. The fallback uses the frozen Python voters.
+
 These comparisons have different inputs and units of work. A
 reader handed two accepted statements skips much of the hard
 part of conversation. No experiment uses the identity of a

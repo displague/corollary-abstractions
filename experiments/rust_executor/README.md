@@ -224,3 +224,28 @@ policy, state and fallback. The research comparison validates
 inputs and checks the native output before using the decision.
 Disable the persistent choice approval with
 `python -m experiments.owner_choice.native --disable`.
+
+## Observer vote
+
+For the six [observer fits](../../docs/adr/0113-observer-roles.md),
+`corollary_choice_vote_v1` takes three consecutive arrays of 9,545
+float32 weights and a single 96-byte choice input. The result is
+a C structure with a signed 32-bit status and five bytes for
+the intent and four token indices, 12 bytes including padding.
+Only zero status permits reading the choices. Index zero is an
+absent role. A split returns 255 for that field. Python keeps
+tokenization, vocabulary lookup, source selection and history.
+The [comparison](../../docs/adr/0115-native-vote.md) checks the
+panels against Python and two frozen conversation sets.
+
+Rebuild the trusted local library, requalify enabled components
+including choice, then run the following in the project environment.
+
+```powershell
+python -B -m experiments.owner_replay.vote_cost
+python -B -m unittest tests.test_observer_vote
+```
+
+The experimental `observer_vote.Factory` chooses Python when
+the native path is absent or fails validation. The cost study
+requires actual native execution. Neither changes ordinary Chat.

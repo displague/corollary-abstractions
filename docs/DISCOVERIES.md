@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — The voting step cost more than inference
+
+With the GRU already in Rust, [moving validation and voting](adr/0115-native-vote.md)
+into the same call removed about 67% of prepared decision time.
+It preserved split votes and source histories. Reset still takes
+longer than four warm turns.
+
 ## December 23, 2026 UTC — Confirming and denying became the same input
 
 The [observer experiment](adr/0113-observer-roles.md) kept a

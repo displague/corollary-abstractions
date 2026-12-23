@@ -1,0 +1,403 @@
+{
+  "binary": "22d06c521ca581da9915f47de5b616b93210035bb47acc619aab3dced8d25e5c",
+  "fresh": {
+    "checks": {
+      "shape": {
+        "calls": 96,
+        "retries": 0,
+        "trace": "9f64b2912bf40fe6d5c583ff2168c003d46baae6f6b06dac4cb24a41b6d15a74",
+        "transcripts": "c8a41949261ff2f09fe31bfc940faca3051bff11eb86a2cf7cabc33cd2b3f673"
+      },
+      "words": {
+        "calls": 96,
+        "retries": 0,
+        "trace": "097c37685b58cae61c841e641a6740df96e5b49b216b6b8daaf63d4c64e63d4d",
+        "transcripts": "e6c9987d1c302b9c1270daa0ce0a75b548aa50803f281bd7ba11a808faea78ca"
+      }
+    },
+    "faster": true,
+    "prediction": true,
+    "prepared": [
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.5283,
+          "median_ms": 0.3129,
+          "p95_ms": 0.3577,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.12248
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1265,
+          "median_ms": 0.1033,
+          "p95_ms": 0.1139,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.04002
+        },
+        "median_reduction": 0.66986
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.3418,
+          "median_ms": 0.3116,
+          "p95_ms": 0.326,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.12024
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1194,
+          "median_ms": 0.1026,
+          "p95_ms": 0.1105,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.03957
+        },
+        "median_reduction": 0.67073
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.3314,
+          "median_ms": 0.3109,
+          "p95_ms": 0.3249,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.11976
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1046,
+          "median_ms": 0.1024,
+          "p95_ms": 0.1099,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.03943
+        },
+        "median_reduction": 0.67063
+      }
+    ],
+    "sessions": [
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.5215,
+          "median_ms": 1.5306,
+          "p95_ms": 1.5782,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.3129,
+            "median_ms": 1.9825,
+            "p95_ms": 2.0496,
+            "requests": 128,
+            "seconds": 0.25055
+          },
+          "retries": 0,
+          "seconds": 0.19554
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.7309,
+          "median_ms": 0.7194,
+          "p95_ms": 0.7605,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.0636,
+            "median_ms": 1.9535,
+            "p95_ms": 2.0239,
+            "requests": 128,
+            "seconds": 0.24676
+          },
+          "retries": 0,
+          "seconds": 0.09231
+        },
+        "median_reduction": 0.52999
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.4882,
+          "median_ms": 1.5102,
+          "p95_ms": 1.5731,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.0283,
+            "median_ms": 1.9666,
+            "p95_ms": 2.0434,
+            "requests": 128,
+            "seconds": 0.25075
+          },
+          "retries": 0,
+          "seconds": 0.19391
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.805,
+          "median_ms": 0.7188,
+          "p95_ms": 0.7626,
+          "requests": 128,
+          "reset": {
+            "first_ms": 1.9012,
+            "median_ms": 1.9532,
+            "p95_ms": 2.0014,
+            "requests": 128,
+            "seconds": 0.24611
+          },
+          "retries": 0,
+          "seconds": 0.09232
+        },
+        "median_reduction": 0.52404
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.5397,
+          "median_ms": 1.5453,
+          "p95_ms": 1.7883,
+          "requests": 128,
+          "reset": {
+            "first_ms": 1.9758,
+            "median_ms": 2.0016,
+            "p95_ms": 2.5832,
+            "requests": 128,
+            "seconds": 0.26131
+          },
+          "retries": 0,
+          "seconds": 0.2036
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.715,
+          "median_ms": 0.7274,
+          "p95_ms": 0.7871,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.0415,
+            "median_ms": 1.9731,
+            "p95_ms": 2.8169,
+            "requests": 128,
+            "seconds": 0.25983
+          },
+          "retries": 0,
+          "seconds": 0.0951
+        },
+        "median_reduction": 0.52928
+      }
+    ]
+  },
+  "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+  "previous": {
+    "checks": {
+      "shape": {
+        "calls": 96,
+        "retries": 0,
+        "trace": "8d8de3a1a840b3fc7531440f062338c66520f0194903e63863d0cb729ec4ec5f",
+        "transcripts": "d4925e6f3973f5ea5dcc7487414aec92f56feb34f74750aef067fd62f8015233"
+      },
+      "words": {
+        "calls": 96,
+        "retries": 0,
+        "trace": "2eade41237f046f901c977be8fb1ccba842c0ef84d77148d0c40cc03954751b8",
+        "transcripts": "ffccc33b367a2e439553619aec4700bd31ecf4135ef7021f1811632496d8aeaf"
+      }
+    },
+    "faster": true,
+    "prediction": true,
+    "prepared": [
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.5196,
+          "median_ms": 0.3003,
+          "p95_ms": 0.3105,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.11585
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1204,
+          "median_ms": 0.0959,
+          "p95_ms": 0.1024,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.03695
+        },
+        "median_reduction": 0.68065
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.3364,
+          "median_ms": 0.2996,
+          "p95_ms": 0.3092,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.11539
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1094,
+          "median_ms": 0.0959,
+          "p95_ms": 0.1011,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.03678
+        },
+        "median_reduction": 0.67991
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 0.4183,
+          "median_ms": 0.3027,
+          "p95_ms": 0.3825,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.12134
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.1084,
+          "median_ms": 0.0971,
+          "p95_ms": 0.1098,
+          "requests": 384,
+          "retries": 0,
+          "seconds": 0.03817
+        },
+        "median_reduction": 0.67922
+      }
+    ],
+    "sessions": [
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.7933,
+          "median_ms": 1.4914,
+          "p95_ms": 1.7629,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.265,
+            "median_ms": 1.9949,
+            "p95_ms": 2.2981,
+            "requests": 128,
+            "seconds": 0.25798
+          },
+          "retries": 0,
+          "seconds": 0.19719
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.7879,
+          "median_ms": 0.6693,
+          "p95_ms": 0.7806,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.5873,
+            "median_ms": 1.96,
+            "p95_ms": 2.1383,
+            "requests": 128,
+            "seconds": 0.25184
+          },
+          "retries": 0,
+          "seconds": 0.08781
+        },
+        "median_reduction": 0.55123
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.5619,
+          "median_ms": 1.4531,
+          "p95_ms": 1.573,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.0313,
+            "median_ms": 1.9753,
+            "p95_ms": 2.0846,
+            "requests": 128,
+            "seconds": 0.2525
+          },
+          "retries": 0,
+          "seconds": 0.18762
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.7157,
+          "median_ms": 0.667,
+          "p95_ms": 0.7702,
+          "requests": 128,
+          "reset": {
+            "first_ms": 1.9227,
+            "median_ms": 1.9474,
+            "p95_ms": 2.0307,
+            "requests": 128,
+            "seconds": 0.24604
+          },
+          "retries": 0,
+          "seconds": 0.08655
+        },
+        "median_reduction": 0.54098
+      },
+      {
+        "earlier": {
+          "calls": 1152,
+          "first_ms": 1.5507,
+          "median_ms": 1.464,
+          "p95_ms": 1.5828,
+          "requests": 128,
+          "reset": {
+            "first_ms": 1.9341,
+            "median_ms": 1.9921,
+            "p95_ms": 2.1188,
+            "requests": 128,
+            "seconds": 0.25404
+          },
+          "retries": 0,
+          "seconds": 0.18977
+        },
+        "fused": {
+          "calls": 384,
+          "first_ms": 0.7084,
+          "median_ms": 0.6687,
+          "p95_ms": 0.7854,
+          "requests": 128,
+          "reset": {
+            "first_ms": 2.0492,
+            "median_ms": 1.963,
+            "p95_ms": 2.0984,
+            "requests": 128,
+            "seconds": 0.24986
+          },
+          "retries": 0,
+          "seconds": 0.08727
+        },
+        "median_reduction": 0.54324
+      }
+    ]
+  },
+  "probes": {
+    "shape": {
+      "calls": 34,
+      "retries": 0
+    },
+    "words": {
+      "calls": 34,
+      "retries": 0
+    }
+  },
+  "python": "3.13.12",
+  "retention": {
+    "calls": 247,
+    "digest": "b88c8f2f81f65827edb339f8580961818f8a7db808c20f70a9e657bcf82d89d2",
+    "retries": 0
+  },
+  "setup_ms": 387.186,
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}
