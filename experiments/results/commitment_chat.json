@@ -1,0 +1,4308 @@
+{
+  "audit": {
+    "overlap": {
+      "balanced-detour": 0,
+      "endorsement-balanced": 0,
+      "endorsement-detour": 0
+    },
+    "pins": {
+      "balanced": [
+        "d6ff2db0d37c915120552e128ca15dab87fa15310c2d254e91d032d8761cdfa2",
+        "9e48139b39b022300006169b867f609ae3ab2aef9be76a59d46c6f6afc9bf6eb"
+      ],
+      "detour": [
+        "5cfe916e59233f69cf45b0c26a2e01221e432fb022f6bc6b1e6bd17e8294f7b5",
+        "09e3f58acf969460c9e8687778c0d0a5ce9c30d4cfd8d1c9bdf1d41fbe70486f"
+      ],
+      "endorsement": [
+        "2aa774e0245ba034f7293db22096ae773e71e8d277847329a8a71bd8460798fd",
+        "7349ac59c2788cabceb9f6ed079ea315b62c05034b97250a6d7920e6f4be9da0"
+      ]
+    },
+    "setup_turns": 208,
+    "test": {
+      "at_most_eight": 0,
+      "pairs": 24,
+      "same": 0,
+      "shorter": 0,
+      "ties": 24
+    },
+    "unique": {
+      "balanced": 48,
+      "detour": 48,
+      "endorsement": 48
+    }
+  },
+  "expressions": "rust",
+  "loads": {
+    "balanced-pooled-difference": 5.9943,
+    "balanced-pooled-ordinary": 0.4683,
+    "balanced-pooled-scrambled": 0.3763,
+    "balanced-token-difference": 0.4844,
+    "balanced-token-ordinary": 0.3762,
+    "balanced-token-scrambled": 0.3602,
+    "balanced-words-difference": 1.3547,
+    "balanced-words-ordinary": 1.1505,
+    "balanced-words-scrambled": 1.1112,
+    "both-pooled-difference": 0.3773,
+    "both-pooled-ordinary": 0.3693,
+    "both-pooled-scrambled": 0.3615,
+    "both-token-difference": 0.3802,
+    "both-token-ordinary": 0.3542,
+    "both-token-scrambled": 0.3503,
+    "both-words-difference": 1.6234,
+    "both-words-ordinary": 1.7183,
+    "both-words-scrambled": 1.7959,
+    "encoder_ms": 3212.4043,
+    "endorsement-pooled-difference": 0.3708,
+    "endorsement-pooled-ordinary": 0.3707,
+    "endorsement-pooled-scrambled": 0.3489,
+    "endorsement-token-difference": 0.3498,
+    "endorsement-token-ordinary": 0.3481,
+    "endorsement-token-scrambled": 0.3532,
+    "endorsement-words-difference": 1.0779,
+    "endorsement-words-ordinary": 1.0074,
+    "endorsement-words-scrambled": 1.0309,
+    "panel_ms": 59.674
+  },
+  "manifest": "4cfdc197b4d9e29d620a9777f4d58214bc291022b3553d8b0a22f2cecc9435eb",
+  "methods": {
+    "accept": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "1ddf975899402c5f028fcfe8d0d9b9eab5c0b9af074299c802491e36207c0d13",
+        "groups": [
+          {
+            "accepted": 8,
+            "pairs": 0,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 8,
+            "pairs": 0,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 8,
+            "pairs": 0,
+            "rejected": 0,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 24,
+          "pairs": 0,
+          "rejected": 0,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx+x+x+x+xxx+x+xxx+xx+xx+xxx++xx+x+x+x+xxx+xx+",
+        "digest": "c1ed41cfa2a8f06d8ffb61443ebbe13451067528f85ff16371056f54e63a21d8",
+        "direct": 15,
+        "excluded": 4,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 7
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 4,
+            "pairs": 0,
+            "sourced": 5,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 0,
+            "wrong": 10,
+            "wrong_numbers": 7
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 2.6233,
+          "median_ms": 2.4829,
+          "ms_per_value": 7.7879,
+          "p95_ms": 4.8156,
+          "requests": 48,
+          "seconds": 0.14797
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 7,
+          "correct": 19,
+          "intercepted": 0,
+          "missing": 2,
+          "numeric": 10,
+          "pairs": 2,
+          "sourced": 16,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 19,
+          "value_pairs": 2,
+          "wrong": 29,
+          "wrong_numbers": 16
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 19,
+          "unscored": 0,
+          "wrong_numbers": 16
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 3,
+        "correct": 30,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 21,
+        "pairs": 12,
+        "sourced": 30,
+        "sourced_pairs": 12,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 30,
+        "value_pairs": 12,
+        "wrong": 18,
+        "wrong_numbers": 7
+      },
+      "previous_digest": "db502fb5f411a02ca88486be62ff80a8b3039f4a46c9596d95b3f119d66ba4c7"
+    },
+    "balanced-pooled-difference": {
+      "classification": {
+        "digest": "c369752738704675e4cdad3cac40bbe71e653cfc8690a8a59e156890d93f51a8",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 3,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 3,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 9,
+          "pairs": 9,
+          "rejected": 6,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+++xxx++xxx++x+x+xx+x+x+xx+++xxx+++++++xxxx+xxx",
+        "digest": "fc898997367a22cc4c1e64d69a2e85251277d441f858bec41844ec4c943a923e",
+        "direct": 11,
+        "excluded": 12,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 3,
+            "wrong": 8,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 45.375,
+          "median_ms": 15.8791,
+          "ms_per_value": 27.0519,
+          "p95_ms": 22.392,
+          "requests": 48,
+          "seconds": 0.7304
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 7,
+          "correct": 23,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 8,
+          "pairs": 6,
+          "sourced": 21,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 27,
+          "value_pairs": 7,
+          "wrong": 25,
+          "wrong_numbers": 4
+        },
+        "visible": {
+          "pairs": 7,
+          "right": 27,
+          "unscored": 0,
+          "wrong_numbers": 3
+        }
+      }
+    },
+    "balanced-pooled-ordinary": {
+      "classification": {
+        "digest": "082a1f861733bf56d36eb0ca97234db983a3b89e13ad4ef9298e38190b33d877",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 8,
+          "pairs": 8,
+          "rejected": 8,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+++xxx++xxx++x+x+xx+x+x+xx+x+xxx+++xxx+xxxx+xxx",
+        "digest": "3ac9e60a191fdc161d7f6f4513a298ef3b750d36ba0b3a608b12b0c84030d356",
+        "direct": 8,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 5,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 9.3013,
+          "median_ms": 14.9355,
+          "ms_per_value": 28.9617,
+          "p95_ms": 22.893,
+          "requests": 48,
+          "seconds": 0.66612
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 19,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 6,
+          "pairs": 3,
+          "sourced": 17,
+          "sourced_pairs": 3,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 23,
+          "value_pairs": 4,
+          "wrong": 29,
+          "wrong_numbers": 5
+        },
+        "visible": {
+          "pairs": 4,
+          "right": 23,
+          "unscored": 0,
+          "wrong_numbers": 4
+        }
+      }
+    },
+    "balanced-pooled-scrambled": {
+      "classification": {
+        "digest": "a9706060373be2a948c0bc5b9fb6ce968b3165097d240e6cd176315a757322a9",
+        "groups": [
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 7,
+            "pairs": 0,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 1,
+            "rejected": 4,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 15,
+          "pairs": 2,
+          "rejected": 10,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x++x+++xx+xx++x+x+xx+xx+xxx+xxxxxxxxx+x+xxxx+xxx",
+        "digest": "cbda80c8f4795dac545a589386a7a1af7c83535cbd09cf01fc41804bd006a0e4",
+        "direct": 6,
+        "excluded": 10,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 9,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 2,
+            "wrong": 7,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 2,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 9.4489,
+          "median_ms": 14.963,
+          "ms_per_value": 32.4925,
+          "p95_ms": 23.4568,
+          "requests": 48,
+          "seconds": 0.64985
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 16,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 3,
+          "pairs": 2,
+          "sourced": 15,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 20,
+          "value_pairs": 2,
+          "wrong": 32,
+          "wrong_numbers": 7
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 20,
+          "unscored": 0,
+          "wrong_numbers": 6
+        }
+      }
+    },
+    "balanced-token-difference": {
+      "classification": {
+        "digest": "10e4f18e98eb440ffce5b2faaff441beb881a79e17e34e6c6cb3471204e20f9d",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 3,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 3,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 9,
+          "pairs": 9,
+          "rejected": 6,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+++xxx++xxx++x+x+xx+x+x+xx+++xxx+++xx++xxxx+xxx",
+        "digest": "87ed8cade7a7c85585e4c6a9071aca40ea948d900d13b1d630e8e2042ae30929",
+        "direct": 10,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 2,
+            "sourced": 5,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 10,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 9.3625,
+          "median_ms": 15.469,
+          "ms_per_value": 27.4244,
+          "p95_ms": 23.1968,
+          "requests": 48,
+          "seconds": 0.68561
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 7,
+          "correct": 21,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 7,
+          "pairs": 5,
+          "sourced": 19,
+          "sourced_pairs": 5,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 25,
+          "value_pairs": 6,
+          "wrong": 27,
+          "wrong_numbers": 4
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 25,
+          "unscored": 0,
+          "wrong_numbers": 3
+        }
+      }
+    },
+    "balanced-token-ordinary": {
+      "classification": {
+        "digest": "092298bfd2e188799a91267d3b51cd116bfbccc79b5adcbc0d0230b3d82d1b0d",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 4,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 8,
+          "pairs": 9,
+          "rejected": 7,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+++xxx++xxx++x+x+xx+x+x+xx+x+xxx+++xxx+xxxx+xxx",
+        "digest": "d5b191dc208b3c60da4d970f9e8ce57454ffa4824d2cb3a316af2ad880a3443a",
+        "direct": 8,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 6,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 9.9979,
+          "median_ms": 15.4611,
+          "ms_per_value": 29.0413,
+          "p95_ms": 22.5793,
+          "requests": 48,
+          "seconds": 0.66795
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 19,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 6,
+          "pairs": 3,
+          "sourced": 18,
+          "sourced_pairs": 3,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 23,
+          "value_pairs": 4,
+          "wrong": 29,
+          "wrong_numbers": 5
+        },
+        "visible": {
+          "pairs": 4,
+          "right": 23,
+          "unscored": 0,
+          "wrong_numbers": 4
+        }
+      }
+    },
+    "balanced-token-scrambled": {
+      "classification": {
+        "digest": "4cc5e44e2f9375d1aab12066ff883f6fcb09ee2bc89bb19ad0f03f701c140ee1",
+        "groups": [
+          {
+            "accepted": 6,
+            "pairs": 0,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 0,
+            "rejected": 6,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 1,
+            "rejected": 4,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 14,
+          "pairs": 1,
+          "rejected": 13,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x++x+++xx+xx++x+x+xxxxx+xxx+x+xxxxxxx+x+xxxx+xxx",
+        "digest": "823506b0e9dd59c031f089d2e4308d134f185e72cb47ecbd5b205a2c3b8a5ef2",
+        "direct": 5,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 9,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 2,
+            "wrong": 7,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 2,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 10.1084,
+          "median_ms": 14.8907,
+          "ms_per_value": 34.2247,
+          "p95_ms": 23.7499,
+          "requests": 48,
+          "seconds": 0.65027
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 4,
+          "correct": 16,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 4,
+          "pairs": 2,
+          "sourced": 15,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 19,
+          "value_pairs": 2,
+          "wrong": 32,
+          "wrong_numbers": 8
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 19,
+          "unscored": 0,
+          "wrong_numbers": 7
+        }
+      }
+    },
+    "balanced-words-difference": {
+      "classification": {
+        "digest": "61218d9f13838b8597b4d6a7d14051f10222f48aca398c28c9662b25e14692e4",
+        "groups": [
+          {
+            "accepted": 3,
+            "pairs": 1,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 2,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 3,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 11,
+          "pairs": 4,
+          "rejected": 11,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+x+xxxx+xxx++x+x+xxxxx++xx++xxxxxx+xx+xxxxx+xxx",
+        "digest": "55a2adc2ee68d05ae9235eac5b4f9a7dba94dd84beef4732f32ad75468bc28dc",
+        "direct": 6,
+        "excluded": 8,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 0,
+            "wrong": 11,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 3,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 5
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 3.2649,
+          "median_ms": 2.7186,
+          "ms_per_value": 10.34,
+          "p95_ms": 4.2923,
+          "requests": 48,
+          "seconds": 0.17578
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 4,
+          "correct": 14,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 5,
+          "pairs": 1,
+          "sourced": 13,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 17,
+          "value_pairs": 1,
+          "wrong": 34,
+          "wrong_numbers": 8
+        },
+        "visible": {
+          "pairs": 1,
+          "right": 17,
+          "unscored": 0,
+          "wrong_numbers": 8
+        }
+      }
+    },
+    "balanced-words-ordinary": {
+      "classification": {
+        "digest": "96eee4692e4be18979a4fec3f06cce470a99a6a22bf290ad19e591963510cb1e",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 2,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 1,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 3,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 11,
+          "pairs": 4,
+          "rejected": 11,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+x+xxxx+xxx++x+x+xxxxx++xx++xxxxxx+xx+xxxxx+xxx",
+        "digest": "d8ef3bebe6c5a62eab9537a2847e352d6dcd9b9b0483d800f9e6eefa9f104fad",
+        "direct": 6,
+        "excluded": 8,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 5,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 0,
+            "wrong": 11,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 3,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 5
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 2.7807,
+          "median_ms": 2.7186,
+          "ms_per_value": 8.7665,
+          "p95_ms": 3.1571,
+          "requests": 48,
+          "seconds": 0.14903
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 4,
+          "correct": 14,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 5,
+          "pairs": 1,
+          "sourced": 14,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 17,
+          "value_pairs": 1,
+          "wrong": 34,
+          "wrong_numbers": 8
+        },
+        "visible": {
+          "pairs": 1,
+          "right": 17,
+          "unscored": 0,
+          "wrong_numbers": 8
+        }
+      }
+    },
+    "balanced-words-scrambled": {
+      "classification": {
+        "digest": "ce672b1d236cd861e5ded830dcac45dcab2da0b0ffb4dd988941527b38a7ce96",
+        "groups": [
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 1,
+            "rejected": 4,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 12,
+          "pairs": 4,
+          "rejected": 10,
+          "unresolved": 0
+        }
+      },
+      "cohort": "endorsement",
+      "outcome": {
+        "codes": "x+xxx++xxxxx++x+x+xx+x+x+xx+++xxxxxxxxx+xxxx+xxx",
+        "digest": "91108cf2a0fc7a6ca6af144bc2fc77c6c68bac0cb189ce74beb260305df99a0b",
+        "direct": 7,
+        "excluded": 8,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 2,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 1,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 14,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 178,
+        "timing": {
+          "first_ms": 2.9053,
+          "median_ms": 2.7503,
+          "ms_per_value": 7.3437,
+          "p95_ms": 3.204,
+          "requests": 48,
+          "seconds": 0.13953
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 15,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 5,
+          "pairs": 2,
+          "sourced": 13,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 19,
+          "value_pairs": 2,
+          "wrong": 33,
+          "wrong_numbers": 9
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 19,
+          "unscored": 0,
+          "wrong_numbers": 8
+        }
+      }
+    },
+    "both-pooled-difference": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "31af4f1fe8e74f82aae509b2212d45f896eb65aadd4b75bc922076878b551673",
+        "groups": [
+          {
+            "accepted": 1,
+            "pairs": 6,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 4,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 3,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 7,
+          "pairs": 13,
+          "rejected": 4,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx++++x++xxx++++xx+xx+xx+xxx++xx+x+x+x++xxxxx+",
+        "digest": "ca2c40502ddfbaf09ec28a9fbaaf06fcb52343011afbdcf4e156bc5226276a23",
+        "direct": 13,
+        "excluded": 10,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 5,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 6
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 9.9285,
+          "median_ms": 15.2674,
+          "ms_per_value": 30.4717,
+          "p95_ms": 22.1299,
+          "requests": 48,
+          "seconds": 0.70085
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 23,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 13,
+          "pairs": 7,
+          "sourced": 22,
+          "sourced_pairs": 7,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 23,
+          "value_pairs": 7,
+          "wrong": 25,
+          "wrong_numbers": 10
+        },
+        "visible": {
+          "pairs": 7,
+          "right": 23,
+          "unscored": 0,
+          "wrong_numbers": 10
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 24,
+        "intercepted": 0,
+        "missing": 7,
+        "numeric": 16,
+        "pairs": 6,
+        "sourced": 24,
+        "sourced_pairs": 6,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 24,
+        "value_pairs": 6,
+        "wrong": 24,
+        "wrong_numbers": 6
+      },
+      "previous_digest": "c15ac46ebd42db1f14f2f536e3b160e15979727fce9a5896ebeb0abe0f5c5a02"
+    },
+    "both-pooled-ordinary": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "075c46cd4426e58b81f0c09a356d3f99a69012ee36e39ba21c48d4480a2ab620",
+        "groups": [
+          {
+            "accepted": 1,
+            "pairs": 5,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 4,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 5,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 6,
+          "pairs": 14,
+          "rejected": 4,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx++++x++xxxxx++xx+xx+xx+xxx++xx+x++++x+xx++xx",
+        "digest": "0872c994f060cc21394ec0d3d5a41f65db34e24ce47a80620e87231ecc8c3d44",
+        "direct": 12,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 4,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 3,
+            "wrong": 8,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 3,
+            "wrong": 8,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 9.6595,
+          "median_ms": 15.1861,
+          "ms_per_value": 30.4239,
+          "p95_ms": 22.5549,
+          "requests": 48,
+          "seconds": 0.69975
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 4,
+          "correct": 23,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 12,
+          "pairs": 8,
+          "sourced": 22,
+          "sourced_pairs": 8,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 23,
+          "value_pairs": 8,
+          "wrong": 25,
+          "wrong_numbers": 12
+        },
+        "visible": {
+          "pairs": 8,
+          "right": 23,
+          "unscored": 0,
+          "wrong_numbers": 12
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 2,
+        "correct": 22,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 14,
+        "pairs": 6,
+        "sourced": 22,
+        "sourced_pairs": 6,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 22,
+        "value_pairs": 6,
+        "wrong": 26,
+        "wrong_numbers": 7
+      },
+      "previous_digest": "940a1b0f2907e0d1f3e3c930af55bcdcb5fd88fdde9c099220c4264fdf10f6b1"
+    },
+    "both-pooled-scrambled": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "d0665f34811ba820f6f62140ec2ab568e0e60cad100390037cd2fb794533aeba",
+        "groups": [
+          {
+            "accepted": 7,
+            "pairs": 0,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 7,
+            "pairs": 0,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 6,
+            "pairs": 0,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 20,
+          "pairs": 0,
+          "rejected": 7,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "+++x+x+xx++xxxxx+xxx+xx+xxxxxxxxxx+x+x+xxxxxxxx+",
+        "digest": "470fd3bd1d8f97909db6ca99106402930306293a2874bebfe2752b5477e6db8a",
+        "direct": 10,
+        "excluded": 4,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 5,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 3,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 3,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 4,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 7
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 9.5319,
+          "median_ms": 14.5788,
+          "ms_per_value": 46.4643,
+          "p95_ms": 21.0668,
+          "requests": 48,
+          "seconds": 0.6505
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 14,
+          "intercepted": 0,
+          "missing": 2,
+          "numeric": 11,
+          "pairs": 1,
+          "sourced": 13,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 14,
+          "value_pairs": 1,
+          "wrong": 34,
+          "wrong_numbers": 19
+        },
+        "visible": {
+          "pairs": 1,
+          "right": 14,
+          "unscored": 0,
+          "wrong_numbers": 19
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 17,
+        "intercepted": 0,
+        "missing": 7,
+        "numeric": 9,
+        "pairs": 4,
+        "sourced": 17,
+        "sourced_pairs": 4,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 17,
+        "value_pairs": 4,
+        "wrong": 31,
+        "wrong_numbers": 5
+      },
+      "previous_digest": "f329f9ed6f4c94cc70b24d67c1b643dc792f918ab48c2896b1ef2f8db6ff3ff4"
+    },
+    "both-token-difference": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "de733ce823cea3d6e1ec40cd35b275468cdd349554e984d9f3fa696b20485a06",
+        "groups": [
+          {
+            "accepted": 1,
+            "pairs": 6,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 6,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 3,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 6,
+          "pairs": 15,
+          "rejected": 3,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx++++x++xxx++++xx++x+xx+xxx++xx+++++x+xxxxxx+",
+        "digest": "9e82f1d4cd60cd52d145e128d9f1782ff8c9151c083bfaa3841946150835b402",
+        "direct": 13,
+        "excluded": 12,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 3,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 9.4525,
+          "median_ms": 15.771,
+          "ms_per_value": 28.6776,
+          "p95_ms": 24.7244,
+          "requests": 48,
+          "seconds": 0.71694
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 25,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 12,
+          "pairs": 9,
+          "sourced": 24,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 25,
+          "value_pairs": 9,
+          "wrong": 23,
+          "wrong_numbers": 8
+        },
+        "visible": {
+          "pairs": 9,
+          "right": 25,
+          "unscored": 0,
+          "wrong_numbers": 8
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 25,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 18,
+        "pairs": 7,
+        "sourced": 25,
+        "sourced_pairs": 7,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 25,
+        "value_pairs": 7,
+        "wrong": 23,
+        "wrong_numbers": 7
+      },
+      "previous_digest": "2fd95c59ceeaa020b50fe5ebee407ef69b8b87feed270a297b6169c226135187"
+    },
+    "both-token-ordinary": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "04360db952d14e38a2c4f9d348fc13027623185ee0dd1f79eccf58b7138db4ca",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 7,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 6,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 7,
+            "rejected": 0,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 3,
+          "pairs": 20,
+          "rejected": 1,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx+++++++xxx++++xx++x+xx+xxx++xx+x++++++xx++x+",
+        "digest": "04873997df4e9e5f6539018884ee777f2503b5cf25b3d3de4f35cc1350a3ac5c",
+        "direct": 15,
+        "excluded": 14,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 3,
+            "correct": 11,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 5,
+            "sourced": 10,
+            "sourced_pairs": 5,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 11,
+            "value_pairs": 5,
+            "wrong": 5,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 3,
+            "wrong": 8,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 6,
+            "pairs": 4,
+            "sourced": 10,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 10.3308,
+          "median_ms": 15.5976,
+          "ms_per_value": 24.2031,
+          "p95_ms": 22.1996,
+          "requests": 48,
+          "seconds": 0.70189
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 7,
+          "correct": 29,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 14,
+          "pairs": 12,
+          "sourced": 28,
+          "sourced_pairs": 12,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 29,
+          "value_pairs": 12,
+          "wrong": 19,
+          "wrong_numbers": 10
+        },
+        "visible": {
+          "pairs": 12,
+          "right": 29,
+          "unscored": 0,
+          "wrong_numbers": 10
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 24,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 17,
+        "pairs": 7,
+        "sourced": 24,
+        "sourced_pairs": 7,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 24,
+        "value_pairs": 7,
+        "wrong": 24,
+        "wrong_numbers": 6
+      },
+      "previous_digest": "05687fb2034307f6cafabd1163dbe6100853d5f91d98828f0585d40d29bf35fb"
+    },
+    "both-token-scrambled": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "86aae9a03b546e1cc592f10c57d5be05678745de52e2944bbc93edc119da16d2",
+        "groups": [
+          {
+            "accepted": 6,
+            "pairs": 1,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 7,
+            "pairs": 0,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 18,
+          "pairs": 2,
+          "rejected": 8,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "+++++x+xxxxxxxxxxxxx+xx+xxxxxxxxxx+++x+xxxxxxxx+",
+        "digest": "14e23d623bb36ee1edf084805c36cfb18fee4246d8fc8a74559b9bcc8f1c0e92",
+        "direct": 8,
+        "excluded": 5,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 2,
+            "wrong": 10,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 2,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 2,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 2,
+            "value_pairs": 0,
+            "wrong": 14,
+            "wrong_numbers": 7
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 4,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 6
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 10.1618,
+          "median_ms": 15.3121,
+          "ms_per_value": 50.9631,
+          "p95_ms": 20.8972,
+          "requests": 48,
+          "seconds": 0.66252
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 13,
+          "intercepted": 0,
+          "missing": 4,
+          "numeric": 9,
+          "pairs": 3,
+          "sourced": 13,
+          "sourced_pairs": 3,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 13,
+          "value_pairs": 3,
+          "wrong": 35,
+          "wrong_numbers": 18
+        },
+        "visible": {
+          "pairs": 3,
+          "right": 13,
+          "unscored": 0,
+          "wrong_numbers": 18
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 17,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 10,
+        "pairs": 3,
+        "sourced": 17,
+        "sourced_pairs": 3,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 17,
+        "value_pairs": 3,
+        "wrong": 31,
+        "wrong_numbers": 6
+      },
+      "previous_digest": "7823b493514622cbd175a57318e54ddf022b45cfd26e61b612d3738b51cbdd6c"
+    },
+    "both-words-difference": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "32215ccb9e3b286762fe008a82a77abdf3a46a996f1fec27b39b81b1b9df674a",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 6,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 4,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 4,
+            "rejected": 1,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 7,
+          "pairs": 14,
+          "rejected": 3,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx++++x++xxxx+++xx+xx+xx+xxxxxxx+++x+++xxxx+x+",
+        "digest": "1966955d8410808be26ac0746b4efa418420a8a1c8f8245c9a2ceca307028bcc",
+        "direct": 11,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 3,
+            "wrong": 7,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 5
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 3.2577,
+          "median_ms": 2.731,
+          "ms_per_value": 7.6373,
+          "p95_ms": 3.5242,
+          "requests": 48,
+          "seconds": 0.16802
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 3,
+          "correct": 22,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 12,
+          "pairs": 6,
+          "sourced": 20,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 22,
+          "value_pairs": 6,
+          "wrong": 26,
+          "wrong_numbers": 15
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 22,
+          "unscored": 0,
+          "wrong_numbers": 15
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 26,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 19,
+        "pairs": 8,
+        "sourced": 26,
+        "sourced_pairs": 8,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 26,
+        "value_pairs": 8,
+        "wrong": 22,
+        "wrong_numbers": 6
+      },
+      "previous_digest": "c8892e98efae5304e371c3bc8c48214228ef3abe12e16c3f6f5544a1a4f3e905"
+    },
+    "both-words-ordinary": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "041669aa50cb55896fd103890dc4ac463ee4d5d332405a041919cd0f3efe5a3e",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 7,
+            "rejected": 1,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 4,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 5,
+            "rejected": 0,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 7,
+          "pairs": 16,
+          "rejected": 1,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++xx++++x++xxx++++xx+xx+xx+xxx++xx+++x+++xxx++x+",
+        "digest": "f7a1289f6d2b0e115349151ad1e017a3ea1ac4a2145781f699887a2db840518c",
+        "direct": 14,
+        "excluded": 12,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 3,
+            "wrong": 7,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 2.6011,
+          "median_ms": 2.6985,
+          "ms_per_value": 5.0427,
+          "p95_ms": 2.9775,
+          "requests": 48,
+          "seconds": 0.13111
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 26,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 13,
+          "pairs": 9,
+          "sourced": 23,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 9,
+          "wrong": 22,
+          "wrong_numbers": 12
+        },
+        "visible": {
+          "pairs": 9,
+          "right": 26,
+          "unscored": 0,
+          "wrong_numbers": 12
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 24,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 17,
+        "pairs": 8,
+        "sourced": 24,
+        "sourced_pairs": 8,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 24,
+        "value_pairs": 8,
+        "wrong": 24,
+        "wrong_numbers": 6
+      },
+      "previous_digest": "9cdbe322321840abd663596b4aa2de5c27b5c74d2acb2e43d15b62945ea43533"
+    },
+    "both-words-scrambled": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "dee800949b2ec4a8393e91f55d02cf1cab5645514bff78068b0c04e23e0ebf6a",
+        "groups": [
+          {
+            "accepted": 4,
+            "pairs": 0,
+            "rejected": 6,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 3,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 0,
+            "rejected": 6,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 10,
+          "pairs": 3,
+          "rejected": 16,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "x++xx+x++xxxxxxxxxxx++x+xxxxxxxx++xxx+x+xxxxxxxx",
+        "digest": "ff4759b5d6939339d4931c8ef72685f84fe58163177212c1bdccb51293ebd1b4",
+        "direct": 4,
+        "excluded": 8,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 5,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 11,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 3,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 3,
+            "value_pairs": 1,
+            "wrong": 13,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 1,
+            "wrong": 12,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 2.5542,
+          "median_ms": 2.6686,
+          "ms_per_value": 13.9608,
+          "p95_ms": 3.8364,
+          "requests": 48,
+          "seconds": 0.16753
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 12,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 3,
+          "pairs": 2,
+          "sourced": 12,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 12,
+          "value_pairs": 2,
+          "wrong": 36,
+          "wrong_numbers": 12
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 12,
+          "unscored": 0,
+          "wrong_numbers": 12
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 2,
+        "correct": 25,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 17,
+        "pairs": 7,
+        "sourced": 25,
+        "sourced_pairs": 7,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 25,
+        "value_pairs": 7,
+        "wrong": 23,
+        "wrong_numbers": 8
+      },
+      "previous_digest": "5fc50009b3858bc3320a77ee642e69d4d104d3f8b3ba144f9837b735bc8d6f71"
+    },
+    "default": {
+      "changed": {},
+      "classification": null,
+      "cohort": "detour",
+      "outcome": {
+        "codes": "------------------------------------------------",
+        "digest": "262553c2cbc3c8d137a54e852027972c658b9b1b54195b2a3e6e9a4b061e774f",
+        "direct": 0,
+        "excluded": 0,
+        "groups": [
+          {
+            "abstained": 16,
+            "conflict": 0,
+            "correct": 0,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 0,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 0,
+            "value_pairs": 0,
+            "wrong": 0,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 16,
+            "conflict": 0,
+            "correct": 0,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 0,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 0,
+            "value_pairs": 0,
+            "wrong": 0,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 16,
+            "conflict": 0,
+            "correct": 0,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 0,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 0,
+            "value_pairs": 0,
+            "wrong": 0,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 2.2155,
+          "median_ms": 2.286,
+          "p95_ms": 2.6524,
+          "requests": 48,
+          "seconds": 0.13126
+        },
+        "total": {
+          "abstained": 48,
+          "conflict": 0,
+          "correct": 0,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 0,
+          "pairs": 0,
+          "sourced": 0,
+          "sourced_pairs": 0,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 0,
+          "value_pairs": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "visible": {
+          "pairs": 0,
+          "right": 0,
+          "unscored": 48,
+          "wrong_numbers": 0
+        }
+      },
+      "previous": {
+        "abstained": 48,
+        "conflict": 0,
+        "correct": 0,
+        "intercepted": 0,
+        "missing": 0,
+        "numeric": 0,
+        "pairs": 0,
+        "sourced": 0,
+        "sourced_pairs": 0,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 0,
+        "value_pairs": 0,
+        "wrong": 0,
+        "wrong_numbers": 0
+      },
+      "previous_digest": "262553c2cbc3c8d137a54e852027972c658b9b1b54195b2a3e6e9a4b061e774f"
+    },
+    "endorsement-pooled-difference": {
+      "classification": {
+        "digest": "b003e328d9ea6d467df1ba55b981b14730bf5aff499fa6c0f39a44ca5d05f611",
+        "groups": [
+          {
+            "accepted": 1,
+            "pairs": 3,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 3,
+            "rejected": 2,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 6,
+            "rejected": 1,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 6,
+          "pairs": 12,
+          "rejected": 7,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "++x+xx+xxxx+++xxxx+++-+xxxxxxxxx+++xx+++xx--++++",
+        "digest": "b57b75d4c7e903b41bde69b571dbc7354327cf351fcb4ef0c242bc715e40d367",
+        "direct": 11,
+        "excluded": 10,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 2,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 2,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 4,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 12,
+            "value_pairs": 5,
+            "wrong": 4,
+            "wrong_numbers": 1
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 16.4181,
+          "median_ms": 10.2141,
+          "ms_per_value": 26.4692,
+          "p95_ms": 21.5665,
+          "requests": 48,
+          "seconds": 0.63526
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 5,
+          "correct": 21,
+          "intercepted": 0,
+          "missing": 8,
+          "numeric": 8,
+          "pairs": 7,
+          "sourced": 19,
+          "sourced_pairs": 7,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 24,
+          "value_pairs": 8,
+          "wrong": 24,
+          "wrong_numbers": 5
+        },
+        "visible": {
+          "pairs": 8,
+          "right": 24,
+          "unscored": 3,
+          "wrong_numbers": 4
+        }
+      }
+    },
+    "endorsement-pooled-ordinary": {
+      "classification": {
+        "digest": "3f57d11979e5b79b2baac182dedaae7d3dfe39083ccacdb18f56a13547f6871c",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 4,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 4,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 4,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 6,
+          "pairs": 12,
+          "rejected": 6,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "++x+x++xxxx+++xxxx+x+-++xxxxx+xx+x+xx+++xx--++++",
+        "digest": "e7a2b0cbc78c846eb2ecae51bc4f70c4369d5612edd497552821c3eda0ff7c14",
+        "direct": 11,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 4,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 2,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 4,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 11,
+            "value_pairs": 4,
+            "wrong": 5,
+            "wrong_numbers": 2
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 16.9429,
+          "median_ms": 11.9179,
+          "ms_per_value": 23.8873,
+          "p95_ms": 22.0649,
+          "requests": 48,
+          "seconds": 0.62107
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 5,
+          "correct": 22,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 11,
+          "pairs": 6,
+          "sourced": 20,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 7,
+          "wrong": 23,
+          "wrong_numbers": 7
+        },
+        "visible": {
+          "pairs": 7,
+          "right": 26,
+          "unscored": 3,
+          "wrong_numbers": 6
+        }
+      }
+    },
+    "endorsement-pooled-scrambled": {
+      "classification": {
+        "digest": "116baa8301a5d89dfafc97e94eef4a8d2a898a4df6387ee07f035ec429f17fc9",
+        "groups": [
+          {
+            "accepted": 6,
+            "pairs": 0,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 1,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 1,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 15,
+          "pairs": 2,
+          "rejected": 9,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "xxx+xxxxx++x+xxxxx++x-+xxxxxx+xx+xxxx++xxx--+++x",
+        "digest": "908e7cd262157c71f9c2b337d6dd6f02ff7519a72ecf1c0a07ca009033fc809a",
+        "direct": 8,
+        "excluded": 6,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 11,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 15.9796,
+          "median_ms": 10.0407,
+          "ms_per_value": 35.4653,
+          "p95_ms": 21.6074,
+          "requests": 48,
+          "seconds": 0.60291
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 2,
+          "correct": 14,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 7,
+          "pairs": 2,
+          "sourced": 14,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 17,
+          "value_pairs": 3,
+          "wrong": 31,
+          "wrong_numbers": 13
+        },
+        "visible": {
+          "pairs": 3,
+          "right": 17,
+          "unscored": 3,
+          "wrong_numbers": 12
+        }
+      }
+    },
+    "endorsement-token-difference": {
+      "classification": {
+        "digest": "78403b8917c9cbe351fbb3bdf780761c155b2b4ff1606f14fff82f3008202bb5",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 3,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 5,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 5,
+          "pairs": 10,
+          "rejected": 10,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "++x+xx+x++x+x+xxxxx++-+xxxxxx+xx+++xx+++xx--++xx",
+        "digest": "1a1caa064c48eb4b5dfcc20fbfedb5ce1ca7c24d8b969e3a93903df53f4b5969",
+        "direct": 9,
+        "excluded": 11,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 2,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 11,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 1
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 16.9554,
+          "median_ms": 10.4937,
+          "ms_per_value": 28.0096,
+          "p95_ms": 21.9286,
+          "requests": 48,
+          "seconds": 0.64422
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 4,
+          "correct": 20,
+          "intercepted": 0,
+          "missing": 9,
+          "numeric": 7,
+          "pairs": 5,
+          "sourced": 18,
+          "sourced_pairs": 5,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 23,
+          "value_pairs": 6,
+          "wrong": 25,
+          "wrong_numbers": 5
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 23,
+          "unscored": 3,
+          "wrong_numbers": 4
+        }
+      }
+    },
+    "endorsement-token-ordinary": {
+      "classification": {
+        "digest": "997e2d02172516c9a5176b67c19e39186dbe7e1e29ddec5d6231fa3a3ff6a2ec",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 3,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 5,
+            "rejected": 0,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 6,
+            "rejected": 1,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 4,
+          "pairs": 14,
+          "rejected": 6,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "++x+x++xx+x+++xxxx+++-++xxxxx+xx+++xx+++xx--++xx",
+        "digest": "5afe1c505aa190130ee1bd4c927cb4fd31dbd5fd823c2c1fbfc4a152c1afb39a",
+        "direct": 10,
+        "excluded": 13,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 2,
+            "wrong": 7,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 2
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 18.6282,
+          "median_ms": 11.7486,
+          "ms_per_value": 24.7442,
+          "p95_ms": 22.6537,
+          "requests": 48,
+          "seconds": 0.64335
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 4,
+          "correct": 23,
+          "intercepted": 0,
+          "missing": 9,
+          "numeric": 10,
+          "pairs": 7,
+          "sourced": 21,
+          "sourced_pairs": 7,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 8,
+          "wrong": 22,
+          "wrong_numbers": 6
+        },
+        "visible": {
+          "pairs": 8,
+          "right": 26,
+          "unscored": 3,
+          "wrong_numbers": 5
+        }
+      }
+    },
+    "endorsement-token-scrambled": {
+      "classification": {
+        "digest": "a64c186d8896a4594c4f46755ef1330a5aea15cb921420e97139202adcc59bcc",
+        "groups": [
+          {
+            "accepted": 6,
+            "pairs": 0,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 0,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 15,
+          "pairs": 2,
+          "rejected": 9,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "xxx+xxxxx++x+xxxxx+xx-+xxxxxxxxx+xxxx++xxx--+++x",
+        "digest": "aa97b7b29d12d88eaf6185269dfa75cba36fb1deb2b6715e944e656db8631e75",
+        "direct": 8,
+        "excluded": 4,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 6
+          },
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 2,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 2,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 3,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 17.2054,
+          "median_ms": 11.4435,
+          "ms_per_value": 41.5687,
+          "p95_ms": 21.1141,
+          "requests": 48,
+          "seconds": 0.62353
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 2,
+          "correct": 12,
+          "intercepted": 0,
+          "missing": 4,
+          "numeric": 6,
+          "pairs": 1,
+          "sourced": 12,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 15,
+          "value_pairs": 2,
+          "wrong": 33,
+          "wrong_numbers": 13
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 15,
+          "unscored": 3,
+          "wrong_numbers": 12
+        }
+      }
+    },
+    "endorsement-words-difference": {
+      "classification": {
+        "digest": "f2c21d828335fa03ff44b7169d2318132571e9a679cf8095dffa2e7d8f93c890",
+        "groups": [
+          {
+            "accepted": 3,
+            "pairs": 2,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 2,
+            "pairs": 4,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 3,
+            "rejected": 1,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 9,
+          "pairs": 9,
+          "rejected": 7,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "+xx+x++xxx+x++xxxx++x-+x++xxx+xx+x+xx++xxx--++xx",
+        "digest": "4113dbba8914941fb299913aabaa72736b622f08802783377a21371c86791c9d",
+        "direct": 11,
+        "excluded": 8,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 1,
+            "conflict": 2,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 1,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 3.2963,
+          "median_ms": 2.5435,
+          "ms_per_value": 7.3627,
+          "p95_ms": 3.5129,
+          "requests": 48,
+          "seconds": 0.16198
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 5,
+          "correct": 19,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 9,
+          "pairs": 4,
+          "sourced": 17,
+          "sourced_pairs": 4,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 22,
+          "value_pairs": 5,
+          "wrong": 26,
+          "wrong_numbers": 10
+        },
+        "visible": {
+          "pairs": 5,
+          "right": 22,
+          "unscored": 3,
+          "wrong_numbers": 9
+        }
+      }
+    },
+    "endorsement-words-ordinary": {
+      "classification": {
+        "digest": "ffef2886f1402424cf7a3d53a3da691cb1af7c19df3e3d732c81dbb0f957a0a6",
+        "groups": [
+          {
+            "accepted": 2,
+            "pairs": 3,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 3,
+            "unresolved": 0
+          },
+          {
+            "accepted": 4,
+            "pairs": 2,
+            "rejected": 2,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 10,
+          "pairs": 7,
+          "rejected": 8,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "++x+x++xxx+x++xxxx+xx-+x++xxx+xx+x+xx++xxx--++++",
+        "digest": "df9642d3a4561dcfd857f10555fcd8693410ce225789d895ef2adfbb3c626bbd",
+        "direct": 12,
+        "excluded": 9,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 1,
+            "conflict": 2,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 3,
+            "pairs": 1,
+            "sourced": 5,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 2,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 3,
+            "wrong": 6,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 2.7836,
+          "median_ms": 2.6808,
+          "ms_per_value": 5.4146,
+          "p95_ms": 2.9879,
+          "requests": 48,
+          "seconds": 0.12995
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 6,
+          "correct": 21,
+          "intercepted": 0,
+          "missing": 4,
+          "numeric": 11,
+          "pairs": 5,
+          "sourced": 19,
+          "sourced_pairs": 5,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 24,
+          "value_pairs": 6,
+          "wrong": 24,
+          "wrong_numbers": 10
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 24,
+          "unscored": 3,
+          "wrong_numbers": 9
+        }
+      }
+    },
+    "endorsement-words-scrambled": {
+      "classification": {
+        "digest": "7a7d0a15477541c32b670da54eb41f2812ed1f91806bd44ba914bfeae9330e64",
+        "groups": [
+          {
+            "accepted": 5,
+            "pairs": 0,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 2,
+            "rejected": 4,
+            "unresolved": 0
+          },
+          {
+            "accepted": 5,
+            "pairs": 0,
+            "rejected": 5,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 13,
+          "pairs": 2,
+          "rejected": 14,
+          "unresolved": 0
+        }
+      },
+      "cohort": "balanced",
+      "outcome": {
+        "codes": "x+x+xx+xxxx+xxxxxx+xx-xxxxxxxxxxxx+xx+x+xx--++xx",
+        "digest": "5f11438387d8b2e1c996d7a61a54c29587ab73c7a69d4b651121c6bd7ce4bd2d",
+        "direct": 4,
+        "excluded": 6,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 3,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 0,
+            "wrong": 12,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 1,
+            "conflict": 0,
+            "correct": 1,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 1,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 2,
+            "value_pairs": 0,
+            "wrong": 14,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 2,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 172,
+        "timing": {
+          "first_ms": 3.2757,
+          "median_ms": 2.6535,
+          "ms_per_value": 13.9391,
+          "p95_ms": 3.4316,
+          "requests": 48,
+          "seconds": 0.15333
+        },
+        "total": {
+          "abstained": 3,
+          "conflict": 2,
+          "correct": 10,
+          "intercepted": 0,
+          "missing": 5,
+          "numeric": 3,
+          "pairs": 1,
+          "sourced": 8,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 11,
+          "value_pairs": 1,
+          "wrong": 35,
+          "wrong_numbers": 13
+        },
+        "visible": {
+          "pairs": 1,
+          "right": 11,
+          "unscored": 3,
+          "wrong_numbers": 13
+        }
+      }
+    },
+    "length": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "disputed_habit": [
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "a65234a870f86273c3f2c135cbe03a68df96539c6b9fdb6471f63dadade9ea78",
+        "groups": [
+          {
+            "accepted": 3,
+            "pairs": 0,
+            "rejected": 5,
+            "unresolved": 0
+          },
+          {
+            "accepted": 1,
+            "pairs": 0,
+            "rejected": 7,
+            "unresolved": 0
+          },
+          {
+            "accepted": 3,
+            "pairs": 0,
+            "rejected": 5,
+            "unresolved": 0
+          }
+        ],
+        "total": {
+          "accepted": 7,
+          "pairs": 0,
+          "rejected": 17,
+          "unresolved": 0
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "++x++x+xxxxxxxx+x+xxx+x+xxxxxxxxxxx+x++x+xxxxxx+",
+        "digest": "2b61066946aa8a98f0d0e077ea0557e59ce21b55cf00930dbbdf97810b313f4e",
+        "direct": 5,
+        "excluded": 9,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 4,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 10,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 3,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 3,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 3,
+            "value_pairs": 0,
+            "wrong": 13,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 0,
+            "sourced": 4,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 0,
+            "wrong": 11,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 2.7201,
+          "median_ms": 2.4348,
+          "ms_per_value": 8.6107,
+          "p95_ms": 2.9745,
+          "requests": 48,
+          "seconds": 0.12055
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 14,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 6,
+          "pairs": 1,
+          "sourced": 13,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 14,
+          "value_pairs": 1,
+          "wrong": 34,
+          "wrong_numbers": 11
+        },
+        "visible": {
+          "pairs": 1,
+          "right": 14,
+          "unscored": 0,
+          "wrong_numbers": 11
+        }
+      },
+      "previous": {
+        "abstained": 0,
+        "conflict": 0,
+        "correct": 8,
+        "intercepted": 0,
+        "missing": 7,
+        "numeric": 1,
+        "pairs": 1,
+        "sourced": 8,
+        "sourced_pairs": 1,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 8,
+        "value_pairs": 1,
+        "wrong": 40,
+        "wrong_numbers": 1
+      },
+      "previous_digest": "189ebd3ebf59e95c9a9e7a60c89fab6dcb08540fa3a31dd57e48e198805b13db"
+    },
+    "panel": {
+      "changed": {
+        "denial_after_fact": [
+          2,
+          3
+        ],
+        "relay_first": [
+          3
+        ],
+        "relay_second": [
+          3
+        ]
+      },
+      "classification": {
+        "digest": "92f66ebd5ca66891b7716b2093d95558a27e9ab9d6c6a2e4e192a959852a42ac",
+        "groups": [
+          {
+            "accepted": 0,
+            "pairs": 3,
+            "rejected": 1,
+            "unresolved": 7
+          },
+          {
+            "accepted": 0,
+            "pairs": 4,
+            "rejected": 0,
+            "unresolved": 7
+          },
+          {
+            "accepted": 0,
+            "pairs": 3,
+            "rejected": 1,
+            "unresolved": 7
+          }
+        ],
+        "total": {
+          "accepted": 0,
+          "pairs": 10,
+          "rejected": 2,
+          "unresolved": 21
+        }
+      },
+      "cohort": "detour",
+      "outcome": {
+        "codes": "x+---+++++----++++--++x+-----x++--++++-+--xx++--",
+        "digest": "e762f3f91b7f4fb4695364c9e735dd935f61a719a08fa5f286d1a08aab4c3db0",
+        "direct": 9,
+        "excluded": 13,
+        "groups": [
+          {
+            "abstained": 7,
+            "conflict": 2,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 3,
+            "wrong": 1,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 7,
+            "conflict": 1,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 3,
+            "wrong": 2,
+            "wrong_numbers": 0
+          },
+          {
+            "abstained": 7,
+            "conflict": 1,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 3,
+            "pairs": 3,
+            "sourced": 7,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 3,
+            "wrong": 2,
+            "wrong_numbers": 0
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 3.7693,
+          "median_ms": 3.3083,
+          "ms_per_value": 8.9641,
+          "p95_ms": 3.8405,
+          "requests": 48,
+          "seconds": 0.19721
+        },
+        "total": {
+          "abstained": 21,
+          "conflict": 4,
+          "correct": 22,
+          "intercepted": 0,
+          "missing": 9,
+          "numeric": 9,
+          "pairs": 9,
+          "sourced": 22,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 22,
+          "value_pairs": 9,
+          "wrong": 5,
+          "wrong_numbers": 0
+        },
+        "visible": {
+          "pairs": 9,
+          "right": 22,
+          "unscored": 21,
+          "wrong_numbers": 0
+        }
+      },
+      "previous": {
+        "abstained": 31,
+        "conflict": 0,
+        "correct": 8,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 2,
+        "pairs": 1,
+        "sourced": 8,
+        "sourced_pairs": 1,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 8,
+        "value_pairs": 1,
+        "wrong": 9,
+        "wrong_numbers": 2
+      },
+      "previous_digest": "df8ee8183a67d15ce289dd407b7d082a42e5b81e0669107e7c9bdc95b18ccabf"
+    }
+  },
+  "native": {
+    "checked": 21,
+    "max_abs": 5.7220458984375e-06
+  },
+  "projections": 582,
+  "python": "3.14.3",
+  "retries": 0,
+  "scripts": 16,
+  "threads": 1,
+  "torch": "2.10.0+cu130"
+}

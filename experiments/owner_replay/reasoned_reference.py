@@ -25,7 +25,7 @@ _LABEL = r"(?i:final(?: answer)?)\s*:"
 _FINAL = re.compile(rf"(?:{_LABEL}|\*\*{_LABEL}\*\*)\s*(.+)", re.ASCII)
 
 
-def decode(reply, cut):
+def decode(reply, cut, *, conflict=False):
     """Accept one bare answer or an explicit final line. Never mine earlier numbers."""
     if cut is not False or not isinstance(reply, str):
         return None
@@ -46,12 +46,55 @@ def decode(reply, cut):
         return None
     if token == "MISSING":
         return "missing"
+    if conflict and token == "CONFLICT":
+        return "conflict"
     if re.fullmatch(r"[0-9]+", token):
         try:
             return int(token)
         except ValueError:
             return None
     return None
+
+
+def commitment_run():
+    """After opening both tests, change only the final answer instruction.
+
+    Predict at least one increase over a single solved pair, a slower
+    median, and at least one unusable response. No retries or tuning.
+    """
+    import torch
+    from . import endorsement_trial as trial
+
+    prompt = trial.PROMPT.rsplit("Output ", 1)[0] + (
+        "You may reason briefly. End with a separate line Final: X where X is the requested "
+        "nonnegative integer in digits, CONFLICT if disputed, or MISSING if unknown.")
+    torch.set_num_threads(1)
+    with plain.offline(), torch.inference_mode():
+        pins = long_reference.files()
+        torch.cuda.reset_peak_memory_stats()
+        start = perf_counter_ns()
+        generate, system = long_reference.load()
+        torch.cuda.synchronize()
+        system["load_ms"] = round((perf_counter_ns()-start)/1e6, 4)
+
+        def ask(lines, question):
+            start = perf_counter_ns()
+            turns = long_reference.conversation(prompt, "\n".join([*lines, question]))
+            (spoken, cut), = generate([turns])
+            value = decode(spoken, cut, conflict=True)
+            cuts.append(cut)
+            return dict(ns=perf_counter_ns()-start, spoken=spoken, value=value, evidence=(),
+                        setup_hits=0, attribute=None)
+
+        scores = {}
+        for name in ("detour", "assent"):
+            cuts = []
+            result = trial.evaluate(ask, name, reference=True)
+            result["cuts"] = sum(cuts)
+            result["format_failures"] = result["total"]["abstained"]-sum(cuts)
+            scores[name] = result
+        return dict(scores=scores, system=system, files=pins, prompt=prompt,
+                    gpu_peak_allocated_bytes=torch.cuda.max_memory_allocated())
 
 
 def reference_run():
@@ -82,5 +125,7 @@ def reference_run():
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    print(json.dumps(reference_run(), sort_keys=True, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--commitment", action="store_true")
+    run = commitment_run if parser.parse_args().commitment else reference_run
+    print(json.dumps(run(), sort_keys=True, indent=2))

@@ -17,6 +17,14 @@ KEYS = "7349ac59c2788cabceb9f6ed079ea315b62c05034b97250a6d7920e6f4be9da0"
 PINS = {"endorsement": (HISTORY, KEYS),
         "balanced": ("d6ff2db0d37c915120552e128ca15dab87fa15310c2d254e91d032d8761cdfa2",
                      "9e48139b39b022300006169b867f609ae3ab2aef9be76a59d46c6f6afc9bf6eb")}
+# Preserve the original two-population timing and replay roster.
+COHORTS = {
+    **PINS,
+    "detour": ("5cfe916e59233f69cf45b0c26a2e01221e432fb022f6bc6b1e6bd17e8294f7b5",
+               "09e3f58acf969460c9e8687778c0d0a5ce9c30d4cfd8d1c9bdf1d41fbe70486f"),
+    "assent": ("69d84c7983d56337027e0839b1d10c15b530d17021afa54675946db918641a6a",
+               "9d87eba32b72fb7f124f9ec3655844aa27aa1ffc370db17b7dcbfc601238534c"),
+}
 PROMPT = ("Use only quantities the user asserts directly as facts. Disregard a denial, "
           "a hypothetical or uncertain quantity, and another person's claim unless endorsed. "
           + study.INSTRUCTION)
@@ -50,11 +58,11 @@ def direct_side(story, key):
 
 
 def stories(cohort):
-    return crossed.read(cohort+"_blind.json", PINS[cohort][0])
+    return crossed.read(cohort+"_blind.json", COHORTS[cohort][0])
 
 
 def keys(cohort):
-    return crossed.read(cohort+"_keys.json", PINS[cohort][1])
+    return crossed.read(cohort+"_keys.json", COHORTS[cohort][1])
 
 
 def check(cohort):
@@ -199,7 +207,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = dict(check=check, reference=reference, chat=chat)
     parser.add_argument("mode", choices=modes)
-    parser.add_argument("cohort", choices=PINS)
+    parser.add_argument("cohort", choices=COHORTS)
     args = parser.parse_args()
     with plain.offline():
         result = modes[args.mode](args.cohort)

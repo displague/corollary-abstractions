@@ -1,0 +1,107 @@
+{
+  "binary": "6e2f77307464a50eea728a75f892f6ad5ea46053952c896c1d6bc6efa2742f8c",
+  "checks": {
+    "eligible": 1044,
+    "max_abs": 9.5367431640625e-06,
+    "retries": 0,
+    "skipped": 867
+  },
+  "conversations": 192,
+  "lines": 637,
+  "outputs": {
+    "history": "85d53fa8c22298e474374714e9a20a1343ad3887e343add92c645d56439a5d38",
+    "scripts": "babe7a7bfa32a9b86c4700a0e910ac922f77e47639fa1c2cae22ea643663c55f"
+  },
+  "python": "3.13.12",
+  "qualification": {
+    "checked": 21,
+    "max_abs": 4.76837158203125e-06
+  },
+  "results": {
+    "batched": {
+      "load_ms": 8.7358,
+      "rounds": [
+        {
+          "first_ms": 5.7212,
+          "median_ms": 5.8844,
+          "p95_ms": 6.2831,
+          "requests": 192,
+          "seconds": 1.08725
+        },
+        {
+          "first_ms": 5.6148,
+          "median_ms": 5.9733,
+          "p95_ms": 6.3962,
+          "requests": 192,
+          "seconds": 1.09936
+        },
+        {
+          "first_ms": 5.6181,
+          "median_ms": 5.9445,
+          "p95_ms": 6.4179,
+          "requests": 192,
+          "seconds": 1.1004
+        }
+      ],
+      "timed_fallbacks": 0,
+      "timed_projections": 2655
+    },
+    "native": {
+      "load_ms": 34.0626,
+      "rounds": [
+        {
+          "first_ms": 3.1237,
+          "median_ms": 3.2459,
+          "p95_ms": 3.8052,
+          "requests": 192,
+          "seconds": 0.62063
+        },
+        {
+          "first_ms": 3.0992,
+          "median_ms": 3.2828,
+          "p95_ms": 3.7986,
+          "requests": 192,
+          "seconds": 0.62081
+        },
+        {
+          "first_ms": 3.0291,
+          "median_ms": 3.2397,
+          "p95_ms": 3.7036,
+          "requests": 192,
+          "seconds": 0.60897
+        }
+      ],
+      "timed_fallbacks": 0,
+      "timed_projections": 2655
+    },
+    "original": {
+      "load_ms": 22.2716,
+      "rounds": [
+        {
+          "first_ms": 13.9774,
+          "median_ms": 8.4811,
+          "p95_ms": 11.5151,
+          "requests": 192,
+          "seconds": 1.45861
+        },
+        {
+          "first_ms": 5.7662,
+          "median_ms": 8.3573,
+          "p95_ms": 11.4173,
+          "requests": 192,
+          "seconds": 1.37997
+        },
+        {
+          "first_ms": 5.9209,
+          "median_ms": 8.3848,
+          "p95_ms": 11.4262,
+          "requests": 192,
+          "seconds": 1.39213
+        }
+      ]
+    }
+  },
+  "scripts": 16,
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}

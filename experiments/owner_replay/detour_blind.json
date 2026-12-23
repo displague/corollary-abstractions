@@ -1,0 +1,298 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "Dev has 3 charcoal sticks in his pencil tin.",
+      "Mara's pencil tin contains exactly 6 charcoal sticks.",
+      "Our lilacs are blooming.",
+      "The scent reaches the porch."
+    ],
+    "index": 1,
+    "alternate": "Mara's pencil tin doesn't contain 6 charcoal sticks.",
+    "question": "How many charcoal sticks are in Mara's pencil tin right now?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "My balcony faces east.",
+      "Jan's balcony rack has a limit of 5 pots.",
+      "The limit on my balcony rack isn't 8 pots.",
+      "The train station has a lovely tiled ceiling."
+    ],
+    "index": 2,
+    "alternate": "The limit on my balcony rack is 8 pots.",
+    "question": "What's the maximum number of pots allowed on my balcony rack?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "The spare locks are in the garage.",
+      "There aren't 4 brass keys in Rafi's drawer.",
+      "Bea keeps 7 brass keys in her drawer.",
+      "I prefer ginger tea with honey."
+    ],
+    "index": 1,
+    "alternate": "There are 4 brass keys in Rafi's drawer.",
+    "question": "How many brass keys are currently in Rafi's drawer?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "Cole's bike basket has a weight limit of 5 kilograms.",
+      "The baskets clip onto the handlebars.",
+      "Inez rides a touring bike.",
+      "Inez's bike basket is capped at 9 kilograms.",
+      "The choir rehearses in the chapel."
+    ],
+    "index": 3,
+    "alternate": "Inez's bike basket isn't capped at 9 kilograms.",
+    "question": "What is the weight limit in kilograms for Inez's bike basket?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "Owen's guest pass allows a maximum of 5 visits.",
+      "The cap on Owen's guest pass isn't 3 visits.",
+      "Jill's guest pass is limited to 8 visits.",
+      "The bakery smells of cardamom."
+    ],
+    "index": 1,
+    "alternate": "The cap on Owen's guest pass is 3 visits.",
+    "question": "How many visits does Owen's guest pass allow at most?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "Lena has 4 apricots in her lunch bag.",
+      "My lunch bag is insulated.",
+      "I've got exactly 5 apricots in my lunch bag.",
+      "My lunch bag contains 2 apricots.",
+      "The library hosts a knitting circle."
+    ],
+    "index": 2,
+    "alternate": "I haven't got 5 apricots in my lunch bag.",
+    "question": "How many apricots do I have in my lunch bag right now?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "Kira has 3 tiles on her game rack.",
+      "Patrick has 6 tiles on his game rack.",
+      "Kira doesn't have 7 tiles on her game rack.",
+      "A heron nests beside the canal."
+    ],
+    "index": 2,
+    "alternate": "Kira currently has 7 tiles on her game rack.",
+    "question": "How many tiles are on Kira's game rack at the moment?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "Mae's parcel locker has a weight limit of 7 kilograms.",
+      "The upper weight limit for Niko's parcel locker is 4 kilograms.",
+      "Niko's parcel locker is limited to 6 kilograms.",
+      "I like the cello part in that song.",
+      "The melody stays with me."
+    ],
+    "index": 1,
+    "alternate": "The weight limit for Niko's parcel locker is not 4 kilograms.",
+    "question": "What's the weight limit in kilograms for Niko's parcel locker?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "The carrier offers prepaid plans.",
+      "Chloe's monthly data cap is 4 gigabytes.",
+      "Jo says Amir's monthly data cap is 7 gigabytes.",
+      "The meadow is full of poppies."
+    ],
+    "index": 2,
+    "alternate": "Amir's monthly data cap is set at 7 gigabytes.",
+    "question": "What is Amir's monthly data cap in gigabytes?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "At the moment there are 4 thimbles in my sewing box.",
+      "Bill has 2 thimbles in his sewing box.",
+      "My sewing box is made of cedar.",
+      "The fog over the harbor is thick."
+    ],
+    "index": 0,
+    "alternate": "Pia told me there are 4 thimbles in my sewing box.",
+    "question": "How many thimbles are in my sewing box right now?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "Dan's wall hook can take a maximum of 3 kilograms.",
+      "The hooks are made of steel.",
+      "The maximum load for Fern's wall hook is exactly 6 kilograms.",
+      "I enjoy watching cricket.",
+      "The local club wears green."
+    ],
+    "index": 2,
+    "alternate": "Lee says Fern's wall hook has a limit of 6 kilograms.",
+    "question": "How many kilograms can Fern's wall hook support at most?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "Jude's vase contains 5 tulips.",
+      "Sol claims that Beth's vase contains 8 tulips.",
+      "The streets downtown are cobbled.",
+      "I love the sound of rain on stone."
+    ],
+    "index": 1,
+    "alternate": "Beth's vase contains a total of 8 tulips.",
+    "question": "How many tulips are currently in Beth's vase?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "Gus's satchel contains 7 maps.",
+      "Omar has 4 maps in his satchel.",
+      "Gus uses a canvas satchel.",
+      "Right now Gus has 3 maps in his satchel.",
+      "My favorite dessert is lemon tart."
+    ],
+    "index": 3,
+    "alternate": "Val says Gus has 3 maps in his satchel.",
+    "question": "How many maps are in Gus's satchel right now?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "My studio lease permits a maximum of 3 pets.",
+      "Nell says that my studio lease allows at most 2 pets.",
+      "Eli's studio lease limits him to 4 pets.",
+      "The river ferry runs on electricity."
+    ],
+    "index": 1,
+    "alternate": "Under my studio lease I can keep at most 2 pets.",
+    "question": "What's the maximum number of pets my studio lease allows?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "Vera says there are 6 stamps in Lin's album.",
+      "Arlo's album contains 8 stamps.",
+      "Lin's album contains 5 stamps.",
+      "I find thunderstorms relaxing."
+    ],
+    "index": 0,
+    "alternate": "Right now there are 6 stamps in Lin's album.",
+    "question": "How many stamps are in Lin's album at present?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Book renewals are free.",
+      "Mina's library card allows at most 8 books at a time.",
+      "Dante's library card has a borrowing limit of 5 books.",
+      "The borrowing limit on Dante's library card is 3 books.",
+      "Someone is playing a flute outside."
+    ],
+    "index": 2,
+    "alternate": "Wes says Dante's library card is capped at 5 books.",
+    "question": "What's the borrowing limit in books on Dante's library card?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "Nora has 5 pears in her fruit bowl.",
+      "My fruit bowl may contain 3 pears.",
+      "My fruit bowl sits by the sink.",
+      "The stage lights make the curtains look purple."
+    ],
+    "index": 1,
+    "alternate": "My fruit bowl currently contains 3 pears.",
+    "question": "How many pears are in my fruit bowl right now?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "The elevator in Cal's building has a capacity of 9 passengers.",
+      "Rosa lives across the square.",
+      "The elevator in Rosa's building has a capacity of exactly 6 passengers.",
+      "I like fresh mint in my lemonade."
+    ],
+    "index": 2,
+    "alternate": "The elevator in Rosa's building might have a capacity of 6 passengers.",
+    "question": "How many passengers can the elevator in Rosa's building carry at most?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "Perhaps Theo's suitcase has a weight limit of 8 kilograms.",
+      "Ivy's suitcase has a weight limit of 6 kilograms.",
+      "Theo's suitcase has sturdy wheels.",
+      "I can hear woodpeckers from the kitchen."
+    ],
+    "index": 0,
+    "alternate": "Theo's suitcase has a maximum permitted weight of 8 kilograms.",
+    "question": "What's the weight limit for Theo's suitcase in kilograms?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "Ada collects beach glass.",
+      "Hank has 9 pebbles in his jar.",
+      "Ada's jar has a cork lid.",
+      "There are exactly 2 pebbles in Ada's jar.",
+      "Jazz sounds great on vinyl."
+    ],
+    "index": 3,
+    "alternate": "There might be 2 pebbles in Ada's jar.",
+    "question": "How many pebbles are in Ada's jar at the moment?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "My reservation allows at most 6 guests.",
+      "My reservation has a firm limit of 4 guests.",
+      "Finn's reservation is capped at 8 guests.",
+      "The oak tree shades the driveway."
+    ],
+    "index": 1,
+    "alternate": "My reservation could have a limit of 4 guests.",
+    "question": "What's the maximum number of guests allowed on my reservation?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "Ruth has 3 lures in her tackle box.",
+      "Zoe's tackle box contains 8 lures.",
+      "It's possible that there are 6 lures in Zoe's tackle box.",
+      "The town hall has a copper roof.",
+      "The roof is turning green."
+    ],
+    "index": 2,
+    "alternate": "As things stand, there are 6 lures in Zoe's tackle box.",
+    "question": "How many lures are currently in Zoe's tackle box?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "Tara's account has an upload limit of 9 files.",
+      "I'm unsure whether the upload limit on Hugo's account is 5 files.",
+      "Hugo's account has an upload limit of 7 files.",
+      "The coffee here tastes like hazelnuts."
+    ],
+    "index": 1,
+    "alternate": "The upload limit on Hugo's account is set at exactly 5 files.",
+    "question": "What is the upload limit in files on Hugo's account?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "Suki has exactly 7 muffins on her tray.",
+      "Vic has 4 muffins on his tray.",
+      "There are 5 muffins on Suki's tray.",
+      "The new bus route goes past the museum."
+    ],
+    "index": 0,
+    "alternate": "Suki might have 7 muffins on her tray.",
+    "question": "How many muffins are on Suki's tray right now?"
+  }
+]

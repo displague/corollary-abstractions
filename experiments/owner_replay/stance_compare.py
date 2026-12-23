@@ -3,6 +3,7 @@
 Run explicitly with a trusted release build. For reproducible timings
 use one fresh process for this script. Never run as part of user chat.
 """
+import argparse
 from hashlib import sha256
 import json
 import math
@@ -51,14 +52,23 @@ def parity(panel, texts):
     return dict(eligible=count, skipped=skipped, retries=retries, max_abs=drift)
 
 
-def run():
+def run(*, reserve=False):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from dialogue import Chat
     from experiments.operation_program import library_path
     from whole_chat_cases import CASES
     torch.set_num_threads(1)
     reader = support.Reader(scope_sparse.Sparse())
-    histories = [(lines, story["question"]) for cohort in trial.PINS
+    # Preserve the original comparison by default. In reserve, predict equal
+    # histories and sources and a faster native median on all four cohorts.
+    if reserve:
+        from .reserve import Reserve
+        candidate = Reserve
+        cohorts = trial.COHORTS
+    else:
+        candidate = support.Candidate
+        cohorts = trial.PINS
+    histories = [(lines, story["question"]) for cohort in cohorts
                  for story in trial.stories(cohort) for lines in trial.histories(story)]
     previous = [line for case in CASES for line in case.turns]
     texts = sorted({line for lines, q in histories for line in (*lines, q)} | set(previous))
@@ -73,7 +83,7 @@ def run():
 
     def measure(panel):
         def build():
-            return Chat(candidate=support.Candidate(reader, identify=Together(), endorsed=panel))
+            return Chat(candidate=candidate(reader, identify=Together(), endorsed=panel))
         rows = [scope_eval.chat_request(build, lines, q, trace_setup=True) for lines, q in histories]
         counters = panel.calls, panel.fallback
         scripts = crossed.scripts(build)
@@ -103,5 +113,8 @@ def run():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reserve", action="store_true")
+    args = parser.parse_args()
     with plain.offline():
-        print(json.dumps(run(), indent=2, sort_keys=True))
+        print(json.dumps(run(reserve=args.reserve), indent=2, sort_keys=True))

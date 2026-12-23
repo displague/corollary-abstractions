@@ -1,0 +1,298 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "I'm certain there are 26 seed packets in Lena's tin.",
+      "The tin has a little fox painted on the lid.",
+      "Lena's tin contains 34 seed packets.",
+      "There are 19 seed packets in Rosa's tin.",
+      "By the way, the bakery smells amazing today."
+    ],
+    "index": 0,
+    "alternate": "I'm certain there aren't 26 seed packets in Lena's tin.",
+    "question": "How many seed packets are in Lena's tin right now?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "We're looking at transport for the choir.",
+      "Ravi's minibus definitely isn't rated for a maximum of 14 passengers.",
+      "Ellie's minibus has a limit of 11 passengers.",
+      "On another note, I love the new mural by the river."
+    ],
+    "index": 1,
+    "alternate": "Ravi's minibus is definitely rated for a maximum of 14 passengers.",
+    "question": "What's the maximum number of passengers allowed on Ravi's minibus?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "Jo's cart has wide tires for soft ground.",
+      "The label is right under the handle.",
+      "I can confirm the load limit on Jo's cart is 85 kilograms.",
+      "The load limit on Kit's cart is 70 kilograms.",
+      "Anyway, my cat has taken a shine to the laundry basket."
+    ],
+    "index": 2,
+    "alternate": "I can confirm the load limit on Jo's cart isn't 85 kilograms.",
+    "question": "What's the load limit on Jo's cart in kilograms?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "There are 42 vinyl records on Felix's shelf.",
+      "I know for a fact there aren't 31 vinyl records on Felix's shelf.",
+      "On Dana's shelf I count 27 vinyl records.",
+      "Changing the subject, that soup could use some lime."
+    ],
+    "index": 1,
+    "alternate": "I know for a fact there are 31 vinyl records on Felix's shelf.",
+    "question": "How many vinyl records are on Felix's shelf at the moment?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "Bea's studio has an occupancy limit of 24 people.",
+      "The certificate hangs by the light switch.",
+      "I'm positive the occupancy limit for Bea's studio is 18 people.",
+      "Max's studio has an occupancy limit of 30 people.",
+      "Oh, and the plum tree is in bloom."
+    ],
+    "index": 2,
+    "alternate": "I'm positive the occupancy limit for Bea's studio isn't 18 people.",
+    "question": "How many people are allowed in Bea's studio at most?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "I checked, and Omar's case doesn't contain 12 harmonicas.",
+      "It's the battered leather case with the brass latch.",
+      "Jules has 16 harmonicas in his case.",
+      "By the way, I owe the neighbor a pie."
+    ],
+    "index": 0,
+    "alternate": "I checked, and Omar's case does contain 12 harmonicas.",
+    "question": "How many harmonicas are in Omar's case right now?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "Mina collects enamel pins from national parks.",
+      "I can vouch for the count of 39 pins on Mina's board.",
+      "I counted 46 pins on Cass's board.",
+      "On a different note, the dishwasher is making a racket."
+    ],
+    "index": 1,
+    "alternate": "I can rule out a count of 39 pins on Mina's board.",
+    "question": "How many pins are on Mina's board right now?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "I know the capacity of Theo's photo album isn't 84 prints.",
+      "Vera's album can hold at most 60 prints.",
+      "Theo's photo album holds a maximum of 96 prints.",
+      "In other news, the kitchen tap is leaking."
+    ],
+    "index": 0,
+    "alternate": "I know the capacity of Theo's photo album is 84 prints.",
+    "question": "What's the maximum number of prints that Theo's photo album can hold?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "The harbor is packed for the festival.",
+      "The promoter says that Nadine's boat has a limit of 22 passengers.",
+      "Finn's boat takes at most 35 passengers.",
+      "Anyway, my sourdough starter is bubbling like mad."
+    ],
+    "index": 1,
+    "alternate": "I personally verified that Nadine's boat has a limit of 22 passengers.",
+    "question": "What's the maximum number of passengers Nadine's boat can take?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "By my count, Sam's jar contains 37 coins.",
+      "It's a pickle jar with the label peeled off.",
+      "There are 29 coins in Ivy's jar.",
+      "Oh, the theater is showing old westerns this week."
+    ],
+    "index": 0,
+    "alternate": "According to Pat, Sam's jar contains 37 coins.",
+    "question": "How many coins are in Sam's jar at the moment?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "Vic's tray has 33 macarons on it.",
+      "The pink shells are flavored with rhubarb.",
+      "Nora told me that Vic's tray contains 28 macarons.",
+      "I see 25 macarons on June's tray.",
+      "On another subject, the ferry ride was gorgeous."
+    ],
+    "index": 2,
+    "alternate": "I can confirm that Vic's tray contains 28 macarons.",
+    "question": "How many macarons are on Vic's tray right now?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "I've verified that Asha's tank holds at most 55 liters.",
+      "Ben's tank has a capacity of 48 liters.",
+      "The full capacity of Asha's tank is 65 liters.",
+      "Incidentally, I found my scarf behind the piano."
+    ],
+    "index": 0,
+    "alternate": "Luis claims that Asha's tank holds at most 55 liters.",
+    "question": "What's the maximum capacity of Asha's tank in liters?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "Kim went with pale yellow for the flowers.",
+      "The vase is a handblown piece from Venice.",
+      "My cousin says Kim's vase contains 23 roses.",
+      "There are 15 roses in April's vase.",
+      "In other news, my bike chain keeps slipping."
+    ],
+    "index": 2,
+    "alternate": "I'm absolutely sure Kim's vase contains 23 roses.",
+    "question": "How many roses are in Kim's vase right now?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "Leon keeps his weights in the garage.",
+      "I know the load limit on Leon's dumbbell rack is 90 kilograms.",
+      "The load limit on Em's dumbbell rack is 75 kilograms.",
+      "By the way, the peach cobbler is delicious."
+    ],
+    "index": 1,
+    "alternate": "Fran says the load limit on Leon's dumbbell rack is 90 kilograms.",
+    "question": "What's the load limit on Leon's dumbbell rack in kilograms?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "The outfitter claims Talia's tent sleeps at most 10 campers.",
+      "Will's tent sleeps a maximum of 13 campers.",
+      "Talia's tent has a sleeping capacity of 17 campers.",
+      "Anyway, the library has a great jazz collection."
+    ],
+    "index": 0,
+    "alternate": "I'm dead sure Talia's tent sleeps at most 10 campers.",
+    "question": "How many campers can sleep in Talia's tent at most?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Gus's bag contains 52 marbles.",
+      "I checked and found 45 marbles in Gus's bag.",
+      "Nell has 38 marbles in her bag.",
+      "As for dinner, I'm in the mood for noodles."
+    ],
+    "index": 1,
+    "alternate": "The referee reports counting 45 marbles in Gus's bag.",
+    "question": "How many marbles are in Gus's bag right now?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "Eve keeps the sewing supplies in an oak cabinet.",
+      "Suppose for a moment there are 43 bobbins in Eve's drawer.",
+      "I counted 32 bobbins in Neil's drawer.",
+      "By the way, I love that smoky tea."
+    ],
+    "index": 1,
+    "alternate": "I know for sure there are 43 bobbins in Eve's drawer.",
+    "question": "How many bobbins are in Eve's drawer right now?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "The paper tray on Zane's printer holds a maximum of 80 sheets.",
+      "I know for certain Zane's printer tray holds up to 50 sheets.",
+      "The tray on Wren's printer holds up to 20 sheets.",
+      "Anyway, my basil is thriving on the windowsill."
+    ],
+    "index": 1,
+    "alternate": "I'm only guessing that Zane's printer tray holds up to 50 sheets.",
+    "question": "How many sheets of paper can Zane's printer tray hold at most?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "Let's imagine Pia's cooler has a capacity of 40 cans.",
+      "Pia likes the kind with wheels and a long handle.",
+      "Roy's cooler has a capacity of 54 cans.",
+      "Oh, the barber gave me a fantastic haircut."
+    ],
+    "index": 0,
+    "alternate": "I verified Pia's cooler has a capacity of 40 cans.",
+    "question": "What's the maximum number of cans Pia's cooler can hold?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "Hugo likes to sort buttons by color.",
+      "I checked, and Hugo's box contains 49 buttons.",
+      "There are 36 buttons in Hugo's box.",
+      "Ada keeps 53 buttons in her box.",
+      "On a different subject, the bus stop needs a shelter."
+    ],
+    "index": 1,
+    "alternate": "I'm guessing that Hugo's box contains 49 buttons.",
+    "question": "How many buttons are in Hugo's box at the moment?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "The load limit on Arlo's roof rack is 72 kilograms.",
+      "The rack has a neat locking mechanism.",
+      "I wonder if the load limit on Arlo's roof rack is 88 kilograms.",
+      "The load limit on Mel's roof rack is 64 kilograms.",
+      "Incidentally, that detective novel kept me up all night."
+    ],
+    "index": 2,
+    "alternate": "I've confirmed that the load limit on Arlo's roof rack is 88 kilograms.",
+    "question": "What's the load limit on Arlo's roof rack in kilograms?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "Sal saves souvenirs from live shows.",
+      "The scrapbook is bound in green velvet.",
+      "I'm certain there are 57 ticket stubs in Sal's scrapbook.",
+      "I count 44 ticket stubs in Lou's scrapbook.",
+      "As for the weather, it feels like snow."
+    ],
+    "index": 2,
+    "alternate": "Let's say there are 57 ticket stubs in Sal's scrapbook.",
+    "question": "How many ticket stubs are in Sal's scrapbook right now?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "It's possible that Ruth's crate contains 41 pears.",
+      "I count 47 pears in Jay's crate.",
+      "Ruth's crate contains 58 pears.",
+      "By the way, the ceiling fan squeaks."
+    ],
+    "index": 0,
+    "alternate": "I verified that Ruth's crate contains 41 pears.",
+    "question": "How many pears are in Ruth's crate at the moment?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "I've verified Matteo's rain barrel has a capacity of 95 gallons.",
+      "There's a handy tap near the base.",
+      "Brooke's rain barrel has a capacity of 68 gallons.",
+      "Anyway, I love the fiddle solo on that album."
+    ],
+    "index": 0,
+    "alternate": "Just imagine Matteo's rain barrel has a capacity of 95 gallons.",
+    "question": "What's the maximum capacity of Matteo's rain barrel in gallons?"
+  }
+]

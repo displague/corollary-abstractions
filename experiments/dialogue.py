@@ -465,6 +465,15 @@ class Chat:
                           "For comparisons I match how each input affects its formula.")
         return None
 
+    def _proposal(self, raw):
+        result = self.candidate.reply(raw)
+        if result is None:
+            return None
+        self.rates.interrupt()
+        self.scale.interrupt()
+        self.problems.interrupt()
+        return Answer(*result)
+
     def _route(self, raw, key):
         value = self.expression(raw) if self.expression is not None else None
         if value is not None:
@@ -483,13 +492,11 @@ class Chat:
             self.rates.interrupt()
             self.scale.interrupt()
             return direct
-        if self.candidate is not None:
-            result = self.candidate.reply(raw)
-            if result is not None:
-                self.rates.interrupt()
-                self.scale.interrupt()
-                self.problems.interrupt()
-                return Answer(*result)
+        reserve = getattr(self.candidate, "fallback_only", False) is True
+        if self.candidate is not None and not reserve:
+            proposal = self._proposal(raw)
+            if proposal is not None:
+                return proposal
         if self.scenario:
             change = self.scenario.reply(key)
             if change:
@@ -553,6 +560,12 @@ class Chat:
             if suggestion:
                 return Answer(suggestion, "Three tiny readers agreed on the passage, person and "
                               "interpretation. I haven't verified the statement or saved it as a fact.")
+        # An explicitly injected fallback reader can observe only turns
+        # left unanswered by the regular offline session. No text matching.
+        if reserve:
+            proposal = self._proposal(raw)
+            if proposal is not None:
+                return proposal
         if self.lessons:
             return Answer("I'm not sure how to answer that yet.")
         return Answer("I'm not sure how to answer that yet. For open conversation, "
