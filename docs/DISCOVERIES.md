@@ -3848,3 +3848,10 @@ none. Treat the two grammatical relationships as a joint test.
 In another history two incompatible counts both yield 37.
 A person asking only for the total does not need to decide
 between witnesses. Asking for loose items would change that.
+
+[Joint role evidence](adr/0197-requested-head.md) restored
+14 opened numbers. The neural head reader had fewer false
+positives on labeled English than a positional control, but
+grammar alone tied it in the session. All 69 fresh turns
+deferred. The downstream reader never got an adequate frame.
+One fallback multiplied a rate before a question was asked.

@@ -1,0 +1,95 @@
+[
+  [
+    "At the county fair, you pay 3 dollars for every 6 ride tickets.",
+    "The fabric pouch contains 18 ride tickets and the leather wallet contains 30 ride tickets.",
+    "Tessa owns the fabric pouch. Jonah owns the leather wallet.",
+    "How many dollars' worth of ride tickets does Tessa have?",
+    "And how many dollars' worth of ride tickets does Jonah have?"
+  ],
+  [
+    "The recycling depot gives five credits for every four aluminum cans.",
+    "I put twelve aluminum cans in the green bin and twenty-eight aluminum cans in the orange barrel.",
+    "The green bin belongs to Mina and the orange barrel belongs to Luis.",
+    "How many credits can Mina get for her aluminum cans?",
+    "How many credits can Luis get for his?"
+  ],
+  [
+    "The cafeteria exchanges 2 brass vouchers for seven meal tokens.",
+    "The round tin holds eight brass vouchers. The square tin holds six brass vouchers.",
+    "The round tin is Priya's; the square tin is Edwin's.",
+    "How many meal tokens could Priya get for her brass vouchers?",
+    "What about Edwin?"
+  ],
+  [
+    "Three spools of thread cost twelve dollars at the sewing shop.",
+    "There are nine spools of thread in the checked box and fifteen spools of thread in the plain carton.",
+    "The checked box is Hana's order. The plain carton is Joel's order.",
+    "How much does Hana owe for the spools of thread, in dollars?",
+    "How many dollars is Joel's order?"
+  ],
+  [
+    "For every 4 enamel badges handed in, the club awards 9 points.",
+    "The striped case contains 20 enamel badges. The spotted case contains 8 enamel badges.",
+    "The striped case is Theo's and the spotted case is Anita's.",
+    "How many points can Theo earn by handing in his enamel badges?",
+    "And how many points can Anita earn from hers?"
+  ],
+  [
+    "At the stall, five bags of chestnuts sell for fifteen dollars.",
+    "The small hamper has ten bags of chestnuts and the large hamper has twenty-five bags of chestnuts.",
+    "The small hamper belongs to Rose. The large hamper belongs to Victor.",
+    "How many dollars' worth of bags of chestnuts does Rose have?",
+    "How much is Victor's stock of chestnuts worth in dollars?"
+  ],
+  [
+    "One email from the equipment desk quotes six rental coupons for 18 credits. A second email quotes six rental coupons for 24 credits. Neither is dated, and I don't know which price applies.",
+    "Harriet has the spotted tin containing 12 rental coupons. Dinesh has the striped tin containing 18 rental coupons.",
+    "How many credits are Harriet's rental coupons worth at the applicable rate?",
+    "The equipment desk checked its ledger and confirmed the current rate is six rental coupons for eighteen credits. The other email was sent in error.",
+    "How many credits are Harriet's rental coupons worth now?",
+    "What's the value of Dinesh's rental coupons in credits?"
+  ],
+  [
+    "Three raffle tickets cost two pounds at the fundraiser.",
+    "The cloth bag has twelve raffle tickets. The wooden box has twenty-one raffle tickets. Ewan bought the contents of the cloth bag and Noura bought the contents of the wooden box.",
+    "How many pounds did Ewan spend on his raffle tickets?",
+    "I checked the cloth bag again. The original count was wrong. There were actually eighteen raffle tickets that Ewan bought. The twenty-one raffle tickets in the box are right.",
+    "How much did Ewan actually spend on the raffle tickets?",
+    "What did Noura spend in pounds?"
+  ],
+  [
+    "The model shop is offering 15 plastic gears in exchange for every 5 paper chits.",
+    "Jules owns the zip case with 20 paper chits. Conrad owns the snap case with 35 paper chits.",
+    "How many plastic gears could Jules get if she redeemed her paper chits?",
+    "Suppose Jules and Conrad swapped their cases and each redeemed the other's original paper chits. How many plastic gears would Jules get in that scenario?",
+    "That was just an idea. They still own their original cases and haven't redeemed anything.",
+    "How many plastic gears can Jules actually get for her current paper chits?",
+    "How many plastic gears can Conrad get for his?"
+  ],
+  [
+    "The allotment office gives six seedlings for every two seed tokens redeemed.",
+    "Arun has eight seed tokens in his canvas bag. Brynn has twelve seed tokens in her bucket.",
+    "Arun was thinking of giving all eight of his seed tokens to Brynn. He changed his mind before the handover. Each kept their own tokens.",
+    "If Arun redeems his seed tokens, how many seedlings will he get?",
+    "How many seedlings could Brynn get with hers?"
+  ],
+  [
+    "Every five food vouchers cover ten lunches at the canteen.",
+    "The beige envelope contains fifteen food vouchers issued to Lila. The silver envelope contains twenty-five food vouchers issued to Niko.",
+    "How many lunches do Lila's food vouchers entitle her to?",
+    "I have no account of whether Lila went to the canteen yesterday or redeemed any food vouchers that day.",
+    "How many lunches did Lila actually claim yesterday?",
+    "The canteen has now confirmed that both came in today and redeemed every voucher they were issued.",
+    "How many lunches did Lila claim today?",
+    "How many lunches did Niko claim today?"
+  ],
+  [
+    "The bursar refunds 8 dollars for every 4 unused parking permits returned.",
+    "There are 8 unused parking permits in the mesh bag and 20 unused parking permits in the solid bag.",
+    "One undated receipt says Odette owns the mesh bag and Rafael owns the solid bag. Another undated receipt says they own the opposite bags. We don't know which is right.",
+    "If Odette returns her own parking permits, how many dollars will she get?",
+    "Both people have now checked the records and confirmed that Rafael owns the solid bag and Odette owns the mesh bag.",
+    "How many dollars can Odette get back for her parking permits?",
+    "And how many dollars can Rafael get back for his?"
+  ]
+]

@@ -272,3 +272,30 @@ peak bytes from 57,892,864 to 57,827,328. Import plus approval
 The three new process medians ranged from 67.753 to 88.937 ms,
 overlapping the earlier 83.801 to 104.967 ms. Treat the change
 as inconclusive for speed.
+
+[Joint grounding](adr/0197-requested-head.md) at `ca67d52`
+has 83 Rust files / 25,276 physical lines (+3 / +1,151).
+Python 1,406 / 338,652, unchanged from `3efd1f5`. Runtime
+205 / 65,391, research 577 / 87,139, tests 461 / 97,242,
+tooling 163 / 88,880, exclusive archive zero. Static reach
+CLI 152 / 28,982, HTTP 63 / 40,782, evaluation 402 / 66,446.
+Recount 2.916 s. No progress on net removal. No retired
+capability or change to the three historical service profiles.
+The ordinary session adds 14 conditional answers in opened
+dialogues. No gain on fresh ones. Python still hosts both
+transports and the prompt fallback.
+
+Build 8.055 s, ordinary qualification 1.164 s, 220 Rust tests
+9.955 s, 20 additional enabled data cases 1.42 s. The offline
+rebuild matched all 243 weights. Training from cached features
+9.300 ms, shared EWT cue index 213.980 ms, four scoring passes
+over cached dev vectors 315.4 µs. Five historical approvals
+passed. All 388 focused Python tests with native switches
+enabled ran in 140.682 s. No full-suite or release credit.
+
+Same alternating 560-turn comparison, three processes per
+revision, twelve repetitions per process. Median bridge pass
+66.453 → 69.650 ms, import and approval 373.960 → 418.412 ms,
+peak bytes 57,700,352 → 60,370,944. The six outputs agreed.
+Concurrent checks, small sample. The extra lexical index and
+neural proposer incur cost. No observed speed improvement.

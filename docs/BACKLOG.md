@@ -6460,3 +6460,16 @@ The native adapters still require Python and a local qualification.
   readings for the number of rolls. Vary each amount and ask
   about the other person. Do not merge sources or silently write
   a fact when their totals coincide.
+
+- **PARTIAL — bind both sides of the conversion.**
+  [ADR 0197](adr/0197-requested-head.md) recovered 14/16
+  explicit original requests but zero fresh ones. Carry competing
+  multiword nominal heads and modifiers through the first rate
+  decision. Test swapped heads with common modifiers and swapped
+  modifiers with common heads. Preserve exact source offsets.
+- **OPEN — unsupported prompt multiplication.**
+  [History 5](../experiments/live_session/seventh.json) first
+  turn produces “36 enamel” via the earlier Python fallback.
+  Compare statement vs requested computation, valid recipes,
+  genuine unit conversions and later questions. Preserve CLI
+  and API history. Do not count a suppressed number as an answer.

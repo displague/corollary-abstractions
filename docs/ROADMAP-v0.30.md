@@ -337,3 +337,11 @@ key review and zero of 16 in a separate narrower diagnostic.
 Next compare rate and request interpretation jointly on the
 ordinary route. Measure results before and after each gate,
 including how many correct candidates were lost.
+
+**Partial.** [Joint grounding](adr/0197-requested-head.md)
+at `ca67d52` recovered 14/16 opened answers with and without
+the neural check. Both earlier cuts and the new one deferred
+all 28 new numerical questions. Next protect the ordinary
+prompt from multiplying a statement of rates and recover
+complete nominal alternatives before choosing the relation.
+Keep the independently measured fallback separate.

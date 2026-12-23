@@ -8327,3 +8327,18 @@ changing digits alone. No wrong number or unsupported write.
 Both live HTTP paths matched 302/302, visible CLI 180/302.
 The primary independent score misses the prediction. No neural
 training, retirement or release-gate change.
+
+## The requested quantity in an exchange
+
+[ADR 0197](../docs/adr/0197-requested-head.md) and
+[paired live measurements](live_session/attachment.json).
+For 16 opened targets previous, rate only, request only,
+both without neural votes and joint scored 0, 0, 2, 14, 14.
+Unanimous EWT head selection 16 right and 58 false positives
+vs 20 and 198 for the first nominal after a cue. The 486-byte
+neural check added no observed live gain. Prior harder 0/44,
+fresh 0/28 and 0/2 clarifications. Both HTTP endpoints
+matched direct Rust 211/211. Prompt showed native responses
+60/211. One unsolicited numerical error via fallback on
+both cuts. No unsupported native writes. Preserved 1,043
+earlier direct replies. The fresh prediction failed.
