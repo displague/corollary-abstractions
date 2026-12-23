@@ -78,15 +78,21 @@ helped some questions and accepted a denied count as a fact.
 Retain full conversation histories and inspect each write even when
 the final answer or the script score stays unchanged.
 
-**NEXT — learn what a speaker commits to.** [The item reader](adr/0124-item-histories.md)
+**PARTIAL — learn what a speaker commits to.** [The item reader](adr/0124-item-histories.md)
 got 56/128 against 24 for the previous joint reader and 77 for
 Qwen after review. Supplying opening speech acts gained 28. Giving
 the correct revision act and verb addresses gained 12 and prevented
 12 hidden insertions. Changing only the opening noun frames gained
-two. Test speech-act supervision independently of argument
-extraction before adding more nouns. Vary only the speaker and
-polarity, hold out constructions and judgment verbs, keep all
-three writers for retention, and ask a fourth independent author.
+two. [Restoring 48 labels](adr/0126-speech-authority.md) added
+46 correct replies over the collapsed control, yet on 32 new
+contrasts it made 13 correct opening decisions on both sides,
+behind 21 for the sparse classifier.
+
+**NEXT — retain a predicate's meaning and who said it.** Word
+IDs and flags erased the sole change in 16 verb contrasts. Test
+adding an external lexical feature at each candidate predicate.
+Vary only the speaker and polarity. Hold out constructions and
+judgment verbs, keep the four writers and obtain independent tests.
 Test wrong writes on denials even when the last reply abstains.
 Keep the public tasks, including the two language scores, separate
 from any test using supplied labels.

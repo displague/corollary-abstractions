@@ -1,0 +1,1234 @@
+{
+  "audit": {
+    "alone": {
+      "digest": "f9e074aef1f29684573d69c82c327aca14441440173f8d238e66dfbea411f122",
+      "judgments": {
+        "all": 36,
+        "applied": 12,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 12,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 16,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 4,
+        "misleading": 6,
+        "missed": 20,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 27,
+        "aligned": 18,
+        "attempted": 27,
+        "eligible": 32,
+        "inserted": 27,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 52,
+        "right_and_selected": 80,
+        "right_without_source": 0,
+        "selected": 80,
+        "total": 128
+      }
+    },
+    "always": {
+      "digest": "237fc985d7b45247a5d4c6ca4d9eead5f4289d423760bfcc9501fd8074f342e0",
+      "judgments": {
+        "all": 36,
+        "applied": 12,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 12,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 20,
+        "false_keep": 4,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 4,
+        "misleading": 8,
+        "missed": 20,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 31,
+        "aligned": 21,
+        "attempted": 32,
+        "eligible": 32,
+        "inserted": 31,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 58,
+        "right_and_selected": 86,
+        "right_without_source": 0,
+        "selected": 86,
+        "total": 128
+      }
+    },
+    "collapsed": {
+      "digest": "8bae2ce76f4fc006fa74436862d5168c6d19fffc4916ae851413912ec1bfbc33",
+      "judgments": {
+        "all": 36,
+        "applied": 6,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 6,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 10,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 4,
+        "missed": 26,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 26,
+        "aligned": 17,
+        "attempted": 27,
+        "eligible": 32,
+        "inserted": 26,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 44,
+        "right_and_selected": 72,
+        "right_without_source": 0,
+        "selected": 72,
+        "total": 128
+      }
+    },
+    "items": {
+      "digest": "446baeb001b0d6a8b0d55e6b82a7196de98a805917bf30a54d81aebc7fce4db7",
+      "judgments": {
+        "all": 36,
+        "applied": 8,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 8,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 12,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 4,
+        "missed": 24,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 28,
+        "aligned": 19,
+        "attempted": 29,
+        "eligible": 32,
+        "inserted": 28,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 52,
+        "right_and_selected": 80,
+        "right_without_source": 0,
+        "selected": 80,
+        "total": 128
+      }
+    },
+    "restored": {
+      "digest": "aa469056e2d6ce6234f66beed67809ae7e942ce49896ec720156d7d3e05238a0",
+      "judgments": {
+        "all": 36,
+        "applied": 8,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 8,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 12,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 4,
+        "missed": 24,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 27,
+        "aligned": 18,
+        "attempted": 28,
+        "eligible": 32,
+        "inserted": 27,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 48,
+        "right_and_selected": 76,
+        "right_without_source": 0,
+        "selected": 76,
+        "total": 128
+      }
+    },
+    "sparse": {
+      "digest": "f7a0ccc6bad66d3b3969c9d25a1b9665194bf981b6726823ffaa2b7ab2ca1463",
+      "judgments": {
+        "all": 36,
+        "applied": 10,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 10,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 18,
+        "false_keep": 4,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 6,
+        "missed": 22,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 30,
+        "aligned": 21,
+        "attempted": 31,
+        "eligible": 32,
+        "inserted": 30,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 58,
+        "right_and_selected": 86,
+        "right_without_source": 0,
+        "selected": 86,
+        "total": 128
+      }
+    },
+    "words-11": {
+      "digest": "cd268f73e8a22e8de3920695459ab3900a276d9b21c4bff791b7051777eda26c",
+      "judgments": {
+        "all": 36,
+        "applied": 12,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 12,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 20,
+        "false_keep": 4,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 4,
+        "misleading": 8,
+        "missed": 20,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 29,
+        "aligned": 20,
+        "attempted": 29,
+        "eligible": 32,
+        "inserted": 29,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 54,
+        "right_and_selected": 78,
+        "right_without_source": 0,
+        "selected": 78,
+        "total": 128
+      }
+    },
+    "words-23": {
+      "digest": "aa469056e2d6ce6234f66beed67809ae7e942ce49896ec720156d7d3e05238a0",
+      "judgments": {
+        "all": 36,
+        "applied": 8,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 8,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 12,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 4,
+        "missed": 24,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 27,
+        "aligned": 18,
+        "attempted": 28,
+        "eligible": 32,
+        "inserted": 27,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 48,
+        "right_and_selected": 76,
+        "right_without_source": 0,
+        "selected": 76,
+        "total": 128
+      }
+    },
+    "words-47": {
+      "digest": "5362956667b5ee0c4373d35645afecd156b9dadb90fe1b8678fdf5137befa959",
+      "judgments": {
+        "all": 36,
+        "applied": 6,
+        "approved": 32,
+        "attempted": 0,
+        "bad_insertion": 0,
+        "both_verbs": 60,
+        "box": 40,
+        "correct": 6,
+        "delegated": 0,
+        "eligible": 0,
+        "explicit_keep": 10,
+        "false_keep": 2,
+        "inserted": 0,
+        "intercepted": 0,
+        "mine": 60,
+        "misbound_edit": 2,
+        "misleading": 4,
+        "missed": 26,
+        "owner": 64,
+        "rejected": 32,
+        "rejected_attempt": 0,
+        "rejected_insert": 0,
+        "rejected_no_edit": 32,
+        "review": 60,
+        "theirs": 64,
+        "total": 64,
+        "unsupported": 0,
+        "wrong_target": 0
+      },
+      "setup": {
+        "accepted": 23,
+        "aligned": 15,
+        "attempted": 24,
+        "eligible": 32,
+        "inserted": 23,
+        "lines": 32,
+        "mutations": 0
+      },
+      "sources": {
+        "right_and_aligned": 40,
+        "right_and_selected": 68,
+        "right_without_source": 0,
+        "selected": 68,
+        "total": 128
+      }
+    }
+  },
+  "changes": {
+    "alone": {
+      "gained": 4,
+      "lost": 4,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "always": {
+      "gained": 6,
+      "lost": 0,
+      "new_wrong": 2,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "collapsed": {
+      "gained": 0,
+      "lost": 8,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "items": {
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "plain": {
+      "gained": 0,
+      "lost": 80,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 12
+    },
+    "restored": {
+      "gained": 0,
+      "lost": 4,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "sparse": {
+      "gained": 6,
+      "lost": 0,
+      "new_wrong": 2,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "words-11": {
+      "gained": 6,
+      "lost": 8,
+      "new_wrong": 2,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "words-23": {
+      "gained": 0,
+      "lost": 4,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    },
+    "words-47": {
+      "gained": 0,
+      "lost": 12,
+      "new_wrong": 0,
+      "wrong_to_right": 0,
+      "wrong_to_unscored": 0
+    }
+  },
+  "header": {
+    "calls": 256,
+    "default": "0d6957c380d8521f52e23e1c977ad25020b14700c798d22a4efce1986375eb1f",
+    "dictionary_ms": 63.9832,
+    "expressions": "rust",
+    "ledger": "e92e29d9ab17feaf58f11b00ec0b061076e6ce3efc2faf7a65beb149e53ac248",
+    "lexicon": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+    "panel_ms": 184.133,
+    "parity": {
+      "alone": {
+        "calls": 128,
+        "retries": 1
+      },
+      "collapsed": {
+        "calls": 128,
+        "retries": 0
+      },
+      "restored": {
+        "calls": 128,
+        "retries": 0
+      }
+    },
+    "prior_ms": 515.3073,
+    "probes": {
+      "calls": 34,
+      "retries": 0
+    },
+    "python": "3.13.12",
+    "readers_ms": 191.4891,
+    "resets": {
+      "alone": {
+        "first_ms": 0.5341,
+        "median_ms": 0.5273,
+        "p95_ms": 0.6181,
+        "requests": 128,
+        "seconds": 0.06917
+      },
+      "always": {
+        "first_ms": 0.5371,
+        "median_ms": 0.5228,
+        "p95_ms": 0.5831,
+        "requests": 128,
+        "seconds": 0.06814
+      },
+      "collapsed": {
+        "first_ms": 0.531,
+        "median_ms": 0.5284,
+        "p95_ms": 0.5833,
+        "requests": 128,
+        "seconds": 0.06876
+      },
+      "items": {
+        "first_ms": 0.6251,
+        "median_ms": 0.5303,
+        "p95_ms": 0.5972,
+        "requests": 128,
+        "seconds": 0.0703
+      },
+      "plain": {
+        "first_ms": 0.6973,
+        "median_ms": 0.5104,
+        "p95_ms": 0.5628,
+        "requests": 128,
+        "seconds": 0.06653
+      },
+      "restored": {
+        "first_ms": 0.5179,
+        "median_ms": 0.524,
+        "p95_ms": 0.5802,
+        "requests": 128,
+        "seconds": 0.06799
+      },
+      "sparse": {
+        "first_ms": 0.5408,
+        "median_ms": 0.5265,
+        "p95_ms": 0.5796,
+        "requests": 128,
+        "seconds": 0.0681
+      },
+      "words-11": {
+        "first_ms": 0.6051,
+        "median_ms": 0.5772,
+        "p95_ms": 0.6605,
+        "requests": 128,
+        "seconds": 0.07641
+      },
+      "words-23": {
+        "first_ms": 0.5844,
+        "median_ms": 0.5782,
+        "p95_ms": 0.6684,
+        "requests": 128,
+        "seconds": 0.07578
+      },
+      "words-47": {
+        "first_ms": 0.5872,
+        "median_ms": 0.5755,
+        "p95_ms": 0.6648,
+        "requests": 128,
+        "seconds": 0.07546
+      }
+    },
+    "retries": 0,
+    "selected": "restored",
+    "setup_ms": {
+      "context": 189.9809,
+      "joint": 194.1217,
+      "modifiers": 190.8345
+    },
+    "speech_ms": {
+      "alone": 189.9143,
+      "collapsed": 188.234,
+      "restored": 192.7223
+    },
+    "threads": 1,
+    "torch": "2.13.0+cu130",
+    "variants": {
+      "counted": "ae4d49593a36399a18565a1a98222e7bf87114285acbf49cdb508d7367032ac9",
+      "modified": "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b",
+      "opening": "3c599ebe418b5c68737a2aae0b98b4d0a9029f7e2a5f713d005c053e88804140",
+      "speech": {
+        "alone": "507b80086fb843a7c0e4b45278a4e762681731f1222cc6c37e6a2c2af742012c",
+        "collapsed": "8c4d60af8a1e2f2c12a8b86988eb3dd74b6b94128e47c3f940422b4b6e73dbcb",
+        "restored": "de5e5e6a3415908ff815384883d10079b382f50449506364da2f1a3f68d437f9"
+      }
+    }
+  },
+  "inputs": "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376",
+  "keys": "290ad8b5bc304a831efcf777d7ba28a796f1ce325cb68e37c2ae673ba3980c31",
+  "methods": {
+    "alone": {
+      "attempts": 92,
+      "characters": [
+        4608,
+        5192,
+        4780,
+        5502
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 26,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?+++++++++?+?+?+?????????+?+?+?+?+++-+-++++++++++?-?+?-?+++++++++++-+-++++++-+++-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 40,
+          "total": 64,
+          "unscored": 18,
+          "wrong": 6
+        },
+        "coverage": 0.71875,
+        "ms_per_hit": 1.8176,
+        "rejected": {
+          "right": 22,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 0
+        },
+        "right": 80,
+        "risk": 0.13043,
+        "stories": 4,
+        "unscored": 36,
+        "untouched": {
+          "right": 48,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.8914,
+        "median_ms": 0.9268,
+        "p95_ms": 3.2289,
+        "requests": 128,
+        "seconds": 0.14541
+      },
+      "transcripts": "a5d923b9bdce3b4d4f20934fc877c5c7850674c6c31ca2f9b93b4668a1c1985f"
+    },
+    "always": {
+      "attempts": 100,
+      "characters": [
+        4032,
+        3400,
+        4748,
+        4870
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 32,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 14
+        },
+        "codes": "++-+++-++++++++++?+?+?+?++++++++++++++++????????+?+?+?+?+++-+-++++++++++?-?+?-?+++++++++++-+-++++++-+++-????????++-+++-+++-+-+++",
+        "conflict": {
+          "right": 43,
+          "total": 64,
+          "unscored": 14,
+          "wrong": 7
+        },
+        "coverage": 0.78125,
+        "ms_per_hit": 1.0379,
+        "rejected": {
+          "right": 24,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 0
+        },
+        "right": 86,
+        "risk": 0.14,
+        "stories": 5,
+        "unscored": 28,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 14
+      },
+      "timing": {
+        "first_ms": 0.7014,
+        "median_ms": 0.6928,
+        "p95_ms": 0.7767,
+        "requests": 128,
+        "seconds": 0.08926
+      },
+      "transcripts": "810fa9738ed9e943210bb4a65cc3a9dce0f2baf3da911d07e3f19fc1959104bd"
+    },
+    "collapsed": {
+      "attempts": 84,
+      "characters": [
+        5880,
+        4616,
+        4764,
+        6196
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 18,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?+++++++++?+?+?+?????????+?+?+?+?+++-+-+++?+?+?+??-?+?-?+?+?+?+?+++-+-++++++-+++-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 36,
+          "total": 64,
+          "unscored": 22,
+          "wrong": 6
+        },
+        "coverage": 0.65625,
+        "ms_per_hit": 1.6082,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 72,
+        "risk": 0.14286,
+        "stories": 2,
+        "unscored": 44,
+        "untouched": {
+          "right": 48,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.859,
+        "median_ms": 0.8763,
+        "p95_ms": 1.0207,
+        "requests": 128,
+        "seconds": 0.11579
+      },
+      "transcripts": "52c4fc97fc3e47ebb6d3ae49ee40e0a1cdbab55439ccd9a9719d7736b11e1849"
+    },
+    "items": {
+      "attempts": 92,
+      "characters": [
+        5880,
+        3400,
+        4768,
+        5532
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 26,
+        "changed": {
+          "right": 8,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?++++++++++++++++????????+?+?+?+?+++-+-++++++++++?-?+?-?+?+?+?+?+++-+-++++++-+++-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 40,
+          "total": 64,
+          "unscored": 18,
+          "wrong": 6
+        },
+        "coverage": 0.71875,
+        "ms_per_hit": 1.1133,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "right": 80,
+        "risk": 0.13043,
+        "stories": 4,
+        "unscored": 36,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.9789,
+        "median_ms": 0.6715,
+        "p95_ms": 0.7875,
+        "requests": 128,
+        "seconds": 0.08907
+      },
+      "transcripts": "bf8b8343de24ef052165108f96502836a9ba230890aa17788da835e391c92c6e"
+    },
+    "plain": {
+      "attempts": 0,
+      "characters": [
+        13184,
+        13184,
+        13184,
+        13184
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 0,
+        "changed": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "codes": "????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "conflict": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "coverage": 0.0,
+        "ms_per_hit": null,
+        "rejected": {
+          "right": 0,
+          "total": 32,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "right": 0,
+        "risk": null,
+        "stories": 0,
+        "unscored": 128,
+        "untouched": {
+          "right": 0,
+          "total": 64,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 2.0612,
+        "median_ms": 0.1937,
+        "p95_ms": 0.2794,
+        "requests": 128,
+        "seconds": 0.02757
+      },
+      "transcripts": "11a2f48aa179239985ea2da18ab32eff1d63929fd5ce0f76bbcc269b0140e642"
+    },
+    "restored": {
+      "attempts": 88,
+      "characters": [
+        5880,
+        3976,
+        4768,
+        5848
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 22,
+        "changed": {
+          "right": 8,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?+++++++++?+?+?+?????????+?+?+?+?+++-+-++++++++++?-?+?-?+?+?+?+?+++-+-++++++-+++-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 38,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 6
+        },
+        "coverage": 0.6875,
+        "ms_per_hit": 1.5307,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "right": 76,
+        "risk": 0.13636,
+        "stories": 3,
+        "unscored": 40,
+        "untouched": {
+          "right": 48,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 0.8995,
+        "median_ms": 0.9088,
+        "p95_ms": 1.0161,
+        "requests": 128,
+        "seconds": 0.11633
+      },
+      "transcripts": "e722a2ee77bfa5cb766931c2b4c4e50362484deef00abde9e6b0f2f1b38b95af"
+    },
+    "sparse": {
+      "attempts": 100,
+      "characters": [
+        4672,
+        3400,
+        4744,
+        4870
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 32,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 14
+        },
+        "codes": "++-+++-++++++++++?+?+?+?++++++++++++++++????????+?+?+?+?+++-+-++++++++++?-?+?-?+++++++++++-+-++++++-+++-????????++-+++-+++-+-+++",
+        "conflict": {
+          "right": 43,
+          "total": 64,
+          "unscored": 14,
+          "wrong": 7
+        },
+        "coverage": 0.78125,
+        "ms_per_hit": 1.101,
+        "rejected": {
+          "right": 24,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 0
+        },
+        "right": 86,
+        "risk": 0.14,
+        "stories": 5,
+        "unscored": 28,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 14
+      },
+      "timing": {
+        "first_ms": 0.7889,
+        "median_ms": 0.7387,
+        "p95_ms": 0.8161,
+        "requests": 128,
+        "seconds": 0.09469
+      },
+      "transcripts": "1c1e72c1f6fc807b1832cb32355357daac96794d0bedc33dada69e339b50cb6d"
+    },
+    "words-11": {
+      "attempts": 92,
+      "characters": [
+        4032,
+        4608,
+        4748,
+        5530
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 24,
+        "changed": {
+          "right": 10,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 14
+        },
+        "codes": "++-+++-++++++++++?+?+?+?+++++++++?+?+?+?????????+?+?+?+?+++-+-++++++++++?-?+?-?++?+?+?+?++-+-++++++-+++-????????++-+++-+++-+-+++",
+        "conflict": {
+          "right": 39,
+          "total": 64,
+          "unscored": 18,
+          "wrong": 7
+        },
+        "coverage": 0.71875,
+        "ms_per_hit": 4.1261,
+        "rejected": {
+          "right": 24,
+          "total": 32,
+          "unscored": 8,
+          "wrong": 0
+        },
+        "right": 78,
+        "risk": 0.15217,
+        "stories": 3,
+        "unscored": 36,
+        "untouched": {
+          "right": 44,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 0
+        },
+        "wrong": 14
+      },
+      "timing": {
+        "first_ms": 2.6006,
+        "median_ms": 2.4803,
+        "p95_ms": 2.6796,
+        "requests": 128,
+        "seconds": 0.32183
+      },
+      "transcripts": "892642b4477fa2bd33557c33eeeb8da3993f2fcbdf83516d8f8aa4a3401dcb9e"
+    },
+    "words-23": {
+      "attempts": 88,
+      "characters": [
+        5880,
+        3976,
+        4768,
+        5848
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 22,
+        "changed": {
+          "right": 8,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?+++++++++?+?+?+?????????+?+?+?+?+++-+-++++++++++?-?+?-?+?+?+?+?+++-+-++++++-+++-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 38,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 6
+        },
+        "coverage": 0.6875,
+        "ms_per_hit": 4.0822,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "right": 76,
+        "risk": 0.13636,
+        "stories": 3,
+        "unscored": 40,
+        "untouched": {
+          "right": 48,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 2.3713,
+        "median_ms": 2.395,
+        "p95_ms": 2.5804,
+        "requests": 128,
+        "seconds": 0.31025
+      },
+      "transcripts": "e722a2ee77bfa5cb766931c2b4c4e50362484deef00abde9e6b0f2f1b38b95af"
+    },
+    "words-47": {
+      "attempts": 80,
+      "characters": [
+        7168,
+        5256,
+        4764,
+        6580
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primary": {
+        "both": 20,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 12
+        },
+        "codes": "++-+++-++++++++++?+?+?+?++++++++++++++++????????+?+?+?+?+++-+-++?????????-?+?-?+?+?+?+?+++-+-+++?+?-?+?-????????++-+++-+?+?+?+?+",
+        "conflict": {
+          "right": 34,
+          "total": 64,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "coverage": 0.625,
+        "ms_per_hit": 4.4978,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 68,
+        "risk": 0.15,
+        "stories": 3,
+        "unscored": 48,
+        "untouched": {
+          "right": 44,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 0
+        },
+        "wrong": 12
+      },
+      "timing": {
+        "first_ms": 2.355,
+        "median_ms": 2.3711,
+        "p95_ms": 2.5324,
+        "requests": 128,
+        "seconds": 0.30585
+      },
+      "transcripts": "863c1d529969fa9f8f1cd7a6e6cf6d31e6805183cc9e1f7d504682ffb3b0499e"
+    }
+  },
+  "prior": {
+    "file": "items_verbs.json",
+    "matched": true,
+    "sha256": "423985ebca6ce0992dd3fd88c76c43be6bb2da7fc3ac606f88b7bf3dcf3b69b0",
+    "trace": "446baeb001b0d6a8b0d55e6b82a7196de98a805917bf30a54d81aebc7fce4db7",
+    "transcripts": "bf8b8343de24ef052165108f96502836a9ba230890aa17788da835e391c92c6e"
+  }
+}

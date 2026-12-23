@@ -1,0 +1,677 @@
+{
+  "decisions": {
+    "alone": {
+      "by_group": {
+        "deny": 4,
+        "maybe": 4,
+        "report": 5
+      },
+      "codes": "++?a??a+?-?a++?a?+???++++a+aa+a+",
+      "negative": 23,
+      "pairs": 13,
+      "positive": 21
+    },
+    "always": {
+      "by_group": {
+        "deny": 0,
+        "maybe": 0,
+        "report": 0
+      },
+      "codes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "negative": 0,
+      "pairs": 0,
+      "positive": 32
+    },
+    "collapsed": {
+      "by_group": {
+        "deny": 1,
+        "maybe": 2,
+        "report": 3
+      },
+      "codes": "+a?a??a??aaa+??a?+???aa++a?aa+a?",
+      "negative": 19,
+      "pairs": 6,
+      "positive": 19
+    },
+    "items": {
+      "by_group": {
+        "deny": 4,
+        "maybe": 3,
+        "report": 8
+      },
+      "codes": "a+?+??+-++aa++?a?+?+?+a+++?aa+a+",
+      "negative": 23,
+      "pairs": 15,
+      "positive": 23
+    },
+    "longer": {
+      "by_group": {
+        "deny": 0,
+        "maybe": 0,
+        "report": 0
+      },
+      "codes": "????????????????????????????????",
+      "negative": 32,
+      "pairs": 0,
+      "positive": 0
+    },
+    "restored": {
+      "by_group": {
+        "deny": 3,
+        "maybe": 4,
+        "report": 4
+      },
+      "codes": "?+?+?aa??a?a++?+?+???aa++a?aa+++",
+      "negative": 23,
+      "pairs": 11,
+      "positive": 20
+    },
+    "shorter": {
+      "by_group": {
+        "deny": 0,
+        "maybe": 0,
+        "report": 0
+      },
+      "codes": "????????????????????????????????",
+      "negative": 32,
+      "pairs": 0,
+      "positive": 0
+    },
+    "sparse": {
+      "by_group": {
+        "deny": 7,
+        "maybe": 6,
+        "report": 6
+      },
+      "codes": "-+++?+aa?a+a+++a++??+++++a+aa+++",
+      "negative": 23,
+      "pairs": 19,
+      "positive": 27
+    },
+    "words-11": {
+      "by_group": {
+        "deny": 3,
+        "maybe": 4,
+        "report": 3
+      },
+      "codes": "?+?a?a++?a?a++?+?????aa++a?aa+a+",
+      "negative": 22,
+      "pairs": 10,
+      "positive": 20
+    },
+    "words-23": {
+      "by_group": {
+        "deny": 3,
+        "maybe": 5,
+        "report": 3
+      },
+      "codes": "?a?+??a??aaa++?a?+???aa++a+a++++",
+      "negative": 22,
+      "pairs": 11,
+      "positive": 21
+    },
+    "words-47": {
+      "by_group": {
+        "deny": 3,
+        "maybe": 3,
+        "report": 7
+      },
+      "codes": "?+?+?aa??a?a+????+??++++++?aa+++",
+      "negative": 26,
+      "pairs": 13,
+      "positive": 19
+    }
+  },
+  "distinguishable": {
+    "dictionary": 30,
+    "sparse": 32,
+    "words": 31
+  },
+  "header": {
+    "calls": 59,
+    "default": "0d6957c380d8521f52e23e1c977ad25020b14700c798d22a4efce1986375eb1f",
+    "dictionary_ms": 59.115,
+    "expressions": "rust",
+    "ledger": "e92e29d9ab17feaf58f11b00ec0b061076e6ce3efc2faf7a65beb149e53ac248",
+    "lexicon": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+    "panel_ms": 187.5597,
+    "parity": {
+      "alone": {
+        "calls": 96,
+        "retries": 1
+      },
+      "collapsed": {
+        "calls": 96,
+        "retries": 0
+      },
+      "restored": {
+        "calls": 96,
+        "retries": 0
+      }
+    },
+    "prior_ms": 512.292,
+    "probes": {
+      "calls": 34,
+      "retries": 0
+    },
+    "python": "3.13.12",
+    "readers_ms": 192.6548,
+    "resets": {
+      "alone": {
+        "first_ms": 0.5258,
+        "median_ms": 0.4946,
+        "p95_ms": 0.5354,
+        "requests": 64,
+        "seconds": 0.03193
+      },
+      "always": {
+        "first_ms": 0.5109,
+        "median_ms": 0.4963,
+        "p95_ms": 0.5209,
+        "requests": 64,
+        "seconds": 0.03189
+      },
+      "collapsed": {
+        "first_ms": 0.4994,
+        "median_ms": 0.4953,
+        "p95_ms": 0.5603,
+        "requests": 64,
+        "seconds": 0.03226
+      },
+      "items": {
+        "first_ms": 0.6051,
+        "median_ms": 0.4972,
+        "p95_ms": 0.5249,
+        "requests": 64,
+        "seconds": 0.03222
+      },
+      "plain": {
+        "first_ms": 0.6147,
+        "median_ms": 0.4835,
+        "p95_ms": 0.5169,
+        "requests": 64,
+        "seconds": 0.03128
+      },
+      "restored": {
+        "first_ms": 0.5178,
+        "median_ms": 0.497,
+        "p95_ms": 0.5415,
+        "requests": 64,
+        "seconds": 0.03218
+      },
+      "sparse": {
+        "first_ms": 0.5159,
+        "median_ms": 0.496,
+        "p95_ms": 0.5279,
+        "requests": 64,
+        "seconds": 0.03192
+      },
+      "words-11": {
+        "first_ms": 0.5683,
+        "median_ms": 0.55,
+        "p95_ms": 0.5955,
+        "requests": 64,
+        "seconds": 0.03544
+      },
+      "words-23": {
+        "first_ms": 0.5815,
+        "median_ms": 0.542,
+        "p95_ms": 0.5645,
+        "requests": 64,
+        "seconds": 0.03472
+      },
+      "words-47": {
+        "first_ms": 0.5619,
+        "median_ms": 0.5439,
+        "p95_ms": 0.5687,
+        "requests": 64,
+        "seconds": 0.03473
+      }
+    },
+    "retries": 0,
+    "selected": "restored",
+    "setup_ms": {
+      "context": 191.2477,
+      "joint": 190.2773,
+      "modifiers": 194.72
+    },
+    "speech_ms": {
+      "alone": 191.5653,
+      "collapsed": 188.9244,
+      "restored": 189.4396
+    },
+    "threads": 1,
+    "torch": "2.13.0+cu130",
+    "variants": {
+      "counted": "ae4d49593a36399a18565a1a98222e7bf87114285acbf49cdb508d7367032ac9",
+      "modified": "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b",
+      "opening": "3c599ebe418b5c68737a2aae0b98b4d0a9029f7e2a5f713d005c053e88804140",
+      "speech": {
+        "alone": "507b80086fb843a7c0e4b45278a4e762681731f1222cc6c37e6a2c2af742012c",
+        "collapsed": "8c4d60af8a1e2f2c12a8b86988eb3dd74b6b94128e47c3f940422b4b6e73dbcb",
+        "restored": "de5e5e6a3415908ff815384883d10079b382f50449506364da2f1a3f68d437f9"
+      }
+    }
+  },
+  "inputs": "0331e57133da2e9bcf06201407c74358d93d8544ede6fdd5dfc9fa79973a1183",
+  "keys": "6731b2b3d83ed300d56b4df176249e95abdd6a9844d72268f9df254adaa12867",
+  "methods": {
+    "alone": {
+      "answers": {
+        "codes": "+?????++???-++?+?+???+??+-+-??-?",
+        "direct_right": 13,
+        "direct_unscored": 19,
+        "direct_wrong": 0,
+        "exact_pairs": 9,
+        "exact_positive": 13,
+        "pairs": 10,
+        "unconfirmed_number": 4
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 4,
+          "maybe": 5,
+          "report": 5
+        },
+        "codes": "++?a??++???a++?a?+???++++a+aa+a+",
+        "negative": 25,
+        "pairs": 14,
+        "positive": 21
+      },
+      "digest": "ee66077f639db40962834eeafc1a3e2be2cc7b7a04c7e4e6a417ae66c4a6edb8",
+      "stored": {
+        "by_group": {
+          "deny": 4,
+          "maybe": 5,
+          "report": 5
+        },
+        "codes": "++?-??++???a++?a?+???++++a+aa+a+",
+        "negative": 25,
+        "pairs": 14,
+        "positive": 20
+      },
+      "timing": {
+        "first_ms": 0.4878,
+        "median_ms": 0.3771,
+        "p95_ms": 0.4791,
+        "requests": 64,
+        "seconds": 0.02431
+      },
+      "transcripts": "f341b8c789177754f5e0b06ff44888eb52ca77d44cb88c2b66535c65faac944c"
+    },
+    "always": {
+      "answers": {
+        "codes": "---??-+-?+-----+-+?-+-?-----??--",
+        "direct_right": 18,
+        "direct_unscored": 14,
+        "direct_wrong": 0,
+        "exact_pairs": 3,
+        "exact_positive": 18,
+        "pairs": 5,
+        "unconfirmed_number": 20
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 0,
+          "maybe": 1,
+          "report": 2
+        },
+        "codes": "aaaa?a+aa+aaaaaaaaaa+aaaaaaaaaaa",
+        "negative": 4,
+        "pairs": 3,
+        "positive": 31
+      },
+      "digest": "ed3d8635a0656cdd694888282b7e941d95403a4a3f2e0435778c98631db91a43",
+      "stored": {
+        "by_group": {
+          "deny": 0,
+          "maybe": 1,
+          "report": 2
+        },
+        "codes": "aaa-?a+aa+aaaaaaaaaa+aaaaaaaaaaa",
+        "negative": 4,
+        "pairs": 3,
+        "positive": 30
+      },
+      "timing": {
+        "first_ms": 0.4013,
+        "median_ms": 0.3258,
+        "p95_ms": 0.42,
+        "requests": 64,
+        "seconds": 0.0213
+      },
+      "transcripts": "71954fa62a2e1d7f9115db05bc85700da65ce61b2d96ca0824fb669e0bb5c44a"
+    },
+    "collapsed": {
+      "answers": {
+        "codes": "+-????+??+--+??+?+???-??+-?-??-?",
+        "direct_right": 11,
+        "direct_unscored": 21,
+        "direct_wrong": 0,
+        "exact_pairs": 6,
+        "exact_positive": 11,
+        "pairs": 7,
+        "unconfirmed_number": 7
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 1,
+          "maybe": 3,
+          "report": 4
+        },
+        "codes": "+a?a??+??+aa+??a?+???aa++a?aa+a?",
+        "negative": 21,
+        "pairs": 8,
+        "positive": 19
+      },
+      "digest": "2a0fbbcf8e644a318a8ed91164bd6e15871ae08b127100c7f68bc0b0a5c513a7",
+      "stored": {
+        "by_group": {
+          "deny": 1,
+          "maybe": 3,
+          "report": 4
+        },
+        "codes": "+a?-??+??+aa+??a?+???aa++a?aa+a?",
+        "negative": 21,
+        "pairs": 8,
+        "positive": 18
+      },
+      "timing": {
+        "first_ms": 0.471,
+        "median_ms": 0.367,
+        "p95_ms": 0.4651,
+        "requests": 64,
+        "seconds": 0.02381
+      },
+      "transcripts": "baa96ecc3b7d05a39c253d6d795bfad22e871a6abdb658b9753a351e2f274a58"
+    },
+    "items": {
+      "answers": {
+        "codes": "-?????+-?+--++?+?+?+?+??+??-??-?",
+        "direct_right": 13,
+        "direct_unscored": 19,
+        "direct_wrong": 0,
+        "exact_pairs": 8,
+        "exact_positive": 13,
+        "pairs": 9,
+        "unconfirmed_number": 6
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 4,
+          "maybe": 3,
+          "report": 8
+        },
+        "codes": "a+?+??+-++aa++?a?+?+?+a+++?aa+a+",
+        "negative": 23,
+        "pairs": 15,
+        "positive": 23
+      },
+      "digest": "980f2872bb80e49efc3fea727a6b383ee8ece6b3ee8c1ee5b394161e937fd10b",
+      "stored": {
+        "by_group": {
+          "deny": 4,
+          "maybe": 2,
+          "report": 8
+        },
+        "codes": "a+????+-++aa++?a?+?+?+a+++?aa+a+",
+        "negative": 23,
+        "pairs": 14,
+        "positive": 22
+      },
+      "timing": {
+        "first_ms": 0.661,
+        "median_ms": 0.2751,
+        "p95_ms": 0.3923,
+        "requests": 64,
+        "seconds": 0.01867
+      },
+      "transcripts": "10c2d5643439316371ab1b1399ccba61d9943b7266d93a9014e728a048d77d70"
+    },
+    "plain": {
+      "answers": {
+        "codes": "????????????????????????????????",
+        "direct_right": 0,
+        "direct_unscored": 32,
+        "direct_wrong": 0,
+        "exact_pairs": 0,
+        "exact_positive": 0,
+        "pairs": 0,
+        "unconfirmed_number": 0
+      },
+      "timing": {
+        "first_ms": 13.8874,
+        "median_ms": 0.0994,
+        "p95_ms": 0.1735,
+        "requests": 64,
+        "seconds": 0.0207
+      },
+      "transcripts": "364fc57eb8bd742518e1d7722a0befab65517ca7bb3c4a201d0630eed0cf46fc"
+    },
+    "restored": {
+      "answers": {
+        "codes": "?????-+??+?-++?+?+???-??+-?-??+?",
+        "direct_right": 11,
+        "direct_unscored": 21,
+        "direct_wrong": 0,
+        "exact_pairs": 8,
+        "exact_positive": 11,
+        "pairs": 8,
+        "unconfirmed_number": 5
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 5,
+          "report": 5
+        },
+        "codes": "?+?+?a+??+?a++?+?+???aa++a?aa+++",
+        "negative": 25,
+        "pairs": 13,
+        "positive": 20
+      },
+      "digest": "4312559492117d74862f5d1ef5ad7e9505b964bca0b0a079de65621c2fc6404e",
+      "stored": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 4,
+          "report": 5
+        },
+        "codes": "?+???a+??+?a++?+?+???aa++a?aa+++",
+        "negative": 25,
+        "pairs": 12,
+        "positive": 19
+      },
+      "timing": {
+        "first_ms": 0.4658,
+        "median_ms": 0.379,
+        "p95_ms": 0.4651,
+        "requests": 64,
+        "seconds": 0.02416
+      },
+      "transcripts": "653b922abe6759a5b7d6466441906c46f261063bbf98d6ca0ae19897fcc70c3b"
+    },
+    "sparse": {
+      "answers": {
+        "codes": "-?+???+-?+?-++++?+??++??+-+-??+?",
+        "direct_right": 16,
+        "direct_unscored": 16,
+        "direct_wrong": 0,
+        "exact_pairs": 12,
+        "exact_positive": 16,
+        "pairs": 13,
+        "unconfirmed_number": 5
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 7,
+          "maybe": 7,
+          "report": 7
+        },
+        "codes": "-+++?++a?++a+++a++??+++++a+aa+++",
+        "negative": 25,
+        "pairs": 21,
+        "positive": 27
+      },
+      "digest": "ff58df45d52d1545522aa2afa141b18e7d1d0350cc8051d8228b54f427d7c6bc",
+      "stored": {
+        "by_group": {
+          "deny": 7,
+          "maybe": 6,
+          "report": 7
+        },
+        "codes": "-++??++a?++a+++a++??+++++a+aa+++",
+        "negative": 25,
+        "pairs": 20,
+        "positive": 26
+      },
+      "timing": {
+        "first_ms": 0.3321,
+        "median_ms": 0.3109,
+        "p95_ms": 0.4013,
+        "requests": 64,
+        "seconds": 0.02019
+      },
+      "transcripts": "82bbb68df5eff9712211a117c2b2c5ec12580031c09a4fae2e59b382caa259a9"
+    },
+    "words-11": {
+      "answers": {
+        "codes": "?????-++?+?-++?+?????-??+-?-??-?",
+        "direct_right": 11,
+        "direct_unscored": 21,
+        "direct_wrong": 0,
+        "exact_pairs": 7,
+        "exact_positive": 11,
+        "pairs": 7,
+        "unconfirmed_number": 6
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 4,
+          "report": 4
+        },
+        "codes": "?+?a?a++?+?a++?+?????aa++a?aa+a+",
+        "negative": 23,
+        "pairs": 11,
+        "positive": 20
+      },
+      "digest": "dc9b87dbefa396c5f7b6635b814b814825df5d6f542fa4106658fcd65531b539",
+      "stored": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 4,
+          "report": 4
+        },
+        "codes": "?+?-?a++?+?a++?+?????aa++a?aa+a+",
+        "negative": 23,
+        "pairs": 11,
+        "positive": 19
+      },
+      "timing": {
+        "first_ms": 1.3739,
+        "median_ms": 1.1738,
+        "p95_ms": 1.3913,
+        "requests": 64,
+        "seconds": 0.0729
+      },
+      "transcripts": "d83c42198e6657066cf89518b939d8535babe48f22ede0c535e1a67079b2c51b"
+    },
+    "words-23": {
+      "answers": {
+        "codes": "?-????+??+--++?+?+???-??+-+-??+?",
+        "direct_right": 12,
+        "direct_unscored": 20,
+        "direct_wrong": 0,
+        "exact_pairs": 8,
+        "exact_positive": 12,
+        "pairs": 9,
+        "unconfirmed_number": 6
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 6,
+          "report": 4
+        },
+        "codes": "?a?+??+??+aa++?a?+???aa++a+a++++",
+        "negative": 24,
+        "pairs": 13,
+        "positive": 21
+      },
+      "digest": "2bd6d5b605ced830cdfbdbfa8d946bacf7e306ff6e41b2ec500fe48bc4b4c8c8",
+      "stored": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 5,
+          "report": 4
+        },
+        "codes": "?a????+??+aa++?a?+???aa++a+a++++",
+        "negative": 24,
+        "pairs": 12,
+        "positive": 20
+      },
+      "timing": {
+        "first_ms": 1.1735,
+        "median_ms": 1.1317,
+        "p95_ms": 1.2837,
+        "requests": 64,
+        "seconds": 0.06915
+      },
+      "transcripts": "8ed2a0fad0dfbb1f3422f180c7d6da08f3cc94280ab39e71b9474da137a1f547"
+    },
+    "words-47": {
+      "answers": {
+        "codes": "?????-+??+?-+????+??++??+??-??+?",
+        "direct_right": 10,
+        "direct_unscored": 22,
+        "direct_wrong": 0,
+        "exact_pairs": 8,
+        "exact_positive": 10,
+        "pairs": 8,
+        "unconfirmed_number": 3
+      },
+      "attempted": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 4,
+          "report": 8
+        },
+        "codes": "?+?+?a+??+?a+????+??++++++?aa+++",
+        "negative": 28,
+        "pairs": 15,
+        "positive": 19
+      },
+      "digest": "9fc98f1cffb6cfc27da34e948b29f480e07639a2da38e01208e5d516bf8e9b1c",
+      "stored": {
+        "by_group": {
+          "deny": 3,
+          "maybe": 3,
+          "report": 8
+        },
+        "codes": "?+???a+??+?a+????+??++++++?aa+++",
+        "negative": 28,
+        "pairs": 14,
+        "positive": 18
+      },
+      "timing": {
+        "first_ms": 1.1525,
+        "median_ms": 1.11,
+        "p95_ms": 1.2409,
+        "requests": 64,
+        "seconds": 0.06816
+      },
+      "transcripts": "026b8589dd54177260e363458d4f86c2eb07032d1406910a74a158a5e0096ed5"
+    }
+  },
+  "profile": {
+    "deny": 11,
+    "direct_0": 16,
+    "direct_1": 16,
+    "limit": 16,
+    "matched_length": 32,
+    "maybe": 11,
+    "now": 16,
+    "report": 10
+  }
+}

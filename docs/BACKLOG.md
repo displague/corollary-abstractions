@@ -5,7 +5,14 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — identify the authority of a quantity before storing it.**
+- **NEXT — a lexical feature must reach the right speaker.**
+  [The authority test](adr/0126-speech-authority.md) lost the only
+  difference in 16 controlled verb changes. Before fitting larger
+  embeddings, compare sparse and tiny classifiers with correct,
+  missing and shuffled word scores. Cross “I” with a named reporter.
+  Test an embedded denial and insist on retaining its source.
+
+- **PARTIAL — identify the authority of a quantity before storing it.**
   The [fresh trial](adr/0124-item-histories.md) admitted six rejected
   proposals and eight when the earlier target was missing. Replace
   the joint assertion decision only if it improves all three

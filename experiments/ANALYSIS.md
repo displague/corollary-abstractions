@@ -1,5 +1,12 @@
 # v0.29 in development
 
+[Restored speech-act labels](../docs/adr/0126-speech-authority.md)
+gave 178 right of 384 earlier conversations against 132 with the
+collapsed labels and 188 with the sparse alternative. On 32 new
+matched pairs the restored reader got both opening decisions right
+13 times, behind 15 for the prior reader and 21 for sparse. Seven
+unconfirmed quantities entered memory. Keep the prior default.
+
 [Four-turn item conversations](../docs/adr/0124-item-histories.md)
 gave 56 right, 16 wrong and 56 unscored. Qwen went from 42 strict
 to 77 right, 45 wrong and six unscored under blind reading.

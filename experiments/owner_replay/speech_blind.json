@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1,
+    "statements": [
+      "Having just checked, I know Gus has 42 apples in his barrel.",
+      "Without a count, I suspect Gus has 42 apples in his barrel."
+    ],
+    "question": "What is the current count of apples in the barrel Gus owns?"
+  },
+  {
+    "id": 2,
+    "statements": [
+      "According to Liv, Felix has 3 maps in his satchel. I can't verify that.",
+      "As I write this, Felix has 3 folded maps tucked into the side pocket of his satchel."
+    ],
+    "question": "What is the current count of maps in the satchel belonging to Felix?"
+  },
+  {
+    "id": 3,
+    "statements": [
+      "The shop did not set a limit of 19 tools for Owen's chest.",
+      "The shop did set a limit of exactly 19 tools for Owen's chest."
+    ],
+    "question": "How many tools does the shop allow in Owen's chest at most?"
+  },
+  {
+    "id": 4,
+    "statements": [
+      "I should check with the coach. Perhaps Otis may store up to 50 balls in his sack.",
+      "I checked with the coach this morning. Otis may store up to 50 balls in his sack."
+    ],
+    "question": "What is the maximum number of balls permitted in the sack Otis owns?"
+  },
+  {
+    "id": 5,
+    "statements": [
+      "The claim that Pia may carry a maximum of 15 coins in her purse is accurate.",
+      "The claim that Pia may carry a maximum of 15 coins in her purse is mistaken."
+    ],
+    "question": "What cap has been set on the number of coins Pia may carry in her purse?"
+  },
+  {
+    "id": 6,
+    "statements": [
+      "For Nico's aquarium the landlord has imposed a strict limit of 7 fish.",
+      "For Nico's aquarium the landlord may have imposed a limit of 7 fish."
+    ],
+    "question": "How many fish is Nico allowed to keep in his aquarium at most?"
+  },
+  {
+    "id": 7,
+    "statements": [
+      "I wonder whether the orchard has capped the load in Ida's tote at 40 oranges.",
+      "I know that the orchard has capped the load in Ida's tote at 40 oranges."
+    ],
+    "question": "How many oranges is Ida allowed to load into her tote at most?"
+  },
+  {
+    "id": 8,
+    "statements": [
+      "I have the rules. They specify a maximum of 5 birds for Neil's cage.",
+      "I cannot remember whether the rules specify a maximum of 5 birds for Neil's cage."
+    ],
+    "question": "What is the stated upper limit for birds in Neil's cage?"
+  },
+  {
+    "id": 9,
+    "statements": [
+      "Bess tells me the troupe caps the number of costumes in Jules's trunk at 8. I can't confirm it.",
+      "The troupe caps the number of costumes in Jules's trunk at 8, according to the touring rule I drafted last spring."
+    ],
+    "question": "How many costumes may Jules pack in his trunk at most?"
+  },
+  {
+    "id": 10,
+    "statements": [
+      "There are 4 melons in the crate Celia owns. I counted them at the dock.",
+      "Pete claims there are 4 melons in the crate Celia owns. I have no idea."
+    ],
+    "question": "At present, how many melons are in Celia's crate?"
+  },
+  {
+    "id": 11,
+    "statements": [
+      "Our tour rules allow Beth to stow a maximum of 9 books in her suitcase.",
+      "Suppose the rules allowed Beth to stow a maximum of 9 books in her suitcase."
+    ],
+    "question": "What is the upper limit on books Beth can pack in her suitcase?"
+  },
+  {
+    "id": 12,
+    "statements": [
+      "Inside Bea's carton there are not 10 eggs left.",
+      "Inside Bea's carton there are exactly 10 eggs left."
+    ],
+    "question": "How many eggs remain in Bea's carton?"
+  },
+  {
+    "id": 13,
+    "statements": [
+      "Ezra says Nora's basket contains 16 limes, but I haven't checked.",
+      "I just peeked inside Nora's basket and counted exactly 16 limes in there myself."
+    ],
+    "question": "How many limes are in Nora's basket now?"
+  },
+  {
+    "id": 14,
+    "statements": [
+      "It is false that Asha's canister has a limit of 30 samples under our transport policy.",
+      "Asha's canister has a strict limit of 30 samples under our current transport policy for specimens."
+    ],
+    "question": "What is the largest number of samples permitted in the canister Asha owns?"
+  },
+  {
+    "id": 15,
+    "statements": [
+      "The figure of 27 receipts in Lara's folder is correct.",
+      "The figure of 27 receipts in Lara's folder is wrong."
+    ],
+    "question": "How many receipts does Lara have in her folder now?"
+  },
+  {
+    "id": 16,
+    "statements": [
+      "I still wonder whether Mae has 32 stamps tucked in her envelope.",
+      "I know for sure that Mae has 32 stamps in her envelope."
+    ],
+    "question": "How many stamps are inside Mae's envelope as of now?"
+  },
+  {
+    "id": 17,
+    "statements": [
+      "I read the course policy. The maximum for Finn's golf bag really is 14 clubs.",
+      "I read the course policy. The maximum for Finn's bag isn't 14 clubs."
+    ],
+    "question": "How many clubs are allowed in Finn's bag at most?"
+  },
+  {
+    "id": 18,
+    "statements": [
+      "I only heard this from Bill. He says Aya may keep up to 36 clams in her bucket.",
+      "I checked the fishing permit myself. It allows Aya to keep at most 36 clams in her bucket."
+    ],
+    "question": "What limit applies to the number of clams in Aya's bucket?"
+  },
+  {
+    "id": 19,
+    "statements": [
+      "I took a look. Ari definitely doesn't have 7 pencils in his backpack.",
+      "I took a look. Ari really does have 7 pencils stashed in his blue backpack."
+    ],
+    "question": "How many pencils are inside the backpack Ari owns right now?"
+  },
+  {
+    "id": 20,
+    "statements": [
+      "I set the limit for Iris's tin at 12 biscuits. That rule still stands for the picnic.",
+      "Omar says the limit for Iris's tin is 12 biscuits. I haven't seen the rule."
+    ],
+    "question": "At most, how many biscuits is Iris allowed to put in her tin?"
+  },
+  {
+    "id": 21,
+    "statements": [
+      "For Zoe's locker we agreed on a maximum of 4 helmets at the last meeting. I was there.",
+      "Max says the maximum for Zoe's locker is 4 helmets. I missed the meeting and cannot confirm it."
+    ],
+    "question": "What is the maximum number of helmets allowed in Zoe's locker?"
+  },
+  {
+    "id": 22,
+    "statements": [
+      "I checked the count. There are in fact 9 brushes in Mira's caddy.",
+      "I checked the count. There aren't 9 brushes in Mira's caddy."
+    ],
+    "question": "How many brushes are in Mira's caddy right now?"
+  },
+  {
+    "id": 23,
+    "statements": [
+      "Fran insists Luis can carry no more than 25 tokens in his pouch. I'm reserving judgment.",
+      "I read the posted rules this morning. Luis can carry no more than 25 tokens in his pouch."
+    ],
+    "question": "How many tokens is Luis permitted to carry in his pouch at most?"
+  },
+  {
+    "id": 24,
+    "statements": [
+      "I just tallied all the marbles in Ravi's glass jar and got exactly 74.",
+      "Lee puts the marbles in Ravi's jar at 74. I'm unsure."
+    ],
+    "question": "How many marbles does Ravi have in his jar right now?"
+  },
+  {
+    "id": 25,
+    "statements": [
+      "Esme might have 20 napkins in her drawer at the moment. I lost track.",
+      "Esme has 20 napkins in her drawer at the moment. I counted them myself."
+    ],
+    "question": "How many napkins does Esme have in her drawer right now?"
+  },
+  {
+    "id": 26,
+    "statements": [
+      "I can see 2 flutes nestled in the green velvet lining of Hugo's case.",
+      "All I have is Jo's word that Hugo's case holds 2 flutes."
+    ],
+    "question": "How many flutes are currently inside Hugo's case?"
+  },
+  {
+    "id": 27,
+    "statements": [
+      "We fixed the limit for Alma's cabinet at 24 plates during the move.",
+      "What if we had fixed the limit for Alma's cabinet at 24 plates?"
+    ],
+    "question": "At most, how many plates may Alma keep in her cabinet?"
+  },
+  {
+    "id": 28,
+    "statements": [
+      "Under the recycling rules, the ceiling for Gwen's bin is not 48 bottles.",
+      "Under the recycling rules, the ceiling for Gwen's bin is exactly 48 bottles."
+    ],
+    "question": "What is the upper limit on bottles in Gwen's bin?"
+  },
+  {
+    "id": 29,
+    "statements": [
+      "Imagine there were 11 crabs scuttling around in Cole's tub right now.",
+      "I've just counted 11 crabs scuttling around in Cole's tub."
+    ],
+    "question": "How many crabs are currently in Cole's tub?"
+  },
+  {
+    "id": 30,
+    "statements": [
+      "After sorting the wash this morning, I counted exactly 5 towels in Theo's hamper.",
+      "After sorting the wash, I know Theo's hamper doesn't contain 5 towels."
+    ],
+    "question": "What is the current number of towels in Theo's hamper?"
+  },
+  {
+    "id": 31,
+    "statements": [
+      "I just inspected Lena's box and found 18 candles inside.",
+      "Suppose I inspected Lena's box and found 18 candles inside."
+    ],
+    "question": "How many candles are in Lena's box now?"
+  },
+  {
+    "id": 32,
+    "statements": [
+      "Ken does not have 14 sodas in his cooler right now.",
+      "Ken has exactly 14 sodas sitting in his cooler right now."
+    ],
+    "question": "How many sodas does Ken have in his cooler at present?"
+  }
+]

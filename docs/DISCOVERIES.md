@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A fact can lack a property label
+
+[Forty-eight direct statements](adr/0126-speech-authority.md)
+were indistinguishable from their paired negatives in the property
+adapter's targets. Preserving the original commitment annotation
+yielded 46 additional answers against the matched control. The
+new model still trailed the sparse classifier on fresh contrasts.
+
 ## December 23, 2026 UTC — A good dictionary can be unreachable
 
 The [speaker and item trial](adr/0124-item-histories.md) located

@@ -1,0 +1,748 @@
+{
+  "counts": {
+    "changed": {
+      "alone": 0,
+      "always": 0,
+      "collapsed": 0,
+      "items": 0,
+      "restored": 0,
+      "sparse": 1,
+      "words-11": 0,
+      "words-23": 0,
+      "words-47": 0
+    },
+    "inputs": {
+      "dictionary": 16,
+      "sparse": 8,
+      "words": 0
+    }
+  },
+  "pairs": [
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "confirmed",
+        "denied"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "verified",
+        "disputed"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "established",
+        "challenged"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "demonstrated",
+        "refuted"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "proved",
+        "disproved"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": true,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": false,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "affirmed",
+        "rejected"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "accepted",
+        "contested"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "I",
+      "verbs": [
+        "endorsed",
+        "contradicted"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "confirmed",
+        "denied"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "verified",
+        "disputed"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "established",
+        "challenged"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "demonstrated",
+        "refuted"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "proved",
+        "disproved"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": true,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "affirmed",
+        "rejected"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "accepted",
+        "contested"
+      ]
+    },
+    {
+      "changed": {
+        "alone": false,
+        "always": false,
+        "collapsed": false,
+        "items": false,
+        "restored": false,
+        "sparse": false,
+        "words-11": false,
+        "words-23": false,
+        "words-47": false
+      },
+      "first": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "inputs": {
+        "dictionary": true,
+        "sparse": false,
+        "words": false
+      },
+      "second": {
+        "alone": true,
+        "always": true,
+        "collapsed": true,
+        "items": true,
+        "restored": true,
+        "sparse": true,
+        "words-11": true,
+        "words-23": true,
+        "words-47": true
+      },
+      "subject": "Pavel",
+      "verbs": [
+        "endorsed",
+        "contradicted"
+      ]
+    }
+  ],
+  "pins": {
+    "alone": "507b80086fb843a7c0e4b45278a4e762681731f1222cc6c37e6a2c2af742012c",
+    "collapsed": "8c4d60af8a1e2f2c12a8b86988eb3dd74b6b94128e47c3f940422b4b6e73dbcb",
+    "restored": "de5e5e6a3415908ff815384883d10079b382f50449506364da2f1a3f68d437f9"
+  },
+  "total": 16
+}

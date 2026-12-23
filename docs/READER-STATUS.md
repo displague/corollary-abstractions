@@ -101,10 +101,15 @@ review for Qwen. The candidate applied two of 32 approved changes.
 Although 50 correct answers had exact support, six rejected
 proposals entered memory. Keep the released readers in plain Chat.
 
-## Reproduce the 118 post-freeze weights
+Restoring [48 commitment labels](adr/0126-speech-authority.md)
+helped earlier sessions but the reader made the correct opening
+decision on both statements of just 13/32 new pairs. The word
+and word-pair classifier passed 21.
 
-All nine sets were rebuilt and checked against their original
-bytes. The 7,225,668 bytes of parameters and checkpoint metadata
+## Reproduce the 127 post-freeze weights
+
+All ten sets were rebuilt and checked against their original
+bytes. The 7,631,712 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -119,6 +124,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Opening facts | 9 | 406,044 | [Three seeds each for context, modifiers and both](adr/0119-initial-facts.md#reproduction) |
 | Counted item and container | 15 | 676,740 | [Project, EWT, joint and two modifier conditions](adr/0121-counted.md#cost-and-reproduction) |
 | Independent endings | 6 | 270,696 | [Project and joint](adr/0122-balanced-items.md#reproduction-and-cost) |
+| Authority of an observation | 9 | 406,044 | [Collapsed, restored and no address loss](adr/0126-speech-authority.md#reproduction) |
 
 ### First 21 weights
 
