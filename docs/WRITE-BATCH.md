@@ -148,3 +148,93 @@ coverage depends on that list remaining complete. It assumes
 one implementation and no concurrent changes during a load.
 It has no full-module timing. Neither variant is in production.
 Use a new worker across implementations or unexamined changes.
+
+## Prediction for the settings-aware module replay
+
+A small in-memory check exposed another stale hit. With Python's
+integer conversion limit set to 4,300, both `SettingsWorker` and
+the fresh matcher parsed a template containing 700 nines followed
+by ` = Q`. At a limit of 640, the warm worker still returned one
+node. The fresh matcher raised `ValueError`. The corpus and the
+declared matcher rules had stayed fixed.
+
+Keep that worker as a negative control. For this trial, clear the
+private table and call the ordinary loader while the integer limit,
+recursion limit or parser implementation differs from the worker's
+starting state. Predict the guarded worker will raise the same
+integer error, respect a replaced parser method or default argument
+and start cold on
+restoration. Check that an in-place alias edit still invalidates
+the cached parse. Assume one thread, ordinary call depth, fixed
+dependencies, immutable default values and no changes during a load.
+
+Run all 103 WRITE tests at `af95758` in a separate clean checkout.
+The four fixture trees and test module are unchanged from `c6c4e21`.
+Require the exact ordered ID and status digest from
+[v0.27](../reports/test_gate_v027/outcomes.tsv), zero skips, paired
+matcher loads and reports, real cache hits and no fallback loads.
+Predict 87 parses, 3,135 reuses and under 1,200 seconds from
+discovery through teardown. Record worker CPU seconds, peak memory
+and logical I/O where available. These counters exclude child
+processes. The full release gate stays in force. This run compares
+test outcomes only. It cannot establish an exact speedup or receipt
+equivalence across the module.
+
+Use the separate-checkout procedure above with `af95758` as the
+revision and a new checkout directory. Invoke the newer driver there
+with `& $python -B -X utf8 $driver --settings`. Keep logs outside the
+checkout so they cannot move the working-tree digest.
+
+### The first replay failed its instrumentation check
+
+The driver at `8bcaa95` reached the verifier after all 103 outcomes
+matched the reference digest. It recorded 117 completed loads,
+117 completed reports, 87 parses and 3,135 reuses. It then rejected
+the odd number of loads. Timestamps on the run and error log suggest
+about 871 seconds elapsed. The driver exited before printing its
+timing and resource measurements. Leave this run failed and its
+timing prediction unscored.
+
+We had assumed every summary belonged to a before/after comparison.
+[One test](../tests/test_write_stage.py#L1454) calls
+`_matcher_summary` once to compare its keys to the counters required
+in a prediction. That explains how 117 could be correct. The first
+driver collected totals only, so we cannot attribute its calls to
+individual tests.
+
+### Prediction before the second replay
+
+Repeat `--settings` at the same clean `af95758` with the same parser.
+Expect 58 complete matcher comparisons and exactly one independent
+load and report from `test_every_matcher_summary_key_is_gated`.
+Keep the original outcome, reuse and timing predictions. Record
+the calls inside each test, including tests that refuse a candidate
+before reaching the matcher. Each comparison must load and report
+twice in order. Each report must receive the very nodes and problems
+returned by the preceding load. Check the trace after the suite
+returns, so a writer refusal cannot hide an instrumentation error.
+Publish the verdict, trace, digest and timing even if a post-run
+check fails. Reject an extra call in another test even when it
+balances a missing call and the totals agree.
+
+### Guarded replay at af95758
+
+The [second run](../experiments/results/write_settings.json) using the
+driver at `6488003` confirmed all predictions. The 103 tests passed,
+in order, without skips. The 58 comparisons used 116 loads and reports.
+One standalone test accounted for the other pair. Every report received
+the objects returned by its own load. The worker parsed 87 times and
+reused 3,135 parses. A [small receipt test](../tests/test_write_settings_receipt.py)
+reconstructs the ordered projection and checks the recorded sequences.
+
+Discovery through teardown took 881.049 seconds, with 336.406 CPU
+seconds and 588.5 MiB peak memory for the worker. Its logical I/O
+counters rose by 67,468,400,802 bytes read and 11,062,404,702 written.
+This measures process activity. Physical writes, other processes
+and wear cannot be inferred. Other verification ran concurrently.
+
+At 14 minutes 41 seconds this one module would consume almost the
+entire routine release budget. Keep the ordinary release gate.
+Matching outcomes and ordered call traces do not compare the bytes
+of the receipts or rejected writes. A future replay should compare
+those bytes and isolate the remaining I/O by call site.
