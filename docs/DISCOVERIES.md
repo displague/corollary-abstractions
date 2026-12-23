@@ -3707,3 +3707,12 @@ A reader can know the exact expression “brass washers” and
 still treat a list of people and lots as a competing assignment.
 The neural fits improved on held-out grammatical links overall
 but missed more links containing an unseen word.
+
+### An entire conflict test can stop at a search limit
+
+The [ownership check](adr/0178-mention-claims.md) gave 24 and
+42 candles for opposite assignments and declined every unresolved
+question. Each of ten explicitly conflicting histories nevertheless
+exhausted the proposal budget. A refusal can protect the answer
+without demonstrating recognition of a conflict. Applying the same
+evidence directly tied a single request on every scored history.

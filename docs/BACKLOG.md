@@ -6313,3 +6313,11 @@ the rate base too. Test conflicting units without separate
 negative sentences. First compare role-bearing claims with
 incidental mentions, true contradictions and changed assignments.
 Keep filtered shared text as a fixed experimental control.
+
+**Partial.** [ADR 0178](adr/0178-mention-claims.md) recovered
+18/28 with shared text on the opened unit histories and 12/20
+on fresh ones. A coordinated introduction can still carry an
+assignment. Keep the earlier equal-value successes and protect
+the “respectively” counterexample. Measure how many complete
+conflicts actually reach the decision, with caps held fixed.
+Two new pairs also lost to function words acting as lot names.

@@ -213,3 +213,11 @@ fragments with shared text. All 32 new cases went to clarification
 in the primary. Preserve the control that gave 20 strict answers
 and test whether grammatical role evidence can distinguish an
 introductory list from a competing assignment.
+
+[Reviewing ownership claims](adr/0178-mention-claims.md)
+gave 12/20 strict answers on fresh histories and preserved
+zero wrong answers there. The direct check tied the bounded
+request. Filtering got 16 but still failed on earlier conflicts.
+All ten new conflicts hit the proposal limit. Test whether
+the reader can distinguish opposing claims from repetitions
+before the frame limit. Keep conditional output outside chat.

@@ -373,6 +373,10 @@ def main():
     import expression_study
     report["unit_expressions"] = expression_study.run(
         report["ownership_evidence"], report["quantity_routes"], saved=args.saved)
+    import claim_study
+    report["ownership_claims"] = claim_study.run(
+        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
+        saved=args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -393,3 +397,4 @@ def main():
         action_study.display(report["ownership_evidence"])
         route_study.display(report["quantity_routes"])
         expression_study.display(report["unit_expressions"])
+        claim_study.display(report["ownership_claims"])

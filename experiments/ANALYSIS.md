@@ -8145,3 +8145,17 @@ panel. Its earlier errors block promotion. The [full evidence](results/expressio
 distinguishes projected controls, spoken replies and the
 post-hoc term-only check. Three new 273-parameter fits remain
 available for independent replay.
+
+### [178. When a list competes with a claim](../docs/adr/0178-mention-claims.md)
+
+The common runner adds 40 independently authored histories to
+134 earlier ones. One request and direct evidence both got 12/20
+strict answers with six complete reversals, 28 clarifications,
+no wrong answers and no extras. Prior and zero requests got zero.
+The earlier filter got 16 but still gave three wrong values and
+one extra on paired. One request recovered 18 earlier strict
+unit cases, lost three older mixed successes and exhausted the
+upstream search on all ten deliberate conflicts. The forward
+combined process took 554 ms, median 386 microseconds warm.
+No promotion. In a separate 562.795 s live reverse replay
+through ADR 0177, all 11 saved semantic digests matched.
