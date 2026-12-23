@@ -1,0 +1,27 @@
+{
+  "tip": "7ad9884",
+  "retained_report": "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+  "ordinary": {
+    "test": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+    "outcome": "ok",
+    "nodes": 12777,
+    "problems": 0,
+    "reports": ["af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57"],
+    "load_s": 56.21688,
+    "test_s": 57.326128,
+    "hits": 0,
+    "misses": 0
+  },
+  "blocks": {
+    "test": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+    "outcome": "ok",
+    "nodes": 12777,
+    "problems": 0,
+    "reports": ["af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57"],
+    "load_s": 54.080936,
+    "test_s": 55.059406,
+    "hits": 0,
+    "misses": 0,
+    "arrangement_visits": 372160
+  }
+}

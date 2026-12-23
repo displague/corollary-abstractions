@@ -1,5 +1,9 @@
 # Which parts answer a message?
 
+The [capability inventory](CAPABILITIES.md) maps earlier releases
+to current chat and compares complete configurations. This page
+records individual readers and the checkpoints each study requires.
+
 Start with `python chat.py`. You can follow a calculation with
 “Why?” or clear conversation state with `reset`. Open conversation
 through `--local` is optional. All Corollary results on this page

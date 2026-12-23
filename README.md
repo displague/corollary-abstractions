@@ -2,8 +2,13 @@
 
 ## Talk to Corollary
 
-Run `python chat.py` for the offline session. No download is needed
-for the runner example. Say “I can run 20 miles per day.” Then ask
+Use `python chat.py` for conversation. To see which past results
+are available in that session, open the [capability inventory](docs/CAPABILITIES.md).
+Run `python evaluate.py --saved` for the recorded comparison or
+`python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
+
+Try the runner example offline without a download.
+Say “I can run 20 miles per day.” Then ask
 how far you could travel in three days. The answer depends on
 maintaining that pace. Use `reset` before trying a different case.
 Plain chat keeps successfully loaded word-problem weights ready

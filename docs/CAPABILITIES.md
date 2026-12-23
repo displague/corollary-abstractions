@@ -1,0 +1,140 @@
+# What can I actually use in Corollary?
+
+Run `python chat.py` to talk. Run `python evaluate.py --saved` to
+inspect the most recent assembled comparison with just Python.
+Run `python evaluate.py` to measure every listed configuration on
+this machine after [installing the research inputs](#replay).
+
+The audit starts from `7ad9884` and covers release families 0.1
+through 0.28 plus current development. A release describes what
+was demonstrated at the time. The **route** column says how to
+reach it today. The inventory groups capabilities by behavior.
+The [reader inventory](READER-STATUS.md) lists individual sets of
+weights and the [Rust inventory](../experiments/rust_executor/README.md)
+tracks qualification by operation.
+
+## Which route owns each capability?
+
+| Origin | Capability and evidence | Route today | Integration decision or next check |
+|---|---|---|---|
+| [0.1](RELEASE-v0.1.0.md)–[0.3](RELEASE-v0.3.0.md) | Tiny span pointers, [typed addresses](../experiments/typed_addresses.py), compositional decoding | Experimental | Compare against identity-preserving addresses on new names. A decoder that combines known fragments can still fail at depth. |
+| [0.2](RELEASE-v0.2.0.md)–[0.3](RELEASE-v0.3.0.md) | [Structural twins](../scripts/match_signatures.py), [specialization](../scripts/specialize.py), [decomposition](../scripts/decompose.py), proof links | Partially deployed | [Scaling](../experiments/scale_laws.py) uses parsed templates and typed signatures for 20 outputs. General graph traversal and proof checking have no ordinary chat route. Test valid and invalid role transfers. |
+| [0.4](RELEASE-v0.4.0.md)–[0.5](RELEASE-v0.5.0.md) | Recurrence, world models, [proposal and verification](../scripts/oracle_controller_demo.py), private belief | Separate experiments | Reuse the separation of reported and accepted claims. Never treat a supplied world as a language test. |
+| [0.6](RELEASE-v0.6.0.md)–[0.8](RELEASE-v0.8.0.md) | [Learned proof tactics](../experiments/train_tactic_policy.py), [Lean projects](../prover), open requests | Separate tools | Keep the cheaper syntax-aware comparison. High tactic accuracy did not guarantee cheaper search. |
+| [0.9](RELEASE-v0.9.0.md)–[0.12](RELEASE-v0.12.0.md) | [Formal ingestion](../scripts/grammar_coverage.py), [resolver and receipts](../scripts/answer.py) | Partially deployed | [Chat references](../experiments/chat_library.py) use authored entries, excluding bulk ingestion. Compare exact IDs, paraphrases and plausible wrong matches before routing more queries here. |
+| [0.13](RELEASE-v0.13.0.md)–[0.14](RELEASE-v0.14.0.md) | Broader question resolver | Rejected | Reaching 24 questions also raised false positives from 3.0% to 3.4%. Preserve negative examples and evaluator repairs. |
+| [0.15](RELEASE-v0.15.0.md)–[0.16](RELEASE-v0.16.0.md) | Bounded closure certificates, cross-field veto | Separate tools and a voided claim | Retain the evidence checks. A bounded negative must carry its horizon. |
+| [0.17](RELEASE-v0.17.0.md)–[0.20](RELEASE-v0.20.0.md) | [Graph service](../scripts/serve_chat.py), reversible rendering and foreign grammar | Separate interface | The 0.19 control superseded the original interpretation. Keep the 0.20 repair and its remaining limits. Test round trips against the current answer's addresses. |
+| [0.21](RELEASE-v0.21.0.md)–[0.23](RELEASE-v0.23.0.md) | [Conditional sessions](../scripts/conversation.py), durable assumptions, handles and receipts | Separate interface | Exercise revision, restart and missing handles before sharing state. Ordinary chat has its own in-process reset boundary. |
+| [0.24](RELEASE-v0.24.0.md)–[0.25](RELEASE-v0.25.0.md) | Protocol-sensitive greetings and symbol declarations | Separate interface | Recheck whether an utterance answers a pending question. A declaration result does not establish durable learning. |
+| [0.26](RELEASE-v0.26.0.md)–[0.27](RELEASE-v0.27.0.md) | Identity, preferences, trips, scaling, explanations, undo and arithmetic | Deployed | [Ordinary Chat](../experiments/dialogue.py) uses ordered dispatch, session memory, learned readers where installed and exact execution. Runner and pace exchanges are retention checks. |
+| [0.27](RELEASE-v0.27.0.md)–[0.28](RELEASE-v0.28.0.md) | File-backed rates, taught concepts, word lessons and participants | Opt-in | `--facts`, `--concepts`, `--lessons`, `--participants` select different surfaces. The participant configuration includes concepts and lessons. It loses scaling turns. |
+| [0.28](adr/0089-native-quantity.md) | Expressions and quantity votes | Deployed with optional Rust | Verify local qualification. Python fallback remains available. The participant and other native panels have distinct conditions. |
+| [0.28](adr/0091-requested-program.md)–[0.29](adr/0135-typed-requests.md) | Alternative request, inventory, commitment, arithmetic and ownership readers | Experimental | Evaluate whole configurations. Do not choose the highest score for each task or combine incompatible candidate states. |
+| [0.29](../experiments/PEOPLE.md) | Anonymous names, full opening plans and share updates | Experimental | The runner compares this assembly with a [composition](adr/0152-recover-edits.md) reusing the earlier edit votes. Neither is selected in chat. |
+| [0.29](../experiments/REPEATED-ACTIONS.md) | WordNet links, observer distinctions and [supplied possibilities](../experiments/possibilities/README.md) | Component studies | Measure whether recovered roles reach the final answer. Some studies supply units or premises to the component. |
+| [Transfer](TRANSFER-RESULTS.md) and [deferred rates](adr/0153-deferred-rates.md) | Cross-domain identity and exact relationships | Experimental | Keep paired and broken-link controls. Test whether learning saves examples in another domain. |
+| [Corrected requests](DESIGN-corrected-requests.md) | Receipts, authority and effective time | Separate design | Conversation edits establish no external completion or permission. |
+
+[Registry replacement](../experiments/reader_registry.py) checks
+versions, protected outcomes, costs and rollback on registered
+readers. [Default selection](../experiments/chat_profiles.py) pins
+a separate whole-session decision. Plain chat selects `reuse` when
+the evidence matches and falls back to `standard`. Keeping frozen
+weights across a reset does not preserve the user's data. Explicit
+participant mode selects `standard`. The earlier [public adapter](../experiments/public_chat.py)
+also forced that profile and disabled expressions. Its result
+describes that historical run. The new runner calls the actual
+constructors. No comparison here grants deployment authority.
+
+## One comparison, fixed configurations
+
+The [recorded run](../experiments/results/assembled.json) exercised
+1,876 histories per configuration. These include 1,750 single-turn
+questions. Each row below used one configuration throughout. Only
+`default` is the ordinary offline experience. The last two assemblies
+are research candidates with three-vote panels and qualified Rust
+inference. All use the same chat interface. Qwen2.5-1.5B-Instruct
+uses [archived outputs](../experiments/results/long_reference.json)
+on the four public tasks with one shared prompt. Its scoring and
+format differ. There is no new Qwen timing or conversation comparison.
+
+| Configuration | Language right / wrong / unscored | Coverage | Formal right | Earlier scripts | Recipe edits | Personal eggs |
+|---|---:|---:|---:|---:|---:|---|
+| Default | 17 / 81 / 1,152 | 7.84% | 500/500 | 11/16 | 3/3 | Miss |
+| Participants | 16 / 70 / 1,164 | 6.88% | 500/500 | 11/16 | 3/3 | Miss |
+| People | 328 / 384 / 538 | 56.96% | 500/500 | 12/16 | 1/3 | 3 eggs |
+| Composed | 328 / 384 / 538 | 56.96% | 500/500 | 12/16 | 3/3 | 3 eggs |
+| Frozen Qwen | 358 / 521 / 371 | 70.32% | 143/500 | — | — | — |
+
+The eight protected scripts passed everywhere. Participants gained
+both relay scripts and a denial, but lost three scripts involving
+scaling and missed the density step in the runner exchange. The
+experimental readers got nine previously correct SVAMP questions
+wrong or unscored. None answered any of 24 personal questions from
+the [older writer](../experiments/PEOPLE.md) correctly. See
+[the matched comparison](adr/0151-assembled-evaluation.md) and
+[the new failure](adr/0152-recover-edits.md). Never sum formal,
+language, scripted and supplied-role results into a single victory.
+
+## Replay
+
+```powershell
+python -B evaluate.py --saved
+python -B evaluate.py
+python -B evaluate.py --json > ../assembled-local.json
+python -B evaluate.py --reverse --json > ../assembled-reverse.json
+```
+
+The live commands require the [released files](CHECKPOINTS-v0.28.0.md),
+[research checkpoints](READER-STATUS.md), [pinned public archives](adr/0080-public-chat.md),
+the local WordNet and EWT training archives, PyTorch and a
+[qualified local build](../experiments/rust_executor/README.md).
+See [reproduction](../experiments/PEOPLE.md#reproduction) for the
+experimental stack. Missing dependencies can stop the comparison.
+The archived report needs none of these. No model is trained or
+downloaded by the runner. Do not use `--saved` as verification.
+
+The parent sends only ordered groups of user messages through a
+pipe to each fresh [worker](../experiments/system_worker.py).
+It preserves turn order, resets between histories and checks a
+projection of cleared state. The [evaluator](../experiments/system_evaluation.py)
+restores canonical order. Use `semantic_sha256` to compare all
+scored evidence including reply and problem-state digests.
+Timings and environment are outside that digest. The [scorer](../experiments/system_cases.py)
+uses c, w and u for correct, wrong and unscored numeric answers.
+On unknowns, ! means an extra answer, d an unparsed digit and .
+no recognized number. A missing number can still be unhelpful.
+Scripts retain their original fragment checks and exclusions.
+The runner and pace checks are mentions. The cookie check requires
+the result in an answer, including the existing share renderer.
+Question marks and explicit fallback counts are visible cues,
+not reliable dialogue-act annotations. Transitions count changes
+and hash the matching one-based positions. Public texts and
+generated answers are excluded from the report.
+
+One CPU thread per worker on this Windows host. Setup includes
+imports, validation and warm-up. The peak working set includes the
+interpreter, model loading and replay buffers. SVAMP reply time
+excludes reset. After reset, standard mode can incur model reloads
+during a reply. The four workers ran sequentially. The 53.52 s
+measurement includes orchestration from the start of evaluation,
+excluding initial interpreter startup. These single timings describe
+the replay cost and do not establish a performance advantage.
+
+| Assembly | Worker elapsed | Peak working set | SVAMP median / p95 reply |
+|---|---:|---:|---:|
+| Default | 3.50 s | 533 MB | 0.63 / 0.70 ms |
+| Participants | 35.16 s | 572 MB | 28.94 / 30.32 ms |
+| People | 6.61 s | 670 MB | 0.47 / 0.63 ms |
+| Composed | 6.58 s | 669 MB | 0.47 / 0.63 ms |
+
+## Next integration decision
+
+The first missing capability on the rate-first histories is
+keeping a relationship available before its arguments arrive.
+[Supplied addresses](adr/0153-deferred-rates.md) recover 22/24.
+A candidate must propose those addresses from raw turns, abstain
+on absent owners and unsupported claims, retain all three edits,
+and survive fresh paired histories. Keep the older readers as
+controls. Require new evidence before changing the chat selection.

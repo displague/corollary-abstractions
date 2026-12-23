@@ -5,7 +5,28 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — distinguish the participant from the observer.**
+- **NEXT — keep a relationship before either a total or a question.**
+  In [32 fresh histories](adr/0152-recover-edits.md) the experimental
+  share panel never ran. Compare learned address proposals with
+  [supplied roles](adr/0153-deferred-rates.md), reversed direction
+  and stale amounts. Check for dropped number words, ambiguous
+  owners, superseded rates and unsupported claims. Test new writers
+  and compare on the [same runner](CAPABILITIES.md) before promotion.
+
+- **PARTIAL — cumulative retention.** The [first comparison](CAPABILITIES.md)
+  includes 16 scripts, the original exchanges and two independent
+  conversation sets. Carry exact graph references, conditional
+  sessions and question-to-assertion round trips across the old
+  interface boundary next. Keep unit errors and wrong intermediate
+  writes visible even on histories without a final answer.
+
+- **PARTIAL — reduce verification cost.** [Both shape trials](SHAPE-REUSE.md)
+  missed their timing goals. Compare eliminating repeated full
+  loads across isolated fixtures with the original negative cases,
+  including changed settings, corrupt inputs and failed writes.
+  Preserve the complete release gate and publication clock.
+
+- **OPEN — distinguish the participant from the observer.**
   In the [independent replication](../experiments/REPEATED-ACTIONS.md)
   every wrong pair gave a share to an observer. Compare learned
   grammatical attachments against distance with the same

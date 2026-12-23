@@ -11,6 +11,20 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A rate can precede the question
+
+In [32 independent histories](adr/0152-recover-edits.md) the
+experimental reader never constructed a proportional problem.
+It still returned 20 wrong final numbers and four unsupported
+ones. With [supplied literal addresses and accepted roles](adr/0153-deferred-rates.md),
+22 of 24 answers and seven of eight reversal pairs were recoverable.
+Reversing the rate lost every hit. The two unavailable histories
+shared a spelled-out number. A second check with independent
+character offsets rejected a silently shifted literal.
+
+Two [release shadows](SHAPE-REUSE.md) preserved the same parsed
+nodes and report. Both missed their respective speed predictions.
+
 ## December 23, 2026 UTC — A person noun can still point to a witness
 
 The [role lookup](../experiments/REPEATED-ACTIONS.md)

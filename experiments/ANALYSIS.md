@@ -1,5 +1,20 @@
 # v0.29 in development
 
+[Assembled chat](../docs/CAPABILITIES.md) reached 17, 16, 328
+and 328 correct on 1,250 public language questions across default,
+participants, people and composed. Frozen shared Qwen got 358.
+All four Corollary configurations got 500/500 formal answers.
+The [composed edit](grounded_edit.py) restored two earlier
+corrections but gained no fresh answers. On 32 new histories it
+tied people at 2 right, 20 wrong, two unscored and four extra
+numbers on eight unknowns. [Supplied roles](../docs/adr/0153-deferred-rates.md)
+recovered 22/24 without testing language. No promotion.
+
+[Shape reuse](../docs/SHAPE-REUSE.md) matched all 12,777
+parsed nodes on a real WRITE test. Matcher load fell from
+55.59 to 52.51 s for renamed slots and from 56.22 to 54.08 s
+for tied blocks. Both predictions missed. No release shortcut.
+
 [Repeated actions](REPEATED-ACTIONS.md) got 34/48 complete
 splits on a second independent set with supplied units,
 against nine for the frozen reader. The WordNet person

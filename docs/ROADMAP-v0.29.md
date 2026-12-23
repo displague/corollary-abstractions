@@ -3,6 +3,24 @@
 [Previous release](RELEASE-v0.28.0.md) · [Audit](TRIAGE-v0.28.md) ·
 [Decision](DESIGN-whose-box.md) · [Independent reviews](../reports/design-direction-v0.29.json)
 
+## Current priority — one measurable conversational system
+
+**SHIPPED for evaluation.** The [capability audit](CAPABILITIES.md)
+and `python evaluate.py` compare four fixed assemblies on 1,876
+histories each. The [composition](adr/0152-recover-edits.md)
+restores two earlier edits and keeps the personal cookie answer.
+It still gets only 2/24 numeric answers on new rate-first histories
+and gives four unsupported numbers. Keep the default.
+
+**NEXT.** Retain a rate before a complete calculation exists.
+The [supplied-role test](adr/0153-deferred-rates.md) reaches 22/24.
+Learn to bind source addresses, role and assertion status from
+ordinary messages, then verify the answer and its inverse. Repeat
+on fresh conversations with held-out domains and wording. Check
+losses across the assembled system. Measure a Rust replacement
+only after the same semantic contract works in the reference.
+Continue §5 in parallel and keep §4 independent.
+
 ## 1. Check the conclusion before asking for clarification
 
 **SHIPPED for supplied readings.** The [two-view check](../experiments/possibilities/README.md)
@@ -351,6 +369,11 @@ an independent verifier on every visible prefix. Nothing in §§1–3
 can establish receipt or authorize an action.
 
 ## 5. Shorten the release interval
+
+**MEASURED.** Two [shape-search experiments](SHAPE-REUSE.md)
+preserved all 12,777 ordered nodes and the retained report on
+one real test. The observed 5.5% and 3.8% matcher-load reductions
+missed both targets. Neither changes the production path.
 
 **Prerequisite for frequent replacement.** Count from full-suite
 launch through verification of fresh downloads. Budget **5–15
