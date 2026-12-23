@@ -1,0 +1,274 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "Mara has 24 silver beads on hand.",
+      "Mara has 17 gold beads left."
+    ],
+    "branches": [
+      "I officially vetoed the revised count of 21 for Mara's gold beads, while Finn backed it.",
+      "I officially approved the revised count of 21 for Mara's gold beads, while Finn backed it.",
+      "I officially vetoed the revised count of 21 for Mara's gold beads, while Finn dismissed it.",
+      "I officially approved the revised count of 21 for Mara's gold beads, while Finn dismissed it."
+    ],
+    "questions": [
+      "How many silver beads does Mara have now?",
+      "How many gold beads does Mara have now?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "Jon's daily limit for paper cups is set at 45.",
+      "Bea's daily limit for paper cups is set at 60."
+    ],
+    "branches": [
+      "Nora opposed the new daily limit of 50 paper cups for Jon, and I adopted it.",
+      "Nora approved the new daily limit of 50 paper cups for Jon, and I discarded it.",
+      "Nora approved the new daily limit of 50 paper cups for Jon, and I adopted it.",
+      "Nora opposed the new daily limit of 50 paper cups for Jon, and I discarded it."
+    ],
+    "questions": [
+      "What is Jon's daily limit for paper cups?",
+      "What is Bea's daily limit for paper cups?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "Asha currently holds 39 concert tickets.",
+      "Asha also has 15 concert posters."
+    ],
+    "branches": [
+      "For Asha's concert tickets, I finally invalidated the updated tally of 36 and Luis promptly vetoed it.",
+      "For Asha's concert tickets, I finally validated the updated tally of 36 and Luis promptly vetoed it.",
+      "For Asha's concert tickets, I finally validated the updated tally of 36 and Luis promptly supported it.",
+      "For Asha's concert tickets, I finally invalidated the updated tally of 36 and Luis promptly supported it."
+    ],
+    "questions": [
+      "How many concert tickets does Asha hold now?",
+      "How many concert posters does Asha have now?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "The official cap for Ruth's canoes is 12.",
+      "The official cap for Ellis's kayaks is 20."
+    ],
+    "branches": [
+      "As chair, I ratified the proposed cap of 16 on Ellis's kayaks, which Gemma backed at the hearing.",
+      "As chair, I vetoed the proposed cap of 16 on Ellis's kayaks, which Gemma opposed at the hearing.",
+      "As chair, I vetoed the proposed cap of 16 on Ellis's kayaks, which Gemma backed at the hearing.",
+      "As chair, I ratified the proposed cap of 16 on Ellis's kayaks, which Gemma opposed at the hearing."
+    ],
+    "questions": [
+      "What is the official cap on Ruth's canoes?",
+      "What is the official cap on Ellis's kayaks?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "Omar has 82 stamps in his collection.",
+      "June owns 73 postcards at present."
+    ],
+    "branches": [
+      "Cal initially supported the corrected count of 79 for Omar's stamps, and I later dismissed it.",
+      "Cal initially discarded the corrected count of 79 for Omar's stamps, and I later dismissed it.",
+      "Cal initially discarded the corrected count of 79 for Omar's stamps, and I later approved it.",
+      "Cal initially supported the corrected count of 79 for Omar's stamps, and I later approved it."
+    ],
+    "questions": [
+      "How many stamps does Omar have now?",
+      "How many postcards does June own now?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "Lena's weekly allowance for local calls is fixed at 40.",
+      "Lena's weekly allowance for overseas calls is fixed at 9."
+    ],
+    "branches": [
+      "I adopted the proposed weekly limit of 14 for Lena's overseas calls and Will dismissed it.",
+      "I adopted the proposed weekly limit of 14 for Lena's overseas calls and Will approved it.",
+      "I vetoed the proposed weekly limit of 14 for Lena's overseas calls and Will approved it.",
+      "I vetoed the proposed weekly limit of 14 for Lena's overseas calls and Will dismissed it."
+    ],
+    "questions": [
+      "What is Lena's weekly limit for local calls?",
+      "What is Lena's weekly limit for overseas calls?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "Drew has 33 paintbrushes in stock.",
+      "Kit has 28 paintbrushes in stock."
+    ],
+    "branches": [
+      "On review, I formally validated the new count of 31 for Kit's paintbrushes, and Pia backed it.",
+      "On review, I formally discarded the new count of 31 for Kit's paintbrushes, and Pia backed it.",
+      "On review, I formally discarded the new count of 31 for Kit's paintbrushes, and Pia dismissed it.",
+      "On review, I formally validated the new count of 31 for Kit's paintbrushes, and Pia dismissed it."
+    ],
+    "questions": [
+      "How many paintbrushes does Drew have in stock now?",
+      "How many paintbrushes does Kit have in stock now?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "The shop sets Nina's limit at 18 glass bottles.",
+      "The shop sets Nina's limit at 25 glass jars."
+    ],
+    "branches": [
+      "Leo opposed the suggested limit of 22 glass bottles for Nina, while I, as manager, vetoed it.",
+      "Leo supported the suggested limit of 22 glass bottles for Nina, while I, as manager, vetoed it.",
+      "Leo opposed the suggested limit of 22 glass bottles for Nina, while I, as manager, approved it.",
+      "Leo supported the suggested limit of 22 glass bottles for Nina, while I, as manager, approved it."
+    ],
+    "questions": [
+      "What is Nina's limit for glass bottles?",
+      "What is Nina's limit for glass jars?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "Iris currently has 54 linen napkins.",
+      "Iris has 23 linen towels at the moment."
+    ],
+    "branches": [
+      "With the recount complete, I discarded the revised tally of 27 for Iris's linen towels and Jude approved it.",
+      "With the recount complete, I adopted the revised tally of 27 for Iris's linen towels and Jude invalidated it.",
+      "With the recount complete, I discarded the revised tally of 27 for Iris's linen towels and Jude invalidated it.",
+      "With the recount complete, I adopted the revised tally of 27 for Iris's linen towels and Jude approved it."
+    ],
+    "questions": [
+      "How many linen napkins does Iris have now?",
+      "How many linen towels does Iris have now?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "Zoe's rental limit stands at 8 bicycles.",
+      "The rental limit for Ben is 11 scooters."
+    ],
+    "branches": [
+      "Dina publicly opposed a new rental limit of 10 bicycles for Zoe, and I officially ratified it.",
+      "Dina publicly opposed a new rental limit of 10 bicycles for Zoe, and I officially vetoed it.",
+      "Dina publicly backed a new rental limit of 10 bicycles for Zoe, and I officially ratified it.",
+      "Dina publicly backed a new rental limit of 10 bicycles for Zoe, and I officially vetoed it."
+    ],
+    "questions": [
+      "What is Zoe's rental limit for bicycles?",
+      "What is Ben's rental limit for scooters?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "Kai has 46 green tiles in stock.",
+      "Kai has 37 white tiles in stock."
+    ],
+    "branches": [
+      "I invalidated the corrected count of 42 for Kai's green tiles, which Rose had already dismissed.",
+      "I approved the corrected count of 42 for Kai's green tiles, which Rose had already validated.",
+      "I approved the corrected count of 42 for Kai's green tiles, which Rose had already dismissed.",
+      "I invalidated the corrected count of 42 for Kai's green tiles, which Rose had already validated."
+    ],
+    "questions": [
+      "How many green tiles does Kai have in stock now?",
+      "How many white tiles does Kai have in stock now?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "The monthly cap on Hugo's guest passes is 6.",
+      "The monthly cap on Tess's guest passes is 12."
+    ],
+    "branches": [
+      "For Tess's guest passes, Miles supported a monthly cap of 15 and I ultimately adopted it.",
+      "For Tess's guest passes, Miles opposed a monthly cap of 15 and I ultimately adopted it.",
+      "For Tess's guest passes, Miles supported a monthly cap of 15 and I ultimately vetoed it.",
+      "For Tess's guest passes, Miles opposed a monthly cap of 15 and I ultimately vetoed it."
+    ],
+    "questions": [
+      "What is Hugo's monthly cap on guest passes?",
+      "What is Tess's monthly cap on guest passes?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "Vera has 61 blueberry muffins on the shelf.",
+      "Sam has 48 blueberry muffins on the shelf."
+    ],
+    "branches": [
+      "Joy dismissed the updated tally of 58 for Vera's blueberry muffins and I, after checking the trays, discarded it.",
+      "Joy backed the updated tally of 58 for Vera's blueberry muffins and I, after checking the trays, validated it.",
+      "Joy backed the updated tally of 58 for Vera's blueberry muffins and I, after checking the trays, discarded it.",
+      "Joy dismissed the updated tally of 58 for Vera's blueberry muffins and I, after checking the trays, validated it."
+    ],
+    "questions": [
+      "How many blueberry muffins does Vera have now?",
+      "How many blueberry muffins does Sam have now?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "The club limits Ada to 30 practice rounds per week.",
+      "The club limits Ada to 4 practice matches per week."
+    ],
+    "branches": [
+      "I formally vetoed the proposal to cap Ada's practice matches at 7 per week, while Joel backed it.",
+      "I formally approved the proposal to cap Ada's practice matches at 7 per week, while Joel backed it.",
+      "I formally approved the proposal to cap Ada's practice matches at 7 per week, while Joel opposed it.",
+      "I formally vetoed the proposal to cap Ada's practice matches at 7 per week, while Joel opposed it."
+    ],
+    "questions": [
+      "What is Ada's weekly limit for practice rounds?",
+      "What is Ada's weekly limit for practice matches?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "Faye has 19 lanterns on hand.",
+      "Noel has 26 flashlights on hand."
+    ],
+    "branches": [
+      "Eli approved the amended count of 29 for Noel's flashlights, and I adopted it after the inspection.",
+      "Eli invalidated the amended count of 29 for Noel's flashlights, and I dismissed it after the inspection.",
+      "Eli invalidated the amended count of 29 for Noel's flashlights, and I adopted it after the inspection.",
+      "Eli approved the amended count of 29 for Noel's flashlights, and I dismissed it after the inspection."
+    ],
+    "questions": [
+      "How many lanterns does Faye have now?",
+      "How many flashlights does Noel have now?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "The warehouse caps Una's small crates at 35.",
+      "The warehouse caps Una's large crates at 18."
+    ],
+    "branches": [
+      "At the meeting I ratified the new cap of 32 for Una's small crates, and Felix independently opposed it.",
+      "At the meeting I vetoed the new cap of 32 for Una's small crates, and Felix independently supported it.",
+      "At the meeting I vetoed the new cap of 32 for Una's small crates, and Felix independently opposed it.",
+      "At the meeting I ratified the new cap of 32 for Una's small crates, and Felix independently supported it."
+    ],
+    "questions": [
+      "What is the cap on Una's small crates?",
+      "What is the cap on Una's large crates?"
+    ]
+  }
+]
