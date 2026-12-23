@@ -1,7 +1,9 @@
 //! A frozen sentence reader and a guarded vote over three such readers.
 //! Python retains tokenization and interpretation of the selected roles.
 
-use crate::quantity::{Cursor, direction, forward_prefix};
+use crate::quantity::{Cursor, direction, forward_prefix, resume_reverse};
+use std::cell::RefCell;
+use std::collections::VecDeque;
 
 const WIDTH: usize = 32;
 const VOCAB: usize = 158;
@@ -51,6 +53,83 @@ fn embed(w: &mut Cursor<'_>, input: &Input) -> Option<[[f32; 18]; WIDTH]> {
     Some(data)
 }
 
+// Two three-reader panels can alternate without eviction. Store only the
+// constant padding row, the reverse GRU parameters and states on padding.
+// At most 30 * 24 state values and 18 + 3168 key words per entry, all owned.
+const FITS: usize = 6;
+const REVERSE_PARAMS: usize = 72 * (18 + 24 + 2);
+
+struct Padding {
+    row: [u32; 18],
+    params: Box<[u32]>,
+    states: Vec<[f32; 24]>,
+}
+
+thread_local! {
+    static PADDING: RefCell<VecDeque<Padding>> = RefCell::new(VecDeque::with_capacity(FITS));
+}
+
+fn padding_for<'a>(
+    entries: &'a mut VecDeque<Padding>,
+    row: [u32; 18],
+    params: &[f32; REVERSE_PARAMS],
+) -> Option<&'a mut Padding> {
+    // Compare exact bits even if a caller reuses a mutable weights buffer.
+    let matches = |entry: &Padding| {
+        entry.row == row
+            && entry
+                .params
+                .iter()
+                .zip(params)
+                .all(|(&a, b)| a == b.to_bits())
+    };
+    if let Some(index) = entries.iter().position(matches) {
+        return entries.get_mut(index);
+    }
+    if entries.len() == FITS {
+        entries.pop_front();
+    }
+    entries.push_back(Padding {
+        row,
+        params: params.iter().map(|x| x.to_bits()).collect(),
+        states: Vec::with_capacity(WIDTH - 2),
+    });
+    entries.back_mut()
+}
+
+fn backward(
+    w: &mut Cursor<'_>,
+    data: &[[f32; 18]; WIDTH],
+    hidden: &mut [[f32; 48]; WIDTH],
+    n: usize,
+) -> Option<()> {
+    if n == WIDTH {
+        return direction(w, data, hidden, true);
+    }
+    // Input::active guarantees every row from n onwards is the same.
+    let row = data[n].map(f32::to_bits);
+    let params = w.0.first_chunk::<REVERSE_PARAMS>()?;
+    PADDING
+        .try_with(|cache| {
+            let Ok(mut entries) = cache.try_borrow_mut() else {
+                return direction(w, data, hidden, true);
+            };
+            let entry = padding_for(&mut entries, row, params)?;
+            if let Some(&state) = entry.states.get(WIDTH - n - 1) {
+                return resume_reverse(w, data, hidden, n, state);
+            }
+            // A new fit or a longer suffix pays for one ordinary full pass.
+            // State k-1 has seen exactly k padding steps, never an active token.
+            direction(w, data, hidden, true)?;
+            entry.states.clear();
+            for h in hidden[n..].iter().rev() {
+                entry.states.push(*h.last_chunk()?);
+            }
+            Some(())
+        })
+        .unwrap_or_else(|_| direction(w, data, hidden, true))
+}
+
 fn forward(weights: &[f32; MODEL], input: &Input) -> Option<Scores> {
     let n = input.active()?;
     if !weights.iter().all(|v| v.abs() <= 64.) {
@@ -61,7 +140,7 @@ fn forward(weights: &[f32; MODEL], input: &Input) -> Option<Scores> {
     let mut hidden = [[0.; 48]; WIDTH];
     // Only the backward states at active positions depend on later padding.
     forward_prefix(&mut w, &data, &mut hidden, n)?;
-    direction(&mut w, &data, &mut hidden, true)?;
+    backward(&mut w, &data, &mut hidden, n)?;
     readout(w, &hidden, n)
 }
 
@@ -202,33 +281,115 @@ mod tests {
         x
     }
 
-    #[test]
-    fn forward_prefix_preserves_every_raw_score() {
+    fn dense() -> [f32; MODEL] {
         // Dense weights include a nonzero padding embedding and recurrent biases.
-        let weights = std::array::from_fn(|i| ((i * 73 + i / 17) % 251) as f32 / 512. - 0.24);
-        for n in 2..=WIDTH {
+        std::array::from_fn(|i| ((i * 73 + i / 17) % 251) as f32 / 512. - 0.24)
+    }
+
+    fn check_full(weights: &[f32; MODEL], input: &Input) {
+        let n = input.active().unwrap();
+        let mut w = Cursor(weights);
+        let data = embed(&mut w, input).unwrap();
+        let mut hidden = [[0.; 48]; WIDTH];
+        for reverse in [false, true] {
+            direction(&mut w, &data, &mut hidden, reverse).unwrap();
+        }
+        let full = readout(w, &hidden, n).unwrap();
+        let actual = corollary_choice_v1(Some(weights), Some(input));
+        assert_eq!(actual.status, full.status);
+        assert_ne!(full.pointers[0], full.pointers[n - 1]);
+        assert_eq!(
+            actual.intents.map(f32::to_bits),
+            full.intents.map(f32::to_bits)
+        );
+        for (a, b) in actual.pointers.iter().zip(full.pointers) {
+            assert_eq!(a.map(f32::to_bits), b.map(f32::to_bits));
+        }
+    }
+
+    #[test]
+    fn cold_extended_and_warm_states_preserve_every_raw_score() {
+        PADDING.with_borrow_mut(VecDeque::clear);
+        let weights = dense();
+        for n in (2..=WIDTH).rev().chain(2..=WIDTH) {
             let mut input = sentence();
             for i in 1..n {
                 input.ids[i] = (4 + (i * 29) % (VOCAB - 4)) as u8;
                 input.flags[i] = [(i % 2) as u8, (i % 3 == 0) as u8];
             }
-            let mut w = Cursor(&weights);
-            let data = embed(&mut w, &input).unwrap();
-            let mut hidden = [[0.; 48]; WIDTH];
-            for reverse in [false, true] {
-                direction(&mut w, &data, &mut hidden, reverse).unwrap();
+            check_full(&weights, &input);
+            input.ids[1] = 1;
+            check_full(&weights, &input);
+        }
+        // A hit really skips the padding, leaving its output slots untouched.
+        let mut w = Cursor(&weights);
+        let data = embed(&mut w, &sentence()).unwrap();
+        let mut hidden = [[MASK; 48]; WIDTH];
+        forward_prefix(&mut w, &data, &mut hidden, 2).unwrap();
+        backward(&mut w, &data, &mut hidden, 2).unwrap();
+        assert_ne!(hidden[1][24], MASK);
+        assert_eq!(hidden[2..], [[MASK; 48]; WIDTH - 2]);
+    }
+
+    #[test]
+    fn a_busy_cache_falls_back_to_the_full_pass() {
+        PADDING.with_borrow_mut(VecDeque::clear);
+        PADDING.with_borrow(|entries| {
+            check_full(&dense(), &sentence());
+            assert!(entries.is_empty());
+        });
+    }
+
+    #[test]
+    fn alternating_fits_reuse_only_their_own_states_and_evict_the_oldest() {
+        PADDING.with_borrow_mut(VecDeque::clear);
+        let mut weights = dense();
+        let last = 16 * VOCAB + 2 * REVERSE_PARAMS - 1;
+        for i in (0..FITS).chain(0..=FITS) {
+            weights[last] = i as f32;
+            check_full(&weights, &sentence());
+        }
+        PADDING.with_borrow(|entries| {
+            assert_eq!(entries.len(), FITS);
+            for (i, entry) in entries.iter().enumerate() {
+                assert_eq!(entry.params[REVERSE_PARAMS - 1], ((i + 1) as f32).to_bits());
+                assert_eq!(entry.states.len(), WIDTH - 2);
             }
-            let full = readout(w, &hidden, n).unwrap();
-            let trimmed = corollary_choice_v1(Some(&weights), Some(&input));
-            assert_eq!(trimmed.status, 0);
-            assert_ne!(full.pointers[0], full.pointers[n - 1]);
-            assert_eq!(
-                trimmed.intents.map(f32::to_bits),
-                full.intents.map(f32::to_bits)
-            );
-            for (actual, expected) in trimmed.pointers.iter().zip(full.pointers) {
-                assert_eq!(actual.map(f32::to_bits), expected.map(f32::to_bits));
-            }
+        });
+    }
+
+    #[test]
+    fn in_place_changes_invalidate_states_and_hits_still_validate() {
+        PADDING.with_borrow_mut(VecDeque::clear);
+        let mut weights = dense();
+        let mut input = sentence();
+        input.ids[2..WIDTH - 2].fill(4);
+        let reverse = 16 * VOCAB + REVERSE_PARAMS;
+        // The embedding, both matrices and both biases independently affect the key.
+        check_full(&weights, &input);
+        for index in [
+            0,
+            reverse,
+            reverse + 72 * 18,
+            reverse + 72 * 42,
+            reverse + REVERSE_PARAMS - 1,
+        ] {
+            weights[index] += 0.75;
+            check_full(&weights, &input);
+        }
+        PADDING.with_borrow(|entries| assert_eq!(entries.len(), FITS));
+        weights[reverse] = 0.;
+        check_full(&weights, &input);
+        weights[reverse] = -0.;
+        check_full(&weights, &input);
+        PADDING.with_borrow(|entries| assert_eq!(entries[FITS - 1].params[0], (-0_f32).to_bits()));
+        check_full(&weights, &input);
+        input.flags[WIDTH - 1][1] = 1;
+        assert!(forward(&weights, &input).is_none());
+        input.flags[WIDTH - 1][1] = 0;
+        for bad in [65., f32::INFINITY, f32::NAN] {
+            weights[MODEL - 1] = bad;
+            assert!(forward(&weights, &input).is_none());
         }
     }
 

@@ -149,7 +149,18 @@ pub(crate) fn forward_prefix<const I: usize, const T: usize>(
     hidden: &mut [[f32; 48]; T],
     active: usize,
 ) -> Option<()> {
-    gru_steps::<H, GATES, 48, I, T>(weights, inputs, hidden, false, active)
+    gru_steps::<H, GATES, 48, I, T>(weights, inputs, hidden, false, active, [0.; H])
+}
+
+// Choice has already evaluated the reverse suffix. Resume at active - 1.
+pub(crate) fn resume_reverse<const I: usize, const T: usize>(
+    weights: &mut Cursor<'_>,
+    inputs: &[[f32; I]; T],
+    hidden: &mut [[f32; 48]; T],
+    active: usize,
+    state: [f32; H],
+) -> Option<()> {
+    gru_steps::<H, GATES, 48, I, T>(weights, inputs, hidden, true, active, state)
 }
 
 // N hidden units, three projected gates, two concatenated directions.
@@ -165,7 +176,7 @@ pub(crate) fn gru_direction<
     hidden: &mut [[f32; D]; T],
     reverse: bool,
 ) -> Option<()> {
-    gru_steps::<N, G, D, I, T>(weights, inputs, hidden, reverse, T)
+    gru_steps::<N, G, D, I, T>(weights, inputs, hidden, reverse, T, [0.; N])
 }
 
 fn gru_steps<const N: usize, const G: usize, const D: usize, const I: usize, const T: usize>(
@@ -174,20 +185,20 @@ fn gru_steps<const N: usize, const G: usize, const D: usize, const I: usize, con
     hidden: &mut [[f32; D]; T],
     reverse: bool,
     steps: usize,
+    mut state: [f32; N],
 ) -> Option<()> {
     const { assert!(G == 3 * N && D == 2 * N) };
-    if steps > T || (reverse && steps != T) {
+    if steps > T {
         return None;
     }
     let wi = pack(weights.matrix::<I, G>()?);
     let wh = pack(weights.matrix::<N, G>()?);
     let bi = weights.vector()?;
     let bh = weights.vector()?;
-    let mut state = [0.; N];
     let offset = if reverse { N } else { 0 };
-    // The backward GRU must see all padding before the last actual word.
+    // For reverse runs the initial state already accounts for steps..T.
     for t in 0..steps {
-        let p = if reverse { T - 1 - t } else { t };
+        let p = if reverse { steps - 1 - t } else { t };
         let x = project(&wi, &inputs[p], bi);
         let h = project(&wh, &state, bh);
         for i in 0..N {
