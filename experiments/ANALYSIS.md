@@ -8261,3 +8261,13 @@ After [lexical extraction](../docs/adr/0189-ordered-evidence.md),
 119 worker calls returned 3,770 rows matching all nine affected
 diagnostics. Word bags, masked order and literal order distinguished
 0, 6 and 12 of 12 contrasts. Interpretation remains unresolved.
+
+
+### First live shared session (ADR 0190)
+
+[The frozen session](../docs/adr/0190-live-session.md) returned
+12 conditional answers on 82 open turns. It deferred all 80 blind
+turns, leaving 32 calculations and three clarifications unanswered.
+Both withheld controls passed. HTTP and native CLI traces agreed
+with the library throughout. The visible CLI used older Python
+skills on all 80 fresh turns. No evidence of generalization.

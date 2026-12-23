@@ -3799,3 +3799,12 @@ letter lost true witnesses. Both are now regression tests.
 The [earlier chat examples](adr/0188-qualification-bridges.md)
 still show a missing distinction between a hypothetical share
 and a correction. Test that distinction through the live session.
+
+
+### Shared execution does not establish coverage
+
+[All three clients](adr/0190-live-session.md) reached one Rust
+session and preserved every tested native state. It missed every
+blind question. The corpus class for possession also covers one
+sense of “reject”. The finer sense check blocked that case, but
+its narrow positive coverage needs separate testing.

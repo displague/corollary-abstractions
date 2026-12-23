@@ -148,3 +148,21 @@ role rebuild, inquiry and cumulative replay checks. Ordinary
 chat gave byte-identical answers on the opened examples. No
 change to [routes](CAPABILITIES.md#development-since-v0290),
 default coverage or historical eligibility. No release-gate credit.
+
+
+## Raw conversation and user interfaces
+
+At `37edd71`, [ADR 0190](adr/0190-live-session.md) put an actual
+Rust operation behind both user paths. The 2.885 s census returned
+77 Rust files / 21,167 lines. Python runtime 205 / 65,419, research
+577 / 87,139, tests 461 / 97,235, other tooling 163 / 88,880,
+archive-only zero. Total 1,406 / 338,673. CLI, HTTP and evaluation
+reach 152 / 28,977, 63 / 40,799 and 402 / 66,446. Runtime grew 530
+lines. Python grew 745 lines overall. This misses the reduction goal.
+The bridge avoids changing the pinned historical engines and uses
+stdlib ZIP, JSON and native loading. Move projection, qualification,
+adapters and the prompt together into Rust after matching the
+conditional receipts, three old profiles and legacy fallback.
+Retain independent live verification. No profile retired. In a
+qualified CLI a native calculation context temporarily displaces
+the older skills until reset. Fresh calculations reached zero.

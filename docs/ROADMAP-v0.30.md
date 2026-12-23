@@ -286,3 +286,10 @@ preserves all twelve source contrasts, with selection unresolved.
 The [qualification change](adr/0188-qualification-bridges.md)
 preserved all 14 live fingerprints. The [analogy trial](adr/0187-analogy-module.md)
 saved 124.695 s on one module. Keep the full gate in force.
+
+
+**Live route implemented, generalization failed.** [ADR 0190](adr/0190-live-session.md)
+connected plain chat and both live HTTP routes to the shared session.
+Twelve opened calculations worked. All 32 blind ones and three needed
+clarifications failed. Keep the milestone open. Expand grounding in
+this same session and test again on independently authored turns.

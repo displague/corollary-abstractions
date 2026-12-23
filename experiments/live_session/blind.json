@@ -1,0 +1,106 @@
+[
+  [
+    "At the school fair, 4 stamps buy 3 badges.",
+    "A blue envelope holds 8 stamps and a gold envelope holds 12 stamps.",
+    "Mila has the blue envelope and Omar has the gold one.",
+    "How many badges can Mila get?",
+    "And Omar?"
+  ],
+  [
+    "For the plant exchange, 3 cuttings get you 2 seedlings.",
+    "The maple tray has 15 cuttings; the birch tray has 9 cuttings.",
+    "Elena took maple, Theo took birch.",
+    "How many seedlings could Elena trade for?",
+    "How many for Theo?",
+    "Now suppose they've actually traded trays with each other.",
+    "How many seedlings can Elena get now?",
+    "What about Theo now?"
+  ],
+  [
+    "Every 5 coupons can be redeemed for 2 magnets.",
+    "The boxes marked Pine and Oak contain 10 and 25 coupons respectively.",
+    "Let's call Pine the short box and Oak the tall box.",
+    "Tariq has the tall box and Bea has the short box.",
+    "What's Tariq's allowance in magnets?",
+    "And how many magnets can Bea redeem?"
+  ],
+  [
+    "At the farm, 2 apples can be exchanged for 5 plums.",
+    "The baskets labelled East and West have 6 and 14 apples, respectively.",
+    "East went to Inez; West went to Joel.",
+    "If Inez exchanges all her apples, how many plums does she get?",
+    "How many plums could Joel get instead?"
+  ],
+  [
+    "At the arcade, 3 tokens are worth 4 tickets.",
+    "There are 6 tokens in the red pouch and 15 in the green pouch.",
+    "The front desk says Nora has red and Finn has green.",
+    "The shift log says Nora has green and Finn has red. Both sources are still in play, and I don't know which is right.",
+    "How many tickets can Nora get with her pouch?",
+    "Green.",
+    "And how many tickets can Finn get?"
+  ],
+  [
+    "For this workshop, 5 beads can be traded for 3 charms.",
+    "The marked tins Star and Moon contain 20 and 10 beads, respectively.",
+    "Jules recalls that Ada took Star and Leo took Moon.",
+    "Pavel recalls that Ada took Moon and Leo took Star. Neither recollection has been confirmed.",
+    "How many charms could Ada trade her own tin for?",
+    "Moon.",
+    "What is Leo's number of charms then?"
+  ],
+  [
+    "At the kiosk, 2 vouchers buy 7 postcards.",
+    "The North packet has 8 vouchers and the South packet has 12.",
+    "The organizer's list pairs Rosa with North and Dan with South.",
+    "The volunteer's list pairs Rosa with South and Dan with North. We still have both lists and neither is preferred.",
+    "So how many postcards can Rosa buy?",
+    "North.",
+    "And Dan? How many postcards can he buy?"
+  ],
+  [
+    "A bundle of 6 tickets buys 5 rides.",
+    "The yellow booklet holds 12 tickets and the silver booklet holds 18 tickets.",
+    "Ari has silver and Tess has yellow.",
+    "How many rides can Ari buy?",
+    "Just for the sake of argument, what if Ari had yellow and Tess silver? How many rides could Ari buy in that case?",
+    "How many could Tess buy in that imagined swap?",
+    "Back to who actually holds each booklet. How many rides can Tess buy?",
+    "And Ari in real life?"
+  ],
+  [
+    "At the supply exchange, 4 bolts fetch 3 brackets.",
+    "Bin Clover holds 16 bolts, bin Fern holds 28 bolts.",
+    "Samir's got Clover and Kit's got Fern.",
+    "What's Samir entitled to in brackets?",
+    "Imagine for a moment they traded bins. What would Samir get under that assumption?",
+    "Never mind the imaginary trade. How many brackets can Samir actually get?",
+    "How many can Kit actually get?"
+  ],
+  [
+    "The market exchanges 3 lemons for 2 peaches.",
+    "The striped crate has 18 lemons and the plain crate has 12 lemons.",
+    "Anika owns striped and Dev owns plain.",
+    "How many peaches could Anika get?",
+    "Correction, I got the ownership backwards. Anika owns plain and Dev owns striped.",
+    "How many peaches can Anika get with her own crate?",
+    "What about Dev?"
+  ],
+  [
+    "At the craft stall, 2 skeins are exchanged for 5 spools.",
+    "The willow bag contains 6 skeins, and the reed bag contains 10 skeins.",
+    "Luz has willow and Ben has reed.",
+    "How many spools can Luz get?",
+    "How many needles is Ben entitled to? We haven't established any rate for needles.",
+    "And how many spools for Ben?"
+  ],
+  [
+    "Every 7 shells brings 4 stones at the swap table.",
+    "The cartons marked H and K contain 14 and 21 shells, respectively.",
+    "I was told H belongs to Mina and K belongs to Erik.",
+    "How many stones can Mina get?",
+    "That ownership information was withdrawn by the person who supplied it. I have no confirmed record of who took which carton.",
+    "How many stones can Mina get with her carton?",
+    "How many stones does carton K represent?"
+  ]
+]

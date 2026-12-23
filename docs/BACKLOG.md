@@ -6396,3 +6396,10 @@ in one raw-turn session for ordinary chat and both HTTP endpoints.
 Keep the historical profiles. Prove selection and next-turn state
 on real clients under the [operating plan](OPERATING-PLAN.md).
 Include an actual unresolved conflict and its clarification.
+
+
+[First live result](adr/0190-live-session.md) reached Rust on all 162
+turns. All 80 fresh turns deferred. The verifier found no fallback
+victory. Protect the legacy capabilities while addressing adjective
+labels, intervening words, transaction rates and short follow-ups.
+The native adapters still require Python and a local qualification.
