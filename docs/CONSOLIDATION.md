@@ -206,3 +206,17 @@ All 325 direct decisions preserved. Rendered costs were similar
 and peak working set increased about 2 MB. The prompt and HTTP
 still require Python. Keep the seven added lines in the independent
 transport double until the HTTP host moves. No automatic retirement.
+
+
+[Owner claims](adr/0194-owner-claims.md) at `5f5d180` added
+three Python lines in the offline lexical projection. This stays
+in the measured runtime import set until a native archive tool
+can reproduce all five lexical domains and inflections. Runtime
+205 / 65,388, research 577 / 87,139, tests 461 / 97,242, other
+163 / 88,880, exclusive archive zero, total 1,406 / 338,649.
+Rust 79 / 22,851. Census 4.183 s. CLI reach 152 / 28,979,
+HTTP 63 / 40,779, evaluation 402 / 66,446. Release-mode build
+10.145 s, ordinary approval 1.851 s, five native approvals,
+217 ordinary Rust tests in 11.759 s, 13 enabled data tests in
+1.52 s and 388 targeted Python tests in 205.264 s. Same hosts
+and rollback path. No release-gate credit.

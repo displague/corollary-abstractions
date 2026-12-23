@@ -1,0 +1,128 @@
+[
+  [
+    "The fair exchanges 4 ride credits for 3 coupons.",
+    "The tin contains 9 coupons and the pouch contains 15 coupons.",
+    "Bea has the tin, and Marvin has the pouch.",
+    "How many ride credits can Bea redeem?",
+    "The attendant says Bea has the tin. Rowan says Bea has the pouch. I am unsure which account is right.",
+    "How many ride credits can Bea redeem?",
+    "Rowan",
+    "How many ride credits can Bea redeem now?",
+    "How many ride credits can Marvin redeem?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "This workshop swaps 5 tickets for 2 beads.",
+    "The crate contains 20 tickets and the drawer contains 30 tickets.",
+    "Ellis owns the crate and Farah owns the drawer.",
+    "How many beads can Ellis obtain?",
+    "The inventory clerk says Ellis owns the drawer. My neighbor says Ellis owns the crate. Those are the competing accounts.",
+    "How many beads can Ellis obtain?",
+    "The inventory clerk",
+    "How many beads can Ellis obtain with that ownership settled?",
+    "How many beads can Farah obtain?"
+  ],
+  [
+    "The print shop gives 7 posters for every 4 stamps.",
+    "The tube holds 8 stamps and the case holds 20 stamps.",
+    "Gina has the tube and Hassan has the case.",
+    "How many posters can Hassan get?",
+    "Luca claims Hassan has the tube. Marta claims Hassan has the case. No one has established which report is accurate.",
+    "How many posters can Hassan get?",
+    "I checked, and Luca is right about Hassan having the tube.",
+    "How many posters can Hassan get now?",
+    "How many posters can Gina get?"
+  ],
+  [
+    "At the arcade, 6 tokens cost 5 chips.",
+    "The bucket contains 15 chips and the basket contains 25 chips.",
+    "Mina has the bucket and Alvin has the basket.",
+    "How many tokens can Mina purchase?",
+    "Dana claims Mina has the basket, but Cy claims Mina has the bucket. I cannot yet tell who is right.",
+    "How many tokens can Mina purchase?",
+    "The arcade confirmed that Cy has the accurate account of Mina.",
+    "How many tokens can Mina purchase now?",
+    "How many tokens can Alvin purchase?"
+  ],
+  [
+    "The recycling booth awards 3 points for each batch of 2 bottles.",
+    "The sack holds 14 bottles and the carton holds 18 bottles.",
+    "Ria has the sack and Olin has the carton.",
+    "How many points can Ria earn?",
+    "Tess insists Ria has the carton, while Uri insists Ria has the sack. I have no way to settle the disagreement yet.",
+    "How many points can Ria earn?",
+    "I verified that Tess was correct about Ria having the carton.",
+    "How many points can Ria earn now?",
+    "How many points can Olin earn?"
+  ],
+  [
+    "Asha starts with 28 buttons and Joel starts with 17 buttons.",
+    "Asha gives Joel 6 of her buttons.",
+    "How many buttons does Joel have now?",
+    "Joel did not give away any buttons.",
+    "How many buttons does Asha have left?",
+    "If Joel gave Asha 4 more buttons, how many would Joel have?",
+    "Actually, he kept all the buttons he received.",
+    "How many buttons do they have altogether?"
+  ],
+  [
+    "Two shelves hold 36 and 24 jars respectively.",
+    "The upper shelf is the one with 36 jars.",
+    "How many jars are on the lower shelf?",
+    "A helper moved 8 jars from the upper shelf to the lower shelf.",
+    "How many jars are upstairs on the upper shelf now?",
+    "I made a mistake about the move. It was 12 jars, not 8.",
+    "How many jars are on the lower shelf now?",
+    "How many jars are there on both shelves?"
+  ],
+  [
+    "Both the blue drum and the red drum are full.",
+    "The blue drum contains 18 liters, and the red drum contains 42 liters.",
+    "How many liters are in the red drum?",
+    "A driver collected one of the drums, but I do not know which.",
+    "How many liters did the driver collect?",
+    "It was the blue drum.",
+    "How many liters did the driver collect?",
+    "How many liters were left behind?"
+  ],
+  [
+    "The club budget is 96 dollars.",
+    "There is a confirmed expense of 24 dollars for the venue.",
+    "How many dollars remain?",
+    "Someone suggested paying 15 dollars for snacks, but nobody accepted the proposal.",
+    "How many dollars would remain if we paid for those snacks too?",
+    "How many dollars are actually left at the moment?",
+    "We have now agreed to pay 18 dollars for snacks instead.",
+    "How many dollars are left after the confirmed expenses?"
+  ],
+  [
+    "Kit has 35 pages to read and Pavel has 21 pages to read.",
+    "Kit reads 7 of her pages.",
+    "How many pages does Kit have left?",
+    "I have no update on how many pages Pavel read today.",
+    "How many pages did Pavel read today?",
+    "I just learned he read 9 pages.",
+    "How many pages does Pavel have left?",
+    "How many unread pages do the two readers have in total?"
+  ],
+  [
+    "Seven trays each contain 8 pears.",
+    "How many pears are there?",
+    "Later, a cook transfers 10 pears into a bowl, leaving the other pears in the trays.",
+    "How many pears are left on the trays?",
+    "The cook did not eat any of the pears.",
+    "How many pears are still in the kitchen?",
+    "Correction, there were 9 pears on each tray before the transfer.",
+    "How many pears are left on the trays now?"
+  ]
+]
