@@ -6306,3 +6306,10 @@ single noun, a common substring and a grammatical proposal.
 Check incompatible modifiers and changes to a single source.
 The 11 strict local versus four reviewed answers also require
 a fresh authority test before any default decision.
+
+**Partial.** [ADR 0177](adr/0177-unit-expressions.md) kept the
+complete expression as an alternative. Measure the modifier on
+the rate base too. Test conflicting units without separate
+negative sentences. First compare role-bearing claims with
+incidental mentions, true contradictions and changed assignments.
+Keep filtered shared text as a fixed experimental control.

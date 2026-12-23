@@ -3701,3 +3701,9 @@ follow the right owner and still lose the counted object.
 Reconsidering a tied interpretation recovered a correct total
 for sample vials but left the unit as “sample”. Exact arithmetic
 cannot supply the missing noun.
+
+[Two people in an introduction](adr/0177-unit-expressions.md).
+A reader can know the exact expression “brass washers” and
+still treat a list of people and lots as a competing assignment.
+The neural fits improved on held-out grammatical links overall
+but missed more links containing an unseen word.

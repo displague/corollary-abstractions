@@ -8136,3 +8136,12 @@ to 19. Owner review left four strict new answers, five more
 numeric hits with incomplete units, no other claims and 23
 questions. Bounded review restored three open losses and no
 strict new ones. [Replay all three](results/route_study.json).
+
+[Expression comparison](../docs/adr/0177-unit-expressions.md)
+on 32 new histories gave no primary answers. The pre-existing
+filtered control reached 20 strict of 28 with shared words,
+16 with a grammatical boundary check and two with the neural
+panel. Its earlier errors block promotion. The [full evidence](results/expression_study.json)
+distinguishes projected controls, spoken replies and the
+post-hoc term-only check. Three new 273-parameter fits remain
+available for independent replay.

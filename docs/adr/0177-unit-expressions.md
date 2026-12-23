@@ -115,3 +115,87 @@ agreement gave four of 30 under the primary gate in the last
 opened group. The grader now reconstructs the full conditional
 sentence and explanation from the underlying claims. Mutation
 tests change the owner, rate and cited message separately.
+
+## New comparison
+
+The [inputs](../../experiments/lesson_use/units_inputs.jsonl)
+and both [author](../../experiments/lesson_use/units_key.jsonl)
+and [second](../../experiments/lesson_use/units_second.jsonl)
+readings were kept apart until capture. Both keys agreed
+on all eight scored fields. Freeze `91b3b3bdd6db077283dfdff32f7a2ee234733547`.
+Before opening the keys the complete local file including
+clocks hashed to `a8ef8fa0127a12292ca275f7640d50cb1fca9a2737afd4b69b373bda2390f172`.
+The [recorded comparison](../../experiments/results/expression_study.json)
+reconstructs the sealed decisions with SHA-256
+`6e029c3f799c357087fbabde6c1c67382b16a5f3e7d345b6b2c0b4ffaf814630`.
+
+**The primary policy asked on all 32.** Seven had no selected
+route. On the other 25, between six and 24 competing readings
+reached the decision. For example an introduction lists Mira
+and Wes and the Heather and Juniper lots. A later statement
+explicitly gives Heather to Mira and Juniper to Wes. The reader
+also offered pairings built from the list or across messages.
+The local and event projections also withheld every time. This set
+cannot discriminate the expression variants on those policies.
+It is a miss for the prediction about extra answers. There
+was no opportunity for the boundary check to avert one.
+
+| Expression | Primary strict /28 | Filtered strict /28 | Filtered complete /12 | Term alone /28 |
+|---|---:|---:|---:|---:|
+| One word | 0 | 2 | 1 | 2 |
+| Shared text | 0 | 20 | 10 | 24 |
+| Cheap odds | 0 | 2 | 1 | 2 |
+| Three neural fits, each and panel | 0 | 2 | 1 | 2 |
+| Shared with boundary check | 0 | 16 | 8 | 19 |
+| Agreement at every source | 0 | 2 | 1 | 2 |
+
+**Filtering** was an existing control in ADR 0174. It retains
+a unique locally resolved frame with a repeated predicate and
+no caution. It can discard genuine conflicts. With shared
+text, all 20 projected answers here passed the source checks
+and the other twelve were withheld, including four incompatible
+cases. The same policy still gave three wrong values and one
+extra on the earlier paired conversations and misidentified a
+second owner on mixed. The panel missed 14 full units on cases
+where the number and sources otherwise worked. The boundary
+check lost four strict filtered claims. Keep all alternatives.
+No default change.
+
+The last column is an additional **post-hoc** probe before
+owner selection. It scores only the exact question expression
+projected from the selected path. Shared text returned the
+fragment “filters” on the incompatible metal versus paper
+example. The boundary comparison declined it at a cost of five
+right expressions elsewhere. A repeated phrase supplies no
+proof of compatibility. The set has only four incompatibilities
+and the same writer used similar introductory constructions.
+This is weak evidence about unrestricted conversation.
+
+## Costs and replay
+
+Use `python -B -S evaluate.py --saved` to replay grades and
+the [prior live setup](0175-quantity-routes.md#replay-and-cost)
+to recheck the corpus, [independent scores](../../experiments/edge_checks.py)
+and all aligned spans. The largest score difference on the
+new cases was 7.22e-16 or less. Run `python -B -S experiments/edge_checks.py`
+with EWT present to check confusion matrices and mutations.
+The [locked Rust binary](../../experiments/rust_executor/src/bin/lesson_reasoning.rs)
+accepts `check-edges data_sources/archives/ewt/en_ewt-ud-train.conllu experiments/unit_edge_weights.txt`.
+Use `train-edges` with the same input and a fresh output file
+to refit. The [weight line](../../experiments/unit_edge_weights.txt)
+has SHA-256 `916acf2f03c60c2a0a286785da311046567511b8f260b717e93f7183cdd98562`
+excluding the line break. These three snapshots follow v0.29.
+
+The full capture of 32 histories took 6.949 s, including the
+previous three modes in both orders and repeated backend checks.
+The forward expression process took 564 ms with a 54.4 MiB
+peak. The comparable prior process took 419 ms with 54.0 MiB.
+After startup, per-history medians were 630 versus 308
+microseconds. The added work includes serializing each
+alternative and rating each source. No end-to-end latency win.
+
+Next distinguish an introductory list from an assertion
+about who has what. Demand support on each role and preserve
+a real contradiction. Hold shared text and filtered control
+fixed. Test reversals, denied and planned assignments and
+withdrawals against lists that differ only in role evidence.

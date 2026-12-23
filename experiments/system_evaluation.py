@@ -370,6 +370,9 @@ def main():
     report["ownership_evidence"] = action_study.saved() if args.saved else action_study.measure()
     import route_study
     report["quantity_routes"] = route_study.run(report["ownership_evidence"], saved=args.saved)
+    import expression_study
+    report["unit_expressions"] = expression_study.run(
+        report["ownership_evidence"], report["quantity_routes"], saved=args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -389,3 +392,4 @@ def main():
         attachment_evaluation.display(report["unit_heads"])
         action_study.display(report["ownership_evidence"])
         route_study.display(report["quantity_routes"])
+        expression_study.display(report["unit_expressions"])

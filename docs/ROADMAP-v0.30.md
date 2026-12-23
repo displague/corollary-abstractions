@@ -207,3 +207,9 @@ decision, the earlier alias reader and both inquiry panels.
 Five more correct numbers lost part of the requested unit.
 Keep the decision outside chat. Test full referring expressions
 and distinguish current from proposed assignments.
+
+[Full units](adr/0177-unit-expressions.md) recovered five earlier
+fragments with shared text. All 32 new cases went to clarification
+in the primary. Preserve the control that gave 20 strict answers
+and test whether grammatical role evidence can distinguish an
+introductory list from a competing assignment.
