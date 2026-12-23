@@ -1,0 +1,122 @@
+[
+  [
+    "A weaving kit contains 3 skeins for every 2 bobbins.",
+    "Neris kept 12 skeins, having allocated a separate batch to Pelin containing 18 skeins.",
+    "How many bobbins correspond to Pelin's skeins?"
+  ],
+  [
+    "A weaving kit contains 3 skeins for every 2 bobbins.",
+    "Neris allocated 12 skeins to Pelin and kept a separate batch of 18 skeins.",
+    "How many bobbins correspond to Pelin's skeins?"
+  ],
+  [
+    "For every 7 crates of apples, the distributor supplies 4 baskets of pears.",
+    "Merovin recorded 14 crates of apples for Tavren and ordered 21 crates of apples for personal use.",
+    "How many baskets of pears does Merovin get?"
+  ],
+  [
+    "For every 7 crates of apples, the distributor supplies 4 baskets of pears.",
+    "Merovin recorded 14 crates of apples for personal use, with Tavren ordering 21 crates of apples.",
+    "How many baskets of pears does Merovin get?"
+  ],
+  [
+    "Every 8 tiles assigned to a mosaic artist require 3 spacers.",
+    "Sivren has 16 tiles, compared with Lomar's allotment of 24 tiles.",
+    "How many spacers does Lomar need?"
+  ],
+  [
+    "Every 8 tiles assigned to a mosaic artist require 3 spacers.",
+    "Sivren counted out 16 tiles for Lomar and kept 24 tiles personally.",
+    "How many spacers does Lomar need?"
+  ],
+  [
+    "For every 5 bracelets allocated to a stallholder, the organizer issues 2 display hooks.",
+    "Kessa allocated 15 bracelets to Orlen and reserved 20 bracelets for herself.",
+    "How many display hooks should Kessa receive?"
+  ],
+  [
+    "For every 5 bracelets allocated to a stallholder, the organizer issues 2 display hooks.",
+    "Kessa reserved 15 bracelets for herself, while Orlen was allocated 20 bracelets.",
+    "How many display hooks should Kessa receive?"
+  ],
+  [
+    "For every 6 seeds in a planting batch, there are 3 pots.",
+    "Aroven pulled out 18 seeds for personal use and handed Dalka 24 seeds.",
+    "How many pots correspond to Aroven's seeds?"
+  ],
+  [
+    "For every 6 seeds in a planting batch, there are 3 pots.",
+    "Aroven pulled out 18 seeds to hand to Dalka and reserved 24 seeds for personal use.",
+    "How many pots correspond to Aroven's seeds?"
+  ],
+  [
+    "For every 5 stamps in a collection, the club gives the collector 2 archive sleeves.",
+    "Jolren and Neska brought in their respective collections, the latter with 35 stamps and the former with 45 stamps.",
+    "How many archive sleeves does Neska get?"
+  ],
+  [
+    "For every 5 stamps in a collection, the club gives the collector 2 archive sleeves.",
+    "Jolren and Neska brought in their respective collections, the former with 35 stamps and the latter with 45 stamps.",
+    "How many archive sleeves does Neska get?"
+  ],
+  [
+    "For every 9 packets of tea assigned to a vendor, the wholesaler supplies 4 jars of honey.",
+    "In the allotment for Varek there are 27 packets of tea, and for Jessa there are 36 packets of tea.",
+    "How many jars of honey does Varek get?"
+  ],
+  [
+    "For every 9 packets of tea assigned to a vendor, the wholesaler supplies 4 jars of honey.",
+    "The tally by Varek lists 27 packets of tea belonging to Jessa and 36 packets of tea belonging to the tally's author.",
+    "How many jars of honey does Varek get?"
+  ],
+  [
+    "Every 11 tokens earn the participant 7 entries in the raffle.",
+    "Rilka awarded 22 tokens to Saven and earned 33 tokens separately.",
+    "How many raffle entries has Saven earned?"
+  ],
+  [
+    "Every 11 tokens earn the participant 7 entries in the raffle.",
+    "Rilka was awarded 22 tokens by Saven, who earned 33 tokens separately.",
+    "How many raffle entries has Saven earned?"
+  ],
+  [
+    "For every 8 labels ordered, a printer provides 3 mounting clips.",
+    "Nolvar ordered 32 labels for personal use and Kivra got a separate order of 40 labels.",
+    "How many mounting clips come with Kivra's labels?"
+  ],
+  [
+    "For every 8 labels ordered, a printer provides 3 mounting clips.",
+    "Nolvar ordered 32 labels for Kivra and 40 labels for personal use.",
+    "How many mounting clips come with Kivra's labels?"
+  ],
+  [
+    "A textile workroom matches every 6 spools of thread with 5 needles.",
+    "Lirven counted out 42 spools of thread for Fenka's share and 54 spools of thread for personal use.",
+    "How many needles correspond to Lirven's share?"
+  ],
+  [
+    "A textile workroom matches every 6 spools of thread with 5 needles.",
+    "Lirven's share comprised 42 spools of thread, with Fenka's share comprising 54 spools of thread.",
+    "How many needles correspond to Lirven's share?"
+  ],
+  [
+    "For a display campaign, every 4 posters assigned to a worker require 3 brackets.",
+    "Teyra assigned both Nuvin and herself a workload: 28 posters for herself and 36 posters for her colleague.",
+    "How many brackets does Teyra require?"
+  ],
+  [
+    "For a display campaign, every 4 posters assigned to a worker require 3 brackets.",
+    "Teyra assigned both Nuvin and herself a workload: 28 posters for her colleague and 36 posters for herself.",
+    "How many brackets does Teyra require?"
+  ],
+  [
+    "A nursery supplies 2 watering trays for every 5 seedlings.",
+    "Odrin put 45 seedlings aside for Melva and collected 60 seedlings for personal use.",
+    "How many watering trays go with Melva's seedlings?"
+  ],
+  [
+    "A nursery supplies 2 watering trays for every 5 seedlings.",
+    "Odrin took 45 seedlings at the nursery and Melva collected 60 seedlings.",
+    "How many watering trays go with Melva's seedlings?"
+  ]
+]

@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 PROFILES = ("default", "participants", "people", "composed")
+POINTERS = {"deferred": None, "unconstrained": None,
+            "expanded": None, "expanded-11": 11, "expanded-23": 23, "expanded-47": 47}
 
 
 def peak_bytes():
@@ -42,7 +44,7 @@ def assembly(name):
         return Chat(), {}
     if name == "participants":
         return Chat(participants=True), {}
-    if name not in ("people", "composed"):
+    if name not in ("people", "composed") and name not in POINTERS:
         raise ValueError("Unregistered assembly")
     import people_capture
     import people_native
@@ -54,7 +56,11 @@ def assembly(name):
     panel = people_native.Guarded(policy.panel, library)
     opening.audit = panel.audit = False
     installed = replace(policy, opening=opening, panel=panel)
-    if name == "composed":
+    if name in POINTERS:
+        from deferred_chat import Trial
+        session = Trial(installed, POINTERS[name], constrained=name != "unconstrained",
+                        expanded=name.startswith("expanded"))
+    elif name == "composed":
         from grounded_edit import Trial
         session = Trial(installed)
     else:
@@ -69,7 +75,8 @@ def reset(session):
     session.reply("reset")
     duration = perf_counter_ns()-start
     if (not cleared(session) or session.local or session.scale.assist
-            or getattr(session.problems, "shares", {}) or getattr(session.problems, "focus", None)):
+            or getattr(session.problems, "shares", {}) or getattr(session.problems, "focus", None)
+            or getattr(getattr(session.problems, "frame", None), "history", ())):
         raise ValueError("Session reset failed")
     return duration
 
@@ -87,9 +94,17 @@ def replay(session, histories):
                 raise ValueError("Expected an offline text response")
             replies.append(answer)
             p = session.problems
-            states.append(None if p.problem is None else
-                          (p.problem.text.values, p.problem.program, p.problem.target, p.source,
-                           p.output, p.problem.text.words))
+            if getattr(getattr(p, "frame", None), "history", ()):
+                if p.problem is not None:
+                    raise ValueError("Two simultaneous problems")
+                frame = p.frame.trace()
+                claim = p.claim
+                frame["claim"] = [claim.owner, str(claim.value)] if claim else None
+                states.append(("deferred", frame))
+            else:
+                states.append(None if p.problem is None else
+                              (p.problem.text.values, p.problem.program, p.problem.target, p.source,
+                               p.output, p.problem.text.words))
         results.append((elapsed, ns, replies, states))
     reset(session)
     return results
@@ -121,6 +136,10 @@ def run(name, histories):
                     released_inputs=expected)
         if guards or "rust" in (info["expression"], info["quantity"]):
             info["library"] = digest(expression_engine.BINARY)
+        if name in POINTERS:
+            import deferred_chat
+            info["deferred_fit"] = deferred_chat.EXPANDED if name.startswith("expanded") else deferred_chat.FIT
+            info["seed"] = POINTERS[name]
         ready = perf_counter_ns()
         results = replay(session, histories)
         end = perf_counter_ns()

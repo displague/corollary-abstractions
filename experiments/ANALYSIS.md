@@ -1,5 +1,13 @@
 # v0.29 in development
 
+Ten [complete assemblies](results/assembled_rates.json) ran
+1,932 histories each. Six new weights reproduced exactly. The
+[expanded panel](../docs/adr/0155-remember-rates.md) got 5/24
+fresh numbers with five extras on eight unknowns, compared with
+16/24 and four extras for a mention-order control. Both failed
+every complete [matched-order pair](../docs/adr/0157-order-contrast.md).
+No promotion. The 283-checkpoint preflight includes both fits.
+
 On [four real WRITE methods](../docs/adr/0156-fixture-reuse.md),
 ordinary, guarded and whole-load replays matched all seven
 loads and reports. Times were 433.64, 92.24 and 91.97 seconds.

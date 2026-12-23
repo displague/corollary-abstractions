@@ -10,11 +10,12 @@ import sys
 from time import perf_counter
 
 import system_cases as cases
-from system_worker import PROFILES
+from system_worker import PROFILES, POINTERS
 
 HERE = Path(__file__).resolve().parent
 SCHEDULE = "e6b6403f40e60954bd2cb422040784e9fb2a8f82de3db8911851fe0c04827cf6"
 REPORT = HERE/"results/assembled.json"
+CURRENT = HERE/"results/assembled_rates.json"
 
 
 def capture(name, groups, reverse):
@@ -70,7 +71,7 @@ def surface(rows):
                 explicit_unknown=sum(t.startswith("I'm not sure how to answer that yet.") for t in texts))
 
 
-def measure(reverse=False):
+def measure(reverse=False, *, extended=False):
     start = perf_counter()
     groups, datasets, manifest = cases.schedule()
     if cases.suite.digest(manifest) != SCHEDULE:
@@ -82,7 +83,22 @@ def measure(reverse=False):
                 controls=dict(public=controls, echo=echo),
                 frozen_qwen=qwen, results={}, versus_default={})
     costs, evaluated = {}, {}
-    for name in PROFILES:
+    profiles = PROFILES
+    if extended:
+        import deferred_scores as rate
+        profiles = (*PROFILES, *POINTERS)
+        groups["fresh"], keys = rate.load()
+        seals = rate.seals()
+        import contrast_scores as contrast
+        groups["contrast"], contrasts, paired = contrast.load()
+        data["contrast"] = dict(inputs=contrast.INPUT, keys=contrast.LABELS, sealed=contrast.SEALS)
+        data["controls"]["contrast_order"] = contrast.grade(
+            [rate.order_only(lines) for lines in groups["contrast"]], contrasts)
+        data.update(schema=2, fresh=rate.INPUT, fresh_keys=rate.LABELS, freeze=rate.FREEZE,
+                    sealed=rate.SEALS)
+        data["controls"]["order_only"] = rate.verdicts(
+            [rate.order_only(lines) for lines in groups["fresh"]], keys)
+    for name in profiles:
         print(f"Evaluating {name}...", file=sys.stderr, flush=True)
         replies, states, cost = capture(name, groups, reverse)
         scores, codes = cases.score(replies, datasets, manifest)
@@ -91,6 +107,13 @@ def measure(reverse=False):
         scores["state_hashes"] = {k: cases.suite.digest(v) for k, v in states.items()}
         scores["reply_hashes"] = {k: cases.suite.digest(v) for k, v in replies.items()}
         scores["surface"] = {k: surface(v) for k, v in replies.items()}
+        if extended:
+            scores["fresh"] = rate.evaluate(groups["fresh"], replies["fresh"], states["fresh"], keys)
+            if scores["fresh"]["seal"] != seals[name]:
+                raise ValueError(f"Changed sealed answers or state in {name}")
+            scores["contrast"] = contrast.score(replies["contrast"], states["contrast"], contrasts)
+            if scores["contrast"]["seal"] != paired[name]:
+                raise ValueError(f"Changed sealed contrast in {name}")
         scores["versus_qwen"] = {k: cases.transitions(reference_codes[k], v) for k, v in codes.items()}
         data["results"][name] = scores
         costs[name] = cost
@@ -103,15 +126,39 @@ def measure(reverse=False):
                               for k, v in evaluated.items() if k != "default"}
     data["versus_people"] = cases.compare(evaluated["people"], evaluated["composed"])
     data["supplied_roles"] = cases.supplied(groups["integration"])
+    if extended:
+        data["versus_composed"] = {k: cases.compare(evaluated["composed"], evaluated[k])
+                                   for k in POINTERS}
+        original = saved()["evidence"]["results"]
+        for name in PROFILES:
+            for key in ("state_hashes", "reply_hashes"):
+                if original[name][key] != {k: v for k, v in data["results"][name][key].items()
+                                           if k not in ("fresh", "contrast")}:
+                    raise ValueError(f"Historical replay changed in {name}")
     return dict(evidence=data, semantic_sha256=cases.suite.digest(data), costs=costs,
                 reverse=reverse, python=platform.python_version(), elapsed_s=round(perf_counter()-start, 4))
 
 
-def saved():
-    report = json.loads(REPORT.read_bytes())
+def saved(*, extended=False):
+    report = json.loads((CURRENT if extended else REPORT).read_bytes())
     data = report["evidence"]
+    profiles = PROFILES
+    if extended:
+        import deferred_scores as rate
+        profiles = (*PROFILES, *POINTERS)
+        seals = rate.seals()
+        rate.load()
+        import contrast_scores as contrast
+        _, _, paired = contrast.load()
+        if (data["contrast"] != dict(inputs=contrast.INPUT, keys=contrast.LABELS, sealed=contrast.SEALS)
+                or any(data["results"][p]["contrast"]["seal"] != paired[p] for p in profiles)):
+            raise ValueError("Changed paired evaluation")
+        if (data["fresh"] != rate.INPUT or data["fresh_keys"] != rate.LABELS
+                or data["freeze"] != rate.FREEZE or data["sealed"] != rate.SEALS
+                or any(data["results"][p]["fresh"]["seal"] != seals[p] for p in profiles)):
+            raise ValueError("Changed prospective evaluation")
     if (cases.suite.digest(data) != report["semantic_sha256"] or data["schedule"] != SCHEDULE
-            or set(data["results"]) != set(PROFILES) or data["schema"] != 1
+            or set(data["results"]) != set(profiles) or data["schema"] != (2 if extended else 1)
             or data["integration"] != cases.INTEGRATION or data["keys"] != cases.LABELS
             or data["supplied_roles"]["roles"] != cases.ROLES
             or data["supplied_roles"]["spans"] != cases.SPANS):
@@ -125,9 +172,10 @@ def tally(row):
 
 def display(report):
     data = report["evidence"]
-    print("Numeric results are right / wrong / unscored. Units are not graded on the rate-first set.")
+    print("Numeric results are right / wrong / unscored. Units are separate on the fresh set.")
     print("Assembly        Language 1250    Formal   Scripts   Edits   Cookie share   Rate-first 24    Extra/8")
-    for name in PROFILES:
+    profiles = (*PROFILES, *POINTERS) if data["schema"] == 2 else PROFILES
+    for name in profiles:
         result = data["results"][name]
         public = result["public"]
         new = result["integration"]
@@ -137,6 +185,23 @@ def display(report):
               f'   {result["scripts"]["complete"]:2}/16     {edits}/3     {portion:6}       '
               f'{tally(new["answerable"])}   {new["extra"]:2}/8')
     print("Qwen 1.5B     ", tally(data["frozen_qwen"]["public"]["language"]), "  frozen shared prompt")
+    if data["schema"] == 2:
+        print("\nFresh conversations    Numeric 24   With unit   Pairs    Extra   Bad write histories*")
+        for name in profiles:
+            trial = data["results"][name]["fresh"]
+            n = trial["numeric"]
+            bad = str(len(trial["bad_write_histories"])) if name in POINTERS else "-"
+            print(f'{name:20} {tally(n)}   {trial["number_and_unit"]:2}/24       '
+                  f'{n["pairs"]}/8      {n["extra"]}/8         {bad}')
+        print("Order-only control  ", tally(data["controls"]["order_only"]))
+        print("* Only writes to the new relationship memory are graded. A dash means absent.")
+        print("\nSame mention order     Numeric 24   With unit   Both sides right /12")
+        for name in profiles:
+            trial = data["results"][name]["contrast"]
+            print(f'{name:20} {tally(trial["numeric"])}   {trial["number_and_unit"]:2}/24       '
+                  f'{trial["numeric"]["pairs"]:2}/12')
+        control = data["controls"]["contrast_order"]
+        print(f'Order-only control   {tally(control)}      -          {control["pairs"]:2}/12')
     print("With supplied roles only,",
           data["supplied_roles"]["results"]["linked"]["correct"], "of 24. Excluded from chat scores.")
     print("Use --json for coverage, turn changes, costs and controls.")
@@ -151,7 +216,7 @@ def main():
     args = parser.parse_args()
     if args.saved:
         print("Saved research results. No live evaluation.", file=sys.stderr)
-    report = saved() if args.saved else measure(args.reverse)
+    report = saved(extended=True) if args.saved else measure(args.reverse, extended=True)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:

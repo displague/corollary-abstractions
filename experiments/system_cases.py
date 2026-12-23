@@ -106,6 +106,21 @@ def unparsed_number(reply):
     return numeric(reply) is None and any(c.isdigit() for c in reply)
 
 
+def result_unit(reply):
+    """Unit following the accepted answer in each renderer, excluding premise quantities."""
+    if numeric(reply) is None:
+        return None
+    n, rate, span = public.NUMBER, public.RATE, public.SPAN
+    for pattern in (rf"I get {n} ([^\W\d_]+) from .+",
+                    rf"At {rate} for {span}, that would be {n} ([a-z]+)\.",
+                    rf"That's {n} ([a-z]+) in {span} at {rate}\.",
+                    rf"For my share of {n} [a-z ]+, that works out to {n} ([a-z ]+)\."):
+        match = re.fullmatch(pattern, reply)
+        if match:
+            return match[1].casefold()
+    return None
+
+
 def scripts(replies):
     codes = {c.name: suite.score(c, answers)
              for c, answers in zip(suite.CASES, replies, strict=True)}

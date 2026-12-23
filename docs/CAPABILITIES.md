@@ -47,7 +47,22 @@ also forced that profile and disabled expressions. Its result
 describes that historical run. The new runner calls the actual
 constructors. No comparison here grants deployment authority.
 
-## One comparison, fixed configurations
+## Current comparison
+
+The [current runner](../experiments/results/assembled_rates.json)
+extends the first four configurations below with the same composed
+chat and [two new fits](adr/0155-remember-rates.md). It compares
+ten configurations, including individual seeds and a constraint
+control, on 1,932 histories each. Each new reader uses exactly the
+same session for public tasks and multi-turn histories. All are
+experimental. Public language performance stayed at 328/1,250 for
+the expanded panel. It got 5/24 new numbers, four with units,
+and gave five unsupported numbers. A [second writer](adr/0157-order-contrast.md)
+held name and number order fixed. Neither the expanded panel
+nor the mention-order control solved any of twelve complete pairs.
+Use the normal entry point for chat. No candidate was promoted.
+
+## Initial comparison, fixed configurations
 
 The [recorded run](../experiments/results/assembled.json) exercised
 1,876 histories per configuration. These include 1,750 single-turn
@@ -131,10 +146,8 @@ the replay cost and do not establish a performance advantage.
 
 ## Next integration decision
 
-The first missing capability on the rate-first histories is
-keeping a relationship available before its arguments arrive.
-[Supplied addresses](adr/0153-deferred-rates.md) recover 22/24.
-A candidate must propose those addresses from raw turns, abstain
-on absent owners and unsupported claims, retain all three edits,
-and survive fresh paired histories. Keep the older readers as
-controls. Require new evidence before changing the chat selection.
+Keep [supplied addresses](adr/0153-deferred-rates.md) as a ceiling.
+Refuse to use an old answer when a revision is unresolved. Require
+positive support for each unit and owner across turns and audit
+other routes that still answer after the reader declines. Keep
+the earlier controls and acquire fresh evidence before promotion.

@@ -12,13 +12,17 @@ restores two earlier edits and keeps the personal cookie answer.
 It still gets only 2/24 numeric answers on new rate-first histories
 and gives four unsupported numbers. Keep the default.
 
-**NEXT.** Retain a rate before a complete calculation exists.
-The [supplied-role test](adr/0153-deferred-rates.md) reaches 22/24.
-Learn to bind source addresses, role and assertion status from
-ordinary messages, then verify the answer and its inverse. Repeat
-on fresh conversations with held-out domains and wording. Check
-losses across the assembled system. Measure a Rust replacement
-only after the same semantic contract works in the reference.
+**MEASURED.** A [deferred reader](adr/0155-remember-rates.md)
+got 5/24 fresh answers and 4/24 with units. The order control
+got 16/24. Keeping mention order fixed exposed [zero complete
+pairs](adr/0157-order-contrast.md) for the panel and that control.
+The current runner compares ten configurations on 1,932 histories.
+
+**NEXT.** Protect against stale answers after refused changes and
+bind units per amount. Distinguish action refusal, owner errors
+and failed agreement before another fit. Preserve the independent
+chat comparisons. Measure a Rust replacement only after the same
+semantic contract works in the reference.
 Continue §5 in parallel and keep §4 independent.
 
 ## 1. Check the conclusion before asking for clarification
@@ -376,8 +380,8 @@ whole-load cache took 91.97 seconds and more memory. Keep the
 single guarded worker for wider comparisons. Preserve full discovery.
 
 **SHIPPED for local preflight.** [The asset verifier](adr/0154-asset-inventory.md)
-matched 277 post-freeze files in two installations. Both local
-ZIPs were byte-identical. Keep the same full publication checks.
+matched 277 post-freeze files and now checks six additional
+[rate readers](adr/0155-remember-rates.md). Keep publication checks.
 
 **MEASURED.** Two [shape-search experiments](SHAPE-REUSE.md)
 preserved all 12,777 ordered nodes and the retained report on

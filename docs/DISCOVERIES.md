@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Is an owner reversal a grammar test?
+
+Simple mention order got all eight [initial pairs](adr/0155-remember-rates.md).
+Keeping both lists fixed while changing ownership reduced that
+to zero of twelve [matched pairs](adr/0157-order-contrast.md).
+The tiny panel also got zero. The token IDs differed in every
+pair, so investigate the assignments after tokenization.
+
 ## December 23, 2026 UTC — Most savings occurred on the first layer
 
 Guarded per-corpus reuse cut elapsed time for the

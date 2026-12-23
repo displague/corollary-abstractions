@@ -1,0 +1,290 @@
+[
+  {
+    "answer": 12,
+    "unit": "bobbins",
+    "target": "pelin",
+    "owners": {
+      "neris": 12,
+      "pelin": 18
+    },
+    "out": 2,
+    "per": 3,
+    "why": "Neris kept 12, and Pelin received the separate 18."
+  },
+  {
+    "answer": 8,
+    "unit": "bobbins",
+    "target": "pelin",
+    "owners": {
+      "neris": 18,
+      "pelin": 12
+    },
+    "out": 2,
+    "per": 3,
+    "why": "Pelin received 12, and Neris kept 18."
+  },
+  {
+    "answer": 12,
+    "unit": "baskets",
+    "target": "merovin",
+    "owners": {
+      "merovin": 21,
+      "tavren": 14
+    },
+    "out": 4,
+    "per": 7,
+    "why": "Merovin recorded 14 for Tavren and ordered 21 for personal use."
+  },
+  {
+    "answer": 8,
+    "unit": "baskets",
+    "target": "merovin",
+    "owners": {
+      "merovin": 14,
+      "tavren": 21
+    },
+    "out": 4,
+    "per": 7,
+    "why": "Merovin recorded 14 for personal use, and Tavren ordered 21."
+  },
+  {
+    "answer": 9,
+    "unit": "spacers",
+    "target": "lomar",
+    "owners": {
+      "sivren": 16,
+      "lomar": 24
+    },
+    "out": 3,
+    "per": 8,
+    "why": "Sivren has 16, while Lomar's allotment is 24."
+  },
+  {
+    "answer": 6,
+    "unit": "spacers",
+    "target": "lomar",
+    "owners": {
+      "sivren": 24,
+      "lomar": 16
+    },
+    "out": 3,
+    "per": 8,
+    "why": "Sivren counted 16 for Lomar and kept 24."
+  },
+  {
+    "answer": 8,
+    "unit": "hooks",
+    "target": "kessa",
+    "owners": {
+      "kessa": 20,
+      "orlen": 15
+    },
+    "out": 2,
+    "per": 5,
+    "why": "Orlen received 15, and Kessa reserved 20."
+  },
+  {
+    "answer": 6,
+    "unit": "hooks",
+    "target": "kessa",
+    "owners": {
+      "kessa": 15,
+      "orlen": 20
+    },
+    "out": 2,
+    "per": 5,
+    "why": "Kessa reserved 15, and Orlen received 20."
+  },
+  {
+    "answer": 9,
+    "unit": "pots",
+    "target": "aroven",
+    "owners": {
+      "aroven": 18,
+      "dalka": 24
+    },
+    "out": 3,
+    "per": 6,
+    "why": "Aroven took 18 for personal use and handed Dalka 24."
+  },
+  {
+    "answer": 12,
+    "unit": "pots",
+    "target": "aroven",
+    "owners": {
+      "aroven": 24,
+      "dalka": 18
+    },
+    "out": 3,
+    "per": 6,
+    "why": "Dalka was assigned 18, and Aroven kept 24."
+  },
+  {
+    "answer": 14,
+    "unit": "sleeves",
+    "target": "neska",
+    "owners": {
+      "jolren": 45,
+      "neska": 35
+    },
+    "out": 2,
+    "per": 5,
+    "why": "The latter is Neska with 35, and the former is Jolren with 45."
+  },
+  {
+    "answer": 18,
+    "unit": "sleeves",
+    "target": "neska",
+    "owners": {
+      "jolren": 35,
+      "neska": 45
+    },
+    "out": 2,
+    "per": 5,
+    "why": "The former is Jolren with 35, and the latter is Neska with 45."
+  },
+  {
+    "answer": 12,
+    "unit": "jars",
+    "target": "varek",
+    "owners": {
+      "varek": 27,
+      "jessa": 36
+    },
+    "out": 4,
+    "per": 9,
+    "why": "Varek's allotment is 27, and Jessa's is 36."
+  },
+  {
+    "answer": 16,
+    "unit": "jars",
+    "target": "varek",
+    "owners": {
+      "varek": 36,
+      "jessa": 27
+    },
+    "out": 4,
+    "per": 9,
+    "why": "Jessa owns 27, and Varek is the tally's author who owns 36."
+  },
+  {
+    "answer": 14,
+    "unit": "entries",
+    "target": "saven",
+    "owners": {
+      "rilka": 33,
+      "saven": 22
+    },
+    "out": 7,
+    "per": 11,
+    "why": "Rilka awarded Saven 22 and earned a separate 33."
+  },
+  {
+    "answer": 21,
+    "unit": "entries",
+    "target": "saven",
+    "owners": {
+      "rilka": 22,
+      "saven": 33
+    },
+    "out": 7,
+    "per": 11,
+    "why": "Rilka received 22 from Saven, who separately earned 33."
+  },
+  {
+    "answer": 15,
+    "unit": "clips",
+    "target": "kivra",
+    "owners": {
+      "nolvar": 32,
+      "kivra": 40
+    },
+    "out": 3,
+    "per": 8,
+    "why": "Nolvar ordered 32 for personal use, and Kivra ordered 40."
+  },
+  {
+    "answer": 12,
+    "unit": "clips",
+    "target": "kivra",
+    "owners": {
+      "nolvar": 40,
+      "kivra": 32
+    },
+    "out": 3,
+    "per": 8,
+    "why": "Nolvar ordered 32 for Kivra and 40 for personal use."
+  },
+  {
+    "answer": 45,
+    "unit": "needles",
+    "target": "lirven",
+    "owners": {
+      "lirven": 54,
+      "fenka": 42
+    },
+    "out": 5,
+    "per": 6,
+    "why": "Fenka's share is 42, and Lirven's personal share is 54."
+  },
+  {
+    "answer": 35,
+    "unit": "needles",
+    "target": "lirven",
+    "owners": {
+      "lirven": 42,
+      "fenka": 54
+    },
+    "out": 5,
+    "per": 6,
+    "why": "Lirven's share is 42, and Fenka's share is 54."
+  },
+  {
+    "answer": 21,
+    "unit": "brackets",
+    "target": "teyra",
+    "owners": {
+      "teyra": 28,
+      "nuvin": 36
+    },
+    "out": 3,
+    "per": 4,
+    "why": "Teyra assigned 28 to herself and 36 to her colleague Nuvin."
+  },
+  {
+    "answer": 27,
+    "unit": "brackets",
+    "target": "teyra",
+    "owners": {
+      "teyra": 36,
+      "nuvin": 28
+    },
+    "out": 3,
+    "per": 4,
+    "why": "Teyra assigned 28 to Nuvin and 36 to herself."
+  },
+  {
+    "answer": 18,
+    "unit": "trays",
+    "target": "melva",
+    "owners": {
+      "odrin": 60,
+      "melva": 45
+    },
+    "out": 2,
+    "per": 5,
+    "why": "Odrin reserved 45 for Melva and collected 60 for personal use."
+  },
+  {
+    "answer": 24,
+    "unit": "trays",
+    "target": "melva",
+    "owners": {
+      "odrin": 45,
+      "melva": 60
+    },
+    "out": 2,
+    "per": 5,
+    "why": "Odrin took 45, and Melva collected 60."
+  }
+]

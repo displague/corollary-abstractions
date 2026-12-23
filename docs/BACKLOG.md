@@ -5,13 +5,30 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
+- **NEXT — veto an answer when its evidence is disputed.**
+  [History 23](adr/0155-remember-rates.md) returned 56 after
+  asking for a correction that implies 42. Invalidate dependent
+  claims until a correction is resolved. Bind each unit to its
+  actual occurrence and keep all claim addresses. Check scope,
+  mixed units, ambiguous edits and unrelated topics.
+
+- **NEXT — locate the ownership failure.** In the
+  [matched-order study](adr/0157-order-contrast.md) no token
+  sequences collided, but the majority panel omitted 18/24
+  mappings even with supplied units. Separate action disagreement
+  from pointer disagreement. Compare learned attachments with
+  order, proximity and supplied links before a new blind test.
+
 - **PARTIAL — package the full post-freeze roster.** The
   [local preflight](adr/0154-asset-inventory.md) verifies 277
-  paths, including three pairs with identical bytes. At release,
+  original paths and [six additional readers](adr/0155-remember-rates.md),
+  including three pairs with identical bytes. At release,
   map each asset to its reproduction evidence, verify downloaded
   files and account separately for earlier dependencies.
 
-- **NEXT — keep a relationship before either a total or a question.**
+- **PARTIAL — keep a relationship before either a total or a question.**
+  The [expanded panel](adr/0155-remember-rates.md) recovered both
+  number-word cases but missed all eight fresh revisions.
   In [32 fresh histories](adr/0152-recover-edits.md) the experimental
   share panel never ran. Compare learned address proposals with
   [supplied roles](adr/0153-deferred-rates.md), reversed direction

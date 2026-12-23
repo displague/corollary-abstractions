@@ -1,0 +1,55 @@
+{
+  "epochs": 12,
+  "seconds": 36.68055,
+  "torch": "2.13.0+cu130",
+  "training": {
+    "actions": {
+      "ask:<name0>": 422,
+      "ask:<name1>": 130,
+      "ask:<name2>": 30,
+      "ask:assistant": 134,
+      "ask:group": 273,
+      "ask:user": 200,
+      "hold": 2857,
+      "pair": 954,
+      "replace_pair": 306,
+      "revise": 324,
+      "skip": 2446
+    },
+    "authored": 4014,
+    "common": "da7a2a31274d0188866b916364e3165c72a2cc537fea2f3ddfa3813384daff9f",
+    "english": "d04d2a5de0a8df9d0f771fba59cec0ff361b372274ccbf2c75fa29d09119a040",
+    "ewt": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+    "gsm": 600,
+    "labels": "1792db920f37c20660f4c3e9ff9d64aaddaf14bc67c251fa74a529d77b242735",
+    "lessons": "303cedd9278a72fd50f5b21a6f81b4d007fd83758c681e6b251632b009408568",
+    "prior": 3462,
+    "questions": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+    "training": "981d19aa31300d39f16b73acbf83acf0618513bdd29b36d7c8380fed8b2e356a"
+  },
+  "vocab": "fa4c94b6dbd02012a497f675630a193b0db1e53b0311251dd48a94d712ff795d",
+  "weights": {
+    "pointer-11": {
+      "bytes": 135234,
+      "initial": "102960343c6a75ec2d353328429e56294d0bd6f667e02ff82b9b56f20cf57d8f",
+      "parameters": 31206,
+      "seconds": 12.19836,
+      "sha256": "07369d6afd4c76f907dd5134e514a55700a3ada4cf1d64acc53b08a5b3ab24c9"
+    },
+    "pointer-23": {
+      "bytes": 135234,
+      "initial": "c5bdd3659359d1de38d88dae96b558b079909e28cbfd599ce5bf637cca9ef3f5",
+      "parameters": 31206,
+      "seconds": 11.91307,
+      "sha256": "56154dda0172b534b2d5fc42d7260671905512bb4ec1d3f331d72dbda9194032"
+    },
+    "pointer-47": {
+      "bytes": 135234,
+      "initial": "e48f43147949e31186707d711d3e49536f3853bc80d7e1ddac425600d01f8f85",
+      "parameters": 31206,
+      "seconds": 11.86928,
+      "sha256": "2e44c5b9de505914af19743acc46fdb50fac2109d4df3ca2fdc56ba1ffa55e76"
+    }
+  },
+  "words": 389
+}

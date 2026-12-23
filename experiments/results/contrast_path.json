@@ -1,0 +1,92 @@
+{
+  "collisions": [],
+  "expanded": "f6a3379596cc2f4aa5113ad181ada2e03efb4754a9bd13de364b9cc181839f32",
+  "labels": "4f45ca1ec5562aa0f3cc3bd7dc0ea24bc5676036ff92820b49f4f509bffc83c5",
+  "panels": {
+    "11": {
+      "codes": "uuucuuuwcwuucuucwuwuuuuw",
+      "complete": 0,
+      "exact": 4,
+      "omitted": 15,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        3,
+        6,
+        11
+      ],
+      "wrong": 5
+    },
+    "23": {
+      "codes": "uuuwwuwwcwuuwwwcuuwuuwuc",
+      "complete": 0,
+      "exact": 3,
+      "omitted": 11,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        5,
+        6,
+        9
+      ],
+      "wrong": 10
+    },
+    "47": {
+      "codes": "ccwuwuucuuuucwuuwuwcuuuc",
+      "complete": 1,
+      "exact": 6,
+      "omitted": 13,
+      "partial": 0,
+      "same_pairs": [
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "wrong": 5
+    },
+    "expanded": {
+      "codes": "uuuuwuuucuuucwucuuuuuuuc",
+      "complete": 0,
+      "exact": 4,
+      "omitted": 18,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "wrong": 2
+    },
+    "order": {
+      "codes": "cwwccwwccwwccwwccwwccwwc",
+      "complete": 0,
+      "exact": 12,
+      "omitted": 0,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "wrong": 12
+    }
+  },
+  "questions": "65c3ee54b2d0a1bcdbe3202ee1b1a8ff8abd401ac13a8b79db90f476d2aed221",
+  "unavailable": []
+}
