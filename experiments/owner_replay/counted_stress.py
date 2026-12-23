@@ -89,7 +89,7 @@ def reports(rows, panels, old, *, paired, full):
     return dict(methods=result, parity=parity)
 
 
-def run():
+def run(*, extra=None):
     data = base.project(live.read("counted_lines.json", base.INPUTS),
                         live.read("counted_key1.json", base.LABELS), True)
     broad = base.project(live.read("wider_lines.json", INPUTS), live.read("wider_key.json", KEY), True)
@@ -98,6 +98,10 @@ def run():
     train, _ = counted_ud.load("train")
     dev = [(t, Roles(item=h, n=base.amount(t))) for t, h in counted_ud.load("dev")[0]]
     panels = counted_panels.readers(followup=True)
+    if extra:
+        if panels.keys() & extra.keys():
+            raise ValueError("Duplicate reader")
+        panels.update(extra)
     vocab = panels["modified"].vocab
     old = contrast_score.panel(initial_facts.load("joint"))
     saved = json.loads((fit.fit.ROOT/"counted_score.json").read_bytes())
@@ -114,7 +118,7 @@ def run():
     for left, right in product((0, 1), repeat=2):
         altered = perturb(data, vocab, left, right)
         stress[f"{left}{right}"] = reports(altered, {k: v for k, v in panels.items()
-                                                    if k in (*fit.ARMS, fit.FOLLOWUP)}, old,
+                                                    if k in (*fit.ARMS, fit.FOLLOWUP) or (extra and k in extra)}, old,
                                            paired=False, full=False)
     return dict(groups=groups, flags=stress, inputs=INPUTS, key=KEY, checks=base.fresh_checks(broad),
                 followup=counted_panels.FOLLOWUP_PIN, timing=base.benchmark(broad, panels["modified"]))

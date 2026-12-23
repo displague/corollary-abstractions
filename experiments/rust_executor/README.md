@@ -239,8 +239,10 @@ The [comparison](../../docs/adr/0115-native-vote.md) checks the
 panels against Python and two frozen conversation sets.
 
 The same ABI now [ends the forward pass early](../../docs/adr/0118-forward-padding.md)
-after the last active position. The backward pass still sees all
-32 positions. Removing its padding would change the reader.
+after the last active position. The backward pass still accounts
+for all 32 positions. It can [reuse the exact state](../../docs/adr/0123-reverse-states.md)
+after a previously computed number of padding rows in the same fit.
+Dropping their contribution would change the reader.
 The judgment studies use this interface with independent weights.
 
 Rebuild the trusted local library, requalify enabled components

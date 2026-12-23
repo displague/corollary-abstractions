@@ -1,0 +1,231 @@
+{
+  "binaries": {
+    "after": "14232d063a7409d36b19767e68851e03bf65c68d962b3c73e25739b55e37b82b",
+    "before": "04795bcaff86eff94333b2c1a4010972268578047d44a9d8ca3f7dacf94ed180"
+  },
+  "bytes": {
+    "after": 253952,
+    "before": 245760
+  },
+  "faster": true,
+  "inputs": {
+    "initial_facts": "a89fb48b31e0d59d7f794d5a267a1c72d5c99a2ca38ff27a09a9313748ec6a7b",
+    "verbs": "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376"
+  },
+  "nonzero_padding": {
+    "active_max": 32,
+    "active_min": 2,
+    "in_place_fits": 7,
+    "length_checks": 62,
+    "revisited_after_eviction": true
+  },
+  "parity": {
+    "joint": {
+      "rejection": {
+        "forced_retries_per_build": 3,
+        "invalid_input": 1,
+        "invalid_third_fit": 2,
+        "tied_third_fit": 1
+      },
+      "scores": {
+        "words-11": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 4.76837158203125e-06,
+            "max_pointer_error": 7.62939453125e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        },
+        "words-23": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 4.291534423828125e-06,
+            "max_pointer_error": 8.58306884765625e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        },
+        "words-47": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 3.814697265625e-06,
+            "max_pointer_error": 5.7220458984375e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        }
+      },
+      "votes": {
+        "calls": 226,
+        "retries": 0
+      }
+    },
+    "project": {
+      "rejection": {
+        "forced_retries_per_build": 3,
+        "invalid_input": 1,
+        "invalid_third_fit": 2,
+        "tied_third_fit": 1
+      },
+      "scores": {
+        "words-11": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 3.814697265625e-06,
+            "max_pointer_error": 4.76837158203125e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        },
+        "words-23": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 2.86102294921875e-06,
+            "max_pointer_error": 5.7220458984375e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        },
+        "words-47": {
+          "identical": 226,
+          "python": {
+            "calls": 226,
+            "guarded_intent_mismatches": 0,
+            "guarded_pointer_mismatches": 0,
+            "inputs": 228,
+            "mask_mismatches": 0,
+            "max_intent_error": 2.86102294921875e-06,
+            "max_pointer_error": 7.62939453125e-06,
+            "raw_intent_mismatches": 0,
+            "raw_pointer_mismatches": 0,
+            "retries": 0,
+            "skipped": 2
+          }
+        }
+      },
+      "votes": {
+        "calls": 226,
+        "retries": 0
+      }
+    }
+  },
+  "prediction": true,
+  "prepared": [
+    {
+      "after": {
+        "calls": 1536,
+        "first_ms": 0.1812,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.1262,
+        "p95_ms": 0.1782,
+        "requests": 768,
+        "seconds": 0.0959
+      },
+      "before": {
+        "calls": 1536,
+        "first_ms": 0.2281,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.1522,
+        "p95_ms": 0.192,
+        "requests": 768,
+        "seconds": 0.1178
+      },
+      "improved": true,
+      "reduction": 0.17083,
+      "target": true
+    },
+    {
+      "after": {
+        "calls": 1536,
+        "first_ms": 0.2164,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.1245,
+        "p95_ms": 0.1795,
+        "requests": 768,
+        "seconds": 0.09703
+      },
+      "before": {
+        "calls": 1536,
+        "first_ms": 0.1605,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.1524,
+        "p95_ms": 0.1919,
+        "requests": 768,
+        "seconds": 0.11854
+      },
+      "improved": true,
+      "reduction": 0.18307,
+      "target": true
+    },
+    {
+      "after": {
+        "calls": 1536,
+        "first_ms": 0.1613,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.1234,
+        "p95_ms": 0.1762,
+        "requests": 768,
+        "seconds": 0.09508
+      },
+      "before": {
+        "calls": 1536,
+        "first_ms": 0.2041,
+        "item_retries": 0,
+        "judgment_retries": 0,
+        "median_ms": 0.151,
+        "p95_ms": 0.1892,
+        "requests": 768,
+        "seconds": 0.11668
+      },
+      "improved": true,
+      "reduction": 0.18278,
+      "target": true
+    }
+  ],
+  "python": "3.13.12",
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "turns": 768,
+  "unique": 192
+}
