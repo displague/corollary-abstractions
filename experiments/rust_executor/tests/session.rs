@@ -1797,3 +1797,47 @@ fn the_requested_process_and_both_units_constrain_the_quantity() {
         assert_ne!(chat.reply(&change).unwrap().kind, Kind::Answer, "{change}");
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn the_purpose_can_complete_a_shortened_head_on_the_following_turn() {
+    let (r, p) = resources();
+    let first = "I make felt birds.";
+    let terms = "I use 15 buttons for every 5 birds.";
+    let question = "How many buttons do I need to make 40 birds?";
+    for input in [
+        vec![first, terms, question],
+        vec![
+            "I make felt birds. I use 15 buttons for every 5 birds.",
+            question,
+        ],
+    ] {
+        let mut chat = Session::new(&r, &p);
+        for u in &input[..input.len() - 1] {
+            assert_ne!(chat.reply(u).unwrap().kind, Kind::Answer);
+        }
+        for u in [question, "How many buttons do I need?"] {
+            let reply = chat.reply(u).unwrap();
+            assert!(reply.temporary);
+            let e = reply.estimate.unwrap();
+            let purpose = e.purpose.unwrap();
+            assert_eq!(purpose.span.turn, input.len() - 1);
+            assert_eq!(purpose.span.text(&input), Some("make"));
+            assert_eq!(purpose.synset, e.batch.arc.predicate.synset);
+            let (at, id) = e.modifier.unwrap();
+            assert_eq!(at.text(&input), Some("felt"));
+            assert_eq!(id, 3331740);
+            assert_eq!(e.requirements.application.unwrap().value, 120);
+        }
+    }
+    for bad in ["to sell", "to bake", "for"] {
+        let mut chat = Session::new(&r, &p);
+        chat.reply(first).unwrap();
+        chat.reply(terms).unwrap();
+        assert_ne!(
+            chat.reply(&question.replace("to make", bad)).unwrap().kind,
+            Kind::Answer
+        );
+        assert_ne!(chat.reply(question).unwrap().kind, Kind::Answer);
+    }
+}

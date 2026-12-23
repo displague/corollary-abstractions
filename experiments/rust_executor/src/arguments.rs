@@ -112,6 +112,8 @@ pub struct Estimate {
     pub evidence: Vec<(Span, usize)>,
     pub cardinals: Vec<(Span, u64, u32)>,
     pub request_verb: Option<Witness>,
+    pub purpose: Option<Witness>,
+    pub modifier: Option<(Span, u32)>,
     pub revisions: usize,
 }
 
@@ -120,6 +122,7 @@ pub struct Estimate {
 #[derive(Clone, Debug)]
 struct Activity {
     subject: Span,
+    modifier: Option<(Span, u32)>,
     arc: ObjectArc,
     lines: Vec<usize>,
     assumption: Option<Witness>,
@@ -314,12 +317,12 @@ impl<'a> Clause<'a> {
         // A shortened head is only a proposal here. Require a noun
         // sense for the extra modifier. The question must independently
         // supply both the same predicate and an exact counted head.
-        let (left, object) = if number.is_none()
+        let (left, object, qualifier) = if number.is_none()
             && nominal.len() == 1
             && self.lex.sense(left.last()?, &[ACTIVITY]).is_none()
         {
             let (modifier, before) = left.split_last()?;
-            self.lex.noun(&modifier.key)?;
+            let sense = self.lex.noun(&modifier.key)?;
             if self.r.usage(modifier).tags.is_some_and(|tags| {
                 tags.tags().keys().any(|tag| {
                     !matches!(
@@ -338,9 +341,10 @@ impl<'a> Clause<'a> {
                     start: modifier.span.start,
                     ..unit
                 },
+                Some((modifier.span, sense)),
             )
         } else {
-            (left, unit)
+            (left, unit, None)
         };
         let (verb, subjects) = left.split_last()?;
         let (subject, lines, assumption, predicate) = if assumed {
@@ -387,6 +391,7 @@ impl<'a> Clause<'a> {
             Activity {
                 subject: subject.span,
                 arc: self.arc(predicate, object)?,
+                modifier: qualifier,
                 lines,
                 assumption,
             },
@@ -600,6 +605,8 @@ impl Frame {
     }
     fn bind(self, count: Count) -> Estimate {
         Estimate {
+            modifier: self.activity.modifier,
+            purpose: None,
             batch: self.activity.bind(count),
             portion: None,
             requirements: self.requirements,
@@ -697,7 +704,7 @@ impl Estimate {
             verb,
             proof,
             input,
-            purpose: _,
+            purpose,
         } = q;
         let [source, output] = self.requirements.units?;
         let object = self.resolve(requested, turns, budget)?;
@@ -738,6 +745,7 @@ impl Estimate {
         )?;
         self.selected = Some(person);
         self.request_verb = Some(verb);
+        self.purpose = purpose.or(self.purpose);
         self.requested = Some(requested);
         self.evidence.extend(proof);
         let scope = if portion {
@@ -803,8 +811,10 @@ impl Context {
             (None, None, None) => (None, None),
             _ => return None,
         };
-        if !same(frame.activity.arc.object, source, turns)
-            && request.as_ref().and_then(|q| q.purpose).is_none()
+        // Withhold execution until the claim is grounded. The missing
+        // purpose may be supplied on the very next turn.
+        if frame.activity.modifier.is_some()
+            && request.as_ref().is_some_and(|q| q.purpose.is_none())
         {
             return None;
         }
@@ -817,7 +827,8 @@ impl Context {
             return None;
         }
         if let Some(count) = request.as_ref().and_then(|q| q.input.clone()) {
-            let context = frame.bind(count);
+            let mut context = frame.bind(count);
+            context.purpose = request.as_ref()?.purpose;
             let mut result = context.clone();
             let text = result.answer(request?, turns, budget)?;
             let mut reply = Reply::new(Kind::Answer, text);
@@ -1076,7 +1087,16 @@ impl Estimate {
             opt(self.selected),
             self.request_verb.map_or_else(|| "null".into(), witness),
             evidence,
-            self.requirements.json(s)
+            {
+                let mut details = self.requirements.json(s);
+                if let Some(w) = self.purpose {
+                    details.push_str(&format!(r#","purpose":{}"#, witness(w)));
+                }
+                if let Some((at, sense)) = self.modifier {
+                    details.push_str(&format!(r#","modifier":[{},"{sense:08}-n"]"#, s(at)));
+                }
+                details
+            }
         )
     }
 }
