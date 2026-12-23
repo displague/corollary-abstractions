@@ -59,7 +59,7 @@ def _votes(pairs):
 def typed(models):
     """Freeze three standard CPU readers. Share a single LongTensor and mask."""
     frozen, _ = _prepare(models)
-    return lambda words: _votes(_torch(frozen, _ids(words, frozen[0])))
+    return _Gates(frozen, None, None)
 
 
 def _unpack(scores, n):
@@ -74,17 +74,24 @@ class _Gates:
         self._models, self._weights, self._call = models, weights, call
         self.calls = self.fallbacks = 0
 
-    def __call__(self, words):
+    def raw(self, words):
+        """Return all three reject/permit logit pairs and their executing backend."""
         ids = _ids(words, self._models[0])
         self.calls += 1
+        if self._call is None:
+            return tuple(tuple(p) for p in _torch(self._models, ids)), "torch"
         try:
             pairs = _unpack(self._call(self._weights, native.Input(*ids)), len(words))
             if any(abs(a-b) <= 2*native.TOLERANCE for a, b in pairs):
                 raise ValueError("Uncertain inquiry gate")
-            return _votes(pairs)
+            return tuple(tuple(p) for p in pairs), "rust"
         except panel.ERRORS:
             self.fallbacks += 1
-            return _votes(_torch(self._models, ids))
+            return tuple(tuple(p) for p in _torch(self._models, ids)), "torch"
+
+    def __call__(self, words):
+        pairs, _ = self.raw(words)
+        return _votes(pairs)
 
 
 def qualify(models, library):

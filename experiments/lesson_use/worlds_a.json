@@ -1,0 +1,138 @@
+[
+  {
+    "people": [
+      "Kavren",
+      "Gevlin"
+    ],
+    "marks": [
+      "copper",
+      "indigo"
+    ],
+    "aliases": [
+      "fendor",
+      "hestol"
+    ],
+    "rate": [
+      3,
+      5
+    ],
+    "units": [
+      "tickets",
+      "points"
+    ],
+    "amounts": [
+      6,
+      12
+    ],
+    "rate_text": "At the arcade, trading in 3 tickets earns exactly 5 points.",
+    "marks_text": "The copper envelope contains 6 tickets, and the indigo envelope contains 12 tickets.",
+    "alias_text": "Kavren gets the fendor envelope, while Gevlin gets the hestol envelope.",
+    "direct_text": "Kavren gets the copper envelope, while Gevlin gets the indigo envelope.",
+    "questions": [
+      "How many points does Kavren earn?",
+      "How many points does Gevlin earn?"
+    ]
+  },
+  {
+    "people": [
+      "Gavrik",
+      "Korell"
+    ],
+    "marks": [
+      "square",
+      "round"
+    ],
+    "aliases": [
+      "halvek",
+      "fremel"
+    ],
+    "rate": [
+      4,
+      7
+    ],
+    "units": [
+      "bottles",
+      "tokens"
+    ],
+    "amounts": [
+      8,
+      12
+    ],
+    "rate_text": "The recycling station gives 7 tokens in exchange for 4 bottles.",
+    "marks_text": "In the round bin there are 8 bottles. The square bin holds 12 bottles.",
+    "alias_text": "The halvek bin is Gavrik's, and the fremel bin belongs to Korell.",
+    "direct_text": "The square bin is Gavrik's, and the round bin belongs to Korell.",
+    "questions": [
+      "How many tokens can Gavrik collect?",
+      "How many tokens can Korell collect?"
+    ]
+  },
+  {
+    "people": [
+      "Kivorn",
+      "Gandrel"
+    ],
+    "marks": [
+      "striped",
+      "dotted"
+    ],
+    "aliases": [
+      "falnup",
+      "hervik"
+    ],
+    "rate": [
+      5,
+      2
+    ],
+    "units": [
+      "coupons",
+      "stickers"
+    ],
+    "amounts": [
+      15,
+      25
+    ],
+    "rate_text": "A set of 5 coupons can be exchanged for 2 stickers at the fair.",
+    "marks_text": "There are 15 coupons in the striped pouch. Packed in the dotted pouch are 25 coupons.",
+    "alias_text": "Kivorn has been handed the hervik pouch. It is Gandrel who receives the falnup pouch.",
+    "direct_text": "Kivorn has been handed the dotted pouch. It is Gandrel who receives the striped pouch.",
+    "questions": [
+      "How many stickers will Kivorn receive by exchanging the contents of the pouch?",
+      "How many stickers will Gandrel receive by exchanging the contents of the pouch?"
+    ]
+  },
+  {
+    "people": [
+      "Gorven",
+      "Kaldren"
+    ],
+    "marks": [
+      "short",
+      "tall"
+    ],
+    "aliases": [
+      "haskul",
+      "fravin"
+    ],
+    "rate": [
+      2,
+      9
+    ],
+    "units": [
+      "trays",
+      "pastries"
+    ],
+    "amounts": [
+      4,
+      6
+    ],
+    "rate_text": "The bakery packs exactly 9 pastries onto every set of 2 trays.",
+    "marks_text": "Counted in the tall stack are 4 trays. In the short stack there are 6 trays.",
+    "alias_text": "The staff set aside the haskul stack for Kaldren and the fravin stack for Gorven.",
+    "direct_text": "The staff set aside the short stack for Kaldren and the tall stack for Gorven.",
+    "questions": [
+      "How many pastries are in the stack reserved for Gorven?",
+      "How many pastries are in the stack reserved for Kaldren?"
+    ]
+  }
+]

@@ -8072,3 +8072,103 @@ All six faulty controls failed, including one that was right on 69
 worlds by always abstaining. Only three worlds authorize a proposal.
 Receipt examples check the current generation separately. None of this
 is a prospective test of the [new design](../docs/DESIGN-corrected-requests.md).
+
+### Lessons and ownership (ADR 0166)
+
+[Registered comparison and replay](../docs/adr/0166-lesson-use.md)
+on 192 open histories per profile. No correct number among the 22
+assemblies. First and last each got 40 with 120 errors and 32 extra
+numbers. The graph got eight. No group passed. Individual readers
+could acknowledge an owner before the assignment even when the panel
+later abstained. See the [full record](results/lesson_diagnostic.json).
+
+### When reconsideration ties order (ADR 0168)
+
+Both got 140/160 on open lessons with no extra numbers. A separate reviewer accepted 140 explanations. Only eight unresolved histories prompted a request for the right alias. No explained group passed.
+[Evidence](../docs/adr/0168-disputed-bindings.md)
+
+### A third of nonempty agreements fail (ADR 0169)
+
+The six-way retrospective ceiling reached 1,037 hits. On the same inputs 429 of 1,299 agreements including singletons were wrong. Reconsidering with no new evidence changed zero.
+[Evidence](../docs/adr/0169-historical-agreement.md)
+
+### A useful tie-break and a simpler rival (ADR 0171)
+
+Hard neural name filtering lost 60 correct answers and gained 20. As a tie-break it gained all 20 without loss. Length alone also did so. All arms missed all ten answerable split-quantity questions.
+[Evidence](../docs/adr/0171-early-evidence.md)
+
+## Mixed units across statements
+
+[ADR 0172](../docs/adr/0172-split-quantities.md) qualified
+[conditional arithmetic and source checks](results/mixed_measurements.json).
+On the 12 open histories, blind order got 6 correct, 3 wrong, 1
+unscored and one extra, with only five correct source bindings.
+Bounded review, direct structural constraints and the neural
+tie-break tied at 7/0/3 with zero extras. On 24 independent
+histories each missed all 19 determinate questions. All 21
+numeric interventions and seven whitespace controls passed on
+the seven open hits. The exchange contrast remained wrong.
+The unified evaluator reports both sets apart from chat scores.
+
+## Train-only count attachments
+
+[ADR 0173](../docs/adr/0173-attachment.md) trained two linear
+scorers per document split. Lexical features recovered 552/577
+eligible or 552/592 overall against 500 for majority offset.
+Immediate got 438. On 24 opened failures, complete rate links
+went from 14 for immediate to 20 for structure and 22 for
+lexical or ranked structure. See [the projections](results/attachment_study.json)
+and [the frozen weights](attachment_weights.json). No owner or
+answer credit.
+
+[Conditional ownership](../docs/adr/0174-ownership-evidence.md)
+gave 5/10 and 9/19 on opened examples with both sources
+correct, zero extras and no advantage over direct alignment
+given identical evidence. The two inquiry panels each got
+10/19 with one or two extras. All missed 28/28 answerable new
+histories before binding participants. Keep all source traces
+in the common runner and vary conversion topology next.
+
+[Quantity paths](../docs/adr/0175-quantity-routes.md) found
+a unique correct pre-owner route in 26/28 previously blocked
+and 13/30 new answerable examples. Links brought the latter
+to 19. Owner review left four strict new answers, five more
+numeric hits with incomplete units, no other claims and 23
+questions. Bounded review restored three open losses and no
+strict new ones. [Replay all three](results/route_study.json).
+
+[Expression comparison](../docs/adr/0177-unit-expressions.md)
+on 32 new histories gave no primary answers. The pre-existing
+filtered control reached 20 strict of 28 with shared words,
+16 with a grammatical boundary check and two with the neural
+panel. Its earlier errors block promotion. The [full evidence](results/expression_study.json)
+distinguishes projected controls, spoken replies and the
+post-hoc term-only check. Three new 273-parameter fits remain
+available for independent replay.
+
+### [178. When a list competes with a claim](../docs/adr/0178-mention-claims.md)
+
+The common runner adds 40 independently authored histories to
+134 earlier ones. One request and direct evidence both got 12/20
+strict answers with six complete reversals, 28 clarifications,
+no wrong answers and no extras. Prior and zero requests got zero.
+The earlier filter got 16 but still gave three wrong values and
+one extra on paired. One request recovered 18 earlier strict
+unit cases, lost three older mixed successes and exhausted the
+upstream search on all ten deliberate conflicts. The forward
+combined process took 554 ms, median 386 microseconds warm.
+No promotion. In a separate 562.795 s live reverse replay
+through ADR 0177, all 11 saved semantic digests matched.
+
+### [180. Two proposed assignments](../docs/adr/0180-source-pairs.md)
+
+Structure recovered 8/10 previously truncated conflicts. On
+32 independent histories, 18 ordered pairs were strict, zero
+wrong and 14 unscored. Requiring repeated predicates gave one.
+Binary constant controls got 16 each. Four of eight real disputes
+were flagged and six resolved changes also triggered questions.
+A conditional calculation establishes neither current ownership
+nor source authority. Earlier decisions unchanged. Forward
+worker median 326 microseconds warm, peak 54.0 MiB. The full
+forward live comparison through 0178 separately reproduced
+twelve semantic digests in 581.424 seconds.

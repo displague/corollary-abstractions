@@ -6251,3 +6251,81 @@ Preserve validated local model responses if testing a response format
 again. Keep the current examples as development material. The
 [evidence experiment](DESIGN-corrected-requests.md) needs separate,
 independently labeled histories before it can start.
+
+### Ownership before assignment (ADR 0166, open)
+
+Ten single-fit profiles prematurely acknowledged 1,056 owner links
+across 528 turns. Freeze proposals before selection. Keep the amount
+and unit occurrence together through a detour and a correction. Grade
+both owners and refusal to write before an assertion, even when no
+numerical question follows. Keep panel refusal and all single fits
+as independent replay targets. See [the audit](adr/0166-lesson-use.md).
+
+### When does checking a second time help? (ADR 0168)
+
+Open. Check signed quantities, lexical opposition, non-assertions and swapped links. Require source-addressed independent evidence of a disputed attachment. Test owner-specific clarifications. Measure against immediate order with the identical extraction.
+[Evidence](adr/0168-disputed-bindings.md)
+
+### Recover pre-action alternatives (ADR 0169)
+
+Open. Keep the scope quorum as a proposer and preserve the ordered request suppression. Replay early plans, typed refusals and operation addresses on fresh contrasts before attempting an activation. Keep open quorum withheld.
+[Evidence](adr/0169-historical-agreement.md)
+
+### Preserve mixed quantities across turns (ADR 0171)
+
+Open. The independently sealed 12-history layout challenge gave ten misses and two unresolved cases. Check implicit unit rates, separate observations and owners with equal totals. Track which lot an owner holds even after a later edit changes one quantity.
+[Evidence](adr/0171-early-evidence.md)
+
+## Open quantity, unit and person links before committing to a frame
+
+[ADR 0172](adr/0172-split-quantities.md) missed 19/19 fresh
+questions. Compare external syntax and learned attachment with
+immediate adjacency, keep all candidate noun addresses, handle
+modifiers and irrelevant turns. Let separate people have different
+levels of support. Replay direct ownership against exchange,
+denial, partial receipt, corrections and hypotheticals with the
+same names and numbers. A bound on search is no evidence of
+falsehood. Preserve assignments and corrections as separate tasks.
+
+**Partial.** [ADR 0173](adr/0173-attachment.md) preserved
+attachment alternatives. Resolve the repeated unit “box” by its
+actual role in the rate, and compare noun links on irrelevant digits.
+The current classifier is conditional on a count being present.
+Use independent action and factuality proposals before answering.
+
+[The ownership comparison](adr/0174-ownership-evidence.md)
+exposed a missing conversion path. Compare zero, one and two
+converted quantities on identical participant evidence. Retain
+the incorrect second owner “We” as a regression test. Recover
+the aliases before any replacement. Test action changes separately.
+
+**Partial.** [ADR 0175](adr/0175-quantity-routes.md) exercised
+all three conversion patterns. Keep compound units grounded
+in both question and source. Compare whole spans against the
+single noun, a common substring and a grammatical proposal.
+Check incompatible modifiers and changes to a single source.
+The 11 strict local versus four reviewed answers also require
+a fresh authority test before any default decision.
+
+**Partial.** [ADR 0177](adr/0177-unit-expressions.md) kept the
+complete expression as an alternative. Measure the modifier on
+the rate base too. Test conflicting units without separate
+negative sentences. First compare role-bearing claims with
+incidental mentions, true contradictions and changed assignments.
+Keep filtered shared text as a fixed experimental control.
+
+**Partial.** [ADR 0178](adr/0178-mention-claims.md) recovered
+18/28 with shared text on the opened unit histories and 12/20
+on fresh ones. A coordinated introduction can still carry an
+assignment. Keep the earlier equal-value successes and protect
+the “respectively” counterexample. Measure how many complete
+conflicts actually reach the decision, with caps held fixed.
+Two new pairs also lost to function words acting as lot names.
+
+**Partial.** [Two reports](adr/0180-source-pairs.md) exposed
+eight older conflicts, but only one of eight new histories
+with identical totals yielded two strict readings. Recover
+elliptical references under an explicit completeness assumption.
+Protect the alternatives when totals match. Require evidence
+before acting on a denial or correction and recheck who owns
+each item on the next turn.

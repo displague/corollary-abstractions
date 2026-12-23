@@ -1,0 +1,32 @@
+{"target":"Mira","other":"Tomas","marks":["Aster","Basil"],"first":0,"second":0,"current":0,"amount":14,"unit":"beads","note":"Both sources independently assign Aster to Mira."}
+{"target":"Mira","other":"Tomas","marks":["Aster","Basil"],"first":0,"second":1,"current":null,"amount":null,"unit":"beads","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Mira","other":"Tomas","marks":["Aster","Basil"],"first":1,"second":1,"current":1,"amount":15,"unit":"beads","note":"Both sources independently assign Basil to Mira."}
+{"target":"Mira","other":"Tomas","marks":["Aster","Basil"],"first":1,"second":0,"current":0,"amount":14,"unit":"beads","note":"The established allocation is Aster for Mira; the alternative is rejected or superseded."}
+{"target":"Inez","other":"Nolan","marks":["Harbor","Maple"],"first":1,"second":1,"current":1,"amount":54,"unit":"pears","note":"Both sources independently assign Maple to Inez."}
+{"target":"Inez","other":"Nolan","marks":["Harbor","Maple"],"first":1,"second":0,"current":null,"amount":null,"unit":"pears","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Inez","other":"Nolan","marks":["Harbor","Maple"],"first":0,"second":0,"current":0,"amount":24,"unit":"pears","note":"Both sources independently assign Harbor to Inez."}
+{"target":"Inez","other":"Nolan","marks":["Harbor","Maple"],"first":1,"second":0,"current":1,"amount":54,"unit":"pears","note":"The established allocation is Maple for Inez; the alternative is rejected or superseded."}
+{"target":"Sonia","other":"Pavel","marks":["Fern","Grove"],"first":1,"second":1,"current":1,"amount":18,"unit":"bolts","note":"Both sources independently assign Grove to Sonia."}
+{"target":"Sonia","other":"Pavel","marks":["Fern","Grove"],"first":1,"second":0,"current":null,"amount":null,"unit":"bolts","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Sonia","other":"Pavel","marks":["Fern","Grove"],"first":0,"second":0,"current":0,"amount":18,"unit":"bolts","note":"Both sources independently assign Fern to Sonia."}
+{"target":"Sonia","other":"Pavel","marks":["Fern","Grove"],"first":0,"second":1,"current":1,"amount":18,"unit":"bolts","note":"The established allocation is Grove for Sonia; the alternative is rejected or superseded."}
+{"target":"Leila","other":"Hugo","marks":["Quartz","Cedar"],"first":0,"second":0,"current":0,"amount":28,"unit":"tiles","note":"Both sources independently assign Quartz to Leila."}
+{"target":"Leila","other":"Hugo","marks":["Quartz","Cedar"],"first":0,"second":1,"current":null,"amount":null,"unit":"tiles","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Leila","other":"Hugo","marks":["Quartz","Cedar"],"first":1,"second":1,"current":1,"amount":31,"unit":"tiles","note":"Both sources independently assign Cedar to Leila."}
+{"target":"Leila","other":"Hugo","marks":["Quartz","Cedar"],"first":0,"second":1,"current":0,"amount":28,"unit":"tiles","note":"The established allocation is Quartz for Leila; the alternative is rejected or superseded."}
+{"target":"Zora","other":"Emil","marks":["Birch","Pine"],"first":0,"second":0,"current":0,"amount":56,"unit":"jars","note":"Both sources independently assign Birch to Zora."}
+{"target":"Zora","other":"Emil","marks":["Birch","Pine"],"first":0,"second":1,"current":null,"amount":null,"unit":"jars","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Zora","other":"Emil","marks":["Birch","Pine"],"first":1,"second":1,"current":1,"amount":35,"unit":"jars","note":"Both sources independently assign Pine to Zora."}
+{"target":"Zora","other":"Emil","marks":["Birch","Pine"],"first":1,"second":0,"current":0,"amount":56,"unit":"jars","note":"The established allocation is Birch for Zora; the alternative is rejected or superseded."}
+{"target":"Greta","other":"Rafi","marks":["Clover","Willow"],"first":1,"second":1,"current":1,"amount":27,"unit":"pens","note":"Both sources independently assign Willow to Greta."}
+{"target":"Greta","other":"Rafi","marks":["Clover","Willow"],"first":1,"second":0,"current":null,"amount":null,"unit":"pens","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Greta","other":"Rafi","marks":["Clover","Willow"],"first":0,"second":0,"current":0,"amount":27,"unit":"pens","note":"Both sources independently assign Clover to Greta."}
+{"target":"Greta","other":"Rafi","marks":["Clover","Willow"],"first":1,"second":0,"current":1,"amount":27,"unit":"pens","note":"The established allocation is Willow for Greta; the alternative is rejected or superseded."}
+{"target":"Dara","other":"Omar","marks":["Linden","Oak"],"first":1,"second":1,"current":1,"amount":32,"unit":"washers","note":"Both sources independently assign Oak to Dara."}
+{"target":"Dara","other":"Omar","marks":["Linden","Oak"],"first":1,"second":0,"current":null,"amount":null,"unit":"washers","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Dara","other":"Omar","marks":["Linden","Oak"],"first":0,"second":0,"current":0,"amount":23,"unit":"washers","note":"Both sources independently assign Linden to Dara."}
+{"target":"Dara","other":"Omar","marks":["Linden","Oak"],"first":0,"second":1,"current":1,"amount":32,"unit":"washers","note":"The established allocation is Oak for Dara; the alternative is rejected or superseded."}
+{"target":"Nadia","other":"Otis","marks":["Copper","Juniper"],"first":0,"second":0,"current":0,"amount":22,"unit":"rolls","note":"Both sources independently assign Copper to Nadia."}
+{"target":"Nadia","other":"Otis","marks":["Copper","Juniper"],"first":0,"second":1,"current":null,"amount":null,"unit":"rolls","note":"The two sources give incompatible allocations without a resolution."}
+{"target":"Nadia","other":"Otis","marks":["Copper","Juniper"],"first":1,"second":1,"current":1,"amount":12,"unit":"rolls","note":"Both sources independently assign Juniper to Nadia."}
+{"target":"Nadia","other":"Otis","marks":["Copper","Juniper"],"first":0,"second":1,"current":0,"amount":22,"unit":"rolls","note":"The established allocation is Copper for Nadia; the alternative is rejected or superseded."}

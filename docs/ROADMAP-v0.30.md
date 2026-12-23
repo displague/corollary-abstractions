@@ -3,7 +3,15 @@
 [Release](RELEASE-v0.29.0.md) · [Audit](TRIAGE-v0.29.md) ·
 [Design](DESIGN-did-the-lesson-matter.md) · [Review receipt](../reports/design-direction-v0.30.json)
 
-Keep one [chat](../chat.py) and one [evaluation](../evaluate.py).
+Build the [shared Rust adjudicator](OPERATING-PLAN.md) first.
+Use the lesson histories for its first workload. Preserve the v0.28
+composition as a fixed contender. Keep one [chat](../chat.py) and
+one [evaluation](../evaluate.py).
+
+**Historical replay complete.** [Six configurations](adr/0169-historical-agreement.md)
+now have independent receipts and frozen typed answers. Even six
+matching answers gave ten wrong language results. Restore the
+alternatives suppressed before selecting an action.
 The unit of progress is a conversation a person can finish.
 Start at [the evidence](CAPABILITIES.md). Of 1,250 public language
 questions the default got 17 right, the composed experiment 328
@@ -12,6 +20,16 @@ in the first two systems. On new matched assignments the latest
 reader got no complete pair through chat. Keep that loss visible.
 
 ## 1. Follow a word to the right owner
+
+**Construction complete.** [ADR 0166](adr/0166-lesson-use.md)
+froze eight situations and 192 distinct histories. Two independent
+readers agreed with the keyed implications on every history.
+The resulting labels are sealed separately from the capture path.
+**Diagnostic complete.** Zero correct numbers of 160 in each of
+22 assemblies. Across the six frozen vocabularies 24 of 32
+opposite-meaning pairs collided. History-wide repeated IDs
+separate all 32. Preserve the raw occurrences and test structural
+links before fitting another reader.
 
 **Prerequisite for §2.** Before fitting anything else, establish
 what can reach an answer. Keep original spans and local identities
@@ -44,6 +62,19 @@ assumption. Count a quantity stored under a denial as an error
 even if no answer reveals it. No live write privileges follow.
 
 ## 2. Test a lesson inside a conversation
+
+**First open comparison complete.** [ADR 0168](adr/0168-disputed-bindings.md)
+got 140/160 with the shared Rust adjudicator. Immediate monotone
+pairing tied every answer with fewer checks. Zero explained groups
+once the question must concern the right owner. No live activation.
+Next require evidence capable of distinguishing reversed links.
+
+**Early role scores measured.** [ADR 0171](adr/0171-early-evidence.md)
+found all 160 numbers when the neural tagger broke ties. The length
+control tied it. External grammar identified 24 of 32 relevant
+questions. All arms missed ten new answerable questions spanning
+separate messages and mixed units. Preserve transfers and individual
+occurrences across those messages before collecting new authors.
 
 **Design only.** [Did my lesson change the answer?](DESIGN-did-the-lesson-matter.md)
 is the next test of §1. Teach two new names for colored marks.
@@ -151,3 +182,49 @@ formal encoding establishes a better conversation.
 source-family audit, older parks and their triggers. Record
 results in [analysis](../experiments/ANALYSIS.md), surprises in
 [discoveries](DISCOVERIES.md) and actual integration in the inventory.
+
+## Split measurements and ownership
+
+[ADR 0172](adr/0172-split-quantities.md) recovered seven of ten
+open answers including both alias and equal-value reversals.
+None of 19 answerable questions survived on 24 fresh histories.
+Reopen number attachment and scope before proposing another
+whole-session contender. Measure the unchanged assemblies too.
+
+[The train-only attachment study](adr/0173-attachment.md)
+linked 72/72 numbers on the 24 opened misses and recovered
+22/24 full unit links. Keep its ten checkpoints separate from
+the v0.29 cut. The next hurdle is binding actions and authority.
+
+[Ownership evidence](adr/0174-ownership-evidence.md) recovered
+nine of 19 on those opened cases but none of 28 on fresh ones.
+The graph silently required a direct amount. Let every amount
+find its own conversion path. Retain the more conservative
+decision, the earlier alias reader and both inquiry panels.
+
+[Separate unit paths](adr/0175-quantity-routes.md) recovered
+4/30 strict answers on fresh histories and two complete pairs.
+Five more correct numbers lost part of the requested unit.
+Keep the decision outside chat. Test full referring expressions
+and distinguish current from proposed assignments.
+
+[Full units](adr/0177-unit-expressions.md) recovered five earlier
+fragments with shared text. All 32 new cases went to clarification
+in the primary. Preserve the control that gave 20 strict answers
+and test whether grammatical role evidence can distinguish an
+introductory list from a competing assignment.
+
+[Reviewing ownership claims](adr/0178-mention-claims.md)
+gave 12/20 strict answers on fresh histories and preserved
+zero wrong answers there. The direct check tied the bounded
+request. Filtering got 16 but still failed on earlier conflicts.
+All ten new conflicts hit the proposal limit. Test whether
+the reader can distinguish opposing claims from repetitions
+before the frame limit. Keep conditional output outside chat.
+
+[Comparing two reports](adr/0180-source-pairs.md) before
+the full assignment product found eight of the ten older
+oppositions. It reconstructed both readings on 18/32 new
+histories. Six of ten proposed questions ignored an existing
+resolution. Test scope and source authority independently of
+word order, with the conditional readings frozen.

@@ -1,0 +1,66 @@
+[
+  {
+    "people": ["Tavren", "Ressa"],
+    "marks": ["striped", "dotted"],
+    "aliases": ["zovik", "vempel"],
+    "rate": [4, 7],
+    "units": ["sacks", "trays"],
+    "amounts": [8, 12],
+    "rate_text": "At the bakery, every 4 sacks of flour makes exactly 7 trays of rolls.",
+    "marks_text": "The striped batch uses 8 sacks and the dotted batch uses 12 sacks.",
+    "alias_text": "Tavren is baking the zovik batch, and Ressa has the vempel batch.",
+    "direct_text": "Tavren is baking the striped batch, and Ressa has the dotted batch.",
+    "questions": [
+      "How many trays will Tavren make?",
+      "How many trays will Ressa make?"
+    ]
+  },
+  {
+    "people": ["Torel", "Rinna"],
+    "marks": ["smooth", "rough"],
+    "aliases": ["veylo", "zunef"],
+    "rate": [5, 3],
+    "units": ["spools", "scarves"],
+    "amounts": [10, 20],
+    "rate_text": "The workshop makes exactly 3 scarves from every 5 spools of yarn.",
+    "marks_text": "We've got 10 spools in the rough bin and 20 spools in the smooth bin.",
+    "alias_text": "The zunef bin is Rinna's and the veylo bin is Torel's.",
+    "direct_text": "The rough bin is Rinna's and the smooth bin is Torel's.",
+    "questions": [
+      "How many scarves can Torel make?",
+      "How many scarves can Rinna make?"
+    ]
+  },
+  {
+    "people": ["Rulon", "Tamis"],
+    "marks": ["clipped", "folded"],
+    "aliases": ["zafim", "vurid"],
+    "rate": [6, 5],
+    "units": ["minutes", "points"],
+    "amounts": [18, 24],
+    "rate_text": "For every 6 minutes on the exercise bike, the challenge awards exactly 5 points.",
+    "marks_text": "Logged on the clipped card are 18 minutes, compared with 24 minutes on the folded card.",
+    "alias_text": "Rulon took the vurid card while Tamis took the zafim card.",
+    "direct_text": "Rulon took the folded card while Tamis took the clipped card.",
+    "questions": [
+      "How many points did Rulon earn?",
+      "How many points did Tamis earn?"
+    ]
+  },
+  {
+    "people": ["Rivena", "Telmo"],
+    "marks": ["silver", "white"],
+    "aliases": ["vezat", "zorup"],
+    "rate": [9, 4],
+    "units": ["cans", "vouchers"],
+    "amounts": [18, 27],
+    "rate_text": "The recycling drive hands out exactly 4 vouchers for every 9 cans collected.",
+    "marks_text": "In the white bag there are 18 cans, with another 27 cans in the silver bag.",
+    "alias_text": "Telmo brought the vezat bag and Rivena brought the zorup bag.",
+    "direct_text": "Telmo brought the silver bag and Rivena brought the white bag.",
+    "questions": [
+      "How many vouchers will Rivena receive?",
+      "How many vouchers will Telmo receive?"
+    ]
+  }
+]

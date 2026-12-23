@@ -1,0 +1,15 @@
+{
+  "order": "Each row follows the two questions in the corresponding situation. Direct uses mapping A in every condition.",
+  "a": [
+    {"A": [10, 20], "B": [20, 10]},
+    {"A": [21, 14], "B": [14, 21]},
+    {"A": [10, 6], "B": [6, 10]},
+    {"A": [18, 27], "B": [27, 18]}
+  ],
+  "b": [
+    {"A": [14, 21], "B": [21, 14]},
+    {"A": [12, 6], "B": [6, 12]},
+    {"A": [20, 15], "B": [15, 20]},
+    {"A": [8, 12], "B": [12, 8]}
+  ]
+}

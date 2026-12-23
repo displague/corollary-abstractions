@@ -347,7 +347,59 @@ def main():
     if args.saved:
         print("Saved research results. No live evaluation.", file=sys.stderr)
     report = saved(assignments=True) if args.saved else measure(args.reverse, assignments=True)
+    # Preserve the original assembly digest and fixed historical replay order.
+    import contender_replay
+    import historical_agreement
+    if args.saved:
+        prior, history = contender_replay.saved(), historical_agreement.saved()
+    else:
+        prior, history = historical_agreement.measure()
+    report["historical_agreement"] = history
+    report["prior_contender"] = prior
+    import lesson_replay
+    report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
+    import lesson_decisions
+    report["decisions"] = lesson_decisions.saved() if args.saved else lesson_decisions.measure(args.reverse)
+    import role_suggestions
+    report["early_roles"] = role_suggestions.saved() if args.saved else role_suggestions.measure()
+    import mixed_checks
+    report["split_measurements"] = mixed_checks.saved() if args.saved else mixed_checks.measure()
+    import attachment_evaluation
+    report["unit_heads"] = attachment_evaluation.saved() if args.saved else attachment_evaluation.measure()
+    import action_study
+    report["ownership_evidence"] = action_study.saved() if args.saved else action_study.measure()
+    import route_study
+    report["quantity_routes"] = route_study.run(report["ownership_evidence"], saved=args.saved)
+    import expression_study
+    report["unit_expressions"] = expression_study.run(
+        report["ownership_evidence"], report["quantity_routes"], saved=args.saved)
+    import claim_study
+    report["ownership_claims"] = claim_study.run(
+        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
+        saved=args.saved)
+    import report_pair_study
+    report["report_pairs"] = report_pair_study.run(
+        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
+        report["ownership_claims"], saved=args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
         display(report)
+        row = prior["evidence"]["comparison"]
+        overlap = row["language_coverage"]["common"]
+        print("\nFixed experimental contenders, public language only")
+        for key, name in (("old", "v0.28"), ("new", "Composed")):
+            print(f'{name:12} {tally(row[key]["language"])}')
+        print(f'On {overlap["scored"]} jointly scored rows, errors changed '
+              f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')
+        lesson_replay.display(report["lessons"])
+        lesson_decisions.display(report["decisions"])
+        historical_agreement.display(history)
+        role_suggestions.display(report["early_roles"])
+        mixed_checks.display(report["split_measurements"])
+        attachment_evaluation.display(report["unit_heads"])
+        action_study.display(report["ownership_evidence"])
+        route_study.display(report["quantity_routes"])
+        expression_study.display(report["unit_expressions"])
+        claim_study.display(report["ownership_claims"])
+        report_pair_study.display(report["report_pairs"])

@@ -3649,3 +3649,78 @@ on correct answers with at most as many wrong offers. On two corrections
 all three solved and the dedicated rule declined, the transferred
 symbolic reader also succeeded. This comparison supplies no general
 ranking without specifying how much an incorrect offer costs.
+
+### Anonymous labels need continuity (ADR 0166)
+
+[Opposite definitions](adr/0166-lesson-use.md) differ in all 32
+alias comparisons under a single history-wide identity table.
+Restart the same table for each teaching turn and the definitions
+collide in isolation. The missing information is in how the earlier
+labels recur in later observations. Keep the text and its offsets.
+
+### Order explained the apparent gain (ADR 0168)
+
+With sorted occurrences and absolute distances, monotone alignment always minimizes the total. A heuristic that checks disjoint local groups cannot select a crossing. Keep positional controls even after a 140-answer gain.
+[Evidence](adr/0168-disputed-bindings.md)
+
+### Related outputs share failure modes (ADR 0169)
+
+Ten wrong answers survived six-way agreement on 174 public language rows. More related votes cannot establish a premise. The masked proposals have to be examined earlier.
+[Evidence](adr/0169-historical-agreement.md)
+
+### A proper noun score is a proposal (ADR 0171)
+
+One turn containing a sentence-initial pronoun and two other capitalized words accounted for 20 answers recovered by both neural filtering and token length. The eight open situations cannot establish a neural improvement.
+[Evidence](adr/0171-early-evidence.md)
+
+## An exact conversion can hide a reversal
+
+[The split-unit experiment](adr/0172-split-quantities.md) checked
+32,768 executions and 28 history edits. Reversing the meaning
+of an exchange without changing mention order fooled every
+structural check. On 24 independent histories 12 stopped before
+the unit check, eight more failed there and four failed on people.
+Retain the losses as explicit tests for earlier proposals.
+
+## A learned noun link helps when a modifier intervenes
+
+[ADR 0173](adr/0173-attachment.md) gained 65 and lost 13 links
+over distance across document folds. It disambiguated “3 sleeves
+of filters” but two occurrences of “box” still tied. Keep these
+results separate from ownership and authorization to answer.
+
+[An infinitive mistaken for an event](adr/0174-ownership-evidence.md).
+One “to” tagged as a verbal typo among 5,137 examples supplied
+spurious support for two planned actions. Requiring a majority
+removed that error. On 32 independently authored histories,
+the assumption that one amount already had the requested unit
+prevented every owner comparison.
+
+[Thirty-one wax](adr/0175-quantity-routes.md). A number can
+follow the right owner and still lose the counted object.
+Reconsidering a tied interpretation recovered a correct total
+for sample vials but left the unit as “sample”. Exact arithmetic
+cannot supply the missing noun.
+
+[Two people in an introduction](adr/0177-unit-expressions.md).
+A reader can know the exact expression “brass washers” and
+still treat a list of people and lots as a competing assignment.
+The neural fits improved on held-out grammatical links overall
+but missed more links containing an unseen word.
+
+### An entire conflict test can stop at a search limit
+
+The [ownership check](adr/0178-mention-claims.md) gave 24 and
+42 candles for opposite assignments and declined every unresolved
+question. Each of ten explicitly conflicting histories nevertheless
+exhausted the proposal budget. A refusal can protect the answer
+without demonstrating recognition of a conflict. Applying the same
+evidence directly tied a single request on every scored history.
+
+### Six of ten questions asked for a resolution already given
+
+[Two reported allocations](adr/0180-source-pairs.md) can differ
+because the user explains what was ruled out. The Rust reader
+matched both descriptions and their calculations on 18/32
+histories. A question triggered on every difference would have
+caught four real disputes and asked six unnecessary questions.
