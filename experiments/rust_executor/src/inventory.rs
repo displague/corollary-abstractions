@@ -1,5 +1,6 @@
 //! One inventory_reader.Reader forward pass and an optional guarded panel.
 
+pub mod inquiry;
 pub mod panel;
 
 use crate::quantity::Cursor;
@@ -69,7 +70,16 @@ fn convolve<const C: usize>(
     Some(output)
 }
 
-fn forward(w: &Weights, x: &Input) -> Option<Scores> {
+fn heads(
+    w: &Weights,
+    x: &Input,
+    logits: Option<&mut [[f32; 4]; WIDTH]>,
+) -> Option<([f32; 2], usize)> {
+    let body = if logits.is_some() {
+        &w.body[..]
+    } else {
+        &w.body[..BODY - 4 * (HIDDEN + 1)]
+    };
     let rows = w.rows as usize;
     let n = x.ids.iter().position(|&i| i == 0).unwrap_or(WIDTH);
     if !(3..=ROWS).contains(&rows)
@@ -79,35 +89,43 @@ fn forward(w: &Weights, x: &Input) -> Option<Scores> {
         || !w.embedding[..rows]
             .iter()
             .flatten()
-            .chain(&w.body)
+            .chain(body)
             .all(|v| v.abs() <= 64.)
         || w.embedding[rows..].iter().flatten().any(|&v| v != 0.)
     {
         return None;
     }
     let words = x.ids.map(|id| w.embedding[id as usize]);
-    let mut cursor = Cursor(&w.body);
+    let mut cursor = Cursor(body);
     let mut h = convolve(&mut cursor, &words, n, 1, None)?;
     for d in [1, 2] {
         h = convolve(&mut cursor, &h, n, d, Some(&h))?;
     }
     let good = cursor.layer::<HIDDEN, 2>()?;
-    let tags = cursor.layer::<HIDDEN, 4>()?;
     let mut pooled = [0f32; HIDDEN];
     for row in &h[..n] {
         for (v, &x) in pooled.iter_mut().zip(row) {
             *v = v.max(x);
         }
     }
-    // All inactive rows are zero and receive the tag bias.
-    let mut logits = [tags.run(&[0.; HIDDEN]); WIDTH];
-    for (dst, row) in logits[..n].iter_mut().zip(&h) {
-        *dst = tags.run(row);
+    if let Some(out) = logits {
+        let tags = cursor.layer::<HIDDEN, 4>()?;
+        // All inactive rows are zero and receive the tag bias.
+        out[n..].fill(tags.run(&[0.; HIDDEN]));
+        for (dst, row) in out[..n].iter_mut().zip(&h) {
+            *dst = tags.run(row);
+        }
     }
-    cursor.0.is_empty().then(|| Scores {
+    cursor.0.is_empty().then(|| (good.run(&pooled), n))
+}
+
+fn forward(w: &Weights, x: &Input) -> Option<Scores> {
+    let mut tags = [[0.; 4]; WIDTH];
+    let (good, _) = heads(w, x, Some(&mut tags))?;
+    Some(Scores {
         status: 0,
-        good: good.run(&pooled),
-        tags: logits,
+        good,
+        tags,
     })
 }
 

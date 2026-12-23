@@ -52,3 +52,29 @@ Predict faster replies but fewer correct answers than numeric Qwen.
 The new gate will be compared to explicitly typed CPU Torch using
 guarded native votes. Predict parity, lower isolated warm median
 and less than 15% whole-session savings. No automatic promotion.
+
+### Extra comparison before fitting
+
+Primary `ordered` uses generated lessons. `bag` sorts each side,
+`anonymous` disables shared name indicators. Also fit `auxiliary`
+with a separate EWT train task, recognizing annotated direct
+questions against length-matched sentences without that annotation.
+Strip punctuation on this task. Absence of a question annotation
+cannot establish a factual assertion. Use the same synthetic rows
+and lexical mapping across fits. Expect at least one more correctly
+withheld inquiry with auxiliary training on fresh data. Count
+overlapping templates and contradictory representations as a
+ceiling check. Keep every seed independently.
+
+### Pre-evaluation corrections
+
+An audit of the draft training data found that name overlap
+mostly accompanied supported reports and disabling the feature
+changed vocabulary size. Before any evaluation, replace these
+drafts with paired distractor names, sometimes repeat an
+incidental name on both sides, and reserve every feature marker
+in every vocabulary. Share the same initial parameters at each
+seed. The `auxiliary` fit gets more updates. Compare it also to
+`shuffled`, flipping the auxiliary labels in a seeded random
+subset of length-matched pairs with all else fixed. Add distinct
+echo-only and new-digit-only controls.
