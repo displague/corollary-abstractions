@@ -1684,3 +1684,116 @@ fn distinguish_interruption_from_reopening_a_portion() {
         assert_ne!(chat.reply(request).unwrap().kind, Kind::Answer);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn request_counts_and_activity_objects_keep_independent_addresses() {
+    let (r, p) = resources();
+    let turns = [
+        "I'm baking cookies.",
+        "It calls for 3 eggs for every dozen cookies.",
+        "How many eggs do I need for 64 cookies?",
+        "How many eggs will I need for my twelve cookies?",
+        "How many eggs do I need?",
+    ];
+    let mut session = Session::new(&r, &p);
+    for (i, u) in turns.iter().enumerate() {
+        let reply = session.reply(u).unwrap();
+        if i < 2 {
+            assert_ne!(reply.kind, Kind::Answer);
+            continue;
+        }
+        assert!(reply.temporary);
+        assert!(reply.text.contains("requested quantity"));
+        let e = reply.estimate.unwrap();
+        assert_eq!(e.batch.arc.object.turn, 0);
+        assert_eq!(e.batch.arc.object.text(&turns), Some("cookies"));
+        assert_eq!(e.requirements.input.amount.turn, 1);
+        assert_eq!(e.batch.amount.turn, 2);
+        assert_ne!(e.batch.unit, e.batch.arc.object);
+        let app = e.requirements.application.unwrap();
+        assert_eq!(app.amount.turn, if i == 3 { 3 } else { 2 });
+        assert_eq!(
+            app.amount.text(&turns),
+            Some(if i == 3 { "twelve" } else { "64" })
+        );
+        assert_eq!(app.unit.text(&turns), Some("cookies"));
+        assert_eq!(app.value, if i == 3 { 3 } else { 16 });
+        if i == 3 {
+            assert!(
+                reply
+                    .numerals
+                    .iter()
+                    .any(|(s, n, _)| *s == app.amount && *n == 12)
+            );
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn an_unfilled_input_is_not_a_license_to_multiply() {
+    let (r, p) = resources();
+    let start =
+        "I am making bags. It requires 3 buttons for every 6 bags. How many buttons do I need?";
+    for (response, supported) in [
+        ("48 bags.", true),
+        ("48 cakes.", false),
+        ("48 buttons.", false),
+        ("48.", false),
+        ("48 bags?", false),
+        ("48 more bags.", false),
+        ("48 bags and 12 boxes.", false),
+    ] {
+        let mut chat = Session::new(&r, &p);
+        let question = chat.reply(start).unwrap();
+        assert_eq!(question.kind, Kind::Clarify);
+        assert!(question.text.contains("bags"));
+        assert!(question.terms.unwrap().application.is_none());
+        let answer = chat.reply(response).unwrap();
+        assert_eq!(answer.kind == Kind::Answer, supported, "{response}");
+        if supported {
+            assert!(!answer.temporary);
+            let e = answer.estimate.unwrap();
+            assert_eq!(e.requested.unwrap().turn, 0);
+            assert_eq!(e.batch.amount.turn, 1);
+            assert_eq!(e.requirements.application.unwrap().value, 24);
+        }
+        assert_eq!(
+            chat.reply("How many buttons do I need?").unwrap().kind == Kind::Answer,
+            supported
+        );
+    }
+    let mut chat = Session::new(&r, &p);
+    chat.reply(start).unwrap();
+    chat.reply("I was wrong about the amount.").unwrap();
+    assert_ne!(chat.reply("48 bags.").unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn the_requested_process_and_both_units_constrain_the_quantity() {
+    let (r, p) = resources();
+    let whole = "I make felt birds. I use 15 buttons for every 5 birds. How many buttons do I need to make 40 birds?";
+    let mut chat = Session::new(&r, &p);
+    let ok = chat.reply(whole).unwrap().estimate.unwrap();
+    assert_eq!(ok.batch.arc.object.text(&[whole]), Some("felt birds"));
+    assert_eq!(ok.batch.unit.text(&[whole]), Some("birds"));
+    assert_eq!(ok.requirements.application.unwrap().value, 120);
+    for change in [
+        whole.replace("to make", "to sell"),
+        whole.replace("to make", "to bake"),
+        whole.replace("to make", "for"),
+        whole.replace("do I", "do you"),
+        whole.replace("40 birds", "40 eggs"),
+        whole.replace("40 birds", "40 other birds"),
+        whole.replace("40 birds", "40 birds and 10 ducks"),
+        whole.replace("I use", "They use"),
+        whole.replace("I use", "I might use"),
+        whole.replace("I make", "I don't make"),
+        whole.replace("many buttons", "many birds"),
+    ] {
+        let mut chat = Session::new(&r, &p);
+        assert_ne!(chat.reply(&change).unwrap().kind, Kind::Answer, "{change}");
+    }
+}

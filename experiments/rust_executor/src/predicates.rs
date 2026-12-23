@@ -24,6 +24,9 @@ pub(crate) const REQUIRE: &[u32] = &[2634015];
 pub(crate) const ACTIVITY: &[u32] = &[
     1620211, 1624592, 1656555, 1667644, 1668067, 407168, 1485079, 1660471,
 ];
+// Putting material into service for a purpose (OEWN 2025). Unlike
+// necessity, this can support an observed usage ratio only.
+pub(crate) const EMPLOY: &[u32] = &[1161188];
 // Personal need supplies an independent lexical check on ambiguous
 // material predicates, which also include interrogative and speech acts.
 const PERSONAL_NEED: &[u32] = &[1191258];
@@ -174,6 +177,7 @@ impl Predicates {
                     ASSUME,
                     DESIRE,
                     PERSONAL_NEED,
+                    EMPLOY,
                     REVOKE,
                     REPORT,
                     DISAGREE,

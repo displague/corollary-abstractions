@@ -16,6 +16,7 @@ enum Role {
     Modal,
     PassiveVerb,
     Infinitive,
+    InfinitiveMarker,
     Present,
 }
 
@@ -33,6 +34,7 @@ impl Usage {
                 .or_insert(line);
         };
         match (f[3], f[7]) {
+            ("PART", "mark") if f[4] == "TO" => add(Role::InfinitiveMarker),
             ("NUM", "nummod") if has("NumType=Card") => add(Role::Cardinal),
             ("PRON", "nsubj") if has("Case=Nom") => {
                 if has("Person=1") && has("Number=Sing") {
@@ -111,6 +113,57 @@ pub struct Estimate {
     pub cardinals: Vec<(Span, u64, u32)>,
     pub request_verb: Option<Witness>,
     pub revisions: usize,
+}
+
+/// Keep the activity object separate from a later unit mention,
+/// even when they have the same spelling.
+#[derive(Clone, Debug)]
+struct Activity {
+    subject: Span,
+    arc: ObjectArc,
+    lines: Vec<usize>,
+    assumption: Option<Witness>,
+}
+
+#[derive(Clone, Debug)]
+struct Count {
+    amount: Span,
+    value: u64,
+    unit: Span,
+}
+
+impl Activity {
+    fn bind(self, count: Count) -> Quantity {
+        Quantity {
+            subject: self.subject,
+            amount: count.amount,
+            value: count.value,
+            unit: count.unit,
+            arc: self.arc,
+            lines: self.lines,
+            assumption: self.assumption,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Request {
+    requested: Span,
+    person: Span,
+    portion: bool,
+    verb: Witness,
+    proof: Vec<(Span, usize)>,
+    input: Option<Count>,
+    purpose: Option<Witness>,
+}
+
+#[derive(Clone, Debug)]
+struct Frame {
+    activity: Activity,
+    requirements: Terms,
+    alternatives: Vec<ObjectArc>,
+    evidence: Vec<(Span, usize)>,
+    cardinals: Vec<(Span, u64, u32)>,
 }
 
 struct Clause<'a> {
@@ -208,7 +261,23 @@ impl<'a> Clause<'a> {
             logits,
         })
     }
-    fn quantity(&self, assumed: bool) -> Option<Quantity> {
+    fn count(&self, words: &[Token], expected: Span) -> Option<Count> {
+        let (amount, unit) = words.split_first()?;
+        let unit = extent(unit)?;
+        if !amount.digit
+            || !same(unit, expected, self.turns)
+            || words.iter().any(|t| self.r.usage(t).caution_line.is_some())
+        {
+            return None;
+        }
+        Some(Count {
+            amount: amount.span,
+            value: amount.key.parse::<u64>().ok().filter(|v| *v > 0)?,
+            unit,
+        })
+    }
+
+    fn activity(&self, assumed: bool, source: Option<Span>) -> Option<(Activity, Option<Count>)> {
         if self
             .words
             .iter()
@@ -216,12 +285,63 @@ impl<'a> Clause<'a> {
         {
             return None;
         }
-        let n = self.words.iter().position(|t| t.digit)?;
-        let (left, nominal) = self.words.split_at(n);
-        let (amount, unit) = nominal.split_first()?;
+        let number = self.words.iter().position(|t| t.digit);
+        // Anchor an unquantified object at the repeated denominator.
+        // Do not pick a plausible verb while skipping intervening words.
+        let offset = match number {
+            Some(i) => i,
+            None => {
+                let width = source?.text(self.turns)?.split_whitespace().count();
+                self.words.len().checked_sub(width)?
+            }
+        };
+        let (left, nominal) = self.words.split_at(offset);
         let mut support = Witnesses::default();
-        let unit = terms::nominal(unit, self.r, self.lex, &mut support)?;
-        let value = amount.key.parse::<u64>().ok().filter(|v| *v > 0)?;
+        let unit = terms::nominal(
+            &nominal[usize::from(number.is_some())..],
+            self.r,
+            self.lex,
+            &mut support,
+        )?;
+        if source.is_some_and(|s| !same(unit, s, self.turns)) {
+            return None;
+        }
+        let count = if number.is_some() {
+            Some(self.count(nominal, unit)?)
+        } else {
+            None
+        };
+        // A shortened head is only a proposal here. Require a noun
+        // sense for the extra modifier. The question must independently
+        // supply both the same predicate and an exact counted head.
+        let (left, object) = if number.is_none()
+            && nominal.len() == 1
+            && self.lex.sense(left.last()?, &[ACTIVITY]).is_none()
+        {
+            let (modifier, before) = left.split_last()?;
+            self.lex.noun(&modifier.key)?;
+            if self.r.usage(modifier).tags.is_some_and(|tags| {
+                tags.tags().keys().any(|tag| {
+                    !matches!(
+                        tag,
+                        crate::grammar::Upos::Noun
+                            | crate::grammar::Upos::Adj
+                            | crate::grammar::Upos::Verb
+                    )
+                })
+            }) {
+                return None;
+            }
+            (
+                before,
+                Span {
+                    start: modifier.span.start,
+                    ..unit
+                },
+            )
+        } else {
+            (left, unit)
+        };
         let (verb, subjects) = left.split_last()?;
         let (subject, lines, assumption, predicate) = if assumed {
             let [scope, subject] = subjects else {
@@ -263,20 +383,122 @@ impl<'a> Clause<'a> {
         };
         let mut lines = lines;
         lines.extend(support.lines);
-        Some(Quantity {
-            subject: subject.span,
-            amount: amount.span,
-            value,
-            unit,
-            arc: self.arc(predicate, unit)?,
-            lines,
-            assumption,
+        Some((
+            Activity {
+                subject: subject.span,
+                arc: self.arc(predicate, object)?,
+                lines,
+                assumption,
+            },
+            count,
+        ))
+    }
+    fn request(&self, terms: &Terms, activity: Witness) -> Option<Request> {
+        let q = self;
+        let [source, output] = terms.units?;
+        let (degree, rest) = q.words.split_first()?;
+        let (modifier, rest) = rest.split_first()?;
+        q.lex.lexical(&modifier.key, QUANTITY)?;
+        let mut proof = vec![
+            (degree.span, *q.r.cues.degrees.get(&degree.key)?),
+            (
+                modifier.span,
+                *q.r.cues.question_modifiers.get(&modifier.key)?,
+            ),
+        ];
+        let width = output.text(q.turns)?.split_whitespace().count();
+        let (words, tail) = rest.split_at_checked(width)?;
+        let requested = extent(words)?;
+        if !same(requested, output, q.turns) {
+            return None;
+        }
+        let mut input = None;
+        let mut purpose = None;
+        let (voice, complement) = tail.split_at_checked(3)?;
+        let [aux, subject, v] = voice else {
+            return None;
+        };
+        let (person, portion) = if let Some(subject_line) = q.credit(subject, Role::Speaker) {
+            let auxiliary =
+                q.r.cues
+                    .first_aux
+                    .get(&aux.key)
+                    .copied()
+                    .or_else(|| q.credit(aux, Role::Modal))?;
+            proof.extend([
+                (aux.span, auxiliary),
+                (subject.span, subject_line),
+                (v.span, q.credit(v, Role::Infinitive)?),
+            ]);
+            // A case relates the amount to the request. An infinitival
+            // complement must also identify the original activity.
+            if let Some((marker, object)) = complement.split_first() {
+                let counted = if let Some(line) = q.r.price(marker) {
+                    proof.push((marker.span, line));
+                    let (owner, rest) = object.split_first()?;
+                    if owner.digit {
+                        object
+                    } else {
+                        proof.push((owner.span, q.credit(owner, Role::PossessiveFirst)?));
+                        rest
+                    }
+                } else {
+                    let (event, object) = object.split_first()?;
+                    let predicate = q.lex.sense(event, &[ACTIVITY])?;
+                    if predicate.synset != activity.synset {
+                        return None;
+                    }
+                    purpose = Some(predicate);
+                    proof.extend([
+                        (marker.span, q.credit(marker, Role::InfinitiveMarker)?),
+                        (event.span, q.credit(event, Role::Infinitive)?),
+                    ]);
+                    object
+                };
+                input = Some(q.count(counted, source)?);
+            }
+            (subject, false)
+        } else {
+            let (prep, nominal) = complement.split_first()?;
+            let (owner, unit) = nominal.split_first()?;
+            if !same(extent(unit)?, source, q.turns) {
+                return None;
+            }
+            let (line, portion) = if let Some(l) = q.credit(owner, Role::PossessiveSecond) {
+                (l, true)
+            } else {
+                (q.credit(owner, Role::PossessiveFirst)?, false)
+            };
+            proof.extend([
+                (aux.span, q.credit(aux, Role::Modal)?),
+                (subject.span, q.credit(subject, Role::Passive)?),
+                (v.span, q.credit(v, Role::PassiveVerb)?),
+                (prep.span, q.r.price(prep)?),
+                (owner.span, line),
+            ]);
+            (owner, portion)
+        };
+        Some(Request {
+            requested,
+            person: person.span,
+            portion,
+            verb: q.lex.requirement(std::slice::from_ref(v))?,
+            proof,
+            input,
+            purpose,
         })
     }
+
     fn requirements(&self) -> Option<(Terms, Vec<ObjectArc>, Vec<(Span, usize)>)> {
         let at = self.words.iter().position(|w| w.digit)?;
         let (subject, predicate) = self.words[..at].split_first()?;
-        let witness = self.lex.requirement(predicate)?;
+        let witness = self.lex.requirement(predicate).or_else(|| {
+            let [v] = predicate else {
+                return None;
+            };
+            self.credit(subject, Role::Speaker)?;
+            self.lex.sense(v, &[crate::predicates::EMPLOY])
+        })?;
         let subject_line = if let Some(line) = self.credit(subject, Role::Referent) {
             self.r.cues.singular_verbs.get(&predicate.first()?.key)?;
             line
@@ -357,32 +579,42 @@ fn clauses<'a>(
     Some(result)
 }
 
-impl Estimate {
-    fn open(batch: &Clause<'_>, rate: &Clause<'_>) -> Option<Self> {
-        let mut cardinals = batch.cardinals.clone();
-        let mut initial = batch.evidence.clone();
-        let batch = batch.quantity(false)?;
+impl Frame {
+    fn open(batch: &Clause<'_>, rate: &Clause<'_>) -> Option<(Self, Option<Count>)> {
         let (requirements, alternatives, mut evidence) = rate.requirements()?;
-        if !same(batch.unit, requirements.units?[0], rate.turns) {
-            return None;
-        }
+        let (activity, count) = batch.activity(false, Some(requirements.units?[0]))?;
+        let mut cardinals = batch.cardinals.clone();
         evidence.extend_from_slice(&rate.evidence);
         cardinals.extend_from_slice(&rate.cardinals);
-        evidence.append(&mut initial);
-        Some(Self {
-            batch,
+        evidence.extend_from_slice(&batch.evidence);
+        Some((
+            Self {
+                activity,
+                requirements,
+                alternatives,
+                evidence,
+                cardinals,
+            },
+            count,
+        ))
+    }
+    fn bind(self, count: Count) -> Estimate {
+        Estimate {
+            batch: self.activity.bind(count),
             portion: None,
-            requirements,
-            alternatives,
+            requirements: self.requirements,
+            alternatives: self.alternatives,
             requested: None,
             selected: None,
-            evidence,
-            cardinals,
+            evidence: self.evidence,
+            cardinals: self.cardinals,
             request_verb: None,
             revisions: 0,
-        })
+        }
     }
+}
 
+impl Estimate {
     // A neural preference changes execution order only. An amount is
     // never a product just because its noun resembles a direct object.
     fn resolve(&mut self, requested: Span, turns: &[&str], budget: usize) -> Option<Span> {
@@ -448,63 +680,38 @@ impl Estimate {
         review.accepted
     }
 
-    fn request(&mut self, q: &Clause<'_>, budget: usize) -> Option<String> {
-        let turns = q.turns;
+    /// An explicitly requested size may stay in conversational focus.
+    /// It never establishes a fact about the size of the whole. A
+    /// count on the event itself shares the activity's object span,
+    /// even when a question ends the same turn.
+    fn requested_only(&self, turns: &[&str]) -> bool {
+        self.batch.unit != self.batch.arc.object
+            && turns[self.batch.amount.turn].trim_end().ends_with('?')
+    }
+
+    fn answer(&mut self, q: Request, turns: &[&str], budget: usize) -> Option<String> {
+        let Request {
+            requested,
+            person,
+            portion,
+            verb,
+            proof,
+            input,
+            purpose: _,
+        } = q;
         let [source, output] = self.requirements.units?;
-        let (degree, rest) = q.words.split_first()?;
-        let (modifier, rest) = rest.split_first()?;
-        q.lex.lexical(&modifier.key, QUANTITY)?;
-        let mut proof = vec![
-            (degree.span, *q.r.cues.degrees.get(&degree.key)?),
-            (
-                modifier.span,
-                *q.r.cues.question_modifiers.get(&modifier.key)?,
-            ),
-        ];
-        let width = output.text(turns)?.split_whitespace().count();
-        let (words, tail) = rest.split_at_checked(width)?;
-        let requested = extent(words)?;
         let object = self.resolve(requested, turns, budget)?;
-        let (predicate, person, portion) = if let [aux, subject, v] = tail {
-            proof.extend([
-                (aux.span, *q.r.cues.first_aux.get(&aux.key)?),
-                (subject.span, q.credit(subject, Role::Speaker)?),
-                (v.span, q.credit(v, Role::Infinitive)?),
-            ]);
-            (v, subject, false)
-        } else {
-            // The beneficiary of the requirement is specified by a
-            // possessive on the repeated input, not on the result.
-            let case = tail.iter().position(|t| q.r.price(t).is_some())?;
-            let (voice, reference) = tail.split_at(case);
-            let (prep, nominal) = reference.split_first()?;
-            let (owner, unit) = nominal.split_first()?;
-            if !same(extent(unit)?, source, turns) {
-                return None;
-            }
-            let (line, portion) = if let Some(l) = q.credit(owner, Role::PossessiveSecond) {
-                (l, true)
-            } else {
-                (q.credit(owner, Role::PossessiveFirst)?, false)
-            };
-            let [modal, aux, v] = voice else {
-                return None;
-            };
-            proof.extend([
-                (modal.span, q.credit(modal, Role::Modal)?),
-                (aux.span, q.credit(aux, Role::Passive)?),
-                (v.span, q.credit(v, Role::PassiveVerb)?),
-                (prep.span, q.r.price(prep)?),
-                (owner.span, line),
-            ]);
-            (v, owner, portion)
-        };
-        let verb = q.lex.requirement(std::slice::from_ref(predicate))?;
-        let selected = if portion {
+        let override_count = input.filter(|i| i.amount != self.batch.amount);
+        let owner = if portion {
             self.portion.as_ref()?
         } else {
             &self.batch
         };
+        let selected = override_count.clone().unwrap_or(Count {
+            amount: owner.amount,
+            value: owner.value,
+            unit: owner.unit,
+        });
         let value = |s: Span| {
             s.text(turns)?
                 .parse::<u64>()
@@ -529,12 +736,14 @@ impl Estimate {
             |s| same(s, selected.unit, turns),
             |s| s == object,
         )?;
-        self.selected = Some(person.span);
+        self.selected = Some(person);
         self.request_verb = Some(verb);
         self.requested = Some(requested);
         self.evidence.extend(proof);
         let scope = if portion {
             "For my hypothetical portion of"
+        } else if override_count.is_some() || self.requested_only(turns) {
+            "For the requested quantity of"
         } else {
             "For the full quantity of"
         };
@@ -555,13 +764,86 @@ impl Estimate {
 // Keep a read-only conditional premise across unquantified questions.
 // Unresolved amendments, numbers or new statements end its scope.
 #[derive(Clone, Debug, Default)]
-pub(crate) struct Context(Option<Estimate>);
+pub(crate) struct Context {
+    estimate: Option<Estimate>,
+    pending: Option<(Frame, Option<Request>)>,
+}
 impl Context {
     pub(crate) fn fingerprint(&self, state: &mut String) {
-        if let Some(c) = &self.0 {
+        if let Some(c) = &self.estimate {
             state.push_str(&format!("{c:?}"));
         }
+        if let Some(pending) = &self.pending {
+            state.push_str(&format!("{pending:?}"));
+        }
     }
+    // Only a checked request can turn a newly supplied count into
+    // an estimate. With no request the partial plan lives for one
+    // adjacent turn. A clarification also retains the disputed target.
+    fn complete(
+        &mut self,
+        mut frame: Frame,
+        waiting: Option<Request>,
+        question: Option<&Clause<'_>>,
+        response: Option<&Clause<'_>>,
+        turns: &[&str],
+        budget: usize,
+    ) -> Option<crate::session::Reply> {
+        use crate::session::{Kind, Reply};
+        let source = frame.requirements.units?[0];
+        let (request, clause) = match (question, response, waiting) {
+            (Some(q), None, _) => (
+                Some(q.request(&frame.requirements, frame.activity.arc.predicate)?),
+                Some(q),
+            ),
+            (None, Some(r), Some(mut q)) => {
+                q.input = Some(r.count(&r.words, source)?);
+                (Some(q), Some(r))
+            }
+            (None, None, None) => (None, None),
+            _ => return None,
+        };
+        if !same(frame.activity.arc.object, source, turns)
+            && request.as_ref().and_then(|q| q.purpose).is_none()
+        {
+            return None;
+        }
+        if let Some(c) = clause {
+            frame.cardinals.extend_from_slice(&c.cardinals);
+            frame.evidence.extend_from_slice(&c.evidence);
+        }
+        let unit = source.text(turns)?;
+        if request.as_ref().is_some_and(|q| q.portion) {
+            return None;
+        }
+        if let Some(count) = request.as_ref().and_then(|q| q.input.clone()) {
+            let context = frame.bind(count);
+            let mut result = context.clone();
+            let text = result.answer(request?, turns, budget)?;
+            let mut reply = Reply::new(Kind::Answer, text);
+            reply.temporary = context.requested_only(turns);
+            reply.numerals = context.cardinals.clone();
+            reply.estimate = Some(result);
+            self.estimate = Some(context);
+            return Some(reply);
+        }
+        let mut reply = if request.is_some() {
+            Reply::new(
+                Kind::Clarify,
+                format!("How many {unit} should I use for that calculation?"),
+            )
+        } else {
+            Reply::new(
+                Kind::Observe,
+                format!("I have a rate for the {unit}. I still need the quantity."),
+            )
+        };
+        reply.terms = Some(frame.requirements.clone());
+        reply.numerals = frame.cardinals.clone();
+        self.pending = Some((frame, request));
+        Some(reply)
+    }
+
     pub(crate) fn step(
         &mut self,
         turns: &[&str],
@@ -571,7 +853,8 @@ impl Context {
         budget: usize,
     ) -> Option<crate::session::Reply> {
         use crate::session::{Kind, Reply};
-        let previous = self.0.take();
+        let previous = self.estimate.take();
+        let pending = self.pending.take();
         let turn = turns.len().checked_sub(1)?;
         let raw = turns[turn].trim_end();
         let query = raw.ends_with('?');
@@ -598,18 +881,34 @@ impl Context {
         };
         let Some(mut parts) = clauses(turns, turn, r, lex, neural) else {
             if previous.is_some() && unrelated_question() {
-                self.0 = previous;
+                self.estimate = previous;
             }
             return None;
         };
         let question = if query { Some(parts.pop()?) } else { None };
+        if let Some((frame, waiting)) = pending
+            && (parts.is_empty()
+                || (!query && parts.len() == 1 && waiting.is_some() && parts[0].words[0].digit))
+        {
+            return self.complete(
+                frame,
+                waiting,
+                question.as_ref(),
+                parts.first(),
+                turns,
+                budget,
+            );
+        }
         let previous_scope = parts.is_empty();
         let context = if parts.is_empty() {
             previous?
         } else if parts.len() == 1 && previous.is_some() {
             let mut old = previous?;
             let candidate = &parts[0];
-            let Some(portion) = candidate.quantity(true) else {
+            let Some(portion) = candidate
+                .activity(true, None)
+                .and_then(|(a, n)| Some(a.bind(n?)))
+            else {
                 // An elliptical hypothetical without an amount can neither
                 // bind a portion nor erase the cited activity.
                 if !query
@@ -624,7 +923,7 @@ impl Context {
                     && !candidate.words.iter().any(|w| lex.distributes(w).is_some())
                 {
                     old.portion = None;
-                    self.0 = Some(old);
+                    self.estimate = Some(old);
                 }
                 return None;
             };
@@ -646,8 +945,11 @@ impl Context {
             let [first, second] = parts.as_slice() else {
                 return None;
             };
-            if let Some(c) = Estimate::open(first, second) {
-                c
+            if let Some((frame, count)) = Frame::open(first, second) {
+                let Some(n) = count else {
+                    return self.complete(frame, None, question.as_ref(), None, turns, budget);
+                };
+                frame.bind(n)
             } else if query
                 && first.words.iter().any(|t| t.digit)
                 && let Some((terms, _, _)) = second.requirements()
@@ -670,9 +972,14 @@ impl Context {
         };
         let mut reply = if let Some(q) = question {
             let mut result = context.clone();
-            let Some(text) = result.request(&q, budget) else {
+            result.cardinals.extend_from_slice(&q.cardinals);
+            result.evidence.extend_from_slice(&q.evidence);
+            let Some(text) = q
+                .request(&result.requirements, result.batch.arc.predicate)
+                .and_then(|rq| result.answer(rq, turns, budget))
+            else {
                 if unrelated_question() {
-                    self.0 = Some(context);
+                    self.estimate = Some(context);
                 } else if previous_scope
                     && !q.words.iter().any(|t| {
                         t.digit || lex.possible_revision(t) || lex.sense(t, &[ACTIVITY]).is_some()
@@ -680,26 +987,32 @@ impl Context {
                 {
                     let mut remaining = context;
                     remaining.portion = None;
-                    self.0 = Some(remaining);
+                    self.estimate = Some(remaining);
                 }
                 return None;
             };
             let mut reply = Reply::new(Kind::Answer, text);
-            reply.temporary = context.portion.as_ref().is_some_and(|p| {
-                result
+            // Question-specific alternatives, including a smaller
+            // amount for the same owner, never replace the whole.
+            reply.temporary = result.requested_only(turns)
+                || result
                     .requirements
                     .application
                     .as_ref()
-                    .is_some_and(|a| a.amount == p.amount)
-            });
+                    .is_some_and(|a| a.amount != context.batch.amount);
             reply.estimate = Some(result);
             reply
         } else {
             let text = if let Some(p) = &context.portion {
                 format!(
-                    "I'll treat {} {} as my hypothetical portion. The full amount is still {} {}.",
+                    "I'll treat {} {} as my hypothetical portion. {} {} {}.",
                     p.value,
                     p.unit.text(turns)?,
+                    if context.requested_only(turns) {
+                        "The requested quantity was"
+                    } else {
+                        "The full amount is still"
+                    },
                     context.batch.value,
                     context.batch.unit.text(turns)?
                 )
@@ -711,8 +1024,8 @@ impl Context {
             reply.estimate = Some(context.clone());
             reply
         };
-        reply.numerals = context.cardinals.clone();
-        self.0 = Some(context);
+        reply.numerals = reply.estimate.as_ref()?.cardinals.clone();
+        self.estimate = Some(context);
         Some(reply)
     }
 }
@@ -846,6 +1159,17 @@ mod tests {
             assert_eq!(e.alternatives.len(), 2);
             assert_eq!(e.revisions, 1);
             assert_eq!(e.requirements.application.unwrap().value, 24);
+            let moved = [
+                "I am making bags. It requires 3 buttons for every 6 bags. How many buttons do I need for 48 bags?",
+            ];
+            for budget in [0, 2] {
+                let mut c = Context::default();
+                let observed = c
+                    .step(&moved, &r, &lex, neural, budget)
+                    .and_then(|reply| reply.estimate)
+                    .and_then(|e| e.requirements.application);
+                assert_eq!(observed.map(|a| a.value), (budget == 2).then_some(24));
+            }
         }
     }
 }
