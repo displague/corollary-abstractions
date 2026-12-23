@@ -67,3 +67,20 @@ under 5 ms with cached vocabulary. Reject replacement on hidden
 harmful edits, lost scripts, new public wrong answers or a missing
 provenance check. This synthetic task cannot establish general
 language superiority.
+
+## Additional arm after the opened retention test
+
+The frozen candidate at `0d9aa58` has already run. Its opened
+retention results fell from 51 to 30 and from 49 to 38. The new
+writer's transcripts and key are still sealed, the reference is
+running, and the selected candidate and controls remain fixed.
+Test one additional, exploratory composition. Give the older
+observer the numeric turn only if the new panel selects an
+ordinary or outside act and explicitly votes both judgments
+absent. A split on a role cannot grant this permission. Keep
+the same history. A predicted review must pass the full new
+checks. Report old and new unsupported changes including those
+made by delegated turns. Expect to recover at least half the
+lost correct responses on both older writers, with fewer correct
+changes on the new author than the preselected reader. This
+comparison cannot select a winner for the original test.

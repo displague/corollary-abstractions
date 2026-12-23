@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import torch
 
+from experiments import public_chat
 from experiments.owner_choice import learn, plain, report
 from . import in_chat, live, live_score, observer_reference, observer_retention
 from . import observer_score, observer_sessions as old, observer_vote as vote
@@ -42,6 +43,10 @@ def trace(chat, lines):
 
 
 def create():
+    import expression_engine
+    baseline = json.loads((public_chat.WEIGHTS/"public_default.json").read_bytes())["checkpoints"]
+    if public_chat.files("default") != baseline or expression_engine.backend() != "rust":
+        raise ValueError("Default chat or backend changed")
     start = perf_counter_ns()
     dictionary = verbs.Dictionary()
     split = perf_counter_ns()
@@ -55,6 +60,7 @@ def create():
     return factory, earlier, dict(dictionary_ms=(split-start)/1e6, prior_ms=(prior_end-split)/1e6,
                                  readers_ms=(done-prior_end)/1e6, probes=panel.qualification,
                                  lexicon=verbs.CACHE_PIN, ledger=verbs.PIN, torch=str(torch.__version__),
+                                 default=live_score.digest(baseline), expressions=expression_engine.backend(),
                                  python=sys.version.split()[0], threads=torch.get_num_threads())
 
 
@@ -142,18 +148,27 @@ def opened(factory, stem, rows, keys):
     old.prepare(chat)
     prompts = list(live.schedule(rows))
     labels = live_score.expected(rows, keys)
-    outputs, unsafe = [], []
+    outputs, unsafe, wrong, setup = [], [], [], []
     for i, prompt in enumerate(prompts):
         turns, events = trace(chat, prompt)
         outputs.append(turns)
-        if i % 2 == 0 and events[2] and events[2]["selected"] and not labels[i]["edit"]:
-            unsafe.append(i)
+        if i % 4 == 0 and any(e and e["selected"] for e in events[:2]):
+            setup.append(i)
+        if i % 2 == 0 and events[2] and events[2]["selected"]:
+            row, = events[2]["selected"]
+            x = labels[i]
+            pos = keys[i//8]["targets"][x["order"]] ^ x["order"]
+            if not x["edit"]:
+                unsafe.append(i)
+            elif not events[pos] or row["evidence"] != [events[pos]["index"], events[2]["index"]]:
+                wrong.append(i)
     values = [live_score.number(*row[-1]) for row in outputs]
     before = json.loads((verbs.model.fit.ROOT/("observer_"+stem+".json")).read_bytes())
     prior = before["methods"]["linked"]["primary"]["total"]["codes"]
     scores = live_score.score(values, labels)
     codes = scores["total"]["codes"]
-    return dict(scores=scores, prior=prior, transcript=live_score.digest(outputs), unsupported=unsafe,
+    return dict(scores=scores, prior=prior, transcript=live_score.digest(outputs), control_edits=unsafe,
+                wrong_target=wrong, setup_edits=setup,
                 gained=sum(a != "+" and b == "+" for a, b in zip(prior, codes, strict=True)),
                 lost=sum(a == "+" and b != "+" for a, b in zip(prior, codes, strict=True)))
 
