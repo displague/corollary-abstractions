@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -20,10 +21,14 @@ class RoleLedgerTests(unittest.TestCase):
     def test_recipe_interpreters_and_offline_output(self):
         out = Path(self.enterContext(TemporaryDirectory()))
         encoder = out/"encoder.exe"
-        with (patch.object(rebuild.shutil, "which", return_value=str(encoder)),
+        # Restoring the whole process environment drops empty Git config
+        # values on Windows. Give only this module a synthetic environment.
+        environ = {"PYTHONHOME": "another-runtime", "KEEP_EMPTY": ""}
+        with (patch.object(rebuild, "os", SimpleNamespace(environ=environ)),
+              patch.object(rebuild.shutil, "which", return_value=str(encoder)),
               patch.object(rebuild.subprocess, "run") as run):
-            with patch.dict(rebuild.os.environ, {"PYTHONHOME": "another-runtime"}):
-                rebuild._train(out, "encoder")
+            rebuild._train(out, "encoder")
+        self.assertEqual(environ, {"PYTHONHOME": "another-runtime", "KEEP_EMPTY": ""})
         self.assertEqual(run.call_count, 3)
         first, sources, vector = run.call_args_list
         self.assertEqual(first.args[0][-3:], [
@@ -36,6 +41,7 @@ class RoleLedgerTests(unittest.TestCase):
         for call in run.call_args_list:
             self.assertTrue(call.kwargs["check"])
             self.assertNotIn("PYTHONHOME", call.kwargs["env"])
+            self.assertEqual(call.kwargs["env"]["KEEP_EMPTY"], "")
             self.assertEqual(call.kwargs["env"]["HF_HUB_OFFLINE"], "1")
             self.assertEqual(call.kwargs["env"]["CUDA_VISIBLE_DEVICES"], "")
 
