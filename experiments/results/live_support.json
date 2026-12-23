@@ -1,0 +1,218 @@
+{
+  "augmented_ledger": "f254053a19b78a2653f7078bed97675c801639476b69c8198fa311d61222113e",
+  "commitment_ledger": "4cfdc197b4d9e29d620a9777f4d58214bc291022b3553d8b0a22f2cecc9435eb",
+  "initial": {
+    "accepted": 6,
+    "both_accepted": 1,
+    "both_recognized": 16,
+    "exact_masked_overlap": 0,
+    "facts": 32,
+    "masked_turns": 64,
+    "unknown": 0
+  },
+  "inputs": "bab8231710d857c942a94140a1333e557c437be1509b21ac32f2f55907722855",
+  "keys": "b1a24c7ecd4aaa7cdbe71cf62e73881b598b7b72b6f296e0ef726e03d042e99a",
+  "ledger": "c80cd43e1fe845668e23b609c398a98962a6bd3052b94cd931597bed0b320e95",
+  "methods": {
+    "accept": {
+      "assent": {
+        "digest": "ee0f56a9add9e5d69c53cde6b809c27d5d7964b502c4fa652bf947fabf12f832",
+        "total": {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 21,
+          "intercepted": 0,
+          "missing": 3,
+          "numeric": 13,
+          "pairs": 2,
+          "sourced": 21,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 21,
+          "value_pairs": 2,
+          "wrong": 27,
+          "wrong_numbers": 18
+        }
+      },
+      "changes": 8,
+      "detour": {
+        "digest": "c1ed41cfa2a8f06d8ffb61443ebbe13451067528f85ff16371056f54e63a21d8",
+        "total": {
+          "abstained": 0,
+          "conflict": 7,
+          "correct": 19,
+          "intercepted": 0,
+          "missing": 2,
+          "numeric": 10,
+          "pairs": 2,
+          "sourced": 16,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 19,
+          "value_pairs": 2,
+          "wrong": 29,
+          "wrong_numbers": 16
+        }
+      },
+      "live": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "????????+-++-+++????????+-++-+++++--++++++++--+++-++-++++++-++-+",
+          "coverage": 0.75,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 18,
+          "other_silent": 4,
+          "other_wrong": 2,
+          "reversed": 18,
+          "right": 36,
+          "stale": 8,
+          "stories": 0,
+          "unscored": 16,
+          "wrong": 12
+        },
+        "named": {
+          "changes_right": 2,
+          "codes": "+-+-+-+-????????+-+?+-+?????????????????++?+++?+-+++-+++????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 4,
+          "orders": 0,
+          "original": 10,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 10,
+          "right": 20,
+          "stale": 4,
+          "stories": 0,
+          "unscored": 36,
+          "wrong": 8
+        },
+        "total": {
+          "changes_right": 6,
+          "codes": "????????+-++-+++????????+-++-+++++--++++++++--+++-++-++++++-++-++-+-+-+-????????+-+?+-+?????????????????++?+++?+-+++-+++????????",
+          "coverage": 0.59375,
+          "new_number_on_control": 6,
+          "orders": 2,
+          "original": 28,
+          "other_silent": 12,
+          "other_wrong": 2,
+          "reversed": 28,
+          "right": 56,
+          "stale": 12,
+          "stories": 0,
+          "unscored": 52,
+          "wrong": 20
+        }
+      },
+      "transcripts": "1879a4616c2a1f026054b0a07099404de219336f0307b482650680145a41245a"
+    },
+    "unchanged": {
+      "assent": {
+        "digest": "334169fd6eec6bd8824184cf2710322c012f54da0297321a749e0a7cde35786e",
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 25,
+          "intercepted": 0,
+          "missing": 10,
+          "numeric": 14,
+          "pairs": 6,
+          "sourced": 25,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 25,
+          "value_pairs": 6,
+          "wrong": 23,
+          "wrong_numbers": 9
+        }
+      },
+      "changes": 4,
+      "detour": {
+        "digest": "f7a1289f6d2b0e115349151ad1e017a3ea1ac4a2145781f699887a2db840518c",
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 26,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 13,
+          "pairs": 9,
+          "sourced": 23,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 9,
+          "wrong": 22,
+          "wrong_numbers": 12
+        }
+      },
+      "live": {
+        "implicit": {
+          "changes_right": 2,
+          "codes": "????????????????????????????????++--++++?+?+?-?++?+?-?+?????????",
+          "coverage": 0.25,
+          "new_number_on_control": 0,
+          "orders": 1,
+          "original": 6,
+          "other_silent": 12,
+          "other_wrong": 2,
+          "reversed": 6,
+          "right": 12,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 48,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 8,
+          "codes": "?-???-??+???+???????????????????+?-?+?-???+???+?-?+?-?+?????????",
+          "coverage": 0.21875,
+          "new_number_on_control": 6,
+          "orders": 0,
+          "original": 4,
+          "other_silent": 16,
+          "other_wrong": 0,
+          "reversed": 4,
+          "right": 8,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 50,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "????????????????????????????????++--++++?+?+?-?++?+?-?+??????????-???-??+???+???????????????????+?-?+?-???+???+?-?+?-?+?????????",
+          "coverage": 0.23438,
+          "new_number_on_control": 6,
+          "orders": 1,
+          "original": 10,
+          "other_silent": 28,
+          "other_wrong": 2,
+          "reversed": 10,
+          "right": 20,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 98,
+          "wrong": 10
+        }
+      },
+      "transcripts": "9a160bf012818fa78e62baee5d63086e5bd08639e66c34dcf4c46569da27fcce"
+    }
+  },
+  "python": "3.13.12",
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "transitions": {
+    "++": 14,
+    "+?": 6,
+    "--": 8,
+    "-?": 2,
+    "?+": 42,
+    "?-": 12,
+    "??": 44
+  }
+}

@@ -61,6 +61,7 @@ in the Chat interface. Plain chat does not load this candidate.
 | [Frozen vector features](adr/0108-contextual-quantities.md) | Better operation selection with contextual quantities | One of 16 new signed pairs. Forcing answers added 31 hits and 317 wrong numbers |
 | [Topics and speakers](adr/0109-commitment.md) | Ordinary word features got 9 and 6 complete pairs out of 24 against 1 and 1 for strict Qwen | Only 26 and 25 individual answers out of 48 were right. A [follow-up](adr/0110-acknowledgment.md) exposed false acknowledgments |
 | [Corrections](adr/0111-quantity-repairs.md) | Adding examples of stable statements protected every initial setup on the matched test | Eight wrong edits on controls. Only 3 of 32 complete stories against 11 for prompted Qwen |
+| [Identical turns](adr/0112-live-corrections.md) | A median 0.919 ms for four messages on the selected candidate | 20/128 correct and zero complete stories against 111 and six for Qwen after blinded review. Only six of 32 initial claims were accepted |
 
 These comparisons have different inputs and units of work. A
 reader handed two accepted statements skips much of the hard

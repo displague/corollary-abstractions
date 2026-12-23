@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A change of order exposed missed observations
+
+When [the user reports a count](adr/0112-live-corrections.md),
+“I counted 17 stamps in Omar's album” can be treated as an
+unconfirmed mention. The property reader located both initial
+numbers in all sixteen stories. Only one story had both claims
+accepted. Bypassing that check doubled the wrong answers. Test
+speaker and observer separately before interpreting any decline
+as a failure to locate the number.
+
 ## December 23, 2026 UTC — An unchanged answer can hide an edit
 
 On [two correction tests](adr/0111-quantity-repairs.md), leaving

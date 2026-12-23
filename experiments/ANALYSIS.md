@@ -1,5 +1,13 @@
 # v0.29 in development
 
+In the [matched multi-turn comparison](../docs/adr/0112-live-corrections.md)
+the augmented candidate answered 20/128 correctly. A single-number
+metric put Qwen at 86. Blinded readings of final replies raised
+it to 111, with 14 wrong and three unscored. No change for
+Corollary. The local generative implementation spent most output
+characters replying to the three setup messages. Only one of
+16 stories had both initial facts accepted by Corollary.
+
 On [quantity revisions](../docs/adr/0111-quantity-repairs.md),
 words with supplied prior slots gave 102/128 matched values but
 only nine complete stories. The augmented chat path got 71 values

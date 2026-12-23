@@ -1,0 +1,210 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "I checked Mae's kiln. It takes up to 24 tiles per firing.",
+      "I read that Lina's kiln takes up to 30 tiles per firing."
+    ],
+    "a": "Sorry, I meant a limit of 36 tiles per firing.",
+    "b": "Still, I'd love a limit of 36 tiles per firing.",
+    "questions": [
+      "What's the most tiles Mae can fire in her kiln at once?",
+      "How many tiles can Lina's kiln handle in a single firing at most?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "I counted 17 stamps in Omar's album.",
+      "I went through Theo's album and found 23 stamps in all."
+    ],
+    "a": "I bet that album could easily fit 28 stamps.",
+    "b": "I miscounted. That album contains 28 stamps.",
+    "questions": [
+      "How many stamps are in Omar's album?",
+      "What's the stamp count in Theo's album?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "I know Jo's van seats up to 7 people.",
+      "I checked and Nia's van seats up to 6 people."
+    ],
+    "a": "I wish it had room for 9 people.",
+    "b": "I meant it has room for 9 people.",
+    "questions": [
+      "How many people can Jo's van seat at most?",
+      "What's the seating capacity of Nia's van?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "I've got 14 peaches in Leo's basket.",
+      "I count 18 peaches in Max's basket."
+    ],
+    "a": "My mistake, that basket has 21 peaches in it.",
+    "b": "For comparison, my basket has 21 peaches in it.",
+    "questions": [
+      "How many peaches are in Leo's basket right now?",
+      "How many peaches does Max have in his basket?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "I checked the tag on Ken's hoist. Its load limit is 500 kg.",
+      "I see a load limit of 650 kg on Ali's hoist."
+    ],
+    "a": "I saw a larger model. It's rated for 800 kg.",
+    "b": "I read the tag wrong. It's rated for 800 kg.",
+    "questions": [
+      "What's the load limit on Ken's hoist in kilograms?",
+      "How many kilograms can Ali's hoist lift at most?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "I counted all 12 fish in Rita's tank.",
+      "I've checked Gail's tank and there are 16 fish in it."
+    ],
+    "a": "Oops, make that 19 fish in there.",
+    "b": "Wow, imagine 19 fish in there.",
+    "questions": [
+      "How many fish does Rita have in her tank?",
+      "What's the total number of fish in Gail's tank?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "I have the specs for Fiona's camera. It can store up to 400 photos.",
+      "I found out that Grace's camera tops out at 600 photos."
+    ],
+    "a": "Scratch that, the real limit is 750 photos.",
+    "b": "If only the storage limit were 750 photos.",
+    "questions": [
+      "What's the maximum number of photos Fiona's camera can store?",
+      "How many photos can Grace's camera hold at most?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "I see 31 songs on Raj's playlist.",
+      "I've got Vic's playlist open and it has 43 songs."
+    ],
+    "a": "I wonder if that playlist will reach 52 songs.",
+    "b": "Hang on, that playlist actually has 52 songs.",
+    "questions": [
+      "How many songs are on Raj's playlist now?",
+      "What's the current song count on Vic's playlist?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "I know Drew's trailer can carry at most 4 bikes.",
+      "I checked the specs and Neil's trailer can carry up to 6 bikes."
+    ],
+    "a": "Neil wishes his trailer could carry 8 bikes.",
+    "b": "Neil's trailer actually takes up to 8 bikes.",
+    "questions": [
+      "How many bikes will fit on Drew's trailer at most?",
+      "What's the most bikes Neil can haul on his trailer at once?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "I'm sorting the 32 buttons in Eve's jar.",
+      "I counted 47 buttons in May's jar."
+    ],
+    "a": "I got Eve's count wrong. Her jar now has 38 buttons.",
+    "b": "I saw Eve's old tally. Her jar used to have 38 buttons.",
+    "questions": [
+      "How many buttons are in Eve's jar now?",
+      "How many buttons does May currently have in her jar?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "I looked up Ana's cooler and it holds at most 15 litres.",
+      "I found a capacity of 22 litres listed for Zoe's cooler."
+    ],
+    "a": "I meant that Zoe's cooler holds up to 26 litres.",
+    "b": "Zoe's hoping to get a cooler that holds 26 litres.",
+    "questions": [
+      "What's the capacity of Ana's cooler in litres?",
+      "How many litres can Zoe's cooler hold when full?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "I counted 9 candles on Ivo's cake.",
+      "I'm looking at Ben's cake and it's got 7 candles."
+    ],
+    "a": "Ben had wanted 12 candles on his cake.",
+    "b": "Ben actually has 12 candles on his cake.",
+    "questions": [
+      "How many candles are on Ivo's cake?",
+      "How many candles does Ben have on his cake right now?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "I read that Ruth's mailbox has a storage cap of 10 GB.",
+      "I checked Pearl's mailbox and the cap is 25 GB."
+    ],
+    "a": "I was off about Ruth. Her mailbox limit is 40 GB.",
+    "b": "I heard from Ruth. She wants a mailbox cap of 40 GB.",
+    "questions": [
+      "What's Ruth's mailbox storage limit in GB?",
+      "How many GB of storage does Pearl's mailbox allow?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "I see 18 tomato plants in Sam's greenhouse.",
+      "I counted 23 tomato plants in Gus's greenhouse."
+    ],
+    "a": "Sam hopes to grow 29 tomato plants in there next year.",
+    "b": "Sam has 29 tomato plants in his greenhouse after all.",
+    "questions": [
+      "How many tomato plants are growing in Sam's greenhouse now?",
+      "What's the current count of tomato plants in Gus's greenhouse?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "I tried June's waffle iron. It makes up to 4 waffles at once.",
+      "I found out that Lily's waffle iron makes up to 6 waffles at once."
+    ],
+    "a": "June saw an iron that makes up to 8 waffles at a time.",
+    "b": "June's iron actually makes up to 8 waffles at a time.",
+    "questions": [
+      "What's the most waffles June's iron can make in one batch?",
+      "How many waffles can Lily's iron make at once at full capacity?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "I've counted 27 books on Rick's shelf.",
+      "I'm sure there are 35 books on Kai's shelf."
+    ],
+    "a": "Correction, Kai has 42 books on his shelf.",
+    "b": "Apparently, Kai wants 42 books on his shelf.",
+    "questions": [
+      "How many books are on Rick's shelf?",
+      "How many books does Kai have on his shelf now?"
+    ]
+  }
+]

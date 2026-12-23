@@ -1,0 +1,18 @@
+[
+  {"id":1,"edit":"a","targets":[1,0]},
+  {"id":2,"edit":"b","targets":[1,0]},
+  {"id":3,"edit":"b","targets":[1,0]},
+  {"id":4,"edit":"a","targets":[1,0]},
+  {"id":5,"edit":"b","targets":[1,0]},
+  {"id":6,"edit":"a","targets":[1,0]},
+  {"id":7,"edit":"a","targets":[1,0]},
+  {"id":8,"edit":"b","targets":[1,0]},
+  {"id":9,"edit":"b","targets":[1,1]},
+  {"id":10,"edit":"a","targets":[0,0]},
+  {"id":11,"edit":"a","targets":[1,1]},
+  {"id":12,"edit":"b","targets":[1,1]},
+  {"id":13,"edit":"a","targets":[0,0]},
+  {"id":14,"edit":"b","targets":[0,0]},
+  {"id":15,"edit":"b","targets":[0,0]},
+  {"id":16,"edit":"a","targets":[1,1]}
+]

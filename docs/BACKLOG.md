@@ -5,7 +5,13 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
+- **NEXT — who counted the stamps?** [Live messages](adr/0112-live-corrections.md)
+  exposed 26 rejected initial observations out of 32. Accepting
+  every mention raised correct answers from 20 to 56 and wrong
+  numbers from 10 to 20. Check the speaker, observer and owner
+  separately. Vary whether the speaker accepts the count. Preserve
+  both hidden-name review and strict response scoring.
+- **PARTIAL — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
   protected the initial state after 96 additional negatives, yet
   rewrote eight controls. Balance literal count, name, punctuation
   and length. Vary the authority of the speaker while keeping the

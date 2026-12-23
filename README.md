@@ -28,7 +28,8 @@ remain experiments. In [a correction test](docs/adr/0111-quantity-repairs.md)
 an experimental reader can use “I meant 18” to revise Tara's
 capacity and cite both statements. It still confused a named
 correction with a conflict and solved only three of 32 matched
-stories. Keep using
+stories. On a [fresh turn-by-turn test](docs/adr/0112-live-corrections.md)
+it accepted only six of 32 initial claims. Keep using
 `python chat.py` for the ordinary offline session.
 
 **Where it struggles.** Try asking both how many plums you picked

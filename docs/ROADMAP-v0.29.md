@@ -28,7 +28,18 @@ could mistake a capacity for the number present. Keep writes disabled.
 
 ## 2. Answer the question that was asked
 
-**Next, track the exact claim being revised.** Two independent
+**First, recognize who made an observation.** In [128 sessions
+with identical user turns](adr/0112-live-corrections.md), Chat's
+experimental reader found all 32 initial numbers but accepted
+only six initial claims. The new editing path fixed two answers
+and broke two. The same user can count the stamps, quote another
+person's count or question that count. Hold first-person wording
+and quantity constant across these distinctions. Score who speaks,
+who observed, what each endorses and the source used in the final
+answer. Include the matched previous writers as regressions. Use
+a fresh author for selection. Keep the named and unnamed edits.
+
+**Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
 shortcut. Matching punctuation took the shortcut from 24 complete
 stories to zero. Extra examples prevented premature edits to the
