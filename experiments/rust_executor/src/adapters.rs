@@ -19,6 +19,8 @@ pub struct Opening {
     pub request: Span,
     pub amounts: Vec<(Span, u64)>,
     pub target: usize,
+    /// Factor indices in ascending order and a divisor index (-1 for none).
+    pub layouts: Vec<[i32; 3]>,
 }
 
 impl Opening {
@@ -43,7 +45,7 @@ impl Opening {
             } else {
                 continue;
             };
-            if amounts.len() >= 3 || n == 0 {
+            if amounts.len() >= 10 || n == 0 {
                 return None;
             }
             indices.push(i);
@@ -64,6 +66,7 @@ impl Opening {
         let (at, words) = questions.next()?;
         if questions.next().is_some()
             || at > 0
+                && !words[0].titlecase
                 && !raw
                     .chars()
                     .take(words[0].span.start)
@@ -82,16 +85,66 @@ impl Opening {
         if matches.next().is_some() {
             return None;
         }
+        // Retain a potential input even if the utterance mentions other
+        // numbers. A repeated unit supplies a possible divisor and source.
+        // A distributive determiner on one of those counts discriminates
+        // the denominator. Never multiply across that explicit boundary.
+        let marked = |slot: usize| {
+            indices[slot]
+                .checked_sub(1)
+                .and_then(|i| tokens.get(i))
+                .is_some_and(|d| {
+                    r.cues.universal.contains_key(&d.key)
+                        && lex
+                            .lexical(&d.key, crate::predicates::DISTRIBUTIVE)
+                            .is_some()
+                })
+        };
+        let unit = |slot: usize| {
+            tokens
+                .get(indices[slot] + 1)
+                .filter(|t| t.word)
+                .map(|t| &t.key)
+        };
+        let mut layouts = vec![];
+        let others: Vec<_> = (0..indices.len()).filter(|&i| i != target).collect();
+        let marked_count = others.iter().filter(|&&i| marked(i)).count();
+        if marked_count > 1 || marked(target) {
+            return None;
+        }
+        for &i in &others {
+            if marked(i) {
+                continue;
+            }
+            for &d in &others {
+                if i != d
+                    && unit(i).is_some()
+                    && unit(i) == unit(d)
+                    && (marked_count == 0 || marked(d))
+                {
+                    layouts.push([target.min(i) as i32, target.max(i) as i32, d as i32]);
+                }
+            }
+        }
+        if layouts.is_empty() && marked_count == 0 {
+            for i in others {
+                layouts.push([target.min(i) as i32, target.max(i) as i32, -1]);
+            }
+        }
+        if layouts.is_empty() {
+            return None;
+        }
         Some(Self {
             request,
             amounts,
             target,
+            layouts,
         })
     }
 
     fn wire(&self) -> String {
         let values = self.amounts.iter().map(|(_, v)| *v).collect::<Vec<_>>();
-        format!("[{},{values:?}]", self.target)
+        format!("[{},{values:?},{:?}]", self.target, self.layouts)
     }
 }
 

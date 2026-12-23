@@ -230,8 +230,11 @@ class _Native:
             set(http["reasoning"]) != {"kind", "evidence"}
             or prompt not in ("legacy", "native", "reset")
             or not isinstance(opening, list)
-            or (opening and (prompt != "legacy" or len(opening) != 2 or type(opening[0]) is not int
-                             or not isinstance(opening[1], list) or len(opening[1]) not in (2, 3)
+            or (opening and (prompt != "legacy" or len(opening) != 3 or type(opening[0]) is not int
+                             or not isinstance(opening[1], list) or not 2 <= len(opening[1]) <= 10
+                             or not isinstance(opening[2], list) or not opening[2]
+                             or not all(isinstance(path, list) and len(path) == 3
+                                        and all(type(i) is int for i in path) for path in opening[2])
                              or not 0 <= opening[0] < len(opening[1])
                              or any(type(n) is not int or n <= 0 for n in opening[1])))
             or http.get("profile") != "corollary/ordinary"
@@ -369,6 +372,12 @@ def _qualify():
             or native.replay([question])["kind"] != "clarify"
             or native.replay(["2 players vote for every 3 proposals", "6 proposals"])["kind"] == "answer"):
         raise ValueError("Native rate accepted unsupported premises")
+
+    # The legacy specialist is allowed to propose these layouts only.
+    ratio = "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies."
+    if (native.delivery([ratio + " How many eggs do I need?"])[3] != [1, [65, 3, 12], [[0, 1, 2]]]
+            or native.delivery(["I used 12 buttons on 3 bags."])[3]):
+        raise ValueError("Opening constraints lost the request or divisor")
 
     # Exercise the real transcript owner without relying on an existing receipt.
     session = Session.__new__(Session)

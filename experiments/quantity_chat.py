@@ -156,8 +156,8 @@ class Session:
             return None
         if reading[0] == "new":
             if self.opening is not None and (
-                    self.opening != [target, list(text.values)]
-                    or len(text.values) != 2 + (reading[3] >= 0)):
+                    self.opening[:2] != [target, list(text.values)]
+                    or list(reading[1:]) not in self.opening[2]):
                 return None
             new = Problem(text, reading, target)
             self.source = local_reading.source_name if local_reading else text.unit(new.source)

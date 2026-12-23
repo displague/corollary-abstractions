@@ -1904,3 +1904,24 @@ fn opening_a_legacy_problem_requires_the_requested_unit_and_every_amount() {
         assert!(d.opening().is_none(), "{raw}");
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_distributed_count_cannot_swap_roles_or_be_skipped() {
+    use corollary_executor::v1::adapters::Client;
+    let (r, p) = resources();
+    let mut client = Client::new(&r, &p);
+    let offer=client.turn("I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?").unwrap();
+    let grant = offer.opening().unwrap();
+    assert_eq!(grant.layouts, vec![[0, 1, 2]]);
+    assert!(!grant.layouts.contains(&[1, 2, 0]));
+    assert!(!grant.layouts.contains(&[0, 1, -1]));
+    assert_eq!(grant.target, 1);
+    let independent = client
+        .turn("I have 2 lamps. I ordered 30 boxes with 3 labels each. How many labels did I order?")
+        .unwrap();
+    let grant = independent.opening().unwrap();
+    assert_eq!(grant.amounts.len(), 3);
+    assert!(grant.layouts.contains(&[1, 2, -1]));
+    assert!(!grant.layouts.contains(&[1, 2, 0]));
+}
