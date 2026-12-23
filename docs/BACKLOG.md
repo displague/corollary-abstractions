@@ -5,6 +5,11 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
+- **SHIPPED — avoid computing unused padded states.** [Rust choice](adr/0118-forward-padding.md)
+  preserved all 2,430 raw comparisons. The prepared vote took
+  19–20% less time and the whole session about 9% less. Sparse
+  setup fell 62%. Keep the reverse padding and fallback checks.
+
 - **NEXT — does the claim enter memory with the right object?**
   In the [judgment study](adr/0116-verb-transfer.md), 17/32
   observations entered history, four with the exact roles. Test

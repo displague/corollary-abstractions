@@ -238,6 +238,11 @@ tokenization, vocabulary lookup, source selection and history.
 The [comparison](../../docs/adr/0115-native-vote.md) checks the
 panels against Python and two frozen conversation sets.
 
+The same ABI now [ends the forward pass early](../../docs/adr/0118-forward-padding.md)
+after the last active position. The backward pass still sees all
+32 positions. Removing its padding would change the reader.
+The judgment studies use this interface with independent weights.
+
 Rebuild the trusted local library, requalify enabled components
 including choice, then run the following in the project environment.
 

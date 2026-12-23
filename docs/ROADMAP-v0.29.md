@@ -53,6 +53,11 @@ and 91 for Qwen after review. Rust reproduced all the new traces.
 [one-entry cache](adr/0117-law-refresh.md) saves 71–73% of median
 reset time while rereading every source and isolating sessions.
 
+**SHIPPED — skip unused forward steps.** The [Rust choice
+reader](adr/0118-forward-padding.md) retained the backward pass
+and every guarded decision. It cut median four-turn time by
+8.9–9.3% on the first judgment study.
+
 **NEXT — recognize the opening facts.** Supplying only their
 frames raised 60 to 94 correct but also produced 26 stale answers.
 Vary confirmation and reporting independently of noun modifiers,

@@ -1,5 +1,10 @@
 # v0.29 in development
 
+[Forward padding](../docs/adr/0118-forward-padding.md) consumed
+about one fifth of the guarded Rust vote. Removing unused states
+saved 8.9–9.3% of four-turn median time. Sparse reader setup fell
+from 338 to 129 ms with identical normalized inputs and weights.
+
 The [judgment reader](../docs/adr/0116-verb-transfer.md) handled
 60/128 conversations correctly, with 4 wrong and 64 unscored,
 against 91/31/6 for Qwen after review. Four-turn medians were

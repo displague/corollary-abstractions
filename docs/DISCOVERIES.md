@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Padding matters in one direction
+
+The [forward GRU](adr/0118-forward-padding.md) can stop as soon
+as it reaches the last token used for pooling. The backward pass
+starts inside the padding and must still see it. All 2,430 raw
+scores across 15 checkpoints remained byte-identical.
+
 ## December 23, 2026 UTC — The right drawer for the wrong reason
 
 The [judgment reader](adr/0116-verb-transfer.md) answered all eight
