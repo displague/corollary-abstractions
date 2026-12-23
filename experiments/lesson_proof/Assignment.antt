@@ -1,0 +1,44 @@
+from std.Path use ◌≡◌, refl
+
+pub data Orientation : Type 0 where
+  ordered : Orientation
+  swapped : Orientation
+
+abbrev pub opposite : Orientation → Orientation
+opposite ordered = swapped
+opposite swapped = ordered
+
+-- This is a source payload. The choice of actual source is external.
+abbrev pub first : {S : Type 0} → Orientation → S → S → S
+first ordered a b = a
+first swapped a b = b
+
+abbrev pub second : {S : Type 0} → Orientation → S → S → S
+second ordered a b = b
+second swapped a b = a
+
+pub firstReversal : {S : Type 0} (orientation : Orientation) (a b : S) →
+    first (opposite orientation) a b ≡ second orientation a b
+firstReversal ordered a b = refl
+firstReversal swapped a b = refl
+
+pub secondReversal : {S : Type 0} (orientation : Orientation) (a b : S) →
+    second (opposite orientation) a b ≡ first orientation a b
+secondReversal ordered a b = refl
+secondReversal swapped a b = refl
+
+pub orderedSecondLocal : {S : Type 0} (a b replacement : S) →
+    second ordered a b ≡ second ordered replacement b
+orderedSecondLocal a b replacement = refl
+
+pub swappedFirstLocal : {S : Type 0} (a b replacement : S) →
+    first swapped a b ≡ first swapped replacement b
+swappedFirstLocal a b replacement = refl
+
+pub orderedFirstLocal : {S : Type 0} (a b replacement : S) →
+    first ordered a b ≡ first ordered a replacement
+orderedFirstLocal a b replacement = refl
+
+pub swappedSecondLocal : {S : Type 0} (a b replacement : S) →
+    second swapped a b ≡ second swapped a replacement
+swappedSecondLocal a b replacement = refl

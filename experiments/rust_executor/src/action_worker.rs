@@ -42,7 +42,11 @@ fn permission(header: &str, question: usize) -> Option<Votes> {
     Some(votes)
 }
 
-fn explain(turns: &[&str], f: &Reading, answer: Answer) -> String {
+fn explain(
+    turns: &[&str],
+    f: &Reading<Option<crate::conversion::Ratio>>,
+    answer: Answer,
+) -> String {
     let text = |s: Span| s.text(turns).unwrap();
     let c = answer[f.who];
     let pos = f
@@ -62,7 +66,8 @@ fn explain(turns: &[&str], f: &Reading, answer: Answer) -> String {
         text(f.amounts[pos].unit.evidence)
     );
     let condition = if c.uses_rate {
-        let rate = f.rate.right;
+        let ratio = f.rate.expect("converted without rate");
+        let rate = ratio.right;
         why.push_str(&format!(
             " With the rate from message {}, {} × {} = {value} {unit}.",
             rate.amount_evidence.turn + 1,
@@ -71,7 +76,7 @@ fn explain(turns: &[&str], f: &Reading, answer: Answer) -> String {
         ));
         format!(
             " and the rate for “{}” is {} {unit} per unit",
-            text(f.rate.left.unit.evidence),
+            text(ratio.left.unit.evidence),
             rate.amount
         )
     } else {
@@ -104,14 +109,17 @@ fn evaluate(
     let answers = [calculate(f, 0), first.accepted, reviewed.accepted, simpler];
     let alternatives = [answers[0], calculate(f, 1)].map(outcome).join(",");
     let [x, y] = f.amounts;
-    let rate = f.rate;
-    let sources = [
-        f.target,
-        f.output.evidence,
-        rate.left.amount_evidence,
-        rate.left.unit.evidence,
-        rate.right.amount_evidence,
-        rate.right.unit.evidence,
+    let rate = f.rate.map_or("null,null,null,null".into(), |r| {
+        [
+            r.left.amount_evidence,
+            r.left.unit.evidence,
+            r.right.amount_evidence,
+            r.right.unit.evidence,
+        ]
+        .map(loc)
+        .join(",")
+    });
+    let rest = [
         x.amount_evidence,
         x.unit.evidence,
         y.amount_evidence,
@@ -121,6 +129,7 @@ fn evaluate(
     ]
     .map(loc)
     .join(",");
+    let sources = format!("{},{},{rate},{rest}", loc(f.target), loc(f.output.evidence));
     let marks = f.marks.unwrap().map(loc).join(",");
     let links = f.links[0]
         .spans()
@@ -191,9 +200,18 @@ fn render(
     votes: &Votes,
     k: &Knowledge,
     ranker: &Ranker,
+    independent: bool,
+    request: bool,
 ) -> String {
     let pool = attachment_worker::gather(turns, ranker, &k.nouns);
-    let alt = action_inputs::gather(turns, k, &pool);
+    let mut graph = independent.then(|| crate::routes::enumerate(turns, k, &pool));
+    if request && let Some(g) = &mut graph {
+        g.reconsider(turns, k, &pool);
+    }
+    let alt = action_inputs::gather(turns, k, &pool, graph.as_ref());
+    let detail = graph
+        .as_ref()
+        .map_or(String::new(), |g| format!(r#","routes":{}"#, g.render()));
     let rows = alt
         .frames
         .iter()
@@ -289,12 +307,12 @@ fn render(
         .collect::<Vec<_>>()
         .join(",");
     format!(
-        r#"{{"pool":{{{}}},"frames":[{frames}],"selected":{{{choices}}},"cautions":[{cautions}],"gap":{gap},"ask":{ask},"spoken":{spoken}}}"#,
+        r#"{{"pool":{{{}}},"frames":[{frames}],"selected":{{{choices}}},"cautions":[{cautions}],"gap":{gap},"ask":{ask},"spoken":{spoken}{detail}}}"#,
         attachment_worker::render(&pool)
     )
 }
 
-pub fn run() -> io::Result<()> {
+pub fn run(independent: bool, request: bool) -> io::Result<()> {
     let corpus = std::fs::read_to_string(EWT_TRAIN_PIN.source)?;
     let grammar = Grammar::from_pinned_conllu(EWT_TRAIN_PIN, &corpus)
         .map_err(|_| io::ErrorKind::InvalidData)?;
@@ -317,7 +335,7 @@ pub fn run() -> io::Result<()> {
         let turns = body.split('\t').collect::<Vec<_>>();
         let scores = decode(&turns, event).ok_or(bad)?;
         let votes = permission(licenses, turns.len() - 1).ok_or(bad)?;
-        let result = render(&turns, &scores, &votes, &k, &ranker);
+        let result = render(&turns, &scores, &votes, &k, &ranker, independent, request);
         println!(
             r#"{{"record":{result},"ns":{}}}"#,
             start.elapsed().as_nanos()

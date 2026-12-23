@@ -71,7 +71,8 @@ def outcome(h, k, row, arm):
     cited = checks.values(h, frame, claims)
     s = frame["sources"]
     correct = (checks.text(h, s[0]) == k["target"] and checks.text(h, s[1]) == k["unit"]
-               and s[4][0] == k["rate_source"]
+               and (s[4][0] == k["rate_source"] if s[4] is not None else
+                    "routes" in row and all(not c[3] for c in claims))
                and cited == {k["target"]: (k["target_source"], k["answer"]),
                              k["other"]: (k["other_source"], k["other_answer"])})
     return "c", correct

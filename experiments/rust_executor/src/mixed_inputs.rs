@@ -55,12 +55,12 @@ impl Link {
 }
 
 #[derive(Clone, Debug)]
-pub struct Reading {
+pub struct Reading<R = Ratio> {
     pub target: Span,
     pub who: usize,
     pub owners: [Span; 2],
     pub amounts: [Quantity; 2],
-    pub rate: Ratio,
+    pub rate: R,
     pub output: UnitRef,
     pub singular_line: usize,
     pub morphology: Vec<usize>,

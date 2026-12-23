@@ -6,6 +6,9 @@ mod action_inputs;
 mod action_worker;
 #[path = "../adjudication.rs"]
 mod adjudication;
+#[cfg(test)]
+#[path = "../assignment_check.rs"]
+mod assignment_check;
 #[path = "../attachment.rs"]
 mod attachment;
 #[path = "../attachment_worker.rs"]
@@ -31,6 +34,8 @@ mod mixed_worker;
 mod relation_inputs;
 #[path = "../role_suggestions.rs"]
 mod role_suggestions;
+#[path = "../routes.rs"]
+mod routes;
 #[path = "../scope_cues.rs"]
 mod scope_cues;
 #[path = "../unit_lexicon.rs"]
@@ -263,8 +268,8 @@ fn render(
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args == ["actions"] {
-        return action_worker::run();
+    if args == ["actions"] || args == ["routes"] || args == ["request"] {
+        return action_worker::run(args != ["actions"], args == ["request"]);
     }
     if args == ["fit-heads"] {
         attachment::study(&std::fs::read(grammar::EWT_TRAIN_PIN.source)?);

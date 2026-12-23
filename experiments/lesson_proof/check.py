@@ -73,7 +73,28 @@ def check_lean():
     }
 
 
-def check_antt(root):
+def check_assignment():
+    source = (HERE / "GeneralizedMixed.lean").read_text(encoding="utf-8")
+    bad = mutate(source, "calculate r p b, calculate r q a", "calculate r p a, calculate r q b")
+    with tempfile.TemporaryDirectory(prefix="assignment-lean-") as folder:
+        work = Path(folder)
+        entry = work / "GeneralizedMixed.lean"
+        version = run(["lean", "+" + LEAN, "--version"], work)["output"].strip()
+        entry.write_text(source, encoding="utf-8")
+        accepted = run(["lean", "+" + LEAN, entry], work)
+        statements = accepted["output"].splitlines()
+        if len(set(statements)) != 14 or not all(
+                line.endswith("does not depend on any axioms") for line in statements):
+            raise ValueError("Unexpected assignment axioms")
+        entry.write_text(bad, encoding="utf-8")
+        refusal = run(["lean", "+" + LEAN, entry], work, expected=1)
+        if "error:" not in refusal["output"]:
+            raise ValueError("No failed proof for broken permutation")
+    return dict(version=version, source_sha256=digest(source.encode()), accepted=accepted,
+                wrong_permutation_sha256=digest(bad.encode()), wrong_permutation=refusal)
+
+
+def check_antt(root, assignment=False):
     root = root.resolve()
     pin = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True
@@ -86,8 +107,12 @@ def check_antt(root):
     hashes = {name: digest((tools / name).read_bytes()) for name in ANTT_BINARIES}
     if hashes != ANTT_BINARIES:
         raise ValueError(f"Unexpected prebuilt binary digests: {hashes}")
-    source = (HERE / "Lib.antt").read_text(encoding="utf-8")
+    source = (HERE / ("Assignment.antt" if assignment else "Lib.antt")).read_text(encoding="utf-8")
+    statements = ("firstReversal", "secondReversal", "orderedSecondLocal", "swappedFirstLocal",
+                  "orderedFirstLocal", "swappedSecondLocal") if assignment else THEOREMS
     mutations = {
+        "no_swap": mutate(source, "first swapped a b = b", "first swapped a b = a")
+    } if assignment else {
         "tentative_writes": mutate(source, "nextFact old (tentative p) = old",
                                    "nextFact old (tentative p) = p"),
         "conditional_writes": mutate(source, "nextFact old (conditionalAnswer premise p) = old",
@@ -104,7 +129,7 @@ def check_antt(root):
         check = [tools / "antt", "check", "-j", "6", "src"]
         entry.write_text(source, encoding="utf-8")
         accepted = run(check, work, env=env)
-        names = [f"lesson.{name}" for name in THEOREMS]
+        names = [f"lesson.{name}" for name in statements]
         reveal = [arg for name in names for arg in ("--show", name)]
         core = run([tools / "antt-core", "-j", "6", "--kernel", "proved",
                     *reveal, work / "valid"], work, env=env)
@@ -116,7 +141,7 @@ def check_antt(root):
                 or not printed.rstrip().endswith("passed")):
             raise ValueError(f"Missing proof kernel evidence\n{printed}")
         refusals = {}
-        expected = {"tentative_writes": "tentativeKeeps",
+        expected = {"no_swap": "firstReversal", "tentative_writes": "tentativeKeeps",
                     "conditional_writes": "conditionalKeeps"}
         for key, corrupted in mutations.items():
             entry.write_text(corrupted, encoding="utf-8")
@@ -139,10 +164,14 @@ def main():
     parser.add_argument("backend", choices=("lean", "antt"))
     parser.add_argument("--antt-root", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--assignment", action="store_true")
     args = parser.parse_args()
     if args.backend == "antt" and args.antt_root is None:
         parser.error("--antt-root is required for AnTT")
-    result = check_lean() if args.backend == "lean" else check_antt(args.antt_root)
+    if args.backend == "lean":
+        result = check_assignment() if args.assignment else check_lean()
+    else:
+        result = check_antt(args.antt_root, args.assignment)
     document = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.output is not None:
         with args.output.open("x", encoding="utf-8", newline="\n") as out:

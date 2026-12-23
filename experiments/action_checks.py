@@ -135,21 +135,27 @@ def alignment(link):
     return (dyads[0][0] ^ dyads[0][1]) & 1, dyads
 
 
-def audit_frame(h, frame, pool):
+def audit_frame(h, frame, pool, routed=False):
     s = frame["sources"]
     check(len(s) == 12 and frame["who"] in (0, 1), "invalid frame")
-    words = [text(h, a) for a in s]
-    check(s[0][0] == s[1][0] == len(h)-2 and words[10+frame["who"]] == words[0]
-          and words[5].casefold() == words[1].casefold(), "query or output binding")
-    check(len({s[i][0] for i in (4, 6, 8)}) == 3 and
-          s[2][0] == s[3][0] == s[4][0] == s[5][0], "rate scope")
-    check(s[2] == s[3] or words[2].casefold() in ("1", "one") or words[2].isalpha(),
-          "invalid conditional singleton premise")
+    words = [text(h, a) if a is not None else None for a in s]
+    check(s[0][0] == s[1][0] == len(h)-2 and words[10+frame["who"]] == words[0],
+          "query or output binding")
+    needs = sum(key(h, s[i]) != key(h, s[1]) for i in (7, 9))
+    if not routed:
+        check(needs == 1, "ambiguous unit direction")
+        rank_matches(h, frame, pool)
+    if needs:
+        check(words[5].casefold() == words[1].casefold() and
+              len({s[i][0] for i in (4, 6, 8)}) == 3 and
+              s[2][0] == s[3][0] == s[4][0] == s[5][0], "rate scope")
+        check(s[2] == s[3] or words[2].casefold() in ("1", "one") or words[2].isalpha(),
+              "invalid conditional singleton premise")
+    else:
+        check(s[2:6] == [None]*4, "unexpected rate")
     check(all(s[i][0] == s[i+1][0] and words[i].isascii() and words[i].isdigit()
-              and 0 < int(words[i]) < 2**64 for i in (4, 6, 8)), "invalid measurements")
-    check(sum(key(h, s[i]) == key(h, s[1]) for i in (7, 9)) == 1, "ambiguous unit direction")
+              and 0 < int(words[i]) < 2**64 for i in ((4, 6, 8) if needs else (6, 8))), "invalid measurements")
     check(key(h, s[10]) != key(h, s[11]), "identical owners")
-    rank_matches(h, frame, pool)
     marks = frame["marks"]
     check(len(marks) == 2 and all(m[0] == s[6+2*i][0] and m != s[7+2*i]
               for i, m in enumerate(marks)) and key(h, marks[0]) != key(h, marks[1]), "invalid markers")
@@ -204,8 +210,11 @@ def audit(h, row):
     validate_pool(h, pool)
     frames = row["frames"]
     check(not pool["incomplete"] or not frames, "frames from incomplete pool")
+    if "routes" in row:
+        from route_checks import audit_routes
+        audit_routes(h,row,external=True)
     for frame in frames:
-        audit_frame(h, frame, pool)
+        audit_frame(h, frame, pool, "routes" in row)
     for span, line in row["cautions"]:
         witness(h, span, line, lambda f: f[3] == "SCONJ" or f[4] == "MD" or
                 any(x in f[5].split("|") for x in ("Polarity=Neg", "PronType=Neg")))

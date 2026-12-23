@@ -4,7 +4,7 @@ use crate::{
     Span,
     adjudication::{self as judge, Binding, Branch, Hypothesis, Limits, Revision, Specialist},
     conditional::{self, Decision},
-    conversion::{self, Measurement, OwnerId, OwnerRef},
+    conversion::{self, Measurement, OwnerId, OwnerRef, Ratio},
     mixed_inputs::Reading,
 };
 
@@ -20,7 +20,11 @@ pub type Review = judge::Review<usize, Span, Answer>;
 
 /// Check the exact inverse and apply the conditional constructor to a fact
 /// slot. Even an always-valid credential checker must not authorize this.
-pub fn calculate(frame: &Reading, reverse: usize) -> Option<Answer> {
+pub fn calculate<R: Copy + Into<Option<Ratio>>>(
+    frame: &Reading<R>,
+    reverse: usize,
+) -> Option<Answer> {
+    let rate: Option<Ratio> = frame.rate.into();
     let compute = |i: usize| {
         let person = frame.owners[i];
         let owner = OwnerRef {
@@ -28,9 +32,12 @@ pub fn calculate(frame: &Reading, reverse: usize) -> Option<Answer> {
             evidence: person,
         };
         let quantity = *frame.amounts.get(i ^ reverse)?;
-        let result =
-            conversion::convert(Measurement { owner, quantity }, frame.output, &[frame.rate])
-                .ok()?;
+        let result = conversion::convert(
+            Measurement { owner, quantity },
+            frame.output,
+            rate.as_slice(),
+        )
+        .ok()?;
         let back = conversion::convert(
             Measurement {
                 owner,
@@ -41,7 +48,7 @@ pub fn calculate(frame: &Reading, reverse: usize) -> Option<Answer> {
                 },
             },
             quantity.unit,
-            &[frame.rate],
+            rate.as_slice(),
         )
         .ok()?;
         if back.amount != quantity.amount || back.measurement.owner != owner {
@@ -64,8 +71,8 @@ pub fn review(frame: &Reading, requests: usize) -> Option<Review> {
     review_by(frame, requests, crate::mixed_inputs::Link::preferred)
 }
 
-pub fn review_by(
-    frame: &Reading,
+pub fn review_by<R: Copy + Into<Option<Ratio>>>(
+    frame: &Reading<R>,
     requests: usize,
     evidence: impl Fn(&crate::mixed_inputs::Link) -> Option<usize>,
 ) -> Option<Review> {

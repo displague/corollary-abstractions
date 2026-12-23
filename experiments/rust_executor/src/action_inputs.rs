@@ -10,7 +10,7 @@ use crate::{
 };
 
 pub struct Candidate {
-    pub reading: Reading,
+    pub reading: Reading<Option<Ratio>>,
     pub predicates: Vec<(Span, Span, usize)>,
 }
 
@@ -34,7 +34,7 @@ fn ranked(pool: &Pool) -> Option<&Join> {
     matches.next().is_none().then_some(first)
 }
 
-fn amount(head: &Head, id: u32, turns: &[&str]) -> Option<Quantity> {
+pub fn amount(head: &Head, id: u32, turns: &[&str]) -> Option<Quantity> {
     let amount = head.number.text(turns)?.parse().ok()?;
     (amount > 0).then_some(Quantity {
         amount,
@@ -85,7 +85,7 @@ fn predicates(link: &Link, rows: &[Vec<Token>], g: &Grammar) -> Vec<(Span, Span,
     result
 }
 
-fn identifiers(
+pub fn identifiers(
     rows: &[Vec<Token>],
     amounts: &[Quantity; 2],
     grammar: &Grammar,
@@ -118,6 +118,7 @@ fn propose(
     k: &Knowledge,
     pool: &Pool,
     alt: &mut Alternatives,
+    route: Option<&crate::routes::Graph>,
 ) -> Result<(), &'static str> {
     if pool.incomplete {
         return Err("limit");
@@ -137,27 +138,29 @@ fn propose(
     {
         return Err("amounts");
     }
-    let j = ranked(pool).ok_or("rate")?;
-    let right = amount(&pool.heads[j.rate], 1, turns).ok_or("amounts")?;
-    let mut amounts = [
-        amount(&pool.heads[j.source], 0, turns).ok_or("amounts")?,
-        amount(&pool.heads[j.direct], 1, turns).ok_or("amounts")?,
-    ];
-    amounts.sort_by_key(|m| m.amount_evidence);
-    // A unit rate is an explicit assumption. No mention of a numeral
-    // one is fabricated when the base noun has no determiner.
-    let det = context[j.base.turn]
-        .windows(2)
-        .find(|p| p[1].span == j.base)
-        .and_then(|p| k.cues.singular(&p[0].key).map(|line| (p[0].span, line)));
-    let left = Quantity {
-        amount: 1,
-        amount_evidence: det.map_or(j.base, |d| d.0),
-        unit: UnitRef {
-            id: UnitId(0),
-            evidence: j.base,
-        },
+    let (requested, mut amounts, rate, det, witnesses) = if let Some(g) = route {
+        if g.incomplete {
+            return Err("limit");
+        }
+        let r = &g.paths[g.selected.ok_or("rate")?];
+        (
+            r.requested,
+            r.amounts,
+            r.rate,
+            r.singular_line,
+            r.witnesses.clone(),
+        )
+    } else {
+        let j = ranked(pool).ok_or("rate")?;
+        let right = amount(&pool.heads[j.rate], 1, turns).ok_or("amounts")?;
+        let amounts = [
+            amount(&pool.heads[j.source], 0, turns).ok_or("amounts")?,
+            amount(&pool.heads[j.direct], 1, turns).ok_or("amounts")?,
+        ];
+        let (rate, line) = unit_rate(context, k, j.base, right);
+        (j.requested, amounts, Some(rate), line, j.witnesses.clone())
     };
+    amounts.sort_by_key(|m| m.amount_evidence);
     let [first, second] = identifiers(context, &amounts, &k.grammar);
     if first.len() * second.len() > 256 {
         return Err("limit");
@@ -218,13 +221,13 @@ fn propose(
                         who,
                         owners,
                         amounts,
-                        rate: Ratio { left, right },
+                        rate,
                         output: UnitRef {
                             id: UnitId(1),
-                            evidence: j.requested,
+                            evidence: requested,
                         },
-                        singular_line: det.map_or(0, |d| d.1),
-                        morphology: j.witnesses.clone(),
+                        singular_line: det,
+                        morphology: witnesses.clone(),
                         marks: Some([mark0, mark1]),
                         links: vec![link],
                         shared: vec![],
@@ -245,8 +248,34 @@ fn propose(
     }
 }
 
-pub fn gather(turns: &[&str], k: &Knowledge, pool: &Pool) -> Alternatives {
+// This singleton is an explicit premise even if there is no determiner.
+pub fn unit_rate(
+    context: &[Vec<Token>],
+    k: &Knowledge,
+    base: Span,
+    right: Quantity,
+) -> (Ratio, usize) {
+    let det = context[base.turn]
+        .windows(2)
+        .find(|p| p[1].span == base)
+        .and_then(|p| k.cues.singular(&p[0].key).map(|line| (p[0].span, line)));
+    let left = Quantity {
+        amount: 1,
+        amount_evidence: det.map_or(base, |d| d.0),
+        unit: UnitRef {
+            id: UnitId(0),
+            evidence: base,
+        },
+    };
+    (Ratio { left, right }, det.map_or(0, |d| d.1))
+}
+pub fn gather(
+    turns: &[&str],
+    k: &Knowledge,
+    pool: &Pool,
+    route: Option<&crate::routes::Graph>,
+) -> Alternatives {
     let mut result = Alternatives::default();
-    result.gap = propose(turns, k, pool, &mut result).err();
+    result.gap = propose(turns, k, pool, &mut result, route).err();
     result
 }
