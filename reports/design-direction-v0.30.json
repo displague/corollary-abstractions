@@ -1,0 +1,167 @@
+{
+  "schema": "design_direction_receipt.v1",
+  "cycle": "v0.30",
+  "status": "complete",
+  "brief_on_file": "reports/design-direction-v0.30-brief.txt",
+  "brief_sha256_canonical_lf": "e79ac4e5116ce6e6ffba80f498c48d6dbd2e6a7163026f956cbde3f938a1d020",
+  "enforced_isolation_mode": {
+    "channel": "Claude Code 2.1.330 headless, three independent empty non-Git working directories, fresh session per series and same ID resumed within each series.",
+    "flags": [
+      "--strict-mcp-config",
+      "--safe-mode",
+      "--restricted",
+      "--permission-mode dontAsk",
+      "--permission-prompts none",
+      "--disable-slash-commands",
+      "--tools \"\"",
+      "--disallowedTools covering file, shell, network, agent, notebook, skill and tool discovery"
+    ],
+    "limits": "Host tools existed but were disabled at the model interface. Inference and authentication require network access. Each round reported one turn and no permission denials."
+  },
+  "exclusion_cards": [
+    {
+      "card": 1,
+      "lines": [
+        "Excluded ground from inquiry one. No repeat of any problem boundary, mechanism or success shape below. Changing the algorithm, wording or medium does not count. Identify and replace any overlapping suggestions.",
+        "Causal sketches | inference across fields | extract common conditional causes | transfer a regularity under new names",
+        "Attributed beliefs | independent replacement of sources | attach records to utterances | revise exactly one contribution",
+        "Negotiation | competing interpretations | seek a choice from the user | store one consequential reading",
+        "Formal handoff | sufficiency for exact reasoning | package facts and conditions | compute only supported consequences",
+        "Structural index | finding prior analogies | retrieve by relational patterns | recognize a shared structure across authors"
+      ],
+      "sha256_canonical_lf_no_trailing_newline": "0d526df2911e3e37e818e519869a93c2f7d3ad280c7f12e007df9520f9445d4a"
+    },
+    {
+      "card": 2,
+      "lines": [
+        "Excluded ground from inquiry two. Each line forbids its problem boundary, mechanism and success shape. Disclose and replace any drift.",
+        "Scope boundaries | teaching exceptions | store explicit limits | avoid applying lessons outside them",
+        "Register map | matching a person's vocabulary | translate aliases to and from normalized terms | return an answer in their idiom",
+        "Origin disclosure | distinguishing teaching from prior knowledge | track where an answer came from | identify what was learned",
+        "Rule articulation | learning from examples | infer and state a rule | classify a new instance",
+        "Targeted gap | partial understanding | diagnose the weakest part of a lesson | focus one question there"
+      ],
+      "sha256_canonical_lf_no_trailing_newline": "0b27de499e0675ff234bd72d787e01ef5e62683282207f36f701d729cc0eb969"
+    }
+  ],
+  "notes": [
+    "SHA-256 covers UTF-8, canonical LF, without trailing newline, for the brief, cards and prompts. The first prompt is the brief alone. Later opening prompts include all preceding exclusions.",
+    "Sessions overlap only after the preceding first round ended. The later prompts, proposals and responses are private."
+  ],
+  "series": [
+    {
+      "session_id": "07711529-8784-4e51-b72c-bd69c890e1dc",
+      "model": "claude-sonnet-4-6",
+      "number": 1,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-23T14:14:05.625666+00:00",
+          "prompt_sha256": "e79ac4e5116ce6e6ffba80f498c48d6dbd2e6a7163026f956cbde3f938a1d020",
+          "start_utc": "2026-12-23T14:14:05.628897+00:00",
+          "end_utc": "2026-12-23T14:14:48.522718+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-23T14:15:24.558269+00:00",
+          "prompt_sha256": "601b4abcca4077c869c6764d8a56f2d5934726043489b984f96f32b2025739e3",
+          "start_utc": "2026-12-23T14:15:24.562575+00:00",
+          "end_utc": "2026-12-23T14:17:00.656967+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-23T14:18:02.400352+00:00",
+          "prompt_sha256": "7b959f1e73218a655743ccd1c340089acc2c0814728a5e841b1b76ab2b056786",
+          "start_utc": "2026-12-23T14:18:02.404507+00:00",
+          "end_utc": "2026-12-23T14:19:43.773397+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "d29287b4-cd8d-45e8-a027-479406474f1f",
+      "model": "claude-sonnet-4-6",
+      "number": 2,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-23T14:15:04.979979+00:00",
+          "prompt_sha256": "eb8217a826e49c23707dbd53fca5f1981e25d4c19e6acc49c5a4ec3baeb5ee61",
+          "start_utc": "2026-12-23T14:15:04.983062+00:00",
+          "end_utc": "2026-12-23T14:17:50.345579+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-23T14:18:56.637382+00:00",
+          "prompt_sha256": "83259103770814268f10a5a5061f3308942486ef1f3b95fa904c54cf06acabe8",
+          "start_utc": "2026-12-23T14:18:56.641855+00:00",
+          "end_utc": "2026-12-23T14:21:21.694495+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-23T14:21:38.409449+00:00",
+          "prompt_sha256": "ff3d737e450eac4ef2bd2981e0e5d086617f3e13a507aa7e2ec62bcdd72e1ac9",
+          "start_utc": "2026-12-23T14:21:38.413535+00:00",
+          "end_utc": "2026-12-23T14:22:51.973378+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "2d52e2bd-600b-4474-9142-5f4a15692898",
+      "model": "claude-sonnet-4-6",
+      "number": 3,
+      "provider": "Anthropic",
+      "rounds": [
+        {
+          "round": "1",
+          "preflight_utc": "2026-12-23T14:18:54.535965+00:00",
+          "prompt_sha256": "c41dc6a2575f4ceca359be90fa82c8ba4607765eda79ce5ba66cb0b4808a96ea",
+          "start_utc": "2026-12-23T14:18:54.538949+00:00",
+          "end_utc": "2026-12-23T14:20:22.690340+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "2",
+          "preflight_utc": "2026-12-23T14:21:24.467499+00:00",
+          "prompt_sha256": "962e7fafff896c4deabda93d7ed704d61cc15963301fa68d2bc781283ca42df0",
+          "start_utc": "2026-12-23T14:21:24.471502+00:00",
+          "end_utc": "2026-12-23T14:23:35.656311+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "round": "3",
+          "preflight_utc": "2026-12-23T14:23:53.370293+00:00",
+          "prompt_sha256": "f02ab97b680367f5209d80781e2d2ee2527e691a2c7126e5e57bbcbe0b253992",
+          "start_utc": "2026-12-23T14:23:53.373982+00:00",
+          "end_utc": "2026-12-23T14:25:21.466228+00:00",
+          "model_used": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

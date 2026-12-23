@@ -1,0 +1,7 @@
+Advise an independent research team. Your information is limited to this message. Work without tools.
+
+A person should be able to show a small local assistant something it has never seen, speak casually about it, ask a different question later, and check what it understood. We'd like useful understanding to carry over to work in other fields. The assistant should be able to explain when it has enough information and when it is guessing. It should be responsive on a laptop. Choosing among possible readings can be learned. When the needed facts and relationships are established, ordinary code should compute their exact consequences. Outside information must remain inspectable and replaceable.
+
+We can run independent comparisons, build small controlled worlds, and inspect what the assistant recorded at each step. A common failure is to get an impressive result on one writer's examples, then lose it when someone else describes the situation. Sometimes the right number hides a wrong reason.
+
+Propose five genuinely different directions for changing what this assistant could know or let someone do. Take one real risk. For each give a short name, one new claim, why we cannot make it today, a construction check fixed in advance that could defeat it, and its cheapest honest failure. Stay under 100 words each. Leave out adding entries, scoring more matches and learning an exact operation. Do not supply a software implementation.
