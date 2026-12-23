@@ -17,10 +17,10 @@ from portion_audit import grade, capture, chat
 ARMS = ("neither", "memory", "question", "both", "user", "assistant", "reversed")
 
 
-def ledger(history, amounts):
+def ledger(history, amounts, *, people=chat.PEOPLE):
     """Match a supplied amount to one unique literal strictly after the opening."""
     result = {}
-    for owner, n in zip(chat.PEOPLE, amounts, strict=True):
+    for owner, n in zip(people, amounts, strict=True):
         if n is None:
             continue
         matches = [chat.Share(v, i, j) for i, raw in enumerate(history[1:-1], 2)

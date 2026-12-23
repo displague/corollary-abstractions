@@ -1,5 +1,12 @@
 # v0.29 in development
 
+[Unseen people](PEOPLE.md) cut unsupported answers from 16
+to zero in 24 unknown-share questions. All 12 hits came
+from whole problems. Supplying the shares recovered 16/24
+personal answers. Replacing both panels in Rust saved 59.4%
+on the same 72 histories. Public language remains at 328/1,250
+against the shared reference's 358.
+
 [Allocation clauses](CLAUSES.md) reached 19/48 on new
 answerable histories versus 10 and 11 for reviewed Qwen.
 The panel left 29 unanswered and gave 10 unsupported numbers

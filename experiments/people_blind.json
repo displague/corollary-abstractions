@@ -1,0 +1,362 @@
+[
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "How many lanterns would the parade carry altogether?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "It turns out the planetarium has 14 screens in all. How many constellations could the whole show display now?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "How many lanterns would Oskin be in charge of?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Deyrin display?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Pavri carry?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "I got the fleet size wrong. With 18 drones in all, how many ravines could we search in a morning?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Nesra carry?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Borli carry?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Quessa display?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "How many dives could Jorla make with that allocation?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "How many dives could we make with the entire supply?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "How many channels will Elrin need?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "How many lanterns would Porven be in charge of?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "How many channels will Vessan need?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "How many channels will Peshra need?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "How many channels will Peshra need?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "I got the fleet size wrong. With 18 drones in all, how many ravines could we search in a morning?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will the railway carry across all the trips?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Zerra search in a morning with the assigned drones?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Nesra carry?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could the entire fleet search in a morning?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Vorlin search in a morning with the assigned drones?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "How many channels will Kemri need?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "The schedule was wrong. There are 10 trips in total. How many passengers will the railway carry now?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "How many channels will Kemri need?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will the railway carry across all the trips?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "How many channels does the full rig need?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "How many dives could Kelno make with that allocation?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Pavri carry?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Deyrin display?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will the show display in all?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "How many lanterns would Porven be in charge of?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "How many lanterns would Vella be in charge of?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Tavrin search in a morning with the assigned drones?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "How many lanterns would Nevra be in charge of?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "How many channels will Elrin need?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Quessa display?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "It turns out the planetarium has 14 screens in all. How many constellations could the whole show display now?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "I miscounted the tanks. We have 22 tanks altogether. How many dives could we make with that supply?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "How many channels will Vessan need?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Melvi search in a morning with the assigned drones?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Felma display?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Zalvi carry?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "Actually, the parade has 13 floats in total. How many lanterns would that come to?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "The schedule was wrong. There are 10 trips in total. How many passengers will the railway carry now?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "How many lanterns would Nevra be in charge of?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra has 13 probes and I have 6 probes.\"",
+    "Sorry, I should have said 23 probes for the whole rig. How many channels will we need now?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Tavrin search in a morning with the assigned drones?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "How many lanterns would Oskin be in charge of?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "How many dives could Briven make with that allocation?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin took delivery of 5 drones from Melvi, who kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could the entire fleet search in a morning?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"You're driving 6 trips and I'm driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Zalvi carry?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Arveth display?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Vorlin search in a morning with the assigned drones?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa designed the show. I heard from Felma that Deyrin directed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Arveth display?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "How many dives could Thessi make with that allocation?"
+  ],
+  [
+    "Our cliff railway carries 28 passengers in 4 trips at full capacity. If every trip is full, how many passengers can it carry in 15 trips?",
+    "Borli confirmed the schedule with Nesra, saying, \"I'm driving 6 trips and you're driving 9 trips.\" Pavri overheard the conversation.",
+    "How many passengers will Borli carry?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "How many dives could Briven make with that allocation?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will the show display in all?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "How many dives could Jorla make with that allocation?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "How many dives could Thessi make with that allocation?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside for Jorla by Briven, who kept the remaining 14 tanks.",
+    "How many dives could Kelno make with that allocation?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "How many dives could we make with the entire supply?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "Actually, the parade has 13 floats in total. How many lanterns would that come to?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Zerra search in a morning with the assigned drones?"
+  ],
+  [
+    "For a wreck survey, how many dives could we make with 24 tanks if 3 dives use up 6 tanks at our usual depth?",
+    "Thessi watched from the dock as 10 tanks were set aside by Jorla for Briven, leaving Jorla with the remaining 14 tanks.",
+    "I miscounted the tanks. We have 22 tanks altogether. How many dives could we make with that supply?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "How many channels does the full rig need?"
+  ],
+  [
+    "On our wind tunnel rig, 8 probes send readings through 32 channels. How many channels do we need for 19 probes with the same wiring per probe?",
+    "Elrin told Vessan, the reporter, \"Peshra gave me 13 probes and kept 6 probes.\"",
+    "Sorry, I should have said 23 probes for the whole rig. How many channels will we need now?"
+  ],
+  [
+    "Our rescue team can search 21 ravines with 7 drones in a morning. At that pace, how many ravines could we search with 16 drones?",
+    "Tavrin delivered 5 drones to Melvi and kept 11 drones. Zerra witnessed the handoff.",
+    "How many ravines could Melvi search in a morning with the assigned drones?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin assigned 9 floats to Vella and kept the remaining 5 floats.",
+    "How many lanterns would Vella be in charge of?"
+  ],
+  [
+    "For the night parade, how many lanterns would 14 floats carry if 4 floats carry 36 lanterns and each float is loaded the same way?",
+    "Nevra said Oskin kept 9 floats and assigned Vella the remaining 5 floats.",
+    "How many lanterns would the parade carry altogether?"
+  ],
+  [
+    "How many constellations could we project on 13 screens at the planetarium if we fit 24 constellations on 4 screens at the same density?",
+    "Quessa directed the show. I heard from Felma that Deyrin designed it. The director gets 3 screens and the designer gets 10 screens.",
+    "How many constellations will Felma display?"
+  ]
+]

@@ -91,9 +91,9 @@ def data(vocab, cases, arm):
         inputs=digest(rows), distinct=len(labels), forced=forced)
 
 
-def train_model(rows, vocab, seed):
+def train_model(rows, vocab, seed, *, reader=Reader):
     torch.manual_seed(seed)
-    net = Reader(vocab)
+    net = reader(vocab)
     initial = sha256(b"".join(p.detach().numpy().tobytes() for p in net.parameters())).hexdigest()
     opt = torch.optim.AdamW(net.parameters(), lr=.005)
     ce = nn.CrossEntropyLoss()
@@ -150,8 +150,8 @@ def train_panels(folder, vocab, cases, source, start, *, repeat=None):
     return dict(**receipt, seconds=round(perf_counter()-start, 5))
 
 
-def load(folder, record, *, include_repeat=False):
-    arms = (*ARMS, "repeat") if include_repeat else ARMS
+def load(folder, record, *, include_repeat=False, arms=ARMS, reader=Reader, version=FORMAT):
+    arms = (*arms, "repeat") if include_repeat else arms
     roster = {f"{arm}-{seed}" for arm in arms for seed in SEEDS}
     if (folder.is_symlink() or set(record["weights"]) != roster
             or {p.name for p in folder.iterdir()} != {k+".pt" for k in roster}):
@@ -166,10 +166,10 @@ def load(folder, record, *, include_repeat=False):
         if len(b) != spec["bytes"] or sha256(b).hexdigest() != spec["sha256"]:
             raise ValueError("Different reader checkpoint")
         item = torch.load(BytesIO(b), weights_only=True, map_location="cpu")
-        if (item["format"] != FORMAT or name != f'{item["arm"]}-{item["seed"]}'
+        if (item["format"] != version or name != f'{item["arm"]}-{item["seed"]}'
                 or digest(item["vocab"]) != record["vocab"]):
             raise ValueError("Invalid reader")
-        net = Reader(item["vocab"])
+        net = reader(item["vocab"])
         net.load_state_dict(item["state"])
         if sum(p.numel() for p in net.parameters()) != spec["parameters"]:
             raise ValueError("Changed architecture")

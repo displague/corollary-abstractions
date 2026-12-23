@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A quiet answer can hide a wrong assignment
+
+On [72 fresh histories](../experiments/PEOPLE.md) the new
+reader gave no unsupported numbers for 24 people without a
+share. Supplying the requested identity exposed two incorrect
+assignments to witnesses. Two histories about a director
+and a designer still collapse even with the names preserved.
+The two verbs are unknown. Test what survives at the network
+input as well as what reaches the ledger.
+
 ## December 23, 2026 UTC — A stranger can inherit the entire group
 
 In the [allocation trial](../experiments/CLAUSES.md) all six

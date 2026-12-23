@@ -5,7 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — keep unseen people distinct when selecting a quantity.**
+- **NEXT — bind a participant to the action and amount.**
+  The [unseen-name experiment](../experiments/PEOPLE.md) got
+  just one complete allocation in 12 attempts. Compare a
+  shared scorer over candidate names and literals with the
+  fixed slot classifier. Preserve unknown action identity,
+  check which reversal pairs collide before inference, and
+  count bad writes separately from bad final numbers. Test
+  against the frozen panel and the same simple controls.
+
+- **PARTIAL — keep unseen people distinct when selecting a quantity.**
   [Name substitutions](../experiments/CLAUSES.md) exposed
   unsupported whole answers on ten of twelve missing quantities.
   Compare session-local identity and external grammatical

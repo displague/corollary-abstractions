@@ -137,7 +137,7 @@ def proof(rows, histories, keys, pairs, codes):
     return dict(overall=stats, explicit=units)
 
 
-def evaluate(rows, histories, keys, pairs, review, reference):
+def evaluate(rows, histories, keys, pairs, review, reference, *, summary=summarize, evidence=proof):
     strict, reviewed, elapsed = [], [], []
     for lines, k, row in zip(histories, keys, rows, strict=True):
         if (row["input"] != g.capture.digest(lines) or len(row["turn_ns"]) != 3
@@ -151,20 +151,20 @@ def evaluate(rows, histories, keys, pairs, review, reference):
         strict.append(query_score.code(n, k))
         reviewed.append(query_score.code(review[reply], k))
         elapsed.append(row["ns"]/1e6)
-    result = dict(strict=summarize("".join(strict), keys, pairs),
-                  reviewed=summarize("".join(reviewed), keys, pairs),
-                  total_ms=sum(elapsed), median_ms=median(elapsed), p95_ms=sorted(elapsed)[56])
+    result = dict(strict=summary("".join(strict), keys, pairs),
+                  reviewed=summary("".join(reviewed), keys, pairs),
+                  total_ms=sum(elapsed), median_ms=median(elapsed),
+                  p95_ms=sorted(elapsed)[(95*len(elapsed)-1)//100])
     if reference:
         result.update(cuts=sum(sum(r["cuts"]) for r in rows), final_cuts=sum(r["cuts"][-1] for r in rows))
     else:
-        result["state"] = proof(rows, histories, keys, pairs, strict)
+        result["state"] = evidence(rows, histories, keys, pairs, strict)
     return result
 
 
-def retention(runs, groups):
+def retention(runs, groups, *, names=("plain", "base", "previous", *capture.ARMS)):
     # These are opened reuse sets. Keep blind scoring and retention denominators separate.
     old = {k: v for k, v in runs.items() if k not in ("plans", "blind")}
-    names = ("plain", "base", "previous", *capture.ARMS)
     prior_runs = prior.prior_results(old, groups, names)
     cases = groups["plans"]
     keys, _ = prior.labels(cases)

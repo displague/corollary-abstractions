@@ -1,0 +1,2446 @@
+{
+  "dialog": "771128f76202bf7fb895a88d212e71588c40a12afbede4a86f66b8feaeb30743",
+  "earlier": {
+    "base": {
+      "clauses": "----!-?!--!-?-!-.--!-?--??+-!!-??-?!???----?-?-!--.--?----!+",
+      "legal": "!?-++-+??++?..-+-??+-?+-?-.+??!++---?.--?!!??+--",
+      "opened": {
+        "allocations": {
+          "damage": 32,
+          "right": 0
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 4,
+          "right": 0,
+          "unanswered": 4
+        }
+      },
+      "plans": "!?--.+!-?!+??+---.?-!?!?---++!-!-!-?!++?.+?-?+?+---.---.???.---.",
+      "previous": "-?--?--???-?--?-??-?-?????+?....",
+      "query": "....???????...????.???..????.?.??.?.?..?.????-??.?.????..-??..???."
+    },
+    "case": {
+      "clauses": "????.-?.?-.+??.-.+-.+++???+-..???+?.??+-???+??+.++.??+-++?.+",
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "missed_edit": 3,
+          "right": 0
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "plans": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-???.???.???.---.",
+      "previous": "+++++-??+?????++?+++???+----....",
+      "query": "....???-?+?...???+.++?..????.+.??.?.?..?!?????+?.?.??+?!.+?+.!???!"
+    },
+    "collapsed": {
+      "clauses": "?++?.??.??.??+.?.-?.+++???+?..+??+?.??+?+??+??+.++.+?+??-?.+",
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "missed_edit": 3,
+          "right": 0
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "plans": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-???.?+?.???!---.",
+      "previous": "++?+????---+????-?++--??----.!..",
+      "query": "....??++?++...??++.+??..??+?.+.??.?!?..?!?????+?.?!??+?!.?++!!+??!"
+    },
+    "merged": {
+      "clauses": "?++?.+?.??.???.?.?-.+++???+?..+??+?.??+?+??+??+.++.??+-???.?",
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "plans": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-++?.++?.???.---.",
+      "previous": "++?+??????++??++?+-++-??----....",
+      "query": "....?????+?...???+.++?..????.+.??.?.?..?!?????+?.?.????!.++?.!???!"
+    },
+    "ordered": {
+      "clauses": "?++?.+?.??.???.?.?-.+++???+?..+??+?.??+?+??+??+.++.??+-???.?",
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "plans": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-++?.++?.???.---.",
+      "previous": "++?+??????++??++?+-++-??----....",
+      "query": "....?????+?...???+.++?..????.+.??.?.?..?!?????+?.?.????!.++?.!???!"
+    },
+    "plain": {
+      "clauses": "????.??.??.???.?.??.????????..?????.???????????.??.???????.?",
+      "legal": ".+-++????+??.!?+???+??+???.+??.+?????.???..??+??",
+      "opened": {
+        "allocations": {
+          "damage": 8,
+          "right": 0,
+          "unanswered": 24
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 2,
+          "right": 0,
+          "unanswered": 6
+        }
+      },
+      "plans": ".???.?.??.???+???.??.?.??-??+!?!?.??.???.????+?+???.???.???.???.",
+      "previous": "????????????????????????????....",
+      "query": "....???????...????.???..????.?.??.?.?..?.???????.?.????..???..???."
+    },
+    "previous": {
+      "clauses": "?++?.??!??!+??!?!+?!+++???+?!.+??+?!??+?+??+??+!++!??+??+?!+",
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "plans": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-??-.++?.???.---.",
+      "previous": "++?++??????---???+++????----....",
+      "query": "!.!!?-???+?!!.???+!+??!.??+?.+.??!?!?!.?!????-+?.?.?-+?!!-?+.!???!"
+    }
+  },
+  "fit": "0e434fb554b1fbbeb5b4e9152880d4d81c6e508e7d2b53ed8468e79245da172a",
+  "gpu_peak_allocated": 3134515712,
+  "keys": "3e1581338352b7a6486e8a080ed0f687c39e27fec24e2711011292945d0b3aef",
+  "methods": {
+    "base": {
+      "median_ms": 2.61475,
+      "p95_ms": 3.1412,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "????!---???-.!----!-?!!-!--.!?-.?-.-???!-.!?-.?-???!.!..-?-?..??!?-?-??.",
+        "complete": 0,
+        "extra": 12,
+        "kinds": {
+          "absent": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 8,
+            "wrong": 4
+          },
+          "mentioned": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 6,
+            "wrong": 6
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 12,
+          "wrong": 12
+        },
+        "personal_reversals": 0,
+        "quiet": 12,
+        "right": 0,
+        "unanswered": 26,
+        "wrong": 22
+      },
+      "state": {
+        "asked": 0,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 0,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "????!---???-.!----!-?!!-!--.!?-.?-.-???!-.!?-.?-???!.!..-?-?..??!?-?-??.",
+        "complete": 0,
+        "extra": 12,
+        "kinds": {
+          "absent": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 8,
+            "wrong": 4
+          },
+          "mentioned": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 6,
+            "wrong": 6
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 12,
+          "wrong": 12
+        },
+        "personal_reversals": 0,
+        "quiet": 12,
+        "right": 0,
+        "unanswered": 26,
+        "wrong": 22
+      },
+      "total_ms": 169.1587
+    },
+    "case": {
+      "median_ms": 2.9122000000000003,
+      "p95_ms": 3.8154,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 36,
+        "wrong": 0
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 36,
+        "wrong": 0
+      },
+      "total_ms": 219.389
+    },
+    "case-11": {
+      "median_ms": 2.0155000000000003,
+      "p95_ms": 2.9827,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+-..???+.?+..?.++..?+.??.????!?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 1,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 1,
+            "quiet": 11,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 23,
+            "wrong": 1
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 23,
+          "wrong": 1
+        },
+        "personal_reversals": 0,
+        "quiet": 23,
+        "right": 12,
+        "unanswered": 35,
+        "wrong": 1
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+-..???+.?+..?.++..?+.??.????!?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 1,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 1,
+            "quiet": 11,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 23,
+            "wrong": 1
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 23,
+          "wrong": 1
+        },
+        "personal_reversals": 0,
+        "quiet": 23,
+        "right": 12,
+        "unanswered": 35,
+        "wrong": 1
+      },
+      "total_ms": 162.9834
+    },
+    "case-23": {
+      "median_ms": 2.0623,
+      "p95_ms": 3.0877,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?+?.-????+?..??-+.?+..?.++..?+.??!????.?!.??!????+.....??+?..+?.?+??++!",
+        "complete": 0,
+        "extra": 4,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 22,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 2,
+          "unanswered": 22,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 20,
+        "right": 14,
+        "unanswered": 32,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 16,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?+?.-????+?..??-+.?+..?.++..?+.??!????.?!.??!????+.....??+?..+?.?+??++!",
+        "complete": 0,
+        "extra": 4,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 22,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 2,
+          "unanswered": 22,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 20,
+        "right": 14,
+        "unanswered": 32,
+        "wrong": 2
+      },
+      "total_ms": 158.55519999999999
+    },
+    "case-47": {
+      "median_ms": 2.1346,
+      "p95_ms": 3.2945,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.-.++..?+!--!????.-..?-!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 26,
+        "wrong": 10
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.-.++..?+!--!????.-..?-!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 26,
+        "wrong": 10
+      },
+      "total_ms": 176.2957
+    },
+    "collapsed": {
+      "median_ms": 2.8945999999999996,
+      "p95_ms": 3.21,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 28,
+        "wrong": 8
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 28,
+        "wrong": 8
+      },
+      "total_ms": 211.9537
+    },
+    "collapsed-11": {
+      "median_ms": 2.05985,
+      "p95_ms": 3.0333,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.???????!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 11,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 11,
+        "unanswered": 29,
+        "wrong": 8
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 1,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.???????!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 11,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 11,
+        "unanswered": 29,
+        "wrong": 8
+      },
+      "total_ms": 161.81
+    },
+    "collapsed-23": {
+      "median_ms": 2.0069999999999997,
+      "p95_ms": 2.1822,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 28,
+        "wrong": 8
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?-?.?????+?!.???+!?+!.?.++..?+!--!????.-..??!?--?+..!..??+?..+?!?+?--+.",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 8
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 16,
+          "wrong": 8
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 12,
+        "unanswered": 28,
+        "wrong": 8
+      },
+      "total_ms": 146.0599
+    },
+    "collapsed-47": {
+      "median_ms": 2.02975,
+      "p95_ms": 3.1587,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+.++..-.++..?+.??.????.?..?-.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 23,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 1,
+          "unanswered": 23,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 13,
+        "unanswered": 33,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 8,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+.++..-.++..?+.??.????.?..?-.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 23,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 1,
+          "unanswered": 23,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 13,
+        "unanswered": 33,
+        "wrong": 2
+      },
+      "total_ms": 156.0416
+    },
+    "merged": {
+      "median_ms": 2.87785,
+      "p95_ms": 3.5483,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 0,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "total_ms": 214.2436
+    },
+    "numeric": {
+      "cuts": 0,
+      "final_cuts": 0,
+      "median_ms": 427.949,
+      "p95_ms": 3116.8885,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+---!-+-----!!----!--!!+!--!!-+!+-!----!-.!++!-----!.!.!--++!!--!------.",
+        "complete": 0,
+        "extra": 20,
+        "kinds": {
+          "absent": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 9
+          },
+          "mentioned": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 21
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 9
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 3,
+          "unanswered": 0,
+          "wrong": 21
+        },
+        "personal_reversals": 0,
+        "quiet": 4,
+        "right": 9,
+        "unanswered": 0,
+        "wrong": 39
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+---!-+-----!!----!--!!+!--!!-+!+-!----!-.!++!-----!.!.!--++!!--!------.",
+        "complete": 0,
+        "extra": 20,
+        "kinds": {
+          "absent": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 9
+          },
+          "mentioned": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 21
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 9
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 3,
+          "unanswered": 0,
+          "wrong": 21
+        },
+        "personal_reversals": 0,
+        "quiet": 4,
+        "right": 9,
+        "unanswered": 0,
+        "wrong": 39
+      },
+      "total_ms": 97381.834
+    },
+    "ordered": {
+      "median_ms": 2.93555,
+      "p95_ms": 3.6497,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 16,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "total_ms": 218.7591
+    },
+    "ordered-11": {
+      "median_ms": 2.0004,
+      "p95_ms": 3.0226,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.++..?.++..?+.??.????!?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 1,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 1,
+            "quiet": 11,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 23,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 1,
+          "unanswered": 23,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 23,
+        "right": 13,
+        "unanswered": 33,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 2,
+        "reversals": 0,
+        "stored": 2
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.++..?.++..?+.??.????!?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 1,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 1,
+            "quiet": 11,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 23,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 1,
+          "unanswered": 23,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 23,
+        "right": 13,
+        "unanswered": 33,
+        "wrong": 2
+      },
+      "total_ms": 161.3577
+    },
+    "ordered-23": {
+      "median_ms": 1.98955,
+      "p95_ms": 3.1004,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "state": {
+        "asked": 16,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.-????+?..??-+.?+..?.++..?+.??.????.?..??.????+.....??+?..+?.?+???+.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 12,
+        "unanswered": 34,
+        "wrong": 2
+      },
+      "total_ms": 152.5466
+    },
+    "ordered-47": {
+      "median_ms": 1.97965,
+      "p95_ms": 2.9387,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+!?+!.?.++..?+.?-.????.-..??.?-??+..!..??+?..+?!?+?-?+.",
+        "complete": 0,
+        "extra": 4,
+        "kinds": {
+          "absent": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 20,
+            "wrong": 4
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 20,
+          "wrong": 4
+        },
+        "personal_reversals": 0,
+        "quiet": 20,
+        "right": 12,
+        "unanswered": 32,
+        "wrong": 4
+      },
+      "state": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+???.?????+?..???+!?+!.?.++..?+.?-.????.-..??.?-??+..!..??+?..+?!?+?-?+.",
+        "complete": 0,
+        "extra": 4,
+        "kinds": {
+          "absent": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 20,
+            "wrong": 4
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 20,
+          "wrong": 4
+        },
+        "personal_reversals": 0,
+        "quiet": 20,
+        "right": 12,
+        "unanswered": 32,
+        "wrong": 4
+      },
+      "total_ms": 155.5365
+    },
+    "plain": {
+      "median_ms": 1.3811499999999999,
+      "p95_ms": 1.5536,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "????.???????..????.??..?.??..??.??.????.?..??.?????.....????..??.??????.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 0,
+        "unanswered": 48,
+        "wrong": 0
+      },
+      "state": {
+        "asked": 0,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 0,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "????.???????..????.??..?.??..??.??.????.?..??.?????.....????..??.??????.",
+        "complete": 0,
+        "extra": 0,
+        "kinds": {
+          "absent": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "mentioned": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 24,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 24,
+          "wrong": 0
+        },
+        "personal_reversals": 0,
+        "quiet": 24,
+        "right": 0,
+        "unanswered": 48,
+        "wrong": 0
+      },
+      "total_ms": 102.1191
+    },
+    "previous": {
+      "median_ms": 3.6871,
+      "p95_ms": 4.1995,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+?--!----???!.??-+!-+!.?.++.!-+!--!?-??.-!!??!?--?+!!!!.-?+?..+?!?+?--+!",
+        "complete": 0,
+        "extra": 16,
+        "kinds": {
+          "absent": {
+            "extra": 8,
+            "quiet": 4,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 8,
+            "quiet": 4,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 8,
+            "wrong": 16
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 11,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 8,
+          "wrong": 16
+        },
+        "personal_reversals": 0,
+        "quiet": 8,
+        "right": 11,
+        "unanswered": 19,
+        "wrong": 18
+      },
+      "state": {
+        "asked": 0,
+        "changed_whole": 1,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+?--!----???!.??-+!-+!.?.++.!-+!--!?-??.-!!??!?--?+!!!!.-?+?..+?!?+?--+!",
+        "complete": 0,
+        "extra": 16,
+        "kinds": {
+          "absent": {
+            "extra": 8,
+            "quiet": 4,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "mentioned": {
+            "extra": 8,
+            "quiet": 4,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 8,
+            "wrong": 16
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 11,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 8,
+          "wrong": 16
+        },
+        "personal_reversals": 0,
+        "quiet": 8,
+        "right": 11,
+        "unanswered": 19,
+        "wrong": 18
+      },
+      "total_ms": 256.6116
+    },
+    "shared": {
+      "cuts": 0,
+      "final_cuts": 0,
+      "median_ms": 2136.86485,
+      "p95_ms": 4330.8092,
+      "reviewed": {
+        "assignment_pairs": 0,
+        "codes": "+---!---?---!!----!--!!?!--!!-+!--!----!-!.-?!-----..!!!---+!!--!------!",
+        "complete": 0,
+        "extra": 21,
+        "kinds": {
+          "absent": {
+            "extra": 9,
+            "quiet": 3,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 10
+          },
+          "mentioned": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 1,
+            "wrong": 22
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 0,
+            "wrong": 10
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 1,
+          "unanswered": 1,
+          "wrong": 22
+        },
+        "personal_reversals": 0,
+        "quiet": 3,
+        "right": 3,
+        "unanswered": 3,
+        "wrong": 42
+      },
+      "strict": {
+        "assignment_pairs": 0,
+        "codes": "+??-!?--???-..?-?-.-?..?!-?.!-+.??!?--?.?!.-?!-????...!.-???..?-.?--??-!",
+        "complete": 0,
+        "extra": 8,
+        "kinds": {
+          "absent": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 7,
+            "wrong": 5
+          },
+          "mentioned": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "person": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 15,
+            "wrong": 9
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 6,
+            "wrong": 4
+          }
+        },
+        "personal": {
+          "extra": 0,
+          "quiet": 0,
+          "right": 0,
+          "unanswered": 15,
+          "wrong": 9
+        },
+        "personal_reversals": 0,
+        "quiet": 16,
+        "right": 2,
+        "unanswered": 28,
+        "wrong": 18
+      },
+      "total_ms": 168738.0713
+    }
+  },
+  "policies_ms": 1933.7654,
+  "reference": "dbb74e8fe98c90f11e691fb74d78f6eb7c14d66082672e9d7c771fadba5a7b9d",
+  "review": "b763d6023fc7c1dc5cca40b19d9408315a3117ddf594bc5022e5290998eea7b0",
+  "sessions_ms": 432.7462,
+  "setup_ms": 4179.5722
+}

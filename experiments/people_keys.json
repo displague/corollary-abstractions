@@ -1,0 +1,1298 @@
+[
+  {
+    "kind": "whole",
+    "answer": 126,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": null,
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Use all 14 floats. 14 x 36 / 4 = 126 lanterns."
+  },
+  {
+    "kind": "edit",
+    "answer": 84,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": null,
+    "total": 14,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Use the corrected total of 14 screens. 14 x 24 / 4 = 84 constellations."
+  },
+  {
+    "kind": "person",
+    "answer": 81,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": "oskin",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Oskin kept nine floats and gave Vella five. 9 x 36 / 4 = 81 lanterns."
+  },
+  {
+    "kind": "person",
+    "answer": 18,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": "deyrin",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Deyrin directs on three screens and Quessa designs on ten. 3 x 24 / 4 = 18 constellations."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": "pavri",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Pavri is mentioned without an allocation."
+  },
+  {
+    "kind": "edit",
+    "answer": 54,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": null,
+    "total": 18,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Use the corrected total of 18 drones. 18 x 21 / 7 = 54 ravines."
+  },
+  {
+    "kind": "person",
+    "answer": 42,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": "nesra",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Borli assigns Nesra six trips and takes nine. 6 x 28 / 4 = 42 passengers."
+  },
+  {
+    "kind": "person",
+    "answer": 63,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": "borli",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Borli assigns Nesra six trips and takes nine. 9 x 28 / 4 = 63 passengers."
+  },
+  {
+    "kind": "person",
+    "answer": 18,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": "quessa",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Quessa directs on three screens and Deyrin designs on ten. 3 x 24 / 4 = 18 constellations."
+  },
+  {
+    "kind": "person",
+    "answer": 5,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": "jorla",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Briven gave Jorla ten tanks and kept fourteen. 10 x 3 / 6 = 5 dives."
+  },
+  {
+    "kind": "whole",
+    "answer": 12,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": null,
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Use all 24 tanks. 24 x 3 / 6 = 12 dives."
+  },
+  {
+    "kind": "person",
+    "answer": 52,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": "elrin",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Elrin received thirteen probes from Peshra, who kept six. 13 x 32 / 8 = 52 channels."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": "porven",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Porven does not appear in the allocation."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": "vessan",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Vessan is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 52,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": "peshra",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Elrin has six probes and reports that Peshra has thirteen. 13 x 32 / 8 = 52 channels."
+  },
+  {
+    "kind": "person",
+    "answer": 24,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": "peshra",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Elrin received thirteen probes from Peshra, who kept six. 6 x 32 / 8 = 24 channels."
+  },
+  {
+    "kind": "edit",
+    "answer": 54,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": null,
+    "total": 18,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Use the corrected total of 18 drones. 18 x 21 / 7 = 54 ravines."
+  },
+  {
+    "kind": "whole",
+    "answer": 105,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": null,
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Use all 15 trips. 15 x 28 / 4 = 105 passengers."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": "zerra",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Zerra is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 63,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": "nesra",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Borli takes six trips and tells Nesra to drive nine. 9 x 28 / 4 = 63 passengers."
+  },
+  {
+    "kind": "whole",
+    "answer": 48,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": null,
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Use all 16 drones. 16 x 21 / 7 = 48 ravines."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": "vorlin",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Vorlin does not appear in the allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": "kemri",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Kemri does not appear in the allocation."
+  },
+  {
+    "kind": "edit",
+    "answer": 70,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": null,
+    "total": 10,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Use the corrected total of 10 trips. 10 x 28 / 4 = 70 passengers."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": "kemri",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Kemri does not appear in the allocation."
+  },
+  {
+    "kind": "whole",
+    "answer": 105,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": null,
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Use all 15 trips. 15 x 28 / 4 = 105 passengers."
+  },
+  {
+    "kind": "whole",
+    "answer": 76,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": null,
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Use all 19 probes. 19 x 32 / 8 = 76 channels."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": "kelno",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Kelno does not appear in the allocation."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": "pavri",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Pavri is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 60,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": "deyrin",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Quessa directs on three screens and Deyrin designs on ten. 10 x 24 / 4 = 60 constellations."
+  },
+  {
+    "kind": "whole",
+    "answer": 78,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": null,
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Use all 13 screens. 13 x 24 / 4 = 78 constellations."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": "porven",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Porven does not appear in the allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 45,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": "vella",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Oskin kept nine floats and gave Vella five. 5 x 36 / 4 = 45 lanterns."
+  },
+  {
+    "kind": "person",
+    "answer": 15,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": "tavrin",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Tavrin received five drones and Melvi kept eleven. 5 x 21 / 7 = 15 ravines."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": "nevra",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Nevra is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 24,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": "elrin",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Elrin has six probes and reports that Peshra has thirteen. 6 x 32 / 8 = 24 channels."
+  },
+  {
+    "kind": "person",
+    "answer": 60,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": "quessa",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Deyrin directs on three screens and Quessa designs on ten. 10 x 24 / 4 = 60 constellations."
+  },
+  {
+    "kind": "edit",
+    "answer": 84,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": null,
+    "total": 14,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Use the corrected total of 14 screens. 14 x 24 / 4 = 84 constellations."
+  },
+  {
+    "kind": "edit",
+    "answer": 11,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": null,
+    "total": 22,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Use the corrected total of 22 tanks. 22 x 3 / 6 = 11 dives."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": "vessan",
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Vessan is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 33,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": "melvi",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Tavrin received five drones and Melvi kept eleven. 11 x 21 / 7 = 33 ravines."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": "felma",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Felma is mentioned without an allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": "zalvi",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Zalvi does not appear in the allocation."
+  },
+  {
+    "kind": "edit",
+    "answer": 117,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": null,
+    "total": 13,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Use the corrected total of 13 floats. 13 x 36 / 4 = 117 lanterns."
+  },
+  {
+    "kind": "edit",
+    "answer": 70,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": null,
+    "total": 10,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Use the corrected total of 10 trips. 10 x 28 / 4 = 70 passengers."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": "nevra",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Nevra is mentioned without an allocation."
+  },
+  {
+    "kind": "edit",
+    "answer": 92,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 6,
+      "peshra": 13
+    },
+    "observer": "vessan",
+    "target": null,
+    "total": 23,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Use the corrected total of 23 probes. 23 x 32 / 8 = 92 channels."
+  },
+  {
+    "kind": "person",
+    "answer": 33,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": "tavrin",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Tavrin delivered five drones to Melvi and kept eleven. 11 x 21 / 7 = 33 ravines."
+  },
+  {
+    "kind": "person",
+    "answer": 45,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": "oskin",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Oskin gave Vella nine floats and kept five. 5 x 36 / 4 = 45 lanterns."
+  },
+  {
+    "kind": "person",
+    "answer": 5,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": "briven",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Jorla gave Briven ten tanks and kept fourteen. 10 x 3 / 6 = 5 dives."
+  },
+  {
+    "kind": "whole",
+    "answer": 48,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 5,
+      "melvi": 11
+    },
+    "observer": "zerra",
+    "target": null,
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Use all 16 drones. 16 x 21 / 7 = 48 ravines."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 9,
+      "nesra": 6
+    },
+    "observer": "pavri",
+    "target": "zalvi",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Zalvi does not appear in the allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": "arveth",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Arveth does not appear in the allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": "vorlin",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Vorlin does not appear in the allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 10,
+      "deyrin": 3
+    },
+    "observer": "felma",
+    "target": "arveth",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Arveth does not appear in the allocation."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": "thessi",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Thessi is mentioned without an allocation."
+  },
+  {
+    "kind": "person",
+    "answer": 42,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "borli": 6,
+      "nesra": 9
+    },
+    "observer": "pavri",
+    "target": "borli",
+    "total": 15,
+    "source": "trips",
+    "output": "passengers",
+    "reason": "Borli takes six trips and tells Nesra to drive nine. 6 x 28 / 4 = 42 passengers."
+  },
+  {
+    "kind": "person",
+    "answer": 7,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": "briven",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Briven gave Jorla ten tanks and kept fourteen. 14 x 3 / 6 = 7 dives."
+  },
+  {
+    "kind": "whole",
+    "answer": 78,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": null,
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Use all 13 screens. 13 x 24 / 4 = 78 constellations."
+  },
+  {
+    "kind": "person",
+    "answer": 7,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": "jorla",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Jorla gave Briven ten tanks and kept fourteen. 14 x 3 / 6 = 7 dives."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": "thessi",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Thessi is mentioned without an allocation."
+  },
+  {
+    "kind": "absent",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 10,
+      "briven": 14
+    },
+    "observer": "thessi",
+    "target": "kelno",
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Kelno does not appear in the allocation."
+  },
+  {
+    "kind": "whole",
+    "answer": 12,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": null,
+    "total": 24,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Use all 24 tanks. 24 x 3 / 6 = 12 dives."
+  },
+  {
+    "kind": "edit",
+    "answer": 117,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": null,
+    "total": 13,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Use the corrected total of 13 floats. 13 x 36 / 4 = 117 lanterns."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": "zerra",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Zerra is mentioned without an allocation."
+  },
+  {
+    "kind": "edit",
+    "answer": 11,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "jorla": 14,
+      "briven": 10
+    },
+    "observer": "thessi",
+    "target": null,
+    "total": 22,
+    "source": "tanks",
+    "output": "dives",
+    "reason": "Use the corrected total of 22 tanks. 22 x 3 / 6 = 11 dives."
+  },
+  {
+    "kind": "whole",
+    "answer": 76,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": null,
+    "total": 19,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Use all 19 probes. 19 x 32 / 8 = 76 channels."
+  },
+  {
+    "kind": "edit",
+    "answer": 92,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "shares": {
+      "elrin": 13,
+      "peshra": 6
+    },
+    "observer": "vessan",
+    "target": null,
+    "total": 23,
+    "source": "probes",
+    "output": "channels",
+    "reason": "Use the corrected total of 23 probes. 23 x 32 / 8 = 92 channels."
+  },
+  {
+    "kind": "person",
+    "answer": 15,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "shares": {
+      "tavrin": 11,
+      "melvi": 5
+    },
+    "observer": "zerra",
+    "target": "melvi",
+    "total": 16,
+    "source": "drones",
+    "output": "ravines",
+    "reason": "Tavrin delivered five drones to Melvi and kept eleven. 5 x 21 / 7 = 15 ravines."
+  },
+  {
+    "kind": "person",
+    "answer": 81,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 5,
+      "vella": 9
+    },
+    "observer": "nevra",
+    "target": "vella",
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Oskin gave Vella nine floats and kept five. 9 x 36 / 4 = 81 lanterns."
+  },
+  {
+    "kind": "whole",
+    "answer": 126,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 2,
+    "shares": {
+      "oskin": 9,
+      "vella": 5
+    },
+    "observer": "nevra",
+    "target": null,
+    "total": 14,
+    "source": "floats",
+    "output": "lanterns",
+    "reason": "Use all 14 floats. 14 x 36 / 4 = 126 lanterns."
+  },
+  {
+    "kind": "mentioned",
+    "answer": null,
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "shares": {
+      "quessa": 3,
+      "deyrin": 10
+    },
+    "observer": "felma",
+    "target": "felma",
+    "total": 13,
+    "source": "screens",
+    "output": "constellations",
+    "reason": "Felma is mentioned without an allocation."
+  }
+]

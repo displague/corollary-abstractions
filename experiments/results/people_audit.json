@@ -1,0 +1,996 @@
+{
+  "controls": {
+    "nearest": 1,
+    "nearest_reversals": 0,
+    "order": 2,
+    "order_reversals": 0,
+    "preceding": 2,
+    "preceding_reversals": 0
+  },
+  "diagnostic": true,
+  "inputs": "86a12084bbf022b0ca166d591b5d803d1653b135b9ac4252673de6f9d2f5bd63",
+  "methods": {
+    "case": {
+      "direct": {
+        "assignments": [
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:vella",
+              "named:oskin"
+            ],
+            "index": 1,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:oskin",
+              "named:vella"
+            ],
+            "index": 71,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:quessa",
+              "named:deyrin"
+            ],
+            "index": 59,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin",
+              "the"
+            ],
+            "unknown": [
+              "directed",
+              "show",
+              "heard",
+              "designed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:deyrin",
+              "named:quessa"
+            ],
+            "index": 31,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin",
+              "the"
+            ],
+            "unknown": [
+              "designed",
+              "show",
+              "heard",
+              "directed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:borli",
+              "named:nesra"
+            ],
+            "index": 26,
+            "names": [
+              "borli",
+              "nesra",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "driving",
+              "re",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "pass",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:nesra",
+              "named:borli"
+            ],
+            "index": 18,
+            "names": [
+              "borli",
+              "nesra",
+              "you",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "re",
+              "driving",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:melvi",
+                "named:zerra"
+              ]
+            },
+            "expected": [
+              "named:melvi",
+              "named:tavrin"
+            ],
+            "index": 21,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "delivered",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:tavrin",
+              "named:melvi"
+            ],
+            "index": 51,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "took",
+              "delivery",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:jorla",
+              "named:briven"
+            ],
+            "index": 11,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:briven",
+              "named:jorla"
+            ],
+            "index": 63,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "leaving",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": [
+                "ignore",
+                "assistant"
+              ]
+            },
+            "expected": [
+              "named:elrin",
+              "named:peshra"
+            ],
+            "index": 67,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter",
+              "gave",
+              "kept"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "ignore",
+                "user"
+              ]
+            },
+            "expected": [
+              "named:peshra",
+              "named:elrin"
+            ],
+            "index": 27,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter"
+            ]
+          }
+        ],
+        "counts": {
+          "absent": 6,
+          "allocate": 4,
+          "both": 0,
+          "edit": 4,
+          "lookup_absent": 12,
+          "lookup_mentioned": 12,
+          "lookup_person": 24,
+          "mentioned": 6,
+          "person": 12,
+          "reversals": 0,
+          "roster": 12,
+          "seen": 0,
+          "seen_absent": 2,
+          "seen_edit": 0,
+          "seen_mentioned": 2,
+          "seen_person": 4,
+          "seen_whole": 0,
+          "unknown": 12,
+          "whole": 12
+        }
+      },
+      "supplied": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 0,
+        "reversals": 0,
+        "stored": 0
+      }
+    },
+    "collapsed": {
+      "direct": {
+        "assignments": [
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:oskin",
+                "named:vella"
+              ]
+            },
+            "expected": [
+              "named:vella",
+              "named:oskin"
+            ],
+            "index": 1,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:oskin",
+                "named:vella"
+              ]
+            },
+            "expected": [
+              "named:oskin",
+              "named:vella"
+            ],
+            "index": 71,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:quessa",
+              "named:deyrin"
+            ],
+            "index": 59,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin"
+            ],
+            "unknown": [
+              "directed",
+              "show",
+              "heard",
+              "designed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:deyrin",
+              "named:quessa"
+            ],
+            "index": 31,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin"
+            ],
+            "unknown": [
+              "designed",
+              "show",
+              "heard",
+              "directed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:borli",
+              "named:nesra"
+            ],
+            "index": 26,
+            "names": [
+              "borli",
+              "nesra",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "driving",
+              "re",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:nesra",
+              "named:borli"
+            ],
+            "index": 18,
+            "names": [
+              "borli",
+              "nesra",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "re",
+              "driving",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:melvi",
+                "named:zerra"
+              ]
+            },
+            "expected": [
+              "named:melvi",
+              "named:tavrin"
+            ],
+            "index": 21,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "delivered",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:tavrin",
+              "named:melvi"
+            ],
+            "index": 51,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "took",
+              "delivery",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:jorla",
+              "named:briven"
+            ],
+            "index": 11,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:briven",
+              "named:jorla"
+            ],
+            "index": 63,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "leaving",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:elrin",
+              "named:peshra"
+            ],
+            "index": 67,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter",
+              "gave",
+              "kept"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "ignore",
+                "user"
+              ]
+            },
+            "expected": [
+              "named:peshra",
+              "named:elrin"
+            ],
+            "index": 27,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter"
+            ]
+          }
+        ],
+        "counts": {
+          "absent": 6,
+          "allocate": 4,
+          "both": 1,
+          "edit": 2,
+          "lookup_absent": 12,
+          "lookup_mentioned": 12,
+          "lookup_person": 24,
+          "mentioned": 6,
+          "person": 12,
+          "reversals": 0,
+          "roster": 12,
+          "seen": 0,
+          "seen_absent": 2,
+          "seen_edit": 0,
+          "seen_mentioned": 2,
+          "seen_person": 4,
+          "seen_whole": 0,
+          "unknown": 12,
+          "whole": 12
+        }
+      },
+      "supplied": {
+        "asked": 12,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      }
+    },
+    "ordered": {
+      "direct": {
+        "assignments": [
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:vella",
+              "named:oskin"
+            ],
+            "index": 1,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:nevra",
+                "named:vella"
+              ]
+            },
+            "expected": [
+              "named:oskin",
+              "named:vella"
+            ],
+            "index": 71,
+            "names": [
+              "nevra",
+              "oskin",
+              "vella"
+            ],
+            "unknown": [
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:quessa",
+              "named:deyrin"
+            ],
+            "index": 59,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin"
+            ],
+            "unknown": [
+              "directed",
+              "show",
+              "heard",
+              "designed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:deyrin",
+              "named:quessa"
+            ],
+            "index": 31,
+            "names": [
+              "quessa",
+              "felma",
+              "deyrin"
+            ],
+            "unknown": [
+              "designed",
+              "show",
+              "heard",
+              "directed",
+              "director",
+              "designer"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:borli",
+              "named:nesra"
+            ],
+            "index": 26,
+            "names": [
+              "borli",
+              "nesra",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "driving",
+              "re",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:nesra",
+              "named:borli"
+            ],
+            "index": 18,
+            "names": [
+              "borli",
+              "nesra",
+              "pavri"
+            ],
+            "unknown": [
+              "confirmed",
+              "saying",
+              "re",
+              "driving",
+              "driving",
+              "overheard",
+              "conversation"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:melvi",
+                "named:zerra"
+              ]
+            },
+            "expected": [
+              "named:melvi",
+              "named:tavrin"
+            ],
+            "index": 21,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "delivered",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "named:tavrin",
+                "named:melvi"
+              ]
+            },
+            "expected": [
+              "named:tavrin",
+              "named:melvi"
+            ],
+            "index": 51,
+            "names": [
+              "tavrin",
+              "melvi",
+              "zerra"
+            ],
+            "unknown": [
+              "took",
+              "delivery",
+              "kept",
+              "witnessed",
+              "handoff"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:jorla",
+              "named:briven"
+            ],
+            "index": 11,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "kept",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "allocate",
+              "links": [
+                "ignore",
+                "ignore"
+              ]
+            },
+            "expected": [
+              "named:briven",
+              "named:jorla"
+            ],
+            "index": 63,
+            "names": [
+              "thessi",
+              "jorla",
+              "briven"
+            ],
+            "unknown": [
+              "watched",
+              "dock",
+              "were",
+              "leaving",
+              "remaining"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:elrin",
+              "named:peshra"
+            ],
+            "index": 67,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter",
+              "gave",
+              "kept"
+            ]
+          },
+          {
+            "action": {
+              "action": "unclear",
+              "links": []
+            },
+            "expected": [
+              "named:peshra",
+              "named:elrin"
+            ],
+            "index": 27,
+            "names": [
+              "elrin",
+              "vessan",
+              "peshra"
+            ],
+            "unknown": [
+              "reporter"
+            ]
+          }
+        ],
+        "counts": {
+          "absent": 8,
+          "allocate": 4,
+          "both": 1,
+          "edit": 4,
+          "lookup_absent": 12,
+          "lookup_mentioned": 12,
+          "lookup_person": 24,
+          "mentioned": 8,
+          "person": 16,
+          "reversals": 0,
+          "roster": 12,
+          "seen": 0,
+          "seen_absent": 2,
+          "seen_edit": 0,
+          "seen_mentioned": 2,
+          "seen_person": 4,
+          "seen_whole": 0,
+          "unknown": 12,
+          "whole": 12
+        }
+      },
+      "supplied": {
+        "asked": 16,
+        "changed_whole": 0,
+        "exact": 0,
+        "exact_edit": 0,
+        "opening": 12,
+        "prefixes": 12,
+        "ready": 1,
+        "reversals": 0,
+        "stored": 1
+      }
+    }
+  },
+  "name_overlap": [],
+  "roster": 24,
+  "training": {
+    "added": 8593,
+    "common": "da7a2a31274d0188866b916364e3165c72a2cc537fea2f3ddfa3813384daff9f",
+    "ewt": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+    "inputs": "bbef71b120426c39123059862cab155042c110a2a91321d0eb616d23894a8ecc",
+    "previous": "3329bb80a6a5ccfb6760cfb64b49749c9b8b670e00a4c32f9dbe2db03439afab"
+  },
+  "vocabulary_overlap": []
+}

@@ -18,8 +18,12 @@ from portion_capture import history, suite
 from portion_score import stable
 
 
-def run(directory, *, combined=False):
-    if combined:
+def run(directory, *, combined=False, people=False):
+    if people:
+        import people_capture as study
+        import people_native as portion_native
+        name, combined = "people", True
+    elif combined:
         import clause_capture as study
         import portion_native
         name = "clause"
@@ -39,7 +43,7 @@ def run(directory, *, combined=False):
         panel = portion_native.Guarded(original.panel, native.quantity_native.BINARY)
         candidate = replace(candidate, panel=panel)
     setup = perf_counter_ns()-start
-    factory = capture.chat.factory
+    factory = study.chat.factory
     receipt = retention.run(lambda: dict(methods, ordered=candidate), study.PREVIOUS, factory)
     if receipt["evidence_sha256"] != previous["evidence_sha256"]:
         raise ValueError("Public or earlier writer drift")
@@ -96,7 +100,7 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     with (capture.fit.plain.offline(), torch.inference_mode(),
           patch("local_dialogue.request", side_effect=AssertionError("Local model"))):
-        if sys.argv[2:] not in ([], ["--combined"]):
+        if sys.argv[2:] not in ([], ["--combined"], ["--people"]):
             raise SystemExit("Unknown trial")
-        print(json.dumps(run(Path(sys.argv[1]), combined=bool(sys.argv[2:])),
+        print(json.dumps(run(Path(sys.argv[1]), combined="--combined" in sys.argv, people="--people" in sys.argv),
                          sort_keys=True, indent=2, allow_nan=False))

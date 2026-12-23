@@ -65,25 +65,32 @@ def _winner(values):
 
 class Guarded:
     """Private snapshot. A close call in any head reruns the entire original vote."""
+    panel_type = chat.Panel
+    labels = fit
+    dimensions = (40, 7, 4)
+    pack = staticmethod(_pack)
+    symbol = "corollary_portion_v1"
+    scores = _Scores
+
     @torch.inference_mode()
     def __init__(self, panel, library):
         if (Path(library).resolve() != quantity_native.BINARY.resolve()
                 or not quantity_native.stamp().is_file()
                 or quantity_native.stamp().read_bytes() != quantity_native.receipt()):
             raise ValueError("Qualify the local quantity build before loading")
-        if (type(panel) is not chat.Panel or panel.arm not in fit.ARMS
+        if (type(panel) is not self.panel_type or panel.arm not in fit.ARMS
                 or len(panel.models) != 3 or torch.is_autocast_enabled("cpu")
                 or any(m.vocab != panel.models[0].vocab for m in panel.models)
-                or (fit.WIDTH, len(fit.ACTIONS), len(fit.LINKS)) != (40, 7, 4)
+                or (self.labels.WIDTH, len(self.labels.ACTIONS), len(self.labels.LINKS)) != self.dimensions
                 or torch.nn.modules.module._global_forward_hooks
                 or torch.nn.modules.module._global_forward_pre_hooks):
             raise ValueError("Expected three frozen CPU readers")
         self.reference = deepcopy(panel)
-        self._weights = [_pack(m) for m in self.reference.models]
+        self._weights = [self.pack(m) for m in self.reference.models]
         self.bytes = sum(w.numel()*4 for w in self._weights)
-        fn = c.CDLL(str(Path(library).resolve(strict=True))).corollary_portion_v1
+        fn = getattr(c.CDLL(str(Path(library).resolve(strict=True))), self.symbol)
         fn.argtypes = [c.c_void_p, c.c_size_t, c.POINTER(c.c_uint32), c.c_size_t]
-        fn.restype = _Scores
+        fn.restype = self.scores
         self._call = fn
         if not fn(None, 0, None, 0).status:
             raise ValueError("Invalid native contract")
@@ -133,7 +140,8 @@ class Guarded:
                 if self.audit:
                     continue
                 break
-            votes.append(chat.Decision(fit.ACTIONS[action], tuple(fit.LINKS[j] for j in links)))
+            votes.append(chat.Decision(self.labels.ACTIONS[action],
+                                       tuple(self.labels.LINKS[j] for j in links)))
         if len(votes) != 3:
             self.retries += 1
             return panel(seq)

@@ -30,6 +30,7 @@ class Decision:
 class Panel:
     arm: str
     models: tuple
+    labels = fit
 
     @torch.inference_mode()
     def __call__(self, seq):
@@ -47,7 +48,8 @@ class Panel:
                     break
                 winners.append(indices.item())
             if len(winners) == len(values):
-                votes.append(Decision(fit.ACTIONS[winners[0]], tuple(fit.LINKS[i] for i in winners[1:])))
+                votes.append(Decision(self.labels.ACTIONS[winners[0]],
+                                      tuple(self.labels.LINKS[i] for i in winners[1:])))
         for decision, count in Counter(votes).items():
             if 2*count > len(self.models):
                 return decision
@@ -66,7 +68,7 @@ class Share:
     slot: int
 
 
-def update(decision, values, total, shares, focus, turn):
+def update(decision, values, total, shares, focus, turn, *, people=PEOPLE):
     """Validate an entire utterance before returning any candidate writes."""
     if (decision.action not in ("allocate", "revise") or len(values) != len(decision.links)
             or type(turn) is not int or turn < 1 or type(total) is not int or total < 0
@@ -80,7 +82,7 @@ def update(decision, values, total, shares, focus, turn):
             if owner != "focus" or focus not in shares:
                 return None
             owner = focus
-        if owner not in PEOPLE or owner in changes or not 0 <= n <= total:
+        if owner not in people or owner in changes or not 0 <= n <= total:
             return None
         changes[owner] = Share(n, turn, i)
     revised = {**shares, **changes}
@@ -109,15 +111,21 @@ class Portions(asking_chat.Problems):
         return ("Whose share should I use, and how much is it?",
                 "I kept the whole calculation and any earlier shares.")
 
+    def read(self, raw, policy):
+        seq = fit.tokens(raw, self.source, self.output)
+        return seq, policy.panel(seq) if seq else None
+
+    def owners(self):
+        return {"assistant": "me", "user": "you"}
+
     def reply(self, raw, **kwargs):
         if self.session.local:
             raise ValueError("Offline comparison only")
         problem = self.original.problem
         if problem is not None:
-            seq = fit.tokens(raw, self.source, self.output)
+            seq, read = self.read(raw, self.session.policy)
             if seq:
                 self.session.path["active"] = True
-                read = self.session.policy.panel(seq)
                 self.session.path["portion"] = (read.action, read.links)
                 if read.action != "pass":
                     return self.apply(problem, raw, seq, read)
@@ -133,15 +141,15 @@ class Portions(asking_chat.Problems):
             text = parse(raw)
             if not text or len(text.values) != seq.count(NUM):
                 return self.clarify()
-            proposal = update(read, text.values, total, self.shares, self.focus, self.turn)
+            who = self.owners()
+            proposal = update(read, text.values, total, self.shares, self.focus, self.turn, people=who)
             if proposal is None:
                 return self.clarify()
             self.shares, self.focus = proposal
-            who = {"assistant": "me", "user": "you"}
             items = [f"{_quantity(s.amount, source)} for {who[k]}" for k, s in self.shares.items()]
             return ("I'll assume " + " and ".join(items) + ".",
                     f"The whole is still {_quantity(total, source)}.")
-        if read.action not in ("ask_user", "ask_assistant", "ask_whole") or NUM in seq:
+        if read.action not in ("ask_whole", *("ask_"+k for k in self.owners())) or NUM in seq:
             return self.clarify()
         owner = read.action.removeprefix("ask_")
         if owner == "whole":
@@ -151,7 +159,7 @@ class Portions(asking_chat.Problems):
             s = self.shares[owner]
             result, expression = problem.compute(s.amount)
             self.focus = owner
-            whose = "your" if owner == "user" else "my"
+            whose = {"user": "your", "assistant": "my"}.get(owner, self.owners()[owner]+"'s")
             explanation = (f"I used {whose} assumed share of {_quantity(s.amount, source)} "
                            f"from message {s.turn}, amount {s.slot+1}.")
         else:
