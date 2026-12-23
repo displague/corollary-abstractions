@@ -1350,9 +1350,9 @@ fn distributive_clauses_keep_unit_boundaries_across_turns() {
         let mut chat = Session::new(&r, &p);
         let first = chat.reply(offer).unwrap();
         assert!(first.distribution.is_some(), "{offer}");
-        assert_eq!(first.kind, Kind::Clarify);
+        assert_eq!(first.kind, Kind::Defer);
         let wrong = chat.reply(mismatch).unwrap();
-        assert_eq!(wrong.kind, Kind::Clarify, "{mismatch} {wrong:?}");
+        assert_eq!(wrong.kind, Kind::Defer, "{mismatch} {wrong:?}");
         for turn in [2, 3] {
             let answer = chat.reply(amount).unwrap();
             assert_eq!(answer.kind, Kind::Answer, "{offer}, {amount}");
@@ -1429,4 +1429,103 @@ fn comparable_reports_require_a_shared_subject_and_relation() {
         let next = chat.reply(q).unwrap();
         assert_eq!(next.distribution.unwrap().application.unwrap().value, n);
     }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn separate_questions_from_early_offers_and_reuse_only_the_right_unit() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (r, p) = resources();
+    let mut client = Client::new(&r, &p);
+    for raw in [
+        "Each large lantern needs 3 batteries.",
+        "Can you give an exact battery count for 4 small lanterns without knowing their battery requirements?",
+        "Small lanterns take 2 batteries apiece. How many batteries for the 4 small lanterns?",
+    ] {
+        assert_eq!(client.turn(raw).unwrap().prompt(), Prompt::Legacy);
+    }
+    client.turn("reset").unwrap();
+    let reports = client
+        .turn("Marta says each snack crate holds 8 apples, but Devon says it holds 10.")
+        .unwrap();
+    assert_eq!(reports.prompt(), Prompt::Native);
+    assert!(reports.reply().competing_reports.is_some());
+    assert_ne!(reports.reply().kind, Kind::Answer);
+    client.turn("reset").unwrap();
+    let raw = "Each candle mold requires 4 wicks. How many wicks do I need?";
+    let initial = client.turn(raw).unwrap();
+    assert_eq!(initial.reply().kind, Kind::Clarify);
+    let slots = initial
+        .reply()
+        .distribution
+        .as_ref()
+        .unwrap()
+        .request
+        .unwrap();
+    assert_eq!(slots[2].text(&[raw]), Some("wicks"));
+    for (line, value) in [
+        ("6 candle molds.", 24),
+        ("How many wicks for 9 candle molds?", 36),
+    ] {
+        let reply = client.turn(line).unwrap();
+        assert_eq!(reply.prompt(), Prompt::Native);
+        let s = reply.reply().distribution.as_ref().unwrap();
+        assert_eq!(s.application.as_ref().unwrap().value, value);
+        assert_eq!(s.follow.is_some(), line.ends_with('?'));
+    }
+    for wrong in [
+        "How many matches for 9 candle molds?",
+        "How many wicks for 9 molds?",
+        "How many wicks for 9 candy molds?",
+        "How many wicks for -9 candle molds?",
+        "How many more wicks for 9 candle molds?",
+        "How many wicks for 9 candle molds today?",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        chat.reply(raw).unwrap();
+        assert_ne!(chat.reply(wrong).unwrap().kind, Kind::Answer, "{wrong}");
+    }
+    for query in [
+        "How many wicks does she need?",
+        "How many wicks do I sell?",
+        "How many candles do I need?",
+        "How many wicks have I needed?",
+        "How many wicks am I need?",
+        "How many wicks does I need?",
+        "How few wicks do I need?",
+        "How many wicks do I need today?",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        let line = format!("Each candle mold requires 4 wicks. {query}");
+        assert!(chat.reply(&line).unwrap().distribution.is_none(), "{query}");
+        assert_ne!(chat.reply("6 candle molds.").unwrap().kind, Kind::Answer);
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn unrelated_implicit_rates_do_not_make_a_dispute() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (r, p) = resources();
+    let mut client = Client::new(&r, &p);
+    for line in [
+        "Each storage bay holds 17 drums.",
+        "4 drums.",
+        "Each hiking group needs 6 route maps.",
+    ] {
+        assert_eq!(client.turn(line).unwrap().prompt(), Prompt::Legacy);
+    }
+    let result = client.turn("9 hiking groups").unwrap();
+    assert_eq!(
+        result
+            .reply()
+            .distribution
+            .as_ref()
+            .unwrap()
+            .application
+            .as_ref()
+            .unwrap()
+            .value,
+        54
+    );
 }

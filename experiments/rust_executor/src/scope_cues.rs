@@ -30,6 +30,7 @@ pub struct Cues {
     pub(crate) reader: crate::request_head::Reader,
     caution: BTreeMap<String, Counts>,
     present: BTreeMap<String, usize>,
+    pub(crate) first_aux: BTreeMap<String, usize>,
     pub(crate) existential: BTreeMap<(String, String), [usize; 2]>,
     pub(crate) singular_verbs: BTreeMap<String, usize>,
     pub(crate) degree_or_participle: BTreeMap<String, usize>,
@@ -93,6 +94,16 @@ impl Cues {
                 })
             {
                 self.genitives.entry(word()).or_insert(*line);
+            }
+            if r[7] == "aux"
+                && r[3] == "AUX"
+                && r[5].contains("Person=1")
+                && r[5].contains("Number=Sing")
+                && r[5].contains("Tense=Pres")
+                && !r[5].contains("=Neg")
+                && find(r[6]).is_some_and(|v| v[3] == "VERB" && v[5].contains("VerbForm=Inf"))
+            {
+                self.first_aux.entry(word()).or_insert(*line);
             }
             if r[7] == "expl"
                 && r[4] == "EX"

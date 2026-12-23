@@ -298,7 +298,10 @@ impl Competing {
         let voices = ts
             .iter()
             .enumerate()
-            .filter_map(|(i, t)| Some((source(ts, i, r, lex)?, i, lex.speech(t)?)))
+            .filter_map(|(i, t)| {
+                let speech = lex.speech(t)?;
+                Some((source(ts, i, r, lex)?, i, speech))
+            })
             .collect::<Vec<_>>();
         let reports = voices
             .iter()
@@ -324,7 +327,20 @@ impl Competing {
                     .iter()
                     .any(|b| b.unit_key == a.unit_key && b.clause != a.clause)
         });
-        (!alternatives.is_empty() || separate).then_some(Self {
+        // An unknown noun or pronominal reference may preclude a
+        // comparison, but never licenses multiplying the two reports.
+        let attributed = reports.iter().enumerate().any(|(i, a)| {
+            a.determinant.is_some()
+                && reports[i + 1..].iter().any(|b| {
+                    a.source_key != b.source_key
+                        && a.value != b.value
+                        && a.relation
+                            .as_ref()
+                            .zip(b.relation.as_ref())
+                            .is_some_and(|(x, y)| x.1 == y.1)
+                })
+        });
+        (!alternatives.is_empty() || separate || attributed).then_some(Self {
             reports,
             alternatives,
         })

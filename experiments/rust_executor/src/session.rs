@@ -674,6 +674,11 @@ impl<'a> Session<'a> {
                 return reply;
             }
             if Terms::quantity(&tokens, raw, self.resources, self.lexicon) {
+                if matches!(terms,Offer::Singular(s) if s.request.is_none()&&s.application.is_none())
+                {
+                    self.waiting = previous;
+                    return Reply::defer();
+                }
                 let source = terms.units().unwrap()[0].text(&turns).unwrap();
                 let mut reply = Reply::new(
                     Kind::Clarify,
@@ -686,6 +691,7 @@ impl<'a> Session<'a> {
                     Offer::Singular(t) => {
                         t.application = None;
                         t.plural_lines.clear();
+                        t.follow = None;
                     }
                 }
                 terms.attach(&mut reply);
@@ -793,6 +799,26 @@ impl<'a> Session<'a> {
             let reply = self.decide(turn, temporary);
             if reply.kind == Kind::Defer
                 && temporary.is_none()
+                && previous.is_none()
+                && self.reports.is_empty()
+                && let Some(proposal) =
+                    Singular::requested(&tokens, raw, self.resources, self.lexicon)
+            {
+                let unit = proposal.units[0]
+                    .text(&self.turns.iter().map(String::as_str).collect::<Vec<_>>())
+                    .unwrap();
+                let mut ask = Reply::new(
+                    Kind::Clarify,
+                    format!(
+                        "How many do you have? Please include the unit so I can match it to “{unit}”."
+                    ),
+                );
+                ask.distribution = Some(proposal.clone());
+                self.waiting = Some(Offer::Singular(proposal));
+                return ask;
+            }
+            if reply.kind == Kind::Defer
+                && temporary.is_none()
                 && let Some(terms) = Terms::propose(&tokens, raw, self.resources, self.lexicon)
             {
                 // A question about an offer cannot authorize using the
@@ -842,6 +868,10 @@ impl<'a> Session<'a> {
                 })
         {
             let text = if let Some(prior) = previous
+                && !matches!((&prior,&terms),(Offer::Singular(a),Offer::Singular(b))
+                if {let turns=self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+                    a.units[0].text(&turns).unwrap().to_lowercase()!=b.units[0].text(&turns).unwrap().to_lowercase()
+                })
                 && !self.turns[prior.anchors()[0].turn]
                     .trim()
                     .eq_ignore_ascii_case(raw.trim())
@@ -856,7 +886,14 @@ impl<'a> Session<'a> {
             } else {
                 "Those figures may describe a rate. Can you give me just the two amounts and their units as a rate?"
             };
-            let mut reply = Reply::new(Kind::Clarify, text);
+            // A single-quantity observation alone does not ask for
+            // arithmetic. Preserve its proposal without preempting
+            // unrelated skills. A real request or dispute takes priority.
+            let mut reply = if matches!(&terms,Offer::Singular(s) if s.competing.is_none()) {
+                Reply::defer()
+            } else {
+                Reply::new(Kind::Clarify, text)
+            };
             terms.attach(&mut reply);
             if terms.units().is_some()
                 && match &terms {

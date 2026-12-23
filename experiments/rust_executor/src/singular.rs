@@ -16,6 +16,8 @@ pub struct Singular {
     pub predicate: Witness,
     pub witnesses: Vec<usize>,
     pub case: Option<Span>,
+    pub request: Option<[Span; 6]>,
+    pub follow: Option<([Span; 4], [usize; 4])>,
     pub output: Nominal,
     pub units: [Span; 2],
     pub plural_lines: Vec<usize>,
@@ -122,6 +124,8 @@ impl Singular {
             sense,
             predicate,
             case,
+            request: None,
+            follow: None,
             witnesses,
             output,
             units: [src, obj],
@@ -129,6 +133,67 @@ impl Singular {
             application: None,
             competing: None,
         })
+    }
+
+    /// Resolve a quantity request in the same original turn as an
+    /// unqualified premise. Offsets always address that turn.
+    pub(crate) fn requested(
+        ts: &[Token],
+        raw: &str,
+        r: &Resources,
+        lex: &Predicates,
+    ) -> Option<Self> {
+        let (premise, question) = raw.trim_end().strip_suffix('?')?.split_once('.')?;
+        if !question.starts_with(char::is_whitespace)
+            || question.trim().is_empty()
+            || !question
+                .chars()
+                .all(|c| c.is_alphabetic() || c.is_whitespace())
+        {
+            return None;
+        }
+        let boundary = premise.chars().count();
+        let (first, q) = ts.split_at(ts.partition_point(|t| t.span.end <= boundary));
+        let mut offer = Self::propose(first, premise, r, lex)?;
+        let mut q = q.iter();
+        let degree = q.next()?;
+        let modifier = q.next()?;
+        let predicate = q.next_back()?;
+        let subject = q.next_back()?;
+        let auxiliary = q.next_back()?;
+        let unit = q.as_slice();
+        let source_keys = first
+            .iter()
+            .filter(|w| w.span.start >= offer.units[1].start && w.span.end <= offer.units[1].end)
+            .map(|t| &t.key);
+        if !source_keys.eq(unit.iter().map(|t| &t.key))
+            || lex.distributes(predicate)?.synset != offer.predicate.synset
+            || r.usage(auxiliary).caution_line.is_some()
+        {
+            return None;
+        }
+        lex.lexical(&modifier.key, crate::predicates::QUANTITY)?;
+        let lines = [
+            r.cues.reader.cue(&degree.key)?,
+            *r.cues.degrees.get(&degree.key)?,
+            *r.cues.question_modifiers.get(&modifier.key)?,
+            r.first_subject(subject)?,
+            *r.cues.first_aux.get(&auxiliary.key)?,
+            r.present(predicate)?,
+        ];
+        offer.witnesses.extend(lines);
+        offer.request = Some([
+            degree.span,
+            modifier.span,
+            Span {
+                end: unit.last()?.span.end,
+                ..unit.first()?.span
+            },
+            auxiliary.span,
+            subject.span,
+            predicate.span,
+        ]);
+        Some(offer)
     }
 
     pub(crate) fn apply(
@@ -144,7 +209,44 @@ impl Singular {
             return None;
         }
         let ts = tokenize(turns.len() - 1, raw);
-        let (n, words) = ts.split_first()?;
+        let (amount_tokens, follow) =
+            if let Some(at) = ts.iter().position(|t| t.digit).filter(|&i| i > 0) {
+                // A quantified output and price-case input must cover the
+                // entire question. Neither role may be borrowed from history.
+                if !turns.last()?.trim_end().ends_with('?') || !(4..=5).contains(&at) {
+                    return None;
+                }
+                let (degree, modifier, case) = (&ts[0], &ts[1], &ts[at - 1]);
+                lex.lexical(&modifier.key, crate::predicates::QUANTITY)?;
+                let lines = [
+                    r.cues.reader.cue(&degree.key)?,
+                    *r.cues.degrees.get(&degree.key)?,
+                    *r.cues.question_modifiers.get(&modifier.key)?,
+                    r.price(case)?,
+                ];
+                let target = Span {
+                    end: ts[at - 2].span.end,
+                    ..ts[2].span
+                };
+                if !target
+                    .text(turns)?
+                    .split_whitespace()
+                    .map(str::to_lowercase)
+                    .eq(self.units[1]
+                        .text(turns)?
+                        .split_whitespace()
+                        .map(str::to_lowercase))
+                {
+                    return None;
+                }
+                (
+                    &ts[at..],
+                    Some(([degree.span, modifier.span, target, case.span], lines)),
+                )
+            } else {
+                (ts.as_slice(), None)
+            };
+        let (n, words) = amount_tokens.split_first()?;
         if !words.iter().all(|t| t.word) || raw.split_whitespace().count() != ts.len() {
             return None;
         }
@@ -221,6 +323,16 @@ impl Singular {
                         .text(turns)
                         .is_some_and(|gap| gap.chars().all(char::is_whitespace));
                 }
+                if let Some(q) = self.request {
+                    return s.end < q[0].start
+                        && Span {
+                            start: s.end,
+                            end: q[0].start,
+                            ..s
+                        }
+                        .text(turns)
+                        .is_some_and(|gap| gap.trim() == ".");
+                }
                 s.end
                     == turns[s.turn]
                         .trim_end()
@@ -232,6 +344,7 @@ impl Singular {
         )?;
         let value = application.value;
         self.plural_lines = plural_lines;
+        self.follow = follow;
         self.application = Some(application);
         let result = result.text(turns)?;
         Some(format!(
@@ -247,10 +360,23 @@ impl Singular {
             || "null".into(),
             |u| format!("[{},{}]", span(u[0]), span(u[1])),
         );
+        let follow = self.follow.map_or_else(
+            || "null".into(),
+            |(xs, lines)| {
+                format!(
+                    r#"{{"spans":[{}],"ewt_lines":{lines:?}}}"#,
+                    xs.map(span).join(",")
+                )
+            },
+        );
+        let request = self.request.map_or_else(
+            || "null".into(),
+            |xs| format!("[{}]", xs.map(span).join(",")),
+        );
         let subject =
             terms::nominal_json(&self.subject, span).replacen("\"amount\"", "\"determiner\"", 1);
         format!(
-            r#","distribution":{{"subject":{subject},"implicit_divisor":1,"case":{},"sense":"{:08}-s","predicate":[{},"{:08}-v"],"output":{},"units":[{},{}],"ewt_lines":{:?},"plural_lines":{:?},"competing":{competing},"application":{}}}"#,
+            r#","distribution":{{"subject":{subject},"implicit_divisor":1,"request":{request},"follow":{follow},"case":{},"sense":"{:08}-s","predicate":[{},"{:08}-v"],"output":{},"units":[{},{}],"ewt_lines":{:?},"plural_lines":{:?},"competing":{competing},"application":{}}}"#,
             self.case.map_or_else(|| "null".into(), span),
             self.sense,
             span(self.predicate.span),
