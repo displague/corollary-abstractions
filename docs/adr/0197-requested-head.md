@@ -40,3 +40,34 @@ Use direct Rust, ordinary chat without flags and actual Chat
 Completions and Responses, including next-turn state and
 citations. Measure costs and remaining Python. Retain earlier
 assets, profiles, separate receipt studies and release gates.
+
+## Development observations before the second build
+
+The first integrated development replay recovered 10/16 (all
+ten also possible without neural scores). The freer set still
+gave zero. The first rate-only control was vacuous, since a new
+relation required the new question code. Let that offline control
+feed the old request verifier directly. The first build also
+overrode an old single-verb analysis, losing previously valid
+answers without a repeated unit. Keep both analyses available.
+
+Independent review found false commitments on obligation,
+exclusion of an owner and a contradictory suffix. An acquisition
+hypernym also admitted borrowing. Test these mutations before
+freezing. Require direct operation senses, whole-utterance
+coverage, coordination for an abbreviated change of owner, and
+distinguish modal ability from other possibilities using annotated
+train examples. EWT train lines 49475, 132981, 165227, 174508
+illustrate reach, hypothetical capacity, cognition and a resource
+limit. These are manual lexical sense annotations, not model
+predictions. Lines 97041, 107517, 217660 and 190500 illustrate
+the ambiguity of the same modal family. Never interpret a
+possible conversion as an obligation or a completed transaction.
+
+On the remaining six, replacing an unknown common container noun
+with a known one restored two answers. EWT also annotates
+instrumental case including the quantified purchase on line
+227780. Test a shared OEWN nominal head with all four addresses
+and the dominant EWT instrument marker with an independently
+supported purchase. Expect two more answers each, still withhold
+entitlement. These histories are open development data.
