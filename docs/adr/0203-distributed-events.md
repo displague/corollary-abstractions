@@ -40,3 +40,15 @@ dispute, unsupported cases and cold and warm costs. Keep old
 profiles and separate receipt work intact. Rollback is
 `1a4232b` rebuilt and qualified with its own lexical projection.
 No release credit.
+
+## Additional control before measuring the arms
+
+The open Rust pilot recovers 54 and 63 and several substitutions.
+A case of seven carts still fails where boxes work. A frozen
+reader can supply missing nominal support, but the repeated
+target is also a very strong cue. Compare dropping the nominal
+requirement entirely under the same remaining guards. Predict
+the latter will recover most or all apparent neural gains.
+Measure the old prompt separately for false fallback answers
+on actor and scope mutations. Treat a correct magnitude for the
+wrong action as unsupported.
