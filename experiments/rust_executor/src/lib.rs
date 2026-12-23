@@ -6,11 +6,15 @@ mod conditional;
 mod conversion;
 #[cfg(test)]
 mod conversion_check;
+mod grammar;
+mod language;
 mod lesson_reasoning;
 mod relation_inputs;
 mod reports;
 mod retrieval;
+mod scope_cues;
 mod source_scope;
+mod unit_lexicon;
 pub mod v1;
 
 pub mod address;

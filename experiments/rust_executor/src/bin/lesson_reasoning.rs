@@ -1,7 +1,8 @@
 //! Offline transport for the shared decision experiment. Input contains only text.
 //! The CLI owns formatting. The Rust library owns the lesson decisions.
 use corollary_executor::v1::{
-    adjudication, conditional, conversion, lessons as lesson_reasoning, relation_inputs,
+    adjudication, conditional, conversion, grammar, lessons as lesson_reasoning, relation_inputs,
+    scope_cues, unit_lexicon,
 };
 #[path = "../action_inputs.rs"]
 mod action_inputs;
@@ -18,8 +19,6 @@ mod attachment_worker;
 mod claims;
 #[path = "../expressions.rs"]
 mod expressions;
-#[path = "../grammar.rs"]
-mod grammar;
 #[path = "../mixed_inputs.rs"]
 mod mixed_inputs;
 #[path = "../mixed_reasoning.rs"]
@@ -32,12 +31,8 @@ mod report_pairs;
 mod role_suggestions;
 #[path = "../routes.rs"]
 mod routes;
-#[path = "../scope_cues.rs"]
-mod scope_cues;
 #[path = "../unit_edges.rs"]
 mod unit_edges;
-#[path = "../unit_lexicon.rs"]
-mod unit_lexicon;
 use lesson_reasoning::{Pool, Review};
 use relation_inputs::{Gap, Scene, Span, Token};
 use role_suggestions::Evidence;

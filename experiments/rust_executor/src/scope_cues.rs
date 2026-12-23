@@ -32,30 +32,28 @@ impl Cues {
     pub fn train(text: &str) -> Self {
         let mut result = Self::default();
         let mut sentence = 0;
-        let heads: Vec<_> = text
-            .split("\n\n")
-            .map(|block| {
-                block
-                    .lines()
-                    .filter_map(|line| {
-                        if line.starts_with('#') {
-                            return None;
-                        }
-                        let fields: Vec<_> = line.split('\t').collect();
-                        if fields.len() != 10 || fields[3] != "NOUN" {
-                            return None;
-                        }
-                        Some((fields[0], fields[5].split('|').any(|x| x == "Number=Sing")))
-                    })
-                    .collect::<BTreeMap<_, _>>()
-            })
-            .collect();
+        // Use the same line iterator and boundary test for both passes.
+        // Splitting on two LF bytes loses head alignments on CRLF corpora.
+        let mut heads = vec![BTreeMap::new()];
+        for line in text.lines() {
+            if line.trim().is_empty() {
+                heads.push(BTreeMap::new());
+            } else if !line.starts_with('#') {
+                let fields: Vec<_> = line.split('\t').collect();
+                if fields.len() == 10 && fields[3] == "NOUN" {
+                    heads
+                        .last_mut()
+                        .unwrap()
+                        .insert(fields[0], fields[5].split('|').any(|x| x == "Number=Sing"));
+                }
+            }
+        }
         let mut block = 0;
         for (i, line) in text.lines().enumerate() {
             if line.starts_with("# sent_id = ") {
                 sentence = i + 1;
             }
-            if line.is_empty() {
+            if line.trim().is_empty() {
                 block += 1;
                 continue;
             }
