@@ -1,0 +1,591 @@
+{
+  "agreement": 32,
+  "groups": {
+    "all": {
+      "encoded": {
+        "shape": {
+          "ceiling": 28,
+          "conflicts": 4,
+          "distinct": 24,
+          "identical": 4,
+          "incompatible": 4,
+          "lines": 32,
+          "pairs": 16,
+          "repeated": 7
+        },
+        "surface": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 32,
+          "identical": 0,
+          "incompatible": 0,
+          "lines": 32,
+          "pairs": 16,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 31,
+          "conflicts": 1,
+          "distinct": 31,
+          "identical": 1,
+          "incompatible": 1,
+          "lines": 32,
+          "pairs": 16,
+          "repeated": 1
+        }
+      },
+      "head_controls": {
+        "first": {
+          "both": 13,
+          "codes": "++++++--+++++++++++-++++-+++++++",
+          "right": 28
+        },
+        "last": {
+          "both": 7,
+          "codes": "++++++++++--++++-+-++--++-+--+-+",
+          "right": 22
+        }
+      },
+      "methods": {
+        "context": {
+          "act": {
+            "both": 1,
+            "codes": "---+----+--++--+-+--+-----+-++--",
+            "right": 10
+          },
+          "exact": {
+            "both": 0,
+            "codes": "--------------------------------",
+            "right": 0
+          },
+          "head": {
+            "both": 1,
+            "codes": "+-----++------------------------",
+            "right": 3
+          },
+          "owner": {
+            "both": 16,
+            "codes": "++++++++++++++++++++++++++++++++",
+            "right": 32
+          },
+          "split": 3
+        },
+        "joint": {
+          "act": {
+            "both": 1,
+            "codes": "---+-+--+--++--+-+--+-------++--",
+            "right": 10
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------------------+---",
+            "right": 1
+          },
+          "head": {
+            "both": 2,
+            "codes": "++----++--------------------+---",
+            "right": 5
+          },
+          "owner": {
+            "both": 16,
+            "codes": "++++++++++++++++++++++++++++++++",
+            "right": 32
+          },
+          "split": 2
+        },
+        "modifiers": {
+          "act": {
+            "both": 2,
+            "codes": "---+----+--++-++-+--+-----+-++--",
+            "right": 11
+          },
+          "exact": {
+            "both": 0,
+            "codes": "--------------------------------",
+            "right": 0
+          },
+          "head": {
+            "both": 1,
+            "codes": "+-----++-----+----------+-------",
+            "right": 5
+          },
+          "owner": {
+            "both": 16,
+            "codes": "++++++++++++++++++++++++++++++++",
+            "right": 32
+          },
+          "split": 3
+        },
+        "original": {
+          "act": {
+            "both": 2,
+            "codes": "---+----+--++--+-++-++--+---++--",
+            "right": 12
+          },
+          "exact": {
+            "both": 0,
+            "codes": "--------------------------------",
+            "right": 0
+          },
+          "head": {
+            "both": 0,
+            "codes": "--------------------------------",
+            "right": 0
+          },
+          "owner": {
+            "both": 16,
+            "codes": "++++++++++++++++++++++++++++++++",
+            "right": 32
+          },
+          "split": 0
+        }
+      }
+    },
+    "head": {
+      "encoded": {
+        "shape": {
+          "ceiling": 16,
+          "conflicts": 0,
+          "distinct": 15,
+          "identical": 0,
+          "incompatible": 0,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 1
+        },
+        "surface": {
+          "ceiling": 16,
+          "conflicts": 0,
+          "distinct": 16,
+          "identical": 0,
+          "incompatible": 0,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 16,
+          "conflicts": 0,
+          "distinct": 16,
+          "identical": 0,
+          "incompatible": 0,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 0
+        }
+      },
+      "head_controls": {
+        "first": {
+          "both": 6,
+          "codes": "+++-++++-+++++++",
+          "right": 14
+        },
+        "last": {
+          "both": 0,
+          "codes": "-+-++--++-+--+-+",
+          "right": 8
+        }
+      },
+      "methods": {
+        "context": {
+          "act": {
+            "both": 1,
+            "codes": "-+--+-----+-++--",
+            "right": 5
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 3
+        },
+        "joint": {
+          "act": {
+            "both": 1,
+            "codes": "-+--+-------++--",
+            "right": 4
+          },
+          "exact": {
+            "both": 0,
+            "codes": "------------+---",
+            "right": 1
+          },
+          "head": {
+            "both": 0,
+            "codes": "------------+---",
+            "right": 1
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 1
+        },
+        "modifiers": {
+          "act": {
+            "both": 1,
+            "codes": "-+--+-----+-++--",
+            "right": 5
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 0,
+            "codes": "--------+-------",
+            "right": 1
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 2
+        },
+        "original": {
+          "act": {
+            "both": 2,
+            "codes": "-++-++--+---++--",
+            "right": 7
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 0
+        }
+      }
+    },
+    "kind": {
+      "encoded": {
+        "shape": {
+          "ceiling": 12,
+          "conflicts": 4,
+          "distinct": 9,
+          "identical": 4,
+          "incompatible": 4,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 6
+        },
+        "surface": {
+          "ceiling": 16,
+          "conflicts": 0,
+          "distinct": 16,
+          "identical": 0,
+          "incompatible": 0,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 15,
+          "conflicts": 1,
+          "distinct": 15,
+          "identical": 1,
+          "incompatible": 1,
+          "lines": 16,
+          "pairs": 8,
+          "repeated": 1
+        }
+      },
+      "head_controls": {
+        "first": {
+          "both": 7,
+          "codes": "++++++--++++++++",
+          "right": 14
+        },
+        "last": {
+          "both": 7,
+          "codes": "++++++++++--++++",
+          "right": 14
+        }
+      },
+      "methods": {
+        "context": {
+          "act": {
+            "both": 0,
+            "codes": "---+----+--++--+",
+            "right": 5
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 1,
+            "codes": "+-----++--------",
+            "right": 3
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 0
+        },
+        "joint": {
+          "act": {
+            "both": 0,
+            "codes": "---+-+--+--++--+",
+            "right": 6
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 2,
+            "codes": "++----++--------",
+            "right": 4
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 1
+        },
+        "modifiers": {
+          "act": {
+            "both": 1,
+            "codes": "---+----+--++-++",
+            "right": 6
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 1,
+            "codes": "+-----++-----+--",
+            "right": 4
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 1
+        },
+        "original": {
+          "act": {
+            "both": 0,
+            "codes": "---+----+--++--+",
+            "right": 5
+          },
+          "exact": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "head": {
+            "both": 0,
+            "codes": "----------------",
+            "right": 0
+          },
+          "owner": {
+            "both": 8,
+            "codes": "++++++++++++++++",
+            "right": 16
+          },
+          "split": 0
+        }
+      }
+    }
+  },
+  "inputs": "0eaaee1be8070f6ce4bcfd8bfeb5714799170ff689a8201e7b1f9f48e3b2db06",
+  "labels": "99b84aceb12d57b29c14985a574e33c5e2342ad787fea95088485f3fbe481d5b",
+  "pairs": [
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": true,
+      "length": true,
+      "moved": false,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": true,
+      "moved": true,
+      "offset_changed": true,
+      "owner": true,
+      "same_noun": true
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": true,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    },
+    {
+      "amount": true,
+      "changed_act": false,
+      "length": false,
+      "moved": true,
+      "offset_changed": false,
+      "owner": true,
+      "same_noun": false
+    }
+  ],
+  "parity": {
+    "context": {
+      "calls": 32,
+      "retries": 0
+    },
+    "joint": {
+      "calls": 32,
+      "retries": 0
+    },
+    "modifiers": {
+      "calls": 32,
+      "retries": 0
+    },
+    "original": {
+      "calls": 32,
+      "retries": 0
+    }
+  }
+}

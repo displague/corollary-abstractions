@@ -80,6 +80,10 @@ part of conversation. No experiment uses the identity of a
 benchmark to select the best reader. Rejecting a replacement
 leaves both the weights and their measurements available.
 
+The [controlled replay](adr/0120-counted-or-container.md) identified
+a training mismatch. An earlier position marks the tin that holds
+the beans. The new task also needs the item being counted.
+
 ## Reproduce the 97 post-freeze weights
 
 All seven sets were rebuilt and checked against their original

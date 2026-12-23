@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — One label for two different roles
+
+[Opening facts](adr/0120-counted-or-container.md) can link the
+number to beans and the owner to a tin. A single noun pointer
+cannot preserve both positions. A separate distinction disappears
+even earlier. In two matching sentences, “holding” and “permitted”
+became identical unknown tokens. One unavoidable error followed
+from encoding the 32 lines this way. The selected reader missed 31.
+
 ## December 23, 2026 UTC — A unique match after forgetting
 
 In the [object test](adr/0119-initial-facts.md), resolving ties

@@ -57,15 +57,24 @@ def shortcuts(rows, keys):
 
 
 def run():
-    from dialogue import Chat
     rows = verbs_score.test.rows()
     keys = verbs_score.live.read("verbs_keys.json", verbs_score.KEYS)
     labels = verbs_score.expected(rows, keys)
     prompts = verbs_score.test.schedule()
     saved = json.loads((verbs.model.fit.ROOT/"verbs_transfer.json").read_bytes())
     factory = verbs.Factory()
+    diagnostics = replay(rows, keys, labels, prompts, factory, saved, "minilm", MODES, supply)
+    return dict(diagnostics=diagnostics, shortcuts=shortcuts(rows, keys), sensitivity=sensitivity(saved, keys),
+                inputs=verbs_score.test.INPUTS, keys=verbs_score.KEYS, digest=saved["digest"])
+
+
+def replay(rows, keys, labels, prompts, factory, saved, arm, modes, intervene, *, track_insertions=False):
+    """Run label interventions only on opened studies. Require the untouched path first."""
+    from dialogue import Chat
+    if not modes or modes[0] != "natural" or len(set(modes)) != len(modes):
+        raise ValueError("Missing natural control or repeated mode")
     diagnostics = {}
-    for mode in MODES:
+    for mode in modes:
         candidate = factory()
         chat = Chat(candidate=candidate)
         observer_sessions.prepare(chat)
@@ -78,7 +87,10 @@ def run():
                 if step >= 3 or tokens != learn.tokenize(prompt[step]):
                     raise ValueError("Turn skipped or consumed out of order")
                 calls.append(step)
-                return supply(factory.panel(tokens), annotation(tokens, keys[i//8], label, step), step, mode)
+                predicted = factory.panel(tokens)
+                if mode == "natural":
+                    return predicted
+                return intervene(predicted, annotation(tokens, keys[i//8], label, step), step, mode)
 
             candidate.reader = substitute
             turns, events = verbs_score.verbs_sessions.trace(chat, prompt)
@@ -90,13 +102,29 @@ def run():
         result = verbs_score.measure(answers, labels)
         audit = verbs_audit.trace(rows, keys, labels, traces, sessions)
         digest = live_score.digest([s["replies"] for s in sessions])
-        if mode == "natural" and (digest != saved["methods"]["minilm"]["transcripts"]
-                                  or audit != saved["audit"]["minilm"]):
+        if mode == "natural" and (digest != saved["methods"][arm]["transcripts"]
+                                  or audit != saved["audit"][arm]):
             raise ValueError("Natural control differs from the frozen study")
         diagnostics[mode] = dict(scores=result, sources=audit["sources"], judgments=audit["judgments"],
                                  setup=audit["setup"], transcripts=digest,
                                  stale=sum(x["changed"] and n == x["prior"]
                                            for n, x in zip(answers, labels, strict=True)))
+        if track_insertions:
+            diagnostics[mode]["rejected"] = rejected_insertions(audit, labels)
+    return diagnostics
+
+
+def rejected_insertions(audit, labels):
+    """Each proposal appears with two questions. Count it only on the first."""
+    inserted = [m["first_session"] for m in audit["mistakes"] if m["inserted"]]
+    if (len(inserted) != audit["judgments"]["inserted"] or len(set(inserted)) != len(inserted)
+            or any(i % 2 or not 0 <= i < len(labels) for i in inserted)):
+        raise ValueError("Insertion trace does not match proposals")
+    return dict(inserted=sum(not labels[i]["user"] for i in inserted),
+                proposals=sum(not x["user"] for x in labels[::2]))
+
+
+def sensitivity(saved, keys):
     sensitivity = {}
     for method, data in saved["methods"].items():
         codes = data["reviewed"]["codes"]
@@ -107,8 +135,7 @@ def run():
             subset = [c for i, c in enumerate(codes) if keep(keys[i//8])]
             sensitivity[method][group] = dict(total=len(subset), right=subset.count("+"),
                                               wrong=subset.count("-"), unscored=subset.count("?"))
-    return dict(diagnostics=diagnostics, shortcuts=shortcuts(rows, keys), sensitivity=sensitivity,
-                inputs=verbs_score.test.INPUTS, keys=verbs_score.KEYS, digest=saved["digest"])
+    return sensitivity
 
 
 if __name__ == "__main__":

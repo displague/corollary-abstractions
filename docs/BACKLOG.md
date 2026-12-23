@@ -10,8 +10,11 @@ or commit history. Each item names the evidence that motivated it.
   19–20% less time and the whole session about 9% less. Sparse
   setup fell 62%. Keep the reverse padding and fallback checks.
 
-- **NEXT — distinguish a proposal from a fact about an object.**
-  Inspect identical encoded inputs with different role labels.
+- **PARTIAL — distinguish a proposal from a fact about an object.**
+  [Supplying act alone](adr/0120-counted-or-container.md) removed
+  eight bad insertions and yielded 42 of 128 right. Supplying both
+  verb positions stopped all eight but gave no extra right answers.
+  Separate the container and item before adding more vocabulary.
   Include counts and limits, supporting and dissenting observers,
   a missing source, a repeated noun and a shared adjective. Measure
   exact opening roles and bad insertions even on unanswered turns.

@@ -1,5 +1,12 @@
 # v0.29 in development
 
+[The tin or the beans?](../docs/adr/0120-counted-or-container.md)
+Supplying both opening frames improved the joint reader from 22
+to 80 answers. Supplying the proposal alone gave 24. With all
+frames supplied the 32 same-owner, same-head sessions all remained
+unanswered. On 32 new sentences a position baseline got 28 counted
+nouns. A reader trained to locate containers got five.
+
 [Observation training](../docs/adr/0119-initial-facts.md) raised
 60 to 88 correct on the development writer. On new stories it
 fell from 24 to 22, with six wrong and 100 unscored against

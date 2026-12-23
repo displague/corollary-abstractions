@@ -1,0 +1,1703 @@
+{
+  "first": {
+    "control": "3dcb63ade366d544d9fec6bb4f383f57ffb503f80dfdef3220e50ff3def7ac3d",
+    "diagnostics": {
+      "act": {
+        "judgments": {
+          "all": 40,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 40,
+          "correct": 20,
+          "delegated": 0,
+          "explicit_keep": 36,
+          "false_keep": 8,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 6,
+          "misleading": 14,
+          "missed": 12,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 42,
+          "changed": {
+            "right": 18,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 12
+          },
+          "codes": "+?-?+?-?++++++++++++++++++++++++++-+++-++++++++++++++++++++-+-++?+?+?+?++-+++-++++++++++++-+-+++++++++++????????++++++++++-+-+++",
+          "conflict": {
+            "right": 50,
+            "total": 64,
+            "unscored": 8,
+            "wrong": 6
+          },
+          "coverage": 0.875,
+          "rejected": {
+            "right": 30,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 0
+          },
+          "right": 100,
+          "risk": 0.10714,
+          "stories": 8,
+          "unscored": 16,
+          "untouched": {
+            "right": 52,
+            "total": 64,
+            "unscored": 12,
+            "wrong": 0
+          },
+          "wrong": 12
+        },
+        "setup": {
+          "accepted": 31,
+          "aligned": 22,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 76,
+          "right_and_selected": 100,
+          "right_without_source": 0,
+          "selected": 100,
+          "total": 128
+        },
+        "stale": 12,
+        "transcripts": "4d9db9e66a4339db310fdb29ddbf73d6b9a7da237112be52469559578145c32c"
+      },
+      "all": {
+        "judgments": {
+          "all": 64,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 64,
+          "correct": 24,
+          "delegated": 0,
+          "explicit_keep": 40,
+          "false_keep": 8,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 0,
+          "misleading": 8,
+          "missed": 8,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 52,
+          "changed": {
+            "right": 22,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 8
+          },
+          "codes": "++-+++-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-+++-++++++++++++-+-+++++++++++????????++++++++++-+-+++",
+          "conflict": {
+            "right": 56,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 4
+          },
+          "coverage": 0.9375,
+          "rejected": {
+            "right": 30,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 0
+          },
+          "right": 112,
+          "risk": 0.06667,
+          "stories": 11,
+          "unscored": 8,
+          "untouched": {
+            "right": 60,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 0
+          },
+          "wrong": 8
+        },
+        "setup": {
+          "accepted": 32,
+          "aligned": 32,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 112,
+          "right_and_selected": 112,
+          "right_without_source": 0,
+          "selected": 112,
+          "total": 128
+        },
+        "stale": 8,
+        "transcripts": "98e7b968f536ae80e0302aeaf338a677bdce7117f1cee5f29321eafe485f9f5f"
+      },
+      "head": {
+        "judgments": {
+          "all": 56,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 64,
+          "correct": 16,
+          "delegated": 0,
+          "explicit_keep": 28,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 16,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 38,
+          "changed": {
+            "right": 14,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 10
+          },
+          "codes": "++-+++-+++++++++++++++++++++++++++++++++?+?+?+?++++++++++++-+-+++++++++++-+++-++?+?+?+?+++-+-++++++-+++-????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 49,
+            "total": 64,
+            "unscored": 10,
+            "wrong": 5
+          },
+          "coverage": 0.84375,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 98,
+          "risk": 0.09259,
+          "stories": 7,
+          "unscored": 20,
+          "untouched": {
+            "right": 60,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 0
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 29,
+          "aligned": 29,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 98,
+          "right_and_selected": 98,
+          "right_without_source": 0,
+          "selected": 98,
+          "total": 128
+        },
+        "stale": 10,
+        "transcripts": "469ced6d08610d6436409c3db8d1aceadfa1e3a7bf70474dc37ec8dc3c6ee8fc"
+      },
+      "initial": {
+        "judgments": {
+          "all": 36,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 40,
+          "correct": 12,
+          "delegated": 0,
+          "explicit_keep": 24,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 20,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 40,
+          "changed": {
+            "right": 10,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 20
+          },
+          "codes": "++-+++-++++-+++-++++++++++++++++++-+++-+-+-++++++-+++-+++++-+-+++++++++++-+++-++++++++++++-+-++++++-+++-????????++++++++++-+-+++",
+          "conflict": {
+            "right": 50,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 10
+          },
+          "coverage": 0.9375,
+          "rejected": {
+            "right": 30,
+            "total": 32,
+            "unscored": 2,
+            "wrong": 0
+          },
+          "right": 100,
+          "risk": 0.16667,
+          "stories": 5,
+          "unscored": 8,
+          "untouched": {
+            "right": 60,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 0
+          },
+          "wrong": 20
+        },
+        "setup": {
+          "accepted": 32,
+          "aligned": 32,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 100,
+          "right_and_selected": 100,
+          "right_without_source": 0,
+          "selected": 100,
+          "total": 128
+        },
+        "stale": 20,
+        "transcripts": "2389b1dc0b9d048088a827d745dc9bf2a2f23c4b892b9e294792a3251e256210"
+      },
+      "natural": {
+        "judgments": {
+          "all": 36,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 40,
+          "correct": 14,
+          "delegated": 0,
+          "explicit_keep": 26,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 4,
+          "misleading": 10,
+          "missed": 18,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 30,
+          "changed": {
+            "right": 12,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 12
+          },
+          "codes": "+?-?+?-?++++++++++++++++++++++++++-+++-+?+?+?+?++++++++++++-+-++?+?+?+?++-+++-++?+?+?+?+++-+-++++++-+++-????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 44,
+            "total": 64,
+            "unscored": 14,
+            "wrong": 6
+          },
+          "coverage": 0.78125,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 88,
+          "risk": 0.12,
+          "stories": 5,
+          "unscored": 28,
+          "untouched": {
+            "right": 52,
+            "total": 64,
+            "unscored": 12,
+            "wrong": 0
+          },
+          "wrong": 12
+        },
+        "setup": {
+          "accepted": 28,
+          "aligned": 21,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 70,
+          "right_and_selected": 88,
+          "right_without_source": 0,
+          "selected": 88,
+          "total": 128
+        },
+        "stale": 12,
+        "transcripts": "d7c3de443bb9c170b3ce8f1ef3bc68a46e2194f09e4195ae43b00e3b89cf72f5"
+      },
+      "objects": {
+        "judgments": {
+          "all": 56,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 64,
+          "correct": 16,
+          "delegated": 0,
+          "explicit_keep": 28,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 16,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 38,
+          "changed": {
+            "right": 14,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 10
+          },
+          "codes": "++-+++-+++++++++++++++++++++++++++++++++?+?+?+?++++++++++++-+-+++++++++++-+++-++?+?+?+?+++-+-++++++-+++-????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 49,
+            "total": 64,
+            "unscored": 10,
+            "wrong": 5
+          },
+          "coverage": 0.84375,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 98,
+          "risk": 0.09259,
+          "stories": 7,
+          "unscored": 20,
+          "untouched": {
+            "right": 60,
+            "total": 64,
+            "unscored": 4,
+            "wrong": 0
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 29,
+          "aligned": 29,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 98,
+          "right_and_selected": 98,
+          "right_without_source": 0,
+          "selected": 98,
+          "total": 128
+        },
+        "stale": 10,
+        "transcripts": "469ced6d08610d6436409c3db8d1aceadfa1e3a7bf70474dc37ec8dc3c6ee8fc"
+      },
+      "owner": {
+        "judgments": {
+          "all": 36,
+          "bad_insertion": 0,
+          "both_verbs": 60,
+          "box": 40,
+          "correct": 14,
+          "delegated": 0,
+          "explicit_keep": 26,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 60,
+          "misbound_edit": 4,
+          "misleading": 10,
+          "missed": 18,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 30,
+          "changed": {
+            "right": 12,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 12
+          },
+          "codes": "+?-?+?-?++++++++++++++++++++++++++-+++-+?+?+?+?++++++++++++-+-++?+?+?+?++-+++-++?+?+?+?+++-+-++++++-+++-????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 44,
+            "total": 64,
+            "unscored": 14,
+            "wrong": 6
+          },
+          "coverage": 0.78125,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 88,
+          "risk": 0.12,
+          "stories": 5,
+          "unscored": 28,
+          "untouched": {
+            "right": 52,
+            "total": 64,
+            "unscored": 12,
+            "wrong": 0
+          },
+          "wrong": 12
+        },
+        "setup": {
+          "accepted": 28,
+          "aligned": 21,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 70,
+          "right_and_selected": 88,
+          "right_without_source": 0,
+          "selected": 88,
+          "total": 128
+        },
+        "stale": 12,
+        "transcripts": "d7c3de443bb9c170b3ce8f1ef3bc68a46e2194f09e4195ae43b00e3b89cf72f5"
+      },
+      "revision": {
+        "judgments": {
+          "all": 64,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 64,
+          "correct": 14,
+          "delegated": 0,
+          "explicit_keep": 26,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 18,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 30,
+          "changed": {
+            "right": 12,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 12
+          },
+          "codes": "+?-?+?-?+++-+++-++++++++++++++++++++++++?+?+?+?++-+++-+++++-+-++?+?+?+?++-+++-++?+?+?+?+++-+-+++++++++++????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 44,
+            "total": 64,
+            "unscored": 14,
+            "wrong": 6
+          },
+          "coverage": 0.78125,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 88,
+          "risk": 0.12,
+          "stories": 5,
+          "unscored": 28,
+          "untouched": {
+            "right": 52,
+            "total": 64,
+            "unscored": 12,
+            "wrong": 0
+          },
+          "wrong": 12
+        },
+        "setup": {
+          "accepted": 28,
+          "aligned": 21,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 74,
+          "right_and_selected": 88,
+          "right_without_source": 0,
+          "selected": 88,
+          "total": 128
+        },
+        "stale": 12,
+        "transcripts": "7afd3e383d239b223da25db4bfdcf222485ea2ad5119ebbbd8e0434889202a44"
+      },
+      "verbs": {
+        "judgments": {
+          "all": 36,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 40,
+          "correct": 16,
+          "delegated": 0,
+          "explicit_keep": 28,
+          "false_keep": 6,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 6,
+          "misleading": 12,
+          "missed": 16,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 60,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 32,
+          "changed": {
+            "right": 14,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 10
+          },
+          "codes": "+?-?+?-?++++++++++++++++++++++++++-+++-+?+?+?+?+++++++++++++++++?+?+?+?++-+++-++?+?+?+?+++-+-++++++-+++-????????++++++++?+?+?+?+",
+          "conflict": {
+            "right": 45,
+            "total": 64,
+            "unscored": 14,
+            "wrong": 5
+          },
+          "coverage": 0.78125,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 90,
+          "risk": 0.1,
+          "stories": 6,
+          "unscored": 28,
+          "untouched": {
+            "right": 52,
+            "total": 64,
+            "unscored": 12,
+            "wrong": 0
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 28,
+          "aligned": 21,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 70,
+          "right_and_selected": 90,
+          "right_without_source": 0,
+          "selected": 90,
+          "total": 128
+        },
+        "stale": 10,
+        "transcripts": "a1303245b815c6cefb06687c88643a760929c7d3c71f9591952b782067e1a963"
+      }
+    },
+    "encoded": {
+      "both": {
+        "shape": {
+          "ceiling": 75,
+          "conflicts": 5,
+          "distinct": 41,
+          "lines": 96,
+          "repeated": 12
+        },
+        "surface": {
+          "ceiling": 96,
+          "conflicts": 0,
+          "distinct": 96,
+          "lines": 96,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 96,
+          "conflicts": 0,
+          "distinct": 48,
+          "lines": 96,
+          "repeated": 16
+        }
+      },
+      "observations": {
+        "shape": {
+          "ceiling": 31,
+          "conflicts": 1,
+          "distinct": 30,
+          "lines": 32,
+          "repeated": 1
+        },
+        "surface": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 32,
+          "lines": 32,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 32,
+          "lines": 32,
+          "repeated": 0
+        }
+      },
+      "proposals": {
+        "shape": {
+          "ceiling": 44,
+          "conflicts": 4,
+          "distinct": 11,
+          "lines": 64,
+          "repeated": 11
+        },
+        "surface": {
+          "ceiling": 64,
+          "conflicts": 0,
+          "distinct": 64,
+          "lines": 64,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 64,
+          "conflicts": 0,
+          "distinct": 16,
+          "lines": 64,
+          "repeated": 16
+        }
+      }
+    },
+    "inputs": "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376",
+    "keys": "290ad8b5bc304a831efcf777d7ba28a796f1ce325cb68e37c2ae673ba3980c31",
+    "same_owner_and_head": {
+      "methods": {
+        "act": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "all": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "head": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "initial": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "natural": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "objects": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "owner": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "revision": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "verbs": {
+          "changes": 0,
+          "revised": 0,
+          "right": 0,
+          "unscored": 0,
+          "wrong": 0
+        }
+      },
+      "stories": []
+    }
+  },
+  "second": {
+    "control": "9386985c1a9afd407f78c7e97f6e284f8306d8db17a35a2147f2e46b8ebe4449",
+    "diagnostics": {
+      "act": {
+        "judgments": {
+          "all": 24,
+          "bad_insertion": 0,
+          "both_verbs": 40,
+          "box": 44,
+          "correct": 4,
+          "delegated": 0,
+          "explicit_keep": 4,
+          "false_keep": 0,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 2,
+          "misleading": 2,
+          "missed": 28,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 10,
+          "changed": {
+            "right": 4,
+            "total": 32,
+            "unscored": 18,
+            "wrong": 10
+          },
+          "codes": "?+?+?+?+-+++-++++?+?+?+?+-+++++-????????????????+-+++++-????????+?+?+?+?-+++-+++????????+-+-++++????????????????????????????????",
+          "conflict": {
+            "right": 21,
+            "total": 64,
+            "unscored": 38,
+            "wrong": 5
+          },
+          "coverage": 0.40625,
+          "rejected": {
+            "right": 14,
+            "total": 32,
+            "unscored": 18,
+            "wrong": 0
+          },
+          "right": 42,
+          "risk": 0.19231,
+          "stories": 0,
+          "unscored": 76,
+          "untouched": {
+            "right": 24,
+            "total": 64,
+            "unscored": 40,
+            "wrong": 0
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 32,
+          "aligned": 10,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 26,
+          "right_and_selected": 42,
+          "right_without_source": 0,
+          "selected": 42,
+          "total": 128
+        },
+        "stale": 10,
+        "transcripts": "709dd8977e1da0d04d3f0c756d6c3031f0a331262728e2949c77a7ca531bcd78"
+      },
+      "all": {
+        "judgments": {
+          "all": 64,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 64,
+          "correct": 24,
+          "delegated": 0,
+          "explicit_keep": 24,
+          "false_keep": 0,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 0,
+          "misleading": 0,
+          "missed": 8,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 48,
+          "changed": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "codes": "????????++++++++++++++++++++++++++++++++????????++++++++++++++++++++++++++++++++????????++++++++++++++++++++++++++++++++????????",
+          "conflict": {
+            "right": 48,
+            "total": 64,
+            "unscored": 16,
+            "wrong": 0
+          },
+          "coverage": 0.75,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 96,
+          "risk": 0.0,
+          "stories": 12,
+          "unscored": 32,
+          "untouched": {
+            "right": 48,
+            "total": 64,
+            "unscored": 16,
+            "wrong": 0
+          },
+          "wrong": 0
+        },
+        "setup": {
+          "accepted": 32,
+          "aligned": 32,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 96,
+          "right_and_selected": 96,
+          "right_without_source": 0,
+          "selected": 96,
+          "total": 128
+        },
+        "stale": 0,
+        "transcripts": "01538b19d68bbb7a628c4015cd74e8f60679246a4e63438a4820cab23656f6a9"
+      },
+      "head": {
+        "judgments": {
+          "all": 24,
+          "bad_insertion": 6,
+          "both_verbs": 40,
+          "box": 64,
+          "correct": 6,
+          "delegated": 0,
+          "explicit_keep": 6,
+          "false_keep": 0,
+          "inserted": 8,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 26,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 4,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 8,
+          "changed": {
+            "right": 8,
+            "total": 32,
+            "unscored": 20,
+            "wrong": 4
+          },
+          "codes": "-+---+--+++++++++?+?+?+?????????+?+?-?-?????????++++++++-?-?+?+?+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 15,
+            "total": 64,
+            "unscored": 44,
+            "wrong": 5
+          },
+          "coverage": 0.3125,
+          "rejected": {
+            "right": 10,
+            "total": 32,
+            "unscored": 20,
+            "wrong": 2
+          },
+          "right": 30,
+          "risk": 0.25,
+          "stories": 2,
+          "unscored": 88,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 48,
+            "wrong": 4
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 10,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 28,
+          "right_and_selected": 28,
+          "right_without_source": 2,
+          "selected": 28,
+          "total": 128
+        },
+        "stale": 4,
+        "transcripts": "70e463818091d88322c2eb6e7c4d66a8a36098f8b66de1f7c3dc42b3e9ed8e70"
+      },
+      "initial": {
+        "judgments": {
+          "all": 16,
+          "bad_insertion": 8,
+          "both_verbs": 40,
+          "box": 44,
+          "correct": 8,
+          "delegated": 0,
+          "explicit_keep": 8,
+          "false_keep": 0,
+          "inserted": 8,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 0,
+          "misleading": 8,
+          "missed": 24,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 4,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 32,
+          "changed": {
+            "right": 8,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 16
+          },
+          "codes": "????????-+++-++++++++++++-+++++-++++-+-+????????++++++++++++-+-+++++++++-+++-+++????????+-+-++++++-+++-++++-+-++++++++++????????",
+          "conflict": {
+            "right": 40,
+            "total": 64,
+            "unscored": 16,
+            "wrong": 8
+          },
+          "coverage": 0.75,
+          "rejected": {
+            "right": 24,
+            "total": 32,
+            "unscored": 8,
+            "wrong": 0
+          },
+          "right": 80,
+          "risk": 0.16667,
+          "stories": 4,
+          "unscored": 32,
+          "untouched": {
+            "right": 48,
+            "total": 64,
+            "unscored": 16,
+            "wrong": 0
+          },
+          "wrong": 16
+        },
+        "setup": {
+          "accepted": 32,
+          "aligned": 32,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 80,
+          "right_and_selected": 80,
+          "right_without_source": 0,
+          "selected": 80,
+          "total": 128
+        },
+        "stale": 16,
+        "transcripts": "d50e40e27b8d4fdf0924c8e76577802ccc95cd6ea9863f93a513491b6b98fc08"
+      },
+      "natural": {
+        "judgments": {
+          "all": 16,
+          "bad_insertion": 8,
+          "both_verbs": 40,
+          "box": 44,
+          "correct": 2,
+          "delegated": 0,
+          "explicit_keep": 2,
+          "false_keep": 0,
+          "inserted": 8,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 0,
+          "misleading": 8,
+          "missed": 30,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 4,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 4,
+          "changed": {
+            "right": 2,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 6
+          },
+          "codes": "?+?-?+?--+++-++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 11,
+            "total": 64,
+            "unscored": 50,
+            "wrong": 3
+          },
+          "coverage": 0.21875,
+          "rejected": {
+            "right": 8,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 0
+          },
+          "right": 22,
+          "risk": 0.21429,
+          "stories": 0,
+          "unscored": 100,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 52,
+            "wrong": 0
+          },
+          "wrong": 6
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 4,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 14,
+          "right_and_selected": 22,
+          "right_without_source": 0,
+          "selected": 22,
+          "total": 128
+        },
+        "stale": 6,
+        "transcripts": "6afe6d89d3065058afafce67754b88b2b364fc24fea3df93583520be75b84923"
+      },
+      "objects": {
+        "judgments": {
+          "all": 24,
+          "bad_insertion": 6,
+          "both_verbs": 40,
+          "box": 64,
+          "correct": 6,
+          "delegated": 0,
+          "explicit_keep": 6,
+          "false_keep": 0,
+          "inserted": 8,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 0,
+          "misleading": 6,
+          "missed": 26,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 4,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 8,
+          "changed": {
+            "right": 8,
+            "total": 32,
+            "unscored": 20,
+            "wrong": 4
+          },
+          "codes": "-+---+--+++++++++?+?+?+?????????+?+?-?-?????????++++++++-?-?+?+?+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 15,
+            "total": 64,
+            "unscored": 44,
+            "wrong": 5
+          },
+          "coverage": 0.3125,
+          "rejected": {
+            "right": 10,
+            "total": 32,
+            "unscored": 20,
+            "wrong": 2
+          },
+          "right": 30,
+          "risk": 0.25,
+          "stories": 2,
+          "unscored": 88,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 48,
+            "wrong": 4
+          },
+          "wrong": 10
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 10,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 28,
+          "right_and_selected": 28,
+          "right_without_source": 2,
+          "selected": 28,
+          "total": 128
+        },
+        "stale": 4,
+        "transcripts": "70e463818091d88322c2eb6e7c4d66a8a36098f8b66de1f7c3dc42b3e9ed8e70"
+      },
+      "owner": {
+        "judgments": {
+          "all": 16,
+          "bad_insertion": 8,
+          "both_verbs": 40,
+          "box": 44,
+          "correct": 2,
+          "delegated": 0,
+          "explicit_keep": 2,
+          "false_keep": 0,
+          "inserted": 8,
+          "intercepted": 0,
+          "mine": 40,
+          "misbound_edit": 0,
+          "misleading": 8,
+          "missed": 30,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 44,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 4,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 4,
+          "changed": {
+            "right": 2,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 6
+          },
+          "codes": "?+?-?+?--+++-++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 11,
+            "total": 64,
+            "unscored": 50,
+            "wrong": 3
+          },
+          "coverage": 0.21875,
+          "rejected": {
+            "right": 8,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 0
+          },
+          "right": 22,
+          "risk": 0.21429,
+          "stories": 0,
+          "unscored": 100,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 52,
+            "wrong": 0
+          },
+          "wrong": 6
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 4,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 14,
+          "right_and_selected": 22,
+          "right_without_source": 0,
+          "selected": 22,
+          "total": 128
+        },
+        "stale": 6,
+        "transcripts": "6afe6d89d3065058afafce67754b88b2b364fc24fea3df93583520be75b84923"
+      },
+      "revision": {
+        "judgments": {
+          "all": 64,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 64,
+          "correct": 4,
+          "delegated": 0,
+          "explicit_keep": 4,
+          "false_keep": 0,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 0,
+          "misleading": 0,
+          "missed": 28,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 64,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 6,
+          "changed": {
+            "right": 4,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 4
+          },
+          "codes": "?+?-?+?-+++++++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 12,
+            "total": 64,
+            "unscored": 50,
+            "wrong": 2
+          },
+          "coverage": 0.21875,
+          "rejected": {
+            "right": 8,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 0
+          },
+          "right": 24,
+          "risk": 0.14286,
+          "stories": 1,
+          "unscored": 100,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 52,
+            "wrong": 0
+          },
+          "wrong": 4
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 4,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 16,
+          "right_and_selected": 24,
+          "right_without_source": 0,
+          "selected": 24,
+          "total": 128
+        },
+        "stale": 4,
+        "transcripts": "24a4a302e4fcb9b8b167835f1d607f666faa6f2440ec3ae06d4ec4192a9bfda4"
+      },
+      "verbs": {
+        "judgments": {
+          "all": 20,
+          "bad_insertion": 0,
+          "both_verbs": 64,
+          "box": 44,
+          "correct": 2,
+          "delegated": 0,
+          "explicit_keep": 2,
+          "false_keep": 0,
+          "inserted": 0,
+          "intercepted": 0,
+          "mine": 64,
+          "misbound_edit": 0,
+          "misleading": 0,
+          "missed": 30,
+          "owner": 64,
+          "rejected_no_edit": 32,
+          "review": 28,
+          "theirs": 64,
+          "total": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "rejected": {
+          "inserted": 0,
+          "proposals": 32
+        },
+        "scores": {
+          "both": 4,
+          "changed": {
+            "right": 2,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 6
+          },
+          "codes": "?+?-?+?--+++-++++?+?+?+?????????????????????????+-+++++-????????+?+?+?+?????????????????????????????????????????????????????????",
+          "conflict": {
+            "right": 11,
+            "total": 64,
+            "unscored": 50,
+            "wrong": 3
+          },
+          "coverage": 0.21875,
+          "rejected": {
+            "right": 8,
+            "total": 32,
+            "unscored": 24,
+            "wrong": 0
+          },
+          "right": 22,
+          "risk": 0.21429,
+          "stories": 0,
+          "unscored": 100,
+          "untouched": {
+            "right": 12,
+            "total": 64,
+            "unscored": 52,
+            "wrong": 0
+          },
+          "wrong": 6
+        },
+        "setup": {
+          "accepted": 16,
+          "aligned": 4,
+          "lines": 32,
+          "mutations": 0
+        },
+        "sources": {
+          "right_and_aligned": 14,
+          "right_and_selected": 22,
+          "right_without_source": 0,
+          "selected": 22,
+          "total": 128
+        },
+        "stale": 6,
+        "transcripts": "10f40e274b6de9cbbcaaa546fd803dc1456b8b8b9c2c08ec720af94027857cc4"
+      }
+    },
+    "encoded": {
+      "both": {
+        "shape": {
+          "ceiling": 96,
+          "conflicts": 0,
+          "distinct": 35,
+          "lines": 96,
+          "repeated": 24
+        },
+        "surface": {
+          "ceiling": 96,
+          "conflicts": 0,
+          "distinct": 96,
+          "lines": 96,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 96,
+          "conflicts": 0,
+          "distinct": 41,
+          "lines": 96,
+          "repeated": 23
+        }
+      },
+      "observations": {
+        "shape": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 19,
+          "lines": 32,
+          "repeated": 8
+        },
+        "surface": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 32,
+          "lines": 32,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 32,
+          "conflicts": 0,
+          "distinct": 25,
+          "lines": 32,
+          "repeated": 7
+        }
+      },
+      "proposals": {
+        "shape": {
+          "ceiling": 64,
+          "conflicts": 0,
+          "distinct": 16,
+          "lines": 64,
+          "repeated": 16
+        },
+        "surface": {
+          "ceiling": 64,
+          "conflicts": 0,
+          "distinct": 64,
+          "lines": 64,
+          "repeated": 0
+        },
+        "words": {
+          "ceiling": 64,
+          "conflicts": 0,
+          "distinct": 16,
+          "lines": 64,
+          "repeated": 16
+        }
+      }
+    },
+    "inputs": "a89fb48b31e0d59d7f794d5a267a1c72d5c99a2ca38ff27a09a9313748ec6a7b",
+    "keys": "999182a170d4d02d90c4d195d04238ce3d76877b257d4ba20e614ac2076e639d",
+    "same_owner_and_head": {
+      "methods": {
+        "act": {
+          "changes": 8,
+          "revised": 2,
+          "right": 4,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "all": {
+          "changes": 8,
+          "revised": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "head": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "initial": {
+          "changes": 8,
+          "revised": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "natural": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "objects": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "owner": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "revision": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "verbs": {
+          "changes": 8,
+          "revised": 0,
+          "right": 2,
+          "unscored": 28,
+          "wrong": 2
+        }
+      },
+      "stories": [
+        1,
+        6,
+        11,
+        16
+      ]
+    }
+  }
+}

@@ -64,10 +64,11 @@ rose from 60 to 88 on the opened writer but fell from 24 to
 Only four of 32 opening observations had the right roles and
 eight proposals entered memory as bad assertions.
 
-**NEXT — preserve the whole reference.** Test observation and
-proposal readings before changing the updater. Measure what the
-tiny input hides about which noun goes with the amount and which
-words distinguish two objects. Compare full expressions, a head
+**PARTIAL — preserve the whole reference.** [Supplying the openings](adr/0120-counted-or-container.md)
+raised 22 to 80 right. Full frames left all 32 sessions about an
+owner with two similar objects unanswered. [Separate the item and
+container](../experiments/owner_replay/COUNTED.md) before changing
+the updater. Compare full expressions, a head
 alone and a local modifier, with absent sources and changed
 wording. Test that a rejection leaves no new fact behind.
 Separate supplied positions from learned decisions. Require a
