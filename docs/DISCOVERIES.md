@@ -3808,3 +3808,13 @@ session and preserved every tested native state. It missed every
 blind question. The corpus class for possession also covers one
 sense of “reject”. The finer sense check blocked that case, but
 its narrow positive coverage needs separate testing.
+
+
+## December 23, 2026 UTC — An additional mention can confirm a unit
+
+In [six new two-owner conversations](adr/0191-grounded-followups.md)
+the upstream solver could compute all six initial values. None
+reached the user. Asking how many scarves Rosa could make from
+her skeins repeated the input unit, which triggered the same
+interruption as a disputed assignment. Preserve the distinction
+between repeating a unit and changing the source of a quantity.

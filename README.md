@@ -17,13 +17,27 @@ kept the original owner after two people traded boxes. Those
 weights are available for research. Installing them leaves
 ordinary chat unchanged.
 
-In development, the [Rust library](docs/adr/0181-shared-kernel.md)
-can inspect alternative readings of a short lesson independently
-of chat. A [two-report study](docs/adr/0180-source-pairs.md) recovered
-both assignments on 18 of 32 new histories. It still needs to tell
-a correction from an unresolved disagreement. See the
-[route and support matrix](docs/CAPABILITIES.md#development-since-v0290)
-before using a result in an application.
+The [shared Rust session](docs/adr/0191-grounded-followups.md)
+handles a narrow class of conversations in ordinary chat and
+both OpenAI-compatible HTTP paths. With the [local data and build](docs/adr/0190-live-session.md#replay-and-rollback)
+qualified, try these turns in `python chat.py`.
+
+```text
+At the school fair, 4 stamps buy 3 badges.
+A blue envelope holds 8 stamps and a gold envelope holds 12 stamps.
+Mila has the blue envelope and Omar has the gold one.
+How many badges can Mila get?
+And Omar?
+```
+
+The answers are six and nine, conditional on the stated assignments.
+This example was used for development. On the next unseen set the
+system missed all 33 numbers. Use `reset` to switch back to an older
+skill or after 12 turns. Run `python scripts/serve_chat.py` and
+select `corollary/ordinary` when advertised for the same native
+reasoning on Chat Completions or Responses. HTTP reports a refusal
+where an initial CLI deferral can use an older skill. See the
+[route and support matrix](docs/CAPABILITIES.md#development-since-v0290).
 
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask

@@ -293,3 +293,14 @@ connected plain chat and both live HTTP routes to the shared session.
 Twelve opened calculations worked. All 32 blind ones and three needed
 clarifications failed. Keep the milestone open. Expand grounding in
 this same session and test again on independently authored turns.
+
+
+## Live conversation through both user interfaces
+
+**Partial.** [One Rust operation](adr/0190-live-session.md) now
+runs from raw dialogue through checked conditional answers on the
+qualified prompt, Chat Completions and Responses. The [first repair](adr/0191-grounded-followups.md)
+recovered 4/32 opened numbers and missed all 33 new ones. Resolve
+unit references in the same session, revisit unsupported links,
+and move the remaining Python adapter decisions into Rust. Require
+fresh conversation successes before extending the claim.

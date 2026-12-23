@@ -6403,3 +6403,17 @@ turns. All 80 fresh turns deferred. The verifier found no fallback
 victory. Protect the legacy capabilities while addressing adjective
 labels, intervening words, transaction rates and short follow-ups.
 The native adapters still require Python and a local qualification.
+
+
+## Active live conversation work
+
+- **PARTIAL — reach both live paths with the same native decision.**
+  [The two endpoints](adr/0191-grounded-followups.md) matched the
+  Rust library on 244/244 turns. CLI fallback changed 106. Move the
+  remaining adapter policy into Rust, protect the historical paths
+  and address the 12-turn limit without silently discarding sources.
+- **OPEN — distinguish an input unit from a competing claim.**
+  All six new parallel openings carried a usable arithmetic plan.
+  None reached an answer. Check the source of the repeated unit,
+  possessive and requested operation before revisiting ownership.
+  Include negatives, changing amounts and a second question.

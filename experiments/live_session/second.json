@@ -1,0 +1,108 @@
+[
+  [
+    "A batch made from 3 panels yields 12 signs.",
+    "Birch contains 6 panels and Elm contains 9 panels.",
+    "Freya owns Birch and Nolan owns Elm.",
+    "How many signs will Freya get if all her panels are used?",
+    "And Nolan?",
+    "The warehouse log says Freya now owns Elm, but the dispatch log says she still owns Birch. Nolan owns whichever one Freya does not.",
+    "How many signs will Freya get with her current allocation?",
+    "Elm",
+    "And Nolan?"
+  ],
+  [
+    "Every 4 rolls produce 20 banners.",
+    "Drake holds 8 rolls and Finch holds 12 rolls.",
+    "Asha controls Drake and Bruno controls Finch.",
+    "How many banners can Asha produce from her rolls?",
+    "Bruno?",
+    "Suppose Bruno buys Drake from Asha.",
+    "If that happened, how many banners could Bruno produce altogether?",
+    "That sale has not happened.",
+    "How many banners can Bruno produce with his actual holdings?"
+  ],
+  [
+    "Every 2 cartons fill 14 jars.",
+    "Quartz contains 4 cartons and Mica contains 10 cartons.",
+    "Milo receives Quartz and Tessa receives Mica.",
+    "How many jars can Milo fill with his cartons?",
+    "Tessa?"
+  ],
+  [
+    "A set of 5 blanks makes 15 badges.",
+    "Delta holds 20 blanks and Gamma holds 5 blanks.",
+    "Priya claims Delta and Elias claims Gamma.",
+    "How many badges could Priya make from the blanks assigned to her?",
+    "Elias?",
+    "Priya and Elias have exchanged their allocations.",
+    "How many badges could Priya now make?",
+    "Elias?"
+  ],
+  [
+    "Every 6 skeins makes 18 scarves.",
+    "Lark contains 12 skeins and Wren contains 24 skeins.",
+    "Rosa owns Lark and Henry owns Wren.",
+    "How many scarves can Rosa make from her skeins?",
+    "Henry?",
+    "Wren actually contains 30 skeins.",
+    "How many scarves can Henry make now?"
+  ],
+  [
+    "Every 4 blocks yield 8 tiles.",
+    "Indigo holds 16 blocks and Ochre holds 28 blocks.",
+    "Ravi manages Indigo and Iris manages Ochre.",
+    "How many tiles can Ravi produce from his blocks?",
+    "Iris?"
+  ],
+  [
+    "We package the strawberries four punnets at a time, and that quantity is enough for three gift baskets.",
+    "There are sixteen punnets in the south cooler for Jo and twenty-four in the north cooler for Sanjay.",
+    "How many complete gift baskets can Sanjay assemble?",
+    "What about Jo?",
+    "The north cooler has just gone to a different event and Sanjay was assigned the south cooler instead. Jo now has no strawberries.",
+    "How many complete baskets is Sanjay able to assemble from what he has now?",
+    "Jo?"
+  ],
+  [
+    "An eight-ball bundle of yarn is enough to knit four hats.",
+    "Warehouse says Marten received 24 balls; the signed delivery receipt says Marten received 16. Neither source has been checked yet.",
+    "How many hats can Marten knit from that delivery?",
+    "The delivery receipt is the one I checked. Its quantity is correct.",
+    "How many hats can he knit?"
+  ],
+  [
+    "It takes six seats to build one row for our school theatre.",
+    "The ten red boxes are for Anita. Noel has four blue boxes. I haven't told you how many seats fit in the boxes.",
+    "How many rows can Noel assemble with his blue boxes?",
+    "Each blue box holds 18 seats, and the red ones are a different size.",
+    "How many rows can Noel assemble?",
+    "How many rows can Anita assemble?"
+  ],
+  [
+    "At the workshop, a dozen wooden pegs are bundled into three kits.",
+    "Owen was issued five dozen pegs. Leila was issued two dozen.",
+    "How many kits can Owen make with what was issued to him?",
+    "Leila?",
+    "The supervisor corrected the issue sheets: the quantities were right but the names on both sheets had been reversed.",
+    "What is Leila's corrected kit count?",
+    "Owen?"
+  ],
+  [
+    "My bakery gets eighteen biscuits out of every six sheets of dough.",
+    "I'm making a plan with Dana, who has twelve sheets. Vik actually has twenty-four. I'm considering moving all of Vik's sheets to Dana.",
+    "If that proposal went ahead, how many biscuits could Dana make from her total sheets?",
+    "The transfer was rejected.",
+    "How many can Vik make using his own sheets?",
+    "And Dana?"
+  ],
+  [
+    "The festival printer produces seven wristbands from each sheet.",
+    "The June order was for 10 sheets belonging to Kira. The July order is for 14 sheets.",
+    "We haven't established who owns the July order.",
+    "How many wristbands from the July order are allocated to Kira?",
+    "July belongs to Mateo.",
+    "How many wristbands are allocated to Mateo?",
+    "A revised report cancels four sheets of the July order.",
+    "How many now?"
+  ]
+]

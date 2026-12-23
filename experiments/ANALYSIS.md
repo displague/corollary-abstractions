@@ -8271,3 +8271,16 @@ turns, leaving 32 calculations and three clarifications unanswered.
 Both withheld controls passed. HTTP and native CLI traces agreed
 with the library throughout. The visible CLI used older Python
 skills on all 80 fresh turns. No evidence of generalization.
+
+
+## Ordinary chat and both live POST routes
+
+At [the first freeze](../docs/adr/0190-live-session.md) all
+80 fresh turns deferred. The [second freeze](../docs/adr/0191-grounded-followups.md)
+kept all twelve opened computations, recovered 4/32 on the old
+test and got 0/18 parallel and 0/15 unrestricted new calculations.
+It missed both new disputes and withheld on all three negative
+controls. [All 244 replies](live_session/followup.json) matched
+both HTTP paths including evidence. CLI matched 138 visibly
+and 244 before fallback. Earlier Python skills retain the runner
+and batch conversions. No win, no new fit and no retirement.

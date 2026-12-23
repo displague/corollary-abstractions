@@ -166,3 +166,18 @@ conditional receipts, three old profiles and legacy fallback.
 Retain independent live verification. No profile retired. In a
 qualified CLI a native calculation context temporarily displaces
 the older skills until reset. Fresh calculations reached zero.
+
+
+At `bb89000` the [follow-up repair](adr/0191-grounded-followups.md)
+removed 15 Python lines on balance. The 2.841 s recount gave
+runtime 205 / 65,404, research 577 / 87,139, tests 461 / 97,235,
+other 163 / 88,880 and archive-only zero. Total 1,406 / 338,658,
+still up 730 lines since the ordered library. CLI, HTTP and
+evaluation reach 152 / 28,962, 63 / 40,791 and 402 / 66,446.
+Rust 77 / 21,445. Release build 7.186 s and ordinary qualification
+0.919 s. All 216 standard Rust tests passed in 8.967 s, plus all
+eight separately enabled session tests. The five existing native
+checks passed. The targeted 42 Python modules including actual
+service tests passed 388 cases in 144.966 s. No full release run.
+A full transcript now requires reset even after only deferrals.
+The CLI still hosts old skills. No model retirement.
