@@ -205,15 +205,15 @@ splits had both amounts right. Rust saved 43% of replay time.
 The [opening test](adr/0145-legal-roles.md) scored 13/40.
 Preserving division gave 14/40 on the opened comparison, behind
 27 and 29 for Qwen. Rust reduced the repair's time by 25.8%.
-Next learn joint operation and address selection without being
-told the operation, then test longer assignment clauses.
-[Supplying the right
-shares](../experiments/PORTION-INTERVENTION.md) brought the
-score from six to nine. Supplying the requested person instead
-gave 14. Vary only the question at fixed evidence. Record both people
-after every turn. Require fresh patterns across different
-proportional problems and test genuine recipe edits alongside
-share revisions.
+The [style audit](adr/0146-rate-styles.md) got 541/541 on
+unseen examples from the training generator, against 6/24
+independent ratios. Next learn joint operation and address
+selection with entire grammatical constructions held out,
+then test longer assignment clauses. Repeat the
+[earlier intervention](../experiments/PORTION-INTERVENTION.md)
+on new domains, continuing to audit both owners and the
+whole after each turn. Keep genuine corrections alongside
+personal share revisions.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

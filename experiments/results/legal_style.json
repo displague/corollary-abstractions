@@ -1,0 +1,362 @@
+{
+  "inventory": {
+    "draws": 10050,
+    "generated": "3bce75ece8d338b335ced06cbda667422178bb3adf52fad73ae2c2e2db0db72a",
+    "known": 5976,
+    "openings": {
+      "1": 55,
+      "2": 96,
+      "3": 35
+    },
+    "train_counts": {
+      "1": 313,
+      "2": 467,
+      "3": 165
+    },
+    "writer": "40ca8381665666f37cf054ca9178c545a2f99e806240443108b4f2ce5df3d3de"
+  },
+  "models": "aed229a683dfa3102eb7d8dcc25bea678383e3f2cf6fd330ac5212ebd5fa623b",
+  "results": {
+    "generated": {
+      "adjacent": {
+        "by_position": {
+          "1": {
+            "original_exact": 178,
+            "original_pass": 0,
+            "original_right": 178,
+            "original_wrong": 0,
+            "preserve_exact": 178,
+            "preserve_pass": 0,
+            "preserve_right": 178,
+            "preserve_wrong": 0,
+            "rows": 178
+          },
+          "2": {
+            "original_exact": 283,
+            "original_pass": 0,
+            "original_right": 283,
+            "original_wrong": 0,
+            "preserve_exact": 283,
+            "preserve_pass": 0,
+            "preserve_right": 283,
+            "preserve_wrong": 0,
+            "rows": 283
+          },
+          "3": {
+            "original_exact": 80,
+            "original_pass": 0,
+            "original_right": 80,
+            "original_wrong": 0,
+            "preserve_exact": 80,
+            "preserve_pass": 0,
+            "preserve_right": 80,
+            "preserve_wrong": 0,
+            "rows": 80
+          }
+        },
+        "digest": "d2f14e2c0c5f0396e5b93fe26921a508bba4d9befdfa4d5b3f4b9e69c1496ef8",
+        "distinct": 527,
+        "echoes": 30,
+        "total": {
+          "original_exact": 541,
+          "original_pass": 0,
+          "original_right": 541,
+          "original_wrong": 0,
+          "preserve_exact": 541,
+          "preserve_pass": 0,
+          "preserve_right": 541,
+          "preserve_wrong": 0,
+          "rows": 541
+        },
+        "unseen": {
+          "original_pass": 0,
+          "original_right": 510,
+          "original_wrong": 0,
+          "preserve_pass": 0,
+          "preserve_right": 510,
+          "preserve_wrong": 0,
+          "rows": 510
+        }
+      },
+      "full": {
+        "by_position": {
+          "1": {
+            "original_exact": 178,
+            "original_pass": 0,
+            "original_right": 178,
+            "original_wrong": 0,
+            "preserve_exact": 178,
+            "preserve_pass": 0,
+            "preserve_right": 178,
+            "preserve_wrong": 0,
+            "rows": 178
+          },
+          "2": {
+            "original_exact": 283,
+            "original_pass": 0,
+            "original_right": 283,
+            "original_wrong": 0,
+            "preserve_exact": 283,
+            "preserve_pass": 0,
+            "preserve_right": 283,
+            "preserve_wrong": 0,
+            "rows": 283
+          },
+          "3": {
+            "original_exact": 80,
+            "original_pass": 0,
+            "original_right": 80,
+            "original_wrong": 0,
+            "preserve_exact": 80,
+            "preserve_pass": 0,
+            "preserve_right": 80,
+            "preserve_wrong": 0,
+            "rows": 80
+          }
+        },
+        "digest": "d2f14e2c0c5f0396e5b93fe26921a508bba4d9befdfa4d5b3f4b9e69c1496ef8",
+        "distinct": 541,
+        "echoes": 0,
+        "total": {
+          "original_exact": 541,
+          "original_pass": 0,
+          "original_right": 541,
+          "original_wrong": 0,
+          "preserve_exact": 541,
+          "preserve_pass": 0,
+          "preserve_right": 541,
+          "preserve_wrong": 0,
+          "rows": 541
+        },
+        "unseen": {
+          "original_pass": 0,
+          "original_right": 541,
+          "original_wrong": 0,
+          "preserve_pass": 0,
+          "preserve_right": 541,
+          "preserve_wrong": 0,
+          "rows": 541
+        }
+      },
+      "structure": {
+        "by_position": {
+          "1": {
+            "original_exact": 49,
+            "original_pass": 129,
+            "original_right": 49,
+            "original_wrong": 0,
+            "preserve_exact": 55,
+            "preserve_pass": 123,
+            "preserve_right": 55,
+            "preserve_wrong": 0,
+            "rows": 178
+          },
+          "2": {
+            "original_exact": 83,
+            "original_pass": 200,
+            "original_right": 83,
+            "original_wrong": 0,
+            "preserve_exact": 85,
+            "preserve_pass": 198,
+            "preserve_right": 85,
+            "preserve_wrong": 0,
+            "rows": 283
+          },
+          "3": {
+            "original_exact": 0,
+            "original_pass": 80,
+            "original_right": 0,
+            "original_wrong": 0,
+            "preserve_exact": 2,
+            "preserve_pass": 78,
+            "preserve_right": 2,
+            "preserve_wrong": 0,
+            "rows": 80
+          }
+        },
+        "digest": "9eaafff3568d420a52430d9e5fcee7974066dc13330d0908cba78a43af26c2a0",
+        "distinct": 225,
+        "echoes": 497,
+        "total": {
+          "original_exact": 132,
+          "original_pass": 409,
+          "original_right": 132,
+          "original_wrong": 0,
+          "preserve_exact": 142,
+          "preserve_pass": 399,
+          "preserve_right": 142,
+          "preserve_wrong": 0,
+          "rows": 541
+        },
+        "unseen": {
+          "original_pass": 24,
+          "original_right": 5,
+          "original_wrong": 0,
+          "preserve_pass": 24,
+          "preserve_right": 5,
+          "preserve_wrong": 0,
+          "rows": 29
+        }
+      }
+    },
+    "writer": {
+      "adjacent": {
+        "by_position": {
+          "1": {
+            "original_pass": 8,
+            "original_right": 0,
+            "original_wrong": 0,
+            "preserve_pass": 7,
+            "preserve_right": 1,
+            "preserve_wrong": 0,
+            "rows": 8
+          },
+          "2": {
+            "original_pass": 6,
+            "original_right": 2,
+            "original_wrong": 0,
+            "preserve_pass": 6,
+            "preserve_right": 2,
+            "preserve_wrong": 0,
+            "rows": 8
+          },
+          "3": {
+            "original_pass": 6,
+            "original_right": 2,
+            "original_wrong": 0,
+            "preserve_pass": 6,
+            "preserve_right": 2,
+            "preserve_wrong": 0,
+            "rows": 8
+          }
+        },
+        "digest": "3249a7f0645a4c5563a403f0195de18f78a38a304dc6b5e99d7534861ff7fe40",
+        "distinct": 24,
+        "echoes": 0,
+        "total": {
+          "original_pass": 20,
+          "original_right": 4,
+          "original_wrong": 0,
+          "preserve_pass": 19,
+          "preserve_right": 5,
+          "preserve_wrong": 0,
+          "rows": 24
+        },
+        "unseen": {
+          "original_pass": 20,
+          "original_right": 4,
+          "original_wrong": 0,
+          "preserve_pass": 19,
+          "preserve_right": 5,
+          "preserve_wrong": 0,
+          "rows": 24
+        }
+      },
+      "full": {
+        "by_position": {
+          "1": {
+            "original_pass": 8,
+            "original_right": 0,
+            "original_wrong": 0,
+            "preserve_pass": 8,
+            "preserve_right": 0,
+            "preserve_wrong": 0,
+            "rows": 8
+          },
+          "2": {
+            "original_pass": 6,
+            "original_right": 2,
+            "original_wrong": 0,
+            "preserve_pass": 5,
+            "preserve_right": 3,
+            "preserve_wrong": 0,
+            "rows": 8
+          },
+          "3": {
+            "original_pass": 5,
+            "original_right": 2,
+            "original_wrong": 1,
+            "preserve_pass": 4,
+            "preserve_right": 3,
+            "preserve_wrong": 1,
+            "rows": 8
+          }
+        },
+        "digest": "aa84bef4525fa87c7bfaeb9a52ef600b8238ff8d8b783cbab512d8f0c1d730d1",
+        "distinct": 24,
+        "echoes": 0,
+        "total": {
+          "original_pass": 19,
+          "original_right": 4,
+          "original_wrong": 1,
+          "preserve_pass": 17,
+          "preserve_right": 6,
+          "preserve_wrong": 1,
+          "rows": 24
+        },
+        "unseen": {
+          "original_pass": 19,
+          "original_right": 4,
+          "original_wrong": 1,
+          "preserve_pass": 17,
+          "preserve_right": 6,
+          "preserve_wrong": 1,
+          "rows": 24
+        }
+      },
+      "structure": {
+        "by_position": {
+          "1": {
+            "original_pass": 8,
+            "original_right": 0,
+            "original_wrong": 0,
+            "preserve_pass": 8,
+            "preserve_right": 0,
+            "preserve_wrong": 0,
+            "rows": 8
+          },
+          "2": {
+            "original_pass": 6,
+            "original_right": 1,
+            "original_wrong": 1,
+            "preserve_pass": 6,
+            "preserve_right": 1,
+            "preserve_wrong": 1,
+            "rows": 8
+          },
+          "3": {
+            "original_pass": 8,
+            "original_right": 0,
+            "original_wrong": 0,
+            "preserve_pass": 7,
+            "preserve_right": 0,
+            "preserve_wrong": 1,
+            "rows": 8
+          }
+        },
+        "digest": "302e12d964f05ef37a893ad689f904b1b2b99e4eea23cdcd019ec352fb568b11",
+        "distinct": 23,
+        "echoes": 1,
+        "total": {
+          "original_pass": 22,
+          "original_right": 1,
+          "original_wrong": 1,
+          "preserve_pass": 21,
+          "preserve_right": 1,
+          "preserve_wrong": 2,
+          "rows": 24
+        },
+        "unseen": {
+          "original_pass": 20,
+          "original_right": 1,
+          "original_wrong": 1,
+          "preserve_pass": 19,
+          "preserve_right": 1,
+          "preserve_wrong": 2,
+          "rows": 22
+        }
+      }
+    }
+  },
+  "seed": 61102
+}

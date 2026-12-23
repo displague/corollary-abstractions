@@ -1,5 +1,11 @@
 # v0.29 in development
 
+[Rate wording](../docs/adr/0146-rate-styles.md) exposed a
+large generalization gap. Fresh generated programs stayed
+at 541/541 when words following numbers were hidden. On
+the same opened writer rates, the division-preserving panel
+went from six of 24 to five.
+
 [Legal programs](LEGAL.md) recovered two ratio answers and
 lost a sum. The first repair added 35 wrong public answers.
 Conserving division removed all 35 but kept public accuracy

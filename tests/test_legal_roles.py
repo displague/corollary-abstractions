@@ -78,6 +78,43 @@ class LegalRolesTests(unittest.TestCase):
             self.assertEqual(panel.consensus(self.study.reader.parse("9 and 11"), None), "unchanged")
             self.assertEqual(run.call_count, 2)
 
+    def test_lexical_masks_keep_addresses_and_external_equality(self):
+        import legal_style as study
+        text = self.study.reader.parse("3 red beads on 6 cords. Will 9 cords need more red beads?")
+        vocab = {word: i for i, word in enumerate(sorted(set(text.words)), 2)}
+        normal = study.q.features(text, None, vocab)
+        for arm in ("adjacent", "structure"):
+            v = study.masked(text, vocab, arm)
+            self.assertEqual(v[study.q.NUM], vocab[study.q.NUM])
+            changed = study.q.features(text, None, v)
+            self.assertEqual(changed[1:], normal[1:])
+            for word, index in zip(text.words, changed[0]):
+                if word in {"red", "cords"}:
+                    self.assertEqual(index, 1)
+                if word == "beads":
+                    self.assertEqual(index, vocab[word] if arm == "adjacent" else 1)
+        with self.assertRaises(ValueError):
+            study.masked(text, vocab, "label")
+
+    def test_unique_after_masking_rejects_seen_and_duplicate_encodings(self):
+        import legal_style as study
+        text = self.txt
+        class Model:
+            vocab = {study.q.NUM: 2}
+            def __call__(self, ids, *_):
+                n = len(ids)
+                return [study.torch.tensor([0., 0., 1.]).repeat(n, 1)] + [
+                    study.torch.zeros(n, 10) for _ in range(5)]
+        rows = [(text, ("new", 0, 1, 2), None)]*2
+        panel = [Model() for _ in range(3)]
+        result = study.analyze(rows, panel, "structure", set())
+        self.assertEqual(result["total"]["original_pass"], 2)
+        self.assertEqual(result["unseen"]["original_pass"], 1)
+        known = {study.encoded(text, panel[0].vocab)}
+        again = study.analyze(rows, panel, "structure", known)
+        self.assertEqual(again["echoes"], 2)
+        self.assertEqual(again["unseen"]["rows"], 0)
+
     def test_native_matches_random_conflicts_or_retries(self):
         q = self.study.native
         if not q.BINARY.is_file() or not q.stamp().is_file() or q.stamp().read_bytes() != q.receipt():

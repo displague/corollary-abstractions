@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Unseen inputs can share a familiar grammar
+
+[A new draw from the generator](adr/0146-rate-styles.md)
+gave 541 correct programs and output units from 541 token
+sequences absent from training. Masking words after numbers
+left all 510 still-unique unseen cases correct. The same
+model got five of 24 independently phrased masked programs.
+
 ## December 23, 2026 UTC — Correct address after supplying the operation
 
 The [ratio test](../experiments/LEGAL.md) got zero of eight

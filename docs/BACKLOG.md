@@ -10,11 +10,15 @@ or commit history. Each item names the evidence that motivated it.
   rates with the divisor first succeeded. A majority ranked
   seven correctly given the operation. Train with competing
   non-ratios, missing information and corrections. Reserve
-  syntax after encoding and test complete decision accuracy.
+  [whole constructions](adr/0146-rate-styles.md) in addition
+  to unique token encodings. Cross verb and unit replacement
+  with changes in word order.
 
 - **PARTIAL — test unscreened openings and the decision to answer.**
   Six of ten [opening substitutions](adr/0144-role-queries.md)
-  failed. Investigate incompatible factor and divisor choices.
+  failed. [Preserving division](../experiments/LEGAL.md)
+  recovered five but also missed all eight independent
+  first-divisor questions.
   Separately test anonymous turn and literal addresses in longer
   split clauses. Use negative requests and a third party with
   missing evidence. Correct amounts alone brought 16 extra numbers.
@@ -24,9 +28,9 @@ or commit history. Each item names the evidence that motivated it.
   decisions to 16/24 but only two question pairs succeeded.
   [Supplying the owner](../experiments/PORTION-INTERVENTION.md)
   gained eight answers but exposed two new errors. Four questions
-  were read as assignments. Balance user, assistant, whole, no
-  question and missing evidence. Test in another domain and
-  reject overlap after encoding. Keep both owners in the audit.
+  were read as assignments. All four new personal successes
+  came from one cookie family. Require success in both new
+  domains and track unsolicited numbers separately.
 
 - **PARTIAL — assign a share without editing the whole.** The
   [action reader](adr/0143-personal-quantities.md) prevented all
