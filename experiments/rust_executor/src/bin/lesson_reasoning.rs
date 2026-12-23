@@ -1,5 +1,9 @@
 //! Offline transport for the shared decision experiment. Input contains only text.
 //! Keep prototype modules isolated from the shipped library's ABI and qualification.
+#[path = "../action_inputs.rs"]
+mod action_inputs;
+#[path = "../action_worker.rs"]
+mod action_worker;
 #[path = "../adjudication.rs"]
 mod adjudication;
 #[path = "../attachment.rs"]
@@ -259,6 +263,9 @@ fn render(
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["actions"] {
+        return action_worker::run();
+    }
     if args == ["fit-heads"] {
         attachment::study(&std::fs::read(grammar::EWT_TRAIN_PIN.source)?);
         return Ok(());

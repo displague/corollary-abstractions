@@ -227,6 +227,29 @@ pub fn gather(turns: &[&str], ranker: &Ranker, nouns: &Lexicon) -> Pool {
     pool
 }
 
+pub fn render(pool: &Pool) -> String {
+    let heads = pool
+        .heads
+        .iter()
+        .map(Head::render)
+        .collect::<Vec<_>>()
+        .join(",");
+    let joins = pool
+        .joins
+        .iter()
+        .map(Join::render)
+        .collect::<Vec<_>>()
+        .join(",");
+    let morphology = pool.inflections.iter().map(|((source,span),e)|format!(
+        r#"{{"source":{source},"base":{},"selected":{},"exact":{:?},"related":{:?},"conflicts":{:?}}}"#,
+        loc(*span),e.selected,e.exact,e.related,e.conflicts
+    )).collect::<Vec<_>>().join(",");
+    format!(
+        r#""heads":[{heads}],"joins":[{joins}],"morphology":[{morphology}],"incomplete":{}"#,
+        pool.incomplete
+    )
+}
+
 pub fn run() -> io::Result<()> {
     let corpus = std::fs::read_to_string(EWT_TRAIN_PIN.source)?;
     let mut lines = io::stdin().lock().lines();
@@ -240,26 +263,7 @@ pub fn run() -> io::Result<()> {
         let start = Instant::now();
         let pool = gather(&turns, &ranker, &nouns);
         let ns = start.elapsed().as_nanos();
-        let heads = pool
-            .heads
-            .iter()
-            .map(Head::render)
-            .collect::<Vec<_>>()
-            .join(",");
-        let joins = pool
-            .joins
-            .iter()
-            .map(Join::render)
-            .collect::<Vec<_>>()
-            .join(",");
-        let morphology=pool.inflections.iter().map(|((source,span),e)|format!(
-            r#"{{"source":{source},"base":{},"selected":{},"exact":{:?},"related":{:?},"conflicts":{:?}}}"#,
-            loc(*span),e.selected,e.exact,e.related,e.conflicts
-        )).collect::<Vec<_>>().join(",");
-        println!(
-            r#"{{"heads":[{heads}],"joins":[{joins}],"morphology":[{morphology}],"incomplete":{},"ns":{ns}}}"#,
-            pool.incomplete
-        );
+        println!(r#"{{{},"ns":{ns}}}"#, render(&pool));
     }
     Ok(())
 }

@@ -61,6 +61,14 @@ pub fn calculate(frame: &Reading, reverse: usize) -> Option<Answer> {
 }
 
 pub fn review(frame: &Reading, requests: usize) -> Option<Review> {
+    review_by(frame, requests, crate::mixed_inputs::Link::preferred)
+}
+
+pub fn review_by(
+    frame: &Reading,
+    requests: usize,
+    evidence: impl Fn(&crate::mixed_inputs::Link) -> Option<usize>,
+) -> Option<Review> {
     if frame.links.is_empty() || frame.blocked.is_some() {
         return None;
     }
@@ -100,7 +108,7 @@ pub fn review(frame: &Reading, requests: usize) -> Option<Review> {
             let link = &frame.links[at];
             Some(Revision {
                 at,
-                admissible: [link.preferred()?].into(),
+                admissible: [evidence(link)?].into(),
                 evidence: link.spans(),
             })
         },

@@ -43,7 +43,7 @@ fn blocked(reason: &Missing) -> String {
     )
 }
 
-fn outcome(answer: Option<Answer>) -> String {
+pub fn outcome(answer: Option<Answer>) -> String {
     let Some(pair) = answer else {
         return "null".into();
     };
@@ -59,7 +59,7 @@ fn outcome(answer: Option<Answer>) -> String {
     format!("[{}]", encoded.join(","))
 }
 
-fn trace(review: &Review) -> String {
+pub fn trace(review: &Review) -> String {
     let revised = review
         .revisions
         .iter()
