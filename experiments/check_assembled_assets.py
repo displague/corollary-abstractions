@@ -47,14 +47,18 @@ DEFERRED = {
     "deferred-fits": ("deferred_fit", "cf43cc00432a68bc9be8774a99a5b95b98e0bfb08024bb72ce20b9cf0529bb6e"),
     "deferred-expanded": ("deferred_expanded", "f6a3379596cc2f4aa5113ad181ada2e03efb4754a9bd13de364b9cc181839f32"),
 }
-COUNT = 283
+ASSIGNMENTS = {"assignments": ("assignment_fit", "f190fe3ec29313cb85a7b8e3a396ca1317e7c7cd36bedc7faef3698ee1cc4e92")}
+COUNT = 286
 OLD_SIZE = 19_068_240
-SIZE = OLD_SIZE+811_404
+RATE_SIZE = OLD_SIZE+811_404
+SIZE = RATE_SIZE+189_492
 PREFIX = "experiments/results/"
 
 
-def expected(results, *, historical=False):
+def expected(results, *, historical=False, rates=False):
     """Resolve trusted filenames only after checking the entire receipt collection."""
+    if historical and rates:
+        raise ValueError("Choose one archive generation")
     for node in (results.absolute(), *results.absolute().parents):
         if node.is_symlink() or (hasattr(node, "is_junction") and node.is_junction()):
             raise ValueError(f"Linked results path {node}")
@@ -71,7 +75,8 @@ def expected(results, *, historical=False):
     groups = {dest: ledgers[src] for dest, src in SOURCES.items()}
     groups.update({"event-roles/"+variant: row for variant, row in ledgers["event_fit"].items()})
     if not historical:
-        for folder, (stem, pin) in DEFERRED.items():
+        sources = DEFERRED if rates else {**DEFERRED, **ASSIGNMENTS}
+        for folder, (stem, pin) in sources.items():
             path = results/(stem+".json")
             prior._regular(path)
             raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -95,7 +100,7 @@ def expected(results, *, historical=False):
                           ("observations", "observations-controlled")) for seed in (17, 29, 43)}
     if duplicates != controls:
         raise ValueError("Unexpected sharing between checkpoint sets")
-    if len(entries) != (277 if historical else COUNT):
+    if len(entries) != (277 if historical else 283 if rates else COUNT):
         raise ValueError("Unexpected inventory size")
     return entries
 
@@ -126,19 +131,20 @@ def verify(results=prior.RESULTS):
     return manifest
 
 
-def summary(manifest, *, historical=False):
+def summary(manifest, *, historical=False, rates=False):
     return dict(paths=len(manifest), distinct_hashes=len(set(manifest.values())),
-                bytes=OLD_SIZE if historical else SIZE,
+                bytes=OLD_SIZE if historical else RATE_SIZE if rates else SIZE,
                 manifest_sha256=sha256(prior.payload(manifest)).hexdigest())
 
 
-def check_zip(results, archive, *, historical=False):
+def check_zip(results, archive, *, historical=False, rates=False):
     """Verify a downloaded bundle from pinned ledgers without extracting it."""
-    entries = {PREFIX+name: row for name, row in expected(results, historical=historical).items()}
+    roster = expected(results, historical=historical, rates=rates)
+    entries = {PREFIX+name: row for name, row in roster.items()}
     with ZipFile(archive) as packed:
         if sorted(packed.namelist()) != sorted(entries):
             raise ValueError("Incorrect archive roster")
-        if sum(info.file_size for info in packed.infolist()) != (OLD_SIZE if historical else SIZE):
+        if sum(info.file_size for info in packed.infolist()) != (OLD_SIZE if historical else RATE_SIZE if rates else SIZE):
             raise ValueError("Incorrect archive length")
         for info in packed.infolist():
             digest, length = entries[info.filename]
@@ -176,6 +182,7 @@ def main():
     options.add_argument("--build", type=Path, help="build and verify a new local ZIP")
     options.add_argument("--check-zip", type=Path, help="verify an archive against the training records")
     options.add_argument("--check-0154-zip", type=Path, help="verify only the historical 277-file archive")
+    options.add_argument("--check-0155-zip", type=Path, help="verify only the historical 283-file archive")
     args = parser.parse_args()
     if args.build is not None:
         files = build(args.results, args.build)
@@ -183,12 +190,15 @@ def main():
         files = check_zip(args.results, args.check_zip)
     elif args.check_0154_zip is not None:
         files = check_zip(args.results, args.check_0154_zip, historical=True)
+    elif args.check_0155_zip is not None:
+        files = check_zip(args.results, args.check_0155_zip, rates=True)
     else:
         files = verify(args.results)
     if args.manifest:
         sys.stdout.buffer.write(prior.payload(files))
     else:
-        print(json.dumps(summary(files, historical=args.check_0154_zip is not None), sort_keys=True))
+        print(json.dumps(summary(files, historical=args.check_0154_zip is not None,
+                                 rates=args.check_0155_zip is not None), sort_keys=True))
 
 
 if __name__ == "__main__":

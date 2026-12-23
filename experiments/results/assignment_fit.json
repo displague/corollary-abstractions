@@ -1,0 +1,60 @@
+{
+  "epochs": 72,
+  "fitted": {
+    "exact": 80,
+    "pairs": 40,
+    "withheld": 32
+  },
+  "seconds": 14.01894,
+  "torch": "2.13.0+cu130",
+  "training": {
+    "collisions": 0,
+    "common": "da7a2a31274d0188866b916364e3165c72a2cc537fea2f3ddfa3813384daff9f",
+    "encoded": "f4998fccb6a820189055413404073b350a3c5d104cd5c5dc2e449d9129cdcdab",
+    "lessons": "754bd1633d6a9fba037cff0a9e2cd32bc003c1b92432b4ebd6d09d4c35558b17",
+    "order": {
+      "exact": 40,
+      "pairs": 0,
+      "withheld": 0
+    },
+    "positive_pairs": 40,
+    "unknown": 32
+  },
+  "vocab": "41da25e65ed17e41629cf2d2f3c1698256d72f709d11087e4242680e32d6e719",
+  "weights": {
+    "assignment-11": {
+      "bytes": 63164,
+      "fit": {
+        "exact": 79,
+        "pairs": 39,
+        "withheld": 32
+      },
+      "parameters": 13101,
+      "seconds": 4.61854,
+      "sha256": "3348eb9f07caa7ad522eec907230b8afeaa15118fa832586b15f143423255482"
+    },
+    "assignment-23": {
+      "bytes": 63164,
+      "fit": {
+        "exact": 80,
+        "pairs": 40,
+        "withheld": 32
+      },
+      "parameters": 13101,
+      "seconds": 4.57233,
+      "sha256": "3c225d7b62e9b8734df53b1d91a00b588778d9de6132377914a0506dc88da1f8"
+    },
+    "assignment-47": {
+      "bytes": 63164,
+      "fit": {
+        "exact": 80,
+        "pairs": 40,
+        "withheld": 32
+      },
+      "parameters": 13101,
+      "seconds": 4.48612,
+      "sha256": "f17a74cf17bba930bf0f1084401f49c21aedb98de3be80e810f9471d8bd8a0f6"
+    }
+  },
+  "words": 353
+}

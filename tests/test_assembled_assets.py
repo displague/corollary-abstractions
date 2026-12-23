@@ -16,11 +16,18 @@ class AssetCheck(unittest.TestCase):
         roster = assets.expected(assets.prior.RESULTS)
         manifest = {assets.PREFIX+k: v[0] for k, v in roster.items()}
         self.assertEqual(assets.summary(manifest), dict(
+            paths=286, distinct_hashes=283, bytes=20069136,
+            manifest_sha256="2f8c53ed7c293e1c9269f3d413fc12c19e8d344389cdda254c98e94db942d7f5"))
+        rates = {assets.PREFIX+k: v[0] for k, v in assets.expected(assets.prior.RESULTS, rates=True).items()}
+        self.assertLess(rates.items(), manifest.items())
+        self.assertEqual(assets.summary(rates, rates=True), dict(
             paths=283, distinct_hashes=280, bytes=19879644,
             manifest_sha256="a478bb5bc31fe34d938ea6d86a3c63ca4b3e026fed1462bfa406fd166d7cbdd8"))
         previous = assets.expected(assets.prior.RESULTS, historical=True)
         old = {assets.PREFIX+k: v[0] for k, v in previous.items()}
-        self.assertLess(old.items(), manifest.items())
+        self.assertLess(old.items(), rates.items())
+        with self.assertRaises(ValueError):
+            assets.expected(assets.prior.RESULTS, rates=True, historical=True)
         self.assertEqual(assets.summary(old, historical=True), dict(
             paths=277, distinct_hashes=274, bytes=19068240,
             manifest_sha256="9a741ae5f6397580fce5d31a5b595e5e05f9be61d4d4b735a72ed24e806dc0c9"))

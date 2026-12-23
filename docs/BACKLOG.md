@@ -5,6 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
+- **OPEN — keep the right observations through a change of state.**
+  In [the seventh triple](adr/0163-matched-cues.md), the initial
+  assignment passed every arithmetic check even after a trade.
+  Compare unchanged, exchanged, canceled and possible transfers
+  with identical starting states. Check both people and the source
+  of every transition. Require the claim to use the current state.
+- **PARTIAL — learn grammatical links.** The [new scorer](adr/0162-learn-assignments.md)
+  learned some reversals but a simple pattern solved the first
+  writer's set. Use independently authored constructions, preserve
+  repeated descriptors, and test lexical opposites with known,
+  withheld and conflicting external entries. Report lost links
+  before and after intent decisions. Keep the no-training control.
+- **MEASURED — shared fixture clocks.** The [separate profiler](adr/0164-fixture-costs.md)
+  distinguishes shared setup from test execution. Compare retained
+  outcomes, dependency misses and wall time before reusing work.
+  Release verification stays unchanged.
+
 - **PARTIAL — veto an answer when its evidence is disputed.**
   The [new guard](adr/0158-disputed-evidence.md) blocks the
   stale answer, but still gives three numbers after eight withdrawals.

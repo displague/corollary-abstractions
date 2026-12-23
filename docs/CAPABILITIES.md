@@ -49,8 +49,17 @@ constructors. No comparison here grants deployment authority.
 
 ## Current comparison
 
-The [current runner](../experiments/results/assembled_revisions.json)
-compares 18 configurations on 1,964 histories each. The new
+The [current runner](../experiments/results/assembled_assignments.json)
+compares 22 configurations across 2,032 histories and 2,714
+messages each. The [learned ownership scorer](adr/0162-learn-assignments.md)
+solves both directions in four of twelve pairs. Masking solves two.
+A [second independent writer](adr/0163-matched-cues.md) kept the
+recipient cues fixed as well. Check both blocks before drawing
+conclusions. The new weights are research candidates. Ordinary
+chat is unchanged.
+
+The [preceding runner](../experiments/results/assembled_revisions.json)
+compared 18 configurations on 1,964 histories each. The
 [source checks](adr/0158-disputed-evidence.md) and [owner mask](adr/0161-candidate-mask.md)
 are experimental. Both panels got 8 right, 1 wrong and 15
 unscored on 24 answerable revision histories and offered three
@@ -159,6 +168,7 @@ the replay cost and do not establish a performance advantage.
 
 Keep [supplied addresses](adr/0153-deferred-rates.md) as a ceiling.
 Test which event a correction or withdrawal actually changes.
-Track losses on unrelated turns alongside stale answers. Compare
-the next learned owner reader with the fixed mask at both the
-assignment and complete answer boundaries.
+Track losses on unrelated turns alongside stale answers. Preserve
+repeated descriptions and compare known opposites before fitting
+another owner reader. Require the correct links to survive the intent
+decision, question and final evidence check.

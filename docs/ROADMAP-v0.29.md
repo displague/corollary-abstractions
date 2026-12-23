@@ -6,7 +6,7 @@
 ## Current priority — one measurable conversational system
 
 **SHIPPED for evaluation.** The [capability audit](CAPABILITIES.md)
-and `python evaluate.py` compare four fixed assemblies on 1,876
+and `python evaluate.py` first compared four fixed assemblies on 1,876
 histories each. The [composition](adr/0152-recover-edits.md)
 restores two earlier edits and keeps the personal cookie answer.
 It still gets only 2/24 numeric answers on new rate-first histories
@@ -30,7 +30,15 @@ people](adr/0161-candidate-mask.md) raised exact mappings from four
 to eight with supplied units. The masked panel solved zero complete
 matched-order pairs through Chat. Keep the mask as a control.
 
-**NEXT.** Learn links between numbers and actual participants.
+**MEASURED.** The [new owner reader](adr/0162-learn-assignments.md)
+got four complete reversal pairs in chat, up from two. It also
+lost two old answers. [Matching the recipient cues](adr/0163-matched-cues.md)
+exposed lost word identity and missing distinctions. The runner
+covers 22 whole configurations across 2,032 histories each.
+
+**NEXT.** Restore repeated-word identity and distinguish words
+that change the relation before fitting additional checkpoints.
+Test whether the intent reader lets correct links reach chat.
 Isolate changes to the same event from another person's or another
 project's quantities and from withdrawal. Test new conversations,
 preservation and recovery as well as direct corrections. Measure a
@@ -387,6 +395,12 @@ can establish receipt or authorize an action.
 
 ## 5. Shorten the release interval
 
+**MEASURED.** A [fixture profiler](adr/0164-fixture-costs.md)
+can attribute previously unassigned time to setup and teardown.
+Use it separately to select optimizations. Continue to time the
+whole release through publication and download verification. The
+5–15 minute target remains open.
+
 **MEASURED.** The [analogy comparison](adr/0159-suite-cost.md)
 retained all 45 outcomes at the same revision. A faster distance
 function reduced 378.59 to 328.10 seconds. Three independent
@@ -400,7 +414,9 @@ single guarded worker for wider comparisons. Preserve full discovery.
 
 **SHIPPED for local preflight.** [The asset verifier](adr/0154-asset-inventory.md)
 matched 277 post-freeze files and now checks six additional
-[rate readers](adr/0155-remember-rates.md). Keep publication checks.
+[rate readers](adr/0155-remember-rates.md) and three
+[assignment readers](adr/0162-learn-assignments.md), 286 in total.
+Keep publication checks.
 
 **MEASURED.** Two [shape-search experiments](SHAPE-REUSE.md)
 preserved all 12,777 ordered nodes and the retained report on

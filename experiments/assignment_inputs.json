@@ -1,0 +1,162 @@
+[
+  [
+    "The spooler produces 5 skeins from every 2 spools.",
+    "Velunith kept 14 spools, and Kraveli kept 20 spools.",
+    "How many skeins can Velunith produce from the spools they now have?"
+  ],
+  [
+    "The spooler produces 5 skeins from every 2 spools.",
+    "Velunith handed 14 spools to Kraveli and retained 20 spools.",
+    "How many skeins can Velunith produce from the spools they now have?"
+  ],
+  [
+    "The binding process uses 3 signatures per 2 pamphlets.",
+    "Opravik allotted 18 pamphlets to Lumevra and reserved 12 pamphlets for personal use.",
+    "How many signatures does Lumevra need to bind their pamphlets?"
+  ],
+  [
+    "The binding process uses 3 signatures per 2 pamphlets.",
+    "Opravik has 18 pamphlets, while Lumevra has 12 pamphlets.",
+    "How many signatures does Lumevra need to bind their pamphlets?"
+  ],
+  [
+    "Every batch of 4 seedlings develops 9 blossoms.",
+    "Zimoriel earmarked 16 seedlings for Fandovar and planted 28 seedlings on their own plot.",
+    "How many blossoms will Zimoriel's seedlings develop?"
+  ],
+  [
+    "Every batch of 4 seedlings develops 9 blossoms.",
+    "Zimoriel owns 16 seedlings, and Fandovar cultivates 28 seedlings.",
+    "How many blossoms will Zimoriel's seedlings develop?"
+  ],
+  [
+    "The coining press strikes 7 tokens for every 3 ingots supplied.",
+    "Nuvraki received 30 ingots, and Tesmuli acquired 12 ingots.",
+    "How many tokens will Tesmuli's ingots yield?"
+  ],
+  [
+    "The coining press strikes 7 tokens for every 3 ingots supplied.",
+    "Nuvraki issued 30 ingots to Tesmuli and took possession of 12 ingots.",
+    "How many tokens will Tesmuli's ingots yield?"
+  ],
+  [
+    "A distiller yields 4 flasks for every 5 bundles processed.",
+    "Irvaleo cedes 25 bundles to Veshoni and retains 40 bundles.",
+    "How many flasks can Veshoni make from their bundles?"
+  ],
+  [
+    "A distiller yields 4 flasks for every 5 bundles processed.",
+    "Irvaleo holds 25 bundles, and Veshoni holds 40 bundles.",
+    "How many flasks can Veshoni make from their bundles?"
+  ],
+  [
+    "Each batch of 6 tiles requires 11 rivets.",
+    "Quenvar stores 24 tiles of their own, while Miroshae stores 42 tiles of their own.",
+    "How many rivets are required for Quenvar's tiles?"
+  ],
+  [
+    "Each batch of 6 tiles requires 11 rivets.",
+    "Quenvar transferred 24 tiles to Miroshae and then purchased 42 tiles for personal use.",
+    "How many rivets are required for Quenvar's tiles?"
+  ],
+  [
+    "For every 3 hides tanned the workshop makes 8 sandals.",
+    "Davreli deeded 15 hides to Kelmothi and kept 27 hides in their own stock.",
+    "How many sandals can Davreli make from their hides?"
+  ],
+  [
+    "For every 3 hides tanned the workshop makes 8 sandals.",
+    "Davreli bought 15 hides, while Kelmothi bought 27 hides.",
+    "How many sandals can Davreli make from their hides?"
+  ],
+  [
+    "The mill makes 6 wafers from every 5 blanks.",
+    "Xeluvin took ownership of 35 blanks; Rofanya took ownership of 15 blanks.",
+    "How many wafers can Rofanya make from their blanks?"
+  ],
+  [
+    "The mill makes 6 wafers from every 5 blanks.",
+    "Xeluvin relinquished 35 blanks to Rofanya in exchange for 15 blanks.",
+    "How many wafers can Rofanya make from their blanks?"
+  ],
+  [
+    "Every 4 crates harvested yield 13 jars of preserves.",
+    "Brivelos consigned 24 crates to Surniqua as a gift and kept 32 crates.",
+    "How many jars of preserves can Brivelos get from their harvested crates?"
+  ],
+  [
+    "Every 4 crates harvested yield 13 jars of preserves.",
+    "Brivelos has harvested 24 crates, and Surniqua has harvested 32 crates.",
+    "How many jars of preserves can Brivelos get from their harvested crates?"
+  ],
+  [
+    "An embroiderer uses 7 bobbins for every 2 banners completed.",
+    "Zelvona claimed 18 banners to work on; Dalmaru claimed 26 banners.",
+    "How many bobbins will Dalmaru use for their banners?"
+  ],
+  [
+    "An embroiderer uses 7 bobbins for every 2 banners completed.",
+    "Zelvona assigned 18 banners to Dalmaru and accepted 26 banners for personal work.",
+    "How many bobbins will Dalmaru use for their banners?"
+  ],
+  [
+    "For each batch of 7 pellets, the crusher produces 3 granules.",
+    "Omivrik passed 49 pellets to Ravunel as their share and pocketed 21 pellets.",
+    "How many granules will Omivrik's pellets produce?"
+  ],
+  [
+    "For each batch of 7 pellets, the crusher produces 3 granules.",
+    "Omivrik pocketed 49 pellets, and Ravunel pocketed 21 pellets.",
+    "How many granules will Omivrik's pellets produce?"
+  ],
+  [
+    "The forge requires 5 billets to make 2 yokes.",
+    "Phanover owns 35 billets, whereas Gresula owns 45 billets.",
+    "How many yokes can Gresula forge from their billets?"
+  ],
+  [
+    "The forge requires 5 billets to make 2 yokes.",
+    "Phanover bestowed 35 billets upon Gresula and kept 45 billets.",
+    "How many yokes can Gresula forge from their billets?"
+  ],
+  [
+    "The weaver completes 3 mats for every 4 braids.",
+    "Tavonil and Ghuvera noticed 12 braids and 20 braids listed on a board without owners.",
+    "How many mats can Tavonil make from their braids?"
+  ],
+  [
+    "The stamp mill produces 7 discs per 3 slugs.",
+    "Brovaki and Yenelth inspected bins containing 18 slugs and 27 slugs, but the bins were unlabeled.",
+    "How many discs can Yenelth produce from their slugs?"
+  ],
+  [
+    "The extractor fills 4 vials from every 5 roots.",
+    "Uverlyn asked Meldevor whether 15 roots and 25 roots were available for the spring harvest.",
+    "How many vials can Meldevor fill from their roots?"
+  ],
+  [
+    "For every 2 panels polished, 9 pads are used.",
+    "Jasothi and Quelvra saw an order for 8 panels and an order for 14 panels without knowing which clients had placed them.",
+    "How many pads will Jasothi use for their panels?"
+  ],
+  [
+    "A press molds 5 bricks from every 3 blocks.",
+    "Drovinu told Keshovar that the warehouse contained 21 blocks and 36 blocks in unmarked piles.",
+    "How many bricks can Keshovar mold from their blocks?"
+  ],
+  [
+    "The workshop gets 11 rings out of every 4 coils.",
+    "Nevalix and Pruvetha considered splitting piles of 16 coils and 28 coils but postponed the decision.",
+    "How many rings can Nevalix get from their coils?"
+  ],
+  [
+    "It takes 7 beads to decorate 2 bracelets.",
+    "Golvira showed Rasmeth a table with 12 bracelets and 22 bracelets awaiting allocation.",
+    "How many beads does Golvira need for their bracelets?"
+  ],
+  [
+    "A packer fills 3 cartons from every 8 sheets.",
+    "Vendurik and Tilnora discussed shipments of 24 sheets and 40 sheets without specifying recipients.",
+    "How many cartons can Tilnora fill from their sheets?"
+  ]
+]

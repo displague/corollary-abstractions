@@ -1,5 +1,20 @@
 # v0.29 in development
 
+The [22-assembly replay](results/assembled_assignments.json)
+adds two independent conversation sets. On the [first](../docs/adr/0162-learn-assignments.md),
+the learned panel got 12/24 with units, four complete pairs and
+one wrong, compared to 10/24, two pairs and no wrong answers for
+masking. Both lost to a post-hoc surface control at assignment.
+On [matched cues](../docs/adr/0163-matched-cues.md), three of
+twelve complete pairs with supplied units became zero in chat.
+The learned panel had 0 right, 1 wrong, 23 unscored and no extra
+numbers on 12 unresolved cases. The [diagnostic](results/assignment_diagnostic.json)
+shows which differences were lost to preprocessing. Preserve the
+earlier weights and keep the new three outside the default.
+
+[Fixture timing](../docs/adr/0164-fixture-costs.md) is an optional
+release diagnostic. It changes no test requirements.
+
 The [18-assembly comparison](results/assembled_revisions.json)
 extends the previous schedule with [32 new histories](../docs/adr/0158-disputed-evidence.md).
 The expanded panel got 12 right, seven wrong and five unscored,

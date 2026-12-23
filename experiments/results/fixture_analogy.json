@@ -1,0 +1,550 @@
+{
+  "ordinary": false,
+  "targets": [
+    "tests.test_corpus_analogy_split"
+  ],
+  "discover": null,
+  "pattern": null,
+  "load_ns": 70692100,
+  "wall_ns": 376911033100,
+  "successful": true,
+  "exit_code": 0,
+  "tests": 45,
+  "started": [
+    "tests.test_corpus_analogy_split.ControlTests.test_blind_ceiling_is_below_one_on_every_holdout",
+    "tests.test_corpus_analogy_split.ControlTests.test_ceilings_match_the_committed_numbers",
+    "tests.test_corpus_analogy_split.ControlTests.test_committed_ceiling_report_is_not_stale",
+    "tests.test_corpus_analogy_split.ControlTests.test_no_blind_control_can_see_the_answer",
+    "tests.test_corpus_analogy_split.ControlTests.test_novelty_sanity_controls_are_pinned_at_zero",
+    "tests.test_corpus_analogy_split.ControlTests.test_shuffling_c_collapses_every_control",
+    "tests.test_corpus_analogy_split.ControlTests.test_the_blind_ceiling_is_untyped_shape_leakage",
+    "tests.test_corpus_analogy_split.ControlTests.test_the_blind_context_does_not_carry_corpus_metadata",
+    "tests.test_corpus_analogy_split.ControlTests.test_the_shape_holdout_closes_the_leak_by_construction",
+    "tests.test_corpus_analogy_split.ControlTests.test_the_symbolic_roof_is_exactly_the_declared_slot_classes",
+    "tests.test_corpus_analogy_split.ControlTests.test_the_v06_killer_fails_on_every_holdout",
+    "tests.test_corpus_analogy_split.DedupTests.test_dedup_actually_removes_rows",
+    "tests.test_corpus_analogy_split.DedupTests.test_dedup_holds_across_every_split",
+    "tests.test_corpus_analogy_split.DedupTests.test_dedup_is_order_independent",
+    "tests.test_corpus_analogy_split.DedupTests.test_dedup_leaves_one_row_per_distinct_target",
+    "tests.test_corpus_analogy_split.DedupTests.test_the_task_is_a_function_of_its_input",
+    "tests.test_corpus_analogy_split.DeterminismTests.test_generator_is_deterministic",
+    "tests.test_corpus_analogy_split.DeterminismTests.test_pointer_rows_are_deterministic",
+    "tests.test_corpus_analogy_split.DeterminismTests.test_split_files_regenerate_byte_identically",
+    "tests.test_corpus_analogy_split.DeterminismTests.test_written_rows_carry_the_split_assignment",
+    "tests.test_corpus_analogy_split.FamilyTests.test_at_least_three_families_exist_before_a_family_split_is_named",
+    "tests.test_corpus_analogy_split.FamilyTests.test_every_family_has_a_cross_discipline_witness",
+    "tests.test_corpus_analogy_split.FamilyTests.test_families_are_non_isomorphic_under_the_stricter_untyped_quotient",
+    "tests.test_corpus_analogy_split.FamilyTests.test_the_family_holdout_removes_whole_untyped_shapes_too",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_all_splits_exist_and_all_are_two_sided",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_axis_entanglement_is_pinned_not_assumed",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_discipline_holdout_actually_removes_disciplines",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_each_split_covers_every_deduplicated_target_exactly_once",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_family_holdout_actually_removes_skeletons",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_actually_removes_whole_untyped_shapes",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_is_a_pinned_structural_sibling_of_family",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_splits_are_not_seeded_and_cannot_be_re_rolled",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_the_original_three_holdouts_are_not_one_partition_renamed",
+    "tests.test_corpus_analogy_split.HoldoutTests.test_vocabulary_holdout_removes_tokens_from_training_targets",
+    "tests.test_corpus_analogy_split.PointabilityTests.test_compound_expansion_leaves_are_the_point_of_the_lane",
+    "tests.test_corpus_analogy_split.PointabilityTests.test_every_target_token_is_pointed_at_in_the_input",
+    "tests.test_corpus_analogy_split.PointabilityTests.test_head_kind_table_matches_every_authored_template",
+    "tests.test_corpus_analogy_split.PointabilityTests.test_no_target_introduces_a_token_the_input_lacks",
+    "tests.test_corpus_analogy_split.PointabilityTests.test_serialization_round_trips_on_every_authored_statement",
+    "tests.test_corpus_analogy_split.VerificationTests.test_both_constructions_agree_on_every_admitted_row",
+    "tests.test_corpus_analogy_split.VerificationTests.test_head_identity_collapses_are_refused_as_unpointable",
+    "tests.test_corpus_analogy_split.VerificationTests.test_no_target_is_an_authored_statement",
+    "tests.test_corpus_analogy_split.VerificationTests.test_specialization_ledger_is_load_bearing",
+    "tests.test_corpus_analogy_split.VerificationTests.test_specializer_independently_accepts_c_to_d",
+    "tests.test_corpus_analogy_split.VerificationTests.test_target_never_occurs_verbatim_in_the_input"
+  ],
+  "outcomes": [
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_blind_ceiling_is_below_one_on_every_holdout",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_ceilings_match_the_committed_numbers",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_committed_ceiling_report_is_not_stale",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_no_blind_control_can_see_the_answer",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_novelty_sanity_controls_are_pinned_at_zero",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_shuffling_c_collapses_every_control",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_the_blind_ceiling_is_untyped_shape_leakage",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_the_blind_context_does_not_carry_corpus_metadata",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_the_shape_holdout_closes_the_leak_by_construction",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_the_symbolic_roof_is_exactly_the_declared_slot_classes",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.ControlTests.test_the_v06_killer_fails_on_every_holdout",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DedupTests.test_dedup_actually_removes_rows",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DedupTests.test_dedup_holds_across_every_split",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DedupTests.test_dedup_is_order_independent",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DedupTests.test_dedup_leaves_one_row_per_distinct_target",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DedupTests.test_the_task_is_a_function_of_its_input",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DeterminismTests.test_generator_is_deterministic",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DeterminismTests.test_pointer_rows_are_deterministic",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DeterminismTests.test_split_files_regenerate_byte_identically",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.DeterminismTests.test_written_rows_carry_the_split_assignment",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.FamilyTests.test_at_least_three_families_exist_before_a_family_split_is_named",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.FamilyTests.test_every_family_has_a_cross_discipline_witness",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.FamilyTests.test_families_are_non_isomorphic_under_the_stricter_untyped_quotient",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.FamilyTests.test_the_family_holdout_removes_whole_untyped_shapes_too",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_all_splits_exist_and_all_are_two_sided",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_axis_entanglement_is_pinned_not_assumed",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_discipline_holdout_actually_removes_disciplines",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_each_split_covers_every_deduplicated_target_exactly_once",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_family_holdout_actually_removes_skeletons",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_actually_removes_whole_untyped_shapes",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_is_a_pinned_structural_sibling_of_family",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_splits_are_not_seeded_and_cannot_be_re_rolled",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_the_original_three_holdouts_are_not_one_partition_renamed",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.HoldoutTests.test_vocabulary_holdout_removes_tokens_from_training_targets",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.PointabilityTests.test_compound_expansion_leaves_are_the_point_of_the_lane",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.PointabilityTests.test_every_target_token_is_pointed_at_in_the_input",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.PointabilityTests.test_head_kind_table_matches_every_authored_template",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.PointabilityTests.test_no_target_introduces_a_token_the_input_lacks",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.PointabilityTests.test_serialization_round_trips_on_every_authored_statement",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_both_constructions_agree_on_every_admitted_row",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_head_identity_collapses_are_refused_as_unpointable",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_no_target_is_an_authored_statement",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_specialization_ledger_is_load_bearing",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_specializer_independently_accepts_c_to_d",
+      "ok"
+    ],
+    [
+      "tests.test_corpus_analogy_split.VerificationTests.test_target_never_occurs_verbatim_in_the_input",
+      "ok"
+    ]
+  ],
+  "case_ns": 216530236000,
+  "fixture_ns": 160380005800,
+  "unallocated_ns": 791300,
+  "intervals": [
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.ControlTests",
+      "ns": 160379979100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_blind_ceiling_is_below_one_on_every_holdout",
+      "ns": 146500
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_ceilings_match_the_committed_numbers",
+      "ns": 32200
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_committed_ceiling_report_is_not_stale",
+      "ns": 10927000
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_no_blind_control_can_see_the_answer",
+      "ns": 30219204800
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_novelty_sanity_controls_are_pinned_at_zero",
+      "ns": 26500
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_shuffling_c_collapses_every_control",
+      "ns": 11900
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_the_blind_ceiling_is_untyped_shape_leakage",
+      "ns": 8500
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_the_blind_context_does_not_carry_corpus_metadata",
+      "ns": 250905400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_the_shape_holdout_closes_the_leak_by_construction",
+      "ns": 17000
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_the_symbolic_roof_is_exactly_the_declared_slot_classes",
+      "ns": 16400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.ControlTests.test_the_v06_killer_fails_on_every_holdout",
+      "ns": 7900
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.ControlTests",
+      "ns": 1700
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.DedupTests",
+      "ns": 2700
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DedupTests.test_dedup_actually_removes_rows",
+      "ns": 10900
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DedupTests.test_dedup_holds_across_every_split",
+      "ns": 4210700
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DedupTests.test_dedup_is_order_independent",
+      "ns": 15400100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DedupTests.test_dedup_leaves_one_row_per_distinct_target",
+      "ns": 500600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DedupTests.test_the_task_is_a_function_of_its_input",
+      "ns": 1009900
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.DedupTests",
+      "ns": 1700
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests",
+      "ns": 1700
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests.test_generator_is_deterministic",
+      "ns": 61960035400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests.test_pointer_rows_are_deterministic",
+      "ns": 11439900
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests.test_split_files_regenerate_byte_identically",
+      "ns": 62321125600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests.test_written_rows_carry_the_split_assignment",
+      "ns": 36581000
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.DeterminismTests",
+      "ns": 2000
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.FamilyTests",
+      "ns": 2300
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.FamilyTests.test_at_least_three_families_exist_before_a_family_split_is_named",
+      "ns": 21400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.FamilyTests.test_every_family_has_a_cross_discipline_witness",
+      "ns": 23800
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.FamilyTests.test_families_are_non_isomorphic_under_the_stricter_untyped_quotient",
+      "ns": 81300
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.FamilyTests.test_the_family_holdout_removes_whole_untyped_shapes_too",
+      "ns": 1619400
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.FamilyTests",
+      "ns": 1000
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests",
+      "ns": 1600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_all_splits_exist_and_all_are_two_sided",
+      "ns": 86100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_axis_entanglement_is_pinned_not_assumed",
+      "ns": 20394100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_discipline_holdout_actually_removes_disciplines",
+      "ns": 905600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_each_split_covers_every_deduplicated_target_exactly_once",
+      "ns": 568900
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_family_holdout_actually_removes_skeletons",
+      "ns": 867600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_actually_removes_whole_untyped_shapes",
+      "ns": 1463400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_shape_holdout_is_a_pinned_structural_sibling_of_family",
+      "ns": 19490500
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_splits_are_not_seeded_and_cannot_be_re_rolled",
+      "ns": 14625000
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_the_original_three_holdouts_are_not_one_partition_renamed",
+      "ns": 19879600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests.test_vocabulary_holdout_removes_tokens_from_training_targets",
+      "ns": 1901600
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.HoldoutTests",
+      "ns": 1500
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests",
+      "ns": 2000
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests.test_compound_expansion_leaves_are_the_point_of_the_lane",
+      "ns": 612300
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests.test_every_target_token_is_pointed_at_in_the_input",
+      "ns": 4304900
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests.test_head_kind_table_matches_every_authored_template",
+      "ns": 47667100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests.test_no_target_introduces_a_token_the_input_lacks",
+      "ns": 2544800
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests.test_serialization_round_trips_on_every_authored_statement",
+      "ns": 186472800
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.PointabilityTests",
+      "ns": 2400
+    },
+    {
+      "phase": "setUpClass",
+      "id": "tests.test_corpus_analogy_split.VerificationTests",
+      "ns": 2500
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_both_constructions_agree_on_every_admitted_row",
+      "ns": 1940600
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_head_identity_collapses_are_refused_as_unpointable",
+      "ns": 10800
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_no_target_is_an_authored_statement",
+      "ns": 1093100
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_specialization_ledger_is_load_bearing",
+      "ns": 61355974200
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_specializer_independently_accepts_c_to_d",
+      "ns": 13585400
+    },
+    {
+      "phase": "case",
+      "id": "tests.test_corpus_analogy_split.VerificationTests.test_target_never_occurs_verbatim_in_the_input",
+      "ns": 2483500
+    },
+    {
+      "phase": "tearDownClass",
+      "id": "tests.test_corpus_analogy_split.VerificationTests",
+      "ns": 1400
+    },
+    {
+      "phase": "tearDownModule",
+      "id": "tests.test_corpus_analogy_split",
+      "ns": 2200
+    }
+  ],
+  "base_head": "e4c7bf11434498f13c67ba6bcf8aa55fa097c8d6",
+  "python": "3.13.12",
+  "driver_sha256": "032dafd18f9bdbc79c8b916df41924e5fd5cb991e585dd29c7f286a92edf205f"
+}

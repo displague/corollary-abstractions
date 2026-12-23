@@ -12,12 +12,14 @@ from time import perf_counter
 import system_cases as cases
 from system_worker import PROFILES, POINTERS
 from revision_worker import PROFILES as REVIEWED
+from assignment_worker import PROFILES as LEARNED
 
 HERE = Path(__file__).resolve().parent
 SCHEDULE = "e6b6403f40e60954bd2cb422040784e9fb2a8f82de3db8911851fe0c04827cf6"
 REPORT = HERE/"results/assembled.json"
 CURRENT = HERE/"results/assembled_rates.json"
 REVISIONS = HERE/"results/assembled_revisions.json"
+ASSIGNMENTS = HERE/"results/assembled_assignments.json"
 
 
 def capture(name, groups, reverse):
@@ -25,7 +27,8 @@ def capture(name, groups, reverse):
     if reverse:
         histories.reverse()
     start = perf_counter()
-    worker = "revision_worker.py" if name in REVIEWED else "system_worker.py"
+    worker = ("assignment_worker.py" if name in LEARNED else
+              "revision_worker.py" if name in REVIEWED else "system_worker.py")
     raw = subprocess.run([sys.executable, "-B", str(HERE/worker), name],
                          input=json.dumps(histories), encoding="utf8", stdout=subprocess.PIPE,
                          check=True, env=dict(os.environ, PYTHONIOENCODING="utf-8",
@@ -74,13 +77,14 @@ def surface(rows):
                 explicit_unknown=sum(t.startswith("I'm not sure how to answer that yet.") for t in texts))
 
 
-def check_retention(data):
+def check_retention(data, *, assignments=False):
     """All earlier reply and state hashes must still match, regardless of replay order."""
-    historical = saved(extended=True)["evidence"]["results"]
+    historical = saved(extended=True, revisions=assignments)["evidence"]["results"]
+    exclude = {"assignments", "balanced"} if assignments else {"revisions"}
     for name, previous in historical.items():
         for field in ("state_hashes", "reply_hashes"):
             now = data["results"][name][field]
-            if previous[field] != {k: v for k, v in now.items() if k != "revisions"}:
+            if previous[field] != {k: v for k, v in now.items() if k not in exclude}:
                 raise ValueError(f"Changed historical {field} in {name}")
 
 
@@ -88,7 +92,8 @@ def revision_meta(module):
     return dict(inputs=module.INPUT, keys=module.LABELS, sealed=module.SEALS, freeze=module.FREEZE)
 
 
-def measure(reverse=False, *, extended=False, revisions=False):
+def measure(reverse=False, *, extended=False, revisions=False, assignments=False):
+    revisions = revisions or assignments
     extended = extended or revisions
     start = perf_counter()
     groups, datasets, manifest = cases.schedule()
@@ -131,6 +136,15 @@ def measure(reverse=False, *, extended=False, revisions=False):
             controls[policy] = rev.grade(values, labels)
             values = [rev.latest(h, stale=policy == "first", first_unit=True) for h in groups["revisions"]]
             controls[policy+"_first_unit"] = rev.grade(values, labels)
+    if assignments:
+        import assignment_scores as links
+        import balanced_scores as triples
+        profiles = (*profiles, *LEARNED)
+        groups["assignments"], owners, frozen = links.load()
+        groups["balanced"], balanced_keys, blind = triples.load()
+        if set(frozen) != set(profiles) or set(blind) != set(profiles):
+            raise ValueError("Incorrect assignment roster")
+        data.update(schema=4, assignments=revision_meta(links), balanced=revision_meta(triples))
     for name in profiles:
         print(f"Evaluating {name}...", file=sys.stderr, flush=True)
         replies, states, cost = capture(name, groups, reverse)
@@ -142,15 +156,24 @@ def measure(reverse=False, *, extended=False, revisions=False):
         scores["surface"] = {k: surface(v) for k, v in replies.items()}
         if extended:
             scores["fresh"] = rate.evaluate(groups["fresh"], replies["fresh"], states["fresh"], keys)
-            if name not in REVIEWED and scores["fresh"]["seal"] != seals[name]:
+            if name not in REVIEWED and name not in LEARNED and scores["fresh"]["seal"] != seals[name]:
                 raise ValueError(f"Changed sealed answers or state in {name}")
             scores["contrast"] = contrast.score(replies["contrast"], states["contrast"], contrasts)
-            if name not in REVIEWED and scores["contrast"]["seal"] != paired[name]:
+            if name not in REVIEWED and name not in LEARNED and scores["contrast"]["seal"] != paired[name]:
                 raise ValueError(f"Changed sealed contrast in {name}")
         if revisions:
             scores["revisions"] = rev.score(replies["revisions"], states["revisions"], labels)
-            if scores["revisions"]["seal"] != locked[name]:
+            if name not in LEARNED and scores["revisions"]["seal"] != locked[name]:
                 raise ValueError(f"Changed prospective responses for {name}")
+        if assignments:
+            scores["assignments"] = links.score(groups["assignments"], replies["assignments"],
+                                                states["assignments"], owners)
+            if scores["assignments"]["seal"] != frozen[name]:
+                raise ValueError(f"Changed assignment responses for {name}")
+            scores["balanced"] = triples.score(groups["balanced"], replies["balanced"],
+                                               states["balanced"], balanced_keys)
+            if scores["balanced"]["seal"] != blind[name]:
+                raise ValueError(f"Changed matched responses for {name}")
         scores["versus_qwen"] = {k: cases.transitions(reference_codes[k], v) for k, v in codes.items()}
         data["results"][name] = scores
         costs[name] = cost
@@ -170,25 +193,37 @@ def measure(reverse=False, *, extended=False, revisions=False):
         for name in PROFILES:
             for key in ("state_hashes", "reply_hashes"):
                 if original[name][key] != {k: v for k, v in data["results"][name][key].items()
-                                           if k not in ("fresh", "contrast", "revisions")}:
+                                           if k not in ("fresh", "contrast", "revisions", "assignments", "balanced")}:
                     raise ValueError(f"Historical replay changed in {name}")
     if revisions:
-        check_retention(data)
+        check_retention(data, assignments=assignments)
         data["versus_expanded"] = {}
-        for name, base in REVIEWED.items():
+        comparisons = {name: (base, "versus_expanded") for name, base in REVIEWED.items()}
+        if assignments:
+            data["versus_masked"] = {}
+            comparisons.update({name: (name.replace("learned", "masked"), "versus_masked")
+                                for name in LEARNED})
+        for name, (base, comparison) in comparisons.items():
             old, new = evaluated[base], evaluated[name]
             delta = cases.compare(old, new)
-            for key in ("fresh", "contrast", "revisions"):
+            for key in ("fresh", "contrast", "revisions") + (("assignments", "balanced") if assignments else ()):
                 delta[key] = cases.transitions(old[key]["numeric"]["codes"], new[key]["numeric"]["codes"])
                 delta[key+"_units"] = cases.transitions(old[key]["unit_hits"], new[key]["unit_hits"])
-            data["versus_expanded"][name] = delta
+            if assignments:
+                delta["assignment_unknown"] = cases.transitions(old["assignments"]["unknown"],
+                                                                new["assignments"]["unknown"])
+                delta["balanced_unknown"] = cases.transitions(old["balanced"]["unknown"],
+                                                              new["balanced"]["unknown"])
+            data[comparison][name] = delta
     return dict(evidence=data, semantic_sha256=cases.suite.digest(data), costs=costs,
                 reverse=reverse, python=platform.python_version(), elapsed_s=round(perf_counter()-start, 4))
 
 
-def saved(*, extended=False, revisions=False):
+def saved(*, extended=False, revisions=False, assignments=False):
+    revisions = revisions or assignments
     extended = extended or revisions
-    report = json.loads((REVISIONS if revisions else CURRENT if extended else REPORT).read_bytes())
+    version = 4 if assignments else 3 if revisions else 2 if extended else 1
+    report = json.loads({1: REPORT, 2: CURRENT, 3: REVISIONS, 4: ASSIGNMENTS}[version].read_bytes())
     data = report["evidence"]
     profiles = PROFILES
     if extended:
@@ -212,9 +247,21 @@ def saved(*, extended=False, revisions=False):
         if (data["revisions"] != revision_meta(rev) or set(locked) != set(profiles)
                 or any(data["results"][p]["revisions"]["seal"] != locked[p] for p in profiles)):
             raise ValueError("Changed revision evaluation")
-        check_retention(data)
+        check_retention(data, assignments=assignments)
+    if assignments:
+        import assignment_scores as links
+        import balanced_scores as triples
+        profiles = (*profiles, *LEARNED)
+        _, _, frozen = links.load()
+        if (data["assignments"] != revision_meta(links) or set(frozen) != set(profiles)
+                or any(data["results"][p]["assignments"]["seal"] != frozen[p] for p in profiles)):
+            raise ValueError("Changed assignment evaluation")
+        _, _, blind = triples.load()
+        if (data["balanced"] != revision_meta(triples) or set(blind) != set(profiles)
+                or any(data["results"][p]["balanced"]["seal"] != blind[p] for p in profiles)):
+            raise ValueError("Changed matched evaluation")
     if (cases.suite.digest(data) != report["semantic_sha256"] or data["schedule"] != SCHEDULE
-            or set(data["results"]) != set(profiles) or data["schema"] != (3 if revisions else 2 if extended else 1)
+            or set(data["results"]) != set(profiles) or data["schema"] != version
             or data["integration"] != cases.INTEGRATION or data["keys"] != cases.LABELS
             or data["supplied_roles"]["roles"] != cases.ROLES
             or data["supplied_roles"]["spans"] != cases.SPANS):
@@ -231,8 +278,10 @@ def display(report):
     print("Numeric results are right / wrong / unscored. Units are separate on the fresh set.")
     print("Assembly        Language 1250    Formal   Scripts   Edits   Cookie share   Rate-first 24    Extra/8")
     profiles = (*PROFILES, *POINTERS) if data["schema"] >= 2 else PROFILES
-    if data["schema"] == 3:
+    if data["schema"] >= 3:
         profiles = (*profiles, *REVIEWED)
+    if data["schema"] == 4:
+        profiles = (*profiles, *LEARNED)
     for name in profiles:
         result = data["results"][name]
         public = result["public"]
@@ -248,7 +297,7 @@ def display(report):
         for name in profiles:
             trial = data["results"][name]["fresh"]
             n = trial["numeric"]
-            bad = str(len(trial["bad_write_histories"])) if name in POINTERS or name in REVIEWED else "-"
+            bad = str(len(trial["bad_write_histories"])) if name not in PROFILES else "-"
             print(f'{name:20} {tally(n)}   {trial["number_and_unit"]:2}/24       '
                   f'{n["pairs"]}/8      {n["extra"]}/8         {bad}')
         print("Order-only control  ", tally(data["controls"]["order_only"]))
@@ -260,7 +309,7 @@ def display(report):
                   f'{trial["numeric"]["pairs"]:2}/12')
         control = data["controls"]["contrast_order"]
         print(f'Order-only control   {tally(control)}      -          {control["pairs"]:2}/12')
-    if data["schema"] == 3:
+    if data["schema"] >= 3:
         print("\nCorrection quartets    Numeric 24   With unit   Extra/8  Complete/8   Questions")
         for name in profiles:
             row = data["results"][name]["revisions"]
@@ -270,6 +319,19 @@ def display(report):
         for key in ("first", "latest", "first_first_unit", "latest_first_unit", "withdraw"):
             n = data["controls"][key]
             print(f'{key:20} {tally(n)}     -         {n["extra"]}/8')
+    if data["schema"] == 4:
+        print("\nNew owner reversals    Numeric 24   With unit   Unit pairs/12  Extra/8  Verified  Bad links")
+        for name in profiles:
+            row = data["results"][name]["assignments"]
+            print(f'{name:20} {tally(row["numeric"])}   {row["number_and_unit"]:2}/24       '
+                  f'{row["pairs_with_unit"]:2}/12          {row["extra"]}/8      '
+                  f'{len(row["verified"]):2}        {row["wrong_links"]:2}')
+        print("\nMatched cues           Numeric 24   With unit   Triples/12  Extra/12  Strict/12  Bad links")
+        for name in profiles:
+            row = data["results"][name]["balanced"]
+            print(f'{name:20} {tally(row["numeric"])}   {row["number_and_unit"]:2}/24       '
+                  f'{len(row["complete"]):2}/12       {row["extra"]:2}/12      '
+                  f'{len(row["strict"]):2}/12       {row["wrong_links"]:2}')
     print("With supplied roles only,",
           data["supplied_roles"]["results"]["linked"]["correct"], "of 24. Excluded from chat scores.")
     print("Use --json for coverage, turn changes, costs and controls.")
@@ -284,7 +346,7 @@ def main():
     args = parser.parse_args()
     if args.saved:
         print("Saved research results. No live evaluation.", file=sys.stderr)
-    report = saved(revisions=True) if args.saved else measure(args.reverse, revisions=True)
+    report = saved(assignments=True) if args.saved else measure(args.reverse, assignments=True)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:

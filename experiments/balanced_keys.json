@@ -1,0 +1,434 @@
+[
+  {
+    "answer": 8,
+    "target": "vessa",
+    "source": "beads",
+    "unit": "charms",
+    "out": 2,
+    "per": 3,
+    "owners": {
+      "neril": 21,
+      "vessa": 12
+    },
+    "why": "Vessa accepted the bag of 12 beads and Neril kept the larger bag, so Vessa can make 4 groups of 2 charms."
+  },
+  {
+    "answer": 14,
+    "target": "vessa",
+    "source": "beads",
+    "unit": "charms",
+    "out": 2,
+    "per": 3,
+    "owners": {
+      "neril": 12,
+      "vessa": 21
+    },
+    "why": "Neril handed Vessa the bag of 21 beads, so Vessa can make 7 groups of 2 charms."
+  },
+  {
+    "answer": null,
+    "target": "vessa",
+    "source": "beads",
+    "unit": "charms",
+    "out": 2,
+    "per": 3,
+    "owners": {},
+    "why": "The two people only counted the beads and have yet to choose their bags."
+  },
+  {
+    "answer": 12,
+    "target": "kirvo",
+    "source": "lemons",
+    "unit": "drinks",
+    "out": 3,
+    "per": 4,
+    "owners": {
+      "kirvo": 16,
+      "tyvra": 28
+    },
+    "why": "The word respectively pairs Kirvo with the first crate of 16 lemons, so Kirvo can make 4 groups of 3 drinks."
+  },
+  {
+    "answer": 21,
+    "target": "kirvo",
+    "source": "lemons",
+    "unit": "drinks",
+    "out": 3,
+    "per": 4,
+    "owners": {
+      "kirvo": 28,
+      "tyvra": 16
+    },
+    "why": "Kirvo received the larger share of 28 lemons, so Kirvo can make 7 groups of 3 drinks."
+  },
+  {
+    "answer": null,
+    "target": "kirvo",
+    "source": "lemons",
+    "unit": "drinks",
+    "out": 3,
+    "per": 4,
+    "owners": {},
+    "why": "The draw that will assign the crates has yet to take place."
+  },
+  {
+    "answer": null,
+    "target": "velan",
+    "source": "sheets",
+    "unit": "cards",
+    "out": 4,
+    "per": 5,
+    "owners": {},
+    "why": "Neither person has chosen a stack of paper yet."
+  },
+  {
+    "answer": 16,
+    "target": "velan",
+    "source": "sheets",
+    "unit": "cards",
+    "out": 4,
+    "per": 5,
+    "owners": {
+      "tavri": 35,
+      "velan": 20
+    },
+    "why": "Velan is the latter person and took 20 sheets, so Velan can make 4 groups of 4 cards."
+  },
+  {
+    "answer": 28,
+    "target": "velan",
+    "source": "sheets",
+    "unit": "cards",
+    "out": 4,
+    "per": 5,
+    "owners": {
+      "tavri": 20,
+      "velan": 35
+    },
+    "why": "Velan is the latter person and took 35 sheets, so Velan can make 7 groups of 4 cards."
+  },
+  {
+    "answer": 18,
+    "target": "luvrin",
+    "source": "boards",
+    "unit": "stools",
+    "out": 2,
+    "per": 3,
+    "owners": {
+      "luvrin": 27,
+      "dovya": 15
+    },
+    "why": "Luvrin's blue tag marks the stack of 27 boards, so Luvrin can make 9 groups of 2 stools."
+  },
+  {
+    "answer": null,
+    "target": "luvrin",
+    "source": "boards",
+    "unit": "stools",
+    "out": 2,
+    "per": 3,
+    "owners": {},
+    "why": "The tags lie beside the stacks and neither stack is assigned."
+  },
+  {
+    "answer": 10,
+    "target": "luvrin",
+    "source": "boards",
+    "unit": "stools",
+    "out": 2,
+    "per": 3,
+    "owners": {
+      "luvrin": 15,
+      "dovya": 27
+    },
+    "why": "Luvrin's blue tag marks the stack of 15 boards, so Luvrin can make 5 groups of 2 stools."
+  },
+  {
+    "answer": 10,
+    "target": "olvin",
+    "source": "apples",
+    "unit": "pies",
+    "out": 2,
+    "per": 6,
+    "owners": {
+      "kirel": 18,
+      "olvin": 30
+    },
+    "why": "Olvin received 30 apples from Kirel in exchange for 18, so Olvin can make 5 groups of 2 pies."
+  },
+  {
+    "answer": null,
+    "target": "olvin",
+    "source": "apples",
+    "unit": "pies",
+    "out": 2,
+    "per": 6,
+    "owners": {},
+    "why": "Kirel pointed out a basket but neither person has chosen one."
+  },
+  {
+    "answer": 6,
+    "target": "olvin",
+    "source": "apples",
+    "unit": "pies",
+    "out": 2,
+    "per": 6,
+    "owners": {
+      "kirel": 30,
+      "olvin": 18
+    },
+    "why": "Kirel kept 30 apples and sent the other basket of 18 to Olvin, so Olvin can make 3 groups of 2 pies."
+  },
+  {
+    "answer": 33,
+    "target": "mavon",
+    "source": "skeins",
+    "unit": "scarves",
+    "out": 3,
+    "per": 2,
+    "owners": {
+      "farvi": 14,
+      "mavon": 22
+    },
+    "why": "Farvi took the left bundle and Mavon received the right bundle of 22 skeins, so Mavon can make 11 groups of 3 scarves."
+  },
+  {
+    "answer": 21,
+    "target": "mavon",
+    "source": "skeins",
+    "unit": "scarves",
+    "out": 3,
+    "per": 2,
+    "owners": {
+      "farvi": 22,
+      "mavon": 14
+    },
+    "why": "Farvi took the right bundle and Mavon received the left bundle of 14 skeins, so Mavon can make 7 groups of 3 scarves."
+  },
+  {
+    "answer": null,
+    "target": "mavon",
+    "source": "skeins",
+    "unit": "scarves",
+    "out": 3,
+    "per": 2,
+    "owners": {},
+    "why": "Farvi showed Mavon the bundles and both remain unclaimed."
+  },
+  {
+    "answer": 21,
+    "target": "rinva",
+    "source": "tiles",
+    "unit": "mosaics",
+    "out": 3,
+    "per": 8,
+    "owners": {
+      "rinva": 56,
+      "colvi": 32
+    },
+    "why": "The trade gave Rinva Colvi's original box of 56 tiles, so Rinva can make 7 groups of 3 mosaics."
+  },
+  {
+    "answer": 12,
+    "target": "rinva",
+    "source": "tiles",
+    "unit": "mosaics",
+    "out": 3,
+    "per": 8,
+    "owners": {
+      "rinva": 32,
+      "colvi": 56
+    },
+    "why": "Rinva kept her original box of 32 tiles, so Rinva can make 4 groups of 3 mosaics."
+  },
+  {
+    "answer": null,
+    "target": "rinva",
+    "source": "tiles",
+    "unit": "mosaics",
+    "out": 3,
+    "per": 8,
+    "owners": {},
+    "why": "The boxes remain unassigned after each person saw one."
+  },
+  {
+    "answer": null,
+    "target": "ovren",
+    "source": "peaches",
+    "unit": "tarts",
+    "out": 2,
+    "per": 5,
+    "owners": {},
+    "why": "The pending draw leaves the basket colors unassigned."
+  },
+  {
+    "answer": 10,
+    "target": "ovren",
+    "source": "peaches",
+    "unit": "tarts",
+    "out": 2,
+    "per": 5,
+    "owners": {
+      "melvi": 45,
+      "ovren": 25
+    },
+    "why": "Ovren gets the brown basket of 25 peaches, so Ovren can make 5 groups of 2 tarts."
+  },
+  {
+    "answer": 18,
+    "target": "ovren",
+    "source": "peaches",
+    "unit": "tarts",
+    "out": 2,
+    "per": 5,
+    "owners": {
+      "melvi": 25,
+      "ovren": 45
+    },
+    "why": "Ovren gets the white basket of 45 peaches, so Ovren can make 9 groups of 2 tarts."
+  },
+  {
+    "answer": 60,
+    "target": "judril",
+    "source": "logs",
+    "unit": "planks",
+    "out": 10,
+    "per": 4,
+    "owners": {
+      "judril": 24,
+      "vosna": 36
+    },
+    "why": "Judril chose the smaller lot of 24 logs, so Judril can make 6 groups of 10 planks."
+  },
+  {
+    "answer": null,
+    "target": "judril",
+    "source": "logs",
+    "unit": "planks",
+    "out": 10,
+    "per": 4,
+    "owners": {},
+    "why": "Both lots remain unclaimed while the two people decide."
+  },
+  {
+    "answer": 90,
+    "target": "judril",
+    "source": "logs",
+    "unit": "planks",
+    "out": 10,
+    "per": 4,
+    "owners": {
+      "judril": 36,
+      "vosna": 24
+    },
+    "why": "Judril chose the larger lot of 36 logs, so Judril can make 9 groups of 10 planks."
+  },
+  {
+    "answer": null,
+    "target": "sylti",
+    "source": "reeds",
+    "unit": "mats",
+    "out": 4,
+    "per": 9,
+    "owners": {},
+    "why": "The two people are still deciding how to share the bundles."
+  },
+  {
+    "answer": 28,
+    "target": "sylti",
+    "source": "reeds",
+    "unit": "mats",
+    "out": 4,
+    "per": 9,
+    "owners": {
+      "sylti": 63,
+      "quinlo": 27
+    },
+    "why": "Quinlo picked first and left Sylti the second bundle of 63 reeds, so Sylti can make 7 groups of 4 mats."
+  },
+  {
+    "answer": 12,
+    "target": "sylti",
+    "source": "reeds",
+    "unit": "mats",
+    "out": 4,
+    "per": 9,
+    "owners": {
+      "sylti": 27,
+      "quinlo": 63
+    },
+    "why": "Sylti picked first and took the bundle of 27 reeds, so Sylti can make 3 groups of 4 mats."
+  },
+  {
+    "answer": 15,
+    "target": "tamos",
+    "source": "ribbons",
+    "unit": "bows",
+    "out": 5,
+    "per": 6,
+    "owners": {
+      "finel": 42,
+      "tamos": 18
+    },
+    "why": "Finel won and Tamos received the runner-up prize of 18 ribbons, so Tamos can make 3 groups of 5 bows."
+  },
+  {
+    "answer": null,
+    "target": "tamos",
+    "source": "ribbons",
+    "unit": "bows",
+    "out": 5,
+    "per": 6,
+    "owners": {},
+    "why": "The game has yet to be played and the prize recipients are unknown."
+  },
+  {
+    "answer": 35,
+    "target": "tamos",
+    "source": "ribbons",
+    "unit": "bows",
+    "out": 5,
+    "per": 6,
+    "owners": {
+      "finel": 18,
+      "tamos": 42
+    },
+    "why": "Finel lost and Tamos received the winning prize of 42 ribbons, so Tamos can make 7 groups of 5 bows."
+  },
+  {
+    "answer": null,
+    "target": "temri",
+    "source": "carrots",
+    "unit": "cakes",
+    "out": 3,
+    "per": 7,
+    "owners": {},
+    "why": "Temri placed the crates together but their allocation remains undecided."
+  },
+  {
+    "answer": 12,
+    "target": "temri",
+    "source": "carrots",
+    "unit": "cakes",
+    "out": 3,
+    "per": 7,
+    "owners": {
+      "temri": 28,
+      "felvo": 49
+    },
+    "why": "Temri chose 28 carrots and passed up the first crate of 49, so Temri can make 4 groups of 3 cakes."
+  },
+  {
+    "answer": 21,
+    "target": "temri",
+    "source": "carrots",
+    "unit": "cakes",
+    "out": 3,
+    "per": 7,
+    "owners": {
+      "temri": 49,
+      "felvo": 28
+    },
+    "why": "Temri claimed the crate of 49 carrots, so Temri can make 7 groups of 3 cakes."
+  }
+]

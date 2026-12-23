@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Descriptions can be anonymous, opposites need meaning
+
+In [matched conversations](adr/0163-matched-cues.md) the two
+unknown words for basket colors could each be represented by an
+arbitrary local ID. Reusing it across sentences distinguished
+which person got which basket. But swapping “smaller” and “larger”
+on first mention produces the same anonymous structure. “Won” and
+“lost” have the same problem. Preserving the spelling of unseen
+terms separates these inputs. Deciding the relationship requires
+further evidence. The representation test alone answered no
+questions.
+
 ## December 23, 2026 UTC — A correct inverse can have the wrong premise
 
 The [rate check](adr/0158-disputed-evidence.md) still returned three

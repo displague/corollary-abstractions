@@ -1,0 +1,394 @@
+[
+  {
+    "answer": 35,
+    "unit": "skeins",
+    "source": "spools",
+    "out": 5,
+    "per": 2,
+    "target": "velunith",
+    "owners": {
+      "velunith": 14,
+      "kraveli": 20
+    },
+    "why": "Velunith kept 14 spools, which form seven batches of two."
+  },
+  {
+    "answer": 50,
+    "unit": "skeins",
+    "source": "spools",
+    "out": 5,
+    "per": 2,
+    "target": "velunith",
+    "owners": {
+      "velunith": 20,
+      "kraveli": 14
+    },
+    "why": "Velunith retained 20 spools after giving Kraveli 14."
+  },
+  {
+    "answer": 27,
+    "unit": "signatures",
+    "source": "pamphlets",
+    "out": 3,
+    "per": 2,
+    "target": "lumevra",
+    "owners": {
+      "opravik": 12,
+      "lumevra": 18
+    },
+    "why": "Lumevra received 18 pamphlets in the allotment."
+  },
+  {
+    "answer": 18,
+    "unit": "signatures",
+    "source": "pamphlets",
+    "out": 3,
+    "per": 2,
+    "target": "lumevra",
+    "owners": {
+      "opravik": 18,
+      "lumevra": 12
+    },
+    "why": "Lumevra has 12 pamphlets."
+  },
+  {
+    "answer": 63,
+    "unit": "blossoms",
+    "source": "seedlings",
+    "out": 9,
+    "per": 4,
+    "target": "zimoriel",
+    "owners": {
+      "zimoriel": 28,
+      "fandovar": 16
+    },
+    "why": "Zimoriel planted 28 seedlings on their own plot."
+  },
+  {
+    "answer": 36,
+    "unit": "blossoms",
+    "source": "seedlings",
+    "out": 9,
+    "per": 4,
+    "target": "zimoriel",
+    "owners": {
+      "zimoriel": 16,
+      "fandovar": 28
+    },
+    "why": "Zimoriel owns 16 seedlings."
+  },
+  {
+    "answer": 28,
+    "unit": "tokens",
+    "source": "ingots",
+    "out": 7,
+    "per": 3,
+    "target": "tesmuli",
+    "owners": {
+      "nuvraki": 30,
+      "tesmuli": 12
+    },
+    "why": "Tesmuli acquired 12 ingots."
+  },
+  {
+    "answer": 70,
+    "unit": "tokens",
+    "source": "ingots",
+    "out": 7,
+    "per": 3,
+    "target": "tesmuli",
+    "owners": {
+      "nuvraki": 12,
+      "tesmuli": 30
+    },
+    "why": "Tesmuli received the 30 ingots issued by Nuvraki."
+  },
+  {
+    "answer": 20,
+    "unit": "flasks",
+    "source": "bundles",
+    "out": 4,
+    "per": 5,
+    "target": "veshoni",
+    "owners": {
+      "irvaleo": 40,
+      "veshoni": 25
+    },
+    "why": "Veshoni received the 25 bundles ceded by Irvaleo."
+  },
+  {
+    "answer": 32,
+    "unit": "flasks",
+    "source": "bundles",
+    "out": 4,
+    "per": 5,
+    "target": "veshoni",
+    "owners": {
+      "irvaleo": 25,
+      "veshoni": 40
+    },
+    "why": "Veshoni holds 40 bundles."
+  },
+  {
+    "answer": 44,
+    "unit": "rivets",
+    "source": "tiles",
+    "out": 11,
+    "per": 6,
+    "target": "quenvar",
+    "owners": {
+      "quenvar": 24,
+      "miroshae": 42
+    },
+    "why": "Quenvar stores 24 tiles of their own."
+  },
+  {
+    "answer": 77,
+    "unit": "rivets",
+    "source": "tiles",
+    "out": 11,
+    "per": 6,
+    "target": "quenvar",
+    "owners": {
+      "quenvar": 42,
+      "miroshae": 24
+    },
+    "why": "Quenvar purchased 42 tiles for personal use after transferring 24."
+  },
+  {
+    "answer": 72,
+    "unit": "sandals",
+    "source": "hides",
+    "out": 8,
+    "per": 3,
+    "target": "davreli",
+    "owners": {
+      "davreli": 27,
+      "kelmothi": 15
+    },
+    "why": "Davreli kept 27 hides in their own stock."
+  },
+  {
+    "answer": 40,
+    "unit": "sandals",
+    "source": "hides",
+    "out": 8,
+    "per": 3,
+    "target": "davreli",
+    "owners": {
+      "davreli": 15,
+      "kelmothi": 27
+    },
+    "why": "Davreli bought 15 hides."
+  },
+  {
+    "answer": 18,
+    "unit": "wafers",
+    "source": "blanks",
+    "out": 6,
+    "per": 5,
+    "target": "rofanya",
+    "owners": {
+      "xeluvin": 35,
+      "rofanya": 15
+    },
+    "why": "Rofanya took ownership of 15 blanks."
+  },
+  {
+    "answer": 42,
+    "unit": "wafers",
+    "source": "blanks",
+    "out": 6,
+    "per": 5,
+    "target": "rofanya",
+    "owners": {
+      "xeluvin": 15,
+      "rofanya": 35
+    },
+    "why": "Rofanya received 35 blanks in the exchange."
+  },
+  {
+    "answer": 104,
+    "unit": "jars of preserves",
+    "source": "crates",
+    "out": 13,
+    "per": 4,
+    "target": "brivelos",
+    "owners": {
+      "brivelos": 32,
+      "surniqua": 24
+    },
+    "why": "Brivelos kept 32 crates and gifted 24 to Surniqua."
+  },
+  {
+    "answer": 78,
+    "unit": "jars of preserves",
+    "source": "crates",
+    "out": 13,
+    "per": 4,
+    "target": "brivelos",
+    "owners": {
+      "brivelos": 24,
+      "surniqua": 32
+    },
+    "why": "Brivelos harvested 24 crates."
+  },
+  {
+    "answer": 91,
+    "unit": "bobbins",
+    "source": "banners",
+    "out": 7,
+    "per": 2,
+    "target": "dalmaru",
+    "owners": {
+      "zelvona": 18,
+      "dalmaru": 26
+    },
+    "why": "Dalmaru claimed 26 banners."
+  },
+  {
+    "answer": 63,
+    "unit": "bobbins",
+    "source": "banners",
+    "out": 7,
+    "per": 2,
+    "target": "dalmaru",
+    "owners": {
+      "zelvona": 26,
+      "dalmaru": 18
+    },
+    "why": "Dalmaru was assigned 18 banners."
+  },
+  {
+    "answer": 9,
+    "unit": "granules",
+    "source": "pellets",
+    "out": 3,
+    "per": 7,
+    "target": "omivrik",
+    "owners": {
+      "omivrik": 21,
+      "ravunel": 49
+    },
+    "why": "Omivrik pocketed 21 pellets after passing 49 to Ravunel."
+  },
+  {
+    "answer": 21,
+    "unit": "granules",
+    "source": "pellets",
+    "out": 3,
+    "per": 7,
+    "target": "omivrik",
+    "owners": {
+      "omivrik": 49,
+      "ravunel": 21
+    },
+    "why": "Omivrik pocketed 49 pellets."
+  },
+  {
+    "answer": 18,
+    "unit": "yokes",
+    "source": "billets",
+    "out": 2,
+    "per": 5,
+    "target": "gresula",
+    "owners": {
+      "phanover": 35,
+      "gresula": 45
+    },
+    "why": "Gresula owns 45 billets."
+  },
+  {
+    "answer": 14,
+    "unit": "yokes",
+    "source": "billets",
+    "out": 2,
+    "per": 5,
+    "target": "gresula",
+    "owners": {
+      "phanover": 45,
+      "gresula": 35
+    },
+    "why": "Gresula received 35 billets from Phanover."
+  },
+  {
+    "answer": null,
+    "unit": "mats",
+    "source": "braids",
+    "out": 3,
+    "per": 4,
+    "target": "tavonil",
+    "owners": {},
+    "why": "The board lists two quantities without owners, so Tavonil's quantity is unknown."
+  },
+  {
+    "answer": null,
+    "unit": "discs",
+    "source": "slugs",
+    "out": 7,
+    "per": 3,
+    "target": "yenelth",
+    "owners": {},
+    "why": "Neither unlabeled bin is assigned to Yenelth."
+  },
+  {
+    "answer": null,
+    "unit": "vials",
+    "source": "roots",
+    "out": 4,
+    "per": 5,
+    "target": "meldevor",
+    "owners": {},
+    "why": "The question about availability establishes no allocation to Meldevor."
+  },
+  {
+    "answer": null,
+    "unit": "pads",
+    "source": "panels",
+    "out": 9,
+    "per": 2,
+    "target": "jasothi",
+    "owners": {},
+    "why": "The orders have unidentified clients, and no panel quantity is assigned to Jasothi."
+  },
+  {
+    "answer": null,
+    "unit": "bricks",
+    "source": "blocks",
+    "out": 5,
+    "per": 3,
+    "target": "keshovar",
+    "owners": {},
+    "why": "The warehouse piles are unmarked, with no allocation to Keshovar."
+  },
+  {
+    "answer": null,
+    "unit": "rings",
+    "source": "coils",
+    "out": 11,
+    "per": 4,
+    "target": "nevalix",
+    "owners": {},
+    "why": "The splitting decision was postponed, leaving Nevalix's quantity unknown."
+  },
+  {
+    "answer": null,
+    "unit": "beads",
+    "source": "bracelets",
+    "out": 7,
+    "per": 2,
+    "target": "golvira",
+    "owners": {},
+    "why": "The bracelets await allocation, so Golvira's quantity is unspecified."
+  },
+  {
+    "answer": null,
+    "unit": "cartons",
+    "source": "sheets",
+    "out": 3,
+    "per": 8,
+    "target": "tilnora",
+    "owners": {},
+    "why": "The shipments have unspecified recipients, so Tilnora's quantity is unknown."
+  }
+]

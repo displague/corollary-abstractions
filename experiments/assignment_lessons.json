@@ -1,0 +1,162 @@
+[
+  [
+    "{a} keeps {m} {x}, while {b} has {n} {x}.",
+    "{a} sets aside {m} {x} for {b} and keeps {n} {x}."
+  ],
+  [
+    "{a} owns {m} {x}, and the share belonging to {b} is {n} {x}.",
+    "{a} signed over {m} {x} to {b} and still owns {n} {x}."
+  ],
+  [
+    "{a}'s allotment is {m} {x} and the allotment for {b} is {n} {x}.",
+    "{a} arranged an allotment of {m} {x} for {b}, reserving {n} {x} personally."
+  ],
+  [
+    "In the end, {a} received {m} {x}, and {b} was given {n} {x}.",
+    "In the end, {a} donated {m} {x} to {b} and retained {n} {x}."
+  ],
+  [
+    "{a} is the owner of {m} {x}, with {b} named as the owner of {n} {x}.",
+    "{a} transferred ownership of {m} {x} to {b}, with the original owner retaining {n} {x}."
+  ],
+  [
+    "{a} has been assigned {m} {x}, the share for {b} being {n} {x}.",
+    "{a} had {m} {x} assigned to {b} and claimed {n} {x} personally."
+  ],
+  [
+    "{a} gets to take {m} {x} home, and {b} gets to take home {n} {x}.",
+    "{a} handed {m} {x} to {b} to take home, setting aside {n} {x} to keep."
+  ],
+  [
+    "In the distribution, {a}'s share of {m} {x} is ready, as is {b}'s share of {n} {x}.",
+    "In the distribution, {a} was responsible for the transfer of {m} {x} to {b}, accepting {n} {x} as a personal share."
+  ],
+  [
+    "{a} can claim the pile of {m} {x}, and the pile marked for {b} contains {n} {x}.",
+    "{a} marked the pile of {m} {x} for {b}, claiming the pile of {n} {x}."
+  ],
+  [
+    "{a} put aside {m} {x} for personal use and let {b} keep {n} {x}.",
+    "{a} put aside {m} {x} for {b} and made a personal claim to {n} {x}."
+  ],
+  [
+    "{a} is taking {m} {x}, and what {b} is keeping amounts to {n} {x}.",
+    "{a} is sending {m} {x} to {b} and keeping {n} {x} to use."
+  ],
+  [
+    "What {a} ended up with is {m} {x}, and what's now in the possession of {b} is {n} {x}.",
+    "What {a} did was hand over {m} {x} to {b} and hold on to {n} {x}."
+  ],
+  [
+    "{a} told {b}, 'I have {m} {x} and you have {n} {x}.'",
+    "{a} told {b}, 'You have {m} {x} and I have {n} {x}.'"
+  ],
+  [
+    "{a}, in contrast with {b}, has a share consisting of {m} {x}, and the latter has {n} {x}.",
+    "{a} and {b} have settled the division so that the latter has {m} {x} and the former has {n} {x}."
+  ],
+  [
+    "The shares for {a} and {b} are listed as {m} {x} and {n} {x}, respectively.",
+    "The shares for {a} and {b} are listed in reverse order as {m} {x} and {n} {x}."
+  ],
+  [
+    "{a} allocated to {b} what remained after keeping {m} {x}, namely {n} {x}.",
+    "{a} allocated to {b} a batch of {m} {x}, keeping {n} {x}."
+  ],
+  [
+    "As the host, {a} let {b} choose a share, keeping {m} {x} personally and giving the chooser {n} {x}.",
+    "As the host, {a} let {b} choose a share, with the chooser taking {m} {x} and the host keeping {n} {x}."
+  ],
+  [
+    "{a}, after consulting {b}, claimed {m} {x}, and the agreed allocation gives the other person {n} {x}.",
+    "{a}, after consulting {b}, assigned the other person {m} {x} and kept {n} {x}."
+  ],
+  [
+    "At the request of {a}, {b} has confirmed that the requester gets {m} {x} and the person confirming gets {n} {x}.",
+    "At the request of {a}, {b} has accepted {m} {x}, leaving the requester with {n} {x}."
+  ],
+  [
+    "{a} is helping {b} with the distribution, taking {m} {x} as a personal share and setting aside {n} {x} for the other person.",
+    "{a} helped {b} take home a share of {m} {x}, keeping {n} {x} personally."
+  ],
+  [
+    "The pile for {a} is on the left and the pile for {b} is on the right, with {m} {x} on the left and {n} {x} on the right.",
+    "The pile for {a} is on the right and the pile for {b} is on the left, with {m} {x} on the left and {n} {x} on the right."
+  ],
+  [
+    "{a} welcomed {b} as a guest and has {m} {x} in the host's share, with {n} {x} assigned to the guest.",
+    "{a} welcomed {b} as a guest and presented the guest with {m} {x}, leaving a host's share of {n} {x}."
+  ],
+  [
+    "{m} {x} now belong to {a}, whereas the share for {b} is {n} {x}.",
+    "{m} {x} came from {a} and now belong to {b}, with the giver keeping {n} {x}."
+  ],
+  [
+    "The {m} {x} set aside by {a} are for personal use, and {b} is entitled to {n} {x}.",
+    "The {m} {x} set aside by {a} are assigned to {b}, while the person who made that allocation keeps {n} {x}."
+  ],
+  [
+    "With {m} {x} in the possession of {a}, the share in {b}'s possession amounts to {n} {x}.",
+    "After {m} {x} passed from {a} to {b}, the original owner still has {n} {x}."
+  ],
+  [
+    "'I have {m} {x},' {a} told {b}, 'and you have {n} {x}.'",
+    "'You have {m} {x},' {a} told {b}, 'and I have {n} {x}.'"
+  ],
+  [
+    "{m} {x} were reserved for {a}, and {b} has {n} {x} reserved as a share.",
+    "{m} {x} were bought by {a} for {b}, and the buyer kept {n} {x}."
+  ],
+  [
+    "The {m} {x} are all {a}'s, and {b} has a separate share of {n} {x}.",
+    "The {m} {x} handed over by {a} belong to {b} now, and the giver's share is {n} {x}."
+  ],
+  [
+    "Of the allocation, {m} {x} went to {a}, and {b} ended up with {n} {x}.",
+    "{m} {x} were taken from the stock held by {a} and assigned to {b}, while the initial holder kept {n} {x}."
+  ],
+  [
+    "{a} has {m} {x} for personal use, and the separate batch of {n} {x} is allocated to {b}.",
+    "{a} handed over {m} {x} and kept {n} {x}, with the gift now belonging to {b}."
+  ],
+  [
+    "The share belonging to {a} consists of {m} {x}, and there is a separate share of {n} {x} for {b}.",
+    "{a} packed {m} {x} as a gift and reserved {n} {x} as a private share, with the gift allocated to {b}."
+  ],
+  [
+    "For personal use, {a} reserved {m} {x}, and the separate batch of {n} {x} is for {b}.",
+    "For the recipient, {a} reserved {m} {x}, and for personal use {n} {x}, and the recipient is {b}."
+  ],
+  [
+    "{a} has a share of {m} {x}, as opposed to the share of {n} {x} that belongs to {b}.",
+    "{a} made a donation of {m} {x} in addition to keeping a share of {n} {x}, the donation now belonging to {b}."
+  ],
+  [
+    "When {a} wrote down the distribution, {m} {x} were marked as the writer's own share and {n} {x} were assigned to {b}.",
+    "When {a} wrote down the distribution, the gift was recorded as {m} {x} and the writer's own share as {n} {x}, and the gift is now {b}'s."
+  ],
+  [
+    "{m} {x} are for {a}, and {n} {x} are for {b}.",
+    "{m} {x} were handed over by {a}, who kept {n} {x}, and the recipient was {b}."
+  ],
+  [
+    "The bag with {m} {x} belongs to {a}, and the bag with {n} {x} belongs to {b}.",
+    "The bag with {m} {x} was a gift from {a}, who still has a bag with {n} {x}, and the gift belongs to {b}."
+  ],
+  [
+    "{m} {x} are in the share claimed by {a}, while {n} {x} make up the share claimed by {b}.",
+    "{m} {x} were released by {a}, who has a personal share of {n} {x}, with the released items now assigned to {b}."
+  ],
+  [
+    "The shares are {m} {x} and {n} {x}, with {a} taking the former and {b} the latter.",
+    "The shares are {m} {x} and {n} {x}, with {a} taking the latter and {b} the former."
+  ],
+  [
+    "The basket by the door has {m} {x}, and the basket by the window has {n} {x}, and the basket by the door is for {a} and the basket by the window is for {b}.",
+    "The basket holding {m} {x} is allocated to the guest, and the basket holding {n} {x} stays with the host, and the host is {a} and the guest is {b}."
+  ],
+  [
+    "The prizes are {m} {x} for the winner and {n} {x} for the runner-up, with {a} winning and {b} coming in as the runner-up.",
+    "The prizes are {m} {x} for the runner-up and {n} {x} for the winner, with {a} winning and {b} coming in as the runner-up."
+  ]
+]

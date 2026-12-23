@@ -1,0 +1,182 @@
+[
+  [
+    "It takes exactly 3 beads to make 2 charms.",
+    "Neril offered the bag of 12 beads, which Vessa accepted, and kept the bag of 21 beads.",
+    "How many charms can Vessa make with the beads in her bag?"
+  ],
+  [
+    "It takes exactly 3 beads to make 2 charms.",
+    "Neril kept the bag of 12 beads and handed Vessa the bag of 21 beads.",
+    "How many charms can Vessa make with the beads in her bag?"
+  ],
+  [
+    "It takes exactly 3 beads to make 2 charms.",
+    "Neril counted 12 beads in one bag while Vessa counted 21 beads in the other, but neither has chosen a bag yet.",
+    "How many charms can Vessa make with the beads in her bag?"
+  ],
+  [
+    "Each batch of 4 lemons yields exactly 3 drinks.",
+    "The crates of 16 lemons and 28 lemons went to Kirvo and to Tyvra, respectively.",
+    "How many drinks can Kirvo make from his share of the lemons?"
+  ],
+  [
+    "Each batch of 4 lemons yields exactly 3 drinks.",
+    "The crates contain 16 lemons and 28 lemons. The larger share went to Kirvo and the smaller one to Tyvra.",
+    "How many drinks can Kirvo make from his share of the lemons?"
+  ],
+  [
+    "Each batch of 4 lemons yields exactly 3 drinks.",
+    "The crates contain 16 lemons and 28 lemons. A draw will decide which goes to Kirvo and which goes to Tyvra.",
+    "How many drinks can Kirvo make from his share of the lemons?"
+  ],
+  [
+    "Every 5 sheets of paper make exactly 4 cards.",
+    "Tavri and Velan have yet to choose between a stack of 35 sheets and a stack of 20 sheets.",
+    "How many cards can Velan make with the paper he gets?"
+  ],
+  [
+    "Every 5 sheets of paper make exactly 4 cards.",
+    "Tavri and Velan split the paper. The former took 35 sheets and the latter took 20 sheets.",
+    "How many cards can Velan make with the paper he gets?"
+  ],
+  [
+    "Every 5 sheets of paper make exactly 4 cards.",
+    "Tavri and Velan split the paper. The latter took 35 sheets and the former took 20 sheets.",
+    "How many cards can Velan make with the paper he gets?"
+  ],
+  [
+    "Exactly 3 boards are needed to make 2 stools.",
+    "The tag for Luvrin is blue and the tag for Dovya is red. The red tag marks a stack of 15 boards and the blue one marks a stack of 27 boards.",
+    "How many stools can Luvrin make from the boards in his stack?"
+  ],
+  [
+    "Exactly 3 boards are needed to make 2 stools.",
+    "The tags for Luvrin and for Dovya lie beside two unassigned stacks, one containing 15 boards and the other containing 27 boards.",
+    "How many stools can Luvrin make from the boards in his stack?"
+  ],
+  [
+    "Exactly 3 boards are needed to make 2 stools.",
+    "The tag for Luvrin is blue and the tag for Dovya is red. The blue tag marks a stack of 15 boards and the red one marks a stack of 27 boards.",
+    "How many stools can Luvrin make from the boards in his stack?"
+  ],
+  [
+    "Each batch of 6 apples makes exactly 2 pies.",
+    "The basket of 30 apples went from Kirel to Olvin in exchange for the basket of 18 apples.",
+    "How many pies can Olvin make with the apples he ends up with?"
+  ],
+  [
+    "Each batch of 6 apples makes exactly 2 pies.",
+    "With a basket of 30 apples already on the table, Kirel pointed out a second basket to Olvin. It held 18 apples. Neither had chosen yet.",
+    "How many pies can Olvin make with the apples he ends up with?"
+  ],
+  [
+    "Each batch of 6 apples makes exactly 2 pies.",
+    "The basket of 30 apples stayed with Kirel, who sent the other basket to Olvin. It held 18 apples.",
+    "How many pies can Olvin make with the apples he ends up with?"
+  ],
+  [
+    "Every 2 skeins of yarn yield exactly 3 scarves.",
+    "Farvi picked the bundle on the left. The left bundle held 14 skeins and the right one held 22 skeins. The remaining bundle went to Mavon.",
+    "How many scarves can Mavon knit with his share of the yarn?"
+  ],
+  [
+    "Every 2 skeins of yarn yield exactly 3 scarves.",
+    "Farvi picked the bundle on the right. The left bundle held 14 skeins and the right one held 22 skeins. The remaining bundle went to Mavon.",
+    "How many scarves can Mavon knit with his share of the yarn?"
+  ],
+  [
+    "Every 2 skeins of yarn yield exactly 3 scarves.",
+    "Farvi showed both bundles, one with 14 skeins and the other with 22 skeins, to Mavon. Neither bundle has been claimed yet.",
+    "How many scarves can Mavon knit with his share of the yarn?"
+  ],
+  [
+    "It takes exactly 8 tiles to make 3 mosaics.",
+    "The box of 32 tiles went to Rinva and the box of 56 tiles went to Colvi. Then they traded boxes.",
+    "How many mosaics can Rinva make with the tiles she ends up with?"
+  ],
+  [
+    "It takes exactly 8 tiles to make 3 mosaics.",
+    "The box of 32 tiles went to Rinva and the box of 56 tiles went to Colvi. Both kept their original boxes.",
+    "How many mosaics can Rinva make with the tiles she ends up with?"
+  ],
+  [
+    "It takes exactly 8 tiles to make 3 mosaics.",
+    "The box of 32 tiles was shown to Rinva and the box of 56 tiles was shown to Colvi. Both boxes are still unassigned.",
+    "How many mosaics can Rinva make with the tiles she ends up with?"
+  ],
+  [
+    "Exactly 5 peaches go into every batch of 2 tarts.",
+    "The white basket holds 45 peaches and the brown basket holds 25 peaches. One will be for Melvi and one for Ovren, but the draw hasn't happened yet.",
+    "How many tarts can Ovren bake with his share of the peaches?"
+  ],
+  [
+    "Exactly 5 peaches go into every batch of 2 tarts.",
+    "The white basket holds 45 peaches and the brown basket holds 25 peaches. The white one is for Melvi and the brown one is for Ovren.",
+    "How many tarts can Ovren bake with his share of the peaches?"
+  ],
+  [
+    "Exactly 5 peaches go into every batch of 2 tarts.",
+    "The white basket holds 45 peaches and the brown basket holds 25 peaches. The brown one is for Melvi and the white one is for Ovren.",
+    "How many tarts can Ovren bake with his share of the peaches?"
+  ],
+  [
+    "Every 4 logs can be cut into exactly 10 planks.",
+    "One lot contains 24 logs and the other contains 36 logs. Judril chose the smaller lot and Vosna took the larger one.",
+    "How many planks can Judril make from his lot of logs?"
+  ],
+  [
+    "Every 4 logs can be cut into exactly 10 planks.",
+    "The lots of 24 logs and 36 logs are still unclaimed while Judril and Vosna consider which to take.",
+    "How many planks can Judril make from his lot of logs?"
+  ],
+  [
+    "Every 4 logs can be cut into exactly 10 planks.",
+    "One lot contains 24 logs and the other contains 36 logs. Judril chose the larger lot and Vosna took the smaller one.",
+    "How many planks can Judril make from his lot of logs?"
+  ],
+  [
+    "A bundle of 9 reeds makes exactly 4 mats.",
+    "Sylti and Quinlo are still deciding how to share two bundles, one with 27 reeds and one with 63 reeds.",
+    "How many mats can Sylti weave from her bundle of reeds?"
+  ],
+  [
+    "A bundle of 9 reeds makes exactly 4 mats.",
+    "Sylti let Quinlo pick first. The first pick was a bundle of 27 reeds and the second was a bundle of 63 reeds.",
+    "How many mats can Sylti weave from her bundle of reeds?"
+  ],
+  [
+    "A bundle of 9 reeds makes exactly 4 mats.",
+    "Sylti picked before Quinlo. The first pick was a bundle of 27 reeds and the second was a bundle of 63 reeds.",
+    "How many mats can Sylti weave from her bundle of reeds?"
+  ],
+  [
+    "Each set of 6 ribbons makes exactly 5 bows.",
+    "Finel won a game against Tamos. The winner got 42 ribbons and the runner-up got 18 ribbons.",
+    "How many bows can Tamos make with the ribbons he gets?"
+  ],
+  [
+    "Each set of 6 ribbons makes exactly 5 bows.",
+    "Finel and Tamos are about to play a game. The winner will get 42 ribbons and the runner-up will get 18 ribbons.",
+    "How many bows can Tamos make with the ribbons he gets?"
+  ],
+  [
+    "Each set of 6 ribbons makes exactly 5 bows.",
+    "Finel lost a game against Tamos. The winner got 42 ribbons and the runner-up got 18 ribbons.",
+    "How many bows can Tamos make with the ribbons he gets?"
+  ],
+  [
+    "It takes exactly 7 carrots to bake 3 cakes.",
+    "When the crate of 49 carrots arrived, Temri placed it beside the crate of 28 carrots. It is still undecided which crate will go to Felvo.",
+    "How many cakes can Temri bake with her share of the carrots?"
+  ],
+  [
+    "It takes exactly 7 carrots to bake 3 cakes.",
+    "The crate of 49 carrots was passed over by Temri in favor of the crate of 28 carrots, so the first crate went to Felvo.",
+    "How many cakes can Temri bake with her share of the carrots?"
+  ],
+  [
+    "It takes exactly 7 carrots to bake 3 cakes.",
+    "The crate of 49 carrots was claimed by Temri, so the crate of 28 carrots went to Felvo.",
+    "How many cakes can Temri bake with her share of the carrots?"
+  ]
+]

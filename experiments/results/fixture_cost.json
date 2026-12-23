@@ -1,0 +1,122 @@
+{
+  "ordinary": {
+    "ordinary": true,
+    "targets": [
+      "tests.test_asking_lessons"
+    ],
+    "discover": null,
+    "pattern": null,
+    "load_ns": 6048100,
+    "wall_ns": 40441400,
+    "successful": true,
+    "exit_code": 0,
+    "tests": 4,
+    "started": [
+      "tests.test_asking_lessons.AskingLessons.test_balanced_repeatable_and_prefix_stable",
+      "tests.test_asking_lessons.AskingLessons.test_competing_requests_can_come_first_or_last",
+      "tests.test_asking_lessons.AskingLessons.test_order_matters_even_after_masking_magnitudes",
+      "tests.test_asking_lessons.AskingLessons.test_same_literal_positions_and_terminal_marks"
+    ],
+    "outcomes": [
+      [
+        "tests.test_asking_lessons.AskingLessons.test_balanced_repeatable_and_prefix_stable",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_competing_requests_can_come_first_or_last",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_order_matters_even_after_masking_magnitudes",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_same_literal_positions_and_terminal_marks",
+        "ok"
+      ]
+    ],
+    "base_head": "e4c7bf11434498f13c67ba6bcf8aa55fa097c8d6",
+    "python": "3.13.12",
+    "driver_sha256": "032dafd18f9bdbc79c8b916df41924e5fd5cb991e585dd29c7f286a92edf205f"
+  },
+  "profile": {
+    "ordinary": false,
+    "targets": [
+      "tests.test_asking_lessons"
+    ],
+    "discover": null,
+    "pattern": null,
+    "load_ns": 6326800,
+    "wall_ns": 39950300,
+    "successful": true,
+    "exit_code": 0,
+    "tests": 4,
+    "started": [
+      "tests.test_asking_lessons.AskingLessons.test_balanced_repeatable_and_prefix_stable",
+      "tests.test_asking_lessons.AskingLessons.test_competing_requests_can_come_first_or_last",
+      "tests.test_asking_lessons.AskingLessons.test_order_matters_even_after_masking_magnitudes",
+      "tests.test_asking_lessons.AskingLessons.test_same_literal_positions_and_terminal_marks"
+    ],
+    "outcomes": [
+      [
+        "tests.test_asking_lessons.AskingLessons.test_balanced_repeatable_and_prefix_stable",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_competing_requests_can_come_first_or_last",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_order_matters_even_after_masking_magnitudes",
+        "ok"
+      ],
+      [
+        "tests.test_asking_lessons.AskingLessons.test_same_literal_positions_and_terminal_marks",
+        "ok"
+      ]
+    ],
+    "case_ns": 24824100,
+    "fixture_ns": 14950000,
+    "unallocated_ns": 176200,
+    "intervals": [
+      {
+        "phase": "setUpClass",
+        "id": "tests.test_asking_lessons.AskingLessons",
+        "ns": 14946800
+      },
+      {
+        "phase": "case",
+        "id": "tests.test_asking_lessons.AskingLessons.test_balanced_repeatable_and_prefix_stable",
+        "ns": 7185900
+      },
+      {
+        "phase": "case",
+        "id": "tests.test_asking_lessons.AskingLessons.test_competing_requests_can_come_first_or_last",
+        "ns": 2970900
+      },
+      {
+        "phase": "case",
+        "id": "tests.test_asking_lessons.AskingLessons.test_order_matters_even_after_masking_magnitudes",
+        "ns": 11096600
+      },
+      {
+        "phase": "case",
+        "id": "tests.test_asking_lessons.AskingLessons.test_same_literal_positions_and_terminal_marks",
+        "ns": 3570700
+      },
+      {
+        "phase": "tearDownClass",
+        "id": "tests.test_asking_lessons.AskingLessons",
+        "ns": 1600
+      },
+      {
+        "phase": "tearDownModule",
+        "id": "tests.test_asking_lessons",
+        "ns": 1600
+      }
+    ],
+    "base_head": "e4c7bf11434498f13c67ba6bcf8aa55fa097c8d6",
+    "python": "3.13.12",
+    "driver_sha256": "032dafd18f9bdbc79c8b916df41924e5fd5cb991e585dd29c7f286a92edf205f"
+  }
+}

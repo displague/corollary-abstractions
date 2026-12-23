@@ -217,16 +217,17 @@ unsupported numbers on 24 unknown shares but missed every
 personal answer. Supplying both allocations recovered 16/24.
 Rust saved 59.4% on the same 72 histories.
 
-## Reproduce the 283 post-freeze weights
+## Reproduce the 286 post-freeze weights
 
 Run `python -B -S -m experiments.check_assembled_assets` to verify
 the entire installed collection against its training records.
 See [archive preflight](adr/0154-asset-inventory.md) for how to
 build and verify a local candidate. Three matching unlinked
-control pairs account for 283 paths and 280 distinct hashes.
-Use `--check-0154-zip` to verify the original 277-file preflight.
+control pairs account for 286 paths and 283 distinct hashes.
+Use `--check-0154-zip` for the original 277-file preflight and
+`--check-0155-zip` for the subsequent 283-file preflight.
 
-The twenty-seven sets total 19,879,644 bytes. The size
+The twenty-eight sets total 20,069,136 bytes. The size
 excludes encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -259,6 +260,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Unseen people | 9 | 1,262,610 | [External common words, case alone and collapsed names](../experiments/PEOPLE.md#reproduction) |
 | Deferred relationships | 3 | 405,702 | [Original pointers](adr/0155-remember-rates.md) |
 | Deferred relationships with extra contexts | 3 | 405,702 | [Expanded pointers](adr/0155-remember-rates.md) |
+| Candidate ownership | 3 | 189,492 | [Shared scorer](adr/0162-learn-assignments.md) |
 
 ### First 21 weights
 
