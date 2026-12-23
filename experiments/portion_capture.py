@@ -54,12 +54,9 @@ def history(session, lines):
     return dict(input=digest(lines), turns=turns, turn_ns=times, ns=sum(times))
 
 
-def run(directory=HERE):
-    blind = pinned(directory/"portion_blind.json", INPUT)
-    if len(blind) != 32 or sum(map(len, blind)) != 107:
-        raise ValueError("Expected 32 histories and 107 turns")
+def compare(policies, schedules):
     start = perf_counter_ns()
-    methods = dict(plain=None, **chat.policies())
+    methods = dict(plain=None, **policies())
     ready = perf_counter_ns()
     sessions = {k: chat.factory(v) for k, v in methods.items()}
     for c in sessions.values():
@@ -71,14 +68,20 @@ def run(directory=HERE):
     warm = perf_counter_ns()
     results = {}
     names = tuple(sessions)
-    for group, rows in dict(blind=blind, **known()).items():
+    for group, rows in schedules.items():
         result = results[group] = {name: [] for name in names}
         for i, lines in enumerate(rows):
             n = i % len(names)
             for name in names[n:]+names[:n]:
                 result[name].append(history(sessions[name], lines))
-    return dict(inputs=INPUT, fit=chat.PIN, runs=results,
-                policies_ms=(ready-start)/1e6, sessions_ms=(warm-ready)/1e6)
+    return dict(runs=results, policies_ms=(ready-start)/1e6, sessions_ms=(warm-ready)/1e6)
+
+
+def run(directory=HERE):
+    blind = pinned(directory/"portion_blind.json", INPUT)
+    if len(blind) != 32 or sum(map(len, blind)) != 107:
+        raise ValueError("Expected 32 histories and 107 turns")
+    return dict(inputs=INPUT, fit=chat.PIN, **compare(chat.policies, dict(blind=blind, **known())))
 
 
 if __name__ == "__main__":

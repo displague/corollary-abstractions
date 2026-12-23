@@ -1,5 +1,11 @@
 # v0.29 in development
 
+[Question roles](QUERIES.md) improved target readings from 6 to
+16 of 24. Only two of twelve assignments were complete. With
+both shares supplied the model got 16/24 personal answers, up
+from four. Six unsolicited numbers and seven unsupported ones
+block adoption. Native inference saved 43% of replay wall time.
+
 [Personal shares](PORTIONS.md) solved the original cookie
 follow-up but only 6/24 new questions. Qwen wait got five
 after review and one recipe edit, tying at six of 28 total.

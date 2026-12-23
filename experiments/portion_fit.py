@@ -63,11 +63,11 @@ class Reader(nn.Module):
         return self.action(h.amax(2)), self.roles(h.transpose(1, 2))
 
 
-def examples():
+def examples(extra=()):
     from quantity_literals import NUM
     import portion_lessons
 
-    rows = list(portion_lessons.lessons())
+    rows = [*portion_lessons.lessons(), *extra]
     cases = []
     for raw, source, output, action, links in rows:
         seq = tokens(raw, source, output)
@@ -116,10 +116,10 @@ def train_model(rows, vocab, seed):
     return net.eval().requires_grad_(False), initial
 
 
-def train(folder):
+def train(folder, extra=()):
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
-    vocab, cases, source = examples()
+    vocab, cases, source = examples(extra)
     receipt = dict(training=source, rows=len(cases), words=len(vocab), vocab=digest(vocab),
                    torch=str(torch.__version__), epochs=EPOCHS, weights={}, data={})
     for arm in ARMS:

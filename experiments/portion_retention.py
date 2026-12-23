@@ -175,7 +175,7 @@ def scripts(results, expected):
                 changed=changes, changed_turns=sum(map(len, changes.values())), gained=gained, lost=lost)
 
 
-def run():
+def run(policies=portion_chat.policies, against_previous=None):
     groups = program_cases.groups()
     if sum(len(lines) for _, lines, _ in groups) != 1312:
         raise ValueError("Incomplete prefix schedule")
@@ -183,10 +183,11 @@ def run():
     expected = ref._ordered("asking_learned.json", ref.LEARNED)
     SUITE.validate_cases(SUITE.CASES)
     start = perf_counter_ns()
-    options = portion_chat.policies()
+    options = policies()
     costs = dict(policies_ms=(perf_counter_ns()-start)/1e6)
     histories, single, exercises = {}, {}, {}
-    for name in ARMS:
+    names = (*ARMS, "previous") if against_previous else ARMS
+    for name in names:
         start = perf_counter_ns()
         chat = portion_chat.factory(candidate=options[name])
         chat._load()
@@ -212,6 +213,23 @@ def run():
     evidence = dict(learned_sha256=ref.LEARNED, grade_sha256=ref.GRADE, base_sessions_sha256=verified,
                     standalone=standalone(single, expected), prefixes=prefixes(groups, histories),
                     scripts=scripts(exercises, expected))
+    if against_previous:
+        prior = dict(evidence)
+        def previous(rows):
+            return dict(base=rows["base"], ordered=rows["previous"])
+        prior.update(standalone=standalone(previous(single), expected),
+                     prefixes=prefixes(groups, previous(histories)),
+                     scripts=scripts(previous(exercises), expected))
+        if ROLE._digest(prior) != against_previous:
+            raise ValueError("Changed previous share results")
+        def answers(rows):
+            return [(r.answer, r.status) for r in rows]
+        delta = dict(standalone=changes(answers(single["previous"]), answers(single["ordered"])),
+                     prefixes={})
+        for group in groups:
+            old, new = (summarize(*group, histories[k][group[0]])[1] for k in ("previous", "ordered"))
+            delta["prefixes"][group[0]] = changes(old, new)
+        evidence.update(previous=against_previous, delta=delta)
     return dict(**evidence, evidence_sha256=ROLE._digest(evidence), costs=costs)
 
 

@@ -199,7 +199,12 @@ on all 24 independent share questions. It got six right but
 missed all four real edits. Only four hits also had the right
 state for both people. Ordinary Chat remains unchanged.
 
-**Next, separate asking from assigning.** [Supplying the right
+**PARTIAL — separate asking from assigning.** [New contrasts](adr/0144-role-queries.md)
+raised target decisions from 6 to 16 of 24. Only two of twelve
+splits had both amounts right. Rust saved 43% of replay time.
+Next test conflicting opening roles on unscreened word problems,
+then address the source of each amount in longer clauses.
+[Supplying the right
 shares](../experiments/PORTION-INTERVENTION.md) brought the
 score from six to nine. Supplying the requested person instead
 gave 14. Vary only the question at fixed evidence. Record both people

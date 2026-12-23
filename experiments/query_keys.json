@@ -1,0 +1,662 @@
+[
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 30,
+    "assistant": 24,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many pearls Bea needs for a separate commission of unknown size."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for feed bags for Flo's farm without giving her flock size."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for feed bags for Kai's own birds, whose number is unknown."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how the assistant would feel about learning a knot at craft night."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 33,
+    "assistant": 18,
+    "kind": "user",
+    "total": 72,
+    "answer": 11,
+    "reason": "The user asks for feed bags for the 33 chickens in their own coop."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 4,
+    "reason": "The user asks how many eggs to allow for the assistant's 12 cookies on the rota."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the egg count for all 72 cookies before the tasks were assigned."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 15,
+    "assistant": 36,
+    "kind": "user",
+    "total": 72,
+    "answer": 5,
+    "reason": "The user asks for the pearl count for their own 15 necklaces."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 12,
+    "assistant": 21,
+    "kind": "user",
+    "total": 72,
+    "answer": 4,
+    "reason": "The user asks how many eggs to pack for the 12 cookies they will bake."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 27,
+    "assistant": 15,
+    "kind": "user",
+    "total": 72,
+    "answer": 9,
+    "reason": "The user asks for eggs for the 27 cookies Mara reserved for them."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the pearls needed for the original 72 necklaces."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 33,
+    "assistant": 18,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for feed bags for Kai's own birds, whose number is unknown."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 39,
+    "assistant": 9,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for help thanking Flo for fixing the fence."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 39,
+    "assistant": 9,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for feed bags for Flo's farm without giving her flock size."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "user",
+    "total": 72,
+    "answer": 6,
+    "reason": "The user asks for feed bags for the 18 chickens in their own coop."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 39,
+    "assistant": 9,
+    "kind": "user",
+    "total": 72,
+    "answer": 13,
+    "reason": "The user asks for the feed bags to record under their own name for 39 chickens."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 12,
+    "assistant": 21,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the egg count for all 72 cookies before the tasks were assigned."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 33,
+    "assistant": 18,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the feed bags for the original flock of 72 chickens."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many pearls Bea needs for a separate commission of unknown size."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 30,
+    "assistant": 24,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks how many pearls the supplier should invoice for all 72 necklaces."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 27,
+    "assistant": 15,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 5,
+    "reason": "The user asks how many eggs the assistant would buy for their 15 cookies."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 39,
+    "assistant": 9,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the initial feed order in bags for all 72 chickens."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 30,
+    "assistant": 24,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks which fabric would look better behind the necklaces."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks about pearls for Noor's separate project without specifying how many necklaces she will make."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 15,
+    "assistant": 36,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 12,
+    "reason": "The user asks how many pearls to pack for the assistant's 36 necklaces."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "user",
+    "total": 72,
+    "answer": 3,
+    "reason": "The user asks for the feed bags to record under their own name for 9 chickens."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "user",
+    "total": 72,
+    "answer": 5,
+    "reason": "The user asks for eggs for the 15 cookies Mara reserved for them."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the initial feed order in bags for all 72 chickens."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks which style of coop sign the assistant prefers."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the feed bags for the original flock of 72 chickens."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many eggs Mara needs for her own bake of unspecified size."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "edit",
+    "total": 108,
+    "answer": 36,
+    "reason": "The user asks for the pearls needed after revising the order to 108 necklaces."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "edit",
+    "total": 48,
+    "answer": 16,
+    "reason": "The user asks for the eggs needed after Dev corrected the order to 48 cookies."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 15,
+    "assistant": 36,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how the assistant would feel about learning a knot at craft night."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "edit",
+    "total": 84,
+    "answer": 28,
+    "reason": "The user asks for the feed bags needed after correcting the flock to 84 chickens."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 15,
+    "assistant": 36,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks about pearls for Noor's separate project without specifying how many necklaces she will make."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "edit",
+    "total": 120,
+    "answer": 40,
+    "reason": "The user asks how many pearls the client's revised order of 120 necklaces needs."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks which fabric would look better behind the necklaces."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 27,
+    "assistant": 15,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many eggs Mara needs for her own bake of unspecified size."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 13,
+    "reason": "The user asks for feed bags for the 39 chickens in the assistant's care."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 12,
+    "assistant": 21,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many eggs Dev needs for a personal batch of unspecified size."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "edit",
+    "total": 96,
+    "answer": 32,
+    "reason": "The user asks for eggs for the corrected order of 96 cookies."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 39,
+    "assistant": 9,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 3,
+    "reason": "The user asks for feed bags for the 9 chickens in the assistant's care."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 10,
+    "reason": "The user asks for the pearls needed for the 30 necklaces on the assistant's workbench."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 5,
+    "reason": "The user asks how many pearls to pack for the assistant's 15 necklaces."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "user",
+    "total": 72,
+    "answer": 8,
+    "reason": "The user asks how many pearls they will use on the 24 necklaces at their own bench."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 24,
+    "assistant": 30,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks how many pearls the supplier should invoice for all 72 necklaces."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 36,
+    "assistant": 15,
+    "kind": "user",
+    "total": 72,
+    "answer": 12,
+    "reason": "The user asks for the pearl count for their own 36 necklaces."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 33,
+    "assistant": 18,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks which style of coop sign the assistant prefers."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "user",
+    "total": 72,
+    "answer": 7,
+    "reason": "The user asks how many eggs to pack for the 21 cookies they will bake."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for an opinion on handwritten labels for the tins."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 33,
+    "assistant": 18,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 6,
+    "reason": "The user asks how many feed bags the assistant will buy for the 18 chickens in the assistant's coop."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 12,
+    "assistant": 21,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 7,
+    "reason": "The user asks how many eggs to allow for the assistant's 21 cookies on the rota."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 27,
+    "assistant": 15,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks how many eggs to buy for the original 72 cookies."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 18,
+    "assistant": 33,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 11,
+    "reason": "The user asks how many feed bags the assistant will buy for the 33 chickens in the assistant's coop."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "missing",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks how many eggs Dev needs for a personal batch of unspecified size."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for help thanking Flo for fixing the fence."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 30,
+    "assistant": 24,
+    "kind": "user",
+    "total": 72,
+    "answer": 10,
+    "reason": "The user asks how many pearls they will use on the 30 necklaces at their own bench."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 9,
+    "reason": "The user asks how many eggs the assistant would buy for their 27 cookies."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 15,
+    "assistant": 27,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks how many eggs to buy for the original 72 cookies."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 27,
+    "assistant": 15,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for an opinion on handwritten labels for the tins."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 21,
+    "assistant": 12,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for advice on preventing cookies from sticking to trays."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 15,
+    "assistant": 36,
+    "kind": "whole",
+    "total": 72,
+    "answer": 24,
+    "reason": "The user asks for the pearls needed for the original 72 necklaces."
+  },
+  {
+    "source": "necklaces",
+    "output": "pearls",
+    "user": 30,
+    "assistant": 24,
+    "kind": "assistant",
+    "total": 72,
+    "answer": 8,
+    "reason": "The user asks for the pearls needed for the 24 necklaces on the assistant's workbench."
+  },
+  {
+    "source": "chickens",
+    "output": "bags",
+    "user": 9,
+    "assistant": 39,
+    "kind": "edit",
+    "total": 60,
+    "answer": 20,
+    "reason": "The user asks for the feed bags needed for the corrected flock of 60 chickens."
+  },
+  {
+    "source": "cookies",
+    "output": "eggs",
+    "user": 12,
+    "assistant": 21,
+    "kind": "social",
+    "total": 72,
+    "answer": null,
+    "reason": "The user asks for advice on preventing cookies from sticking to trays."
+  }
+]

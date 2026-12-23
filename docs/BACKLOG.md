@@ -5,7 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — vary the requested person at fixed evidence.**
+- **NEXT — test unscreened openings and the decision to answer.**
+  Six of ten [opening substitutions](adr/0144-role-queries.md)
+  failed. Investigate incompatible factor and divisor choices.
+  Separately test anonymous turn and literal addresses in longer
+  split clauses. Use negative requests and a third party with
+  missing evidence. Correct amounts alone brought 16 extra numbers.
+
+- **PARTIAL — vary the requested person at fixed evidence.**
+  [New supervision](../experiments/QUERIES.md) improved target
+  decisions to 16/24 but only two question pairs succeeded.
   [Supplying the owner](../experiments/PORTION-INTERVENTION.md)
   gained eight answers but exposed two new errors. Four questions
   were read as assignments. Balance user, assistant, whole, no

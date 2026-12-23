@@ -187,10 +187,15 @@ It got 6/24 fresh share questions right and missed all four
 genuine recipe edits. Ordinary Chat still has no offline
 share reader.
 
-## Reproduce the 247 post-freeze weights
+The [follow-up reader](adr/0144-role-queries.md) identified
+16/24 requested people and gave four right personal answers.
+The Rust trial reduced median session time from 2.27 to 1.05 ms.
+It retained the same unsupported and unsolicited answers.
 
-All twenty-one sets were rebuilt and checked against their original
-bytes. The 14,803,860 bytes of parameters and checkpoint metadata
+## Reproduce the 253 post-freeze weights
+
+The twenty-two sets contain 15,489,312 bytes of parameters and checkpoint metadata.
+The sizes
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -217,6 +222,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Selecting amount pairs | 15 | 1,033,095 | [Five panels with three seeds](../experiments/BINDING.md#cost-and-reproduction) |
 | Current numerical request | 9 | 599,058 | [Ordered, sorted and generated labels](../experiments/ASKING.md#cost-and-reproduction) |
 | Personal shares | 6 | 654,732 | [Three ordered and three pronoun-masked fits](../experiments/PORTIONS.md#cost-and-reproduction) |
+| Question roles | 6 | 685,452 | [Three ordered and three pronoun-masked fits](../experiments/QUERIES.md#cost-and-reproduction) |
 
 ### First 21 weights
 

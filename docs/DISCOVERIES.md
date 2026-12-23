@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Better memory can amplify wrong commitments
+
+On [held-out splits](../experiments/QUERIES.md), giving the
+reader correct quantities raised personal successes from 4
+to 16 of 24. It also raised unsupported or unsolicited answers
+from 13 to 16. Extra context exposed a separate failure to
+decide whether the user wanted a number or had supplied enough
+information. Score both decisions on the same histories.
+
 ## December 23, 2026 UTC — The right answer can conceal an extra owner
 
 The [personal share experiment](../experiments/PORTIONS.md) got

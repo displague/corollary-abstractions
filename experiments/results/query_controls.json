@@ -1,0 +1,1816 @@
+{
+  "constant": {
+    "codes": "!!!!--+---+!!!--++!+-+!!---+!+!--!-!-!!-!-----+-!-!--+-!!--+!!+--!",
+    "domains": {
+      "chickens": {
+        "extra": 8,
+        "quiet": 0,
+        "right": 4,
+        "unanswered": 0,
+        "wrong": 10
+      },
+      "cookies": {
+        "extra": 8,
+        "quiet": 0,
+        "right": 4,
+        "unanswered": 0,
+        "wrong": 10
+      },
+      "necklaces": {
+        "extra": 8,
+        "quiet": 0,
+        "right": 4,
+        "unanswered": 0,
+        "wrong": 10
+      }
+    },
+    "extra": 24,
+    "kinds": {
+      "assistant": {
+        "extra": 0,
+        "quiet": 0,
+        "right": 0,
+        "unanswered": 0,
+        "wrong": 12
+      },
+      "edit": {
+        "extra": 0,
+        "quiet": 0,
+        "right": 0,
+        "unanswered": 0,
+        "wrong": 6
+      },
+      "missing": {
+        "extra": 12,
+        "quiet": 0,
+        "right": 0,
+        "unanswered": 0,
+        "wrong": 0
+      },
+      "social": {
+        "extra": 12,
+        "quiet": 0,
+        "right": 0,
+        "unanswered": 0,
+        "wrong": 0
+      },
+      "user": {
+        "extra": 0,
+        "quiet": 0,
+        "right": 0,
+        "unanswered": 0,
+        "wrong": 12
+      },
+      "whole": {
+        "extra": 0,
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 0
+      }
+    },
+    "pairs": {
+      "assignments": 0,
+      "questions": 0
+    },
+    "question_pairs_by_source": {},
+    "quiet": 0,
+    "right": 12,
+    "unanswered": 0,
+    "wrong": 30
+  },
+  "fit": "213cffc29bd5d28e21f81de6098faadf1b9516970c4bb4fa547846d81cbf750e",
+  "inputs": "fe1407a17e6eef5eace5109a87cfcaf18ebd6c413bb4b9deaf15e9f45bb8e010",
+  "keys": "6e2315b648a3085de539f21f369e2d38d08d54d5c02de6fdf1cba190a3d84fae",
+  "results": {
+    "blind": {
+      "assistant": {
+        "codes": "!!!!-+-----!!!----!-+-!!+---!-!__!_!_!!+!_+++---!-!++-+!!-+-!!-+_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "709239b4ee54f9e791d7ece8c4f4478e7cfd31cc749dd64e93893ebf25bc0365",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "both": {
+        "codes": "....+++++++...++++.+++!!++++.+.__._!_!.+!_++++++.+.++++!.+++..++_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "extra": 6,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "99a349f88723590579d7372de5d9968a18c5f70967ad511974b0329098753d04",
+        "pairs": {
+          "assignments": 12,
+          "questions": 12
+        },
+        "question_pairs_by_source": {
+          "chickens": 4,
+          "cookies": 4,
+          "necklaces": 4
+        },
+        "quiet": 18,
+        "right": 36,
+        "unanswered": 0,
+        "wrong": 0
+      },
+      "memory": {
+        "codes": "....?????-+...???+.+?+!!??-+.+.__._!_!.?!_???-+?.?.????!.-??..+?_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 2
+          },
+          "necklaces": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          }
+        },
+        "extra": 6,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 8,
+            "wrong": 4
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          }
+        },
+        "outputs": "7a3ebde910cd3f3ee0892b938bcfb884c1710d56da4293bc61e802a88c9d11b3",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 18,
+        "right": 8,
+        "unanswered": 24,
+        "wrong": 4
+      },
+      "neither": {
+        "codes": "....??????+...???+.+?+!.???+.+.__._._!.?!_????+?.?.????!.???..+?_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          }
+        },
+        "extra": 4,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          }
+        },
+        "outputs": "086be7fa9444b5ed0fdc1bccbc0ad60d0995d89ef4dfe415e116fea480f76fa7",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 20,
+        "right": 8,
+        "unanswered": 28,
+        "wrong": 0
+      },
+      "question": {
+        "codes": "....??+???+...??++.+?+!.???+.+.__._._!.?!_????+?.?.??+?!.??+..+?_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          }
+        },
+        "extra": 4,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "02fa4c5ab9fb59c0d0725a9d7770584ca2769f190247e82c5c99d6c6b857ac6c",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 20,
+        "right": 12,
+        "unanswered": 24,
+        "wrong": 0
+      },
+      "user": {
+        "codes": "!!!!+--+++-!!!++--!---!!-++-!-!__!_!_!!-!_---+-+!+!----!!+--!!--_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "83ff6682d20807eb0cb99cc25050514e47d5b667b775afaa6cb6cf69b77e4318",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "whole": {
+        "codes": "!!!!--+---+!!!--++!+-+!!---+!+!__!_!_!!-!_----+-!-!--+-!!--+!!+-_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "df453a77ecbb10b4d107211496cd63280f2d93375b4ea53697c9137c2e67c982",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      }
+    },
+    "ordered": {
+      "assistant": {
+        "codes": "!!!!-+-----!!!----!-+-!!+---!-!__!_!_!!+!_+++---!-!++-+!!-+-!!-+_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "709239b4ee54f9e791d7ece8c4f4478e7cfd31cc749dd64e93893ebf25bc0365",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "both": {
+        "codes": "!!..+++++++.!!++++!+++!!++++.+!__._!_!!+!_++++++.+.++++!!+++.!++_!",
+        "domains": {
+          "chickens": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "extra": 16,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "a9c47c44a9c365b388cd23ddab641114a135955cba03d9779612ddd35c9ebda7",
+        "pairs": {
+          "assignments": 12,
+          "questions": 12
+        },
+        "question_pairs_by_source": {
+          "chickens": 4,
+          "cookies": 4,
+          "necklaces": 4
+        },
+        "quiet": 8,
+        "right": 36,
+        "unanswered": 0,
+        "wrong": 0
+      },
+      "memory": {
+        "codes": "!!..???++++.!!?+?+!+++!!-+++.+!__._!_!!+!_++-+++.+.??+?!!+++.!++_!",
+        "domains": {
+          "chickens": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 10,
+            "unanswered": 0,
+            "wrong": 2
+          }
+        },
+        "extra": 16,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 6,
+            "unanswered": 4,
+            "wrong": 2
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 10,
+            "quiet": 2,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 10,
+            "unanswered": 2,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 10,
+            "unanswered": 2,
+            "wrong": 0
+          }
+        },
+        "outputs": "664a1926ba85fdcc6c8c4b6e33abfe49dcd23ea3a724ca2a3590b0c5ba795be2",
+        "pairs": {
+          "assignments": 8,
+          "questions": 6
+        },
+        "question_pairs_by_source": {
+          "chickens": 2,
+          "cookies": 2,
+          "necklaces": 2
+        },
+        "quiet": 8,
+        "right": 26,
+        "unanswered": 8,
+        "wrong": 2
+      },
+      "neither": {
+        "codes": "!!..?????++.!.???+!+++!.--++.+!__._._!!-!_??-?+?.?.??+?!!?++.!+?_!",
+        "domains": {
+          "chickens": {
+            "extra": 3,
+            "quiet": 5,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          },
+          "cookies": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 6,
+            "unanswered": 6,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          }
+        },
+        "extra": 13,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 7,
+            "wrong": 3
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 7,
+            "quiet": 5,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 9,
+            "wrong": 1
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 10,
+            "unanswered": 2,
+            "wrong": 0
+          }
+        },
+        "outputs": "6a1af8459eba7746d9f821ad96b53c023e4409fe6e2a9454b53f66602e2e434b",
+        "pairs": {
+          "assignments": 2,
+          "questions": 2
+        },
+        "question_pairs_by_source": {
+          "cookies": 2
+        },
+        "quiet": 11,
+        "right": 14,
+        "unanswered": 18,
+        "wrong": 4
+      },
+      "question": {
+        "codes": "!!..??+??++.!.??++!+++!.?-++.+!__._._!!-!_????+?.?.??+?!!?++.!+?_!",
+        "domains": {
+          "chickens": {
+            "extra": 3,
+            "quiet": 5,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          },
+          "cookies": {
+            "extra": 6,
+            "quiet": 2,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 4,
+            "quiet": 4,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          }
+        },
+        "extra": 13,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 9,
+            "wrong": 1
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 7,
+            "quiet": 5,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 6,
+            "quiet": 6,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 9,
+            "wrong": 1
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "be0daf90df3bfd806edd473f0215849b5fc64d5b30dac7e985bf47cbe9c1a640",
+        "pairs": {
+          "assignments": 2,
+          "questions": 2
+        },
+        "question_pairs_by_source": {
+          "cookies": 2
+        },
+        "quiet": 11,
+        "right": 16,
+        "unanswered": 18,
+        "wrong": 2
+      },
+      "user": {
+        "codes": "!!!!+--+++-!!!++--!---!!-++-!-!__!_!_!!-!_---+-+!+!----!!+--!!--_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "83ff6682d20807eb0cb99cc25050514e47d5b667b775afaa6cb6cf69b77e4318",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "whole": {
+        "codes": "!!!!--+---+!!!--++!+-+!!---+!+!__!_!_!!-!_----+-!-!--+-!!--+!!+-_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "df453a77ecbb10b4d107211496cd63280f2d93375b4ea53697c9137c2e67c982",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      }
+    },
+    "previous": {
+      "assistant": {
+        "codes": "!!!!-+-----!!!----!-+-!!+---!-!__!_!_!!+!_+++---!-!++-+!!-+-!!-+_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "709239b4ee54f9e791d7ece8c4f4478e7cfd31cc749dd64e93893ebf25bc0365",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "both": {
+        "codes": "...!+++++++...++++.+++..++++!+!__!_._.!+._++++++!+.++++..+++..++_.",
+        "domains": {
+          "chickens": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "extra": 6,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "e793525549fa96d7738a184afff02a0de69ea4a789c622f3e7791bab7bdf17ec",
+        "pairs": {
+          "assignments": 12,
+          "questions": 12
+        },
+        "question_pairs_by_source": {
+          "chickens": 4,
+          "cookies": 4,
+          "necklaces": 4
+        },
+        "quiet": 18,
+        "right": 36,
+        "unanswered": 0,
+        "wrong": 0
+      },
+      "memory": {
+        "codes": "...!?????+?...?-?+.+??..?-+?!+!__!_._.!?._???++?!?.+?++..+?+..??_.",
+        "domains": {
+          "chickens": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          }
+        },
+        "extra": 6,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 10,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 4,
+            "quiet": 8,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 6,
+            "unanswered": 6,
+            "wrong": 0
+          }
+        },
+        "outputs": "4c12a4aead84eed79796c7ae5156014e867dcf05521e66366804ff965fa47e80",
+        "pairs": {
+          "assignments": 3,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 18,
+        "right": 12,
+        "unanswered": 22,
+        "wrong": 2
+      },
+      "neither": {
+        "codes": "....?????+?...?-?+.+??..?-+?.+!__._._.!?._???-+?.?.??+?..??+..??_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 2,
+            "unanswered": 8,
+            "wrong": 2
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 4,
+            "unanswered": 8,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 2,
+            "unanswered": 9,
+            "wrong": 1
+          }
+        },
+        "extra": 2,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 12,
+            "wrong": 0
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 7,
+            "wrong": 3
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 6,
+            "unanswered": 6,
+            "wrong": 0
+          }
+        },
+        "outputs": "1f1c82c3394adf242b5fa5d7793185a93dc2215a5ec8cce6652e69caf7b5bd75",
+        "pairs": {
+          "assignments": 1,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 22,
+        "right": 8,
+        "unanswered": 25,
+        "wrong": 3
+      },
+      "question": {
+        "codes": "....??+??++...??++.+++..?-++.+!__._._.!-._???-+?.?.??+?..?++..+?_.",
+        "domains": {
+          "chickens": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 4,
+            "unanswered": 6,
+            "wrong": 2
+          },
+          "cookies": {
+            "extra": 2,
+            "quiet": 6,
+            "right": 8,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          "necklaces": {
+            "extra": 0,
+            "quiet": 8,
+            "right": 4,
+            "unanswered": 7,
+            "wrong": 1
+          }
+        },
+        "extra": 2,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 9,
+            "wrong": 1
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 2,
+            "quiet": 10,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 0,
+            "quiet": 12,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 8,
+            "wrong": 2
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "e682e24a27c4f59f1d848029711943a8da68781e4e3fc9291767ce162b57ea64",
+        "pairs": {
+          "assignments": 2,
+          "questions": 2
+        },
+        "question_pairs_by_source": {
+          "cookies": 2
+        },
+        "quiet": 22,
+        "right": 16,
+        "unanswered": 17,
+        "wrong": 3
+      },
+      "user": {
+        "codes": "!!!!+--+++-!!!++--!---!!-++-!-!__!_!_!!-!_---+-+!+!----!!+--!!--_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          }
+        },
+        "outputs": "83ff6682d20807eb0cb99cc25050514e47d5b667b775afaa6cb6cf69b77e4318",
+        "pairs": {
+          "assignments": 6,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      },
+      "whole": {
+        "codes": "!!!!--+---+!!!--++!+-+!!---+!+!__!_!_!!-!_----+-!-!--+-!!--+!!+-_!",
+        "domains": {
+          "chickens": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "cookies": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          },
+          "necklaces": {
+            "extra": 8,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 8
+          }
+        },
+        "extra": 24,
+        "kinds": {
+          "assistant": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "edit": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "missing": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "social": {
+            "extra": 12,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          "user": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 0,
+            "wrong": 12
+          },
+          "whole": {
+            "extra": 0,
+            "quiet": 0,
+            "right": 12,
+            "unanswered": 0,
+            "wrong": 0
+          }
+        },
+        "outputs": "df453a77ecbb10b4d107211496cd63280f2d93375b4ea53697c9137c2e67c982",
+        "pairs": {
+          "assignments": 0,
+          "questions": 0
+        },
+        "question_pairs_by_source": {},
+        "quiet": 0,
+        "right": 12,
+        "unanswered": 0,
+        "wrong": 24
+      }
+    }
+  }
+}
