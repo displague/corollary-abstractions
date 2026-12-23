@@ -1,0 +1,42 @@
+# 0203. Which quantity is distributed and what changed?
+
+## Registration
+
+[The prior veto](0202-legacy-request.md) suppressed an unsafe
+product and lost a real answer. On the opened bakery question
+punctuation, nominal evidence and action selection each lost
+proposals. The corrected quantity never reached a shared plan.
+
+Propose distributive relations from the raw ordered mentions
+before the old prompt has to select an action. Retain an
+event's predicate, quantity, unit, distributor, question and
+the original evidence for a replaced value. Distinguish
+question scope from the declarative event. Use EWT grammatical
+evidence, a lexical sense inventory, independently anchored
+inflection and the frozen spelling-blind neural request head.
+An unfamiliar output spelling is eligible only if it links
+the request to a count. A learned score cannot bind a rate.
+Reconsider competing role assignments and verify the exact
+consequence with the inverse. Keep the prior reading visible
+when replacing a single amount. No silent assertions.
+
+Predict 54 and then 63 from the opened bakery, including
+case and punctuation mutations and some substitutions where
+the existing veto lost 54. Expect losses on unlicensed
+actions, hidden denominators, indirect questions and clauses
+with multiple actors. Test a separately stated premise.
+Challenge the same operation with changed number words, swapped
+units, a different actor or action, negation, partial edits,
+missing support, more than one count for a unit and conflicts.
+Do not promote a display echo or a guessed answer. Compare
+the first two numbers, structural evidence without neural
+support, frozen heads and zero review. Preserve distinct
+failures on the open 120 scripts and all public inputs.
+
+Freeze before requesting independently worded conversations.
+Replay no-switch chat, direct Rust, both live HTTP paths,
+earlier positive cases including the cookie share and van
+dispute, unsupported cases and cold and warm costs. Keep old
+profiles and separate receipt work intact. Rollback is
+`1a4232b` rebuilt and qualified with its own lexical projection.
+No release credit.
