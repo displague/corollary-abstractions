@@ -1,3 +1,14 @@
+# v0.28.0 — Paired release comparisons
+
+The [four-task totals and fresh cases](../docs/RELEASE-v0.28.0.md)
+separate default chat, experimental composition, shared prompt and
+numeric prompt. On the two public language tasks the candidate
+scored 218/1,250 versus 358 for the shared reference. All 500
+new correct answers in default chat were formal expressions.
+The [57 independent fits](../docs/CHECKPOINTS-v0.28.0.md) preserve
+failed controls alongside the learned arms. The [next test](../docs/DESIGN-whose-box.md)
+asks when an unresolved reference changes a defensible answer.
+
 # December 22, 2026 UTC — Does a different request change the result?
 
 The [question-conditioned reader](../docs/adr/0091-requested-program.md)

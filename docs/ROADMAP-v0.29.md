@@ -1,0 +1,125 @@
+# Roadmap v0.29 — Whose box, and does it matter?
+
+[Previous release](RELEASE-v0.28.0.md) · [Audit](TRIAGE-v0.28.md) ·
+[Decision](DESIGN-whose-box.md) · [Independent reviews](../reports/design-direction-v0.29.json)
+
+## 1. Check the conclusion before asking for clarification
+
+**First prerequisite, unbuilt at the v0.28 freeze.** Complete
+[what follows under an assumption](DESIGN-what-follows.md). A report
+can be evidence of what Jo said without being evidence that a box
+is full. Freeze the readings and cases, then independently label
+all four assignments, both objects and both views. Require matched
+speaker changes. Test always open, last mention and treating every
+report as true before building an evaluator. Verify every witness
+and every planted corruption independently. A zero-coverage reader
+leaves language untested.
+
+**Selected design, awaiting that prerequisite.** [When does it
+matter whose box you meant?](DESIGN-whose-box.md) A chat partner
+should answer if either interpretation gives eight, ask if one
+gives five, and acknowledge missing data if neither has a known
+capacity. Test the same ambiguous question across those three
+situations. Vary an unrelated item's state independently. An early
+design let a reader win by looking only at the other item.
+
+Freeze the 45 paired cases before scoring. Use all 420 turns, 420
+interventions and 90 separate refusals. A usable question has to
+partition the readings. Both actual continuations must pass in the
+same conversation, in both orders. An unnecessary question counts
+against the reader. Score exact reasoning with supplied readings
+separately from new language. Stop a learned advantage claim if the
+literal matcher already wins every case. Keep writes disabled.
+
+## 2. Answer the question that was asked
+
+**Prerequisite for §1 in English.** Trace the default chat from
+`python chat.py` through speaker, listener, owner, action, item,
+requested result and state change. Reproduce the three lost scaling
+scripts and the bystander errors. Keep both sentence orders and
+all prior qualification controls. Vary the object independently of
+the report. Require the same explanation after a topic change.
+Separate missed setup from a correction of the wrong earlier fact.
+A short exchange should allow “Jo thinks my glippet holds six. Mine
+actually holds four.” Then ask about Jo, the actual limit and why.
+Check denial, uncertainty, quotations, bystanders and a what-if
+before attempting any reader replacement.
+
+**The question changed while all numbers stayed fixed.** Start with
+[the failed prediction](adr/0091-requested-program.md). Compare net
+change, receipts, payments and final holdings. Include missing
+opening stock, implicit follow-ups and a second item. First separate
+what exact mention, position and legal arithmetic can do. Compare
+them with frozen fits, an unseen writer and a question-blind reader.
+Audit the 386 training and 101 held two-operation chains for shared
+source families before training. Score addresses, operation, unit,
+number and both questions together. Minimize training on generated
+sentences when a genre change destroys the score.
+
+**Promotion.** Retain all 1,750 public questions and all 16 state
+traces, including inherited mistakes. Use the same information,
+history, format and retry allowance per system. Keep task IDs out of
+routing. Publish each task and a combined score, unsupported answers,
+wrong commits, coverage, startup, median, tail time and time per
+success. Separate CPU and GPU work and prompted references. Require
+a fresh blind set, three seeds for learned comparisons and independent
+checkpoints. A win on the formal subset cannot establish conversational
+superiority. Measure real users separately when available.
+
+Profile the remaining cost of the **whole** reply. For a Rust
+replacement, compare a cheaper Python control, reproduce votes, state
+and error handling, then qualify and allow rollback as in the
+[quantity comparison](adr/0089-native-quantity.md). Keep the
+[replacement tests](DESIGN-context-and-successors.md) and a single
+chat command. No new phrase rules or required generator.
+
+## 3. External knowledge and transfer
+
+**Depends on §2.** A selected source can still support the wrong
+relationship. Bind a passage revision and cite the span that gives
+a rate. Compare two recipes with the same units and different rates.
+Ask for missing cost and time. Check a direction-sensitive reranker
+against the literal baseline and the two existing embedding models.
+An index hit alone cannot promote a claim.
+
+Once source roles are recoverable, express a shared episode as a
+recipe, a ratio and a simulated inventory. Hold out both names and
+rendering families. Measure target examples saved in each direction,
+retention, latency and collateral mistakes. Compare independent fits,
+a shared representation, frozen adapters, joint training, replay,
+distillation and selective gradient isolation. Require broken
+pairings, a frozen random representation and a supplied rule. Keep
+the [six-seed pilot](TRANSFER-RESULTS.md) separate. Defer live web
+ingestion, a vector service and permanent personal memory until
+the source and cost tests warrant them.
+
+## 4. Which corrected request completed?
+
+**Separate design, awaiting construction.** Preserve [the original
+requirements](DESIGN-corrected-requests.md) and [registered
+predictions](ROADMAP-v0.27.md#1-first-establish-what-the-record-can-distinguish).
+First freeze independent event histories, identity and effective-time
+contrasts, cutoff labels and literal corruptions. Publish the four
+projection ceilings and blind results before the reporter. A perfect
+control voids its distinction. Only then compare the reporter with
+an independent verifier on every visible prefix. Nothing in §§1–3
+can establish receipt or authorize an action.
+
+## 5. Shorten the release interval
+
+**Prerequisite for frequent replacement.** Count from full-suite
+launch through verification of fresh downloads. Budget **5–15
+minutes** for routine publication. [Measure](RELEASE-SHADOW.md)
+the cost of discovery, seven ledgers, review, publication and
+downloads separately and account for overlaps. Compare the
+settings-aware [WRITE worker](WRITE-BATCH.md) on the full workload,
+then isolate workers and vary order. Include rule changes, failure
+paths, permissions, cleanup, receipts and warmed caches. A changed
+failure is a regression. Reuse only results with a measured
+dependency boundary and a reviewed comparison against same-revision
+full discovery. Keep the current gate until then.
+
+Keep the [backlog](BACKLOG.md), [discoveries](DISCOVERIES.md) and
+[analysis](../experiments/ANALYSIS.md) current. At rotation repeat
+the two-release audit, design review, full suite, all ledger checks
+and download verification.

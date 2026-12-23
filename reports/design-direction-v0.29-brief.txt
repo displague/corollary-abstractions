@@ -1,0 +1,7 @@
+You are an independent adviser to a small research team. Everything you know about it is in this message. Do not use tools.
+
+We want people to speak normally to a small offline assistant. They should be able to teach something, go away from a subject, return to it in different words, question an answer and put an idea to use in a different setting. They should be able to see which information from outside the model mattered. We want to know whether a little learned understanding can travel across fields while ordinary code handles exact consequences. A plausible interpretation never authorizes an action or a permanent change. Answers should be prompt enough to sustain conversation on a laptop.
+
+We can test small readers against ordinary programs, score new examples written independently, track what changes in memory and compare answers with their supporting records. High scores on familiar wording have repeatedly vanished with a change in who writes the question. Speed and agreement have survived even a shared mistake.
+
+Propose five genuinely different research directions, one risky. For each give a short name, a new claim it would enable, the present obstacle, a falsifiable construction test fixed in advance and the cheapest honest failure. More stored entries, more matches or training a model to do exact work are out of scope. Keep each under 110 words.
