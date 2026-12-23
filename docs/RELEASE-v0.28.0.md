@@ -111,12 +111,12 @@ per-arm tests, notices and ZIP hashes. Each learned arm preserves
 seeds 11, 23 and 47. The uncompressed models total 7,764,810 bytes.
 All four archives together are 6,921,136 bytes.
 
-| Archive suffix | Fits | Question | First replay |
+| Archive | Fits | Question | First replay |
 |---|---:|---|---|
-| `amounts.zip` | 12 | Can an amount lead back to the right object, owner and claim? | `python experiments/amount_trial.py --check` |
-| `participants.zip` | 12 | Does a dictionary or learned verb location repair reversed roles? | `python experiments/participant_trial.py --check` |
-| `programs.zip` | 15 | Does the first or last calculation answer the question? | `python experiments/requested_trial.py --check` |
-| `inventory.zip` | 18 | Can the reader count classes, identify an exchange and reject a changed unit? | `python experiments/transfer_role_trial.py --check` |
+| `corollary-v0.28.0-amounts.zip` | 12 | Can an amount lead back to the right object, owner and claim? | `python experiments/amount_trial.py --check` |
+| `corollary-v0.28.0-participants.zip` | 12 | Does a dictionary or learned verb location repair reversed roles? | `python experiments/participant_trial.py --check` |
+| `corollary-v0.28.0-programs.zip` | 15 | Does the first or last calculation answer the question? | `python experiments/requested_trial.py --check` |
+| `corollary-v0.28.0-inventory.zip` | 18 | Can the reader count classes, identify an exchange and reject a changed unit? | `python experiments/transfer_role_trial.py --check` |
 
 Use the [v0.27.0 archives](CHECKPOINTS-v0.27.0.md) for the earlier
 readers, including quantity inference, and [v0.26.0](CHECKPOINTS-v0.26.0.md)
@@ -144,26 +144,32 @@ python -m unittest discover -s tests -v
 
 ## Full verification
 
-The first discovery at `552ce73` exposed a test isolation error.
+The [first discovery](../reports/test_gate_v028/initial.md) at
+`552ce73` exposed a test isolation error.
 Restoring the entire environment in the noun fixture removed
 an empty Git setting on Windows. This broke later history checks.
 The [fix](../tests/test_noun_facts.py) scopes the mock to the
 corpus module. No product code or model changed. The new fixture
 and the quotation audit passed together in the 23-test preflight.
-Full discovery at `af95758` is in progress. Publication requires
-the completed per-module report and all checks below.
+[Full discovery](../reports/test_gate_v028/runs.md) at `af95758`
+completed 4,362 distinct tests in 11,777.600 seconds. **4,357
+passed, five skipped**, zero failures and zero errors. The
+[module results](../reports/test_gate_v028/outcomes.tsv) cover
+270 modules. No earlier result was substituted. Only documentation
+and review or verification evidence changed after that revision.
 
 ## Ledger verification
 
-All seven commands passed at `552ce73`. The release worktree stayed
-clean. Their 427.172 seconds overlapped discovery.
+All seven commands passed at `af95758`. The isolated worktree stayed
+clean. Their 417.031 seconds overlapped discovery. A separate
+427.172-second pass at `552ce73` preceded the test isolation fix.
 
 | Command under `scripts/` | Seconds | Result |
 |---|---:|---|
-| `check_regeneration.py` | 7.614 | 25 seeds reproduced their outputs |
-| `check_report_regeneration.py` | 199.916 | Three clean reports and the declared historical decomposition snapshot |
-| `validate_nodes.py` | 4.233 | 12,777 statements across 27 corpora |
-| `match_signatures.py --write-report reports/signature_matches.json` | 55.869 | 975 typed twin groups, zero ladder violations |
-| `specialize.py --write-report reports/specializations.json` | 86.092 | 713 edges including 624 across disciplines |
-| `measure_compression.py --write-report reports/compression.json` | 71.734 | Zero parse problems skipped |
-| `ingest_wold.py reach` | 1.714 | Pinned WordNet, 1,395 of 1,460 mapped across sources |
+| `check_regeneration.py` | 7.455 | 25 seeds reproduced their outputs |
+| `check_report_regeneration.py` | 202.203 | Three clean reports and the declared historical decomposition snapshot |
+| `validate_nodes.py` | 4.136 | 12,777 statements across 27 corpora |
+| `match_signatures.py --write-report reports/signature_matches.json` | 55.877 | 975 typed twin groups, zero ladder violations |
+| `specialize.py --write-report reports/specializations.json` | 88.634 | 713 edges including 624 across disciplines |
+| `measure_compression.py --write-report reports/compression.json` | 56.946 | Zero parse problems skipped |
+| `ingest_wold.py reach` | 1.780 | Pinned WordNet, 1,395 of 1,460 mapped across sources |
