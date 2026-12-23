@@ -256,3 +256,24 @@ python -B -m unittest tests.test_observer_vote
 The experimental `observer_vote.Factory` chooses Python when
 the native path is absent or fails validation. The cost study
 requires actual native execution. Neither changes ordinary Chat.
+
+## Use the decision library directly
+
+Add `corollary_executor` as a local Cargo path dependency pointing
+to this directory. There are no third-party crates. The [v1
+interface](src/v1.rs) works in a Rust process without Python or a
+chat server. Run the following from the repository root.
+
+```powershell
+cargo test --manifest-path experiments/rust_executor/Cargo.toml --locked --offline --release --test lessons --test retention --test authority --test frontier_budget
+```
+
+[Lessons](tests/lessons.rs) starts from text and checks the
+conditional conclusion, citations and prior state. [Retention](tests/retention.rs)
+exercises six, four and shared historical proposals.
+[Authority](tests/authority.rs) and [budget](tests/frontier_budget.rs)
+use structured evidence supplied by a validator. The latter
+two do not infer report scope from text. See [ADR 0181](../../docs/adr/0181-shared-kernel.md)
+and [ADR 0182](../../docs/adr/0182-report-frontier.md) for the trust
+boundary and rollback. Requalify enabled components after rebuilding
+the DLL. No default activation follows from linking the library.

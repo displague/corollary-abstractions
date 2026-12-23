@@ -77,3 +77,12 @@ files, the service 57 and evaluation 402. Of those, 146, 3 and
   Different cache conditions preclude a speed comparison. The earlier
   [release clock](adr/0179-discovery-intervals.md) remains the full-gate
   baseline. Preserve the separate corrected-request and receipt studies.
+
+## Source report cycle
+
+At `e5ce460` [the frontier](adr/0182-report-frontier.md)
+added three Rust paths, including two external test clients.
+The tree has 60 Rust files and 17,442 lines. Recount in 3.04 s
+returned the same five Python partitions as `c66635f`. No Python
+was added or removed. The new API is available for structured
+inputs only. No ordinary interface acquired a new capability.

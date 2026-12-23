@@ -6358,3 +6358,11 @@ The [inventory](CONSOLIDATION.md) still finds different HTTP and
 ordinary engines. Check the same histories with their next turns
 before moving a complete operation. Measure whether sharing
 hypotheses preserves live contributions from all six contenders.
+
+### Report authority (ADR 0182, partial)
+
+[Search](adr/0182-report-frontier.md) can now preserve a rival,
+ask when two live assignments differ and resume on a validated
+withdrawal. The English reader still lacks this scope evidence.
+Freeze a text-only trial, reversal controls and a second author.
+Keep scheduling and the introduction of new evidence separate.

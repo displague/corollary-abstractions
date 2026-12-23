@@ -247,3 +247,12 @@ release](adr/0179-discovery-intervals.md) took 12,266.004 seconds
 through verified download. Over 46 minutes preceded that module.
 Time the earlier census and analogy groups in isolation next.
 Preserve ordinary discovery, review and ledger requirements.
+
+## Which source governs?
+
+[ADR 0182](adr/0182-report-frontier.md) implemented a resumable
+typed dispute. Checking scope first used 136 calculations versus
+160 with the same outcomes in 288 constructed cases. Four needed
+clarification. A change in assignment alone flagged 144. Learn
+which report is live from independent evidence before allowing
+the experiment to interrupt a real conversation.

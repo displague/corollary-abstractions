@@ -3752,3 +3752,11 @@ response options on all 1,750 public inputs. A shared representation
 also reproduced all six original source slots. Discarding two readers
 would change supplied vote counts on 1,358 inputs. Test intermediate
 roles before any retirement.
+
+### Scope before arithmetic (ADR 0182)
+
+Checking both source statuses before evaluating quantities saved
+24 calculations in a [288-input structured grid](adr/0182-report-frontier.md).
+The small search can preserve equal-valued owner swaps and
+distinguish a budget stop from unavailable evidence. It relies
+on an external validator for report status.

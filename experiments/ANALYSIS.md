@@ -8206,3 +8206,12 @@ on 1,358 rows. Sharing equal fields kept the six source identities.
 No default changes. The [inventory](../docs/CONSOLIDATION.md)
 records 77 additional Python paths since the release, none added
 by this extraction.
+
+### Which report remains live? (ADR 0182)
+
+[The typed control](../docs/adr/0182-report-frontier.md) compared
+source order and scope first. Both gave 68 answers, 4 disputes,
+88 unknown scopes and 128 cases with neither source live. The
+two-node budget resolved 208 versus 220 outcomes. Fixed inputs,
+explicit evidence and repeated resumptions isolate scheduling.
+This does not regrade the six needless questions from text.
