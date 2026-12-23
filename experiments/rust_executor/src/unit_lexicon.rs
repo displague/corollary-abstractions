@@ -173,6 +173,12 @@ impl Lexicon {
         let Some(plural) = spelling(plural) else {
             return Lookup::default();
         };
+        self.lookup_normalized(plural, co_present)
+    }
+
+    // Token keys were validated before Unicode lowercasing, which may
+    // introduce combining marks. Raw public input still uses spelling().
+    pub(crate) fn lookup_normalized(&self, plural: String, co_present: &[&str]) -> Lookup {
         let known = self.pairs.get(&plural);
         let mut result = Lookup {
             attested_plural_lemmas: known

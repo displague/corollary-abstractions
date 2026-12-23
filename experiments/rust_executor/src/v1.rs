@@ -100,3 +100,20 @@ pub mod agenda {
 pub mod retrieval {
     pub use crate::retrieval::nearest;
 }
+
+/// Pinned observations about word usage, separate from an asserted meaning.
+pub mod grammar {
+    pub use crate::grammar::*;
+}
+/// Lexical proposals and document-level evidence for forms seen together.
+pub mod unit_lexicon {
+    pub use crate::unit_lexicon::*;
+}
+/// Low-level corpus cue counts. Use language::Resources to check input identity.
+pub mod scope_cues {
+    pub use crate::scope_cues::Cues;
+}
+/// Ordered lexical occurrences and contextual evidence.
+pub mod language {
+    pub use crate::language::*;
+}

@@ -1,0 +1,117 @@
+//! Ordered, source-addressed spellings. Equality of a lexical key never
+//! establishes that two mentions refer to the same entity.
+use crate::{
+    grammar::{CorpusPin, Grammar, ParseError, Provenance, WordEvidence},
+    relation_inputs::{Span, Token, tokenize},
+    scope_cues::Cues,
+    unit_lexicon::{Lexicon, Lookup},
+};
+use std::collections::BTreeMap;
+
+/// External observations about usage in one explicit corpus snapshot.
+pub struct Resources {
+    grammar: Grammar,
+    units: Lexicon,
+    cues: Cues,
+}
+
+pub struct Usage<'a> {
+    pub tags: Option<&'a WordEvidence>,
+    pub caution_line: Option<usize>,
+    pub singular_line: Option<usize>,
+}
+
+impl Resources {
+    /// Verify identity before building any of the three indexes.
+    /// The supplied pin checks byte identity, not source authority.
+    pub fn from_pinned_conllu(pin: CorpusPin<'_>, text: &str) -> Result<Self, ParseError> {
+        let grammar = Grammar::from_pinned_conllu(pin, text)?;
+        let units = Lexicon::from_conllu(pin.source, text).map_err(|line| ParseError {
+            line: Some(line),
+            reason: "invalid unit lexicon input",
+        })?;
+        Ok(Self {
+            grammar,
+            units,
+            cues: Cues::train(text),
+        })
+    }
+
+    pub fn provenance(&self) -> &Provenance {
+        self.grammar.provenance()
+    }
+
+    /// An unseen spelling still has an address in its conversation.
+    pub fn usage(&self, occurrence: &Token) -> Usage<'_> {
+        let key = &occurrence.key;
+        Usage {
+            tags: self.grammar.evidence(key),
+            caution_line: self.cues.caution(key),
+            singular_line: self.cues.singular(key),
+        }
+    }
+
+    /// Restrict possible lemmas to supplied candidates. Keep conflicts and witnesses.
+    pub fn units(&self, plural: &Token, candidates: &[&str]) -> Lookup {
+        if !plural.word {
+            return Lookup::default();
+        }
+        self.units.lookup_normalized(plural.key.clone(), candidates)
+    }
+}
+
+/// Immutable transcript with turn-local Unicode scalar offsets. Keep the
+/// literal text, including punctuation between tokens and leading zeroes.
+pub struct Transcript<'a> {
+    turns: &'a [&'a str],
+    tokens: Vec<Token>,
+    by_key: BTreeMap<String, Vec<usize>>,
+    by_span: BTreeMap<Span, usize>,
+}
+
+impl<'a> Transcript<'a> {
+    pub fn new(turns: &'a [&'a str]) -> Self {
+        let mut tokens = Vec::new();
+        let mut by_key = BTreeMap::<String, Vec<usize>>::new();
+        let mut by_span = BTreeMap::new();
+        for (turn, text) in turns.iter().enumerate() {
+            for token in tokenize(turn, text) {
+                by_key
+                    .entry(token.key.clone())
+                    .or_default()
+                    .push(tokens.len());
+                by_span.insert(token.span, tokens.len());
+                tokens.push(token);
+            }
+        }
+        Self {
+            turns,
+            tokens,
+            by_key,
+            by_span,
+        }
+    }
+    pub fn tokens(&self) -> &[Token] {
+        &self.tokens
+    }
+    pub fn text(&self, span: Span) -> Option<&'a str> {
+        span.text(self.turns)
+    }
+    /// A substring or a span crossing word boundaries is not a token.
+    pub fn at(&self, span: Span) -> Option<&Token> {
+        self.by_span.get(&span).map(|i| &self.tokens[*i])
+    }
+    /// The first occurrence is a stable local spelling ID. New turns never
+    /// renumber old ones. Starting a new transcript clears all associations.
+    pub fn spelling_id(&self, span: Span) -> Option<Span> {
+        let key = &self.at(span)?.key;
+        Some(self.tokens[*self.by_key.get(key)?.first()?].span)
+    }
+    pub fn occurrences(&self, key: &str) -> impl Iterator<Item = &Token> {
+        self.by_key
+            .get(&key.to_lowercase())
+            .into_iter()
+            .flatten()
+            .map(|&i| &self.tokens[i])
+    }
+}
