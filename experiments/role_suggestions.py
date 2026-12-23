@@ -264,7 +264,7 @@ SCORES = original.HERE/"lesson_use/role_logits.jsonl"
 SCORE_PIN = "70199cf74087e32868ffb06d870a9e0800fa32d89030cca7c687d0a4c9648aed"
 
 
-def export_scores(destination):
+def export_scores(destination, histories=None):
     """Once per distinct message. This POS reader has no cross-turn state."""
     import event_proposals
     import quantity_native
@@ -273,7 +273,9 @@ def export_scores(destination):
     try:
         torch.set_num_threads(1)
         reader = event_proposals.EventProposals(quantity_native.BINARY)
-        texts = {digest(t): t for h in original.source()+layout("inputs") for t in h[:-1]}
+        if histories is None:
+            histories = original.source()+layout("inputs")
+        texts = {digest(t): t for h in histories for t in h[:-1]}
         with destination.open("x", encoding="utf8", newline="\n") as out:
             for key in sorted(texts):
                 row = reader.propose(texts[key], source_id=key, mode="pos")

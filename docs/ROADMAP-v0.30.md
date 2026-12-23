@@ -182,3 +182,11 @@ formal encoding establishes a better conversation.
 source-family audit, older parks and their triggers. Record
 results in [analysis](../experiments/ANALYSIS.md), surprises in
 [discoveries](DISCOVERIES.md) and actual integration in the inventory.
+
+## Split measurements and ownership
+
+[ADR 0172](adr/0172-split-quantities.md) recovered seven of ten
+open answers including both alias and equal-value reversals.
+None of 19 answerable questions survived on 24 fresh histories.
+Reopen number attachment and scope before proposing another
+whole-session contender. Measure the unchanged assemblies too.

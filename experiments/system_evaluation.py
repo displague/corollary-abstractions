@@ -362,6 +362,8 @@ def main():
     report["decisions"] = lesson_decisions.saved() if args.saved else lesson_decisions.measure(args.reverse)
     import role_suggestions
     report["early_roles"] = role_suggestions.saved() if args.saved else role_suggestions.measure()
+    import mixed_checks
+    report["split_measurements"] = mixed_checks.saved() if args.saved else mixed_checks.measure()
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -377,3 +379,4 @@ def main():
         lesson_decisions.display(report["decisions"])
         historical_agreement.display(history)
         role_suggestions.display(report["early_roles"])
+        mixed_checks.display(report["split_measurements"])

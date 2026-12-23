@@ -6275,3 +6275,14 @@ Open. Keep the scope quorum as a proposer and preserve the ordered request suppr
 
 Open. The independently sealed 12-history layout challenge gave ten misses and two unresolved cases. Check implicit unit rates, separate observations and owners with equal totals. Track which lot an owner holds even after a later edit changes one quantity.
 [Evidence](adr/0171-early-evidence.md)
+
+## Open quantity, unit and person links before committing to a frame
+
+[ADR 0172](adr/0172-split-quantities.md) missed 19/19 fresh
+questions. Compare external syntax and learned attachment with
+immediate adjacency, keep all candidate noun addresses, handle
+modifiers and irrelevant turns. Let separate people have different
+levels of support. Replay direct ownership against exchange,
+denial, partial receipt, corrections and hypotheticals with the
+same names and numbers. A bound on search is no evidence of
+falsehood. Preserve assignments and corrections as separate tasks.

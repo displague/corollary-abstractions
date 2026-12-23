@@ -3672,3 +3672,12 @@ Ten wrong answers survived six-way agreement on 174 public language rows. More r
 
 One turn containing a sentence-initial pronoun and two other capitalized words accounted for 20 answers recovered by both neural filtering and token length. The eight open situations cannot establish a neural improvement.
 [Evidence](adr/0171-early-evidence.md)
+
+## An exact conversion can hide a reversal
+
+[The split-unit experiment](adr/0172-split-quantities.md) checked
+32,768 executions and 28 history edits. Reversing the meaning
+of an exchange without changing mention order fooled every
+structural check. On 24 independent histories 12 stopped before
+the unit check, eight more failed there and four failed on people.
+Retain the losses as explicit tests for earlier proposals.

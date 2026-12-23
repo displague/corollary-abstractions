@@ -8096,3 +8096,16 @@ The six-way retrospective ceiling reached 1,037 hits. On the same inputs 429 of 
 
 Hard neural name filtering lost 60 correct answers and gained 20. As a tie-break it gained all 20 without loss. Length alone also did so. All arms missed all ten answerable split-quantity questions.
 [Evidence](../docs/adr/0171-early-evidence.md)
+
+## Mixed units across statements
+
+[ADR 0172](../docs/adr/0172-split-quantities.md) qualified
+[conditional arithmetic and source checks](results/mixed_measurements.json).
+On the 12 open histories, blind order got 6 correct, 3 wrong, 1
+unscored and one extra, with only five correct source bindings.
+Bounded review, direct structural constraints and the neural
+tie-break tied at 7/0/3 with zero extras. On 24 independent
+histories each missed all 19 determinate questions. All 21
+numeric interventions and seven whitespace controls passed on
+the seven open hits. The exchange contrast remained wrong.
+The unified evaluator reports both sets apart from chat scores.
