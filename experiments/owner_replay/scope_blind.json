@@ -1,0 +1,308 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "I've got the pottery studio's shelf assignments here.",
+      "The studio lets Velna store up to 6 bowls on her shelf.",
+      "For mugs, Jorren has an allowance of 8 on his shelf.",
+      "Oh, the glaze samples finally came back from the kiln.",
+      "Jorren gets shelf space for no more than 3 bowls.",
+      "There's a ceiling of 5 mugs on Velna's shelf."
+    ],
+    "limit": "How many bowls could Jorren keep on his shelf without going over his allowance?",
+    "now": "If I looked on Jorren's shelf right now, how many bowls would I see?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "At the seed exchange, Pelri is allowed to put 9 cuttings in her display tray, tops.",
+      "I love the smell of the greenhouse after it rains.",
+      "On Tavren's tray the organizers draw the line at 4 bulbs.",
+      "For bulbs in Pelri's tray, the most they'll approve is 7.",
+      "Tavren has a cap of 5 cuttings in his tray."
+    ],
+    "limit": "What's the upper limit for cuttings in Pelri's tray?",
+    "now": "And what's the actual tally of cuttings in Pelri's tray today?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "We're checking the rules for the media lab.",
+      "As far as tripods go, there's a maximum of 2 in Zembi's locker.",
+      "Quillan can keep at most 6 lenses in his locker.",
+      "The rubber on my camera grip is starting to peel.",
+      "No more than 4 tripods may be stored in Quillan's locker.",
+      "Zembi's locker is cleared for up to 9 lenses."
+    ],
+    "limit": "What's the most lenses the lab will let Zembi leave in the locker?",
+    "now": "Do you know how many lenses Zembi actually has in the locker?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "I got a note from the harbor master about storage on the pier.",
+      "The rack assigned to Dovrik has room for a maximum of 3 kayaks.",
+      "As for paddles, 8 is all Sivra's rack can take.",
+      "Dovrik's rack tops out at 6 paddles.",
+      "The wind finally died down, by the way.",
+      "Packed end to end, the most Sivra's rack can accommodate is 4 kayaks."
+    ],
+    "limit": "If Sivra filled the rack to capacity, how many kayaks would fit?",
+    "now": "How many kayaks are sitting on Sivra's rack as we speak?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "Our league allows Grenvo a maximum of 5 reserves on his roster.",
+      "Each roster has its own rules. Nivelle gets up to 3 coaches on hers.",
+      "The venue switched to paper tickets again.",
+      "For coaches on Grenvo's roster, 2 is as high as the league will go.",
+      "On Nivelle's roster, the cap for reserves is 7."
+    ],
+    "limit": "How many coaches can Grenvo have on his roster under the rules?",
+    "now": "How many coaches does Grenvo have on his roster at the moment?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "I'm sorting through the packing specs for the field survey.",
+      "For swabs, Odren's kit has a hard limit of 9.",
+      "When it's completely packed, Lethvi's kit can take 4 vials and no more.",
+      "The trail to the site has reopened.",
+      "There's space for up to 7 swabs in Lethvi's kit.",
+      "Odren's kit won't hold more than 5 vials."
+    ],
+    "limit": "Remind me where the cutoff is for vials in Odren's kit?",
+    "now": "What number of vials would I find if I opened Odren's kit now?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "The gallery will accept at most 6 prints for Vessan's wall.",
+      "Kymri has permission to hang up to 4 sketches on the wall.",
+      "The opening reception is going to be outdoors.",
+      "For prints on Kymri's wall, 8 is the absolute maximum.",
+      "As for Vessan's wall, the curator has limited it to 3 sketches."
+    ],
+    "limit": "What's the largest number of sketches Kymri is permitted to hang on the wall?",
+    "now": "How many sketches are hanging on Kymri's wall already?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "We just heard back about our campsite permits.",
+      "Up to 3 tents are allowed at Brekka's site.",
+      "For Nerdo the site permit covers no more than 7 campers.",
+      "At Brekka's site they allow a maximum of 5 campers.",
+      "By the way, I spotted an otter in the creek.",
+      "The campground won't let Nerdo pitch more than 4 tents at his site."
+    ],
+    "limit": "How many campers could stay at Nerdo's site before he'd be over the limit?",
+    "now": "How many campers are actually staying at Nerdo's site?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "The latest count from the animal rescue just came in.",
+      "Right now Fendra has 2 rabbits in her pen.",
+      "There are 5 guinea pigs in Drovan's pen.",
+      "My boots still smell of hay.",
+      "With the adoption paperwork done, Drovan is down to 3 rabbits in his pen.",
+      "I counted 4 guinea pigs in Fendra's pen."
+    ],
+    "limit": "How many guinea pigs is Fendra's pen designed to accommodate at most?",
+    "now": "What's the count for guinea pigs in Fendra's pen right now?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "Hesrik's cart is carrying 8 parcels on the mail run.",
+      "There's a stack of 6 letters in Ildra's cart.",
+      "My route takes me past the old clock tower.",
+      "For parcels I counted 4 on Ildra's cart this morning. They're still there.",
+      "Hesrik's also got 9 letters on his cart."
+    ],
+    "limit": "What's the maximum load of parcels Ildra's cart can handle?",
+    "now": "So how many parcels is Ildra hauling on the cart?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "I just peeked in the musicians' cases backstage.",
+      "The cables in Norvik's case add up to 7.",
+      "Emli's case has 3 adapters in it.",
+      "There's a lovely echo in this hall.",
+      "I looked for adapters in Norvik's case and counted 5.",
+      "I can confirm there are 2 cables in Emli's case."
+    ],
+    "limit": "How many cables could Norvik squeeze into the case if it were packed full of them?",
+    "now": "How many cables did you say are in Norvik's case?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "The bakery's order board is up to date.",
+      "On Oskel's board I've marked 6 cakes.",
+      "Over on Brinla's board there are 7 pies listed.",
+      "We're trying out a different kind of flour.",
+      "Oskel has 3 pies on the board as well.",
+      "Brinla's board shows 4 cakes in the queue."
+    ],
+    "limit": "Is there a figure for the most pies that can go on Oskel's board?",
+    "now": "How many pies have made it onto Oskel's board so far?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "I'm going through the craft supplies.",
+      "Jevra keeps 5 brushes in her caddy at the moment.",
+      "With the glue still drying, I've left the window open.",
+      "That caddy by the door belongs to Mornel and has 3 sponges in it.",
+      "Mornel's caddy also contains 8 brushes.",
+      "As of my latest check, the number of sponges in Jevra's caddy is 0."
+    ],
+    "limit": "At full capacity, how many sponges would Jevra's caddy hold?",
+    "now": "How many sponges does Jevra have in her caddy these days?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "There are 4 scooters parked in the bay assigned to Varnis.",
+      "Sovri has 2 bikes parked in her bay.",
+      "I wish the city would fix that pothole near the entrance.",
+      "I just saw 7 scooters in Sovri's bay too.",
+      "The bikes parked in Varnis's bay number 5."
+    ],
+    "limit": "What's the most scooters that Sovri can park in her bay?",
+    "now": "If we count the scooters parked in Sovri's bay today, what do we get?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "The online courses are underway.",
+      "In Taziel's class, the tally of enrolled students stands at 9.",
+      "For tutors, Wendael currently has 3 in his class.",
+      "My webcam is working again, thankfully.",
+      "Taziel's class has 2 tutors on duty.",
+      "Right now there are 6 students enrolled in Wendael's class."
+    ],
+    "limit": "What's the enrollment cap for students in Wendael's class?",
+    "now": "How many students are on the rolls in Wendael's class?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Out in the orchard I saw 3 pears in Sylviq's basket.",
+      "The apples in Rellin's basket have been counted. There are 7.",
+      "That old scarecrow is looking a little worse for wear.",
+      "I've just checked Rellin's basket for pears and found 6.",
+      "Sylviq has 5 apples in the basket."
+    ],
+    "limit": "What's the highest number of pears that would fit in Sylviq's basket?",
+    "now": "How many pears are there in Sylviq's basket as it is?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "The control desk in Avrel's booth can handle 8 microphones at most.",
+      "Fynric has 2 speakers in his booth at the moment.",
+      "I think the drummer is stuck in traffic.",
+      "The noise policy caps Fynric's booth at 5 speakers.",
+      "As for microphones, Avrel has 6 hooked up in her booth.",
+      "Fynric has 4 microphones going in his booth too."
+    ],
+    "limit": "How many microphones can Avrel's booth support at a time, max?",
+    "now": "How many microphones has Avrel actually got going in the booth?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "I've just scanned 3 notebooks in Mireth's bag.",
+      "For notebooks, the limit on Odrin's bag is 6.",
+      "Mireth's bag is rated for a maximum of 7 notebooks.",
+      "The gift shop finally started taking cards.",
+      "Odrin has 2 maps tucked in his bag right now.",
+      "At most 4 maps will fit in Odrin's bag."
+    ],
+    "limit": "How many notebooks would fill Mireth's bag to its stated limit?",
+    "now": "What's the number of notebooks in Mireth's bag at present?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "In the aquarium we've just counted 5 snails in Pazvi's tank.",
+      "I've put a fresh coat of paint on the stand.",
+      "There are 2 shrimp living in Wyrlo's tank.",
+      "The keeper has advised Wyrlo to keep no more than 9 shrimp in the tank.",
+      "The keeper allows up to 6 snails in Pazvi's tank.",
+      "Pazvi's tank also has 4 shrimp in it."
+    ],
+    "limit": "What's the keeper's ceiling for shrimp in Wyrlo's tank?",
+    "now": "How many shrimp live in Wyrlo's tank at the moment?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "The grant would cover a maximum of 4 assistants in Korli's lab.",
+      "For interns in his lab, Yentho is funded for up to 7.",
+      "So far Yentho has 6 interns working in his lab.",
+      "The courtyard is gorgeous since they planted the flowers.",
+      "Korli has 3 assistants working in her lab right now.",
+      "The same grant puts a cap of 8 interns on Korli's lab."
+    ],
+    "limit": "What's the most interns Yentho can have in the lab on this funding?",
+    "now": "Where does Yentho's lab stand today in terms of how many interns are working there?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "I've checked the server dashboards. There are 4 active projects in Irveth's workspace.",
+      "The subscription lets Brelvo have up to 9 projects in his workspace.",
+      "Our office coffee machine is on the blink again.",
+      "Irveth has a quota of 7 projects in her workspace.",
+      "Brelvo's workspace has space for at most 6 guests.",
+      "The list for Brelvo's workspace shows 0 guests right now."
+    ],
+    "limit": "Under the plan, how many guests could Brelvo have in his workspace at most?",
+    "now": "Can you give me the current headcount of guests in Brelvo's workspace?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "The rack in Kelva's shed holds up to 8 shovels.",
+      "Thorinel keeps 5 rakes in his shed.",
+      "I got a splinter fixing the fence yesterday.",
+      "For shovels the most Thorinel can store in his shed is 6.",
+      "Kelva has 2 shovels on the rack in her shed at present.",
+      "In Thorinel's shed there's room for 7 rakes at most."
+    ],
+    "limit": "How many shovels will the rack in Kelva's shed take before it runs out of room?",
+    "now": "How many shovels are on the rack in Kelva's shed now?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "At the ice rink, the bin assigned to Seldo contains 6 helmets.",
+      "Looking at Yavri's bin I can see 3 jerseys there.",
+      "The sign on Yavri's bin says the limit is 8 jerseys.",
+      "The rink is playing my favorite song again.",
+      "Seldo's bin is cleared for no more than 7 helmets.",
+      "Yavri also keeps 4 helmets in her bin."
+    ],
+    "limit": "What's the permitted maximum for helmets in Seldo's bin?",
+    "now": "What's the tally if we count the helmets in Seldo's bin right now?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "According to the market rules, Quenla can set out at most 9 lanterns at her stall.",
+      "There's a cap of 6 banners at Ruvik's stall.",
+      "I can see 2 banners hanging at Ruvik's stall from here.",
+      "Quenla has 3 banners up at her stall as well.",
+      "I'm glad the rain held off.",
+      "For lanterns on display at Quenla's stall, today's count is 5."
+    ],
+    "limit": "How many banners could Ruvik put up at the stall without breaking the rules?",
+    "now": "And how many banners does Ruvik actually have up at the stall?"
+  }
+]
