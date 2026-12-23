@@ -34,7 +34,7 @@ def read(name):
     return rows
 
 
-def chat_request(factory, lines, question):
+def chat_request(factory, lines, question, *, trace_setup=False):
     """Time a complete chat, including construction and each setup reply."""
     start = perf_counter_ns()
     chat = factory()
@@ -53,6 +53,8 @@ def chat_request(factory, lines, question):
         setup_digits=sum(any(c.isdecimal() for c in s) for s, _ in setup),
         fallbacks=sum(s.startswith("I'm not sure how to answer that yet.") for s, _ in setup),
         lines=len(lines), ns=elapsed)
+    if trace_setup:
+        output["setup_replies"] = [s for s, _ in setup]
     in_chat.reset(chat)
     return output
 

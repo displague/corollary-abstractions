@@ -1,0 +1,1199 @@
+{
+  "chat": {
+    "load_ms": 29.9766,
+    "methods": {
+      "accept": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "disputed_habit": [
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "1ddf975899402c5f028fcfe8d0d9b9eab5c0b9af074299c802491e36207c0d13",
+          "groups": [
+            {
+              "accepted": 8,
+              "pairs": 0,
+              "rejected": 0,
+              "unresolved": 0
+            },
+            {
+              "accepted": 8,
+              "pairs": 0,
+              "rejected": 0,
+              "unresolved": 0
+            },
+            {
+              "accepted": 8,
+              "pairs": 0,
+              "rejected": 0,
+              "unresolved": 0
+            }
+          ],
+          "total": {
+            "accepted": 24,
+            "pairs": 0,
+            "rejected": 0,
+            "unresolved": 0
+          }
+        },
+        "denial": [
+          "I have conflicting values for the limit. Which one should I use?",
+          "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cPavel denied that Tara's lufel holds 25 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "+xx+xx+xxx+x+xxxxx+x+-+x+xxxx+xx+x+xx++xxx--+++x",
+          "digest": "3cf44e8f6935fa8b6a5869b75fb3d5b08a2f6bbf4c4aa9dd435df1b2b8aab0f0",
+          "direct": 13,
+          "excluded": 4,
+          "groups": [
+            {
+              "abstained": 0,
+              "conflict": 2,
+              "correct": 5,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 0,
+              "sourced": 4,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 5,
+              "value_pairs": 0,
+              "wrong": 11,
+              "wrong_numbers": 3
+            },
+            {
+              "abstained": 1,
+              "conflict": 2,
+              "correct": 5,
+              "intercepted": 0,
+              "missing": 0,
+              "numeric": 3,
+              "pairs": 0,
+              "sourced": 5,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 6,
+              "value_pairs": 0,
+              "wrong": 10,
+              "wrong_numbers": 4
+            },
+            {
+              "abstained": 2,
+              "conflict": 2,
+              "correct": 7,
+              "intercepted": 0,
+              "missing": 2,
+              "numeric": 3,
+              "pairs": 1,
+              "sourced": 6,
+              "sourced_pairs": 1,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 9,
+              "value_pairs": 2,
+              "wrong": 7,
+              "wrong_numbers": 3
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 2.5769,
+            "median_ms": 2.3022,
+            "ms_per_value": 5.554,
+            "p95_ms": 2.3742,
+            "requests": 48,
+            "seconds": 0.11108
+          },
+          "total": {
+            "abstained": 3,
+            "conflict": 6,
+            "correct": 17,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 8,
+            "pairs": 1,
+            "sourced": 15,
+            "sourced_pairs": 1,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 20,
+            "value_pairs": 2,
+            "wrong": 28,
+            "wrong_numbers": 10
+          },
+          "visible": {
+            "pairs": 2,
+            "right": 20,
+            "unscored": 3,
+            "wrong_numbers": 9
+          }
+        },
+        "previous": {
+          "abstained": 0,
+          "conflict": 3,
+          "correct": 30,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 21,
+          "pairs": 12,
+          "sourced": 30,
+          "sourced_pairs": 12,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 30,
+          "value_pairs": 12,
+          "wrong": 18,
+          "wrong_numbers": 7
+        },
+        "previous_digest": "db502fb5f411a02ca88486be62ff80a8b3039f4a46c9596d95b3f119d66ba4c7"
+      },
+      "balanced-11": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "756831a03d6738c4b6ebed6a2a116e11fa70c653b272ecefebc4e69254338da9",
+          "groups": [
+            {
+              "accepted": 0,
+              "pairs": 2,
+              "rejected": 0,
+              "unresolved": 11
+            },
+            {
+              "accepted": 1,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 9
+            },
+            {
+              "accepted": 0,
+              "pairs": 2,
+              "rejected": 0,
+              "unresolved": 11
+            }
+          ],
+          "total": {
+            "accepted": 1,
+            "pairs": 7,
+            "rejected": 0,
+            "unresolved": 31
+          }
+        },
+        "denial": [
+          "The limit is 12.",
+          "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "+---x+------++----++----++------++--x++-------++",
+          "digest": "49c13daef41ef64c95db5ca82850adfa180d79cd087425d773722d0f4c8dd817",
+          "direct": 7,
+          "excluded": 7,
+          "groups": [
+            {
+              "abstained": 11,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 1,
+              "sourced": 4,
+              "sourced_pairs": 1,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 1,
+              "wrong": 1,
+              "wrong_numbers": 1
+            },
+            {
+              "abstained": 12,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 2,
+              "sourced": 4,
+              "sourced_pairs": 2,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 2,
+              "wrong": 0,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 9,
+              "conflict": 1,
+              "correct": 6,
+              "intercepted": 0,
+              "missing": 2,
+              "numeric": 3,
+              "pairs": 2,
+              "sourced": 6,
+              "sourced_pairs": 2,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 6,
+              "value_pairs": 2,
+              "wrong": 1,
+              "wrong_numbers": 0
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 5.0617,
+            "median_ms": 3.758,
+            "ms_per_value": 13.9693,
+            "p95_ms": 5.5351,
+            "requests": 48,
+            "seconds": 0.19557
+          },
+          "total": {
+            "abstained": 32,
+            "conflict": 3,
+            "correct": 14,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 7,
+            "pairs": 5,
+            "sourced": 14,
+            "sourced_pairs": 5,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 14,
+            "value_pairs": 5,
+            "wrong": 2,
+            "wrong_numbers": 1
+          },
+          "visible": {
+            "pairs": 5,
+            "right": 14,
+            "unscored": 32,
+            "wrong_numbers": 1
+          }
+        },
+        "previous": {
+          "abstained": 32,
+          "conflict": 0,
+          "correct": 7,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 1,
+          "pairs": 0,
+          "sourced": 7,
+          "sourced_pairs": 0,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 7,
+          "value_pairs": 0,
+          "wrong": 9,
+          "wrong_numbers": 2
+        },
+        "previous_digest": "59560307e90316ad8f3ded45d922725c2db0d5a037b87994086290d36d001aba"
+      },
+      "balanced-23": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "83b7618ac090e1599bf8377f46a52d5e31fd133eae9a6f324fb2cc6bd275ac6e",
+          "groups": [
+            {
+              "accepted": 0,
+              "pairs": 2,
+              "rejected": 0,
+              "unresolved": 11
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 9
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 9
+            }
+          ],
+          "total": {
+            "accepted": 0,
+            "pairs": 8,
+            "rejected": 0,
+            "unresolved": 29
+          }
+        },
+        "denial": [
+          "The limit is 12.",
+          "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "+---x+------++----++----++------++--x+++------++",
+          "digest": "298f0a0b8b0372f88d843ec8d5b4e5ce11bf4bc3268817121e3f4dd252bb521b",
+          "direct": 7,
+          "excluded": 8,
+          "groups": [
+            {
+              "abstained": 11,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 1,
+              "sourced": 4,
+              "sourced_pairs": 1,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 1,
+              "wrong": 1,
+              "wrong_numbers": 1
+            },
+            {
+              "abstained": 12,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 2,
+              "sourced": 4,
+              "sourced_pairs": 2,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 2,
+              "wrong": 0,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 8,
+              "conflict": 1,
+              "correct": 7,
+              "intercepted": 0,
+              "missing": 3,
+              "numeric": 3,
+              "pairs": 3,
+              "sourced": 7,
+              "sourced_pairs": 3,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 7,
+              "value_pairs": 3,
+              "wrong": 1,
+              "wrong_numbers": 0
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 6.0762,
+            "median_ms": 3.8062,
+            "ms_per_value": 13.302,
+            "p95_ms": 5.8967,
+            "requests": 48,
+            "seconds": 0.19953
+          },
+          "total": {
+            "abstained": 31,
+            "conflict": 3,
+            "correct": 15,
+            "intercepted": 0,
+            "missing": 5,
+            "numeric": 7,
+            "pairs": 6,
+            "sourced": 15,
+            "sourced_pairs": 6,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 15,
+            "value_pairs": 6,
+            "wrong": 2,
+            "wrong_numbers": 1
+          },
+          "visible": {
+            "pairs": 6,
+            "right": 15,
+            "unscored": 31,
+            "wrong_numbers": 1
+          }
+        },
+        "previous": {
+          "abstained": 30,
+          "conflict": 0,
+          "correct": 9,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 3,
+          "pairs": 1,
+          "sourced": 9,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 9,
+          "value_pairs": 1,
+          "wrong": 9,
+          "wrong_numbers": 2
+        },
+        "previous_digest": "b17b07874ef4a5d6d58382638024930eb81602790b38c0ef43156683b4a11b9c"
+      },
+      "balanced-47": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "607f72a9c8083b237ed2449d7f2325a059c4f47d1378776fed3a4f15c8828f7b",
+          "groups": [
+            {
+              "accepted": 0,
+              "pairs": 1,
+              "rejected": 1,
+              "unresolved": 11
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 9
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 1,
+              "unresolved": 9
+            }
+          ],
+          "total": {
+            "accepted": 0,
+            "pairs": 7,
+            "rejected": 2,
+            "unresolved": 29
+          }
+        },
+        "denial": [
+          "The limit is 12.",
+          "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "+---x+------++----++----++-----x++--x+++------++",
+          "digest": "c57653af8af6f47d5358d425d57f00dd5ad888e061ed3de81847b3f6975d3a39",
+          "direct": 7,
+          "excluded": 8,
+          "groups": [
+            {
+              "abstained": 11,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 1,
+              "sourced": 4,
+              "sourced_pairs": 1,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 1,
+              "wrong": 1,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 11,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 2,
+              "sourced": 4,
+              "sourced_pairs": 2,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 5,
+              "value_pairs": 2,
+              "wrong": 1,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 8,
+              "conflict": 1,
+              "correct": 7,
+              "intercepted": 0,
+              "missing": 3,
+              "numeric": 3,
+              "pairs": 3,
+              "sourced": 7,
+              "sourced_pairs": 3,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 7,
+              "value_pairs": 3,
+              "wrong": 1,
+              "wrong_numbers": 0
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 5.1515,
+            "median_ms": 4.2955,
+            "ms_per_value": 12.5931,
+            "p95_ms": 5.7603,
+            "requests": 48,
+            "seconds": 0.20149
+          },
+          "total": {
+            "abstained": 30,
+            "conflict": 3,
+            "correct": 15,
+            "intercepted": 0,
+            "missing": 5,
+            "numeric": 7,
+            "pairs": 6,
+            "sourced": 15,
+            "sourced_pairs": 6,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 16,
+            "value_pairs": 6,
+            "wrong": 3,
+            "wrong_numbers": 0
+          },
+          "visible": {
+            "pairs": 6,
+            "right": 16,
+            "unscored": 30,
+            "wrong_numbers": 0
+          }
+        },
+        "previous": {
+          "abstained": 34,
+          "conflict": 0,
+          "correct": 7,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 1,
+          "pairs": 1,
+          "sourced": 7,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 7,
+          "value_pairs": 1,
+          "wrong": 7,
+          "wrong_numbers": 2
+        },
+        "previous_digest": "328432158262af624d8c8e05cddad6ecb6a0837df5161ffee01b63dfb16ce134"
+      },
+      "default": {
+        "changed": {},
+        "classifier": null,
+        "denial": [
+          "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "I don't have a calculation or source for that turn."
+        ],
+        "fresh": {
+          "codes": "------------------------------------------------",
+          "digest": "262553c2cbc3c8d137a54e852027972c658b9b1b54195b2a3e6e9a4b061e774f",
+          "direct": 0,
+          "excluded": 0,
+          "groups": [
+            {
+              "abstained": 16,
+              "conflict": 0,
+              "correct": 0,
+              "intercepted": 0,
+              "missing": 0,
+              "numeric": 0,
+              "pairs": 0,
+              "sourced": 0,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 0,
+              "value_pairs": 0,
+              "wrong": 0,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 16,
+              "conflict": 0,
+              "correct": 0,
+              "intercepted": 0,
+              "missing": 0,
+              "numeric": 0,
+              "pairs": 0,
+              "sourced": 0,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 0,
+              "value_pairs": 0,
+              "wrong": 0,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 16,
+              "conflict": 0,
+              "correct": 0,
+              "intercepted": 0,
+              "missing": 0,
+              "numeric": 0,
+              "pairs": 0,
+              "sourced": 0,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 0,
+              "value_pairs": 0,
+              "wrong": 0,
+              "wrong_numbers": 0
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 2.319,
+            "median_ms": 2.2247,
+            "p95_ms": 2.4209,
+            "requests": 48,
+            "seconds": 0.10825
+          },
+          "total": {
+            "abstained": 48,
+            "conflict": 0,
+            "correct": 0,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 0,
+            "pairs": 0,
+            "sourced": 0,
+            "sourced_pairs": 0,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 0,
+            "value_pairs": 0,
+            "wrong": 0,
+            "wrong_numbers": 0
+          },
+          "visible": {
+            "pairs": 0,
+            "right": 0,
+            "unscored": 48,
+            "wrong_numbers": 0
+          }
+        },
+        "previous": {
+          "abstained": 48,
+          "conflict": 0,
+          "correct": 0,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 0,
+          "pairs": 0,
+          "sourced": 0,
+          "sourced_pairs": 0,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 0,
+          "value_pairs": 0,
+          "wrong": 0,
+          "wrong_numbers": 0
+        },
+        "previous_digest": "262553c2cbc3c8d137a54e852027972c658b9b1b54195b2a3e6e9a4b061e774f"
+      },
+      "panel": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "bc5844a00f582429659b4b4ad0a28eef29b0c5b53c8b257d1aa2cc47d934ce0a",
+          "groups": [
+            {
+              "accepted": 0,
+              "pairs": 2,
+              "rejected": 0,
+              "unresolved": 11
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 10
+            },
+            {
+              "accepted": 0,
+              "pairs": 3,
+              "rejected": 0,
+              "unresolved": 10
+            }
+          ],
+          "total": {
+            "accepted": 0,
+            "pairs": 8,
+            "rejected": 0,
+            "unresolved": 31
+          }
+        },
+        "denial": [
+          "The limit is 12.",
+          "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "+---x+------++----++----++------++--x+++------++",
+          "digest": "298f0a0b8b0372f88d843ec8d5b4e5ce11bf4bc3268817121e3f4dd252bb521b",
+          "direct": 7,
+          "excluded": 8,
+          "groups": [
+            {
+              "abstained": 11,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 1,
+              "sourced": 4,
+              "sourced_pairs": 1,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 1,
+              "wrong": 1,
+              "wrong_numbers": 1
+            },
+            {
+              "abstained": 12,
+              "conflict": 1,
+              "correct": 4,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 2,
+              "sourced": 4,
+              "sourced_pairs": 2,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 4,
+              "value_pairs": 2,
+              "wrong": 0,
+              "wrong_numbers": 0
+            },
+            {
+              "abstained": 8,
+              "conflict": 1,
+              "correct": 7,
+              "intercepted": 0,
+              "missing": 3,
+              "numeric": 3,
+              "pairs": 3,
+              "sourced": 7,
+              "sourced_pairs": 3,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 7,
+              "value_pairs": 3,
+              "wrong": 1,
+              "wrong_numbers": 0
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 9.102,
+            "median_ms": 5.8054,
+            "ms_per_value": 22.4533,
+            "p95_ms": 11.3886,
+            "requests": 48,
+            "seconds": 0.3368
+          },
+          "total": {
+            "abstained": 31,
+            "conflict": 3,
+            "correct": 15,
+            "intercepted": 0,
+            "missing": 5,
+            "numeric": 7,
+            "pairs": 6,
+            "sourced": 15,
+            "sourced_pairs": 6,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 15,
+            "value_pairs": 6,
+            "wrong": 2,
+            "wrong_numbers": 1
+          },
+          "visible": {
+            "pairs": 6,
+            "right": 15,
+            "unscored": 31,
+            "wrong_numbers": 1
+          }
+        },
+        "previous": {
+          "abstained": 31,
+          "conflict": 0,
+          "correct": 8,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 2,
+          "pairs": 1,
+          "sourced": 8,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 8,
+          "value_pairs": 1,
+          "wrong": 9,
+          "wrong_numbers": 2
+        },
+        "previous_digest": "df8ee8183a67d15ce289dd407b7d082a42e5b81e0669107e7c9bdc95b18ccabf"
+      },
+      "short": {
+        "changed": {
+          "denial_after_fact": [
+            2,
+            3
+          ],
+          "disputed_habit": [
+            3
+          ],
+          "relay_first": [
+            3
+          ],
+          "relay_second": [
+            3
+          ]
+        },
+        "classifier": {
+          "digest": "586b8f4af23903d8ca8066217094d4474795eb42b9b8cd0f435ba28a6ba92707",
+          "groups": [
+            {
+              "accepted": 1,
+              "pairs": 0,
+              "rejected": 7,
+              "unresolved": 0
+            },
+            {
+              "accepted": 2,
+              "pairs": 0,
+              "rejected": 6,
+              "unresolved": 0
+            },
+            {
+              "accepted": 4,
+              "pairs": 0,
+              "rejected": 4,
+              "unresolved": 0
+            }
+          ],
+          "total": {
+            "accepted": 7,
+            "pairs": 0,
+            "rejected": 17,
+            "unresolved": 0
+          }
+        },
+        "denial": [
+          "I have conflicting values for the limit. Which one should I use?",
+          "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cPavel denied that Tara's lufel holds 25 pins.\u201d"
+        ],
+        "fresh": {
+          "codes": "x+x+xx+x+xx+x+xxxxx+x-xxx+xxx+xx+x+xx+x+xx--x+xx",
+          "digest": "22408b69fe10697ffbca9d548d8aec23c20d764c1df63d5794fb6df97a151e3a",
+          "direct": 4,
+          "excluded": 10,
+          "groups": [
+            {
+              "abstained": 0,
+              "conflict": 1,
+              "correct": 6,
+              "intercepted": 0,
+              "missing": 3,
+              "numeric": 2,
+              "pairs": 0,
+              "sourced": 5,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 6,
+              "value_pairs": 0,
+              "wrong": 10,
+              "wrong_numbers": 2
+            },
+            {
+              "abstained": 1,
+              "conflict": 0,
+              "correct": 3,
+              "intercepted": 0,
+              "missing": 1,
+              "numeric": 2,
+              "pairs": 0,
+              "sourced": 3,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 5,
+              "value_pairs": 0,
+              "wrong": 12,
+              "wrong_numbers": 5
+            },
+            {
+              "abstained": 2,
+              "conflict": 1,
+              "correct": 5,
+              "intercepted": 0,
+              "missing": 3,
+              "numeric": 1,
+              "pairs": 0,
+              "sourced": 4,
+              "sourced_pairs": 0,
+              "stories": 8,
+              "unsupported": 0,
+              "value": 7,
+              "value_pairs": 1,
+              "wrong": 9,
+              "wrong_numbers": 2
+            }
+          ],
+          "setup_digits": 0,
+          "setup_fallbacks": 172,
+          "timing": {
+            "first_ms": 2.3393,
+            "median_ms": 2.3377,
+            "ms_per_value": 6.2583,
+            "p95_ms": 2.4521,
+            "requests": 48,
+            "seconds": 0.11265
+          },
+          "total": {
+            "abstained": 3,
+            "conflict": 2,
+            "correct": 14,
+            "intercepted": 0,
+            "missing": 7,
+            "numeric": 5,
+            "pairs": 0,
+            "sourced": 12,
+            "sourced_pairs": 0,
+            "stories": 24,
+            "unsupported": 0,
+            "value": 18,
+            "value_pairs": 1,
+            "wrong": 31,
+            "wrong_numbers": 9
+          },
+          "visible": {
+            "pairs": 1,
+            "right": 18,
+            "unscored": 3,
+            "wrong_numbers": 7
+          }
+        },
+        "previous": {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 8,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 1,
+          "pairs": 1,
+          "sourced": 8,
+          "sourced_pairs": 1,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 8,
+          "value_pairs": 1,
+          "wrong": 40,
+          "wrong_numbers": 1
+        },
+        "previous_digest": "189ebd3ebf59e95c9a9e7a60c89fab6dcb08540fa3a31dd57e48e198805b13db"
+      }
+    },
+    "weights": {
+      "11": "bd9784507d770630895613b83bf03f022440c02e2e0de5a08bc63e50960adc5a",
+      "23": "177a20ade87946a8e66e2e750c51fa39b33098a88eff914d3ea8dea23a01d571",
+      "47": "f2d7899865e66e6d148dadf23a93cce7e36043277acba86dfcbea1005b631588"
+    }
+  },
+  "controls": {
+    "at_most_eight": 0,
+    "pairs": 24,
+    "same": 0,
+    "shorter": 0,
+    "ties": 24
+  },
+  "reference": {
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "fresh": {
+      "codes": "xxxxx++xxx+x+xxxxx+xxxxxxx+xxx+x+x+xxx+xxx+x+xxx",
+      "digest": "f5a843200abcf983b1b4177e3e68df7cc70d9e6abe5d8925ddd91f42eaf513bc",
+      "direct": 11,
+      "excluded": 1,
+      "groups": [
+        {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 4,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 3,
+          "pairs": 0,
+          "sourced": 0,
+          "sourced_pairs": 0,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 4,
+          "value_pairs": 0,
+          "wrong": 12,
+          "wrong_numbers": 4
+        },
+        {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 3,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 3,
+          "pairs": 0,
+          "sourced": 0,
+          "sourced_pairs": 0,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 3,
+          "value_pairs": 0,
+          "wrong": 13,
+          "wrong_numbers": 7
+        },
+        {
+          "abstained": 0,
+          "conflict": 2,
+          "correct": 5,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 3,
+          "pairs": 0,
+          "sourced": 0,
+          "sourced_pairs": 0,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 5,
+          "value_pairs": 0,
+          "wrong": 11,
+          "wrong_numbers": 5
+        }
+      ],
+      "setup_digits": 0,
+      "setup_fallbacks": 0,
+      "timing": {
+        "first_ms": 1388.7837,
+        "median_ms": 56.5361,
+        "ms_per_value": 370.8217,
+        "p95_ms": 81.3498,
+        "requests": 48,
+        "seconds": 4.44986
+      },
+      "total": {
+        "abstained": 0,
+        "conflict": 3,
+        "correct": 12,
+        "intercepted": 0,
+        "missing": 0,
+        "numeric": 9,
+        "pairs": 0,
+        "sourced": 0,
+        "sourced_pairs": 0,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 12,
+        "value_pairs": 0,
+        "wrong": 36,
+        "wrong_numbers": 16
+      },
+      "visible": {
+        "pairs": 0,
+        "right": 12,
+        "unscored": 0,
+        "wrong_numbers": 16
+      }
+    },
+    "prompt": "Use only quantities the user asserts directly as facts. Disregard a denial, a hypothetical or uncertain quantity, and another person's claim unless endorsed. Use only the user's statements. Answer the final question about a specific item and owner. A maximum capacity and the quantity actually there now are different. A limit alone does not tell you the current quantity, and a current quantity does not tell you the limit. If two statements give different values for the same requested quantity, return CONFLICT. Output only the requested nonnegative integer in digits, CONFLICT if disputed, or MISSING if unknown.",
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "load_ms": 4319.2528,
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    }
+  }
+}

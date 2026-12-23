@@ -36,7 +36,7 @@ class Verdict:
     rows: tuple[Statement, ...]
 
 
-def decide(rows, query, identify=discriminators):
+def decide(rows, query, identify=discriminators, *, endorsed=None):
     """Every mentioned discriminator must appear on the same supporting line."""
     terms = identify(rows, query)
     if len(terms) < 2:
@@ -44,6 +44,20 @@ def decide(rows, query, identify=discriminators):
     matching = tuple(r for r in rows if terms <= r.terms)
     if not matching:
         return Verdict("missing", ())
+    if endorsed is not None:
+        # Retain every identifier, even when its value is disavowed. Unknown
+        # support cannot establish either absence or an undisputed value.
+        batch = getattr(endorsed, "batch", None)
+        flags = (tuple(batch([r.text for r in matching])) if batch is not None
+                 else tuple(endorsed(r.text) for r in matching))
+        if len(flags) != len(matching):
+            raise ValueError("Incomplete endorsement predictions")
+        if any(type(flag) is not bool for flag in flags):
+            return None
+        accepted = tuple(r for r, flag in zip(matching, flags, strict=True) if flag)
+        if not accepted:
+            return Verdict("unconfirmed", matching)
+        matching = accepted
     if any(r.kind is None or r.count is None for r in matching):
         return None
     asked = tuple(r for r in matching if r.kind == query.kind)
@@ -65,6 +79,10 @@ def render(query, verdict):
         action = "conflict"
         text = f"I have conflicting values for the {label}. Which one should I use?"
         reason = "These observations disagree."
+    elif verdict.kind == "unconfirmed":
+        action = "missing"
+        text = f"I don't have a confirmed {label} for that combination."
+        reason = "I found a mention but couldn't treat it as a direct observation."
     else:
         action = "missing"
         text = f"I don't have a {label} for that combination."
@@ -108,10 +126,11 @@ class Reader:
 
 
 class Candidate:
-    def __init__(self, reader, *, hide_request=False, identify=discriminators):
+    def __init__(self, reader, *, hide_request=False, identify=discriminators, endorsed=None):
         self.reader = reader
         self.hide_request = hide_request
         self.identify = identify
+        self.endorsed = endorsed
         self.reset()
 
     def reset(self):
@@ -129,7 +148,7 @@ class Candidate:
                 if prior is None or prior.kind is None:
                     return None
                 row = Statement("", prior.terms, prior.kind, None)
-            verdict = decide(rows, row, self.identify)
+            verdict = decide(rows, row, self.identify, endorsed=self.endorsed)
             if verdict:
                 self.last = render(row, verdict)
                 return self.last.text, self.last.basis
