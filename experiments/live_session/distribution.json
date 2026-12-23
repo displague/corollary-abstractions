@@ -1,0 +1,328 @@
+{
+  "0e691bd": {
+    "eighth": {
+      "histories": 12,
+      "turns": 36,
+      "replies": {
+        "defer": 36
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 36,
+        "responses_text_match": 36,
+        "chat_reasoning_match": 36,
+        "responses_reasoning_match": 36
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DD",
+        "DDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "ed8db7b81480936997698393061348add76d816a4b3c6e9cfec479ca6d38c79e",
+      "median_process_ms": {
+        "rust": 508.218,
+        "cli": 722.863
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.147,
+          24.681
+        ],
+        "responses": [
+          1.066,
+          20.324
+        ]
+      },
+      "server_boot_seconds": 7.639,
+      "raw_turns_sha256": "c92547edb795ab9b32096ebf381e1b9afea84bef389a57042f048b6b1d3e64fe",
+      "visible_sha256": "1494f5ec8b163945c4c5b0988e9da69e101c33fd026b149f83e298f3a78d921a",
+      "writes": 0
+    },
+    "boundaries": {
+      "histories": 16,
+      "turns": 44,
+      "replies": {
+        "defer": 44
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 44,
+        "responses_text_match": 44,
+        "chat_reasoning_match": 44,
+        "responses_reasoning_match": 44
+      },
+      "per_history": [
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DDDDD",
+        "DD",
+        "D",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DD"
+      ],
+      "semantic_sha256": "5876595aff90a6ccdc7956bf48b3487ad098a6f772ccae97570d69dff168a553",
+      "median_process_ms": {
+        "rust": 502.647,
+        "cli": 719.186
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.414,
+          23.436
+        ],
+        "responses": [
+          1.182,
+          20.271
+        ]
+      },
+      "server_boot_seconds": 7.241,
+      "raw_turns_sha256": "9be201278a440a81b9a26ec2bff53fccf4e3927a91a1e90f8cf25834b966e5f2",
+      "visible_sha256": "4e339abbd77d230781ecebe292272ec80a9e22d06a955765c8043a016b441965",
+      "writes": 0
+    },
+    "ninth": {
+      "histories": 12,
+      "turns": 40,
+      "replies": {
+        "defer": 40
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 40,
+        "responses_text_match": 40,
+        "chat_reasoning_match": 40,
+        "responses_reasoning_match": 40
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "df8fb5a4893c4474d92bac34fd407f74b4be0b94e032bbe69d187c0023ecdfb3",
+      "median_process_ms": {
+        "rust": 512.998,
+        "cli": 745.148
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.096,
+          23.43
+        ],
+        "responses": [
+          1.144,
+          18.087
+        ]
+      },
+      "server_boot_seconds": 7.531,
+      "raw_turns_sha256": "40ea3a5ee30d95b65a8c9389266c1a8f395e8a2b38b0bb9f1816200aece9d718",
+      "visible_sha256": "04feeeee43713d84db7fd298a7f776e70b0decd761057178952a33280d998ca3",
+      "writes": 0
+    }
+  },
+  "132e834": {
+    "eighth": {
+      "histories": 12,
+      "turns": 36,
+      "replies": {
+        "clarify": 4,
+        "answer": 3,
+        "defer": 29
+      },
+      "matches": {
+        "cli_text_match": 12,
+        "chat_text_match": 36,
+        "responses_text_match": 36,
+        "chat_reasoning_match": 36,
+        "responses_reasoning_match": 36
+      },
+      "per_history": [
+        "CAD",
+        "CAD",
+        "CAD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DD",
+        "DDD",
+        "CDD",
+        "DDD"
+      ],
+      "semantic_sha256": "a3d129a2d732c4efe3707cbb8bec0df0b8671e4540adad8e12e7eaff5497c56b",
+      "median_process_ms": {
+        "rust": 522.668,
+        "cli": 729.281
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.007,
+          15.088
+        ],
+        "responses": [
+          0.982,
+          17.085
+        ]
+      },
+      "server_boot_seconds": 7.378,
+      "raw_turns_sha256": "c92547edb795ab9b32096ebf381e1b9afea84bef389a57042f048b6b1d3e64fe",
+      "visible_sha256": "c0270684640a45b03c27e66ef11b057ebf99e58a9ea650d7172972948d8f892b",
+      "writes": 0,
+      "prompt_legacy": 24,
+      "numerical_audit": {
+        "product_extra": 7,
+        "rust_extra": 0,
+        "targets": 17,
+        "product_hit": 8,
+        "rust_hit": 3,
+        "product_wrong": 7,
+        "rust_miss": 14,
+        "product_miss": 2,
+        "clarifications_needed": 1,
+        "clarify_kind_on_target": 0,
+        "withheld": 1
+      }
+    },
+    "boundaries": {
+      "histories": 16,
+      "turns": 44,
+      "replies": {
+        "clarify": 17,
+        "answer": 10,
+        "defer": 17
+      },
+      "matches": {
+        "cli_text_match": 33,
+        "chat_text_match": 44,
+        "responses_text_match": 44,
+        "chat_reasoning_match": 44,
+        "responses_reasoning_match": 44
+      },
+      "per_history": [
+        "CCAA",
+        "CCCA",
+        "CAA",
+        "CAA",
+        "DD",
+        "DD",
+        "DD",
+        "CCA",
+        "DD",
+        "CCDCA",
+        "CD",
+        "D",
+        "CDD",
+        "CDD",
+        "CCA",
+        "DD"
+      ],
+      "semantic_sha256": "68ec56753d786416c8282066e271c67fe7e03625389a4ebd1900cfedf7ff8e02",
+      "median_process_ms": {
+        "rust": 519.642,
+        "cli": 725.417
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.207,
+          24.423
+        ],
+        "responses": [
+          1.086,
+          15.528
+        ]
+      },
+      "server_boot_seconds": 7.44,
+      "raw_turns_sha256": "9be201278a440a81b9a26ec2bff53fccf4e3927a91a1e90f8cf25834b966e5f2",
+      "visible_sha256": "64ef0817b063f59484ed3a00ddafc5289d3b1b3efa0c91def720fe9f514b8c3c",
+      "writes": 0,
+      "prompt_legacy": 11
+    },
+    "ninth": {
+      "histories": 12,
+      "turns": 40,
+      "replies": {
+        "defer": 39,
+        "clarify": 1
+      },
+      "matches": {
+        "cli_text_match": 4,
+        "chat_text_match": 40,
+        "responses_text_match": 40,
+        "chat_reasoning_match": 40,
+        "responses_reasoning_match": 40
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "CDDD",
+        "DDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "9cb613b8ad454e7dcb059bb3161874f59963a0cc923dab3bafc204d3e3ac5316",
+      "median_process_ms": {
+        "rust": 521.87,
+        "cli": 731.75
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.064,
+          18.008
+        ],
+        "responses": [
+          0.969,
+          17.19
+        ]
+      },
+      "server_boot_seconds": 7.222,
+      "raw_turns_sha256": "40ea3a5ee30d95b65a8c9389266c1a8f395e8a2b38b0bb9f1816200aece9d718",
+      "visible_sha256": "ef0535a76773d3a77b114fe8acaadb9bb660545f014d1ab6e11fd2c3cd26ceed",
+      "writes": 0,
+      "prompt_legacy": 36,
+      "numerical_audit": {
+        "product_extra": 6,
+        "rust_extra": 0,
+        "clarifications_needed": 5,
+        "clarify_kind_on_target": 0,
+        "targets": 24,
+        "product_hit": 10,
+        "rust_miss": 24,
+        "product_wrong": 14,
+        "withheld": 2
+      }
+    }
+  }
+}

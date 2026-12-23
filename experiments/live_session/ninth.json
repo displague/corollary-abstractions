@@ -1,0 +1,66 @@
+[
+  [
+    "Each lunchbox contains 6 crackers. How many crackers are there altogether?",
+    "4 lunchboxes.",
+    "How many crackers would there be in 7 lunchboxes?"
+  ],
+  [
+    "Each rain barrel holds 12 liters. What's the total number of liters?",
+    "3 rain barrels.",
+    "What about 8 rain barrels?"
+  ],
+  [
+    "A raffle packet contains 9 tickets. How many tickets do I have altogether?",
+    "5 raffle packets.",
+    "How many tickets in 2 raffle packets?"
+  ],
+  [
+    "Each candle mold requires 4 wicks. How many wicks do I need?",
+    "6 candle molds.",
+    "How many wicks for 9 candle molds?"
+  ],
+  [
+    "I have 7 seed trays.",
+    "A seed tray has room for 8 seedlings.",
+    "How many seedlings can I fit altogether?",
+    "I gave away 2 of the trays. How many seedlings can I fit now?"
+  ],
+  [
+    "There are 3 instrument cases, with 5 reeds in each.",
+    "How many reeds are in those cases?",
+    "Actually, there are 4 reeds in each. What's the total now?"
+  ],
+  [
+    "Our shuttle has 11 seats.",
+    "If we run 4 identical shuttles, how many seats would that be?",
+    "We actually have just 2 identical shuttles. How many seats do we actually have?"
+  ],
+  [
+    "Each page of the sticker album fits 15 stickers.",
+    "I filled 6 pages. How many stickers did I put in?",
+    "I have 12 more stickers loose. How many stickers do I own altogether?"
+  ],
+  [
+    "Marta says each snack crate holds 8 apples, but Devon says it holds 10.",
+    "There are 3 of the crates. How many apples can they hold altogether?",
+    "Marta counted them just now and Devon was guessing. What's the total?",
+    "What if there were 5 crates of that same kind?"
+  ],
+  [
+    "Each large lantern needs 3 batteries.",
+    "Can you give an exact battery count for 4 small lanterns without knowing their battery requirements?",
+    "Small lanterns take 2 batteries apiece. How many batteries for the 4 small lanterns?",
+    "And how many for 4 large lanterns?"
+  ],
+  [
+    "Each display stand holds 9 pins, except the blue stand holds 4.",
+    "There are two stands, one is blue and one is red. How many pins can they hold in total?",
+    "What if we replace the blue one with a green one?"
+  ],
+  [
+    "Every drawer has 7 pencils.",
+    "We used to have six drawers, but there are not six drawers anymore. Can you give the exact number of pencils without finding out how many drawers we have?",
+    "There are 4 drawers now. How many pencils do they hold?",
+    "One drawer is empty, and the other drawers still have 7 each. How many pencils are there now?"
+  ]
+]

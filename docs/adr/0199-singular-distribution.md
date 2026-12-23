@@ -32,3 +32,29 @@ free variants. Predict at least one fresh numerical success
 but less than half overall. Record clarification costs, scope,
 regressions, performance and remaining Python. Do not credit
 an answer that requires fallback or shared abstention.
+
+
+## First freeze and amendment
+
+Code `132e834` was frozen before independent authoring. After
+both live replays, independent grading found 0/24 numbers and
+0/5 clarifications. The prompt still multiplied two attributed
+amounts without authority and **lost one earlier correct answer**.
+The large-lantern observation took ownership before a request
+and prevented the independent small-lantern calculation on turn
+three. Withhold that operating point. Preserve its results.
+
+Before a second run, retain an unrequested one-number
+generalization as evidence without claiming the conversation.
+Keep the previous ownership invariant once the session has
+asked, observed or answered. When a real question follows a
+premise within one turn, check the clause boundary, full
+requested unit, role and governing predicate independently.
+Keep both attributed amounts even if a dictionary misses one
+noun or a pronoun takes the place of the second unit's subject.
+No guessing the winner. Measure voluntary handoff and answer
+loss separately. Predict recovery of the existing prompt 8,
+suppression of the unsupported 80, preservation of the three
+opened calculations and at least one newly grounded
+clarification on the now open ninth set. Preserve every
+initial score regardless of these repairs.
