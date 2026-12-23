@@ -1,0 +1,53 @@
+{
+  "condition": "joint",
+  "epochs": 24,
+  "ewt": {
+    "alignment": 1,
+    "kept": 238,
+    "length": 1529,
+    "multiple_numbers": 867,
+    "no_number": 9208,
+    "not_noun": 55,
+    "not_nummod": 489,
+    "partial_number": 157
+  },
+  "examples": 558,
+  "flags": {
+    "0": 209,
+    "00": 117,
+    "000": 64,
+    "001": 56,
+    "01": 100,
+    "010": 44,
+    "011": 53,
+    "1": 198,
+    "10": 92,
+    "100": 45,
+    "101": 57,
+    "11": 115,
+    "110": 66,
+    "111": 64
+  },
+  "source": "2df82b753b40c58da4c0d367e7f9d2532e6147a3463e441edd20a173eeb3bd50",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.9356,
+      "sha256": "a4ec0d10aee38c58a5b92f283b57cb59b3541a100386e816a7ffdc8d58287877"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 5.9295,
+      "sha256": "e8f693d29b434cd24c29feca405c6e8f3d6ded4d7549cd257f40eccf57fc962c"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 5.6995,
+      "sha256": "e581f19e51a7c351c97fb38567cc4f2c420ee43fc4d357ed55fc551fd8c36b9c"
+    }
+  }
+}

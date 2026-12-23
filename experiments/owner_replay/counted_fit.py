@@ -60,7 +60,7 @@ def vocabulary():
     return scope_fit.vocabulary(scope_fit.examples())
 
 
-def render(row, rng, *, modifiers):
+def render(row, rng, *, modifiers, balanced=False):
     if row.head:
         tokens = row.text
         amount, = [i for i, t in enumerate(tokens, 1) if t.isdecimal()]
@@ -83,7 +83,14 @@ def render(row, rng, *, modifiers):
         i = tokens.index(names["item"])
         count = min(extra.randrange(3), learn.WIDTH-1-len(tokens))
         tokens[i:i] = ["".join(extra.choices(string.ascii_lowercase, k=6)) for _ in range(count)]
-    return tokens, [tokens.index(names[k])+1 for k in ROLES]
+    positions = [tokens.index(names[k])+1 for k in ROLES]
+    if balanced:
+        if not modifiers:
+            raise ValueError("Balanced training requires the paired modifier renderer")
+        endings = Random("suffix:" + names["items"])
+        for j in range(i, i+count+1):
+            tokens[j] = tokens[j][:-1] + ("s" if endings.getrandbits(1) else "x")
+    return tokens, positions
 
 
 def train(directory, name):
