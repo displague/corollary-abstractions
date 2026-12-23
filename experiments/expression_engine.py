@@ -51,18 +51,32 @@ def _qualify():
     receipt = _receipt()
     native = Native(BINARY)
     counts = expression_parity.qualify(expression_parity.BINARY, native.evaluate)
-    if _receipt() != receipt:
-        raise ValueError("Expression files changed during qualification")
-    stamp = _stamp()
-    stamp.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    temporary = tempfile.NamedTemporaryFile(dir=stamp.parent, delete=False)
+    publish_qualification(_stamp, _receipt, receipt)
+    return counts
+
+
+def publish_qualification(stamp, receipt, expected):
+    """Write one checkout-local approval after the component's own parity run."""
+    path = stamp()
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temporary = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
     try:
         with temporary:
-            temporary.write(receipt)
-        os.replace(temporary.name, stamp)
+            temporary.write(expected)
+        if receipt() != expected:
+            raise ValueError("Files changed during qualification")
+        os.replace(temporary.name, path)
     finally:
         Path(temporary.name).unlink(missing_ok=True)
-    return counts
+
+
+def select_panel(stamp, receipt, native, models):
+    with suppress(AttributeError, ImportError, OSError, RuntimeError, TypeError, ValueError):
+        with stamp().open("rb") as approval:
+            saved = approval.read(4096)
+        if saved == receipt():
+            return native(models)
+    return None
 
 
 class Native:
@@ -128,13 +142,17 @@ def evaluate(raw):
     return formal_expression.evaluate(raw)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def qualification_cli(description, qualify, stamp, disabled):
+    parser = argparse.ArgumentParser(description=description)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--qualify", action="store_true")
     mode.add_argument("--disable", action="store_true")
     if parser.parse_args().qualify:
-        print(json.dumps(_qualify(), sort_keys=True))
+        print(json.dumps(qualify(), sort_keys=True))
     else:
-        _stamp().unlink(missing_ok=True)
-        print("Native expressions disabled for new sessions.")
+        stamp().unlink(missing_ok=True)
+        print(disabled)
+
+
+if __name__ == "__main__":
+    qualification_cli(__doc__, _qualify, _stamp, "Native expressions disabled for new sessions.")

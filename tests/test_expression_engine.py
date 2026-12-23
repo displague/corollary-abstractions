@@ -59,6 +59,16 @@ class EngineTests(unittest.TestCase):
             engine._qualify()
         self.assertFalse(engine._stamp().exists())
 
+    def test_failed_publication_preserves_the_old_receipt_and_removes_the_temporary(self):
+        path = engine._stamp()
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"older")
+        with patch.object(engine.os, "replace", side_effect=OSError("locked")), self.assertRaises(OSError):
+            engine._qualify()
+        self.assertEqual(path.read_bytes(), b"older")
+        self.assertEqual(list(path.parent.iterdir()), [path])
+        self.assertEqual(engine.backend(), "python")
+
     def test_chat_and_multiline_do_not_select_a_backend(self):
         for text in ("What is 2 + 2?", "1+1\n2+2", "2+3\r", "3+５", "1"*1025, None):
             self.assertIsNone(engine.evaluate(text))

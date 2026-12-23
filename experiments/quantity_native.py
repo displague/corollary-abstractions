@@ -1,13 +1,10 @@
 """Optional frozen three-voter GRU. Only a local parity run can enable this build."""
-import argparse
 import ctypes as c
 from hashlib import sha256
 from itertools import chain
 import json
 import math
-import os
 from pathlib import Path
-import tempfile
 from unittest.mock import patch
 
 import torch
@@ -55,7 +52,8 @@ def stamp():
 
 def receipt():
     sources = ("quantity_native.py", "quantity_reader.py", "quantity_literals.py", "quantity_chat.py",
-               "quantity_parity.py", "rust_executor/src/lib.rs", "rust_executor/src/quantity.rs")
+               "quantity_parity.py", "expression_engine.py",
+               "rust_executor/src/lib.rs", "rust_executor/src/quantity.rs")
     hashes = {f: sha256((ROOT/f).read_text(encoding="utf8").encode()).hexdigest() for f in sources}
     return json.dumps(dict(version=1, binary=sha256(BINARY.read_bytes()).hexdigest(), pin=PIN,
                            sources=hashes, checkout=expression_engine._key()), sort_keys=True).encode()
@@ -140,14 +138,7 @@ def decisions(rows, text, prior):
 
 
 def select(models):
-    try:
-        with stamp().open("rb") as approval:
-            saved = approval.read(4096)
-        if saved == receipt():
-            return Native(models)
-    except (AttributeError, ImportError, OSError, RuntimeError, ValueError, TypeError):
-        pass
-    return None
+    return expression_engine.select_panel(stamp, receipt, Native, models)
 
 
 def qualify():
@@ -155,27 +146,11 @@ def qualify():
     start = receipt()
     with torch.inference_mode(), patch("socket.socket.connect", side_effect=AssertionError("Network")):
         counts = compare(Native(load()), synthetic=True)
-    if receipt() != start:
-        raise ValueError("Changed files during qualification")
-    path = stamp()
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        tmp.write(start)
-    try:
-        os.replace(tmp.name, path)
-    finally:
-        Path(tmp.name).unlink(missing_ok=True)
+    expression_engine.publish_qualification(stamp, receipt, start)
     return counts
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--qualify", action="store_true")
-    group.add_argument("--disable", action="store_true")
     torch.set_num_threads(1)
-    if parser.parse_args().qualify:
-        print(json.dumps(qualify(), sort_keys=True))
-    else:
-        stamp().unlink(missing_ok=True)
-        print("Disabled native quantity inference for new sessions.")
+    expression_engine.qualification_cli(__doc__, qualify, stamp,
+                                       "Disabled native quantity inference for new sessions.")

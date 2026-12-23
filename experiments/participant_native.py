@@ -1,12 +1,9 @@
 """Optional CPU accelerator for the three frozen external participant readers."""
-import argparse
 import ctypes as c
 from hashlib import sha256
 import json
 import math
-import os
 from pathlib import Path
-import tempfile
 
 import torch
 
@@ -118,14 +115,7 @@ class Native:
 
 
 def select(models):
-    try:
-        with stamp().open("rb") as approval:
-            saved = approval.read(4096)
-        if saved == receipt():
-            return Native(models)
-    except (AttributeError, ImportError, OSError, RuntimeError, TypeError, ValueError):
-        pass
-    return None
+    return expression_engine.select_panel(stamp, receipt, Native, models)
 
 
 def qualify():
@@ -134,27 +124,11 @@ def qualify():
     start = receipt()
     with torch.inference_mode():
         result = compare(Native(load()), synthetic())
-    if receipt() != start:
-        raise ValueError("Files changed during qualification")
-    path = stamp()
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        tmp.write(start)
-    try:
-        os.replace(tmp.name, path)
-    finally:
-        Path(tmp.name).unlink(missing_ok=True)
+    expression_engine.publish_qualification(stamp, receipt, start)
     return result
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--qualify", action="store_true")
-    mode.add_argument("--disable", action="store_true")
     torch.set_num_threads(1)
-    if parser.parse_args().qualify:
-        print(json.dumps(qualify(), sort_keys=True))
-    else:
-        stamp().unlink(missing_ok=True)
-        print("Disabled native participants for new sessions.")
+    expression_engine.qualification_cli(__doc__, qualify, stamp,
+                                       "Disabled native participants for new sessions.")
