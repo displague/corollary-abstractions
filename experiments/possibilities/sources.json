@@ -1,0 +1,46 @@
+{
+  "format": "possibility_sources/1",
+  "objects": ["red", "blue"],
+  "assignments": ["00", "01", "10", "11"],
+  "views": ["endorsed", "assumed"],
+  "queries": [
+    {"object": "red", "text": "Is the red box full?"},
+    {"object": "blue", "text": "Is the blue box full?"}
+  ],
+  "sources": [
+    {"id": "r", "text": "I say the red box is full.", "speaker": "user", "force": "assert", "polarity": "positive", "formula": ["full", "red"]},
+    {"id": "b", "text": "I say the blue box is full.", "speaker": "user", "force": "assert", "polarity": "positive", "formula": ["full", "blue"]},
+    {"id": "nr", "text": "I say the red box is not full.", "speaker": "user", "force": "assert", "polarity": "negative", "formula": ["full", "red"]},
+    {"id": "dr", "text": "I am unsure whether the red box is full.", "speaker": "user", "force": "doubt", "polarity": "positive", "formula": ["full", "red"]},
+    {"id": "jr", "text": "Jo says the red box is full.", "speaker": "Jo", "force": "report", "polarity": "positive", "formula": ["full", "red"]},
+    {"id": "jb", "text": "Jo says the blue box is full.", "speaker": "Jo", "force": "report", "polarity": "positive", "formula": ["full", "blue"]},
+    {"id": "jnr", "text": "Jo says the red box is not full.", "speaker": "Jo", "force": "report", "polarity": "negative", "formula": ["full", "red"]},
+    {"id": "one", "text": "The red box is full or the blue box is full, possibly both.", "speaker": "user", "force": "assert", "polarity": "positive", "formula": ["or", "red", "blue"]},
+    {"id": "rb", "text": "If the red box is full, the blue box is full.", "speaker": "user", "force": "assert", "polarity": "positive", "formula": ["implies", "red", "blue"]},
+    {"id": "br", "text": "If the blue box is full, the red box is full.", "speaker": "user", "force": "assert", "polarity": "positive", "formula": ["implies", "blue", "red"]}
+  ],
+  "cases": [
+    {"id": "c01", "sources": ["r"]},
+    {"id": "c02", "sources": ["nr"]},
+    {"id": "c03", "sources": ["dr"]},
+    {"id": "c04", "sources": ["dr", "jr"]},
+    {"id": "c05", "sources": ["one"]},
+    {"id": "c06", "sources": ["one", "nr"]},
+    {"id": "c07", "sources": ["r", "nr"]},
+    {"id": "c08", "sources": ["rb", "br", "b"]},
+    {"id": "c09", "sources": ["r", "jb"]},
+    {"id": "c10", "sources": ["b", "jr"]},
+    {"id": "c11", "sources": ["b"]},
+    {"id": "c12", "sources": ["one", "jr"]},
+    {"id": "c13", "sources": ["one", "jr", "nr"]},
+    {"id": "c14", "sources": ["rb", "br"]},
+    {"id": "c15", "sources": ["rb", "br", "jb"]},
+    {"id": "c16", "sources": ["b", "jnr"]}
+  ],
+  "negatives": [
+    {"id": "n01", "text": "Jo says the red box is full, and the blue box is full too.", "reason": "ambiguous"},
+    {"id": "n02", "text": "I do not believe Jo when she says the red box is full.", "reason": "unsupported"},
+    {"id": "n03", "text": "The blue box was full before the red one was emptied.", "reason": "unsupported"},
+    {"id": "n04", "text": "Jo told me about the red box and the blue box. It is full.", "reason": "ambiguous"}
+  ]
+}

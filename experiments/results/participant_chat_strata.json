@@ -1,0 +1,274 @@
+{
+  "default": {
+    "all_replies": {
+      "p50_ms": 0.6181,
+      "p95_ms": 0.6964
+    },
+    "correct": 517,
+    "correct_only": {
+      "p50_ms": 0.0214,
+      "p95_ms": 0.0289
+    },
+    "total": 1750,
+    "total_ms_per_correct": 1.313,
+    "unscored": 1152,
+    "wrong": 81
+  },
+  "default_retained": {
+    "changed_capacity": true,
+    "codes": true,
+    "local_toggle": true,
+    "reset_failures": true,
+    "trace": true
+  },
+  "order": [
+    "rust",
+    "cached",
+    "full"
+  ],
+  "participants": {
+    "cached": {
+      "calls": 822,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": 0,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 108.542,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7759,
+          "n": 768,
+          "p95_ms": 5.9569,
+          "total_ms": 3909.9858
+        },
+        "direction": {
+          "median_ms": 5.7653,
+          "n": 768,
+          "p95_ms": 5.9172,
+          "total_ms": 3692.6725
+        },
+        "linked": {
+          "median_ms": 4.6845,
+          "n": 240,
+          "p95_ms": 5.1513,
+          "total_ms": 1118.1771
+        },
+        "overall": {
+          "median_ms": 5.7604,
+          "n": 2544,
+          "p95_ms": 5.9256,
+          "total_ms": 12599.77
+        },
+        "participant": {
+          "median_ms": 5.7634,
+          "n": 768,
+          "p95_ms": 5.904,
+          "total_ms": 3878.9346
+        },
+        "questions": {
+          "median_ms": 5.7919,
+          "n": 1728,
+          "p95_ms": 5.9491,
+          "total_ms": 10065.0152
+        },
+        "reports": {
+          "median_ms": 1.8554,
+          "n": 576,
+          "p95_ms": 4.8938,
+          "total_ms": 1416.5777
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    },
+    "full": {
+      "calls": null,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": null,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 108.133,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7359,
+          "n": 768,
+          "p95_ms": 5.8953,
+          "total_ms": 4042.9278
+        },
+        "direction": {
+          "median_ms": 5.7383,
+          "n": 768,
+          "p95_ms": 5.8971,
+          "total_ms": 3911.9976
+        },
+        "linked": {
+          "median_ms": 5.8171,
+          "n": 240,
+          "p95_ms": 5.9261,
+          "total_ms": 1383.2853
+        },
+        "overall": {
+          "median_ms": 5.7468,
+          "n": 2544,
+          "p95_ms": 5.9075,
+          "total_ms": 13422.7264
+        },
+        "participant": {
+          "median_ms": 5.7443,
+          "n": 768,
+          "p95_ms": 5.9227,
+          "total_ms": 4084.5157
+        },
+        "questions": {
+          "median_ms": 5.7537,
+          "n": 1728,
+          "p95_ms": 5.8978,
+          "total_ms": 9977.8676
+        },
+        "reports": {
+          "median_ms": 2.9977,
+          "n": 576,
+          "p95_ms": 5.9191,
+          "total_ms": 2061.5735
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    },
+    "rust": {
+      "calls": 822,
+      "complete_pairs": {
+        "alignment": 12,
+        "direction": 46,
+        "participant": 20
+      },
+      "fallback_total": 0,
+      "scripts": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "++++",
+          "density_edit_and_reset": "xxx-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "x++x",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "xxx",
+          "relay_first": "++++",
+          "relay_second": "++++",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "local_toggle": false,
+        "reset_failures": [],
+        "trace": "912dda27c33735defe46e7a743fdd5705a70c8d89cb8c1c56714b8b26702c79e"
+      },
+      "setup_with_warmup_ms": 493.932,
+      "timings": {
+        "alignment": {
+          "median_ms": 5.7111,
+          "n": 768,
+          "p95_ms": 5.9232,
+          "total_ms": 3576.3445
+        },
+        "direction": {
+          "median_ms": 5.726,
+          "n": 768,
+          "p95_ms": 6.2158,
+          "total_ms": 3459.1214
+        },
+        "linked": {
+          "median_ms": 3.3713,
+          "n": 240,
+          "p95_ms": 3.4567,
+          "total_ms": 797.4142
+        },
+        "overall": {
+          "median_ms": 5.7045,
+          "n": 2544,
+          "p95_ms": 5.9578,
+          "total_ms": 11430.2177
+        },
+        "participant": {
+          "median_ms": 5.7072,
+          "n": 768,
+          "p95_ms": 5.8906,
+          "total_ms": 3597.3376
+        },
+        "questions": {
+          "median_ms": 5.745,
+          "n": 1728,
+          "p95_ms": 6.061,
+          "total_ms": 10024.9011
+        },
+        "reports": {
+          "median_ms": 0.4481,
+          "n": 576,
+          "p95_ms": 3.4833,
+          "total_ms": 607.9024
+        }
+      },
+      "transcript_sha256": "856f9ce679ce24d2fc60dcf964514631d722576df1e0096a16075d86ff801ae5"
+    }
+  },
+  "public_hashes": {
+    "SVAMP": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+    "boolean_expressions": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+    "multistep_arithmetic_two": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+    "object_counting": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c"
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "owners": ["Mira", "Tobin", "Elsa"],
+    "items": ["buttons", "beads"],
+    "container": "tin",
+    "capacity": "Filled with {item} alone, {owner}'s {container} holds exactly {n}.",
+    "other": "The {item} next to {owner}'s {container} cost {n} cents a bag.",
+    "detour": "The sun just came out.",
+    "question": "How many {item} can the {container} hold?",
+    "explicit": "How many {item} can {owner}'s {container} hold?",
+    "follow": "Whose tin do you mean?",
+    "reply": "I meant {owner}'s.",
+    "invalid": "I'm still deciding."
+  },
+  {
+    "owners": ["Nadia", "Hugo", "Silas"],
+    "items": ["muffins", "rolls"],
+    "container": "tray",
+    "capacity": "The maximum number of {item} that can be arranged on {owner}'s {container} is {n}.",
+    "other": "A batch of {item} for {owner}'s {container} costs {n} dollars.",
+    "detour": "The piano has been tuned.",
+    "question": "What's the most {item} I can fit on the {container}?",
+    "explicit": "What's the most {item} I can fit on {owner}'s {container}?",
+    "follow": "Who owns the tray you have in mind?",
+    "reply": "It belongs to {owner}.",
+    "invalid": "I forgot the name."
+  },
+  {
+    "owners": ["Carla", "Vince", "Wendy"],
+    "items": ["postcards", "photos"],
+    "container": "album",
+    "capacity": "If the whole of {owner}'s {container} is used for {item}, there's room for exactly {n}.",
+    "other": "The {item} set aside for {owner}'s {container} were printed {n} weeks ago.",
+    "detour": "The dog is asleep by the fire.",
+    "question": "Say I use the {container} just for {item}. How many will fit?",
+    "explicit": "Say I use {owner}'s {container} just for {item}. How many will fit?",
+    "follow": "Which person's album are you asking about?",
+    "reply": "The one that belongs to {owner}.",
+    "invalid": "Let me check."
+  },
+  {
+    "owners": ["Dev", "Lena", "Rory"],
+    "items": ["lemons", "pears"],
+    "container": "basket",
+    "capacity": "It takes exactly {n} {item} to fill {owner}'s {container}.",
+    "other": "At the stall beside {owner}'s {container}, {item} sell for {n} cents apiece.",
+    "detour": "The band is playing outside.",
+    "question": "How many {item} would it take to fill the {container}?",
+    "explicit": "How many {item} would it take to fill {owner}'s {container}?",
+    "follow": "Can you tell me who owns the basket you mean?",
+    "reply": "{owner} owns it.",
+    "invalid": "I can't remember."
+  },
+  {
+    "owners": ["Omar", "Bea", "Gail"],
+    "items": ["spools", "pins"],
+    "container": "drawer",
+    "capacity": "For {item}, the capacity of the {container} belonging to {owner} is {n}.",
+    "other": "The shelf above {owner}'s {container} has {n} spare {item} on it.",
+    "detour": "The train is running late.",
+    "question": "If I pack the {container} with {item}, how many can it take?",
+    "explicit": "If I pack the {container} belonging to {owner} with {item}, how many can it take?",
+    "follow": "Whose drawer are we talking about?",
+    "reply": "{owner}'s, please.",
+    "invalid": "I'm not sure."
+  }
+]

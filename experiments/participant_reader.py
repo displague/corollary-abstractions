@@ -78,6 +78,7 @@ class Panel:
             raise ValueError("Expected one reader per seed")
         self.models = models
         self.wordnet = wordnet
+        self.native = None
 
     def wordnet_trace(self, turn):
         """Render shared input features only, without another prediction or source read."""
@@ -117,7 +118,10 @@ class Panel:
     def classify(self, turn):
         from owned import Participants
 
-        votes = [m.classify(turn) for m in self.models]
+        if self.native is not None and len(turn.quantities) == 1:
+            votes = self.native.votes(turn)
+        else:
+            votes = [m.classify(turn) for m in self.models]
         if any(type(v) is not Participants or any(type(i) is not int for i in astuple(v))
                for v in votes if v is not None):
             return None
@@ -162,7 +166,15 @@ def register(registry, root, datasets=None):
             expected = frozen["training"][arm]["digest"]
         else:
             expected = datasets[arm]
-        return Panel([load(root, arm, s, domains, expected) for s in SEEDS], wordnet=arm == "external")
+        panel = Panel([load(root, arm, s, domains, expected) for s in SEEDS], wordnet=arm == "external")
+        if panel.wordnet and datasets is None:
+            try:
+                from participant_native import select
+            except ImportError:
+                pass
+            else:
+                panel.native = select(panel.models)
+        return panel
 
     for arm in ARMS:
         registry.register("participants", 1, arm, lambda a=arm: build(a))

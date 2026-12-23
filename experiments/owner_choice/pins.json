@@ -1,0 +1,30 @@
+{
+  "instruction": "47703eea8573638633d18757d6c8a769033d0ca7bf594e0c6b9806ec43d0b88e",
+  "reference": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "sources": {
+    "long_reference.py": "fb79d4d500a4681f4f6765ae048e6cb52f5ce5add5c944f5f195d7451de516c4",
+    "owner_choice/PROTOCOL.md": "29debbed412003e8686269d52c6d634a6de55ff3c64c19dcd8d04f35ec410a5b",
+    "owner_choice/audit.py": "2e3ef2646ae71ebef98e6fdf046d681c8f1fd05b5bbfe8f62993f180424300a4",
+    "owner_choice/controls.py": "e43e4dca55ed56a317453dd52f78cff599a6f0ebbadb0005c37b2bd22755aca6",
+    "owner_choice/episodes.py": "dade536cb256297805eca0d7418b648eb0e2f12132b2131765647cc8489671a7",
+    "owner_choice/language.py": "e9bbb0203c2e6bc88f09e85dfb01910d1439d72dfc764a51659262ea52bca19f",
+    "owner_choice/learn.py": "3c87ff0e1b22ba49b86fe098f2a3c15beee068124ef377d1e2d3180ac1c91354",
+    "owner_choice/oracle.py": "cb1bf58886f99096684caf9cefb7e2f6468995d3fcc62b4b8d51c641be8d02eb",
+    "owner_choice/plain.py": "9c7f5ec05128e4d6cefbfdb01495acdd5bb969d3e01f458b030d777f80eb1ad7",
+    "owner_choice/policy.py": "02dd5c6b96af98081a3aa093644a36817d06285830ea44c6573666f8f3c0437d",
+    "owner_choice/records.py": "5f03850d09b596c4524aeee9ab87910c6a1deea84708390e569ccca389c24db8",
+    "owner_choice/reference.py": "e4afaad5fda9adaac4174f7c7cc52f389f7ba828f706d527d5dcfcf686475e0a",
+    "owner_choice/report.py": "9728dd5752260bd530486ff698de5498679ebab11b85b2de9355bda6dbbe6a47",
+    "owner_choice/trial.py": "88f70205f375eecd94fbe1a4f221f49391912550db50755647ee126f85f513fb",
+    "results/choice_training.json": "93f121c266555dc4c6a9e4d0ba62bc09b6ecd7002ea84f5c42ba214130a285f0",
+    "results/owner_typed.json": "47cf24acc58f5beb751e2209d4988f273a1cb5116d56adacdc9890d431cd7f6f"
+  }
+}

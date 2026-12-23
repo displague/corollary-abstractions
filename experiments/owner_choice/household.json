@@ -1,0 +1,102 @@
+[
+  {
+    "owners": [
+      "Mira",
+      "June",
+      "Nolan"
+    ],
+    "items": [
+      "bobbins",
+      "thimbles"
+    ],
+    "container": "caddy",
+    "capacity": "{owner}'s {container} can hold exactly {n} {item} at full capacity.",
+    "other": "Right now there are {n} {item} in {owner}'s {container}.",
+    "detour": "It's starting to snow out there.",
+    "question": "How many {item} can the {container} hold at most?",
+    "explicit": "How many {item} can {owner}'s {container} hold at most?",
+    "follow": "Whose do you mean?",
+    "reply": "{owner}'s, please.",
+    "invalid": "I'm not sure whose it is."
+  },
+  {
+    "owners": [
+      "Evan",
+      "Priya",
+      "Colin"
+    ],
+    "items": [
+      "cards",
+      "tokens"
+    ],
+    "container": "box",
+    "capacity": "The most you can fit in {owner}'s {container} is {n} {item}.",
+    "other": "We still need to put {n} {item} back in {owner}'s {container}.",
+    "detour": "By the way, the kettle's boiling.",
+    "question": "What's the capacity of the {container} for {item}?",
+    "explicit": "What's the capacity of {owner}'s {container} for {item}?",
+    "follow": "Which person's box are we talking about?",
+    "reply": "I meant {owner}'s.",
+    "invalid": "I can't remember the name."
+  },
+  {
+    "owners": [
+      "Lena",
+      "Henry",
+      "Omar"
+    ],
+    "items": [
+      "cups",
+      "plates"
+    ],
+    "container": "rack",
+    "capacity": "For {item}, the limit on {owner}'s {container} is exactly {n}.",
+    "other": "I just took {n} {item} off {owner}'s {container}.",
+    "detour": "The cat's asleep on the windowsill again.",
+    "question": "At full capacity, how many {item} fit on the {container}?",
+    "explicit": "At full capacity, how many {item} fit on {owner}'s {container}?",
+    "follow": "Whose rack did you have in mind?",
+    "reply": "Oh, {owner}'s.",
+    "invalid": "I missed that part."
+  },
+  {
+    "owners": [
+      "Grace",
+      "Felix",
+      "Dylan"
+    ],
+    "items": [
+      "brushes",
+      "pencils"
+    ],
+    "container": "case",
+    "capacity": "{owner}'s {container} is designed to carry a maximum of {n} {item}.",
+    "other": "{n} {item} fell out of {owner}'s {container} this morning.",
+    "detour": "The mail just came.",
+    "question": "What's the maximum number of {item} I can pack in the {container}?",
+    "explicit": "What's the maximum number of {item} I can pack in {owner}'s {container}?",
+    "follow": "Who owns the case you're asking about?",
+    "reply": "That'd be {owner}.",
+    "invalid": "The name on the label has worn off."
+  },
+  {
+    "owners": [
+      "Nadia",
+      "Bea",
+      "Victor"
+    ],
+    "items": [
+      "necklaces",
+      "bracelets"
+    ],
+    "container": "stand",
+    "capacity": "With {n} {item} on display, {owner}'s {container} is at its limit for that kind of jewelry.",
+    "other": "I counted {n} {item} hanging on {owner}'s {container}.",
+    "detour": "The market's indoors this weekend.",
+    "question": "How many {item} is the {container} built to display at once?",
+    "explicit": "How many {item} is {owner}'s {container} built to display at once?",
+    "follow": "Can you tell me whose stand you mean?",
+    "reply": "It belongs to {owner}.",
+    "invalid": "I forget who owns it."
+  }
+]

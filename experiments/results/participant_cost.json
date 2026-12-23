@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "alignment": {
+      "active_gates": 226,
+      "cached_mismatches": 0,
+      "effective_mismatches": 0,
+      "inputs": 96,
+      "max_error": 7.62939453125e-06,
+      "panel_mismatches": 0,
+      "raw_mismatches": 0,
+      "retries": 0,
+      "unseeded_mismatches": 4
+    },
+    "direction": {
+      "active_gates": 288,
+      "cached_mismatches": 0,
+      "effective_mismatches": 0,
+      "inputs": 96,
+      "max_error": 5.7220458984375e-06,
+      "panel_mismatches": 0,
+      "raw_mismatches": 0,
+      "retries": 0,
+      "unseeded_mismatches": 1
+    },
+    "linked": {
+      "active_gates": 77,
+      "cached_mismatches": 0,
+      "effective_mismatches": 0,
+      "inputs": 239,
+      "max_error": 1.1444091796875e-05,
+      "panel_mismatches": 0,
+      "raw_mismatches": 0,
+      "retries": 0,
+      "unseeded_mismatches": 12
+    },
+    "participant": {
+      "active_gates": 208,
+      "cached_mismatches": 0,
+      "effective_mismatches": 0,
+      "inputs": 96,
+      "max_error": 9.5367431640625e-06,
+      "panel_mismatches": 0,
+      "raw_mismatches": 0,
+      "retries": 0,
+      "unseeded_mismatches": 16
+    }
+  },
+  "ms": {
+    "cached": {
+      "median": 1.5267,
+      "n": 1581,
+      "p95": 1.8825
+    },
+    "full": {
+      "median": 2.6727,
+      "n": 1581,
+      "p95": 3.0982
+    },
+    "rust": {
+      "median": 0.2545,
+      "n": 1581,
+      "p95": 0.2736
+    }
+  },
+  "native_calls": 1581,
+  "provenance": {
+    "binary": "35d347ad98a0a5c3bb78507816113df788e3423e8c04773e20b39b90d40cf587",
+    "pin": "b7b84f0f530368c383c6c8da3f2e2fa0a5c326a9b61bcc9eb47871ab5a19bafd",
+    "sources": {
+      "concepts.py": "9f4facd205352f2dc59646d4abafddfedbf1432b78270f167b86a80a4ce01ddc",
+      "expression_engine.py": "c59c643bb2c5e29ef2d3a5bac7c0128f27f185d551e8314f5be5b48396eb5ad5",
+      "external_rates.py": "9d750d7adab89ee35b4488169968246987613801bbe6a16c4d58a8a1ec254ba9",
+      "owned.py": "c131377a259d7f96f1b80ca581fb2f301e275108a1daa539b5afacada90e2ebf",
+      "participant_lexicon.py": "c88ab1260f784ad0fb76b5350130d5cae2027f85f7cdbcfd1f8a0aca9129cf6a",
+      "participant_native.py": "7ec3a3959d146aed10b4e76aaf9faca7187b93e3f91d05a28091814c15449c78",
+      "participant_parity.py": "9c91d40b0e30cb721fb397a5071a90ea65ce3a92ba269b72c0d9af471e7d7028",
+      "participant_reader.py": "97c7e6dff8c9d6b5e458837f33eeb1468af78a00bf4b0a0a2f6872e03665dc99",
+      "relation_types.py": "93aaa723cfcfba5f5140138f3852ab987e5b9d05b88b4caa164af6fff71d7455",
+      "rust_executor/src/lib.rs": "ba1bae5a679b4b91432819e2b5ec2449dab21820832008eb00cef9b50cdb9d06",
+      "rust_executor/src/participant.rs": "af4b8948b232a78e480dc2b42452ad310cfcfd1fb80dbbd77871f25739cea368"
+    },
+    "version": 1,
+    "wordnet": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
+  },
+  "python": "3.13.12",
+  "retries": 0,
+  "setup_ms": {
+    "cached": 3.2473,
+    "load": 386.2197,
+    "rust": 11.4524
+  },
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}
