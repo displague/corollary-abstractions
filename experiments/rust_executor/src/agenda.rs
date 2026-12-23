@@ -254,6 +254,7 @@ impl<'a> Inquiry<'a> {
                 let r = plan.reports[i];
                 if request.missing[i]
                     && let Some(e) = returned[i]
+                    && !self.trace.iter().any(|t| t.returned[i] == Some(e))
                     && e.report == r.source
                     && e.citation
                         .text(self.history)

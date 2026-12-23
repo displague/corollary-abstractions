@@ -6347,8 +6347,9 @@ release revision and in both orders before considering adoption.
 **Measured, still open.** [Full discovery timing](adr/0179-discovery-intervals.md)
 put roughly 155 minutes in the WRITE interval. About 47 minutes
 already elapsed before WRITE. Repeat guarded checks on the actual
-cut in both orders, profile the census and analogy setup and
-compare isolated module groups. Preserve the original failure
+cut in both orders and compare isolated module groups. [Fixture
+timings](adr/0184-fixture-costs.md) found that the two independent
+census processes alone took 113.819 s. Keep both. Preserve the original failure
 case and check cost through verified publication.
 
 ### Shared Rust clients (ADR 0181, partial)
@@ -6366,6 +6367,8 @@ ask when two live assignments differ and resume on a validated
 withdrawal. The [frozen English trial](adr/0183-source-scope.md)
 is complete. The linear comparison was more often right, but it
 missed four of eight genuine disputes. Protect the two-reader
-keys. Check owner swaps, date changes and order collisions.
-Compare priorities over the same proposals and evidence budget.
-Only an actual verified source can settle a pending branch.
+keys. [The agenda](adr/0185-scope-agenda.md) kept all three
+plans, but neural and linear rankings lost all twelve reversals.
+Use ordered references and exact numeric comparison. Test how the
+reader picks the relevant fields and relation separately. Require
+the actual evidence before closing a branch.

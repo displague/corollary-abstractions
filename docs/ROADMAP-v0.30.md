@@ -263,3 +263,10 @@ silently picked a side in two genuine disputes. With supplied
 boundaries the neural reader got 13/24 fresh pairs and the linear
 comparison 16. Test which evidence to look for first without
 letting a priority score establish a fact.
+
+**Search implemented, ranking failed on reversals.** [ADR 0185](adr/0185-scope-agenda.md)
+uses a bounded Rust inquiry and an independent evidence verifier.
+All five orders missed all twelve complete contrasts at rank one.
+Keep source positions and numeric fields before interpreting a rule.
+[The fixture audit](adr/0184-fixture-costs.md) recovered all 44
+release outcomes. Time retrieval against the unchanged baseline.

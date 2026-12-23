@@ -8225,3 +8225,17 @@ independent keys agreed on every case. Four previously needless
 questions disappeared on an opened panel, but two actual disputes
 would get an unjustified answer. No release, ordinary chat change
 or external LLM use. Both trials are in `evaluate.py`.
+
+### Scope priorities and the release fixture audit
+
+[The new challenge](../docs/adr/0185-scope-agenda.md) changed
+word order or numbers to change the governing report. Both learned
+means gave identical scores within every contrast. Out of 24 rows
+neural got 7 first and 15 within two, linear 5 and 12. All five
+methods got zero of twelve complete contrasts on their first choice.
+Source tokens preserved all twelve distinctions. Keep the ranking
+experiment separate from typed verification.
+
+[Two release modules](../docs/adr/0184-fixture-costs.md) reproduced
+44 passes in 540.760 s through exit. One live analogy baseline case
+took 184.884 s. Repeated census processes took 113.819 s.

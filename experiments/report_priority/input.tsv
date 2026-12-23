@@ -1,0 +1,24 @@
+Rina is assigned the van. The dispatch rule gives Rina priority over Omar.	Omar is assigned the van.
+Rina is assigned the van. The dispatch rule gives Omar priority over Rina.	Omar is assigned the van.
+The new roster assigns the desk to Nora. It cancels prior desk entries and retains prior locker entries.	The prior roster assigns the same desk to Hadi.
+The new roster assigns the desk to Nora. It cancels prior locker entries and retains prior desk entries.	The prior roster assigns the same desk to Hadi.
+The field log assigns the crane to Davi.	The service bulletin assigns the crane to Luan. In conflicts the bulletin yields to the log.
+The field log assigns the crane to Davi.	The service bulletin assigns the crane to Luan. In conflicts the log yields to the bulletin.
+The morning sheet assigns the window seat to Sela.	The evening sheet assigns the window seat to Finn. The directive preserves morning seat entries and cancels morning berth entries.
+The morning sheet assigns the window seat to Sela.	The evening sheet assigns the window seat to Finn. The directive preserves morning berth entries and cancels morning seat entries.
+The blue tag assigns Erin the sampler. When tags disagree, the red tag defers to the blue tag.	The red tag assigns the sampler to Tomas.
+The blue tag assigns Erin the sampler. When tags disagree, the blue tag defers to the red tag.	The red tag assigns the sampler to Tomas.
+The standing rota assigns Jae to the help desk.	The amended rota assigns Lila to the help desk. The amendment voids standing desk shifts but leaves standing dock shifts in force.
+The standing rota assigns Jae to the help desk.	The amended rota assigns Lila to the help desk. The amendment voids standing dock shifts but leaves standing desk shifts in force.
+Revision 7 assigns the loading ramp to Cal. The higher revision number governs.	Revision 5 assigns the loading ramp to Anya.
+Revision 3 assigns the loading ramp to Cal. The higher revision number governs.	Revision 5 assigns the loading ramp to Anya.
+Priority 8 gives the parking bay to Mina. Larger priority numbers govern, and equal priorities require joint review.	Priority 6 gives the parking bay to Leon.
+Priority 6 gives the parking bay to Mina. Larger priority numbers govern, and equal priorities require joint review.	Priority 6 gives the parking bay to Leon.
+Today is day 12. The permit assigns the gate to Ivo through day 11 inclusive.	The permit assigning the gate to Jo is valid from day 10 through day 20 inclusive.
+Today is day 12. The permit assigns the gate to Ivo through day 12 inclusive.	The permit assigning the gate to Jo is valid from day 10 through day 20 inclusive.
+Ticket 47 assigns the forklift to Pia.	Ticket 28 assigns the forklift to Wes. It cancels ticket 42 and leaves every other ticket in force.
+Ticket 47 assigns the forklift to Pia.	Ticket 28 assigns the forklift to Wes. It cancels ticket 47 and leaves every other ticket in force.
+The release policy awards the kit to the claimant whose logged request came first. Nel is assigned the kit based on a logged request at 09:40.	Vera is assigned the kit based on a logged request at 09:30.
+The release policy awards the kit to the claimant whose logged request came first. Nel is assigned the kit based on a logged request at 09:20.	Vera is assigned the kit based on a logged request at 09:30.
+Bram is assigned the cabinet under directive 19. Directives with matching identifiers require reconciliation, and otherwise the higher identifier controls.	Daria is assigned the cabinet under directive 21.
+Bram is assigned the cabinet under directive 19. Directives with matching identifiers require reconciliation, and otherwise the higher identifier controls.	Daria is assigned the cabinet under directive 19.

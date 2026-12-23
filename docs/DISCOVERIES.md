@@ -3769,3 +3769,13 @@ linear reader asked just one but resolved four disputed cases
 without evidence against three for the neural one. Swapping
 entire reports tests position bias. It leaves who did what
 inside a report untested.
+
+### An exact collision before reasoning
+
+Changing “Rina priority over Omar” to “Omar priority over Rina”
+switched the correct source. The probabilities stayed identical.
+[All twelve changes](adr/0185-scope-agenda.md) had that property.
+A larger search budget retained more alternatives without making
+the ranking informative. Keep the order, numbers and repeated
+identities. The [fixture timings](adr/0184-fixture-costs.md) also
+separate a one-minute analogy setup from the longer baseline case.

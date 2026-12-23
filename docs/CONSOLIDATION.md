@@ -104,3 +104,14 @@ client reproduces all digests, comparison order and failure modes.
 No lost, retired or newly activated ordinary-chat capability.
 The [timings](adr/0183-source-scope.md#reproduction-and-cost)
 describe this offline experiment.
+
+## Search priorities
+
+[The scope agenda](adr/0185-scope-agenda.md) takes the tree to
+68 Rust files / 19,333 lines including all new client tests.
+Recount took 2.747 s locally. Python stayed at 1,404 / 337,951
+with the same five partitions and dependency estimates as the
+report interpretation cycle. No change in the ordinary support
+matrix, coverage or known losses. First rank failed every full
+contrast. Keep both the typed frontier and ordered token addresses.
+Run time and memory refer to the agenda client alone.

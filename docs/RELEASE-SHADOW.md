@@ -397,3 +397,9 @@ all 417 module fingerprints. From corrected launch to verified
 download took 12,266.004 seconds. The interval before the first
 visible WRITE test was about 47 minutes. Measure class setup
 across isolated module groups alongside guarded WRITE.
+
+[Isolated module costs](adr/0184-fixture-costs.md) on the release
+tree preserved all 44 ordered outcomes. Corpus analogy took 307.082 s
+through exit, handles census 233.678 s. Compare changes to the
+baseline inside the first module before touching independent
+regeneration or the release process.
