@@ -11,6 +11,14 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Most savings occurred on the first layer
+
+Guarded per-corpus reuse cut elapsed time for the
+[same four WRITE methods](adr/0156-fixture-reuse.md) by 78.7%.
+Five whole-load hits on top of it avoided 137
+per-corpus visits but gave no convincing further time reduction.
+The first full parse dominates this selected workload.
+
 ## December 23, 2026 UTC — Three control pairs have equal bytes
 
 The [post-freeze roster](adr/0154-asset-inventory.md) has 277 paths

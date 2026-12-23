@@ -1,0 +1,567 @@
+{
+  "guarded": {
+    "tip": "1a3eed7",
+    "full_stream_sha256": "833ce086a495c895ac06fbef927d3ddfaa5915dd30e3f4c00fa3966f58d9bf6c",
+    "forward_sha256": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+    "reverse_sha256": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061",
+    "mode": "guarded",
+    "verdict": "matched",
+    "tests": [
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt",
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back"
+    ],
+    "trace": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "load",
+        "report"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return",
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ]
+    },
+    "report_hashes": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ]
+    },
+    "receipts": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        {
+          "name": "5297cd9b4fe948ca1cc5b0311d3efb71a45ebe3f6ef6f1c2c3846f762617007f",
+          "accepted": false,
+          "payload": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194",
+          "injected": false,
+          "raised": null,
+          "readback": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194"
+        }
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [
+        {
+          "name": "e88feb021388743a698548fd76ce8be3480a1ec0e1663117cd9d3942d95f0980",
+          "accepted": false,
+          "payload": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af",
+          "injected": false,
+          "raised": null,
+          "readback": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af"
+        }
+      ],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        {
+          "name": "9ca6d1aca76a4181870d980177547f43718b6a0923cc4abf16ec4e534b006c46",
+          "accepted": false,
+          "payload": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071",
+          "injected": true,
+          "raised": null,
+          "readback": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
+        },
+        {
+          "name": "2ee4d0f613b7d993028354170e336132ad721aea9988ce236a3d3d4f29fd49eb",
+          "accepted": true,
+          "payload": "d40f3ca2224c191ca979b9e7940fc68ee086fe10b2b877264c3685fdc97f0b9c",
+          "injected": true,
+          "raised": "OSError",
+          "readback": null
+        }
+      ]
+    },
+    "loads": [
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+        "load_s": 56.879949,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 0.205732,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 0.175848,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.205466,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.175408,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.671791,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.177141,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      }
+    ],
+    "class_digest_checks": 6,
+    "calls": {
+      "parsed": 30,
+      "reused": 162
+    },
+    "whole_calls": {},
+    "elapsed_s": 92.241396,
+    "cpu_s": 68.21875,
+    "total_load_s": 58.491335,
+    "peak_mib": 532.7,
+    "read_write_bytes": [
+      3960907737,
+      471597054
+    ]
+  },
+  "whole": {
+    "tip": "1a3eed7",
+    "full_stream_sha256": "833ce086a495c895ac06fbef927d3ddfaa5915dd30e3f4c00fa3966f58d9bf6c",
+    "forward_sha256": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+    "reverse_sha256": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061",
+    "mode": "whole",
+    "verdict": "matched",
+    "tests": [
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt",
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back"
+    ],
+    "trace": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "load",
+        "report"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return",
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ]
+    },
+    "report_hashes": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ]
+    },
+    "receipts": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        {
+          "name": "5297cd9b4fe948ca1cc5b0311d3efb71a45ebe3f6ef6f1c2c3846f762617007f",
+          "accepted": false,
+          "payload": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194",
+          "injected": false,
+          "raised": null,
+          "readback": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194"
+        }
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [
+        {
+          "name": "e88feb021388743a698548fd76ce8be3480a1ec0e1663117cd9d3942d95f0980",
+          "accepted": false,
+          "payload": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af",
+          "injected": false,
+          "raised": null,
+          "readback": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af"
+        }
+      ],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        {
+          "name": "9ca6d1aca76a4181870d980177547f43718b6a0923cc4abf16ec4e534b006c46",
+          "accepted": false,
+          "payload": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071",
+          "injected": true,
+          "raised": null,
+          "readback": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
+        },
+        {
+          "name": "2ee4d0f613b7d993028354170e336132ad721aea9988ce236a3d3d4f29fd49eb",
+          "accepted": true,
+          "payload": "d40f3ca2224c191ca979b9e7940fc68ee086fe10b2b877264c3685fdc97f0b9c",
+          "injected": true,
+          "raised": "OSError",
+          "readback": null
+        }
+      ]
+    },
+    "loads": [
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+        "load_s": 56.911628,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": "miss",
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 0.176108,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": "hit",
+        "origin": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated"
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 0.33278,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": "miss",
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.175501,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": "hit",
+        "origin": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated"
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.174597,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": "hit",
+        "origin": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes"
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.594617,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": "hit",
+        "origin": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated"
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 0.170694,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": "hit",
+        "origin": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes"
+      }
+    ],
+    "class_digest_checks": 6,
+    "calls": {
+      "parsed": 28,
+      "reused": 27
+    },
+    "whole_calls": {
+      "miss": 2,
+      "hit": 5
+    },
+    "elapsed_s": 91.965118,
+    "cpu_s": 69.6875,
+    "total_load_s": 58.535925,
+    "peak_mib": 634.3,
+    "read_write_bytes": [
+      3960907737,
+      471597054
+    ]
+  },
+  "comparison": {
+    "cross_method_hits": 5,
+    "load_reduction": -0.0007623351390424471,
+    "elapsed_reduction": 0.0029951628225574067
+  },
+  "invalid_guarded_attempt": {
+    "reason": "class tearDownClass integrity failure during probe edits",
+    "load_s": [
+      55.834,
+      0.208,
+      0.174,
+      0.204,
+      0.173,
+      0.532,
+      0.177
+    ]
+  },
+  "controls": {
+    "passed": 5,
+    "failed": 0
+  },
+  "ordinary": {
+    "tip": "1a3eed7",
+    "full_stream_sha256": "833ce086a495c895ac06fbef927d3ddfaa5915dd30e3f4c00fa3966f58d9bf6c",
+    "forward_sha256": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+    "reverse_sha256": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061",
+    "mode": "ordinary",
+    "verdict": "matched",
+    "tests": [
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt",
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back"
+    ],
+    "trace": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "load",
+        "report"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return",
+        "delta",
+        "load",
+        "report",
+        "load",
+        "report",
+        "return"
+      ]
+    },
+    "report_hashes": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57"
+      ],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c",
+        "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+        "43f43d8df3c691c7a2560330b5d6543ccc7e36b1f775fe22bdda4d446fc1e68c"
+      ]
+    },
+    "receipts": {
+      "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated": [],
+      "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes": [
+        {
+          "name": "5297cd9b4fe948ca1cc5b0311d3efb71a45ebe3f6ef6f1c2c3846f762617007f",
+          "accepted": false,
+          "payload": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194",
+          "injected": false,
+          "raised": null,
+          "readback": "86d1991877b324ea9d3ad29349c5448597f07d7baf41203cb91236bea2c16194"
+        }
+      ],
+      "test_write_stage.RegenerationConfinementTests.test_seed_writing_malformed_json_is_refused_with_a_receipt": [
+        {
+          "name": "e88feb021388743a698548fd76ce8be3480a1ec0e1663117cd9d3942d95f0980",
+          "accepted": false,
+          "payload": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af",
+          "injected": false,
+          "raised": null,
+          "readback": "b55e5182f3a60048f9b73b002546e3f24a832a1a797492455caacbf199b4a5af"
+        }
+      ],
+      "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back": [
+        {
+          "name": "9ca6d1aca76a4181870d980177547f43718b6a0923cc4abf16ec4e534b006c46",
+          "accepted": false,
+          "payload": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071",
+          "injected": true,
+          "raised": null,
+          "readback": "ba222cb016c4c23ff67cda5a0530012121dc341320995df968f95a451d147071"
+        },
+        {
+          "name": "2ee4d0f613b7d993028354170e336132ad721aea9988ce236a3d3d4f29fd49eb",
+          "accepted": true,
+          "payload": "d40f3ca2224c191ca979b9e7940fc68ee086fe10b2b877264c3685fdc97f0b9c",
+          "injected": true,
+          "raised": "OSError",
+          "readback": null
+        }
+      ]
+    },
+    "loads": [
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_every_matcher_summary_key_is_gated",
+        "load_s": 55.853125,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 55.838924,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.ValidationAndDeltaTests.test_wrong_matcher_delta_is_refused_though_everything_else_passes",
+        "load_s": 59.157754,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 57.651568,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 57.239039,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 57.567499,
+        "nodes": 12777,
+        "problems": 0,
+        "parsed_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+        "event": null,
+        "origin": null
+      },
+      {
+        "method": "test_write_stage.AcceptedWriteApplicationTests.test_receipt_failure_rolls_the_application_back",
+        "load_s": 56.606935,
+        "nodes": 12778,
+        "problems": 0,
+        "parsed_sha256": "d9ca8899a1f758050a1cfd7efb1f0e665de1e17349959be4b4e4604026d19270",
+        "event": null,
+        "origin": null
+      }
+    ],
+    "class_digest_checks": 6,
+    "calls": {
+      "full_loads": 7
+    },
+    "whole_calls": {},
+    "elapsed_s": 433.638889,
+    "cpu_s": 404.484375,
+    "total_load_s": 399.914844,
+    "peak_mib": 419.4,
+    "read_write_bytes": [
+      3961031193,
+      471597060
+    ]
+  },
+  "ordinary_to_guarded": {
+    "cross_method_hits": 0,
+    "load_reduction": 0.8537405253204355,
+    "elapsed_reduction": 0.7872852312376439
+  }
+}

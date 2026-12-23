@@ -26,11 +26,12 @@ or commit history. Each item names the evidence that motivated it.
   interface boundary next. Keep unit errors and wrong intermediate
   writes visible even on histories without a final answer.
 
-- **PARTIAL — reduce verification cost.** [Both shape trials](SHAPE-REUSE.md)
-  missed their timing goals. Compare eliminating repeated full
-  loads across isolated fixtures with the original negative cases,
-  including changed settings, corrupt inputs and failed writes.
-  Preserve the complete release gate and publication clock.
+- **PARTIAL — reduce verification cost.** [Four original methods](adr/0156-fixture-reuse.md)
+  took 433.64 s ordinarily and 92.24 s with guarded per-corpus
+  reuse. Caching whole results on top saved just 0.30% and used
+  another 101.6 MiB. Compare the existing guarded path across the
+  full suite against one ordinary run on the same revision, track
+  non-WRITE costs and retain the publication clock and release gate.
 
 - **OPEN — distinguish the participant from the observer.**
   In the [independent replication](../experiments/REPEATED-ACTIONS.md)

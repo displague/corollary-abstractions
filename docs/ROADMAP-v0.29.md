@@ -370,6 +370,11 @@ can establish receipt or authorize an action.
 
 ## 5. Shorten the release interval
 
+**MEASURED.** The [guarded worker](adr/0156-fixture-reuse.md)
+cut four real WRITE tests from 433.64 to 92.24 seconds. A second
+whole-load cache took 91.97 seconds and more memory. Keep the
+single guarded worker for wider comparisons. Preserve full discovery.
+
 **SHIPPED for local preflight.** [The asset verifier](adr/0154-asset-inventory.md)
 matched 277 post-freeze files in two installations. Both local
 ZIPs were byte-identical. Keep the same full publication checks.

@@ -1,5 +1,10 @@
 # v0.29 in development
 
+On [four real WRITE methods](../docs/adr/0156-fixture-reuse.md),
+ordinary, guarded and whole-load replays matched all seven
+loads and reports. Times were 433.64, 92.24 and 91.97 seconds.
+The whole-load cache missed both speed predictions.
+
 The [post-freeze inventory](../docs/adr/0154-asset-inventory.md)
 matched all 277 files to training evidence. Two local builds and
 readbacks took 0.810 and 0.795 s. Both returned the same 16,571,125
