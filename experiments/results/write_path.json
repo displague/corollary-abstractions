@@ -1,0 +1,73 @@
+{
+  "cases": 6,
+  "comparisons": {
+    "order_a": {
+      "candidate_fields": {},
+      "changed": 0,
+      "names": 0,
+      "payloads": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt_fields": {},
+      "same_positions_as_saved": false
+    },
+    "order_b": {
+      "candidate_fields": {},
+      "changed": 0,
+      "names": 0,
+      "payloads": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt_fields": {},
+      "same_positions_as_saved": false
+    },
+    "path_forward": {
+      "candidate_fields": {
+        "corpus": 1,
+        "seed_source_sha256": 6
+      },
+      "changed": 6,
+      "names": 6,
+      "payloads": 6,
+      "positions_sha256": "0cf61455026741846b461868d71f43f989bfecdcf870daf618066ebbeb2d9e6e",
+      "receipt_fields": {
+        "checks": 1,
+        "record_id": 6,
+        "refusal": 1
+      },
+      "same_positions_as_saved": true
+    },
+    "path_reverse": {
+      "candidate_fields": {
+        "corpus": 1,
+        "seed_source_sha256": 6
+      },
+      "changed": 6,
+      "names": 6,
+      "payloads": 6,
+      "positions_sha256": "0cf61455026741846b461868d71f43f989bfecdcf870daf618066ebbeb2d9e6e",
+      "receipt_fields": {
+        "checks": 1,
+        "record_id": 6,
+        "refusal": 1
+      },
+      "same_positions_as_saved": true
+    }
+  },
+  "logs": {
+    "forward": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+    "reverse": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061"
+  },
+  "matcher_calls": 0,
+  "readbacks": 28,
+  "relative_matches_saved": 4,
+  "roster_sha256": "aee178869f8ba54a1bf233852c6726f5e5b2584e829e5d1719363e9284cf2c79",
+  "run_seconds": {
+    "a_forward": 19.448,
+    "a_reverse": 15.03,
+    "b_forward": 17.425,
+    "b_reverse": 17.232
+  },
+  "seconds": 69.201,
+  "successes": 24,
+  "tip": "af95758cddb836f1e73bc69d7d61af9f08523c2f",
+  "verdict": "observed"
+}
