@@ -2,9 +2,8 @@
 from collections import Counter
 import json
 import statistics
-import subprocess
 import os
-from time import perf_counter
+import native_measurement
 
 import lesson_evidence as oracle
 import lesson_grades as grades
@@ -93,25 +92,6 @@ def reviews():
     return data
 
 
-def peak_bytes(proc):
-    """Peak working set of this worker only. Leave unavailable OS counters null."""
-    if os.name != "nt":
-        return None
-    import ctypes as c
-    from ctypes import wintypes as w
-
-    class Memory(c.Structure):
-        _fields_ = [("size", w.DWORD), ("faults", w.DWORD),
-                    ("peak", c.c_size_t), ("others", c.c_size_t * 7)]
-
-    counters = Memory()
-    query = c.windll.psapi.GetProcessMemoryInfo
-    query.argtypes = [w.HANDLE, c.POINTER(Memory), w.DWORD]
-    if not query(int(proc._handle), c.byref(counters), c.sizeof(counters)):
-        raise c.WinError()
-    return counters.peak
-
-
 def replay(histories):
     """Only raw turns through the question enter the Rust process."""
     if any(not h or h[-1] != "Why?" or any(c in x for x in h for c in "\t\r\n") for h in histories):
@@ -119,18 +99,7 @@ def replay(histories):
     wire = "".join("\t".join(h[:-1])+"\n" for h in histories).encode()
     exe = "lesson_reasoning.exe" if os.name == "nt" else "lesson_reasoning"
     binary = originals.HERE/"rust_executor/target/release"/exe
-    start = perf_counter()
-    with subprocess.Popen([str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-        try:
-            raw, _ = proc.communicate(input=wire, timeout=30)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.communicate()
-            raise
-        elapsed = perf_counter()-start
-        if proc.returncode:
-            raise ValueError("native lesson failure")
-        peak = peak_bytes(proc)
+    raw, elapsed, peak = native_measurement.execute(binary, wire)
     outputs = [json.loads(line) for line in raw.splitlines()]
     if len(outputs) != len(histories):
         raise ValueError("lost native reply")

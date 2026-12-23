@@ -8086,3 +8086,8 @@ later abstained. See the [full record](results/lesson_diagnostic.json).
 
 Both got 140/160 on open lessons with no extra numbers. A separate reviewer accepted 140 explanations. Only eight unresolved histories prompted a request for the right alias. No explained group passed.
 [Evidence](../docs/adr/0168-disputed-bindings.md)
+
+### A third of nonempty agreements fail (ADR 0169)
+
+The six-way retrospective ceiling reached 1,037 hits. On the same inputs 429 of 1,299 agreements including singletons were wrong. Reconsidering with no new evidence changed zero.
+[Evidence](../docs/adr/0169-historical-agreement.md)

@@ -6265,3 +6265,8 @@ as independent replay targets. See [the audit](adr/0166-lesson-use.md).
 
 Open. Check signed quantities, lexical opposition, non-assertions and swapped links. Require source-addressed independent evidence of a disputed attachment. Test owner-specific clarifications. Measure against immediate order with the identical extraction.
 [Evidence](adr/0168-disputed-bindings.md)
+
+### Recover pre-action alternatives (ADR 0169)
+
+Open. Keep the scope quorum as a proposer and preserve the ordered request suppression. Replay early plans, typed refusals and operation addresses on fresh contrasts before attempting an activation. Keep open quorum withheld.
+[Evidence](adr/0169-historical-agreement.md)

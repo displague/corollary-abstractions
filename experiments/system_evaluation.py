@@ -349,7 +349,12 @@ def main():
     report = saved(assignments=True) if args.saved else measure(args.reverse, assignments=True)
     # Preserve the original assembly digest and fixed historical replay order.
     import contender_replay
-    prior = contender_replay.saved() if args.saved else contender_replay.measure()
+    import historical_agreement
+    if args.saved:
+        prior, history = contender_replay.saved(), historical_agreement.saved()
+    else:
+        prior, history = historical_agreement.measure()
+    report["historical_agreement"] = history
     report["prior_contender"] = prior
     import lesson_replay
     report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
@@ -368,3 +373,4 @@ def main():
               f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')
         lesson_replay.display(report["lessons"])
         lesson_decisions.display(report["decisions"])
+        historical_agreement.display(history)

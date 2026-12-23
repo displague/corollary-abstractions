@@ -7,6 +7,11 @@ Build the [shared Rust adjudicator](OPERATING-PLAN.md) first.
 Use the lesson histories for its first workload. Preserve the v0.28
 composition as a fixed contender. Keep one [chat](../chat.py) and
 one [evaluation](../evaluate.py).
+
+**Historical replay complete.** [Six configurations](adr/0169-historical-agreement.md)
+now have independent receipts and frozen typed answers. Even six
+matching answers gave ten wrong language results. Restore the
+alternatives suppressed before selecting an action.
 The unit of progress is a conversation a person can finish.
 Start at [the evidence](CAPABILITIES.md). Of 1,250 public language
 questions the default got 17 right, the composed experiment 328

@@ -3662,3 +3662,8 @@ labels recur in later observations. Keep the text and its offsets.
 
 With sorted occurrences and absolute distances, monotone alignment always minimizes the total. A heuristic that checks disjoint local groups cannot select a crossing. Keep positional controls even after a 140-answer gain.
 [Evidence](adr/0168-disputed-bindings.md)
+
+### Related outputs share failure modes (ADR 0169)
+
+Ten wrong answers survived six-way agreement on 174 public language rows. More related votes cannot establish a premise. The masked proposals have to be examined earlier.
+[Evidence](adr/0169-historical-agreement.md)
