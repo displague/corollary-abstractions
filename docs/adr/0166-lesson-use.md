@@ -1,0 +1,120 @@
+# 0166. Which definition did the answer use?
+
+## Diagnostic registration before authoring, at 92619e7
+
+[The design](../DESIGN-did-the-lesson-matter.md) defines two
+populations. This registration opens **only the first**. Establish
+the source, information ceilings, cheap controls and original
+assemblies before proposing a successor. Preserve the acquisition
+order and record any construction repairs. No training, new chat
+dependencies, deployment or promotion. If construction fails,
+report the failed gate separately from scores.
+
+### First freeze
+
+Two independent machine writers, with separate sessions and no
+access to solutions, each prepare four different everyday
+situations. Call these A and B for authorship only. Within each
+writer the situations cover the ordered bits 00, 01, 10, 11
+exactly once, in that order. The first bit is which of two named
+people gets alias zero. The second is which mark is on the
+first listed amount. In mapping A alias index equals mark index.
+In mapping B they are opposite. The direct assignment names marks
+under A. These four situations can have different words, amounts,
+rates and names. The counterfactual within a situation is the mapping.
+The crossing guarantees coverage across situations, not isolation
+of a single cause across writers.
+
+Commit each source world, both questions and the implied answers
+under the two mappings before soliciting the teaching turns.
+Require two distinct invented aliases and two named, distinguishable
+marks. Both pairs consist of single lowercase alphabetic words.
+Both people, quantities, units, marks and aliases have distinct
+addresses. Use one-token names and units. Spell quantities with
+unsigned positive decimal digits. All four given numbers differ.
+Require two different integer answers distinct from all inputs.
+Use exactly the spelling and case of the name in each question. Confirm distinct names and aliases across
+all eight situations. Exclude the worked example. Keep every claim
+in one chat with at most 56 word or decimal runs and 1,600 code
+points per message. Grade source references against character
+offsets in the literal messages.
+
+### Second freeze
+
+Only after the first commit, collect one teaching turn with two
+clauses, the same mappings with the clauses reversed, swapped
+meanings in both orders, and a matched irrelevant lesson. Require
+a matching case-folded bag of word and decimal runs for each
+relevant teaching turn and the same length in tokens for filler.
+No numbers in the lessons. No teaching of quantities, owners or
+either unit. Filler must teach two other aliases and use no mark
+from that situation. Use absent, filler, A, reordered A, B and
+reordered B as the six variants. For each of four situations per
+writer, run both people and both assignment wordings. Append
+“Why?” to every history. The common suffix contains the rate, the
+marked amounts, assignment and question in separate turns before
+“Why?”. Total 192 histories with 1,120 user messages.
+
+Freeze inputs and shuffle whole histories by ascending SHA-256
+of the UTF-8 string `lesson-0166/` followed by the zero-based
+canonical row in decimal. Canonical order is writer A then B,
+the four situations, person zero then one, alias then direct,
+and the six variants above changing fastest. Reversing this list
+must preserve outcomes. No IDs, keys, family information, supplied
+roles or examples are passed to a chat worker.
+
+A different reader labels original texts in shuffled order,
+without any source or candidate solution. Check each label against
+the world's implications. Keep expected labels outside the
+worker. Seal before capture and open for scoring only after
+capture. Disagreement blocks the affected construction. A human
+replication remains untested. Missing or duplicate histories,
+ties, alternative assignments, a changed question or a changed
+per-turn multiset among the four relevant lessons refuse the set.
+Keep label derivation and checking independent.
+
+### Controls and predictions
+
+Reuse all 22 configurations from [the prior comparison](../CAPABILITIES.md#replay)
+at 591f721. Publish the locked inputs, schedule, controls, assembly
+hashes and any unavailable traces. Earlier replies lack enough
+state to establish a complete explanation. Record their decisions
+as a baseline and withhold credit for unobserved internals.
+Run the registered graph rival on words and digit runs split
+within turns at commas and sentence punctuation. Edges are
+undirected and add positive token distance up to three. If
+several shortest paths land on one literal, it remains eligible.
+Withhold on a tie between distinct literals. Treat the first message
+with exactly two decimal runs as the rate. Exclude its literals
+from the amount choices. Withhold without a rate. Assume its first
+number is the divisor and its second the output. Use the immediately
+following word for the output unit. Compare the first or last
+remaining literal, the correspondingly positioned amount for
+the queried person's order in the assignment, nearest person,
+constant withholding and optimistic equality under per-turn
+bags. For both person controls use as names the first two
+distinct title-case alphabetic runs in the assignment that also
+occur in the respective target questions, supplied to the controls
+as a pair of names without links. Give the controls the requested
+name too. Position uses first mention order of those names. Nearest
+uses the uniquely closest remaining literal by absolute word index
+across turns, or withholds on a tie. Neither is an unassisted rival.
+First, last and the graph receive raw messages alone. All literal
+controls use the same rate and unit convention. Report any supplied
+targets, rates or roles separately.
+An exact symbolic join using supplied spans is a ceiling only.
+
+Predict that all 16 alias questions depend on the mapping and
+all 16 direct ones survive it. The 32 absent and filler alias
+questions are unresolved. A method seeing only later messages
+or only per-turn bags cannot solve a complete group. Expect
+the graph to miss at least one decision per writer and no
+frozen assembly to solve a complete group. A lesson-blind control
+solving every required change voids the claim even if preservation
+fails or traces are missing. Include every writer and question. Keep acceptance
+of the right explanation separate from exactly matching the
+answer, unit, inferred assignment and decision to withhold.
+Report coverage, wrong numbers, extra answers on unsupported
+cases, questions, time, memory and missing traces by assembly.
+Any score here stays diagnostic. Collect no fresh holdout until
+the separate successor freeze required by the design.
