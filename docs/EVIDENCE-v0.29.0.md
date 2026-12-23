@@ -1,6 +1,8 @@
 # What v0.29.0 preserves
 
-The release candidate is `8adfd36a391f0f38ec1ce20b295d91e332519735`.
+The tested revision is `8adfd36a391f0f38ec1ce20b295d91e332519735`.
+[Full discovery](../reports/test_gate_v029/runs.md) passed at that revision.
+Subsequent edits in this release record evidence and documentation only.
 The last runtime and reader change is `591f721`. After that came
 the design and release documents and one [test fixture repair](../reports/test_gate_v029/initial.md).
 The [asset guide](CHECKPOINTS-v0.29.0.md) identifies 286 checkpoint
@@ -33,6 +35,8 @@ Each row uses the four public tasks. All six got the same 500
 formal prompts right. Different settings change both how often
 the system answers and how often it is wrong. Each row is a
 whole experiment, never a per-question choice among methods.
+All six are withheld from default chat. The last column explains
+which capabilities each retains for future comparisons.
 
 | Fixed configuration | Correct | Wrong | Unscored | Eligibility |
 |---|---:|---:|---:|---|

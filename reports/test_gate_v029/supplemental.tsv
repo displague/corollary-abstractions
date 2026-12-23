@@ -1,0 +1,64 @@
+identifier	primary_reason	execution	result	supplemental_reason
+tests.test_algorithms_ingest.Regeneration.test_extract_regenerates_when_archive_present	pinned TheAlgorithms files not in archives/	supp-first	skipped	pinned TheAlgorithms files not in archives/
+tests.test_assignment_diagnostic.AssignmentDiagnosticTests.test_optional_replay_after_freezing	requires EWT archive and assignment and expanded checkpoints	supp-first	ok	-
+tests.test_chat_lessons.LessonChat.test_a_taught_verb_cannot_also_be_a_new_plural_label	requires offline lesson and concept checkpoints	supp-first	ok	-
+tests.test_chat_lessons.LessonChat.test_cli_explanations_and_reset	requires offline lesson and concept checkpoints	supp-first	ok	-
+tests.test_chat_lessons.LessonChat.test_default_registrations_reproduce_the_first_conversations	requires offline lesson and concept checkpoints	supp-first	ok	-
+tests.test_chat_lessons.LessonChat.test_prior_glippet_example_survives_opt_in	requires offline lesson and concept checkpoints	supp-first	ok	-
+tests.test_choice_native.ChoiceNativeTests.test_real_build_six_frozen_models_and_local_qualification	Set COROLLARY_TEST_CHOICE_BUILD=1 for a trusted local release build	supp-first	ok	-
+tests.test_claims.OfflineClaimChatTests.test_denial_and_negated_condition_have_different_effects	requires local chat and paired claim checkpoints	supp-first	ok	-
+tests.test_claims.OfflineClaimChatTests.test_dropping_an_unfamiliar_unit_cannot_create_a_numeric_rule	requires local chat and paired claim checkpoints	supp-first	ok	-
+tests.test_claims.OfflineClaimChatTests.test_other_stances_are_recognized_without_a_write	requires local chat and paired claim checkpoints	supp-first	ok	-
+tests.test_claims.OfflineClaimChatTests.test_report_speaker_switches_with_voice_and_does_not_teach	requires local chat and paired claim checkpoints	supp-first	ok	-
+tests.test_concepts.InstalledReplay.test_active_binding_uses_an_unseen_definition_for_real_contents	requires PyTorch and three replay checkpoints	supp-first	ok	-
+tests.test_concepts.InstalledReplay.test_composed_reader_requires_agreement_and_literal_evidence	requires PyTorch and three replay checkpoints	supp-first	ok	-
+tests.test_concepts.InstalledReplay.test_glippet_conversation_without_generation_or_training	requires PyTorch and three replay checkpoints	supp-first	ok	-
+tests.test_decompose_channels.ChannelSplitOverCorpus.test_recursive_channel_is_reachable_at_min_family_one	full-graph min-family-1 is minutes-scale at 12k nodes	supp-first	skipped	full-graph min-family-1 is minutes-scale at 12k nodes
+tests.test_edit_trial.LiveTests.test_registered_fits_correct_only_the_right_owner	requires local edit checkpoints	supp-first	ok	-
+tests.test_external_rates.ModelControls.test_same_question_different_file_no_network	requires source reader checkpoints	supp-first	ok	-
+tests.test_focus.LiveTests.test_frozen_real_reader	local checkpoints	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_a_common_noun_has_human_written_senses	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_a_gloss_is_labelled_as_not_a_corpus_statement	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_ambiguity_is_reported_not_resolved	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_an_unknown_word_is_reported_as_absent	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_every_printed_sentence_is_a_wordnet_string	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_gloss.GlossesAreQuoted.test_provenance_travels_with_the_answer	no WordNet archive (fetch wordnet-2025-json or set COROLLARY_WORDNET)	supp-first	ok	-
+tests.test_introductions.OfflineIntroTests.test_offline_rule_and_changed_inventory	local checkpoints	supp-first	ok	-
+tests.test_legal_roles.LegalRolesTests.test_native_matches_random_conflicts_or_retries	A qualified local native build is required	supp-first	ok	-
+tests.test_limits.LiveTests.test_observation_does_not_teach_but_limit_does	local checkpoints	supp-first	ok	-
+tests.test_natural_chat.ChatTests.test_two_turn_development_dialogues_with_local_weights	run the local chat to train the reader	supp-first	ok	-
+tests.test_object_roles.LearnedObjects.test_incomplete_inventory_leaves_previous_list_intact	local chat weights	supp-first	ok	-
+tests.test_object_roles.LearnedObjects.test_missing_network_cannot_fall_back_to_mention_order	local chat weights	supp-first	ok	-
+tests.test_object_roles.LearnedObjects.test_no_invented_terms_in_checkpoints	local chat weights	supp-first	ok	-
+tests.test_object_roles.LearnedObjects.test_scope_check_does_not_teach_from_approximation	local chat weights	supp-first	ok	-
+tests.test_object_roles.LearnedObjects.test_shuffled_report_and_failed_replacement	local chat weights	supp-first	ok	-
+tests.test_owned.LiveTests.test_two_safnels_no_universal_limit	requires local owner checkpoints	supp-first	ok	-
+tests.test_owner_learning.OwnerLearningTests.test_trained_words_point_into_new_nouns	No local fitted words panel	supp-first	ok	-
+tests.test_participant_native.ParticipantNativeTests.test_real_local_qualification_and_registered_path	Set COROLLARY_TEST_PARTICIPANT_BUILD=1 for a trusted local build	supp-first	ok	-
+tests.test_people_native.PeopleNativeTests.test_all_native_logits_match_including_last_slot_and_padding	Requires a qualified local quantity build	supp-first	ok	-
+tests.test_people_native.PeopleNativeTests.test_ambiguous_or_failed_last_vote_discards_both_earlier_votes	Requires a qualified local quantity build	supp-first	ok	-
+tests.test_people_native.PeopleNativeTests.test_audit_checks_every_score_even_when_action_is_tied	Requires a qualified local quantity build	supp-first	ok	-
+tests.test_people_native.PeopleNativeTests.test_bad_inputs_and_buffer_sizes	Requires a qualified local quantity build	supp-first	ok	-
+tests.test_people_study.NamedHistoryTests.test_equal_budget_and_training_inputs	Offline EWT train required	supp-first	ok	-
+tests.test_people_study.NamedHistoryTests.test_one_assignment_pair_still_collides_after_name_repair	Offline EWT train required	supp-first	ok	-
+tests.test_plans.PlanTests.test_native_retries_ties_and_failures	Qualified Rust required	supp-first	ok	-
+tests.test_portion_evidence.PortionEvidenceTests.test_frozen_panel_rebuild_and_changed_receipt	requires frozen action panel	supp-first	ok	-
+tests.test_portion_loss.PortionLossTests.test_reproduce_with_ordinary_chat	requires local quantity checkpoints, Torch and COROLLARY_SLOW_TESTS=1	supp-first	ok	-
+tests.test_probes.Probes.test_a_definitional_question_reaches_the_dictionary	COROLLARY_WORDNET not set	supp-first	ok	-
+tests.test_program_cases.ProgramCasesTests.test_complete_public_archive	requires local SVAMP and COROLLARY_SLOW_TESTS=1	supp-first	ok	-
+tests.test_quantity_native.QuantityNativeTests.test_approved_local_build_matches_individual_readers	optional native library and three checkpoints required	supp-first	ok	-
+tests.test_query_reader.QueryTests.test_native_when_built_compares_every_logit_and_retries_ties	A qualified local native build is required	supp-first	ok	-
+tests.test_relations.FrozenChatTests.test_conversation_and_history	requires local concept and relationship weights	supp-first	ok	-
+tests.test_relations.FrozenChatTests.test_label_first_and_threshold_reapplication	requires local concept and relationship weights	supp-first	ok	-
+tests.test_report_scope.LiveReports.test_four_distinct_qualified_replies_and_no_changes	requires the local report checkpoints	supp-first	ok	-
+tests.test_report_vocabulary.SuppliedPanel.test_opposite_lessons_flip_only_attitude	requires frozen report panel	supp-first	ok	-
+tests.test_role_derivations.DerivationTests.test_installed_archive	pinned Open English WordNet archive unavailable	supp-first	ok	-
+tests.test_role_failure.RoleFailureTests.test_optional_frozen_replay	requires frozen expanded weights and EWT training archive	supp-first	ok	-
+tests.test_role_mask.RoleMaskTests.test_optional_receipt_replay	requires expanded checkpoints and EWT training archive	supp-first	ok	-
+tests.test_role_score.IndependentRoles.test_public_roster_and_no_public_text_in_report	Optional local SVAMP archive and torch	supp-first	ok	-
+tests.test_scale_chat.ScalingSessionTests.test_local_model_conversation	train or run the demo first	supp-first	ok	-
+tests.test_session_run.TraceAttribution.test_the_committed_artifact_matches_a_fresh_post_process	tracer build directory absent (gitignored)	supp-late	skipped	tracer build directory absent (gitignored)
+tests.test_transliteration.RegisteredRunRefusalTests.test_the_committed_artifact_regenerates	Historical and current sweeps require Git history and COROLLARY_SLOW_TESTS=1	supp-late	ok	-
+tests.test_transliteration.ServedDiffTests.test_it_regenerates_identically	Two historical sweeps require Git history and COROLLARY_SLOW_TESTS=1	supp-late	ok	-
+tests.test_wold_ingest.Regeneration.test_extract_regenerates_byte_for_byte	pinned wold-4.2.zip not fetched	supp-archives	ok	-
+tests.test_wold_ingest.Regeneration.test_reach_regenerates_byte_for_byte	pinned OEWN archive not fetched	supp-archives	ok	-

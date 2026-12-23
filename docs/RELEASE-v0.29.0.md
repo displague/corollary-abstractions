@@ -219,6 +219,25 @@ for the six-file comparison and [the complete setup](CHECKPOINTS-v0.29.0.md#repl
 for live chat histories. The semantic digest is
 `299e454f655ec539739199fa46e815590211c8b0a2fb11ca0c6a26fd63a5262e`.
 
+## Verification and release scope
+
+[Full discovery](../reports/test_gate_v029/runs.md) at
+`8adfd36a391f0f38ec1ce20b295d91e332519735` passed. It ran
+5,254 tests in 12,104.604 seconds, with 5,191 passes, 63 skips
+and no errors or failures. All 63 skips were separately retried.
+[Sixty passed](../reports/test_gate_v029/supplemental.md).
+The other three concern algorithm sources, an exhaustive graph
+check disabled for cost and a missing tracer build. The original
+skips remain in the discovery record.
+
+The tag adds documentation and verification records after that
+tested revision. The [evidence index](EVIDENCE-v0.29.0.md)
+separates six reproducible experiments from the ordinary chat
+default and identifies later Rust and lesson work outside this tag.
+No experimental reader is retired or activated by publication.
+The 5–15 minute target remains open. Discovery alone ran over
+three hours before publication and download checks.
+
 ## Ledger verification
 
 All seven commands under `scripts/` passed again at `8adfd36`.
