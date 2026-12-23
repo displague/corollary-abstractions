@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "body": "We record depth in meters with deeper readings positive. A diver passed the anchor at 18 meters and spotted an eel at 31 meters.",
+    "a": "If the diver swims from the eel to the anchor, what's the signed change in depth?",
+    "b": "What change in depth did the diver make going from the anchor to the eel?"
+  },
+  {
+    "id": 2,
+    "body": "The speed alert shows how far above the limit I'm driving, with a minus sign when I'm under. The limit is 65 miles per hour. I'm doing 46 and a nearby car is doing 54.",
+    "a": "What number does my speed alert show?",
+    "b": "How many miles per hour below the limit am I?"
+  },
+  {
+    "id": 3,
+    "body": "At dance tryouts a jump earns 53 credits and a stumble costs 36. Negative scores are allowed.",
+    "a": "How many credits do I net for a jump and a stumble?",
+    "b": "If the coach swaps the reward and penalty amounts, what would my score be for a jump and a stumble?"
+  },
+  {
+    "id": 4,
+    "body": "My tuner marks a pitch below its target as negative. A tuning fork vibrates at 78 hertz and my bass string at 57 hertz.",
+    "a": "If I tune to the string, what's the fork's offset in hertz?",
+    "b": "With the fork as the target, what offset in hertz will I get for the string?"
+  },
+  {
+    "id": 5,
+    "body": "The east entrance to a tunnel is at 87 meters above sea level, a rest stop at 22 meters and the west entrance at 49 meters. A descent counts as negative.",
+    "a": "What is my net elevation change in meters crossing the tunnel from west to east?",
+    "b": "How does my elevation change in meters on the return crossing from east to west?"
+  },
+  {
+    "id": 6,
+    "body": "We set a goal of collecting 62 coats. Donors brought 45 coats. Our chart uses negative values for shortfalls.",
+    "a": "What's our signed surplus of coats relative to the goal?",
+    "b": "How many more coats do we need to reach the goal?"
+  },
+  {
+    "id": 7,
+    "body": "My drone camera is aimed at a bearing of 27 degrees. The landing pad lies at 68 degrees and a tree at 19 degrees. The camera turns the short way and counts clockwise as positive.",
+    "a": "Starting with the camera pointed at the landing pad, what signed turn in degrees restores the original view?",
+    "b": "How many degrees should I turn the camera to face the landing pad?"
+  },
+  {
+    "id": 8,
+    "body": "The central office keeps 58 laptops in reserve that I can't touch. I owe the west office 44 laptops and have 29 in my own storeroom. Backorders show up as negative stock.",
+    "a": "How many more laptops do I need to fill the west office order?",
+    "b": "What stock balance will my storeroom show once I book the order from the west office?"
+  },
+  {
+    "id": 9,
+    "body": "The low channel has 11 units of interference and the high channel has 47. Less interference means a positive improvement and more means a negative improvement.",
+    "a": "What improvement in units do we get by leaving the high channel for the low channel?",
+    "b": "Switching from low to high instead, what signed improvement do we get?"
+  },
+  {
+    "id": 10,
+    "body": "The draft calls for 52 pages of prose, 17 of notes and 33 of illustrations. The editor wants a negative comparison if the section being compared is shorter than the reference section.",
+    "a": "What's the signed page difference for prose compared with illustrations?",
+    "b": "In pages, how do the illustrations compare with the prose as a reference?"
+  },
+  {
+    "id": 11,
+    "body": "The bakery has a credit of 61 dollars with a supplier and an outstanding bill from that supplier for 39 dollars. Positive balances mean money owed to the party in question.",
+    "a": "After settling the bill against the credit, what's the bakery's balance in dollars?",
+    "b": "What dollar balance should the supplier record from its side?"
+  },
+  {
+    "id": 12,
+    "body": "In our video the joke starts at 52 seconds, a wink happens at 21 seconds and the music ends at 78 seconds. Backward skips register as negative.",
+    "a": "What's the signed skip in seconds from the joke to the wink?",
+    "b": "From the wink, how many seconds should I skip to reach the joke?"
+  },
+  {
+    "id": 13,
+    "body": "The old seeder dropped 28 seeds per meter, whereas the replacement drops 39. Indicate reductions with a minus sign.",
+    "a": "If we replaced the new seeder with the old model, what would the change in seeds per meter be?",
+    "b": "What change in seeds per meter did switching to the replacement make?"
+  },
+  {
+    "id": 14,
+    "body": "At our repair clinic, 34 bicycles joined the queue and 53 were fixed and taken off the list. A smaller backlog counts as a negative change. The garage has space for 71 bicycles.",
+    "a": "What was the signed change in the number of bicycles waiting?",
+    "b": "By how many bicycles did the waiting list shrink?"
+  },
+  {
+    "id": 15,
+    "body": "Nadia raised 46 dollars for the library, Ezra raised 67 and Tari raised 13. We show a negative gap for someone who brought in less.",
+    "a": "How many dollars ahead of Nadia was Ezra?",
+    "b": "What signed gap in dollars should I put beside Nadia when comparing her with Ezra?"
+  },
+  {
+    "id": 16,
+    "body": "Our estimate for the airport shuttle was 39 riders, and 64 actually boarded. We allow negative errors.",
+    "a": "What was our error in riders, taking the actual count away from the estimate?",
+    "b": "How many riders turned up beyond the estimate?"
+  },
+  {
+    "id": 17,
+    "body": "A bookbinder finished 36 notebooks with blue covers, 19 with gray covers and 24 with green covers.",
+    "a": "What's the total number of notebooks with either blue or green covers?",
+    "b": "How many notebooks would I get by taking all the gray and blue notebooks?"
+  },
+  {
+    "id": 18,
+    "body": "We set up 21 lanterns on the lawn and 37 in the courtyard. Another 12 hang in the archway.",
+    "a": "How many lanterns light up the lawn and the archway together?",
+    "b": "Counting the archway and the courtyard, how many lanterns did we use?"
+  },
+  {
+    "id": 19,
+    "body": "Our water tank holds 84 liters when full. Yesterday it held 43 liters and today it holds 58.",
+    "a": "How many liters could I add today before reaching the top?",
+    "b": "How many more liters are in the tank today than yesterday?"
+  },
+  {
+    "id": 20,
+    "body": "A taxi ride costs 27 dollars using the app. My voucher covers 13 dollars and the street fare is 39 dollars. The voucher works either way.",
+    "a": "What would I pay in dollars after the voucher if I book through the app?",
+    "b": "How much cash in dollars would I need along with the voucher if I hail the cab on the street?"
+  },
+  {
+    "id": 21,
+    "body": "At the workshop a full spool contains 18 meters of wire. Finn has 6 full spools and Della has 11.",
+    "a": "How many meters of wire are wound on Della's spools?",
+    "b": "How much wire in meters does Finn have on hand?"
+  },
+  {
+    "id": 22,
+    "body": "The park charges 14 dollars per night for a tent site or 31 for a cabin. My reservation lasts 9 nights.",
+    "a": "What will I pay in dollars for a tent site over my entire stay?",
+    "b": "How much would it cost in dollars to sleep in a cabin for the whole stay?"
+  },
+  {
+    "id": 23,
+    "body": "My printer needs to make 80 conference badges. A sheet fits 8 small badges or 5 large badges.",
+    "a": "How many sheets do I need if everyone gets a large badge?",
+    "b": "Could you tell me the sheet count for printing all the badges in the small size?"
+  },
+  {
+    "id": 24,
+    "body": "Norma makes quilt strips from 6 fabric squares apiece. She has 72 striped squares plus 54 solid squares.",
+    "a": "How many strips can she sew entirely from the striped fabric squares?",
+    "b": "Using just the solid squares, how many complete strips could she make?"
+  },
+  {
+    "id": 25,
+    "body": "A cafe stocks 48 bagels for morning service and sets aside 16 of them for delivery.",
+    "a": "How many bagels are left to sell at the counter?",
+    "b": "How many deliveries of that size could the whole morning supply cover?"
+  },
+  {
+    "id": 26,
+    "body": "The choir has 23 altos and 14 tenors. Each alto rehearses a duet with each tenor.",
+    "a": "How many distinct alto and tenor pairings are there?",
+    "b": "How many singers are there in the alto and tenor sections together?"
+  },
+  {
+    "id": 27,
+    "body": "The ski resort hired 35 instructors last winter and 61 this winter.",
+    "a": "How many hires did the resort make across those winters?",
+    "b": "How many more instructors did the resort hire this winter than last?"
+  },
+  {
+    "id": 28,
+    "body": "The manager wrote '36 towels' next to a list of 9 pool lockers.",
+    "a": "If that's the total order to share evenly among the lockers, how many towels go in each?",
+    "b": "If the manager meant that many for each locker, how many towels should I order in all?"
+  },
+  {
+    "id": 29,
+    "body": "A muralist has 17 unopened paint tins. A decorator has 28 unopened tins.",
+    "a": "How many more unopened tins does the decorator have than the muralist?",
+    "b": "If they pool their supplies, how many unopened tins do they have?"
+  },
+  {
+    "id": 30,
+    "body": "A page of stickers has 18 gold stars. I have 7 blank pages to decorate.",
+    "a": "To copy the original pattern onto each blank page, how many new stars will I need?",
+    "b": "If I peel a star off the original page for each blank page, how many stars stay on the original?"
+  },
+  {
+    "id": 31,
+    "body": "A band has 56 souvenir pins. A gift bag holds 7 pins.",
+    "a": "How many gift bags can the band fill with the pins?",
+    "b": "After filling a gift bag, how many pins will the band have left?"
+  },
+  {
+    "id": 32,
+    "body": "The science museum booked 12 scout troops and the art museum booked 24. No troop visited both museums.",
+    "a": "How many troops have made bookings with these museums in total?",
+    "b": "How many times as many troops booked the art museum as the science museum?"
+  },
+  {
+    "id": 33,
+    "body": "Winnie peeled 43 peaches and 16 pears for the canning club.",
+    "a": "How many of the peaches were bruised?",
+    "b": "How many pieces of fruit did Winnie peel?"
+  },
+  {
+    "id": 34,
+    "body": "At closing I had 81 postcards. I mailed 32 of them on the way home.",
+    "a": "How many postcards did I bring home with me?",
+    "b": "How much did I spend in dollars on postage?"
+  },
+  {
+    "id": 35,
+    "body": "The grocer ordered 13 pallets of apples. Each pallet arrives loaded with 9 crates.",
+    "a": "How many individual apples did the grocer order?",
+    "b": "How many crates of apples will the grocer receive?"
+  },
+  {
+    "id": 36,
+    "body": "A music tutor schedules 75 minutes of practice, split equally over 5 mornings.",
+    "a": "How many minutes should I practice each morning?",
+    "b": "How many minutes of the practice are devoted to scales?"
+  },
+  {
+    "id": 37,
+    "body": "The animal center took in 27 puppies, 18 rabbits and 32 kittens this month.",
+    "a": "How many of the kittens have found homes?",
+    "b": "What's the combined number of puppies and kittens that came in this month?"
+  },
+  {
+    "id": 38,
+    "body": "I have a drive with 64 gigabytes of space. The videos take 21 gigabytes and the photos take 13 gigabytes.",
+    "a": "How many more gigabytes do the videos use than the photos?",
+    "b": "How many photos do I have on the drive?"
+  },
+  {
+    "id": 39,
+    "body": "The chef has 84 grams of powdered ginger, 44 grams of salt and 7 bowls.",
+    "a": "How many grams of flour will the chef need?",
+    "b": "If the ginger is shared evenly across the bowls, how many grams of ginger go into each bowl?"
+  },
+  {
+    "id": 40,
+    "body": "A shuttle service hired 14 drivers and 8 dispatchers. The drivers each drive for 6 hours on opening day.",
+    "a": "How many hours of driving work are scheduled altogether on opening day?",
+    "b": "What's the total pay in dollars for the drivers on opening day?"
+  }
+]

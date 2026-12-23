@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "body": "The greenhouse thermometer read 12 degrees at dawn and 25 degrees by noon. Use a negative change for a drop in temperature.",
+    "a": "How did the temperature change from dawn to noon, in degrees?",
+    "b": "If I read the log backwards from noon to dawn, what change in degrees would I see?"
+  },
+  {
+    "id": 2,
+    "body": "At the bell, Sol had 27 points and Cora had 43. A player's margin is positive for a lead and negative for a deficit.",
+    "a": "What was Sol's margin over Cora?",
+    "b": "What margin should I give Cora against Sol?"
+  },
+  {
+    "id": 3,
+    "body": "I marked the river gauge at 86 centimeters on Friday. On Tuesday it had stood at 57 centimeters. Record falls with a minus sign.",
+    "a": "What was the change in the reading going from Tuesday to Friday?",
+    "b": "What change do you get going from Friday back to Tuesday?"
+  },
+  {
+    "id": 4,
+    "body": "For the costume change, the rehearsal took 38 seconds. We'd budgeted 24 seconds. I'm happy to see negative numbers.",
+    "a": "How many seconds were left in the budget after rehearsal?",
+    "b": "By how many seconds did the rehearsal run over budget?"
+  },
+  {
+    "id": 5,
+    "body": "The cargo bike weighed 64 kilograms loaded and 41 kilograms empty. The scale subtracts the recorded tare weight and can show a negative result.",
+    "a": "If I tare the scale with the empty bike on it, what will it read in kilograms when the bike is loaded?",
+    "b": "What will the scale show for the empty bike if I tare it with the loaded bike on it?"
+  },
+  {
+    "id": 6,
+    "body": "The music shop paid 73 dollars for a used flute. A school bought it from the shop for 49 dollars. There were no other costs. Use a negative number for profit when the shop loses money.",
+    "a": "What was the shop's profit in dollars on that flute?",
+    "b": "What was the size of the loss in dollars?"
+  },
+  {
+    "id": 7,
+    "body": "The poll gave the hill path 32 votes and the canal path 55 votes. Report the gap from the named path's point of view, with a minus sign if it trails.",
+    "a": "What's the vote gap from the hill path's point of view?",
+    "b": "From the canal path's point of view, what's the vote gap?"
+  },
+  {
+    "id": 8,
+    "body": "Quill's marker sits at 19 meters along the track. Fen's marker is at 48 meters. Distances back toward the start count as negative.",
+    "a": "What signed distance in meters would I travel to get to Fen's marker from Quill's?",
+    "b": "Starting at Fen's marker, what signed distance takes me to Quill's?"
+  },
+  {
+    "id": 9,
+    "body": "The beacons flashed after the start signal. Amber flashed at 23 seconds, blue at 52 seconds and green at 34 seconds. The timer shows events before its reference flash as negative.",
+    "a": "With the green flash as the reference, when does the amber flash occur in seconds?",
+    "b": "With amber as the reference, what signed time in seconds does the timer show for green?"
+  },
+  {
+    "id": 10,
+    "body": "This month the Elm branch lent out 47 cameras, the Pier branch lent out 24 and the Mill branch lent out 61. A shortfall should count as a negative surplus.",
+    "a": "What was Mill's surplus in camera loans compared with Pier?",
+    "b": "Compared with Mill, what surplus did Pier have in camera loans?"
+  },
+  {
+    "id": 11,
+    "body": "The fabric ledger lists 75 meters of linen and 36 meters of silk. I measured 54 meters of linen on the shelf. Negative entries are allowed.",
+    "a": "For the linen, what is the ledger amount minus the measured amount?",
+    "b": "For the linen, what's left if I subtract the ledger amount from the measured amount?"
+  },
+  {
+    "id": 12,
+    "body": "A sound engineer put a microphone at the mark labeled 46 centimeters on a rail, a lamp at 15 centimeters and a camera at 83 centimeters. The marks increase to the right. Use negative offsets to the left.",
+    "a": "What's the microphone's offset in centimeters relative to the camera?",
+    "b": "What is the offset of the camera relative to the microphone?"
+  },
+  {
+    "id": 13,
+    "body": "The feed scale showed 18 kilograms for the oat sack, 44 kilograms for the corn sack and 31 kilograms for the rye sack. On a balance, put a minus sign on the result if the left side is lighter.",
+    "a": "What is the left side's weight advantage in kilograms with oats on the left and corn on the right?",
+    "b": "What is the left side's weight advantage in kilograms with corn on the left and oats on the right?"
+  },
+  {
+    "id": 14,
+    "body": "At the print studio we counted 56 visitors on Saturday, 21 on Thursday and 38 on Friday. Show declines as negative numbers.",
+    "a": "Taking Thursday as my baseline, what was the change in attendance on Saturday?",
+    "b": "How does Thursday's attendance compare if I want the signed change from Saturday's figure?"
+  },
+  {
+    "id": 15,
+    "body": "Our delivery van can carry 59 crates. The brewery wants us to move 35 crates and the orchard has 76 crates waiting. For the orchard trip alone, a negative answer is fine.",
+    "a": "How far over capacity in crates is the orchard's load?",
+    "b": "How many spaces would be left in the van after allowing for the entire orchard load?"
+  },
+  {
+    "id": 16,
+    "body": "The kiln display reads 67 degrees. My clay calls for 89 degrees and the glaze calls for 53 degrees. I need a signed adjustment, positive to raise a setting and negative to lower it.",
+    "a": "What adjustment in degrees takes the clay setting to the glaze setting?",
+    "b": "Going from the glaze setting to the clay setting, what adjustment in degrees is needed?"
+  },
+  {
+    "id": 17,
+    "body": "At camp, 17 hikers slept in the meadow, 29 slept by the creek and 38 stayed in the lodge. Nobody moved overnight.",
+    "a": "How many hikers slept outside the lodge altogether?",
+    "b": "How many hikers stayed either at the lodge or by the creek?"
+  },
+  {
+    "id": 18,
+    "body": "Asha filed 42 permits on Monday and 16 on Wednesday. In between, she filed 31 on Tuesday.",
+    "a": "How many permits did she file during Tuesday and Wednesday combined?",
+    "b": "What was Asha's filing total for Monday and Tuesday?"
+  },
+  {
+    "id": 19,
+    "body": "The local train needs 58 minutes to reach the coast. The express takes 27 minutes and the bus takes 73 minutes for the same trip.",
+    "a": "How many minutes do I save by switching from the bus to the local train?",
+    "b": "If I take the express instead of the bus, how many minutes do I save?"
+  },
+  {
+    "id": 20,
+    "body": "I set aside 96 dollars for a garden tool. The long rake costs 28 dollars and the fork costs 43 dollars, tax included.",
+    "a": "What change in dollars do I get if I buy just the fork?",
+    "b": "After buying only the long rake, how many dollars would I have left from that money?"
+  },
+  {
+    "id": 21,
+    "body": "The harbor ferry makes 7 trips on a weekday. It carries 24 commuters on each trip. On Sunday it makes 11 trips with the same number of commuters per trip.",
+    "a": "How many commuter rides does the ferry provide on Sunday?",
+    "b": "On a typical weekday, how many commuter rides does it provide?"
+  },
+  {
+    "id": 22,
+    "body": "The upper gallery has 14 rows. Downstairs there are 23 rows. Each row anywhere in the theater has 9 seats.",
+    "a": "How many seats are in the upper gallery?",
+    "b": "What's the seating capacity downstairs?"
+  },
+  {
+    "id": 23,
+    "body": "We have 72 glass beads. A bracelet uses 8 beads, while a pendant takes 6 beads.",
+    "a": "If I make only bracelets, how many can I finish?",
+    "b": "How many pendants could I make instead if I used all the beads on those?"
+  },
+  {
+    "id": 24,
+    "body": "The florist ties 7 stems into each bunch. A delivery brought 63 lilies and 35 tulips. She keeps the varieties separate.",
+    "a": "How many bunches of tulips can she tie?",
+    "b": "How many bunches can she tie from the lilies?"
+  },
+  {
+    "id": 25,
+    "body": "I ran 18 kilometers on a trail and cycled 47 kilometers on the road.",
+    "a": "How many kilometers farther did I cycle than run?",
+    "b": "What distance in kilometers did I cover altogether?"
+  },
+  {
+    "id": 26,
+    "body": "The retreat center gets 48 napkins per box. The dining hall has 6 tables.",
+    "a": "If there's a box for each table, how many napkins are in the dining hall altogether?",
+    "b": "If I share the contents of a box equally among the tables, how many napkins go on each?"
+  },
+  {
+    "id": 27,
+    "body": "A rectangular mural is 13 meters wide and 22 meters tall.",
+    "a": "How many meters of trim would cover the top edge and the left edge together?",
+    "b": "How many square meters of wall will the mural cover?"
+  },
+  {
+    "id": 28,
+    "body": "Tavi saved 54 dollars for the fair. A ride ticket costs 9 dollars.",
+    "a": "If Tavi spends all that money on ride tickets, how many can she buy?",
+    "b": "How many dollars will Tavi still have after buying a ride ticket?"
+  },
+  {
+    "id": 29,
+    "body": "The big jar contains 45 olives and the little jar contains 15 olives.",
+    "a": "How many olives would I have if I emptied the jars into a bowl?",
+    "b": "How many times as many olives are in the big jar as in the little jar?"
+  },
+  {
+    "id": 30,
+    "body": "The vegetable patch measures 24 feet along the fence and 11 feet out from the fence. It's rectangular.",
+    "a": "How many square feet does the patch occupy?",
+    "b": "How many feet longer is the edge along the fence than the edge running away from it?"
+  },
+  {
+    "id": 31,
+    "body": "A radio producer has 34 minutes of interviews and 19 minutes of music ready to broadcast.",
+    "a": "How much more airtime in minutes do the interviews need than the music?",
+    "b": "If she plays everything without breaks, how many minutes will the broadcast last?"
+  },
+  {
+    "id": 32,
+    "body": "Our studio has 4 identical printers. The specification lists a speed of 36 posters per hour for the printer model.",
+    "a": "If I divide a batch of that hourly size evenly across our printers, how many posters do I send to each?",
+    "b": "When all our printers run at the listed speed together, how many posters do we get per hour?"
+  },
+  {
+    "id": 33,
+    "body": "Rin baked 26 rolls and 39 muffins. She kept the pastries on separate trays.",
+    "a": "How many rolls did Rin sell?",
+    "b": "How many baked goods did Rin make in all?"
+  },
+  {
+    "id": 34,
+    "body": "The reading room started the day with 62 newspapers. Visitors took away 17 of them. No copies came in.",
+    "a": "How many newspapers remained in the reading room?",
+    "b": "How many magazines remained in the reading room?"
+  },
+  {
+    "id": 35,
+    "body": "A gardener arranged 15 pots along each bench. There were 7 benches in the greenhouse.",
+    "a": "How many seedlings did the gardener plant?",
+    "b": "How many pots were on the benches altogether?"
+  },
+  {
+    "id": 36,
+    "body": "The ferry clerk split 84 boarding passes equally among 6 school groups. The teachers traveled separately.",
+    "a": "How many boarding passes did each school group receive?",
+    "b": "How many boarding passes did the teachers receive?"
+  },
+  {
+    "id": 37,
+    "body": "A parcel from Dune weighed 37 grams. A parcel from Bay weighed 68 grams. I wrote the wrapping color on each label.",
+    "a": "How many grams heavier was Bay's wrapping than Dune's wrapping?",
+    "b": "How many grams heavier was Bay's parcel than Dune's parcel?"
+  },
+  {
+    "id": 38,
+    "body": "At the swap meet, the red table displayed 23 clocks, the blue table had 41 lamps and the green table had 16 clocks.",
+    "a": "How many clocks were on display at the red and green tables combined?",
+    "b": "How many clocks from those tables went home with buyers?"
+  },
+  {
+    "id": 39,
+    "body": "The coach divided 56 runners into 8 squads of equal size. Each squad chose a name.",
+    "a": "How many kilometers did a squad run during practice?",
+    "b": "How many runners belonged to each squad?"
+  },
+  {
+    "id": 40,
+    "body": "A copy shop printed 12 invitations per sheet. Jori used 17 full sheets for the wedding and 5 full sheets for a picnic.",
+    "a": "How many wedding invitations did Jori print?",
+    "b": "How much did Jori spend on the wedding invitations?"
+  }
+]

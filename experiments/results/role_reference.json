@@ -1,0 +1,207 @@
+{
+  "blind": "858dd9271c80c024aee6f2b11f50824e1c716bb1fb720c6edc02af2d20e9b475",
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "fresh": {
+    "choices_sha256": "a16d8a9b9b6b7aa068e1e460fd21e5497ff1187b957cced666463193add112ae",
+    "controls": {
+      "coverage": 0.875,
+      "missing": 1,
+      "numbers": 6,
+      "right": 1,
+      "total": 8,
+      "unscored": 1,
+      "wrong": 6,
+      "wrong_numbers": 6
+    },
+    "coverage": 0.9875,
+    "cuts": 0,
+    "groups": {
+      "control": {
+        "coverage": 0.9375,
+        "exact_pairs": null,
+        "missing": 1,
+        "numbers": 14,
+        "pairs": 1,
+        "right": 6,
+        "total": 16,
+        "unscored": 1,
+        "wrong": 9,
+        "wrong_numbers": 9
+      },
+      "direction": {
+        "coverage": 1.0,
+        "exact_pairs": null,
+        "missing": 0,
+        "numbers": 32,
+        "pairs": 0,
+        "right": 9,
+        "total": 32,
+        "unscored": 0,
+        "wrong": 23,
+        "wrong_numbers": 23
+      },
+      "operation": {
+        "coverage": 1.0,
+        "exact_pairs": null,
+        "missing": 0,
+        "numbers": 16,
+        "pairs": 3,
+        "right": 11,
+        "total": 16,
+        "unscored": 0,
+        "wrong": 5,
+        "wrong_numbers": 5
+      },
+      "pair": {
+        "coverage": 1.0,
+        "exact_pairs": null,
+        "missing": 0,
+        "numbers": 16,
+        "pairs": 0,
+        "right": 4,
+        "total": 16,
+        "unscored": 0,
+        "wrong": 12,
+        "wrong_numbers": 12
+      }
+    },
+    "missing": 1,
+    "numbers": 78,
+    "numeric": {
+      "coverage": 1.0,
+      "exact": null,
+      "missing": 0,
+      "numbers": 72,
+      "operation": null,
+      "ordered": null,
+      "proposed": 0,
+      "right": 29,
+      "total": 72,
+      "unordered": null,
+      "unscored": 0,
+      "wrong": 43,
+      "wrong_numbers": 43
+    },
+    "pairs": 4,
+    "replies_sha256": "28829bd80a4b8d1f77385dd4b5f44628576d522935321c7f6f39211796acfba1",
+    "right": 30,
+    "status": "x++x+x+x+x+x+xx+xxxxx+xxxxxxxxxxxxx+xxxxxx+x+xx++++xx++x+++x++x+x++xx++xxxx-++xx",
+    "timing": {
+      "first_ms": 1530.9768,
+      "ms_per_right": 278.3252,
+      "p50_ms": 93.0025,
+      "p95_ms": 115.721,
+      "seconds": 8.34976
+    },
+    "total": 80,
+    "unscored": 1,
+    "wrong": 49,
+    "wrong_numbers": 49
+  },
+  "keys": "156c6dd8f120037b4ec3326218e24d2af65dc01ef4cf8c712faa33560d30ce74",
+  "prompt": "Solve the user's word problem. Return only the signed integer answer in digits, using a minus sign for negative values. Return MISSING if the answer cannot be determined.",
+  "public": {
+    "bound": {
+      "coverage": 0.9629139072847682,
+      "exact": null,
+      "missing": 0,
+      "numbers": 727,
+      "operation": null,
+      "ordered": null,
+      "proposed": 0,
+      "right": 264,
+      "total": 755,
+      "unordered": null,
+      "unscored": 28,
+      "wrong": 463,
+      "wrong_numbers": 463
+    },
+    "choices_sha256": "1f0ba22de9dbdebae3fd0fdac0cf9d2ab3d80abdf2ffacb31c8388e28719d8fc",
+    "coverage": 0.962,
+    "cuts": 4,
+    "groups": {
+      "bound": 117,
+      "exact": null,
+      "numeric": 9,
+      "total": 117
+    },
+    "groups_sha256": "77dc48a7c3d6b985d5a2e10298697af1dfa86ce4ae13364c6ee50c12e826f7a7",
+    "labels_sha256": "ffba09d73e015db316577d586516f37a5d5486e7e97e678cbf14f87eab51dc44",
+    "matched": {
+      "coverage": 0.988,
+      "exact": null,
+      "missing": 0,
+      "numbers": 247,
+      "operation": null,
+      "ordered": null,
+      "proposed": 0,
+      "right": 69,
+      "total": 250,
+      "unordered": null,
+      "unscored": 3,
+      "wrong": 178,
+      "wrong_numbers": 178
+    },
+    "missing": 0,
+    "numbers": 962,
+    "pairs": {
+      "direction": {
+        "bound": 63,
+        "exact": null,
+        "numeric": 5,
+        "total": 63
+      },
+      "operation": {
+        "bound": 3,
+        "exact": null,
+        "numeric": 1,
+        "total": 3
+      },
+      "operation_and_pair": {
+        "bound": 12,
+        "exact": null,
+        "numeric": 2,
+        "total": 12
+      },
+      "pair": {
+        "bound": 78,
+        "exact": null,
+        "numeric": 9,
+        "total": 78
+      }
+    },
+    "replies_sha256": "274c446bbf3c8cc4a3c44dc49c3b50e8d1d60e95da24d879ae1a724673f5a4c3",
+    "right": 285,
+    "timing": {
+      "first_ms": 95.0164,
+      "ms_per_right": 447.7859,
+      "p50_ms": 77.9014,
+      "p95_ms": 152.3475,
+      "seconds": 127.61898
+    },
+    "total": 1000,
+    "unscored": 38,
+    "wrong": 677,
+    "wrong_numbers": 677
+  },
+  "svamp": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+  "system": {
+    "cap": 192,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "dtype": "float16",
+    "load_ms": 4305.7191,
+    "mode": "greedy",
+    "python": "3.14.3",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "torch": "2.10.0+cu130",
+    "transformers": "5.13.1"
+  }
+}

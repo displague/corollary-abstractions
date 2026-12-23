@@ -1,0 +1,391 @@
+{
+  "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+  "expressions": "python",
+  "manifest": "0519f51f598b6eb77a2ca8be9c3e1d5a8857af997187e2b26a1426775c10a957",
+  "overall": {
+    "candidate": {
+      "all_replies": {
+        "p50_ms": 2.3285,
+        "p95_ms": 10.5962
+      },
+      "correct": 565,
+      "correct_only": {
+        "p50_ms": 0.0257,
+        "p95_ms": 2.1358
+      },
+      "coverage": 0.4102857142857143,
+      "fallbacks": 1021,
+      "missing": 2,
+      "outputs_sha256": "b2d3114e928e9f3ebb829ba2e306dbec12948fceccf02806bf2a9f08eee33be2",
+      "seconds": 9.11927,
+      "total": 1750,
+      "total_ms_per_correct": 16.14,
+      "unscored": 1032,
+      "wrong": 153
+    },
+    "changed": 136,
+    "changes_sha256": "ced18dc92e237013827dbf8ecf21e6fb71694c6bc53bab1509e20e9e2f5a5591",
+    "default": {
+      "all_replies": {
+        "p50_ms": 8.0002,
+        "p95_ms": 8.4348
+      },
+      "correct": 517,
+      "correct_only": {
+        "p50_ms": 0.025,
+        "p95_ms": 0.0296
+      },
+      "coverage": 0.3417142857142857,
+      "fallbacks": 1142,
+      "missing": 0,
+      "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+      "seconds": 8.15118,
+      "total": 1750,
+      "total_ms_per_correct": 15.766,
+      "unscored": 1152,
+      "wrong": 81
+    },
+    "fallback_changes": {
+      "all_replies": {
+        "p50_ms": 2.0868,
+        "p95_ms": 2.3624
+      },
+      "correct": 46,
+      "correct_only": {
+        "p50_ms": 2.0735,
+        "p95_ms": 2.4106
+      },
+      "coverage": 0.9834710743801653,
+      "fallbacks": 0,
+      "missing": 2,
+      "outputs_sha256": "606eaae9e11c48b0eb105673073b5fb87bbbd0ced200b9c4c507e5fcac4e1d3e",
+      "seconds": 0.25618,
+      "total": 121,
+      "total_ms_per_correct": 5.569,
+      "unscored": 2,
+      "wrong": 73
+    },
+    "gains": 48,
+    "losses": 0,
+    "total": 1750,
+    "unscored_to_correct": 47,
+    "unscored_to_wrong": 73,
+    "unscored_to_wrong_number": 73
+  },
+  "python": "3.13.12",
+  "quantity_native": {
+    "candidate": false,
+    "default": false
+  },
+  "scripts": {
+    "candidate": {
+      "changed_capacity": [],
+      "codes": {
+        "bracelet_correction": "xxx",
+        "catalog_subtraction": "xx",
+        "denial_after_fact": "xxxx",
+        "density_edit_and_reset": "+++-+",
+        "disputed_habit": "-+++",
+        "earlier_question_expires": "++++",
+        "forget_one_preference": "---+-++",
+        "names_after_typo": "++++",
+        "ratio_in_another_domain": "+++",
+        "relay_first": "xxxx",
+        "relay_second": "xxxx",
+        "reset_after_trip": "++++++",
+        "reversed_ratio_reference": "+++",
+        "schedule_and_undo": "xxxxx",
+        "trip_after_reference": "++++",
+        "two_riders": "+-++"
+      },
+      "complete": 10,
+      "local_toggle": true,
+      "replies_sha256": "0283341998b4979f61592d399eba885b0539e4dd75a8a1586ee466c32c5693a0",
+      "reset_failures": [],
+      "trace": "c8ff155dceec4c7501bc582594c4848617edc80a461de5c26d8c0c45e8cb6141"
+    },
+    "changed": {
+      "bracelet_correction": [
+        1,
+        2
+      ],
+      "catalog_subtraction": [
+        0
+      ],
+      "schedule_and_undo": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "changed_fallbacks": 2,
+    "changed_turns": 8,
+    "default": {
+      "changed_capacity": [],
+      "codes": {
+        "bracelet_correction": "xxx",
+        "catalog_subtraction": "xx",
+        "denial_after_fact": "xxxx",
+        "density_edit_and_reset": "+++-+",
+        "disputed_habit": "-+++",
+        "earlier_question_expires": "++++",
+        "forget_one_preference": "---+-++",
+        "names_after_typo": "++++",
+        "ratio_in_another_domain": "+++",
+        "relay_first": "xxxx",
+        "relay_second": "xxxx",
+        "reset_after_trip": "++++++",
+        "reversed_ratio_reference": "+++",
+        "schedule_and_undo": "+++++",
+        "trip_after_reference": "++++",
+        "two_riders": "+-++"
+      },
+      "complete": 11,
+      "local_toggle": true,
+      "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+      "reset_failures": [],
+      "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+    },
+    "gained": [],
+    "lost": [
+      "schedule_and_undo"
+    ],
+    "same_trace": false,
+    "total": 16,
+    "turns": 66
+  },
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "setup_ms": 79.1388,
+  "tasks": {
+    "SVAMP": {
+      "candidate": {
+        "all_replies": {
+          "p50_ms": 10.1052,
+          "p95_ms": 10.7835
+        },
+        "correct": 65,
+        "correct_only": {
+          "p50_ms": 2.1125,
+          "p95_ms": 10.399
+        },
+        "coverage": 0.218,
+        "fallbacks": 771,
+        "missing": 2,
+        "outputs_sha256": "e3416ae121c86095a832c84df2621be51e31c81fdfee4a21b1c8e72fe1103d55",
+        "seconds": 9.08008,
+        "total": 1000,
+        "total_ms_per_correct": 139.694,
+        "unscored": 782,
+        "wrong": 153
+      },
+      "changed": 136,
+      "changes_sha256": "ced18dc92e237013827dbf8ecf21e6fb71694c6bc53bab1509e20e9e2f5a5591",
+      "default": {
+        "all_replies": {
+          "p50_ms": 8.1209,
+          "p95_ms": 8.5829
+        },
+        "correct": 17,
+        "correct_only": {
+          "p50_ms": 8.2499,
+          "p95_ms": 8.8371
+        },
+        "coverage": 0.098,
+        "fallbacks": 892,
+        "missing": 0,
+        "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+        "seconds": 8.12188,
+        "total": 1000,
+        "total_ms_per_correct": 477.758,
+        "unscored": 902,
+        "wrong": 81
+      },
+      "fallback_changes": {
+        "all_replies": {
+          "p50_ms": 2.0868,
+          "p95_ms": 2.3624
+        },
+        "correct": 46,
+        "correct_only": {
+          "p50_ms": 2.0735,
+          "p95_ms": 2.4106
+        },
+        "coverage": 0.9834710743801653,
+        "fallbacks": 0,
+        "missing": 2,
+        "outputs_sha256": "606eaae9e11c48b0eb105673073b5fb87bbbd0ced200b9c4c507e5fcac4e1d3e",
+        "seconds": 0.25618,
+        "total": 121,
+        "total_ms_per_correct": 5.569,
+        "unscored": 2,
+        "wrong": 73
+      },
+      "gains": 48,
+      "losses": 0,
+      "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+      "total": 1000,
+      "unscored_to_correct": 47,
+      "unscored_to_wrong": 73,
+      "unscored_to_wrong_number": 73
+    },
+    "boolean_expressions": {
+      "candidate": {
+        "all_replies": {
+          "p50_ms": 0.0203,
+          "p95_ms": 0.021
+        },
+        "correct": 250,
+        "correct_only": {
+          "p50_ms": 0.0203,
+          "p95_ms": 0.021
+        },
+        "coverage": 1.0,
+        "fallbacks": 0,
+        "missing": 0,
+        "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+        "seconds": 0.00508,
+        "total": 250,
+        "total_ms_per_correct": 0.02,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "changed": 0,
+      "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "default": {
+        "all_replies": {
+          "p50_ms": 0.0203,
+          "p95_ms": 0.0213
+        },
+        "correct": 250,
+        "correct_only": {
+          "p50_ms": 0.0203,
+          "p95_ms": 0.0213
+        },
+        "coverage": 1.0,
+        "fallbacks": 0,
+        "missing": 0,
+        "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+        "seconds": 0.0051,
+        "total": 250,
+        "total_ms_per_correct": 0.02,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "fallback_changes": null,
+      "gains": 0,
+      "losses": 0,
+      "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+      "total": 250,
+      "unscored_to_correct": 0,
+      "unscored_to_wrong": 0,
+      "unscored_to_wrong_number": 0
+    },
+    "multistep_arithmetic_two": {
+      "candidate": {
+        "all_replies": {
+          "p50_ms": 0.0264,
+          "p95_ms": 0.0287
+        },
+        "correct": 250,
+        "correct_only": {
+          "p50_ms": 0.0264,
+          "p95_ms": 0.0287
+        },
+        "coverage": 1.0,
+        "fallbacks": 0,
+        "missing": 0,
+        "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+        "seconds": 0.00671,
+        "total": 250,
+        "total_ms_per_correct": 0.027,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "changed": 0,
+      "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "default": {
+        "all_replies": {
+          "p50_ms": 0.0266,
+          "p95_ms": 0.0287
+        },
+        "correct": 250,
+        "correct_only": {
+          "p50_ms": 0.0266,
+          "p95_ms": 0.0287
+        },
+        "coverage": 1.0,
+        "fallbacks": 0,
+        "missing": 0,
+        "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+        "seconds": 0.00679,
+        "total": 250,
+        "total_ms_per_correct": 0.027,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "fallback_changes": null,
+      "gains": 0,
+      "losses": 0,
+      "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+      "total": 250,
+      "unscored_to_correct": 0,
+      "unscored_to_wrong": 0,
+      "unscored_to_wrong_number": 0
+    },
+    "object_counting": {
+      "candidate": {
+        "all_replies": {
+          "p50_ms": 0.1076,
+          "p95_ms": 0.1357
+        },
+        "correct": 0,
+        "correct_only": null,
+        "coverage": 0.0,
+        "fallbacks": 250,
+        "missing": 0,
+        "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+        "seconds": 0.02739,
+        "total": 250,
+        "total_ms_per_correct": null,
+        "unscored": 250,
+        "wrong": 0
+      },
+      "changed": 0,
+      "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "default": {
+        "all_replies": {
+          "p50_ms": 0.0681,
+          "p95_ms": 0.0853
+        },
+        "correct": 0,
+        "correct_only": null,
+        "coverage": 0.0,
+        "fallbacks": 250,
+        "missing": 0,
+        "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+        "seconds": 0.01741,
+        "total": 250,
+        "total_ms_per_correct": null,
+        "unscored": 250,
+        "wrong": 0
+      },
+      "fallback_changes": null,
+      "gains": 0,
+      "losses": 0,
+      "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+      "total": 250,
+      "unscored_to_correct": 0,
+      "unscored_to_wrong": 0,
+      "unscored_to_wrong_number": 0
+    }
+  },
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "verify_and_load_ms": 18.251
+}
