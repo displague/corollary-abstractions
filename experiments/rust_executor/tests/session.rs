@@ -347,3 +347,55 @@ fn implicit_exchanges_and_withdrawals_must_not_leave_stale_numbers() {
     let unaffected = s.reply(BOB).unwrap();
     answer(&s, &unaffected, "Bob", "violet", 36);
 }
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn distinguish_quantity_references_from_new_premises() {
+    let (resources, predicates) = resources();
+    let mut s = Session::new(&resources, &predicates);
+    introduce(&mut s, RATE, AMOUNTS, OWNERS);
+    let first = s
+        .reply("How many cups can Alice make from her crates?")
+        .unwrap();
+    answer(&s, &first, "Alice", "amber", 24);
+    let reference = first.readings[0].input_reference.unwrap();
+    let ewt = fs::read_to_string(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(PIN.source),
+    )
+    .unwrap();
+    for (line, key, relation) in [
+        (reference.lines[0], "from", "case"),
+        (reference.lines[1], "her", "nmod:poss"),
+    ] {
+        let row = ewt
+            .lines()
+            .nth(line - 1)
+            .unwrap()
+            .split('\t')
+            .collect::<Vec<_>>();
+        assert_eq!(row[1].to_lowercase(), key);
+        assert_eq!(row[7], relation);
+    }
+    let second = s.reply("And Bob?").unwrap();
+    answer(&s, &second, "Bob", "violet", 36);
+    assert_eq!(second.readings[0].input_reference, Some(reference));
+    assert!(second.text.contains("Bob uses all 9 crates"));
+    assert!(second.json().contains("ewt_lines"));
+    for q in [
+        "How many cups can Bob make from his pumpkins?",
+        "How many cups can Bob make without his crates?",
+        "How many cups can Bob make from my crates?",
+        "How many cups can Bob make from Alice's crates?",
+        "How many cups can Bob make from half his crates?",
+        "How many cups can Bob not make from his crates?",
+        "How many cups can Bob make if he loses some?",
+        "How many cups can Bob destroy from his crates?",
+        "How many cups can Bob make from his crates and stock?",
+    ] {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, RATE, AMOUNTS, OWNERS);
+        assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{q}");
+    }
+}

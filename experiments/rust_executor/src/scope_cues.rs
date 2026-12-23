@@ -25,6 +25,8 @@ impl Counts {
 pub struct Cues {
     caution: BTreeMap<String, Counts>,
     singular: BTreeMap<String, Counts>,
+    nominal_cases: BTreeMap<String, Counts>,
+    possessors: BTreeMap<String, Counts>,
 }
 
 impl Cues {
@@ -49,12 +51,14 @@ impl Cues {
             }
         }
         let mut block = 0;
+        let mut case = None;
         for (i, line) in text.lines().enumerate() {
             if line.starts_with("# sent_id = ") {
                 sentence = i + 1;
             }
             if line.trim().is_empty() {
                 block += 1;
+                case = None;
                 continue;
             }
             if line.starts_with('#') {
@@ -75,6 +79,34 @@ impl Cues {
                 .entry(form.clone())
                 .or_default()
                 .add(sentence, i + 1, cautious);
+            // Learn the two edges independently. A case marker must have
+            // shared a nominal head with a possessor. The exact word pair
+            // need never have occurred. Do not store a phrase table.
+            if heads.get(block).is_some_and(|h| h.contains_key(fields[6]))
+                && fields[7] == "nmod:poss"
+                && fields[3] == "PRON"
+                && fields[5].split('|').any(|f| f == "Poss=Yes")
+                && !fields[5].split('|').any(|f| f == "Typo=Yes")
+            {
+                if fields[5].split('|').any(|f| f == "Person=3") {
+                    result
+                        .possessors
+                        .entry(form.clone())
+                        .or_default()
+                        .add(sentence, i + 1, true);
+                }
+                if let Some((key, head, line)) = case.take() {
+                    if head == fields[6] {
+                        result
+                            .nominal_cases
+                            .entry(key)
+                            .or_default()
+                            .add(sentence, line, true);
+                    }
+                }
+            }
+            case = (fields[7] == "case" && fields[3] == "ADP")
+                .then(|| (form.clone(), fields[6], i + 1));
             // An indefinite or distributive determiner suggests a per-unit reading.
             // Number words alone cannot establish a multiplier.
             let candidate = fields[3] == "DET"
@@ -91,6 +123,12 @@ impl Cues {
             }
         }
         result
+    }
+    pub fn nominal(&self, case: &str, possessor: &str) -> Option<[usize; 2]> {
+        Some([
+            self.nominal_cases.get(case)?.witness()?,
+            self.possessors.get(possessor)?.witness()?,
+        ])
     }
     pub fn caution(&self, word: &str) -> Option<usize> {
         self.caution.get(word)?.witness()
@@ -110,6 +148,19 @@ mod tests {
     fn fixture(n: usize, number: &str) -> String {
         (0..n).map(|i|format!(
             "# sent_id = s{i}\n1\tzix\tzix\tDET\tDT\tPronType=Tot\t2\tdet\t_\t_\n2\tnorp\tnorp\tNOUN\tNN\tNumber={number}\t0\troot\t_\t_\n3\txyt\txyt\tAUX\tMD\t_\t2\taux\t_\t_\n\n")).collect()
+    }
+    #[test]
+    fn nominal_support_requires_shared_heads_and_independent_examples() {
+        let make = |n: usize, head: &str, person: &str| {
+            (0..n).map(|i|format!(
+            "# sent_id = s{i}\n1\tfoo\tfoo\tADP\t_\t_\t{head}\tcase\t_\t_\n2\tbar\tbar\tPRON\t_\tPoss=Yes|Person={person}\t3\tnmod:poss\t_\t_\n3\tzux\tzux\tNOUN\t_\t_\t0\troot\t_\t_\n\n")).collect::<String>()
+        };
+        for (n, h, p) in [(7, "3", "3"), (8, "4", "3"), (8, "3", "1")] {
+            assert_eq!(Cues::train(&make(n, h, p)).nominal("foo", "bar"), None);
+        }
+        let c = Cues::train(&make(8, "3", "3"));
+        assert_eq!(c.nominal("foo", "bar"), Some([2, 3]));
+        assert_eq!(c.nominal("bar", "foo"), None);
     }
     #[test]
     fn requires_independent_sentences_and_singular_heads() {

@@ -18,6 +18,70 @@ pub enum Kind {
     Reset,
 }
 
+/// A repeated unit is supporting evidence only if its attachment to the
+/// requested operation can be reconstructed. No alternative ownership
+/// assignment is inferred. Record lexical evidence separately from roles.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InputReference {
+    pub case: Span,
+    pub possessive: Span,
+    pub unit: Span,
+    pub lines: [usize; 2],
+}
+
+impl InputReference {
+    fn ground(
+        scene: &Scene,
+        operation: Span,
+        history: &Transcript<'_>,
+        resources: &Resources,
+    ) -> Option<Self> {
+        let same = |t: &&input::Token| t.span.turn == operation.turn;
+        let tail = history
+            .tokens()
+            .iter()
+            .filter(same)
+            .filter(|t| t.span.start >= operation.end)
+            .collect::<Vec<_>>();
+        let &[case, possessive, unit] = tail.as_slice() else {
+            return None;
+        };
+        if unit.key != history.at(scene.unit)?.key
+            || !crate::predicates::predominant(resources, case, &[Upos::Adp])
+            || !crate::predicates::predominant(resources, possessive, &[Upos::Pron, Upos::Det])
+        {
+            return None;
+        }
+        // The named participant in this clause must be the only possible
+        // source for the full-amount reading. Keep the original subject
+        // when replaying an elliptical change of owner.
+        let mut subjects = scene
+            .owners
+            .left
+            .iter()
+            .filter_map(|&s| history.at(s))
+            .flat_map(|name| history.occurrences(&name.key))
+            .filter(same);
+        let subject = subjects.next()?;
+        if subjects.next().is_some()
+            || subject.span.end > operation.start
+            || history
+                .tokens()
+                .iter()
+                .filter(same)
+                .any(|t| t.span.start >= subject.span.end && t.span.end <= operation.start)
+        {
+            return None;
+        }
+        Some(Self {
+            case: case.span,
+            possessive: possessive.span,
+            unit: unit.span,
+            lines: resources.nominal_evidence(case, possessive)?,
+        })
+    }
+}
+
 /// Each address refers to the original user stream, excluding assistant replies.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Reading {
@@ -27,6 +91,7 @@ pub struct Reading {
     pub requests: usize,
     pub exclusions: usize,
     pub predicates: Vec<Witness>,
+    pub input_reference: Option<InputReference>,
 }
 
 impl Reading {
@@ -49,9 +114,43 @@ impl Reading {
         if after_review(None, &review).is_some() || !review.pending.is_empty() {
             return None;
         }
+        let predicates = lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?;
+        let operation = predicates.last()?.span;
+        let input_reference = InputReference::ground(scene, operation, history, resources);
+        // A new object or condition cannot vanish simply because the
+        // earlier plan can be executed. Only a single adverb or unfilled
+        // preposition may follow without a supported nominal attachment.
+        if input_reference.is_none() {
+            let mut rest = history
+                .tokens()
+                .iter()
+                .filter(|t| t.span.turn == operation.turn && t.span.start >= operation.end);
+            if let Some(token) = rest.next() {
+                if rest.next().is_some()
+                    || !crate::predicates::predominant(resources, token, &[Upos::Adp, Upos::Adv])
+                {
+                    return None;
+                }
+            }
+        }
+        for t in history
+            .tokens()
+            .iter()
+            .filter(|t| t.span.turn == operation.turn && t.span.end <= operation.start)
+        {
+            let usage = resources.usage(t);
+            if usage.caution_line.is_some()
+                && !usage
+                    .tags
+                    .is_some_and(|x| x.tags().contains_key(&Upos::Aux))
+            {
+                return None;
+            }
+        }
         Some(Self {
             scene: scene.clone(),
-            predicates: lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?,
+            predicates,
+            input_reference,
             answer: review.accepted?,
             plans: prepared.proposals().plans.len(),
             requests: review.requests,
@@ -68,6 +167,9 @@ impl Reading {
             s.output,
             s.source,
         ];
+        if let Some(reference) = self.input_reference {
+            spans.push(reference.unit);
+        }
         for a in &self.answer.both {
             spans.extend([a.person, a.reference, a.mark, a.amount, a.measured_unit]);
             if let Some((alias, mark)) = a.lesson {
@@ -151,14 +253,18 @@ impl Reply {
                 })
                 .collect::<Vec<_>>()
                 .join(",");
+            let reference = r.input_reference.map_or_else(String::new, |x| format!(
+                r#","input_reference":{{"case":{},"possessive":{},"unit":{},"ewt_lines":[{},{}]}}"#,
+                span(x.case), span(x.possessive), span(x.unit), x.lines[0], x.lines[1]
+            ));
             branches.push(format!(
-                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]}}"#,
+                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]{}}}"#,
                 r.report(),
                 r.answer.who,
                 r.plans,
                 r.requests,
                 r.exclusions,
-                citations,witnesses
+                citations,witnesses,reference
             ));
         }
         format!(
@@ -491,6 +597,7 @@ impl<'a> Session<'a> {
                     anchors.contains(&t.key)
                         && t.span != scene.target
                         && t.span != scene.answer_unit
+                        && !reading.input_reference.is_some_and(|x| x.unit == t.span)
                 } else {
                     !cited.contains(&t.span.turn)
                         && !reports.contains(&t.span.turn)
@@ -627,6 +734,14 @@ impl<'a> Session<'a> {
                 .join(", ")
         );
         let mut reply = Reply::new(Kind::Answer, explanation);
+        if r.input_reference.is_some() {
+            reply.text.push_str(&format!(
+                " I assumed {} uses all {} {}.",
+                word(a.person),
+                word(a.amount),
+                word(a.measured_unit)
+            ));
+        }
         reply.readings = readings;
         reply.selected_by = selected_by;
         reply.temporary = temporary.is_some();

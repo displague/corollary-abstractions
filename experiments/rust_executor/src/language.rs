@@ -51,6 +51,12 @@ impl Resources {
         }
     }
 
+    /// One-based EWT lines supporting case and third-person possession.
+    /// These are distinct training observations, not pronoun resolution.
+    pub fn nominal_evidence(&self, case: &Token, possessor: &Token) -> Option<[usize; 2]> {
+        self.cues.nominal(&case.key, &possessor.key)
+    }
+
     /// Restrict possible lemmas to supplied candidates. Keep conflicts and witnesses.
     pub fn units(&self, plural: &Token, candidates: &[&str]) -> Lookup {
         if !plural.word {

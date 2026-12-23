@@ -18,6 +18,8 @@ const REVOKE: &[u32] = &[800379, 800738, 801045];
 const GET: &[u32] = &[2215637, 2214901, 2240906, 2293158, 2364339, 2360592];
 const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
+// Causative completion ("make full"), distinct from consuming a quantity.
+const COMPLETE: &[u32] = &[453467];
 const EQUAL: &[u32] = &[2670846, 2639615, 2705339];
 const DENOTE: &[u32] = &[933814, 933429, 934123];
 
@@ -69,9 +71,11 @@ impl Predicates {
                 continue;
             }
             if parents.contains_key(&id)
-                || [CUSTODY, GET, CONTAIN, PRODUCE, EQUAL, DENOTE, TRADE, REVOKE]
-                    .iter()
-                    .any(|s| s.contains(&id))
+                || [
+                    CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE,
+                ]
+                .iter()
+                .any(|s| s.contains(&id))
             {
                 entries
                     .entry(word.to_owned())
@@ -128,7 +132,7 @@ impl Predicates {
             [adp] if i > 0 && predominant(resources, adp, &[Upos::Adp]) => {
                 self.sense(&tokens[i - 1], &[&[2262178]])?
             }
-            [verb] => self.sense(verb, &[PRODUCE, EQUAL, TRADE])?,
+            [verb] => self.sense(verb, &[PRODUCE, COMPLETE, EQUAL, TRADE])?,
             [verb, object] if predominant(resources, object, &[Upos::Pron]) => {
                 self.sense(verb, &[PRODUCE, TRADE])?
             }
@@ -191,6 +195,13 @@ impl Predicates {
             }
         }
         // A different operation on the same named object needs separate evidence.
+        let operations: &[&[u32]] = if COMPLETE.contains(&rate.synset) {
+            &[COMPLETE]
+        } else if PRODUCE.contains(&rate.synset) {
+            &[PRODUCE, GET, CUSTODY, TRADE]
+        } else {
+            &[GET, CUSTODY, TRADE]
+        };
         let mut asked = history
             .tokens()
             .iter()
@@ -199,7 +210,7 @@ impl Predicates {
                     && t.span != scene.target
                     && t.span != scene.answer_unit
             })
-            .filter_map(|t| self.sense(t, &[GET, CUSTODY, TRADE]));
+            .filter_map(|t| self.sense(t, operations));
         proof.push(asked.next()?);
         if asked.next().is_some() {
             return None;
