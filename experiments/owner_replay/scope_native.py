@@ -79,7 +79,7 @@ def probes():
 
 
 @torch.inference_mode()
-def compare(model, lines):
+def compare(model, lines, *, _capture=None):
     """Measure raw drift and real guarded predictions, independent of past calls."""
     stats = dict(inputs=0, skipped=0, mask_mismatches=0, max_intent_error=0., max_pointer_error=0.,
                  raw_intent_mismatches=0, raw_pointer_mismatches=0,
@@ -107,6 +107,8 @@ def compare(model, lines):
             target = a.argmax(1)
             for path, output in (("raw", b), ("guarded", g)):
                 stats[f"{path}_{label}_mismatches"] += int((target != output.argmax(1)).sum())
+        if _capture is not None:
+            _capture(ids, flags, expected)
     stats.update(calls=model.calls - calls, retries=model.fallbacks - retries)
     if (stats["calls"] != stats["inputs"] - stats["skipped"] or stats["mask_mismatches"]
             or stats["guarded_intent_mismatches"] or stats["guarded_pointer_mismatches"]):

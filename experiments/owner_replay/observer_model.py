@@ -67,7 +67,11 @@ def qualified(directory=DIRECTORY):
     return qualify_files(load(directory))
 
 
-def qualify_files(models):
+def _weight_bytes(model):
+    return b"".join(p.numpy().tobytes() for p in model.parameters())
+
+
+def qualify_files(models, *, _checks=None):
     approval()
     call = c.CDLL(str(native.BINARY.resolve(strict=True))).corollary_choice_v1
     call.argtypes = [c.POINTER(native.Weights), c.POINTER(native.Sentence)]
@@ -75,11 +79,12 @@ def qualify_files(models):
     approval()
     result = {}
     for key, model in models.items():
-        payload = b"".join(p.numpy().tobytes() for p in model.parameters())
+        payload = _weight_bytes(model)
         if len(payload) != c.sizeof(native.Weights):
             raise ValueError("Observer shape does not fit native ABI")
         reader = scope_native._Scope(model, native.Weights.from_buffer_copy(payload), call)
-        reader.qualification = scope_native.compare(reader, scope_native.probes())
+        capture = None if _checks is None else _checks[key].capture
+        reader.qualification = scope_native.compare(reader, scope_native.probes(), _capture=capture)
         if reader.calls <= reader.fallbacks:
             raise ValueError("No successful native calls")
         reader.calls = reader.fallbacks = 0
