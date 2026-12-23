@@ -1,0 +1,685 @@
+{
+  "assent": {
+    "codes": "x+++-+--x+--x+++x++x+xxxx+-+xx++--+xx---x+xxx+x+",
+    "digest": "368b5adeca91e77fe7ad43f2b7149bdc4108ab440f784c2af86b4339fd4a5ace",
+    "direct": 6,
+    "excluded": 13,
+    "groups": [
+      {
+        "abstained": 5,
+        "conflict": 1,
+        "correct": 8,
+        "intercepted": 0,
+        "missing": 3,
+        "numeric": 4,
+        "pairs": 2,
+        "sourced": 8,
+        "sourced_pairs": 2,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 8,
+        "value_pairs": 2,
+        "wrong": 3,
+        "wrong_numbers": 2
+      },
+      {
+        "abstained": 1,
+        "conflict": 2,
+        "correct": 7,
+        "intercepted": 0,
+        "missing": 3,
+        "numeric": 2,
+        "pairs": 1,
+        "sourced": 7,
+        "sourced_pairs": 1,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 7,
+        "value_pairs": 1,
+        "wrong": 8,
+        "wrong_numbers": 3
+      },
+      {
+        "abstained": 5,
+        "conflict": 1,
+        "correct": 4,
+        "intercepted": 0,
+        "missing": 1,
+        "numeric": 2,
+        "pairs": 0,
+        "sourced": 4,
+        "sourced_pairs": 0,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 4,
+        "value_pairs": 0,
+        "wrong": 7,
+        "wrong_numbers": 4
+      }
+    ],
+    "setup_digits": 83,
+    "setup_fallbacks": 125,
+    "timing": {
+      "first_ms": 3.7188,
+      "median_ms": 3.4018,
+      "ms_per_value": 8.7768,
+      "p95_ms": 3.7697,
+      "requests": 48,
+      "seconds": 0.16676
+    },
+    "total": {
+      "abstained": 11,
+      "conflict": 4,
+      "correct": 19,
+      "intercepted": 0,
+      "missing": 7,
+      "numeric": 8,
+      "pairs": 3,
+      "sourced": 19,
+      "sourced_pairs": 3,
+      "stories": 24,
+      "unsupported": 0,
+      "value": 19,
+      "value_pairs": 3,
+      "wrong": 18,
+      "wrong_numbers": 9
+    },
+    "visible": {
+      "pairs": 3,
+      "right": 19,
+      "unscored": 11,
+      "wrong_numbers": 9
+    }
+  },
+  "detour": {
+    "codes": "++----++++--++++++--+++x++--xxxx--+++x++--+x++x+",
+    "digest": "f39426cc1e311dcf7b2bd55ad62ba8067c589612729edebe2cde9bbb3ecc73e5",
+    "direct": 14,
+    "excluded": 12,
+    "groups": [
+      {
+        "abstained": 6,
+        "conflict": 3,
+        "correct": 10,
+        "intercepted": 0,
+        "missing": 2,
+        "numeric": 5,
+        "pairs": 5,
+        "sourced": 10,
+        "sourced_pairs": 5,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 10,
+        "value_pairs": 5,
+        "wrong": 0,
+        "wrong_numbers": 0
+      },
+      {
+        "abstained": 4,
+        "conflict": 1,
+        "correct": 7,
+        "intercepted": 0,
+        "missing": 2,
+        "numeric": 4,
+        "pairs": 3,
+        "sourced": 7,
+        "sourced_pairs": 3,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 7,
+        "value_pairs": 3,
+        "wrong": 5,
+        "wrong_numbers": 3
+      },
+      {
+        "abstained": 4,
+        "conflict": 2,
+        "correct": 9,
+        "intercepted": 0,
+        "missing": 2,
+        "numeric": 5,
+        "pairs": 3,
+        "sourced": 9,
+        "sourced_pairs": 3,
+        "stories": 8,
+        "unsupported": 0,
+        "value": 9,
+        "value_pairs": 3,
+        "wrong": 3,
+        "wrong_numbers": 2
+      }
+    ],
+    "setup_digits": 87,
+    "setup_fallbacks": 111,
+    "timing": {
+      "first_ms": 3.5932,
+      "median_ms": 3.5647,
+      "ms_per_value": 6.4104,
+      "p95_ms": 3.795,
+      "requests": 48,
+      "seconds": 0.16667
+    },
+    "total": {
+      "abstained": 14,
+      "conflict": 6,
+      "correct": 26,
+      "intercepted": 0,
+      "missing": 6,
+      "numeric": 14,
+      "pairs": 11,
+      "sourced": 26,
+      "sourced_pairs": 11,
+      "stories": 24,
+      "unsupported": 0,
+      "value": 26,
+      "value_pairs": 11,
+      "wrong": 8,
+      "wrong_numbers": 5
+    },
+    "visible": {
+      "pairs": 11,
+      "right": 26,
+      "unscored": 14,
+      "wrong_numbers": 5
+    }
+  },
+  "expressions": "rust",
+  "header": {
+    "expressions": "rust",
+    "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+    "panel_ms": 229.1538,
+    "python": "3.13.12",
+    "sparse_ms": 334.2807,
+    "threads": 1,
+    "torch": "2.13.0+cu130"
+  },
+  "probes": {
+    "pace": {
+      "expected": 4,
+      "mentions": 4,
+      "reset": true,
+      "turns": [
+        {
+          "expected": "2500 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "At 50 miles per day for 50 days, that would be 2500 miles.",
+          "user": "If I walk 50 miles per day, how far could I walk in 50 days?"
+        },
+        {
+          "expected": "1700 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "Taking a full day off every 3 days starting on day 3 leaves 34 active days out of 50 (16 days off). At 50 miles per day, that would be 1700 miles.",
+          "user": "What If I took a break every 3rd day?"
+        },
+        {
+          "expected": "1250 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "Removing the rest days. I'm assuming the same amount of time each active day. At 25 miles per day for 50 days, that would be 1250 miles.",
+          "user": "ok, scratch that. What if I only travel at half pace."
+        },
+        {
+          "expected": "625 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "At 25 miles per day for 25 days, that would be 625 miles. At the original 50 miles per day, the same 25 days would give 1250 miles.",
+          "user": "ok. what if I only walk half as many days?"
+        }
+      ]
+    },
+    "recipe": {
+      "expected": 2,
+      "mentions": 1,
+      "reset": true,
+      "turns": [
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "expected": "16 eggs",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "I get 16 eggs from 64 \u00d7 3 \u00f7 12.",
+          "share": null,
+          "user": "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "Do you like cookies?"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "Assume you do"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "How many cookies would you like from the batch?"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "come on"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "answer me"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "proposed": false,
+          "reply": "Which number did you want to replace?",
+          "share": null,
+          "user": "Assume you want 12 cookies"
+        },
+        {
+          "batch": "Whole input 64 cookies. Whole output 16 eggs. Calculation 64 \u00d7 3 \u00f7 12.",
+          "expected": "3 eggs",
+          "mentioned": false,
+          "proposed": false,
+          "reply": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "share": null,
+          "user": "how many eggs will be needed for your cookies?"
+        }
+      ]
+    },
+    "runner": {
+      "expected": 5,
+      "mentions": 5,
+      "reset": true,
+      "turns": [
+        {
+          "expected": "20 miles per day",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "You can cover 20 miles per day. I'll remember that for this chat.",
+          "user": "I'm a distance runner that can run 20 miles per day."
+        },
+        {
+          "expected": "60 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "If you averaged 20 miles per day, you'd have covered 60 miles in 3 days. Was that your actual average?",
+          "user": "I've been running for 3 days, how far have I travelled?"
+        },
+        {
+          "expected": "4/3",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "With distance \u00d7 2, time \u00d7 3/2, speed becomes 4/3 times its original value. That's about 33.3% more.",
+          "user": "I ran twice as far and took 50% more time. How did my average speed change?"
+        },
+        {
+          "expected": "4/3",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "The same scaling applies if we map distance to mass and time to volume.\nWith mass \u00d7 2, volume \u00d7 3/2, density becomes 4/3 times its original value.",
+          "user": "Would that also work for density?"
+        },
+        {
+          "expected": "60 miles",
+          "mentioned": true,
+          "proposed": false,
+          "reply": "The speed example used distance \u00d7 2. I kept your own trip separate. If you averaged 20 miles per day, you'd have covered 60 miles in 3 days. Was that your actual average?",
+          "user": "what about my distance?"
+        }
+      ]
+    }
+  },
+  "public": {
+    "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+    "overall": {
+      "candidate": {
+        "all_replies": {
+          "p50_ms": 0.6845,
+          "p95_ms": 0.8373
+        },
+        "correct": 517,
+        "correct_only": {
+          "p50_ms": 0.0219,
+          "p95_ms": 0.042
+        },
+        "coverage": 0.3417142857142857,
+        "fallbacks": 1142,
+        "missing": 0,
+        "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+        "seconds": 0.78276,
+        "total": 1750,
+        "total_ms_per_correct": 1.514,
+        "unscored": 1152,
+        "wrong": 81
+      },
+      "changed": 0,
+      "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "default": {
+        "all_replies": {
+          "p50_ms": 0.6599,
+          "p95_ms": 0.8136
+        },
+        "correct": 517,
+        "correct_only": {
+          "p50_ms": 0.022,
+          "p95_ms": 0.0398
+        },
+        "coverage": 0.3417142857142857,
+        "fallbacks": 1142,
+        "missing": 0,
+        "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+        "seconds": 0.74764,
+        "total": 1750,
+        "total_ms_per_correct": 1.446,
+        "unscored": 1152,
+        "wrong": 81
+      },
+      "fallback_changes": null,
+      "gains": 0,
+      "losses": 0,
+      "total": 1750,
+      "unscored_to_correct": 0,
+      "unscored_to_wrong": 0,
+      "unscored_to_wrong_number": 0
+    },
+    "quantity_native": {
+      "candidate": true,
+      "default": true
+    },
+    "scripts": {
+      "candidate": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "xxx!",
+          "density_edit_and_reset": "+++-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "++++",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "+++",
+          "relay_first": "xxxx",
+          "relay_second": "xxxx",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "complete": 11,
+        "local_toggle": true,
+        "replies_sha256": "b908acc9555d0dcee74e50926e87668141f15e134cd10c985cf4df2fbb6a601a",
+        "reset_failures": [],
+        "trace": "338217cca89b88664258b3e632aa6ece69d766c6a2e5a8b3d0721d4beda3458c"
+      },
+      "changed": {
+        "denial_after_fact": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "relay_first": [
+          0,
+          3
+        ],
+        "relay_second": [
+          0,
+          3
+        ]
+      },
+      "changed_fallbacks": 7,
+      "changed_turns": 8,
+      "default": {
+        "changed_capacity": [],
+        "codes": {
+          "bracelet_correction": "xxx",
+          "catalog_subtraction": "xx",
+          "denial_after_fact": "xxxx",
+          "density_edit_and_reset": "+++-+",
+          "disputed_habit": "-+++",
+          "earlier_question_expires": "++++",
+          "forget_one_preference": "---+-++",
+          "names_after_typo": "++++",
+          "ratio_in_another_domain": "+++",
+          "relay_first": "xxxx",
+          "relay_second": "xxxx",
+          "reset_after_trip": "++++++",
+          "reversed_ratio_reference": "+++",
+          "schedule_and_undo": "+++++",
+          "trip_after_reference": "++++",
+          "two_riders": "+-++"
+        },
+        "complete": 11,
+        "local_toggle": true,
+        "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+        "reset_failures": [],
+        "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+      },
+      "gained": [],
+      "lost": [],
+      "same_trace": false,
+      "total": 16,
+      "turns": 66
+    },
+    "setup_ms": 102.5718,
+    "tasks": {
+      "SVAMP": {
+        "candidate": {
+          "all_replies": {
+            "p50_ms": 0.736,
+            "p95_ms": 0.8802
+          },
+          "correct": 17,
+          "correct_only": {
+            "p50_ms": 0.7133,
+            "p95_ms": 0.85
+          },
+          "coverage": 0.098,
+          "fallbacks": 892,
+          "missing": 0,
+          "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+          "seconds": 0.74784,
+          "total": 1000,
+          "total_ms_per_correct": 43.99,
+          "unscored": 902,
+          "wrong": 81
+        },
+        "changed": 0,
+        "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "default": {
+          "all_replies": {
+            "p50_ms": 0.7079,
+            "p95_ms": 0.8475
+          },
+          "correct": 17,
+          "correct_only": {
+            "p50_ms": 0.7155,
+            "p95_ms": 0.9272
+          },
+          "coverage": 0.098,
+          "fallbacks": 892,
+          "missing": 0,
+          "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+          "seconds": 0.71906,
+          "total": 1000,
+          "total_ms_per_correct": 42.298,
+          "unscored": 902,
+          "wrong": 81
+        },
+        "fallback_changes": null,
+        "gains": 0,
+        "losses": 0,
+        "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+        "total": 1000,
+        "unscored_to_correct": 0,
+        "unscored_to_wrong": 0,
+        "unscored_to_wrong_number": 0
+      },
+      "boolean_expressions": {
+        "candidate": {
+          "all_replies": {
+            "p50_ms": 0.0218,
+            "p95_ms": 0.0292
+          },
+          "correct": 250,
+          "correct_only": {
+            "p50_ms": 0.0218,
+            "p95_ms": 0.0292
+          },
+          "coverage": 1.0,
+          "fallbacks": 0,
+          "missing": 0,
+          "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+          "seconds": 0.00585,
+          "total": 250,
+          "total_ms_per_correct": 0.023,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "changed": 0,
+        "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "default": {
+          "all_replies": {
+            "p50_ms": 0.0217,
+            "p95_ms": 0.0341
+          },
+          "correct": 250,
+          "correct_only": {
+            "p50_ms": 0.0217,
+            "p95_ms": 0.0341
+          },
+          "coverage": 1.0,
+          "fallbacks": 0,
+          "missing": 0,
+          "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+          "seconds": 0.00587,
+          "total": 250,
+          "total_ms_per_correct": 0.023,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "fallback_changes": null,
+        "gains": 0,
+        "losses": 0,
+        "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+        "total": 250,
+        "unscored_to_correct": 0,
+        "unscored_to_wrong": 0,
+        "unscored_to_wrong_number": 0
+      },
+      "multistep_arithmetic_two": {
+        "candidate": {
+          "all_replies": {
+            "p50_ms": 0.022,
+            "p95_ms": 0.0233
+          },
+          "correct": 250,
+          "correct_only": {
+            "p50_ms": 0.022,
+            "p95_ms": 0.0233
+          },
+          "coverage": 1.0,
+          "fallbacks": 0,
+          "missing": 0,
+          "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+          "seconds": 0.00557,
+          "total": 250,
+          "total_ms_per_correct": 0.022,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "changed": 0,
+        "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "default": {
+          "all_replies": {
+            "p50_ms": 0.0221,
+            "p95_ms": 0.0239
+          },
+          "correct": 250,
+          "correct_only": {
+            "p50_ms": 0.0221,
+            "p95_ms": 0.0239
+          },
+          "coverage": 1.0,
+          "fallbacks": 0,
+          "missing": 0,
+          "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+          "seconds": 0.00563,
+          "total": 250,
+          "total_ms_per_correct": 0.023,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "fallback_changes": null,
+        "gains": 0,
+        "losses": 0,
+        "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+        "total": 250,
+        "unscored_to_correct": 0,
+        "unscored_to_wrong": 0,
+        "unscored_to_wrong_number": 0
+      },
+      "object_counting": {
+        "candidate": {
+          "all_replies": {
+            "p50_ms": 0.0917,
+            "p95_ms": 0.1162
+          },
+          "correct": 0,
+          "correct_only": null,
+          "coverage": 0.0,
+          "fallbacks": 250,
+          "missing": 0,
+          "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+          "seconds": 0.02351,
+          "total": 250,
+          "total_ms_per_correct": null,
+          "unscored": 250,
+          "wrong": 0
+        },
+        "changed": 0,
+        "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "default": {
+          "all_replies": {
+            "p50_ms": 0.068,
+            "p95_ms": 0.0818
+          },
+          "correct": 0,
+          "correct_only": null,
+          "coverage": 0.0,
+          "fallbacks": 250,
+          "missing": 0,
+          "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+          "seconds": 0.01708,
+          "total": 250,
+          "total_ms_per_correct": null,
+          "unscored": 250,
+          "wrong": 0
+        },
+        "fallback_changes": null,
+        "gains": 0,
+        "losses": 0,
+        "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+        "total": 250,
+        "unscored_to_correct": 0,
+        "unscored_to_wrong": 0,
+        "unscored_to_wrong_number": 0
+      }
+    }
+  },
+  "python": "3.13.12",
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}

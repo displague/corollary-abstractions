@@ -28,16 +28,25 @@ could mistake a capacity for the number present. Keep writes disabled.
 
 ## 2. Answer the question that was asked
 
-**First, recognize who made an observation.** In [128 sessions
-with identical user turns](adr/0112-live-corrections.md), Chat's
-experimental reader found all 32 initial numbers but accepted
-only six initial claims. The new editing path fixed two answers
-and broke two. The same user can count the stamps, quote another
-person's count or question that count. Hold first-person wording
-and quantity constant across these distinctions. Score who speaks,
-who observed, what each endorses and the source used in the final
-answer. Include the matched previous writers as regressions. Use
-a fresh author for selection. Keep the named and unnamed edits.
+**PARTIAL — recognize who made an observation.** The
+[observer reader](adr/0113-observer-roles.md) accepted 22 of the
+32 earlier observations, up from six. On 128 new sessions it
+answered 49 correctly against 13 for the previous reader and
+85 for Qwen after review. Two unsupported edits and a new
+forbidden explanation prevent replacement. Rust preserved all
+recorded traces across three new word fits and their shape controls
+at the sentence level. The linked panel fell from 7.39–7.80 to
+1.61–1.68 ms per four-turn median.
+
+**NEXT — keep the words that change the claim.** In all 16
+[matched contrasts](adr/0114-observer-vocabulary.md), the tiny
+reader lost the verb distinction before inference. Compare cached
+external features with absent and shuffled features, separating
+the reporter's position from the user's own commitment. Vary
+the item independently of the owner. Include modifiers, repeated
+owners, object synonyms and unrelated distractors. Hold out
+writers and verb families. Compare a deterministic lookup on the
+same facts before training a larger reader.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

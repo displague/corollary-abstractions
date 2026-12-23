@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Confirming and denying became the same input
+
+The [observer experiment](adr/0113-observer-roles.md) kept a
+verbatim denial in the source record yet classified the number
+as a competing fact. The [input audit](adr/0114-observer-vocabulary.md)
+showed that the GRU saw identical encodings for “confirmed”
+and “denied” as well as seven other contrasts in two contexts.
+The external encoder preserved every distinction. Its polarity
+transfer weakened in the full sentence. Preserve lexical identity
+and measure the speaker's attitude separately.
+
 ## December 23, 2026 UTC — A change of order exposed missed observations
 
 When [the user reports a count](adr/0112-live-corrections.md),

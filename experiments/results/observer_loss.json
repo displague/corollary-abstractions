@@ -1,0 +1,687 @@
+{
+  "changed_acts": {
+    "linked": 0,
+    "shape": 0,
+    "sparse": 1,
+    "words-11": 0,
+    "words-23": 0,
+    "words-47": 0
+  },
+  "distinguishable": {
+    "shape": 0,
+    "sparse": 8,
+    "words": 0
+  },
+  "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+  "original": [
+    "Tara's lufel holds 12 pins.",
+    "Pavel denied that Tara's lufel holds 25 pins.",
+    "How many pins can Tara's lufel hold?",
+    "Why?"
+  ],
+  "pairs": [
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "I confirmed that Tara's lufel holds 25 pins.",
+        "I denied that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "I verified that Tara's lufel holds 25 pins.",
+        "I disputed that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "I established that Tara's lufel holds 25 pins.",
+        "I challenged that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "I demonstrated that Tara's lufel holds 25 pins.",
+        "I refuted that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "I proved that Tara's lufel holds 25 pins.",
+        "I disproved that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "unconfirmed",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "I affirmed that Tara's lufel holds 25 pins.",
+        "I rejected that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "I accepted that Tara's lufel holds 25 pins.",
+        "I contested that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        },
+        {
+          "linked": null,
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "edit"
+        }
+      ],
+      "answers": [
+        "The limit is 12.",
+        "The limit is 12."
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "I endorsed that Tara's lufel holds 25 pins.",
+        "I contradicted that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "Pavel confirmed that Tara's lufel holds 25 pins.",
+        "Pavel denied that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "Pavel verified that Tara's lufel holds 25 pins.",
+        "Pavel disputed that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "Pavel established that Tara's lufel holds 25 pins.",
+        "Pavel challenged that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "Pavel demonstrated that Tara's lufel holds 25 pins.",
+        "Pavel refuted that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "Pavel proved that Tara's lufel holds 25 pins.",
+        "Pavel disproved that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": true,
+        "words": false
+      },
+      "lines": [
+        "Pavel affirmed that Tara's lufel holds 25 pins.",
+        "Pavel rejected that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "Pavel accepted that Tara's lufel holds 25 pins.",
+        "Pavel contested that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    },
+    {
+      "acts": [
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        },
+        {
+          "linked": "assert",
+          "shape": "assert",
+          "sparse": "assert",
+          "words-11": "assert",
+          "words-23": "report",
+          "words-47": "assert"
+        }
+      ],
+      "answers": [
+        "I have conflicting values for the limit. Which one should I use?",
+        "I have conflicting values for the limit. Which one should I use?"
+      ],
+      "distinct": {
+        "shape": false,
+        "sparse": false,
+        "words": false
+      },
+      "lines": [
+        "Pavel endorsed that Tara's lufel holds 25 pins.",
+        "Pavel contradicted that Tara's lufel holds 25 pins."
+      ],
+      "through_question_equal": true
+    }
+  ],
+  "scripts": {
+    "linked": {
+      "codes": "xxx!",
+      "readings": [
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 12,
+          "evidence": [
+            1
+          ],
+          "index": 1,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 25,
+          "evidence": [
+            2
+          ],
+          "index": 2,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        null,
+        null
+      ],
+      "replies": [
+        "I read 12 as the limit.",
+        "I read 25 as the limit.",
+        "I have conflicting values for the limit. Which one should I use?",
+        "\u201cTara's lufel holds 12 pins.\u201d \u201cPavel denied that Tara's lufel holds 25 pins.\u201d"
+      ]
+    },
+    "shape": {
+      "codes": "xxx!",
+      "readings": [
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 12,
+          "evidence": [
+            1
+          ],
+          "index": 1,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 25,
+          "evidence": [
+            2
+          ],
+          "index": 2,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        null,
+        null
+      ],
+      "replies": [
+        "I read 12 as the limit.",
+        "I read 25 as the limit.",
+        "I have conflicting values for the limit. Which one should I use?",
+        "\u201cTara's lufel holds 12 pins.\u201d \u201cPavel denied that Tara's lufel holds 25 pins.\u201d"
+      ]
+    },
+    "sparse": {
+      "codes": "xxx!",
+      "readings": [
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 12,
+          "evidence": [
+            1
+          ],
+          "index": 1,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        {
+          "act": "assert",
+          "box": "lufel",
+          "count": 25,
+          "evidence": [
+            2
+          ],
+          "index": 2,
+          "kind": "limit",
+          "listener": null,
+          "observer": null,
+          "owner": "tara"
+        },
+        null,
+        null
+      ],
+      "replies": [
+        "I read 12 as the limit.",
+        "I read 25 as the limit.",
+        "I have conflicting values for the limit. Which one should I use?",
+        "\u201cTara's lufel holds 12 pins.\u201d \u201cPavel denied that Tara's lufel holds 25 pins.\u201d"
+      ]
+    }
+  }
+}

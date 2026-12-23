@@ -1,0 +1,202 @@
+{
+  "header": {
+    "expressions": "rust",
+    "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+    "panel_ms": 222.3109,
+    "python": "3.13.12",
+    "sparse_ms": 367.3924,
+    "threads": 1,
+    "torch": "2.13.0+cu130"
+  },
+  "parity": {
+    "shape-11": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 1.9073486328125e-06,
+      "max_pointer_error": 8.58306884765625e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    "shape-23": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 2.1457672119140625e-06,
+      "max_pointer_error": 7.927417755126953e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    "shape-47": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 1.430511474609375e-06,
+      "max_pointer_error": 6.67572021484375e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    "words-11": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 2.86102294921875e-06,
+      "max_pointer_error": 4.76837158203125e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    "words-23": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 1.9073486328125e-06,
+      "max_pointer_error": 5.7220458984375e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    "words-47": {
+      "calls": 96,
+      "guarded_intent_mismatches": 0,
+      "guarded_pointer_mismatches": 0,
+      "inputs": 96,
+      "mask_mismatches": 0,
+      "max_intent_error": 2.86102294921875e-06,
+      "max_pointer_error": 5.7220458984375e-06,
+      "raw_intent_mismatches": 0,
+      "raw_pointer_mismatches": 0,
+      "retries": 0,
+      "skipped": 0
+    }
+  },
+  "timings": [
+    {
+      "calls": 1152,
+      "python": {
+        "reset": {
+          "first_ms": 2.2155,
+          "median_ms": 2.1397,
+          "p95_ms": 2.5128,
+          "requests": 128,
+          "seconds": 0.27881
+        },
+        "session": {
+          "first_ms": 7.4016,
+          "median_ms": 7.3897,
+          "p95_ms": 8.2541,
+          "requests": 128,
+          "seconds": 0.96914
+        }
+      },
+      "retries": 0,
+      "rust": {
+        "reset": {
+          "first_ms": 2.063,
+          "median_ms": 2.0121,
+          "p95_ms": 2.3412,
+          "requests": 128,
+          "seconds": 0.2602
+        },
+        "session": {
+          "first_ms": 1.7629,
+          "median_ms": 1.6129,
+          "p95_ms": 1.8229,
+          "requests": 128,
+          "seconds": 0.20943
+        }
+      }
+    },
+    {
+      "calls": 1152,
+      "python": {
+        "reset": {
+          "first_ms": 2.3414,
+          "median_ms": 2.2386,
+          "p95_ms": 2.6505,
+          "requests": 128,
+          "seconds": 0.29043
+        },
+        "session": {
+          "first_ms": 7.8747,
+          "median_ms": 7.7982,
+          "p95_ms": 8.4503,
+          "requests": 128,
+          "seconds": 1.00078
+        }
+      },
+      "retries": 0,
+      "rust": {
+        "reset": {
+          "first_ms": 2.1963,
+          "median_ms": 2.0675,
+          "p95_ms": 2.4139,
+          "requests": 128,
+          "seconds": 0.27202
+        },
+        "session": {
+          "first_ms": 1.7964,
+          "median_ms": 1.6835,
+          "p95_ms": 1.9217,
+          "requests": 128,
+          "seconds": 0.22359
+        }
+      }
+    },
+    {
+      "calls": 1152,
+      "python": {
+        "reset": {
+          "first_ms": 2.4712,
+          "median_ms": 2.1991,
+          "p95_ms": 2.5674,
+          "requests": 128,
+          "seconds": 0.28685
+        },
+        "session": {
+          "first_ms": 8.0586,
+          "median_ms": 7.6924,
+          "p95_ms": 8.3204,
+          "requests": 128,
+          "seconds": 0.98856
+        }
+      },
+      "retries": 0,
+      "rust": {
+        "reset": {
+          "first_ms": 2.7099,
+          "median_ms": 2.0485,
+          "p95_ms": 2.3285,
+          "requests": 128,
+          "seconds": 0.30808
+        },
+        "session": {
+          "first_ms": 1.7637,
+          "median_ms": 1.6516,
+          "p95_ms": 1.8512,
+          "requests": 128,
+          "seconds": 0.2138
+        }
+      }
+    }
+  ],
+  "trace": "235977d453cde58f0a45a4f919df5beca837e70546485bac31f9686e162d1760"
+}

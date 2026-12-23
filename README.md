@@ -29,7 +29,10 @@ an experimental reader can use “I meant 18” to revise Tara's
 capacity and cite both statements. It still confused a named
 correction with a conflict and solved only three of 32 matched
 stories. On a [fresh turn-by-turn test](docs/adr/0112-live-corrections.md)
-it accepted only six of 32 initial claims. Keep using
+it accepted only six of 32 initial claims. A [later reader](docs/adr/0113-observer-roles.md)
+accepted 22, but treated a denial as a second fact. We traced
+one cause to [words lost before inference](docs/adr/0114-observer-vocabulary.md).
+Keep using
 `python chat.py` for the ordinary offline session.
 
 **Where it struggles.** Try asking both how many plums you picked

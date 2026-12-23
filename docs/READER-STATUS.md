@@ -62,6 +62,7 @@ in the Chat interface. Plain chat does not load this candidate.
 | [Topics and speakers](adr/0109-commitment.md) | Ordinary word features got 9 and 6 complete pairs out of 24 against 1 and 1 for strict Qwen | Only 26 and 25 individual answers out of 48 were right. A [follow-up](adr/0110-acknowledgment.md) exposed false acknowledgments |
 | [Corrections](adr/0111-quantity-repairs.md) | Adding examples of stable statements protected every initial setup on the matched test | Eight wrong edits on controls. Only 3 of 32 complete stories against 11 for prompted Qwen |
 | [Identical turns](adr/0112-live-corrections.md) | A median 0.919 ms for four messages on the selected candidate | 20/128 correct and zero complete stories against 111 and six for Qwen after blinded review. Only six of 32 initial claims were accepted |
+| [Who counted?](adr/0113-observer-roles.md) | The observer reader accepted 22 of those 32 initial claims and got 51/128 right. Rust preserved the new traces. | A denial turned into a conflict. The [vocabulary audit](adr/0114-observer-vocabulary.md) found that the reader receives identical input for “confirmed” and “denied”. |
 
 These comparisons have different inputs and units of work. A
 reader handed two accepted statements skips much of the hard
@@ -69,10 +70,10 @@ part of conversation. No experiment uses the identity of a
 benchmark to select the best reader. Rejecting a replacement
 leaves both the weights and their measurements available.
 
-## Reproduce the 79 post-freeze weights
+## Reproduce the 85 post-freeze weights
 
-All four sets were rebuilt and checked against their original
-bytes. The 5,466,144 bytes of parameters and checkpoint metadata
+All five sets were rebuilt and checked against their original
+bytes. The 5,736,840 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -82,6 +83,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Amount roles and frozen readouts | 28 | 3,673,812 | [Two-interpreter build](adr/0108-contextual-quantities.md) |
 | Evidence for a claim | 27 | 282,471 | [Masked sentences](adr/0109-commitment.md) |
 | Quantity corrections | 3 | 219,759 | [Independent edit classifiers](adr/0111-quantity-repairs.md) |
+| Observer and owner | 6 | 270,696 | [Three word and three shape readers](adr/0113-observer-roles.md) |
 
 ### First 21 weights
 

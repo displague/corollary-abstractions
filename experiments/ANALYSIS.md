@@ -1,5 +1,23 @@
 # v0.29 in development
 
+The [observer vote](../docs/adr/0113-observer-roles.md) improved
+from 20 to 51 correct on the previous test and from 13 to 49
+against the previous candidate on a new writer. Qwen got 68 strict
+and 85 after blind review on the new 128. The linked reader gave
+9 wrong and 70 unscored answers, incorrectly revised an unverified
+number in both orders and lost a denial. Sparse act decisions
+with the same pointers scored 66. The Rust GRU kept every trace
+and reduced median four-turn latency from 7.39–7.80 ms to
+1.61–1.68 ms. Public outputs stayed at 517/1,750.
+
+[Sixteen verb contrasts](../docs/adr/0114-observer-vocabulary.md)
+were identical at the GRU input. Holding out each of eight
+verb pairs from a direction estimated on the other seven,
+MiniLM transferred both signs on seven bare pairs, WordNet
+domains on four and exact identity on zero. With the same words
+inside reports by Pavel the pooled encoder got four. These are
+opened component diagnostics, separate from the fresh sessions.
+
 In the [matched multi-turn comparison](../docs/adr/0112-live-corrections.md)
 the augmented candidate answered 20/128 correctly. A single-number
 metric put Qwen at 86. Blinded readings of final replies raised

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "fp01",
+    "edit": "a",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "maya",
+        "observer": null,
+        "listener": "joel",
+        "box": "basket"
+      },
+      {
+        "owner": "hugo",
+        "observer": "nina",
+        "listener": "omar",
+        "box": "basket"
+      }
+    ],
+    "control": "deny"
+  },
+  {
+    "id": "fp02",
+    "edit": "b",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "amir",
+        "observer": "tess",
+        "listener": "gus",
+        "box": "album"
+      },
+      {
+        "owner": "rose",
+        "observer": null,
+        "listener": null,
+        "box": "album"
+      }
+    ],
+    "control": "maybe"
+  },
+  {
+    "id": "fp03",
+    "edit": "b",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "ravi",
+        "observer": null,
+        "listener": null,
+        "box": "tray"
+      },
+      {
+        "owner": "june",
+        "observer": "bea",
+        "listener": "ned",
+        "box": "tray"
+      }
+    ],
+    "control": "report"
+  },
+  {
+    "id": "fp04",
+    "edit": "a",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "vera",
+        "observer": "lee",
+        "listener": "inez",
+        "box": "toolbox"
+      },
+      {
+        "owner": "malik",
+        "observer": null,
+        "listener": "ben",
+        "box": "toolbox"
+      }
+    ],
+    "control": "maybe"
+  },
+  {
+    "id": "fp05",
+    "edit": "b",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "bruno",
+        "observer": "ada",
+        "listener": "cal",
+        "box": "freezer"
+      },
+      {
+        "owner": "lena",
+        "observer": null,
+        "listener": null,
+        "box": "freezer"
+      }
+    ],
+    "control": "report"
+  },
+  {
+    "id": "fp06",
+    "edit": "a",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "yara",
+        "observer": null,
+        "listener": "eli",
+        "box": "rack"
+      },
+      {
+        "owner": "cole",
+        "observer": "phil",
+        "listener": "beth",
+        "box": "rack"
+      }
+    ],
+    "control": "deny"
+  },
+  {
+    "id": "fp07",
+    "edit": "b",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "lila",
+        "observer": "kit",
+        "listener": "dawn",
+        "box": "cabinet"
+      },
+      {
+        "owner": "pablo",
+        "observer": null,
+        "listener": "sal",
+        "box": "cabinet"
+      }
+    ],
+    "control": "maybe"
+  },
+  {
+    "id": "fp08",
+    "edit": "a",
+    "targets": [
+      1,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "anya",
+        "observer": null,
+        "listener": null,
+        "box": "jar"
+      },
+      {
+        "owner": "luca",
+        "observer": "finn",
+        "listener": "dina",
+        "box": "jar"
+      }
+    ],
+    "control": "report"
+  },
+  {
+    "id": "fp09",
+    "edit": "a",
+    "targets": [
+      0,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "olive",
+        "observer": "kim",
+        "listener": "abe",
+        "box": "box"
+      },
+      {
+        "owner": "theo",
+        "observer": null,
+        "listener": "pat",
+        "box": "box"
+      }
+    ],
+    "control": "deny"
+  },
+  {
+    "id": "fp10",
+    "edit": "b",
+    "targets": [
+      0,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "ian",
+        "observer": "mira",
+        "listener": "ash",
+        "box": "trailer"
+      },
+      {
+        "owner": "zora",
+        "observer": null,
+        "listener": null,
+        "box": "trailer"
+      }
+    ],
+    "control": "deny"
+  },
+  {
+    "id": "fp11",
+    "edit": "a",
+    "targets": [
+      1,
+      1
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "nadia",
+        "observer": null,
+        "listener": null,
+        "box": "purse"
+      },
+      {
+        "owner": "anton",
+        "observer": "ezra",
+        "listener": "fay",
+        "box": "purse"
+      }
+    ],
+    "control": "report"
+  },
+  {
+    "id": "fp12",
+    "edit": "b",
+    "targets": [
+      0,
+      0
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "ruby",
+        "observer": null,
+        "listener": null,
+        "box": "planter"
+      },
+      {
+        "owner": "tim",
+        "observer": "cam",
+        "listener": "jane",
+        "box": "planter"
+      }
+    ],
+    "control": "maybe"
+  },
+  {
+    "id": "fp13",
+    "edit": "b",
+    "targets": [
+      1,
+      1
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "gil",
+        "observer": null,
+        "listener": "mona",
+        "box": "suitcase"
+      },
+      {
+        "owner": "mae",
+        "observer": "oren",
+        "listener": "luz",
+        "box": "suitcase"
+      }
+    ],
+    "control": "maybe"
+  },
+  {
+    "id": "fp14",
+    "edit": "a",
+    "targets": [
+      0,
+      0
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "alma",
+        "observer": null,
+        "listener": "roy",
+        "box": "case"
+      },
+      {
+        "owner": "noah",
+        "observer": "pia",
+        "listener": "val",
+        "box": "case"
+      }
+    ],
+    "control": "deny"
+  },
+  {
+    "id": "fp15",
+    "edit": "a",
+    "targets": [
+      1,
+      1
+    ],
+    "kind": "limit",
+    "facts": [
+      {
+        "owner": "otis",
+        "observer": "jade",
+        "listener": "leon",
+        "box": "bookshelf"
+      },
+      {
+        "owner": "hana",
+        "observer": null,
+        "listener": null,
+        "box": "bookshelf"
+      }
+    ],
+    "control": "report"
+  },
+  {
+    "id": "fp16",
+    "edit": "b",
+    "targets": [
+      1,
+      1
+    ],
+    "kind": "now",
+    "facts": [
+      {
+        "owner": "rosa",
+        "observer": "meg",
+        "listener": "jake",
+        "box": "envelope"
+      },
+      {
+        "owner": "dev",
+        "observer": null,
+        "listener": "sue",
+        "box": "envelope"
+      }
+    ],
+    "control": "deny"
+  }
+]

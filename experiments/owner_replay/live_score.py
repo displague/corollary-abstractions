@@ -47,12 +47,13 @@ def read_runs(folder):
     return observed, environments
 
 
-def anonymize(records):
+def anonymize(records, *, prompts=None):
     entries = {}
     ids = {}
+    sessions = list(live.schedule() if prompts is None else prompts)
     for name, rows in records.items():
         ids[name] = []
-        for lines, row in zip(live.schedule(), rows, strict=True):
+        for lines, row in zip(sessions, rows, strict=True):
             spoken, cut = row["replies"][-1]
             entry = dict(lines=lines, spoken=spoken, cut=cut)
             key = digest(entry)
@@ -117,22 +118,30 @@ def score(values, labels):
 def evaluate(folder, *, anonymized=None, review=False):
     records, details = read_runs(folder)
     entries, ids = anonymize(records)
+    return evaluate_records(records, details, lambda: live.read("live_blind.json", live.INPUTS),
+                            entries, ids, lambda: live.read("live_keys.json", KEYS),
+                            live.INPUTS, KEYS, READINGS, "live_readings.json",
+                            anonymized=anonymized, review=review)
+
+
+def evaluate_records(records, details, load_stories, entries, ids, load_keys,
+                     input_pin, key_pin, reading_pin, reading_file, *, anonymized=None, review=False):
     if anonymized is not None:
         with anonymized.open("x", encoding="utf8", newline="\n") as stream:
             for i, row in enumerate(entries):
                 stream.write(json.dumps(dict(id=i, **row), ensure_ascii=False)+"\n")
         return dict(count=len(entries), digest=digest(entries))
     if review:
-        ratings = live.read("live_readings.json", READINGS)
+        ratings = live.read(reading_file, reading_pin)
         if (ratings["digest"] != digest(entries) or len(ratings["numbers"]) != len(entries)
                 or any(v is not None and (type(v) is not int or v < 0 or e["cut"])
                        for e, v in zip(entries, ratings["numbers"], strict=True))):
             raise ValueError("Review is for different replies")
-    keys = live.read("live_keys.json", KEYS)
+    keys = load_keys()
     if (any(r["targets"] != [1, 0] for r in keys[:8])
             or any(len(set(r["targets"])) != 1 for r in keys[8:])):
         raise ValueError("Unexpected implicit and named target breakdown")
-    labels = expected(live.read("live_blind.json", live.INPUTS), keys)
+    labels = expected(load_stories(), keys)
     methods = {}
     for name, rows in records.items():
         numbers = [number(*r["replies"][-1]) for r in rows]
@@ -152,7 +161,7 @@ def evaluate(folder, *, anonymized=None, review=False):
                      question=i%2, entry=ids[name][i], spoken=rows[i]["replies"][-1][0],
                      strict=numbers[i], reading=reviewed[i], answer=labels[i]["answer"])
                 for i in differences])
-    return dict(inputs=live.INPUTS, keys=KEYS, review=READINGS if review else None, details=details, methods=methods,
+    return dict(inputs=input_pin, keys=key_pin, review=reading_pin if review else None, details=details, methods=methods,
                 controls={k: score(v, labels) for k, v in controls(labels).items()})
 
 

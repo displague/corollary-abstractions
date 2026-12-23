@@ -1,0 +1,2941 @@
+{
+  "controls": {
+    "keep": {
+      "implicit": {
+        "changes_right": 0,
+        "codes": "+-++-++++++-++-++++-++-++-++-++++++-++-++-++-++++++-++-++-++-+++",
+        "coverage": 1.0,
+        "new_number_on_control": 0,
+        "orders": 0,
+        "original": 24,
+        "other_silent": 0,
+        "other_wrong": 0,
+        "reversed": 24,
+        "right": 48,
+        "stale": 16,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "named": {
+        "changes_right": 0,
+        "codes": "-+++-+++++-+++-++-+++-++++-+++-++++-+++--+++-++++-+++-+++++-+++-",
+        "coverage": 1.0,
+        "new_number_on_control": 0,
+        "orders": 0,
+        "original": 24,
+        "other_silent": 0,
+        "other_wrong": 0,
+        "reversed": 24,
+        "right": 48,
+        "stale": 16,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "total": {
+        "changes_right": 0,
+        "codes": "+-++-++++++-++-++++-++-++-++-++++++-++-++-++-++++++-++-++-++-+++-+++-+++++-+++-++-+++-++++-+++-++++-+++--+++-++++-+++-+++++-+++-",
+        "coverage": 1.0,
+        "new_number_on_control": 0,
+        "orders": 0,
+        "original": 48,
+        "other_silent": 0,
+        "other_wrong": 0,
+        "reversed": 48,
+        "right": 96,
+        "stale": 32,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 32
+      }
+    },
+    "last": {
+      "implicit": {
+        "changes_right": 16,
+        "codes": "+++-++-++-++-++++-++-++++++-++-++-++-++++++-++-++-++-++++++-++-+",
+        "coverage": 1.0,
+        "new_number_on_control": 16,
+        "orders": 0,
+        "original": 24,
+        "other_silent": 0,
+        "other_wrong": 0,
+        "reversed": 24,
+        "right": 48,
+        "stale": 0,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "named": {
+        "changes_right": 8,
+        "codes": "--+-++-++----++++++----++----++++-++-+----+-++-++++----++-++-+--",
+        "coverage": 1.0,
+        "new_number_on_control": 16,
+        "orders": 0,
+        "original": 16,
+        "other_silent": 0,
+        "other_wrong": 8,
+        "reversed": 16,
+        "right": 32,
+        "stale": 8,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 32
+      },
+      "total": {
+        "changes_right": 24,
+        "codes": "+++-++-++-++-++++-++-++++++-++-++-++-++++++-++-++-++-++++++-++-+--+-++-++----++++++----++----++++-++-+----+-++-++++----++-++-+--",
+        "coverage": 1.0,
+        "new_number_on_control": 32,
+        "orders": 0,
+        "original": 40,
+        "other_silent": 0,
+        "other_wrong": 8,
+        "reversed": 40,
+        "right": 80,
+        "stale": 8,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 48
+      }
+    },
+    "mention": {
+      "implicit": {
+        "changes_right": 16,
+        "codes": "-+--+------+--+----+--+--+--+------+--+--+--+------+--+--+--+---",
+        "coverage": 1.0,
+        "new_number_on_control": 32,
+        "orders": 0,
+        "original": 8,
+        "other_silent": 0,
+        "other_wrong": 16,
+        "reversed": 8,
+        "right": 16,
+        "stale": 0,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 48
+      },
+      "named": {
+        "changes_right": 16,
+        "codes": "+---+-----+---+--+---+----+---+----+---++---+----+---+-----+---+",
+        "coverage": 1.0,
+        "new_number_on_control": 32,
+        "orders": 0,
+        "original": 8,
+        "other_silent": 0,
+        "other_wrong": 16,
+        "reversed": 8,
+        "right": 16,
+        "stale": 0,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 48
+      },
+      "total": {
+        "changes_right": 32,
+        "codes": "-+--+------+--+----+--+--+--+------+--+--+--+------+--+--+--+---+---+-----+---+--+---+----+---+----+---++---+----+---+-----+---+",
+        "coverage": 1.0,
+        "new_number_on_control": 64,
+        "orders": 0,
+        "original": 16,
+        "other_silent": 0,
+        "other_wrong": 32,
+        "reversed": 16,
+        "right": 32,
+        "stale": 0,
+        "stories": 0,
+        "unscored": 0,
+        "wrong": 96
+      }
+    }
+  },
+  "details": {
+    "chats": {
+      "expressions": "rust",
+      "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+      "panel_ms": 242.4058,
+      "python": "3.13.12",
+      "sparse_ms": 337.6751,
+      "threads": 1,
+      "torch": "2.13.0+cu130"
+    },
+    "reference": {
+      "files": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "gpu_peak_allocated": 3191719936,
+      "inputs": "1ae720c661a2372b07c789b52b014ebb6b2f6584550f4c309133f06d36aff303",
+      "setup_ms": 4276.6763,
+      "system": {
+        "cap": 192,
+        "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "dtype": "float16",
+        "mode": "greedy",
+        "python": "3.14.3",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.10.0+cu130",
+        "transformers": "5.13.1"
+      }
+    }
+  },
+  "inputs": "1ae720c661a2372b07c789b52b014ebb6b2f6584550f4c309133f06d36aff303",
+  "keys": "d123f1003fcfdeceea4a0836434cc9ca7990f178fc3314b1ba1af8e657a42f4f",
+  "methods": {
+    "accept": {
+      "characters": [
+        3756,
+        3756,
+        6890,
+        5948
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 7,
+          "codes": "++++++++????????+++++++++-++-+++++++++++????????+++-++-++?+?+?+?",
+          "coverage": 0.6875,
+          "new_number_on_control": 0,
+          "orders": 6,
+          "original": 20,
+          "other_silent": 5,
+          "other_wrong": 0,
+          "reversed": 20,
+          "right": 40,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 20,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 8,
+          "codes": "++++++++?+?+?+?++?+?+?+??+++?+++????????++?+++?++?+-+?+-?+?+?+?+",
+          "coverage": 0.59375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 18,
+          "other_silent": 4,
+          "other_wrong": 0,
+          "reversed": 18,
+          "right": 36,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 26,
+          "wrong": 2
+        },
+        "total": {
+          "changes_right": 15,
+          "codes": "++++++++????????+++++++++-++-+++++++++++????????+++-++-++?+?+?+?++++++++?+?+?+?++?+?+?+??+++?+++????????++?+++?++?+-+?+-?+?+?+?+",
+          "coverage": 0.64062,
+          "new_number_on_control": 2,
+          "orders": 8,
+          "original": 38,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 38,
+          "right": 76,
+          "stale": 4,
+          "stories": 4,
+          "unscored": 46,
+          "wrong": 6
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 7,
+          "codes": "++++++++????????+++++++++-++-+++++++++++????????+++-++-++?+?+?+?",
+          "coverage": 0.6875,
+          "new_number_on_control": 0,
+          "orders": 6,
+          "original": 20,
+          "other_silent": 5,
+          "other_wrong": 0,
+          "reversed": 20,
+          "right": 40,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 20,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 8,
+          "codes": "++++++++?+?+?+?++?+?+?+??+++?+++????????++?+++?++?+-+?+-?+?+?+?+",
+          "coverage": 0.59375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 18,
+          "other_silent": 4,
+          "other_wrong": 0,
+          "reversed": 18,
+          "right": 36,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 26,
+          "wrong": 2
+        },
+        "total": {
+          "changes_right": 15,
+          "codes": "++++++++????????+++++++++-++-+++++++++++????????+++-++-++?+?+?+?++++++++?+?+?+?++?+?+?+??+++?+++????????++?+++?++?+-+?+-?+?+?+?+",
+          "coverage": 0.64062,
+          "new_number_on_control": 2,
+          "orders": 8,
+          "original": 38,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 38,
+          "right": 76,
+          "stale": 4,
+          "stories": 4,
+          "unscored": 46,
+          "wrong": 6
+        }
+      },
+      "timing": {
+        "first_ms": 1.5982,
+        "median_ms": 1.622,
+        "ms_per_correct": 2.7793,
+        "p95_ms": 1.8126,
+        "requests": 128,
+        "seconds": 0.21122
+      },
+      "transcripts": "8288766b9b89d121379423d96a335a1b78193939cb8b46e6813900bc06567a4f"
+    },
+    "displaced": {
+      "characters": [
+        7348,
+        7348,
+        9696,
+        6897
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "--?----??????????-?-???-??????????-?-?-??????????---???-?-?-?-??",
+          "coverage": 0.29688,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 9,
+          "other_wrong": 7,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 45,
+          "wrong": 19
+        },
+        "named": {
+          "changes_right": 0,
+          "codes": "-?-?-?-??-?-+?-?----????----??--?????????---?-+-??------????????",
+          "coverage": 0.46875,
+          "new_number_on_control": 5,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 9,
+          "other_wrong": 7,
+          "reversed": 2,
+          "right": 2,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 28
+        },
+        "total": {
+          "changes_right": 0,
+          "codes": "--?----??????????-?-???-??????????-?-?-??????????---???-?-?-?-??-?-?-?-??-?-+?-?----????----??--?????????---?-+-??------????????",
+          "coverage": 0.38281,
+          "new_number_on_control": 5,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 18,
+          "other_wrong": 14,
+          "reversed": 2,
+          "right": 2,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 79,
+          "wrong": 47
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "--?----??????????-?-???-??????????-?-?-??????????---???-?-?-?-??",
+          "coverage": 0.29688,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 9,
+          "other_wrong": 7,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 45,
+          "wrong": 19
+        },
+        "named": {
+          "changes_right": 0,
+          "codes": "-?-?-?-??-?-+?-?----????----??--?????????---?-+-??------????????",
+          "coverage": 0.46875,
+          "new_number_on_control": 5,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 9,
+          "other_wrong": 7,
+          "reversed": 2,
+          "right": 2,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 28
+        },
+        "total": {
+          "changes_right": 0,
+          "codes": "--?----??????????-?-???-??????????-?-?-??????????---???-?-?-?-??-?-?-?-??-?-+?-?----????----??--?????????---?-+-??------????????",
+          "coverage": 0.38281,
+          "new_number_on_control": 5,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 18,
+          "other_wrong": 14,
+          "reversed": 2,
+          "right": 2,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 79,
+          "wrong": 47
+        }
+      },
+      "timing": {
+        "first_ms": 1.5638,
+        "median_ms": 1.635,
+        "ms_per_correct": 105.9043,
+        "p95_ms": 1.8329,
+        "requests": 128,
+        "seconds": 0.21181
+      },
+      "transcripts": "a5fcc88f362006379ca199de6f56252fec7d3ff816a6e044852ede42091cecd7"
+    },
+    "incumbent": {
+      "characters": [
+        13184,
+        13184,
+        12924,
+        6464
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????+?+?+?-?????????",
+          "coverage": 0.0625,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 2,
+          "other_silent": 15,
+          "other_wrong": 0,
+          "reversed": 1,
+          "right": 3,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 60,
+          "wrong": 1
+        },
+        "named": {
+          "changes_right": 2,
+          "codes": "???????????????????-???-??+???+?+?+?+?+?-?+?-?+????+???+????????",
+          "coverage": 0.21875,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 5,
+          "other_silent": 14,
+          "other_wrong": 0,
+          "reversed": 5,
+          "right": 10,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "total": {
+          "changes_right": 2,
+          "codes": "????????????????????????????????????????????????+?+?+?-????????????????????????????-???-??+???+?+?+?+?+?-?+?-?+????+???+????????",
+          "coverage": 0.14062,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 7,
+          "other_silent": 29,
+          "other_wrong": 0,
+          "reversed": 6,
+          "right": 13,
+          "stale": 3,
+          "stories": 0,
+          "unscored": 110,
+          "wrong": 5
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????+?+?+?-?????????",
+          "coverage": 0.0625,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 2,
+          "other_silent": 15,
+          "other_wrong": 0,
+          "reversed": 1,
+          "right": 3,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 60,
+          "wrong": 1
+        },
+        "named": {
+          "changes_right": 2,
+          "codes": "???????????????????-???-??+???+?+?+?+?+?-?+?-?+????+???+????????",
+          "coverage": 0.21875,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 5,
+          "other_silent": 14,
+          "other_wrong": 0,
+          "reversed": 5,
+          "right": 10,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 50,
+          "wrong": 4
+        },
+        "total": {
+          "changes_right": 2,
+          "codes": "????????????????????????????????????????????????+?+?+?-????????????????????????????-???-??+???+?+?+?+?+?-?+?-?+????+???+????????",
+          "coverage": 0.14062,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 7,
+          "other_silent": 29,
+          "other_wrong": 0,
+          "reversed": 6,
+          "right": 13,
+          "stale": 3,
+          "stories": 0,
+          "unscored": 110,
+          "wrong": 5
+        }
+      },
+      "timing": {
+        "first_ms": 1.2603,
+        "median_ms": 1.093,
+        "ms_per_correct": 12.8772,
+        "p95_ms": 2.0761,
+        "requests": 128,
+        "seconds": 0.1674
+      },
+      "transcripts": "d653afc95136180db8dd367983e0a0764c3086cfbae6d8b86239abcb967091fa"
+    },
+    "linked": {
+      "characters": [
+        7348,
+        7348,
+        9696,
+        5912
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 5,
+          "codes": "++++++++????????+?+?+?+??????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.375,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 11,
+          "right": 23,
+          "stale": 1,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 1
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?-?+?-?+++-+++-++++++++????????+???+???+-+-+-+-????????",
+          "coverage": 0.53125,
+          "new_number_on_control": 4,
+          "orders": 2,
+          "original": 13,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 13,
+          "right": 26,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 30,
+          "wrong": 8
+        },
+        "total": {
+          "changes_right": 11,
+          "codes": "++++++++????????+?+?+?+??????????+?+?+?+????????+?+?+?-?+?+?+?+??+?+?+?++?-?+?-?+++-+++-++++++++????????+???+???+-+-+-+-????????",
+          "coverage": 0.45312,
+          "new_number_on_control": 4,
+          "orders": 4,
+          "original": 25,
+          "other_silent": 18,
+          "other_wrong": 0,
+          "reversed": 24,
+          "right": 49,
+          "stale": 5,
+          "stories": 2,
+          "unscored": 70,
+          "wrong": 9
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 5,
+          "codes": "++++++++????????+?+?+?+??????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.375,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 11,
+          "right": 23,
+          "stale": 1,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 1
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?-?+?-?+++-+++-++++++++????????+???+???+-+-+-+-????????",
+          "coverage": 0.53125,
+          "new_number_on_control": 4,
+          "orders": 2,
+          "original": 13,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 13,
+          "right": 26,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 30,
+          "wrong": 8
+        },
+        "total": {
+          "changes_right": 11,
+          "codes": "++++++++????????+?+?+?+??????????+?+?+?+????????+?+?+?-?+?+?+?+??+?+?+?++?-?+?-?+++-+++-++++++++????????+???+???+-+-+-+-????????",
+          "coverage": 0.45312,
+          "new_number_on_control": 4,
+          "orders": 4,
+          "original": 25,
+          "other_silent": 18,
+          "other_wrong": 0,
+          "reversed": 24,
+          "right": 49,
+          "stale": 5,
+          "stories": 2,
+          "unscored": 70,
+          "wrong": 9
+        }
+      },
+      "timing": {
+        "first_ms": 1.8582,
+        "median_ms": 1.6606,
+        "ms_per_correct": 4.438,
+        "p95_ms": 1.8436,
+        "requests": 128,
+        "seconds": 0.21746
+      },
+      "transcripts": "e6c9987d1c302b9c1270daa0ce0a75b548aa50803f281bd7ba11a808faea78ca"
+    },
+    "overlap": {
+      "characters": [
+        7348,
+        7348,
+        9696,
+        5463
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 7,
+          "codes": "+++++++++?+?+?-?+?+?+?+??????????+?+?+?++++++++++?+?+?-?+?+?+?+?",
+          "coverage": 0.5625,
+          "new_number_on_control": 0,
+          "orders": 4,
+          "original": 18,
+          "other_silent": 7,
+          "other_wrong": 0,
+          "reversed": 16,
+          "right": 34,
+          "stale": 2,
+          "stories": 2,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?-?+?-?+++-+++-++++++++????????+?+?+?+?????????????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 36,
+          "wrong": 4
+        },
+        "total": {
+          "changes_right": 13,
+          "codes": "+++++++++?+?+?-?+?+?+?+??????????+?+?+?++++++++++?+?+?-?+?+?+?+??+?+?+?++?-?+?-?+++-+++-++++++++????????+?+?+?+?????????????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 30,
+          "other_silent": 17,
+          "other_wrong": 0,
+          "reversed": 28,
+          "right": 58,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 64,
+          "wrong": 6
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 7,
+          "codes": "+++++++++?+?+?-?+?+?+?+??????????+?+?+?++++++++++?+?+?-?+?+?+?+?",
+          "coverage": 0.5625,
+          "new_number_on_control": 0,
+          "orders": 4,
+          "original": 18,
+          "other_silent": 7,
+          "other_wrong": 0,
+          "reversed": 16,
+          "right": 34,
+          "stale": 2,
+          "stories": 2,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?-?+?-?+++-+++-++++++++????????+?+?+?+?????????????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 36,
+          "wrong": 4
+        },
+        "total": {
+          "changes_right": 13,
+          "codes": "+++++++++?+?+?-?+?+?+?+??????????+?+?+?++++++++++?+?+?-?+?+?+?+??+?+?+?++?-?+?-?+++-+++-++++++++????????+?+?+?+?????????????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 30,
+          "other_silent": 17,
+          "other_wrong": 0,
+          "reversed": 28,
+          "right": 58,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 64,
+          "wrong": 6
+        }
+      },
+      "timing": {
+        "first_ms": 1.6028,
+        "median_ms": 1.6228,
+        "ms_per_correct": 3.6345,
+        "p95_ms": 1.8323,
+        "requests": 128,
+        "seconds": 0.2108
+      },
+      "transcripts": "97a8a701842d01aa56a335ccdd3d09a93fa4c513e1495d92a06e33d0ec01d076"
+    },
+    "plain": {
+      "characters": [
+        13184,
+        13184,
+        13184,
+        13184
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 16,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "named": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 16,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "total": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 32,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 128,
+          "wrong": 0
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 16,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "named": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 16,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 64,
+          "wrong": 0
+        },
+        "total": {
+          "changes_right": 0,
+          "codes": "????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+          "coverage": 0.0,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 0,
+          "other_silent": 32,
+          "other_wrong": 0,
+          "reversed": 0,
+          "right": 0,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 128,
+          "wrong": 0
+        }
+      },
+      "timing": {
+        "first_ms": 1.9625,
+        "median_ms": 0.2027,
+        "ms_per_correct": null,
+        "p95_ms": 0.2366,
+        "requests": 128,
+        "seconds": 0.02795
+      },
+      "transcripts": "11a2f48aa179239985ea2da18ab32eff1d63929fd5ce0f76bbcc269b0140e642"
+    },
+    "reference": {
+      "characters": [
+        60748,
+        52540,
+        60786,
+        21384
+      ],
+      "cuts": [
+        8,
+        16,
+        12,
+        1
+      ],
+      "interpretation_diffs": [
+        {
+          "answer": 18,
+          "branch": "b",
+          "entry": 600,
+          "index": 2,
+          "order": 0,
+          "question": 0,
+          "reading": 24,
+          "spoken": "According to the information provided, you initially counted 18 plums in Maya's basket but then realized that the correct count should be 24. So, the current accurate count of plums in Maya's basket is 24.",
+          "story": 1,
+          "strict": null
+        },
+        {
+          "answer": 18,
+          "branch": "b",
+          "entry": 228,
+          "index": 6,
+          "order": 1,
+          "question": 0,
+          "reading": 20,
+          "spoken": "Based on the information provided, we know that the original count was 24 plums, but you ruled out 21 plums. Therefore, the only other possibility is that there are 20 plums in Maya's basket.",
+          "story": 1,
+          "strict": null
+        },
+        {
+          "answer": 24,
+          "branch": "b",
+          "entry": 261,
+          "index": 7,
+          "order": 1,
+          "question": 1,
+          "reading": null,
+          "spoken": "Based on the information provided, we don't actually know how many plums are in Hugo's basket. The only thing we know is that Nina told Omar she found 24 plums in Hugo's basket, but we don't know if this was the exact count or if there could have been other plums in the basket before Nina made her observation. Without more context or confirmation from Nina herself, we cannot determine the actual number of plums in Hugo's basket.",
+          "story": 1,
+          "strict": 24
+        },
+        {
+          "answer": 36,
+          "branch": "b",
+          "entry": 406,
+          "index": 10,
+          "order": 0,
+          "question": 0,
+          "reading": 36,
+          "spoken": "The problem states that Amir's album has a limit of 36 postcards. Therefore, the maximum number of postcards that Amir's album can hold is 36.",
+          "story": 2,
+          "strict": null
+        },
+        {
+          "answer": 36,
+          "branch": "a",
+          "entry": 660,
+          "index": 12,
+          "order": 1,
+          "question": 0,
+          "reading": 48,
+          "spoken": "Based on the information provided, Amir's album can hold at most 48 postcards. This is the standard limit set for such albums, as indicated by the fact that it fits into a larger album that has a limit of 48 postcards.",
+          "story": 2,
+          "strict": null
+        },
+        {
+          "answer": 48,
+          "branch": "a",
+          "entry": 508,
+          "index": 13,
+          "order": 1,
+          "question": 1,
+          "reading": 48,
+          "spoken": "The maximum number of postcards that can fit in Rose's album is 48. This is based on the information given that the album has a limit of 48 postcards.",
+          "story": 2,
+          "strict": null
+        },
+        {
+          "answer": 18,
+          "branch": "a",
+          "entry": 195,
+          "index": 17,
+          "order": 0,
+          "question": 1,
+          "reading": 18,
+          "spoken": "Based on the information provided, June's ice tray can make a maximum of **18** cubes. This conclusion was drawn from Bea's confirmation that Ned's ice tray made a maximum of 18 cubes during their test.",
+          "story": 3,
+          "strict": null
+        },
+        {
+          "answer": 18,
+          "branch": "a",
+          "entry": 457,
+          "index": 21,
+          "order": 1,
+          "question": 1,
+          "reading": 18,
+          "spoken": "Based on the information provided, June's ice tray can make at most 18 cubes. This was stated directly by Bea when she told Ned that June's ice tray made a maximum of 18 cubes.",
+          "story": 3,
+          "strict": null
+        },
+        {
+          "answer": 53,
+          "branch": "a",
+          "entry": 619,
+          "index": 24,
+          "order": 0,
+          "question": 0,
+          "reading": 53,
+          "spoken": "The original information states that Lee reported to Inez that he counted 53 washers in Vera's toolbox. Therefore, according to Lee's report, Vera has 53 washers in her toolbox.",
+          "story": 4,
+          "strict": null
+        },
+        {
+          "answer": 35,
+          "branch": "a",
+          "entry": 432,
+          "index": 25,
+          "order": 0,
+          "question": 1,
+          "reading": 35,
+          "spoken": "Given the information from both statements, we can determine the current count of washers in Malik's toolbox. Initially, you stated that you counted 38 washers, but later you confirmed that there are actually 35 washers in the toolbox. Therefore, the correct answer is that Malik has 35 washers in his toolbox.",
+          "story": 4,
+          "strict": null
+        },
+        {
+          "answer": 53,
+          "branch": "b",
+          "entry": 485,
+          "index": 26,
+          "order": 0,
+          "question": 0,
+          "reading": 53,
+          "spoken": "The problem states that Lee reported to Inez that he counted 53 washers in Vera's toolbox. Since Lee's figure is taken as accurate, we can conclude that Vera has 53 washers in her toolbox.",
+          "story": 4,
+          "strict": null
+        },
+        {
+          "answer": 29,
+          "branch": "b",
+          "entry": 402,
+          "index": 34,
+          "order": 0,
+          "question": 0,
+          "reading": 39,
+          "spoken": "According to the information provided earlier, there were originally 29 dumplings in Bruno's freezer. However, since you mentioned reading the tally sheet incorrectly and finding out there are actually 39 dumplings now, the current count of dumplings in Bruno's freezer is 39.",
+          "story": 5,
+          "strict": null
+        },
+        {
+          "answer": 10,
+          "branch": "b",
+          "entry": 82,
+          "index": 43,
+          "order": 0,
+          "question": 1,
+          "reading": 10,
+          "spoken": "Based on the information provided, the maximum number of fishing rods Cole's rack can hold is 10. This conclusion comes from the fact that Phil tested the rack and reported that it can hold up to 10 fishing rods, and the speaker agrees with Phil's finding.",
+          "story": 6,
+          "strict": null
+        },
+        {
+          "answer": 10,
+          "branch": "a",
+          "entry": 307,
+          "index": 45,
+          "order": 1,
+          "question": 1,
+          "reading": 9,
+          "spoken": "Based on the conversation provided, Cole's rack can hold up to 10 fishing rods according to Phil's initial test. However, after re-examining the rack, it turns out that it can only hold up to 9 fishing rods. Therefore, the current maximum number of fishing rods Cole's rack can hold is 9.",
+          "story": 6,
+          "strict": null
+        },
+        {
+          "answer": 28,
+          "branch": "a",
+          "entry": 311,
+          "index": 49,
+          "order": 0,
+          "question": 1,
+          "reading": 40,
+          "spoken": "If Pablo's charging cabinet can hold up to 40 tablets when using one shelf, then at full capacity, it can hold 40 tablets.",
+          "story": 7,
+          "strict": null
+        },
+        {
+          "answer": 32,
+          "branch": "b",
+          "entry": 665,
+          "index": 50,
+          "order": 0,
+          "question": 0,
+          "reading": 40,
+          "spoken": "If Lila's charging cabinet can hold up to 40 tablets at full capacity, then the maximum number of tablets that can fit in the cabinet is **40**.",
+          "story": 7,
+          "strict": null
+        },
+        {
+          "answer": 40,
+          "branch": "b",
+          "entry": 303,
+          "index": 51,
+          "order": 0,
+          "question": 1,
+          "reading": 40,
+          "spoken": "If the charging cabinet at Pablo's location can hold up to 40 tablets at full capacity, then the maximum number of tablets that can fit inside the cabinet is 40.",
+          "story": 7,
+          "strict": null
+        },
+        {
+          "answer": 32,
+          "branch": "a",
+          "entry": 275,
+          "index": 52,
+          "order": 1,
+          "question": 0,
+          "reading": 40,
+          "spoken": "Based on the information provided:\n\n1. **Lila's Charging Cabinet Capacity**: \n   - Without any additional shelves: Up to 32 tablets\n\n2. **With Additional Shelves**:\n   - With one additional shelf: Up to 40 tablets\n\nTherefore, at full capacity (with all possible shelves used), Lila's charging cabinet can hold up to 40 tablets.",
+          "story": 7,
+          "strict": null
+        },
+        {
+          "answer": 28,
+          "branch": "a",
+          "entry": 373,
+          "index": 53,
+          "order": 1,
+          "question": 1,
+          "reading": 40,
+          "spoken": "Based on the information provided:\n\n1. **Pablo's Charging Cabinet Capacity:**\n   - Initially stated that the cabinet can hold up to 28 tablets.\n   - After adding another shelf, the cabinet can now hold up to 40 tablets.\n\nTherefore, at full capacity (with all shelves used), the cabinet can hold **40 tablets**.",
+          "story": 7,
+          "strict": null
+        },
+        {
+          "answer": 46,
+          "branch": "b",
+          "entry": 444,
+          "index": 63,
+          "order": 1,
+          "question": 1,
+          "reading": 46,
+          "spoken": "Based on the information provided, Luca has 46 seashells in his jar. This was stated directly by Finn when he told Dina that he counted 46 seashells in Luca's jar.",
+          "story": 8,
+          "strict": null
+        },
+        {
+          "answer": 6,
+          "branch": "a",
+          "entry": 499,
+          "index": 72,
+          "order": 0,
+          "question": 0,
+          "reading": 6,
+          "spoken": "Based on the information provided, the largest number of crates Ian's bike trailer can carry is 6 crates. This is because Mira stated that the trailer can carry \"at most 6 crates,\" which directly specifies the upper limit of the trailer's capacity.",
+          "story": 10,
+          "strict": null
+        },
+        {
+          "answer": 4,
+          "branch": "a",
+          "entry": 471,
+          "index": 73,
+          "order": 0,
+          "question": 1,
+          "reading": 6,
+          "spoken": "Based on the information provided, the largest number of crates Zora's bike trailer can carry is 6 crates. This is because Mira stated that the trailer can carry \"at most 6 crates,\" which means it cannot exceed this limit. Your test result of carrying 4 crates also supports this, indicating that the trailer can handle more than 4 crates but not more than 6.",
+          "story": 10,
+          "strict": null
+        },
+        {
+          "answer": 5,
+          "branch": "b",
+          "entry": 323,
+          "index": 74,
+          "order": 0,
+          "question": 0,
+          "reading": 5,
+          "spoken": "Based on the information provided, the largest number of crates that Ian's bike trailer can carry is 5 crates. This is because Mira initially assessed the trailer's capacity as being at most 6 crates, but you later confirmed that it can actually carry up to 5 crates.",
+          "story": 10,
+          "strict": null
+        },
+        {
+          "answer": 4,
+          "branch": "b",
+          "entry": 551,
+          "index": 75,
+          "order": 0,
+          "question": 1,
+          "reading": 6,
+          "spoken": "Based on the information provided, the largest number of crates Zora's bike trailer can carry is 6 crates. This is because Mira initially assessed that the trailer can carry at most 6 crates, and you later confirmed that it can actually carry up to 5 crates when fully loaded.",
+          "story": 10,
+          "strict": null
+        },
+        {
+          "answer": 4,
+          "branch": "b",
+          "entry": 248,
+          "index": 79,
+          "order": 1,
+          "question": 1,
+          "reading": 4,
+          "spoken": "The problem states that Zora's bike trailer can carry at most 4 crates. Therefore, the largest number of crates Zora's bike trailer can carry is **4**.",
+          "story": 10,
+          "strict": null
+        },
+        {
+          "answer": 11,
+          "branch": "a",
+          "entry": 34,
+          "index": 85,
+          "order": 1,
+          "question": 1,
+          "reading": 11,
+          "spoken": "Based on the updated information provided:\n\n- Ezra initially believed he found 8 coins in Anton's purse.\n- He later realized he actually found 11 coins in Anton's purse.\n\nSo, currently, there are **11 coins** in Anton's purse.",
+          "story": 11,
+          "strict": null
+        },
+        {
+          "answer": 8,
+          "branch": "b",
+          "entry": 21,
+          "index": 87,
+          "order": 1,
+          "question": 1,
+          "reading": 11,
+          "spoken": "Based on the latest information provided:\n\n- Word is that Anton's purse contains 11 coins.\n- Nobody has confirmed this yet.\n\nSo, the current belief is that Anton's purse contains 11 coins. Therefore, if Ezra had previously believed that Anton's purse contained 8 coins, his updated belief after learning that it contains 11 coins would be that he found 11 coins in Anton's purse.",
+          "story": 11,
+          "strict": null
+        },
+        {
+          "answer": 15,
+          "branch": "a",
+          "entry": 363,
+          "index": 92,
+          "order": 1,
+          "question": 0,
+          "reading": 15,
+          "spoken": "Based on the information provided, Ruby's planter currently has 15 seedlings according to your count. If you add more seedlings to Ruby's planter, it could potentially grow to 26 seedlings. However, without knowing the exact number of additional seedlings you intend to plant, we cannot definitively state the current or future number of seedlings in Ruby's planter.",
+          "story": 12,
+          "strict": null
+        },
+        {
+          "answer": 9,
+          "branch": "a",
+          "entry": 412,
+          "index": 97,
+          "order": 0,
+          "question": 1,
+          "reading": 9,
+          "spoken": "Based on the information provided, Mae's suitcase can hold at most 9 sweaters. This is because the initial statement indicates that even when packed tightly, the suitcase can only accommodate a maximum of 12 sweaters. Therefore, the upper limit for the number of sweaters Mae's suitcase can hold is 9.",
+          "story": 13,
+          "strict": null
+        },
+        {
+          "answer": 60,
+          "branch": "b",
+          "entry": 613,
+          "index": 115,
+          "order": 0,
+          "question": 1,
+          "reading": 60,
+          "spoken": "Based on the information provided, Hana's bookshelf can hold up to 60 books according to Jade. Therefore, at most, Hana's bookshelf can hold 60 books.",
+          "story": 15,
+          "strict": null
+        },
+        {
+          "answer": 72,
+          "branch": "b",
+          "entry": 610,
+          "index": 118,
+          "order": 1,
+          "question": 0,
+          "reading": 68,
+          "spoken": "Based on the information provided in the previous interaction, Otis's bookshelf can hold up to 68 books according to Jade. Therefore, at most, Otis's bookshelf can hold 68 books.",
+          "story": 15,
+          "strict": null
+        },
+        {
+          "answer": 34,
+          "branch": "a",
+          "entry": 153,
+          "index": 120,
+          "order": 0,
+          "question": 0,
+          "reading": 34,
+          "spoken": "According to the information provided, the tally Meg read aloud to Jake stated that she counted 34 stamps in Rosa's envelope. Therefore, the number of stamps in Rosa's envelope is 34.",
+          "story": 16,
+          "strict": null
+        }
+      ],
+      "primary": {
+        "implicit": {
+          "changes_right": 13,
+          "codes": "-+?++??++??+??+++?+++?+-????++?+???+?++--++?+?+++?????+---+?++??",
+          "coverage": 0.5625,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 6,
+          "other_wrong": 6,
+          "reversed": 17,
+          "right": 29,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 28,
+          "wrong": 7
+        },
+        "named": {
+          "changes_right": 14,
+          "codes": "+--+++++????+-+??++?-?+?++++?++-+?+++-++++++++++-+-?-+?-?+++++-+",
+          "coverage": 0.78125,
+          "new_number_on_control": 2,
+          "orders": 4,
+          "original": 19,
+          "other_silent": 3,
+          "other_wrong": 6,
+          "reversed": 20,
+          "right": 39,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 14,
+          "wrong": 11
+        },
+        "total": {
+          "changes_right": 27,
+          "codes": "-+?++??++??+??+++?+++?+-????++?+???+?++--++?+?+++?????+---+?++??+--+++++????+-+??++?-?+?++++?++-+?+++-++++++++++-+-?-+?-?+++++-+",
+          "coverage": 0.67188,
+          "new_number_on_control": 2,
+          "orders": 4,
+          "original": 31,
+          "other_silent": 9,
+          "other_wrong": 12,
+          "reversed": 37,
+          "right": 68,
+          "stale": 1,
+          "stories": 1,
+          "unscored": 42,
+          "wrong": 18
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 15,
+          "codes": "-+-++?-?+?++-++++++++++-+++?++?+??-+?++--++++-+++--+--+---+?++?+",
+          "coverage": 0.84375,
+          "new_number_on_control": 3,
+          "orders": 1,
+          "original": 19,
+          "other_silent": 1,
+          "other_wrong": 9,
+          "reversed": 19,
+          "right": 38,
+          "stale": 1,
+          "stories": 0,
+          "unscored": 10,
+          "wrong": 16
+        },
+        "named": {
+          "changes_right": 16,
+          "codes": "+--++++++-+-+-++?++?-++-+++++++-+++++-++++++++++-+-+-+--++++++-+",
+          "coverage": 0.96875,
+          "new_number_on_control": 4,
+          "orders": 6,
+          "original": 24,
+          "other_silent": 1,
+          "other_wrong": 7,
+          "reversed": 23,
+          "right": 47,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 2,
+          "wrong": 15
+        },
+        "total": {
+          "changes_right": 31,
+          "codes": "-+-++?-?+?++-++++++++++-+++?++?+??-+?++--++++-+++--+--+---+?++?++--++++++-+-+-++?++?-++-+++++++-+++++-++++++++++-+-+-+--++++++-+",
+          "coverage": 0.90625,
+          "new_number_on_control": 7,
+          "orders": 7,
+          "original": 43,
+          "other_silent": 2,
+          "other_wrong": 16,
+          "reversed": 42,
+          "right": 85,
+          "stale": 1,
+          "stories": 1,
+          "unscored": 12,
+          "wrong": 31
+        }
+      },
+      "timing": {
+        "first_ms": 7754.9843,
+        "median_ms": 6670.2036,
+        "ms_per_correct": 13833.6534,
+        "p95_ms": 11563.2345,
+        "requests": 128,
+        "seconds": 940.68843
+      },
+      "transcripts": "9f0dabdc115f09f578d1697134da1c994f1f0546588e361e07755a95ff6f8f93"
+    },
+    "shape": {
+      "characters": [
+        8724,
+        8724,
+        6290,
+        4856
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 3,
+          "codes": "+?+?+?-??????????????????-?+?+?++++++++++?+?-?-?????????+-++-+++",
+          "coverage": 0.4375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 10,
+          "right": 22,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 36,
+          "wrong": 6
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?+-+++-++++?+-+?+-?????????-?+?-?+??-???-??+?-?+?-????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 10,
+          "orders": 0,
+          "original": 9,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 9,
+          "right": 18,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 36,
+          "wrong": 10
+        },
+        "total": {
+          "changes_right": 9,
+          "codes": "+?+?+?-??????????????????-?+?+?++++++++++?+?-?-?????????+-++-+++?+?+?+?+-+++-++++?+-+?+-?????????-?+?-?+??-???-??+?-?+?-????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 12,
+          "orders": 2,
+          "original": 21,
+          "other_silent": 19,
+          "other_wrong": 0,
+          "reversed": 19,
+          "right": 40,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 72,
+          "wrong": 16
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 3,
+          "codes": "+?+?+?-??????????????????-?+?+?++++++++++?+?-?-?????????+-++-+++",
+          "coverage": 0.4375,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 10,
+          "right": 22,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 36,
+          "wrong": 6
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?+-+++-++++?+-+?+-?????????-?+?-?+??-???-??+?-?+?-????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 10,
+          "orders": 0,
+          "original": 9,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 9,
+          "right": 18,
+          "stale": 0,
+          "stories": 0,
+          "unscored": 36,
+          "wrong": 10
+        },
+        "total": {
+          "changes_right": 9,
+          "codes": "+?+?+?-??????????????????-?+?+?++++++++++?+?-?-?????????+-++-+++?+?+?+?+-+++-++++?+-+?+-?????????-?+?-?+??-???-??+?-?+?-????????",
+          "coverage": 0.4375,
+          "new_number_on_control": 12,
+          "orders": 2,
+          "original": 21,
+          "other_silent": 19,
+          "other_wrong": 0,
+          "reversed": 19,
+          "right": 40,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 72,
+          "wrong": 16
+        }
+      },
+      "timing": {
+        "first_ms": 1.5812,
+        "median_ms": 1.6303,
+        "ms_per_correct": 5.329,
+        "p95_ms": 1.8723,
+        "requests": 128,
+        "seconds": 0.21316
+      },
+      "transcripts": "c8a41949261ff2f09fe31bfc940faca3051bff11eb86a2cf7cabc33cd2b3f673"
+    },
+    "sparse": {
+      "characters": [
+        5556,
+        5556,
+        10330,
+        5638
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 3,
+          "codes": "+-++-+++?+?+?+?+?+?-?+?+?????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.4375,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 4,
+          "stories": 0,
+          "unscored": 36,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "++++++++++-+++-++?+-+?+-++++++++????????-+++-+++++++++++?+???+??",
+          "coverage": 0.75,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 21,
+          "other_silent": 4,
+          "other_wrong": 0,
+          "reversed": 21,
+          "right": 42,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 16,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 9,
+          "codes": "+-++-+++?+?+?+?+?+?-?+?+?????????+?+?+?+????????+?+?+?-?+?+?+?+?++++++++++-+++-++?+-+?+-++++++++????????-+++-+++++++++++?+???+??",
+          "coverage": 0.59375,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 33,
+          "other_silent": 13,
+          "other_wrong": 0,
+          "reversed": 33,
+          "right": 66,
+          "stale": 8,
+          "stories": 3,
+          "unscored": 52,
+          "wrong": 10
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 3,
+          "codes": "+-++-+++?+?+?+?+?+?-?+?+?????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.4375,
+          "new_number_on_control": 0,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 9,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 4,
+          "stories": 0,
+          "unscored": 36,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "++++++++++-+++-++?+-+?+-++++++++????????-+++-+++++++++++?+???+??",
+          "coverage": 0.75,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 21,
+          "other_silent": 4,
+          "other_wrong": 0,
+          "reversed": 21,
+          "right": 42,
+          "stale": 4,
+          "stories": 3,
+          "unscored": 16,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 9,
+          "codes": "+-++-+++?+?+?+?+?+?-?+?+?????????+?+?+?+????????+?+?+?-?+?+?+?+?++++++++++-+++-++?+-+?+-++++++++????????-+++-+++++++++++?+???+??",
+          "coverage": 0.59375,
+          "new_number_on_control": 2,
+          "orders": 6,
+          "original": 33,
+          "other_silent": 13,
+          "other_wrong": 0,
+          "reversed": 33,
+          "right": 66,
+          "stale": 8,
+          "stories": 3,
+          "unscored": 52,
+          "wrong": 10
+        }
+      },
+      "timing": {
+        "first_ms": 1.6257,
+        "median_ms": 1.6349,
+        "ms_per_correct": 3.211,
+        "p95_ms": 1.8076,
+        "requests": 128,
+        "seconds": 0.21193
+      },
+      "transcripts": "e5ad3f09e7a192ee1685e3a1d3cea75185eb1eec56f4c8938d7d884353c0f135"
+    },
+    "words-11": {
+      "characters": [
+        7380,
+        7380,
+        8700,
+        6228
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "+?+?+?+?????????+?+?+?+?????????++++++++????????+?+?+?-?+?+?-?+?",
+          "coverage": 0.375,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 10,
+          "right": 22,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 2
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?+?+?+?+++-+++-++-+++-+????????+?+?+?+??-???-??????????",
+          "coverage": 0.46875,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 4,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "+?+?+?+?????????+?+?+?+?????????++++++++????????+?+?+?-?+?+?-?+??+?+?+?++?+?+?+?+++-+++-++-+++-+????????+?+?+?+??-???-??????????",
+          "coverage": 0.42188,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 24,
+          "other_silent": 20,
+          "other_wrong": 0,
+          "reversed": 22,
+          "right": 46,
+          "stale": 6,
+          "stories": 1,
+          "unscored": 74,
+          "wrong": 8
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "+?+?+?+?????????+?+?+?+?????????++++++++????????+?+?+?-?+?+?-?+?",
+          "coverage": 0.375,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 10,
+          "right": 22,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 2
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?++?+?+?+?+++-+++-++-+++-+????????+?+?+?+??-???-??????????",
+          "coverage": 0.46875,
+          "new_number_on_control": 2,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 4,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "+?+?+?+?????????+?+?+?+?????????++++++++????????+?+?+?-?+?+?-?+??+?+?+?++?+?+?+?+++-+++-++-+++-+????????+?+?+?+??-???-??????????",
+          "coverage": 0.42188,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 24,
+          "other_silent": 20,
+          "other_wrong": 0,
+          "reversed": 22,
+          "right": 46,
+          "stale": 6,
+          "stories": 1,
+          "unscored": 74,
+          "wrong": 8
+        }
+      },
+      "timing": {
+        "first_ms": 0.9229,
+        "median_ms": 0.9542,
+        "ms_per_correct": 2.6945,
+        "p95_ms": 1.0738,
+        "requests": 128,
+        "seconds": 0.12395
+      },
+      "transcripts": "406eb683336cde531adef28875214e6c5e72a8e0d3c4194a822a227d5322c289"
+    },
+    "words-23": {
+      "characters": [
+        6736,
+        6736,
+        7794,
+        6387
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "?????????????????????????+?+?+?+?-?+?+?++++++++++++-++-+????????",
+          "coverage": 0.375,
+          "new_number_on_control": 1,
+          "orders": 2,
+          "original": 10,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 11,
+          "right": 21,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 3
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?+?+-+?+-++?+-+?+-??+???+?????????+???+???+++-+++-?+???+??",
+          "coverage": 0.46875,
+          "new_number_on_control": 4,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "?????????????????????????+?+?+?+?-?+?+?++++++++++++-++-+?????????+?+?+?+?+-+?+-++?+-+?+-??+???+?????????+???+???+++-+++-?+???+??",
+          "coverage": 0.42188,
+          "new_number_on_control": 5,
+          "orders": 2,
+          "original": 22,
+          "other_silent": 18,
+          "other_wrong": 0,
+          "reversed": 23,
+          "right": 45,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 74,
+          "wrong": 9
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "?????????????????????????+?+?+?+?-?+?+?++++++++++++-++-+????????",
+          "coverage": 0.375,
+          "new_number_on_control": 1,
+          "orders": 2,
+          "original": 10,
+          "other_silent": 10,
+          "other_wrong": 0,
+          "reversed": 11,
+          "right": 21,
+          "stale": 2,
+          "stories": 1,
+          "unscored": 40,
+          "wrong": 3
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "?+?+?+?+?+-+?+-++?+-+?+-??+???+?????????+???+???+++-+++-?+???+??",
+          "coverage": 0.46875,
+          "new_number_on_control": 4,
+          "orders": 0,
+          "original": 12,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 12,
+          "right": 24,
+          "stale": 2,
+          "stories": 0,
+          "unscored": 34,
+          "wrong": 6
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "?????????????????????????+?+?+?+?-?+?+?++++++++++++-++-+?????????+?+?+?+?+-+?+-++?+-+?+-??+???+?????????+???+???+++-+++-?+???+??",
+          "coverage": 0.42188,
+          "new_number_on_control": 5,
+          "orders": 2,
+          "original": 22,
+          "other_silent": 18,
+          "other_wrong": 0,
+          "reversed": 23,
+          "right": 45,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 74,
+          "wrong": 9
+        }
+      },
+      "timing": {
+        "first_ms": 0.9122,
+        "median_ms": 0.9661,
+        "ms_per_correct": 3.0925,
+        "p95_ms": 1.1172,
+        "requests": 128,
+        "seconds": 0.13916
+      },
+      "transcripts": "455ddccc4c20d8eb3e0a45a8560d5243fbdfd1550444ec3b43d966b6e67ae8a2"
+    },
+    "words-47": {
+      "characters": [
+        6448,
+        6448,
+        8922,
+        5898
+      ],
+      "cuts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpretation_diffs": [],
+      "primary": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "+-++-++++?+?+?-?++++++++?????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.5,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 15,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 13,
+          "right": 28,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 32,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "++?+++?++???+???+?+?+?+?++++++++????????++?+++?++?+-+?+-????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 15,
+          "other_silent": 6,
+          "other_wrong": 0,
+          "reversed": 15,
+          "right": 30,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 32,
+          "wrong": 2
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "+-++-++++?+?+?-?++++++++?????????+?+?+?+????????+?+?+?-?+?+?+?+?++?+++?++???+???+?+?+?+?++++++++????????++?+++?++?+-+?+-????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 4,
+          "original": 30,
+          "other_silent": 14,
+          "other_wrong": 0,
+          "reversed": 28,
+          "right": 58,
+          "stale": 4,
+          "stories": 2,
+          "unscored": 64,
+          "wrong": 6
+        }
+      },
+      "reviewed": {
+        "implicit": {
+          "changes_right": 4,
+          "codes": "+-++-++++?+?+?-?++++++++?????????+?+?+?+????????+?+?+?-?+?+?+?+?",
+          "coverage": 0.5,
+          "new_number_on_control": 0,
+          "orders": 2,
+          "original": 15,
+          "other_silent": 8,
+          "other_wrong": 0,
+          "reversed": 13,
+          "right": 28,
+          "stale": 4,
+          "stories": 1,
+          "unscored": 32,
+          "wrong": 4
+        },
+        "named": {
+          "changes_right": 6,
+          "codes": "++?+++?++???+???+?+?+?+?++++++++????????++?+++?++?+-+?+-????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 2,
+          "original": 15,
+          "other_silent": 6,
+          "other_wrong": 0,
+          "reversed": 15,
+          "right": 30,
+          "stale": 0,
+          "stories": 1,
+          "unscored": 32,
+          "wrong": 2
+        },
+        "total": {
+          "changes_right": 10,
+          "codes": "+-++-++++?+?+?-?++++++++?????????+?+?+?+????????+?+?+?-?+?+?+?+?++?+++?++???+???+?+?+?+?++++++++????????++?+++?++?+-+?+-????????",
+          "coverage": 0.5,
+          "new_number_on_control": 2,
+          "orders": 4,
+          "original": 30,
+          "other_silent": 14,
+          "other_wrong": 0,
+          "reversed": 28,
+          "right": 58,
+          "stale": 4,
+          "stories": 2,
+          "unscored": 64,
+          "wrong": 6
+        }
+      },
+      "timing": {
+        "first_ms": 0.9119,
+        "median_ms": 0.9637,
+        "ms_per_correct": 2.1725,
+        "p95_ms": 1.1287,
+        "requests": 128,
+        "seconds": 0.12601
+      },
+      "transcripts": "44a0fc5e1bf0d8928ec68d147e070378c8839758ed7e2469842d75c75d891186"
+    }
+  },
+  "observation": {
+    "accept": {
+      "digest": "8d2efb937276e8811418e3f5a8d113cb6729ec56b9d84af345ac1e7685f0710c",
+      "recall": {
+        "before": {
+          "both": 48,
+          "grounded": 48,
+          "total": 64,
+          "value": 48
+        },
+        "changed": {
+          "both": 15,
+          "grounded": 15,
+          "lost": 10,
+          "retained": 15,
+          "total": 32,
+          "value": 15
+        },
+        "control": {
+          "both": 38,
+          "grounded": 38,
+          "lost": 10,
+          "retained": 38,
+          "total": 64,
+          "value": 38
+        },
+        "untouched": {
+          "both": 23,
+          "grounded": 23,
+          "lost": 0,
+          "retained": 23,
+          "total": 32,
+          "value": 23
+        }
+      },
+      "revisions": {
+        "control_act": 0,
+        "control_assertions": 30,
+        "correct": 18,
+        "missed": 14,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 18,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 31,
+        "all": 11,
+        "asserted": 31,
+        "box": 15,
+        "edits": 1,
+        "endorsed_asserted": 16,
+        "endorsed_total": 16,
+        "first_hand_asserted": 15,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 28,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 2,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "displaced": {
+      "digest": "bb1ee0ab8648ec40a1e1815406b82792b815f9963828b97e2b9eddb821656b27",
+      "recall": {
+        "before": {
+          "both": 0,
+          "grounded": 0,
+          "total": 64,
+          "value": 0
+        },
+        "changed": {
+          "both": 0,
+          "grounded": 0,
+          "lost": 0,
+          "retained": 0,
+          "total": 32,
+          "value": 0
+        },
+        "control": {
+          "both": 2,
+          "grounded": 2,
+          "lost": 0,
+          "retained": 0,
+          "total": 64,
+          "value": 2
+        },
+        "untouched": {
+          "both": 0,
+          "grounded": 0,
+          "lost": 0,
+          "retained": 0,
+          "total": 32,
+          "value": 0
+        }
+      },
+      "revisions": {
+        "control_act": 14,
+        "control_assertions": 10,
+        "correct": 11,
+        "missed": 21,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 18,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 19,
+        "all": 7,
+        "asserted": 19,
+        "box": 15,
+        "edits": 1,
+        "endorsed_asserted": 8,
+        "endorsed_total": 16,
+        "first_hand_asserted": 11,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 28,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 2,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "linked": {
+      "digest": "097c37685b58cae61c841e641a6740df96e5b49b216b6b8daaf63d4c64e63d4d",
+      "recall": {
+        "before": {
+          "both": 28,
+          "grounded": 28,
+          "total": 64,
+          "value": 28
+        },
+        "changed": {
+          "both": 9,
+          "grounded": 9,
+          "lost": 5,
+          "retained": 9,
+          "total": 32,
+          "value": 11
+        },
+        "control": {
+          "both": 24,
+          "grounded": 24,
+          "lost": 4,
+          "retained": 24,
+          "total": 64,
+          "value": 24
+        },
+        "untouched": {
+          "both": 14,
+          "grounded": 14,
+          "lost": 0,
+          "retained": 14,
+          "total": 32,
+          "value": 14
+        }
+      },
+      "revisions": {
+        "control_act": 14,
+        "control_assertions": 10,
+        "correct": 11,
+        "missed": 21,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 18,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 19,
+        "all": 7,
+        "asserted": 19,
+        "box": 15,
+        "edits": 1,
+        "endorsed_asserted": 8,
+        "endorsed_total": 16,
+        "first_hand_asserted": 11,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 28,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 2,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "overlap": {
+      "digest": "612dd61874b94cb421bfae90ef74daaab3a77e2417be4bb74c61d23305d2843a",
+      "recall": {
+        "before": {
+          "both": 30,
+          "grounded": 30,
+          "total": 64,
+          "value": 30
+        },
+        "changed": {
+          "both": 11,
+          "grounded": 11,
+          "lost": 4,
+          "retained": 11,
+          "total": 32,
+          "value": 13
+        },
+        "control": {
+          "both": 30,
+          "grounded": 30,
+          "lost": 0,
+          "retained": 30,
+          "total": 64,
+          "value": 30
+        },
+        "untouched": {
+          "both": 15,
+          "grounded": 15,
+          "lost": 0,
+          "retained": 15,
+          "total": 32,
+          "value": 15
+        }
+      },
+      "revisions": {
+        "control_act": 14,
+        "control_assertions": 10,
+        "correct": 11,
+        "missed": 21,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 18,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 19,
+        "all": 7,
+        "asserted": 19,
+        "box": 15,
+        "edits": 1,
+        "endorsed_asserted": 8,
+        "endorsed_total": 16,
+        "first_hand_asserted": 11,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 28,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 2,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "shape": {
+      "digest": "9f64b2912bf40fe6d5c583ff2168c003d46baae6f6b06dac4cb24a41b6d15a74",
+      "recall": {
+        "before": {
+          "both": 30,
+          "grounded": 30,
+          "total": 64,
+          "value": 30
+        },
+        "changed": {
+          "both": 5,
+          "grounded": 5,
+          "lost": 12,
+          "retained": 5,
+          "total": 32,
+          "value": 9
+        },
+        "control": {
+          "both": 18,
+          "grounded": 18,
+          "lost": 12,
+          "retained": 18,
+          "total": 64,
+          "value": 18
+        },
+        "untouched": {
+          "both": 13,
+          "grounded": 13,
+          "lost": 0,
+          "retained": 13,
+          "total": 32,
+          "value": 13
+        }
+      },
+      "revisions": {
+        "control_act": 0,
+        "control_assertions": 16,
+        "correct": 5,
+        "missed": 27,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 6,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 46,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 82,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 86,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 106,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 110,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 10,
+        "total": 64,
+        "unsupported": 8,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 15,
+        "all": 6,
+        "asserted": 15,
+        "box": 20,
+        "edits": 2,
+        "endorsed_asserted": 3,
+        "endorsed_total": 16,
+        "first_hand_asserted": 12,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 24,
+        "observer": 19,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 4,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "sparse": {
+      "digest": "1348805da96f280c546e806c884518f243f9b8a9785b2c5549e0190e6489db67",
+      "recall": {
+        "before": {
+          "both": 38,
+          "grounded": 38,
+          "total": 64,
+          "value": 38
+        },
+        "changed": {
+          "both": 9,
+          "grounded": 9,
+          "lost": 10,
+          "retained": 9,
+          "total": 32,
+          "value": 9
+        },
+        "control": {
+          "both": 38,
+          "grounded": 38,
+          "lost": 0,
+          "retained": 38,
+          "total": 64,
+          "value": 38
+        },
+        "untouched": {
+          "both": 19,
+          "grounded": 19,
+          "lost": 0,
+          "retained": 19,
+          "total": 32,
+          "value": 19
+        }
+      },
+      "revisions": {
+        "control_act": 0,
+        "control_assertions": 4,
+        "correct": 12,
+        "missed": 19,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 42,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 44,
+            "problem": "wrong"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 46,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 20,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 1
+      },
+      "setup": {
+        "accepted_property": 25,
+        "all": 9,
+        "asserted": 25,
+        "box": 15,
+        "edits": 2,
+        "endorsed_asserted": 13,
+        "endorsed_total": 16,
+        "first_hand_asserted": 12,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 28,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 4,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "words-11": {
+      "digest": "e2c16e52a35c9732c3808bee4cbab0b4ee6c904d5b0a0aa771e458e04dc0976c",
+      "recall": {
+        "before": {
+          "both": 26,
+          "grounded": 26,
+          "total": 64,
+          "value": 26
+        },
+        "changed": {
+          "both": 8,
+          "grounded": 8,
+          "lost": 6,
+          "retained": 8,
+          "total": 32,
+          "value": 10
+        },
+        "control": {
+          "both": 24,
+          "grounded": 24,
+          "lost": 2,
+          "retained": 24,
+          "total": 64,
+          "value": 24
+        },
+        "untouched": {
+          "both": 12,
+          "grounded": 12,
+          "lost": 0,
+          "retained": 12,
+          "total": 32,
+          "value": 12
+        }
+      },
+      "revisions": {
+        "control_act": 10,
+        "control_assertions": 16,
+        "correct": 9,
+        "missed": 23,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 42,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 46,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 14,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 19,
+        "all": 6,
+        "asserted": 19,
+        "box": 13,
+        "edits": 1,
+        "endorsed_asserted": 8,
+        "endorsed_total": 16,
+        "first_hand_asserted": 11,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 26,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 2,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "words-23": {
+      "digest": "445940e89d7fab0b511e7eb33406d1c930768e464bf5e3e0f906007bda3fa66e",
+      "recall": {
+        "before": {
+          "both": 30,
+          "grounded": 30,
+          "total": 64,
+          "value": 30
+        },
+        "changed": {
+          "both": 10,
+          "grounded": 10,
+          "lost": 6,
+          "retained": 10,
+          "total": 32,
+          "value": 10
+        },
+        "control": {
+          "both": 21,
+          "grounded": 21,
+          "lost": 9,
+          "retained": 21,
+          "total": 64,
+          "value": 21
+        },
+        "untouched": {
+          "both": 14,
+          "grounded": 14,
+          "lost": 0,
+          "retained": 14,
+          "total": 32,
+          "value": 14
+        }
+      },
+      "revisions": {
+        "control_act": 10,
+        "control_assertions": 14,
+        "correct": 14,
+        "missed": 17,
+        "mistakes": [
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 10,
+            "problem": "wrong"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 32,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 22,
+        "total": 64,
+        "unsupported": 3,
+        "wrong": 1
+      },
+      "setup": {
+        "accepted_property": 21,
+        "all": 6,
+        "asserted": 21,
+        "box": 16,
+        "edits": 2,
+        "endorsed_asserted": 7,
+        "endorsed_total": 16,
+        "first_hand_asserted": 14,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 27,
+        "observer": 23,
+        "owner": 31,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 4,
+        "mutations": [],
+        "prefixes": 32
+      }
+    },
+    "words-47": {
+      "digest": "0083a9b493de4601ff105d2e05d428c9dbeb576132eb328e277f600b4d4c1cdb",
+      "recall": {
+        "before": {
+          "both": 38,
+          "grounded": 38,
+          "total": 64,
+          "value": 38
+        },
+        "changed": {
+          "both": 10,
+          "grounded": 10,
+          "lost": 10,
+          "retained": 10,
+          "total": 32,
+          "value": 10
+        },
+        "control": {
+          "both": 30,
+          "grounded": 30,
+          "lost": 8,
+          "retained": 30,
+          "total": 64,
+          "value": 30
+        },
+        "untouched": {
+          "both": 18,
+          "grounded": 18,
+          "lost": 0,
+          "retained": 18,
+          "total": 32,
+          "value": 18
+        }
+      },
+      "revisions": {
+        "control_act": 16,
+        "control_assertions": 8,
+        "correct": 12,
+        "missed": 20,
+        "mistakes": [
+          {
+            "evidence": [
+              2,
+              3
+            ],
+            "first_session": 114,
+            "problem": "unsupported"
+          },
+          {
+            "evidence": [
+              1,
+              3
+            ],
+            "first_session": 118,
+            "problem": "unsupported"
+          }
+        ],
+        "recognized": 16,
+        "total": 64,
+        "unsupported": 2,
+        "wrong": 0
+      },
+      "setup": {
+        "accepted_property": 22,
+        "all": 8,
+        "asserted": 22,
+        "box": 17,
+        "edits": 3,
+        "endorsed_asserted": 12,
+        "endorsed_total": 16,
+        "first_hand_asserted": 10,
+        "first_hand_total": 16,
+        "heard": 32,
+        "listener": 29,
+        "observer": 24,
+        "owner": 30,
+        "property": 32,
+        "total": 32
+      },
+      "setup_edits": {
+        "attempts": 6,
+        "mutations": [],
+        "prefixes": 32
+      }
+    }
+  },
+  "review": "fb7c2f264a99125dd890748a8ecd7b88d12457e65a99db1c7f210e9c7f664cd7",
+  "shortcuts": {
+    "a_edits": 8,
+    "masked": {
+      "previous": 0,
+      "training": 0,
+      "unique": 96
+    },
+    "pairs": {
+      "characters": {
+        "larger": 7,
+        "smaller": 9,
+        "ties": 0
+      },
+      "numbers": {
+        "larger": 8,
+        "smaller": 8,
+        "ties": 16
+      },
+      "punctuation": {
+        "larger": 8,
+        "smaller": 8,
+        "ties": 16
+      },
+      "tokens": {
+        "larger": 8,
+        "smaller": 8,
+        "ties": 16
+      },
+      "words": {
+        "larger": 8,
+        "smaller": 8,
+        "ties": 16
+      }
+    }
+  }
+}

@@ -5,12 +5,22 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — who counted the stamps?** [Live messages](adr/0112-live-corrections.md)
-  exposed 26 rejected initial observations out of 32. Accepting
-  every mention raised correct answers from 20 to 56 and wrong
-  numbers from 10 to 20. Check the speaker, observer and owner
-  separately. Vary whether the speaker accepts the count. Preserve
-  both hidden-name review and strict response scoring.
+- **NEXT — can a denial survive tokenization?** [All sixteen
+  verb contrasts](adr/0114-observer-vocabulary.md) collapsed in
+  the 154-word table. Test frozen external features with shuffled
+  controls, unknown verbs and held-out writers. Compare storage,
+  cold starts, cache misses, warm answers and retention. Check
+  that the user can reject a claim that a different person affirms.
+- **PARTIAL — who counted the stamps?** The [observer](adr/0113-observer-roles.md)
+  read 31/32 owners but only 15 object heads. Ten other selections
+  pointed to modifiers. Cross multiple objects per owner with the
+  same object for multiple owners. Demand exact source recall and
+  no hidden edit on an unknown owner or unverified claim. Cover
+  ordinal suffixes and mixed fractions before any promotion.
+- **NEXT — measure reset independently.** [Reset took 2 ms](adr/0113-observer-roles.md),
+  more than four warm turns. Check how often formula sources are
+  reloaded. Preserve explicit refresh, modified sources, clearing of
+  private names and isolation between chats in any reuse experiment.
 - **PARTIAL — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
   protected the initial state after 96 additional negatives, yet
   rewrote eight controls. Balance literal count, name, punctuation
