@@ -8076,3 +8076,10 @@ The validation calls took 171.876 s against 291.833 in separate
 fresh processes. Without that extra comparison the module took
 680.137 s, including 161.418 in writer validation. See the
 [profile](results/validation_trial.json). No gate change.
+
+[Parallel WRITE](../docs/adr/0176-parallel-staging.md) used
+two independent clones. All 103 cases, 69 paired validations
+and 21 source fallbacks reproduced. Guarded elapsed through
+comparison was 408.397 s. Independent caches made 15,319 native
+calls. See [both summaries](results/parallel_shadow.json).
+Full discovery and publication remain separate.

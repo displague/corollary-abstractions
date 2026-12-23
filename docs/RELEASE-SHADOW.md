@@ -384,3 +384,10 @@ release candidate contains a later fixture fix. Require the
 ordinary ordered WRITE digest at that cut before comparing it
 with this research roster. The 5–15 minute objective includes
 all other checks, publication and asset verification.
+
+[Parallel staging](adr/0176-parallel-staging.md) passed
+103/103 twice with the final adapter. Worker launch through
+exit took 569.778 s paired and 399.296 s guarded. Preparing
+and running both comparisons took about 997 s. Two independent
+caches nearly doubled native calls. This is still a module
+comparison on `591f721`. Ordinary discovery remains required.

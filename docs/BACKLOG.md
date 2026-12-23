@@ -6285,3 +6285,9 @@ cache on an isolated suite. Compare partitioned execution on the
 same 103 cases with full receipt, rollback and report accounting.
 The 441 fixture and writer integrity scans still take 227.368 s.
 Keep byte coverage, dynamic paths and real file changes protected.
+
+**Partial.** [Two staging workers](adr/0176-parallel-staging.md)
+differed by 98.7 s despite near-equal delta counts. Test scheduling
+by measured class cost and investigate repeated hashing while
+retaining real changes, failures and readbacks. Repeat on the
+release revision and in both orders before considering adoption.

@@ -3657,3 +3657,8 @@ fresh diagnostics on 69 calls and 103 outcomes. It reused 891
 local results while rebuilding the global graph. A source guard
 sent 21 requests to the original process. Timed separately, the
 module improved from 817.951 to 680.137 s on this host.
+
+[Two cold caches](adr/0176-parallel-staging.md) made
+15,319 native requests against 7,690 serial even as the time
+for all 103 staging tests fell. Separate elapsed time, repeated
+work and verification cost when judging parallelism.

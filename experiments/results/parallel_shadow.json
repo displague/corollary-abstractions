@@ -1,0 +1,312 @@
+{
+  "guarded": {
+    "raw_sha256": "631cd198bfc9d85e79a50241531b1047e1bc84d158068e4fb0e0b84dea7cdd94",
+    "summary": {
+      "changed_path_receipts": [
+        "test_write_stage.AcceptedWriteApplicationTests.test_acceptance_never_executes_candidate_code",
+        "test_write_stage.MaliciousPathTests.test_absolute_or_traversing_corpus_cannot_escape_scratch",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_prover_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_root_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_schema_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_scripts_never_executes"
+      ],
+      "child_cpu_seconds": 385.890625,
+      "child_logical_io": [
+        [
+          42253073240,
+          6578925106
+        ],
+        [
+          28956968742,
+          4487551374
+        ]
+      ],
+      "counts": {
+        "cold_subprocesses": 21,
+        "deltas": 58,
+        "loads": 117,
+        "native_above": 5424,
+        "native_calls": 15319,
+        "native_single": 4877,
+        "parsed": 114,
+        "readbacks": 134,
+        "receipts": 135,
+        "reports": 117,
+        "reused": 3108,
+        "validation_fallbacks": 21,
+        "validation_internal": 48,
+        "validations": 69
+      },
+      "historical_profile_differences": {},
+      "historical_validation_differences": [],
+      "individual_peak_mib": [
+        599.3,
+        553.6
+      ],
+      "log_sha256": [
+        "5cccb556b7e1b3f9d64d25e3c15dc95131b3dad4fb3aaeda3ba12995912deb36",
+        "2f64d6b7c4f8b68c580913e60678e28182304152e2e5830533caffb66420ac7e"
+      ],
+      "ordered_sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+      "paired": false,
+      "paired_prerequisite_sha256": "2e2fb0e17c6f6a4f534b90ad0e40694539f14618e80a1548740fda934e7098d1",
+      "profile_calls": {
+        "files": 34,
+        "fixture": 103,
+        "fixture_cleanup": 103,
+        "fixture_digest": 62,
+        "load": 117,
+        "report": 117,
+        "scratch_copy": 61,
+        "snapshot": 156,
+        "validation": 69,
+        "writer_digest": 379
+      },
+      "release_eligibility": false,
+      "run_through_comparison_seconds": 408.3966829999117,
+      "tests": 103,
+      "verdict": "offline evidence comparison passed",
+      "wall_seconds": 399.2961701999884
+    },
+    "workers": [
+      {
+        "calls": {
+          "parsed": 56,
+          "reused": 1566
+        },
+        "cpu_seconds": 224.15625,
+        "native_above": 2712,
+        "native_calls": 7658,
+        "native_single": 2436,
+        "peak_mib": 599.3,
+        "profile_calls": {
+          "files": 18,
+          "fixture": 63,
+          "fixture_cleanup": 63,
+          "fixture_digest": 44,
+          "load": 59,
+          "report": 59,
+          "scratch_copy": 35,
+          "snapshot": 88,
+          "validation": 39,
+          "writer_digest": 230
+        },
+        "profile_ns": {
+          "files": 1058825200,
+          "fixture": 9536235600,
+          "fixture_cleanup": 2565880400,
+          "fixture_digest": 31288168500,
+          "load": 23549816000,
+          "report": 6822843400,
+          "scratch_copy": 5255192600,
+          "snapshot": 15065495400,
+          "validation": 85943065900,
+          "writer_digest": 95778269500
+        },
+        "seconds": 389.5986391999759,
+        "successes": 63,
+        "tests": 63,
+        "validation_calls": 39
+      },
+      {
+        "calls": {
+          "parsed": 58,
+          "reused": 1542
+        },
+        "cpu_seconds": 161.734375,
+        "native_above": 2712,
+        "native_calls": 7661,
+        "native_single": 2441,
+        "peak_mib": 553.6,
+        "profile_calls": {
+          "files": 16,
+          "fixture": 40,
+          "fixture_cleanup": 40,
+          "fixture_digest": 18,
+          "load": 58,
+          "report": 58,
+          "scratch_copy": 26,
+          "snapshot": 68,
+          "validation": 30,
+          "writer_digest": 149
+        },
+        "profile_ns": {
+          "files": 931598100,
+          "fixture": 6128883200,
+          "fixture_cleanup": 1682429300,
+          "fixture_digest": 8282199900,
+          "load": 23362923600,
+          "report": 7087082400,
+          "scratch_copy": 4163706500,
+          "snapshot": 9619854300,
+          "validation": 78279961300,
+          "writer_digest": 71421789100
+        },
+        "seconds": 290.89474559994414,
+        "successes": 40,
+        "tests": 40,
+        "validation_calls": 30
+      }
+    ]
+  },
+  "paired": {
+    "raw_sha256": "2e2fb0e17c6f6a4f534b90ad0e40694539f14618e80a1548740fda934e7098d1",
+    "summary": {
+      "changed_path_receipts": [
+        "test_write_stage.AcceptedWriteApplicationTests.test_acceptance_never_executes_candidate_code",
+        "test_write_stage.MaliciousPathTests.test_absolute_or_traversing_corpus_cannot_escape_scratch",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_prover_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_root_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_schema_never_executes",
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_scripts_never_executes"
+      ],
+      "child_cpu_seconds": 376.859375,
+      "child_logical_io": [
+        [
+          42253075992,
+          6578925104
+        ],
+        [
+          28956970662,
+          4487551374
+        ]
+      ],
+      "counts": {
+        "cold_subprocesses": 90,
+        "deltas": 58,
+        "loads": 117,
+        "native_above": 5424,
+        "native_calls": 15319,
+        "native_single": 4877,
+        "parsed": 114,
+        "readbacks": 134,
+        "receipts": 135,
+        "reports": 117,
+        "reused": 3108,
+        "validation_fallbacks": 21,
+        "validation_internal": 48,
+        "validations": 69
+      },
+      "historical_profile_differences": {},
+      "historical_validation_differences": [],
+      "individual_peak_mib": [
+        599.7,
+        554.7
+      ],
+      "log_sha256": [
+        "6787e801e38c897be447390fd9f52b307daa1aaf44bda076dcc16424037e9039",
+        "36aa0db19a7e3c7c310b449eb236c99075efe9446d37993ecb287588ddfb9960"
+      ],
+      "ordered_sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+      "paired": true,
+      "profile_calls": {
+        "files": 34,
+        "fixture": 103,
+        "fixture_cleanup": 103,
+        "fixture_digest": 62,
+        "load": 117,
+        "report": 117,
+        "scratch_copy": 61,
+        "snapshot": 156,
+        "validation": 69,
+        "writer_digest": 379
+      },
+      "release_eligibility": false,
+      "run_through_comparison_seconds": 578.9621445999946,
+      "tests": 103,
+      "verdict": "offline evidence comparison passed",
+      "wall_seconds": 569.7781278999755
+    },
+    "workers": [
+      {
+        "calls": {
+          "parsed": 56,
+          "reused": 1566
+        },
+        "cpu_seconds": 220.0625,
+        "native_above": 2712,
+        "native_calls": 7658,
+        "native_single": 2436,
+        "peak_mib": 599.7,
+        "profile_calls": {
+          "files": 18,
+          "fixture": 63,
+          "fixture_cleanup": 63,
+          "fixture_digest": 44,
+          "load": 59,
+          "report": 59,
+          "scratch_copy": 35,
+          "snapshot": 88,
+          "validation": 39,
+          "writer_digest": 230
+        },
+        "profile_ns": {
+          "files": 1032971900,
+          "fixture": 9113832400,
+          "fixture_cleanup": 2601179300,
+          "fixture_digest": 38642081600,
+          "load": 23513574400,
+          "report": 6332726700,
+          "scratch_copy": 5198304000,
+          "snapshot": 15690453200,
+          "validation": 241673295300,
+          "writer_digest": 104831783700
+        },
+        "seconds": 560.1556571000256,
+        "successes": 63,
+        "tests": 63,
+        "validation_calls": 39
+      },
+      {
+        "calls": {
+          "parsed": 58,
+          "reused": 1542
+        },
+        "cpu_seconds": 156.796875,
+        "native_above": 2712,
+        "native_calls": 7661,
+        "native_single": 2441,
+        "peak_mib": 554.7,
+        "profile_calls": {
+          "files": 16,
+          "fixture": 40,
+          "fixture_cleanup": 40,
+          "fixture_digest": 18,
+          "load": 58,
+          "report": 58,
+          "scratch_copy": 26,
+          "snapshot": 68,
+          "validation": 30,
+          "writer_digest": 149
+        },
+        "profile_ns": {
+          "files": 905415800,
+          "fixture": 5912758800,
+          "fixture_cleanup": 1508714500,
+          "fixture_digest": 8733466100,
+          "load": 22906171800,
+          "report": 6402276000,
+          "scratch_copy": 3847270100,
+          "snapshot": 10388636500,
+          "validation": 196496646400,
+          "writer_digest": 70110943600
+        },
+        "seconds": 404.56655440002214,
+        "successes": 40,
+        "tests": 40,
+        "validation_calls": 30
+      }
+    ]
+  },
+  "reference_sha256": [
+    "1920e19d25fdbfc9ca3ceece6d75b9af21cd597e3cd1fe5f92f9556ad25c4b62",
+    "d9e6a1f8e1758e9f1cd88cb7b7490d81d3b6d32b27d382bcaaa10434f4392e1e",
+    "2815dbc3cc693f889312261ee88bdbddeffd6c64aedc47516e27df7576a22edb"
+  ],
+  "sources": {
+    "adapter/compare_parallel.py": "cfebaddf02d9073eaf4c3fc2f698b224aa1bf51d2b0d1f3fa24c9ed12eb2e8e8",
+    "adapter/run_parallel.py": "00f84e16f936cfdc6c960aac3edc3d18e7e5b2bbecd28012d3e2f116f5b474d1",
+    "binary": "63aff44cd59b6bacebceede1b2e24a417f4f2a1bb8b5631be8df99dea4c5b345",
+    "dependencies": "f954eaa661e36913cb3b154a5990cd56d4d992e01199c457dc56ba3d977765a3"
+  }
+}
