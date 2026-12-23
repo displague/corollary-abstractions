@@ -8312,3 +8312,18 @@ The previous prompt gave two hits and no complete conversation.
 HTTP matched 116/116 on each path, visible prompt 20/116.
 No writes or checkpoint changes. Warm verification reduced
 repeat startup but provided no fresh-process guarantee.
+
+## Written amounts in the ordinary reader
+
+[ADR 0196](../docs/adr/0196-written-quantities.md) at `eadb553`
+retained all 883 prior direct replies. [Live comparisons](live_session/quantities.json)
+gave 8/64 → 32/64 numerical hits on controls. All eight
+omitted-unit histories failed. The primary independent histories
+yielded 0/44, 0/4 necessary clarifications and one safe
+withholding after independent key review. The separate narrower
+diagnostic gave 0/16. Rates and requests reworded together
+after opening yielded 14/16 in direct Rust. No recovery from
+changing digits alone. No wrong number or unsupported write.
+Both live HTTP paths matched 302/302, visible CLI 180/302.
+The primary independent score misses the prediction. No neural
+training, retirement or release-gate change.

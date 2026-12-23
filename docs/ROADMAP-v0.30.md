@@ -328,3 +328,12 @@ fixed that and finished 1/12 independently authored histories,
 Next trace the rate, missing repeated units, changed quantities
 and custody through ordinary conversation, including the next
 turn, with each rejected hypothesis still inspectable.
+
+**Partial.** [Written amounts](adr/0196-written-quantities.md)
+now survive in confirmed frames, including a second person's
+follow-up. Replaying 99 spellings did not predict success in
+independent conversations. Zero of 44 numerical targets after
+key review and zero of 16 in a separate narrower diagnostic.
+Next compare rate and request interpretation jointly on the
+ordinary route. Measure results before and after each gate,
+including how many correct candidates were lost.

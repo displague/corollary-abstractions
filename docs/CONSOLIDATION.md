@@ -243,3 +243,32 @@ the same alternating order and twelve passes per process as
 cost distinct from the HTTP and full-process timings. The
 narrow coverage improvement cost time and memory. No
 release-gate credit.
+
+[Written quantities](adr/0196-written-quantities.md) at `eadb553`
+grew Rust to 80 / 24,125. Python 1,406 / 338,652, up three lines
+from `d41c57b` and 724 from `51175a9`. Runtime 205 / 65,391,
+research 577 / 87,139, tests 461 / 97,242, tooling 163 / 88,880,
+exclusive archive zero. Static reach CLI 152 / 28,982, HTTP
+63 / 40,782, evaluation 402 / 66,446. Recount 3.929 s.
+The three lines reuse the trusted ZIP and JSON loader in the
+offline lexical builder. Replace it once a Rust importer reproduces
+the entire pinned projection and qualification failure behavior.
+Same support matrix. Neither Python host nor any earlier checkpoint
+was retired. All prior live numerical successes survived. The
+new controls improve, both fresh sets have zero numerical hits.
+
+Build 10.709 s, ordinary approval 1.777 s, five historical native
+qualifications passed, 219 ordinary Rust tests in 11.461 s and
+18 enabled data tests in 1.51 s. Python ran 385 tests in 226.365 s
+with six skip reports including a class. Enabling the native
+libraries and build flags ran all eight omitted test methods
+in 5.612 s. The union of passing test IDs exactly matches the
+previous 388. No full discovery or release-gate credit.
+
+Repeat the 560-turn bridge experiment in A B B A A B order with
+the two cuts above. Medians went from 84.810 to 68.438 ms and
+peak bytes from 57,892,864 to 57,827,328. Import plus approval
+742.496 to 420.244 ms. All six outputs had the same digest.
+The three new process medians ranged from 67.753 to 88.937 ms,
+overlapping the earlier 83.801 to 104.967 ms. Treat the change
+as inconclusive for speed.

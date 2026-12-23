@@ -3837,3 +3837,14 @@ selects 20, 30 or neither and leaves the other participant
 unchanged. In a fresh case a witness again agreed with the
 opening. Switching that witness changed 30 to 75 in both orders.
 Measure the counterfactual and the next owner alongside accuracy.
+
+## A number can survive while the question disappears
+
+[Crossing rate and question edits](adr/0196-written-quantities.md)
+after opening eight additional conversations recovered 0/16
+numbers with a more familiar rate alone, 2/16 with the question
+alone and 14/16 with both. Digit substitution alone recovered
+none. Treat the two grammatical relationships as a joint test.
+In another history two incompatible counts both yield 37.
+A person asking only for the total does not need to decide
+between witnesses. Asking for loose items would change that.

@@ -6447,3 +6447,16 @@ The native adapters still require Python and a local qualification.
   every earlier result on 784 turns. Measure state isolation,
   qualification drift and cold-process failures independently
   before considering any reuse in release checks.
+
+- **PARTIAL — ground written quantities.** [ADR 0196](adr/0196-written-quantities.md)
+  retained both owners for 99 substitutions. The elision controls
+  still yielded no numerical answer. Prioritize alternate
+  grammatical analyses of the exchange relation and the question
+  before proposing additional vocabularies.
+- **OPEN — compare totals separately from source agreement.**
+  In [the second sixth-set history](../experiments/live_session/sixth.json)
+  both counts imply 37. Ground the packaged and loose amounts
+  separately. Require an answer for the shared total and two live
+  readings for the number of rolls. Vary each amount and ask
+  about the other person. Do not merge sources or silently write
+  a fact when their totals coincide.

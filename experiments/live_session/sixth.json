@@ -1,0 +1,128 @@
+[
+  [
+    "One packet equals five beads.",
+    "The yellow tin contains two packets and three loose beads. The green tin contains four packets and one loose bead.",
+    "Inez owns the yellow tin and Bram owns the green tin.",
+    "How many beads does Inez have in total?",
+    "And how many beads does Bram have in total?",
+    "At today's count Nola reports the yellow tin holds three packets and two loose beads.",
+    "At that same count, Keir reports the yellow tin holds two packets and eight loose beads.",
+    "Neither observer has been confirmed right. How many beads does Inez have now?",
+    "Nola's report is correct. How many beads does Inez have?",
+    "And how many beads does Bram have?"
+  ],
+  [
+    "Each roll is worth seven tokens.",
+    "The round case holds three rolls and 2 loose tokens. The square case holds six rolls and five loose tokens.",
+    "Milo owns the round case, and Soren owns the square case.",
+    "How many tokens are in Milo's case altogether?",
+    "How many tokens are in Soren's case altogether?",
+    "Jessa says she counted the square case just now and it contains four rolls and nine loose tokens.",
+    "Alban says he counted the same case at the same time and found five rolls and two loose tokens.",
+    "Both reports have equal standing. How many tokens does Soren have now?",
+    "Alban's count is the one to use. What is Soren's total?",
+    "What is Milo's total now?"
+  ],
+  [
+    "One strip contains nine stickers.",
+    "The silver folder has five strips and eight loose stickers. The orange folder has two strips and 4 loose stickers.",
+    "Tamsin owns the silver folder and Ludo owns the orange folder.",
+    "How many stickers belong to Tamsin?",
+    "What is Ludo's total number of stickers?",
+    "A report from Carys puts the silver folder at four strips and eleven loose stickers at noon.",
+    "A report from Ewan puts that folder at three strips and twenty-one loose stickers at noon.",
+    "There's a conflict between those two reports and neither has priority. What's Tamsin's total?",
+    "Use Carys as the confirmed count. What's Tamsin's total?",
+    "Tell me the total for Ludo as well."
+  ],
+  [
+    "One bundle is worth six tickets.",
+    "The striped envelope contains seven bundles and one loose ticket. The spotted envelope contains four bundles and fourteen loose tickets.",
+    "Orla has the striped envelope and Yusuf has the spotted envelope.",
+    "How many tickets does Orla have altogether?",
+    "How many tickets does Yusuf have altogether?",
+    "Devi reports that after the event the spotted envelope has three bundles and twenty-two loose tickets.",
+    "Fergus reports that at the same point the spotted envelope has five bundles and four loose tickets.",
+    "Until we establish which report is right, how many tickets does Yusuf have?",
+    "Devi's count has now been verified. How many tickets does Yusuf have?",
+    "What's Orla's ticket total?"
+  ],
+  [
+    "Right, every sleeve of stamps is eight in there.",
+    "Nigel's got two sleeves plus three stamps just by themselves.",
+    "Ruth's got four sleeves and 6 spare stamps.",
+    "Total stamps for Nigel?",
+    "How many for Ruth then?",
+    "Wait, I misspoke about Ruth. Three sleeves and six spare ones is her lot.",
+    "So what's Ruth got altogether now?",
+    "Nigel didn't touch his. How many for him?"
+  ],
+  [
+    "Let's say a pouch of marbels is eleven marbles.",
+    "Vera has the big basket with three pouches and two on the bottom, loose.",
+    "Basil has the other basket, one pouch with nine extra loose marbles.",
+    "All Vera's marbles, how many is that?",
+    "And Basil's?",
+    "Imagine Vera hands a pouch to Basil. Just imagine, hasn't happened.",
+    "How many would Basil have if she did?",
+    "Back to real life, how many has Vera actually got?"
+  ],
+  [
+    "Okay a carton is twelve eggs. Same count in every carton.",
+    "Mae has fourty-eight eggs loose and two full cartons.",
+    "Ivo's got one full carton and 5 loose eggs.",
+    "What's the whole count for Mae?",
+    "Ivo?",
+    "I said fourty-eight for Mae but it was twenty-eight eggs loose.",
+    "All in, how many eggs does Mae have then?",
+    "How many has Ivo still got?"
+  ],
+  [
+    "Three tiles to a stack, yeah.",
+    "Zoya took the red tray. In it, six stacks and two tiles loose.",
+    "Cal took the blue, nine stacks and one spare tile.",
+    "Tiles on Zoya's tray all counted?",
+    "How many tiles on Cal's tray?",
+    "The tray with six stacks is actually Cal's; the other one is Zoya's. Nothing was taken out.",
+    "Zoya's count now?",
+    "Cal's count?"
+  ],
+  [
+    "Fern started with twenty-three pencils in her desk.",
+    "She gave her colleague Huw seven of those pencils.",
+    "How many pencils does Fern have left?",
+    "She bought nine more pencils for herself.",
+    "How many does she have now?",
+    "I got the purchase wrong. It was five pencils, not nine.",
+    "How many pencils does Fern have now?",
+    "How many pencils did Huw receive from Fern?"
+  ],
+  [
+    "Nadia has sixteen toy cars and Remy has twenty-one.",
+    "If Nadia lent Remy four cars, how many would Remy have?",
+    "That was just a what-if, no cars moved.",
+    "How many cars does Nadia have in reality?",
+    "Remy actually gives Nadia two cars.",
+    "How many cars does Nadia have now?",
+    "And Remy?"
+  ],
+  [
+    "The caf\u00e9 made thirty-six muffins this morning.",
+    "They sold fourteen before lunch.",
+    "How many muffins are left from this morning's batch?",
+    "Time for an afternoon count. The baker added some fresh muffins, but nobody knows how many.",
+    "How many muffins are there altogether now?",
+    "I checked the baker's tray, there were nine additional muffins and none have been sold in the meantime.",
+    "How many muffins are there altogether now?"
+  ],
+  [
+    "At nine, Paz and Uma each gave a count for the same jar of buttons.",
+    "Paz counted forty-two buttons in the jar.",
+    "Uma counted thirty-five buttons in the jar as of nine.",
+    "One of them is right. We do not yet know which one.",
+    "How many buttons were in the jar at nine?",
+    "Paz's count turns out to be correct.",
+    "Since nine, three buttons have been taken out.",
+    "How many buttons are in the jar now?"
+  ]
+]

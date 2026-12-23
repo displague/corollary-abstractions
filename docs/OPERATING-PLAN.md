@@ -33,12 +33,15 @@ resolved the opened Lina case. [Named reports](adr/0195-reporters.md)
 finished one independently authored conversation, including a
 clarification and the other person's follow-up. Only 5/48 numbers
 and 1/9 ambiguities succeeded. Neither the freer paraphrases nor
-the transaction cases yielded numbers. Next generalize the raw
-quantity and event bindings that survive preprocessing. Test
-externally grounded number forms, unit ellipsis and changes of
-custody together. Keep source substitution, the cookie and van
-failures, negative scope tests and both actual HTTP endpoints
-in the same comparison.
+the transaction cases yielded numbers. [Written amounts](adr/0196-written-quantities.md)
+now survive spelling changes on working examples. Both fresh sets
+still returned zero numerical answers. Next compare grammatical
+proposals for the exchange arguments and requested result together
+against the exact same evidence. Preserve alternative readings
+before the predicate gate. Keep unit ellipsis, packaged and loose
+counts, changes of custody, conflicting sources with equal totals,
+the cookie and van failures, negative scope tests and both actual
+HTTP endpoints in the same comparison.
 
 The shared Rust kernel and adjudicator come first. Use
 [the lesson study](adr/0166-lesson-use.md) as the first workload.

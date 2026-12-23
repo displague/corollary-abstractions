@@ -1,0 +1,58 @@
+[
+  [
+    "Four coupons are worth twelve tokens.",
+    "The red pouch holds eight coupons and the blue pouch holds twenty-four coupons.",
+    "Mara owns the blue pouch and Eli owns the red pouch.",
+    "How many tokens are Mara's coupons worth?",
+    "How many tokens are Eli's coupons worth?"
+  ],
+  [
+    "3 stamps are worth six credits.",
+    "The brass tin contains twenty-one stamps and the silver tin contains 14 stamps.",
+    "Nina has the brass tin and Omar has the silver tin.",
+    "How many credits are Omar's stamps worth?",
+    "How many credits are Nina's stamps worth?"
+  ],
+  [
+    "Five chips exchange for fifteen points.",
+    "The green basket holds 6 chips and the yellow basket holds twenty-seven chips.",
+    "Rosa owns the green basket and Leo owns the yellow basket.",
+    "How many points can Rosa get for the chips?",
+    "How many points can Leo get for the chips?"
+  ],
+  [
+    "Two badges exchange for eight vouchers.",
+    "The black bag contains twelve badges and the white bag contains seventeen badges.",
+    "Inez has the white bag and Felix has the black bag.",
+    "How many vouchers can Felix claim for the badges?",
+    "How many vouchers can Inez claim for the badges?"
+  ],
+  [
+    "Seven beads trade for fourteen charms.",
+    "The tan jar holds twenty-three beads and the violet jar holds thirty-eight beads.",
+    "Hugo owns the tan jar and Tessa owns the violet jar.",
+    "How many charms can Hugo get for the beads?",
+    "How many charms can Tessa get for the beads?"
+  ],
+  [
+    "Five dollars equal twenty quarters.",
+    "The oak cashbox contains eleven dollars and the pine cashbox contains 20 dollars.",
+    "Dario has the oak cashbox and Elise has the pine cashbox.",
+    "How many quarters equal Elise's dollars?",
+    "How many quarters equal Dario's dollars?"
+  ],
+  [
+    "Eight gems are worth sixteen coins.",
+    "The west chest holds ten gems and the east chest holds sixteen gems.",
+    "Priya owns the west chest and Seth owns the east chest.",
+    "How many coins are Priya's gems worth?",
+    "How many coins are Seth's gems worth?"
+  ],
+  [
+    "Nine tickets buy twenty-seven rides.",
+    "The gold envelope contains thirteen tickets and the bronze envelope contains twenty-nine tickets.",
+    "Anya has the gold envelope and Milo has the bronze envelope.",
+    "How many rides can Milo buy with the tickets?",
+    "How many rides can Anya buy with the tickets?"
+  ]
+]
