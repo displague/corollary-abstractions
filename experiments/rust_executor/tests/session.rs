@@ -1109,6 +1109,24 @@ fn preserve_owner_and_interrogative_head_across_turns() {
     );
     let third = session.reply(q).unwrap();
     answer(&session, &third, "Mara", "blue", 72);
+    for (change, expected) in [
+        ("The pouch is empty.", Kind::Clarify),
+        ("The pouch was replaced.", Kind::Clarify),
+        ("The pouch is missing.", Kind::Clarify),
+        ("The blue pouch is empty.", Kind::Clarify),
+        ("The tank is empty.", Kind::Answer),
+    ] {
+        let mut updated = Session::new(&resources, &predicates);
+        introduce(&mut updated, rate, amounts, owners);
+        let r = updated.reply(q).unwrap();
+        answer(&updated, &r, "Mara", "blue", 72);
+        updated.reply(change).unwrap();
+        let repeated = updated.reply(q).unwrap();
+        assert_eq!(repeated.kind, expected, "{change}");
+        if expected == Kind::Clarify {
+            assert!(repeated.readings.is_empty());
+        }
+    }
     let mut blocked = Session::new(&resources, &predicates);
     introduce(&mut blocked, rate, amounts, owners);
     for msg in [

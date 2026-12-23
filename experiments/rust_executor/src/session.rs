@@ -238,6 +238,11 @@ impl Reading {
                 spans.push(a.subject);
             }
             spans.push(a.input);
+            // An amendment can identify a holding by its common head
+            // alone, without repeating an owner or either modifier.
+            if let Some((heads, _)) = a.nominal {
+                spans.extend(heads);
+            }
         }
         if let Some(reference) = self.input_reference {
             spans.push(reference.unit);

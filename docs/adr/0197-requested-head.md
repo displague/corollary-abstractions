@@ -71,3 +71,15 @@ instrumental case including the quantified purchase on line
 and the dominant EWT instrument marker with an independently
 supported purchase. Expect two more answers each, still withhold
 entitlement. These histories are open development data.
+
+## Safety amendment before inspecting fresh inputs
+
+Independent review of the first freeze (`0e2f3d4`) detected
+that a full repeat after an ambiguous change to the common
+container noun ignored that change. Four nominal spans reached
+the explanation but did not participate in revision checking.
+Record both freezes and compare the same inputs. Add the four
+addresses to revision evidence. Predict clarification on an
+unresolved reference to that noun, no change on unrelated
+objects, and identical numerical decisions on earlier sets.
+The key remains unopened. No change to the fitted reader.
