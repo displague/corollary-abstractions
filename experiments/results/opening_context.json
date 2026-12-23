@@ -1,0 +1,29 @@
+{
+  "arm": "context",
+  "context": true,
+  "epochs": 24,
+  "examples": 1000,
+  "modifiers": false,
+  "source": "35bc4e445a15088b05664db03cbef070a26d14b40767d781bc2535c45e460433",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.0779,
+      "sha256": "36de079b57e2ee68e3e1c3db501f9cbe330ffe21d3d928e9a50ac813216f1541"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.7191,
+      "sha256": "55fd0e71bfb918181fef9f65d29c832bba63064a5a75b3d7a99fd4daa0b686c8"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.8011,
+      "sha256": "2e365ed890c6cf7ae7d3bbf1a1e27e30cd54852c6e8f8726f259156f96aa0db2"
+    }
+  }
+}
