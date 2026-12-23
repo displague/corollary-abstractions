@@ -1,5 +1,6 @@
 //! One bounded, user-text-only conversation. Reports are observations,
 //! never authority to change external facts. All numbers are conditional.
+pub use crate::arguments::{Estimate, ObjectArc, Quantity, Unbound};
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
@@ -286,10 +287,12 @@ pub struct Reply {
     pub terms: Option<Terms>,
     pub distribution: Option<Singular>,
     pub competing_reports: Option<Competing>,
+    pub estimate: Option<Estimate>,
+    pub unbound: Option<Unbound>,
 }
 
 impl Reply {
-    fn new(kind: Kind, text: impl Into<String>) -> Self {
+    pub(crate) fn new(kind: Kind, text: impl Into<String>) -> Self {
         Self {
             kind,
             text: text.into(),
@@ -302,6 +305,8 @@ impl Reply {
             terms: None,
             distribution: None,
             competing_reports: None,
+            estimate: None,
+            unbound: None,
         }
     }
     fn defer() -> Self {
@@ -468,6 +473,14 @@ impl Reply {
             branches.join(","),
             numerals
                 + &self
+                    .unbound
+                    .as_ref()
+                    .map_or_else(String::new, |s| s.json(span))
+                + &self
+                    .estimate
+                    .as_ref()
+                    .map_or_else(String::new, |s| s.json(span))
+                + &self
                     .terms
                     .as_ref()
                     .map_or_else(String::new, |t| t.json(span))
@@ -539,6 +552,7 @@ pub struct Session<'a> {
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
     waiting: Option<Offer>,
+    context: crate::arguments::Context,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
     attachments: Vec<(Scene, InputReference)>,
@@ -555,6 +569,7 @@ impl<'a> Session<'a> {
             scenario: None,
             pending: None,
             waiting: None,
+            context: Default::default(),
             selections: Vec::new(),
             choices: Vec::new(),
             attachments: Vec::new(),
@@ -618,6 +633,16 @@ impl<'a> Session<'a> {
             };
             reply.competing_reports = Some(reports);
         }
+        if reply.kind == Kind::Defer
+            && let Some(fragment) =
+                Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
+        {
+            reply = Reply::new(
+                Kind::Observe,
+                "Those quantities may refer to different units. I'll leave them separate.",
+            );
+            reply.unbound = Some(fragment);
+        }
         if reply.kind == Kind::Answer && !reply.temporary && !reply.readings.is_empty() {
             let r = &reply.readings[0];
             if let Some(reference) = r.input_reference {
@@ -641,6 +666,7 @@ impl<'a> Session<'a> {
                 Offer::Singular(t) => format!("{t:?}"),
             });
         }
+        self.context.fingerprint(&mut state);
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
         }
@@ -661,6 +687,19 @@ impl<'a> Session<'a> {
         let tokens = self.lexicon.numbers.tokens(turn, raw);
         let question = raw.trim_end().ends_with('?');
         let mut previous = self.waiting.take();
+        if self.scenario.is_none()
+            && self.pending.is_none()
+            && previous.is_none()
+            && let Some(answer) = self.context.step(
+                &self.turns.iter().map(String::as_str).collect::<Vec<_>>(),
+                self.resources,
+                self.lexicon,
+                self.lexicon.policy != Policy::Structural,
+                2,
+            )
+        {
+            return answer;
+        }
         if let Some(terms) = &mut previous {
             let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
             let answer = match terms {

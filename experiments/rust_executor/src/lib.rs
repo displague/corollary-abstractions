@@ -3,6 +3,7 @@
 mod adapters;
 mod adjudication;
 mod agenda;
+mod arguments;
 mod attribution;
 mod cardinals;
 mod competing;
@@ -14,6 +15,7 @@ mod grammar;
 mod joint;
 mod language;
 mod lesson_reasoning;
+mod object_arc;
 mod predicates;
 mod relation_inputs;
 mod reports;

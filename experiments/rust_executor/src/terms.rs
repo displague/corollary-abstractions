@@ -122,13 +122,24 @@ impl Terms {
         r: &Resources,
         lex: &Predicates,
     ) -> Option<Self> {
+        Self::in_clause(ts, raw, raw, r, lex)
+    }
+    /// Evidence addresses always refer to the full original turn, even
+    /// for an argument nested in a larger utterance.
+    pub(crate) fn in_clause(
+        ts: &[Token],
+        raw: &str,
+        fragment: &str,
+        r: &Resources,
+        lex: &Predicates,
+    ) -> Option<Self> {
         let mut amounts = ts
             .iter()
             .enumerate()
             .filter(|(_, t)| t.digit)
             .map(|(i, _)| i);
         let indices = [amounts.next()?, amounts.next()?];
-        if amounts.next().is_some() || unsupported_literal(raw) {
+        if amounts.next().is_some() || unsupported_literal(fragment) {
             return None;
         }
         let mut marked = indices.iter().enumerate().filter_map(|(side, &i)| {
@@ -169,8 +180,8 @@ impl Terms {
             && indices
                 .iter()
                 .all(|&i| ts[i].key.parse::<u64>().is_ok_and(|n| n > 0))
-            && plain(raw)
-            && raw.split_whitespace().count() == ts.len()
+            && plain(fragment)
+            && fragment.split_whitespace().count() == ts.len()
             && ts.iter().all(|t| r.usage(t).caution_line.is_none())
         {
             let source = &ts[indices[1] + 1..];

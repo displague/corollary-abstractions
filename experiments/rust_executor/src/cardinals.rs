@@ -5,7 +5,7 @@ use crate::relation_inputs::{Span, Token, tokenize};
 use std::collections::BTreeMap;
 
 #[derive(Default)]
-pub(crate) struct Lexicon(BTreeMap<String, (u64, u32)>);
+pub(crate) struct Lexicon(BTreeMap<String, (u64, u32)>, BTreeMap<String, (u64, u32)>);
 
 impl Lexicon {
     pub(crate) fn register(&mut self, pair: &str, code: &str) -> Result<(), &'static str> {
@@ -26,6 +26,50 @@ impl Lexicon {
 
     pub(crate) fn lookup(&self, text: &str) -> Option<(u64, u32)> {
         self.0.get(&text.to_ascii_lowercase()).copied()
+    }
+
+    /// Build a separate alias index from the loaded projection. The caller
+    /// needs grammatical evidence before interpreting an alias as a number.
+    pub(crate) fn index_aliases(&mut self, raw: &str) {
+        let mut pairings = BTreeMap::new();
+        for &pair in self.0.values() {
+            let (_, sense) = pair;
+            let code = format!("{sense:08}-s");
+            pairings
+                .entry(code)
+                .and_modify(|value| *value = None)
+                .or_insert(Some(pair));
+        }
+
+        let rows = || raw.lines().filter_map(|row| row.split_once('\t'));
+        self.1.clear();
+        for (word, code) in rows() {
+            let Some(Some(pair)) = pairings.get(code) else {
+                continue;
+            };
+            if word.is_empty()
+                || !word.bytes().all(|c| c.is_ascii_lowercase())
+                || word.bytes().all(|c| b"ivxlcdm".contains(&c))
+                || matches!(word, "a" | "an" | "the")
+                || self.0.contains_key(word)
+            {
+                continue;
+            }
+            self.1.insert(word.to_owned(), *pair);
+        }
+        // Distinct lexical senses, including other cardinal senses,
+        // disqualify a candidate. Repeated identical rows are harmless.
+        for (word, code) in rows() {
+            if let Some(&pair) = self.1.get(word) {
+                if pairings.get(code).copied().flatten() != Some(pair) {
+                    self.1.remove(word);
+                }
+            }
+        }
+    }
+
+    pub(crate) fn alias(&self, key: &str) -> Option<(u64, u32)> {
+        self.1.get(&key.to_ascii_lowercase()).copied()
     }
 
     pub(crate) fn mentions_number(&self, tokens: &[Token]) -> bool {
@@ -89,5 +133,78 @@ impl Lexicon {
             }
         }
         projected
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn aliases_require_unique_explicit_cardinal_evidence() {
+        let mut lexicon = Lexicon::default();
+        for (pair, code) in [
+            ("one=1", "02193977-s"),
+            ("twelve=12", "02195104-s"),
+            ("twenty=20", "02195956-s"),
+            ("two=2", "02194109-s"),
+            ("duplicate=3", "02194109-s"),
+            ("hundred=100", "02203776-s"),
+        ] {
+            lexicon.register(pair, code).unwrap();
+        }
+        lexicon.index_aliases(concat!(
+            "twelve\t02195104-s\n",
+            "ane\t02193977-s\n",
+            "dozen\t02195104-s\n",
+            "dozen\t02195104-s\n",
+            "score\t02195956-s\n",
+            "score\t11111111-n\n",
+            "mixed\t02195104-s\n",
+            "mixed\t02195956-s\n",
+            "mixed\t02195104-s\n",
+            "xii\t02195104-s\n",
+            "a\t02193977-s\n",
+            "an\t02193977-s\n",
+            "the\t02193977-s\n",
+            "two words\t02195104-s\n",
+            "hy-phen\t02195104-s\n",
+            "one\t02195104-s\n",
+            "pair\t02194109-s\n",
+            "magnitude\t02203776-s\n",
+            "several\t22222222-s\n",
+        ));
+        assert_eq!(lexicon.alias("Dozen"), Some((12, 2195104)));
+        assert_eq!(lexicon.alias("ane"), Some((1, 2193977)));
+        for key in [
+            "score",
+            "mixed",
+            "xii",
+            "a",
+            "an",
+            "the",
+            "two words",
+            "hy-phen",
+            "one",
+            "twelve",
+            "pair",
+            "magnitude",
+            "several",
+        ] {
+            assert_eq!(lexicon.alias(key), None, "{key}");
+        }
+    }
+
+    #[test]
+    fn alias_evidence_leaves_existing_projection_unchanged() {
+        let mut lexicon = Lexicon::default();
+        lexicon.register("twelve=12", "02195104-s").unwrap();
+        lexicon.index_aliases("dozen\t02195104-s\n");
+        assert_eq!(lexicon.lookup("twelve"), Some((12, 2195104)));
+        assert_eq!(lexicon.lookup("dozen"), None);
+        let tokens = lexicon.tokens(0, "A dozen widgets and a dozen wheels");
+        assert!(!lexicon.mentions_number(&tokens));
+        assert_eq!(tokens.iter().filter(|t| t.key == "dozen").count(), 2);
+        assert!(tokens.iter().all(|t| !t.digit));
     }
 }

@@ -18,7 +18,17 @@ const TRADE: &[u32] = &[2215637, 2262178];
 const REVOKE: &[u32] = &[800379, 800738, 801045];
 const GET: &[u32] = &[2215637, 2214901, 2240906, 2293158, 2364339, 2360592];
 // Necessity and material requirements in OEWN 2025.
-const REQUIRE: &[u32] = &[2634015];
+pub(crate) const REQUIRE: &[u32] = &[2634015];
+// Event classes for conditional resource estimates. Material creation,
+// preparation, assembly, assumption and desire in OEWN 2025.
+pub(crate) const ACTIVITY: &[u32] = &[
+    1620211, 1624592, 1656555, 1667644, 1668067, 407168, 1485079, 1660471,
+];
+// Personal need supplies an independent lexical check on ambiguous
+// material predicates, which also include interrogative and speech acts.
+const PERSONAL_NEED: &[u32] = &[1191258];
+pub(crate) const ASSUME: &[u32] = &[633898];
+pub(crate) const DESIRE: &[u32] = &[1829179];
 const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
@@ -151,8 +161,28 @@ impl Predicates {
             }
             if parents.contains_key(&id)
                 || [
-                    CUSTODY, GET, CONTAIN, REQUIRE, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE,
-                    REVOKE, REPORT, DISAGREE, COPULA, DISCOVER, VERIFY, POWER, PURCHASE, BARTER,
+                    CUSTODY,
+                    GET,
+                    CONTAIN,
+                    REQUIRE,
+                    PRODUCE,
+                    COMPLETE,
+                    EQUAL,
+                    DENOTE,
+                    TRADE,
+                    ACTIVITY,
+                    ASSUME,
+                    DESIRE,
+                    PERSONAL_NEED,
+                    REVOKE,
+                    REPORT,
+                    DISAGREE,
+                    COPULA,
+                    DISCOVER,
+                    VERIFY,
+                    POWER,
+                    PURCHASE,
+                    BARTER,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -163,6 +193,7 @@ impl Predicates {
                     .push(id);
             }
         }
+        numbers.index_aliases(&raw);
         Ok(Self {
             policy: Policy::Joint,
             numbers,
@@ -228,6 +259,33 @@ impl Predicates {
     }
     pub(crate) fn dispute(&self, t: &Token) -> Option<Witness> {
         self.sense(t, &[DISAGREE])
+    }
+    // Lookup the complete lexical predicate. A case particle belonging
+    // to a multiword sense cannot also mark the denominator.
+    pub(crate) fn requirement(&self, phrase: &[Token]) -> Option<Witness> {
+        let first = phrase.first()?;
+        if phrase.len() == 1 {
+            self.sense(first, &[PERSONAL_NEED])?;
+            return self.sense(first, &[REQUIRE]);
+        }
+        let key = phrase
+            .iter()
+            .map(|t| t.key.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
+        let synset = *self
+            .entries
+            .get(&key)?
+            .iter()
+            .find(|id| REQUIRE.contains(id))?;
+        Some(Witness {
+            span: Span {
+                end: phrase.last()?.span.end,
+                ..first.span
+            },
+            synset,
+            parent: None,
+        })
     }
     pub(crate) fn evidential(&self, first: &Token, last: &Token) -> Option<Witness> {
         let key = format!("{} {}", first.key, last.key);

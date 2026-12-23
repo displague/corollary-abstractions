@@ -1529,3 +1529,158 @@ fn unrelated_implicit_rates_do_not_make_a_dispute() {
         54
     );
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
+    use corollary_executor::v1::session::Policy;
+    let (r, p) = resources();
+    for policy in [Policy::Joint, Policy::Structural] {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv"))
+            .unwrap()
+            .with_policy(policy);
+        let mut chat = Session::new(&r, &p);
+        let start = "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?";
+        let first = chat.reply(start).unwrap();
+        let check = |t: &Reply, n, temporary| {
+            assert_eq!(t.kind, Kind::Answer, "{t:?}");
+            assert_eq!(t.temporary, temporary);
+            let e = t.estimate.as_ref().unwrap();
+            assert_eq!(e.requirements.application.as_ref().unwrap().value, n);
+            assert_eq!(e.alternatives.len(), 2);
+            assert_eq!(e.revisions, 1);
+            assert_eq!(e.alternatives[0].logits.is_some(), policy == Policy::Joint);
+        };
+        check(&first, 16, false);
+        let evidence = first.estimate.unwrap();
+        assert_eq!(evidence.batch.unit.text(&[start]), Some("cookies"));
+        assert_eq!(evidence.requested.unwrap().text(&[start]), Some("eggs"));
+        let (span, n, sense) = first.numerals[0];
+        assert_eq!(
+            (span.text(&[start]), n, sense),
+            (Some("dozen"), 12, 2195104)
+        );
+        let query = "How many eggs will be needed for your cookies?";
+        assert_ne!(chat.reply(query).unwrap().kind, Kind::Answer);
+        assert_eq!(
+            chat.reply("Assume you want 12 cookies.").unwrap().kind,
+            Kind::Observe
+        );
+        check(&chat.reply(query).unwrap(), 3, true);
+        check(&chat.reply("How many eggs do I need?").unwrap(), 16, false);
+        chat.reply("Assume you want 24 cookies.").unwrap();
+        check(&chat.reply(query).unwrap(), 6, true);
+        check(
+            &chat
+                .reply("How many eggs will be needed for my cookies?")
+                .unwrap(),
+            16,
+            false,
+        );
+        chat.reply("I was wrong about the amount.").unwrap();
+        assert_ne!(chat.reply(query).unwrap().kind, Kind::Answer);
+    }
+    let mut chat = Session::new(&r, &p);
+    chat.reply("I am making 48 cookies.").unwrap();
+    let observed = chat.reply("I need 4 eggs for every 12 cookies.").unwrap();
+    assert_eq!(observed.kind, Kind::Observe);
+    let answer = chat.reply("How many eggs do I need?").unwrap();
+    assert_eq!(
+        answer
+            .estimate
+            .unwrap()
+            .requirements
+            .application
+            .unwrap()
+            .value,
+        16
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn no_activity_or_object_is_supplied_by_the_question() {
+    let (r, p) = resources();
+    let full = "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?";
+    for edit in [
+        full.replace("I'm", "I'm not"),
+        full.replace("I'm", "I'm possibly"),
+        full.replace("I'm", "I was"),
+        full.replace("I'm", "She is"),
+        full.replace("I'm", "He claims I'm"),
+        full.replace("64", "-64"),
+        full.replace("64", "6.4"),
+        full.replace("64", "65"),
+        full.replace("64", "0"),
+        full.replace("dozen", "several"),
+        full.replace("calls for", "does not require"),
+        full.replace("dozen cookies", "dozen cakes"),
+        full.replace("many eggs", "many cakes"),
+        full.replace("many eggs", "many cookies"),
+        full.replace("do I", "do you"),
+        full.replace("do I", "did I"),
+        full.replace("do I need", "do I already have"),
+        full.replace("do I need", "do I need tomorrow"),
+        full.replace("need?", "need for her cookies?"),
+    ] {
+        let mut chat = Session::new(&r, &p);
+        let reply = chat.reply(&edit).unwrap();
+        assert_ne!(reply.kind, Kind::Answer, "{edit}");
+    }
+    for edit in [
+        "Assume I want 12 cookies.",
+        "Assume you want 12 cakes.",
+        "Assume you want 12 more cookies.",
+        "Assume you want 72 cookies.",
+        "Assume you do not want 12 cookies.",
+        "You want 12 cookies.",
+        "Assume you want -12 cookies.",
+        "Assume you want 12 cookies?",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        chat.reply(full).unwrap();
+        chat.reply(edit).unwrap();
+        assert_ne!(
+            chat.reply("How many eggs will be needed for your cookies?")
+                .unwrap()
+                .kind,
+            Kind::Answer,
+            "{edit}"
+        );
+    }
+    let mut chat = Session::new(&r, &p);
+    let shipment = chat
+        .reply("A shipment contains 6 cases, each with 12 bottles.")
+        .unwrap();
+    assert_eq!(shipment.kind, Kind::Observe);
+    assert!(shipment.unbound.is_some());
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn distinguish_interruption_from_reopening_a_portion() {
+    let (r, p) = resources();
+    let first = "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?";
+    let portion = "Assume you want 12 cookies.";
+    let request = "How many eggs will be needed for your cookies?";
+    for verb in ["ask", "demand"] {
+        let mut chat = Session::new(&r, &p);
+        assert_ne!(
+            chat.reply(&first.replace("need", verb)).unwrap().kind,
+            Kind::Answer
+        );
+    }
+    for change in [
+        "What if you want twice as many cookies?",
+        "What if you want no cookies?",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        chat.reply(first).unwrap();
+        chat.reply("Do you like cookies, generally?").unwrap();
+        chat.reply(portion).unwrap();
+        assert_eq!(chat.reply(request).unwrap().kind, Kind::Answer);
+        assert_ne!(chat.reply(change).unwrap().kind, Kind::Answer);
+        assert_ne!(chat.reply(request).unwrap().kind, Kind::Answer);
+    }
+}

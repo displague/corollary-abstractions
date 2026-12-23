@@ -27,6 +27,8 @@ impl Counts {
 
 #[derive(Default)]
 pub struct Cues {
+    pub(crate) arguments: crate::arguments::Usage,
+    pub(crate) arcs: crate::object_arc::Reader,
     pub(crate) reader: crate::request_head::Reader,
     caution: BTreeMap<String, Counts>,
     present: BTreeMap<String, usize>,
@@ -238,6 +240,8 @@ impl Cues {
                 if fields.len() == 10 && fields[0].parse::<usize>().is_ok() {
                     if fields[6].parse::<usize>().is_ok() {
                         result.reader.observe(&fields, i + 1);
+                        result.arcs.observe(&fields);
+                        result.arguments.observe(&fields, i + 1);
                     }
                     rows.push((i + 1, fields));
                 }
