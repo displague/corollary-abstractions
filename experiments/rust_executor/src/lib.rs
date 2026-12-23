@@ -1,5 +1,14 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
+mod adjudication;
+mod conditional;
+mod conversion;
+#[cfg(test)]
+mod conversion_check;
+mod lesson_reasoning;
+mod relation_inputs;
+pub mod v1;
+
 pub mod address;
 pub mod choice;
 pub mod expression;

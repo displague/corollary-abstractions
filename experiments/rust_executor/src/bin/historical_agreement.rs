@@ -1,8 +1,7 @@
 //! Control over six historical assemblies. Only unlabelled digests and
 //! typed reader outputs enter this worker. No write authority.
-#[path = "../adjudication.rs"]
-mod adjudication;
 use adjudication::{Binding, Branch, Hypothesis, Specialist, Stop};
+use corollary_executor::v1::adjudication;
 use std::io::{self, BufRead};
 use std::time::Instant;
 

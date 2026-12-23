@@ -2,6 +2,7 @@
 //! The pairs expose their two sides in textual order; they do not assert bindings.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Ord, PartialOrd)]
+/// Zero-based message index and half-open Unicode scalar offsets in that message.
 pub struct Span {
     pub turn: usize,
     pub start: usize,
@@ -52,7 +53,7 @@ pub enum Gap {
 }
 
 #[derive(Debug)]
-pub(crate) struct Token {
+pub struct Token {
     pub span: Span,
     pub key: String,
     pub word: bool,
@@ -60,7 +61,7 @@ pub(crate) struct Token {
     pub titlecase: bool,
 }
 
-pub(crate) fn tokenize(turn: usize, text: &str) -> Vec<Token> {
+pub fn tokenize(turn: usize, text: &str) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut start = None;
     for (scalar, (byte, character)) in text
@@ -96,7 +97,7 @@ pub(crate) fn tokenize(turn: usize, text: &str) -> Vec<Token> {
 
 // This reader promises positive unsigned integers only. Token splitting
 // must not silently reinterpret signed, grouped or fractional quantities.
-pub(crate) fn unsupported_literal(text: &str) -> bool {
+pub fn unsupported_literal(text: &str) -> bool {
     // Require a bare unsigned token and whitespace before the unit.
     // Check the next nonspace character too, so a separated sign or
     // magnitude suffix cannot vanish during tokenization.

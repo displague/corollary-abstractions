@@ -1,11 +1,12 @@
 //! Offline transport for the shared decision experiment. Input contains only text.
-//! Keep prototype modules isolated from the shipped library's ABI and qualification.
+//! The CLI owns formatting. The Rust library owns the lesson decisions.
+use corollary_executor::v1::{
+    adjudication, conditional, conversion, lessons as lesson_reasoning, relation_inputs,
+};
 #[path = "../action_inputs.rs"]
 mod action_inputs;
 #[path = "../action_worker.rs"]
 mod action_worker;
-#[path = "../adjudication.rs"]
-mod adjudication;
 #[cfg(test)]
 #[path = "../assignment_check.rs"]
 mod assignment_check;
@@ -15,27 +16,16 @@ mod attachment;
 mod attachment_worker;
 #[path = "../claims.rs"]
 mod claims;
-#[path = "../conditional.rs"]
-mod conditional;
-#[path = "../conversion.rs"]
-mod conversion;
-#[cfg(test)]
-#[path = "../conversion_check.rs"]
-mod conversion_check;
 #[path = "../expressions.rs"]
 mod expressions;
 #[path = "../grammar.rs"]
 mod grammar;
-#[path = "../lesson_reasoning.rs"]
-mod lesson_reasoning;
 #[path = "../mixed_inputs.rs"]
 mod mixed_inputs;
 #[path = "../mixed_reasoning.rs"]
 mod mixed_reasoning;
 #[path = "../mixed_worker.rs"]
 mod mixed_worker;
-#[path = "../relation_inputs.rs"]
-mod relation_inputs;
 #[path = "../report_pairs.rs"]
 mod report_pairs;
 #[path = "../role_suggestions.rs"]
@@ -214,11 +204,12 @@ fn render(
         }
         Err(gap) => return format!(r#"{{"gap":"{gap:?}"}}"#),
     };
-    let Some(pool) = lesson_reasoning::prepare(&scene, turns) else {
+    let Some(prepared) = lesson_reasoning::Prepared::new(&scene, turns) else {
         return r#"{"gap":"address"}"#.into();
     };
+    let pool = prepared.proposals();
     if ordered_only {
-        let ordered = lesson_reasoning::ordered(&scene, turns, &pool);
+        let ordered = prepared.ordered();
         let inputs = [
             scene.target,
             scene.answer_unit,
@@ -231,7 +222,7 @@ fn render(
         .join(",");
         return format!(
             r#"{{"inputs":[{inputs}],"order":{}}}"#,
-            outcome(turns, &scene, &pool, &ordered)
+            outcome(turns, &scene, pool, &ordered)
         );
     }
     let plans = pool
@@ -246,13 +237,13 @@ fn render(
             loc(pair.left[0]),loc(pair.left[1]),loc(pair.right[0]),loc(pair.right[1]))
     }).collect::<Vec<_>>().join(",");
     let start = Instant::now();
-    let initial = lesson_reasoning::answer(&scene, turns, &pool, 0);
+    let initial = prepared.answer(0);
     let first = start.elapsed().as_nanos();
     let start = Instant::now();
-    let revised = lesson_reasoning::answer(&scene, turns, &pool, 3);
+    let revised = prepared.answer(3);
     let later = start.elapsed().as_nanos();
     let start = Instant::now();
-    let ordered = lesson_reasoning::ordered(&scene, turns, &pool);
+    let ordered = prepared.ordered();
     let simple = start.elapsed().as_nanos();
     *receipt = format!(
         r#"{{"first":{},"review":{},"order":{}}}"#,
@@ -268,9 +259,9 @@ fn render(
         loc(scene.unit),
         loc(scene.output),
         loc(scene.source),
-        outcome(turns, &scene, &pool, &initial),
-        outcome(turns, &scene, &pool, &revised),
-        outcome(turns, &scene, &pool, &ordered)
+        outcome(turns, &scene, pool, &initial),
+        outcome(turns, &scene, pool, &revised),
+        outcome(turns, &scene, pool, &ordered)
     )
 }
 

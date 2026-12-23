@@ -276,9 +276,10 @@ pub fn answer(scene: &Scene, turns: &[&str], pool: &Pool, budget: usize) -> Revi
 /// with a previously established amount at the transition boundary.
 pub fn after_review(old: Option<u64>, review: &Review) -> Option<u64> {
     let decision: Decision<Option<u64>, ()> = match &review.accepted {
-        Some(a) => {
+        Some(a) if a.who < a.both.len() => {
             Decision::ConditionalAnswer(Some(a.both[1 - a.who].value), Some(a.both[a.who].value))
         }
+        Some(_) => return old,
         None if review.dispute.is_some() => Decision::Dispute(None, None),
         None => Decision::Clarification(None),
     };
