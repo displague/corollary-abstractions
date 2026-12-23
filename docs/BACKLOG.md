@@ -6487,6 +6487,14 @@ The native adapters still require Python and a local qualification.
   lost attachment before a new fit. Challenge multiple activities,
   ratios expressed in either direction, unknown or repeated
   owners, withdrawn portions and material units with complements.
-  Preserve 90 labels and 65/4 eggs
-  before replacing legacy arithmetic. Block the four unsupported
-  prompt calculations and test how the subsequent correction works.
+  [ADR 0202](adr/0202-legacy-request.md) preserves 90 labels
+  and 65/4 eggs with corrections, blocks all four bad results
+  and one unsolicited calculation. Loses nine public hits.
+- **PARTIAL — recover verified alternatives before a veto.**
+  Capture the tray, number per tray and question independently
+  of capitalization and punctuation. Test the 54 → 63 correction
+  against reports of 16 and 19, the muffins with unrelated rolls,
+  and 27 cables across six rooms. Check both HTTP transports
+  and next-turn state. Recover the three withheld script values
+  only with independent support. Retire the temporary Python
+  guard with the native problem and edit operation.

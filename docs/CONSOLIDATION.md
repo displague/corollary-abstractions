@@ -426,3 +426,34 @@ Fresh Chat Completions and Responses median 1.010 / 1.105 ms,
 p95 24.343 / 23.889 ms, startup 7.499 s. Zero fresh answers,
 so these do not measure successful reasoning latency. See
 [individual split-turn answer times](../experiments/live_session/request_followup.json).
+
+[Legacy openings](adr/0202-legacy-request.md) at `ee1c4d8`,
+restored at `5013053`. Rust 89 / 29,932 (+246). Python 1,406 /
+338,687 (+22). Runtime 205 / 65,426, research 577 / 87,139,
+tests 461 / 97,242, tooling 163 / 88,880. Exclusive archive zero.
+Static prompt 152 / 29,017, HTTP 63 / 40,811, evaluation 402 /
+66,451. Recount 2.947 s. Withheld neural cut 89 / 29,973 Rust.
+No retirement or net Python reduction. The +22 lines constrain
+the existing fallback before mutation and validate its delivery
+and receipt. Remove that bridge when native word problems and
+edits cover the retained fractional and correction cases.
+Python still serves 131/210 prompt deliveries in these sets.
+The three historical HTTP profiles retain their semantics.
+
+Each of three candidate cuts passed 224 standard Rust tests,
+37 / 38 / 39 enabled session cases and seven other corpus
+checks plus 388 focused Python tests in 142.841 / 146.490 /
+145.103 s respectively. Layout build 9.36 s. Its restoration
+matched all Python and Rust sources, rebuilt in 9.31 s,
+requalified all six routes and passed the 38 cases again.
+The 1,456-turn warm check took 33.784 s including startup.
+No release discovery or review credit.
+
+Alternating `64133c9` and restored layout, three processes
+per cut, twelve repeats each. Median 560-turn bridge pass
+74.923 → 76.180 ms, startup check 585.306 → 589.597 ms,
+peak working bytes 66,256,896 → 65,871,872. Comparing prior
+and neural separately gave 77.691 → 79.451 ms. Concurrent
+activity, no speed claim. Fresh Chat Completions and Responses
+medians 1.353 and 1.096 ms, p95 24.642 and 15.601 ms.
+Server boot 7.040 s. All 26 fresh responses were deferrals.

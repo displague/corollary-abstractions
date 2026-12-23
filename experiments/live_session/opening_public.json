@@ -1,0 +1,294 @@
+{
+  "64133c9": {
+    "outcomes": "uuuuuuuuuuuuwuuuwuuuucuwuuuuuwuuuuuuuuuuuucuuuuuuuuwuuuuuuuuuuwuuuuuuuwuuuwuuuuuuuuuuuuuuuuwuuuuuuwuuuucuuuuuwuuuuuuuuwuuuwuuuuuuuuuuucuucuwuuuuuuuuuuuwuuuwuuuuwuuuuuuuuuuucuuuuuuuuuucuuuuwuuwuuuuuuuuuwcuuuuuuuucuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuwwuuuuuuuuuuuuuuuwuuuuuuucwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuwuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuucuwuuuuuuwuuuuuuuuuuuuwuuuuuuuucwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuwuuuuuuuuuuuuuuuuuwuuuuuuwuuuwuuuuuwuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuwuuuuwuwuucuuuuuuuwuuuuuuuuuuuuuuuuuwuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuwuuuwuucuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuwuuuuuuuuuwuuuuuuuuuuuwuuuuuucuuuwuuwuuuuuuuuucuuuwuuuuuuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 902,
+      "w": 81,
+      "c": 17
+    },
+    "visible_sha256": "f73f66308bd6ff90a875e34b277922d1c3bc28ccb53454c7fb78bd1cd2258b3e",
+    "other_public": {
+      "object_counting": {
+        "counts": {
+          "u": 250
+        },
+        "visible_sha256": "9e7a47a81d61993143853f97f6176c7775d4d86f13879444cdc801ee82dc105d"
+      },
+      "multistep_arithmetic_two": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "39c6593d1d4ad2f164db3ba1f01f3f2d497e59d1d0a14ccfa05c124abe0357bc"
+      },
+      "boolean_expressions": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "6dab700e759d210599acd3bfcb3851c1dce7e30f3573647395f34ba678aaf374"
+      }
+    },
+    "quantity120": [
+      3,
+      13,
+      20,
+      23,
+      37,
+      38,
+      41,
+      48,
+      50,
+      57,
+      58,
+      73,
+      75,
+      84,
+      92,
+      96,
+      103,
+      104
+    ],
+    "quantity120_sha256": "d2f9f51025ba2d7ae5beb395d3b8707f8766dc89cb27fa4cf80845f4f7cc458e",
+    "quantity120_wrong_among_emissions": [
+      13,
+      20,
+      23,
+      92,
+      96,
+      103
+    ],
+    "quantity120_input_sha256": "60bc1622ce60a9df09894644dc8851ae42a72ac9856606f47631f79bc6652975",
+    "quantity120_visible": {
+      "3": "I get 56 seats from 7 \u00d7 8.",
+      "13": "I get 108/5 muffins from 9 \u00d7 12 \u00f7 5.",
+      "20": "I get 700 for from 25 \u00d7 28.",
+      "23": "I get 960 what from 32 \u00d7 30.",
+      "37": "I get 28 songs from 4 \u00d7 7.",
+      "38": "I get 96 sets from 8 \u00d7 12.",
+      "41": "I get 42 passengers from 7 \u00d7 6.",
+      "48": "I get 805 sheets from 23 \u00d7 35.",
+      "50": "I get 1080 sheets from 27 \u00d7 40.",
+      "57": "I get 432 pear from 18 \u00d7 24.",
+      "58": "I get 504 pear from 21 \u00d7 24.",
+      "73": "I get 834 dollars from 6 \u00d7 139.",
+      "75": "I get 975 minutes from 13 \u00d7 75.",
+      "84": "I get 13 liters from 65 \u00d7 4 \u00f7 20.",
+      "92": "I get 56 dollars from 7 \u00d7 8.",
+      "96": "I get 24 rows from 3 \u00d7 8.",
+      "103": "I get 84 meters from 6 \u00d7 14.",
+      "104": "I get 630 minutes from 18 \u00d7 35."
+    }
+  },
+  "ed51f04": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "counts": {
+      "u": 991,
+      "c": 4,
+      "w": 5
+    },
+    "visible_sha256": "9e56992545038186cc5be974a3c2e00d4dbae568b70f2b1cc6d4973e14bfd596",
+    "other_public": {
+      "object_counting": {
+        "counts": {
+          "u": 250
+        },
+        "visible_sha256": "9e7a47a81d61993143853f97f6176c7775d4d86f13879444cdc801ee82dc105d"
+      },
+      "multistep_arithmetic_two": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "39c6593d1d4ad2f164db3ba1f01f3f2d497e59d1d0a14ccfa05c124abe0357bc"
+      },
+      "boolean_expressions": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "6dab700e759d210599acd3bfcb3851c1dce7e30f3573647395f34ba678aaf374"
+      }
+    },
+    "quantity120": [],
+    "quantity120_sha256": "d02d8213fbfc71828617e5d62bfa27777c6e396ae03ef47d56790dce43a32e0d",
+    "quantity120_wrong_among_emissions": [],
+    "quantity120_input_sha256": "60bc1622ce60a9df09894644dc8851ae42a72ac9856606f47631f79bc6652975",
+    "quantity120_visible": {}
+  },
+  "ee1c4d8": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 958,
+      "c": 8,
+      "w": 34
+    },
+    "visible_sha256": "65b53443f2769ae129a09d81f3d2024069d175081c2a0abd4ef20787c9bfb714",
+    "other_public": {
+      "object_counting": {
+        "counts": {
+          "u": 250
+        },
+        "visible_sha256": "9e7a47a81d61993143853f97f6176c7775d4d86f13879444cdc801ee82dc105d"
+      },
+      "multistep_arithmetic_two": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "39c6593d1d4ad2f164db3ba1f01f3f2d497e59d1d0a14ccfa05c124abe0357bc"
+      },
+      "boolean_expressions": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "6dab700e759d210599acd3bfcb3851c1dce7e30f3573647395f34ba678aaf374"
+      }
+    },
+    "quantity120": [
+      3,
+      37,
+      38,
+      41,
+      48,
+      50,
+      75,
+      103
+    ],
+    "quantity120_sha256": "92822ba0a4c34d90d9a8fcac6380b80fa5fee394ce8fab94a427004c769e665a",
+    "quantity120_wrong_among_emissions": [
+      103
+    ],
+    "quantity120_input_sha256": "60bc1622ce60a9df09894644dc8851ae42a72ac9856606f47631f79bc6652975",
+    "quantity120_visible": {
+      "3": "I get 56 seats from 7 \u00d7 8.",
+      "37": "I get 28 songs from 4 \u00d7 7.",
+      "38": "I get 96 sets from 8 \u00d7 12.",
+      "41": "I get 42 passengers from 7 \u00d7 6.",
+      "48": "I get 805 sheets from 23 \u00d7 35.",
+      "50": "I get 1080 sheets from 27 \u00d7 40.",
+      "75": "I get 975 minutes from 13 \u00d7 75.",
+      "103": "I get 84 meters from 6 \u00d7 14."
+    }
+  },
+  "89c12a8": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 954,
+      "c": 8,
+      "w": 38
+    },
+    "visible_sha256": "18c5d433f7bac613ca1861abe97e068128d9005282594f5f6eaf24d561ad039e",
+    "other_public": {
+      "object_counting": {
+        "counts": {
+          "u": 250
+        },
+        "visible_sha256": "9e7a47a81d61993143853f97f6176c7775d4d86f13879444cdc801ee82dc105d"
+      },
+      "multistep_arithmetic_two": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "39c6593d1d4ad2f164db3ba1f01f3f2d497e59d1d0a14ccfa05c124abe0357bc"
+      },
+      "boolean_expressions": {
+        "counts": {
+          "c": 250
+        },
+        "visible_sha256": "6dab700e759d210599acd3bfcb3851c1dce7e30f3573647395f34ba678aaf374"
+      }
+    },
+    "quantity120": [
+      3,
+      13,
+      37,
+      38,
+      41,
+      48,
+      50,
+      57,
+      58,
+      75,
+      84,
+      103
+    ],
+    "quantity120_sha256": "a5534c2af05dbf765e4531344a217b6362c9426313392a02a406f68e2307a191",
+    "quantity120_wrong_among_emissions": [
+      13,
+      103
+    ],
+    "quantity120_input_sha256": "60bc1622ce60a9df09894644dc8851ae42a72ac9856606f47631f79bc6652975",
+    "quantity120_visible": {
+      "3": "I get 56 seats from 7 \u00d7 8.",
+      "13": "I get 108/5 muffins from 9 \u00d7 12 \u00f7 5.",
+      "37": "I get 28 songs from 4 \u00d7 7.",
+      "38": "I get 96 sets from 8 \u00d7 12.",
+      "41": "I get 42 passengers from 7 \u00d7 6.",
+      "48": "I get 805 sheets from 23 \u00d7 35.",
+      "50": "I get 1080 sheets from 27 \u00d7 40.",
+      "57": "I get 432 pear from 18 \u00d7 24.",
+      "58": "I get 504 pear from 21 \u00d7 24.",
+      "75": "I get 975 minutes from 13 \u00d7 75.",
+      "84": "I get 13 liters from 65 \u00d7 4 \u00f7 20.",
+      "103": "I get 84 meters from 6 \u00d7 14."
+    }
+  },
+  "question_mark": {
+    "outcomes": "uuuuuuuuuuuuwuuuwuuuucuwuuuuuwuuuuuuuuuuuucuuuuuuuuwuuuuuuuuuuwuuuuuuuwuuuwuuuuuuuuuuuuuuuuwuuuuuuwuuuucuuuuuwuuuuuuuuwuuuwuuuuuuuuuuucuucuwuuuuuuuuuuuwuuuwuuuuwuuuuuuuuuuucuuuuuuuuuucuuuuwuuwuuuuuuuuuwcuuuuuuuucuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuwwuuuuuuuuuuuuuuuwuuuuuuucwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuwuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuucuwuuuuuuwuuuuuuuuuuuuwuuuuuuuucwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuwuuuuuuuuuuuuuuuuuwuuuuuuwuuuwuuuuuwuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuwuuuuwuwuucuuuuuuuwuuuuuuuuuuuuuuuuuwuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuwuuuwuucuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuwuuuuuuuuuwuuuuuuuuuuuwuuuuuucuuuwuuwuuuuuuuuucuuuwuuuuuuuuuwuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 902,
+      "w": 81,
+      "c": 17
+    }
+  },
+  "refuse": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "counts": {
+      "u": 1000
+    }
+  },
+  "nominal": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 958,
+      "c": 8,
+      "w": 34
+    }
+  },
+  "plus17": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 954,
+      "c": 8,
+      "w": 38
+    }
+  },
+  "plus43": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 955,
+      "c": 8,
+      "w": 37
+    }
+  },
+  "plus89": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 954,
+      "c": 8,
+      "w": 38
+    }
+  },
+  "plus_two": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 954,
+      "c": 8,
+      "w": 38
+    }
+  },
+  "all_heads": {
+    "outcomes": "uuuuuuuuuuuuuuuuuuuuucuwuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuucuuuuuuuuuuuuuuuuuuwuuuuuuuuuuucuucuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuucuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuwuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuwuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuwuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuucuuuwuuuuuuuuuwuuuuuuuuuuuuuuuuuuuuuuuuuwuuuuuuuuuuu",
+    "counts": {
+      "u": 954,
+      "c": 8,
+      "w": 38
+    }
+  }
+}

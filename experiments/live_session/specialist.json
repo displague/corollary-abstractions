@@ -1,0 +1,70 @@
+[
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need?",
+    "Actually 60 boxes.",
+    "What were we talking about?"
+  ],
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need"
+  ],
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels.",
+    "Actually 60 boxes."
+  ],
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels. How many screws do I need?"
+  ],
+  [
+    "I am assembling 30 boxes. Each box needs 3 labels. How many boxes do I need?"
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I meant 6 eggs instead of 3."
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need"
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every 12 cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every twelve cookies. How many eggs do I need?"
+  ],
+  [
+    "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many spoons do I need?"
+  ],
+  [
+    "The gardener changed the allocation to 18 grams per six seedlings. What do we need for all 48?"
+  ],
+  [
+    "The gardener changed the allocation to 18 grams per 6 seedlings. What do we need for all 48?"
+  ],
+  [
+    "The gardener changed the allocation to 18 grams per six seedlings. How many grams do we need for all 48?"
+  ],
+  [
+    "The gardener changed the allocation to 18 grams per 6 seedlings. How many grams do we need for all 48?"
+  ],
+  [
+    "Two wooden planters need 18 screws. Five metal shelves need 20 brackets.",
+    "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need?"
+  ],
+  [
+    "We pour 3 liters of glaze for every 6 bowls. I am glazing 36 bowls.",
+    "What were we talking about?"
+  ],
+  [
+    "I can run 20 miles per day.",
+    "How far could I travel in 3 days?"
+  ],
+  [
+    "(12-5)*3",
+    "Why?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Assume you want 12 cookies.",
+    "How many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ]
+]

@@ -8400,3 +8400,16 @@ temporary input from a stated amount. The final build restores
 four split-turn replies. All 224 direct results match both
 HTTP routes, 121 reach the prompt natively, 51 are conditional
 answers including repeats. No neural advantage on the probes.
+
+[ADR 0202](../docs/adr/0202-legacy-request.md) compared
+four ordinary prompt builds on the 1,750 open inputs.
+SVAMP 17/81/902 correct/wrong/unscored → 8/34/958 with
+structural checks. All-operands 4/5/991, adding learned
+request heads 8/38/954. Formal 500/500, counts 0/250 all.
+Visible older script products 12 correct and six wrong →
+seven and one. Blocked all five earlier unwanted results.
+Both live HTTP paths matched Rust on 210/210 turns. Only
+79 prompt deliveries were native. Fresh 0/20, no useful
+clarification on two disputes. Lost 54 tarts, blocked 304.
+[Replay](live_session/opening_live.json) and
+[per-item outcomes](live_session/opening_public.json).

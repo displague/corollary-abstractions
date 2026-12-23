@@ -52,8 +52,13 @@ input while preserving the whole. Only 1/27 opened and 0/26
 fresh numbers. Before fitting another ranker, measure where the
 raw conversation first loses a candidate. Test learned attachment
 of quantities and unit complements within a single rate clause.
-Check the requested object and permission to calculate before
-any arithmetic, including fallback.
+[Checking legacy proposals](adr/0202-legacy-request.md)
+now blocks five unwanted calculations on the eleventh set.
+It also lost 54 tarts on the next set. Move the rate proposal,
+correction and exact application into the shared session.
+Preserve that earlier success without multiplying two reports
+or an unrelated count. Test punctuation and case changes
+without supplying the grammatical boundary.
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

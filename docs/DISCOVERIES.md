@@ -3894,3 +3894,10 @@ questions yielded no number. In the four closest dialogues
 there was no independent activity sentence at all.
 Before ranking plans, check whether a rate clause alone can
 supply the participating objects and the event.
+
+A [request check](adr/0202-legacy-request.md) broke the
+54-tart answer and stopped a product of two conflicting
+reports. The learned request heads also allow three correct
+numbers on older scripts and a spurious divisor from another
+kind of tray. The correct unit after a number and the intended
+role of that number are separate questions.

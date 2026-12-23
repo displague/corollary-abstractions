@@ -381,3 +381,9 @@ Measure which quantities, predicates, complements and requests
 survive on natural single-clause rates before choosing a plan.
 Prevent a deferred statement from opening a legacy calculation.
 Keep the first question and subsequent corrections under test.
+
+**Partial.** [Legacy openings](adr/0202-legacy-request.md)
+withhold four wrong and one unsolicited calculation. Preserve
+both correction controls. Lose 54 tarts on fresh wording
+and miss all 20 numerical targets. Bring single-clause rates
+and their corrections into the native session before selection.
