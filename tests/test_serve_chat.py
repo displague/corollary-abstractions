@@ -35,6 +35,8 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
+from types import SimpleNamespace
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -50,6 +52,7 @@ KERNEL = serve_chat.KERNEL_MODEL
 CONVERSATION = serve_chat.CONVERSATION_MODEL
 #: ¶AMD-3's third profile (`docs/DESIGN-protocol-uptake.md` §4).
 PROTOCOL = serve_chat.PROTOCOL_MODEL
+ORDINARY = serve_chat.ORDINARY_MODEL
 
 #: Cheap kernel lines with committed answers, used everywhere a test needs a
 #: turn rather than a particular route.
@@ -1359,22 +1362,11 @@ class CapabilitySheet(ServedSkin):
         import httpx
 
         body = httpx.get(f"{self.base_url}/models").json()
-        self.assertEqual(
-            [model["id"] for model in body["data"]],
-            [
-                serve_chat.KERNEL_MODEL,
-                serve_chat.CONVERSATION_MODEL,
-                serve_chat.PROTOCOL_MODEL,
-            ],
-        )
-        self.assertEqual(
-            [model["slug"] for model in body["models"]],
-            [
-                serve_chat.KERNEL_MODEL,
-                serve_chat.CONVERSATION_MODEL,
-                serve_chat.PROTOCOL_MODEL,
-            ],
-        )
+        profiles = [KERNEL, CONVERSATION, PROTOCOL]
+        if serve_chat.ordinary_available():
+            profiles.append(ORDINARY)
+        self.assertEqual([model["id"] for model in body["data"]], profiles)
+        self.assertEqual([model["slug"] for model in body["models"]], profiles)
         expected_catalog_keys = {
             "slug",
             "display_name",
@@ -1960,13 +1952,12 @@ class CapabilitySheet(ServedSkin):
         self.assertEqual(verdict["route"], "closure")
         self.assertIn(verdict["status"], rows["closure"]["statuses"])
 
-    def test_models_endpoint_lists_the_three_profiles(self):
-        """¶AMD-3 edit: `/v1/models` lists all three profiles the server serves."""
-
+    def test_models_endpoint_lists_the_served_profiles(self):
         models = self.client.models.list()
-        self.assertEqual(
-            [model.id for model in models.data], [KERNEL, CONVERSATION, PROTOCOL]
-        )
+        profiles = [KERNEL, CONVERSATION, PROTOCOL]
+        if serve_chat.ordinary_available():
+            profiles.append(ORDINARY)
+        self.assertEqual([model.id for model in models.data], profiles)
 
     def test_the_sheet_publishes_a_generated_protocol_block(self):
         """¶AMD-3: generated from the live sealed corpus, never a copy.
@@ -3127,6 +3118,68 @@ class ProtocolProfile(ServedSkin):
 # --------------------------------------------------------------------------
 # §10 — errors
 # --------------------------------------------------------------------------
+
+
+class OrdinaryProfile(ServedSkin):
+    def test_native_availability_controls_both_catalogs_and_serving(self):
+        import httpx
+
+        with mock.patch.object(serve_chat, "ordinary_native", None):
+            self.assertEqual([row.id for row in self.client.models.list().data],
+                             [KERNEL, CONVERSATION, PROTOCOL])
+            sheet = httpx.get(f"{self.base_url}/capabilities").json()
+            self.assertNotIn(ORDINARY, sheet["profiles"])
+            status, error = self.status_error(ORDINARY, [{"role": "user", "content": "Unavailable"}])
+            self.assertEqual((status, error["code"]), (503, "native_reasoning_unavailable"))
+
+    def test_live_transport_replays_raw_turns_into_one_session_contract(self):
+        """A bridge double checks HTTP transport, not native semantic competence."""
+        import httpx
+
+        class NativeSession:
+            def __init__(self):
+                self.turns = []
+
+            def reply(self, text):
+                self.turns.append(text)
+                return {
+                    "text": " | ".join(self.turns),
+                    "kind": "answer" if len(self.turns) > 1 else "clarify",
+                    "evidence": {"conditional": True, "turns": list(self.turns)},
+                }
+
+        bridge = SimpleNamespace(available=lambda: True, Session=NativeSession)
+        first, second = "Transport witness alpha", "Transport witness beta"
+        with mock.patch.object(serve_chat, "ordinary_native", bridge):
+            self.assertEqual([row.id for row in self.client.models.list().data],
+                             [KERNEL, CONVERSATION, PROTOCOL, ORDINARY])
+            sheet = httpx.get(f"{self.base_url}/capabilities").json()
+            self.assertEqual(sheet["profiles"][ORDINARY]["route"], "ordinary_native")
+            chat = self.one(ORDINARY, first)
+            self.assertEqual(self.x(chat)["status"], "waiting")
+            prefix = [{"role": "user", "content": first},
+                      {"role": "assistant", "content": self.content(chat)}]
+            self.assert_cache_holds(prefix)
+            follow = self.raw(ORDINARY, prefix + [{"role": "user", "content": second}])
+            response = httpx.post(f"{self.base_url}/responses", json={"model": ORDINARY, "input": first})
+            self.assertEqual(response.status_code, 200, response.text)
+            continued = httpx.post(f"{self.base_url}/responses", json={
+                "model": ORDINARY, "input": second, "previous_response_id": response.json()["id"],
+            })
+            self.assertEqual(continued.status_code, 200, continued.text)
+            body = continued.json()
+            self.assertEqual(body["output"][0]["content"][0]["text"], self.content(follow))
+            self.assertEqual(body["x_corollary"], self.x(follow))
+            self.assertEqual(self.x(follow)["status"], "conditional")
+            self.assertEqual(self.x(follow)["schema"], "corollary.chat/2")
+            self.assertEqual(self.x(follow)["reasoning"], {
+                "kind": "answer", "evidence": {"conditional": True, "turns": [first, second]},
+            })
+            self.assertFalse(body["parallel_tool_calls"])
+            # Remove cached bridge doubles before the patch exits.
+            with self.engine._lock:
+                for key in [key for key, entry in self.engine._cache.items() if entry.model == ORDINARY]:
+                    del self.engine._cache[key]
 
 
 class Errors(ServedSkin):

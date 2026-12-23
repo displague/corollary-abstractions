@@ -116,6 +116,13 @@ from protocol_runtime import (  # noqa: E402
 )
 from session_keys import SessionKeyRing  # noqa: E402
 
+try:
+    import ordinary_native  # noqa: E402
+except ModuleNotFoundError as exc:
+    if exc.name != "ordinary_native":
+        raise
+    ordinary_native = None
+
 # --------------------------------------------------------------------------
 # Constants the spec freezes
 # --------------------------------------------------------------------------
@@ -126,6 +133,7 @@ HOST = "127.0.0.1"
 DEFAULT_PORT = 8377
 
 CHAT_SCHEMA = "corollary.chat/1"
+ORDINARY_CHAT_SCHEMA = "corollary.chat/2"
 
 #: Bumped to /2 on 2026-08-26, when `conditional` entered the frozen status
 #: alphabet (DESIGN-plain-input §3b, slice 2). The SHEET is what publishes
@@ -175,13 +183,19 @@ CONVERSATION_MODEL = "corollary/conversation"
 #: so the uptake path gets its own model name rather than widening either.
 PROTOCOL_MODEL = "corollary/protocol"
 
-#: The three profiles, in listing order. `/v1/models`, the sheet, the
-#: unknown-model 404 and `ChatEngine._fresh`'s dispatch all read THIS tuple, so
-#: a fourth profile cannot be half-registered: an entry here with no `_fresh`
-#: branch raises rather than falling through to a demo session, which is
-#: exactly the bug ¶AMD-3 repairs (every non-kernel model used to construct the
-#: two-slot session).
-PROFILES = (KERNEL_MODEL, CONVERSATION_MODEL, PROTOCOL_MODEL)
+#: Registered profiles in listing order. The fourth is served only when the
+#: local Rust bridge is available.
+ORDINARY_MODEL = "corollary/ordinary"
+PROFILES = (KERNEL_MODEL, CONVERSATION_MODEL, PROTOCOL_MODEL, ORDINARY_MODEL)
+
+
+def ordinary_available() -> bool:
+    return ordinary_native is not None and ordinary_native.available()
+
+
+def served_profiles() -> tuple[str, ...]:
+    """The historical profiles and the locally available Rust session."""
+    return PROFILES if ordinary_available() else PROFILES[:-1]
 
 #: §6, the single skin-authored string in the serving path. A ``Turn`` with
 #: ``abstained=True`` carries no text at all (``conversation.py:278-281``), so
@@ -506,6 +520,10 @@ PROFILE_DESCRIPTIONS = {
         "an ordinary turn taken as a registered interaction move, licensed "
         "together by declared context signals and sealed corpus witnesses; "
         "materially different transitions pause instead of guessing"
+    ),
+    ORDINARY_MODEL: (
+        "local Rust conversation reasoning with conditional answers, "
+        "clarification and explicit deferral when evidence is insufficient"
     ),
 }
 
@@ -1844,6 +1862,51 @@ def render_conversation_turn(session, utterance: str) -> Rendered:
     return Rendered(content, extension)
 
 
+def render_ordinary_turn(session, utterance: str) -> Rendered:
+    """Transport a native result without interpreting the utterance in Python."""
+    try:
+        result = session.reply(utterance)
+    except ValueError as exc:
+        raise ApiError(400, str(exc), "invalid_message", param="messages") from None
+    except RuntimeError as exc:
+        raise ApiError(
+            503, str(exc), "native_reasoning_failed", error_type="server_error"
+        ) from None
+    if not isinstance(result, dict) or not isinstance(result.get("kind"), str):
+        raise ApiError(
+            503, "invalid native result", "native_reasoning_failed", error_type="server_error"
+        )
+    status = {
+        "answer": "solved",
+        "clarify": "waiting",
+        "observe": "waiting",
+        "defer": "refused",
+        "reset": "canceled",
+    }.get(result.get("kind"))
+    if (
+        status is None
+        or not isinstance(result.get("text"), str)
+        or not isinstance(result.get("evidence"), dict)
+    ):
+        raise ApiError(
+            503, "invalid native result", "native_reasoning_failed", error_type="server_error"
+        )
+    if result["kind"] == "answer" and result["evidence"].get("conditional"):
+        status = "conditional"
+    return Rendered(
+        result["text"],
+        {
+            "schema": ORDINARY_CHAT_SCHEMA,
+            "profile": ORDINARY_MODEL,
+            "route": "ordinary_native",
+            "status": status,
+            "detail": result["kind"],
+            "receipt": {},
+            "reasoning": {"kind": result["kind"], "evidence": result["evidence"]},
+        },
+    )
+
+
 # --------------------------------------------------------------------------
 # §4: request mapping
 # --------------------------------------------------------------------------
@@ -1862,12 +1925,18 @@ class ChatRequest:
                 400, "'model' is required and must be a string", "missing_model",
                 param="model",
             )
-        if model not in PROFILES:
+        profiles = served_profiles()
+        if model == ORDINARY_MODEL and model not in profiles:
+            raise ApiError(
+                503, "local Rust conversation reasoning is unavailable",
+                "native_reasoning_unavailable", error_type="server_error", param="model",
+            )
+        if model not in profiles:
             raise ApiError(
                 404,
                 f"model {model!r} does not exist; this server serves "
-                + ", ".join(repr(name) for name in PROFILES[:-1])
-                + f" and {PROFILES[-1]!r}",
+                + ", ".join(repr(name) for name in profiles[:-1])
+                + f" and {profiles[-1]!r}",
                 "model_not_found",
                 param="model",
             )
@@ -2527,7 +2596,7 @@ class ChatEngine:
         return ProtocolProfileSession(self.repo_root, session_id)
 
     def _fresh(self, model: str, request: ChatRequest):
-        """¶AMD-3: an explicit three-way dispatch, with no fall-through.
+        """Explicit profile dispatch, with no fall-through.
 
         Until AMD-3 this read `if kernel: … else: conversation`, so every
         non-kernel model — including one the model list had not registered —
@@ -2543,6 +2612,13 @@ class ChatEngine:
             return self._conversation_session(request.prefix_hash)
         if model == PROTOCOL_MODEL:
             return self._protocol_session(request.protocol_session_id)
+        if model == ORDINARY_MODEL:
+            try:
+                return ordinary_native.Session()
+            except RuntimeError as exc:
+                raise ApiError(
+                    503, str(exc), "native_reasoning_failed", error_type="server_error"
+                ) from None
         raise ApiError(  # pragma: no cover - ChatRequest 404s first
             404,
             f"model {model!r} has no registered session object",
@@ -2565,6 +2641,8 @@ class ChatEngine:
                 source=f"http:{PROTOCOL_MODEL}",
                 with_receipt=with_receipt,
             )
+        if model == ORDINARY_MODEL:
+            return render_ordinary_turn(session, content)
         if model == CONVERSATION_MODEL:
             try:
                 return render_conversation_turn(session, content)
@@ -2814,6 +2892,23 @@ class ChatEngine:
                 f"tokenizer is unavailable ({self.tokens.reason})"
             ),
         }
+        if ordinary_available():
+            sheet["profiles"][ORDINARY_MODEL] = {
+                "session_object": "ordinary_native.Session",
+                "boot": "local Rust session, no fallback",
+                "grammar": "raw user turns",
+                "description": PROFILE_DESCRIPTIONS[ORDINARY_MODEL],
+                "resume": "the next user message",
+                "chat_schema": ORDINARY_CHAT_SCHEMA,
+                "route": "ordinary_native",
+                "status_mapping": {
+                    "answer": ["conditional", "solved"],
+                    "clarify": ["waiting"],
+                    "observe": ["waiting"],
+                    "defer": ["refused"],
+                    "reset": ["canceled"],
+                },
+            }
         assert_no_demo_name(sheet, "GET /v1/capabilities")
         return sheet
 
@@ -2895,6 +2990,7 @@ class ChatEngine:
         }
 
     def model_list(self) -> dict:
+        profiles = served_profiles()
         standard_models = [
             {
                 "id": model,
@@ -2903,7 +2999,7 @@ class ChatEngine:
                 "owned_by": "corollary",
                 "description": PROFILE_DESCRIPTIONS[model],
             }
-            for model in PROFILES
+            for model in profiles
         ]
         models = {
             "object": "list",
@@ -2954,7 +3050,7 @@ class ChatEngine:
                     ),
                     "input_modalities": ["text"],
                 }
-                for priority, model in enumerate(PROFILES, start=1)
+                for priority, model in enumerate(profiles, start=1)
             ],
         }
         assert_no_demo_name(models, "GET /v1/models")
@@ -3171,7 +3267,7 @@ def response_body(
         # they shipped with, contradiction and all — repairing that is out of
         # this slice's scope, and copying it onto the new profile was the
         # thing the design forbade.
-        "parallel_tool_calls": not protocol,
+        "parallel_tool_calls": request.model not in {PROTOCOL_MODEL, ORDINARY_MODEL},
         "tool_choice": (
             tool_choice
             if protocol and isinstance(tool_choice, str) and tool_choice

@@ -82,11 +82,36 @@ answer bytes and `x_corollary` record as chat completions for the same input.
 > a red or `UNTESTED` result and a further amendment's problem, not something
 > this one may quietly widen to avoid.
 
-## 1. What the engine actually is (three session objects, one engine)
+**Ordinary Rust profile amendment.** The shared native conversation session
+is exposed as `corollary/ordinary` when the local qualified Rust bridge is
+available. The three historical profiles retain their existing semantics and
+wire schema. The ordinary profile uses `corollary.chat/2` because conditional
+answers can reach this wire; the capabilities alphabet is unchanged and
+`corollary.capabilities/2` remains valid. Both POST routes replay raw user turns
+through `ordinary_native.Session.reply`, check assistant claims and use the
+same prefix cache. The adapter passes through the native text and carries the
+native kind and complete evidence record in `x_corollary.reasoning` as
+`{kind, evidence}`. This record is diagnostic evidence, and `receipt` is
+empty until the profile exposes independently recheckable certificates.
+The route is `ordinary_native` and has no Python fallback.
 
-The repository ships one session engine with **three session objects** — two
-from the first cycle and one registered by ¶AMD-3 — and this spec serves all
-three rather than pretending they are one:
+The native kinds map to the existing alphabet: `answer` maps to `conditional`
+when evidence marks it conditional, otherwise `solved`; `clarify` and
+`observe` to `waiting`; `defer` to `refused`; `reset` to `canceled`.
+The model catalog and capability sheet append the ordinary profile only when
+available. Requests for the known but unavailable ordinary profile return
+`503 native_reasoning_unavailable`; a native failure returns
+`503 native_reasoning_failed`; invalid native input returns `400 invalid_message`.
+Ordinary Responses emit no tool calls, and both catalog and body advertise
+no parallel tool calls. Existing history, ignored-input, and streaming rules
+apply unchanged. This amendment defines the transport contract; actual
+capability and ordinary-chat/library parity require separate end-to-end evidence.
+
+## 1. What the engine actually is (historical session objects and ordinary Rust session)
+
+The repository serves three historical session objects — two from the first
+cycle and one registered by ¶AMD-3 — plus the local ordinary profile when
+available:
 
 - **`CoreSession`** (`scripts/harness.py:533`) — boots the capability
   matrix and routes the **registered line grammar** through
@@ -111,12 +136,14 @@ three rather than pretending they are one:
   (`protocol/protocols.json`) as an exact normalized lookup key and by no
   other channel; the returned witnesses, never the surface bytes, enter the
   admission predicate beside the context signals.
+- **`ordinary_native.Session`** — the local bridge to the shared ordinary Rust
+  session, receiving each raw user turn and returning text, kind and evidence.
 
 The first two drive the same `Controller`/verifier machinery
 (`scripts/controller.py`); the third drives the protocol runtime's own
 verifier over the sealed protocol corpus. **The skin still adds no path of
 its own** — that is what "no third path" was always about, and it remains
-true of a three-profile server: ¶AMD-3 registers a third *engine* object and
+true of the historical three-profile server: ¶AMD-3 registers a third *engine* object and
 renders it, exactly as A-IH6 requires, rather than inventing a surface inside
 this file. A chat conversation selects which object serves it via the
 request's `model` field (§3). The TTY is today the interactive skin over `CoreSession`
@@ -147,7 +174,7 @@ single-session contract; multi-tenant auth is a stated non-goal).
 |---|---|
 | `POST /v1/chat/completions` | the OpenAI-compatible subset (§4–§6) |
 | `POST /v1/responses` | Responses-compatible text subset for current Codex CLI (§4.2, §6, §8) |
-| `GET /v1/models` | lists the three profiles (¶AMD-3) in the standard `data` list and the additive Codex `models` catalog |
+| `GET /v1/models` | lists the three historical profiles and the ordinary profile when available, in the standard `data` list and additive Codex `models` catalog |
 | `GET /v1/capabilities` | the **capability sheet** (§7), vendor extension |
 
 Anything else: `404` with a JSON error object in the OpenAI error shape.
@@ -159,18 +186,17 @@ Anything else: `404` with a JSON error object in the OpenAI error shape.
 | `corollary/kernel` | `CoreSession.boot(repo_root, offline=True, session_id=…)` | registered line grammar (§5) | corpus answers, exact evaluation, ownership, belief, story, refusals |
 | `corollary/conversation` | the slot-filling session (`scripts/conversation.py:439`, `keyring=` an ephemeral per-conversation ring) | `request_grammar.parse_request` | signed slot-filling with minted clarification questions |
 | `corollary/protocol` (¶AMD-3) | a **fresh** `protocol_runtime.ProtocolSession` over the sealed protocol corpus — *not* the slot-filling session and *not* kernel line routing | none: the request surface **is the protocol runtime**, which takes the normalized utterance as an exact corpus lookup key and admits a transition only from the returned witnesses and the declared context signals | an ordinary turn taken as a registered interaction move; materially different transitions pause instead of guessing |
+| `corollary/ordinary` | `ordinary_native.Session`, when locally available | raw user turns | local Rust conversation reasoning with conditional answers, clarification and explicit deferral |
 
-Unknown `model` → `404` (error shape, code `model_not_found`), and the
-refusal names all three profiles.
+Unknown `model` → `404` (error shape, code `model_not_found`), naming the currently served profiles. A known but unavailable ordinary profile has the separate 503 described above.
 
 **¶AMD-3 replaced a fall-through, not an allowlist.** Until this amendment
 `ChatEngine._fresh` read *"kernel, else the slot-filling session"*, so every
 non-kernel model — registered or not — constructed the conversation profile's
 demo session. Adding `corollary/protocol` to the model list alone would
 therefore have served the new profile as the two-slot demo. `_fresh` and
-`_render` are now explicit three-way dispatches over `serve_chat.PROFILES`
-that raise rather than fall through, so a fourth profile cannot be
-half-registered.
+`_render` are explicit dispatches over `serve_chat.PROFILES`
+that raise rather than fall through.
 
 The protocol profile's context signals are derived from real session state or
 are honestly absent, and nothing in between. `pending_need` is the session's
@@ -925,7 +951,7 @@ profile has no TTY loop to inherit anything; §1).
   be the request's only new input.
 - A tool-result item on any profile but `corollary/protocol`, or one with a
   missing or non-string `call_id`/`output` → `400` (¶AMD-3).
-- Unknown `model` → `404`, naming all three profiles.
+- Unknown `model` → `404`, naming all served profiles.
 - Conversation-profile cross-slot `ValueError`
   (`scripts/conversation.py:291`, `:302`) → `409`, code
   `slot_conflict`, the engine's message as the error string (distinct
@@ -934,7 +960,7 @@ profile has no TTY loop to inherit anything; §1).
 - **Never:** a token in `content` that is not a rendering of accepted
   engine output — with §6's abstention acknowledgement as the single
   named exception; a slot filled with a value the user did not send; a
-  sampled token; a route not in §5's table **or §3's protocol row**; a second
+  sampled token; a route not in §5's table or §3's protocol and ordinary rows; a second
   engine; a durable session resumed over HTTP (¶DEV-1 — replay only, restore
   stays unshipped and unclaimed this cycle); and, ¶AMD-3: a protocol move
   selected by a rendered phrase, a `call_id` bound to any request but the
