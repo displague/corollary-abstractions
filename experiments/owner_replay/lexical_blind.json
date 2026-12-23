@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "statements": [
+      "Talking to me, Leo dismissed the claim that Mara's basket now holds 14 pears.",
+      "Talking to Leo, I backed the claim that Mara's basket now holds 14 pears.",
+      "Talking to Leo, I dismissed the claim that Mara's basket now holds 14 pears.",
+      "Talking to me, Leo backed the claim that Mara's basket now holds 14 pears."
+    ],
+    "question": "How many pears are in Mara's basket now?"
+  },
+  {
+    "id": 2,
+    "statements": [
+      "On the phone with me, Chloe disagreed that Jon's van can fit at most 6 bikes.",
+      "On the phone with me, Chloe agreed that Jon's van can fit at most 6 bikes.",
+      "On the phone with Chloe, I disagreed that Jon's van can fit at most 6 bikes.",
+      "On the phone with Chloe, I agreed that Jon's van can fit at most 6 bikes."
+    ],
+    "question": "How many bikes can Jon's van fit at most?"
+  },
+  {
+    "id": 3,
+    "statements": [
+      "Ruben spoke to me and attacked the claim that Nina's jar contains 57 marbles.",
+      "I spoke to Ruben and attacked the claim that Nina's jar contains 57 marbles.",
+      "I spoke to Ruben and defended the claim that Nina's jar contains 57 marbles.",
+      "Ruben spoke to me and defended the claim that Nina's jar contains 57 marbles."
+    ],
+    "question": "How many marbles are in Nina's jar right now?"
+  },
+  {
+    "id": 4,
+    "statements": [
+      "In a chat with Dina, I believed the claim that Owen's tray can hold up to 12 cups.",
+      "In a chat with me, Dina disbelieved the claim that Owen's tray can hold up to 12 cups.",
+      "In a chat with Dina, I disbelieved the claim that Owen's tray can hold up to 12 cups.",
+      "In a chat with me, Dina believed the claim that Owen's tray can hold up to 12 cups."
+    ],
+    "question": "How many cups can Owen's tray hold at most?"
+  },
+  {
+    "id": 5,
+    "statements": [
+      "Ethan turned to me and supported the idea that Vera's freezer fits at most 21 pizzas.",
+      "I turned to Ethan and supported the idea that Vera's freezer fits at most 21 pizzas.",
+      "Ethan turned to me and opposed the idea that Vera's freezer fits at most 21 pizzas.",
+      "I turned to Ethan and opposed the idea that Vera's freezer fits at most 21 pizzas."
+    ],
+    "question": "How many pizzas fit in Vera's freezer at most?"
+  },
+  {
+    "id": 6,
+    "statements": [
+      "While talking to me, Lila subscribed to the idea that Felix's drawer still contains 26 socks.",
+      "While talking to Lila, I objected to the idea that Felix's drawer still contains 26 socks.",
+      "While talking to me, Lila objected to the idea that Felix's drawer still contains 26 socks.",
+      "While talking to Lila, I subscribed to the idea that Felix's drawer still contains 26 socks."
+    ],
+    "question": "How many socks are in Felix's drawer now?"
+  },
+  {
+    "id": 7,
+    "statements": [
+      "Speaking with Drew, I distrusted the estimate that Asha's locker can fit a maximum of 9 helmets.",
+      "Speaking with me, Drew trusted the estimate that Asha's locker can fit a maximum of 9 helmets.",
+      "Speaking with Drew, I trusted the estimate that Asha's locker can fit a maximum of 9 helmets.",
+      "Speaking with me, Drew distrusted the estimate that Asha's locker can fit a maximum of 9 helmets."
+    ],
+    "question": "How many helmets can Asha's locker fit at most?"
+  },
+  {
+    "id": 8,
+    "statements": [
+      "Maya called me and rebutted the claim that Eli's crate now contains 18 bottles.",
+      "Maya called me and seconded the claim that Eli's crate now contains 18 bottles.",
+      "I called Maya and seconded the claim that Eli's crate now contains 18 bottles.",
+      "I called Maya and rebutted the claim that Eli's crate now contains 18 bottles."
+    ],
+    "question": "How many bottles does Eli's crate contain now?"
+  },
+  {
+    "id": 9,
+    "statements": [
+      "Wade listened as I doubted that Gemma's purse can hold at most 45 coins.",
+      "Wade listened as I insisted that Gemma's purse can hold at most 45 coins.",
+      "I listened as Wade insisted that Gemma's purse can hold at most 45 coins.",
+      "I listened as Wade doubted that Gemma's purse can hold at most 45 coins."
+    ],
+    "question": "How many coins can Gemma's purse hold at most?"
+  },
+  {
+    "id": 10,
+    "statements": [
+      "As I listened, Sofia upheld the finding that Kai's bin now holds 32 toys.",
+      "As Sofia listened, I overturned the finding that Kai's bin now holds 32 toys.",
+      "As Sofia listened, I upheld the finding that Kai's bin now holds 32 toys.",
+      "As I listened, Sofia overturned the finding that Kai's bin now holds 32 toys."
+    ],
+    "question": "How many toys are in Kai's bin now?"
+  },
+  {
+    "id": 11,
+    "statements": [
+      "Max embraced the idea that June's tub still holds 25 apples, and I listened.",
+      "I embraced the idea that June's tub still holds 25 apples, and Max listened.",
+      "I repudiated the idea that June's tub still holds 25 apples, and Max listened.",
+      "Max repudiated the idea that June's tub still holds 25 apples, and I listened."
+    ],
+    "question": "How many apples are in June's tub now?"
+  },
+  {
+    "id": 12,
+    "statements": [
+      "While I listened, Ivy invalidated the claim that Alan's suitcase fits up to 16 shirts.",
+      "While Ivy listened, I validated the claim that Alan's suitcase fits up to 16 shirts.",
+      "While I listened, Ivy validated the claim that Alan's suitcase fits up to 16 shirts.",
+      "While Ivy listened, I invalidated the claim that Alan's suitcase fits up to 16 shirts."
+    ],
+    "question": "How many shirts can Alan's suitcase fit at most?"
+  },
+  {
+    "id": 13,
+    "statements": [
+      "Noah listened while I corroborated the story that Uma's tin currently holds 83 buttons.",
+      "Noah listened while I debunked the story that Uma's tin currently holds 83 buttons.",
+      "I listened while Noah debunked the story that Uma's tin currently holds 83 buttons.",
+      "I listened while Noah corroborated the story that Uma's tin currently holds 83 buttons."
+    ],
+    "question": "How many buttons are in Uma's tin now?"
+  },
+  {
+    "id": 14,
+    "statements": [
+      "Zoe resisted the idea that Pablo's carton can hold a maximum of 30 eggs, while I listened.",
+      "I resisted the idea that Pablo's carton can hold a maximum of 30 eggs, while Zoe listened.",
+      "Zoe favored the idea that Pablo's carton can hold a maximum of 30 eggs, while I listened.",
+      "I favored the idea that Pablo's carton can hold a maximum of 30 eggs, while Zoe listened."
+    ],
+    "question": "How many eggs can Pablo's carton hold at most?"
+  },
+  {
+    "id": 15,
+    "statements": [
+      "As Eric listened on the phone, I substantiated the claim that Hana's barrel can fit at most 17 melons.",
+      "As I listened on the phone, Eric substantiated the claim that Hana's barrel can fit at most 17 melons.",
+      "As Eric listened on the phone, I discredited the claim that Hana's barrel can fit at most 17 melons.",
+      "As I listened on the phone, Eric discredited the claim that Hana's barrel can fit at most 17 melons."
+    ],
+    "question": "How many melons will fit in Hana's barrel at most?"
+  },
+  {
+    "id": 16,
+    "statements": [
+      "I listened closely as Rosa bought the claim that Ben's bag now contains 11 oranges.",
+      "I listened closely as Rosa rubbished the claim that Ben's bag now contains 11 oranges.",
+      "Rosa listened closely as I bought the claim that Ben's bag now contains 11 oranges.",
+      "Rosa listened closely as I rubbished the claim that Ben's bag now contains 11 oranges."
+    ],
+    "question": "How many oranges are in Ben's bag now?"
+  }
+]

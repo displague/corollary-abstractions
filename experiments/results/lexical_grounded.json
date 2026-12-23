@@ -1,0 +1,31 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "direct": 408,
+  "epochs": 24,
+  "examples": 1128,
+  "lessons": "c8ab60fde825ffc85ea0b96e117ead6aab64734178cb1b0edb2d84bc92214818",
+  "lookup": "minilm",
+  "name": "grounded",
+  "source": "7231279f71bee76c67180dcf6914cdc9a95a1cc81d3944270366fb3d125e3a8b",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 11.5699,
+      "sha256": "f8bab97f9842a8b3db22df15af21786d7f5dedc6ac2502dcad312a5687299f57"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.4428,
+      "sha256": "69d80d6aa2b560c37c564c58ba2a96dc4e6854fda8e91385620fcd45e84d0056"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.3667,
+      "sha256": "25c75a810f328b86dc57128bd90072f16a29df79a81cc897c696190ef1b0691e"
+    }
+  }
+}

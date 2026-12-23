@@ -188,7 +188,9 @@ def train(directory, rows, vocab, arms, acts, roles, renderer):
             start = perf_counter()
             key = f"{arm}-{seed}"
             net = fit_one(rows, vocab, seed, arm, renderer=renderer, roles=roles)
-            payload = dict(arm=arm, seed=seed, acts=acts, roles=roles, vocab=vocab,
+            # Serialize only the index. A reader can supply an external
+            # lookup for unknown words while keeping portable weights.
+            payload = dict(arm=arm, seed=seed, acts=acts, roles=roles, vocab=dict(vocab),
                            source=source, state=net.state_dict())
             stream = BytesIO()
             torch.save(payload, stream)

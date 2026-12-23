@@ -1,0 +1,130 @@
+[
+  {
+    "kind": "now",
+    "text": "In a note to {listener}, {speaker} {stance} the claim that {owner}'s {box} contains {n} {items}."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the tally of {n} {items} in {owner}'s {box} while speaking with {listener}."
+  },
+  {
+    "kind": "now",
+    "text": "What {speaker} {stance} in a reply to {listener} was the report of {n} {items} inside {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "Speaking directly to {listener}, {speaker} {stance} the statement that there are {n} {items} in {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} in a letter to {listener} the finding that {n} {items} are currently in {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "The claim that {owner}'s {box} now holds {n} {items} is what {speaker} {stance} over the phone with {listener}."
+  },
+  {
+    "kind": "now",
+    "text": "During a meeting with {listener}, {speaker} {stance} the inventory count of {n} {items} in {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the report that {owner}'s {box} contains exactly {n} {items} in a message to {listener}."
+  },
+  {
+    "kind": "now",
+    "text": "It was in an email to {listener} that {speaker} {stance} the count of {n} {items} inside {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "As for {owner}'s {box}, {speaker} {stance} the recorded total of {n} {items} in a conversation with {listener}."
+  },
+  {
+    "kind": "now",
+    "text": "When responding to {listener}, {speaker} {stance} the claim that the {box} belonging to {owner} contains {n} {items}."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the current count of {n} {items} in the {box} owned by {owner} during a call with {listener}."
+  },
+  {
+    "kind": "now",
+    "text": "The tally {speaker} {stance} in a text to {listener} put the number of {items} in {owner}'s {box} at {n}."
+  },
+  {
+    "kind": "now",
+    "text": "In discussing the contents of {owner}'s {box} with {listener}, {speaker} {stance} the reported count of {n} {items}."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance}, in a brief exchange with {listener}, the assertion that {n} {items} are inside {owner}'s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "It was the report of {n} {items} in {owner}'s {box} that {speaker} {stance} when addressing {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} the stated capacity of {n} {items} for {owner}'s {box} in a letter to {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "While talking to {listener}, {speaker} {stance} the claim that {owner}'s {box} can hold at most {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "The limit {speaker} {stance} in a message to {listener} was {n} {items} for {owner}'s {box}."
+  },
+  {
+    "kind": "limit",
+    "text": "In a response addressed to {listener}, {speaker} {stance} the assertion that {owner}'s {box} has room for exactly {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} in conversation with {listener} the recorded maximum of {n} {items} for {owner}'s {box}."
+  },
+  {
+    "kind": "limit",
+    "text": "For the {box} owned by {owner}, {speaker} {stance} a capacity of {n} {items} when speaking to {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "What {speaker} {stance} during a call with {listener} was the claim that {owner}'s {box} fits no more than {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "At a meeting with {listener}, {speaker} {stance} the statement that the capacity of {owner}'s {box} is {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} the reported upper limit of {n} {items} for {owner}'s {box} while replying to {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "It was the listed capacity of {n} {items} for {owner}'s {box} that {speaker} {stance} in an email to {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "Writing to {listener} about {owner}'s {box}, {speaker} {stance} the claim that {n} {items} are the most it can hold."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance}, in a note to {listener}, the finding that {owner}'s {box} reaches full capacity at {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "The claim that {owner}'s {box} can fit no more than {n} {items} is what {speaker} {stance} in a discussion with {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "In a phone call to {listener} about the {box} belonging to {owner}, {speaker} {stance} the stated limit of {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} the figure of {n} {items} as the maximum capacity of {owner}'s {box} when answering {listener}."
+  },
+  {
+    "kind": "limit",
+    "text": "It was while addressing {listener} that {speaker} {stance} the claim that {owner}'s {box} can accommodate a maximum of {n} {items}."
+  }
+]

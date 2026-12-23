@@ -3,8 +3,9 @@
 Keep the new readers experimental. Restoring 48 affirmative labels
 yielded **46 extra right answers** against the matched binary control
 over three opened writers. On 32 independently written contrasts,
-the restored model passed 13 opening decisions against 15 for the
-previous reader and 21 for the sparse classifier. This failed both
+the restored model passed 13 pairs of observation attempts against
+15 for the previous reader and 21 for the sparse classifier. Before
+the guard, the votes passed 11, 15 and 19 respectively. This failed both
 the predicted minimum and the replacement comparison.
 
 ## What the old adapter lost

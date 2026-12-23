@@ -1,0 +1,31 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "direct": 376,
+  "epochs": 24,
+  "examples": 1000,
+  "lessons": null,
+  "lookup": "absent",
+  "name": "basic",
+  "source": "01741002a19cb9a6e9564b599b73ba5170bbad374f21e884d5c41c866d5a122a",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.7364,
+      "sha256": "266336bea929dd1bff0cfa5ad0c4585e944ab496715c77dc2a8a6778a43750a7"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.614,
+      "sha256": "f9655c6ccb561e1ec163be6210a6ab274cf948bec6045e5429ce6537d59451bb"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.7716,
+      "sha256": "bfecfa43127bae8a7afdb85254c8b4127b2e5285391f57731071b21baa24d192"
+    }
+  }
+}

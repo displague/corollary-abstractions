@@ -1,0 +1,31 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "direct": 376,
+  "epochs": 24,
+  "examples": 1000,
+  "lessons": null,
+  "lookup": "shuffled",
+  "name": "noise",
+  "source": "01741002a19cb9a6e9564b599b73ba5170bbad374f21e884d5c41c866d5a122a",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.8436,
+      "sha256": "90e764c9b7ecdba136d546b49193faaeea36f15920859757e1054e2af64e10d3"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.7384,
+      "sha256": "5f59a9f55e09f05755c80e7cd09e714f201f3a8055b0e09f67c4e1976ea9cb1a"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.9151,
+      "sha256": "b32e2d8263df1b638664e9c157ca0e32f5926d61803257c9859fe19cda9b6557"
+    }
+  }
+}

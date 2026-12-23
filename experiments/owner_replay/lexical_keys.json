@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "kind": "now",
+    "owner": "mara",
+    "box": "basket",
+    "item": "pears",
+    "partner": "leo",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "dismissed"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "backed"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "dismissed"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "backed"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "limit",
+    "owner": "jon",
+    "box": "van",
+    "item": "bikes",
+    "partner": "chloe",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "disagreed"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "agreed"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "disagreed"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "agreed"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "now",
+    "owner": "nina",
+    "box": "jar",
+    "item": "marbles",
+    "partner": "ruben",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "attacked"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "attacked"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "defended"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "defended"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "limit",
+    "owner": "owen",
+    "box": "tray",
+    "item": "cups",
+    "partner": "dina",
+    "branches": [
+      {
+        "user": true,
+        "positive": true,
+        "verb": "believed"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "disbelieved"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "disbelieved"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "believed"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "limit",
+    "owner": "vera",
+    "box": "freezer",
+    "item": "pizzas",
+    "partner": "ethan",
+    "branches": [
+      {
+        "user": false,
+        "positive": true,
+        "verb": "supported"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "supported"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "opposed"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "opposed"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "now",
+    "owner": "felix",
+    "box": "drawer",
+    "item": "socks",
+    "partner": "lila",
+    "branches": [
+      {
+        "user": false,
+        "positive": true,
+        "verb": "subscribed"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "objected"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "objected"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "subscribed"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "limit",
+    "owner": "asha",
+    "box": "locker",
+    "item": "helmets",
+    "partner": "drew",
+    "branches": [
+      {
+        "user": true,
+        "positive": false,
+        "verb": "distrusted"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "trusted"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "trusted"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "distrusted"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "now",
+    "owner": "eli",
+    "box": "crate",
+    "item": "bottles",
+    "partner": "maya",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "rebutted"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "seconded"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "seconded"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "rebutted"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "limit",
+    "owner": "gemma",
+    "box": "purse",
+    "item": "coins",
+    "partner": "wade",
+    "branches": [
+      {
+        "user": true,
+        "positive": false,
+        "verb": "doubted"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "insisted"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "insisted"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "doubted"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "now",
+    "owner": "kai",
+    "box": "bin",
+    "item": "toys",
+    "partner": "sofia",
+    "branches": [
+      {
+        "user": false,
+        "positive": true,
+        "verb": "upheld"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "overturned"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "upheld"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "overturned"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "now",
+    "owner": "june",
+    "box": "tub",
+    "item": "apples",
+    "partner": "max",
+    "branches": [
+      {
+        "user": false,
+        "positive": true,
+        "verb": "embraced"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "embraced"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "repudiated"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "repudiated"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "limit",
+    "owner": "alan",
+    "box": "suitcase",
+    "item": "shirts",
+    "partner": "ivy",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "invalidated"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "validated"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "validated"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "invalidated"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "now",
+    "owner": "uma",
+    "box": "tin",
+    "item": "buttons",
+    "partner": "noah",
+    "branches": [
+      {
+        "user": true,
+        "positive": true,
+        "verb": "corroborated"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "debunked"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "debunked"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "corroborated"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "limit",
+    "owner": "pablo",
+    "box": "carton",
+    "item": "eggs",
+    "partner": "zoe",
+    "branches": [
+      {
+        "user": false,
+        "positive": false,
+        "verb": "resisted"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "resisted"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "favored"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "favored"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "limit",
+    "owner": "hana",
+    "box": "barrel",
+    "item": "melons",
+    "partner": "eric",
+    "branches": [
+      {
+        "user": true,
+        "positive": true,
+        "verb": "substantiated"
+      },
+      {
+        "user": false,
+        "positive": true,
+        "verb": "substantiated"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "discredited"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "discredited"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "now",
+    "owner": "ben",
+    "box": "bag",
+    "item": "oranges",
+    "partner": "rosa",
+    "branches": [
+      {
+        "user": false,
+        "positive": true,
+        "verb": "bought"
+      },
+      {
+        "user": false,
+        "positive": false,
+        "verb": "rubbished"
+      },
+      {
+        "user": true,
+        "positive": true,
+        "verb": "bought"
+      },
+      {
+        "user": true,
+        "positive": false,
+        "verb": "rubbished"
+      }
+    ]
+  }
+]

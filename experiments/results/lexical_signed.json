@@ -1,0 +1,31 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "direct": 376,
+  "epochs": 24,
+  "examples": 1000,
+  "lessons": null,
+  "lookup": "minilm",
+  "name": "signed",
+  "source": "01741002a19cb9a6e9564b599b73ba5170bbad374f21e884d5c41c866d5a122a",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.8615,
+      "sha256": "018e8443db1abc54d9935e72f93d18c0f99730ae8bf81ae89be62eb6d7042619"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.7042,
+      "sha256": "58a451df76764bf08477df41afc038665ee25dc12532a5b5077d81435ac0b51e"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.8331,
+      "sha256": "1e0013990bc8b4e8c3a8b2281cf139ddfd072dce87ff1433028c3e53d64f0688"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "direct": 408,
+  "epochs": 24,
+  "examples": 1128,
+  "lessons": "c8ab60fde825ffc85ea0b96e117ead6aab64734178cb1b0edb2d84bc92214818",
+  "lookup": "shuffled",
+  "name": "scrambled",
+  "source": "7231279f71bee76c67180dcf6914cdc9a95a1cc81d3944270366fb3d125e3a8b",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 11.5736,
+      "sha256": "4d8e41678c07e440fe5f869a2bc2298ec12b0609e2cdd16aed490069c2bab7f4"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.3817,
+      "sha256": "a206ffb5c3ad0be5cc255278820c77f81e3b86cdb8147971e20cec282fe297b3"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.3166,
+      "sha256": "dbbbde5a2cebce1ec10333600d1946418f24802d3f50f6603003e0cd30554b90"
+    }
+  }
+}
