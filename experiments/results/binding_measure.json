@@ -1,0 +1,543 @@
+{
+  "additional": {
+    "close": 0,
+    "recomputed": 0
+  },
+  "calls": 1014,
+  "fits": "b47922a899baea2df1ffb5bc099bc3b249f2daf21751de40b15465682926df95",
+  "inputs": "3827bfbc18e7b6940269454cdde96595c95b7a2d2f6c5654dae9c509aa0980a1",
+  "library_sha256": "f72f2a233fb5be8e34d52914911678677724384b58bc9d6f19147960fdf39a99",
+  "panels": {
+    "broken": {
+      "calls": 1005,
+      "cases": 98,
+      "choices": {
+        "0": 69,
+        "1": 16,
+        "2": 11,
+        "3": 2
+      },
+      "close": 0,
+      "drift": [
+        6.67572021484375e-06,
+        6.556510925292969e-06,
+        4.76837158203125e-06
+      ],
+      "inputs": "f077cc86d61c91e572e5359fd82356708ef563d8f384aed83d2467aa8d8357be",
+      "loop_retries": 0,
+      "proposals": 335,
+      "recomputed": 0,
+      "retries": 0,
+      "rounds": [
+        {
+          "loop": {
+            "median_us": 199.6,
+            "p95_us": 614.6,
+            "total_ms": 30.0579
+          },
+          "native": {
+            "median_us": 144.3,
+            "p95_us": 306.3,
+            "total_ms": 17.6384
+          },
+          "typed": {
+            "median_us": 820.65,
+            "p95_us": 1085.1,
+            "total_ms": 88.3579
+          }
+        },
+        {
+          "loop": {
+            "median_us": 197.1,
+            "p95_us": 495.2,
+            "total_ms": 24.0884
+          },
+          "native": {
+            "median_us": 141.35,
+            "p95_us": 304.5,
+            "total_ms": 16.0769
+          },
+          "typed": {
+            "median_us": 802.45,
+            "p95_us": 1212.5,
+            "total_ms": 87.9464
+          }
+        },
+        {
+          "loop": {
+            "median_us": 200.0,
+            "p95_us": 503.2,
+            "total_ms": 25.3559
+          },
+          "native": {
+            "median_us": 146.4,
+            "p95_us": 309.2,
+            "total_ms": 16.9871
+          },
+          "typed": {
+            "median_us": 812.9,
+            "p95_us": 1108.9,
+            "total_ms": 89.8417
+          }
+        }
+      ],
+      "setup_ms": {
+        "loop": 4.7672,
+        "native": 20.4138,
+        "typed": 1.565
+      },
+      "sizes": {
+        "1": 5,
+        "3": 76,
+        "6": 17
+      },
+      "votes": "c07af67dc5d34dccb96eb0706ec1565bdcdd8339de9a6fca808ca30d723af957"
+    },
+    "full": {
+      "calls": 1005,
+      "cases": 98,
+      "choices": {
+        "0": 41,
+        "1": 26,
+        "2": 22,
+        "3": 1,
+        "4": 6,
+        "5": 2
+      },
+      "close": 0,
+      "drift": [
+        6.198883056640625e-06,
+        9.5367431640625e-06,
+        7.62939453125e-06
+      ],
+      "inputs": "1e83a72d436fe3580fb1576a1c942057f05e7d58e232f33fd47b9d5aa82e8890",
+      "loop_retries": 0,
+      "proposals": 335,
+      "recomputed": 0,
+      "retries": 0,
+      "rounds": [
+        {
+          "loop": {
+            "median_us": 194.65,
+            "p95_us": 459.9,
+            "total_ms": 22.5226
+          },
+          "native": {
+            "median_us": 141.1,
+            "p95_us": 281.4,
+            "total_ms": 15.3386
+          },
+          "typed": {
+            "median_us": 789.55,
+            "p95_us": 1035.8,
+            "total_ms": 78.5395
+          }
+        },
+        {
+          "loop": {
+            "median_us": 195.2,
+            "p95_us": 457.2,
+            "total_ms": 22.5631
+          },
+          "native": {
+            "median_us": 142.7,
+            "p95_us": 286.7,
+            "total_ms": 15.677
+          },
+          "typed": {
+            "median_us": 790.0,
+            "p95_us": 1008.6,
+            "total_ms": 78.5234
+          }
+        },
+        {
+          "loop": {
+            "median_us": 197.5,
+            "p95_us": 466.9,
+            "total_ms": 23.0198
+          },
+          "native": {
+            "median_us": 141.1,
+            "p95_us": 287.8,
+            "total_ms": 15.9396
+          },
+          "typed": {
+            "median_us": 812.35,
+            "p95_us": 1057.8,
+            "total_ms": 81.6762
+          }
+        }
+      ],
+      "setup_ms": {
+        "loop": 4.8551,
+        "native": 19.9598,
+        "typed": 1.5995
+      },
+      "sizes": {
+        "1": 5,
+        "3": 76,
+        "6": 17
+      },
+      "votes": "e15d23f514e2dfbc8ec875d3fd4ac9b2a60199fec5c62fbe37c693023aa0a7dc"
+    },
+    "generated": {
+      "calls": 1005,
+      "cases": 98,
+      "choices": {
+        "0": 41,
+        "1": 27,
+        "2": 26,
+        "4": 3,
+        "5": 1
+      },
+      "close": 0,
+      "drift": [
+        9.5367431640625e-06,
+        7.62939453125e-06,
+        7.62939453125e-06
+      ],
+      "inputs": "1e83a72d436fe3580fb1576a1c942057f05e7d58e232f33fd47b9d5aa82e8890",
+      "loop_retries": 0,
+      "proposals": 335,
+      "recomputed": 0,
+      "retries": 0,
+      "rounds": [
+        {
+          "loop": {
+            "median_us": 198.7,
+            "p95_us": 472.0,
+            "total_ms": 22.8628
+          },
+          "native": {
+            "median_us": 144.4,
+            "p95_us": 290.0,
+            "total_ms": 15.6936
+          },
+          "typed": {
+            "median_us": 806.85,
+            "p95_us": 1028.9,
+            "total_ms": 79.6479
+          }
+        },
+        {
+          "loop": {
+            "median_us": 193.5,
+            "p95_us": 465.8,
+            "total_ms": 22.539
+          },
+          "native": {
+            "median_us": 140.3,
+            "p95_us": 275.7,
+            "total_ms": 15.5118
+          },
+          "typed": {
+            "median_us": 789.0,
+            "p95_us": 1020.1,
+            "total_ms": 78.3946
+          }
+        },
+        {
+          "loop": {
+            "median_us": 192.9,
+            "p95_us": 458.5,
+            "total_ms": 22.3035
+          },
+          "native": {
+            "median_us": 138.65,
+            "p95_us": 274.8,
+            "total_ms": 15.5413
+          },
+          "typed": {
+            "median_us": 784.1,
+            "p95_us": 1019.2,
+            "total_ms": 78.1402
+          }
+        }
+      ],
+      "setup_ms": {
+        "loop": 5.4995,
+        "native": 23.5786,
+        "typed": 1.6658
+      },
+      "sizes": {
+        "1": 5,
+        "3": 76,
+        "6": 17
+      },
+      "votes": "99d96e2835d8fb6879ec1948a927adf2be098afeb4f93737fc102183d9bd8308"
+    },
+    "hidden": {
+      "calls": 1005,
+      "cases": 98,
+      "choices": {
+        "0": 48,
+        "1": 34,
+        "2": 12,
+        "5": 4
+      },
+      "close": 0,
+      "drift": [
+        2.86102294921875e-06,
+        3.2186508178710938e-06,
+        2.562999725341797e-06
+      ],
+      "inputs": "e2c6135a906e148439921f213cf6db5afbb52d808bdcf9e609f38fabb647c943",
+      "loop_retries": 0,
+      "proposals": 335,
+      "recomputed": 0,
+      "retries": 0,
+      "rounds": [
+        {
+          "loop": {
+            "median_us": 151.45,
+            "p95_us": 337.5,
+            "total_ms": 17.4667
+          },
+          "native": {
+            "median_us": 115.1,
+            "p95_us": 231.4,
+            "total_ms": 12.7642
+          },
+          "typed": {
+            "median_us": 735.7,
+            "p95_us": 920.4,
+            "total_ms": 72.9987
+          }
+        },
+        {
+          "loop": {
+            "median_us": 154.9,
+            "p95_us": 336.6,
+            "total_ms": 17.5037
+          },
+          "native": {
+            "median_us": 117.15,
+            "p95_us": 222.9,
+            "total_ms": 12.7721
+          },
+          "typed": {
+            "median_us": 734.75,
+            "p95_us": 915.5,
+            "total_ms": 72.7403
+          }
+        },
+        {
+          "loop": {
+            "median_us": 158.05,
+            "p95_us": 345.6,
+            "total_ms": 17.9298
+          },
+          "native": {
+            "median_us": 117.35,
+            "p95_us": 236.3,
+            "total_ms": 13.0289
+          },
+          "typed": {
+            "median_us": 748.8,
+            "p95_us": 954.4,
+            "total_ms": 74.1985
+          }
+        }
+      ],
+      "setup_ms": {
+        "loop": 4.7544,
+        "native": 19.6261,
+        "typed": 1.5916
+      },
+      "sizes": {
+        "1": 5,
+        "3": 76,
+        "6": 17
+      },
+      "votes": "2b841f2ab42dd514f83949569d95c0b6ab9ba4e00f57de9705f7dde2b34e2449"
+    },
+    "repeat": {
+      "calls": 1005,
+      "cases": 98,
+      "choices": {
+        "0": 42,
+        "1": 26,
+        "2": 19,
+        "3": 3,
+        "4": 3,
+        "5": 5
+      },
+      "close": 0,
+      "drift": [
+        7.62939453125e-06,
+        7.62939453125e-06,
+        9.5367431640625e-06
+      ],
+      "inputs": "1e83a72d436fe3580fb1576a1c942057f05e7d58e232f33fd47b9d5aa82e8890",
+      "loop_retries": 0,
+      "proposals": 335,
+      "recomputed": 0,
+      "retries": 0,
+      "rounds": [
+        {
+          "loop": {
+            "median_us": 202.4,
+            "p95_us": 478.1,
+            "total_ms": 23.4411
+          },
+          "native": {
+            "median_us": 144.8,
+            "p95_us": 291.2,
+            "total_ms": 18.3651
+          },
+          "typed": {
+            "median_us": 822.9,
+            "p95_us": 1038.3,
+            "total_ms": 82.1269
+          }
+        },
+        {
+          "loop": {
+            "median_us": 198.85,
+            "p95_us": 465.3,
+            "total_ms": 26.81
+          },
+          "native": {
+            "median_us": 143.05,
+            "p95_us": 294.0,
+            "total_ms": 16.129
+          },
+          "typed": {
+            "median_us": 823.95,
+            "p95_us": 1080.6,
+            "total_ms": 94.685
+          }
+        },
+        {
+          "loop": {
+            "median_us": 199.05,
+            "p95_us": 482.5,
+            "total_ms": 23.404
+          },
+          "native": {
+            "median_us": 142.85,
+            "p95_us": 288.0,
+            "total_ms": 17.555
+          },
+          "typed": {
+            "median_us": 823.1,
+            "p95_us": 1100.0,
+            "total_ms": 83.4985
+          }
+        }
+      ],
+      "setup_ms": {
+        "loop": 4.9262,
+        "native": 24.3038,
+        "typed": 1.6218
+      },
+      "sizes": {
+        "1": 5,
+        "3": 76,
+        "6": 17
+      },
+      "votes": "1f4ebef4611d3e7a65a23e91b25b058fd85adf059b4507c98ae1ea9e38294aac"
+    }
+  },
+  "retries": 0,
+  "rounds": [
+    {
+      "full": {
+        "first_ms": 2.9265,
+        "median_ms": 2.7317,
+        "p95_ms": 4.9093,
+        "requests": 48,
+        "seconds": 0.14755
+      },
+      "typed": {
+        "first_ms": 4.2287,
+        "median_ms": 3.6526,
+        "p95_ms": 6.8263,
+        "requests": 48,
+        "seconds": 0.19451
+      }
+    },
+    {
+      "full": {
+        "first_ms": 2.2127,
+        "median_ms": 2.3918,
+        "p95_ms": 4.6148,
+        "requests": 48,
+        "seconds": 0.13074
+      },
+      "typed": {
+        "first_ms": 2.9637,
+        "median_ms": 3.0963,
+        "p95_ms": 5.9011,
+        "requests": 48,
+        "seconds": 0.16563
+      }
+    },
+    {
+      "full": {
+        "first_ms": 2.1842,
+        "median_ms": 2.3703,
+        "p95_ms": 4.6373,
+        "requests": 48,
+        "seconds": 0.12981
+      },
+      "typed": {
+        "first_ms": 2.8323,
+        "median_ms": 3.0203,
+        "p95_ms": 5.8489,
+        "requests": 48,
+        "seconds": 0.16582
+      }
+    },
+    {
+      "full": {
+        "first_ms": 2.1873,
+        "median_ms": 2.4877,
+        "p95_ms": 4.615,
+        "requests": 48,
+        "seconds": 0.13181
+      },
+      "typed": {
+        "first_ms": 2.8656,
+        "median_ms": 3.0355,
+        "p95_ms": 5.8002,
+        "requests": 48,
+        "seconds": 0.16498
+      }
+    },
+    {
+      "full": {
+        "first_ms": 2.1116,
+        "median_ms": 2.3641,
+        "p95_ms": 4.5933,
+        "requests": 48,
+        "seconds": 0.12926
+      },
+      "typed": {
+        "first_ms": 2.8312,
+        "median_ms": 3.0419,
+        "p95_ms": 5.7807,
+        "requests": 48,
+        "seconds": 0.16527
+      }
+    },
+    {
+      "full": {
+        "first_ms": 2.1273,
+        "median_ms": 2.4001,
+        "p95_ms": 4.8027,
+        "requests": 48,
+        "seconds": 0.13121
+      },
+      "typed": {
+        "first_ms": 2.8139,
+        "median_ms": 3.0866,
+        "p95_ms": 5.9463,
+        "requests": 48,
+        "seconds": 0.166
+      }
+    }
+  ],
+  "sessions": "e533cea48cf4800caf09f9cb10b32da6b5d9c7406940fc8d20aed08a2e7d15e2",
+  "sources": "27be74059069f716750a3025aded34c155697cf6aca9493883e8a44dbba5adbe"
+}

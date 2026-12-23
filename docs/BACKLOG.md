@@ -5,14 +5,26 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — train with the same facts and different targets.**
+- **NEXT — recognize a request independently from its support.**
+  [Closing memory](../experiments/BINDING.md#open-diagnosis-before-changing-admission)
+  left all 416 early public numbers. Opening it gained 11 hits
+  across six writers but added ten wrong and 13 unsupported
+  answers. Keep the evidence and calculation heads frozen.
+  Test a current-turn reader on matched requests and remarks,
+  with punctuation and position controls. Check whether the
+  112 premature first numbers without candidate traces can be
+  addressed at the same boundary.
+
+- **PARTIAL — train with the same facts and different targets.**
+  [Paired training](../experiments/BINDING.md) solved one of 12
+  fresh pair changes and none of eight word-only contrasts. Test
+  explicit inclusion versus exclusion of a named quantity next.
   The [three and four quantity screen](../experiments/TURN-OPERANDS.md#what-the-existing-training-examples-can-teach)
   found 98 distinct stories and no conflicting pair labels if
-  the reader ignores the request. Keep the authentic examples,
-  compare paired supervision against repeating one question,
-  hide the request and separately break word links. Hold out
-  writers with different people and objects, viable wrong
-  calculations, number echoes and unsupported cases.
+  the reader ignores the request. Full reached 15 hits versus
+  14 for repeating questions, two with hidden requests and
+  five without word links. Repeat on new creators and objects
+  before attributing any gain to pairing alone.
 
 - **PARTIAL — choose amounts independently of the operation.**
   [Crossing the questions](../experiments/TURN-OPERANDS.md#crossed-questions)

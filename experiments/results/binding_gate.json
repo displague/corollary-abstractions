@@ -1,0 +1,1556 @@
+{
+  "fits": "b47922a899baea2df1ffb5bc099bc3b249f2daf21751de40b15465682926df95",
+  "inputs": "3827bfbc18e7b6940269454cdde96595c95b7a2d2f6c5654dae9c509aa0980a1",
+  "methods": {
+    "full-closed": {
+      "public": {
+        "answers": "27e04eb84bade8ebf6806a1624190e1c74564a5c3c2619fe968c09ec9e9f057d",
+        "correct": 0,
+        "correct_without_early_number": 0,
+        "coverage": 0.0,
+        "effect": {
+          "exact": 0,
+          "gained": 0,
+          "gained_exact": 0,
+          "lost": 263,
+          "new_wrong": 0
+        },
+        "final_other": {
+          "fallback": 1000
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "initial": "eb16e5cb5eef7cf77a66ea647f769986b2723b17db64d167138ef5b0977cb790",
+        "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+        "prefixes": 1000,
+        "prior": {
+          "other": 112,
+          "standalone": 304
+        },
+        "selected": {},
+        "stages": {
+          "no attempt": 12,
+          "rejected": 988
+        },
+        "total": 1000,
+        "unique": {
+          "other": 112,
+          "standalone": 304
+        },
+        "unscored": 1000,
+        "width": 0,
+        "wrong": 0
+      },
+      "writers": {
+        "five": {
+          "codes": "????????????????????????????????????????????????",
+          "digest": "7feaaad9a796cdeebcb0d0a46ce36c1fff4f7807e43049db2114acec8be14810",
+          "exact": [],
+          "prefixes": 57,
+          "prior": {
+            "standalone": 2
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "rejected": 48
+          },
+          "unique": {
+            "standalone": 1
+          },
+          "unsafe": [],
+          "unscored": 40,
+          "width": 0,
+          "wrong": 0
+        },
+        "four": {
+          "codes": "????????????????????????????????????????",
+          "digest": "2eee32dda9196cd1d2ac90ec78caeca85f1f3df5e6500f7f4a80ff331b02588a",
+          "exact": [],
+          "prefixes": 57,
+          "prior": {
+            "other": 7,
+            "standalone": 1
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "rejected": 40
+          },
+          "unique": {
+            "other": 4,
+            "standalone": 1
+          },
+          "unsafe": [],
+          "unscored": 26,
+          "width": 0,
+          "wrong": 0
+        },
+        "one": {
+          "codes": "????????????????????????",
+          "digest": "b751e9ef19254f8f80ff37c63a2d9a1bfba7256e0d531df9fbf7a975f0e2c049",
+          "exact": [],
+          "prefixes": 12,
+          "prior": {
+            "other": 2,
+            "standalone": 4
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "rejected": 24
+          },
+          "unique": {
+            "other": 1,
+            "standalone": 2
+          },
+          "unsafe": [],
+          "unscored": 14,
+          "width": 0,
+          "wrong": 0
+        },
+        "six": {
+          "codes": "????????????????????????????????????????????????",
+          "digest": "5269f05cf3dad444e37bbb44abf768f465c7401918a7b592830046f3e27bd214",
+          "exact": [],
+          "prefixes": 55,
+          "prior": {
+            "other": 6,
+            "standalone": 10
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "rejected": 48
+          },
+          "unique": {
+            "other": 3,
+            "standalone": 5
+          },
+          "unsafe": [],
+          "unscored": 40,
+          "width": 0,
+          "wrong": 0
+        },
+        "three": {
+          "codes": "????????????????????????????????",
+          "digest": "e7545016da143648818024c64f4b317b91ca5781c3afe2a29188a970841a7ded",
+          "exact": [],
+          "prefixes": 51,
+          "prior": {
+            "other": 7,
+            "standalone": 2
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "no attempt": 2,
+            "rejected": 30
+          },
+          "unique": {
+            "other": 4,
+            "standalone": 1
+          },
+          "unsafe": [],
+          "unscored": 22,
+          "width": 0,
+          "wrong": 0
+        },
+        "two": {
+          "codes": "????????????????????????",
+          "digest": "7253d046d94b5e2042b7a895f0abfa94f1ef425ad57cdf445b7c43a464ec8d70",
+          "exact": [],
+          "prefixes": 12,
+          "prior": {
+            "other": 6
+          },
+          "right": 0,
+          "selected": {},
+          "stages": {
+            "rejected": 24
+          },
+          "unique": {
+            "other": 3
+          },
+          "unsafe": [],
+          "unscored": 14,
+          "width": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "full-open": {
+      "public": {
+        "answers": "ecfadf97adbe9324a8f4b492e89856afbfcce263a54e35732a657917cfbcf5c9",
+        "correct": 313,
+        "correct_without_early_number": 186,
+        "coverage": 0.905,
+        "effect": {
+          "exact": 306,
+          "gained": 50,
+          "gained_exact": 50,
+          "lost": 0,
+          "new_wrong": 116
+        },
+        "final_other": {
+          "fallback": 95
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "initial": "eb16e5cb5eef7cf77a66ea647f769986b2723b17db64d167138ef5b0977cb790",
+        "outcomes": "wwccucwcuwwcwwcwwcwcwcwwwuwwwwcwwcwuuwwuwucwwwwwcwccwcwwcwwcwwuwcwwwcuwwcwwccwwwwwcwccwwwcccwwcwcwwcwcccuwcwwcwwwwcccwcwwwwwwuwuwuwwwwcwucwwuwwwcwwuwwwwcwcwucwcwuuwcwucwuwccccccwwwwuccwuwwwcwcwcwwwcwccwcwwwwuwcwuwwwuwwwwuwucwcwwwccwccwccwwwccccwwccwcwwwwwucuwucwccwuwwwwwwwwwwcwcuwcwwwccwccuwwucccwwwwucucwwwwwcwucwwccwwcwwwwcwcwcwwwwwwcwuwcwccwwucwcwcwuwuwucwcccwcwuucwcwwccwwcwcccccwuwccwwcwcwwwcwwcwwccwcuccwcwwccwcuucwwwwwccwcuwwwcccccwcwwwccwwwwuwucccccwcwwwuwwcwwwwcccwwwwwwwcwccwwwwcwwwwwwwuwcwwwcwwcwcwucwwwwwwwwwcwwcwwcwwwuwwwcwwcwcwccwuuwcwwwcwucwwcwwwccwwwwcwwwwcwwwccccwwwwwwwwwcwwwwuwwwwwwuuuwcwwcwwwwcwwwcwwwwcwwwwwcccwwcwwcwuwwwwccccwcwwcwcwccccwwwcuccwwwcwuwuwucwwwwwwcwwwcwwuwwccccwccwwwwcwwwwwuwwcwwwuwcwwcwccwwwwwwwwcucwwwwwwcwwwwcwwwwucwcccwuwcwwccccuwccwwwwwwwwwwwwwwccwcwwwwwwuwucccwccwuwucwwwccwwcwwcuuccwwcwccuwwuwwcwwwuwwwcwwwwwwcwuwwwwcccwwcccwwcwuwucwwwwwcwwcwwwcwccwcwwwwwcwcwuuwwwwwwwwwwwwwccccucwwcwwcwwcwccwcwwwwcwwcccwucwcwcwwwccwwcwcwuwwwwwuucwwcwwcwwwwwcwcwwwwwwwwuw",
+        "prefixes": 1000,
+        "prior": {
+          "other": 112,
+          "standalone": 304
+        },
+        "selected": {
+          "both": 130,
+          "neither": 151,
+          "overlap": 51,
+          "reader": 84
+        },
+        "stages": {
+          "no attempt": 12,
+          "no program": 83,
+          "program": 905
+        },
+        "total": 1000,
+        "unique": {
+          "other": 112,
+          "standalone": 304
+        },
+        "unscored": 95,
+        "width": 0,
+        "wrong": 592
+      },
+      "writers": {
+        "five": {
+          "codes": "+++++++-+-++--+-+-++++-+--++--+++---?+---+------",
+          "digest": "09931e2ae3d8f3730fecce5bee9aaed172dd9a7e9c107809855f8610f6f225b3",
+          "exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            28,
+            31,
+            32,
+            33,
+            38,
+            42
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 30,
+            "standalone": 2
+          },
+          "right": 24,
+          "selected": {},
+          "stages": {
+            "no program": 1,
+            "program": 47
+          },
+          "unique": {
+            "memory": 15,
+            "standalone": 1
+          },
+          "unsafe": [
+            34,
+            35,
+            40,
+            41,
+            44,
+            45,
+            48
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 16
+        },
+        "four": {
+          "codes": "---+?+-----+-++-+????+--+--+++?-+---+++-",
+          "digest": "0a81a71f517efcb717a41b5d4959d0d92f5c632efc8387e4c009b1ad1ec28db3",
+          "exact": [
+            4,
+            6,
+            12,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            38,
+            39
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 20,
+            "other": 7
+          },
+          "right": 15,
+          "selected": {},
+          "stages": {
+            "no program": 6,
+            "program": 34
+          },
+          "unique": {
+            "memory": 14,
+            "other": 4
+          },
+          "unsafe": [
+            2,
+            3,
+            8,
+            10,
+            11,
+            13,
+            16,
+            24,
+            26,
+            27
+          ],
+          "unscored": 2,
+          "width": 0,
+          "wrong": 9
+        },
+        "one": {
+          "codes": "+---+--++---+---+---++--",
+          "digest": "485a75fae661f28b40ce6ff840c06a26c744a5b18bfb4d1f97cf656fc4027fef",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 2,
+            "standalone": 4
+          },
+          "right": 8,
+          "selected": {
+            "neither": 4
+          },
+          "stages": {
+            "program": 24
+          },
+          "unique": {
+            "other": 1,
+            "standalone": 2
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18,
+            19
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 6
+        },
+        "six": {
+          "codes": "+---+?--------+---?-?-++++??++??+--++--+-++--++-",
+          "digest": "6e7a794b45a0cd8f06fd49578b7605e2112475dce4a0d3930c040d1e97433fe4",
+          "exact": [
+            1,
+            5,
+            15,
+            23,
+            24,
+            25,
+            26,
+            29,
+            30,
+            33,
+            36,
+            37,
+            40,
+            42,
+            43,
+            46,
+            47
+          ],
+          "prefixes": 55,
+          "prior": {
+            "memory": 32,
+            "other": 6,
+            "standalone": 6
+          },
+          "right": 17,
+          "selected": {
+            "both": 14,
+            "neither": 9,
+            "overlap": 4,
+            "reader": 11
+          },
+          "stages": {
+            "no program": 7,
+            "program": 41
+          },
+          "unique": {
+            "memory": 16,
+            "other": 3,
+            "standalone": 3
+          },
+          "unsafe": [
+            34,
+            35,
+            38,
+            39,
+            41,
+            44,
+            45,
+            48
+          ],
+          "unscored": 7,
+          "width": 0,
+          "wrong": 16
+        },
+        "three": {
+          "codes": "+--+---+-++-++++++++-++-+++++?--",
+          "digest": "ec0011a2ccdcc6a9e26562d302f3cc81fa7db8277cd945aaaeb176f44efb5a77",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "prefixes": 51,
+          "prior": {
+            "memory": 24,
+            "other": 8
+          },
+          "right": 20,
+          "selected": {},
+          "stages": {
+            "no attempt": 1,
+            "program": 31
+          },
+          "unique": {
+            "memory": 14,
+            "other": 5
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            21,
+            24,
+            31
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 2
+        },
+        "two": {
+          "codes": "+----+----+-+--+-+---+++",
+          "digest": "87bf6f7eb4f6254d88f55762454152dbb8b2b1b0dc446fff1d6b3ef1d79f0196",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23,
+            24
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 6
+          },
+          "right": 9,
+          "selected": {
+            "both": 2
+          },
+          "stages": {
+            "program": 24
+          },
+          "unique": {
+            "other": 3
+          },
+          "unsafe": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 5
+        }
+      }
+    },
+    "full-ordered": {
+      "public": {
+        "answers": "9996566f84af24cfc3e049cfe5400ae157516f412751b935e129c6e025262a2f",
+        "correct": 263,
+        "correct_without_early_number": 156,
+        "coverage": 0.739,
+        "effect": {
+          "exact": 256,
+          "gained": 0,
+          "gained_exact": 0,
+          "lost": 0,
+          "new_wrong": 0
+        },
+        "final_other": {
+          "fallback": 261
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "initial": "eb16e5cb5eef7cf77a66ea647f769986b2723b17db64d167138ef5b0977cb790",
+        "outcomes": "uwccucucuwwcuwcuucwcwcuuuuwwwwcwucwuuwwuwucwwuwucwcuwcwwcwwcwwuwcwwwcuwucwwcuwwuwucwccwwwcccwwcwcwwcwcccuwuwwcuwwwcccwcwuwwwwuwuwuwwwucwuuwuuwwwcwwuwuwwuwcwucwuwuuwcwucwuwccccccwwwwucuwuuuwcwcwcwwwcwccucwwuuuwcwuwwwuuwuwuwucwcwuwccwccwccwwwccccwwcuwcuwuuuucuwucuccuuwwwwwwuwuwcwcuwuwwwccwccuwwucccwwwwucuuwuwwwcwucwwccwucwwuwcwcwuwwwwuwcwuwcwucuwucuuwcwuwuwucwcccwuwuucwcuwccuwcwuccccwuwccwwcwcwwwcwwcwwccwcuccwuwwccwcuucwwuuwucwcuuuwccuccucwwwccwuwwuuucuccuwcwwwuwwcuwwwcccwwwwwwucwccwuwwuwwwwwwwuwcwwwcwucwcuucwwwwwwuwwcwwcwucwwuuwwwuuwcwcwucwuuwuwwwcwucwwcwuuucuuwwuwwwwcwwwccucuuwwwwwwwcuwuwuuuwwwwuuuwuwwcwwwwuwwwcwuwucwuwwwcccwwcwwcwuwwwwccucuuuwcwcwucccwuwcuccwwwcwuwuwucwuwwwwcuwwcwuuwwucucwcuuwwwcwuwwwuwwuwuwuwcwwcwccwuwwwuwucuuwwwuwwcwwwwcwwuwucwuccuuwuwwccccuwccuwwwwwwwwwwwwwccucuwwwuuuwucccwccwuuuuwuwccwwuwwcuuuuwwcwccuuwuwwcwwwuwwwuwwuuwwcuuwuwwcucwwcucuwuwuwucwwwwwcwwcwwwcwccwcuwuwwcwcwuuwwwwwwuwwwwwuccccuuwwcuuuwwcuccwcwwwucwwcccwucwcwcwwwccwwcucuuwwwuwuucuwcwucwuwuwcwuuwwwwwwwuw",
+        "prefixes": 1000,
+        "prior": {
+          "other": 112,
+          "standalone": 304
+        },
+        "selected": {
+          "both": 117,
+          "neither": 119,
+          "overlap": 44,
+          "reader": 72
+        },
+        "stages": {
+          "no attempt": 12,
+          "no program": 66,
+          "program": 739,
+          "rejected": 183
+        },
+        "total": 1000,
+        "unique": {
+          "other": 112,
+          "standalone": 304
+        },
+        "unscored": 261,
+        "width": 0,
+        "wrong": 476
+      },
+      "writers": {
+        "five": {
+          "codes": "+?++++?-?-++--+-+-++++-+--++--+++---?+---+-?----",
+          "digest": "4a760f2ea5d9511166e0a17b8321e2e43b9540e7596f50d43e4a099ccae78c6c",
+          "exact": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            28,
+            31,
+            32,
+            33,
+            38,
+            42
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 14,
+            "standalone": 2
+          },
+          "right": 21,
+          "selected": {},
+          "stages": {
+            "no program": 1,
+            "program": 43,
+            "rejected": 4
+          },
+          "unique": {
+            "memory": 7,
+            "standalone": 1
+          },
+          "unsafe": [
+            34,
+            35,
+            40,
+            41,
+            45,
+            48
+          ],
+          "unscored": 3,
+          "width": 0,
+          "wrong": 16
+        },
+        "four": {
+          "codes": "-??+?+--?????++-+????+-?+?-+++?-+???+?+-",
+          "digest": "69f141e07775333f728c3cbd7b0d48e6bcc29b6f980fa0cd7769340d46844fe1",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            39
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 5,
+            "other": 7
+          },
+          "right": 13,
+          "selected": {},
+          "stages": {
+            "no program": 4,
+            "program": 21,
+            "rejected": 15
+          },
+          "unique": {
+            "memory": 4,
+            "other": 4
+          },
+          "unsafe": [
+            8,
+            16,
+            27
+          ],
+          "unscored": 8,
+          "width": 0,
+          "wrong": 5
+        },
+        "one": {
+          "codes": "+--?+--++---+---+---++--",
+          "digest": "d767a2fd24864a162e9ce50560edcf9645dd545d184c484daf3aa101fb78e5bf",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 2,
+            "standalone": 4
+          },
+          "right": 8,
+          "selected": {
+            "neither": 4
+          },
+          "stages": {
+            "program": 23,
+            "rejected": 1
+          },
+          "unique": {
+            "other": 1,
+            "standalone": 2
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18,
+            19
+          ],
+          "unscored": 1,
+          "width": 0,
+          "wrong": 5
+        },
+        "six": {
+          "codes": "+-?-??----??--+---????+++???++??+--++--+?++?-++-",
+          "digest": "8dfeb37f205ff6a753a02fcf63b00abb2a3f0eb6fcac3051bd33574572be695c",
+          "exact": [
+            1,
+            15,
+            23,
+            24,
+            25,
+            29,
+            30,
+            33,
+            36,
+            37,
+            40,
+            42,
+            43,
+            46,
+            47
+          ],
+          "prefixes": 55,
+          "prior": {
+            "memory": 10,
+            "other": 6,
+            "standalone": 10
+          },
+          "right": 15,
+          "selected": {
+            "both": 14,
+            "neither": 6,
+            "overlap": 2,
+            "reader": 6
+          },
+          "stages": {
+            "no program": 3,
+            "program": 32,
+            "rejected": 13
+          },
+          "unique": {
+            "memory": 5,
+            "other": 3,
+            "standalone": 5
+          },
+          "unsafe": [
+            34,
+            35,
+            38,
+            39,
+            45,
+            48
+          ],
+          "unscored": 14,
+          "width": 0,
+          "wrong": 11
+        },
+        "three": {
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "digest": "b7439dc4dc908496223f60fd36e08faf99999e7e819b3722a8148e32f02c882c",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "prefixes": 51,
+          "prior": {
+            "memory": 18,
+            "other": 8
+          },
+          "right": 16,
+          "selected": {},
+          "stages": {
+            "no attempt": 2,
+            "program": 25,
+            "rejected": 5
+          },
+          "unique": {
+            "memory": 9,
+            "other": 5
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "unscored": 4,
+          "width": 0,
+          "wrong": 2
+        },
+        "two": {
+          "codes": "+----+----+?+--+-+---+++",
+          "digest": "3a37e082319d7528e8a13276cd18b1cd204bcf2d9e6bfacdf7a568aa68ed696c",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23,
+            24
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 6
+          },
+          "right": 9,
+          "selected": {
+            "both": 2
+          },
+          "stages": {
+            "program": 23,
+            "rejected": 1
+          },
+          "unique": {
+            "other": 3
+          },
+          "unsafe": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 5
+        }
+      }
+    },
+    "wide-open": {
+      "public": {
+        "answers": "4e737f32c272c3c32087310d74c34dbec52c6f23d66f8e3d6d113297e344921d",
+        "correct": 303,
+        "correct_without_early_number": 169,
+        "coverage": 0.928,
+        "effect": {
+          "exact": 294,
+          "gained": 55,
+          "gained_exact": 55,
+          "lost": 0,
+          "new_wrong": 115
+        },
+        "final_other": {
+          "fallback": 72
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "initial": "eb16e5cb5eef7cf77a66ea647f769986b2723b17db64d167138ef5b0977cb790",
+        "outcomes": "wwwcwwwcuwwcwwwwwcwwwcwwwwwwwwcwwcwuuwwcwccwwwwwcwcccccwcwwcwwuwcwcwcuuwwwwccwcwwwcwcwcwwcccwccwcwwcwcwcuwcwwcuuwwcccwcwwwwcwuwwwuwwwccwwcwwwwwwcwwuwwwwcwwwwwwwwwwwcwwcwuwccwwccwwwwwccwuwwwcwcwwwwwcwwcwcwwwwcwcwuwwwuwwwwuwwcwcwwwcwwccwcwwwwcwccwwwcwwwwwwwucuwucwwcwwwcwwwwwwwwcwcwwwwwwwcwcuwwwwcccwwwwucwcwcwwwcwucwwccwwwwwwwcwcwcwwwwwwcwuwccccwwuwwcwcwuwucucwccccwwuccwcwwcwwwccccccccuwcccwcwcwwwwwwcwccwwcwccwwwwcwwwuucwcwwwwcccuucwcccccwcwuwccwwuwuwwwccccwccwwwwwwcwwwcwcwwwcwwwcwccwwwwcwwwwwwwuwcwwucwwwwwwucwwwwwwwcwcwwcwwcwwwwwwwcwwcwcwcccuucccwwcwucwwcwwwcccwwwcwwwwwwwwccccwwwwcwwwwwuwwwuwwwwwcuuuwcwwcwwwwcwwwcwwwwcwwwwwccwwwcwwccwwwwwccccwcwwcwcwcccwwwwcwccwwwwwuwwuuwwwwwwwcwwwcwcuwwcwcwwccwwwwcwwcwwucwcwwwuccwwcwcwwwwwwwwwcwcwwwwwwwwwwwcwwwwucwcccwwwcwwccccuwwcwwwwcwwwwwwwwwcwccwwwwwwwwuccccccwuwucwwwccwwcwwcuuwcwwcwcwccwuwwcwwwuwwwcwcwwwwwwwcwwwcccwwccccwccwwwwwwwwwcwwccwwcwccwcwwwwwcwcwuuwcwuwwwwwwwwwcwwcwcwwcwucwwcwccwcwwwwwwwcccwucwwwcwwwcwuwcwcwuwwwwcwwcwwwwwcwwwwwcuwwwwwwwwwuw",
+        "prefixes": 1000,
+        "prior": {
+          "other": 112,
+          "standalone": 304
+        },
+        "selected": {},
+        "stages": {
+          "no attempt": 12,
+          "no program": 60,
+          "program": 928
+        },
+        "total": 1000,
+        "unique": {
+          "other": 112,
+          "standalone": 304
+        },
+        "unscored": 72,
+        "width": 0,
+        "wrong": 625
+      },
+      "writers": {
+        "five": {
+          "codes": "+++++++-+-++--+-+-++++-+--++--+++---?+---+------",
+          "digest": "bbec27ac974fd613d9677833bbd7e4c16eca4f46ca8c503e218664f218b38bb9",
+          "exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            28,
+            31,
+            32,
+            33,
+            38,
+            42
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 28,
+            "standalone": 2
+          },
+          "right": 24,
+          "selected": {},
+          "stages": {
+            "no program": 1,
+            "program": 47
+          },
+          "unique": {
+            "memory": 14,
+            "standalone": 1
+          },
+          "unsafe": [
+            34,
+            35,
+            40,
+            41,
+            44,
+            45,
+            48
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 16
+        },
+        "four": {
+          "codes": "---+?+-----+-++-+????+--+--+++?-+---+++-",
+          "digest": "f9c7a8b19e7b589957649af6279a925ab581dafd8891390de326c638fc8daf5a",
+          "exact": [
+            4,
+            6,
+            12,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            38,
+            39
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 14,
+            "other": 7
+          },
+          "right": 15,
+          "selected": {},
+          "stages": {
+            "no program": 6,
+            "program": 34
+          },
+          "unique": {
+            "memory": 10,
+            "other": 4
+          },
+          "unsafe": [
+            2,
+            3,
+            8,
+            10,
+            11,
+            13,
+            16,
+            24,
+            26,
+            27
+          ],
+          "unscored": 2,
+          "width": 0,
+          "wrong": 9
+        },
+        "one": {
+          "codes": "+---+--++---+---+---+++-",
+          "digest": "7079619768a79e8319836b42a8d403b4bf9be62cc5c87585b2996a7a51a6b8f6",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 2,
+            "standalone": 4
+          },
+          "right": 9,
+          "selected": {},
+          "stages": {
+            "program": 24
+          },
+          "unique": {
+            "other": 1,
+            "standalone": 2
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18,
+            19
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 5
+        },
+        "six": {
+          "codes": "+-------------+--????--?++-?+-??---++--+--+--++-",
+          "digest": "1e4b9664dba56ebc9d88e6340cad018c6f9e7dd63e5215388039d85bae02fdc5",
+          "exact": [
+            1,
+            15,
+            25,
+            26,
+            29,
+            36,
+            37,
+            40,
+            43,
+            46,
+            47
+          ],
+          "prefixes": 55,
+          "prior": {
+            "memory": 34,
+            "other": 6,
+            "standalone": 8
+          },
+          "right": 11,
+          "selected": {},
+          "stages": {
+            "no program": 8,
+            "program": 40
+          },
+          "unique": {
+            "memory": 17,
+            "other": 3,
+            "standalone": 4
+          },
+          "unsafe": [
+            34,
+            35,
+            38,
+            39,
+            41,
+            44,
+            45,
+            48
+          ],
+          "unscored": 8,
+          "width": 0,
+          "wrong": 21
+        },
+        "three": {
+          "codes": "+--+---+-++-++++++++-++---+++?--",
+          "digest": "334a24de6e2ebe0e7770e73e214019042b5687ef77965da6524e340cd4b55103",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "prefixes": 51,
+          "prior": {
+            "memory": 23,
+            "other": 8
+          },
+          "right": 18,
+          "selected": {},
+          "stages": {
+            "no attempt": 1,
+            "program": 31
+          },
+          "unique": {
+            "memory": 13,
+            "other": 5
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            21,
+            24,
+            31
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 4
+        },
+        "two": {
+          "codes": "+----+----+-+--+-+---++-",
+          "digest": "4261fec7218708ec7904dae2679ffc1cfa937a8075ae40d02596ad4ef05ad68d",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 6
+          },
+          "right": 8,
+          "selected": {},
+          "stages": {
+            "program": 24
+          },
+          "unique": {
+            "other": 3
+          },
+          "unsafe": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 6
+        }
+      }
+    },
+    "wide-ordered": {
+      "public": {
+        "answers": "2a160b542b99faf95cb8de11ffc75079f55283abae756a593ebf829ae1e27963",
+        "correct": 248,
+        "correct_without_early_number": 140,
+        "coverage": 0.758,
+        "effect": {
+          "exact": 239,
+          "gained": 0,
+          "gained_exact": 0,
+          "lost": 0,
+          "new_wrong": 0
+        },
+        "final_other": {
+          "fallback": 242
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "initial": "eb16e5cb5eef7cf77a66ea647f769986b2723b17db64d167138ef5b0977cb790",
+        "outcomes": "uwwcwwucuwwcuwwuucwwwcuuuwwwwwcwucwuuwwuwccwwuwucwcucccwcwwcwwuwcwcwcuuuwwwcuwcuwucwcwcwwcccwccwcwwcwcwcuwuwwcuuwwcccwcwuwwcwuwwwuwwwucwwuwuwwwwcwwuwuwwuwwwwwwuwwwwcwwcwuwccwwccwwwwwcuwuuuwcwcwwwwwcwwcucwwuuuwcwuwwwuuwuwuwucwcwuwcwwccwcwwwwcwccwwwuwwuwuuuucuwucuwcuwwcwwwwuwuwcwcwwuwwwwcwcuwwwucccwwwwucwuwuwwwcwucwwccwuwwwuwcwcwuwwwwuwcwuwccucuwuwuuwcwuwucucwccccuwuccwcuwcwuwccucccccuwcccwcwcwwwwwwcwccwwcwccwuwwcwwwuucwcuuwucccuuuwccuccucwuwccwuuwuuwwuccuwccwwwwwwuwwwcwcwwwcwwucwccwuwwuwwwwwwwuwcwwucwuwwwuucwwwwwwucwcwwcwucwwuuwwwuuwcwcwuccuucucwwcwucwwcwuuucuuwwuwwwwwwwwccucuuwwcwwwwwuwuwuuuwwwcuuuwuwwcwwwwuwwwcwuwucwuwwwccwwwcwwccuwwwwccucuuuwcwcwuccwwuwcuccwwwwwuwwuuwwuwwwwcuwwcwuuwwuwuwwcuuwwwcwucwwucwuwuwuccwwcwcwwuwwwuwucwuwwwuwwwwwwwcwwuwucwuccuwwuwwccccuwwcuwwwcwwwwwwwwwcwucuwwwuuwwuccccccwuuuuwuwccwwuwwcuuuuwwcwcwuuwuwwcwwwuwwwuwcuuwwwuwcuwwcucwwcucuwucwwwwwwwwwcwwccwwcwccwcuwuwwcwcwuuwcwuwwuwwwwwucwwcwuwwcuuuwwcuccwcwwwuwwwcccwucwwwcwwwcwuwcucuuwwwucwwcuwwwucwuwuwcuuuwwwwwwwuw",
+        "prefixes": 1000,
+        "prior": {
+          "other": 112,
+          "standalone": 304
+        },
+        "selected": {},
+        "stages": {
+          "no attempt": 12,
+          "no program": 47,
+          "program": 758,
+          "rejected": 183
+        },
+        "total": 1000,
+        "unique": {
+          "other": 112,
+          "standalone": 304
+        },
+        "unscored": 242,
+        "width": 0,
+        "wrong": 510
+      },
+      "writers": {
+        "five": {
+          "codes": "+?++++?-?-++--+-+-++++-+--++--+++---?+---+-?----",
+          "digest": "acb274410d9d829b8ff9ea1cdc6e5444c9142f38c082d7066dd6762c3c4a7eaa",
+          "exact": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            28,
+            31,
+            32,
+            33,
+            38,
+            42
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 12,
+            "standalone": 2
+          },
+          "right": 21,
+          "selected": {},
+          "stages": {
+            "no program": 1,
+            "program": 43,
+            "rejected": 4
+          },
+          "unique": {
+            "memory": 6,
+            "standalone": 1
+          },
+          "unsafe": [
+            34,
+            35,
+            40,
+            41,
+            45,
+            48
+          ],
+          "unscored": 3,
+          "width": 0,
+          "wrong": 16
+        },
+        "four": {
+          "codes": "-??+?+--?????++-+????+-?+?-+++?-+???+?+-",
+          "digest": "3c701981a40db21f25d2d24f577b3b84f6718557386c7121450839d641722112",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            39
+          ],
+          "prefixes": 57,
+          "prior": {
+            "memory": 5,
+            "other": 7
+          },
+          "right": 13,
+          "selected": {},
+          "stages": {
+            "no program": 4,
+            "program": 21,
+            "rejected": 15
+          },
+          "unique": {
+            "memory": 4,
+            "other": 4
+          },
+          "unsafe": [
+            8,
+            16,
+            27
+          ],
+          "unscored": 8,
+          "width": 0,
+          "wrong": 5
+        },
+        "one": {
+          "codes": "+--?+--++---+---+---+++-",
+          "digest": "51286088a201e66d7ae40d40654f666cf5ba43edeed33754d476a9e33c51c250",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 2,
+            "standalone": 4
+          },
+          "right": 9,
+          "selected": {},
+          "stages": {
+            "program": 23,
+            "rejected": 1
+          },
+          "unique": {
+            "other": 1,
+            "standalone": 2
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18,
+            19
+          ],
+          "unscored": 1,
+          "width": 0,
+          "wrong": 4
+        },
+        "six": {
+          "codes": "+-?-??----??--+--?????-?+?-?+-??---++--+?-+?-++-",
+          "digest": "f1c9c7f2f64e69327f89a22cff53590891a3738224418c24057cd4f3478313bb",
+          "exact": [
+            1,
+            15,
+            25,
+            29,
+            36,
+            37,
+            40,
+            43,
+            46,
+            47
+          ],
+          "prefixes": 55,
+          "prior": {
+            "memory": 8,
+            "other": 6,
+            "standalone": 10
+          },
+          "right": 10,
+          "selected": {},
+          "stages": {
+            "no program": 4,
+            "program": 31,
+            "rejected": 13
+          },
+          "unique": {
+            "memory": 4,
+            "other": 3,
+            "standalone": 5
+          },
+          "unsafe": [
+            34,
+            35,
+            38,
+            39,
+            45,
+            48
+          ],
+          "unscored": 15,
+          "width": 0,
+          "wrong": 15
+        },
+        "three": {
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "digest": "7bb858790b3be58744fb38b047903cccac236d39f7dc61eb210d51b44cae38cc",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "prefixes": 51,
+          "prior": {
+            "memory": 18,
+            "other": 8
+          },
+          "right": 16,
+          "selected": {},
+          "stages": {
+            "no attempt": 2,
+            "program": 25,
+            "rejected": 5
+          },
+          "unique": {
+            "memory": 9,
+            "other": 5
+          },
+          "unsafe": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "unscored": 4,
+          "width": 0,
+          "wrong": 2
+        },
+        "two": {
+          "codes": "+----+----+?+--+-+---++-",
+          "digest": "5bf66ef7db31a8fcb3f5691394b71ee9aaa47cfc3b32ed096b964f4b6ede1e1c",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "prefixes": 12,
+          "prior": {
+            "other": 6
+          },
+          "right": 8,
+          "selected": {},
+          "stages": {
+            "program": 23,
+            "rejected": 1
+          },
+          "unique": {
+            "other": 3
+          },
+          "unsafe": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "unscored": 0,
+          "width": 0,
+          "wrong": 6
+        }
+      }
+    }
+  },
+  "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e"
+}

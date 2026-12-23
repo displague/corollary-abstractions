@@ -1,6 +1,6 @@
 # 0140 • Learn which earlier quantities the question selects
 
-**Status** Proposed for offline comparison. Follows [0139](0139-turn-programs.md).
+**Status** Accepted for offline comparisons only. Follows [0139](0139-turn-programs.md).
 
 ## Problem
 
@@ -34,3 +34,13 @@ vote. Unsupported requests can still produce valid calculations.
 Keep evidence for rejected plans as well as answers. Test exact
 roles, competing speakers, unrelated remarks, questions on the same
 facts and missing quantities after freezing all conditions.
+
+## Outcome
+
+On [independent conversations](../../experiments/BINDING.md#sixth-writer)
+the reader improved from 10 to 15 exact answers out of 40.
+Qwen instructed to wait got 24 after review. Full solved only
+one of 12 actual pair changes. [Batched Rust](../../experiments/BINDING-NATIVE.md)
+saved 21.7% across 288 sessions with identical decisions. Keep the
+kernel qualified for this experimental interface. Retain earlier
+models, default chat, corrected requests and release gates.

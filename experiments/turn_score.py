@@ -145,6 +145,22 @@ def anonymous(data, shared, numeric, wait):
     return [dict(id=old.code(s), answer=s) for s in sorted(all_replies, key=old.code)]
 
 
+def references(result, shared, numeric, wait, histories, expected, review):
+    ref = grade.REFERENCE
+    for name, record, prompt in (("shared", shared, ref.FORMAT), ("numeric", numeric, ref.NUMERIC),
+                                 ("wait", wait, PROMPT)):
+        system = record["system"]
+        if (any(type(record[k]) is not int or record[k] <= 0 for k in ("setup_ns", "gpu_peak_allocated"))
+                or record["instruction"] != prompt or record["files"]["model.safetensors"] != ref.FILE
+                or system["revision"] != ref.REV or system["mode"] != "greedy" or system["cap"] != ref.CAP
+                or system["dtype"] != "float16"):
+            raise ValueError("Wrong reference")
+        rows = record["records"]
+        values = prior.score(name, rows, histories, expected, review, reference=True)
+        result[name] = dict(**summarize(values, rows, ref.decode),
+                            **{k: v for k, v in record.items() if k != "records"})
+
+
 def run(data, shared, numeric, wait):
     histories = capture.histories()
     if (data["inputs"] != capture.INPUT or data["fits"] != reader.PIN
@@ -163,19 +179,7 @@ def run(data, shared, numeric, wait):
         raise ValueError("Duplicate reply ID or invalid timing")
     result = dict(ordered=ORDERED, supplement=SUPPLEMENT, keys=KEY, review=REVIEW, distinct=len(review),
                   **{k: v for k, v in data.items() if k != "runs"})
-    ref = grade.REFERENCE
-    for name, record, prompt in (("shared", shared, ref.FORMAT), ("numeric", numeric, ref.NUMERIC),
-                                 ("wait", wait, PROMPT)):
-        system = record["system"]
-        if (any(type(record[k]) is not int or record[k] <= 0 for k in ("setup_ns", "gpu_peak_allocated"))
-                or record["instruction"] != prompt or record["files"]["model.safetensors"] != ref.FILE
-                or system["revision"] != ref.REV or system["mode"] != "greedy" or system["cap"] != ref.CAP
-                or system["dtype"] != "float16"):
-            raise ValueError("Wrong reference")
-        rows = record["records"]
-        values = prior.score(name, rows, histories, expected, review, reference=True)
-        result[name] = dict(**summarize(values, rows, ref.decode),
-                            **{k: v for k, v in record.items() if k != "records"})
+    references(result, shared, numeric, wait, histories, expected, review)
     for mode, arms in data["runs"].items():
         store = result[mode] = {}
         removed = mode == "removed"

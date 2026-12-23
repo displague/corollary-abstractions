@@ -53,7 +53,8 @@ def labels(histories, keys):
     return keys
 
 
-def decisions(rows, histories, expected, instrumented):
+def decisions(rows, histories, expected, instrumented, *, candidates=None):
+    candidates = candidates or trial.chat.study.observations
     result = Counter()
     steps = []
     for i, (row, lines, label) in enumerate(zip(rows, histories, expected, strict=True), 1):
@@ -63,7 +64,7 @@ def decisions(rows, histories, expected, instrumented):
             if event:
                 if not instrumented or type(event["allowed"]) is not bool:
                     raise ValueError("Invalid decision")
-                options = list(trial.chat.study.observations(lines[:j], raw))
+                options = list(candidates(lines[:j], raw))
                 if not options or event["stage"] not in {"rejected", "excluded amount", "program", "no program"}:
                     raise ValueError("Invalid attempt")
                 best = trial.chat.choose(options, reader.fit.tokens(raw))
@@ -77,7 +78,7 @@ def decisions(rows, histories, expected, instrumented):
                     raise ValueError("Inconsistent memory program")
         trace = row["traces"][-1] or {}
         event = row["decisions"][-1]
-        options = list(trial.chat.study.observations(lines[:-1], lines[-1]))
+        options = list(candidates(lines[:-1], lines[-1]))
         chosen = len(lines)-1-event["distance"] if event else None
         status = (event["stage"] if event else "unobserved" if not instrumented else
                   "preempted" if options else "no source")
@@ -91,7 +92,7 @@ def decisions(rows, histories, expected, instrumented):
     return dict(stages=dict(result), rows=steps)
 
 
-def score(name, rows, histories, expected, review, *, removed=False, reference=False):
+def score(name, rows, histories, expected, review, *, removed=False, reference=False, candidates=None):
     for row, lines in zip(rows, histories, strict=True):
         if (row["input"] != capture.reference.digest(lines) or len(row["replies"]) != len(lines)
                 or not all(isinstance(s, str) for s in row["replies"])
@@ -128,7 +129,7 @@ def score(name, rows, histories, expected, review, *, removed=False, reference=F
         result["evidence"] = evidence(rows, histories, expected)
         if not removed:
             observed = name not in ("plain", "sum", "frozen", "earlier_linked")
-            result["decisions"] = decisions(rows, histories, expected, observed)
+            result["decisions"] = decisions(rows, histories, expected, observed, candidates=candidates)
     return result
 
 

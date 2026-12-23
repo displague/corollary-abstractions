@@ -22,17 +22,17 @@ def script_factory(candidate=None):
     return reader.factory(candidate)
 
 
-def scripts(method, reference):
+def scripts(method, reference, *, factory=script_factory):
     suite = old.loss.whole_chat
-    scores, replies = old.ROLE._scripts(script_factory, method, suite)
+    scores, replies = old.ROLE._scripts(factory, method, suite)
     changed = [dict(script=case.name, turn=i, frozen=a, current=b)
                for case, left, right in zip(suite.CASES, reference, replies, strict=True)
                for i, (a, b) in enumerate(zip(left, right, strict=True), 1) if a != b]
     return dict(scores=scores, changed=changed)
 
 
-def measure(method, cases, labels):
-    instance = reader.factory(method)
+def measure(method, cases, labels, *, factory=None):
+    instance = (factory or reader.factory)(method)
     rows = [trial.session(instance, lines) for lines in cases]
     earlier = [[i, j] for i, row in enumerate(rows, 1) for j, text in enumerate(row["replies"][:-1], 1)
                if isinstance(old.loss.public_chat.extract(text), Fraction)]

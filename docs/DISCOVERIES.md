@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A repeated quantity can mark an exclusion
+
+On the [sixth writer](../experiments/BINDING.md#sixth-writer),
+asking for runners outside a wave identified by a number changed
+which quantity to leave out. The reader used the same two amounts
+both times. It did switch correctly for two kiln rental rates.
+Before arithmetic, the learned selector beat local word overlap
+189 to 161 on 352 public requests, but missed 44 of the spelling
+control's successes. Do not infer the role of a repeated amount
+from identity alone.
+
 ## December 23, 2026 UTC — A plausible distractor may require no question
 
 [All 98 screened word problems](../experiments/TURN-OPERANDS.md)

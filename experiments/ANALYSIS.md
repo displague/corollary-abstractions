@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[Choosing a pair](BINDING.md) gained 54 and lost 39 split SVAMP
+answers, net 263/1,000 versus 441 for numeric Qwen. On 48 blind
+histories full reached 15/40 supported answers, six unsafe and
+26 premature numbers versus 24, eight and 12 for Qwen instructed
+to wait after review. Only one of 12 pair changes succeeded.
+[Rust scoring](BINDING-NATIVE.md) saved 21.7% over six passes.
+Opening memory increased both hits and errors. Closing it left
+all 416 premature public numbers. No default change.
+
 [Which amounts?](TURN-OPERANDS.md) On the wider reader's 336
 certified executions with three or four source quantities, 109
 were exact, 109 used the wrong pair alone, 43 used the wrong

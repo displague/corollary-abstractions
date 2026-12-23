@@ -171,14 +171,20 @@ executions with three or four amounts. On 56 crossed comparisons
 changing just the pair, the frozen reader solved four. No training
 story in the corresponding 98-row MAWPS screen varied the request.
 
-**Next, train for changes to the requested quantities.** Vary
-the requested people, actions and objects independently of the
-operation on the same three or four quantities. Include unsupported
-questions with legal distractor calculations and number echoes.
-Check whether a calculation was requested on each turn, including
-the first. Preserve the earlier arithmetic control and give the
-reference an explicit instruction to wait before the next trial.
-Measure every answer, address, unsupported number and timing.
+**PARTIAL — vary the requested quantities at fixed operation.**
+[Pair ranking](adr/0140-binding-quantities.md) reached 263/1,000
+on split SVAMP and 15/40 supported answers against 24 for Qwen
+asked to wait. Only one of 12 quantity changes worked. The Rust
+batch saved 21.7% on complete sessions. Keep it experimental.
+
+**Next, decide when to answer.** Distinguish a request for a
+calculation from sufficient evidence for it. Test current messages
+before either standalone or memory arithmetic, retaining facts for
+later use. Vary punctuation, quotation and turn order. Include
+genuine earlier questions and final remarks. Preserve all other
+tools. Measure supported answers lost, premature numbers avoided,
+unsupported answers, coverage and whole-session time against the
+same references before revisiting operand exclusions and roles.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

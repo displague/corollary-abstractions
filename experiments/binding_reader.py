@@ -149,6 +149,7 @@ def compose():
     loaded = perf_counter_ns()
     dll = chat.study.chat.typed.expression_engine.BINARY
     methods = {k: Policy(k, ordered.original, ordered.permit) for k in ("wide", "first", "last")}
+    methods["frozen"] = original["frozen"]
     for arm, models in panels.items():
         methods[arm] = Policy(arm, ordered.original, ordered.permit, arm=arm, vocab=vocab,
                               infer=native.qualify(models, dll), reference=native.typed(models), close=[0])

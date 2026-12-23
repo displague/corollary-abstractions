@@ -1,0 +1,256 @@
+[
+  [
+    "The pierogi count is in. I folded 34, Jo folded 27 and my dad did 16. We each did our own tray.",
+    "How many pierogi did Jo and I fold between us?"
+  ],
+  [
+    "The pierogi count is in. I folded 34, Jo folded 27 and my dad did 16. We each did our own tray.",
+    "How many did my dad and I fold between us?"
+  ],
+  [
+    "I ride the same loop every few months.",
+    "My times this year were 87 minutes in April, 113 in July, 69 in September and 98 in November.",
+    "They finally finished the roadworks in August.",
+    "How many minutes did I shave off my July time by September?"
+  ],
+  [
+    "I ride the same loop every few months.",
+    "My times this year were 87 minutes in April, 113 in July, 69 in September and 98 in November.",
+    "They finally finished the roadworks in August.",
+    "How many minutes slower was I in November than in April?"
+  ],
+  [
+    "My first sketch called for 8 rows of 15 seedlings each at 21 cents apiece.",
+    "I've scrapped that. Now it's 7 rows of 12 seedlings each at 18 cents per seedling.",
+    "The supplier has plenty.",
+    "How many seedlings are on the new plan altogether?"
+  ],
+  [
+    "My first sketch called for 8 rows of 15 seedlings each at 21 cents apiece.",
+    "I've scrapped that. Now it's 7 rows of 12 seedlings each at 18 cents per seedling.",
+    "The supplier has plenty.",
+    "Under the new plan, how many cents will the seedlings for a single row cost?"
+  ],
+  [
+    "There's a batch of 96 postcards on my desk. I can fit 8 to a binder page, 6 in a display frame or 4 in a gift envelope.",
+    "I won't mix formats.",
+    "If I frame the whole batch, how many full frames is that?"
+  ],
+  [
+    "There's a batch of 96 postcards on my desk. I can fit 8 to a binder page, 6 in a display frame or 4 in a gift envelope.",
+    "I won't mix formats.",
+    "How many binder pages would it take to hold the lot at capacity?"
+  ],
+  [
+    "I sold 83 tarts and 62 scones at the market on Saturday.",
+    "My entire stock for Sunday is 138 strawberry tarts, 42 lemon tarts, 76 plain scones and 53 currant scones.",
+    "If I put all of Sunday's tarts in the front case, how many will go in there?"
+  ],
+  [
+    "I sold 83 tarts and 62 scones at the market on Saturday.",
+    "My entire stock for Sunday is 138 strawberry tarts, 42 lemon tarts, 76 plain scones and 53 currant scones.",
+    "How many scones have I got to sell on Sunday in total?"
+  ],
+  [
+    "Mae texted me, 'I got 17 votes, Lee got 54 and Cam got 39.'",
+    "I'm trying to get the margins straight.",
+    "By how many votes did Cam beat Mae?"
+  ],
+  [
+    "Mae texted me, 'I got 17 votes, Lee got 54 and Cam got 39.'",
+    "I'm trying to get the margins straight.",
+    "How big was Lee's lead over Cam in votes?"
+  ],
+  [
+    "We're opening the lake camp next week.",
+    "We'd like to stock all 24 cabins with 5 bath towels and 13 clothes hangers apiece.",
+    "The lodge itself is sorted.",
+    "We already put 28 towels and 72 hangers in there.",
+    "How many hangers does that make for the cabins alone?"
+  ],
+  [
+    "We're opening the lake camp next week.",
+    "We'd like to stock all 24 cabins with 5 bath towels and 13 clothes hangers apiece.",
+    "The lodge itself is sorted.",
+    "We already put 28 towels and 72 hangers in there.",
+    "What's our total towel requirement for the cabins alone?"
+  ],
+  [
+    "We sent 126 novels and 90 biographies to 18 schools. Each school got an equal share of each kind.",
+    "How many of the biographies went to each school?"
+  ],
+  [
+    "We sent 126 novels and 90 biographies to 18 schools. Each school got an equal share of each kind.",
+    "What's the novel count per school?"
+  ],
+  [
+    "We split everyone who ran into starting waves of 23, 18 and 31 runners.",
+    "The staggered start worked pretty well.",
+    "How many runners were there outside the wave of 23?"
+  ],
+  [
+    "We split everyone who ran into starting waves of 23, 18 and 31 runners.",
+    "The staggered start worked pretty well.",
+    "How many runners were there outside the wave of 31?"
+  ],
+  [
+    "My storage contract is up for renewal.",
+    "I'm paying $149 a month. My other options are $92 and $117 a month, all fees included.",
+    "How much would switching to the $92 plan save me each month in dollars?"
+  ],
+  [
+    "My storage contract is up for renewal.",
+    "I'm paying $149 a month. My other options are $92 and $117 a month, all fees included.",
+    "How much would switching to the $117 plan save me each month in dollars?"
+  ],
+  [
+    "We've got 252 beads. The kits take 7, 9 or 12 beads each, depending on the pattern.",
+    "I want to stick to a single pattern this time.",
+    "If I use every bead for the 7-bead pattern, how many kits will I get?"
+  ],
+  [
+    "We've got 252 beads. The kits take 7, 9 or 12 beads each, depending on the pattern.",
+    "I want to stick to a single pattern this time.",
+    "If I go with 12 beads per kit, how many whole kits does the batch make?"
+  ],
+  [
+    "I'm firing some pottery for the first time since the studio raised its prices.",
+    "They charge 11, 14 or 19 dollars per hour depending on the kiln. I'll need a kiln for 6 hours.",
+    "Nobody else is sharing the bill.",
+    "If I book the kiln that costs 14 dollars an hour, what's the total rental in dollars?"
+  ],
+  [
+    "I'm firing some pottery for the first time since the studio raised its prices.",
+    "They charge 11, 14 or 19 dollars per hour depending on the kiln. I'll need a kiln for 6 hours.",
+    "Nobody else is sharing the bill.",
+    "What would the whole rental cost in dollars at 19 dollars an hour?"
+  ],
+  [
+    "Friday's till report lists 46 cash sales, 81 card sales and 37 voucher sales, all separate.",
+    "We're tracking vouchers elsewhere.",
+    "How many sales did we make by card or cash combined?"
+  ],
+  [
+    "Friday's till report lists 46 cash sales, 81 card sales and 37 voucher sales, all separate.",
+    "We're tracking vouchers elsewhere.",
+    "How many more card sales were there than cash sales?"
+  ],
+  [
+    "I need to send a 96-page report to 8 reviewers. I've also got a separate 23-page appendix.",
+    "If each reviewer gets a complete paper copy of the report alone, how many pages will I print?"
+  ],
+  [
+    "I need to send a 96-page report to 8 reviewers. I've also got a separate 23-page appendix.",
+    "If they split the report alone evenly for proofreading, how many pages will each reviewer read?"
+  ],
+  [
+    "Yesterday's log has 48 minutes for fitting the rails, 16 for testing and 25 for cleanup.",
+    "Today's estimate was 210 minutes. We actually spent 60 minutes fitting the rails and 12 minutes testing them.",
+    "I'm comparing today's jobs.",
+    "How many times as long did fitting take as testing today?"
+  ],
+  [
+    "Yesterday's log has 48 minutes for fitting the rails, 16 for testing and 25 for cleanup.",
+    "Today's estimate was 210 minutes. We actually spent 60 minutes fitting the rails and 12 minutes testing them.",
+    "I'm comparing today's jobs.",
+    "How many minutes longer did fitting take than testing today?"
+  ],
+  [
+    "At the pet fair there'll be 8 dog trainers, 27 vets and 11 photographers, all different people.",
+    "I'm working out logistics for the trainers and photographers.",
+    "If each trainer books exactly one individual session with each photographer, how many sessions is that altogether?"
+  ],
+  [
+    "At the pet fair there'll be 8 dog trainers, 27 vets and 11 photographers, all different people.",
+    "I'm working out logistics for the trainers and photographers.",
+    "If every trainer and photographer gets a name tag, how many tags do I need for them?"
+  ],
+  [
+    "I put 41 dollars in the tip jar on Friday, 17 on Saturday and 26 on Sunday.",
+    "Other people chipped in each day too.",
+    "How many dollars did I put in on Friday and Sunday combined?"
+  ],
+  [
+    "I put 41 dollars in the tip jar on Friday, 17 on Saturday and 26 on Sunday.",
+    "Other people chipped in each day too.",
+    "How many dollars went into the jar on Friday and Sunday combined, including everyone else's cash?"
+  ],
+  [
+    "Our library lends umbrellas.",
+    "Today we had 64 umbrellas at opening, lent out 19 by noon and took in 28 donated books.",
+    "No other umbrellas came or went before noon.",
+    "I went home at lunchtime.",
+    "How many umbrellas were still there at closing today?"
+  ],
+  [
+    "Our library lends umbrellas.",
+    "Today we had 64 umbrellas at opening, lent out 19 by noon and took in 28 donated books.",
+    "No other umbrellas came or went before noon.",
+    "I went home at lunchtime.",
+    "How many umbrellas were still there at noon today?"
+  ],
+  [
+    "We've got 7 teams with 15 players apiece plus a pool of 9 referees.",
+    "Players can't be on more than one team.",
+    "Practice is optional today.",
+    "How many players are on the rosters across all the teams?"
+  ],
+  [
+    "We've got 7 teams with 15 players apiece plus a pool of 9 referees.",
+    "Players can't be on more than one team.",
+    "Practice is optional today.",
+    "How many players across all the teams came to practice today?"
+  ],
+  [
+    "We divided all 108 flyers equally among our 18 volunteers. Those same people also divided up 72 posters.",
+    "How many posters did each volunteer get?"
+  ],
+  [
+    "We divided all 108 flyers equally among our 18 volunteers. Those same people also divided up 72 posters.",
+    "How many flyers did each volunteer get?"
+  ],
+  [
+    "I'm looking at the choir survey.",
+    "Of our members, 32 speak French, 15 speak German and 51 speak neither language.",
+    "I forgot to ask who speaks both.",
+    "How many choir members speak at least one of those languages?"
+  ],
+  [
+    "I'm looking at the choir survey.",
+    "Of our members, 32 speak French, 15 speak German and 51 speak neither language.",
+    "I forgot to ask who speaks both.",
+    "How many choir members either speak German or speak neither language?"
+  ],
+  [
+    "Nina's sheet shows 147 seats in the hall, 39 seats already sold and 68 programmes printed.",
+    "The printer just told me that programme count was wrong. The seat figures stand.",
+    "How many of the hall's seats are unsold?"
+  ],
+  [
+    "Nina's sheet shows 147 seats in the hall, 39 seats already sold and 68 programmes printed.",
+    "The printer just told me that programme count was wrong. The seat figures stand.",
+    "What's the difference between the actual number of programmes printed and the hall capacity?"
+  ],
+  [
+    "The bakery sends 14 crates to each of its 12 outlets every Monday. It also supplies 17 independent cafes on Fridays.",
+    "The cafes have a separate deal.",
+    "How many crates go to the cafes in total on a Friday?"
+  ],
+  [
+    "The bakery sends 14 crates to each of its 12 outlets every Monday. It also supplies 17 independent cafes on Fridays.",
+    "The cafes have a separate deal.",
+    "How many crates go to the bakery's outlets in total each Monday?"
+  ],
+  [
+    "Last weekend our ride was 84 miles in 4 hours.",
+    "Today we rode 156 miles in 6 hours from start to finish, including breaks. The app counted 41 bridges.",
+    "We did stop for lunch.",
+    "What's today's overall average speed in miles per hour, breaks included?"
+  ],
+  [
+    "Last weekend our ride was 84 miles in 4 hours.",
+    "Today we rode 156 miles in 6 hours from start to finish, including breaks. The app counted 41 bridges.",
+    "We did stop for lunch.",
+    "What was today's average speed in miles per hour while we were moving?"
+  ]
+]

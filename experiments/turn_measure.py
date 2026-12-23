@@ -38,11 +38,12 @@ def panels():
     return dict(panels=results, sources=fit.digest(cases), library_sha256=sha256(library.read_bytes()).hexdigest())
 
 
-def sessions():
+def sessions(study=trial, *, extra=None):
     """Every full transcript compared again under reversed run order."""
-    histories = trial.histories()
-    chats, methods, _ = trial.build()
+    histories = study.histories()
+    chats, methods, _ = study.build()
     native_panel = methods["full"].infer
+    before = extra(methods["full"]) if extra else {}
     calls, retries = native_panel.calls, native_panel.fallbacks
     rounds = []
     names = ("full", "typed")
@@ -67,7 +68,10 @@ def sessions():
         sealed = json.loads(Path(sys.argv[1]).read_bytes())["runs"]["split"]["full"]
         if fingerprint != fit.digest([{k: v for k, v in r.items() if k != "ns"} for r in sealed]):
             raise ValueError("Session drift from sealed comparison")
-    return dict(rounds=rounds, calls=attempts, retries=retries, sessions=fingerprint)
+    result = dict(rounds=rounds, calls=attempts, retries=retries, sessions=fingerprint)
+    if extra:
+        result["additional"] = {k: v-before[k] for k, v in extra(methods["full"]).items()}
+    return result
 
 
 if __name__ == "__main__":

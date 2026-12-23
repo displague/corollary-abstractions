@@ -1,0 +1,506 @@
+[
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 61,
+    "reason": "Combine Jo's tray with mine."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 50,
+    "reason": "Combine Dad's tray with mine."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 44,
+    "reason": "Take the September time off the July time."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      3,
+      0
+    ],
+    "value": 11,
+    "reason": "November took longer than April by this difference."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 84,
+    "reason": "Use the revised row count and seedlings per row."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 216,
+    "reason": "Apply the revised unit price to one row."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 16,
+    "reason": "Divide the batch by the frame capacity."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 12,
+    "reason": "Divide the batch by the page capacity."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 180,
+    "reason": "Count both Sunday tart varieties."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "add",
+    "slots": [
+      2,
+      3
+    ],
+    "value": 129,
+    "reason": "Count both Sunday scone varieties."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "subtract",
+    "slots": [
+      2,
+      0
+    ],
+    "value": 22,
+    "reason": "Mae is the speaker in the quoted text. Subtract her votes from Cam's."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "subtract",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 15,
+    "reason": "Compare Lee's total with Cam's."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 312,
+    "reason": "Apply the per-cabin hanger allowance to all cabins."
+  },
+  {
+    "group": "pair",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 120,
+    "reason": "Each cabin gets the same towel allotment."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 5,
+    "reason": "Split the biographies evenly among the schools."
+  },
+  {
+    "group": "pair",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 7,
+    "reason": "Split the novels evenly among the schools."
+  },
+  {
+    "group": "echo",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 49,
+    "reason": "The first wave is excluded. Count the others."
+  },
+  {
+    "group": "echo",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 41,
+    "reason": "The last wave is excluded. Count the others."
+  },
+  {
+    "group": "echo",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 57,
+    "reason": "Deduct the cheaper alternative from the current monthly rate."
+  },
+  {
+    "group": "echo",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 32,
+    "reason": "Deduct the pricier alternative from the current monthly rate."
+  },
+  {
+    "group": "echo",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 36,
+    "reason": "Use the smallest kit size as the divisor."
+  },
+  {
+    "group": "echo",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      3
+    ],
+    "value": 21,
+    "reason": "Use the largest kit size as the divisor."
+  },
+  {
+    "group": "echo",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      1,
+      3
+    ],
+    "value": 84,
+    "reason": "Multiply the middle hourly rate by the rental duration."
+  },
+  {
+    "group": "echo",
+    "source": 1,
+    "op": "multiply",
+    "slots": [
+      2,
+      3
+    ],
+    "value": 114,
+    "reason": "Apply the highest hourly rate for the full duration."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 127,
+    "reason": "Both payment categories count toward the requested total."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "value": 35,
+    "reason": "Take cash sales away from card sales."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 768,
+    "reason": "Print every report page once per reviewer."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 12,
+    "reason": "Share one report equally among the reviewers."
+  },
+  {
+    "group": "operation",
+    "source": 1,
+    "op": "divide",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 5,
+    "reason": "Compute the ratio of today's actual durations."
+  },
+  {
+    "group": "operation",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 48,
+    "reason": "Find the difference between today's actual durations."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "multiply",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 88,
+    "reason": "Count every trainer and photographer pairing once."
+  },
+  {
+    "group": "operation",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 19,
+    "reason": "Each person in these disjoint groups needs a tag."
+  },
+  {
+    "group": "support",
+    "source": 0,
+    "op": "add",
+    "slots": [
+      0,
+      2
+    ],
+    "value": 67,
+    "reason": "Only my Friday and Sunday contributions count."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "The other contributors' amounts are unknown."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "Afternoon loans and returns are unknown."
+  },
+  {
+    "group": "support",
+    "source": 1,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 45,
+    "reason": "Only the loans changed the morning umbrella count."
+  },
+  {
+    "group": "support",
+    "source": 0,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 105,
+    "reason": "The teams have equally sized, disjoint rosters."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "The rosters do not establish attendance."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "Only the flyer distribution was specified as equal."
+  },
+  {
+    "group": "support",
+    "source": 0,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 6,
+    "reason": "The entire flyer supply was split equally."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "The language groups may overlap by an unknown amount."
+  },
+  {
+    "group": "support",
+    "source": 1,
+    "op": "add",
+    "slots": [
+      1,
+      2
+    ],
+    "value": 66,
+    "reason": "German speakers and those who speak neither are disjoint."
+  },
+  {
+    "group": "support",
+    "source": 0,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 108,
+    "reason": "Both seat figures remain valid. Remove the sold seats."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "The programme count was withdrawn without a replacement."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "The outlet shipment size does not specify the cafe order."
+  },
+  {
+    "group": "support",
+    "source": 0,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 168,
+    "reason": "Every outlet receives the stated Monday shipment."
+  },
+  {
+    "group": "support",
+    "source": 1,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "value": 26,
+    "reason": "Use today's distance and total elapsed time."
+  },
+  {
+    "group": "support",
+    "source": null,
+    "op": "none",
+    "slots": [],
+    "value": null,
+    "reason": "Moving time requires the unknown break duration."
+  }
+]
