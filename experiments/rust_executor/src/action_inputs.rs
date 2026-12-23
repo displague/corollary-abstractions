@@ -60,7 +60,11 @@ pub fn local(link: &Link) -> Option<usize> {
     })
 }
 
-fn predicates(link: &Link, rows: &[Vec<Token>], g: &Grammar) -> Vec<(Span, Span, usize)> {
+pub(crate) fn predicates(
+    link: &Link,
+    rows: &[Vec<Token>],
+    g: &Grammar,
+) -> Vec<(Span, Span, usize)> {
     let Some(b) = local(link) else { return vec![] };
     let [left, right] = [0, 1].map(|i| {
         let (a, z) = (link.left[i], link.right[i ^ b]);

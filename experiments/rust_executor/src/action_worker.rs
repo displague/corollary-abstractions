@@ -209,6 +209,7 @@ fn render(
     request: bool,
     edges: Option<&crate::unit_edges::EdgeReader>,
     claims: bool,
+    reports: bool,
 ) -> String {
     let pool = attachment_worker::gather(turns, ranker, &k.nouns);
     let mut graph = independent.then(|| crate::routes::enumerate(turns, k, &pool));
@@ -219,10 +220,15 @@ fn render(
     if request && let Some(g) = &mut graph {
         g.reconsider(turns, k, &pool);
     }
+    let source_pairs =
+        reports.then(|| crate::report_pairs::compare(turns, graph.as_ref().unwrap(), &k.grammar));
     let alt = action_inputs::gather(turns, k, &pool, graph.as_ref());
     let mut detail = graph
         .as_ref()
         .map_or(String::new(), |g| format!(r#","routes":{}"#, g.render()));
+    if let Some(pairs) = source_pairs {
+        detail.push_str(&format!(r#","reports":{pairs}"#));
+    }
     let rows = alt
         .frames
         .iter()
@@ -401,7 +407,13 @@ fn render(
     )
 }
 
-pub fn run(independent: bool, request: bool, expressions: bool, claims: bool) -> io::Result<()> {
+pub fn run(
+    independent: bool,
+    request: bool,
+    expressions: bool,
+    claims: bool,
+    reports: bool,
+) -> io::Result<()> {
     let corpus = std::fs::read_to_string(EWT_TRAIN_PIN.source)?;
     let grammar = Grammar::from_pinned_conllu(EWT_TRAIN_PIN, &corpus)
         .map_err(|_| io::ErrorKind::InvalidData)?;
@@ -440,6 +452,7 @@ pub fn run(independent: bool, request: bool, expressions: bool, claims: bool) ->
             request,
             reader.as_ref(),
             claims,
+            reports,
         );
         println!(
             r#"{{"record":{result},"ns":{}}}"#,

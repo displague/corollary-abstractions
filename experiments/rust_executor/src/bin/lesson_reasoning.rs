@@ -36,6 +36,8 @@ mod mixed_reasoning;
 mod mixed_worker;
 #[path = "../relation_inputs.rs"]
 mod relation_inputs;
+#[path = "../report_pairs.rs"]
+mod report_pairs;
 #[path = "../role_suggestions.rs"]
 mod role_suggestions;
 #[path = "../routes.rs"]
@@ -281,7 +283,8 @@ fn main() -> io::Result<()> {
         unit_edges::study(&args);
         return Ok(());
     }
-    let claims = args == ["claims"];
+    let reports = args == ["reports"];
+    let claims = args == ["claims"] || reports;
     let expressions = args == ["expressions"] || claims;
     if args == ["actions"] || args == ["routes"] || args == ["request"] || expressions {
         return action_worker::run(
@@ -289,6 +292,7 @@ fn main() -> io::Result<()> {
             args == ["request"] || expressions,
             expressions,
             claims,
+            reports,
         );
     }
     if args == ["fit-heads"] {
