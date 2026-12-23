@@ -128,6 +128,13 @@ the local WordNet and EWT training archives, PyTorch and a
 [qualified local build](../experiments/rust_executor/README.md).
 See [reproduction](../experiments/PEOPLE.md#reproduction) for the
 experimental stack. Missing dependencies can stop the comparison.
+The [fixed historical comparison](adr/0167-prior-contender.md)
+also needs the v0.28 program and inventory archives, including
+the transfer-role readers, and the local GSM8K training split for
+the historical loader's identity check. Follow the
+[full setup](CHECKPOINTS-v0.29.0.md#replay-whole-conversations).
+Its separate `prior_contender.semantic_sha256` covers the four
+public tasks in their original order in either direction.
 The archived report needs none of these. No model is trained or
 downloaded by the runner. Do not use `--saved` as verification.
 

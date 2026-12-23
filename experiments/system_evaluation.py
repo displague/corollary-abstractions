@@ -347,7 +347,18 @@ def main():
     if args.saved:
         print("Saved research results. No live evaluation.", file=sys.stderr)
     report = saved(assignments=True) if args.saved else measure(args.reverse, assignments=True)
+    # Preserve the original assembly digest and fixed historical replay order.
+    import contender_replay
+    prior = contender_replay.saved() if args.saved else contender_replay.measure()
+    report["prior_contender"] = prior
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
         display(report)
+        row = prior["evidence"]["comparison"]
+        overlap = row["language_coverage"]["common"]
+        print("\nFixed experimental contenders, public language only")
+        for key, name in (("old", "v0.28"), ("new", "Composed")):
+            print(f'{name:12} {tally(row[key]["language"])}')
+        print(f'On {overlap["scored"]} jointly scored rows, errors changed '
+              f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')

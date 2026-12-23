@@ -3,7 +3,10 @@
 [Release](RELEASE-v0.29.0.md) · [Audit](TRIAGE-v0.29.md) ·
 [Design](DESIGN-did-the-lesson-matter.md) · [Review receipt](../reports/design-direction-v0.30.json)
 
-Keep one [chat](../chat.py) and one [evaluation](../evaluate.py).
+Build the [shared Rust adjudicator](OPERATING-PLAN.md) first.
+Use the lesson histories for its first workload. Preserve the v0.28
+composition as a fixed contender. Keep one [chat](../chat.py) and
+one [evaluation](../evaluate.py).
 The unit of progress is a conversation a person can finish.
 Start at [the evidence](CAPABILITIES.md). Of 1,250 public language
 questions the default got 17 right, the composed experiment 328
@@ -12,6 +15,11 @@ in the first two systems. On new matched assignments the latest
 reader got no complete pair through chat. Keep that loss visible.
 
 ## 1. Follow a word to the right owner
+
+**Construction complete.** [ADR 0166](adr/0166-lesson-use.md)
+froze eight situations and 192 distinct histories. Two independent
+readers agreed with the keyed implications on every history.
+The resulting labels are sealed separately from the capture path.
 
 **Prerequisite for §2.** Before fitting anything else, establish
 what can reach an answer. Keep original spans and local identities

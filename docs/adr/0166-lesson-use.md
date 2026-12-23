@@ -118,3 +118,33 @@ Report coverage, wrong numbers, extra answers on unsupported
 cases, questions, time, memory and missing traces by assembly.
 Any score here stays diagnostic. Collect no fresh holdout until
 the separate successor freeze required by the design.
+
+
+### Construction and independent label seal
+
+Two separate machine writers provided the situations and questions.
+The second renamed Tavin to Tavren before the first freeze to avoid
+an overlap with the excluded illustration. Both mappings were checked
+at `8c3db3b`. Only then did the same writers compose the lessons.
+No other situations were replaced. A separate review checked the
+[second freeze](../../experiments/lesson_use/histories.jsonl) at
+`76b82cf`. All 192 histories are distinct and contain 1,120 turns.
+The UTF-8 LF input digest is
+`27717e69138fe79806568b47d17053aece1719fd43792479f81766db2302fa70`.
+
+Two additional isolated readers each saw 96 consecutive shuffled
+raw histories without the worlds, keys or systems. Each returned
+the requested and other owner, their two amounts, the corresponding
+two results and the unit. Missing links yield four null numbers.
+All 192 agree with the first freeze. No exclusions or adjudication
+edits. The SHA-256 seals in partition order are
+
+* `4fca02cc8c2c1c4a5bca1b4ae4baeb4e187f1b48ce1912c4b0c7917f84991cf1`
+* `f66d13412062ee4d2b91a6749379f5144ba1394dac0e7e8611448ad126c92f5e`
+
+Re-encoding each seven-field row as compact ASCII JSON with an LF
+terminator gives combined digest
+`e0336c7139ac548d69b2b22f27349cb2980f7ddcd40b7c948a41bf7595938ca3`.
+Keep labels outside the worker. The independent readings validate
+the two assignments and results. Character offsets and internal
+explanations require separate checks.
