@@ -32,8 +32,11 @@ stories. On a [fresh turn-by-turn test](docs/adr/0112-live-corrections.md)
 it accepted only six of 32 initial claims. A [later reader](docs/adr/0113-observer-roles.md)
 accepted 22, but treated a denial as a second fact. We traced
 one cause to [words lost before inference](docs/adr/0114-observer-vocabulary.md).
-Keep using
-`python chat.py` for the ordinary offline session.
+A [cached vocabulary](docs/adr/0116-verb-transfer.md) helped distinguish
+unfamiliar verbs. The reader still confused a desk with a drawer
+and scored 60/128 against 91 for Qwen after blind review.
+Plain `python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
+on reset when the underlying files are unchanged.
 
 **Where it struggles.** Try asking both how many plums you picked
 over two days and how many fewer you picked on Friday, given 24

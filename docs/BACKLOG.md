@@ -5,23 +5,28 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — can a denial survive tokenization?** [All sixteen
-  verb contrasts](adr/0114-observer-vocabulary.md) collapsed in
-  the 154-word table. Test frozen external features with shuffled
-  controls, unknown verbs and held-out writers. Compare storage,
-  cold starts, cache misses, warm answers and retention. Check
-  that the user can reject a claim that a different person affirms.
+- **NEXT — does the claim enter memory with the right object?**
+  In the [judgment study](adr/0116-verb-transfer.md), 17/32
+  observations entered history, four with the exact roles. Test
+  observation training and noun modifiers separately and together
+  at fixed model size. Include a desk shelf and a desk drawer for
+  one owner, two drawers for that owner and a different speaker.
+  Count source alignment, stale answers and incorrect insertions.
+- **PARTIAL — external judgment vocabulary.** Supplying a cached
+  score added eight correct replies over no score but only two
+  over a shuffle. The verb after “I” shortcut solved every address.
+  Break adjacency, balance verb lengths, add out-of-dictionary
+  cases and require explicit support before changing a quantity.
 - **PARTIAL — who counted the stamps?** The [observer](adr/0113-observer-roles.md)
   read 31/32 owners but only 15 object heads. Ten other selections
   pointed to modifiers. Cross multiple objects per owner with the
   same object for multiple owners. Demand exact source recall and
   no hidden edit on an unknown owner or unverified claim. Cover
   ordinal suffixes and mixed fractions before any promotion.
-- **PARTIAL — measure reset independently.** A [single Rust vote](adr/0115-native-vote.md)
-  lowered the median session to 0.67–0.73 ms. Reset took about 2 ms,
-  more than four warm turns. Check how often formula sources are
-  reloaded. Preserve explicit refresh, modified sources, clearing of
-  private names and isolation between chats in any reuse experiment.
+- **SHIPPED — measure reset independently.** [Reusing compilation](adr/0117-law-refresh.md)
+  cut median reset from about 2 ms to 0.54–0.58 ms. The four reads
+  remain mandatory for freshness. Any further speedup must keep
+  the restored-timestamp and session-isolation checks.
 - **PARTIAL — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
   protected the initial state after 96 additional negatives, yet
   rewrote eight controls. Balance literal count, name, punctuation

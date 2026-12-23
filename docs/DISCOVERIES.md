@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — The right drawer for the wrong reason
+
+The [judgment reader](adr/0116-verb-transfer.md) answered all eight
+questions about two people's desk drawers, while calling each
+object a desk internally. Supplying the object head raised strict
+source and role matches from 12 to 60 with no change in the number
+of right answers. Test a shelf under the same modifier.
+
+The [reset profile](adr/0117-law-refresh.md) found 90% of time
+spent loading laws. Reusing compilation while rechecking the actual
+source bytes roughly halved four-turn time including reset.
+
 ## December 23, 2026 UTC — The voting step cost more than inference
 
 With the GRU already in Rust, [moving validation and voting](adr/0115-native-vote.md)

@@ -43,15 +43,24 @@ guarded votes from Rust](adr/0115-native-vote.md) lowered the
 four-turn median a further 52–55% across two writers, preserving
 all source histories, 1,750 public replies and 16 scripts.
 
-**NEXT — keep the words that change the claim.** In all 16
-[matched contrasts](adr/0114-observer-vocabulary.md), the tiny
-reader lost the verb distinction before inference. Compare cached
-external features with absent and shuffled features, separating
-the reporter's position from the user's own commitment. Vary
-the item independently of the owner. Include modifiers, repeated
-owners, object synonyms and unrelated distractors. Hold out
-writers and verb families. Compare a deterministic lookup on the
-same facts before training a larger reader.
+**PARTIAL — keep the words that change the claim.** The
+[external dictionary](adr/0116-verb-transfer.md) classified 56/64
+user judgments on held-out words. The selected Chat reader got
+60/128 right against 52 with no lookup, 58 with shuffled scores
+and 91 for Qwen after review. Rust reproduced all the new traces.
+
+**SHIPPED — refresh external formulas on reset.** The
+[one-entry cache](adr/0117-law-refresh.md) saves 71–73% of median
+reset time while rereading every source and isolating sessions.
+
+**NEXT — recognize the opening facts.** Supplying only their
+frames raised 60 to 94 correct but also produced 26 stale answers.
+Vary confirmation and reporting independently of noun modifiers,
+test different heads under one modifier and different modifiers
+under one head. Separate the user from the verb with intervening
+material. Require a fresh writer, independent keys and strong
+adjacency, lexical and sparse controls. Measure earlier losses
+and unrequested changes before any reader replacement.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

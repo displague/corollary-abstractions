@@ -1,5 +1,18 @@
 # v0.29 in development
 
+The [judgment reader](../docs/adr/0116-verb-transfer.md) handled
+60/128 conversations correctly, with 4 wrong and 64 unscored,
+against 91/31/6 for Qwen after review. Four-turn medians were
+0.672 ms and 6,654 ms. The dictionary classified 56/64 user
+judgments on twelve external forms. Every user verb followed
+“I” directly. Supplying opening observations gave 94/128 with
+26 stale answers. No new reader passed replacement checks.
+
+[Reusing formula compilation](../docs/adr/0117-law-refresh.md)
+cut 768 four-turn conversations including reset from 2.032 s
+to 0.961 s. The source keys retain 260,211 bytes plus overhead.
+Both prior writers, public replies and scripts matched.
+
 After [moving the three-reader vote into Rust](../docs/adr/0115-native-vote.md),
 the experimental word panel took 0.667–0.727 ms per four-turn
 median across six paired runs, down 52–55% against the Rust GRU
