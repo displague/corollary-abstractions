@@ -160,3 +160,18 @@ split above also wrapped `Observations.parser.load` and `Observations.report`
 with wall clocks. Compare common fields and outcomes. Timings,
 private run hashes, temporary paths and binary hashes can vary.
 The focused Python suite passed 34 tests and the Rust suite passed 81.
+
+
+### Replay guards after review
+
+`6a3fabc` preserves the exact measured sources. Review found that
+all three searches could agree on different input and two staging
+logs could omit the same ordinary event. Enforce the historical
+digest, candidate counts, moved trees and route counts, plus exactly
+135 receipt calls with the original rollback checks. Both stored
+forward logs passed the strengthened comparison. Refuse a changed
+winner digest at fixed coverage and identical omissions on both
+sides. All 35 focused tests passed. Fresh pilot and full search
+matched both digests again. The repeat measured about 52.49,
+42.21 and 3.50 seconds in ordinary, cheaper Python and Rust
+searches respectively. No claim about the full gate follows.

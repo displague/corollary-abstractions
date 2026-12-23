@@ -49,6 +49,8 @@ def check_against(order, reference, actual):
     """Compare two forward runs, including every event except known path-derived bytes."""
     for row in (reference, actual):
         order.validate(row, "forward")
+        # validate enforces the single rollback failure and all other readbacks.
+        order.require(row["receipt_calls"] == 135, "Incomplete receipt roster")
     for field in ("tip", "checkout_sha256", "rows", "trace", "report_hashes", "calls"):
         order.require(reference[field] == actual[field], "Changed " + field)
     from experiments.write_path_probe import CASES

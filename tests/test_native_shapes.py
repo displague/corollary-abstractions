@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments import native_shapes as native
+from experiments import native_shape_trial as search
 from experiments import native_write_trial as trial
 from experiments import write_order_shadow as order
 from experiments.write_path_probe import CASES
@@ -26,6 +27,18 @@ def branch(kind, head, *children):
 
 
 class NativeShapeTests(unittest.TestCase):
+    def test_unchanged_coverage_cannot_conceal_a_changed_winner(self):
+        path = Path(search.__file__).with_name("results") / "native_shape_trial.json"
+        records = json.loads(path.read_bytes())
+        for key in ("full", "pilot"):
+            row = records[key]
+            search.check_search(row, key == "full")
+            with self.assertRaisesRegex(ValueError, "Historical search"):
+                search.check_search(dict(row, sha256="0" * 64), key == "full")
+            row["worker"]["single"] -= 1
+            with self.assertRaisesRegex(ValueError, "Coverage"):
+                search.check_search(row, key == "full")
+
     def assert_reference(self, tree, calls=None):
         heads = match.COMMUTATIVE_CALL_HEADS if calls is None else calls
         expected = match._shape_arrangements(tree, heads)
@@ -163,6 +176,7 @@ class NativeWriteTrialTests(unittest.TestCase):
         receipts[order.ROLLBACK] = [dict(event, injected=True),
                                     dict(event, injected=True, accepted=True,
                                          raised="OSError", readback=None)]
+        receipts[CASES[-1]].extend(dict(event) for _ in range(135 - sum(map(len, receipts.values()))))
         reference.update(order="forward", rows=rows, checkout_sha256="e" * 64,
                          execution_sha256=order.digest(rows), receipts=receipts,
                          receipt_calls=sum(map(len, receipts.values())),
@@ -201,6 +215,12 @@ class NativeWriteTrialTests(unittest.TestCase):
                     trial.check_against(order, reference, actual)
 
     def test_receipt_comparison_rejects_missing_events_and_evidence(self):
+        pair = self.receipt_pair()
+        for row in pair:
+            row["receipts"][CASES[-1]].pop()
+            row["receipt_calls"] -= 1
+        with self.assertRaisesRegex(ValueError, "Incomplete receipt roster"):
+            trial.check_against(order, *pair)
         reference, actual = self.receipt_pair()
         actual["receipts"][CASES[1]].pop()
         actual["receipt_calls"] -= 1

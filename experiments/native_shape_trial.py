@@ -85,12 +85,25 @@ def compare(full):
             if not full and total == 32:
                 break
         stats = summarize(native)
-    if ((not full and groups != [8, 8, 8, 8])
-            or (full and (total, candidates) != (12777, 4186860))
-            or not moves or native.sent != sum(groups[1:3])):
+    result = dict(nodes=total, candidates=candidates, moved=moves, groups=groups,
+                  launch_s=launch, search_s=times, sha256=digest.hexdigest(), worker=stats)
+    check_search(result, full)
+    return result
+
+
+def check_search(result, full):
+    """Agreement alone cannot detect all three implementations drifting together."""
+    expected = (([2436, 6341, 1288, 2712], 4186860, 3031,
+                 "026eff99bfd374ee84e8d8c203ccd32bda1728f0279f929476b41123ff721e52")
+                if full else ([8] * 4, 23660, 6,
+                              "c4dc0b4a35fb988d19e36ddd0da856c46e465b5f80a720e9e921e4be86736708"))
+    if tuple(result[k] for k in ("groups", "candidates", "moved", "sha256")) != expected:
+        raise ValueError("Historical search changed")
+    groups = result["groups"]
+    if (result["nodes"] != sum(groups) or
+            [result["worker"][k] for k in ("single", "sent", "above")]
+            != [groups[0], groups[1]+groups[2], groups[3]]):
         raise ValueError("Coverage changed")
-    return dict(nodes=total, candidates=candidates, moved=moves, groups=groups,
-                launch_s=launch, search_s=times, sha256=digest.hexdigest(), worker=stats)
 
 
 def fingerprint(value):
