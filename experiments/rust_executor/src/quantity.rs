@@ -110,17 +110,17 @@ fn sigmoid(x: f32) -> f32 {
     1. / (1. + (-x).exp())
 }
 
-// Pack each GRU matrix once per direction to vectorize across all 72 gates.
-fn pack<const I: usize>(w: &[[f32; I]; GATES]) -> [[f32; GATES]; I] {
+// Pack each GRU matrix once per direction to vectorize across the gates.
+fn pack<const I: usize, const G: usize>(w: &[[f32; I]; G]) -> [[f32; G]; I] {
     std::array::from_fn(|i| std::array::from_fn(|o| w[o][i]))
 }
 
-fn project<const I: usize>(
-    w: &[[f32; GATES]; I],
+fn project<const I: usize, const G: usize>(
+    w: &[[f32; G]; I],
     x: &[f32; I],
-    bias: &[f32; GATES],
-) -> [f32; GATES] {
-    let mut out = [0.; GATES];
+    bias: &[f32; G],
+) -> [f32; G] {
+    let mut out = [0.; G];
     for (&a, row) in x.iter().zip(w) {
         for (v, b) in out.iter_mut().zip(row) {
             *v += a * b;
@@ -139,25 +139,42 @@ pub(crate) fn direction<const I: usize, const T: usize>(
     hidden: &mut [[f32; 48]; T],
     reverse: bool,
 ) -> Option<()> {
-    let wi = pack(weights.matrix()?);
-    let wh = pack(weights.matrix()?);
+    gru_direction::<H, GATES, 48, I, T>(weights, inputs, hidden, reverse)
+}
+
+// N hidden units, three projected gates, two concatenated directions.
+pub(crate) fn gru_direction<
+    const N: usize,
+    const G: usize,
+    const D: usize,
+    const I: usize,
+    const T: usize,
+>(
+    weights: &mut Cursor<'_>,
+    inputs: &[[f32; I]; T],
+    hidden: &mut [[f32; D]; T],
+    reverse: bool,
+) -> Option<()> {
+    const { assert!(G == 3 * N && D == 2 * N) };
+    let wi = pack(weights.matrix::<I, G>()?);
+    let wh = pack(weights.matrix::<N, G>()?);
     let bi = weights.vector()?;
     let bh = weights.vector()?;
-    let mut state = [0.; H];
-    let offset = if reverse { H } else { 0 };
+    let mut state = [0.; N];
+    let offset = if reverse { N } else { 0 };
     // The backward GRU must see all padding before the last actual word.
     for t in 0..T {
         let p = if reverse { T - 1 - t } else { t };
         let x = project(&wi, &inputs[p], bi);
         let h = project(&wh, &state, bh);
-        for i in 0..H {
+        for i in 0..N {
             let reset = sigmoid(x[i] + h[i]);
-            let update = sigmoid(x[H + i] + h[H + i]);
+            let update = sigmoid(x[N + i] + h[N + i]);
             // PyTorch applies reset after the hidden projection, including its bias.
-            let candidate = (x[2 * H + i] + reset * h[2 * H + i]).tanh();
+            let candidate = (x[2 * N + i] + reset * h[2 * N + i]).tanh();
             state[i] = (state[i] - candidate) * update + candidate;
         }
-        hidden[p][offset..offset + H].copy_from_slice(&state);
+        hidden[p][offset..offset + N].copy_from_slice(&state);
     }
     Some(())
 }

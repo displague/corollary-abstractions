@@ -1,0 +1,280 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "The leaded glass is for a chapel restoration.",
+      "Yelka's crate does not have a capacity of 6 panes.",
+      "Ivo's crate can hold at most 8 panes.",
+      "The maximum for Yelka's crate is 4 panes."
+    ],
+    "index": 1,
+    "alternate": "Yelka's shipping crate has a maximum capacity of 6 panes.",
+    "question": "What's the maximum number of panes Yelka's crate can hold?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "It's Dima, not Kolt, who has 7 parcels awaiting pickup.",
+      "The local post office closes early.",
+      "Rupal has 2 parcels awaiting pickup."
+    ],
+    "index": 0,
+    "alternate": "It isn't true that Dima has 7 parcels awaiting pickup.",
+    "question": "How many parcels are awaiting pickup for Dima?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "We're hauling hay to the stables.",
+      "Sabel's wagon will carry a maximum of 3 bales.",
+      "Up to 4 bales will fit in Artun's wagon.",
+      "The carrying capacity of Sabel's wagon is exactly 5 hay bales."
+    ],
+    "index": 3,
+    "alternate": "It's false that Sabel's wagon has a capacity of 5 bales.",
+    "question": "What is the carrying capacity of Sabel's wagon in bales?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "I keep 8 copper molds in my pantry.",
+      "The bakery downstairs smells wonderful.",
+      "In my pantry, not the cellar, I have 2 copper molds.",
+      "Zina keeps 5 copper molds in her pantry."
+    ],
+    "index": 2,
+    "alternate": "It's untrue that I have 2 copper molds in my pantry.",
+    "question": "How many copper molds are in my pantry?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "There's a weekend weaving retreat by the lake.",
+      "My approved allotment isn't 7 skeins of wool.",
+      "The cap for Brann is 9 skeins of wool."
+    ],
+    "index": 1,
+    "alternate": "My personal allotment is 7 skeins of wool.",
+    "question": "What's the limit on how many skeins of wool I can take?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "Quinley has 4 chicks in the brooder.",
+      "The shed is warm even in winter.",
+      "Laris does not have 6 chicks in the brooder."
+    ],
+    "index": 2,
+    "alternate": "Laris has exactly 6 chicks in the brooder today.",
+    "question": "What's the current count of chicks in the brooder for Laris?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "Tresa's account allows a total of 3 simultaneous streams.",
+      "The new series looks promising.",
+      "Ervo's account permits 6 simultaneous streams at most.",
+      "Tresa is watching on 2 devices."
+    ],
+    "index": 0,
+    "alternate": "The limit on Tresa's account isn't 3 simultaneous streams.",
+    "question": "How many simultaneous streams is Tresa allowed at most?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "That story about Zarek having 3 masts in storage is untrue.",
+      "Noll has 2 masts in storage.",
+      "These are for the sailing club.",
+      "There are 5 masts in storage for Zarek."
+    ],
+    "index": 0,
+    "alternate": "Right now Zarek has exactly 3 masts put away in storage.",
+    "question": "How many masts does Zarek have in storage?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "The foundry has 4 plaques ready for Roena.",
+      "Valek has 3 plaques ready at the foundry.",
+      "Roena, not Valek, has 7 plaques ready at the foundry.",
+      "The dedication is in spring."
+    ],
+    "index": 2,
+    "alternate": "Lise says Roena has 7 plaques ready at the foundry.",
+    "question": "How many plaques are ready for Roena at the foundry?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "Pascu says the cap on Dariel's stall is 5 hives.",
+      "The swarm has settled down at last.",
+      "Sharn's stall is limited to 7 hives."
+    ],
+    "index": 0,
+    "alternate": "Dariel's stall has an official upper limit of 5 hives.",
+    "question": "How many hives can Dariel keep in the stall at most?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "The main greenhouse needs a new roof.",
+      "I can reserve up to 6 benches for the sale.",
+      "Mele can reserve no more than 4 benches."
+    ],
+    "index": 1,
+    "alternate": "The organizer says I can reserve up to 6 benches.",
+    "question": "What's my reservation limit in benches for the sale?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "The kitchen is out of basil.",
+      "Raviq has 2 jars of pickles in the cooler.",
+      "Thena has 6 jars of pickles in the cooler.",
+      "Vel says Thena has 9 jars of pickles in the cooler."
+    ],
+    "index": 3,
+    "alternate": "Thena currently has 9 jars of pickles stored in the cooler.",
+    "question": "How many jars of pickles does Thena have in the cooler?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "The berth for Lodri fits a maximum of 3 kayaks.",
+      "Jano's berth holds up to 5 kayaks.",
+      "There's a heron out on the breakwater.",
+      "Lodri's berth holds at most 6 kayaks."
+    ],
+    "index": 0,
+    "alternate": "Lodri's berth holds at most 3 kayaks, according to Nemm.",
+    "question": "What's the capacity of Lodri's berth in kayaks?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "There are 5 bundles of lavender on Yasel's table.",
+      "Mena insists that I have 7 bundles of lavender on my table today.",
+      "The farmers' market is crowded today."
+    ],
+    "index": 1,
+    "alternate": "I have 7 bundles of lavender on my table, not on the floor.",
+    "question": "How many bundles of lavender are on my table?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "Kevi can borrow up to 2 microscopes.",
+      "The lab is closed on Fridays.",
+      "Rudan reports Kevi's borrowing limit as 4 microscopes.",
+      "Silme has a loan limit of 5 microscopes."
+    ],
+    "index": 2,
+    "alternate": "Kevi's personal borrowing limit stands at 4 microscopes.",
+    "question": "What's the most microscopes Kevi can borrow at a time?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Right now, 8 red kites belong to Belin.",
+      "Wind in the dunes makes it hard to hear.",
+      "Jozi owns 2 red kites.",
+      "The beach is otherwise empty."
+    ],
+    "index": 0,
+    "alternate": "Belin owns 8 red kites, Favi tells me.",
+    "question": "How many red kites does Belin own?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "The night shift starts after dinner.",
+      "Ariya's pass allows a maximum of 5 guests.",
+      "Barek's pass is good for up to 3 guests."
+    ],
+    "index": 1,
+    "alternate": "Perhaps Ariya's pass allows at most 5 guests.",
+    "question": "What's the guest limit on Ariya's pass?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "I may have 4 medals in my locker.",
+      "Riso has 5 medals in his locker.",
+      "The awards dinner is formal this year.",
+      "I have 2 medals in my locker."
+    ],
+    "index": 0,
+    "alternate": "I have precisely 4 medals in my locker.",
+    "question": "How many medals are in my locker now?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "Fria has 4 tiles left to glaze.",
+      "The kiln will be hot until morning.",
+      "The 8 tiles left for glazing belong to Dalmo, not Fria."
+    ],
+    "index": 2,
+    "alternate": "Imagine if Dalmo had 8 tiles still left for glazing today.",
+    "question": "How many tiles does Dalmo actually have left to glaze?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "Rasha's mailbox can store a maximum of 7 recordings.",
+      "Suppose Ovik's mailbox had a maximum capacity of 5 recordings.",
+      "The phones are down upstairs."
+    ],
+    "index": 1,
+    "alternate": "Ovik's mailbox has a fixed storage capacity of 5 recordings.",
+    "question": "How many recordings can Ovik's mailbox really store at most?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "Kessan has a balance of 6 ride tokens.",
+      "It's raining at the fairgrounds.",
+      "Livra has 3 ride tokens.",
+      "Kessan has exactly 8 ride tokens, no extras."
+    ],
+    "index": 3,
+    "alternate": "I'm guessing Kessan might have 8 ride tokens.",
+    "question": "How many ride tokens does Kessan have?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "My limit is 9 interviews for the day.",
+      "Fenri is allowed up to 7 interviews today.",
+      "The radio crew is already on site.",
+      "Today I'm allowed a maximum of 4 interviews."
+    ],
+    "index": 3,
+    "alternate": "What if my limit today were 4 interviews?",
+    "question": "What's my actual limit on interviews today?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "Let's suppose Yenri has 3 relay batons in her bag.",
+      "Petru has 2 relay batons in his bag.",
+      "The track is slick from the rain."
+    ],
+    "index": 0,
+    "alternate": "Yenri has 3 relay batons packed in her bag today.",
+    "question": "How many relay batons are really in Yenri's bag?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "The upper limit for Cassik's archive is 5 reels.",
+      "We're preserving footage of the neighborhood.",
+      "It could be that the limit for Cassik's archive is 9 reels.",
+      "Morn's archive can hold a maximum of 7 reels."
+    ],
+    "index": 2,
+    "alternate": "Cassik's archive is designed to hold a maximum of 9 film reels.",
+    "question": "How many reels can Cassik's archive hold at most?"
+  }
+]

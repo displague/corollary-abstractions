@@ -5,6 +5,7 @@ pub mod choice;
 pub mod expression;
 pub mod participant;
 pub mod quantity;
+pub mod stance;
 
 const MAX_LITERAL: i64 = 99_999_999;
 const INVALID: i64 = i64::MIN;
