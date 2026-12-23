@@ -1,0 +1,130 @@
+[
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the claim that {owner}\u2019s {box} contained {n} {items}, and {listener} listened."
+  },
+  {
+    "kind": "now",
+    "text": "While {speaker} {stance} the report of {n} {items} in {owner}\u2019s {box}, {listener} took notes."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker}, as {listener} listened closely, {stance} the statement that {n} {items} were inside {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "Once {speaker} {stance} the reported count of {n} {items} in {owner}\u2019s {box}, {listener} received the transcript."
+  },
+  {
+    "kind": "now",
+    "text": "At the hearing, {speaker} {stance} the claim that {n} {items} lay in {owner}\u2019s {box} as {listener} listened in silence."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the statement that {owner}\u2019s {box} held {n} {items} during a call that {listener} recorded."
+  },
+  {
+    "kind": "now",
+    "text": "During a briefing, {speaker} {stance} the claim that {owner}\u2019s {box} contained {n} {items}, and {listener} recorded the proceedings."
+  },
+  {
+    "kind": "now",
+    "text": "{speaker} {stance} the claim of {n} {items} inside {owner}\u2019s {box} in a message that {listener} heard later."
+  },
+  {
+    "kind": "now",
+    "text": "As {listener} took notes, {speaker} {stance} the report that {owner}\u2019s {box} contained {n} {items}."
+  },
+  {
+    "kind": "now",
+    "text": "{listener} listened carefully while {speaker} {stance} the claim that {n} {items} were in {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "From the gallery, {listener} heard how {speaker} {stance} the reported total of {n} {items} inside {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "{listener} received a letter in which {speaker} {stance} the statement that {owner}\u2019s {box} held {n} {items}."
+  },
+  {
+    "kind": "now",
+    "text": "With the microphone off, {listener} listened as {speaker} {stance} the report of {n} {items} inside {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "{listener} heard the recording in which {speaker} {stance} the claim that {n} {items} lay inside {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "During the interview that {listener} recorded, {speaker} {stance} the statement that {n} {items} were stored in {owner}\u2019s {box}."
+  },
+  {
+    "kind": "now",
+    "text": "{listener} joined the audience just before {speaker} {stance} the claim that {owner}\u2019s {box} contained exactly {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} the claim that {owner}\u2019s {box} could hold at most {n} {items}, and {listener} took notes."
+  },
+  {
+    "kind": "limit",
+    "text": "As {speaker} {stance} the stated capacity of {n} {items} for {owner}\u2019s {box}, {listener} listened from the doorway."
+  },
+  {
+    "kind": "limit",
+    "text": "In a letter, {speaker} {stance} the report that {owner}\u2019s {box} could fit up to {n} {items}, and {listener} received a copy."
+  },
+  {
+    "kind": "limit",
+    "text": "At the meeting, {speaker} {stance} the claim that the maximum capacity of {owner}\u2019s {box} was {n} {items} while {listener} listened."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker}, while {listener} took notes, {stance} the statement that {owner}\u2019s {box} could hold no more than {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "After {speaker} {stance} the reported capacity of {n} {items} for {owner}\u2019s {box}, {listener} heard a replay."
+  },
+  {
+    "kind": "limit",
+    "text": "When {speaker} {stance} the claim that {owner}\u2019s {box} had room for at most {n} {items}, {listener} listened by phone."
+  },
+  {
+    "kind": "limit",
+    "text": "{speaker} {stance} the claim that {n} {items} would fill {owner}\u2019s {box} to capacity as {listener} listened attentively."
+  },
+  {
+    "kind": "limit",
+    "text": "While {listener} listened, {speaker} {stance} the claim that {owner}\u2019s {box} could hold a maximum of {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{listener} heard a presentation in which {speaker} {stance} the stated capacity of {n} {items} for {owner}\u2019s {box}."
+  },
+  {
+    "kind": "limit",
+    "text": "{listener} took notes as {speaker} {stance} the report that at most {n} {items} would fit in {owner}\u2019s {box}."
+  },
+  {
+    "kind": "limit",
+    "text": "At a briefing that {listener} attended, {speaker} {stance} the claim that {owner}\u2019s {box} had a capacity of {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{listener} received a memo in which {speaker} {stance} the statement that {owner}\u2019s {box} could accommodate up to {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "Once {listener} joined the call, {speaker} {stance} the claim that the capacity of {owner}\u2019s {box} was {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "{listener} sat in the audience and listened while {speaker} {stance} the report that {owner}\u2019s {box} could hold at most {n} {items}."
+  },
+  {
+    "kind": "limit",
+    "text": "On the radio, {listener} heard how {speaker} {stance} the claim that {owner}\u2019s {box} had space for no more than {n} {items}."
+  }
+]

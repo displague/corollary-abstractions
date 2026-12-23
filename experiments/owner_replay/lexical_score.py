@@ -104,6 +104,9 @@ def conversation(rows, keys, truth, sessions, traces):
             tried.append(state.get("addresses") is not None)
             event = state.get("heard")
             written = bool(event and event["act"] == "assert" and event in state["lines"])
+            stored = [x for x in state.get("lines", ()) if x and x["act"] == "assert"]
+            if stored != ([event] if written else []):
+                raise ValueError("Unaccounted assertion in first-turn history")
             writes.append(written)
             if written and not tried[-1]:
                 raise ValueError("Write without an attempt")

@@ -1,0 +1,39 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "epochs": 24,
+  "examples": 1256,
+  "judgment_roles": [
+    "owner",
+    "box",
+    "speaker",
+    "predicate"
+  ],
+  "lookup": "absent",
+  "name": "pointed",
+  "source": "ac606f32a040ef4e45b1f4ea175ada3d4696590174fdbc7629bdc9dbe07826aa",
+  "sources": [
+    "c8ab60fde825ffc85ea0b96e117ead6aab64734178cb1b0edb2d84bc92214818",
+    "ade951c86072337ee98d4671d28f8d6ae7b29acb1cfe29c29c31ffeb0dbf9676"
+  ],
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 11.5706,
+      "sha256": "7211f80fc27d3b0e3dbffe4e0fdfc1cf483f69e27a78244c400a9705e335252f"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.6202,
+      "sha256": "164c17774be341bc1b9b35781b77bbecff70036ac435707b65cd3e1ceafb736b"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.3979,
+      "sha256": "f74c1aeac3c5bf1b8ddf5d49f8c8ddd6484cf1bc8b1954afe309a59f01fd0604"
+    }
+  }
+}

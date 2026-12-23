@@ -1,0 +1,39 @@
+{
+  "cache": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+  "epochs": 24,
+  "examples": 1256,
+  "judgment_roles": [
+    "owner",
+    "box",
+    "speaker",
+    "predicate"
+  ],
+  "lookup": "minilm",
+  "name": "joint",
+  "source": "ac606f32a040ef4e45b1f4ea175ada3d4696590174fdbc7629bdc9dbe07826aa",
+  "sources": [
+    "c8ab60fde825ffc85ea0b96e117ead6aab64734178cb1b0edb2d84bc92214818",
+    "ade951c86072337ee98d4671d28f8d6ae7b29acb1cfe29c29c31ffeb0dbf9676"
+  ],
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 11.4856,
+      "sha256": "94e76c76f9ddfc1e6df0139c31c6ad1785b1f80f3fc8e62dbe0c836071b15794"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.7118,
+      "sha256": "e8742a2d3a91170bd5182a845139503f2a7553634873ed40c6bfb66fad6d02db"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.3893,
+      "sha256": "c3cb23575104eba29c2e76e44dcb7fed7e697e71c7aa91f4ab924fca1d8a2dab"
+    }
+  }
+}

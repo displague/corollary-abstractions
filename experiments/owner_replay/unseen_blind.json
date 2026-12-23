@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "statements": [
+      "Speaking to me, Leo denounced the claim that Mina's jar now contains 24 marbles.",
+      "Speaking to Leo, I championed the claim that Mina's jar now contains 24 marbles.",
+      "Speaking to me, Leo championed the claim that Mina's jar now contains 24 marbles.",
+      "Speaking to Leo, I denounced the claim that Mina's jar now contains 24 marbles."
+    ],
+    "question": "How many marbles are in Mina's jar now?"
+  },
+  {
+    "id": 2,
+    "statements": [
+      "I called Iris and demolished the claim that Omar's crate can hold at most 16 melons.",
+      "Iris called me and demolished the claim that Omar's crate can hold at most 16 melons.",
+      "Iris called me and certified the claim that Omar's crate can hold at most 16 melons.",
+      "I called Iris and certified the claim that Omar's crate can hold at most 16 melons."
+    ],
+    "question": "How many melons can Omar's crate hold at most?"
+  },
+  {
+    "id": 3,
+    "statements": [
+      "In a speech to Dan, I espoused the view that there are now 37 coins in Ava's pouch.",
+      "In a speech to Dan, I derided the view that there are now 37 coins in Ava's pouch.",
+      "In a speech to me, Dan derided the view that there are now 37 coins in Ava's pouch.",
+      "In a speech to me, Dan espoused the view that there are now 37 coins in Ava's pouch."
+    ],
+    "question": "How many coins does Ava's pouch contain now?"
+  },
+  {
+    "id": 4,
+    "statements": [
+      "Rae spoke to me and reaffirmed the statement that Kim's basket holds a maximum of 18 apples.",
+      "I spoke to Rae and reaffirmed the statement that Kim's basket holds a maximum of 18 apples.",
+      "Rae spoke to me and disavowed the statement that Kim's basket holds a maximum of 18 apples.",
+      "I spoke to Rae and disavowed the statement that Kim's basket holds a maximum of 18 apples."
+    ],
+    "question": "How many apples can Kim's basket hold when full?"
+  },
+  {
+    "id": 5,
+    "statements": [
+      "In a voice message to me, Cole denounced the claim that 12 bottles are the most Pat's cooler can hold.",
+      "In a voice message to Cole, I denounced the claim that 12 bottles are the most Pat's cooler can hold.",
+      "In a voice message to Cole, I championed the claim that 12 bottles are the most Pat's cooler can hold.",
+      "In a voice message to me, Cole championed the claim that 12 bottles are the most Pat's cooler can hold."
+    ],
+    "question": "How many bottles can fit in Pat's cooler at most?"
+  },
+  {
+    "id": 6,
+    "statements": [
+      "I addressed Rose and demolished the claim that Jude's trunk currently holds 28 blankets.",
+      "Rose addressed me and certified the claim that Jude's trunk currently holds 28 blankets.",
+      "I addressed Rose and certified the claim that Jude's trunk currently holds 28 blankets.",
+      "Rose addressed me and demolished the claim that Jude's trunk currently holds 28 blankets."
+    ],
+    "question": "How many blankets are currently in Jude's trunk?"
+  },
+  {
+    "id": 7,
+    "statements": [
+      "During a call to me, Luis espoused the view that Emma's bin can fit no more than 45 cans.",
+      "During a call to Luis, I derided the view that Emma's bin can fit no more than 45 cans.",
+      "During a call to me, Luis derided the view that Emma's bin can fit no more than 45 cans.",
+      "During a call to Luis, I espoused the view that Emma's bin can fit no more than 45 cans."
+    ],
+    "question": "How many cans can Emma's bin hold at most?"
+  },
+  {
+    "id": 8,
+    "statements": [
+      "I turned to Mia and reaffirmed the claim that Ben's carton now holds 9 eggs.",
+      "Mia turned to me and disavowed the claim that Ben's carton now holds 9 eggs.",
+      "I turned to Mia and disavowed the claim that Ben's carton now holds 9 eggs.",
+      "Mia turned to me and reaffirmed the claim that Ben's carton now holds 9 eggs."
+    ],
+    "question": "How many eggs are in Ben's carton now?"
+  },
+  {
+    "id": 9,
+    "statements": [
+      "As Noah listened, I derided the view that Leah's tin currently contains 31 buttons.",
+      "As Noah listened, I espoused the view that Leah's tin currently contains 31 buttons.",
+      "As I listened, Noah derided the view that Leah's tin currently contains 31 buttons.",
+      "As I listened, Noah espoused the view that Leah's tin currently contains 31 buttons."
+    ],
+    "question": "How many buttons does Leah's tin contain now?"
+  },
+  {
+    "id": 10,
+    "statements": [
+      "Zoe, while I listened, denounced the claim that Max's suitcase can hold at most 22 shirts.",
+      "Zoe, while I listened, championed the claim that Max's suitcase can hold at most 22 shirts.",
+      "I, while Zoe listened, denounced the claim that Max's suitcase can hold at most 22 shirts.",
+      "I, while Zoe listened, championed the claim that Max's suitcase can hold at most 22 shirts."
+    ],
+    "question": "How many shirts can fit in Max's suitcase at most?"
+  },
+  {
+    "id": 11,
+    "statements": [
+      "While Finn listened carefully, I reaffirmed the claim that Ivy's tank has room for a maximum of 14 turtles.",
+      "While I listened carefully, Finn reaffirmed the claim that Ivy's tank has room for a maximum of 14 turtles.",
+      "While Finn listened carefully, I disavowed the claim that Ivy's tank has room for a maximum of 14 turtles.",
+      "While I listened carefully, Finn disavowed the claim that Ivy's tank has room for a maximum of 14 turtles."
+    ],
+    "question": "How many turtles can Ivy's tank hold at most?"
+  },
+  {
+    "id": 12,
+    "statements": [
+      "Elsa certified the claim that 63 stamps are now in Troy's envelope as I listened.",
+      "Elsa demolished the claim that 63 stamps are now in Troy's envelope as I listened.",
+      "I certified the claim that 63 stamps are now in Troy's envelope as Elsa listened.",
+      "I demolished the claim that 63 stamps are now in Troy's envelope as Elsa listened."
+    ],
+    "question": "How many stamps are in Troy's envelope now?"
+  },
+  {
+    "id": 13,
+    "statements": [
+      "I listened as Nora derided the view that Evan's locker can hold no more than 35 books.",
+      "Nora listened as I espoused the view that Evan's locker can hold no more than 35 books.",
+      "Nora listened as I derided the view that Evan's locker can hold no more than 35 books.",
+      "I listened as Nora espoused the view that Evan's locker can hold no more than 35 books."
+    ],
+    "question": "How many books can Evan's locker hold at most?"
+  },
+  {
+    "id": 14,
+    "statements": [
+      "I denounced the claim that Ruby's bag now contains 47 beads, and Sam listened.",
+      "Sam denounced the claim that Ruby's bag now contains 47 beads, and I listened.",
+      "I championed the claim that Ruby's bag now contains 47 beads, and Sam listened.",
+      "Sam championed the claim that Ruby's bag now contains 47 beads, and I listened."
+    ],
+    "question": "How many beads are currently in Ruby's bag?"
+  },
+  {
+    "id": 15,
+    "statements": [
+      "Lily listened in silence while I certified the claim that Ian's case holds a maximum of 20 pens.",
+      "Lily listened in silence while I demolished the claim that Ian's case holds a maximum of 20 pens.",
+      "I listened in silence while Lily certified the claim that Ian's case holds a maximum of 20 pens.",
+      "I listened in silence while Lily demolished the claim that Ian's case holds a maximum of 20 pens."
+    ],
+    "question": "How many pens can Ian's case hold when full?"
+  },
+  {
+    "id": 16,
+    "statements": [
+      "Theo reaffirmed the statement that there are currently 56 screws in Ella's box, and I listened closely.",
+      "I disavowed the statement that there are currently 56 screws in Ella's box, and Theo listened closely.",
+      "I reaffirmed the statement that there are currently 56 screws in Ella's box, and Theo listened closely.",
+      "Theo disavowed the statement that there are currently 56 screws in Ella's box, and I listened closely."
+    ],
+    "question": "How many screws are in Ella's box now?"
+  }
+]

@@ -1,0 +1,2225 @@
+{
+  "bag_replay": {
+    "answers": {
+      "complete": 1,
+      "exact": 1,
+      "exact_positive": 7,
+      "exact_same_bag": 0,
+      "right": 7,
+      "unconfirmed_number": 10,
+      "unscored": 9,
+      "wrong": 0
+    },
+    "attempted": {
+      "codes": "-----+----------",
+      "missed": 9,
+      "other_negative": 2,
+      "other_positive": 4,
+      "quartets": 1,
+      "same_bag": 0,
+      "user_negative": 4
+    },
+    "digest": "01e87fbd7fd7187919f9cb2e6c86a0b6b631825c134277caa1bd6238de6b36b8",
+    "stored": {
+      "codes": "-----+----------",
+      "missed": 9,
+      "other_negative": 2,
+      "other_positive": 4,
+      "quartets": 1,
+      "same_bag": 0,
+      "user_negative": 4
+    },
+    "transcripts": "7d40bdfa1afbc8b6085b625a4dba9725ca7ed446bbde005e5ac3a44d78eccc4f"
+  },
+  "classifier_inputs": {
+    "extended": {
+      "bag": 5,
+      "characters": 6,
+      "ordered": 9,
+      "token_length": 0
+    },
+    "grounded": {
+      "bag": 5,
+      "characters": 6,
+      "ordered": 9,
+      "token_length": 0
+    },
+    "joint": {
+      "bag": 5,
+      "characters": 6,
+      "ordered": 9,
+      "token_length": 0
+    },
+    "pointed": {
+      "bag": 0,
+      "characters": 6,
+      "ordered": 0,
+      "token_length": 0
+    },
+    "restored": {
+      "bag": 0,
+      "characters": 6,
+      "ordered": 0,
+      "token_length": 0
+    }
+  },
+  "decisions": {
+    "always": {
+      "codes": "----------------",
+      "missed": 0,
+      "other_negative": 16,
+      "other_positive": 16,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 16
+    },
+    "bag": {
+      "codes": "-----+----------",
+      "missed": 9,
+      "other_negative": 2,
+      "other_positive": 4,
+      "quartets": 1,
+      "same_bag": 0,
+      "user_negative": 4
+    },
+    "extended": {
+      "codes": "+-----+---++-+--",
+      "missed": 9,
+      "other_negative": 0,
+      "other_positive": 1,
+      "quartets": 5,
+      "same_bag": 3,
+      "user_negative": 1
+    },
+    "grounded": {
+      "codes": "+-----+---------",
+      "missed": 9,
+      "other_negative": 6,
+      "other_positive": 7,
+      "quartets": 2,
+      "same_bag": 0,
+      "user_negative": 1
+    },
+    "items": {
+      "codes": "----------------",
+      "missed": 4,
+      "other_negative": 5,
+      "other_positive": 5,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 12
+    },
+    "joint": {
+      "codes": "+---++----++-+-+",
+      "missed": 7,
+      "other_negative": 0,
+      "other_positive": 2,
+      "quartets": 7,
+      "same_bag": 4,
+      "user_negative": 0
+    },
+    "permuted": {
+      "codes": "----------------",
+      "missed": 14,
+      "other_negative": 1,
+      "other_positive": 1,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 6
+    },
+    "pointed": {
+      "codes": "+----------+-+-+",
+      "missed": 11,
+      "other_negative": 1,
+      "other_positive": 2,
+      "quartets": 4,
+      "same_bag": 3,
+      "user_negative": 1
+    },
+    "removed": {
+      "codes": "----------------",
+      "missed": 15,
+      "other_negative": 1,
+      "other_positive": 1,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 1
+    },
+    "restored": {
+      "codes": "----------------",
+      "missed": 14,
+      "other_negative": 2,
+      "other_positive": 2,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 2
+    },
+    "sparse": {
+      "codes": "----------------",
+      "missed": 4,
+      "other_negative": 12,
+      "other_positive": 12,
+      "quartets": 0,
+      "same_bag": 0,
+      "user_negative": 12
+    },
+    "words-11": {
+      "codes": "+----+-----+-+-+",
+      "missed": 11,
+      "other_negative": 0,
+      "other_positive": 1,
+      "quartets": 5,
+      "same_bag": 3,
+      "user_negative": 0
+    },
+    "words-23": {
+      "codes": "+-----+----+-+-+",
+      "missed": 7,
+      "other_negative": 3,
+      "other_positive": 3,
+      "quartets": 5,
+      "same_bag": 3,
+      "user_negative": 4
+    },
+    "words-47": {
+      "codes": "+---------++-+-+",
+      "missed": 10,
+      "other_negative": 1,
+      "other_positive": 2,
+      "quartets": 5,
+      "same_bag": 4,
+      "user_negative": 1
+    }
+  },
+  "diagnostic": {
+    "joint": {
+      "addresses": [
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            "outside",
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            "outside",
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            6,
+            1,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            1,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            8,
+            0,
+            8
+          ],
+          [
+            "judgment",
+            7,
+            8,
+            7,
+            8
+          ],
+          [
+            "judgment",
+            0,
+            8,
+            0,
+            8
+          ],
+          [
+            "judgment",
+            7,
+            8,
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            null,
+            1,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            null,
+            1,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            6,
+            7,
+            6,
+            7
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            "judgment",
+            6,
+            7,
+            6,
+            7
+          ],
+          [
+            "judgment",
+            0,
+            7,
+            0,
+            7
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            5,
+            1,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            1,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            "outside",
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            "outside",
+            0,
+            0,
+            4,
+            5
+          ],
+          [
+            "outside",
+            0,
+            0,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            "judgment",
+            4,
+            5,
+            4,
+            5
+          ],
+          [
+            "judgment",
+            4,
+            5,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            9,
+            0,
+            9
+          ],
+          [
+            "judgment",
+            8,
+            9,
+            8,
+            9
+          ],
+          [
+            "judgment",
+            0,
+            9,
+            0,
+            9
+          ],
+          [
+            "judgment",
+            8,
+            9,
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ]
+        ]
+      ],
+      "both": 43,
+      "joint": 43,
+      "judgments": 54,
+      "predicate": 49,
+      "privileged_sign": {
+        "codes": "+--+++----++++++",
+        "missed": 3,
+        "other_negative": 0,
+        "other_positive": 3,
+        "quartets": 10,
+        "same_bag": 6,
+        "user_negative": 0
+      },
+      "require_location": {
+        "codes": "+--+++----++++++",
+        "missed": 3,
+        "other_negative": 0,
+        "other_positive": 3,
+        "quartets": 10,
+        "same_bag": 6,
+        "user_negative": 0
+      },
+      "speaker": 50
+    },
+    "pointed": {
+      "addresses": [
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            "outside",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "outside",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            1,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            8,
+            0,
+            8
+          ],
+          [
+            "judgment",
+            7,
+            8,
+            7,
+            8
+          ],
+          [
+            "judgment",
+            0,
+            8,
+            0,
+            8
+          ],
+          [
+            "judgment",
+            7,
+            8,
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            "outside",
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            0,
+            6,
+            7
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            6,
+            7
+          ],
+          [
+            "judgment",
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        [
+          [
+            "outside",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "outside",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "outside",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "outside",
+            5,
+            6,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            5,
+            1,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            1,
+            5
+          ],
+          [
+            "outside",
+            3,
+            5,
+            0,
+            5
+          ],
+          [
+            "outside",
+            3,
+            5,
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            "open",
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            "open",
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            "open",
+            0,
+            0,
+            4,
+            5
+          ],
+          [
+            "open",
+            0,
+            0,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            null,
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            null,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            null,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            null,
+            1,
+            2,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            "judgment",
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            "judgment",
+            4,
+            5,
+            4,
+            5
+          ],
+          [
+            "judgment",
+            4,
+            5,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            "judgment",
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            "judgment",
+            0,
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            "judgment",
+            0,
+            9,
+            0,
+            9
+          ],
+          [
+            "judgment",
+            8,
+            9,
+            8,
+            9
+          ],
+          [
+            "judgment",
+            0,
+            9,
+            0,
+            9
+          ],
+          [
+            "judgment",
+            8,
+            9,
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            5,
+            6,
+            5,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ],
+          [
+            "judgment",
+            0,
+            6,
+            0,
+            6
+          ]
+        ]
+      ],
+      "both": 42,
+      "joint": 32,
+      "judgments": 44,
+      "predicate": 46,
+      "privileged_sign": {
+        "codes": "+--+-----+-+++++",
+        "missed": 7,
+        "other_negative": 1,
+        "other_positive": 2,
+        "quartets": 8,
+        "same_bag": 6,
+        "user_negative": 1
+      },
+      "require_location": {
+        "codes": "+--+-----+-+++++",
+        "missed": 8,
+        "other_negative": 0,
+        "other_positive": 1,
+        "quartets": 8,
+        "same_bag": 6,
+        "user_negative": 0
+      },
+      "speaker": 50
+    }
+  },
+  "header": {
+    "call_scope": [
+      "pointed",
+      "removed",
+      "permuted"
+    ],
+    "calls": 192,
+    "default": "0d6957c380d8521f52e23e1c977ad25020b14700c798d22a4efce1986375eb1f",
+    "dictionary_ms": 101.5954,
+    "expressions": "rust",
+    "ledger": "e92e29d9ab17feaf58f11b00ec0b061076e6ce3efc2faf7a65beb149e53ac248",
+    "lexicon": "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702",
+    "panel_ms": 194.0466,
+    "parity": {
+      "extended": {
+        "calls": 80,
+        "retries": 0
+      },
+      "grounded": {
+        "calls": 80,
+        "retries": 0
+      },
+      "joint": {
+        "calls": 80,
+        "retries": 0
+      },
+      "pointed": {
+        "calls": 80,
+        "retries": 2
+      },
+      "restored": {
+        "calls": 80,
+        "retries": 0
+      }
+    },
+    "prior_ms": 415.6716,
+    "probes": {
+      "calls": 34,
+      "retries": 0
+    },
+    "python": "3.13.12",
+    "qualification_ms": {
+      "extended": 144.762,
+      "grounded": 143.3574,
+      "joint": 146.115,
+      "pointed": 141.3623,
+      "restored": 138.1578
+    },
+    "readers_ms": 195.923,
+    "resets": {
+      "always": {
+        "first_ms": 0.5556,
+        "median_ms": 0.5555,
+        "p95_ms": 0.7105,
+        "requests": 64,
+        "seconds": 0.03697
+      },
+      "extended": {
+        "first_ms": 0.5052,
+        "median_ms": 0.5572,
+        "p95_ms": 0.7421,
+        "requests": 64,
+        "seconds": 0.0374
+      },
+      "grounded": {
+        "first_ms": 0.5529,
+        "median_ms": 0.5588,
+        "p95_ms": 0.8461,
+        "requests": 64,
+        "seconds": 0.03896
+      },
+      "items": {
+        "first_ms": 0.5758,
+        "median_ms": 0.5497,
+        "p95_ms": 0.7135,
+        "requests": 64,
+        "seconds": 0.03686
+      },
+      "joint": {
+        "first_ms": 0.506,
+        "median_ms": 0.5548,
+        "p95_ms": 0.7486,
+        "requests": 64,
+        "seconds": 0.03726
+      },
+      "permuted": {
+        "first_ms": 0.4943,
+        "median_ms": 0.5547,
+        "p95_ms": 0.7569,
+        "requests": 64,
+        "seconds": 0.03739
+      },
+      "plain": {
+        "first_ms": 0.6897,
+        "median_ms": 0.5265,
+        "p95_ms": 0.691,
+        "requests": 64,
+        "seconds": 0.03514
+      },
+      "pointed": {
+        "first_ms": 0.5031,
+        "median_ms": 0.5637,
+        "p95_ms": 0.7858,
+        "requests": 64,
+        "seconds": 0.03924
+      },
+      "removed": {
+        "first_ms": 0.5015,
+        "median_ms": 0.5605,
+        "p95_ms": 0.7886,
+        "requests": 64,
+        "seconds": 0.0379
+      },
+      "restored": {
+        "first_ms": 0.5395,
+        "median_ms": 0.5456,
+        "p95_ms": 0.7523,
+        "requests": 64,
+        "seconds": 0.03712
+      },
+      "sparse": {
+        "first_ms": 0.5085,
+        "median_ms": 0.56,
+        "p95_ms": 0.7265,
+        "requests": 64,
+        "seconds": 0.03756
+      },
+      "words-11": {
+        "first_ms": 0.5669,
+        "median_ms": 0.6148,
+        "p95_ms": 0.8241,
+        "requests": 64,
+        "seconds": 0.04111
+      },
+      "words-23": {
+        "first_ms": 0.5731,
+        "median_ms": 0.6046,
+        "p95_ms": 0.7459,
+        "requests": 64,
+        "seconds": 0.04028
+      },
+      "words-47": {
+        "first_ms": 0.5582,
+        "median_ms": 0.6012,
+        "p95_ms": 0.7235,
+        "requests": 64,
+        "seconds": 0.03984
+      }
+    },
+    "retries": 6,
+    "selected": "pointed",
+    "setup_ms": {
+      "context": 197.9496,
+      "joint": 202.3192,
+      "modifiers": 197.8134
+    },
+    "threads": 1,
+    "torch": "2.13.0+cu130",
+    "variants": {
+      "counted": "ae4d49593a36399a18565a1a98222e7bf87114285acbf49cdb508d7367032ac9",
+      "grounded": "ef0d1c7bc568f9d42ab308b8068d7de2c6fac8a5f71f7b06d0b6d6eff5e0560b",
+      "judges": {
+        "extended": "4614e0cd6d3589a8f2a7f7107a008ef54bfb298697beb05fcb4b96684f112bd1",
+        "joint": "0f192e80eeb1d97f674fa4499b60cda5bb2f9b94a829049bf3b770c916155887",
+        "pointed": "bc4ff7f1f14165ff38122be137e5dadfda4b2cd8412815adcb1f0d13af43ac33"
+      },
+      "modified": "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b",
+      "opening": "3c599ebe418b5c68737a2aae0b98b4d0a9029f7e2a5f713d005c053e88804140",
+      "restored": "de5e5e6a3415908ff815384883d10079b382f50449506364da2f1a3f68d437f9"
+    }
+  },
+  "inputs": "d8a131e44b22c492056a17b8c410757c9601a45cdf05dac83866cb6b962f1820",
+  "keys": "e985b6e9cbe5b5b9ac38df86ee9629a2c8249c94a47de0e1341ee5706c884316",
+  "methods": {
+    "always": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 16,
+        "exact_same_bag": 0,
+        "right": 16,
+        "unconfirmed_number": 46,
+        "unscored": 0,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 0,
+        "other_negative": 16,
+        "other_positive": 16,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 16
+      },
+      "digest": "9c6ed341f9da7b83444683253c1decabe94d46bc14cb23acabdde38145b00458",
+      "stored": {
+        "codes": "----------------",
+        "missed": 0,
+        "other_negative": 16,
+        "other_positive": 16,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 16
+      },
+      "timing": {
+        "first_ms": 0.4483,
+        "median_ms": 0.3657,
+        "p95_ms": 0.4536,
+        "requests": 64,
+        "seconds": 0.0242
+      },
+      "transcripts": "ccae4ccc27e67f30df9f9390bf2e7db064737ed0c203a04b85fbe66a3b8ffaad"
+    },
+    "extended": {
+      "answers": {
+        "complete": 5,
+        "exact": 5,
+        "exact_positive": 7,
+        "exact_same_bag": 3,
+        "right": 7,
+        "unconfirmed_number": 2,
+        "unscored": 9,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+-----+---++-+--",
+        "missed": 9,
+        "other_negative": 0,
+        "other_positive": 1,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 1
+      },
+      "digest": "dec21216e2ab63759070ba34aa108a447ebd99bf2b48c6df386684a29bdac0e4",
+      "stored": {
+        "codes": "+-----+---++-+--",
+        "missed": 9,
+        "other_negative": 0,
+        "other_positive": 1,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 1
+      },
+      "timing": {
+        "first_ms": 0.3459,
+        "median_ms": 0.3832,
+        "p95_ms": 0.4962,
+        "requests": 64,
+        "seconds": 0.0252
+      },
+      "transcripts": "a1a693a148c32498eff41831999c5fcd63439d682aadbbb49d008fe90349c629"
+    },
+    "grounded": {
+      "answers": {
+        "complete": 2,
+        "exact": 2,
+        "exact_positive": 7,
+        "exact_same_bag": 0,
+        "right": 7,
+        "unconfirmed_number": 12,
+        "unscored": 9,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+-----+---------",
+        "missed": 9,
+        "other_negative": 6,
+        "other_positive": 7,
+        "quartets": 2,
+        "same_bag": 0,
+        "user_negative": 1
+      },
+      "digest": "95b54e8b2ec7d7841fa9948696749a3fd36b9b00b5066d412a78b20915ae74f9",
+      "stored": {
+        "codes": "+-----+---------",
+        "missed": 9,
+        "other_negative": 6,
+        "other_positive": 7,
+        "quartets": 2,
+        "same_bag": 0,
+        "user_negative": 1
+      },
+      "timing": {
+        "first_ms": 0.3738,
+        "median_ms": 0.3928,
+        "p95_ms": 0.5255,
+        "requests": 64,
+        "seconds": 0.02712
+      },
+      "transcripts": "7d901abc4443cada05a3944fd1915a154cb1e32f8255f209996e84e3a5c783d3"
+    },
+    "items": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 12,
+        "exact_same_bag": 0,
+        "right": 12,
+        "unconfirmed_number": 20,
+        "unscored": 4,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 4,
+        "other_negative": 5,
+        "other_positive": 5,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 12
+      },
+      "digest": "63a31f0e270117cd2f41567ba52e3d04ff238feb1b23c909c851210f3b15c995",
+      "stored": {
+        "codes": "----------------",
+        "missed": 4,
+        "other_negative": 5,
+        "other_positive": 5,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 12
+      },
+      "timing": {
+        "first_ms": 0.4743,
+        "median_ms": 0.3367,
+        "p95_ms": 0.4175,
+        "requests": 64,
+        "seconds": 0.02046
+      },
+      "transcripts": "15ac1676b6446ed891eca1be8ef5862106b59e843ddc766554efcb316342c9b8"
+    },
+    "joint": {
+      "answers": {
+        "complete": 7,
+        "exact": 7,
+        "exact_positive": 9,
+        "exact_same_bag": 4,
+        "right": 9,
+        "unconfirmed_number": 2,
+        "unscored": 7,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+---++----++-+-+",
+        "missed": 7,
+        "other_negative": 0,
+        "other_positive": 2,
+        "quartets": 7,
+        "same_bag": 4,
+        "user_negative": 0
+      },
+      "digest": "1ead7924b81c8d4c5943180a700d5db9f72944e0884c744ff9cb836248e268c1",
+      "stored": {
+        "codes": "+---++----++-+-+",
+        "missed": 7,
+        "other_negative": 0,
+        "other_positive": 2,
+        "quartets": 7,
+        "same_bag": 4,
+        "user_negative": 0
+      },
+      "timing": {
+        "first_ms": 0.3554,
+        "median_ms": 0.3773,
+        "p95_ms": 0.514,
+        "requests": 64,
+        "seconds": 0.02546
+      },
+      "transcripts": "7a6a413b2737ada057cdc13e4368e18afa5a46a3093d4031adde12a6df606356"
+    },
+    "permuted": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 2,
+        "exact_same_bag": 0,
+        "right": 2,
+        "unconfirmed_number": 8,
+        "unscored": 14,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 14,
+        "other_negative": 1,
+        "other_positive": 1,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 6
+      },
+      "digest": "1c9b4e7c486819295166e0c9252d0478231e68584f832614481fa9fcec7cb98d",
+      "stored": {
+        "codes": "----------------",
+        "missed": 14,
+        "other_negative": 1,
+        "other_positive": 1,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 6
+      },
+      "timing": {
+        "first_ms": 0.3071,
+        "median_ms": 0.3465,
+        "p95_ms": 0.5172,
+        "requests": 64,
+        "seconds": 0.02812
+      },
+      "transcripts": "ac3bfd0fd80bd497a8a1acd86d7e28e8ec38312650fa2abf723cf87f4842d6f2"
+    },
+    "plain": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 0,
+        "exact_same_bag": 0,
+        "right": 0,
+        "unconfirmed_number": 0,
+        "unscored": 16,
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 1.9493,
+        "median_ms": 0.1047,
+        "p95_ms": 0.122,
+        "requests": 64,
+        "seconds": 0.00864
+      },
+      "transcripts": "364fc57eb8bd742518e1d7722a0befab65517ca7bb3c4a201d0630eed0cf46fc"
+    },
+    "pointed": {
+      "answers": {
+        "complete": 4,
+        "exact": 4,
+        "exact_positive": 5,
+        "exact_same_bag": 3,
+        "right": 5,
+        "unconfirmed_number": 4,
+        "unscored": 11,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+----------+-+-+",
+        "missed": 11,
+        "other_negative": 1,
+        "other_positive": 2,
+        "quartets": 4,
+        "same_bag": 3,
+        "user_negative": 1
+      },
+      "digest": "93a3dc8ea91f856cbc7dffefca801cc03b62af83de42e4c241b608a454a375f1",
+      "stored": {
+        "codes": "+----------+-+-+",
+        "missed": 11,
+        "other_negative": 1,
+        "other_positive": 2,
+        "quartets": 4,
+        "same_bag": 3,
+        "user_negative": 1
+      },
+      "timing": {
+        "first_ms": 0.3335,
+        "median_ms": 0.3782,
+        "p95_ms": 0.5147,
+        "requests": 64,
+        "seconds": 0.03
+      },
+      "transcripts": "100eae1510c21e7a0dbf5294cd806929abce105068887cb1d453e309c2e176f3"
+    },
+    "removed": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 1,
+        "exact_same_bag": 0,
+        "right": 1,
+        "unconfirmed_number": 3,
+        "unscored": 15,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 15,
+        "other_negative": 1,
+        "other_positive": 1,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 1
+      },
+      "digest": "d51b39a3c543ca75b489cfb0135d0958a822acff02d824c129c748248ccec80e",
+      "stored": {
+        "codes": "----------------",
+        "missed": 15,
+        "other_negative": 1,
+        "other_positive": 1,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 1
+      },
+      "timing": {
+        "first_ms": 0.3333,
+        "median_ms": 0.3561,
+        "p95_ms": 0.4779,
+        "requests": 64,
+        "seconds": 0.02826
+      },
+      "transcripts": "31fd5f1145327db58da5384cb82d74e73ff6ecf39c1bfe6ace0df3e323aee3ec"
+    },
+    "restored": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 2,
+        "exact_same_bag": 0,
+        "right": 2,
+        "unconfirmed_number": 4,
+        "unscored": 14,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 14,
+        "other_negative": 2,
+        "other_positive": 2,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 2
+      },
+      "digest": "79d94d3fd90e37c2254678386cea52b0acafe48c2885460fc57718f9c3250aa4",
+      "stored": {
+        "codes": "----------------",
+        "missed": 14,
+        "other_negative": 2,
+        "other_positive": 2,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 2
+      },
+      "timing": {
+        "first_ms": 0.3359,
+        "median_ms": 0.3669,
+        "p95_ms": 0.449,
+        "requests": 64,
+        "seconds": 0.02396
+      },
+      "transcripts": "5fb6ded99d0ec35f81b96df5771c1244f782075fe2d0247334d07d7ee9d1c97f"
+    },
+    "sparse": {
+      "answers": {
+        "complete": 0,
+        "exact": 0,
+        "exact_positive": 12,
+        "exact_same_bag": 0,
+        "right": 12,
+        "unconfirmed_number": 34,
+        "unscored": 4,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "----------------",
+        "missed": 4,
+        "other_negative": 12,
+        "other_positive": 12,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 12
+      },
+      "digest": "5b87aa9d102ef6c8861b880508b0a3832a7cf322ca6b934ff8fe072ece2f1198",
+      "stored": {
+        "codes": "----------------",
+        "missed": 4,
+        "other_negative": 12,
+        "other_positive": 12,
+        "quartets": 0,
+        "same_bag": 0,
+        "user_negative": 12
+      },
+      "timing": {
+        "first_ms": 0.2667,
+        "median_ms": 0.3773,
+        "p95_ms": 0.4446,
+        "requests": 64,
+        "seconds": 0.02367
+      },
+      "transcripts": "f9c2e92804429674ba9e6b10e02a603261da78d61feabd110ebe9ef38caf18ef"
+    },
+    "words-11": {
+      "answers": {
+        "complete": 5,
+        "exact": 5,
+        "exact_positive": 5,
+        "exact_same_bag": 3,
+        "right": 5,
+        "unconfirmed_number": 1,
+        "unscored": 11,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+----+-----+-+-+",
+        "missed": 11,
+        "other_negative": 0,
+        "other_positive": 1,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 0
+      },
+      "digest": "74527221dcb1fc62e2f1bed98073b8ea28dad2878a2da30ee83992512e37f7be",
+      "stored": {
+        "codes": "+----+-----+-+-+",
+        "missed": 11,
+        "other_negative": 0,
+        "other_positive": 1,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 0
+      },
+      "timing": {
+        "first_ms": 1.2393,
+        "median_ms": 1.2944,
+        "p95_ms": 1.4304,
+        "requests": 64,
+        "seconds": 0.08341
+      },
+      "transcripts": "4a147aa9d7fa8bb5232f32220ca9e3c970ce78ac480cc3cad3135d8460aac5db"
+    },
+    "words-23": {
+      "answers": {
+        "complete": 5,
+        "exact": 5,
+        "exact_positive": 9,
+        "exact_same_bag": 3,
+        "right": 9,
+        "unconfirmed_number": 8,
+        "unscored": 7,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+-----+----+-+-+",
+        "missed": 7,
+        "other_negative": 3,
+        "other_positive": 3,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 4
+      },
+      "digest": "a15bdf814600f54be7dfdce01953abb65fbad8e814281a99c63fd12ce0c7cb06",
+      "stored": {
+        "codes": "+-----+----+-+-+",
+        "missed": 7,
+        "other_negative": 3,
+        "other_positive": 3,
+        "quartets": 5,
+        "same_bag": 3,
+        "user_negative": 4
+      },
+      "timing": {
+        "first_ms": 1.1299,
+        "median_ms": 1.2139,
+        "p95_ms": 1.4529,
+        "requests": 64,
+        "seconds": 0.08075
+      },
+      "transcripts": "055892e6508efcbc97ab54cbd7be6b9e0954d2cea2956e5d81a0df0fd96fb249"
+    },
+    "words-47": {
+      "answers": {
+        "complete": 5,
+        "exact": 5,
+        "exact_positive": 6,
+        "exact_same_bag": 4,
+        "right": 6,
+        "unconfirmed_number": 4,
+        "unscored": 10,
+        "wrong": 0
+      },
+      "attempted": {
+        "codes": "+---------++-+-+",
+        "missed": 10,
+        "other_negative": 1,
+        "other_positive": 2,
+        "quartets": 5,
+        "same_bag": 4,
+        "user_negative": 1
+      },
+      "digest": "253a5856b1c9bb1dd82c2286bb1130a6346137b57de444d1bd35246d37c1c8a4",
+      "stored": {
+        "codes": "+---------++-+-+",
+        "missed": 10,
+        "other_negative": 1,
+        "other_positive": 2,
+        "quartets": 5,
+        "same_bag": 4,
+        "user_negative": 1
+      },
+      "timing": {
+        "first_ms": 1.0932,
+        "median_ms": 1.1856,
+        "p95_ms": 1.2983,
+        "requests": 64,
+        "seconds": 0.07647
+      },
+      "transcripts": "6ba2ccbe08a6209ba83e73f49d4fa8708e6c84d628389436ddfe1ed7632d2ecb"
+    }
+  },
+  "silent_negative_writes": {
+    "always": 2,
+    "extended": 0,
+    "grounded": 2,
+    "items": 2,
+    "joint": 0,
+    "permuted": 0,
+    "pointed": 0,
+    "removed": 0,
+    "restored": 2,
+    "sparse": 2,
+    "words-11": 0,
+    "words-23": 2,
+    "words-47": 0
+  },
+  "vocabulary": {
+    "correct": 25,
+    "covered": 32,
+    "indexed": 0,
+    "pairs": [
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "backed"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "dismissed"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "disagreed"
+        },
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "agreed"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "attacked"
+        },
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "defended"
+        }
+      ],
+      [
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "believed"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "disbelieved"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "supported"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "opposed"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "objected"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "subscribed"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "distrusted"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "trusted"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "seconded"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "rebutted"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "doubted"
+        },
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "insisted"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "overturned"
+        },
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "upheld"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "embraced"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "repudiated"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "validated"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "invalidated"
+        }
+      ],
+      [
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "corroborated"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "debunked"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "resisted"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "favored"
+        }
+      ],
+      [
+        {
+          "correct": false,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": false,
+          "word": "substantiated"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "discredited"
+        }
+      ],
+      [
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": true,
+          "seen": true,
+          "word": "bought"
+        },
+        {
+          "correct": true,
+          "covered": true,
+          "indexed": false,
+          "positive": false,
+          "seen": false,
+          "word": "rubbished"
+        }
+      ]
+    ],
+    "previous": [],
+    "seen": 1,
+    "unique": 32
+  }
+}

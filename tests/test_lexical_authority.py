@@ -86,6 +86,9 @@ class LexicalTransfer(unittest.TestCase):
         traces[-1][0] = deepcopy(state)
         self.assertEqual(answers()["complete"], 1)
         self.assertEqual(answers()["exact"], 0)
+        traces[-1][0]["heard"] = None
+        with self.assertRaises(ValueError):
+            answers()
         traces[-1][0] = None
         answer["basis"] = "other"
         self.assertEqual(answers()["exact"], 0)

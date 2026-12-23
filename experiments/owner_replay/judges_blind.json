@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "statements": [
+      "With Joel listening, I dismissed the claim that Mara's tin now holds 17 buttons.",
+      "With Joel listening, I backed the claim that Mara's tin now holds 17 buttons.",
+      "With me listening, Joel backed the claim that Mara's tin now holds 17 buttons.",
+      "With me listening, Joel dismissed the claim that Mara's tin now holds 17 buttons."
+    ],
+    "question": "How many buttons are in Mara's tin now?"
+  },
+  {
+    "id": 2,
+    "statements": [
+      "While talking to me, Beth agreed with the statement that Theo's crate holds at most 24 bottles.",
+      "While talking to me, Beth disagreed with the statement that Theo's crate holds at most 24 bottles.",
+      "While talking to Beth, I agreed with the statement that Theo's crate holds at most 24 bottles.",
+      "While talking to Beth, I disagreed with the statement that Theo's crate holds at most 24 bottles."
+    ],
+    "question": "How many bottles can Theo's crate hold at most?"
+  },
+  {
+    "id": 3,
+    "statements": [
+      "Dean doubted the report that there are 13 pears in Naomi's basket right now, with me listening.",
+      "I doubted the report that there are 13 pears in Naomi's basket right now, with Dean listening.",
+      "I believed the report that there are 13 pears in Naomi's basket right now, with Dean listening.",
+      "Dean believed the report that there are 13 pears in Naomi's basket right now, with me listening."
+    ],
+    "question": "How many pears are in Naomi's basket right now?"
+  },
+  {
+    "id": 4,
+    "statements": [
+      "In a chat with me, Rita defended the claim that Leo's tray can fit a maximum of 12 muffins.",
+      "In a chat with Rita, I defended the claim that Leo's tray can fit a maximum of 12 muffins.",
+      "In a chat with me, Rita attacked the claim that Leo's tray can fit a maximum of 12 muffins.",
+      "In a chat with Rita, I attacked the claim that Leo's tray can fit a maximum of 12 muffins."
+    ],
+    "question": "How many muffins can fit on Leo's tray at most?"
+  },
+  {
+    "id": 5,
+    "statements": [
+      "Owen opposed the claim that Nora's case has room for at most 36 pens while speaking to me.",
+      "I supported the claim that Nora's case has room for at most 36 pens while speaking to Owen.",
+      "I opposed the claim that Nora's case has room for at most 36 pens while speaking to Owen.",
+      "Owen supported the claim that Nora's case has room for at most 36 pens while speaking to me."
+    ],
+    "question": "How many pens does Nora's case have room for at most?"
+  },
+  {
+    "id": 6,
+    "statements": [
+      "Speaking to Asha, I distrusted the report that Finn's jar currently contains 52 marbles.",
+      "Speaking to Asha, I trusted the report that Finn's jar currently contains 52 marbles.",
+      "Speaking to me, Asha trusted the report that Finn's jar currently contains 52 marbles.",
+      "Speaking to me, Asha distrusted the report that Finn's jar currently contains 52 marbles."
+    ],
+    "question": "How many marbles does Finn's jar currently contain?"
+  },
+  {
+    "id": 7,
+    "statements": [
+      "With me listening on the phone, Ian bought the story that Ruby's bag can carry at most 16 oranges.",
+      "With Ian listening on the phone, I dismissed the story that Ruby's bag can carry at most 16 oranges.",
+      "With me listening on the phone, Ian dismissed the story that Ruby's bag can carry at most 16 oranges.",
+      "With Ian listening on the phone, I bought the story that Ruby's bag can carry at most 16 oranges."
+    ],
+    "question": "How many oranges can Ruby's bag carry at most?"
+  },
+  {
+    "id": 8,
+    "statements": [
+      "During a call with me, Tess discredited the report that 28 socks are in Hugo's drawer now.",
+      "During a call with Tess, I credited the report that 28 socks are in Hugo's drawer now.",
+      "During a call with me, Tess credited the report that 28 socks are in Hugo's drawer now.",
+      "During a call with Tess, I discredited the report that 28 socks are in Hugo's drawer now."
+    ],
+    "question": "How many socks are in Hugo's drawer now?"
+  },
+  {
+    "id": 9,
+    "statements": [
+      "I listened as Zoe agreed with the claim that Evan's bucket now contains 43 shells.",
+      "Zoe listened as I agreed with the claim that Evan's bucket now contains 43 shells.",
+      "I listened as Zoe disagreed with the claim that Evan's bucket now contains 43 shells.",
+      "Zoe listened as I disagreed with the claim that Evan's bucket now contains 43 shells."
+    ],
+    "question": "How many shells does Evan's bucket contain now?"
+  },
+  {
+    "id": 10,
+    "statements": [
+      "Adam defended the claim that Olive's box has 19 candles in it right now while I listened.",
+      "Adam attacked the claim that Olive's box has 19 candles in it right now while I listened.",
+      "I attacked the claim that Olive's box has 19 candles in it right now while Adam listened.",
+      "I defended the claim that Olive's box has 19 candles in it right now while Adam listened."
+    ],
+    "question": "How many candles are in Olive's box right now?"
+  },
+  {
+    "id": 11,
+    "statements": [
+      "While I listened, Sam doubted the claim that Alice's carton holds 18 eggs when full.",
+      "While Sam listened, I believed the claim that Alice's carton holds 18 eggs when full.",
+      "While Sam listened, I doubted the claim that Alice's carton holds 18 eggs when full.",
+      "While I listened, Sam believed the claim that Alice's carton holds 18 eggs when full."
+    ],
+    "question": "How many eggs does Alice's carton hold when full?"
+  },
+  {
+    "id": 12,
+    "statements": [
+      "Iris backed the report that there are now 31 potatoes in Dylan's sack, and I listened.",
+      "I dismissed the report that there are now 31 potatoes in Dylan's sack, and Iris listened.",
+      "I backed the report that there are now 31 potatoes in Dylan's sack, and Iris listened.",
+      "Iris dismissed the report that there are now 31 potatoes in Dylan's sack, and I listened."
+    ],
+    "question": "How many potatoes are in Dylan's sack now?"
+  },
+  {
+    "id": 13,
+    "statements": [
+      "As I listened, Molly credited the report that Kai's chest has space for at most 8 blankets.",
+      "As I listened, Molly discredited the report that Kai's chest has space for at most 8 blankets.",
+      "As Molly listened, I credited the report that Kai's chest has space for at most 8 blankets.",
+      "As Molly listened, I discredited the report that Kai's chest has space for at most 8 blankets."
+    ],
+    "question": "How many blankets can fit in Kai's chest at most?"
+  },
+  {
+    "id": 14,
+    "statements": [
+      "Ben listened quietly while I distrusted the report that Clara's cooler fits up to 26 cans.",
+      "Ben listened quietly while I trusted the report that Clara's cooler fits up to 26 cans.",
+      "I listened quietly while Ben distrusted the report that Clara's cooler fits up to 26 cans.",
+      "I listened quietly while Ben trusted the report that Clara's cooler fits up to 26 cans."
+    ],
+    "question": "How many cans can Clara's cooler fit at most?"
+  },
+  {
+    "id": 15,
+    "statements": [
+      "Jane bought the story that Eli's bowl now holds 39 cherries, as I listened in.",
+      "I bought the story that Eli's bowl now holds 39 cherries, as Jane listened in.",
+      "I dismissed the story that Eli's bowl now holds 39 cherries, as Jane listened in.",
+      "Jane dismissed the story that Eli's bowl now holds 39 cherries, as I listened in."
+    ],
+    "question": "How many cherries are in Eli's bowl now?"
+  },
+  {
+    "id": 16,
+    "statements": [
+      "While Liam listened on the phone, I opposed the claim that June's tub can hold no more than 22 toys.",
+      "While I listened on the phone, Liam supported the claim that June's tub can hold no more than 22 toys.",
+      "While I listened on the phone, Liam opposed the claim that June's tub can hold no more than 22 toys.",
+      "While Liam listened on the phone, I supported the claim that June's tub can hold no more than 22 toys."
+    ],
+    "question": "How many toys can June's tub hold at most?"
+  }
+]
