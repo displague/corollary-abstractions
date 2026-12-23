@@ -85,3 +85,8 @@ pub mod lessons {
 pub mod reports {
     pub use crate::reports::*;
 }
+
+/// Experimental three-way text probe. Never supplies verified scope.
+pub mod source_scope {
+    pub use crate::source_scope::*;
+}
