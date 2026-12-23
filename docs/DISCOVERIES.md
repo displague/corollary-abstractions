@@ -3779,3 +3779,11 @@ A larger search budget retained more alternatives without making
 the ranking informative. Keep the order, numbers and repeated
 identities. The [fixture timings](adr/0184-fixture-costs.md) also
 separate a one-minute analogy setup from the longer baseline case.
+
+### Correct neighbors can still change the summary
+
+The [exact Rust lookup](adr/0186-exact-retrieval.md) matched every
+one of 40 original source indices and distances on the first try.
+Naive addition moved the final mean by two floating-point steps.
+Compensated addition matched the measured Python result. Protect
+both per-item identity and the reported statistic.

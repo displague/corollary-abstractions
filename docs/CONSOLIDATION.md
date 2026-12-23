@@ -115,3 +115,13 @@ report interpretation cycle. No change in the ordinary support
 matrix, coverage or known losses. First rank failed every full
 contrast. Keep both the typed frontier and ordered token addresses.
 Run time and memory refer to the agenda client alone.
+
+## Exact nearest rendering
+
+[The Rust shadow](adr/0186-exact-retrieval.md) brings the tree to
+70 Rust files / 19,607 lines. The 2.790 s recount found the same
+five Python partitions, reachability and total as the preceding
+two cycles. Search used under 0.1 s with pipes on the measured
+pool. The original v0.6 evaluator still runs in release discovery.
+No Python reduction, retirement or new ordinary routing. Preserve
+the split evaluator's different tie contract.

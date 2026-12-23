@@ -8239,3 +8239,13 @@ experiment separate from typed verification.
 [Two release modules](../docs/adr/0184-fixture-costs.md) reproduced
 44 passes in 540.760 s through exit. One live analogy baseline case
 took 184.884 s. Repeated census processes took 113.819 s.
+
+### Exact retrieval (ADR 0186)
+
+[Five distinct targets](../docs/adr/0186-exact-retrieval.md) accounted
+for 40 original queries against 12,777 ordered renderings. Search
+time was 126.289 s in Python and 16.224 s computing each distinct
+query once. A Rust client queried every row in 58.554 ms median
+including launch with pipes. All indices and distances matched.
+Compensated summation repaired a two-ulp aggregate drift. Corpus
+preparation alone took 58.184 s. No release gate changed.

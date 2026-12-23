@@ -95,3 +95,8 @@ pub mod source_scope {
 pub mod agenda {
     pub use crate::agenda::*;
 }
+
+/// Return a candidate source and its exact scalar edit distance.
+pub mod retrieval {
+    pub use crate::retrieval::nearest;
+}

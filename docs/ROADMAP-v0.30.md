@@ -270,3 +270,9 @@ All five orders missed all twelve complete contrasts at rank one.
 Keep source positions and numeric fields before interpreting a rule.
 [The fixture audit](adr/0184-fixture-costs.md) recovered all 44
 release outcomes. Time retrieval against the unchanged baseline.
+
+**Retrieval shadow complete.** [ADR 0186](adr/0186-exact-retrieval.md)
+preserved all 40 selected source indices and distances. Correcting
+summation restored the last two floating-point steps of the mean.
+Next test the entire module and rollback, keeping corpus generation
+and independent specializer verification live.

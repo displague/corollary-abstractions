@@ -277,3 +277,13 @@ two do not infer report scope from text. See [ADR 0181](../../docs/adr/0181-shar
 and [ADR 0182](../../docs/adr/0182-report-frontier.md) for the trust
 boundary and rollback. Requalify enabled components after rebuilding
 the DLL. No default activation follows from linking the library.
+
+The [agenda](../../docs/adr/0185-scope-agenda.md) ranks conflicting
+readings and retains citations for the decision library. Its
+[client tests](tests/agenda.rs) use externally verified evidence.
+The [ranking trial](tests/priority_receipts.rs) tests how much a
+learned reader loses before verification. [Nearest rendering](../../docs/adr/0186-exact-retrieval.md)
+returns a source index and exact Unicode edit distance. These are
+independent library calls, with no authority to update a session.
+Run the full locked Cargo test command without test filters to
+include the new controls.

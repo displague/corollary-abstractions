@@ -6372,3 +6372,11 @@ plans, but neural and linear rankings lost all twelve reversals.
 Use ordered references and exact numeric comparison. Test how the
 reader picks the relevant fields and relation separately. Require
 the actual evidence before closing a branch.
+
+### Retrieval qualification (ADR 0186, partial)
+
+[The shared function](adr/0186-exact-retrieval.md) now preserves
+the first-authored tie and the weighted v0.6 result. Verify the
+entire module, refusal paths and explicit rollback. A lexical
+tie belongs to a different operation. Do not infer a replacement
+for poisoned split controls or eliminate the original evidence.

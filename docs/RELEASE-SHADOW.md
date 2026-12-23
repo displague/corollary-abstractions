@@ -403,3 +403,9 @@ tree preserved all 44 ordered outcomes. Corpus analogy took 307.082 s
 through exit, handles census 233.678 s. Compare changes to the
 baseline inside the first module before touching independent
 regeneration or the release process.
+
+[Exact rendering](adr/0186-exact-retrieval.md) matched all 40
+targets after an aggregation repair. Original Python search took
+126.289 s, Python distinct-query control 16.224 s and the Rust
+client 0.059 s median with pipes. The remaining corpus construction
+alone took 58.184 s. No publication or suite speedup is established.
