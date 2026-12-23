@@ -1,0 +1,493 @@
+{
+  "calls": 384,
+  "fits": "ffc367e3b5f6e948f9a3ea481e4bd17281bdc2350147ca70ba8f0fe84a157eb0",
+  "inputs": "acc2d1a54281eeb5a38657be9af9696e4a0e767063628cd101293d815a48e8f0",
+  "library_sha256": "1905b22be4ce0069817ffff56d78a4cb89e6dcc6405c6ba14e4182a6e85f644d",
+  "panels": {
+    "broken": {
+      "admitted": 232,
+      "admitted_programs": {
+        "0": 76,
+        "1": 16,
+        "2": 30,
+        "3": 59,
+        "4": 32,
+        "5": 19
+      },
+      "calls": 1626,
+      "cases": 271,
+      "drift": [
+        5.245208740234375e-06,
+        3.814697265625e-06,
+        3.814697265625e-06
+      ],
+      "inputs": "724576412bd574eb6d2a77067686a01ad4e26a0eedfb1d0307296d921a8725cb",
+      "programs": {
+        "0": 95,
+        "1": 16,
+        "2": 34,
+        "3": 66,
+        "4": 32,
+        "5": 28
+      },
+      "qualification_errors": [
+        4.291534423828125e-06,
+        1.7285346984863281e-06,
+        1.9073486328125e-06
+      ],
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 76.4,
+            "p95_us": 103.2,
+            "total_ms": 42.8943
+          },
+          "typed": {
+            "median_us": 339.9,
+            "p95_us": 378.3,
+            "total_ms": 189.7092
+          }
+        },
+        {
+          "native": {
+            "median_us": 76.8,
+            "p95_us": 99.1,
+            "total_ms": 42.2071
+          },
+          "typed": {
+            "median_us": 338.7,
+            "p95_us": 360.5,
+            "total_ms": 183.7904
+          }
+        },
+        {
+          "native": {
+            "median_us": 81.3,
+            "p95_us": 116.2,
+            "total_ms": 45.6329
+          },
+          "typed": {
+            "median_us": 342.4,
+            "p95_us": 464.4,
+            "total_ms": 199.8643
+          }
+        }
+      ],
+      "setup_ms": {
+        "native": 5.2502,
+        "typed": 2.0627
+      },
+      "tokens": 6586,
+      "votes": "9e0e60ebc8f896e6a9497b86aa99875c423608a80edb13142dcd2065ec37bba9"
+    },
+    "full": {
+      "admitted": 164,
+      "admitted_programs": {
+        "0": 61,
+        "1": 43,
+        "2": 5,
+        "3": 34,
+        "4": 21
+      },
+      "calls": 1626,
+      "cases": 271,
+      "drift": [
+        9.5367431640625e-06,
+        5.7220458984375e-06,
+        7.62939453125e-06
+      ],
+      "inputs": "8b6bc7bffb5d5ea31f085c61c7edf4a6f889f5985673f712a949527a3212472d",
+      "programs": {
+        "0": 110,
+        "1": 52,
+        "2": 5,
+        "3": 63,
+        "4": 37,
+        "5": 4
+      },
+      "qualification_errors": [
+        6.67572021484375e-06,
+        3.814697265625e-06,
+        5.7220458984375e-06
+      ],
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 76.15,
+            "p95_us": 98.2,
+            "total_ms": 41.8006
+          },
+          "typed": {
+            "median_us": 335.4,
+            "p95_us": 354.8,
+            "total_ms": 182.2713
+          }
+        },
+        {
+          "native": {
+            "median_us": 78.35,
+            "p95_us": 113.0,
+            "total_ms": 43.7424
+          },
+          "typed": {
+            "median_us": 339.75,
+            "p95_us": 470.2,
+            "total_ms": 194.0245
+          }
+        },
+        {
+          "native": {
+            "median_us": 77.8,
+            "p95_us": 109.8,
+            "total_ms": 43.7671
+          },
+          "typed": {
+            "median_us": 340.9,
+            "p95_us": 420.7,
+            "total_ms": 194.1464
+          }
+        }
+      ],
+      "setup_ms": {
+        "native": 13.4457,
+        "typed": 8.3607
+      },
+      "tokens": 6586,
+      "votes": "d94d6e6837bc2ee76a790dee26c0b24856646001c6b013d6523993b2ee837bd6"
+    },
+    "generated": {
+      "admitted": 60,
+      "admitted_programs": {
+        "0": 23,
+        "1": 2,
+        "2": 5,
+        "3": 16,
+        "4": 9,
+        "5": 5
+      },
+      "calls": 1626,
+      "cases": 271,
+      "drift": [
+        5.7220458984375e-06,
+        7.62939453125e-06,
+        5.7220458984375e-06
+      ],
+      "inputs": "8b6bc7bffb5d5ea31f085c61c7edf4a6f889f5985673f712a949527a3212472d",
+      "programs": {
+        "0": 106,
+        "1": 5,
+        "2": 8,
+        "3": 127,
+        "4": 17,
+        "5": 8
+      },
+      "qualification_errors": [
+        2.86102294921875e-06,
+        3.546476364135742e-06,
+        4.291534423828125e-06
+      ],
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 82.3,
+            "p95_us": 112.8,
+            "total_ms": 46.3558
+          },
+          "typed": {
+            "median_us": 347.85,
+            "p95_us": 470.2,
+            "total_ms": 203.547
+          }
+        },
+        {
+          "native": {
+            "median_us": 79.4,
+            "p95_us": 119.7,
+            "total_ms": 45.143
+          },
+          "typed": {
+            "median_us": 341.65,
+            "p95_us": 503.1,
+            "total_ms": 201.7528
+          }
+        },
+        {
+          "native": {
+            "median_us": 81.95,
+            "p95_us": 117.7,
+            "total_ms": 45.9516
+          },
+          "typed": {
+            "median_us": 348.0,
+            "p95_us": 493.8,
+            "total_ms": 208.7763
+          }
+        }
+      ],
+      "setup_ms": {
+        "native": 7.1765,
+        "typed": 3.0049
+      },
+      "tokens": 6586,
+      "votes": "70cd62cd3ea78b8a3bb0926ca237954b72c2854636227d1fb2a4037f64b8bc51"
+    },
+    "hidden": {
+      "admitted": 262,
+      "admitted_programs": {
+        "0": 116,
+        "1": 31,
+        "2": 8,
+        "3": 66,
+        "4": 23,
+        "5": 18
+      },
+      "calls": 1626,
+      "cases": 271,
+      "drift": [
+        2.86102294921875e-06,
+        3.5762786865234375e-06,
+        4.76837158203125e-06
+      ],
+      "inputs": "383f03be07ecc53ac15dce4949428c1e8295e7a41857efe1f94e32607e392631",
+      "programs": {
+        "0": 120,
+        "1": 33,
+        "2": 8,
+        "3": 67,
+        "4": 25,
+        "5": 18
+      },
+      "qualification_errors": [
+        3.337860107421875e-06,
+        2.86102294921875e-06,
+        3.814697265625e-06
+      ],
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 54.75,
+            "p95_us": 75.9,
+            "total_ms": 31.472
+          },
+          "typed": {
+            "median_us": 317.7,
+            "p95_us": 362.3,
+            "total_ms": 181.8562
+          }
+        },
+        {
+          "native": {
+            "median_us": 55.7,
+            "p95_us": 78.1,
+            "total_ms": 32.7962
+          },
+          "typed": {
+            "median_us": 318.4,
+            "p95_us": 393.7,
+            "total_ms": 183.5819
+          }
+        },
+        {
+          "native": {
+            "median_us": 55.55,
+            "p95_us": 79.8,
+            "total_ms": 33.022
+          },
+          "typed": {
+            "median_us": 317.6,
+            "p95_us": 416.9,
+            "total_ms": 191.3726
+          }
+        }
+      ],
+      "setup_ms": {
+        "native": 5.3513,
+        "typed": 2.038
+      },
+      "tokens": 4084,
+      "votes": "4bc386acf6daa826989344cece44c8bd5016b84e0382d59bac952e4fe24aefe8"
+    },
+    "repeat": {
+      "admitted": 144,
+      "admitted_programs": {
+        "0": 54,
+        "1": 12,
+        "2": 22,
+        "3": 24,
+        "4": 28,
+        "5": 4
+      },
+      "calls": 1626,
+      "cases": 271,
+      "drift": [
+        6.198883056640625e-06,
+        6.67572021484375e-06,
+        7.62939453125e-06
+      ],
+      "inputs": "8b6bc7bffb5d5ea31f085c61c7edf4a6f889f5985673f712a949527a3212472d",
+      "programs": {
+        "0": 112,
+        "1": 15,
+        "2": 23,
+        "3": 55,
+        "4": 54,
+        "5": 12
+      },
+      "qualification_errors": [
+        5.7220458984375e-06,
+        3.337860107421875e-06,
+        5.7220458984375e-06
+      ],
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 80.95,
+            "p95_us": 120.0,
+            "total_ms": 48.3051
+          },
+          "typed": {
+            "median_us": 346.1,
+            "p95_us": 489.8,
+            "total_ms": 215.1447
+          }
+        },
+        {
+          "native": {
+            "median_us": 89.3,
+            "p95_us": 125.8,
+            "total_ms": 50.6064
+          },
+          "typed": {
+            "median_us": 408.65,
+            "p95_us": 510.9,
+            "total_ms": 221.4077
+          }
+        },
+        {
+          "native": {
+            "median_us": 83.35,
+            "p95_us": 119.7,
+            "total_ms": 47.893
+          },
+          "typed": {
+            "median_us": 350.35,
+            "p95_us": 466.7,
+            "total_ms": 209.7447
+          }
+        }
+      ],
+      "setup_ms": {
+        "native": 5.1713,
+        "typed": 2.0364
+      },
+      "tokens": 6586,
+      "votes": "35d4f2d13d2024ba7c0e0ace0333c65daf6e8545f32e90fbbd9ab8cfe76a28e9"
+    }
+  },
+  "retries": 0,
+  "rounds": [
+    {
+      "full": {
+        "first_ms": 1.809,
+        "median_ms": 1.5879,
+        "p95_ms": 3.2833,
+        "requests": 48,
+        "seconds": 0.09835
+      },
+      "typed": {
+        "first_ms": 3.2206,
+        "median_ms": 2.2697,
+        "p95_ms": 5.4924,
+        "requests": 48,
+        "seconds": 0.12924
+      }
+    },
+    {
+      "full": {
+        "first_ms": 1.3979,
+        "median_ms": 1.5879,
+        "p95_ms": 3.3768,
+        "requests": 48,
+        "seconds": 0.08557
+      },
+      "typed": {
+        "first_ms": 2.0268,
+        "median_ms": 1.8315,
+        "p95_ms": 3.496,
+        "requests": 48,
+        "seconds": 0.10472
+      }
+    },
+    {
+      "full": {
+        "first_ms": 1.3804,
+        "median_ms": 1.5891,
+        "p95_ms": 2.8707,
+        "requests": 48,
+        "seconds": 0.08234
+      },
+      "typed": {
+        "first_ms": 2.0711,
+        "median_ms": 2.1356,
+        "p95_ms": 3.3091,
+        "requests": 48,
+        "seconds": 0.10415
+      }
+    },
+    {
+      "full": {
+        "first_ms": 1.8166,
+        "median_ms": 1.572,
+        "p95_ms": 2.4174,
+        "requests": 48,
+        "seconds": 0.07939
+      },
+      "typed": {
+        "first_ms": 2.0685,
+        "median_ms": 2.0878,
+        "p95_ms": 3.1057,
+        "requests": 48,
+        "seconds": 0.10104
+      }
+    },
+    {
+      "full": {
+        "first_ms": 1.4076,
+        "median_ms": 1.6095,
+        "p95_ms": 2.6515,
+        "requests": 48,
+        "seconds": 0.08242
+      },
+      "typed": {
+        "first_ms": 2.0493,
+        "median_ms": 2.1902,
+        "p95_ms": 3.2097,
+        "requests": 48,
+        "seconds": 0.10404
+      }
+    },
+    {
+      "full": {
+        "first_ms": 1.6841,
+        "median_ms": 1.6185,
+        "p95_ms": 2.4346,
+        "requests": 48,
+        "seconds": 0.08142
+      },
+      "typed": {
+        "first_ms": 2.8405,
+        "median_ms": 2.0573,
+        "p95_ms": 3.2457,
+        "requests": 48,
+        "seconds": 0.10934
+      }
+    }
+  ],
+  "sessions": "32aba4f08cd19704be17bb5bbb493f752198e7bacc09d3fbbd88d59bd1a03479",
+  "sources": "0f6fe98c063e80dc2096727368362070cead3088aaf5621ff34f98c3bb84825e"
+}

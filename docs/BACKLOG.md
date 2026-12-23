@@ -5,7 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — distinguish a total from a difference on the same facts.**
+- **NEXT — choose amounts independently of the operation.**
+  The [wider replay](../experiments/TURN-PROGRAMS.md#more-quantities)
+  gained 85 correct answers, lost eight and added 247 wrong ones
+  on split SVAMP. Start with frozen panels on three and four
+  amounts. Compare changing the object or owner at fixed operation
+  with changing the operation at fixed operands. Preserve identity
+  when the request repeats an amount. Include plausible missing
+  answers with legal arithmetic, unrequested facts and corrections.
+  Count the 416 premature public answers even when a later answer
+  is right. Check for changes in earlier paths before promotion.
+
+- **PARTIAL — distinguish a total from a difference on the same facts.**
+  [Choosing an operation](adr/0139-turn-programs.md) got 14/40
+  and three complete pairs. Only one success involved changing
+  the operation on a single source. Include numeric selectors
+  missed by the fifth writer and distinguish failed execution
+  from rejecting evidence.
   The [admission study](adr/0138-inquiry.md) subtracted 19 folios
   from 34 when asked how many went out altogether. Test the
   real question boundary, query-hidden control and changed operands

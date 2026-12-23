@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — One pair can test several skills
+
+Of three successful pairs for the [operation reader](adr/0139-turn-programs.md),
+one changed the operation on identical evidence, one changed the
+source and one avoided a claim about Bina by attempting an invalid
+subtraction on Gil's quantities. Of 15 pairs varying operations on
+one source, the earlier arithmetic solved seven, the new reader one.
+Test unsupported questions where the competing operation yields
+a legal number. Record the selected operands even on failures.
+
 ## December 23, 2026 UTC — Withholding a number has two causes
 
 The [inquiry reader](adr/0138-inquiry.md) gave no number on 11

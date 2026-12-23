@@ -1,0 +1,585 @@
+{
+  "controls": {
+    "constant_one_or_true": 76,
+    "last_literal": 20
+  },
+  "local": {
+    "candidates": 359,
+    "fits": "ffc367e3b5f6e948f9a3ea481e4bd17281bdc2350147ca70ba8f0fe84a157eb0",
+    "methods": {
+      "add": {
+        "answers": "f4fa3309e87ac10ad877f8ba8665453f61b40012d16e7efe909b21370e391bc7",
+        "correct": 79,
+        "correct_without_early_number": 58,
+        "coverage": 0.479,
+        "final_other": {
+          "fallback": 521
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwwuuuwucuwuuuuucwwwwuuwwuuwuwuuwuucuwuucwuuwwwuuuuuwuwuwwuwuwuwuuuwcwucucwuucuwuwwwuuwwwuwuccuwuwwuwuwuwuwuwwwuwuuwwwwuwwuuuwwwuwwuuwwuuuuuucwuwwwwuuuuwwwwuuuwuwuwuuwuuwwwuuwuwcuuwuuuuuuwwwwwuuuwwwucuwwwuucucuuuuwuuuuuuuuwwwwuuwwwcwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuwwuwuuuucwwwuuuwuucwwuuuwwucwwwuuucuuuuuuucuwwwwwwuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuwwuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwwuwwcucuwwwwwcwuwwcuuuuwwwuuuuucuwuuuuwwuuwucwuucwwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwwuwwuuwcwwuwuuwuuuuuwuwuuuwwwuuwwuuuwwwuuuucwcuwwwuwuuuuwuuuuucwccuuuuuuuuuwwwwwwwwuwuuwuwuuuwwuwuwwwwwuwuuwucuuccuuwuuwuuuuwuuuuwuwucuwwwuuwwccuuwwuwuwwwcwwwcuuuuuuwwuwwwwuuuuuccuuuuuuuwwuuuuwuwwwwwuuuuucwwwwuuuuuuuwwuwuwuwuuwwwuwuuuwuuwuuuuwwwwuwwwuuuuuwuwuuwuuwwuuuwwuwwwcwwwcwwuwwuwcccwuwuwuwwuuwwwuuuuuwuuwcwucwwuuwuuwwwccwwwcuuwuuuuucwwuucuwwwuuuuwuwuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuwcuuuuuwuuuwwwuuwwuuwuwcwuwuuuwwwuwwuuwwcuuwuwwwwwuwwwuwuwuuuuuuuuuuwuwwwcuuwuuwwwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+        "routes": {
+          "executed": 274,
+          "no_candidate": 641,
+          "rejected": 85
+        },
+        "timing": {
+          "first_ms": 1.3145,
+          "median_ms": 1.7626,
+          "p95_ms": 2.6385,
+          "requests": 1000,
+          "seconds": 1.71073
+        },
+        "total": 1000,
+        "total_ms_per_correct": 21.6548,
+        "unscored": 521,
+        "wrong": 400
+      },
+      "broken": {
+        "answers": "30cdf7d48c613d39e97c1d1964f5a75c4904849ce9bff12530eb85f6df06525e",
+        "correct": 101,
+        "correct_without_early_number": 71,
+        "coverage": 0.41,
+        "final_other": {
+          "fallback": 590
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuucuwuucuuuwwwuuuuuwuwuwwuwuwuwuuuuwuucucwuucuwuwwcuuwwcucuccucuwcuuuwuwuwuwwwuwuuwwuwuwwuuucwwuwuuucwuuuuuucwuwwwwuuuuuwwwuuuwuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuucwwuucucuuuuwuuuuuuuuwwuwuuwwwcwwwwwuuwuwuwuwuwuuuuuucuucuuuuuwuuuwwucuuuuwwwwuuuwuucwuuuuwwucwcwuuucuuuuuuuwuucwwcwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuuwwuwuuuuuucuuwwcwcucuucuuwccuuuwcuuuwcuucwuuwcuwwcucuwwuucwwuwwcuuuuucwuuuuucuwuuuuuuuuuucwuucwwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwucuuwuuuuuwuwuuuwcwuucwuuuwwwuuuucwwucwwuwuuuuwuuuuuwwuwuuuuuuuuuwwwwwwwuuwuuuuwuuuuwuwuwcwcwuwuuwucuuwcuuuuuwuuuucuuuuwuwucuwwwuuwwcwuuwcuwuwwucwwwcuuuuuuwwuwuwuuuuuuwcuuuuuuuwwuuuuwuwwwwwuuuuucwcuwuuuuuuuwuuwuwuuuuwuuuwuuuwuuuuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwwwwwwwuuwuuwuccwuwuwuwwuuwwwuuuuuuuuwucucuwuuwuuwwuuccwucuuwuuuuuwcwuucuuuwuuuuuucuuuwuuucuuuuuuwuuuuuuwwuwcuuwwuuuwuuwcuuuuuwuuuuwuuuucuuuuwccuwuuuwwuuwwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuuwuuwwwuuwuuwcwucuuuuuwucuuwuuuwuuwuuuuucuuuuuuwuuuwuwuuwuwuuuuuc",
+        "routes": {
+          "executed": 205,
+          "no program": 2,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 67
+        },
+        "timing": {
+          "first_ms": 1.3008,
+          "median_ms": 1.793,
+          "p95_ms": 2.798,
+          "requests": 1000,
+          "seconds": 1.82303
+        },
+        "total": 1000,
+        "total_ms_per_correct": 18.0498,
+        "unscored": 590,
+        "wrong": 309
+      },
+      "frozen": {
+        "answers": "45e8d4f3c65122eea4a7be5c3f6f09877c9136fa2dcc36d2dbc31f0a966eb6c6",
+        "correct": 90,
+        "correct_without_early_number": 90,
+        "coverage": 0.283,
+        "final_other": {
+          "fallback": 717
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uuwuuuuwuwuuwuuuucwwwuuuwwuuwuuuuuuuuuwuucuuuwwwuuuuucuwuuwuwuuuwuuuuwuucuucuucuwuuwuuuuwuuuuccuuuuuucuuuwuwuuwuuwuuuwuwuwuuuuuwwuwuuuuwucuuuucuuwuuuuuuuuwuwuuuuuwucuuuuuwuuuuuuwcuuwuuuuuuuuwuwuuuwuwuwuuuwuucucuuuuwuuuuuuuuuwuuuuuwucuuuwwuuwuwuuuwuwuuuuuuuuuuuuuucwuuuwwucuuuuuuuwuuuwuucwuuuuuwucuuwuuucuuuuuuucuucuwccuuwwuuwuuuucwuwuuucuuwcuuuuuuuuuuuuuuuuuuucuuuwuuwcucwucuuwccuucucuuuuuuuuwuuwuuwwcucuwucuccwuwwcuuuuucuuuuuuuuwuuuuuuuuuucwuucuuuuuuuuwuuwwuuuuuuuwwuwwuuuuuwuuuwuuwccuuuuuuuuuuuwuwuuuuuwuuuwuuuuwwuuuucwuuuuuuuuuuuwuuuuuuwuwuuuuuuuuucuwuuwuuuwuucuwuuuuuuwuwwwucucuuwucuuucuuuuuuwuuuuuuuuwuwucuwuuuuwwuuuuwcuwuwwccwuwcuuuuuuwcuccwuuuuuuuuucuuuuuwcuuuuwuwuuwwuuuuuuwwuwuuuuuuuwuuwuwuucuuuuuwuuuuuuucuuuuwuuuuucuuuuuuwuuuwuuwuuuuwwuwwcwwwwucucuuuwucuwuuuuuuwuuuwwuuuuuuuuuucucuwuuwuuwwuwuuwccuuwuuuuuuuuuuuuuuuucuucuuuuuwuuucuuuuuuucwuuuuwwwwcuuwuuuuuwuucuuuuuwuuuuuuuuuuuuuuwcuucuuuwwuuuwuuwwuuuwuuuuwwuuwwuwuwuuuucuuuuucuuwuwuuuuucuuucuuucwcucuuwuuuwuuuuuuuuuuuuuuuwuuuuuuuuwwuuuuuuu",
+        "timing": {
+          "first_ms": 1.2816,
+          "median_ms": 2.7209,
+          "p95_ms": 4.5016,
+          "requests": 1000,
+          "seconds": 2.46822
+        },
+        "total": 1000,
+        "total_ms_per_correct": 27.4247,
+        "unscored": 717,
+        "wrong": 193
+      },
+      "full": {
+        "answers": "1787050d7d29505b89b8e3cc18511eeb11d35eea69291383fc5d7174552006ed",
+        "correct": 101,
+        "correct_without_early_number": 69,
+        "coverage": 0.408,
+        "final_other": {
+          "fallback": 592
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwuuuwuwuwuwwwuwuuwuuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuuwwwuuuuuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuwcwwwwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuwwwuuuuuuuucuuwwwwcucuucuuwccuuuwcuuuwcuucwuwwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucwwuwuuuuwuuuuuuwuwuuuuuuuuucuwwuwccuwuuuuwuuuwwuwuwuwwwuuuuwucuuwcuuuuuwuuuucuuuuwuwucuwcuuuuwcwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuuwwucwuuuuuuuwwuwuwucuuuwuuwuuuwuuuuuuuwwcuuwwcuuuuuuucuuwuuwwuuuwwuwwwcwwwwwwuwuuwuccwuwuuuwwuuwwwuuuuuwuuwucucwwuuwuuwwwcccwccuuwuuuuuccwuuwucuwuuuucuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuuwuccuuuuuwuuuuwuuuucuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuuwuwuuwuuwcwucuuwcwwucuuwuuuwuuwuuuuuwuuuuucwuuuwuwuuwuwuuuuuw",
+        "routes": {
+          "executed": 203,
+          "no program": 5,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 66
+        },
+        "timing": {
+          "first_ms": 1.2365,
+          "median_ms": 1.767,
+          "p95_ms": 2.7059,
+          "requests": 1000,
+          "seconds": 1.76344
+        },
+        "total": 1000,
+        "total_ms_per_correct": 17.4598,
+        "unscored": 592,
+        "wrong": 307
+      },
+      "full-11": {
+        "answers": "8cb99c97d315a42353136f553796e582c4da3ac4f99638c764b6b44349a9a2b9",
+        "correct": 88,
+        "correct_without_early_number": 64,
+        "coverage": 0.381,
+        "final_other": {
+          "fallback": 619
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwcuuuwuwucuuuuucwwwuuuwwuuwuuuucuuwuwuuccuuwwwuuuuuuuwuuwuwuwuwuuuccuucuwuuucuwuwwwuuwwuucuccucuwwuuuwuwuwuwwwuwuuwuuwuwuuuuwwwuwuuuwwuuuuuucwuwwwwuuuuwwwwuuuuuwucuuwuuwwwuucuwcuuwuuuuuuwcwuwuuuwwwuuuuwwuucucuuuuwuuuuuuuuwwcwuuwwwcucwwwuuwuucwuwuwuuuuuuwuuuuuuucwuuuuwucuuuuwwwwuuuwuucwuuuuwwucwwwuuucuuuuuuuuuwcwwuwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuuwwuuuuuuuccuuwuwwcucuucuuwccuuwwcuuuwcuucwuwwuuuwcucuwwcwuwwuwwcuuuuuucuuuuuwuwuuuuwwuuuucwuuccuuuuuuuwuuwuuuuuuuuwwuwwwuuuuwuuwuuuwccwuwuuuuuuuuwuwuuuuwwuuuwuuuwwwuuuucwuuwwwuuuuuuwuuuuuuwcwuuuuuuuuucuwwuwwcuwuuwuwuuuwwuwuwwwcwuuuuwucuuwcuuuuuwuuuuwuuuuwuwucuwwuuuuwuwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwuuuuuwuwwwwwuuuuuwwcuwuuuuuuuwwuwuwucuuuwuuwuuucuuuuuuuuwcuuwwcuuuuuuucuuwuuwwuuuwwuwwwcwwwwwcuuuuwucuwuwuuuwwuuwwwuuuuuwuuwucucuwuuwuuwwuwccwccuuwuuuuuwuwuuuuwwwuuuuuuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwuuuuuuuccuuuuuwuuuwwuuuuuuuwuwcuuwuuuwuuuuwuuwwwuuwuwwuwwucwwuwuwuuuuuuuuuuuuuwuwuuuuuwuwucuuwuwwucuuwuuuwuuuuuuuuuuuuuucwuuuwuwuuwucuuuuuu",
+        "routes": {
+          "executed": 176,
+          "no program": 16,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 82
+        },
+        "timing": {
+          "first_ms": 1.3063,
+          "median_ms": 1.7873,
+          "p95_ms": 2.7069,
+          "requests": 1000,
+          "seconds": 1.80276
+        },
+        "total": 1000,
+        "total_ms_per_correct": 20.486,
+        "unscored": 619,
+        "wrong": 293
+      },
+      "full-23": {
+        "answers": "b935a5ab84cebdae42cfef1afbebc1dd203e3c7e1dfd7df3d00ef288ebd21f41",
+        "correct": 102,
+        "correct_without_early_number": 67,
+        "coverage": 0.386,
+        "final_other": {
+          "fallback": 614
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uuwwuuuwuuucuuuuucwwwwuuwwuuwuwuucuucuwuuccuuwwwuuuuuuuwuwwuwuwuwuuucuwucuccuucuwuwwcuuuwcucuccucuuuuuuwuwuwuuwwuwuuwcuwuwcuuucwwuwuuucwuuuuuucwuwuuwuuuuuwuwuuuwuwucuuwuuwucuucuwcuuwuuuuuuwcwwwuuuwuwuwuwwwuucucuuuuwuuuuuuuuwwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuucuuuuuwuuuwwuuuuuuucuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuwcuwcuuuwwuuwwuwuuwwwuuuuuuwcuuuuwuuuuwwwuwuuuuuucuuwwwwcucuucuuwccuuuucuuuccuuuwuuwcuwwcucuwuuuuwwuwwcuuuuucwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuuwuuuuuuuucwuwwwuuuuwuuwwuuwccwuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucuuuwuuuuwuuuuuuwuuuuuuuuuuucuwwwwuwuwuuuuwuuuwwuwuwwwuwuuuuwucuuwcuuuuuwuuuucuuuuwuwucuwcwuuwwcwuuwcuwuwwwcwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuuwwucwuuuuuuuwuuwuwucuuuwuuwuuuuuuuuuuuwwcuuwwcuuuuuwuwuuwuuwuuuuwwuwwcuwwwwuuuucuwwcuwuwuwuwwuuwwwuuuuuwuuuucucwwuuwuuwwwuucwucuuwuuuuucuuuucuwuwuuuucucuuuwuuucuuuuuuwuuuuuwwwuwcuuwwuuucwuccuuuuuwuuuwwwuuwuuuuuwcuuwuuuwwcuwwuuwwuuuwuwwcwwucwwuwuwuuuuuuuuuuwuwwuwuuwuuwcwucuuwuuuucuuwuuuwuucuuuuuwuuuuucwuuuwuwuuwuwuuuuuw",
+        "routes": {
+          "executed": 181,
+          "no program": 18,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 75
+        },
+        "timing": {
+          "first_ms": 1.2814,
+          "median_ms": 1.7621,
+          "p95_ms": 2.7747,
+          "requests": 1000,
+          "seconds": 1.77738
+        },
+        "total": 1000,
+        "total_ms_per_correct": 17.4253,
+        "unscored": 614,
+        "wrong": 284
+      },
+      "full-47": {
+        "answers": "8815bcfdaa471f4566c82e4e5800aa0f6dee05e952b1eb6954ae78fbe381d44c",
+        "correct": 94,
+        "correct_without_early_number": 69,
+        "coverage": 0.382,
+        "final_other": {
+          "fallback": 618
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uuwwuuuwuwuuuuuuucwwwwuuwwuuwuwuuuuuwuwuuccuuwwwuuuuuwuwuwwuwuuuwuuuuwwucuccuucuwuwwwuuwwcucuccuuuuwuuuwuwuwuuwuuwuuwuuwuwwuuuwwwuwuuuuwuuuuuucwuwwuuuuuuuwcwuuuuuwuuuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwuwuuwwwcwwwwwuuwuwuuuwuwuuuuuucuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucwwwuuucuuuuuuuuuwcwwwwuuwwuuwuuuuuwuwuuuwwuwcuuuuuuuuuwuwuuuuuuuuwuuwwuwcucuucuuwccuuuwcuuuucuucwuuwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwuuucucwuucuuuuuuuuwuucuuuuuuuucwuwwuuuuuwwuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuuwuuuwwwuuuucwcuwwwuwuuuuwuuuuuuwuwuuuuuuuuuuwwuuwccuwuuuuwuuuwwuwuwuwwwuuuuwucuuwcuuuuuwuuuuwuuuuwuwucuwuwuuuwcwuuwcuwuwwucwcwwuuuuuuwcucuwuuuuuuwuuuuuuuuwcuuuuwuwwuwwuuuuucwwcwuuuuuuuwuuwuwuuuucucuwuuuwuuuuuuuwwcwuwwcuuuuuuucuuwuuwwuuuwwuwwuuwwwwwwuwuuwuccwuwuuuwwuuwwwuuuuuwuuuucucwwuuwuuwwwcucwccuuwuuuuuccwuuwucuwuuuuwuuuuuwuuucuuuuuuuuwuuuuwwuwcuuwwuuuuwuwcuuuuuwuuuuwuuucwuuwuwccuwuuuwwcuwwuuwwcuuwuwwuwwucwwuwuwuuuuuuuuuuuuuwuwuuwuuwuwucuuccuwucuuwcuuwuuuuuuuuwuuuuuuwuuuuuuuuwcwuuuuuu",
+        "routes": {
+          "executed": 177,
+          "no program": 12,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 85
+        },
+        "timing": {
+          "first_ms": 1.3154,
+          "median_ms": 1.7743,
+          "p95_ms": 2.7205,
+          "requests": 1000,
+          "seconds": 1.77226
+        },
+        "total": 1000,
+        "total_ms_per_correct": 18.8538,
+        "unscored": 618,
+        "wrong": 288
+      },
+      "generated": {
+        "answers": "6ded8ed7d76a52b45a5b5142dace49856afe4443875bdffded5a66f7c08f533b",
+        "correct": 64,
+        "correct_without_early_number": 50,
+        "coverage": 0.328,
+        "final_other": {
+          "fallback": 672
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uuwuuuuwuuuuuuuuucwwwuuuwwuuwuwuuuuuuuwuucuuuwwwuuuuuwuwuwwuwuuuwuuucuuucucwuucuwuuwuuuwwwuwuccucuuuuwuwuwuwuuwuuwuuwwwwuwuuuuwwwuwwuuuwuuuuuucuuwuwuuuuuuwuwuuuuuwuwuuuuuwuuuuwuwcuuwuuuuuuucwwwuuuwuwuuuuuwuucucuuuuuuuuuuuuuuwuwuuuwwcwwuwwuuwuucwuwuwuuuuuuwuuwuuuucwuuuwwuuuuuuuuuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuucwwuuuuwwuuwuuuuuwwwuuuuwuwcuuuucuuuuuuuuwuuuuuuuuuwwuwcucuucuuwccuuuucuuuuuuuuwwuwwuuwcucuwuuwwwwuwwcuuuuwuuuuuuucuwuuuuuwuuwucwuucwwuuuuuuwuucuuuuuuuuwwuwwcuuuuwuuuuuuwcwuuwuuuuuuuuwuwuuuwwwuuuwuuuwwwuuuucwcuuwuuuuuuuwuuuuuwwuuuuuuuuuuuwwwwwwuuuwuuuuwuuuuuuwuwwwuwuwuuwucuuwcuuwuuwuuuuuuuuuwuwucuwwuuuwwcuuuwcuwuwwucwwwwuuuuuuwuuwcwwuuuuuuwuuuuuuuwwuuuuwuwuwwwuuuuucwwuwuuuuuuuwuuwuwuuuuuuuuwuuuwuuuuuuuwwuuuwuwuuuuuuuwuuwuuwuuuuwwuwwuuwwwuuuuwuuwwcuwuwuwuuwuuwwwuuuuuuuuwcuucuwuuwuuwwuuuuwucuuwuuuuucuwuuuuuuwuuuuwuuuuuwuuucuuuuuuuuuuuuuwwuwcuuwuuuuuwuccuuuuuwuuuuwuuuwuuuuuwccuwuuuwuuuuwuuwwuuuwuwwwwwucwwuwuwuuuuuuuuuuuuuwuuuuwuuwuuucuuwwwwucuuwcuuwuuwuuuuuuuuuuucwuuuwuuuuwuuuuuuuw",
+        "routes": {
+          "executed": 123,
+          "no program": 130,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 21
+        },
+        "timing": {
+          "first_ms": 1.2771,
+          "median_ms": 1.7771,
+          "p95_ms": 2.8001,
+          "requests": 1000,
+          "seconds": 1.79657
+        },
+        "total": 1000,
+        "total_ms_per_correct": 28.0714,
+        "unscored": 672,
+        "wrong": 264
+      },
+      "guarded": {
+        "answers": "09ebb57ed8a7515454b6770d2b916b62daf74db8daa85a18f7d0ece614f20986",
+        "correct": 101,
+        "correct_without_early_number": 69,
+        "coverage": 0.395,
+        "final_other": {
+          "fallback": 605
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuuuuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwuucuccuucuwuwwcuuwwcucuccucuwwuuuwuwuwuwwuuwuuwuuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuuwwwuuuuuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuwcwwwwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuwwwuuuuuuuucuuwwwwcucuucuuwccuuuwcuuuwcuucwuwwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuucuuuuuuuucwuwwwuuuuwwuuwuuwccuuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucwwuwuuuuwuuuuuuwuwuuuuuuuuucuwwuwccuwuuuuwuuuwuuwuwuwwwuuuuwucuuwcuuuuuuuuuucuuuuwuwucuwcuuuuwcwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwuuwwuuuuuwwucwuuuuuuuwwuwuwucuuuwuuwuuuwuuuuuuuwwcuuwucuuuuuuucuuwuuwwuuuwwuwwwcwwwwwwuwuuwuccwuwuuuuwuuuwwuuuuuwuuwucucwwuuwuuwwwcccwccuuwuuuuuccwuuwucuuuuuucuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuuwuccuuuuuwuuuuwuuuucuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuuwuwuuwuuwcwucuuwcwwucuuwuuuwuuwuuuuuwuuuuucwuuuwuuuuwuwuuuuuw",
+        "routes": {
+          "excluded amount": 18,
+          "executed": 190,
+          "no program": 5,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 61
+        },
+        "timing": {
+          "first_ms": 1.2906,
+          "median_ms": 1.7638,
+          "p95_ms": 2.7585,
+          "requests": 1000,
+          "seconds": 1.78193
+        },
+        "total": 1000,
+        "total_ms_per_correct": 17.6429,
+        "unscored": 605,
+        "wrong": 294
+      },
+      "hidden": {
+        "answers": "7f83832d51ea9b07af5164d89d33b8282c77863d568b80d22155e3a794e75f8f",
+        "correct": 91,
+        "correct_without_early_number": 68,
+        "coverage": 0.436,
+        "final_other": {
+          "fallback": 564
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwuuuuwucucuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuwuuucuwuwwwuuwwwuwuccucuwwuuucuwuwuwwwuwuuuwwwuwwuuuwwwuwwuucwuuuuuucwuwwuwuuuuwwwwuuuwuwucuuuuuwwwuucuwcuuwuuuuuuwwwwwuuuwcwucucwwuucucuuuuwuuuuuuuuwwuuuuwwccwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuuwuwuuuuwwuwuuuwuucwwuuuwwucuwwuuucuuuuuuucuwwwwucuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuuuuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwcuwwcucuwwcwwwwuwwcuuuuwuwuuuuucuwuuuuwuuuwucwuucuwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwuuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuuwuuuwwwuuuucwcuwwwuwuuuuwuuuuuwwucuuuuuuuuuwcwwuwwwuwuuwuwuuuwwuwuwcwwwuuuuwucuuucuuwuuwuuuuwuuuuwuwucuwcwuuuwcwuuwwuwuwwucwwwcuuuuuuwcuwuwwuuuuuccuuuuuuuwwuuuuwuwwuwwuuuuucwuwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwcwwwwwwuuwuwuccwucucuwwuuwwwuuuuuwuuwuwuccwuuwuuwwwccwwwcuuwuuuuucuuuucuwuwuuuuwuwuuuwuuucuuuuuuuuuuuuuwwuwcuuwwuuuwwuwcuuuuuwuuuuwwuuuuuuwuwcwuwuuuwuwuwwuuwwwuuwuwwwwwuwwwuwuwuuuuuuuuuuwuuwwcuuwuuwuwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+        "routes": {
+          "executed": 231,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 43
+        },
+        "timing": {
+          "first_ms": 1.2537,
+          "median_ms": 1.7618,
+          "p95_ms": 2.656,
+          "requests": 1000,
+          "seconds": 1.77208
+        },
+        "total": 1000,
+        "total_ms_per_correct": 19.4735,
+        "unscored": 564,
+        "wrong": 345
+      },
+      "inferred": {
+        "answers": "c51b84c70109540ea09fe30c7893378bbdb4db01846d9d4d092674ddfae46114",
+        "correct": 172,
+        "correct_without_early_number": 102,
+        "coverage": 0.459,
+        "final_other": {
+          "fallback": 541
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwcuuuwuwuwuuuuucwwwcuuwwuuwucuucuuuuwuuccuuwwwuuuuucuwuwwuwuuuwuuucwuucuwcuucuwucwcuuwwcucuccucuwwucucuwuwucwuuwuucwcwuwwuuuwwwuwwuucwuuuuuucwuwwwwuuuuwwwwuuuwuwucuucuuwccuucuwcuuwuuuuuuwcwcwuuuwcwuwucwwuucucuuuuwuuuuuuuuwwcwuucwwccwcwwuuwuwcwuwuwuuuuuuuuuwuuuucwuuuwwucuuuuwwcwuuuwuucwcuuuwwucuwwuuucuuuuuuucuucwwccuuwwuuwwucuuwwwuuucwuwcuuuuuuuuuwcwuwuuuuuccuuwwuwcucuucuuwccuucccuuuccuucwuwwwuwwcucuwwcwccwuwwcuuuuucwuuuuucuwuuuucwuucucwuuccwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuwwuuuwwwuuuucwcuccwucuuuuwuuuuucwcwuuuuuuuuuccwwcwccuwuucuwuuucwuwuwwwccucuuwucuuwcuuwuuuuuuuwuuuuwuwucuwwwuuwwcwuuwcuwuwwccwwwcuuuuuuwcuccwcuuuuuwcuuuuuuuwcuuuuwuwwcwwuuuuucwwwwuuuuuuuwwuwuwucuuwwwuwuuucuucuuuuuwcwucwcuuuuucucuuwuuwwuuuwwuwwcwwwwuccuwcuwwcuwucucuwwuuwwwuuuuuwuuwwcuccwuuwuuwwuwccwccuuwuuuuuccwuuwuuwuuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwcuuuwwuccuuuuuwuuuwwwuuwcuuwuwccucuuuwwcucwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuucucwwwuuwuuccwucuuwcwcucuuwcuuwuuwuuuuucuuuuucwuuuwuuuuwwcuuuuuw",
+        "routes": {
+          "executed": 254,
+          "no program": 20,
+          "no_candidate": 641,
+          "rejected": 85
+        },
+        "timing": {
+          "first_ms": 1.2385,
+          "median_ms": 1.9016,
+          "p95_ms": 3.3215,
+          "requests": 1000,
+          "seconds": 1.99474
+        },
+        "total": 1000,
+        "total_ms_per_correct": 11.5973,
+        "unscored": 541,
+        "wrong": 287
+      },
+      "overlap": {
+        "answers": "694df3ea5e463ea47154b97d1e983e5d623f803c59d4a2350eb26f5ddbd0a037",
+        "correct": 207,
+        "correct_without_early_number": 119,
+        "coverage": 0.534,
+        "final_other": {
+          "fallback": 466
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "wwwcuuwwuwuwwuuuwcwwwcwwwwuuwucuucuuuuwuuccuuwwwuuucucuwuwwuwuuuwuuucwuwcuwccucuwccwcuuwwcucuccucuwwucucuwcwucwuuwuucwcwcwwuuuwwwuwwuucwucucuucwuwwwwwuucwwwwuuuwuwucuucuuwccuucuwcuuwucuuuuwcwcwuuuwcwuwwcwwuucucuuuuwuwuwuuuuwwcwuucwwccwcwwuuwuwcwuwwwuuuuwwuuuwuuwucwuuuwwucuuuuwwcwuuuwuucwcuuuwwucuwwuuucuuuuuuucuucwwccucwwuwwwucucwwwuuucwuwcucuuuuuucwcwuwuuuuuccuuwwuwcucwucuuwcccucccuuuccuucwuwwwuwwcucuwwcwccwuwwcuuuuucwuwuuucuwuuuucwwucccwuuccwcuuuwuwcucwuuuuuuuwwuwwwuuuuwwuwwuuwccwuwuwwuuuuuwuwuuuucwuuwwwuuwwwuuuwcwcuccwwcuuuuwuuuuucwcwuuuuuucuuccwwcwccuwcccuwuuucwuwuwwwccucwwwucuuwcuuwwuuwuuuwuuuuwuwucuwwwcuwwcwwuwcuwuwwccwwwcuuuuuuwcuccwcuuuuuwcucuuuuuwcuuuuwuwwcwwuuuuucwwwwuuuuuuuwwcwcwuccuwwwuwwuucuuccuwuuwcwucwcuuuuucwcuuwcuwwuuuwwuwwcwwwwucccwcuwwcuwucucuwwuuwwwuuuuuwuuwwcuccwuuwuwwwuwccwccuuwucuuuccwucwuuwuucuucucuuuwuuucuuuuuuwcwuuwwwwwwcuuwccuuwwwccucuuuwuuuwwwuuwcuuwuwccucuuuwwcucwuuwwwuuwwwwwwwucwwuwuwuuuucuuuuucucwwwuuwuuccwucuuwcwcucuuwcuuwuuwuuuuucuuuuwcwwuuwuuuuwwcuuuuuw",
+        "routes": {
+          "executed": 329,
+          "no program": 30,
+          "no_candidate": 641
+        },
+        "timing": {
+          "first_ms": 2.5291,
+          "median_ms": 1.9352,
+          "p95_ms": 3.2504,
+          "requests": 1000,
+          "seconds": 2.05181
+        },
+        "total": 1000,
+        "total_ms_per_correct": 9.9121,
+        "unscored": 466,
+        "wrong": 327
+      },
+      "plain": {
+        "answers": "23bc1c6d03b3f4b2d5a30f436d9c60a2767bd2adeaeee59df11de2c51e694eb2",
+        "correct": 0,
+        "correct_without_early_number": 0,
+        "coverage": 0.0,
+        "final_other": {
+          "fallback": 1000
+        },
+        "first_numbers": 112,
+        "first_other": {
+          "fallback": 878,
+          "non_numeric": 10
+        },
+        "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+        "timing": {
+          "first_ms": 0.7569,
+          "median_ms": 0.7484,
+          "p95_ms": 1.0233,
+          "requests": 1000,
+          "seconds": 0.79967
+        },
+        "total": 1000,
+        "total_ms_per_correct": null,
+        "unscored": 1000,
+        "wrong": 0
+      },
+      "repeat": {
+        "answers": "1c380376d800ce44794f6f48a626fcabcfd3f257fa3293cf27376c67785d0350",
+        "correct": 113,
+        "correct_without_early_number": 78,
+        "coverage": 0.389,
+        "final_other": {
+          "fallback": 611
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "ucwwuuuwuuucuuuuucwwwcuuwwuuwuwuucuucuwuucuuuwwwuuuuuwuwuwwuwuuuwuuuwwuucucuuucuwuwwwuuwwwucuccucuuwuuuwuwuwuwwwuwuuwcuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuwwwwuuuuuwucuuwuuwucuucuwcuuwuuuuuuccwwwuuuwcwucuwwwuucucuuuuwuuuuuuuuwwcuuuwwwcwcwwwuuwuwcwuwuwuuuuuucuucuuuuuwuuuwwuuuuuuuwwwuuuwuucwuuuuwwucwuwuuucuuuuuuucuucwwuwuuwwuuwwuuuuwwwuuuuwuwcuuuucuuuuuwuuuuuuuuuuuuwwuwcucuucuuwccuuuwcuuuwcuucwuwwcuwwcucuwucwuwwuwwcuuuuuccuuuuucuwuuuuwuuuuucwuucuuuuuuuuwuuuuuuuuuuuwwuwwcuuuuwcuwwuuwccwucuuwuuuuuwuwuuuwcwuuuwuuuwwwuuuucwcucwwuuuuuuwuuuuuwwcwuuuuuuuuuwuwwcwucuwuuwuwuuuwwuwuwuwuwuuuuwucuuwcuuuuuwuuuuuuuuuwuwucuwcwuuwwcwuuwcuwuwwwcwwwcuuuuuuwcuwcwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuucwucwuuuuuuuwuuwuwucuuuucuwuuuuuuuuuuuuwcuucwcuuuuuuuuuuwuuwwuuuwwuwwuuwwwwwuuuuuwuccwuwuuuwwuuwwwuuuuuwuuwucucuwuuwuuwwwuccwccuuwuuuuuccwuuuucuwuuuucuwuuuwuuucuuuuuuwuuuuuuwwuwcuuwwuuucwuccuuuuuwuuuuwuuuwuuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuwwuuuuuuucuwucuuucuuucuuwuuuwuuwuuuuuwuuuuucwuuuwuwuuwuuuuuuuc",
+        "routes": {
+          "executed": 184,
+          "no program": 12,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 78
+        },
+        "timing": {
+          "first_ms": 1.2784,
+          "median_ms": 1.7717,
+          "p95_ms": 2.742,
+          "requests": 1000,
+          "seconds": 1.78724
+        },
+        "total": 1000,
+        "total_ms_per_correct": 15.8163,
+        "unscored": 611,
+        "wrong": 276
+      },
+      "source": {
+        "answers": "952b01fadf449a43661d3c8316b5a0dbcb50fb47ccaf9c2e6cd9d38dee81a54c",
+        "correct": 101,
+        "correct_without_early_number": 59,
+        "coverage": 0.405,
+        "final_other": {
+          "fallback": 595
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwcuuuwuwuuuuuuucwwwcuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuuuwuuucuuucuwcuucuwucwcuuuwwucuccuwuwwuuucuwuwuwwuuwuuwuwwuwwuuuwwwuwwuuuwuuuuuucwuwwcwuuuuwwwwuuuuuwucuuwuuwwcuucuwcuuwuuuuuuwwwwwuuuwuwuwucwwuucucuuuuuuuuuuuuuwwcwuucwuccucwwuuwuwuwuwuwuuuuuuwuuwuuuuwwuuuuwuuuuuuwwuwuuuwuucwwuuuwwucuwwuuucuuuuuuucuwwwwcuuuwwuuwwuwuuwcwuuuucuwcuuuuwuuuuwcwuwuuuuuwwuuwwwwcucuucuuwccuuuwcuuucwuucwwwwcuwwcucuwwwwwuwuwwcuuuuwcwuuuuucuwuuuuwwuuuucwuuccwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwuuuwuuwcuuuuuucuuuuuwuwuuuwcwuuwwuuuwwwuuuucwcucuwucuuuuwuuuuuwwcuuuuuuuuuuucwuwwwuuwuuuuwuuucuuwuwuwwuuuuuwucuuwcuuuuuwuuuuwuuuuwuwucuwuwuuwwcwuuwwuwuwwucwwwwuuuuuuwuuuuwwuuuuucwuuuuuuuwuuuuuwuwuwwwuuuuuuwwuwuuuuuuuwwuwuwuuuuwuwuwuuucuuwuuuuuwwuucuuuuuuucuwuuwuuwwuuuwwuwwccwwwuuwuwcuwwcuwuwucuuwuuuwwuuuuuwuuwwcucwwuuwuuwwwucwwucuuwuuuuuccuuuuuuwwuuuuwuuuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuwuuwcuuuuuwuuuwwwuuwcuuuuwcwuuuuuwwcucwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuuwucwwwuuwuuucwucuuuuwwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwcuuuuuc",
+        "routes": {
+          "executed": 200,
+          "no program": 74,
+          "no_candidate": 641,
+          "rejected": 85
+        },
+        "timing": {
+          "first_ms": 1.3028,
+          "median_ms": 1.913,
+          "p95_ms": 3.2057,
+          "requests": 1000,
+          "seconds": 1.96741
+        },
+        "total": 1000,
+        "total_ms_per_correct": 19.4794,
+        "unscored": 595,
+        "wrong": 304
+      },
+      "turn": {
+        "answers": "c50f8b5b91b4b43c4369d957672798b967466f5075205df731521be2c28d0532",
+        "correct": 171,
+        "correct_without_early_number": 102,
+        "coverage": 0.459,
+        "final_other": {
+          "fallback": 541
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwcuuuwuwucuuuuucwwwcuuwwuuwucuucuuuuwuuccuuwwwuuuuucuwuwwuwuuuwuuucuuucuwcuucuwucwcuuwwcucuccucuwcucucuwuwucwuuwuucwcwuwwuuuwwwuwwuucwuuuuuucwuwwuwuuuuwwwwuuuwuwucuucuuwccuucuwcuuwuuuuuuwcwcwuuuwcwucucwwuucucuuuuwuuuuuuuucwcwuucwwccwcwwuuwuccwuwuwuuuuuuuuuwuuuucwuuuwwuwuuuucwcwuuuwuucwcuuuwwuccwwuuucuuuuuuucuucwwccuuwwuuwcucuuwwwuuucwuwcuuuuwuuuuwcwuwuuuuuccuuwwuwcucuucuuwccuucccuuuccuucwcwwwuwwcucuwwcwccwuwwcuuuuucwuuuuucuwuuuuccuucucwuuccwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuwwuuuwwwuuuucwcuwcwucuuuuwuuuuucwcwuuuuuuuuuwcwucwwcuwuucuwuuuwwuwuwwwccucuuwucuuwcuuwuuuuuuuwuuuuwuwucuwwwuuwwcwuuwcuwuwwccwwwcuuuuuuwwuccwcuuuuuwcuuuuuuuwcuuuuwuwwuwwuuuuuwwwwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuuwcwucwcuuuuuwuwuuwuuwwuuuwwuwwcwwwwucwuccuwwcwwucucuwwuuwwwuuuuuwuuwwcuccwuuwuuwwucccwccuuwuuuuuccwuuwucuuuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwcuuuwcuccuuuuuwuuuwwwuuwcuuwuwccucuuuwwcucwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuucucwwwuuwuuccwucuuwcwwucuuwcuuwuuwuuuuucuuuuucwuuuwuuuuwwwuuuuuw",
+        "routes": {
+          "executed": 254,
+          "no program": 20,
+          "no_candidate": 641,
+          "rejected": 85
+        },
+        "timing": {
+          "first_ms": 1.2784,
+          "median_ms": 1.9028,
+          "p95_ms": 3.2588,
+          "requests": 1000,
+          "seconds": 1.97005
+        },
+        "total": 1000,
+        "total_ms_per_correct": 11.5207,
+        "unscored": 541,
+        "wrong": 288
+      },
+      "typed": {
+        "answers": "1787050d7d29505b89b8e3cc18511eeb11d35eea69291383fc5d7174552006ed",
+        "correct": 101,
+        "correct_without_early_number": 69,
+        "coverage": 0.408,
+        "final_other": {
+          "fallback": 592
+        },
+        "first_numbers": 416,
+        "first_other": {
+          "fallback": 574,
+          "non_numeric": 10
+        },
+        "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwuuuwuwuwuwwwuwuuwuuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuuwwwuuuuuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuwcwwwwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuwwwuuuuuuuucuuwwwwcucuucuuwccuuuwcuuuwcuucwuwwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucwwuwuuuuwuuuuuuwuwuuuuuuuuucuwwuwccuwuuuuwuuuwwuwuwuwwwuuuuwucuuwcuuuuuwuuuucuuuuwuwucuwcuuuuwcwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuuwwucwuuuuuuuwwuwuwucuuuwuuwuuuwuuuuuuuwwcuuwwcuuuuuuucuuwuuwwuuuwwuwwwcwwwwwwuwuuwuccwuwuuuwwuuwwwuuuuuwuuwucucwwuuwuuwwwcccwccuuwuuuuuccwuuwucuwuuuucuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuuwuccuuuuuwuuuuwuuuucuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuuwuwuuwuuwcwucuuwcwwucuuwuuuwuuwuuuuuwuuuuucwuuuwuwuuwuwuuuuuw",
+        "routes": {
+          "executed": 203,
+          "no program": 5,
+          "no_candidate": 641,
+          "rejected": 85,
+          "unexecuted": 66
+        },
+        "timing": {
+          "first_ms": 1.2414,
+          "median_ms": 1.8336,
+          "p95_ms": 2.9876,
+          "requests": 1000,
+          "seconds": 1.88762
+        },
+        "total": 1000,
+        "total_ms_per_correct": 18.6893,
+        "unscored": 592,
+        "wrong": 307
+      }
+    },
+    "panel_totals": {
+      "broken": {
+        "calls": 274,
+        "retries": 1
+      },
+      "full": {
+        "calls": 1352,
+        "retries": 10
+      },
+      "generated": {
+        "calls": 274,
+        "retries": 2
+      },
+      "hidden": {
+        "calls": 274,
+        "retries": 0
+      },
+      "repeat": {
+        "calls": 274,
+        "retries": 0
+      }
+    },
+    "setup": {
+      "load_ms": 35.4669,
+      "observations_ms": 42.873,
+      "previous_ms": 1499.8329,
+      "program_setup_ms": 29.5416,
+      "programs_ms": 28.1969,
+      "qualify_ms": 35.6426,
+      "warmup_ms": 482.4718
+    }
+  },
+  "schedule": "c6cfbd78567e1d7c1ed7fac8bbda885ed57c5b901c62e5f2c9f0b9f1f2738cfa",
+  "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e"
+}

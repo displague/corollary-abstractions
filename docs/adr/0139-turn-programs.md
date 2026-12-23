@@ -1,6 +1,6 @@
 # 0139 • Which operation did the question request?
 
-**Status** Proposed for offline comparison. Follows [0138](0138-inquiry.md).
+**Status** Accepted for experiments only. Follows [0138](0138-inquiry.md).
 
 ## Problem
 
@@ -35,3 +35,16 @@ template repetition can provide shortcuts. Earlier tools can
 preempt the fallback. Even a correct number can come from the
 wrong turn. Judge full sessions, changed replies, wrong numbers
 and the number of explicit refusals with every system.
+
+## Outcome
+
+On [48 blind sessions](../../experiments/TURN-PROGRAMS.md#the-fifth-writer),
+full gave 14/40 supported answers, down from 21 for the earlier
+actual boundary. Unsupported numbers fell from six to five and
+premature ones from 14 to two. Only one pair succeeded when just
+the operation changed on a common source. Retain the old behavior.
+Keep the [qualified Rust kernel](../../experiments/TURN-NATIVE.md)
+available to research readers. It saved 21.9% over 288 sessions
+with identical decisions, evidence and replies. The fallback
+guard remains necessary on the public split. Next vary operation
+and requested amounts independently with executable distractors.

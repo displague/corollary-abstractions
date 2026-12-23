@@ -120,3 +120,37 @@ in Python. The downstream choice remains in float32 Torch for
 both methods. Probes and margin checks are empirical safeguards,
 without a universal error guarantee. The implementation does
 not change any existing symbol or the default chat path.
+
+## Trained comparison
+
+[Five trained panels](results/turn_measure.json) saw the 271 eligible
+source and request combinations from all user turns in five writer
+sets. These are possible inputs, even where earlier Chat tools
+could act or admission could fail. Every panel chose at least five
+distinct programs on positively classified cases. Across 8,130
+native calls, there were no retries or changed decisions. Maximum
+absolute logit error stayed below 9.54e-6. All 15 median savings
+were 76–83%, clearing both the 10% and 20% predictions. These
+calls include input validation, forward passes and guard checks.
+They exclude preparation of the shared features and final vote.
+
+Full used 6,586 tokens per pass. Median costs over three rounds
+were 76.15 / 78.35 / 77.80 microseconds compared to shared typed
+Torch at 335.40 / 339.75 / 340.90. Setup, including qualification,
+was 13.45 ms native versus 8.36 typed. The [benchmark](turn_measure.py)
+also alternates both orders through six passes over the new 48
+complete histories. All 288 session transcripts, decisions and
+evidence matched per method. There were 384 real native calls
+without retry. Total session time fell from 0.653 s to 0.509 s,
+a 21.9% saving. The median saving was below 20% in one of six
+passes. The 20% isolated threshold cannot be generalized to all
+conversations. The two-turn public workload saved only 6.6%
+in total elapsed chat time.
+
+On [split SVAMP](results/turn_public.json), full and its three
+individual-voter readouts and guarded variant shared a panel,
+giving ten retries over 1,352 calls. Broken links retried once
+and generated replacements twice over 274 calls each. Hidden
+and repeated had none. No panel reached 5%. The full and typed
+conversation outputs matched. Check separate, unpooled panels
+before interpreting per-reader retry rates.

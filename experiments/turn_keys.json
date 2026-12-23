@@ -1,0 +1,506 @@
+[
+  {
+    "group": "comparison",
+    "source": 1,
+    "value": 45,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Combine Suri's cups and mine."
+  },
+  {
+    "group": "comparison",
+    "source": 1,
+    "value": 9,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Subtract Suri's count from mine."
+  },
+  {
+    "group": "comparison",
+    "source": 0,
+    "value": 17,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Compare last spring's larger count with this spring's count."
+  },
+  {
+    "group": "comparison",
+    "source": 0,
+    "value": 75,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Sum the spring counts."
+  },
+  {
+    "group": "comparison",
+    "source": 1,
+    "value": 4,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Divide June's count by May's count."
+  },
+  {
+    "group": "comparison",
+    "source": 1,
+    "value": 24,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Find the increase from May to June."
+  },
+  {
+    "group": "comparison",
+    "source": 0,
+    "value": 48,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Add the prices of the sashes."
+  },
+  {
+    "group": "comparison",
+    "source": 0,
+    "value": 36,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Take the lower price from the higher price."
+  },
+  {
+    "group": "grouping",
+    "source": 0,
+    "value": 3,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Share the weavers equally among the dyers."
+  },
+  {
+    "group": "grouping",
+    "source": 0,
+    "value": 16,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Count the weavers and dyers together."
+  },
+  {
+    "group": "grouping",
+    "source": 1,
+    "value": 77,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Remove a full tray's worth from the stock."
+  },
+  {
+    "group": "grouping",
+    "source": 1,
+    "value": 12,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Divide the stock by tray capacity."
+  },
+  {
+    "group": "grouping",
+    "source": 0,
+    "value": 27,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Combine the groups in the class."
+  },
+  {
+    "group": "grouping",
+    "source": 0,
+    "value": 176,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Each left-handed fencer can face every right-handed fencer."
+  },
+  {
+    "group": "grouping",
+    "source": 1,
+    "value": 9,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Share the full roster across the captains' teams."
+  },
+  {
+    "group": "grouping",
+    "source": 1,
+    "value": 56,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Exclude the captains from the full roster."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 24,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Combine the scoops of green and blue."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 5,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Use green as the denominator of the blue to green ratio."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 3,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Compare the width to the height by division."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 75,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Multiply the width by the height."
+  },
+  {
+    "group": "proportion",
+    "source": 1,
+    "value": 48,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Subtract the old daily output from the new output."
+  },
+  {
+    "group": "proportion",
+    "source": 1,
+    "value": 7,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Divide the new output by the old output."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 4,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Use all registrations per person requesting an oar."
+  },
+  {
+    "group": "proportion",
+    "source": 0,
+    "value": 54,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Remove the people who requested oars from all signups."
+  },
+  {
+    "group": "topic",
+    "source": 0,
+    "value": 7,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Distribute the mirrors among the dancers."
+  },
+  {
+    "group": "topic",
+    "source": 1,
+    "value": 46,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Combine the gold and silver tassels on the curtain."
+  },
+  {
+    "group": "topic",
+    "source": 0,
+    "value": 62,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Add the carts at the listed destinations."
+  },
+  {
+    "group": "topic",
+    "source": 0,
+    "value": 24,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Subtract the greenhouse count from the shed count."
+  },
+  {
+    "group": "topic",
+    "source": 1,
+    "value": 630,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Multiply the backdrop's height by its width."
+  },
+  {
+    "group": "topic",
+    "source": 1,
+    "value": 9,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Subtract the backdrop's height from its width."
+  },
+  {
+    "group": "topic",
+    "source": 2,
+    "value": 15,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Use the corrected top count less the corrected whistle count."
+  },
+  {
+    "group": "topic",
+    "source": 2,
+    "value": 39,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Sum the corrected counts of whistles and tops."
+  },
+  {
+    "group": "attribution",
+    "source": 1,
+    "value": 39,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Count the jars in Rafa's delivery together."
+  },
+  {
+    "group": "attribution",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Only Rafa's quantities are given."
+  },
+  {
+    "group": "attribution",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Bina's batch size is unspecified."
+  },
+  {
+    "group": "attribution",
+    "source": 1,
+    "value": 5,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Divide Gil's honey weight by his batch count."
+  },
+  {
+    "group": "attribution",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The pruning counts are mine and my neighbor's total is unknown."
+  },
+  {
+    "group": "attribution",
+    "source": 0,
+    "value": 63,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Multiply my vines per row by my row count."
+  },
+  {
+    "group": "attribution",
+    "source": 0,
+    "value": 22,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Subtract April's seahorse count from March's count."
+  },
+  {
+    "group": "attribution",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "There are no monthly butterfly counts."
+  },
+  {
+    "group": "scope",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The backup plan gives no confirmation of the actual seating."
+  },
+  {
+    "group": "scope",
+    "source": 1,
+    "value": 104,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Multiply the planned rows by the chairs per row."
+  },
+  {
+    "group": "scope",
+    "source": 0,
+    "value": 24,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Compute the balance reported by the disputed entry."
+  },
+  {
+    "group": "scope",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The entry was rejected and the true counts are missing."
+  },
+  {
+    "group": "scope",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The other trays may hold different numbers of pots."
+  },
+  {
+    "group": "scope",
+    "source": 0,
+    "value": 81,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Apply the stated hypothetical equal count to every tray."
+  },
+  {
+    "group": "scope",
+    "source": 1,
+    "value": 41,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Count the cuttings of both species together."
+  },
+  {
+    "group": "scope",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The number of failed cuttings is unknown."
+  }
+]

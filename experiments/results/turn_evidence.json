@@ -1,0 +1,245 @@
+{
+  "equations": {
+    "bound": 755,
+    "other_equation": 238,
+    "unbound": 7
+  },
+  "fits": "ffc367e3b5f6e948f9a3ea481e4bd17281bdc2350147ca70ba8f0fe84a157eb0",
+  "inventory": {
+    "body_1": 12,
+    "body_3": 477,
+    "body_4": 152,
+    "bound": 314,
+    "operand_in_question": 10,
+    "uncertified": 35
+  },
+  "methods": {
+    "broken": {
+      "by_grade": {
+        "exact": {
+          "c": 59
+        },
+        "invalid": {
+          "u": 67
+        },
+        "missing": {
+          "u": 2
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "operation": {
+          "c": 1,
+          "w": 119
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "rejected": {
+          "u": 85
+        },
+        "uncertified": {
+          "w": 26
+        }
+      },
+      "stages": {
+        "exact": 59,
+        "invalid": 67,
+        "missing": 2,
+        "no attempt": 436,
+        "operation": 120,
+        "other answer": 205,
+        "rejected": 85,
+        "uncertified": 26
+      }
+    },
+    "full": {
+      "by_grade": {
+        "exact": {
+          "c": 59
+        },
+        "invalid": {
+          "u": 66
+        },
+        "missing": {
+          "u": 5
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "operation": {
+          "c": 1,
+          "w": 113
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "rejected": {
+          "u": 85
+        },
+        "uncertified": {
+          "w": 30
+        }
+      },
+      "stages": {
+        "exact": 59,
+        "invalid": 66,
+        "missing": 5,
+        "no attempt": 436,
+        "operation": 114,
+        "other answer": 205,
+        "rejected": 85,
+        "uncertified": 30
+      }
+    },
+    "hidden": {
+      "by_grade": {
+        "exact": {
+          "c": 50
+        },
+        "invalid": {
+          "u": 43
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "operation": {
+          "w": 147
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "rejected": {
+          "u": 85
+        },
+        "uncertified": {
+          "w": 34
+        }
+      },
+      "stages": {
+        "exact": 50,
+        "invalid": 43,
+        "no attempt": 436,
+        "operation": 147,
+        "other answer": 205,
+        "rejected": 85,
+        "uncertified": 34
+      }
+    },
+    "inferred": {
+      "by_grade": {
+        "exact": {
+          "c": 131
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "no program": {
+          "u": 20
+        },
+        "operation": {
+          "w": 94
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "rejected": {
+          "u": 85
+        },
+        "uncertified": {
+          "w": 29
+        }
+      },
+      "stages": {
+        "exact": 131,
+        "no attempt": 436,
+        "no program": 20,
+        "operation": 94,
+        "other answer": 205,
+        "rejected": 85,
+        "uncertified": 29
+      }
+    },
+    "overlap": {
+      "by_grade": {
+        "exact": {
+          "c": 166
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "no program": {
+          "u": 30
+        },
+        "operation": {
+          "w": 129
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "uncertified": {
+          "w": 34
+        }
+      },
+      "stages": {
+        "exact": 166,
+        "no attempt": 436,
+        "no program": 30,
+        "operation": 129,
+        "other answer": 205,
+        "uncertified": 34
+      }
+    },
+    "turn": {
+      "by_grade": {
+        "exact": {
+          "c": 130
+        },
+        "no attempt": {
+          "u": 436
+        },
+        "no program": {
+          "u": 20
+        },
+        "operation": {
+          "w": 96
+        },
+        "other answer": {
+          "c": 41,
+          "w": 164
+        },
+        "rejected": {
+          "u": 85
+        },
+        "uncertified": {
+          "w": 28
+        }
+      },
+      "stages": {
+        "exact": 130,
+        "no attempt": 436,
+        "no program": 20,
+        "operation": 96,
+        "other answer": 205,
+        "rejected": 85,
+        "uncertified": 28
+      }
+    }
+  },
+  "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+  "supported_transitions": {
+    "cc": 47,
+    "cw": 13,
+    "uc": 32,
+    "uu": 3,
+    "uw": 28,
+    "wc": 51,
+    "wu": 7,
+    "ww": 55
+  }
+}

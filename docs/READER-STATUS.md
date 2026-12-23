@@ -157,10 +157,18 @@ calculated on remarks. All 66 script replies held, including old
 failures. Six alternating passes through the same histories took
 24.2% less time using Rust for admission. No change to plain Chat.
 
-## Reproduce the 202 post-freeze weights
+With the [operation reader](adr/0139-turn-programs.md), a new
+loom that weaves 56 scarves a day versus eight for the old one
+produced the right answers for both the difference and the ratio.
+This was the only success in 15 pairs varying the calculation on
+the same evidence. The earlier reader solved seven. Rust saved
+21.9% on six complete passes. Plain chat still uses neither
+experimental reader.
 
-All seventeen sets were rebuilt and checked against their original
-bytes. The 11,333,160 bytes of parameters and checkpoint metadata
+## Reproduce the 217 post-freeze weights
+
+All eighteen sets were rebuilt and checked against their original
+bytes. The 12,516,975 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -183,6 +191,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Person and verb | 9 | 498,642 | [Generated, joint and lowercase fits](adr/0136-event-roles.md#reproduction) |
 | Observation support and program | 12 | 625,260 | [Corrected and original controls](../experiments/OBSERVATIONS.md#cost-and-reproduction) |
 | Fact or inquiry | 15 | 718,110 | [Ordered, anonymous, sorted and two auxiliary fits](../experiments/INQUIRY.md#cost-and-reproduction) |
+| Operation across turns | 15 | 1,183,815 | [Full and four matched controls](../experiments/TURN-PROGRAMS.md#cost-and-reproduction) |
 
 ### First 21 weights
 

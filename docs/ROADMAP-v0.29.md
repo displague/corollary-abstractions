@@ -157,12 +157,21 @@ The ordered reader got 11/26 supported cases, numeric Qwen 23.
 Rust saved 24.2% on six alternating passes. The released paths
 remain unchanged.
 
-**Next, select a calculation from the actual question.** Of 19
-admitted correct sources, eight yielded wrong or missing results.
-Preserving turn boundaries recovered two answers and added a wrong
-one on opened data. Freeze the gate. Compare matched pairs with
-the same story and different questions, including quantity echoes,
-ambiguous ownership and unrequested remarks. Evaluate every turn.
+**PARTIAL — select a calculation from the actual question.**
+[The paired reader](adr/0139-turn-programs.md) selected 40/40
+sources but got 14 answers versus 21 with the previous arithmetic
+and 35 for Qwen instructed to wait. It solved one of 15 pairs
+changing operation on one source. Rust saved 21.9% on six passes
+with the full reader. Keep it experimental.
+
+**Next, separate which quantities from which operation.** Vary
+the requested people, actions and objects independently of the
+operation on the same three or four quantities. Include unsupported
+questions with legal distractor calculations and number echoes.
+Check whether a calculation was requested on each turn, including
+the first. Preserve the earlier arithmetic control and give the
+reference an explicit instruction to wait before the next trial.
+Measure every answer, address, unsupported number and timing.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

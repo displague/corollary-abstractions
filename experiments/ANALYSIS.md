@@ -1,5 +1,18 @@
 # v0.29 in development
 
+[Choosing an operation](TURN-PROGRAMS.md) preserved the right
+source on 40/40 supported requests but got 14 right, 12 wrong and
+14 unscored. It answered 5/8 unsupported questions. Earlier
+actual-boundary arithmetic got 21 right. Reviewed shared, numeric
+and wait Qwen got 24, 29 and 35. The extra instruction to wait
+reduced premature numbers from 68 to eight. Full emitted two.
+Median sessions took 1.72 ms versus 2.16 typed and 854 for wait.
+[Rust](TURN-NATIVE.md) saved 21.9% on six alternating passes.
+On all 1,000 two-turn SVAMP cases full got 101 versus 171 earlier
+and 441 for strict numeric Qwen. Wider memory reached 248 on
+opened material with 510 wrong. All standalone and script outputs
+held. Keep the reader out of ordinary chat.
+
 [Fact or inquiry](INQUIRY.md) reduced unsupported numbers from
 10 to 3 on 40 new histories. Correct answers fell from 13/26 to
 11/26, with four wrong and 11 unscored. Ordered and anonymous

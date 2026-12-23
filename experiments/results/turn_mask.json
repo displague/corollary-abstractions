@@ -1,0 +1,4534 @@
+{
+  "conditions": {
+    "broken": {
+      "both": {
+        "opened": {
+          "four": {
+            "codes": "+??+?++-?????++-+-?--+-?-?--+-++-???+?+-",
+            "coverage": 25,
+            "digest": "aaa6a0ce6d6436f9bc992678c81285c99f56ecb047cc38d1723e4c877d2025da",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              14,
+              15,
+              17,
+              22,
+              29,
+              31,
+              32,
+              37,
+              39
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7,
+              16
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 13,
+            "unscored": 6,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 7
+          },
+          "one": {
+            "codes": "+--?+--++---+--++-??+++-",
+            "coverage": 21,
+            "digest": "6cb69f36a93f1eb7f12ea9b5d54ec9d2fc9c4c1a635c45e5d74d3f823e9f41ce",
+            "exact": [
+              1,
+              5,
+              8,
+              9,
+              13,
+              16,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 10,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 2
+          },
+          "three": {
+            "codes": "+--++--+-++-++--??+-?++???+++?--",
+            "coverage": 25,
+            "digest": "50f07a36e9f6c7e17d1e33f3652da60b0ae39ec6ad97f220cc3428974c650fc2",
+            "exact": [
+              1,
+              4,
+              5,
+              8,
+              10,
+              11,
+              13,
+              14,
+              19,
+              22,
+              23,
+              27,
+              28,
+              29
+            ],
+            "pairs": [
+              7,
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 14,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 4
+          },
+          "two": {
+            "codes": "+--+-++--++?+--+-+--+++-",
+            "coverage": 23,
+            "digest": "b37c1041f909ac6cdc157c5aea3dc15b26807a207b21fd0387e47c6eb01ac2a8",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              6,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 12,
+            "unscored": 0,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17,
+              20
+            ],
+            "wrong": 2
+          }
+        },
+        "public": {
+          "answers": "0d0750253d09c0274b7dd0b223e90f4628c9fd4dcd72a52645f56343ae84af07",
+          "correct": 139,
+          "correct_without_early_number": 91,
+          "coverage": 0.479,
+          "final_other": {
+            "fallback": 521
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 39,
+          "lost": 1,
+          "new_wrong": 36,
+          "outcomes": "uwwwuuuwuwucuuuuucwwwwuuwwuuwuwuucuucuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucucwuucuwuwwcuuwwcucuccucuwcucuwuwuwuwwwuwuuwwcwuwwuuucwwuwcuucwuuuuuucwuwwcwuuuuwwwwuuuwuwucuuwuuwwwuucuwcuuwuuuuuuccwwwuuuwcwuwucwwuucucuuuuwuuuuuuuuwwcwuuwwwcwwwwwuuwuwcwuwuwuuuuuucuuwuuuucwuuuwwucuuuuwwwwuuuwuucwcuuuwwucwcwuuucuuuuuuuwuwcwwcwuuwwuuwwuwuuwwwuuucwuwcuuuucuuuuwwwuwuuuuuccuuwwcwcucuucuuwccuucwcuuuwcuucwwwwcuwwcucuwwcwcwwuwwcuuuuwcwuuuuucuwuuuuwwuuwucwuuccwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwucuuwuuuuuwuwuuuwcwuucwuuuwwwuuuucwwucwwuwuuuuwuuuuuwwcwuuuuuuuuuwwwwcwwcuwuucuwuuuwwuwuwcwcwuwuuwucuuwcuuwuuwuuuucuuuuwuwucuwwwuuwwcwuuwcuwuwwwcwwwcuuuuuuwwuwcwcuuuuuwcuuuuuuuwwuuuuwuwwwwwuuuuucwccwuuuuuuuwwuwuwucuuwwwuwuuuwuucuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwwwwwwwwuwwuwwccwuwuwuwwuuwwwuuuuuwuucwcuccwuuwuuwwwcccwccuuwuuuuuwcwuucuccwuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuwcuuuuuwuuuwwwuuwcuuwuwccuwuuuwwcuwwuuwwwuuwuwwcwwucwwuwuwuuuuuuuuuuwuwwwwuuwuuwcwucuuwccwucuuwcuuwuuwuuuuucuuuuucwuuuwuwuuwcwuuuuuc",
+          "total": 1000,
+          "unscored": 521,
+          "wrong": 340
+        }
+      },
+      "bypass": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+???????++-+-?--+-?-?--+-?+-???+???",
+            "coverage": 20,
+            "digest": "03e398c2e589e3b0574c241018e230865bb68957db4fb5da042e261456757730",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              29,
+              32,
+              37
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 10,
+            "unscored": 10,
+            "unsupported": [
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 6
+          },
+          "one": {
+            "codes": "+--?+-??+---+-??+-??+++-",
+            "coverage": 17,
+            "digest": "6c96da7a14d7c09ec750db708e8ee977a00b4d96b4be9a70db225458de1c14a0",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              10,
+              11,
+              14,
+              18
+            ],
+            "wrong": 2
+          },
+          "three": {
+            "codes": "+--++--+-++-+?--???-?++???+++?--",
+            "coverage": 23,
+            "digest": "a56e789d3abb1a9b2ce90b635bfda17b0f903a7d7e211a047e013f66fad617a0",
+            "exact": [
+              1,
+              4,
+              5,
+              8,
+              10,
+              11,
+              13,
+              22,
+              23,
+              27,
+              28,
+              29
+            ],
+            "pairs": [
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 12,
+            "unscored": 6,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 4
+          },
+          "two": {
+            "codes": "??---++--++???-+-+??+?+-",
+            "coverage": 16,
+            "digest": "e677f075d9e39db2724fb06d54c84f78160fd2dd95002a15949034526d5121e5",
+            "exact": [
+              6,
+              7,
+              10,
+              11,
+              16,
+              18,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 4,
+            "unsupported": [
+              3,
+              5,
+              8,
+              9,
+              15,
+              17
+            ],
+            "wrong": 2
+          }
+        },
+        "public": {
+          "answers": "cb9b8f09b0c27aed1776507d2aa52dccdec1d6ede5b9c99ea7bb0de1b3ccc67a",
+          "correct": 102,
+          "correct_without_early_number": 72,
+          "coverage": 0.412,
+          "final_other": {
+            "fallback": 588
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 1,
+          "lost": 0,
+          "new_wrong": 1,
+          "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuucuwuucuuuwwwuuuuuwuwuwwuwuwuwuuuuwuucucwuucuwuwwcuuwwcucuccucuwcuuuwuwuwuwwwuwuuwwuwuwwuuucwwuwuuucwuuuuuucwuwwwwuuuuuwwwuuuwuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuucwwuucucuuuuwuuuuuuuuwwuwuuwwwcwwwwwuuwuwuwuwuwuuuuuucuucuuuuuwuuuwwucuuuuwwwwuuuwuucwuuuuwwucwcwuuucuuuuuuuwuucwwcwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuuwwuwuuuuuucuuwwcwcucuucuuwccuuuwcuuuwcuucwuuwcuwwcucuwwuucwwuwwcuuuuucwuuuuucuwuuuuuuuuuucwuucwwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwucuuwuuuuuwuwuuuwcwuucwuuuwwwuuuucwwucwwuwuuuuwuuuuuwwuwuuuuuuuuuwwwwwwwuuwuuuuwuuuuwuwuwcwcwuwuuwucuuwcuuuuuwuuuucuuuuwuwucuwwwuuwwcwuuwcuwuwwucwwwcuuuuuuwwuwuwuuuuuuwcuuuuuuuwwuuuuwuwwwwwuuuuucwcuwuuuuuuuwuuwuwuuuuwuuuwuuuwuuuuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwwwwwwwwuwuuwuccwuwuwuwwuuwwwuuuuuuuuwucucuwuuwuuwwucccwucuuwuuuuuwcwuucuuuwuuuuuucuuuwuuucuuuuuuwuuuuuuwwuwcuuwwuuuwuuwcuuuuuwuuuuwuuuucuuuuwccuwuuuwwuuwwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuuwuuwwwuuwuuwcwucuuuuuwucuuwuuuwuuwuuuuucuuuuuuwuuuwuwuuwuwuuuuuc",
+          "total": 1000,
+          "unscored": 588,
+          "wrong": 310
+        }
+      },
+      "legal": {
+        "opened": {
+          "four": {
+            "codes": "+??+?++-?????++-+-?--+-?-?--+-++-???+?+-",
+            "coverage": 25,
+            "digest": "e6b8cd72d5f36119cb8ad2bb39200c401572fba34ba11d5efc80b1ec5e3513f9",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              14,
+              15,
+              17,
+              22,
+              29,
+              31,
+              32,
+              37,
+              39
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7,
+              16
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 13,
+            "unscored": 6,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 7
+          },
+          "one": {
+            "codes": "+--?+--++---+--++-??+++-",
+            "coverage": 21,
+            "digest": "6cb69f36a93f1eb7f12ea9b5d54ec9d2fc9c4c1a635c45e5d74d3f823e9f41ce",
+            "exact": [
+              1,
+              5,
+              8,
+              9,
+              13,
+              16,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 10,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 2
+          },
+          "three": {
+            "codes": "+--+??-+-++-++--??+-?++???+++?--",
+            "coverage": 23,
+            "digest": "8ef11320b7c0b918a03527cfb879ba8304fd2a18e57f3181b3732061cdcb2737",
+            "exact": [
+              1,
+              4,
+              8,
+              10,
+              11,
+              13,
+              14,
+              19,
+              22,
+              23,
+              27,
+              28,
+              29
+            ],
+            "pairs": [
+              7,
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 13,
+            "unscored": 5,
+            "unsupported": [
+              2,
+              3,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 4
+          },
+          "two": {
+            "codes": "+--+-++--++?+--+-+--+++-",
+            "coverage": 23,
+            "digest": "b37c1041f909ac6cdc157c5aea3dc15b26807a207b21fd0387e47c6eb01ac2a8",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              6,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 12,
+            "unscored": 0,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17,
+              20
+            ],
+            "wrong": 2
+          }
+        },
+        "public": {
+          "answers": "d4648f40627f856fbd06572a65c81babd11618e880d7efd70a182d05b9d7dd27",
+          "correct": 138,
+          "correct_without_early_number": 90,
+          "coverage": 0.477,
+          "final_other": {
+            "fallback": 523
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 38,
+          "lost": 1,
+          "new_wrong": 35,
+          "outcomes": "uwwwuuuwuwucuuuuucwwwwuuwwuuwuwuucuucuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucucwuucuwuwwcuuwwcucuccucuwcucuwuwuwuwwwuwuuwwcwuwwuuucwwuwcuucwuuuuuucwuwwcwuuuuwwwwuuuwuwucuuwuuwwwuucuwcuuwuuuuuuccwwwuuuwcwuwucwwuucucuuuuwuuuuuuuuwwcwuuwwwcwwwwwuuwuwcwuwuwuuuuuucuuwuuuucwuuuwwucuuuuwwwwuuuwuucwcuuuwwucwcwuuucuuuuuuuwuwcwwcwuuwwuuwwuwuuwwwuuucwuwcuuuucuuuuwwwuwuuuuuccuuwwcwcucuucuuwccuucwcuuuwcuucwwwwcuwwcucuwwcwcwwuwwcuuuuwcwuuuuucuwuuuuwwuuwucwuuccwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwucuuwuuuuuwuwuuuwcwuucwuuuwwwuuuucwwucwwuwuuuuwuuuuuwwcwuuuuuuuuuwwwwcwwcuwuucuwuuuwwuwuwcwcwuwuuwucuuwcuuwuuwuuuucuuuuwuwucuwwwuuwwcwuuwcuwuwwwcwwwcuuuuuuwwuwcwcuuuuuwcuuuuuuuwwuuuuwuwwwwwuuuuucwccwuuuuuuuwwuwuwucuuwwwuwuuuwuucuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwwwwwwwuuwwuwwccwuwuwuwwuuwwwuuuuuwuucwcuccwuuwuuwwwuccwccuuwuuuuuwcwuucuccwuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuwcuuuuuwuuuwwwuuwcuuwuwccuwuuuwwcuwwuuwwwuuwuwwcwwucwwuwuwuuuuuuuuuuwuwwwwuuwuuwcwucuuwccwucuuwcuuwuuwuuuuucuuuuucwuuuwuwuuwcwuuuuuc",
+          "total": 1000,
+          "unscored": 523,
+          "wrong": 339
+        }
+      },
+      "unchanged": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+???????++-+-?--+-?-?--+-?+-???+???",
+            "coverage": 20,
+            "digest": "f01f86fd93405c3fbd66d8c685a5c8f7714d891d4ee3336a824b6cd27532fdd5",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              29,
+              32,
+              37
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 10,
+            "unscored": 10,
+            "unsupported": [
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 6
+          },
+          "one": {
+            "codes": "+--?+-??+---+-??+-??+++-",
+            "coverage": 17,
+            "digest": "6c96da7a14d7c09ec750db708e8ee977a00b4d96b4be9a70db225458de1c14a0",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              10,
+              11,
+              14,
+              18
+            ],
+            "wrong": 2
+          },
+          "three": {
+            "codes": "+--+??-+-++-+?--???-?++???+++?--",
+            "coverage": 21,
+            "digest": "4df737e5384cbb5e3fe9bd0b2a4b7a12f6e5682fdfb4068e69927dd395eafb36",
+            "exact": [
+              1,
+              4,
+              8,
+              10,
+              11,
+              13,
+              22,
+              23,
+              27,
+              28,
+              29
+            ],
+            "pairs": [
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 11,
+            "unscored": 7,
+            "unsupported": [
+              2,
+              3,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 4
+          },
+          "two": {
+            "codes": "??---++--++???-+-+??+?+-",
+            "coverage": 16,
+            "digest": "e677f075d9e39db2724fb06d54c84f78160fd2dd95002a15949034526d5121e5",
+            "exact": [
+              6,
+              7,
+              10,
+              11,
+              16,
+              18,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 4,
+            "unsupported": [
+              3,
+              5,
+              8,
+              9,
+              15,
+              17
+            ],
+            "wrong": 2
+          }
+        },
+        "public": {
+          "answers": "30cdf7d48c613d39e97c1d1964f5a75c4904849ce9bff12530eb85f6df06525e",
+          "correct": 101,
+          "correct_without_early_number": 71,
+          "coverage": 0.41,
+          "final_other": {
+            "fallback": 590
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 0,
+          "lost": 0,
+          "new_wrong": 0,
+          "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuucuwuucuuuwwwuuuuuwuwuwwuwuwuwuuuuwuucucwuucuwuwwcuuwwcucuccucuwcuuuwuwuwuwwwuwuuwwuwuwwuuucwwuwuuucwuuuuuucwuwwwwuuuuuwwwuuuwuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuucwwuucucuuuuwuuuuuuuuwwuwuuwwwcwwwwwuuwuwuwuwuwuuuuuucuucuuuuuwuuuwwucuuuuwwwwuuuwuucwuuuuwwucwcwuuucuuuuuuuwuucwwcwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuuwwuwuuuuuucuuwwcwcucuucuuwccuuuwcuuuwcuucwuuwcuwwcucuwwuucwwuwwcuuuuucwuuuuucuwuuuuuuuuuucwuucwwuuuuuuwuucuuuuuuuuwwuwwwuuuuwwuwwuuwccwucuuwuuuuuwuwuuuwcwuucwuuuwwwuuuucwwucwwuwuuuuwuuuuuwwuwuuuuuuuuuwwwwwwwuuwuuuuwuuuuwuwuwcwcwuwuuwucuuwcuuuuuwuuuucuuuuwuwucuwwwuuwwcwuuwcuwuwwucwwwcuuuuuuwwuwuwuuuuuuwcuuuuuuuwwuuuuwuwwwwwuuuuucwcuwuuuuuuuwuuwuwuuuuwuuuwuuuwuuuuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwwwwwwwuuwuuwuccwuwuwuwwuuwwwuuuuuuuuwucucuwuuwuuwwuuccwucuuwuuuuuwcwuucuuuwuuuuuucuuuwuuucuuuuuuwuuuuuuwwuwcuuwwuuuwuuwcuuuuuwuuuuwuuuucuuuuwccuwuuuwwuuwwuuwwwuuwuwwwwwucwwuwuwuuuuuuuuuuwuuwwwuuwuuwcwucuuuuuwucuuwuuuwuuwuuuuucuuuuuuwuuuwuwuuwuwuuuuuc",
+          "total": 1000,
+          "unscored": 590,
+          "wrong": 309
+        }
+      }
+    },
+    "full": {
+      "both": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--?????++-+-?--+-?-?-++--+-???-?--",
+            "coverage": 25,
+            "digest": "47e7aca585c4a0f3e5dc78c322b15b16510a64fcb0fd987eec8055ec88318841",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 10,
+            "unscored": 6,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 10
+          },
+          "one": {
+            "codes": "+--?+---+------++-??+++-",
+            "coverage": 21,
+            "digest": "954abc23a085a134aeac7d40da93af1c3b13a7ec98ec8cf9092be2deb3440e1e",
+            "exact": [
+              1,
+              5,
+              9,
+              16,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++--+-+---+-+??--?+-???++-?--",
+            "coverage": 25,
+            "digest": "d8c4f136656ffe67464341b72717cf413eb19c56cb6007c42318057d75cd97cd",
+            "exact": [
+              1,
+              4,
+              5,
+              8,
+              10,
+              14,
+              16,
+              22,
+              27,
+              28
+            ],
+            "pairs": [
+              11,
+              14
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 10,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 8
+          },
+          "two": {
+            "codes": "+--+-++--++?+--+-++-+++-",
+            "coverage": 23,
+            "digest": "5f2a311a27f1d88d67a6c175b5889743b05c1ecb9ba29f7033acefc6d8759d4b",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              19,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              6,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 13,
+            "unscored": 0,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17,
+              20
+            ],
+            "wrong": 1
+          }
+        },
+        "public": {
+          "answers": "1a0dd4ec519556bf53c28793d8a1fb72f5b474d1794f6c38d3200769888dc837",
+          "correct": 126,
+          "correct_without_early_number": 83,
+          "coverage": 0.479,
+          "final_other": {
+            "fallback": 521
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 28,
+          "lost": 3,
+          "new_wrong": 51,
+          "outcomes": "uwwwuuuwuwucuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwucuwuwuwuwwwuwuuwcwwuwwuuuwwwuwwuucwuuuuuucwuwwcwuuuuwwwwuuuwuwucuuwuuwwwuucuwcuuwuuuuuuwcwwwuuuwcwucuwwwuucucuuuuwuuuuuuuuwwcwuuwwwcwwwwwuuwuwcwuwuwuuuuuuwuuwuuuucwuuuwwuwuuuuwwwwuuuwuucwcuuuwwucwcwuuucuuuuuuuwuwcwwwcuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwuwuuuuuccuuwwwwcucuucuuwccuuwwcuuuwcuucwwwwcuwwcucuwwcwcwwuwwcuuuuwwwuuuuucuwuuuuwwuucucwuucwwuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuwcwuuwwuuuwwwuuuucwcucwwuwuuuuwuuuuuwwcwuuuuuuuuucwwwwwccuwuucuwuuuwwuwuwwwcwuwuuwucuuwcuuwuuwuuuucuuuuwuwucuwcwuuwwcwuuwcuwuwwwcwwwwuuuuuuwwuwcwcuuuuuwwuuuuuuuwwuuuuwuwwwwwuuuuuwwwcwuuuuuuuwwuwuwucuucwwuwuuuwuucuuuuwwcwuwwcuuuuuwucuuwuuwwuuuwwuwwwwwwwwwwuwcuwwccwuwuwuwwuuwwwuuuuuwuuwccucwwuuwuuwwwcccwccuuwuuuuuccwuuwucwwuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuccuuuuuwuuuwwwuuwwuuwuwccuwuuuwwcuwwuuwwwuuwuwwcwwucwwuwuwuuuuuuuuuuwuwwwwuuwuuwcwucuuwcwwucuuwcuuwuucuuuuuwuuuuucwuuuwuwuuwcwuuuuuw",
+          "total": 1000,
+          "unscored": 521,
+          "wrong": 353
+        }
+      },
+      "bypass": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--?????++-+-?--+-?-?-++-?+-???-?--",
+            "coverage": 24,
+            "digest": "06949bd2bcf9b3f9c1b97eb348f23789d17f847c0d97e3f03299291a31169c12",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 10,
+            "unscored": 7,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 9
+          },
+          "one": {
+            "codes": "+--?+---+------++-??+++-",
+            "coverage": 21,
+            "digest": "954abc23a085a134aeac7d40da93af1c3b13a7ec98ec8cf9092be2deb3440e1e",
+            "exact": [
+              1,
+              5,
+              9,
+              16,
+              17,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++--+-+---+++??????-?????-?--",
+            "coverage": 20,
+            "digest": "dc526e02272abf16e4938f159a29908722dd9c707b704221fb9eae1c040dad53",
+            "exact": [
+              1,
+              4,
+              5,
+              8,
+              10,
+              14,
+              15,
+              16
+            ],
+            "pairs": [
+              8
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 8,
+            "unscored": 9,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 5
+          },
+          "two": {
+            "codes": "-?---++--++?+--+??--+++-",
+            "coverage": 20,
+            "digest": "874926bfbcf6745ee73e9189bc72a191ef0d5ab1a7b2a1e5057c687e7129ffb7",
+            "exact": [
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              6,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 9,
+            "unscored": 1,
+            "unsupported": [
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              20
+            ],
+            "wrong": 4
+          }
+        },
+        "public": {
+          "answers": "172a457bbdea63eed143fb8246e7df4a5f1a51fd8335ab5b91e6a2999360fcc8",
+          "correct": 102,
+          "correct_without_early_number": 69,
+          "coverage": 0.413,
+          "final_other": {
+            "fallback": 587
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 1,
+          "lost": 0,
+          "new_wrong": 4,
+          "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwuuuwuwuwuwwwuwuuwuuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuuwwwuuuwuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucuuwuuucuuuuuuuwuwcwwwwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuwwwuuuuuuuucuuwwwwcucuucuuwccuuuwcuuuwcuucwuwwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucwwuwuuuuwuuuuuuwuwuuuuuuuuucuwwuwccuwuuuuwuuuwwuwuwuwwwuuuuwucuuwcuuuuuwuuuucuuuuwuwucuwcuuuuwcwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuuwwucwuuuuuuuwwuwuwucuuuwuuwuuuwuuuuuuuwwcwuwwcuuuuuuucuuwuuwwuuuwwuwwwcwwwwwwuwcuwuccwuwuuuwwuuwwwuuuuuwuuwucucwwuuwuuwwwcccwccuuwuuuuuccwuuwucwwuuuucuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuuwuccuuuuuwuuuuwuuuucuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuuwuwuuwuuwcwucuuwcwwucuuwuuuwuuwuuuuuwuuuuucwuuuwuwuuwuwuuuuuw",
+          "total": 1000,
+          "unscored": 587,
+          "wrong": 311
+        }
+      },
+      "legal": {
+        "opened": {
+          "four": {
+            "codes": "+????+?-?????++-+-??-+-?-?-++--+-???-?--",
+            "coverage": 22,
+            "digest": "a598cedae727fedc302b53b9c850ee30c1a97b05201217c10d13ab3e27964021",
+            "exact": [
+              1,
+              6,
+              14,
+              15,
+              17,
+              22,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              1,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 9,
+            "unscored": 9,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 8
+          },
+          "one": {
+            "codes": "????+??-+?---???????+++-",
+            "coverage": 10,
+            "digest": "315c84399b1877238b60899958502884b4abac03b88b7e68f4fab175a3cfea98",
+            "exact": [
+              5,
+              9,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              3,
+              5,
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 5,
+            "unscored": 5,
+            "unsupported": [
+              11
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+-??+?-+-+---?-+??--?+-???++-?--",
+            "coverage": 21,
+            "digest": "2bfb6289dbac13779c65a0d2aa5f33772b3faa43563645a71708b284047a2fba",
+            "exact": [
+              1,
+              5,
+              8,
+              10,
+              16,
+              22,
+              27,
+              28
+            ],
+            "pairs": [
+              3,
+              11,
+              14
+            ],
+            "prior_numbers": [
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 8,
+            "unscored": 6,
+            "unsupported": [
+              2,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 8
+          },
+          "two": {
+            "codes": "+?-+?++--+??+-?+-++-+++-",
+            "coverage": 19,
+            "digest": "fb6cf4b55b37199beb0935cfcceaa34ac7f58c4e056adbb83491fce2c444e5e9",
+            "exact": [
+              1,
+              4,
+              6,
+              7,
+              10,
+              13,
+              16,
+              18,
+              19,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              1,
+              3,
+              8,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 12,
+            "unscored": 1,
+            "unsupported": [
+              3,
+              8,
+              9,
+              14,
+              17,
+              20
+            ],
+            "wrong": 1
+          }
+        },
+        "public": {
+          "answers": "54aa341d8ef54c97c37d8e459a0d5f46711deda33f7b36c2e7cc4ada39d3e184",
+          "correct": 125,
+          "correct_without_early_number": 83,
+          "coverage": 0.474,
+          "final_other": {
+            "fallback": 526
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 27,
+          "lost": 3,
+          "new_wrong": 47,
+          "outcomes": "uwwwuuuwuwucuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwucuwuwuwuwwwuwuuwcwwuwwuuuwwwuwwuucwuuuuuucwuwwcwuuuuwwwwuuuuuwucuuwuuwwwuucuwcuuwuuuuuuwcwwwuuuwcwucuwwwuucucuuuuwuuuuuuuuwwcwuuwwwcwwwwwuuwuwcwuwuwuuuuuuwuuwuuuucwuuuwwuwuuuuwwwwuuuwuucwcuuuwwucwcwuuucuuuuuuuuuwcwwwcuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwuwuuuuuccuuwwwwcucuucuuwccuuwwcuuuwcuucwwwwcuwwcucuwwcwcwwuwwcuuuuwwwuuuuucuwuuuuwwuucucwuucwwuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuwcwuuwwuuuwwwuuuucwcucwwuwuuuuwuuuuuwwcwuuuuuuuuucwwwwwccuwuucuwuuuwwuwuwwwcwuwuuwucuuwcuuwuuwuuuucuuuuwuwucuwcwuuwwcwuuwcuwuwwwcwwwwuuuuuuwwuwcwcuuuuuwwuuuuuuuwwuuuuwuwwwwwuuuuuwwwcwuuuuuuuwwuwuwucuucwwuwuuuwuucuuuuwwcuuwwcuuuuuwucuuwuuwwuuuwwuwwwwwwwwwwuwuuwwccwuwuwuwwuuwwwuuuuuwuuwccucwwuuwuuwwwcccwccuuwuuuuuccwuuwucuwuuuucucuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuccuuuuuwuuuwwwuuwwuuwuwccuwuuuwwcuwwuuwwwuuwuwwcwwucwwuwuwuuuuuuuuuuwuwwwwuuwuuwcwucuuwcwwucuuwcuuwuucuuuuuwuuuuucwuuuwuwuuwcwuuuuuw",
+          "total": 1000,
+          "unscored": 526,
+          "wrong": 349
+        }
+      },
+      "unchanged": {
+        "opened": {
+          "four": {
+            "codes": "+????+?-?????++-+-??-+-?-?-++-?+-???-?--",
+            "coverage": 21,
+            "digest": "8711534fad1fd998b5132a19fbd7c5a9999d24dc84c73fb56c1bbe1bb8e48bd9",
+            "exact": [
+              1,
+              6,
+              14,
+              15,
+              17,
+              22,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              1,
+              3,
+              7
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 9,
+            "unscored": 10,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 7
+          },
+          "one": {
+            "codes": "????+??-+?---???????+++-",
+            "coverage": 10,
+            "digest": "315c84399b1877238b60899958502884b4abac03b88b7e68f4fab175a3cfea98",
+            "exact": [
+              5,
+              9,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              3,
+              5,
+              11
+            ],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 5,
+            "unscored": 5,
+            "unsupported": [
+              11
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+-??+?-+-+---?++??????-?????-?--",
+            "coverage": 16,
+            "digest": "c2008fb0cf7f2e83fb56e7d574cd511e2509a1c5435952f32dfa1ae4286f23a2",
+            "exact": [
+              1,
+              5,
+              8,
+              10,
+              15,
+              16
+            ],
+            "pairs": [
+              3,
+              8
+            ],
+            "prior_numbers": [
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 6,
+            "unscored": 11,
+            "unsupported": [
+              2,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 5
+          },
+          "two": {
+            "codes": "-?--?++--+??+-?+??--+++-",
+            "coverage": 17,
+            "digest": "1dcf1a468ec0b2b6cb7dbfefedbb04cb6cd511d4dc81c4b0a3dd7183c997a181",
+            "exact": [
+              6,
+              7,
+              10,
+              13,
+              16,
+              21,
+              22,
+              23
+            ],
+            "pairs": [
+              3,
+              8,
+              11
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              3,
+              8,
+              9,
+              14,
+              20
+            ],
+            "wrong": 4
+          }
+        },
+        "public": {
+          "answers": "1787050d7d29505b89b8e3cc18511eeb11d35eea69291383fc5d7174552006ed",
+          "correct": 101,
+          "correct_without_early_number": 69,
+          "coverage": 0.408,
+          "final_other": {
+            "fallback": 592
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 0,
+          "lost": 0,
+          "new_wrong": 0,
+          "outcomes": "uwwwuuuwuwuuuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuccuucuwuwwcuuwwcucuccucuwwuuuwuwuwuwwwuwuuwuuwuwwuuuwwwuwuuucwuuuuuucwuwwuwuuuuuwwwuuuuuwucuuwuuwwuuucuwcuuwuuuuuuccwwwuuuwcwuuuwwwuucucuuuuwuuuuuuuuuwcwuuwwwcwwwwwuuwuwuwuwuwuuuuuuwuuuuuuucwuuuwwuwuuuuwwuwuuuwuucwuuuuwwucuuwuuucuuuuuuuuuwcwwwwuuwwuuwuuwuuwwwuuuuwuwcuuuucuuuuwwwuuuuuuuucuuwwwwcucuucuuwccuuuwcuuuwcuucwuwwuuwwcucuwwwuuwwuwwcuuuuuwwuuuuucuwuuuuwwuucucwuucuuuuuuuuwuucuuuuuuuucwuwwwuuuuwwuwwuuwccwuwuuwuuuuuwuwuuuucwuuuwuuuwwwuuuucwcucwwuwuuuuwuuuuuuwuwuuuuuuuuucuwwuwccuwuuuuwuuuwwuwuwuwwwuuuuwucuuwcuuuuuwuuuucuuuuwuwucuwcuuuuwcwuuwcuwuwwucwwwwuuuuuuwwuwuwuuuuuuuwuuuuuuuwwuuuuwuwwuwwuuuuuwwucwuuuuuuuwwuwuwucuuuwuuwuuuwuuuuuuuwwcuuwwcuuuuuuucuuwuuwwuuuwwuwwwcwwwwwwuwuuwuccwuwuuuwwuuwwwuuuuuwuuwucucwwuuwuuwwwcccwccuuwuuuuuccwuuwucuwuuuucuwuuuwuuucuuuuuuuuuuuuwwwuwcuuwwuuuuwuccuuuuuwuuuuwuuuucuuwuwcuuwuuuwwcuwwuuwwuuuwuwwuwwucwwuwuwuuuuuuuuuuwuuwuwuuwuuwcwucuuwcwwucuuwuuuwuuwuuuuuwuuuuucwuuuwuwuuwuwuuuuuw",
+          "total": 1000,
+          "unscored": 592,
+          "wrong": 307
+        }
+      }
+    },
+    "hidden": {
+      "both": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--?????++-+-?--+-?-?--++++-???+?+-",
+            "coverage": 25,
+            "digest": "f582904f00079b7f23e55c51af8ea6b0ca9a7523257c244eb01faed6a1968738",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              29,
+              30,
+              31,
+              32,
+              37,
+              39
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7,
+              15,
+              16
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 13,
+            "unscored": 6,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21,
+              27
+            ],
+            "wrong": 7
+          },
+          "one": {
+            "codes": "+--?+---+---+--++-??-++-",
+            "coverage": 21,
+            "digest": "8861f318becc88c357ce2fcc61d4f5c1043202992e2c97ac53a87484b8afdd94",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              16,
+              17,
+              22,
+              23
+            ],
+            "pairs": [],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++----++-----??--?++???+++?-+",
+            "coverage": 25,
+            "digest": "4e1303a71c9cc2b46ed46b75309d78d64d9dee3e9bde637870bff354d66b1eb7",
+            "exact": [
+              1,
+              4,
+              5,
+              10,
+              11,
+              22,
+              23,
+              27,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 11,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 7
+          },
+          "two": {
+            "codes": "+----++--++?+--+-++-+-+-",
+            "coverage": 23,
+            "digest": "9962ea26460b9fe3e442950ed6e169d905111f6c927bb042d4084bd812cf4490",
+            "exact": [
+              1,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              19,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 11,
+            "unscored": 0,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17,
+              20
+            ],
+            "wrong": 3
+          }
+        },
+        "public": {
+          "answers": "88a90cdee2fd763f570228b74f7e3388d6a4524b16f9103840bd067c9967fe89",
+          "correct": 103,
+          "correct_without_early_number": 71,
+          "coverage": 0.479,
+          "final_other": {
+            "fallback": 521
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 13,
+          "lost": 1,
+          "new_wrong": 32,
+          "outcomes": "uwwwuuuwucucuuuuucwwwwuuwwuuwuwuucuuwuwuucwuuwwwuuuuuwuwuwwuwuwuwuuucwwucuwwuucuwuwwwuuwwwuwuccucuwwuwucuwuwuwwwuwuuwwwwuwwuuuwwwuwwuucwuuuuuucwuwwwwuuuuwwwwuuuwuwucuucuuwwwuucuwcuuwuuuuuuwwwwwuuuwcwucucwwuucucuuuuwuuuuuuuuwwwwuuwwccwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuwwuwuuuuwwwwuuuwuucwwuuuwwucwwwuuucuuuuuuucuwwwwwcuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuwcuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwcuwwcucuwwcwwwwuwwcuuuuwcwuuuuucuwuuuuwwuuwucwuuccwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwwuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuwwuuuwwwuuuucwcuwwwuwuuuuwuuuuuwwccuuuuuuuuuwcwwwwwwuwuuwuwuuuwwuwuwcwwwuwuuwucuuccuuwuuwuuuuwuuuuwuwucuwcwuuwwcwuuwwuwuwwwcwwwcuuuuuuwcuwwwwuuuuuccuuuuuuuwwuuuuwuwwwwwuuuuucwcwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuwwwwuwwcuuuuucuwuuwuuwwuuuwwuwwwcwwwwwwuwwuwcccwucucuwwuuwwwuuuuuwuuwcwuccwuuwuuwwwccwwwcuuwuuuuuccwuucuwwwuuuuwuwuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuwcuuuuuwuuuwwwuuwcuuwuwcwuwuuuwwwuwwuuwwwuuwuwwwwwuwwwuwuwuuuuuuuuuuwuwwwcuuwuuwcwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+          "total": 1000,
+          "unscored": 521,
+          "wrong": 376
+        }
+      },
+      "bypass": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--??????+-+-?--+-?-??++++?-???+???",
+            "coverage": 20,
+            "digest": "a83a0ea750534e0c7223cbd9163d367e258a064b8474519ea40465d75d22d05c",
+            "exact": [
+              1,
+              4,
+              6,
+              15,
+              17,
+              22,
+              28,
+              29,
+              30,
+              31,
+              37
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                28,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ]
+            ],
+            "right": 11,
+            "unscored": 10,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21
+            ],
+            "wrong": 5
+          },
+          "one": {
+            "codes": "+--?+---+---+--++-??+-+-",
+            "coverage": 21,
+            "digest": "4ee753bda83ebf253fc1757ca73396b01e4240a101ee593a165bdd6c39d4a969",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              16,
+              17,
+              21,
+              23
+            ],
+            "pairs": [],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++----++-----??--?+??????+?--",
+            "coverage": 22,
+            "digest": "6c2a2302b7671f0b6792650b971929e01a69056ebbd5dd208f377949752ab3a3",
+            "exact": [
+              1,
+              4,
+              5,
+              10,
+              11,
+              22,
+              29
+            ],
+            "pairs": [
+              11,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 7,
+            "unscored": 7,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 8
+          },
+          "two": {
+            "codes": "+----++--++?+--+-+??+-+-",
+            "coverage": 21,
+            "digest": "6ac7861b9e3caa83cde117fd329c2c3f1e427cc2fe30b67a9b38e7531c7e15bb",
+            "exact": [
+              1,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 10,
+            "unscored": 1,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17
+            ],
+            "wrong": 3
+          }
+        },
+        "public": {
+          "answers": "7f83832d51ea9b07af5164d89d33b8282c77863d568b80d22155e3a794e75f8f",
+          "correct": 91,
+          "correct_without_early_number": 68,
+          "coverage": 0.436,
+          "final_other": {
+            "fallback": 564
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 0,
+          "lost": 0,
+          "new_wrong": 0,
+          "outcomes": "uwwuuuuwucucuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuwuuucuwuwwwuuwwwuwuccucuwwuuucuwuwuwwwuwuuuwwwuwwuuuwwwuwwuucwuuuuuucwuwwuwuuuuwwwwuuuwuwucuuuuuwwwuucuwcuuwuuuuuuwwwwwuuuwcwucucwwuucucuuuuwuuuuuuuuwwuuuuwwccwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuuwuwuuuuwwuwuuuwuucwwuuuwwucuwwuuucuuuuuuucuwwwwucuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuuuuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwcuwwcucuwwcwwwwuwwcuuuuwuwuuuuucuwuuuuwuuuwucwuucuwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwuuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuuwuuuwwwuuuucwcuwwwuwuuuuwuuuuuwwucuuuuuuuuuwcwwuwwwuwuuwuwuuuwwuwuwcwwwuuuuwucuuucuuwuuwuuuuwuuuuwuwucuwcwuuuwcwuuwwuwuwwucwwwcuuuuuuwcuwuwwuuuuuccuuuuuuuwwuuuuwuwwuwwuuuuucwuwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwcwwwwwwuuwuwuccwucucuwwuuwwwuuuuuwuuwuwuccwuuwuuwwwccwwwcuuwuuuuucuuuucuwuwuuuuwuwuuuwuuucuuuuuuuuuuuuuwwuwcuuwwuuuwwuwcuuuuuwuuuuwwuuuuuuwuwcwuwuuuwuwuwwuuwwwuuwuwwwwwuwwwuwuwuuuuuuuuuuwuuwwcuuwuuwuwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+          "total": 1000,
+          "unscored": 564,
+          "wrong": 345
+        }
+      },
+      "legal": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--?????++-+-?--+-?-???++++-???+?+-",
+            "coverage": 23,
+            "digest": "d352cbc01c4fc33a49768506d8c69a821b800b98e637fd8bd4adefe840cb2a7a",
+            "exact": [
+              1,
+              4,
+              6,
+              14,
+              15,
+              17,
+              22,
+              29,
+              30,
+              31,
+              32,
+              37,
+              39
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              7,
+              15,
+              16
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ],
+              [
+                39,
+                3
+              ],
+              [
+                40,
+                3
+              ]
+            ],
+            "right": 13,
+            "unscored": 7,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21
+            ],
+            "wrong": 6
+          },
+          "one": {
+            "codes": "+--?+---+---+--++-??-++-",
+            "coverage": 21,
+            "digest": "8861f318becc88c357ce2fcc61d4f5c1043202992e2c97ac53a87484b8afdd94",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              16,
+              17,
+              22,
+              23
+            ],
+            "pairs": [],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++----++-----??--?++???+++?-+",
+            "coverage": 25,
+            "digest": "4e1303a71c9cc2b46ed46b75309d78d64d9dee3e9bde637870bff354d66b1eb7",
+            "exact": [
+              1,
+              4,
+              5,
+              10,
+              11,
+              22,
+              23,
+              27,
+              28,
+              29,
+              32
+            ],
+            "pairs": [
+              11,
+              12,
+              14,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                23,
+                2
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 11,
+            "unscored": 4,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 7
+          },
+          "two": {
+            "codes": "+----++--++?+--+-++-+-+-",
+            "coverage": 23,
+            "digest": "9962ea26460b9fe3e442950ed6e169d905111f6c927bb042d4084bd812cf4490",
+            "exact": [
+              1,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              19,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 11,
+            "unscored": 0,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17,
+              20
+            ],
+            "wrong": 3
+          }
+        },
+        "public": {
+          "answers": "88a90cdee2fd763f570228b74f7e3388d6a4524b16f9103840bd067c9967fe89",
+          "correct": 103,
+          "correct_without_early_number": 71,
+          "coverage": 0.479,
+          "final_other": {
+            "fallback": 521
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 13,
+          "lost": 1,
+          "new_wrong": 32,
+          "outcomes": "uwwwuuuwucucuuuuucwwwwuuwwuuwuwuucuuwuwuucwuuwwwuuuuuwuwuwwuwuwuwuuucwwucuwwuucuwuwwwuuwwwuwuccucuwwuwucuwuwuwwwuwuuwwwwuwwuuuwwwuwwuucwuuuuuucwuwwwwuuuuwwwwuuuwuwucuucuuwwwuucuwcuuwuuuuuuwwwwwuuuwcwucucwwuucucuuuuwuuuuuuuuwwwwuuwwccwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuwwuwuuuuwwwwuuuwuucwwuuuwwucwwwuuucuuuuuuucuwwwwwcuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuwcuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwcuwwcucuwwcwwwwuwwcuuuuwcwuuuuucuwuuuuwwuuwucwuuccwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwwuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuwwuuuwwwuuuucwcuwwwuwuuuuwuuuuuwwccuuuuuuuuuwcwwwwwwuwuuwuwuuuwwuwuwcwwwuwuuwucuuccuuwuuwuuuuwuuuuwuwucuwcwuuwwcwuuwwuwuwwwcwwwcuuuuuuwcuwwwwuuuuuccuuuuuuuwwuuuuwuwwwwwuuuuucwcwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuwwwwuwwcuuuuucuwuuwuuwwuuuwwuwwwcwwwwwwuwwuwcccwucucuwwuuwwwuuuuuwuuwcwuccwuuwuuwwwccwwwcuuwuuuuuccwuucuwwwuuuuwuwuuuwuuucuuuuuuwuwuuuwwwuwcuuwwuuuwwuwcuuuuuwuuuwwwuuwcuuwuwcwuwuuuwwwuwwuuwwwuuwuwwwwwuwwwuwuwuuuuuuuuuuwuwwwcuuwuuwcwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+          "total": 1000,
+          "unscored": 521,
+          "wrong": 376
+        }
+      },
+      "unchanged": {
+        "opened": {
+          "four": {
+            "codes": "+??+?+--??????+-+-?--+-?-???+++?-???+???",
+            "coverage": 19,
+            "digest": "e596678eff9d91b6f6c9a9c5558f67e9cc5db9ccd911976aaa359527d4fa743f",
+            "exact": [
+              1,
+              4,
+              6,
+              15,
+              17,
+              22,
+              29,
+              30,
+              31,
+              37
+            ],
+            "pairs": [
+              1,
+              2,
+              3,
+              15
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                31,
+                3
+              ],
+              [
+                31,
+                4
+              ],
+              [
+                32,
+                3
+              ],
+              [
+                32,
+                4
+              ],
+              [
+                33,
+                2
+              ]
+            ],
+            "right": 10,
+            "unscored": 11,
+            "unsupported": [
+              8,
+              16,
+              18,
+              21
+            ],
+            "wrong": 5
+          },
+          "one": {
+            "codes": "+--?+---+---+--++-??+-+-",
+            "coverage": 21,
+            "digest": "4ee753bda83ebf253fc1757ca73396b01e4240a101ee593a165bdd6c39d4a969",
+            "exact": [
+              1,
+              5,
+              9,
+              13,
+              16,
+              17,
+              21,
+              23
+            ],
+            "pairs": [],
+            "prior_numbers": [
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "right": 8,
+            "unscored": 2,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15,
+              18
+            ],
+            "wrong": 4
+          },
+          "three": {
+            "codes": "+--++----++-----??--?+??????+?--",
+            "coverage": 22,
+            "digest": "6c2a2302b7671f0b6792650b971929e01a69056ebbd5dd208f377949752ab3a3",
+            "exact": [
+              1,
+              4,
+              5,
+              10,
+              11,
+              22,
+              29
+            ],
+            "pairs": [
+              11,
+              15
+            ],
+            "prior_numbers": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                13,
+                3
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                18,
+                3
+              ],
+              [
+                19,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                26,
+                1
+              ],
+              [
+                27,
+                3
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "right": 7,
+            "unscored": 7,
+            "unsupported": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              31
+            ],
+            "wrong": 8
+          },
+          "two": {
+            "codes": "+----++--++?+--+-+??+-+-",
+            "coverage": 21,
+            "digest": "6ac7861b9e3caa83cde117fd329c2c3f1e427cc2fe30b67a9b38e7531c7e15bb",
+            "exact": [
+              1,
+              6,
+              7,
+              10,
+              11,
+              13,
+              16,
+              18,
+              21,
+              23
+            ],
+            "pairs": [
+              6
+            ],
+            "prior_numbers": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ],
+            "right": 10,
+            "unscored": 1,
+            "unsupported": [
+              2,
+              3,
+              5,
+              8,
+              9,
+              14,
+              15,
+              17
+            ],
+            "wrong": 3
+          }
+        },
+        "public": {
+          "answers": "7f83832d51ea9b07af5164d89d33b8282c77863d568b80d22155e3a794e75f8f",
+          "correct": 91,
+          "correct_without_early_number": 68,
+          "coverage": 0.436,
+          "final_other": {
+            "fallback": 564
+          },
+          "first_numbers": 416,
+          "first_other": {
+            "fallback": 574,
+            "non_numeric": 10
+          },
+          "gained": 0,
+          "lost": 0,
+          "new_wrong": 0,
+          "outcomes": "uwwuuuuwucucuuuuucwwwwuuwwuuwuwuucuuwuwuuccuuwwwuuuuuwuwuwwuwuwuwuuucwwucuwuuucuwuwwwuuwwwuwuccucuwwuuucuwuwuwwwuwuuuwwwuwwuuuwwwuwwuucwuuuuuucwuwwuwuuuuwwwwuuuwuwucuuuuuwwwuucuwcuuwuuuuuuwwwwwuuuwcwucucwwuucucuuuuwuuuuuuuuwwuuuuwwccwwwwwuuwucwwuwuwuuuuuuwuucuuuuwwuuuuwuwuuuuwwuwuuuwuucwwuuuwwucuwwuuucuuuuuuucuwwwwucuuwwuuwwuwuuwwwuuuwwuwcuuuucuuuuwwwucuuuuuuuuuwwwwcucuucuuwccuuwwcuuuwwuucwwwwcuwwcucuwwcwwwwuwwcuuuuwuwuuuuucuwuuuuwuuuwucwuucuwuuuuuuwuuwuuuuuuuuwwuwwwuuuuwuuwwuuwcwwuwuuwuuuuuwuwuuuwcwuuuwuuuwwwuuuucwcuwwwuwuuuuwuuuuuwwucuuuuuuuuuwcwwuwwwuwuuwuwuuuwwuwuwcwwwuuuuwucuuucuuwuuwuuuuwuuuuwuwucuwcwuuuwcwuuwwuwuwwucwwwcuuuuuuwcuwuwwuuuuuccuuuuuuuwwuuuuwuwwuwwuuuuucwuwwuuuuuuuwwuwuwucuuwwwuwuuuwuuwuuuuwwwwuwwcuuuuuwuwuuwuuwwuuuwwuwwwcwwwwwwuuwuwuccwucucuwwuuwwwuuuuuwuuwuwuccwuuwuuwwwccwwwcuuwuuuuucuuuucuwuwuuuuwuwuuuwuuucuuuuuuuuuuuuuwwuwcuuwwuuuwwuwcuuuuuwuuuuwwuuuuuuwuwcwuwuuuwuwuwwuuwwwuuwuwwwwwuwwwuwuwuuuuuuuuuuwuuwwcuuwuuwuwucuuwwcwucuuwwuuwuuwuuuuucuuuuuwwuuuwuwuuwwwuuuuuw",
+          "total": 1000,
+          "unscored": 564,
+          "wrong": 345
+        }
+      }
+    }
+  },
+  "fits": "ffc367e3b5f6e948f9a3ea481e4bd17281bdc2350147ca70ba8f0fe84a157eb0"
+}
