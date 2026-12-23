@@ -3649,3 +3649,11 @@ on correct answers with at most as many wrong offers. On two corrections
 all three solved and the dedicated rule declined, the transferred
 symbolic reader also succeeded. This comparison supplies no general
 ranking without specifying how much an incorrect offer costs.
+
+## Local validation can be cheaper without sharing the graph
+
+[ADR 0170](adr/0170-guarded-validation.md) reproduced the exact
+fresh diagnostics on 69 calls and 103 outcomes. It reused 891
+local results while rebuilding the global graph. A source guard
+sent 21 requests to the original process. Timed separately, the
+module improved from 817.951 to 680.137 s on this host.

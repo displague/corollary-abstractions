@@ -6277,3 +6277,11 @@ Preserve validated local model responses if testing a response format
 again. Keep the current examples as development material. The
 [evidence experiment](DESIGN-corrected-requests.md) needs separate,
 independently labeled histories before it can start.
+
+## Keep versioned inputs and test process separation
+
+[ADR 0170](adr/0170-guarded-validation.md) validated the local
+cache on an isolated suite. Compare partitioned execution on the
+same 103 cases with full receipt, rollback and report accounting.
+The 441 fixture and writer integrity scans still take 227.368 s.
+Keep byte coverage, dynamic paths and real file changes protected.

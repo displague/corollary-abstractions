@@ -8067,3 +8067,12 @@ All six faulty controls failed, including one that was right on 69
 worlds by always abstaining. Only three worlds authorize a proposal.
 Receipt examples check the current generation separately. None of this
 is a prospective test of the [new design](../docs/DESIGN-corrected-requests.md).
+
+## Validation and complete WRITE replay
+
+The [paired comparison](../docs/adr/0170-guarded-validation.md)
+matched every validator result and the protected 103-test roster.
+The validation calls took 171.876 s against 291.833 in separate
+fresh processes. Without that extra comparison the module took
+680.137 s, including 161.418 in writer validation. See the
+[profile](results/validation_trial.json). No gate change.
