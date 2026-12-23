@@ -3,6 +3,7 @@
 mod adapters;
 mod adjudication;
 mod agenda;
+mod attribution;
 mod conditional;
 mod conversion;
 #[cfg(test)]

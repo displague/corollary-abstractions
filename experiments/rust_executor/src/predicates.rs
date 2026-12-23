@@ -1,4 +1,4 @@
-//! Addressed OEWN verb senses, used only as necessary evidence. Related
+//! Addressed OEWN senses, used only as necessary evidence. Related
 //! meanings may fit other readings too. A hit never authorizes a write.
 use crate::{
     grammar::{Upos, fingerprint},
@@ -30,15 +30,40 @@ pub struct Witness {
     pub parent: Option<u32>,
 }
 
+// Report relations. Keep other parts of speech separate even if
+// OEWN reuses the same numeric offset in another domain.
+const REPORT: &[u32] = &[1011267, 1011848, 1018011, 1018787, 758383, 967067, 968841];
+const DISAGREE: &[u32] = &[806464, 2724418];
+const COPULA: &[u32] = &[2610777, 2622439];
+const DISCOVER: &[u32] = &[2639962, 2640214];
+pub(crate) const ACCOUNT: &[&str] = &["06694296-n", "07232584-n", "07233130-n", "06743312-n"];
+pub(crate) const CONTAINER: &[&str] = &["03099154-n"];
+pub(crate) const ACCURACY: &[&str] = &[
+    "00021803-a",
+    "00634232-a",
+    "00636250-a",
+    "02469730-a",
+    "00634639-s",
+];
+pub(crate) const CONTRAST: &[&str] = &[
+    "02076759-a",
+    "00580585-s",
+    "00647861-a",
+    "02193977-s",
+    "02194109-s",
+    "02077592-s",
+];
+
 pub struct Predicates {
+    nominal: BTreeMap<String, Vec<&'static str>>,
     entries: BTreeMap<String, Vec<u32>>,
     parents: BTreeMap<u32, Vec<u32>>,
 }
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 2035198;
-        const PIN: u64 = 0x5321284118bd6b14;
+        const BYTES: u64 = 2_823_985;
+        const PIN: u64 = 0x39cef79b5d540eb6;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -50,10 +75,24 @@ impl Predicates {
         if fingerprint(raw.as_bytes()) != PIN {
             return Err("lexical projection changed");
         }
+        let mut nominal = BTreeMap::new();
         let mut entries = BTreeMap::new();
         let mut parents = BTreeMap::new();
         for row in raw.lines() {
             let (word, id) = row.split_once('\t').ok_or("bad row")?;
+            if !id.ends_with("-v") {
+                if let Some(&code) = [ACCOUNT, CONTAINER, ACCURACY, CONTRAST]
+                    .into_iter()
+                    .flatten()
+                    .find(|&&c| c == id)
+                {
+                    nominal
+                        .entry(word.to_owned())
+                        .or_insert_with(Vec::new)
+                        .push(code);
+                }
+                continue;
+            }
             let id = id
                 .strip_suffix("-v")
                 .ok_or("bad domain")?
@@ -72,7 +111,8 @@ impl Predicates {
             }
             if parents.contains_key(&id)
                 || [
-                    CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE,
+                    CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE, REPORT,
+                    DISAGREE, COPULA, DISCOVER,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -83,7 +123,11 @@ impl Predicates {
                     .push(id);
             }
         }
-        Ok(Self { entries, parents })
+        Ok(Self {
+            entries,
+            parents,
+            nominal,
+        })
     }
 
     fn sense(&self, token: &Token, allowed: &[&[u32]]) -> Option<Witness> {
@@ -103,6 +147,42 @@ impl Predicates {
                 synset,
                 parent: Some(parent),
             })
+        })
+    }
+
+    pub(crate) fn lexical(&self, key: &str, class: &[&str]) -> Option<&'static str> {
+        self.nominal
+            .get(key)?
+            .iter()
+            .copied()
+            .find(|k| class.contains(k))
+    }
+    pub(crate) fn speech(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[REPORT])
+    }
+    pub(crate) fn possession(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[CUSTODY])
+    }
+    pub(crate) fn copula(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[COPULA])
+    }
+    pub(crate) fn dispute(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[DISAGREE])
+    }
+    pub(crate) fn evidential(&self, first: &Token, last: &Token) -> Option<Witness> {
+        let key = format!("{} {}", first.key, last.key);
+        let synset = *self
+            .entries
+            .get(&key)?
+            .iter()
+            .find(|id| DISCOVER.contains(id))?;
+        Some(Witness {
+            span: Span {
+                end: last.span.end,
+                ..first.span
+            },
+            synset,
+            parent: None,
         })
     }
 

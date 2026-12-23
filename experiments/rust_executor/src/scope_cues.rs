@@ -24,6 +24,10 @@ impl Counts {
 #[derive(Default)]
 pub struct Cues {
     caution: BTreeMap<String, Counts>,
+    present: BTreeMap<String, usize>,
+    articles: BTreeMap<String, Counts>,
+    subjects: BTreeMap<String, Counts>,
+    agreement: BTreeMap<String, BTreeMap<&'static str, Counts>>,
     singular: BTreeMap<String, Counts>,
     nominal_cases: BTreeMap<String, Counts>,
     possessors: BTreeMap<String, Counts>,
@@ -69,6 +73,44 @@ impl Cues {
                 continue;
             }
             let form = fields[1].to_lowercase();
+            let feature = |s| fields[5].split('|').any(|f| f == s);
+            if feature("Tense=Pres")
+                && feature("VerbForm=Fin")
+                && matches!(fields[3], "AUX" | "VERB")
+            {
+                result.present.entry(form.clone()).or_insert(i + 1);
+            }
+            if fields[3] == "DET" {
+                result.articles.entry(form.clone()).or_default().add(
+                    sentence,
+                    i + 1,
+                    feature("PronType=Art") && fields[7] == "det",
+                );
+            }
+            if fields[3] == "PRON" {
+                // Grammatical agreement between user mentions. Never infer
+                // this feature from an owner's name.
+                if feature("Person=3") && feature("Number=Sing") {
+                    for class in ["Gender=Masc", "Gender=Fem", "Gender=Neut"] {
+                        if feature(class) {
+                            result
+                                .agreement
+                                .entry(form.clone())
+                                .or_default()
+                                .entry(class)
+                                .or_default()
+                                .add(sentence, i + 1, true);
+                        }
+                    }
+                }
+                result.subjects.entry(form.clone()).or_default().add(
+                    sentence,
+                    i + 1,
+                    feature("Person=3")
+                        && feature("Number=Sing")
+                        && matches!(fields[7], "nsubj" | "expl"),
+                );
+            }
             let cautious = fields[3] == "SCONJ"
                 || fields[4] == "MD"
                 || fields[5]
@@ -129,6 +171,24 @@ impl Cues {
             self.nominal_cases.get(case)?.witness()?,
             self.possessors.get(possessor)?.witness()?,
         ])
+    }
+    pub(crate) fn present(&self, word: &str) -> Option<usize> {
+        self.present.get(word).copied()
+    }
+    pub(crate) fn article(&self, word: &str) -> Option<usize> {
+        self.articles.get(word)?.witness()
+    }
+    pub(crate) fn agreement(&self, word: &str) -> Option<&'static str> {
+        let mut classes = self
+            .agreement
+            .get(word)?
+            .iter()
+            .filter(|(_, c)| c.witness().is_some());
+        let (&class, _) = classes.next()?;
+        classes.next().is_none().then_some(class)
+    }
+    pub(crate) fn subject(&self, word: &str) -> Option<usize> {
+        self.subjects.get(word)?.witness()
     }
     pub fn caution(&self, word: &str) -> Option<usize> {
         self.caution.get(word)?.witness()

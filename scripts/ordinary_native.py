@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v2.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v3.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "830c1295290230eb0d4784e609886994050822459ac513d3a8956cd3f7980350"
-LEXICON_SIZE = 2_035_198
+LEXICON_PIN = "e4edca5fb859927b0b51ecfd031c022acaac773fd37785901431234ad5938612"
+LEXICON_SIZE = 2_823_985
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -78,17 +78,20 @@ def _project_lexicon():
         raise ValueError("Changed Open English WordNet archive")
     rows = set()
     with ZipFile(io.BytesIO(data)) as archive:
-        synsets = {
-            sense: entry
-            for name in lex.DOMAINS
-            for sense, entry in json.loads(archive.read(name + ".json")).items()
-        }
-        for sense, entry in synsets.items():
-            rows.update(("@" + sense, parent) for parent in entry.get("hypernym", ()))
-            for member in entry["members"]:
-                if member.isalpha():
-                    base = member.lower()
-                    rows.update((word, sense) for word in (base, *lex._regular(base)))
+        synsets = set()
+        for name in (*lex.DOMAINS, "adj.all", "noun.communication", "noun.artifact"):
+            for sense, entry in json.loads(archive.read(name + ".json")).items():
+                if name not in lex.DOMAINS:
+                    rows.update((w.lower(), sense) for w in entry["members"] if w.isalpha())
+                    continue
+                synsets.add(sense)
+                rows.update(("@" + sense, parent) for parent in entry.get("hypernym", ()))
+                for member in entry["members"]:
+                    words = member.lower().split()
+                    if len(words) == 1 or (name == "verb.stative" and len(words) == 2):
+                        if all(word.isalpha() for word in words):
+                            base, *tail = words
+                            rows.update((" ".join([w, *tail]), sense) for w in (base, *lex._regular(base)))
         for name in archive.namelist():
             if not (name.startswith("entries-") and name.endswith(".json")):
                 continue

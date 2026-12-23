@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v2.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v3.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v2.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v3.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -483,4 +483,156 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
     assert!(client.turn(RATE).is_err());
     assert_eq!(client.turn("reset").unwrap().prompt(), Prompt::ResetBoth);
     assert_eq!(client.turn(ALICE).unwrap().prompt(), Prompt::Legacy);
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn ownership_selection_only_revises_one_person() {
+    let (resources, predicates) = resources();
+    for (first, second) in [("amber", "violet"), ("violet", "amber")] {
+        for split in [false, true] {
+            for same in [false, true] {
+                for (label, value) in [("amber", 24), ("violet", 36)] {
+                    let mut s = Session::new(&resources, &predicates);
+                    let quantities = if same {
+                        "Amber holds 6 crates and violet holds 6 crates."
+                    } else {
+                        AMOUNTS
+                    };
+                    introduce(&mut s, RATE, quantities, OWNERS);
+                    let one = format!("One account says Alice has {first}");
+                    let two = format!("Another report states Alice has {second}.");
+                    if split {
+                        s.reply(&one).unwrap();
+                        s.reply(&two).unwrap();
+                    } else {
+                        s.reply(&format!("{one}, and {two}")).unwrap();
+                    }
+                    let ask = s.reply(ALICE).unwrap();
+                    assert_eq!(ask.kind, Kind::Clarify, "{ask:?}");
+                    assert_eq!(ask.readings.len(), 2);
+                    let branches = ask
+                        .readings
+                        .iter()
+                        .map(|r| r.claim.as_ref().unwrap())
+                        .collect::<Vec<_>>();
+                    assert_ne!(
+                        branches[0].speaker_relation.span,
+                        branches[1].speaker_relation.span
+                    );
+                    assert_eq!(branches[0].object.turn == branches[1].object.turn, !split);
+                    assert!(ask.selected_by.is_none());
+                    assert!(ask.json().contains(r#""claim":{"source":"#));
+                    let chosen = s.reply(label).unwrap();
+                    answer(&s, &chosen, "Alice", label, if same { 24 } else { value });
+                    assert_eq!(
+                        chosen.readings[0].claim.as_ref(),
+                        Some(branches[usize::from(label == second)])
+                    );
+                    assert_eq!(chosen.readings[0].answer.both[1].reference.turn, 2);
+                    let other = s.reply("And Bob?").unwrap();
+                    answer(&s, &other, "Bob", "violet", if same { 24 } else { 36 });
+                    assert!(other.selected_by.is_none());
+                    let again = s.reply("And Alice?").unwrap();
+                    answer(&s, &again, "Alice", label, if same { 24 } else { value });
+                    assert_eq!(again.selected_by, chosen.selected_by);
+                    s.reply("Alice now has both amber and violet.").unwrap();
+                    assert_ne!(s.reply(ALICE).unwrap().kind, Kind::Answer);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn distinguish_present_source_evidence_from_unrelated_or_tentative_mentions() {
+    let (resources, predicates) = resources();
+    let dialogue = [
+        "Processing 3 bundles yields 12 sheets.",
+        "A stack contains 6 bundles and a pile contains 9 bundles.",
+        "Lina has a stack and Oscar has a pile.",
+        "How many sheets could Lina make from her bundles?",
+        "And Oscar?",
+        "Two equally credible reports disagree with each other about the container Lina has, one saying it is a stack and the other saying it is a pile.",
+        "How many sheets can Lina make from the reported container?",
+        "It turns out the report saying she has a pile is the accurate one.",
+        "How many sheets can Lina make now?",
+    ];
+    let start = |lines: &[&str]| {
+        let mut s = Session::new(&resources, &predicates);
+        for line in lines {
+            s.reply(line).unwrap();
+        }
+        s
+    };
+    let mut s = start(&dialogue[..6]);
+    let ask = s.reply(dialogue[6]).unwrap();
+    assert_eq!(ask.kind, Kind::Clarify);
+    assert_eq!(ask.readings.len(), 2);
+    assert_eq!(
+        ask.readings
+            .iter()
+            .map(|r| r.answer.both[r.answer.who].value)
+            .collect::<Vec<_>>(),
+        [24, 36]
+    );
+    let noted = s.reply(dialogue[7]).unwrap();
+    assert_eq!(noted.kind, Kind::Observe);
+    let citation = noted.selected_by.unwrap();
+    assert_eq!(citation.text(&dialogue), Some("pile"));
+    let result = s.reply(dialogue[8]).unwrap();
+    answer(&s, &result, "Lina", "pile", 36);
+    assert_eq!(result.selected_by, Some(citation));
+    assert!(result.json().contains("00021803-a"));
+    let other = s.reply("And Oscar?").unwrap();
+    answer(&s, &other, "Oscar", "pile", 36);
+    assert!(other.selected_by.is_none());
+    for bad in [
+        "It has a pile.",
+        "He has a pile.",
+        "Lina has any pile.",
+        "Lina has every pile.",
+        "If Lina has a pile.",
+        "Lina might have a pile.",
+        "Lina had a pile.",
+        "Oscar has a pile.",
+        "Lina has a pile and a stack.",
+        "The report saying she does not have a pile is accurate.",
+        "The report saying he has a pile is the accurate one.",
+        "The report saying she has a pile is inaccurate.",
+        "I wonder if she has a pile.",
+    ] {
+        let mut s = start(&dialogue[..7]);
+        let refused = s.reply(bad).unwrap();
+        assert_eq!(refused.selected_by, None, "{bad}");
+        assert_ne!(refused.kind, Kind::Answer);
+        assert_ne!(s.reply(dialogue[8]).unwrap().kind, Kind::Answer, "{bad}");
+    }
+    for bad in [
+        dialogue[5].replace("it is", "he is"),
+        dialogue[5].replace("a stack", "a pile"),
+        dialogue[5].replace("a pile", "every pile"),
+        "Lina has a pile and a stack.".to_owned(),
+    ] {
+        let mut s = start(&dialogue[..5]);
+        s.reply(&bad).unwrap();
+        assert!(s.reply(dialogue[6]).unwrap().readings.is_empty());
+    }
+    for changed in [
+        dialogue[6].replace("from", "without"),
+        dialogue[6].replace("container", "pumpkins"),
+        dialogue[6].replace("Lina", "Oscar"),
+    ] {
+        let mut s = start(&dialogue[..6]);
+        assert!(s.reply(&changed).unwrap().readings.is_empty());
+    }
+    let mut both = dialogue;
+    both[4] = "How many sheets could Oscar make from her bundles?";
+    let mut s = start(&both[..7]);
+    assert_eq!(s.reply(dialogue[7]).unwrap().selected_by, None);
+    let mut s = start(&dialogue[..7]);
+    s.reply("reset").unwrap();
+    assert_eq!(s.reply("pile").unwrap().kind, Kind::Defer);
+    assert_eq!(s.reply(dialogue[8]).unwrap().kind, Kind::Defer);
 }

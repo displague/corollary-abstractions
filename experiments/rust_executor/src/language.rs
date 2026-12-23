@@ -51,6 +51,19 @@ impl Resources {
         }
     }
 
+    pub(crate) fn present(&self, token: &Token) -> Option<usize> {
+        self.cues.present(&token.key)
+    }
+    pub(crate) fn article(&self, t: &Token) -> bool {
+        self.cues.article(&t.key).is_some()
+    }
+    pub(crate) fn agreement(&self, word: &str) -> Option<&'static str> {
+        self.cues.agreement(word)
+    }
+    pub(crate) fn subject(&self, token: &Token) -> Option<usize> {
+        self.cues.subject(&token.key)
+    }
+
     /// One-based EWT lines supporting case and third-person possession.
     /// These are distinct training observations, not pronoun resolution.
     pub fn nominal_evidence(&self, case: &Token, possessor: &Token) -> Option<[usize; 2]> {

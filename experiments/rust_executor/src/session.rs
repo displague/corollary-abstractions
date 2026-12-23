@@ -1,5 +1,7 @@
 //! One bounded, user-text-only conversation. Reports are observations,
 //! never authority to change external facts. All numbers are conditional.
+pub use crate::attribution::Claim;
+use crate::attribution::{self, Choice, Grounder};
 pub use crate::predicates::{Predicates, Witness};
 use crate::{
     grammar::{Upos, fingerprint},
@@ -104,6 +106,10 @@ pub struct Reading {
     pub exclusions: usize,
     pub predicates: Vec<Witness>,
     pub input_reference: Option<InputReference>,
+    /// The original paired frame supplies the measurement vocabulary.
+    /// A later claim only replaces the requested person's binding.
+    pub claim: Option<Claim>,
+    choice: Option<Choice>,
 }
 
 impl Reading {
@@ -120,19 +126,35 @@ impl Reading {
         history: &Transcript<'_>,
         lexicon: &Predicates,
         resources: &Resources,
+        claims: Option<&[Claim; 2]>,
     ) -> Option<Self> {
         let prepared = Prepared::new(scene, text)?;
         let review = prepared.answer(prepared.proposals().links.len());
         if after_review(None, &review).is_some() || !review.pending.is_empty() {
             return None;
         }
-        let predicates = lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?;
+        let mut predicates =
+            lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?;
         let operation = predicates.last()?.span;
         let input_reference = InputReference::ground(scene, operation, history, resources);
         // A new object or condition cannot vanish simply because the
         // earlier plan can be executed. Only a single adverb or unfilled
         // preposition may follow without a supported nominal attachment.
-        if input_reference.is_none() {
+        let attached = claims.and_then(|cs| {
+            Grounder {
+                resources,
+                lex: lexicon,
+            }
+            .attachment(history, operation, cs)
+        });
+        if let Some(w) = attached {
+            if scene.target.turn == operation.turn
+                && history.at(scene.target)?.key != history.at(claims?[0].owner)?.key
+            {
+                return None;
+            }
+            predicates.push(w);
+        } else if input_reference.is_none() {
             let mut rest = history
                 .tokens()
                 .iter()
@@ -163,6 +185,8 @@ impl Reading {
             scene: scene.clone(),
             predicates,
             input_reference,
+            claim: None,
+            choice: None,
             answer: review.accepted?,
             plans: prepared.proposals().plans.len(),
             requests: review.requests,
@@ -181,6 +205,17 @@ impl Reading {
         ];
         if let Some(reference) = self.input_reference {
             spans.push(reference.unit);
+        }
+        if let Some(c) = &self.claim {
+            spans.extend([c.speaker_relation.span, c.custody.span]);
+            spans.extend(c.head);
+            if let Some((subject, prior, _, _)) = &c.prior {
+                spans.extend([*subject, prior.case, prior.possessive, prior.unit]);
+            }
+            spans.extend(c.nominal.iter().map(|x| x.0));
+            spans.extend(c.grammar.iter().map(|x| x.0));
+            spans.extend(self.scene.owners.left);
+            spans.extend(self.scene.owners.right);
         }
         for a in &self.answer.both {
             spans.extend([a.person, a.reference, a.mark, a.amount, a.measured_unit]);
@@ -288,14 +323,60 @@ impl Reply {
                 r#","input_reference":{{"case":{},"possessive":{},"unit":{},"ewt_lines":[{},{}]}}"#,
                 span(x.case), span(x.possessive), span(x.unit), x.lines[0], x.lines[1]
             ));
+            let claim = if let Some(c) = &r.claim {
+                let mut noun = c.nominal.clone();
+                let mut grammar = c.grammar.clone();
+                if let Some((_, prior, _, _)) = &c.prior {
+                    grammar.extend([
+                        (prior.case, prior.lines[0]),
+                        (prior.possessive, prior.lines[1]),
+                    ]);
+                }
+                let mut checked = vec![];
+                if let Some(choice) = &r.choice {
+                    noun.extend_from_slice(&choice.nominal);
+                    grammar.extend_from_slice(&choice.grammar);
+                    checked.extend(
+                        choice
+                            .witnesses
+                            .iter()
+                            .map(|w| format!(r#"[{},"{:08}-v"]"#, span(w.span), w.synset)),
+                    );
+                }
+                let senses = noun
+                    .iter()
+                    .map(|(s, code)| format!(r#"[{},"{}"]"#, span(*s), code))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                let lines = grammar
+                    .iter()
+                    .map(|(s, n)| format!("[{},{}]", span(*s), n))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                format!(
+                    concat!(
+                        r#","claim":{{"source":{},"owner":{},"object":{},"value":{},"#,
+                        r#""lexical":[{}],"grammar":[{}],"endorsement":[{}]}}"#
+                    ),
+                    span(c.speaker_relation.span),
+                    span(c.owner),
+                    span(c.object),
+                    r.selected().value,
+                    senses,
+                    lines,
+                    checked.join(",")
+                )
+            } else {
+                String::new()
+            };
             branches.push(format!(
-                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]{}}}"#,
+                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]{}{}}}"#,
                 r.report(),
                 r.answer.who,
                 r.plans,
                 r.requests,
                 r.exclusions,
-                citations,witnesses,reference
+                citations,witnesses,reference,claim
             ));
         }
         format!(
@@ -337,6 +418,8 @@ pub struct Session<'a> {
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
     selections: Vec<Selection>,
+    choices: Vec<Choice>,
+    attachments: Vec<(Scene, InputReference)>,
     focus: Option<(Scene, Option<Span>)>,
 }
 
@@ -350,6 +433,8 @@ impl<'a> Session<'a> {
             scenario: None,
             pending: None,
             selections: Vec::new(),
+            choices: Vec::new(),
+            attachments: Vec::new(),
             focus: None,
         }
     }
@@ -394,13 +479,25 @@ impl<'a> Session<'a> {
             }
         }
         if reply.kind == Kind::Answer && !reply.temporary {
+            let r = &reply.readings[0];
+            if let Some(reference) = r.input_reference {
+                if r.scene.target.turn == turn
+                    && reference.possessive.turn == turn
+                    && r.claim.is_none()
+                {
+                    self.attachments.push((r.scene.clone(), reference));
+                }
+            }
             self.focus = Some((reply.readings[0].scene.clone(), reply.selected_by));
         }
         // Observable replay checksum only, never used to choose or accept a plan.
-        let state = format!(
+        let mut state = format!(
             "{:?}{:?}{:?}{:?}{:?}{:?}",
             self.turns, self.reports, self.scenario, self.pending, self.selections, self.focus
         );
+        if !self.choices.is_empty() {
+            state.push_str(&format!("{:?}", self.choices))
+        }
         reply.state = fingerprint(state.as_bytes());
         Ok(reply)
     }
@@ -409,6 +506,52 @@ impl<'a> Session<'a> {
         let tokens = tokenize(turn, raw);
         let question = raw.trim_end().ends_with('?');
         if let Some(dispute) = self.pending.take() {
+            let scoped = dispute.readings[0].claim.is_some();
+            if scoped && !question {
+                let text = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+                let ground = Grounder {
+                    resources: self.resources,
+                    lex: self.lexicon,
+                };
+                if let Some(choice) = ground.select(
+                    &tokens,
+                    &dispute.readings,
+                    &text,
+                    turn == dispute.question + 1,
+                ) {
+                    let intended = dispute
+                        .readings
+                        .iter()
+                        .find(|r| r.selected().reference == choice.keep);
+                    self.choices.push(choice.clone());
+                    let revised = self.decide(dispute.question, None);
+                    if revised.kind == Kind::Answer
+                        && revised.selected_by == Some(choice.citation)
+                        && revised.readings.first().is_some_and(|r| {
+                            Some(&r.answer) == intended.map(|x| &x.answer)
+                                && r.claim.as_ref() == intended.and_then(|x| x.claim.as_ref())
+                        })
+                    {
+                        if tokens.len() == 1 {
+                            return revised;
+                        }
+                        let mut noted = Reply::new(
+                            Kind::Observe,
+                            "I'll use that report for this person's calculation.",
+                        );
+                        noted.selected_by = Some(choice.citation);
+                        noted.readings = revised.readings;
+                        return noted;
+                    }
+                    self.choices.pop();
+                    self.pending = Some(dispute.clone());
+                    return self.ask(dispute.readings);
+                }
+                if tokens.len() == 1 {
+                    self.pending = Some(dispute.clone());
+                    return self.ask(dispute.readings);
+                }
+            }
             if !question && tokens.len() == 1 && tokens[0].word {
                 let text = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
                 let offered = [dispute.readings[0].report(), dispute.readings[1].report()];
@@ -534,6 +677,40 @@ impl<'a> Session<'a> {
         reply
     }
 
+    // Prior input attachments are observations on explicitly named,
+    // checked questions. Never transfer them through elliptical prompts.
+    fn claims(&self, history: &Transcript<'_>, question: usize) -> Option<[Claim; 2]> {
+        let ground = Grounder {
+            resources: self.resources,
+            lex: self.lexicon,
+        };
+        let mut claims = ground.proposals(history, question, &self.reports)?;
+        let raw = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+        let key = |s: Span| s.text(&raw).map(|x| x.to_lowercase());
+        for c in &mut claims {
+            let mut prior = self
+                .attachments
+                .iter()
+                .filter(|(s, _)| s.target.turn < c.owner.turn && key(s.target) == key(c.owner));
+            if let Some((s, r)) = prior.next_back() {
+                let class = self.resources.agreement(&key(r.possessive)?);
+                let ambiguous = self.attachments.iter().any(|(other, ref_)| {
+                    other.target.turn < c.owner.turn
+                        && (key(other.target) == key(c.owner))
+                            != (key(ref_.possessive).and_then(|p| self.resources.agreement(&p))
+                                == class)
+                });
+                c.prior = Some((
+                    s.target,
+                    *r,
+                    key(r.case)?,
+                    if ambiguous { None } else { class },
+                ));
+            }
+        }
+        Some(claims)
+    }
+
     fn decide(&mut self, question: usize, temporary: Option<(usize, usize)>) -> Reply {
         let mut turns = vec![""; question + 1];
         for &i in &self.reports {
@@ -554,9 +731,23 @@ impl<'a> Session<'a> {
         if history.tokens().len() > 192 || turns.iter().any(|s| tokenize(0, s).len() > 40) {
             return Reply::defer();
         }
+        let claims = self.claims(&history, question);
+        let attributed = |i| {
+            claims
+                .as_ref()
+                .is_some_and(|cs| cs.iter().any(|c| c.owner.turn == i))
+        };
+        // Extract the earlier complete frame separately. Every held-out
+        // claim must subsequently join it or the entire reply is withheld.
+        let mut frame = turns.clone();
+        for (i, raw) in frame.iter_mut().enumerate() {
+            if attributed(i) {
+                *raw = ""
+            }
+        }
         let mut proposals = Vec::new();
         let main = input::filtered(
-            &turns,
+            &frame,
             Filter {
                 ignore: &|_| false,
                 owner_ok: &|_, _| true,
@@ -584,7 +775,7 @@ impl<'a> Session<'a> {
         let mut readings = Vec::new();
         let mut selected_by = None;
         for &report in &reports {
-            let mut branch = turns.clone();
+            let mut branch = frame.clone();
             for &other in &reports {
                 if other != report {
                     branch[other] = "";
@@ -597,9 +788,14 @@ impl<'a> Session<'a> {
             if scene.owners.left[0].turn != report || !proposals.contains(scene) {
                 return Reply::defer();
             }
-            let Some(reading) =
-                Reading::check(scene, &branch, &history, self.lexicon, self.resources)
-            else {
+            let Some(reading) = Reading::check(
+                scene,
+                &branch,
+                &history,
+                self.lexicon,
+                self.resources,
+                claims.as_ref(),
+            ) else {
                 return Reply::defer();
             };
             // A grammatical caution on a premise may signal negation or
@@ -630,6 +826,7 @@ impl<'a> Session<'a> {
                 } else {
                     !cited.contains(&t.span.turn)
                         && !reports.contains(&t.span.turn)
+                        && !attributed(t.span.turn)
                         && (anchors.contains(&t.key) || self.lexicon.possible_revision(t))
                 }
             }) {
@@ -673,6 +870,22 @@ impl<'a> Session<'a> {
                 }
             }
         }
+        if let Some(claims) = claims {
+            if reports.len() != 1
+                || readings.len() != 1
+                || temporary.is_some()
+                || selected_by.is_some()
+            {
+                return Reply::defer();
+            }
+            let Some(alternatives) =
+                attribution::alternatives(readings.pop().unwrap(), claims, &history)
+            else {
+                return Reply::defer();
+            };
+            readings = alternatives;
+            selected_by = self.constrain(&mut readings);
+        }
         if readings.len() == 2 {
             if same_reference(&readings[0], &readings[1], &turns) {
                 readings.truncate(1);
@@ -688,6 +901,21 @@ impl<'a> Session<'a> {
             return Reply::defer();
         }
         Self::render(&turns, readings, selected_by, temporary)
+    }
+
+    fn constrain(&self, readings: &mut Vec<Reading>) -> Option<Span> {
+        let [a, b] = readings.as_slice() else {
+            return None;
+        };
+        let offered = [a.claim.as_ref()?.object, b.claim.as_ref()?.object];
+        let choice = self
+            .choices
+            .iter()
+            .find(|c| c.offered == offered && offered.contains(&c.keep))?;
+        readings.retain(|r| r.selected().reference == choice.keep);
+        let r = readings.first_mut()?;
+        r.choice = Some(choice.clone());
+        Some(choice.citation)
     }
 
     // Rebind only a single explicitly named owner. The omitted unit and
@@ -722,13 +950,24 @@ impl<'a> Session<'a> {
             return None;
         }
         scene.target = new_target?;
+        let history = Transcript::new(&turns);
+        let claims = self.claims(&history, at);
         let reading = Reading::check(
             &scene,
             &turns,
-            &Transcript::new(&turns),
+            &history,
             self.lexicon,
             self.resources,
+            claims.as_ref(),
         )?;
+        if let Some(cs) = claims {
+            let mut readings = attribution::alternatives(reading, cs, &history)?;
+            let selected_by = self.constrain(&mut readings);
+            if readings.len() != 1 {
+                return None;
+            }
+            return Some(Self::render(&turns, readings, selected_by, None));
+        }
         Some(Self::render(&turns, vec![reading], selection, None))
     }
 
