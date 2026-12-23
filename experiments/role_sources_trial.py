@@ -21,13 +21,13 @@ def records(name):
     return verify(RESULTS/("roles-"+name), RESULTS/("roles_"+name+".json"), pin=pin, arms=arms)
 
 
-def repeat_screen():
+def repeat_screen(*, third=False):
     """Post-fit audit. Use prompts only, never change a row after opening the cohort."""
     from fit_role_sources import data
     import role_data
     import role_mawps
-    rows = role_data._held(role_score.HERE/"second_role_blind.json", role_score.SECOND,
-                           40, "body", ("a", "b"))
+    group, blind, _ = role_score.cohort(not third, third)
+    rows = role_data._held(role_score.HERE/(group+"_blind.json"), blind, 40, "body", ("a", "b"))
     counts = {}
     for name in ("original", *PINS):
         train, info = role_data.dataset() if name == "original" else data(name)
@@ -36,7 +36,7 @@ def repeat_screen():
             if info != ledger["training"]:
                 raise ValueError("Changed training source")
         inputs = [(raw, program, role_data.project(raw)) for raw, program in train]
-        _, check = role_mawps._screen(inputs, dict(second=rows), True)
+        _, check = role_mawps._screen(inputs, {"third" if third else "second": rows}, True)
         counts[name] = check
     return counts
 
@@ -54,6 +54,18 @@ def evaluate():
             methods[name+"-"+key] = scores
     return dict(methods=methods, second=role_score.SECOND, pins=PINS,
                 torch=str(torch.__version__), threads=torch.get_num_threads())
+
+
+def vector_controls():
+    controls = {}
+    for name, files in (("original", verify()), ("strict", records("third"))):
+        for seed in roles.SEEDS:
+            key = f"linked-{seed}"
+            path, row = files[key]
+            model = roles.load(path.read_bytes(), key, row)
+            controls[name+"-"+key] = role_score.fresh(model.infer, third=True)
+    return dict(controls=controls, blind=role_score.THIRD, keys=role_score.THIRD_KEYS,
+                audit=repeat_screen(third=True), torch=str(torch.__version__))
 
 
 def session():
@@ -78,7 +90,8 @@ def summary():
 
 
 if __name__ == "__main__":
-    actions = dict(screen=repeat_screen, evaluate=evaluate, session=session, verify=summary)
+    actions = dict(screen=repeat_screen, evaluate=evaluate, session=session, verify=summary,
+                   vector=vector_controls)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=actions)
     torch.set_num_threads(1)

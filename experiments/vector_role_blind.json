@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "body": "According to my bank app, the stall took in $83 and paid out $46 today.",
+    "a": "What's the net cash flow for the stall today?",
+    "b": "I need the opposite sign for my expenses sheet. What's spending minus income?"
+  },
+  {
+    "id": 2,
+    "body": "At breakfast it was 19 degrees on our balcony. The radio said 24 downtown. By dinner the balcony thermometer read 11 degrees.",
+    "a": "What was the change in temperature on the balcony from breakfast to dinner?",
+    "b": "Going back from dinner to breakfast, what's the temperature change on our balcony?"
+  },
+  {
+    "id": 3,
+    "body": "The recipe said to use 68 grams of oil. I put in 51 grams.",
+    "a": "How far over or under the recipe am I on oil, with extra oil positive?",
+    "b": "What signed adjustment in grams would bring the oil up or down to the recipe amount?"
+  },
+  {
+    "id": 4,
+    "body": "On the trail map, Reed Camp is at mile 38 and the ferry is at mile 62. The access road to the ferry is 9 miles long.",
+    "a": "If I walk from Reed Camp to the ferry, what's the change in my mile marker?",
+    "b": "What's the change in my mile marker walking the trail from the ferry to Reed Camp?"
+  },
+  {
+    "id": 5,
+    "body": "The exchange desk had 34 returns, 57 pickups and 12 cancellations. Each pickup takes a bike out and each return puts a bike back.",
+    "a": "By how much did the number of bikes out on loan change?",
+    "b": "What was the net change in bikes sitting at the desk?"
+  },
+  {
+    "id": 6,
+    "body": "In our tasting, the blend got a score of 72 and the dark roast scored 85.",
+    "a": "With a negative margin for a loss, what was the blend's margin against the dark roast?",
+    "b": "What was the dark roast's margin against the blend, counting a loss as negative?"
+  },
+  {
+    "id": 7,
+    "body": "Our field crew logged 44 hours on the roof and 26 in the basement. I'd budgeted 31 hours for the roof.",
+    "a": "For the roof, what's the variance if I enter actual hours less budgeted hours?",
+    "b": "What do I enter for the roof if the form wants budgeted hours less actual hours instead?"
+  },
+  {
+    "id": 8,
+    "body": "On my studio mixer the vocal fader is at 43 and the backing track is at 61.",
+    "a": "Taking the backing track as the reference, what's the vocal fader's signed offset?",
+    "b": "If I use the vocals as my reference, what's the signed offset of the backing track?"
+  },
+  {
+    "id": 9,
+    "body": "At the library we checked out 28 books, issued 7 new cards and checked in 45 books.",
+    "a": "What's the net change in the number of books available at the library from those checkouts and check-ins?",
+    "b": "And the books people have checked out, what's the change in that total?"
+  },
+  {
+    "id": 10,
+    "body": "The tide gauge showed 82 centimeters when we docked. It read 54 centimeters when we left.",
+    "a": "What was the change in water level over our stay, using a minus sign for a drop?",
+    "b": "What's the signed change you'd get reading the log backward from departure to docking?"
+  },
+  {
+    "id": 11,
+    "body": "I'd allowed 47 minutes for the train. The ride took 56 minutes, plus I walked 14 minutes from the station afterward.",
+    "a": "Just looking at the train ride, how many minutes did I save against my estimate, negative if I lost time?",
+    "b": "How many minutes did the train ride run over my estimate, negative if it was quicker?"
+  },
+  {
+    "id": 12,
+    "body": "In the fundraiser I owe Rafi $17 for printing, and Rafi owes me $65 for tickets.",
+    "a": "If we settle up, what's the change in my cash balance?",
+    "b": "After we settle up, what's the change in Rafi's cash balance?"
+  },
+  {
+    "id": 13,
+    "body": "My watch shows 76 beats per minute sitting at my desk, 93 climbing the stairs and 58 after lying down.",
+    "a": "What's my pulse change from the stairs to lying down?",
+    "b": "How does my pulse change going from lying down to climbing the stairs?"
+  },
+  {
+    "id": 14,
+    "body": "My route planner put the summit at 88 meters above sea level and the parking lot at 33 meters above sea level.",
+    "a": "What's the elevation change from the parking lot to the summit?",
+    "b": "What's the elevation change from the summit down to the parking lot?"
+  },
+  {
+    "id": 15,
+    "body": "Our community garden has 39 active members now. It had 25 at the spring meeting. Another 8 people are on the waiting list.",
+    "a": "If spring is the baseline, what's the net change in active membership now?",
+    "b": "If today's active membership is the baseline, what signed difference should I plot for spring?"
+  },
+  {
+    "id": 16,
+    "body": "The reservoir's only inlet supplies 32 liters per minute. The outlet drains 49 liters per minute.",
+    "a": "With the inlet and outlet running, what's the net rate of change in stored water, in liters per minute?",
+    "b": "At that same setting, what's the net rate of change in empty space in the reservoir, in liters per minute?"
+  },
+  {
+    "id": 17,
+    "body": "The photo archive has 36 scans from March, 27 from April and 52 from May.",
+    "a": "I'm merging the March and May folders. How many scans does that give me?",
+    "b": "If I merge April with May instead, how many scans is that?"
+  },
+  {
+    "id": 18,
+    "body": "There are 84 seedlings in the greenhouse. The deep trays take 7 seedlings apiece and the little starter pots take 3 apiece.",
+    "a": "Packing all the seedlings into the deep trays, how many trays would I fill?",
+    "b": "What if I used only the starter pots, how many would I fill?"
+  },
+  {
+    "id": 19,
+    "body": "At our shop the cedar shelves are $73, the pine shelves are $41 and the brackets are $18. Those are prices per set.",
+    "a": "How much would I save per set of shelves by going with pine over cedar?",
+    "b": "How much more does a set of pine shelves cost than a set of brackets?"
+  },
+  {
+    "id": 20,
+    "body": "I'm doing 6 loads of laundry. The old washer uses 27 liters per load and the replacement uses 19.",
+    "a": "How much water in liters would I use getting through that laundry with the old machine?",
+    "b": "How many liters would the replacement go through to get the same laundry done?"
+  },
+  {
+    "id": 21,
+    "body": "Tess had 13 booths to cover, Eli had 25 and Mo had 39.",
+    "a": "How many booths did Eli and Tess have between them?",
+    "b": "I meant Mo and Tess, what was their combined booth count?"
+  },
+  {
+    "id": 22,
+    "body": "It's $96 to hire the van. Our hiking chat has 8 members, but only 6 of us are going.",
+    "a": "How much per person if everyone in the chat chips in equally?",
+    "b": "If just the people going split it evenly, what does each pay?"
+  },
+  {
+    "id": 23,
+    "body": "Of the paintings I'm framing, 14 need oak frames and 23 need walnut frames. The framer charges $35 per painting regardless of wood.",
+    "a": "What will I be paying for the walnut jobs alone?",
+    "b": "How much of the bill comes from the oak frames?"
+  },
+  {
+    "id": 24,
+    "body": "My e-reader has 91 percent battery left, my phone has 68 percent and my laptop is at 37 percent.",
+    "a": "How many percentage points ahead of the laptop is the phone?",
+    "b": "How many percentage points behind the e-reader is the laptop?"
+  },
+  {
+    "id": 25,
+    "body": "We had 38 people at the morning session and 26 at the evening session. Nobody attended both sessions.",
+    "a": "What's the total attendance for the day?",
+    "b": "How many more people showed up in the morning than in the evening?"
+  },
+  {
+    "id": 26,
+    "body": "For the craft fair I have 72 badges and 9 volunteers.",
+    "a": "How many badges does each volunteer get if I divide them up evenly?",
+    "b": "After setting aside a badge for every volunteer, how many would be left?"
+  },
+  {
+    "id": 27,
+    "body": "Our hotel charges $18 a night to park. I'm booked for 7 nights and have a $50 parking voucher.",
+    "a": "What would the parking cost for my stay before using the voucher?",
+    "b": "If I used the voucher to pay for a night of parking, how many dollars of credit would remain?"
+  },
+  {
+    "id": 28,
+    "body": "I paid $48 for a used amplifier and sold it for $96.",
+    "a": "Ignoring other costs, how much profit did I make on the amplifier?",
+    "b": "How many times the purchase price was the sale price?"
+  },
+  {
+    "id": 29,
+    "body": "The printer finished 63 labels this morning. This afternoon it printed 21 labels.",
+    "a": "What multiple of the afternoon output was the morning output?",
+    "b": "How many labels came off the printer altogether?"
+  },
+  {
+    "id": 30,
+    "body": "The wall hanging measures 13 inches across and 26 inches from top to bottom. It's rectangular.",
+    "a": "How many inches taller than its width is it?",
+    "b": "What's its area in square inches?"
+  },
+  {
+    "id": 31,
+    "body": "There's a 15 mile route and an 11 mile route on the cycling map. Both start at the pier.",
+    "a": "How much farther in miles would I ride on the longer route?",
+    "b": "If I ride each route in full, what's my total mileage?"
+  },
+  {
+    "id": 32,
+    "body": "I'm comparing a large print run of 64 cards with a small run of 8 cards.",
+    "a": "How many small runs would give me as many cards as a large run?",
+    "b": "How many cards if I order a large run plus a small run?"
+  },
+  {
+    "id": 33,
+    "body": "We baked 43 rolls and set 16 aside for the lunch shift.",
+    "a": "What did we spend on the flour for this batch?",
+    "b": "How many rolls are still available for breakfast?"
+  },
+  {
+    "id": 34,
+    "body": "The restoration crew repainted 17 doors last week and 34 this week.",
+    "a": "How many doors have they repainted across those weeks?",
+    "b": "How many doors still need painting in the building?"
+  },
+  {
+    "id": 35,
+    "body": "My scooter covers 81 kilometers on a full battery. The trip to work is 9 kilometers each way.",
+    "a": "How many hours would it take to charge the battery from empty?",
+    "b": "How many full rides to work could I manage on a charge if a friend brings me and the scooter home by car each time?"
+  },
+  {
+    "id": 36,
+    "body": "The venue rented us 13 tables with 7 chairs at each table.",
+    "a": "How many guests can sit down if we fill every chair?",
+    "b": "If we reimburse everyone for parking, what will that cost us?"
+  },
+  {
+    "id": 37,
+    "body": "A packed crate of herbs weighed 63 pounds. The empty crate and packing material together weighed 14 pounds.",
+    "a": "How many bunches of herbs were in there?",
+    "b": "What did just the herbs weigh in pounds?"
+  },
+  {
+    "id": 38,
+    "body": "The coach set out 54 cones in 6 equal rows.",
+    "a": "How many cones did the coach put in each row?",
+    "b": "How long is each row in meters?"
+  },
+  {
+    "id": 39,
+    "body": "This month's invoice includes $42 for mobile service and $29 for the home line.",
+    "a": "How many minutes did I use on my mobile this month?",
+    "b": "Before any other charges, what's the total for those services?"
+  },
+  {
+    "id": 40,
+    "body": "There are 12 sleeves of film negatives with 23 frames in each sleeve.",
+    "a": "How many frames are we looking at in all?",
+    "b": "How many different photographers shot these pictures?"
+  }
+]
