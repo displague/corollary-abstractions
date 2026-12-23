@@ -1,0 +1,366 @@
+{
+  "manifest": "0519f51f598b6eb77a2ca8be9c3e1d5a8857af997187e2b26a1426775c10a957",
+  "results": {
+    "difference": {
+      "first": {
+        "choices_sha256": "a2fe53e5c9b3fa15863baa8c07a9d079fb21903f138a6898c85649c44fa2b6de",
+        "controls": {
+          "coverage": 1,
+          "missing": 0,
+          "numbers": 8,
+          "right": 0,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 8,
+          "wrong_numbers": 8
+        },
+        "correct_numbers": 17,
+        "exact_programs": 17,
+        "missing": 0,
+        "pairs": 0,
+        "reversals": 0,
+        "right": 17,
+        "timing": {
+          "first_ms": 0.0406,
+          "ms_per_right": 0.0841,
+          "p50_ms": 0.0171,
+          "p95_ms": 0.0245,
+          "seconds": 0.00143
+        },
+        "unscored": 0,
+        "wrong": 63,
+        "wrong_numbers": 63
+      },
+      "second": {
+        "choices_sha256": "ccf7e6f8a3e81fbfca1357806148cfcb94a826b04304111014500c5576afdfbe",
+        "controls": {
+          "coverage": 1,
+          "missing": 0,
+          "numbers": 8,
+          "right": 0,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 8,
+          "wrong_numbers": 8
+        },
+        "correct_numbers": 20,
+        "exact_programs": 20,
+        "missing": 0,
+        "pairs": 0,
+        "reversals": 0,
+        "right": 20,
+        "timing": {
+          "first_ms": 0.0308,
+          "ms_per_right": 0.065,
+          "p50_ms": 0.0155,
+          "p95_ms": 0.0215,
+          "seconds": 0.0013
+        },
+        "unscored": 0,
+        "wrong": 60,
+        "wrong_numbers": 60
+      },
+      "third": {
+        "choices_sha256": "dc4097119f7501080fef490f59be4666d6788f82f1c0798f2048d30d80682ba4",
+        "controls": {
+          "coverage": 1,
+          "missing": 0,
+          "numbers": 8,
+          "right": 0,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 8,
+          "wrong_numbers": 8
+        },
+        "correct_numbers": 20,
+        "exact_programs": 20,
+        "missing": 0,
+        "pairs": 0,
+        "reversals": 0,
+        "right": 20,
+        "timing": {
+          "first_ms": 0.0245,
+          "ms_per_right": 0.0608,
+          "p50_ms": 0.0152,
+          "p95_ms": 0.0189,
+          "seconds": 0.00122
+        },
+        "unscored": 0,
+        "wrong": 60,
+        "wrong_numbers": 60
+      }
+    },
+    "masked": {
+      "first": {
+        "choices_sha256": "af91122f4f91bc86c16bd92da7d09ce0bdde1b176e1817b88a2b04ac3d7be9ad",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 18,
+        "exact_programs": 18,
+        "missing": 7,
+        "pairs": 1,
+        "reversals": 0,
+        "right": 19,
+        "timing": {
+          "first_ms": 1.7229,
+          "ms_per_right": 6.6402,
+          "p50_ms": 1.5734,
+          "p95_ms": 1.6782,
+          "seconds": 0.12616
+        },
+        "unscored": 0,
+        "wrong": 61,
+        "wrong_numbers": 55
+      },
+      "second": {
+        "choices_sha256": "3c6745d853813cee53c10403c10bcd33620befab2530d805fa341a06816e61fc",
+        "controls": {
+          "coverage": 1,
+          "missing": 0,
+          "numbers": 8,
+          "right": 0,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 8,
+          "wrong_numbers": 8
+        },
+        "correct_numbers": 16,
+        "exact_programs": 16,
+        "missing": 9,
+        "pairs": 1,
+        "reversals": 0,
+        "right": 16,
+        "timing": {
+          "first_ms": 1.698,
+          "ms_per_right": 7.8558,
+          "p50_ms": 1.5709,
+          "p95_ms": 1.6554,
+          "seconds": 0.12569
+        },
+        "unscored": 0,
+        "wrong": 64,
+        "wrong_numbers": 55
+      },
+      "third": {
+        "choices_sha256": "6d3785e1ae375212a34d9787e1321908da7de7f2ace4be4302d21f74b95f5d0d",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 16,
+        "exact_programs": 16,
+        "missing": 17,
+        "pairs": 0,
+        "reversals": 0,
+        "right": 17,
+        "timing": {
+          "first_ms": 1.624,
+          "ms_per_right": 7.3323,
+          "p50_ms": 1.5544,
+          "p95_ms": 1.6289,
+          "seconds": 0.12465
+        },
+        "unscored": 0,
+        "wrong": 63,
+        "wrong_numbers": 47
+      }
+    },
+    "signed": {
+      "first": {
+        "choices_sha256": "e3693560214c80a07ef516432b2620d6afdc721cf0880d86cb0c401310eefd3e",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 19,
+        "exact_programs": 19,
+        "missing": 7,
+        "pairs": 5,
+        "reversals": 1,
+        "right": 20,
+        "timing": {
+          "first_ms": 1.7647,
+          "ms_per_right": 6.6563,
+          "p50_ms": 1.6404,
+          "p95_ms": 1.8035,
+          "seconds": 0.13313
+        },
+        "unscored": 0,
+        "wrong": 60,
+        "wrong_numbers": 54
+      },
+      "second": {
+        "choices_sha256": "81e2ea99956e4661c4320032c2fcd9244c8517ec31c33607026e075e60013d7e",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 21,
+        "exact_programs": 21,
+        "missing": 2,
+        "pairs": 5,
+        "reversals": 0,
+        "right": 22,
+        "timing": {
+          "first_ms": 1.8314,
+          "ms_per_right": 5.97,
+          "p50_ms": 1.6292,
+          "p95_ms": 1.7665,
+          "seconds": 0.13134
+        },
+        "unscored": 0,
+        "wrong": 58,
+        "wrong_numbers": 57
+      },
+      "third": {
+        "choices_sha256": "9c8c86402ac12610992a7c1fca175b0965ef29e4cade32ec10f57831b1ff72bb",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 19,
+        "exact_programs": 19,
+        "missing": 13,
+        "pairs": 3,
+        "reversals": 1,
+        "right": 20,
+        "timing": {
+          "first_ms": 1.6573,
+          "ms_per_right": 6.4574,
+          "p50_ms": 1.6068,
+          "p95_ms": 1.7337,
+          "seconds": 0.12915
+        },
+        "unscored": 0,
+        "wrong": 60,
+        "wrong_numbers": 48
+      }
+    },
+    "words": {
+      "first": {
+        "choices_sha256": "6204e77bb367934c945139d6f15af6390d5917fe0ad092c7c5ba162be593f260",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 23,
+        "exact_programs": 23,
+        "missing": 11,
+        "pairs": 4,
+        "reversals": 0,
+        "right": 24,
+        "timing": {
+          "first_ms": 2.9048,
+          "ms_per_right": 5.5866,
+          "p50_ms": 1.6547,
+          "p95_ms": 1.8312,
+          "seconds": 0.13408
+        },
+        "unscored": 0,
+        "wrong": 56,
+        "wrong_numbers": 46
+      },
+      "second": {
+        "choices_sha256": "e693654c04b68eb62fc80f63a4c155cea5aa4b5f86611568ed6adc04c06263c3",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 22,
+        "exact_programs": 22,
+        "missing": 3,
+        "pairs": 5,
+        "reversals": 0,
+        "right": 23,
+        "timing": {
+          "first_ms": 1.8316,
+          "ms_per_right": 5.7426,
+          "p50_ms": 1.6375,
+          "p95_ms": 1.7661,
+          "seconds": 0.13208
+        },
+        "unscored": 0,
+        "wrong": 57,
+        "wrong_numbers": 55
+      },
+      "third": {
+        "choices_sha256": "4e0b974477ccd512112c935a114ab16bd191bd7a82c52fc2ae8340336b3a331e",
+        "controls": {
+          "coverage": 1,
+          "missing": 1,
+          "numbers": 7,
+          "right": 1,
+          "total": 8,
+          "unscored": 0,
+          "wrong": 7,
+          "wrong_numbers": 7
+        },
+        "correct_numbers": 22,
+        "exact_programs": 22,
+        "missing": 13,
+        "pairs": 3,
+        "reversals": 0,
+        "right": 23,
+        "timing": {
+          "first_ms": 1.7562,
+          "ms_per_right": 5.6599,
+          "p50_ms": 1.6171,
+          "p95_ms": 1.7125,
+          "seconds": 0.13018
+        },
+        "unscored": 0,
+        "wrong": 57,
+        "wrong_numbers": 45
+      }
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    47
+  ]
+}

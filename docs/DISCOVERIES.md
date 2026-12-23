@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Right amount, wrong owner
+
+[Named inventory contrasts](adr/0135-typed-requests.md) gave
+identical learned inputs for matching and mismatched requests.
+An external equality check separated 1,200/1,200 training pairs
+but found no complete pair of addresses on 16 independent named
+histories. Both Omar and Niko were credited with 61 spoons from
+one delivery. Supplying positions corrected the mismatch and
+recovered a separate purchase. Status **near-miss**.
+
 ## December 23, 2026 UTC — Two ways to lose a count
 
 [Supplying complete noun spans](adr/0134-noun-boundaries.md)

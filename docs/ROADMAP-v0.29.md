@@ -123,6 +123,14 @@ errors became correct and 72 became unscored. Test query intent,
 scope and compound meaning before admitting a total. Keep supplied
 addresses and task routing out of the comparison.
 
+**PARTIAL — bind a calculation to its source.** The
+[typed request reader](adr/0135-typed-requests.md) got 355/1,250
+language items and eight of 16 answerable follow-ups. All eight
+used the right amounts. None of the four involving named people
+identified both owner mentions. A guarded Rust panel preserved
+answers and evidence. Cross name, event and question independently
+before considering a replacement.
+
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
 shortcut. Matching punctuation took the shortcut from 24 complete

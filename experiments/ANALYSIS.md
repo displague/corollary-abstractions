@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[Typed requests](../docs/adr/0135-typed-requests.md) recovered
+338 public answers over plain Chat and introduced 360 new wrong
+numbers. The selected reader got 355/1,250 language questions
+against 358 for shared Qwen. On 24 fresh histories it answered
+eight correctly, missed six, gave two wrong answers and three
+unsupported numbers, and withheld five unsupported answers.
+The [Rust panel](INVENTORY-PANEL.md) matched all 5,037 gates
+and 161,475 active tags. Keep these results experimental.
+
 [Learned noun boundaries](../docs/adr/0134-noun-boundaries.md)
 gave 10/32 and 13/24 on the two opened split sets. The last
 word tied the longest known suffix on both, yet falsely endorsed

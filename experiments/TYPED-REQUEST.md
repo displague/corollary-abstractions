@@ -70,3 +70,62 @@ source and a shortcut. Predict at least one correct owner pair
 lost without identity checking and at least one failure due to
 a modifier, price or speech act. Report all costs and misses.
 A trial on this material alone cannot promote a default.
+
+## Secondary comparison after inspecting all nine opened replays
+
+Words reached 355 language answers with 441 wrong. The unfiltered
+control reached 464 with 729 wrong. Keep these results and the
+original selection. Before commissioning new material, give the
+same broad reader two capability-blind arithmetic controls. Hide
+the question in the arithmetic scorer or always take the absolute
+difference. These controls retain the normal upstream Chat and
+inventory decisions. The unfiltered arm ignores speaker and
+utterance type. Any win requiring those omissions is unacceptable.
+
+Also test a secondary candidate. Use the frozen type, role
+addresses and literal identity veto to admit an utterance. Then
+use the earlier symbolic category search on a predicted category
+instead of requiring a complete second learned tag sequence.
+When the classifier selects a binary calculation, require either
+the original vote or, separately, at least half of the valid
+arithmetic probability mass. Compare the latter threshold on the
+broad reader too. No probability here is calibrated. Expect lower
+coverage with the threshold and at least one arithmetic shortcut
+above the shared reference's 358 language answers. Expect a loss
+on split requests when gating a symbolic search. These secondary
+comparisons cannot change the original selection.
+
+## Before commissioning the new writer
+
+Keep all seventeen variants, including the corresponding Torch
+path and masked and difference controls for the second scoped
+system. Test the shared prompt on the complete histories. Include
+the existing numeric instruction on the same histories as a second
+comparison. Expect fewer missing numbers for that instruction and
+at least one more wrong commitment on an unsupported question.
+Ask for visible numerical claims on a blinded list including
+numbers stated before a trailing Boolean. Report review separately
+from strict formatting. Retain first replies and their timing.
+An eligible identity pair needs two correct owner addresses, not
+just an answer followed by an abstention.
+
+## Diagnostic after seeing the captures
+
+The selected reader assigned the spoons to both people. Audit raw
+token addresses on all named examples independent of gate, boundary
+and final answer. Predict fewer than half with both exact and at
+least one error with both names absent from the model vocabulary.
+As a diagnostic only, substitute exact source and queried person
+addresses at the point of the identity check. Predict removing the
+wrong spoon answer without repairing a single cause of abstention.
+Compare to an unconditional veto on any missing person. Neither
+oracle can count towards a benchmark or select a reader.
+
+For grading, report a pair with the right number and no scorable
+number on the unknown side as an upper bound. Separately require
+the ordinary Chat fallback or an explicit decoded Unknown from
+the reference on that side. A malformed answer or a Boolean is
+insufficient. For a supported owner pair require actual evidence
+on the answered side and correct addresses on both sides with a
+veto on the mismatch. Distinguish timing for each complete
+conversation from the timing of a single public reply.

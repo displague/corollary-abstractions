@@ -5,7 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — decide whether the count belongs to the question.**
+- **NEXT — recover the person without supplying the answer.**
+  [No complete addresses in 16 named histories](adr/0135-typed-requests.md)
+  despite 1,200/1,200 training contrasts. Test a symbolic identity
+  baseline, token shape and cross-turn equality against the frozen
+  reader. Cross person, observer, action and request independently.
+  A changed action with the same people is a necessary control.
+  Keep separate scores for name positions, operation, unsupported
+  numbers, early replies and fully supported pairs.
+
+- **PARTIAL — decide whether the count belongs to the question.**
   [The boundary study](adr/0134-noun-boundaries.md) retained 24
   previously wrong cases and introduced 17 new errors. Preserve
   the source, owner, unit and whole item. Test prices versus

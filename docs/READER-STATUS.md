@@ -125,10 +125,18 @@ phrase boundaries](adr/0134-noun-boundaries.md) raised six to
 13 on the second writer but fell from 17 to ten on the first.
 No default promotion.
 
-## Reproduce the 163 post-freeze weights
+The [typed request reader](adr/0135-typed-requests.md) got
+355/1,250 public language answers, three below shared Qwen.
+On independent conversations it got 8/16 answerable questions
+right and gave three unsupported numbers. Numeric Qwen got
+13/16 on blind review and gave eight unsupported numbers.
+The new Rust panel matched every recorded decision. The reader
+missed both name positions together on every named question.
 
-All thirteen sets were rebuilt and checked against their original
-bytes. The 9,289,158 bytes of parameters and checkpoint metadata
+## Reproduce the 166 post-freeze weights
+
+All fourteen sets were rebuilt and checked against their original
+bytes. The 9,491,148 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -147,6 +155,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Signed vocabulary and paired lessons | 18 | 812,088 | [Three lookups with and without new examples](adr/0128-lexical-authority.md#reproduction) |
 | Speaker and predicate | 9 | 406,044 | [Extra lessons and two address treatments](adr/0129-judgment-addresses.md#reproduction) |
 | Quantity and category | 9 | 439,314 | [Repeated, diverse and masked contexts](adr/0132-inventory-context.md#reproduction) |
+| Request and owner | 3 | 201,990 | [Three independent seeds](adr/0135-typed-requests.md#reproduction) |
 
 ### First 21 weights
 

@@ -1,0 +1,40 @@
+{
+  "epochs": 8,
+  "input_counts": {
+    "english": 461,
+    "lists": 6000,
+    "programs": 7204,
+    "roles": 7200
+  },
+  "labels": {
+    "0": 8200,
+    "1": 12665
+  },
+  "omitted": {},
+  "prepared": "52fd0af6f1ee9b11a18c8ed9378c9740a0d94dfdf8ccc424dc30d0b718dedf7c",
+  "rows": 20865,
+  "screened": "d2cd345799a158dd09dfe80a71378295401f0585bfdada185a25fd54b72198f6",
+  "synthetic": "5c81791cd87ce851976b1e406db5d62fab3248b277888f8e44150ee867fd71a9",
+  "torch": "2.13.0+cu130",
+  "training": "b51b7a41d907ce92ba22a5628db8124bc981c6ff779c4c322548c04020fee372",
+  "weights": {
+    "typed-11": {
+      "bytes": 67330,
+      "parameters": 13602,
+      "seconds": 18.3513,
+      "sha256": "a3b9c2a6cc7b07b622413f7b820776db8390c6639a395d26e0661f6ca63d24dd"
+    },
+    "typed-23": {
+      "bytes": 67330,
+      "parameters": 13602,
+      "seconds": 17.024,
+      "sha256": "1bd6f80d98b80e1932e06cf350d372194fc45d271abfb90b564ccd6161a24da5"
+    },
+    "typed-47": {
+      "bytes": 67330,
+      "parameters": 13602,
+      "seconds": 16.7656,
+      "sha256": "1018d3ef66b4a367566a90f111d9ede455cdc5494a6f89eb455df213060dcb8d"
+    }
+  }
+}

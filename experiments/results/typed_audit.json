@@ -1,0 +1,104 @@
+{
+  "conflicting_eligibility": 0,
+  "conflicting_labels": 0,
+  "distinct_inputs": 17035,
+  "distinct_words": 20727,
+  "examples": 20865,
+  "identities": {
+    "admit_matching": 1200,
+    "admit_mismatch": 0,
+    "both_with_addresses": 1200,
+    "buy_without_bought_or_market": 63,
+    "distinct_inputs": 1198,
+    "pairs": 1200,
+    "unbound_mismatch": 1200
+  },
+  "ledger": "6e147a51dac53fc4d51a23890bfc30080d9a9f312b0e92c145642d6861e32310",
+  "overlap": {
+    "SVAMP": {
+      "encoded_matches": 0,
+      "total": 1000,
+      "within_width": 1000,
+      "word_matches": 0
+    },
+    "boolean_expressions": {
+      "encoded_matches": 0,
+      "total": 250,
+      "within_width": 250,
+      "word_matches": 0
+    },
+    "earlier": {
+      "joined": {
+        "encoded_matches": 0,
+        "total": 40,
+        "within_width": 40,
+        "word_matches": 0
+      },
+      "removed": {
+        "encoded_matches": 0,
+        "total": 40,
+        "within_width": 40,
+        "word_matches": 0
+      },
+      "source": {
+        "encoded_matches": 0,
+        "total": 40,
+        "within_width": 40,
+        "word_matches": 0
+      }
+    },
+    "fresh": {
+      "joined": {
+        "encoded_matches": 0,
+        "total": 24,
+        "within_width": 24,
+        "word_matches": 0
+      },
+      "removed": {
+        "encoded_matches": 0,
+        "total": 24,
+        "within_width": 24,
+        "word_matches": 0
+      },
+      "source": {
+        "encoded_matches": 0,
+        "total": 24,
+        "within_width": 24,
+        "word_matches": 0
+      }
+    },
+    "multistep_arithmetic_two": {
+      "encoded_matches": 0,
+      "total": 250,
+      "within_width": 250,
+      "word_matches": 0
+    },
+    "object_counting": {
+      "encoded_matches": 0,
+      "total": 250,
+      "within_width": 250,
+      "word_matches": 0
+    },
+    "recent": {
+      "joined": {
+        "encoded_matches": 0,
+        "total": 36,
+        "within_width": 36,
+        "word_matches": 0
+      },
+      "removed": {
+        "encoded_matches": 0,
+        "total": 36,
+        "within_width": 36,
+        "word_matches": 0
+      },
+      "source": {
+        "encoded_matches": 0,
+        "total": 36,
+        "within_width": 36,
+        "word_matches": 0
+      }
+    }
+  },
+  "writer": "f41e5a980ad5e5af3245423967988bfe0cc7352b4feda78c2e2572210d670842"
+}

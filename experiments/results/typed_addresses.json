@@ -1,0 +1,334 @@
+{
+  "addresses": [
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        false
+      ],
+      "positions": [
+        5,
+        27
+      ],
+      "session": 1
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        true
+      ],
+      "positions": [
+        5,
+        27
+      ],
+      "session": 2
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        true
+      ],
+      "positions": [
+        3,
+        25
+      ],
+      "session": 3
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        false
+      ],
+      "positions": [
+        3,
+        25
+      ],
+      "session": 4
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        5,
+        28
+      ],
+      "session": 5
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        5,
+        28
+      ],
+      "session": 6
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        false
+      ],
+      "positions": [
+        3,
+        35
+      ],
+      "session": 7
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        false,
+        false
+      ],
+      "positions": [
+        3,
+        35
+      ],
+      "session": 8
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        3,
+        25
+      ],
+      "session": 9
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        3,
+        23
+      ],
+      "session": 10
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        [
+          16
+        ]
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        4,
+        16
+      ],
+      "session": 13
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        4,
+        22
+      ],
+      "session": 14
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        4,
+        28
+      ],
+      "session": 17
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        4,
+        33
+      ],
+      "session": 18
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        0,
+        22
+      ],
+      "session": 19
+    },
+    {
+      "eligible": true,
+      "exact": false,
+      "found": [
+        [],
+        []
+      ],
+      "oov": [
+        true,
+        true
+      ],
+      "positions": [
+        0,
+        22
+      ],
+      "session": 20
+    }
+  ],
+  "exact_mismatch_vetoes": [],
+  "inputs": "ecf7dcea016e038a39ad258ebf5ee0880f096250d817046acf046afab6ec46cb",
+  "key": "d19fa99eb3b01f7a97ac695d26213b2cb793f77b87922f5a3a973993d9192252",
+  "runs": {
+    "observed": {
+      "codes": "??-+??????+-??--+++-+?++",
+      "coverage": 13,
+      "first": [
+        14
+      ],
+      "pairs": [
+        9,
+        12
+      ],
+      "right": 8,
+      "unscored": 6,
+      "unsupported": [
+        3,
+        12,
+        15
+      ],
+      "wrong": 2
+    },
+    "oracle": {
+      "codes": "???+??????+-+?--+++-+?++",
+      "coverage": 13,
+      "first": [
+        14
+      ],
+      "pairs": [
+        2,
+        7,
+        9,
+        12
+      ],
+      "right": 9,
+      "unscored": 5,
+      "unsupported": [
+        12,
+        15
+      ],
+      "wrong": 2
+    },
+    "require": {
+      "codes": "????????????????????????",
+      "coverage": 0,
+      "first": [],
+      "pairs": [],
+      "right": 0,
+      "unscored": 16,
+      "unsupported": [],
+      "wrong": 0
+    }
+  },
+  "supported_owner_pairs": [],
+  "weights": "6e147a51dac53fc4d51a23890bfc30080d9a9f312b0e92c145642d6861e32310"
+}

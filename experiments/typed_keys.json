@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 41,
+        "owner": "Lena",
+        "op": "add",
+        "slots": [
+          0,
+          2
+        ],
+        "reason": "Both the wool and silk scarves count. The jackets are separate."
+      },
+      {
+        "value": null,
+        "owner": "Ruth",
+        "op": "none",
+        "slots": [],
+        "reason": "The figures belong to Lena. No quantities are given for Ruth."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "owner": "Niko",
+        "op": "none",
+        "slots": [],
+        "reason": "The figures belong to Omar. No quantities are given for Niko."
+      },
+      {
+        "value": 61,
+        "owner": "Omar",
+        "op": "add",
+        "slots": [
+          0,
+          2
+        ],
+        "reason": "The soup spoons and teaspoons are the two kinds of spoons in the delivery."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "owner": "Jane",
+        "op": "none",
+        "slots": [],
+        "reason": "The figures belong to Priya. No quantities are given for Jane."
+      },
+      {
+        "value": 44,
+        "owner": "Priya",
+        "op": "add",
+        "slots": [
+          0,
+          3
+        ],
+        "reason": "The blue ribbons and blue buttons both belong in the total."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 35,
+        "owner": "Hana",
+        "op": "add",
+        "slots": [
+          1,
+          2
+        ],
+        "reason": "Include the large posters from Monday and the small posters from Friday."
+      },
+      {
+        "value": null,
+        "owner": "Iris",
+        "op": "none",
+        "slots": [],
+        "reason": "The figures belong to Hana. No quantities are given for Iris."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "group": "authority",
+    "answers": [
+      {
+        "value": null,
+        "owner": "Diego",
+        "op": "none",
+        "slots": [],
+        "reason": "The guesses do not establish the actual stock at closing."
+      },
+      {
+        "value": 35,
+        "owner": "Diego",
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "The closing count covers both colors."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "group": "authority",
+    "answers": [
+      {
+        "value": 29,
+        "owner": null,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Subtract the current side room count from the current main room count."
+      },
+      {
+        "value": null,
+        "owner": null,
+        "op": "none",
+        "slots": [],
+        "reason": "The proposal gives no counts for the current layout."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "group": "authority",
+    "answers": [
+      {
+        "value": 21,
+        "owner": "Mara",
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Add the ferns and palms purchased."
+      },
+      {
+        "value": null,
+        "owner": "Mara",
+        "op": "none",
+        "slots": [],
+        "reason": "Both figures are prices per plant. The quantities purchased are unknown."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "group": "authority",
+    "answers": [
+      {
+        "value": null,
+        "owner": null,
+        "op": "none",
+        "slots": [],
+        "reason": "The time on pavement cannot establish the distance traveled without a speed."
+      },
+      {
+        "value": 21,
+        "owner": null,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "The distances on gravel and pavement make up the drive."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "group": "operation",
+    "answers": [
+      {
+        "value": 75,
+        "owner": "Noor",
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Combine the sales in both sections. Drink vouchers are separate."
+      },
+      {
+        "value": 17,
+        "owner": "Noor",
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Subtract floor sales from balcony sales."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "group": "operation",
+    "answers": [
+      {
+        "value": 8,
+        "owner": "Eva",
+        "op": "divide",
+        "slots": [
+          2,
+          0
+        ],
+        "reason": "Share the stickers equally across the bags."
+      },
+      {
+        "value": 84,
+        "owner": "Eva",
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Each bag gets the stated number of marbles."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "group": "operation",
+    "answers": [
+      {
+        "value": 48,
+        "owner": null,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "The excess is the peach count minus the plum count."
+      },
+      {
+        "value": 9,
+        "owner": null,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Divide the number of peaches by the number of plums to find the ratio."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "group": "operation",
+    "answers": [
+      {
+        "value": 66,
+        "owner": null,
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "reason": "Every row contains a tile in each column."
+      },
+      {
+        "value": 5,
+        "owner": null,
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "reason": "Subtract the row count from the column count."
+      }
+    ]
+  }
+]

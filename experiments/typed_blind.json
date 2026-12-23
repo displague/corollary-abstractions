@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "conversations": [
+      [
+        "At the repair fair, Lena put 17 wool scarves, 9 denim jackets and 24 silk scarves on the return rack.",
+        "How many scarves did Lena put on the rack altogether?"
+      ],
+      [
+        "At the repair fair, Lena put 17 wool scarves, 9 denim jackets and 24 silk scarves on the return rack.",
+        "How many scarves did Ruth put on the rack altogether?"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "conversations": [
+      [
+        "A delivery for Omar contained 36 soup spoons, 14 dinner forks, 25 teaspoons and 8 butter knives.",
+        "How many spoons were in Niko's delivery?"
+      ],
+      [
+        "A delivery for Omar contained 36 soup spoons, 14 dinner forks, 25 teaspoons and 8 butter knives.",
+        "How many spoons were in Omar's delivery?"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "conversations": [
+      [
+        "For a costume fitting, Priya packed 28 blue ribbons, 11 green ribbons, 7 red buttons and 16 blue buttons.",
+        "How many blue items did Jane pack for the fitting?"
+      ],
+      [
+        "For a costume fitting, Priya packed 28 blue ribbons, 11 green ribbons, 7 red buttons and 16 blue buttons.",
+        "How many blue items did Priya pack for the fitting?"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "conversations": [
+      [
+        "On Monday, Hana printed 18 leaflets and 23 large posters for the spring sale. On Friday she printed 12 small posters for the same sale.",
+        "In all, how many posters did Hana print for the sale?"
+      ],
+      [
+        "On Monday, Hana printed 18 leaflets and 23 large posters for the spring sale. On Friday she printed 12 small posters for the same sale.",
+        "In all, how many posters did Iris print for the sale?"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "conversations": [
+      [
+        "At closing, Diego guessed there were 21 red kites and 14 yellow kites in stock.",
+        "How many red and yellow kites combined did Diego actually have in stock at closing?"
+      ],
+      [
+        "At closing, Diego counted 21 red kites and 14 yellow kites in stock.",
+        "How many red and yellow kites combined did Diego actually have in stock at closing?"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "conversations": [
+      [
+        "The gallery currently has 48 chairs in the main room and 19 in the side room.",
+        "How many more chairs are in the main room than in the side room right now?"
+      ],
+      [
+        "Under a proposed redesign, the gallery would have 48 chairs in the main room and 19 in the side room.",
+        "How many more chairs are in the main room than in the side room right now?"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "conversations": [
+      [
+        "At the nursery, Mara bought 13 ferns and 8 palms.",
+        "How many plants did Mara buy in total?"
+      ],
+      [
+        "At the nursery, Mara bought ferns for 13 dollars apiece and palms for 8 dollars apiece.",
+        "How many plants did Mara buy in total?"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "conversations": [
+      [
+        "From the lodge we drove 12 miles on gravel, then 9 minutes on pavement to reach the lake.",
+        "How many miles did we drive from the lodge to the lake?"
+      ],
+      [
+        "From the lodge we drove 12 miles on gravel, then 9 miles on pavement to reach the lake.",
+        "How many miles did we drive from the lodge to the lake?"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "conversations": [
+      [
+        "At the matinee, Noor sold 46 balcony tickets and 29 floor tickets. The cash drawer also held 15 unused drink vouchers.",
+        "How many tickets did Noor sell in all?"
+      ],
+      [
+        "At the matinee, Noor sold 46 balcony tickets and 29 floor tickets. The cash drawer also held 15 unused drink vouchers.",
+        "How many more balcony tickets than floor tickets did Noor sell?"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "conversations": [
+      [
+        "Eva filled 7 gift bags with 12 marbles apiece and divided 56 stickers evenly among those bags.",
+        "How many stickers did Eva put in each bag?"
+      ],
+      [
+        "Eva filled 7 gift bags with 12 marbles apiece and divided 56 stickers evenly among those bags.",
+        "How many marbles did Eva use altogether?"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "conversations": [
+      [
+        "By noon the farm stand had sold 54 peaches and 6 plums.",
+        "How many more peaches than plums had the stand sold by noon?"
+      ],
+      [
+        "By noon the farm stand had sold 54 peaches and 6 plums.",
+        "By noon, how many times as many peaches as plums had the stand sold?"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "conversations": [
+      [
+        "The mosaic is a complete rectangle of square tiles with 6 rows and 11 columns.",
+        "How many tiles make up the mosaic?"
+      ],
+      [
+        "The mosaic is a complete rectangle of square tiles with 6 rows and 11 columns.",
+        "How many more columns than rows does the mosaic have?"
+      ]
+    ]
+  }
+]

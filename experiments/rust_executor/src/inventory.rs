@@ -1,4 +1,6 @@
-//! One inventory_reader.Reader forward pass. Python retains all text and votes.
+//! One inventory_reader.Reader forward pass and an optional guarded panel.
+
+pub mod panel;
 
 use crate::quantity::Cursor;
 
