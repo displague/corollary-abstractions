@@ -238,3 +238,118 @@ entire routine release budget. Keep the ordinary release gate.
 Matching outcomes and ordered call traces do not compare the bytes
 of the receipts or rejected writes. A future replay should compare
 those bytes and isolate the remaining I/O by call site.
+
+## Does test order change the evidence?
+
+The [order comparison](../experiments/results/write_order.json) used
+two fresh processes in the same clean checkout at `af95758`. The
+[driver](../experiments/write_order_shadow.py) ran all 103 tests in
+discovery order and then in reverse. Both passed with no skips.
+Each completed 58 comparisons and one standalone report. Both
+recorded 87 parses and 3,135 reuses across 3,222 corpus visits. All
+117 matcher reports agreed by test and position using sorted JSON
+fingerprints. Both runs met the 1,200-second prediction.
+
+| Worker measurement | Forward | Reverse |
+|---|---:|---:|
+| Discovery through teardown, seconds | 860.800 | 862.499 |
+| CPU seconds | 335.562 | 342.109 |
+| Peak working set, MiB | 589.7 | 590.4 |
+| Logical bytes read | 67,469,247,753 | 67,469,247,753 |
+| Logical bytes written | 11,062,404,702 | 11,062,404,702 |
+| Successful receipt readbacks | 134 | 134 |
+| Injected receipt failures | 1 | 1 |
+
+The timed work includes hashing reports, reading receipts immediately
+after successful writes and checking the checkout after discovery.
+Other verification ran concurrently. The counters exclude child
+validators and give no estimate of physical writes.
+
+**Six receipts differed.** Both runs observed 135 attempts including
+the expected `OSError` at the rollback test's final write. We retained
+the actual differences in filename, payload and readback hashes, with
+no substitutions for temporary paths. The six differences all came
+from the first receipt in tests that never called the matcher.
+
+### Vary the directory independently of the order
+
+The [path probe](../experiments/write_path_probe.py) used the
+unmodified writer at the same revision. It ran only those six tests
+in both orders at each of two temporary paths. Each test received a
+fresh `MiniRepo`. Only the fixture's temporary directory choice was
+replaced. A profiler observed the original calls. Before cleanup the
+probe compared every file's bytes with the payload sent to the writer.
+
+The [result](../experiments/results/write_path.json) confirmed the
+predictions in 69.201 seconds. The 24 tests passed with 28 readbacks
+and zero matcher comparisons. At either fixed path, reversing the
+order changed zero receipts. At either fixed order, changing the path
+changed six of seven receipt names and payloads at exactly the
+positions found in the full comparison.
+
+Five fixtures embed a temporary target in candidate seed text. The
+sixth supplies an absolute corpus path that also enters its seed.
+All six seed hashes and record IDs changed. The absolute corpus also
+changed the recorded check and refusal text. Outcomes and integrity
+fields stayed equal. The same test's relative-path receipt matched
+the original logs in all four runs.
+
+This explains the six differences. The module-wide comparison used
+two guarded workers. It cannot measure a speedup over the ordinary
+writer or detect a receipt omitted in both runs. Keep full discovery
+as the release gate. Next compare guarded and ordinary execution on
+one revision at fixed paths, and measure which operations account
+for the remaining writes.
+
+### Reproduce the comparison
+
+The [projection tests](../tests/test_write_order_shadow.py) and
+[path tests](../tests/test_write_path_probe.py) check the retained
+reports and synthetic counterexamples without running WRITE.
+
+```powershell
+python -B -X utf8 -m unittest tests.test_write_order_shadow tests.test_write_path_probe tests.test_write_settings_receipt
+```
+
+For a new observation, allow about 30 minutes at the measured rates.
+From the newer project root, use PowerShell 7.4 or later for byte
+preserving native redirection. Choose a fresh checkout and log
+directory. Keep the logs outside the checkout. Run both directions
+serially so only one process uses the checkout at a time.
+
+```powershell
+$python = (Resolve-Path .venv/Scripts/python.exe).Path
+$driver = (Resolve-Path experiments/write_order_shadow.py).Path
+$probe = (Resolve-Path experiments/write_path_probe.py).Path
+$logs = Join-Path ([IO.Path]::GetTempPath()) ("write-order-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $logs -ErrorAction Stop | Out-Null
+git worktree add --detach .worktrees/write-order-check af95758
+if ($LASTEXITCODE) { throw "Checkout failed" }
+Push-Location .worktrees/write-order-check -ErrorAction Stop
+try {
+    foreach ($direction in "forward", "reverse") {
+        & $python -B -X utf8 $driver $direction > "$logs/orderwrite-$direction.json"
+        if ($LASTEXITCODE) { throw "Order run failed" }
+    }
+} finally { Pop-Location }
+@'
+from experiments.write_order_shadow import projection
+from pathlib import Path
+import json, sys
+print(json.dumps(projection(Path(sys.argv[1])), indent=2, sort_keys=True))
+'@ | & $python -B -X utf8 - $logs > "$logs/write_order.json"
+if ($LASTEXITCODE) { throw "Comparison failed" }
+Push-Location .worktrees/write-order-check -ErrorAction Stop
+try {
+    & $python -B -X utf8 $probe $logs --replicate > "$logs/write_path.json"
+    if ($LASTEXITCODE) { throw "Check the new contrast in write_order.json" }
+} finally { Pop-Location }
+Get-Content "$logs/write_order.json", "$logs/write_path.json"
+```
+
+Without `--replicate`, the probe requires the original private log
+hashes. A replication records the fresh hashes and still requires
+the same checkout, successful traces and six changed positions.
+Each must differ in name, payload and readback only. A different
+pattern needs a new investigation. The probe records observations,
+so inspect both contrasts even when the command exits successfully.

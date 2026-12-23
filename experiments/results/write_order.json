@@ -1,0 +1,85 @@
+{
+  "differences": {
+    "test_write_stage.AcceptedWriteApplicationTests.test_acceptance_never_executes_candidate_code": {
+      "receipts": [
+        0
+      ]
+    },
+    "test_write_stage.MaliciousPathTests.test_absolute_or_traversing_corpus_cannot_escape_scratch": {
+      "receipts": [
+        0
+      ]
+    },
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_prover_never_executes": {
+      "receipts": [
+        0
+      ]
+    },
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_root_never_executes": {
+      "receipts": [
+        0
+      ]
+    },
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_schema_never_executes": {
+      "receipts": [
+        0
+      ]
+    },
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_scripts_never_executes": {
+      "receipts": [
+        0
+      ]
+    }
+  },
+  "forward_calls": {
+    "parsed": 87,
+    "reused": 3135
+  },
+  "observations": {
+    "forward": {
+      "cpu_seconds": 335.562,
+      "deltas": 58,
+      "execution_sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+      "failures": 1,
+      "log_sha256": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+      "peak_mib": 589.7,
+      "read_write_bytes": [
+        67469247753,
+        11062404702
+      ],
+      "readbacks": 134,
+      "receipt_calls": 135,
+      "receipts_sha256": "4930d91af26c96f605b5996c5a9de9edca23dd4544036a839b7b0042295e9c42",
+      "reports": 117,
+      "reports_sha256": "79f957e9cd9dda76755e442e1d399666feb32c52d62a26c75ec748e1b415ce99",
+      "seconds": 860.8,
+      "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+      "tip": "af95758cddb836f1e73bc69d7d61af9f08523c2f"
+    },
+    "reverse": {
+      "cpu_seconds": 342.109,
+      "deltas": 58,
+      "execution_sha256": "8154e285d2f6d9c6f21ff2cbe94c3ce45aba6281008f597ae826e76fb08ea752",
+      "failures": 1,
+      "log_sha256": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061",
+      "peak_mib": 590.4,
+      "read_write_bytes": [
+        67469247753,
+        11062404702
+      ],
+      "readbacks": 134,
+      "receipt_calls": 135,
+      "receipts_sha256": "3e10ee21c307a6306f3f57ffada8ba8e2fd683c50f786de4af72b56598c7d687",
+      "reports": 117,
+      "reports_sha256": "79f957e9cd9dda76755e442e1d399666feb32c52d62a26c75ec748e1b415ce99",
+      "seconds": 862.499,
+      "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+      "tip": "af95758cddb836f1e73bc69d7d61af9f08523c2f"
+    }
+  },
+  "reverse_calls": {
+    "parsed": 87,
+    "reused": 3135
+  },
+  "tests": 103
+}
