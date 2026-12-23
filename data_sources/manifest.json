@@ -4,6 +4,54 @@
   "archive_dir": "data_sources/archives",
   "sources": [
     {
+      "id": "roles-mawps-train",
+      "group": "role-source",
+      "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/78e727689e1c1bebfc4be39c446898e8e10b0518/data/cv_mawps/fold0/train.csv",
+      "filename": "role-source/cv_mawps/train.csv",
+      "sha256": "0674253e6099813cefbb1d6eae3d2dc784ab6ebfdaf8755f6ebb4b99fc1f6ebe",
+      "size_bytes": 595844,
+      "access": "direct",
+      "license": "SVAMP repository MIT. Upstream problem text kept local.",
+      "verified": "2026-12-23",
+      "purpose": "MAWPS-only training sensitivity study. Exclude related evaluation and ASDiv-A families before fitting."
+    },
+    {
+      "id": "roles-mawps-dev",
+      "group": "role-source",
+      "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/78e727689e1c1bebfc4be39c446898e8e10b0518/data/cv_mawps/fold0/dev.csv",
+      "filename": "role-source/cv_mawps/dev.csv",
+      "sha256": "bad59cff796b01a87363ea970f1fa80c15f56ff5f4388143aadbdc3feaf5f990",
+      "size_bytes": 148020,
+      "access": "direct",
+      "license": "SVAMP repository MIT. Upstream problem text kept local.",
+      "verified": "2026-12-23",
+      "purpose": "MAWPS-only training sensitivity study. Exclude related evaluation and ASDiv-A families before fitting."
+    },
+    {
+      "id": "roles-asdiv-a-train",
+      "group": "role-source",
+      "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/78e727689e1c1bebfc4be39c446898e8e10b0518/data/cv_asdiv-a/fold0/train.csv",
+      "filename": "role-source/cv_asdiv-a/train.csv",
+      "sha256": "5c711c9150712141bfde68abf5ee4aecb610563325901320aef41e1e5ecf6c84",
+      "size_bytes": 419240,
+      "access": "direct",
+      "license": "SVAMP repository MIT. Upstream problem text kept local.",
+      "verified": "2026-12-23",
+      "purpose": "Exclusion only. Never fit on these problems or their labels."
+    },
+    {
+      "id": "roles-asdiv-a-dev",
+      "group": "role-source",
+      "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/78e727689e1c1bebfc4be39c446898e8e10b0518/data/cv_asdiv-a/fold0/dev.csv",
+      "filename": "role-source/cv_asdiv-a/dev.csv",
+      "sha256": "0813a90f336147b1229a6d1d133c29f7e585cb27cafd651976bb94449a4b81c0",
+      "size_bytes": 96533,
+      "access": "direct",
+      "license": "SVAMP repository MIT. Upstream problem text kept local.",
+      "verified": "2026-12-23",
+      "purpose": "Exclusion only. Never fit on these problems or their labels."
+    },
+    {
       "id": "wordnet-2025-json",
       "group": "wordnet",
       "url": "https://en-word.net/downloads/english-wordnet-2025-json.zip",
