@@ -66,14 +66,19 @@ eight proposals entered memory as bad assertions.
 
 **PARTIAL — preserve the whole reference.** [Supplying the openings](adr/0120-counted-or-container.md)
 raised 22 to 80 right. Full frames left all 32 sessions about an
-owner with two similar objects unanswered. [Separate the item and
-container](../experiments/owner_replay/COUNTED.md) before changing
-the updater. Compare full expressions, a head
-alone and a local modifier, with absent sources and changed
-wording. Test that a rejection leaves no new fact behind.
-Separate supplied positions from learned decisions. Require a
-fresh writer, independent grading, prior retention and no new
-unsupported writes before replacement.
+owner with two similar objects unanswered. [Two noun pointers](adr/0121-counted.md)
+found both the item and container on 29 and 30 of 32 standalone
+sentences. Moving one suffix broke all 23 controlled readings.
+
+**NEXT — change only the intended quantity.** Vary the two word
+endings independently during training. Hold out new structures,
+irregular plurals and genuinely different positions within each
+pair. Test two items in the same container and the same item in
+two containers. Confirm the old fact survives a rejected change,
+even when a source has been forgotten. Compare single sentences
+and full histories separately, retaining both prior writers and
+the same ordinary Chat entry point. Require no new unsupported
+writes, independent grading and fresh conversations before replacement.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

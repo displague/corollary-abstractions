@@ -21,19 +21,22 @@ class Roles:
     n: int | None = None
 
 
+FOLLOWUP_PIN = "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b"
+
+
 def load(name, directory=fit.DIRECTORY):
-    pin = PINS[name]
+    pin = FOLLOWUP_PIN if name == fit.FOLLOWUP else PINS[name]
     rows, _ = fit.examples(name)
     return observer_model.load_files(directory/name, f"counted_{name}.json", pin, rows,
                                      fit.vocabulary(), {f"words-{s}" for s in fit.learn.SEEDS},
                                      fit.ROLES, fit.ACTS)
 
 
-def readers():
+def readers(*, followup=False):
     scope = scope_native.load_all()
     _, prior = observer_vote.qualify_panels(scope, ("words",), acts=scope_fit.LABELS, reading=Roles)["words"]
     panels = {"scope": prior}
-    for name in fit.ARMS:
+    for name in (*fit.ARMS, fit.FOLLOWUP) if followup else fit.ARMS:
         fitted = observer_model.qualify_files(load(name))
         _, fused = observer_vote.qualify_panels(fitted, ("words",), acts=fit.ACTS, reading=Roles)["words"]
         panels[name] = fused

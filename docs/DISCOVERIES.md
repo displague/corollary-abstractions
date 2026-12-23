@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A useful grammatical link with a spelling shortcut
+
+The [two-position reader](adr/0121-counted.md) kept 30 counted nouns
+on each new writer as a vocabulary control fell from 32 to 14.
+In a controlled intervention, all five training conditions missed
+every item when only the intervening word ended in “s”. The first
+writer's role task admitted a perfect shortcut. The second gave
+only 16 distinct neural inputs. Neither measures free conversation.
+
 ## December 23, 2026 UTC — One label for two different roles
 
 [Opening facts](adr/0120-counted-or-container.md) can link the

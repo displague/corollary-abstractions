@@ -1,0 +1,6197 @@
+{
+  "checks": {
+    "box_after_amount": 14,
+    "changed_item": 16,
+    "different_offset": 0,
+    "intervening": 7,
+    "same_container": 16,
+    "same_kind": 16,
+    "same_owner": 16,
+    "same_quantity": 16,
+    "unique_sentences": 32
+  },
+  "flags": {
+    "00": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 3,
+            "total": 23,
+            "wrong": 20
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 23,
+            "wrong": 20
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 1,
+            "right": 9,
+            "total": 23,
+            "wrong": 13
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 1,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 1,
+            "right": 9,
+            "total": 23,
+            "wrong": 13
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 2,
+            "right": 2,
+            "total": 23,
+            "wrong": 19
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 2,
+            "right": 2,
+            "total": 23,
+            "wrong": 19
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 20,
+            "total": 23,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 23,
+            "wrong": 3
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 11,
+            "right": 0,
+            "total": 23,
+            "wrong": 12
+          },
+          "no_position": {
+            "missing": 11,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 11,
+            "right": 0,
+            "total": 23,
+            "wrong": 12
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 23,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 23,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 23,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 23,
+          "retries": 0
+        }
+      }
+    },
+    "01": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 22,
+            "total": 23,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 22,
+            "total": 23,
+            "wrong": 1
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 3,
+            "right": 0,
+            "total": 23,
+            "wrong": 20
+          },
+          "no_position": {
+            "missing": 3,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 3,
+            "right": 0,
+            "total": 23,
+            "wrong": 20
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 23,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 23,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 23,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 23,
+          "retries": 0
+        }
+      }
+    },
+    "10": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 1,
+            "right": 3,
+            "total": 23,
+            "wrong": 19
+          },
+          "no_position": {
+            "missing": 1,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 1,
+            "right": 3,
+            "total": 23,
+            "wrong": 19
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 23,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 23,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 23,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 23,
+          "retries": 0
+        }
+      }
+    },
+    "11": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 2,
+            "right": 1,
+            "total": 23,
+            "wrong": 20
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 2,
+            "right": 1,
+            "total": 23,
+            "wrong": 20
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 0,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 23,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 23,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 23,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project": {
+          "calls": 23,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 23,
+          "retries": 0
+        }
+      }
+    }
+  },
+  "followup": "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b",
+  "groups": {
+    "dev": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 21,
+            "total": 30,
+            "wrong": 9
+          },
+          "item": {
+            "abstained": 0,
+            "right": 26,
+            "total": 38,
+            "wrong": 12
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "ewt-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "ewt-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 29,
+            "total": 30,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "right": 34,
+            "total": 38,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "ewt-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 32,
+            "total": 38,
+            "wrong": 6
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 2,
+            "total": 8,
+            "wrong": 6
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "joint-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 26,
+            "total": 30,
+            "wrong": 4
+          },
+          "item": {
+            "abstained": 0,
+            "right": 29,
+            "total": 38,
+            "wrong": 9
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "joint-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "joint-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 34,
+            "total": 38,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 8,
+            "wrong": 4
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 6,
+            "total": 30,
+            "wrong": 24
+          },
+          "item": {
+            "abstained": 0,
+            "right": 7,
+            "total": 38,
+            "wrong": 31
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 1,
+            "total": 8,
+            "wrong": 7
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 31,
+            "total": 38,
+            "wrong": 7
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 33,
+            "total": 38,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 31,
+            "total": 38,
+            "wrong": 7
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 31,
+            "total": 38,
+            "wrong": 7
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 8,
+            "wrong": 5
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 4,
+            "right": 4,
+            "total": 30,
+            "wrong": 22
+          },
+          "item": {
+            "abstained": 5,
+            "right": 4,
+            "total": 38,
+            "wrong": 29
+          },
+          "no_position": {
+            "missing": 5,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 1,
+            "right": 0,
+            "total": 8,
+            "wrong": 7
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 28,
+            "total": 38,
+            "wrong": 10
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 8,
+            "wrong": 8
+          }
+        },
+        "project-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 30,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "right": 30,
+            "total": 38,
+            "wrong": 8
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 8,
+            "wrong": 8
+          }
+        },
+        "project-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 28,
+            "total": 38,
+            "wrong": 10
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 8,
+            "wrong": 8
+          }
+        },
+        "project-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 30,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "right": 28,
+            "total": 38,
+            "wrong": 10
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 8,
+            "wrong": 8
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 20,
+            "total": 30,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 0,
+            "right": 26,
+            "total": 38,
+            "wrong": 12
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 8,
+            "wrong": 2
+          }
+        },
+        "project_modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 20,
+            "total": 30,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 0,
+            "right": 26,
+            "total": 38,
+            "wrong": 12
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 8,
+            "wrong": 2
+          }
+        },
+        "project_modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 21,
+            "total": 30,
+            "wrong": 9
+          },
+          "item": {
+            "abstained": 0,
+            "right": 26,
+            "total": 38,
+            "wrong": 12
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "project_modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 20,
+            "total": 30,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 0,
+            "right": 24,
+            "total": 38,
+            "wrong": 14
+          },
+          "n": {
+            "abstained": 0,
+            "right": 38,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 8,
+            "wrong": 4
+          }
+        },
+        "scope": {
+          "adjacent": {
+            "abstained": 14,
+            "right": 16,
+            "total": 30,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 21,
+            "right": 16,
+            "total": 38,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 18,
+            "right": 20,
+            "total": 38,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 19
+          },
+          "other": {
+            "abstained": 7,
+            "right": 0,
+            "total": 8,
+            "wrong": 1
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 2,
+            "right": 0,
+            "total": 30,
+            "wrong": 28
+          },
+          "item": {
+            "abstained": 2,
+            "right": 5,
+            "total": 38,
+            "wrong": 31
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 8,
+            "right": 17,
+            "total": 30,
+            "wrong": 5
+          },
+          "item": {
+            "abstained": 8,
+            "right": 22,
+            "total": 38,
+            "wrong": 8
+          },
+          "no_position": {
+            "missing": 8,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 20,
+            "total": 30,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 0,
+            "right": 25,
+            "total": 38,
+            "wrong": 13
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 5,
+            "total": 8,
+            "wrong": 3
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 38,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 38,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 38,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 38,
+          "retries": 0
+        },
+        "project": {
+          "calls": 38,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 38,
+          "retries": 0
+        },
+        "scope": {
+          "calls": 38,
+          "retries": 0
+        }
+      },
+      "population": {
+        "count": 38,
+        "encoded": 36,
+        "encoded_overlap": 1,
+        "offsets": {
+          "1": 30,
+          "2": 5,
+          "3": 1,
+          "7": 2
+        },
+        "train_overlap": 0,
+        "unique": 37
+      }
+    },
+    "fresh": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 19,
+            "total": 23,
+            "wrong": 4
+          }
+        },
+        "ewt-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 19,
+            "total": 23,
+            "wrong": 4
+          }
+        },
+        "ewt-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 18,
+            "total": 23,
+            "wrong": 5
+          }
+        },
+        "ewt-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 23,
+            "wrong": 3
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 8,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 10,
+            "right": 25,
+            "total": 32,
+            "wrong": 7
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 17,
+            "total": 23,
+            "wrong": 6
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 7,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 10,
+            "right": 25,
+            "total": 32,
+            "wrong": 7
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 17,
+            "total": 23,
+            "wrong": 6
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 8,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 11,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 18,
+            "total": 23,
+            "wrong": 5
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 8,
+            "right": 21,
+            "total": 32,
+            "wrong": 11
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 9,
+            "right": 23,
+            "total": 32,
+            "wrong": 9
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 23,
+            "total": 32,
+            "wrong": 9
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 14,
+            "total": 23,
+            "wrong": 9
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 2,
+            "total": 9,
+            "wrong": 7
+          },
+          "item": {
+            "abstained": 0,
+            "both": 2,
+            "right": 10,
+            "total": 32,
+            "wrong": 22
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 23,
+            "wrong": 15
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 25,
+            "total": 32,
+            "wrong": 7
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 22,
+            "total": 23,
+            "wrong": 1
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 11,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 21,
+            "total": 23,
+            "wrong": 2
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 1,
+            "right": 0,
+            "total": 9,
+            "wrong": 8
+          },
+          "item": {
+            "abstained": 4,
+            "both": 0,
+            "right": 0,
+            "total": 32,
+            "wrong": 28
+          },
+          "no_position": {
+            "missing": 4,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 3,
+            "right": 0,
+            "total": 23,
+            "wrong": 20
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 0,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 0,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 0,
+            "right": 7,
+            "total": 32,
+            "wrong": 25
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 0,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 0,
+            "right": 10,
+            "total": 32,
+            "wrong": 22
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 11,
+            "total": 32,
+            "wrong": 21
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 2,
+            "total": 23,
+            "wrong": 21
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 0,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 0,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 11,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "scope": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 10,
+            "both": 0,
+            "right": 4,
+            "total": 32,
+            "wrong": 18
+          },
+          "both_roles": {
+            "abstained": 7,
+            "both": 0,
+            "right": 5,
+            "total": 32,
+            "wrong": 20
+          },
+          "box": {
+            "abstained": 7,
+            "both": 8,
+            "right": 23,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 0,
+            "right": 9,
+            "total": 32,
+            "wrong": 23
+          },
+          "kind": {
+            "abstained": 2,
+            "both": 10,
+            "right": 24,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 23,
+            "wrong": 23
+          },
+          "owner": {
+            "abstained": 2,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 9,
+            "wrong": 9
+          },
+          "item": {
+            "abstained": 0,
+            "both": 7,
+            "right": 23,
+            "total": 32,
+            "wrong": 9
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 1,
+            "right": 8,
+            "total": 9,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 3,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 3
+          },
+          "no_position": {
+            "missing": 3,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 2,
+            "right": 18,
+            "total": 23,
+            "wrong": 3
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 9,
+            "total": 9,
+            "wrong": 0
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 23,
+            "total": 23,
+            "wrong": 0
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 32,
+          "retries": 2
+        },
+        "joint": {
+          "calls": 32,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "scope": {
+          "calls": 32,
+          "retries": 0
+        }
+      },
+      "population": {
+        "count": 32,
+        "encoded": 28,
+        "encoded_overlap": 0,
+        "offsets": {
+          "1": 9,
+          "2": 23
+        },
+        "train_overlap": 0,
+        "unique": 32
+      }
+    },
+    "opened": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 27,
+            "total": 28,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "ewt-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "ewt-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "ewt-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 13,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 4,
+            "wrong": 4
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "joint-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 26,
+            "total": 28,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "joint-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "joint-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 18,
+            "total": 28,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 0,
+            "both": 7,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 2,
+            "right": 3,
+            "total": 28,
+            "wrong": 23
+          },
+          "item": {
+            "abstained": 2,
+            "both": 2,
+            "right": 5,
+            "total": 32,
+            "wrong": 25
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 2,
+            "total": 4,
+            "wrong": 2
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 13,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 4,
+            "wrong": 4
+          }
+        },
+        "project-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 1,
+            "total": 4,
+            "wrong": 3
+          }
+        },
+        "project-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 13,
+            "right": 29,
+            "total": 32,
+            "wrong": 3
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 1,
+            "total": 4,
+            "wrong": 3
+          }
+        },
+        "project-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 27,
+            "total": 28,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 27,
+            "total": 32,
+            "wrong": 5
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 0,
+            "total": 4,
+            "wrong": 4
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 22,
+            "total": 28,
+            "wrong": 6
+          },
+          "item": {
+            "abstained": 0,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "project_modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 22,
+            "total": 28,
+            "wrong": 6
+          },
+          "item": {
+            "abstained": 0,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "project_modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 24,
+            "total": 28,
+            "wrong": 4
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "project_modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 22,
+            "total": 28,
+            "wrong": 6
+          },
+          "item": {
+            "abstained": 0,
+            "both": 10,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 4,
+            "wrong": 0
+          }
+        },
+        "scope": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 2,
+            "both": 13,
+            "right": 28,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 1,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 1,
+            "zero": 1
+          },
+          "other": {
+            "abstained": 2,
+            "right": 0,
+            "total": 4,
+            "wrong": 2
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 28,
+            "wrong": 28
+          },
+          "item": {
+            "abstained": 0,
+            "both": 1,
+            "right": 3,
+            "total": 32,
+            "wrong": 29
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 28,
+            "total": 28,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 31,
+            "total": 32,
+            "wrong": 1
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 27,
+            "total": 28,
+            "wrong": 1
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 3,
+            "total": 4,
+            "wrong": 1
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 32,
+          "retries": 1
+        },
+        "joint": {
+          "calls": 32,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "scope": {
+          "calls": 32,
+          "retries": 0
+        }
+      },
+      "population": {
+        "count": 32,
+        "encoded": 31,
+        "encoded_overlap": 0,
+        "offsets": {
+          "1": 28,
+          "2": 3,
+          "3": 1
+        },
+        "train_overlap": 0,
+        "unique": 32
+      }
+    },
+    "wider": {
+      "methods": {
+        "alphabetic": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 8,
+            "total": 12,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 4,
+            "both": 5,
+            "right": 10,
+            "total": 32,
+            "wrong": 18
+          },
+          "box": {
+            "abstained": 4,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 6
+          },
+          "item": {
+            "abstained": 0,
+            "both": 7,
+            "right": 14,
+            "total": 32,
+            "wrong": 18
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          }
+        },
+        "ewt": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          }
+        },
+        "ewt-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          }
+        },
+        "ewt-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 10,
+            "total": 20,
+            "wrong": 10
+          }
+        },
+        "ewt-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 8,
+            "right": 16,
+            "total": 32,
+            "wrong": 16
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 20,
+            "wrong": 16
+          }
+        },
+        "first": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 6,
+            "both": 6,
+            "right": 12,
+            "total": 32,
+            "wrong": 14
+          },
+          "no_position": {
+            "missing": 6,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 6,
+            "right": 0,
+            "total": 20,
+            "wrong": 14
+          }
+        },
+        "joint": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 10,
+            "total": 20,
+            "wrong": 10
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 12,
+            "right": 24,
+            "total": 32,
+            "wrong": 8
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 12,
+            "right": 24,
+            "total": 32,
+            "wrong": 8
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 12,
+            "total": 20,
+            "wrong": 8
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "box": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "item": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 10,
+            "total": 20,
+            "wrong": 10
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "joint-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 8,
+            "total": 20,
+            "wrong": 12
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 4,
+            "total": 12,
+            "wrong": 8
+          },
+          "item": {
+            "abstained": 0,
+            "both": 4,
+            "right": 8,
+            "total": 32,
+            "wrong": 24
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 20,
+            "wrong": 16
+          }
+        },
+        "modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 18,
+            "total": 20,
+            "wrong": 2
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 10
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 16,
+            "total": 20,
+            "wrong": 4
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 12,
+            "right": 24,
+            "total": 32,
+            "wrong": 8
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 16,
+            "total": 20,
+            "wrong": 4
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 18,
+            "total": 20,
+            "wrong": 2
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "prior_box": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 12,
+            "wrong": 12
+          },
+          "item": {
+            "abstained": 0,
+            "both": 2,
+            "right": 4,
+            "total": 32,
+            "wrong": 28
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 4,
+            "total": 20,
+            "wrong": 16
+          }
+        },
+        "project": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 7,
+            "right": 14,
+            "total": 32,
+            "wrong": 18
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 7,
+            "right": 14,
+            "total": 32,
+            "wrong": 18
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 6,
+            "right": 12,
+            "total": 32,
+            "wrong": 20
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 8,
+            "right": 16,
+            "total": 32,
+            "wrong": 16
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "box": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "item": {
+            "abstained": 0,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 14
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 20,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-11": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 20,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-23": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "box": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "item": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 20,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "project_modified-47": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 8,
+            "total": 12,
+            "wrong": 4
+          },
+          "all": {
+            "abstained": 0,
+            "both": 12,
+            "right": 24,
+            "total": 32,
+            "wrong": 8
+          },
+          "both_roles": {
+            "abstained": 0,
+            "both": 13,
+            "right": 26,
+            "total": 32,
+            "wrong": 6
+          },
+          "box": {
+            "abstained": 0,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 2
+          },
+          "item": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 14,
+            "right": 28,
+            "total": 32,
+            "wrong": 4
+          },
+          "n": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 20,
+            "total": 20,
+            "wrong": 0
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "scope": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 12,
+            "total": 12,
+            "wrong": 0
+          },
+          "all": {
+            "abstained": 8,
+            "both": 5,
+            "right": 10,
+            "total": 32,
+            "wrong": 14
+          },
+          "both_roles": {
+            "abstained": 8,
+            "both": 6,
+            "right": 12,
+            "total": 32,
+            "wrong": 12
+          },
+          "box": {
+            "abstained": 4,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 10
+          },
+          "item": {
+            "abstained": 4,
+            "both": 9,
+            "right": 18,
+            "total": 32,
+            "wrong": 10
+          },
+          "kind": {
+            "abstained": 0,
+            "both": 10,
+            "right": 20,
+            "total": 32,
+            "wrong": 12
+          },
+          "n": {
+            "abstained": 2,
+            "both": 15,
+            "right": 30,
+            "total": 32,
+            "wrong": 0
+          },
+          "no_position": {
+            "missing": 2,
+            "zero": 2
+          },
+          "other": {
+            "abstained": 4,
+            "right": 6,
+            "total": 20,
+            "wrong": 10
+          },
+          "owner": {
+            "abstained": 0,
+            "both": 16,
+            "right": 32,
+            "total": 32,
+            "wrong": 0
+          }
+        },
+        "second": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 0,
+            "total": 12,
+            "wrong": 12
+          },
+          "item": {
+            "abstained": 6,
+            "both": 3,
+            "right": 6,
+            "total": 32,
+            "wrong": 20
+          },
+          "no_position": {
+            "missing": 6,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 6,
+            "right": 6,
+            "total": 20,
+            "wrong": 8
+          }
+        },
+        "suffix": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 8,
+            "total": 12,
+            "wrong": 4
+          },
+          "item": {
+            "abstained": 8,
+            "both": 8,
+            "right": 16,
+            "total": 32,
+            "wrong": 8
+          },
+          "no_position": {
+            "missing": 8,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 8,
+            "right": 8,
+            "total": 20,
+            "wrong": 4
+          }
+        },
+        "unknown": {
+          "adjacent": {
+            "abstained": 0,
+            "right": 8,
+            "total": 12,
+            "wrong": 4
+          },
+          "both_roles": {
+            "abstained": 4,
+            "both": 5,
+            "right": 10,
+            "total": 32,
+            "wrong": 18
+          },
+          "box": {
+            "abstained": 4,
+            "both": 11,
+            "right": 22,
+            "total": 32,
+            "wrong": 6
+          },
+          "item": {
+            "abstained": 0,
+            "both": 7,
+            "right": 14,
+            "total": 32,
+            "wrong": 18
+          },
+          "no_position": {
+            "missing": 0,
+            "zero": 0
+          },
+          "other": {
+            "abstained": 0,
+            "right": 6,
+            "total": 20,
+            "wrong": 14
+          }
+        }
+      },
+      "parity": {
+        "ewt": {
+          "calls": 32,
+          "retries": 0
+        },
+        "joint": {
+          "calls": 32,
+          "retries": 0
+        },
+        "modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "prior_box": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project": {
+          "calls": 32,
+          "retries": 0
+        },
+        "project_modified": {
+          "calls": 32,
+          "retries": 0
+        },
+        "scope": {
+          "calls": 32,
+          "retries": 0
+        }
+      },
+      "population": {
+        "count": 32,
+        "encoded": 16,
+        "encoded_overlap": 0,
+        "offsets": {
+          "-7": 2,
+          "-8": 2,
+          "-9": 2,
+          "1": 12,
+          "2": 6,
+          "3": 2,
+          "4": 6
+        },
+        "train_overlap": 0,
+        "unique": 32
+      }
+    }
+  },
+  "inputs": "ab1e7c40e725cd827fc95e43ab710067597e347dda886121120cf34f12b2b720",
+  "key": "ac091c23322cfe08ef07f22dcd2b687d29e3a4f6ce113408227bc2f50cc9d07b",
+  "timing": {
+    "calls": 160,
+    "median_us": {
+      "rust": 81.1,
+      "torch": 2169.5
+    },
+    "retries": 0,
+    "total_ms": {
+      "rust": 13.0024,
+      "torch": 351.9402
+    }
+  }
+}

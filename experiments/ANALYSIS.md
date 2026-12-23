@@ -1,5 +1,13 @@
 # v0.29 in development
 
+[Separate item and container positions](../docs/adr/0121-counted.md)
+gave 29 and 30 correct noun pairs on two 32-line writers. An
+unknown-word control plus a positional container lookup got 32
+then 10. Selected item accuracy was 31/38 on EWT development
+against 32/38 for the first alphabetic word. With controlled
+suffix changes, 23/23 became 0/23. Rust votes took 79–81 µs
+against about 2,165 µs for one-thread Torch. No Chat promotion.
+
 [The tin or the beans?](../docs/adr/0120-counted-or-container.md)
 Supplying both opening frames improved the joint reader from 22
 to 80 answers. Supplying the proposal alone gave 24. With all

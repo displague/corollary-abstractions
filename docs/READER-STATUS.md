@@ -84,10 +84,15 @@ The [controlled replay](adr/0120-counted-or-container.md) identified
 a training mismatch. An earlier position marks the tin that holds
 the beans. The new task also needs the item being counted.
 
-## Reproduce the 97 post-freeze weights
+With [two noun positions](adr/0121-counted.md) the selected reader
+found both nouns in 29 and 30 sentences out of 32 from two writers.
+These are separate tests of single sentences. The spelling of
+the modifier can still make the reader lose the counted item.
 
-All seven sets were rebuilt and checked against their original
-bytes. The 6,278,232 bytes of parameters and checkpoint metadata
+## Reproduce the 112 post-freeze weights
+
+All eight sets were rebuilt and checked against their original
+bytes. The 6,954,972 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -100,6 +105,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Observer and owner | 6 | 270,696 | [Three word and three shape readers](adr/0113-observer-roles.md) |
 | User and other judgments | 3 | 135,348 | [Three word readers and a separate external vocabulary](adr/0116-verb-transfer.md) |
 | Opening facts | 9 | 406,044 | [Three seeds each for context, modifiers and both](adr/0119-initial-facts.md#reproduction) |
+| Counted item and container | 15 | 676,740 | [Project, EWT, joint and two modifier conditions](adr/0121-counted.md#cost-and-reproduction) |
 
 ### First 21 weights
 

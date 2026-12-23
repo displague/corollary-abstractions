@@ -38,7 +38,12 @@ and scored 60/128 against 91 for Qwen after blind review.
 [More varied grammar](docs/adr/0119-initial-facts.md) helped locate
 the speaker's verb but the experimental reader retained only
 four of 32 opening facts with the right roles on new stories.
-Plain `python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
+In a [separate sentence test](docs/adr/0121-counted.md), a reader
+trained to distinguish the beans from the tin found both nouns
+on 29 and 30 of 32 examples from two writers. It still relies
+heavily on plural endings. Plain chat does not load that reader.
+
+`python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
 on reset when the underlying files are unchanged.
 
 **Where it struggles.** Try asking both how many plums you picked

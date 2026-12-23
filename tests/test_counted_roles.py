@@ -4,7 +4,7 @@ from random import Random
 import unittest
 from unittest.mock import patch
 
-from experiments.owner_replay import counted_fit as fit, counted_score as score
+from experiments.owner_replay import counted_fit as fit, counted_score as score, counted_stress as stress
 from experiments.owner_replay.counted_panels import Roles
 
 
@@ -84,3 +84,36 @@ class CountedScoreTest(unittest.TestCase):
             score.score(rows, guesses[:-1], paired=True, roles=())
         with self.assertRaises(ValueError):
             score.count([True], paired=True)
+
+    def test_review_shortcuts_do_not_read_labels_or_fall_off_the_line(self):
+        vocab = {"s": 4, "in": 5, "sit": 6}
+        prompts = (("Mia", "'", "s", "coop", "holds", "3", "red", "hens"),
+                   ("3", "hens", "sit", "in", "a", "coop"),
+                   ("3", "hens", "."), ("3", "hens"), ("hens", "in", "3"))
+        for t, first, other, box in zip(prompts, (8, 2, 2, 2, None), (8, 2, 3, 2, None),
+                                        (4, 6, None, None, None), strict=True):
+            r = stress.shortcuts(t, vocab)
+            self.assertEqual(r["alphabetic"], Roles(item=first, box=box))
+            self.assertEqual(r["unknown"], Roles(item=other, box=box))
+
+    def test_flag_probe_changes_exactly_the_requested_endings(self):
+        data = [(self.words, self.label), (self.words, replace(self.label, item=4))]
+        cases = []
+        for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            (altered, label), = stress.perturb(data, {}, a, b)
+            self.assertEqual(label, self.label)
+            self.assertEqual(altered[:3]+altered[5:], self.words[:3]+self.words[5:])
+            ids, flags = fit.learn.encode(altered, {}, "words")
+            self.assertEqual(flags[4:6], ((0, a), (0, b)))
+            cases.append((ids, flags[:4]+flags[6:]))
+            with self.assertRaises(ValueError):
+                stress.perturb(data, {altered[3]: 4}, a, b)
+        self.assertEqual(len(set(cases)), 1)
+
+    def test_overlap_is_counted_per_dev_line_and_masks_digits(self):
+        train = [(("One", "bag", "of", "4", "pins"), 5)]
+        samples = [(("One", "bag", "of", "7", end), Roles(item=5, n=4))
+                   for end in ("pins", "pins", "nibs")]
+        summary = stress.population(samples, {}, train)
+        self.assertEqual(summary, dict(count=3, unique=2, encoded=1, train_overlap=2,
+                                       encoded_overlap=3, offsets={"1": 3}))
