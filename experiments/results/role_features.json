@@ -1,0 +1,198 @@
+{
+  "coverage": {
+    "SVAMP": {
+      "eligible": 1000,
+      "linked": 995,
+      "mismatches": 0,
+      "proposals": 949,
+      "proposals_sha256": "360b4877bd97c8747fdb2e7733980cffef1b9525b81340dd7c7cc83b292d8f11",
+      "retries": 0,
+      "texts": 1000
+    },
+    "joined": {
+      "eligible": 24,
+      "linked": 24,
+      "mismatches": 0,
+      "proposals": 23,
+      "proposals_sha256": "a92b7a797a1f06e90d93f340b5530b1b8ecef9012d0a89617834c63bfae6935c",
+      "retries": 0,
+      "texts": 24
+    },
+    "opening": {
+      "eligible": 24,
+      "linked": 17,
+      "mismatches": 0,
+      "proposals": 17,
+      "proposals_sha256": "3199053c43cede1d34660fead92bbd7eb055842eafe7fe87edd53ea9caded05f",
+      "retries": 0,
+      "texts": 24
+    },
+    "question": {
+      "eligible": 0,
+      "linked": 0,
+      "mismatches": 0,
+      "proposals": 0,
+      "proposals_sha256": "a7ab3ca079e24c0ff73215be4ef05de802f06553a91a299bdc17a0e7848172ce",
+      "retries": 0,
+      "texts": 24
+    }
+  },
+  "inputs": {
+    "SVAMP": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+    "typed": "ecf7dcea016e038a39ad258ebf5ee0880f096250d817046acf046afab6ec46cb"
+  },
+  "library_sha256": "c62a8c3b8f632a2fc18fba305245f939814ba9107edd32d62f59cff76729f6f4",
+  "manifest": "0519f51f598b6eb77a2ca8be9c3e1d5a8857af997187e2b26a1426775c10a957",
+  "python": "3.13.12",
+  "qualification": {
+    "native_ms": 9.8064,
+    "shared_ms": 3.3699
+  },
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "warm_rounds": [
+    {
+      "encoding": {
+        "native": {
+          "median_us": 59.1,
+          "p95_us": 85.7,
+          "total_ms": 66.1944
+        },
+        "original": {
+          "median_us": 581.15,
+          "p95_us": 792.7,
+          "total_ms": 639.9251
+        },
+        "shared": {
+          "median_us": 193.85,
+          "p95_us": 264.4,
+          "total_ms": 212.6417
+        },
+        "typed": {
+          "median_us": 120.3,
+          "p95_us": 164.2,
+          "total_ms": 130.4562
+        }
+      },
+      "whole": {
+        "native": {
+          "median_us": 1094.55,
+          "p95_us": 1467.5,
+          "total_ms": 1212.2585
+        },
+        "original": {
+          "median_us": 1681.95,
+          "p95_us": 2264.4,
+          "total_ms": 1863.6335
+        },
+        "shared": {
+          "median_us": 1242.3,
+          "p95_us": 1652.5,
+          "total_ms": 1372.4576
+        },
+        "typed": {
+          "median_us": 1160.0,
+          "p95_us": 1547.1,
+          "total_ms": 1282.951
+        }
+      }
+    },
+    {
+      "encoding": {
+        "native": {
+          "median_us": 59.4,
+          "p95_us": 84.3,
+          "total_ms": 66.3714
+        },
+        "original": {
+          "median_us": 592.95,
+          "p95_us": 804.4,
+          "total_ms": 656.9575
+        },
+        "shared": {
+          "median_us": 196.75,
+          "p95_us": 266.8,
+          "total_ms": 220.8154
+        },
+        "typed": {
+          "median_us": 122.85,
+          "p95_us": 167.2,
+          "total_ms": 134.7966
+        }
+      },
+      "whole": {
+        "native": {
+          "median_us": 1106.85,
+          "p95_us": 1455.7,
+          "total_ms": 1245.6567
+        },
+        "original": {
+          "median_us": 1697.4,
+          "p95_us": 2261.8,
+          "total_ms": 1894.667
+        },
+        "shared": {
+          "median_us": 1254.75,
+          "p95_us": 1653.2,
+          "total_ms": 1397.3034
+        },
+        "typed": {
+          "median_us": 1178.65,
+          "p95_us": 1548.5,
+          "total_ms": 1316.2321
+        }
+      }
+    },
+    {
+      "encoding": {
+        "native": {
+          "median_us": 57.8,
+          "p95_us": 75.2,
+          "total_ms": 64.4864
+        },
+        "original": {
+          "median_us": 577.9,
+          "p95_us": 721.1,
+          "total_ms": 622.3825
+        },
+        "shared": {
+          "median_us": 193.15,
+          "p95_us": 242.1,
+          "total_ms": 208.7024
+        },
+        "typed": {
+          "median_us": 118.1,
+          "p95_us": 148.5,
+          "total_ms": 127.6001
+        }
+      },
+      "whole": {
+        "native": {
+          "median_us": 1096.75,
+          "p95_us": 1343.1,
+          "total_ms": 1175.3636
+        },
+        "original": {
+          "median_us": 1675.65,
+          "p95_us": 2096.7,
+          "total_ms": 1808.7672
+        },
+        "shared": {
+          "median_us": 1242.95,
+          "p95_us": 1548.5,
+          "total_ms": 1348.2024
+        },
+        "typed": {
+          "median_us": 1163.65,
+          "p95_us": 1420.8,
+          "total_ms": 1247.0728
+        }
+      }
+    }
+  ]
+}

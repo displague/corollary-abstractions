@@ -1,5 +1,15 @@
 # v0.29 in development
 
+[Event roles](../docs/adr/0136-event-roles.md) gave 12/16 named
+positions on earlier material and zero correct numbers on the
+first independent set. Regular inflections and sentence selection
+yielded one fully supported contrast and two final numbers on
+24 new histories. Reviewed numeric Qwen answered 14/14 but
+committed on nine of ten unsupported requests. The optional
+[shared Rust encoder](ROLE-FEATURES.md) preserved every public
+response. Explicitly typed Python narrowly bracketed its runtime
+across two native passes. No promotion.
+
 [Typed requests](../docs/adr/0135-typed-requests.md) recovered
 338 public answers over plain Chat and introduced 360 new wrong
 numbers. The selected reader got 355/1,250 language questions

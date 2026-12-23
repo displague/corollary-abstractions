@@ -133,10 +133,18 @@ right and gave three unsupported numbers. Numeric Qwen got
 The new Rust panel matched every recorded decision. The reader
 missed both name positions together on every named question.
 
-## Reproduce the 166 post-freeze weights
+The [separate role readers](adr/0136-event-roles.md) recovered
+12/16 earlier named histories at the position level. They found
+no correct final numbers on the first fresh set. A revision
+distinguished “drave” from “paint” on an independent repeat but
+gave just two numbers on 24 questions. Sharing arithmetic input
+preparation in Rust preserved public replies, with similar total
+time to sharing explicitly typed Python tensors.
 
-All fourteen sets were rebuilt and checked against their original
-bytes. The 9,491,148 bytes of parameters and checkpoint metadata
+## Reproduce the 175 post-freeze weights
+
+All fifteen sets were rebuilt and checked against their original
+bytes. The 9,989,790 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -156,6 +164,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Speaker and predicate | 9 | 406,044 | [Extra lessons and two address treatments](adr/0129-judgment-addresses.md#reproduction) |
 | Quantity and category | 9 | 439,314 | [Repeated, diverse and masked contexts](adr/0132-inventory-context.md#reproduction) |
 | Request and owner | 3 | 201,990 | [Three independent seeds](adr/0135-typed-requests.md#reproduction) |
+| Person and verb | 9 | 498,642 | [Generated, joint and lowercase fits](adr/0136-event-roles.md#reproduction) |
 
 ### First 21 weights
 

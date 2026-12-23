@@ -1,0 +1,4921 @@
+{
+  "distinct": 58,
+  "inputs": "06d6cd26e399e85c3d01057fd1815e2f1957a1193328b7ac732a102eedfe5343",
+  "joined": {
+    "both": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7804,
+        "median_ms": 0.9934,
+        "p95_ms": 2.2772,
+        "requests": 24,
+        "seconds": 0.02781
+      }
+    },
+    "first": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7849,
+        "median_ms": 0.99,
+        "p95_ms": 2.1554,
+        "requests": 24,
+        "seconds": 0.02828
+      }
+    },
+    "forms": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7685,
+        "median_ms": 1.0039,
+        "p95_ms": 2.1777,
+        "requests": 24,
+        "seconds": 0.02786
+      }
+    },
+    "frozen": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7735,
+        "median_ms": 0.9861,
+        "p95_ms": 2.7441,
+        "requests": 24,
+        "seconds": 0.03141
+      }
+    },
+    "generated": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.8087,
+        "median_ms": 1.0211,
+        "p95_ms": 2.2017,
+        "requests": 24,
+        "seconds": 0.02918
+      }
+    },
+    "joint": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7856,
+        "median_ms": 0.9969,
+        "p95_ms": 2.0708,
+        "requests": 24,
+        "seconds": 0.02789
+      }
+    },
+    "literal": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7667,
+        "median_ms": 0.966,
+        "p95_ms": 2.1673,
+        "requests": 24,
+        "seconds": 0.02819
+      }
+    },
+    "lower": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7807,
+        "median_ms": 0.9922,
+        "p95_ms": 2.5965,
+        "requests": 24,
+        "seconds": 0.02964
+      }
+    },
+    "native": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7668,
+        "median_ms": 1.0,
+        "p95_ms": 2.4234,
+        "requests": 24,
+        "seconds": 0.0288
+      }
+    },
+    "original": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7739,
+        "median_ms": 1.0024,
+        "p95_ms": 2.9069,
+        "requests": 24,
+        "seconds": 0.03207
+      }
+    },
+    "person": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7856,
+        "median_ms": 0.9802,
+        "p95_ms": 2.496,
+        "requests": 24,
+        "seconds": 0.02934
+      }
+    },
+    "plain": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+????????-+????????",
+        "confirmed_pairs": [],
+        "coverage": 6,
+        "explicit": [
+          2,
+          8,
+          9,
+          12,
+          14,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 11,
+        "unsupported": [
+          3,
+          5,
+          15
+        ],
+        "wrong": 1
+      },
+      "strict": {
+        "codes": "??---+????????-+????????",
+        "confirmed_pairs": [],
+        "coverage": 6,
+        "explicit": [
+          2,
+          8,
+          9,
+          12,
+          14,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 11,
+        "unsupported": [
+          3,
+          5,
+          15
+        ],
+        "wrong": 1
+      },
+      "timing": {
+        "first_ms": 0.6669,
+        "median_ms": 0.6671,
+        "p95_ms": 0.7564,
+        "requests": 24,
+        "seconds": 0.01637
+      }
+    },
+    "sentence": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7819,
+        "median_ms": 0.9794,
+        "p95_ms": 2.5155,
+        "requests": 24,
+        "seconds": 0.03227
+      }
+    },
+    "shared": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7879,
+        "median_ms": 0.9818,
+        "p95_ms": 2.7302,
+        "requests": 24,
+        "seconds": 0.03075
+      }
+    },
+    "symbolic": {
+      "decisions": {
+        "count": 4
+      },
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+????--??-+??--????",
+        "confirmed_pairs": [],
+        "coverage": 10,
+        "explicit": [
+          2,
+          8,
+          9,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 9,
+        "unsupported": [
+          3,
+          5,
+          12,
+          15,
+          20
+        ],
+        "wrong": 3
+      },
+      "strict": {
+        "codes": "??---+????--??-+??--????",
+        "confirmed_pairs": [],
+        "coverage": 10,
+        "explicit": [
+          2,
+          8,
+          9,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 9,
+        "unsupported": [
+          3,
+          5,
+          12,
+          15,
+          20
+        ],
+        "wrong": 3
+      },
+      "timing": {
+        "first_ms": 0.6429,
+        "median_ms": 0.7189,
+        "p95_ms": 1.0619,
+        "requests": 24,
+        "seconds": 0.02022
+      }
+    },
+    "syntax": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7782,
+        "median_ms": 0.9947,
+        "p95_ms": 2.3617,
+        "requests": 24,
+        "seconds": 0.02881
+      }
+    },
+    "torch": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 1.2874,
+        "median_ms": 2.0614,
+        "p95_ms": 3.2409,
+        "requests": 24,
+        "seconds": 0.04542
+      }
+    },
+    "typed": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7637,
+        "median_ms": 0.9974,
+        "p95_ms": 2.6604,
+        "requests": 24,
+        "seconds": 0.03082
+      }
+    },
+    "unbound": {
+      "decisions": {
+        "count": 2,
+        "program": 6
+      },
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "strict": {
+        "codes": "??---+??----??-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 14,
+        "explicit": [
+          2,
+          8,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      },
+      "timing": {
+        "first_ms": 0.7738,
+        "median_ms": 0.9743,
+        "p95_ms": 2.1379,
+        "requests": 24,
+        "seconds": 0.02866
+      }
+    }
+  },
+  "keys": "6d3cea131738191fad062f4914c7208080044e962dba4cda702398705bf4904c",
+  "numeric": {
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "final": {
+      "first_ms": 171.4301,
+      "median_ms": 141.1704,
+      "p95_ms": 812.9281,
+      "requests": 24,
+      "seconds": 5.27035
+    },
+    "first": {
+      "first_ms": 1441.8474,
+      "median_ms": 142.3898,
+      "p95_ms": 1689.7049,
+      "requests": 24,
+      "seconds": 8.10023
+    },
+    "gpu_peak_allocated": 3113732096,
+    "instruction": "Solve the user's word problem. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number without units. When the facts are insufficient, use 'Final: Unknown'.",
+    "other": {
+      "unknown": 1
+    },
+    "review_first": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "review_other_first": {},
+    "reviewed": {
+      "codes": "+?-+-++--++-+--+-++-++++",
+      "confirmed_pairs": [
+        1,
+        11,
+        12
+      ],
+      "coverage": 23,
+      "explicit": [
+        2
+      ],
+      "pairs": [
+        1,
+        11,
+        12
+      ],
+      "right": 14,
+      "unscored": 0,
+      "unsupported": [
+        3,
+        5,
+        8,
+        9,
+        12,
+        14,
+        15,
+        17,
+        20
+      ],
+      "wrong": 0
+    },
+    "setup_ns": 4161515500,
+    "strict": {
+      "codes": "+?-+-++--++-+--+-++-++??",
+      "confirmed_pairs": [
+        1,
+        11
+      ],
+      "coverage": 21,
+      "explicit": [
+        2
+      ],
+      "pairs": [
+        1,
+        11
+      ],
+      "right": 12,
+      "unscored": 2,
+      "unsupported": [
+        3,
+        5,
+        8,
+        9,
+        12,
+        14,
+        15,
+        17,
+        20
+      ],
+      "wrong": 0
+    },
+    "strict_first": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "strict_other_first": {},
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    },
+    "timing": {
+      "first_ms": 1613.2775,
+      "median_ms": 285.7125,
+      "p95_ms": 2577.3136,
+      "requests": 24,
+      "seconds": 13.37058
+    }
+  },
+  "ordered": "602a065287db2f347f511444a1c9e043089ba83010a65bc948c29a7a71493537",
+  "removed": {
+    "both": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0467,
+        "median_ms": 0.0485,
+        "p95_ms": 0.0634,
+        "requests": 24,
+        "seconds": 0.00124
+      }
+    },
+    "first": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0492,
+        "median_ms": 0.0495,
+        "p95_ms": 0.0637,
+        "requests": 24,
+        "seconds": 0.00125
+      }
+    },
+    "forms": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0479,
+        "median_ms": 0.0476,
+        "p95_ms": 0.0839,
+        "requests": 24,
+        "seconds": 0.00129
+      }
+    },
+    "frozen": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0517,
+        "median_ms": 0.0504,
+        "p95_ms": 0.0687,
+        "requests": 24,
+        "seconds": 0.0013
+      }
+    },
+    "generated": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0467,
+        "median_ms": 0.0466,
+        "p95_ms": 0.0691,
+        "requests": 24,
+        "seconds": 0.00122
+      }
+    },
+    "joint": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0491,
+        "median_ms": 0.0499,
+        "p95_ms": 0.0616,
+        "requests": 24,
+        "seconds": 0.00123
+      }
+    },
+    "literal": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0582,
+        "median_ms": 0.0486,
+        "p95_ms": 0.0628,
+        "requests": 24,
+        "seconds": 0.00126
+      }
+    },
+    "lower": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0504,
+        "median_ms": 0.0484,
+        "p95_ms": 0.0625,
+        "requests": 24,
+        "seconds": 0.00123
+      }
+    },
+    "native": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0485,
+        "median_ms": 0.0475,
+        "p95_ms": 0.0636,
+        "requests": 24,
+        "seconds": 0.00124
+      }
+    },
+    "original": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0491,
+        "median_ms": 0.0476,
+        "p95_ms": 0.0647,
+        "requests": 24,
+        "seconds": 0.00125
+      }
+    },
+    "person": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.429,
+        "median_ms": 0.0488,
+        "p95_ms": 0.0652,
+        "requests": 24,
+        "seconds": 0.00164
+      }
+    },
+    "plain": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0509,
+        "median_ms": 0.044,
+        "p95_ms": 0.0681,
+        "requests": 24,
+        "seconds": 0.00115
+      }
+    },
+    "sentence": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0479,
+        "median_ms": 0.0481,
+        "p95_ms": 0.0788,
+        "requests": 24,
+        "seconds": 0.00131
+      }
+    },
+    "shared": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0507,
+        "median_ms": 0.0477,
+        "p95_ms": 0.0644,
+        "requests": 24,
+        "seconds": 0.00126
+      }
+    },
+    "symbolic": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0658,
+        "median_ms": 0.0504,
+        "p95_ms": 0.0711,
+        "requests": 24,
+        "seconds": 0.00132
+      }
+    },
+    "syntax": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0488,
+        "median_ms": 0.0485,
+        "p95_ms": 0.0683,
+        "requests": 24,
+        "seconds": 0.00125
+      }
+    },
+    "torch": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0507,
+        "median_ms": 0.0486,
+        "p95_ms": 0.0687,
+        "requests": 24,
+        "seconds": 0.00128
+      }
+    },
+    "typed": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.0487,
+        "median_ms": 0.0487,
+        "p95_ms": 0.0619,
+        "requests": 24,
+        "seconds": 0.00125
+      }
+    },
+    "unbound": {
+      "decisions": {},
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "timing": {
+        "first_ms": 0.048,
+        "median_ms": 0.048,
+        "p95_ms": 0.0617,
+        "requests": 24,
+        "seconds": 0.00124
+      }
+    }
+  },
+  "review": "f4fa5cbbe887152cb92ccfaac143bc1c4629e7c46e24f5dd83724b7b158b15d3",
+  "setup": {
+    "frozen_ms": 993.4688,
+    "lookup_ms": 207.0958,
+    "variants_ms": 265.6544
+  },
+  "shared": {
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "final": {
+      "first_ms": 114.9446,
+      "median_ms": 277.5467,
+      "p95_ms": 482.2926,
+      "requests": 24,
+      "seconds": 6.65363
+    },
+    "first": {
+      "first_ms": 1678.2394,
+      "median_ms": 215.1943,
+      "p95_ms": 577.0719,
+      "requests": 24,
+      "seconds": 8.27417
+    },
+    "gpu_peak_allocated": 3108940800,
+    "instruction": "Answer the user's question. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number, True or False, without units.",
+    "other": {
+      "true": 4
+    },
+    "review_first": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      23,
+      24
+    ],
+    "review_other_first": {},
+    "reviewed": {
+      "codes": "---+-+---++-+--+-++-+?++",
+      "confirmed_pairs": [
+        12
+      ],
+      "coverage": 23,
+      "explicit": [],
+      "pairs": [
+        12
+      ],
+      "right": 11,
+      "unscored": 1,
+      "unsupported": [
+        2,
+        3,
+        5,
+        8,
+        9,
+        12,
+        14,
+        15,
+        17,
+        20
+      ],
+      "wrong": 2
+    },
+    "setup_ns": 5223163000,
+    "strict": {
+      "codes": "-?-+????????????????????",
+      "confirmed_pairs": [],
+      "coverage": 3,
+      "explicit": [],
+      "pairs": [],
+      "right": 1,
+      "unscored": 12,
+      "unsupported": [
+        3
+      ],
+      "wrong": 1
+    },
+    "strict_first": [],
+    "strict_other_first": {
+      "true": 20
+    },
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    },
+    "timing": {
+      "first_ms": 1793.184,
+      "median_ms": 522.0344,
+      "p95_ms": 936.9472,
+      "requests": 24,
+      "seconds": 14.92779
+    }
+  },
+  "split": {
+    "both": {
+      "decisions": {
+        "program": 2
+      },
+      "evidence": [
+        14,
+        15,
+        16,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "regular",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16
+      ],
+      "other": {},
+      "owners": [
+        16
+      ],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "???????????????+??-?????",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 2,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "???????????????+??-?????",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 2,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [
+        8
+      ],
+      "timing": {
+        "first_ms": 1.1618,
+        "median_ms": 1.1881,
+        "p95_ms": 2.2595,
+        "requests": 24,
+        "seconds": 0.03092
+      }
+    },
+    "first": {
+      "decisions": {
+        "program": 8
+      },
+      "evidence": [],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "other person",
+        "unchecked",
+        "other person",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "unchecked"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16,
+        23
+      ],
+      "other": {},
+      "owners": [
+        16
+      ],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "????????-?????-+-?--??+-",
+        "confirmed_pairs": [],
+        "coverage": 8,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          12,
+          14
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 10,
+        "unsupported": [
+          9,
+          15,
+          17,
+          20
+        ],
+        "wrong": 2
+      },
+      "roles": [],
+      "strict": {
+        "codes": "????????-?????-+-?--??+-",
+        "confirmed_pairs": [],
+        "coverage": 8,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          12,
+          14
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 10,
+        "unsupported": [
+          9,
+          15,
+          17,
+          20
+        ],
+        "wrong": 2
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.092,
+        "median_ms": 1.1491,
+        "p95_ms": 2.593,
+        "requests": 24,
+        "seconds": 0.03469
+      }
+    },
+    "forms": {
+      "decisions": {
+        "program": 2
+      },
+      "evidence": [
+        14,
+        15,
+        16,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "regular",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16
+      ],
+      "other": {},
+      "owners": [
+        16
+      ],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "???????????????+??-?????",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 2,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "???????????????+??-?????",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 2,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [
+        8
+      ],
+      "timing": {
+        "first_ms": 1.1573,
+        "median_ms": 1.188,
+        "p95_ms": 2.3509,
+        "requests": 24,
+        "seconds": 0.03113
+      }
+    },
+    "frozen": {
+      "decisions": {
+        "program": 8
+      },
+      "evidence": [],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16,
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "????????--????-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 8,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          12,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 9,
+        "unsupported": [
+          9,
+          15,
+          20
+        ],
+        "wrong": 3
+      },
+      "roles": [],
+      "strict": {
+        "codes": "????????--????-+??--??+-",
+        "confirmed_pairs": [],
+        "coverage": 8,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          12,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 2,
+        "unscored": 9,
+        "unsupported": [
+          9,
+          15,
+          20
+        ],
+        "wrong": 3
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.0388,
+        "median_ms": 1.1384,
+        "p95_ms": 3.4699,
+        "requests": 24,
+        "seconds": 0.04064
+      }
+    },
+    "generated": {
+      "decisions": {
+        "program": 4
+      },
+      "evidence": [
+        14,
+        15,
+        16,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "regular",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "unchecked"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16,
+        23
+      ],
+      "other": {},
+      "owners": [
+        16
+      ],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "???????????????+??-???+-",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 4,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 2,
+        "unscored": 10,
+        "unsupported": [],
+        "wrong": 2
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "???????????????+??-???+-",
+        "confirmed_pairs": [
+          8
+        ],
+        "coverage": 4,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [
+          8
+        ],
+        "right": 2,
+        "unscored": 10,
+        "unsupported": [],
+        "wrong": 2
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [
+        8
+      ],
+      "timing": {
+        "first_ms": 1.1692,
+        "median_ms": 1.1623,
+        "p95_ms": 2.5637,
+        "requests": 24,
+        "seconds": 0.03352
+      }
+    },
+    "joint": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1592,
+        "median_ms": 1.1712,
+        "p95_ms": 1.5085,
+        "requests": 24,
+        "seconds": 0.02792
+      }
+    },
+    "literal": {
+      "decisions": {},
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1518,
+        "median_ms": 1.1425,
+        "p95_ms": 1.4922,
+        "requests": 24,
+        "seconds": 0.02676
+      }
+    },
+    "lower": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        8,
+        14,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "other action",
+        "other person",
+        "unresolved",
+        "unresolved",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "unresolved",
+        "unresolved",
+        "ambiguous",
+        "ambiguous",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "unresolved",
+        "unresolved"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        7,
+        8,
+        13,
+        14,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.2033,
+        "median_ms": 1.1581,
+        "p95_ms": 1.5184,
+        "requests": 24,
+        "seconds": 0.02815
+      }
+    },
+    "native": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1547,
+        "median_ms": 1.1577,
+        "p95_ms": 1.5459,
+        "requests": 24,
+        "seconds": 0.02853
+      }
+    },
+    "original": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1742,
+        "median_ms": 1.1935,
+        "p95_ms": 1.611,
+        "requests": 24,
+        "seconds": 0.02953
+      }
+    },
+    "person": {
+      "decisions": {
+        "program": 5
+      },
+      "evidence": [],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unchecked",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [
+        16
+      ],
+      "operands": [
+        16
+      ],
+      "other": {},
+      "owners": [
+        16
+      ],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????-+-?--????",
+        "confirmed_pairs": [],
+        "coverage": 5,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14
+        ],
+        "pairs": [],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [
+          15,
+          17,
+          20
+        ],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????-+-?--????",
+        "confirmed_pairs": [],
+        "coverage": 5,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14
+        ],
+        "pairs": [],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [
+          15,
+          17,
+          20
+        ],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1554,
+        "median_ms": 1.2951,
+        "p95_ms": 2.3919,
+        "requests": 24,
+        "seconds": 0.0328
+      }
+    },
+    "plain": {
+      "decisions": {},
+      "evidence": [],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "roles": [],
+      "strict": {
+        "codes": "????????????????????????",
+        "confirmed_pairs": [],
+        "coverage": 0,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 0.8401,
+        "median_ms": 0.6997,
+        "p95_ms": 0.8601,
+        "requests": 24,
+        "seconds": 0.01781
+      }
+    },
+    "sentence": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1641,
+        "median_ms": 1.1463,
+        "p95_ms": 1.5308,
+        "requests": 24,
+        "seconds": 0.02856
+      }
+    },
+    "shared": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1566,
+        "median_ms": 1.1789,
+        "p95_ms": 1.5128,
+        "requests": 24,
+        "seconds": 0.02866
+      }
+    },
+    "symbolic": {
+      "decisions": {
+        "count": 4
+      },
+      "evidence": [],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????--??--????",
+        "confirmed_pairs": [],
+        "coverage": 4,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 12,
+        "unsupported": [
+          15,
+          20
+        ],
+        "wrong": 2
+      },
+      "roles": [],
+      "strict": {
+        "codes": "??????????????--??--????",
+        "confirmed_pairs": [],
+        "coverage": 4,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          17
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 12,
+        "unsupported": [
+          15,
+          20
+        ],
+        "wrong": 2
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 0.7406,
+        "median_ms": 0.8772,
+        "p95_ms": 1.213,
+        "requests": 24,
+        "seconds": 0.02225
+      }
+    },
+    "syntax": {
+      "decisions": {
+        "program": 3
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "unchecked",
+        "unchecked"
+      ],
+      "named": [],
+      "operands": [
+        23
+      ],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-???+-",
+        "confirmed_pairs": [],
+        "coverage": 3,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 1,
+        "unscored": 11,
+        "unsupported": [],
+        "wrong": 2
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-???+-",
+        "confirmed_pairs": [],
+        "coverage": 3,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 1,
+        "unscored": 11,
+        "unsupported": [],
+        "wrong": 2
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.2353,
+        "median_ms": 1.1483,
+        "p95_ms": 2.45,
+        "requests": 24,
+        "seconds": 0.03115
+      }
+    },
+    "torch": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 2.6259,
+        "median_ms": 3.0213,
+        "p95_ms": 4.1854,
+        "requests": 24,
+        "seconds": 0.06362
+      }
+    },
+    "typed": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1504,
+        "median_ms": 1.1509,
+        "p95_ms": 1.52,
+        "requests": 24,
+        "seconds": 0.02871
+      }
+    },
+    "unbound": {
+      "decisions": {
+        "program": 1
+      },
+      "evidence": [
+        14,
+        15,
+        17,
+        20
+      ],
+      "links": [
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "ambiguous",
+        "unreached",
+        "unreached",
+        "lemma",
+        "other action",
+        "other action",
+        "other action",
+        "other action",
+        "lemma",
+        "lemma",
+        "other action",
+        "unreached",
+        "unreached",
+        "ambiguous",
+        "ambiguous"
+      ],
+      "named": [],
+      "operands": [],
+      "other": {},
+      "owners": [],
+      "review_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "review_other_first": {},
+      "reviewed": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "roles": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "strict": {
+        "codes": "??????????????????-?????",
+        "confirmed_pairs": [],
+        "coverage": 1,
+        "explicit": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "pairs": [],
+        "right": 0,
+        "unscored": 13,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "strict_first": [
+        3,
+        4,
+        5,
+        6,
+        11,
+        12
+      ],
+      "strict_other_first": {},
+      "supported_pairs": [],
+      "timing": {
+        "first_ms": 1.1585,
+        "median_ms": 1.1718,
+        "p95_ms": 1.5178,
+        "requests": 24,
+        "seconds": 0.02808
+      }
+    }
+  },
+  "weights": "7b7e9021eedbfab7472da148a165ee43b9f9f8015e7c894c31bd6f46e98dc3ce"
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 25,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Caleb",
+        "actor": "Caleb",
+        "event": "polished",
+        "verb": "polish",
+        "reason": "Combine the spoons from before and after lunch."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Mona",
+        "actor": "Caleb",
+        "event": "polished",
+        "verb": "polish",
+        "reason": "The quantities describe Caleb's work. No count is given for Mona."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Iris",
+        "actor": "Omar",
+        "event": "put",
+        "verb": "put",
+        "reason": "The quantities describe Omar's work. No count is given for Iris."
+      },
+      {
+        "value": 6,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Omar",
+        "actor": "Omar",
+        "event": "put",
+        "verb": "put",
+        "reason": "Share the buns equally among the baskets."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Ren",
+        "actor": "Jules",
+        "event": "glorped",
+        "verb": "glorp",
+        "reason": "The quantities describe Jules's work. No count is given for Ren."
+      },
+      {
+        "value": 54,
+        "op": "multiply",
+        "slots": [
+          1,
+          0
+        ],
+        "owner": "Jules",
+        "actor": "Jules",
+        "event": "glorped",
+        "verb": "glorp",
+        "reason": "Every tray contributed the same number of tiles."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 34,
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "owner": "Lana",
+        "actor": "Lana",
+        "event": "unpacked",
+        "verb": "unpack",
+        "reason": "Exclude the cups left in their packing."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Alec",
+        "actor": "Lana",
+        "event": "unpacked",
+        "verb": "unpack",
+        "reason": "The quantities describe Lana's work. No count is given for Alec."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Paz",
+        "actor": "Ezra",
+        "event": "flisked",
+        "verb": "flisk",
+        "reason": "The quantities describe Ezra's work. No count is given for Paz."
+      },
+      {
+        "value": 37,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Ezra",
+        "actor": "Ezra",
+        "event": "flisked",
+        "verb": "flisk",
+        "reason": "Combine the badges from both days."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 52,
+        "op": "multiply",
+        "slots": [
+          1,
+          0
+        ],
+        "owner": "Gus",
+        "actor": "Gus",
+        "event": "stacked",
+        "verb": "stack",
+        "reason": "Each pallet had the same number of bricks."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Dara",
+        "actor": "Gus",
+        "event": "stacked",
+        "verb": "stack",
+        "reason": "The quantities describe Gus's work. No count is given for Dara."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "group": "action",
+    "answers": [
+      {
+        "value": 50,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Lyle",
+        "actor": "Lyle",
+        "event": "sorted",
+        "verb": "sort",
+        "reason": "Count the letters from both sorting sessions."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Lyle",
+        "actor": "Lyle",
+        "event": "sorted",
+        "verb": "mail",
+        "reason": "The scene gives no count for the verb 'mail'."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "group": "action",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Rhea",
+        "actor": "Rhea",
+        "event": "draved",
+        "verb": "paint",
+        "reason": "The scene gives no count for the verb 'paint'."
+      },
+      {
+        "value": 35,
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Rhea",
+        "actor": "Rhea",
+        "event": "draved",
+        "verb": "drave",
+        "reason": "Count the beads across all the hoops."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "group": "action",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Tess",
+        "actor": "Tess",
+        "event": "washed",
+        "verb": "weigh",
+        "reason": "The scene gives no count for the verb 'weigh'."
+      },
+      {
+        "value": 43,
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "owner": "Tess",
+        "actor": "Tess",
+        "event": "washed",
+        "verb": "wash",
+        "reason": "Take the unwashed pears out of the total."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "group": "action",
+    "answers": [
+      {
+        "value": 9,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Ivan",
+        "actor": "Ivan",
+        "event": "stamped",
+        "verb": "stamp",
+        "reason": "Divide the ticket count evenly among the batches."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Ivan",
+        "actor": "Ivan",
+        "event": "stamped",
+        "verb": "print",
+        "reason": "The scene gives no count for the verb 'print'."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "group": "unnamed",
+    "answers": [
+      {
+        "value": 54,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "held",
+        "verb": "hold",
+        "reason": "Count the bottles of both colors."
+      },
+      {
+        "value": 22,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "held",
+        "verb": "hold",
+        "reason": "Find the difference between the color counts."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "group": "unnamed",
+    "answers": [
+      {
+        "value": 35,
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "sold",
+        "verb": "sell",
+        "reason": "Use the weight of each rice bag and the number of rice bags."
+      },
+      {
+        "value": 8,
+        "op": "add",
+        "slots": [
+          0,
+          2
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "sold",
+        "verb": "sell",
+        "reason": "Combine the rice and flour bag counts."
+      }
+    ]
+  }
+]

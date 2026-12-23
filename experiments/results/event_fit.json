@@ -1,0 +1,113 @@
+{
+  "joint": {
+    "arm": "joint",
+    "epochs": 8,
+    "ewt": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+    "examples": "b5b3b2e1dc5511fd5c6f382394d47450dd386cb4a727466c1e2c304080b16406",
+    "rows": 22572,
+    "tags": {
+      "0": 287235,
+      "1": 19900,
+      "2": 29319,
+      "3": 3766
+    },
+    "torch": "2.13.0+cu130",
+    "weights": {
+      "mention-11": {
+        "bytes": 62338,
+        "parameters": 12762,
+        "seconds": 20.8003,
+        "sha256": "6746b2937b8076ea0e5ff7381d0c49deb76de669ecce39c39452431b16e73218",
+        "vocab": 442
+      },
+      "mention-23": {
+        "bytes": 62338,
+        "parameters": 12762,
+        "seconds": 22.9652,
+        "sha256": "6b710e9cc45a823947ea5d47c6b9ade50932f23ef7b018bf17d33f31a37e230a",
+        "vocab": 442
+      },
+      "mention-47": {
+        "bytes": 62338,
+        "parameters": 12762,
+        "seconds": 20.4818,
+        "sha256": "7959616b6ea186492817d75e8cb368d5a47619e716d6afd9d781b9b7bc77896f",
+        "vocab": 442
+      }
+    }
+  },
+  "lower": {
+    "arm": "lower",
+    "epochs": 8,
+    "ewt": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+    "examples": "7d0ef042a33764c944000a8c7180ca989d73c2e49aaffd5637edc9c45647e2bc",
+    "rows": 22572,
+    "tags": {
+      "0": 287235,
+      "1": 19900,
+      "2": 29319,
+      "3": 3766
+    },
+    "torch": "2.13.0+cu130",
+    "weights": {
+      "mention-11": {
+        "bytes": 62338,
+        "parameters": 12750,
+        "seconds": 21.4526,
+        "sha256": "16cf35981063284630f2e11ce0b6d7698025eabb8c8dc3c931f9b5c213216bc2",
+        "vocab": 441
+      },
+      "mention-23": {
+        "bytes": 62338,
+        "parameters": 12750,
+        "seconds": 22.3537,
+        "sha256": "4fcfe33c6339313d5bdd1e51e6abb45b3f67e2e86cd593ca04947eda175181d2",
+        "vocab": 441
+      },
+      "mention-47": {
+        "bytes": 62338,
+        "parameters": 12750,
+        "seconds": 19.7063,
+        "sha256": "7b17cf8dd1b9aca1be4e61e89b936ad5ea63d75940b9579e4dfb2fa929c21174",
+        "vocab": 441
+      }
+    }
+  },
+  "syntax": {
+    "arm": "syntax",
+    "epochs": 8,
+    "ewt": null,
+    "examples": "09dcdf7a932ff7f8f89ad6b2d97ca747a85f56581091c3e290a3ce64d1beab43",
+    "rows": 10800,
+    "tags": {
+      "0": 107885,
+      "1": 9658,
+      "2": 8207,
+      "3": 3766
+    },
+    "torch": "2.13.0+cu130",
+    "weights": {
+      "mention-11": {
+        "bytes": 41538,
+        "parameters": 8946,
+        "seconds": 11.379,
+        "sha256": "52bd1d2e2dbb4056956169124daef5c6f378aad358b43703e98d3128d4a98433",
+        "vocab": 124
+      },
+      "mention-23": {
+        "bytes": 41538,
+        "parameters": 8946,
+        "seconds": 9.571,
+        "sha256": "33c939a1dc568babcb40790d5942888fffd3865a79d8b4211473d22f65410c97",
+        "vocab": 124
+      },
+      "mention-47": {
+        "bytes": 41538,
+        "parameters": 8946,
+        "seconds": 10.9002,
+        "sha256": "634e7a49323089c8741cf4deed26e6a3fff34b23978ca93b80d1ccc1b5a8d576",
+        "vocab": 124
+      }
+    }
+  }
+}

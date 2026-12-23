@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 15,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Mara",
+        "actor": "Mara",
+        "event": "stamped",
+        "verb": "stamp",
+        "reason": "The morning and afternoon counts cover separate sheets."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Ellis",
+        "actor": "Mara",
+        "event": "stamped",
+        "verb": "stamp",
+        "reason": "The counts describe Mara. No count is given for Ellis."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "June",
+        "actor": "Leo",
+        "event": "packed",
+        "verb": "pack",
+        "reason": "The counts describe Leo. No count is given for June."
+      },
+      {
+        "value": 15,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Leo",
+        "actor": "Leo",
+        "event": "packed",
+        "verb": "pack",
+        "reason": "The exceptions were left out of the packing count."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 28,
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Rafi",
+        "actor": "Rafi",
+        "event": "varnixed",
+        "verb": "varnix",
+        "reason": "Every tile in each equal row counted."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Inez",
+        "actor": "Rafi",
+        "event": "varnixed",
+        "verb": "varnix",
+        "reason": "The counts describe Rafi. No count is given for Inez."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Liv",
+        "actor": "Omar",
+        "event": "distributed",
+        "verb": "distribute",
+        "reason": "The counts describe Omar. No count is given for Liv."
+      },
+      {
+        "value": 6,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Omar",
+        "actor": "Omar",
+        "event": "distributed",
+        "verb": "distribute",
+        "reason": "The teams received equal shares of the badges."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "group": "owner",
+    "answers": [
+      {
+        "value": 18,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Tess",
+        "actor": "Tess",
+        "event": "zorped",
+        "verb": "zorp",
+        "reason": "Both stretches of beats count toward the total."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Bo",
+        "actor": "Tess",
+        "event": "zorped",
+        "verb": "zorp",
+        "reason": "The counts describe Tess. No count is given for Bo."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "group": "owner",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Corin",
+        "actor": "Vera",
+        "event": "folded",
+        "verb": "fold",
+        "reason": "The counts describe Vera. No count is given for Corin."
+      },
+      {
+        "value": 15,
+        "op": "multiply",
+        "slots": [
+          1,
+          2
+        ],
+        "owner": "Vera",
+        "actor": "Vera",
+        "event": "folded",
+        "verb": "fold",
+        "reason": "Each table used the same number of folded napkins."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "group": "action",
+    "answers": [
+      {
+        "value": 20,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Mina",
+        "actor": "Mina",
+        "event": "watered",
+        "verb": "water",
+        "reason": "The afternoon ferns were additional to the morning group."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Mina",
+        "actor": "Mina",
+        "event": "watered",
+        "verb": "prune",
+        "reason": "The scene does not say how many Mina chose to prune."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "group": "action",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Dax",
+        "actor": "Dax",
+        "event": "weighed",
+        "verb": "scan",
+        "reason": "The scene does not say how many Dax chose to scan."
+      },
+      {
+        "value": 12,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Dax",
+        "actor": "Dax",
+        "event": "weighed",
+        "verb": "weigh",
+        "reason": "Each batch contained an equal share of the parcels."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "group": "action",
+    "answers": [
+      {
+        "value": 18,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": "Jo",
+        "actor": "Jo",
+        "event": "flimped",
+        "verb": "flimp",
+        "reason": "Remove the exceptions from the full set of tokens."
+      },
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Jo",
+        "actor": "Jo",
+        "event": "flimped",
+        "verb": "trade",
+        "reason": "The scene does not say how many Jo chose to trade."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "group": "action",
+    "answers": [
+      {
+        "value": null,
+        "op": "none",
+        "slots": [],
+        "owner": "Anika",
+        "actor": "Anika",
+        "event": "tested",
+        "verb": "label",
+        "reason": "The scene does not say how many Anika chose to label."
+      },
+      {
+        "value": 48,
+        "op": "multiply",
+        "slots": [
+          1,
+          2
+        ],
+        "owner": "Anika",
+        "actor": "Anika",
+        "event": "tested",
+        "verb": "test",
+        "reason": "All sensors on every tray were tested."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "group": "unnamed",
+    "answers": [
+      {
+        "value": 25,
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "dispensed",
+        "verb": "dispense",
+        "reason": "The total covers both periods."
+      },
+      {
+        "value": 11,
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "dispensed",
+        "verb": "dispense",
+        "reason": "The morning excess is the difference between periods."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "group": "unnamed",
+    "answers": [
+      {
+        "value": 9,
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "printed",
+        "verb": "print",
+        "reason": "The Friday cards were split evenly across the Friday runs."
+      },
+      {
+        "value": 57,
+        "op": "add",
+        "slots": [
+          0,
+          2
+        ],
+        "owner": null,
+        "actor": null,
+        "event": "printed",
+        "verb": "print",
+        "reason": "The total includes the cards from both days."
+      }
+    ]
+  }
+]

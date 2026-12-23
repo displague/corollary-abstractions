@@ -145,6 +145,10 @@ def joined(previous, raw):
 
 
 class Attempt(source.Attempt):
+    def request(self, words, start, text):
+        policy = self.policy
+        return roles(words, policy.decisions, start, check=policy.arm != "unbound")
+
     def reply(self, raw):
         previous = self.previous if self.policy.arm != "single" else None
         text, start = joined(previous, raw)
@@ -173,7 +177,7 @@ class Attempt(source.Attempt):
                 return str(result.total), f'I read “{origin}”. '+result.explain(policy.old.index)
             request = dict(people=[], target=[])
         else:
-            request = roles(words, policy.decisions, start, check=policy.arm != "unbound")
+            request = self.request(words, start, text)
             if request is None:
                 return None
         people = [words[i] if i is not None else None for i in request["people"]]

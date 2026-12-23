@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "conversations": [
+      [
+        "With Mona nearby, Caleb polished 17 spoons before lunch and 8 after lunch.",
+        "How many spoons did Caleb polish altogether?"
+      ],
+      [
+        "With Mona nearby, Caleb polished 17 spoons before lunch and 8 after lunch.",
+        "How many spoons did Mona polish altogether?"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "conversations": [
+      [
+        "Iris watched as Omar put 42 buns into 7 baskets, the same number in each.",
+        "How many buns did Iris put in each basket?"
+      ],
+      [
+        "Iris watched as Omar put 42 buns into 7 baskets, the same number in each.",
+        "How many buns did Omar put in each basket?"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "conversations": [
+      [
+        "Jules glorped 9 tiles in each of 6 trays. Ren was at the same bench.",
+        "How many tiles did Ren glorp?"
+      ],
+      [
+        "Jules glorped 9 tiles in each of 6 trays. Ren was at the same bench.",
+        "How many tiles did Jules glorp?"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "conversations": [
+      [
+        "All but 12 of the 46 cups were unpacked by Lana while Alec was in the kitchen.",
+        "How many cups did Lana unpack?"
+      ],
+      [
+        "All but 12 of the 46 cups were unpacked by Lana while Alec was in the kitchen.",
+        "How many cups did Alec unpack?"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "conversations": [
+      [
+        "In a workshop shared with Paz, Ezra flisked 16 badges on Monday and another 21 on Tuesday.",
+        "How many badges did Paz flisk in all?"
+      ],
+      [
+        "In a workshop shared with Paz, Ezra flisked 16 badges on Monday and another 21 on Tuesday.",
+        "How many badges did Ezra flisk in all?"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "conversations": [
+      [
+        "Dara was visiting when Gus stacked 13 bricks on each of 4 pallets.",
+        "How many bricks did Gus stack?"
+      ],
+      [
+        "Dara was visiting when Gus stacked 13 bricks on each of 4 pallets.",
+        "How many bricks did Dara stack?"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "conversations": [
+      [
+        "Lyle sorted 32 letters before breakfast and another 18 by noon.",
+        "How many letters did Lyle sort by noon?"
+      ],
+      [
+        "Lyle sorted 32 letters before breakfast and another 18 by noon.",
+        "How many letters did Lyle mail by noon?"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "conversations": [
+      [
+        "On each of 7 hoops, Rhea draved 5 beads.",
+        "How many beads did Rhea paint?"
+      ],
+      [
+        "On each of 7 hoops, Rhea draved 5 beads.",
+        "How many beads did Rhea drave?"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "conversations": [
+      [
+        "At the fruit stand, Tess washed all but 15 of the 58 pears.",
+        "How many pears did Tess weigh?"
+      ],
+      [
+        "At the fruit stand, Tess washed all but 15 of the 58 pears.",
+        "How many pears did Tess wash?"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "conversations": [
+      [
+        "The 36 tickets were stamped by Ivan in 4 equal batches.",
+        "How many tickets did Ivan stamp per batch?"
+      ],
+      [
+        "The 36 tickets were stamped by Ivan in 4 equal batches.",
+        "How many tickets did Ivan print per batch?"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "conversations": [
+      [
+        "The cart held 38 green bottles and 16 brown bottles.",
+        "How many bottles did the cart hold altogether?"
+      ],
+      [
+        "The cart held 38 green bottles and 16 brown bottles.",
+        "How many more green bottles than brown bottles did the cart hold?"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "conversations": [
+      [
+        "A shop sold 5 bags of rice weighing 7 pounds each and 3 bags of flour.",
+        "How many pounds of rice did the shop sell?"
+      ],
+      [
+        "A shop sold 5 bags of rice weighing 7 pounds each and 3 bags of flour.",
+        "How many bags did the shop sell in all?"
+      ]
+    ]
+  }
+]

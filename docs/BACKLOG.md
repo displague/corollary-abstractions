@@ -5,7 +5,19 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — recover the person without supplying the answer.**
+- **NEXT — keep observations available after an early reply.**
+  [Allowing already answered sources](adr/0136-event-roles.md)
+  recovered three answers and added a wrong number with the
+  revised reader. Separate a user's observation from the
+  assistant's inference. Compare a question with an assertion
+  and test corrections, subject changes, conflicting observations,
+  reset and rejection. Include a matched answerable control so
+  declining every request cannot count as improvement.
+
+- **PARTIAL — recover the person without supplying the answer.**
+  Separate turn tagging found 12/16 earlier person pairs, but
+  could not complete a new owner contrast. Preserve multiple
+  competing events and test selecting the right operands.
   [No complete addresses in 16 named histories](adr/0135-typed-requests.md)
   despite 1,200/1,200 training contrasts. Test a symbolic identity
   baseline, token shape and cross-turn equality against the frozen

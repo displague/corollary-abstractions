@@ -1,0 +1,134 @@
+{
+  "first": {
+    "crossed": {
+      "accepted_without_action_link": 128,
+      "admit": 32,
+      "correct_people": 128,
+      "different": 192,
+      "false_admit": 96,
+      "joint": 0,
+      "named": 256,
+      "query": 256,
+      "same": 64,
+      "sessions": 256,
+      "source": 128,
+      "verbs": 0
+    },
+    "opened": {
+      "accepted_without_action_link": 11,
+      "admit": 11,
+      "correct_people": 14,
+      "different": 4,
+      "false_admit": 0,
+      "invented_person": 8,
+      "named": 16,
+      "query": 16,
+      "same": 12,
+      "sessions": 24,
+      "source": 14,
+      "unnamed": 8
+    },
+    "with_pronoun": {
+      "accepted_without_action_link": 96,
+      "admit": 16,
+      "correct_people": 64,
+      "different": 192,
+      "false_admit": 80,
+      "joint": 0,
+      "named": 256,
+      "query": 256,
+      "same": 64,
+      "sessions": 256,
+      "source": 64,
+      "verbs": 0
+    }
+  },
+  "last": {
+    "crossed": {
+      "accepted_without_action_link": 128,
+      "admit": 32,
+      "correct_people": 128,
+      "different": 192,
+      "false_admit": 96,
+      "joint": 0,
+      "named": 256,
+      "query": 256,
+      "same": 64,
+      "sessions": 256,
+      "source": 128,
+      "verbs": 0
+    },
+    "opened": {
+      "accepted_without_action_link": 9,
+      "admit": 9,
+      "correct_people": 12,
+      "different": 4,
+      "false_admit": 0,
+      "invented_person": 8,
+      "named": 16,
+      "query": 16,
+      "same": 12,
+      "sessions": 24,
+      "source": 12,
+      "unnamed": 8
+    },
+    "with_pronoun": {
+      "accepted_without_action_link": 128,
+      "admit": 32,
+      "correct_people": 128,
+      "different": 192,
+      "false_admit": 96,
+      "joint": 0,
+      "named": 256,
+      "query": 256,
+      "same": 64,
+      "sessions": 256,
+      "source": 128,
+      "verbs": 0
+    }
+  },
+  "refuse": {
+    "crossed": {
+      "accepted_without_action_link": 0,
+      "admit": 0,
+      "correct_people": 0,
+      "different": 192,
+      "false_admit": 0,
+      "joint": 0,
+      "named": 256,
+      "query": 0,
+      "same": 64,
+      "sessions": 256,
+      "source": 0,
+      "verbs": 0
+    },
+    "opened": {
+      "accepted_without_action_link": 0,
+      "admit": 0,
+      "correct_people": 0,
+      "different": 4,
+      "false_admit": 0,
+      "invented_person": 0,
+      "named": 16,
+      "query": 0,
+      "same": 12,
+      "sessions": 24,
+      "source": 0,
+      "unnamed": 8
+    },
+    "with_pronoun": {
+      "accepted_without_action_link": 0,
+      "admit": 0,
+      "correct_people": 0,
+      "different": 192,
+      "false_admit": 0,
+      "joint": 0,
+      "named": 256,
+      "query": 0,
+      "same": 64,
+      "sessions": 256,
+      "source": 0,
+      "verbs": 0
+    }
+  }
+}

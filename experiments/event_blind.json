@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "conversations": [
+      [
+        "At the print shop, Mara stamped 6 sheets before lunch and another 9 after lunch. Ellis kept the radio on.",
+        "How many sheets did Mara stamp in all?"
+      ],
+      [
+        "At the print shop, Mara stamped 6 sheets before lunch and another 9 after lunch. Ellis kept the radio on.",
+        "How many sheets did Ellis stamp in all?"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "conversations": [
+      [
+        "Of his 23 jars, Leo packed all but 8. June was working next door.",
+        "How many jars did June pack?"
+      ],
+      [
+        "Of his 23 jars, Leo packed all but 8. June was working next door.",
+        "How many jars did Leo pack?"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "conversations": [
+      [
+        "We invented a verb for our tile game. While Inez kept score, Rafi varnixed every tile in 4 rows of 7 tiles each.",
+        "How many tiles did Rafi varnix?"
+      ],
+      [
+        "We invented a verb for our tile game. While Inez kept score, Rafi varnixed every tile in 4 rows of 7 tiles each.",
+        "How many tiles did Inez varnix?"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "conversations": [
+      [
+        "All 36 badges were distributed by Omar in equal shares to 6 teams. Liv checked the roster.",
+        "How many badges did Liv distribute per team?"
+      ],
+      [
+        "All 36 badges were distributed by Omar in equal shares to 6 teams. Liv checked the roster.",
+        "How many badges did Omar distribute per team?"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "conversations": [
+      [
+        "We coined a verb for our rhythm game. With Bo keeping time, Tess zorped 13 beats and then 5 more.",
+        "How many beats did Tess zorp altogether?"
+      ],
+      [
+        "We coined a verb for our rhythm game. With Bo keeping time, Tess zorped 13 beats and then 5 more.",
+        "How many beats did Bo zorp altogether?"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "conversations": [
+      [
+        "Corin handled the music. In room 8, Vera folded 5 napkins for each of 3 tables.",
+        "How many napkins did Corin fold in total?"
+      ],
+      [
+        "Corin handled the music. In room 8, Vera folded 5 napkins for each of 3 tables.",
+        "How many napkins did Vera fold in total?"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "conversations": [
+      [
+        "At the nursery, Mina watered 14 ferns before opening and another 6 in the afternoon.",
+        "How many ferns did Mina water that day?"
+      ],
+      [
+        "At the nursery, Mina watered 14 ferns before opening and another 6 in the afternoon.",
+        "How many ferns did Mina prune that day?"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "conversations": [
+      [
+        "On the overnight shift, 48 parcels were weighed by Dax in 4 equal batches.",
+        "How many parcels did Dax scan per batch?"
+      ],
+      [
+        "On the overnight shift, 48 parcels were weighed by Dax in 4 equal batches.",
+        "How many parcels did Dax weigh per batch?"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "conversations": [
+      [
+        "Our game uses made-up verbs. Of the 25 tokens on the board, Jo flimped all but 7.",
+        "How many tokens did Jo flimp?"
+      ],
+      [
+        "Our game uses made-up verbs. Of the 25 tokens on the board, Jo flimped all but 7.",
+        "How many tokens did Jo trade?"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "conversations": [
+      [
+        "In bay 3, Anika tested every sensor on 6 trays, each holding 8 sensors.",
+        "How many sensors did Anika label?"
+      ],
+      [
+        "In bay 3, Anika tested every sensor on 6 trays, each holding 8 sensors.",
+        "How many sensors did Anika test?"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "conversations": [
+      [
+        "A vending machine dispensed 18 drinks in the morning and 7 in the afternoon.",
+        "How many drinks did the machine dispense in all?"
+      ],
+      [
+        "A vending machine dispensed 18 drinks in the morning and 7 in the afternoon.",
+        "How many more drinks did the machine dispense in the morning than in the afternoon?"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "conversations": [
+      [
+        "A small press printed 45 cards in 5 equal runs on Friday and another 12 cards on Saturday.",
+        "How many cards did the press print per run on Friday?"
+      ],
+      [
+        "A small press printed 45 cards in 5 equal runs on Friday and another 12 cards on Saturday.",
+        "How many cards did the press print in all?"
+      ]
+    ]
+  }
+]

@@ -6,6 +6,7 @@ pub mod expression;
 pub mod inventory;
 pub mod participant;
 pub mod quantity;
+pub mod role_features;
 pub mod stance;
 
 const MAX_LITERAL: i64 = 99_999_999;

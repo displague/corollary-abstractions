@@ -65,3 +65,87 @@ but fewer correct numerical answers than Qwen on blind review.
 Keep both reference prompts, a distinct blind reviewer, ordered
 transcripts, response and resource costs, and declines separate.
 No promotion on this experiment alone.
+
+## Before fitting
+
+The first-position control got 14/16 opened pairs and 64/256
+crossed positions. One of the four templates introduced an extra
+capital I before the names. Keep that version, and repeat with
+lowercase we in exactly the same place. Predict 128/256 for
+each positional choice on the version with two capitals, with
+unchanged failure to distinguish actions.
+
+## Before the independent writer
+
+Keep the frozen reader. Use the new person and verb positions
+only at the prior source boundary, after the existing eligibility
+and category votes. The first title control and the three new
+fits replace person addresses at that point. Unchanged spelling
+or a shared EWT train lemma can link predicted actions. Withhold
+if two predicted actions disagree. If one is missing, mark the
+link unchecked and retain other decisions. Also remove just the
+identity comparison, just the action comparison, or just the
+lexicon. Keep all earlier one-turn and two-turn reports.
+Test the full learned path against Torch, the prior arithmetic
+preparation, one shared preparation and explicit tensor types.
+Expect unchanged public answers and evidence, as public requests
+start with empty histories. Predict at least 10% lower total
+time on the 1,750 prompts with shared native preparation than
+with three encodings. Treat any gain over shared Python with
+explicit types as uncertain.
+
+Request six paired actor changes, four action changes and two
+unnamed controls. Use ordinary wording, including invented verbs.
+Require a correct number plus actual refusal on the other side.
+Separately require matching source, both operand positions, both
+verb and person addresses where supplied, and the right person
+or action veto. An unanswered question is insufficient evidence
+that identity was checked. No labels enter Chat. Use both
+reference prompts and retain first replies for blind grading.
+
+## Two interventions after opening the new histories
+
+The preselected joint reader gave no final number. Twelve links
+were ambiguous, three verb pairs disagreed and nine requests
+never reached the new reader. Do not alter that result. Freeze
+two label-free interventions before inspecting their effects.
+
+* Give the source tagger the unique sentence with at least
+  two explicit digit mentions, when there is one. Keep every
+  digit amount in that sentence or use the full statement.
+  Return positions in the original source. Never change the
+  text used for eligibility, lexical lookup or arithmetic.
+* In addition to exact and observed EWT lemma links, allow the
+  existing regular verb inflections from the WordNet adapter
+  between two predicted verbs. Record this weaker basis. Such
+  spelling is a hypothesis, even for a previously unseen word.
+
+Cross both interventions on the frozen joint reader and run
+both on generated-only as a comparison. Expect narrower scope
+to remove at least four ambiguous histories and regular forms to
+recover at least one legitimate link. Expect at least one right
+answer and fewer than six on the now opened 14 questions. Expect
+at least one previously correct answer lost on an older writer.
+Do not count those as fresh. Check fresh actor and verb changes
+in another independent round. Predict at least one supported
+pair and a remaining deficit against numeric Qwen. Retain all
+prior decisions, keys and scoring criteria.
+
+## Opened history control
+
+On the second set ordinary Chat preempted six histories before
+the next turn. Replay both opened sets unchanged except for
+allowing a previously answered message to reach the ordinary
+fallback as a proposed source. Keep the actual first reply,
+ordinary memory and all other priority decisions. No model
+updates. Compare with and without the new role checks. Predict
+at least one more correct numerical answer and at least one
+additional unsupported number for the old reader on the two
+sets together. Predict at least one history will still fail to
+reach the new reader even with this intervention. Count all
+reversals, including any silent change to first replies.
+
+Audit training exposure on both independent writers after
+capture. Predict no verbatim integer-bearing scenes but some
+question encodings shared with the generators, especially under
+case erasure. Test literal and encoded overlap separately.

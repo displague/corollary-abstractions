@@ -1,0 +1,216 @@
+{
+  "arms": {
+    "joint": {
+      "auxiliary": {
+        "disagreement": 8,
+        "name_correct": 1128,
+        "name_f1": 0.7555257870060281,
+        "name_gold": 1486,
+        "name_predicted": 1500,
+        "tokens": 24849,
+        "verb_correct": 1871,
+        "verb_f1": 0.7924608216857264,
+        "verb_gold": 2531,
+        "verb_predicted": 2191
+      },
+      "calls": 4798,
+      "grammatical": {
+        "disagreement": 88,
+        "name_correct": 1007,
+        "name_f1": 0.6367372747391716,
+        "name_gold": 1486,
+        "name_predicted": 1677,
+        "tokens": 24849,
+        "verb_correct": 1515,
+        "verb_f1": 0.7064583819072044,
+        "verb_gold": 2531,
+        "verb_predicted": 1758
+      },
+      "positions": {
+        "crossed": {
+          "accepted_without_action_link": 0,
+          "admit": 36,
+          "correct_people": 144,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 144,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 144,
+          "verbs": 256
+        },
+        "opened": {
+          "accepted_without_action_link": 1,
+          "admit": 4,
+          "correct_people": 12,
+          "different": 4,
+          "false_admit": 0,
+          "invented_person": 3,
+          "named": 16,
+          "query": 16,
+          "same": 12,
+          "sessions": 24,
+          "source": 12,
+          "unnamed": 8
+        },
+        "with_pronoun": {
+          "accepted_without_action_link": 0,
+          "admit": 36,
+          "correct_people": 144,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 144,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 144,
+          "verbs": 256
+        }
+      },
+      "retries": 1
+    },
+    "lower": {
+      "auxiliary": {
+        "disagreement": 32,
+        "name_correct": 354,
+        "name_f1": 0.3559577677224736,
+        "name_gold": 1486,
+        "name_predicted": 503,
+        "tokens": 24849,
+        "verb_correct": 1877,
+        "verb_f1": 0.7889869693148381,
+        "verb_gold": 2531,
+        "verb_predicted": 2227
+      },
+      "calls": 4798,
+      "grammatical": {
+        "disagreement": 140,
+        "name_correct": 385,
+        "name_f1": 0.3434433541480821,
+        "name_gold": 1486,
+        "name_predicted": 756,
+        "tokens": 24849,
+        "verb_correct": 1440,
+        "verb_f1": 0.6827880512091038,
+        "verb_gold": 2531,
+        "verb_predicted": 1687
+      },
+      "positions": {
+        "crossed": {
+          "accepted_without_action_link": 0,
+          "admit": 32,
+          "correct_people": 128,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 128,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 128,
+          "verbs": 192
+        },
+        "opened": {
+          "accepted_without_action_link": 1,
+          "admit": 3,
+          "correct_people": 8,
+          "different": 4,
+          "false_admit": 0,
+          "invented_person": 0,
+          "named": 16,
+          "query": 9,
+          "same": 12,
+          "sessions": 24,
+          "source": 9,
+          "unnamed": 8
+        },
+        "with_pronoun": {
+          "accepted_without_action_link": 0,
+          "admit": 36,
+          "correct_people": 144,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 144,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 144,
+          "verbs": 208
+        }
+      },
+      "retries": 8
+    },
+    "syntax": {
+      "auxiliary": null,
+      "calls": 2935,
+      "grammatical": {
+        "disagreement": 157,
+        "name_correct": 397,
+        "name_f1": 0.2826628693485226,
+        "name_gold": 1486,
+        "name_predicted": 1323,
+        "tokens": 24849,
+        "verb_correct": 90,
+        "verb_f1": 0.06028131279303416,
+        "verb_gold": 2531,
+        "verb_predicted": 455
+      },
+      "positions": {
+        "crossed": {
+          "accepted_without_action_link": 0,
+          "admit": 64,
+          "correct_people": 256,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 256,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 256,
+          "verbs": 256
+        },
+        "opened": {
+          "accepted_without_action_link": 3,
+          "admit": 8,
+          "correct_people": 14,
+          "different": 4,
+          "false_admit": 0,
+          "invented_person": 3,
+          "named": 16,
+          "query": 16,
+          "same": 12,
+          "sessions": 24,
+          "source": 14,
+          "unnamed": 8
+        },
+        "with_pronoun": {
+          "accepted_without_action_link": 0,
+          "admit": 64,
+          "correct_people": 256,
+          "different": 192,
+          "false_admit": 0,
+          "joint": 256,
+          "named": 256,
+          "query": 256,
+          "same": 64,
+          "sessions": 256,
+          "source": 256,
+          "verbs": 256
+        }
+      },
+      "retries": 1
+    }
+  },
+  "dev": 1863,
+  "fits": "7b7e9021eedbfab7472da148a165ee43b9f9f8015e7c894c31bd6f46e98dc3ce",
+  "inputs": {
+    "dev": "ebd876f58675824910a380e1c28145739856a0d595fc44851d577d0e7047f356",
+    "train": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37"
+  },
+  "verb_forms": 4163
+}

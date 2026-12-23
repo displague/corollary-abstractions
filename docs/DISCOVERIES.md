@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A reply can erase a source
+
+[Identical first replies](adr/0136-event-roles.md) with different
+access to the user's observation changed twelve later histories.
+The earlier method gained five answers and five unsupported
+numbers. With person and action checks, three more questions
+were correct and one more wrong. Status **near-miss**. Most
+histories still lacked a usable interpretation.
+
 ## December 23, 2026 UTC — Right amount, wrong owner
 
 [Named inventory contrasts](adr/0135-typed-requests.md) gave

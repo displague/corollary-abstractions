@@ -131,6 +131,16 @@ identified both owner mentions. A guarded Rust panel preserved
 answers and evidence. Cross name, event and question independently
 before considering a replacement.
 
+**PARTIAL — keep the action and the actor together.** Separate
+[event roles](adr/0136-event-roles.md) recovered 12/16 previous
+address pairs. The first fresh writer got no correct answers.
+One unfamiliar verb contrast survived on the next writer after
+allowing regular inflections. Keep the released reader. Test
+whether earlier observations survive premature calculations,
+changes of subject and corrections. Sharing arithmetic features
+in Rust saved over 10% on full public replies versus three
+encodings. Explicitly typed Python was competitive.
+
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
 shortcut. Matching punctuation took the shortcut from 24 complete

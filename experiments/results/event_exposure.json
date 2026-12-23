@@ -1,0 +1,158 @@
+{
+  "joint": {
+    "conflicts": 57,
+    "first": {
+      "identical_pair_inputs": 9,
+      "query": {
+        "distinct": 24,
+        "features": 10,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "second": {
+      "identical_pair_inputs": 10,
+      "query": {
+        "distinct": 24,
+        "features": 10,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "unique": 10426
+  },
+  "lower": {
+    "conflicts": 43,
+    "first": {
+      "identical_pair_inputs": 9,
+      "query": {
+        "distinct": 24,
+        "features": 10,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "second": {
+      "identical_pair_inputs": 10,
+      "query": {
+        "distinct": 24,
+        "features": 10,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "unique": 10506
+  },
+  "syntax": {
+    "conflicts": 0,
+    "first": {
+      "identical_pair_inputs": 10,
+      "query": {
+        "distinct": 24,
+        "features": 9,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "second": {
+      "identical_pair_inputs": 10,
+      "query": {
+        "distinct": 24,
+        "features": 10,
+        "seen": 12,
+        "total": 24,
+        "verbatim": 0
+      },
+      "scoped_source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      },
+      "source": {
+        "distinct": 12,
+        "features": 12,
+        "seen": 0,
+        "total": 24,
+        "verbatim": 0
+      }
+    },
+    "unique": 259
+  }
+}
