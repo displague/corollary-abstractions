@@ -142,6 +142,16 @@ pub(crate) fn direction<const I: usize, const T: usize>(
     gru_direction::<H, GATES, 48, I, T>(weights, inputs, hidden, reverse)
 }
 
+// Only choice discards the entire padded suffix of the forward states.
+pub(crate) fn forward_prefix<const I: usize, const T: usize>(
+    weights: &mut Cursor<'_>,
+    inputs: &[[f32; I]; T],
+    hidden: &mut [[f32; 48]; T],
+    active: usize,
+) -> Option<()> {
+    gru_steps::<H, GATES, 48, I, T>(weights, inputs, hidden, false, active)
+}
+
 // N hidden units, three projected gates, two concatenated directions.
 pub(crate) fn gru_direction<
     const N: usize,
@@ -155,7 +165,20 @@ pub(crate) fn gru_direction<
     hidden: &mut [[f32; D]; T],
     reverse: bool,
 ) -> Option<()> {
+    gru_steps::<N, G, D, I, T>(weights, inputs, hidden, reverse, T)
+}
+
+fn gru_steps<const N: usize, const G: usize, const D: usize, const I: usize, const T: usize>(
+    weights: &mut Cursor<'_>,
+    inputs: &[[f32; I]; T],
+    hidden: &mut [[f32; D]; T],
+    reverse: bool,
+    steps: usize,
+) -> Option<()> {
     const { assert!(G == 3 * N && D == 2 * N) };
+    if steps > T || (reverse && steps != T) {
+        return None;
+    }
     let wi = pack(weights.matrix::<I, G>()?);
     let wh = pack(weights.matrix::<N, G>()?);
     let bi = weights.vector()?;
@@ -163,7 +186,7 @@ pub(crate) fn gru_direction<
     let mut state = [0.; N];
     let offset = if reverse { N } else { 0 };
     // The backward GRU must see all padding before the last actual word.
-    for t in 0..T {
+    for t in 0..steps {
         let p = if reverse { T - 1 - t } else { t };
         let x = project(&wi, &inputs[p], bi);
         let h = project(&wh, &state, bh);
@@ -321,6 +344,22 @@ mod tests {
         assert_eq!(result.scores[0], expected);
         assert_eq!(result.scores[1][0], 8.);
         assert_eq!(result.scores[2][0], 0.);
+    }
+
+    #[test]
+    fn forward_prefix_leaves_the_suffix_and_reverse_half_untouched() {
+        let mut params = [0.; GATES * (18 + H + 2)];
+        params[params.len() - H] = 2.;
+        let inputs = [[0.; 18]; 32];
+        let mut hidden = [[MASKED; 48]; 32];
+        let mut cursor = Cursor(&params);
+        forward_prefix(&mut cursor, &inputs, &mut hidden, 7).unwrap();
+        assert!(cursor.0.is_empty());
+        for row in &hidden[..7] {
+            assert!(row[0] > 0.);
+            assert_eq!(row[H..], [MASKED; H]);
+        }
+        assert_eq!(hidden[7..], [[MASKED; 48]; 25]);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 //! A frozen sentence reader and a guarded vote over three such readers.
 //! Python retains tokenization and interpretation of the selected roles.
 
-use crate::quantity::{Cursor, direction};
+use crate::quantity::{Cursor, direction, forward_prefix};
 
 const WIDTH: usize = 32;
 const VOCAB: usize = 158;
@@ -41,22 +41,31 @@ pub struct Scores {
     pointers: [[f32; 4]; WIDTH],
 }
 
-fn forward(weights: &[f32; MODEL], input: &Input) -> Option<Scores> {
-    let n = input.active()?;
-    if !weights.iter().all(|v| v.abs() <= 64.) {
-        return None;
-    }
-    let mut w = Cursor(weights);
+fn embed(w: &mut Cursor<'_>, input: &Input) -> Option<[[f32; 18]; WIDTH]> {
     let words = w.matrix::<16, VOCAB>()?;
     let mut data = [[0.; 18]; WIDTH];
     for (i, row) in data.iter_mut().enumerate() {
         row[..16].copy_from_slice(&words[input.ids[i] as usize]);
         row[16..].copy_from_slice(&input.flags[i].map(f32::from));
     }
-    let mut hidden = [[0.; 48]; WIDTH];
-    direction(&mut w, &data, &mut hidden, false)?;
-    direction(&mut w, &data, &mut hidden, true)?;
+    Some(data)
+}
 
+fn forward(weights: &[f32; MODEL], input: &Input) -> Option<Scores> {
+    let n = input.active()?;
+    if !weights.iter().all(|v| v.abs() <= 64.) {
+        return None;
+    }
+    let mut w = Cursor(weights);
+    let data = embed(&mut w, input)?;
+    let mut hidden = [[0.; 48]; WIDTH];
+    // Only the backward states at active positions depend on later padding.
+    forward_prefix(&mut w, &data, &mut hidden, n)?;
+    direction(&mut w, &data, &mut hidden, true)?;
+    readout(w, &hidden, n)
+}
+
+fn readout(mut w: Cursor<'_>, hidden: &[[f32; 48]; WIDTH], n: usize) -> Option<Scores> {
     let intent = w.layer::<96, 5>()?;
     let pointer = w.layer::<48, 4>()?;
     let mut pointers = [[MASK; 4]; WIDTH];
@@ -194,6 +203,36 @@ mod tests {
     }
 
     #[test]
+    fn forward_prefix_preserves_every_raw_score() {
+        // Dense weights include a nonzero padding embedding and recurrent biases.
+        let weights = std::array::from_fn(|i| ((i * 73 + i / 17) % 251) as f32 / 512. - 0.24);
+        for n in 2..=WIDTH {
+            let mut input = sentence();
+            for i in 1..n {
+                input.ids[i] = (4 + (i * 29) % (VOCAB - 4)) as u8;
+                input.flags[i] = [(i % 2) as u8, (i % 3 == 0) as u8];
+            }
+            let mut w = Cursor(&weights);
+            let data = embed(&mut w, &input).unwrap();
+            let mut hidden = [[0.; 48]; WIDTH];
+            for reverse in [false, true] {
+                direction(&mut w, &data, &mut hidden, reverse).unwrap();
+            }
+            let full = readout(w, &hidden, n).unwrap();
+            let trimmed = corollary_choice_v1(Some(&weights), Some(&input));
+            assert_eq!(trimmed.status, 0);
+            assert_ne!(full.pointers[0], full.pointers[n - 1]);
+            assert_eq!(
+                trimmed.intents.map(f32::to_bits),
+                full.intents.map(f32::to_bits)
+            );
+            for (actual, expected) in trimmed.pointers.iter().zip(full.pointers) {
+                assert_eq!(actual.map(f32::to_bits), expected.map(f32::to_bits));
+            }
+        }
+    }
+
+    #[test]
     fn guards_scores_and_splits_each_decision_independently() {
         assert_eq!(
             majority([0, 0, 1, 2, 0], [0, 1, 2, 3, 1], [1, 1, 1, 4, 2]),
@@ -246,7 +285,10 @@ mod tests {
         assert_ne!(corollary_choice_vote_v1(Some(&models), None).status, 0);
         let mut bad = sentence();
         bad.ids[3] = 1;
-        assert_ne!(corollary_choice_vote_v1(Some(&models), Some(&bad)).status, 0);
+        assert_ne!(
+            corollary_choice_vote_v1(Some(&models), Some(&bad)).status,
+            0
+        );
         // Two safe majorities must not hide one unsafe third reader.
         models[1] = models[0];
         for value in [0., 1e-4, f32::NAN, f32::INFINITY, 65.] {

@@ -1,0 +1,61 @@
+{
+  "evidence": {
+    "bytes": 29373120,
+    "columns": 4371,
+    "frequency_sha256": "50fa73507141f751d1e069ed653ee4702bbd4f7006fd626970bdb99315d2b1f1",
+    "nonzero": 18601,
+    "normalized_sha256": "e63fe58b080d6df503d2077a13619dd4d4c0649311fccd14858954ae782106ba",
+    "predictions_sha256": "a2e15359f272e266d3855300076ae44e6b80bee2c3162c8f236764a1033a844a",
+    "rows": 840,
+    "weights_sha256": "d6c17ade928dc8fb312fc188593dbd77e9309cd6912f20395e47cfb7f977e70e"
+  },
+  "inputs": "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376",
+  "median_ms": {
+    "legacy": 338.2821,
+    "scatter": 128.5114
+  },
+  "messages": 512,
+  "prediction": true,
+  "python": "3.13.12",
+  "reduction": 0.620106,
+  "sessions": 128,
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "trials": [
+    {
+      "first": "legacy",
+      "ns": {
+        "legacy": 362957800,
+        "scatter": 131672300
+      }
+    },
+    {
+      "first": "scatter",
+      "ns": {
+        "legacy": 344782500,
+        "scatter": 138839300
+      }
+    },
+    {
+      "first": "legacy",
+      "ns": {
+        "legacy": 338282100,
+        "scatter": 128511400
+      }
+    },
+    {
+      "first": "scatter",
+      "ns": {
+        "legacy": 335980500,
+        "scatter": 126410300
+      }
+    },
+    {
+      "first": "legacy",
+      "ns": {
+        "legacy": 337297900,
+        "scatter": 126734000
+      }
+    }
+  ]
+}

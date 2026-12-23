@@ -138,20 +138,35 @@ def features(tokens):
     return commitment.terms(["[MASK]" if t.isdecimal() else t.casefold() for t in tokens])
 
 
+def _sparse_matrix(rows, vocab):
+    """Each Counter has already summed repeated words and bigrams at a unique address."""
+    columns = {term: i for i, term in enumerate(vocab)}
+    width = len(vocab)
+    x = torch.zeros((len(rows), width), dtype=torch.float64)
+    offsets, values = [], []
+    for i, counts in enumerate(rows):
+        for term, count in counts.items():
+            if count:
+                offsets.append(i * width + columns[term])
+                values.append(count)
+    if offsets:
+        x.view(-1).scatter_(0, torch.tensor(offsets, dtype=torch.long), torch.tensor(values, dtype=x.dtype))
+    return normalize(x, dim=1)
+
+
 class Sparse:
     """External word and bigram statistics, fit once. No names or counts as labels."""
     kinds = ("now", "limit", "ask_now", "ask_limit", "other")
     acts = ("assert", "unconfirmed", "edit")
 
-    def __init__(self):
+    def __init__(self, *, _matrix=_sparse_matrix):
         rows = list(fit.examples())
         # Remove variable content in the frames, keep numerical position.
         texts = [re.sub(r"\{\w+\}", "", row.text.replace("{n}", "0")) for row in rows]
         features_by_row = [features(learn.tokenize(t)) for t in texts]
         self.frequency = Counter(t for counts in features_by_row for t in counts)
         vocab = sorted(self.frequency)
-        x = normalize(torch.tensor([[d.get(t, 0) for t in vocab] for d in features_by_row],
-                                   dtype=torch.float64), dim=1)
+        x = _matrix(features_by_row, vocab)
 
         def ridge(labels, classes):
             valid = [i for i, v in enumerate(labels) if v is not None]
