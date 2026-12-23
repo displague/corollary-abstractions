@@ -19,9 +19,6 @@ pub struct Opening {
     pub request: Span,
     pub amounts: Vec<(Span, u64)>,
     pub target: usize,
-    pub nominal: bool,
-    /// Frozen request-head logits (17, 43, 89). One training lineage.
-    pub scores: [i16; 3],
     /// Factor indices in ascending order and a divisor index (-1 for none).
     pub layouts: Vec<[i32; 3]>,
 }
@@ -79,8 +76,7 @@ impl Opening {
         {
             return None;
         }
-        let request = words[2].span;
-        let nominal = nominal(&words[2..], r, lex, &mut Witnesses::default()).is_some();
+        let request = nominal(&words[2..], r, lex, &mut Witnesses::default())?;
         let mut matches = indices.iter().enumerate().filter_map(|(slot, &i)| {
             let unit = tokens.get(i + 1)?;
             (unit.key == words[2].key && unit.span != request).then_some(slot)
@@ -138,11 +134,7 @@ impl Opening {
         if layouts.is_empty() {
             return None;
         }
-        let keys = tokens.iter().map(|t| t.key.as_str()).collect::<Vec<_>>();
-        let scores = r.cues.reader.scores(&keys, at + 2);
         Some(Self {
-            nominal,
-            scores,
             request,
             amounts,
             target,
@@ -166,14 +158,8 @@ impl Delivery {
     pub fn reply(&self) -> &Reply {
         &self.reply
     }
-    /// Retain the unfiltered proposal for differential replay. A client
-    /// must use opening() to obtain an eligible legacy calculation.
-    pub fn proposal(&self) -> Option<&Opening> {
-        self.opening.as_ref()
-    }
     pub fn opening(&self) -> Option<&Opening> {
-        self.proposal()
-            .filter(|p| p.nominal || p.scores.iter().filter(|&&s| s > 0).count() >= 2)
+        self.opening.as_ref()
     }
     pub fn prompt(&self) -> Prompt {
         self.prompt
@@ -212,7 +198,8 @@ impl Delivery {
         format!(
             r#"{{"prompt":"{}","opening":{},"text":{},"http":{}}}"#,
             action,
-            self.opening()
+            self.opening
+                .as_ref()
                 .map_or_else(|| "[]".to_owned(), Opening::wire),
             self.reply.quoted_text(),
             self.http_extension()

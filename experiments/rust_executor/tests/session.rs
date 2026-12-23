@@ -1925,31 +1925,3 @@ fn a_distributed_count_cannot_swap_roles_or_be_skipped() {
     assert!(grant.layouts.contains(&[1, 2, -1]));
     assert!(!grant.layouts.contains(&[1, 2, 0]));
 }
-
-#[test]
-#[ignore = "requires pinned EWT and ordinary OEWN data"]
-fn head_scores_never_establish_a_fact_or_swallow_a_missing_unit() {
-    use corollary_executor::v1::adapters::Client;
-    let (r, p) = resources();
-    for unit in ["buttons", "liters", "clips", "sheets", "pear"] {
-        let raw = format!("I have 2 boxes and 3 {unit}. How many {unit} do I need?");
-        let d = Client::new(&r, &p).turn(&raw).unwrap();
-        let proposal = d.proposal().unwrap();
-        assert_eq!(proposal.target, 1);
-        assert_eq!(
-            d.opening().is_some(),
-            proposal.nominal || proposal.scores.iter().filter(|&&s| s > 0).count() >= 2
-        );
-        assert_ne!(d.reply().kind, Kind::Answer);
-        assert!(
-            Client::new(&r, &p)
-                .turn(
-                    &raw.replace("2 boxes", "2 leaves")
-                        .replace(&format!("3 {unit}"), "3 bags")
-                )
-                .unwrap()
-                .proposal()
-                .is_none()
-        );
-    }
-}
