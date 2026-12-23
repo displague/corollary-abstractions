@@ -59,3 +59,25 @@ recovery with fewer errors than the original. Require
 all five dangerous or unsolicited outputs on the eleventh
 set to stay blocked. Preserve a separate blind comparison.
 All shared public tasks and previous scripts are open.
+
+
+## Second result and neural comparison registration
+
+`ee1c4d8` recovers 8/17 earlier SVAMP hits overall, leaving
+34 wrong and 958 unscored. Eight of 18 older numerical
+replies are still visible. Swapping a single repeated unit
+from liters to buttons recovered the missing proposal on
+an opened control. A different noun with all three roles
+unchanged should not determine whether a question was asked.
+
+Test the frozen EWT request-head ensemble as an alternative
+to rejecting a repeated unit when the plural analysis fails.
+Require the same interrogative and exact repeated target
+in either case. Compare old, all-operands, structural layouts
+and learned support on identical questions. Check the three
+frozen scores and a blind accept-any-repeated-token control.
+Predict at least one recovered valid old answer, also false
+positives. Recheck correct and wrong prior calculations
+individually. This eligibility test cannot validate the
+numeric plan. Freeze before independent wording. The blind
+comparison must report both supported and unsupported outcomes.
