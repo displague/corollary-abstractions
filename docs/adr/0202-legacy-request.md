@@ -221,3 +221,31 @@ shared rate and corrected rate before the first veto, with
 a distributive binding that distinguishes the actual unit
 from another compatible count. Preserve the paintbrush and
 different-tray counterexamples. Do not tune on the fresh score.
+
+### After opening the key
+
+A registered follow-up prediction failed on rebuilt main
+`4a4e06e`. Changing only initial case of the question and the
+period and final question mark in a two-by-two comparison
+never restored 54 tarts. No form restored the correction to 63
+or multiplied the competing inventory reports.
+
+On the bakery question, the frozen `89c12a8` proposal is absent
+without either boundary signal. With either, its three head
+scores are positive (5016, 8141, 4049) and the categorical
+nominal still fails. With both signals, replace the output
+noun throughout the two turns. Buttons, labels, eggs, books
+and cakes all receive an eligible opening on main. Only the
+first four produce 54. All six histories defer in Rust and
+all six miss 63 even at the prompt. Thus the boundary,
+nominal evidence and remaining specialist selection each
+deserve a separate test. This intervention is open diagnosis.
+
+Rebuilt main reproduced all 2,054 prompt replies from the
+layout replay and all 12 vetoes in the overlapping five
+panels. An additional 201-turn check of selected native
+histories reproduced 77 answers, 32 questions, 61 observations
+and 31 deferrals across the prompt, direct Rust and both live
+HTTP endpoints. Evidence and next turns matched the tested
+build. This subset deliberately checks retention and cannot
+measure fresh coverage.
