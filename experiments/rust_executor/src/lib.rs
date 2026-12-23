@@ -6,6 +6,7 @@ pub mod expression;
 pub mod inventory;
 pub mod observation;
 pub mod participant;
+pub mod plans;
 pub mod portion;
 pub mod quantity;
 pub mod ratio;

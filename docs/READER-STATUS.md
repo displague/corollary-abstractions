@@ -196,10 +196,15 @@ The [ratio experiment](adr/0145-legal-roles.md) reuses the
 frozen quantity model. Rust reduced its extra work but the
 reader still missed every rate with the divisor first.
 
-## Reproduce the 253 post-freeze weights
+The [joint arithmetic reader](../experiments/PLANS.md)
+gave 15/36 single answers and no correct continuations on an
+opened repeat. Guarded Rust reduced warm replay time by 38%.
+The candidate lost 23 public answers and remains experimental.
 
-All twenty-two sets reproduced byte for byte. The 15,489,312
-bytes exclude encoder downloads, reference weights and source datasets.
+## Reproduce the 259 post-freeze weights
+
+The twenty-three sets total 16,634,028 bytes. The size
+excludes encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
 | Set | Files | Bytes | Rebuild and verification |
@@ -226,6 +231,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Current numerical request | 9 | 599,058 | [Ordered, sorted and generated labels](../experiments/ASKING.md#cost-and-reproduction) |
 | Personal shares | 6 | 654,732 | [Three ordered and three pronoun-masked fits](../experiments/PORTIONS.md#cost-and-reproduction) |
 | Question roles | 6 | 685,452 | [Three ordered and three pronoun-masked fits](../experiments/QUERIES.md#cost-and-reproduction) |
+| Complete arithmetic plans | 6 | 1,144,716 | [Generated and mixed fits](../experiments/PLANS.md#reproduction) |
 
 ### First 21 weights
 

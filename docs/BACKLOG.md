@@ -5,7 +5,22 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — learn to select the operation and literal addresses together.**
+- **NEXT — bind both people across longer assignment clauses.**
+  The [allocation intervention](../experiments/PLANS.md)
+  recovered six of eight personal answers by supplying only
+  the recorded split. Train on disjoint actions, interrupted
+  clauses, implicit units and mention order. Cross the same
+  split with both question owners, reversed amounts, genuine
+  edits and unknown third parties. Check the whole, both
+  stored amounts and their exact mentions before the question.
+  Require fresh blinded results and repeat public retention.
+
+- **PARTIAL — learn to select the operation and literal addresses together.**
+  [Joint voting](adr/0147-joint-plans.md) raised singles
+  from 10 to 15 of 36 on the opened test but lost 23 public
+  answers. Independent noun annotations found 30 inaccurate
+  glosses. Evaluate noun supervision separately from exact
+  word links and avoid overclaiming controlled template scores.
   On [fresh questions](adr/0145-legal-roles.md) none of eight
   rates with the divisor first succeeded. A majority ranked
   seven correctly given the operation. Train with competing

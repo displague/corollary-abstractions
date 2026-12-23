@@ -1,0 +1,172 @@
+{
+  "defects": [
+    [
+      3,
+      [
+        0
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      12,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      15,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      17,
+      [
+        2
+      ]
+    ],
+    [
+      18,
+      [
+        0
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      21,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      22,
+      [
+        2
+      ]
+    ],
+    [
+      23,
+      [
+        2
+      ]
+    ],
+    [
+      25,
+      [
+        2
+      ]
+    ],
+    [
+      30,
+      [
+        2
+      ]
+    ],
+    [
+      33,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      42,
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      44,
+      [
+        2
+      ]
+    ],
+    [
+      45,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      46,
+      [
+        2
+      ]
+    ],
+    [
+      48,
+      [
+        2
+      ]
+    ],
+    [
+      57,
+      [
+        1
+      ]
+    ]
+  ],
+  "heads": "eb178ad23a31496b35f888e10e8498c50bf1517f01b97c8abfd2604c4f444e06",
+  "inputs": 52,
+  "opening_overlap": {
+    "generated": {
+      "distinct": 52,
+      "echoes": 0
+    },
+    "mixed": {
+      "distinct": 52,
+      "echoes": 0
+    }
+  },
+  "states": {
+    "bound": 13,
+    "opening_changed": 0,
+    "opening_reader": 3,
+    "opening_supplied": 3,
+    "single_changed": 6,
+    "single_reader": 16,
+    "single_supplied": 14,
+    "wrong_output": 2,
+    "wrong_source": 0
+  },
+  "tables": {
+    "links": {
+      "right": 7780,
+      "seen": 8246,
+      "writer_right": 0,
+      "writer_seen": 0
+    },
+    "positions": {
+      "right": 5838,
+      "seen": 8256,
+      "writer_right": 0,
+      "writer_seen": 0
+    }
+  },
+  "wrong_glosses": 30
+}

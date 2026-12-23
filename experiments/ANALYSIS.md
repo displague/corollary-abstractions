@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[Joint plans](PLANS.md) got 15/36 single answers on the
+corrected, opened replay. Generated training tied the mixed
+condition. Public retention fell from 851 to 828/1,750.
+Rust reduced median time for 64 histories by 38.4% without
+changing answers. None of 12 answerable continuations
+succeeded. A supplied opening and two correct shares let the
+unchanged question reader and executor answer all eight
+personal questions.
+
 [Rate wording](../docs/adr/0146-rate-styles.md) exposed a
 large generalization gap. Fresh generated programs stayed
 at 541/541 when words following numbers were hidden. On

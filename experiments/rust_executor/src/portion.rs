@@ -6,14 +6,15 @@ use crate::quantity::Cursor;
 
 const WIDTH: usize = 40;
 const EMBED: usize = 24;
-const H: usize = 40;
+pub(crate) const H: usize = 40;
 const TAPS: usize = 5;
 const ACTIONS: usize = 7;
 const LINKS: usize = 4;
-const MAX_ROWS: usize = 8192;
-const FIXED: usize = ((EMBED + 2 * H) * TAPS + 3) * H + (ACTIONS + LINKS) * (H + 1);
+pub(crate) const MAX_ROWS: usize = 8192;
+pub(crate) const ENCODER_WEIGHTS: usize = ((EMBED + 2 * H) * TAPS + 3) * H;
+const FIXED: usize = ENCODER_WEIGHTS + (ACTIONS + LINKS) * (H + 1);
 
-type Map = [[f32; H]; WIDTH];
+type Map<const W: usize> = [[f32; H]; W];
 
 #[repr(C)]
 pub struct PortionScores {
@@ -30,17 +31,17 @@ const INVALID: PortionScores = PortionScores {
 
 // Each kernel row updates all output channels in parallel, while each
 // channel still sums in input/tap order. Never propagate a padded bias.
-fn convolve<const I: usize, const D: usize>(
+fn convolve<const I: usize, const D: usize, const W: usize>(
     w: &mut Cursor<'_>,
     input: &[[f32; I]],
-    residual: Option<&Map>,
-) -> Option<Map> {
+    residual: Option<&Map<W>>,
+) -> Option<Map<W>> {
     let (weights, rest) = w.0.split_at_checked(I * TAPS * H)?;
     let (bias, rest) = rest.split_first_chunk::<H>()?;
     w.0 = rest;
     let channels = weights.as_chunks::<H>().0.as_chunks::<TAPS>().0;
-    let mut result = [[0.; H]; WIDTH];
-    for (t, row) in result[..input.len()].iter_mut().enumerate() {
+    let mut result = [[0.; H]; W];
+    for (t, row) in result.get_mut(..input.len())?.iter_mut().enumerate() {
         let window: [_; TAPS] = std::array::from_fn(|tap| {
             input
                 .get((t + tap * D).wrapping_sub(2 * D))
@@ -65,6 +66,14 @@ fn convolve<const I: usize, const D: usize>(
     Some(result)
 }
 
+// Both readers use the same 24-channel input and masked residual stack.
+pub(crate) fn encode<const W: usize>(w: &mut Cursor<'_>, input: &[[f32; EMBED]]) -> Option<Map<W>> {
+    let n = input.len();
+    let local = convolve::<EMBED, 1, W>(w, input, None)?;
+    let near = convolve::<H, 1, W>(w, &local[..n], Some(&local))?;
+    convolve::<H, 2, W>(w, &near[..n], Some(&near))
+}
+
 fn forward(weights: &[f32], ids: &[u32; WIDTH]) -> Option<PortionScores> {
     let (embedding, parameters) = weights.split_at(weights.len() - FIXED);
     let words = embedding.as_chunks::<EMBED>().0;
@@ -82,9 +91,7 @@ fn forward(weights: &[f32], ids: &[u32; WIDTH]) -> Option<PortionScores> {
         return None;
     }
     let mut w = Cursor(parameters);
-    let local = convolve::<EMBED, 1>(&mut w, &input[..n], None)?;
-    let near = convolve::<H, 1>(&mut w, &local[..n], Some(&local))?;
-    let far = convolve::<H, 2>(&mut w, &near[..n], Some(&near))?;
+    let far = encode::<WIDTH>(&mut w, &input[..n])?;
     let action_head = w.layer::<H, ACTIONS>()?;
     let link_head = w.layer::<H, LINKS>()?;
     // Masked positions have zero hidden states but retain the role bias.

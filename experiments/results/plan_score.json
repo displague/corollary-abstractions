@@ -1,0 +1,3914 @@
+{
+  "earlier": {
+    "base": {
+      "legal": "!?-++-+??++?..-+-??+-?+-?-.+??!++---?.--?!!??+--",
+      "opened": {
+        "allocations": {
+          "damage": 32,
+          "right": 0
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 4,
+          "right": 0,
+          "unanswered": 4
+        }
+      },
+      "previous": "-?--?--???-?--?-??-?-?????+?....",
+      "query": "....???????...????.???..????.?.??.?.?..?.????-??.?.????..-??..???."
+    },
+    "generated": {
+      "legal": ".?-++--++++-!.?+++-++++?+-!+?-.+?+++?.???.!-+?++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "previous": "++?++-++++-++?++-+-+?+?+----.!..",
+      "query": "!!..?????++.!.???+!+++!.--++.+!??.?.?!!-!???-?+?.?.??+?!!?++.!+??!"
+    },
+    "ordered": {
+      "legal": ".?+++---+++?!.?+++-++++-+-.+??!+-+++?.???!.-++++",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "previous": "++?++-++++-++?++-+-+?+?+----.!..",
+      "query": "!!..?????++.!.???+!+++!.--++.+!??.?.?!!-!???-?+?.?.??+?!!?++.!+??!"
+    },
+    "plain": {
+      "legal": ".+-++????+??.!?+???+??+???.+??.+?????.???..??+??",
+      "opened": {
+        "allocations": {
+          "damage": 8,
+          "right": 0,
+          "unanswered": 24
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 2,
+          "right": 0,
+          "unanswered": 6
+        }
+      },
+      "previous": "????????????????????????????....",
+      "query": "....???????...????.???..????.?.??.?.?..?.???????.?.????..???..???."
+    },
+    "previous": {
+      "legal": "!?-++-+??++?..-+-??+-?+-?-.+??!++---?.--?!!??+--",
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "previous": "++?++-++++-++?++-+-+?+?+----.!..",
+      "query": "!!..?????++.!.???+!+++!.--++.+!??.?.?!!-!???-?+?.?.??+?!!?++.!+??!"
+    }
+  },
+  "fit": "d844242c112ec0bd9bcebbbcbf990a7d3a55cb5c469970aa779dd2ffda48a3e0",
+  "gpu_peak_allocated": 3154018816,
+  "inputs": "45558a115b153849a485a590b16dab769d079cb6c32aaf218f57276394e25896",
+  "keys": "4618de4c232b851a2b9cf75b6f0e4260e82caf9f7943684abe3561b7bafad731",
+  "methods": {
+    "base": {
+      "median_ms": 1.5293,
+      "p95_ms": 2.8369,
+      "provenance": {
+        "arguments": 0,
+        "attempted": 0,
+        "four_exact_plans": 0,
+        "full": 0,
+        "opening": 0,
+        "operation": 0,
+        "rate_full": 0,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!?--.+!-?!+??+---.?-!?!?---++!-!-!-?!++?.+?-?+?+---.---.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 1,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 3,
+          "wrong": 9
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 5,
+              "wrong": 5
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 10,
+          "three": 1,
+          "unanswered": 12,
+          "wrong": 14
+        }
+      },
+      "strict": {
+        "codes": "!?--.+!-?!+??+---.?-!?!?---++!-!-!-?!++?.+?-?+?+---.---.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 1,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 3,
+          "wrong": 9
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 5,
+              "wrong": 5
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 10,
+          "three": 1,
+          "unanswered": 12,
+          "wrong": 14
+        }
+      },
+      "total_ms": 105.6496
+    },
+    "generated": {
+      "median_ms": 1.33285,
+      "p95_ms": 3.6508,
+      "provenance": {
+        "arguments": 15,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 15,
+        "opening": 4,
+        "operation": 16,
+        "rate_full": 10,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!++?.?.++.-+++?+?!??.-.--+?++!?.?!++.?-?!?+??+?????.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 5,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 5,
+              "quiet": 7,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 10,
+              "unanswered": 2,
+              "wrong": 0
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            }
+          },
+          "quiet": 7,
+          "right": 15,
+          "three": 0,
+          "unanswered": 16,
+          "wrong": 5
+        }
+      },
+      "strict": {
+        "codes": "!++?.?.++.-+++?+?!??.-.--+?++!?.?!++.?-?!?+??+?????.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 5,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 5,
+              "quiet": 7,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 10,
+              "unanswered": 2,
+              "wrong": 0
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            }
+          },
+          "quiet": 7,
+          "right": 15,
+          "three": 0,
+          "unanswered": 16,
+          "wrong": 5
+        }
+      },
+      "total_ms": 110.1881
+    },
+    "generated-11": {
+      "median_ms": 0.70905,
+      "p95_ms": 2.9856,
+      "provenance": {
+        "arguments": 13,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 13,
+        "opening": 4,
+        "operation": 19,
+        "rate_full": 8,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!-+-!?!++!-+-+-+-!?-!-!+-++++!-!-!-+!---!?+-----???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 0,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 8,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            }
+          },
+          "quiet": 0,
+          "right": 13,
+          "three": 0,
+          "unanswered": 3,
+          "wrong": 20
+        }
+      },
+      "strict": {
+        "codes": "!-+-!?!++!-+-+-+-!?-!-!+-++++!-!-!-+!---!?+-----???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 0,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 8,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            }
+          },
+          "quiet": 0,
+          "right": 13,
+          "three": 0,
+          "unanswered": 3,
+          "wrong": 20
+        }
+      },
+      "total_ms": 72.4222
+    },
+    "generated-23": {
+      "median_ms": 0.71265,
+      "p95_ms": 2.9786,
+      "provenance": {
+        "arguments": 14,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 14,
+        "opening": 3,
+        "operation": 14,
+        "rate_full": 9,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!+--!+!++!-+++-+-!?-!-!--?--+!-!-!++!---!-+--+-+???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 0,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 9,
+              "unanswered": 1,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            }
+          },
+          "quiet": 0,
+          "right": 14,
+          "three": 0,
+          "unanswered": 2,
+          "wrong": 20
+        }
+      },
+      "strict": {
+        "codes": "!+--!+!++!-+++-+-!?-!-!--?--+!-!-!++!---!-+--+-+???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 0,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 9,
+              "unanswered": 1,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            }
+          },
+          "quiet": 0,
+          "right": 14,
+          "three": 0,
+          "unanswered": 2,
+          "wrong": 20
+        }
+      },
+      "total_ms": 72.4091
+    },
+    "generated-47": {
+      "median_ms": 0.7055,
+      "p95_ms": 2.9896,
+      "provenance": {
+        "arguments": 17,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 17,
+        "opening": 4,
+        "operation": 20,
+        "rate_full": 10,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!+++!-.++!-+++-+-!?-!-!--+-++!-!?!++!---!?+-?+--???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 11,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 4
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 11,
+              "quiet": 1,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 10,
+              "unanswered": 1,
+              "wrong": 1
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            }
+          },
+          "quiet": 1,
+          "right": 16,
+          "three": 0,
+          "unanswered": 4,
+          "wrong": 16
+        }
+      },
+      "strict": {
+        "codes": "!+++!-.++!-+++-+-!?-!-!--+-++!-!?!++!---!?+-?+--???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 11,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 4
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 11,
+              "quiet": 1,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 10,
+              "unanswered": 1,
+              "wrong": 1
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            }
+          },
+          "quiet": 1,
+          "right": 16,
+          "three": 0,
+          "unanswered": 4,
+          "wrong": 16
+        }
+      },
+      "total_ms": 72.7995
+    },
+    "hidden": {
+      "median_ms": 1.2370999999999999,
+      "p95_ms": 3.5784,
+      "provenance": {
+        "arguments": 11,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 11,
+        "opening": 3,
+        "operation": 13,
+        "rate_full": 7,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 1
+      },
+      "reviewed": {
+        "codes": "!-??!?!++!-+-+?+-!?-!-!?--?-+.+.-.?+!---!?+?-++-???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 4
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 2,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 3,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 2,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 11,
+          "three": 1,
+          "unanswered": 10,
+          "wrong": 15
+        }
+      },
+      "strict": {
+        "codes": "!-??!?!++!-+-+?+-!?-!-!?--?-+.+.-.?+!---!?+?-++-???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 4
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 2,
+              "wrong": 3
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 3,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 2,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 11,
+          "three": 1,
+          "unanswered": 10,
+          "wrong": 15
+        }
+      },
+      "total_ms": 105.8701
+    },
+    "mixed-11": {
+      "median_ms": 0.7049000000000001,
+      "p95_ms": 3.041,
+      "provenance": {
+        "arguments": 13,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 13,
+        "opening": 4,
+        "operation": 16,
+        "rate_full": 7,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!---!-!++!-+-+-+-!?-!-!+---++!+!-!-+!--+!?++----???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            }
+          },
+          "quiet": 0,
+          "right": 13,
+          "three": 0,
+          "unanswered": 2,
+          "wrong": 21
+        }
+      },
+      "strict": {
+        "codes": "!---!-!++!-+-+-+-!?-!-!+---++!+!-!-+!--+!?++----???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            }
+          },
+          "quiet": 0,
+          "right": 13,
+          "three": 0,
+          "unanswered": 2,
+          "wrong": 21
+        }
+      },
+      "total_ms": 75.201
+    },
+    "mixed-23": {
+      "median_ms": 0.6971499999999999,
+      "p95_ms": 3.0487,
+      "provenance": {
+        "arguments": 18,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 18,
+        "opening": 3,
+        "operation": 21,
+        "rate_full": 7,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 2
+      },
+      "reviewed": {
+        "codes": "!--+!-!++!-+-+?+-!?-!-!++-+-+!-!?!-+!+++!-++-++-???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 4
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            }
+          },
+          "quiet": 0,
+          "right": 18,
+          "three": 2,
+          "unanswered": 3,
+          "wrong": 15
+        }
+      },
+      "strict": {
+        "codes": "!--+!-!++!-+-+?+-!?-!-!++-+-+!-!?!-+!+++!-++-++-???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 4
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            }
+          },
+          "quiet": 0,
+          "right": 18,
+          "three": 2,
+          "unanswered": 3,
+          "wrong": 15
+        }
+      },
+      "total_ms": 72.0644
+    },
+    "mixed-47": {
+      "median_ms": 0.6973,
+      "p95_ms": 2.2007,
+      "provenance": {
+        "arguments": 15,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 15,
+        "opening": 3,
+        "operation": 17,
+        "rate_full": 7,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!--+!-!++!++-+-+-!?-!+!-++-++!-!-!-+!---!-+--+--???.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 9,
+          "wrong": 3
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            }
+          },
+          "quiet": 0,
+          "right": 15,
+          "three": 0,
+          "unanswered": 1,
+          "wrong": 20
+        }
+      },
+      "strict": {
+        "codes": "!--+!-!++!++-+-+-!?-!+!-++-++!-!-!-+!---!-+--+--???.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 9,
+          "wrong": 3
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 12,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 5
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 12,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 6
+            }
+          },
+          "quiet": 0,
+          "right": 15,
+          "three": 0,
+          "unanswered": 1,
+          "wrong": 20
+        }
+      },
+      "total_ms": 67.8649
+    },
+    "numeric": {
+      "cuts": 1,
+      "last_cuts": 1,
+      "median_ms": 182.55065000000002,
+      "p95_ms": 8178.7001,
+      "reviewed": {
+        "codes": ".--+!+!--!++++-++!-+!-!++++?+.-!+!-+!-+-!-+--++----!--+!+++!---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 3,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 3,
+              "quiet": 1,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 3
+            }
+          },
+          "quiet": 1,
+          "right": 4,
+          "three": 1,
+          "unanswered": 0,
+          "wrong": 8
+        },
+        "single": {
+          "all_four": 1,
+          "extra": 10,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 0,
+              "wrong": 3
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 1,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 10,
+              "quiet": 2,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 6,
+              "unanswered": 0,
+              "wrong": 6
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 4
+            }
+          },
+          "quiet": 2,
+          "right": 20,
+          "three": 3,
+          "unanswered": 1,
+          "wrong": 15
+        }
+      },
+      "strict": {
+        "codes": ".--+!+!--!?+++-++!-+!-.++++??.-!+!-+!-+-!-+--++-??-!--+!+++!?-?.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 1,
+            "wrong": 3
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 3,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 2
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 1,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 3,
+              "quiet": 1,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 2,
+              "wrong": 1
+            }
+          },
+          "quiet": 1,
+          "right": 4,
+          "three": 1,
+          "unanswered": 4,
+          "wrong": 4
+        },
+        "single": {
+          "all_four": 1,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 1,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 1,
+              "wrong": 6
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 4
+            }
+          },
+          "quiet": 3,
+          "right": 18,
+          "three": 2,
+          "unanswered": 3,
+          "wrong": 15
+        }
+      },
+      "total_ms": 112149.6384
+    },
+    "ordered": {
+      "median_ms": 1.2699,
+      "p95_ms": 2.8234,
+      "provenance": {
+        "arguments": 15,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 15,
+        "opening": 3,
+        "operation": 16,
+        "rate_full": 7,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 1
+      },
+      "reviewed": {
+        "codes": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-???.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 9,
+          "wrong": 3
+        },
+        "single": {
+          "all_four": 1,
+          "extra": 6,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 6,
+              "quiet": 6,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 3,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            }
+          },
+          "quiet": 6,
+          "right": 15,
+          "three": 1,
+          "unanswered": 14,
+          "wrong": 7
+        }
+      },
+      "strict": {
+        "codes": ".-?+!?.++!?+?+-+?!?-!?.++-?++.?.-.?+!-?+!?++?+?-???.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 1,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 1
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 9,
+          "wrong": 3
+        },
+        "single": {
+          "all_four": 1,
+          "extra": 6,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 6,
+              "quiet": 6,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 3,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 7,
+              "unanswered": 3,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            }
+          },
+          "quiet": 6,
+          "right": 15,
+          "three": 1,
+          "unanswered": 14,
+          "wrong": 7
+        }
+      },
+      "total_ms": 107.1323
+    },
+    "plain": {
+      "median_ms": 0.72105,
+      "p95_ms": 1.5201,
+      "provenance": {
+        "arguments": 0,
+        "attempted": 0,
+        "four_exact_plans": 0,
+        "full": 0,
+        "opening": 0,
+        "operation": 0,
+        "rate_full": 0,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": ".???.?.??.???+???.??.?.??-??+!?!?.??.???.????+?+???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 3,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 3,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 2,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 0
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 2,
+              "quiet": 10,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 10,
+              "wrong": 0
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 0
+            }
+          },
+          "quiet": 10,
+          "right": 4,
+          "three": 0,
+          "unanswered": 31,
+          "wrong": 1
+        }
+      },
+      "strict": {
+        "codes": ".???.?.??.???+???.??.?.??-??+!?!?.??.???.????+?+???.???.???.???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 3,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 4,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 3,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 12,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 2,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 0
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 2,
+              "quiet": 10,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 10,
+              "wrong": 0
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 0
+            }
+          },
+          "quiet": 10,
+          "right": 4,
+          "three": 0,
+          "unanswered": 31,
+          "wrong": 1
+        }
+      },
+      "total_ms": 56.3586
+    },
+    "previous": {
+      "median_ms": 1.4559,
+      "p95_ms": 2.8181,
+      "provenance": {
+        "arguments": 0,
+        "attempted": 0,
+        "four_exact_plans": 0,
+        "full": 0,
+        "opening": 0,
+        "operation": 0,
+        "rate_full": 0,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": "!?--.+!-?!+??+---.?-!?!?---++!-!-!-?!++?.+?-?+?+???.---.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 1,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 6,
+          "wrong": 6
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 5,
+              "wrong": 5
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 10,
+          "three": 1,
+          "unanswered": 12,
+          "wrong": 14
+        }
+      },
+      "strict": {
+        "codes": "!?--.+!-?!+??+---.?-!?!?---++!-!-!-?!++?.+?-?+?+???.---.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 1,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 2,
+            "wrong": 1
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 6,
+          "wrong": 6
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 9,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 1,
+              "wrong": 4
+            },
+            "missing": {
+              "extra": 9,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 3,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 5,
+              "wrong": 5
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 3,
+              "wrong": 3
+            }
+          },
+          "quiet": 3,
+          "right": 10,
+          "three": 1,
+          "unanswered": 12,
+          "wrong": 14
+        }
+      },
+      "total_ms": 104.0921
+    },
+    "shared": {
+      "cuts": 1,
+      "last_cuts": 1,
+      "median_ms": 1136.64995,
+      "p95_ms": 6890.1927,
+      "reviewed": {
+        "codes": ".+++.+!-+.+++-+++!++!+!++++++!-.+.++!+++!+++++----+!---!+?+!---!",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 4,
+            "unanswered": 0,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 3,
+            "unanswered": 0,
+            "wrong": 1
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 4,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 1,
+              "wrong": 3
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 4,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 0,
+              "wrong": 3
+            }
+          },
+          "quiet": 0,
+          "right": 3,
+          "three": 0,
+          "unanswered": 1,
+          "wrong": 8
+        },
+        "single": {
+          "all_four": 3,
+          "extra": 7,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 6,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 0,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 7,
+              "quiet": 5,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 0,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 10,
+              "unanswered": 0,
+              "wrong": 2
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 0,
+              "wrong": 1
+            }
+          },
+          "quiet": 5,
+          "right": 31,
+          "three": 8,
+          "unanswered": 0,
+          "wrong": 5
+        }
+      },
+      "strict": {
+        "codes": ".?+?.?!?+.??????+!??.?.???++?!?.?.++!??+!++++?????+.???.??+!???.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 2,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 2,
+            "unanswered": 2,
+            "wrong": 0
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 1,
+            "unanswered": 3,
+            "wrong": 0
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 1,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 2,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 1,
+              "quiet": 3,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 0
+            }
+          },
+          "quiet": 3,
+          "right": 2,
+          "three": 0,
+          "unanswered": 10,
+          "wrong": 0
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 5,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 1,
+              "unanswered": 5,
+              "wrong": 0
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 2,
+              "unanswered": 4,
+              "wrong": 0
+            },
+            "missing": {
+              "extra": 5,
+              "quiet": 7,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 0
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 5,
+              "unanswered": 7,
+              "wrong": 0
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 4,
+              "unanswered": 2,
+              "wrong": 0
+            }
+          },
+          "quiet": 7,
+          "right": 12,
+          "three": 0,
+          "unanswered": 24,
+          "wrong": 0
+        }
+      },
+      "total_ms": 112389.7671
+    },
+    "unlinked": {
+      "median_ms": 1.2343000000000002,
+      "p95_ms": 10.0146,
+      "provenance": {
+        "arguments": 10,
+        "attempted": 47,
+        "four_exact_plans": 0,
+        "full": 10,
+        "opening": 0,
+        "operation": 11,
+        "rate_full": 0,
+        "retained": 0,
+        "stored": 0,
+        "three_exact_plans": 0
+      },
+      "reviewed": {
+        "codes": ".???.-.--.?++--??.?-.?!?-????.?!-.?-!???!?-?-+??---.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 3,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 1,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 6,
+          "wrong": 6
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 4,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 4,
+              "quiet": 8,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 6
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            }
+          },
+          "quiet": 8,
+          "right": 3,
+          "three": 0,
+          "unanswered": 22,
+          "wrong": 11
+        }
+      },
+      "strict": {
+        "codes": ".???.-.--.?++--??.?-.?!?-????.?!-.?-!???!?-?-+??---.???.???.---.",
+        "divisor": [
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 3,
+            "wrong": 1
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 1,
+            "wrong": 3
+          },
+          {
+            "extra": 0,
+            "quiet": 0,
+            "right": 0,
+            "unanswered": 2,
+            "wrong": 2
+          }
+        ],
+        "longer": {
+          "all_four": 0,
+          "extra": 0,
+          "kinds": {
+            "assistant": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "edit": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            },
+            "missing": {
+              "extra": 0,
+              "quiet": 4,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "user": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 2,
+              "wrong": 2
+            }
+          },
+          "quiet": 4,
+          "right": 0,
+          "three": 0,
+          "unanswered": 6,
+          "wrong": 6
+        },
+        "single": {
+          "all_four": 0,
+          "extra": 4,
+          "kinds": {
+            "add": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 4,
+              "wrong": 2
+            },
+            "div": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            },
+            "missing": {
+              "extra": 4,
+              "quiet": 8,
+              "right": 0,
+              "unanswered": 0,
+              "wrong": 0
+            },
+            "mul": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 3,
+              "unanswered": 2,
+              "wrong": 1
+            },
+            "ratio": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 6,
+              "wrong": 6
+            },
+            "sub": {
+              "extra": 0,
+              "quiet": 0,
+              "right": 0,
+              "unanswered": 5,
+              "wrong": 1
+            }
+          },
+          "quiet": 8,
+          "right": 3,
+          "three": 0,
+          "unanswered": 22,
+          "wrong": 11
+        }
+      },
+      "total_ms": 138.1861
+    }
+  },
+  "pins": {
+    "plan_dialog": "800f105caa4c87f88096e1b81d3d2eb18ceff469176195300fe9c8f992ba61c4",
+    "plan_reference": "fdd5eacb4e12744d7e6919d79fea14a557591fa817162177e6d502280894420b"
+  },
+  "policies_ms": 1653.954,
+  "review": "a1ee8df395d5eb854179988d38072e12860b970454e6455a066954c239ad5820",
+  "sessions_ms": 337.432,
+  "setup_ms": 4358.9486
+}

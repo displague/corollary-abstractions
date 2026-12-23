@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — The right question after an unrecorded split
+
+In the [joint plan trial](../experiments/PLANS.md), three
+correct openings led to six correct question-owner decisions
+and zero personal answers. The three intervening assignments
+were read as unclear. Supplying those stored shares recovered
+six answers. Supplying the opening too recovered eight.
+The behavior repeated after correcting a training data race.
+
 ## December 23, 2026 UTC — Unseen inputs can share a familiar grammar
 
 [A new draw from the generator](adr/0146-rate-styles.md)

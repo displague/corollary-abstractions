@@ -1,0 +1,626 @@
+[
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "No time per tile or other measure of laying speed is given."
+  },
+  {
+    "kind": "ratio",
+    "answer": "84",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "reason": "The cutter processes three groups of four sheets at the stated yield."
+  },
+  {
+    "kind": "ratio",
+    "answer": "78",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "reason": "Use the short route's crates per cart for each cart on the long route."
+  },
+  {
+    "kind": "div",
+    "answer": "5",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "The rolls are shared evenly across the trays."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The number of pieces cut from a sheet is unspecified."
+  },
+  {
+    "kind": "mul",
+    "answer": "30",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "Each can contributes the same volume of paint."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The carrying capacity of the carts is unknown."
+  },
+  {
+    "kind": "ratio",
+    "answer": "36",
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "reason": "Scale the two-hour distance to the requested duration."
+  },
+  {
+    "kind": "ratio",
+    "answer": "90",
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "reason": "Multiply the rolls that fit on one tray by the requested tray count."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The length of yarn used to make the bands is unknown."
+  },
+  {
+    "kind": "add",
+    "answer": "17",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Both paint colors contribute to the available volume."
+  },
+  {
+    "kind": "mul",
+    "answer": "256",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "Count the tags in every pack."
+  },
+  {
+    "kind": "mul",
+    "answer": "112",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "All four trays contain the stated number of stars."
+  },
+  {
+    "kind": "ratio",
+    "answer": "40",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "reason": "Compute bottles per liter and apply that rate to the tank volume."
+  },
+  {
+    "kind": "add",
+    "answer": "38",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Combine the plain and seeded roll counts."
+  },
+  {
+    "kind": "ratio",
+    "answer": "36",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "reason": "Use the crew's tiles per minute over the longer period."
+  },
+  {
+    "kind": "sub",
+    "answer": "15",
+    "i": 0,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "Remove the tiles already laid from the supply."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "Neither the cyclist's speed nor the location of the turn is given."
+  },
+  {
+    "kind": "ratio",
+    "answer": "6",
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "reason": "Scale the paint for five panels to the full panel count."
+  },
+  {
+    "kind": "ratio",
+    "answer": "35",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "reason": "The yarn length per band is constant across both batches."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The engraver's output per minute is unknown."
+  },
+  {
+    "kind": "mul",
+    "answer": "288",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "Only the filled albums contribute photos, with equal counts in each."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The can sizes cannot be inferred from the water supply."
+  },
+  {
+    "kind": "sub",
+    "answer": "8",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "Deduct the water poured out from the initial volume."
+  },
+  {
+    "kind": "div",
+    "answer": "3",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "The water is split among just the selected saplings."
+  },
+  {
+    "kind": "div",
+    "answer": "6",
+    "i": 1,
+    "j": 0,
+    "d": -1,
+    "t": -1,
+    "reason": "Divide all the crates evenly among the carts."
+  },
+  {
+    "kind": "div",
+    "answer": "4",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Each step receives an equal share of the tiles."
+  },
+  {
+    "kind": "div",
+    "answer": "5",
+    "i": 1,
+    "j": 0,
+    "d": -1,
+    "t": -1,
+    "reason": "Bottles filled divided by elapsed minutes gives the rate."
+  },
+  {
+    "kind": "ratio",
+    "answer": "48",
+    "i": 0,
+    "j": 1,
+    "d": 2,
+    "t": 1,
+    "reason": "Each group of four saplings requires the same volume of water."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The scanning time per photograph is unknown."
+  },
+  {
+    "kind": "sub",
+    "answer": "22",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "The distance already covered excludes the remaining stretch."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "No amount of paint used per panel or overall is given."
+  },
+  {
+    "kind": "add",
+    "answer": "40",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Count both the brass and the steel tags."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "There is no allocation of tulips to individual vases."
+  },
+  {
+    "kind": "ratio",
+    "answer": "88",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "reason": "Apply the morning yield per pass to the afternoon passes."
+  },
+  {
+    "kind": "ratio",
+    "answer": "56",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "reason": "Find the tulips per bouquet and repeat that amount for the new order."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "Neither the starting quantity of juice nor the bottle volume is given."
+  },
+  {
+    "kind": "add",
+    "answer": "23",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "The apple and pear juice bottles are distinct parts of the total."
+  },
+  {
+    "kind": "add",
+    "answer": "16",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Sum the yarn lengths across both colors."
+  },
+  {
+    "kind": "sub",
+    "answer": "37",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "Exclude the photographs already scanned from the original set."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": -1,
+    "j": -1,
+    "d": -1,
+    "t": -1,
+    "reason": "The number of rolls on the oven trays is unspecified."
+  },
+  {
+    "kind": "add",
+    "answer": "43",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "The crate count includes both materials."
+  },
+  {
+    "kind": "ratio",
+    "answer": "52",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "reason": "Apply the observed throughput, which already includes loading time."
+  },
+  {
+    "kind": "sub",
+    "answer": "13",
+    "i": 0,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "Exclude the tulips placed in the vase."
+  },
+  {
+    "kind": "sub",
+    "answer": "16",
+    "i": 1,
+    "j": 2,
+    "d": -1,
+    "t": -1,
+    "reason": "Subtract the teacher's share from the stars cut."
+  },
+  {
+    "kind": "mul",
+    "answer": "72",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "Each of the three stages covers the same distance."
+  },
+  {
+    "kind": "div",
+    "answer": "7",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": -1,
+    "reason": "Distribute only the tulips across the equal bouquets."
+  },
+  {
+    "kind": "mul",
+    "answer": "28",
+    "i": 0,
+    "j": 1,
+    "d": -1,
+    "t": 1,
+    "reason": "Each loaded spool contributes the specified yarn length."
+  },
+  {
+    "kind": "user",
+    "answer": "15",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 5,
+    "assistant": 4,
+    "total": 9,
+    "reason": "The speaker's recording time determines their storage at the fixed bit rate."
+  },
+  {
+    "kind": "assistant",
+    "answer": "12",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 5,
+    "assistant": 4,
+    "total": 9,
+    "reason": "The addressee archives the first share of the hours at the given rate."
+  },
+  {
+    "kind": "edit",
+    "answer": "33",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 5,
+    "assistant": 4,
+    "total": 11,
+    "reason": "The revised duration replaces the old duration for the entire collection."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 5,
+    "assistant": 4,
+    "total": 9,
+    "reason": "The duration of Lee's separate recordings is unknown."
+  },
+  {
+    "kind": "user",
+    "answer": "12",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 3,
+    "assistant": 6,
+    "total": 9,
+    "reason": "Charge the speaker the unit price for the remaining notebooks."
+  },
+  {
+    "kind": "assistant",
+    "answer": "24",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 3,
+    "assistant": 6,
+    "total": 9,
+    "reason": "The addressee pays the unit price for the first share of the notebooks."
+  },
+  {
+    "kind": "edit",
+    "answer": "52",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 3,
+    "assistant": 6,
+    "total": 13,
+    "reason": "Apply the price per notebook to the corrected order size."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 3,
+    "assistant": 6,
+    "total": 9,
+    "reason": "Sam's separate order has no specified notebook count."
+  },
+  {
+    "kind": "user",
+    "answer": "4",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 2,
+    "assistant": 5,
+    "total": 7,
+    "reason": "Apply the bowls per kilogram to the speaker's portion of clay."
+  },
+  {
+    "kind": "assistant",
+    "answer": "10",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 2,
+    "assistant": 5,
+    "total": 7,
+    "reason": "Use the amount of clay assigned to the addressee to compute bowl yield."
+  },
+  {
+    "kind": "edit",
+    "answer": "22",
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 2,
+    "assistant": 5,
+    "total": 11,
+    "reason": "Use the revised mass of the whole supply and the original yield per kilogram."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": 1,
+    "j": 2,
+    "d": 0,
+    "t": 1,
+    "user": 2,
+    "assistant": 5,
+    "total": 7,
+    "reason": "The mass of Jo's separate batch is unknown."
+  },
+  {
+    "kind": "user",
+    "answer": "2",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 4,
+    "assistant": 2,
+    "total": 6,
+    "reason": "Convert the map length of the speaker's remaining section to kilometers."
+  },
+  {
+    "kind": "assistant",
+    "answer": "1",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 4,
+    "assistant": 2,
+    "total": 6,
+    "reason": "The first section belongs to the addressee. Use its map measurement."
+  },
+  {
+    "kind": "edit",
+    "answer": "5",
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 4,
+    "assistant": 2,
+    "total": 10,
+    "reason": "Convert the remeasured length of the entire route using the same map scale."
+  },
+  {
+    "kind": "missing",
+    "answer": null,
+    "i": 0,
+    "j": 2,
+    "d": 1,
+    "t": 0,
+    "user": 4,
+    "assistant": 2,
+    "total": 6,
+    "reason": "No map length is provided for Kim's different trail."
+  }
+]

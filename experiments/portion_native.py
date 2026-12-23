@@ -20,14 +20,19 @@ class _Scores(c.Structure):
 
 
 def _pack(model):
+    return pack_convolutions(model, fit.Reader, 21371, 24)
+
+
+def pack_convolutions(model, reader, fixed, width):
+    """Trusted reader class supplies the entire layout apart from vocabulary size."""
     rows = len(model.vocab)+2
-    if (type(model) is not fit.Reader or not 2 <= rows <= 8192
+    if (type(model) is not reader or not 2 <= rows <= 8192
             or sorted(model.vocab.values()) != list(range(2, rows))
             or any(type(v) is not int for v in model.vocab.values())
             or model.embed.padding_idx != 0 or model.embed.max_norm is not None):
         raise ValueError("Unexpected portion reader")
     with torch.device("meta"):
-        expected = fit.Reader(model.vocab)
+        expected = reader(model.vocab)
     if tuple(model._modules) != tuple(expected._modules):
         raise ValueError("Unexpected portion layers")
     for real, want in zip(model.modules(), expected.modules(), strict=True):
@@ -43,7 +48,7 @@ def _pack(model):
             raise ValueError("Invalid portion parameter")
         data.append((param.movedim(0, -1) if param.ndim == 3 else param).flatten())
     weights = torch.cat(data).contiguous()
-    if weights.numel() != 21371+24*rows or weights[:24].any():
+    if weights.numel() != fixed+width*rows or weights[:width].any():
         raise ValueError("Unexpected portion layout")
     return weights
 

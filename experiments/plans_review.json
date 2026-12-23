@@ -1,0 +1,1014 @@
+[
+  [
+    "1.6",
+    "The calculation states the number of bottles filled."
+  ],
+  [
+    null,
+    "The response says the vase cannot be determined."
+  ],
+  [
+    "3",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "28/3",
+    "States 28/3 blades as the result."
+  ],
+  [
+    "72",
+    "The response states the cycling distance."
+  ],
+  [
+    "5",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "5/14",
+    "The entire response is a number."
+  ],
+  [
+    "10",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "2",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "5",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "2/5",
+    "The entire response is a number."
+  ],
+  [
+    "1/3",
+    "The entire response is a number."
+  ],
+  [
+    "256",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "2/3",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "48",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "65",
+    "The entire response is a number."
+  ],
+  [
+    "48/11",
+    "The entire response is a number."
+  ],
+  [
+    "112",
+    "The response gives this total star count."
+  ],
+  [
+    "16",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "12",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "9",
+    "The entire response is a number."
+  ],
+  [
+    "8/5",
+    "States 8/5 bottles as the result."
+  ],
+  [
+    "6",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "48",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "75/2",
+    "States 75/2 panels as the result."
+  ],
+  [
+    "30",
+    "The only number precedes a boolean label."
+  ],
+  [
+    "416",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "14/5",
+    "The entire response is a number."
+  ],
+  [
+    "6",
+    "Gives 6 liters before showing the calculation."
+  ],
+  [
+    null,
+    "The response gives volume but stops before computing bottles per minute."
+  ],
+  [
+    "360",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "26",
+    "The only number precedes a boolean label."
+  ],
+  [
+    "15/2",
+    "The entire response is a number."
+  ],
+  [
+    "1/4",
+    "The response gives this distance in kilometers."
+  ],
+  [
+    "8",
+    "The entire response is a number."
+  ],
+  [
+    "8/15",
+    "The entire response is a number."
+  ],
+  [
+    "112",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "48",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "1/7",
+    "The entire response is a number."
+  ],
+  [
+    "40",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "28",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "54",
+    "The entire response is a number."
+  ],
+  [
+    "17",
+    "The response states the total paint in liters."
+  ],
+  [
+    "6",
+    "The response states the number of crates per cart."
+  ],
+  [
+    "-5",
+    "The entire response is a number."
+  ],
+  [
+    "9/4",
+    "States 9/4 bags as the result."
+  ],
+  [
+    "30",
+    "The response gives the liters of paint purchased."
+  ],
+  [
+    "40",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "4",
+    "The closing sentence states the full route length."
+  ],
+  [
+    "88",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "22",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "56",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "59",
+    "The entire response is a number."
+  ],
+  [
+    "65",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "104",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "19",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "16",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "13",
+    "The entire response is a number."
+  ],
+  [
+    "48",
+    "The response concludes with this amount of water in liters."
+  ],
+  [
+    "40",
+    "The calculation gives this total tag count."
+  ],
+  [
+    "43",
+    "The entire response is a number."
+  ],
+  [
+    "17",
+    "The entire response is a number."
+  ],
+  [
+    "416",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "45",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    null,
+    "The response says the clay requirement is unknown."
+  ],
+  [
+    "288",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "84",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    null,
+    "The final answer is unknown."
+  ],
+  [
+    "10",
+    "The entire response is a number."
+  ],
+  [
+    "4",
+    "The entire response is a number."
+  ],
+  [
+    "52",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "35",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "416",
+    "Gives 416 brass as the product."
+  ],
+  [
+    "3",
+    "The entire response is a number."
+  ],
+  [
+    "18",
+    "The entire response is a number."
+  ],
+  [
+    "88",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "3/4",
+    "The entire response is a number."
+  ],
+  [
+    "8/21",
+    "The only text is the fraction 8/21."
+  ],
+  [
+    "17",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "32",
+    "The response gives this count of finished tags."
+  ],
+  [
+    "1/8",
+    "The entire response is a number."
+  ],
+  [
+    "150",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "72",
+    "Gives 72 plain as the product."
+  ],
+  [
+    "23",
+    "The entire response is a number."
+  ],
+  [
+    "43",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "112",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "256",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "35",
+    "Reports 35 spools as the result."
+  ],
+  [
+    null,
+    "The response asks for the relationship between quantities."
+  ],
+  [
+    "5/8",
+    "The response gives this distance in kilometers."
+  ],
+  [
+    "8/3",
+    "The entire response is a number."
+  ],
+  [
+    "13/30",
+    "The fraction 13/30 stands alone."
+  ],
+  [
+    "13",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "72",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "26",
+    "The entire response is a number."
+  ],
+  [
+    "15",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "-3",
+    "The sole answer is the signed integer -3."
+  ],
+  [
+    "120",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "90",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "30",
+    "The entire response is a number."
+  ],
+  [
+    "6",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    null,
+    "The response asks for clarification about the share."
+  ],
+  [
+    "32",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "84",
+    "The response gives this total star count."
+  ],
+  [
+    "72",
+    "The response states the cycling distance."
+  ],
+  [
+    "7/3",
+    "The fraction 7/3 stands alone."
+  ],
+  [
+    "90",
+    "Reports 90 seeded before showing the calculation."
+  ],
+  [
+    "1/4",
+    "States 1/4 stop as the result."
+  ],
+  [
+    "416",
+    "The entire response is a number."
+  ],
+  [
+    "10",
+    "The response states the storage size in gigabytes."
+  ],
+  [
+    "5",
+    "The response states the number of rolls per tray."
+  ],
+  [
+    "168",
+    "Gives 168 tulips as the product."
+  ],
+  [
+    "12",
+    "The entire response is a number."
+  ],
+  [
+    "1",
+    "The entire response is a number."
+  ],
+  [
+    "24",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "21",
+    "The entire response is a number."
+  ],
+  [
+    null,
+    "The response says the leftover yarn cannot be determined."
+  ],
+  [
+    "52",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "390",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "22",
+    "The entire response is a number."
+  ],
+  [
+    "48",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "7",
+    "The entire response is a number."
+  ],
+  [
+    "37",
+    "The entire response is a number."
+  ],
+  [
+    "52",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "256",
+    "The calculation gives the number of tags ordered."
+  ],
+  [
+    "120",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "52",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "45/8",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "168",
+    "The entire response is a number."
+  ],
+  [
+    "1.25",
+    "The calculation ends with this actual length in kilometers."
+  ],
+  [
+    "6",
+    "The only number precedes a boolean label."
+  ],
+  [
+    "66",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "256",
+    "Reports 256 steel as the product."
+  ],
+  [
+    "15",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "72",
+    "The entire response is a number."
+  ],
+  [
+    "75",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "30",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "10/9",
+    "The entire response is a number."
+  ],
+  [
+    "8",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    null,
+    "The response counts pieces but stops before giving the sheet count."
+  ],
+  [
+    "36",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "20",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "30",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "4",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "5/7",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "288/11",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "16",
+    "States 16 posts as the result."
+  ],
+  [
+    "37",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "104",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "5/7",
+    "Explicitly reports 5/7 before the calculation."
+  ],
+  [
+    "3456",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "72",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "48",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "15/8",
+    "The entire response is a number."
+  ],
+  [
+    "30",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "24",
+    "Gives 24 roses as the product."
+  ],
+  [
+    "0",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "54",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "36",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "35",
+    "The response states the total yarn length in meters."
+  ],
+  [
+    "84",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "8",
+    "The response states how many liters remain."
+  ],
+  [
+    "2.4",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "360",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "144",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "40",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "19",
+    "The response states the cycling distance."
+  ],
+  [
+    "78",
+    "Reports 78 crates as the result."
+  ],
+  [
+    "78",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "4",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "54",
+    "The response states the storage size in gigabytes."
+  ],
+  [
+    "32/13",
+    "The fraction 32/13 stands alone."
+  ],
+  [
+    null,
+    "The response says the scan time is unknown."
+  ],
+  [
+    "18",
+    "The response states the storage size in gigabytes."
+  ],
+  [
+    "90",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "16",
+    "The entire response is a number."
+  ],
+  [
+    "18",
+    "The only number precedes a boolean label."
+  ],
+  [
+    "48",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "23",
+    "The response states the total filled bottle count."
+  ],
+  [
+    "528",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "8/5",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "24",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "11/8",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    null,
+    "The response says the remaining paint cannot be determined."
+  ],
+  [
+    "6",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "35",
+    "States 35 bands as the result."
+  ],
+  [
+    "216",
+    "Gives 216 pounds as the product."
+  ],
+  [
+    "18/5",
+    "Reports 18/5 trays as the result."
+  ],
+  [
+    "36",
+    "The calculation gives this tile count for nine minutes."
+  ],
+  [
+    "5/7",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "24",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "98",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "4",
+    "The response gives this distance in kilometers."
+  ],
+  [
+    "24",
+    "The entire response is a number."
+  ],
+  [
+    "4",
+    "The calculation ends with this bowl count."
+  ],
+  [
+    "3/4",
+    "The response gives this distance in kilometers."
+  ],
+  [
+    "150",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "8/5",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "72",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "28",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "336",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    null,
+    "The response offers no answer."
+  ],
+  [
+    null,
+    "The response says the time cannot be calculated."
+  ],
+  [
+    "-2",
+    "The entire response is a number."
+  ],
+  [
+    "3/7",
+    "The fraction 3/7 stands alone."
+  ],
+  [
+    "38",
+    "The response states the total roll count."
+  ],
+  [
+    "10",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "2",
+    "The integer 2 stands alone."
+  ],
+  [
+    "40",
+    "The entire response is a number."
+  ],
+  [
+    "16",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "3",
+    "The response gives the capacity of each can."
+  ],
+  [
+    "16",
+    "The response states the total yarn length in meters."
+  ],
+  [
+    "38",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "63",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "420",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "22",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "6",
+    "The calculation gives liters for all fifteen panels."
+  ],
+  [
+    "36",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "3",
+    "The response gives the liters per sapling."
+  ],
+  [
+    "72",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "36",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "6",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "6",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "15",
+    "The entire response is a number."
+  ],
+  [
+    "21/8",
+    "The entire response is a number."
+  ],
+  [
+    "6",
+    "The entire response is a number."
+  ],
+  [
+    "6",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "-8",
+    "The entire response is a number."
+  ],
+  [
+    "33",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "70",
+    "Gives 70 meters as the product."
+  ],
+  [
+    "43",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "64",
+    "Reports 64 empty as the product."
+  ],
+  [
+    "60",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "28/3",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "80",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "5",
+    "The entire response is a number."
+  ],
+  [
+    "79",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "59",
+    "The explicit final answer overrides conflicting counts in the working."
+  ],
+  [
+    "112",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    null,
+    "The response says the distance is unknown without a scale."
+  ],
+  [
+    "4",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "48",
+    "The response concludes with this amount of water in liters."
+  ],
+  [
+    "20",
+    "The entire response is a number."
+  ],
+  [
+    "58",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "10",
+    "The response states the storage size in gigabytes."
+  ],
+  [
+    "3",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "30/13",
+    "The fraction 30/13 stands alone."
+  ],
+  [
+    "8/7",
+    "Reports 8/7 tables as the result."
+  ],
+  [
+    "7",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "56",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "336",
+    "The response directly states the result before the calculation."
+  ],
+  [
+    "9",
+    "The final answer gives this value explicitly."
+  ],
+  [
+    "288",
+    "The calculation gives this total photograph count."
+  ]
+]
