@@ -3716,3 +3716,11 @@ question. Each of ten explicitly conflicting histories nevertheless
 exhausted the proposal budget. A refusal can protect the answer
 without demonstrating recognition of a conflict. Applying the same
 evidence directly tied a single request on every scored history.
+
+### Six of ten questions asked for a resolution already given
+
+[Two reported allocations](adr/0180-source-pairs.md) can differ
+because the user explains what was ruled out. The Rust reader
+matched both descriptions and their calculations on 18/32
+histories. A question triggered on every difference would have
+caught four real disputes and asked six unnecessary questions.

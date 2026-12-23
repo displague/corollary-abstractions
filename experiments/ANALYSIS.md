@@ -8159,3 +8159,16 @@ upstream search on all ten deliberate conflicts. The forward
 combined process took 554 ms, median 386 microseconds warm.
 No promotion. In a separate 562.795 s live reverse replay
 through ADR 0177, all 11 saved semantic digests matched.
+
+### [180. Two proposed assignments](../docs/adr/0180-source-pairs.md)
+
+Structure recovered 8/10 previously truncated conflicts. On
+32 independent histories, 18 ordered pairs were strict, zero
+wrong and 14 unscored. Requiring repeated predicates gave one.
+Binary constant controls got 16 each. Four of eight real disputes
+were flagged and six resolved changes also triggered questions.
+A conditional calculation establishes neither current ownership
+nor source authority. Earlier decisions unchanged. Forward
+worker median 326 microseconds warm, peak 54.0 MiB. The full
+forward live comparison through 0178 separately reproduced
+twelve semantic digests in 581.424 seconds.

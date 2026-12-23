@@ -221,3 +221,10 @@ request. Filtering got 16 but still failed on earlier conflicts.
 All ten new conflicts hit the proposal limit. Test whether
 the reader can distinguish opposing claims from repetitions
 before the frame limit. Keep conditional output outside chat.
+
+[Comparing two reports](adr/0180-source-pairs.md) before
+the full assignment product found eight of the ten older
+oppositions. It reconstructed both readings on 18/32 new
+histories. Six of ten proposed questions ignored an existing
+resolution. Test scope and source authority independently of
+word order, with the conditional readings frozen.

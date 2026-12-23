@@ -117,6 +117,22 @@ def raw_receipt(report):
     return dict(scores=action_scores.pack(report["inquiry"]), raw_sha256=report["raw_sha256"])
 
 
+def event_spans(text, msg, pins):
+    from event_roles import TOKEN, tokens
+    if msg["source_id"] != digest(text) or msg["mode"] != "pos" or msg["schema"] != "event-proposals-v1":
+        raise ValueError("changed event source")
+    if not tokens(text):
+        reason = ("non_ascii" if not text.isascii() else "character_limit" if len(text) > 600
+                  else "token_limit" if TOKEN.search(text) else "empty")
+        if (msg["status"] != "unsupported" or msg.get("reason") != reason or
+                msg["seeds"] != [] or msg["token_addresses"] != []):
+            raise ValueError("incorrect unsupported event record")
+        return []
+    if msg["status"] != "ok" or [s["weights_sha256"] for s in msg["seeds"]] != pins:
+        raise ValueError("changed role weights")
+    return prior.roles.ownership(msg)
+
+
 def wire(histories, evidence, raw, events):
     import action_scores
     proposals = evidence["proposals"]
@@ -131,9 +147,7 @@ def wire(histories, evidence, raw, events):
         spans = []
         for turn, utterance in enumerate(h[:-1]):
             msg = events[digest(utterance)]
-            if [s["weights_sha256"] for s in msg["seeds"]] != proposals["event"]["seeds"]:
-                raise ValueError("changed role weights")
-            spans.extend([turn, *v] for v in prior.roles.ownership(msg))
+            spans.extend([turn, *v] for v in event_spans(utterance, msg, proposals["event"]["seeds"]))
         tagged.append(spans)
         votes = [list(map(int, entry.split(","))) for entry in header.split(";") if entry]
         checks.policies(row, {tuple(s[:3]):s[3] for s in spans}, {v[0]:v[1:] for v in votes})

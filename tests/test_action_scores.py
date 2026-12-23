@@ -49,6 +49,32 @@ class SealedCapture(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scores.replay(self.histories[:1], rows)
 
+    def test_unsupported_event_requires_exact_source_and_reason(self):
+        for text, reason in [("Jo’s coat", "non_ascii"), ("a"*601, "character_limit"),
+                             ("a "*96, "token_limit"), ("", "empty")]:
+            item = dict(schema="event-proposals-v1", source_id=study.digest(text),
+                        mode="pos", status="unsupported", reason=reason,
+                        seeds=[], token_addresses=[])
+            self.assertEqual(study.event_spans(text, item, ["pin"]), [])
+            for changes in [dict(reason="other"), dict(status="ok"), dict(seeds=[{}]),
+                            dict(token_addresses=[{}]), dict(source_id=study.digest("other"))]:
+                with self.assertRaises(ValueError):
+                    study.event_spans(text, {**item, **changes}, ["pin"])
+        with self.assertRaises(ValueError):
+            study.event_spans("valid", dict(item, source_id=study.digest("valid")), ["pin"])
+
+    def test_non_ascii_prefix_keeps_full_utf8_address(self):
+        # The older inquiry reader declines this source. Its exact text is
+        # still part of the question address and cannot be re-escaped.
+        history = ["Jo’s coat", "How many?", "Why?"]
+        item = dict(turn=0, status="unsupported",
+                    source=study.digest([history[:1], 0]),
+                    query=study.digest([history[:2], 1]))
+        self.assertEqual(scores.replay([history], [[item]]), (study.digest([[item]]), [""]))
+        item["query"] = study.digest([["Jo's coat", history[1]], 1])
+        with self.assertRaises(ValueError):
+            scores.replay([history], [[item]])
+
     def test_unsupported(self):
         histories = [["", "How many?", "Why?"]]
         item = dict(turn=0, status="unsupported",

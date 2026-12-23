@@ -6321,3 +6321,11 @@ assignment. Keep the earlier equal-value successes and protect
 the “respectively” counterexample. Measure how many complete
 conflicts actually reach the decision, with caps held fixed.
 Two new pairs also lost to function words acting as lot names.
+
+**Partial.** [Two reports](adr/0180-source-pairs.md) exposed
+eight older conflicts, but only one of eight new histories
+with identical totals yielded two strict readings. Recover
+elliptical references under an explicit completeness assumption.
+Protect the alternatives when totals match. Require evidence
+before acting on a denial or correction and recheck who owns
+each item on the next turn.

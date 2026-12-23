@@ -377,6 +377,10 @@ def main():
     report["ownership_claims"] = claim_study.run(
         report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
         saved=args.saved)
+    import report_pair_study
+    report["report_pairs"] = report_pair_study.run(
+        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
+        report["ownership_claims"], saved=args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -398,3 +402,4 @@ def main():
         route_study.display(report["quantity_routes"])
         expression_study.display(report["unit_expressions"])
         claim_study.display(report["ownership_claims"])
+        report_pair_study.display(report["report_pairs"])

@@ -24,7 +24,7 @@ TOKEN_FIELDS = ("address", "original", "prepared", "vocab_id")
 
 
 def digest(value):
-    return sha256(json.dumps(value, sort_keys=True).encode("utf8")).hexdigest()
+    return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf8")).hexdigest()
 
 
 def _expect(value, fields):
