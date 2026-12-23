@@ -368,6 +368,8 @@ def main():
     report["unit_heads"] = attachment_evaluation.saved() if args.saved else attachment_evaluation.measure()
     import action_study
     report["ownership_evidence"] = action_study.saved() if args.saved else action_study.measure()
+    import route_study
+    report["quantity_routes"] = route_study.run(report["ownership_evidence"], saved=args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -386,3 +388,4 @@ def main():
         mixed_checks.display(report["split_measurements"])
         attachment_evaluation.display(report["unit_heads"])
         action_study.display(report["ownership_evidence"])
+        route_study.display(report["quantity_routes"])

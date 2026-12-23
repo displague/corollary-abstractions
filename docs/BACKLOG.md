@@ -6298,3 +6298,11 @@ exposed a missing conversion path. Compare zero, one and two
 converted quantities on identical participant evidence. Retain
 the incorrect second owner “We” as a regression test. Recover
 the aliases before any replacement. Test action changes separately.
+
+**Partial.** [ADR 0175](adr/0175-quantity-routes.md) exercised
+all three conversion patterns. Keep compound units grounded
+in both question and source. Compare whole spans against the
+single noun, a common substring and a grammatical proposal.
+Check incompatible modifiers and changes to a single source.
+The 11 strict local versus four reviewed answers also require
+a fresh authority test before any default decision.

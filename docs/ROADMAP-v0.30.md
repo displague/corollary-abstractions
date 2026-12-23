@@ -201,3 +201,9 @@ nine of 19 on those opened cases but none of 28 on fresh ones.
 The graph silently required a direct amount. Let every amount
 find its own conversion path. Retain the more conservative
 decision, the earlier alias reader and both inquiry panels.
+
+[Separate unit paths](adr/0175-quantity-routes.md) recovered
+4/30 strict answers on fresh histories and two complete pairs.
+Five more correct numbers lost part of the requested unit.
+Keep the decision outside chat. Test full referring expressions
+and distinguish current from proposed assignments.

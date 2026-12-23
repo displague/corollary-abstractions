@@ -3695,3 +3695,9 @@ spurious support for two planned actions. Requiring a majority
 removed that error. On 32 independently authored histories,
 the assumption that one amount already had the requested unit
 prevented every owner comparison.
+
+[Thirty-one wax](adr/0175-quantity-routes.md). A number can
+follow the right owner and still lose the counted object.
+Reconsidering a tied interpretation recovered a correct total
+for sample vials but left the unit as “sample”. Exact arithmetic
+cannot supply the missing noun.

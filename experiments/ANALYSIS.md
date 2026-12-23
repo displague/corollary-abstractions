@@ -8128,3 +8128,11 @@ given identical evidence. The two inquiry panels each got
 10/19 with one or two extras. All missed 28/28 answerable new
 histories before binding participants. Keep all source traces
 in the common runner and vary conversion topology next.
+
+[Quantity paths](../docs/adr/0175-quantity-routes.md) found
+a unique correct pre-owner route in 26/28 previously blocked
+and 13/30 new answerable examples. Links brought the latter
+to 19. Owner review left four strict new answers, five more
+numeric hits with incomplete units, no other claims and 23
+questions. Bounded review restored three open losses and no
+strict new ones. [Replay all three](results/route_study.json).
