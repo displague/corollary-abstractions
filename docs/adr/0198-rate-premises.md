@@ -42,3 +42,34 @@ at least one additional visible native response and no recovery
 of the 28 blind targets from the intervention alone. Separate
 suppression from answering. Record retention, cost and remaining
 Python. No reference answers, new training or generation.
+
+
+## Review before freezing
+
+An early nominal check accepted “players vote”, “men work”
+and “people leave” as units. In the first case the control
+and all three readers rejected the edge. A historical noun
+tag alone is insufficient. Require a plural head witnessed in
+EWT or derived from an OEWN lemma by a uniquely supported
+transformation in [the plural lexicon](../../experiments/rust_executor/src/unit_lexicon.rs).
+Guard against plural predicates, qualifiers and extra words.
+The extra evidence can also rescue a valid unit with no
+observed plural. Preserve each lexical address. The first OEWN
+noun sense demonstrates lexical availability only.
+
+The next review found an unsafe path around the statement
+check. Compare a question with the same two quantities before
+allowing fallback. It may contest a product but must never
+license application of the questioned offer. Keep explicit
+supported calculations. Check interruptions, exact answers
+for partial bundles under an explicit proportional assumption,
+the next quantity, source conflict, an amended rate and reset.
+Use the same four combinations of short and long units at
+zero, one and two evidence requests. Keep single-quantity
+responses separate from owner tracking.
+
+On the prior prompt the first four opened controls produced
+ten unsupported numerical replies, including three repetitions
+on a request for explanation. Both HTTP routes abstained.
+Measure visible prompt regressions separately. Freeze the
+candidate before requesting independently authored cases.

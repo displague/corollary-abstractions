@@ -2,7 +2,7 @@
 //! The CLI owns formatting. The Rust library owns the lesson decisions.
 use corollary_executor::v1::{
     adjudication, conditional, conversion, grammar, lessons as lesson_reasoning, relation_inputs,
-    scope_cues, unit_lexicon,
+    scope_cues, unit_edges, unit_lexicon,
 };
 #[path = "../action_inputs.rs"]
 mod action_inputs;
@@ -31,8 +31,6 @@ mod report_pairs;
 mod role_suggestions;
 #[path = "../routes.rs"]
 mod routes;
-#[path = "../unit_edges.rs"]
-mod unit_edges;
 use lesson_reasoning::{Pool, Review};
 use relation_inputs::{Gap, Scene, Span, Token};
 use role_suggestions::Evidence;

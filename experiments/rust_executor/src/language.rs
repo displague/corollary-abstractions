@@ -13,6 +13,7 @@ pub struct Resources {
     grammar: Grammar,
     units: Lexicon,
     pub(crate) cues: Cues,
+    pub(crate) edges: Option<crate::unit_edges::EdgeReader>,
 }
 
 pub struct Usage<'a> {
@@ -30,10 +31,18 @@ impl Resources {
             line: Some(line),
             reason: "invalid unit lexicon input",
         })?;
+        let edges = crate::unit_edges::EdgeReader::installed(text);
+        if pin == crate::grammar::EWT_TRAIN_PIN && edges.is_none() {
+            return Err(ParseError {
+                line: None,
+                reason: "invalid installed unit edge checkpoint",
+            });
+        }
         Ok(Self {
             grammar,
             units,
             cues: Cues::train(text),
+            edges,
         })
     }
 

@@ -42,6 +42,7 @@ pub struct Cues {
     pub(crate) degrees: BTreeMap<String, usize>,
     pub(crate) question_modifiers: BTreeMap<String, usize>,
     pub(crate) genitives: BTreeMap<String, usize>,
+    pub(crate) universal: BTreeMap<String, usize>,
     pub(crate) definite: BTreeMap<String, usize>,
     instruments: BTreeMap<String, Counts>,
     pub(crate) capacity: BTreeMap<String, usize>,
@@ -88,6 +89,12 @@ impl Cues {
                 })
             {
                 self.genitives.entry(word()).or_insert(*line);
+            }
+            if r[7] == "det"
+                && r[5].split('|').any(|f| f == "PronType=Tot")
+                && find(r[6]).is_some_and(|n| n[3] == "NOUN")
+            {
+                self.universal.entry(word()).or_insert(*line);
             }
             if r[7] == "det" && r[5].contains("Definite=Def") && r[5].contains("PronType=Art") {
                 self.definite.entry(word()).or_insert(*line);

@@ -1198,3 +1198,126 @@ fn capacity_is_neither_obligation_nor_an_event() {
     s.reply("Bob no longer owns violet.").unwrap();
     assert_ne!(s.reply("And Bob?").unwrap().kind, Kind::Answer);
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_rate_is_not_a_request_for_a_product() {
+    let (r, p) = resources();
+    let mut chat = Session::new(&r, &p);
+    let opening = chat
+        .reply("For every 4 enamel badges handed in, the club awards 9 points.")
+        .unwrap();
+    assert_eq!(opening.kind, Kind::Clarify);
+    assert!(opening.terms.unwrap().units.is_none());
+    assert_eq!(chat.reply("Why?").unwrap().kind, Kind::Defer);
+    let offer = chat.reply("9 points for every 4 enamel badges.").unwrap();
+    let terms = offer.terms.unwrap();
+    let turns = chat
+        .history()
+        .iter()
+        .map(String::as_str)
+        .collect::<Vec<_>>();
+    assert_eq!(
+        terms.units.unwrap().map(|s| s.text(&turns).unwrap()),
+        ["enamel badges", "points"]
+    );
+    assert!(terms.input.edge.unwrap().iter().all(|&score| score < 5000));
+    assert_eq!(terms.input.support.lines.len(), 4);
+    assert_eq!(terms.input.support.head, Some(6895611));
+    assert_eq!(terms.input.support.modifier, Some(3289654));
+    assert_eq!(chat.reply("12 badges.").unwrap().kind, Kind::Clarify);
+    for (raw, n) in [("12 enamel badges.", 27), ("sixteen enamel badges?", 36)] {
+        let answer = chat.reply(raw).unwrap();
+        assert_eq!(answer.kind, Kind::Answer);
+        assert!(answer.json().contains(r#""writes":0"#));
+        let application = answer.terms.unwrap().application.unwrap();
+        assert_eq!(application.value, n);
+        assert_eq!(application.revisions, 2);
+        assert_eq!(application.unit.turn, chat.history().len() - 1);
+    }
+    chat.reply("reset").unwrap();
+    assert_ne!(chat.reply("12 enamel badges.").unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn mismatches_are_recoverable_but_conflicting_terms_block_application() {
+    let (r, p) = resources();
+    let mut chat = Session::new(&r, &p);
+    chat.reply("Hello").unwrap();
+    let rate = "4 dollars for every 2 books.";
+    chat.reply(rate).unwrap();
+    assert_eq!(chat.reply("8 apples").unwrap().kind, Kind::Clarify);
+    for (raw, value) in [("3 books", 6), ("10 books", 20)] {
+        let answer = chat.reply(raw).unwrap();
+        assert_eq!(answer.terms.unwrap().application.unwrap().value, value);
+    }
+    let other = chat.reply("8 dollars for every 2 books.").unwrap();
+    assert_eq!(other.kind, Kind::Clarify);
+    assert_eq!(other.terms.unwrap().competing.unwrap()[0].turn, 1);
+    assert_ne!(chat.reply("6 books").unwrap().kind, Kind::Answer);
+    chat.reply(rate).unwrap();
+    assert_eq!(
+        chat.reply("6 books")
+            .unwrap()
+            .terms
+            .unwrap()
+            .application
+            .unwrap()
+            .value,
+        12
+    );
+    chat.reply("That rate no longer applies.").unwrap();
+    assert_ne!(chat.reply("6 books").unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn lexical_collisions_never_supply_a_rate() {
+    let (r, p) = resources();
+    for (raw, amount) in [
+        ("2 players vote for every 3 proposals", "6 proposals"),
+        ("3 men work for every 2 dollars", "8 dollars"),
+        ("3 people leave for every 2 teams", "8 teams"),
+        ("9 points for every 4 tickets left.", "8 tickets left."),
+        (
+            "9 points for every 4 stamps yesterday.",
+            "8 stamps yesterday.",
+        ),
+        ("9 points for every 4 no tickets.", "8 no tickets."),
+        ("Not 9 points for every 4 tickets.", "8 tickets."),
+        ("9 points for all 4 tickets.", "8 tickets."),
+        ("9 points for every 4 tickets?", "8 tickets."),
+        ("9 points for every 4 tickets.", "8 tickets instead."),
+        ("9 points for every 4 tickets.", "-8 tickets."),
+        ("9 points for every 4 tickets.", "5 tickets."),
+        ("9 points for every 4 tickets.", "8 points."),
+    ] {
+        let mut chat = Session::new(&r, &p);
+        for turn in [raw, amount] {
+            let reply = chat.reply(turn).unwrap();
+            assert_ne!(reply.kind, Kind::Answer, "{raw} / {turn}");
+            assert!(reply.json().contains(r#""writes":0"#));
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn an_interrogative_cannot_fall_through_to_a_legacy_product() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (r, p) = resources();
+    for text in [
+        "For every 4 enamel badges handed in, does the club award 9 points?",
+        "For every 4 enamel badges handed in, the club awards 9 points?",
+    ] {
+        let mut client = Client::new(&r, &p);
+        let question = client.turn(text).unwrap();
+        assert_eq!(question.prompt(), Prompt::Native);
+        assert_eq!(question.reply().kind, Kind::Clarify);
+        assert!(question.reply().terms.as_ref().unwrap().units.is_none());
+        let follow = client.turn("12 enamel badges.").unwrap();
+        assert_eq!(follow.prompt(), Prompt::Native);
+        assert_ne!(follow.reply().kind, Kind::Answer);
+    }
+}

@@ -137,6 +137,7 @@ def _receipt():
         CRATE / "Cargo.toml",
         CRATE / "Cargo.lock",
         ROOT / "experiments" / "participant_lexicon.py",
+        ROOT / "experiments" / "unit_edge_weights.txt",
         ROOT / "data_sources" / "manifest.json",
     ]
     sources.extend(sorted((CRATE / "src").rglob("*.rs")))
@@ -349,6 +350,18 @@ def _qualify():
     for answer in (resolved, followup):
         if answer["kind"] != "answer" or not re.search(r"\b36\b", answer["text"]):
             raise ValueError("Native clarification failed to preserve the specified reading")
+
+    rate = ["9 points for every 4 enamel badges.", "12 enamel badges."]
+    example = native.replay(rate)
+    terms = example["evidence"].get("terms", {})
+    if (example["kind"] != "answer" or (terms.get("application") or {}).get("value") != 27
+            or not terms["input"]["edge"] or example["evidence"]["writes"] != 0):
+        raise ValueError("Native rate lost its units or evidence")
+    question = "For every 4 enamel badges handed in, does the club award 9 points?"
+    if (native.replay(rate[:1])["kind"] != "clarify"
+            or native.replay([question])["kind"] != "clarify"
+            or native.replay(["2 players vote for every 3 proposals", "6 proposals"])["kind"] == "answer"):
+        raise ValueError("Native rate accepted unsupported premises")
 
     # Exercise the real transcript owner without relying on an existing receipt.
     session = Session.__new__(Session)

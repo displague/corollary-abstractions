@@ -21,6 +21,8 @@ const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
 const COMPLETE: &[u32] = &[453467];
+// Quantify individual members, distinct from the collective senses.
+pub(crate) const DISTRIBUTIVE: &[&str] = &["02277394-s", "02277553-s", "02277945-s"];
 pub(crate) const VALUE: &[&str] = &["02511965-s"];
 pub(crate) const QUANTITY: &[&str] = &["01555990-a", "01557986-a"];
 // A sum as subject denotes purchasing power. A person as subject
@@ -109,10 +111,18 @@ impl Predicates {
                     .or_insert(id.parse().map_err(|_| "bad nominal")?);
             }
             if !id.ends_with("-v") {
-                if let Some(&code) = [ACCOUNT, CONTAINER, ACCURACY, CONTRAST, VALUE, QUANTITY]
-                    .into_iter()
-                    .flatten()
-                    .find(|&&c| c == id)
+                if let Some(&code) = [
+                    ACCOUNT,
+                    CONTAINER,
+                    ACCURACY,
+                    CONTRAST,
+                    VALUE,
+                    QUANTITY,
+                    DISTRIBUTIVE,
+                ]
+                .into_iter()
+                .flatten()
+                .find(|&&c| c == id)
                 {
                     nominal
                         .entry(word.to_owned())
@@ -188,6 +198,9 @@ impl Predicates {
         })
     }
 
+    pub(crate) fn noun(&self, key: &str) -> Option<u32> {
+        self.nouns.get(key).copied()
+    }
     pub(crate) fn lexical(&self, key: &str, class: &[&str]) -> Option<&'static str> {
         self.nominal
             .get(key)?

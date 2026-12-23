@@ -109,6 +109,10 @@ pub mod grammar {
 pub mod unit_lexicon {
     pub use crate::unit_lexicon::*;
 }
+/// Frozen adjacent-word proposals from one shared grammatical evidence source.
+pub mod unit_edges {
+    pub use crate::unit_edges::{EdgeReader, study};
+}
 /// Low-level corpus cue counts. Use language::Resources to check input identity.
 pub mod scope_cues {
     pub use crate::scope_cues::Cues;

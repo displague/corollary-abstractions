@@ -4,6 +4,7 @@ pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
+pub use crate::terms::{Application, Nominal, Terms, Witnesses};
 use crate::{
     grammar::{Upos, fingerprint},
     language::{Resources, Transcript},
@@ -280,6 +281,7 @@ pub struct Reply {
     pub cue_line: Option<usize>,
     /// Original spelling span, positive integer and OEWN satellite adjective.
     pub numerals: Vec<(Span, u64, u32)>,
+    pub terms: Option<Terms>,
 }
 
 impl Reply {
@@ -293,6 +295,7 @@ impl Reply {
             temporary: false,
             cue_line: None,
             numerals: vec![],
+            terms: None,
         }
     }
     fn defer() -> Self {
@@ -458,6 +461,10 @@ impl Reply {
             self.selected_by.map_or("null".into(), span),
             branches.join(","),
             numerals
+                + &self
+                    .terms
+                    .as_ref()
+                    .map_or_else(String::new, |t| t.json(span))
         )
     }
 }
@@ -493,6 +500,7 @@ pub struct Session<'a> {
     reports: Vec<usize>,
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
+    waiting: Option<Terms>,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
     attachments: Vec<(Scene, InputReference)>,
@@ -508,6 +516,7 @@ impl<'a> Session<'a> {
             reports: Vec::new(),
             scenario: None,
             pending: None,
+            waiting: None,
             selections: Vec::new(),
             choices: Vec::new(),
             attachments: Vec::new(),
@@ -554,7 +563,7 @@ impl<'a> Session<'a> {
                 }
             }
         }
-        if reply.kind == Kind::Answer && !reply.temporary {
+        if reply.kind == Kind::Answer && !reply.temporary && !reply.readings.is_empty() {
             let r = &reply.readings[0];
             if let Some(reference) = r.input_reference {
                 if r.scene.target.turn == turn
@@ -571,6 +580,9 @@ impl<'a> Session<'a> {
             "{:?}{:?}{:?}{:?}{:?}{:?}",
             self.turns, self.reports, self.scenario, self.pending, self.selections, self.focus
         );
+        if let Some(offer) = &self.waiting {
+            state.push_str(&format!("{offer:?}"));
+        }
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
         }
@@ -590,6 +602,29 @@ impl<'a> Session<'a> {
     fn process(&mut self, turn: usize, raw: &str) -> Reply {
         let tokens = self.lexicon.numbers.tokens(turn, raw);
         let question = raw.trim_end().ends_with('?');
+        let mut previous = self.waiting.take();
+        if let Some(terms) = &mut previous {
+            let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+            if let Some(answer) = terms.apply(&turns, self.lexicon, 2) {
+                let mut reply = Reply::new(Kind::Answer, answer);
+                reply.terms = Some(terms.clone());
+                self.waiting = previous;
+                return reply;
+            }
+            if Terms::quantity(&tokens, raw, self.resources, self.lexicon) {
+                let source = terms.units.unwrap()[0].text(&turns).unwrap();
+                let mut reply = Reply::new(
+                    Kind::Clarify,
+                    format!(
+                        "I can't apply that amount exactly. What amount in {source} should I use?"
+                    ),
+                );
+                terms.application = None;
+                reply.terms = Some(terms.clone());
+                self.waiting = previous;
+                return reply;
+            }
+        }
         if let Some(dispute) = self.pending.take() {
             let scoped = dispute.readings[0].claim.is_some();
             if !question && (scoped || tokens.len() == 1) && quoted(raw) {
@@ -687,7 +722,21 @@ impl<'a> Session<'a> {
         }
         if question {
             let temporary = self.scenario.take();
-            return self.decide(turn, temporary);
+            let reply = self.decide(turn, temporary);
+            if reply.kind == Kind::Defer
+                && temporary.is_none()
+                && let Some(terms) = Terms::propose(&tokens, raw, self.resources, self.lexicon)
+            {
+                // A question about an offer cannot authorize using the
+                // offer. In particular, do not send it on as two factors.
+                let mut unresolved = Reply::new(
+                    Kind::Clarify,
+                    "I can't verify that rate from the question. What terms should I use?",
+                );
+                unresolved.terms = Some(terms);
+                return unresolved;
+            }
+            return reply;
         }
 
         let cue = tokens.iter().find_map(|t| {
@@ -712,6 +761,30 @@ impl<'a> Session<'a> {
                 self.resources,
             )
         });
+        // Preserve an independently supported rate interpretation
+        // before the legacy prompt can assume the amounts are factors.
+        if !paired
+            && !context
+            && self.scenario.is_none()
+            && let Some(mut terms) = Terms::propose(&tokens, raw, self.resources, self.lexicon)
+        {
+            let text = if let Some(prior) = previous
+                && !self.turns[prior.input.amount.turn]
+                    .trim()
+                    .eq_ignore_ascii_case(raw.trim())
+            {
+                terms.competing = Some([prior.input.amount, prior.output.amount]);
+                "I can't choose between those rates. Please repeat just the rate you intend."
+            } else if terms.units.is_some() {
+                self.waiting = Some(terms.clone());
+                "What amount should I apply that rate to? Include the full unit."
+            } else {
+                "Those figures may describe a rate. Can you give me just the two amounts and their units as a rate?"
+            };
+            let mut reply = Reply::new(Kind::Clarify, text);
+            reply.terms = Some(terms);
+            return reply;
+        }
         let overlaps = self.reports.iter().any(|&i| {
             tokenize(i, &self.turns[i])
                 .iter()

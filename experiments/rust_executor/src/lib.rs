@@ -22,6 +22,8 @@ mod scope_cues;
 mod session;
 mod session_wire;
 mod source_scope;
+mod terms;
+mod unit_edges;
 mod unit_lexicon;
 pub mod v1;
 

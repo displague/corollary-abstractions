@@ -1,9 +1,14 @@
 //! Adjacent grammatical links, using EWT train-only document counts.
 //! One shared lexical table and three fitted 273-parameter heads.
+use crate::grammar::EWT_TRAIN_PIN;
 use std::{collections::BTreeMap, fmt::Write as _, fs, time::Instant};
 
-const CORPUS_LEN: usize = 15_040_965;
-const CORPUS_HASH: u64 = 0x6a3ba6513df416bf;
+const CORPUS_LEN: usize = EWT_TRAIN_PIN.bytes;
+const CORPUS_HASH: u64 = EWT_TRAIN_PIN.fnv1a64;
+// ADR 0177: SHA-256 916acf2f03c60c2a0a286785da311046567511b8f260b717e93f7183cdd98562.
+const WEIGHTS_LEN: usize = 19_152;
+const WEIGHTS_HASH: u64 = 0xd6a9dc0481f8b146;
+const INSTALLED_WEIGHTS: &str = include_str!("../../unit_edge_weights.txt");
 const SEEDS: [u64; 3] = [11, 23, 47];
 const WIDTH: usize = 8;
 const SIDE: usize = 16;
@@ -59,7 +64,7 @@ struct Data<'a> {
     train: Vec<Pair<'a>>,
     test: Vec<Pair<'a>>,
 }
-fn parse(corpus: &str) -> Option<Data<'_>> {
+fn parse(corpus: &str, keep_rows: bool) -> Option<Data<'_>> {
     if !pinned(corpus) {
         return None;
     }
@@ -81,6 +86,10 @@ fn parse(corpus: &str) -> Option<Data<'_>> {
                 continue;
             }
             let test = heldout?;
+            if test && !keep_rows {
+                tokens.clear();
+                continue;
+            }
             if !test {
                 for &t in &tokens {
                     let entry = data.lex.entry(t.word.to_lowercase()).or_default();
@@ -97,23 +106,26 @@ fn parse(corpus: &str) -> Option<Data<'_>> {
                     continue;
                 }
                 let positive = l.head == r.id && matches!(l.rel, "amod" | "compound") && noun(r);
-                let hard = !positive && noun(r) && (noun(l) || l.pos == "ADJ");
-                let pair = Pair {
-                    left: l.word,
-                    right: r.word,
-                    positive,
-                    hard,
-                };
-                if test {
-                    data.test.push(pair);
-                } else {
+                if !test {
                     let left = data.lex.get_mut(&l.word.to_lowercase())?;
                     left.left_total += 1;
                     left.left_pos += usize::from(positive);
                     let right = data.lex.get_mut(&r.word.to_lowercase())?;
                     right.right_total += 1;
                     right.right_pos += usize::from(positive);
-                    data.train.push(pair);
+                }
+                if keep_rows {
+                    let pair = Pair {
+                        left: l.word,
+                        right: r.word,
+                        positive,
+                        hard: !positive && noun(r) && (noun(l) || l.pos == "ADJ"),
+                    };
+                    if test {
+                        data.test.push(pair);
+                    } else {
+                        data.train.push(pair);
+                    }
                 }
             }
             tokens.clear();
@@ -170,7 +182,9 @@ fn features(lex: &Lexicon, prior: f64, left: &str, right: &str) -> [f64; DIM] {
     result
 }
 fn prior(data: &Data<'_>) -> f64 {
-    data.train.iter().filter(|x| x.positive).count() as f64 / data.train.len() as f64
+    let hits: usize = data.lex.values().map(|c| c.left_pos).sum();
+    let total: usize = data.lex.values().map(|c| c.left_total).sum();
+    hits as f64 / total as f64
 }
 fn logit(p: f64) -> f64 {
     (p / (1.0 - p)).ln()
@@ -293,15 +307,29 @@ fn deserialize(weights: &str) -> Option<[Model; 3]> {
     Some(models)
 }
 
+fn pinned_weights(weights: &str) -> Option<&str> {
+    let line = weights
+        .strip_suffix("\r\n")
+        .or_else(|| weights.strip_suffix('\n'))
+        .unwrap_or(weights);
+    (line.len() == WEIGHTS_LEN && hash(line.as_bytes()) == WEIGHTS_HASH).then_some(line)
+}
+
 pub struct EdgeReader {
     lex: Lexicon,
     prior: f64,
     models: [Model; 3],
 }
 impl EdgeReader {
+    /// Use the installed ADR 0177 model with the pinned EWT training archive.
+    /// No fitting, example storage or dialogue text is involved.
+    pub(crate) fn installed(corpus: &str) -> Option<Self> {
+        Self::frozen(corpus, pinned_weights(INSTALLED_WEIGHTS)?)
+    }
+
     pub fn frozen(corpus: &str, weights: &str) -> Option<Self> {
         let models = deserialize(weights)?;
-        let data = parse(corpus)?;
+        let data = parse(corpus, false)?;
         let prior = prior(&data);
         Some(Self {
             lex: data.lex,
@@ -467,7 +495,7 @@ pub fn study(args: &[String]) {
         "usage: lesson_reasoning train-edges|check-edges corpus weights"
     );
     let corpus = fs::read_to_string(&args[1]).unwrap();
-    let data = parse(&corpus).expect("pinned corpus required");
+    let data = parse(&corpus, true).expect("pinned corpus required");
     let base = prior(&data);
     println!(
         "train_rows={} train_positive={} heldout_rows={} heldout_positive={} lexical_entries={}",
@@ -506,5 +534,57 @@ pub fn study(args: &[String]) {
     evaluate(&data, &reader, original.as_ref());
     if original.is_some() {
         println!("frozen weights roundtrip bitwise passed for every heldout pair");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn installed_weight_pin_checks_the_exact_line() {
+        let line = pinned_weights(INSTALLED_WEIGHTS).unwrap();
+        assert_eq!(pinned_weights(&format!("{line}\n")), Some(line));
+        assert_eq!(pinned_weights(&format!("{line}\r\n")), Some(line));
+        assert!(pinned_weights(&format!("{line}\n\n")).is_none());
+        assert!(pinned_weights(&format!("{line} ")).is_none());
+        assert!(pinned_weights(&format!("!{}", &line[1..])).is_none());
+        assert!(deserialize(line).is_some());
+    }
+
+    /// Supply the independently SHA-256-verified EWT archive directory.
+    #[test]
+    #[ignore = "offline EWT held-out parity against manifest archive"]
+    fn installed_edge_parity() {
+        let archive = std::path::PathBuf::from(
+            std::env::var_os("COROLLARY_REQUEST_HEAD_ARCHIVES").expect("EWT archive directory"),
+        );
+        let corpus = fs::read_to_string(archive.join("en_ewt-ud-train.conllu")).unwrap();
+        let data = parse(&corpus, true).unwrap();
+        let frozen = EdgeReader::frozen(&corpus, INSTALLED_WEIGHTS).unwrap();
+        let installed = EdgeReader::installed(&corpus).unwrap();
+        let original_prior =
+            data.train.iter().filter(|x| x.positive).count() as f64 / data.train.len() as f64;
+        assert_eq!(installed.prior.to_bits(), original_prior.to_bits());
+        assert_eq!(data.test.len(), 29_461);
+        assert_eq!(data.test.iter().filter(|x| x.positive).count(), 2_434);
+        let original_models = deserialize(INSTALLED_WEIGHTS).unwrap();
+        for row in &data.test {
+            let x = features(&data.lex, original_prior, row.left, row.right);
+            let baseline = cheap(&x, original_prior).to_bits();
+            let scores = original_models.each_ref().map(|m| m.predict(&x).to_bits());
+            for reader in [&frozen, &installed] {
+                assert_eq!(reader.baseline(row.left, row.right).to_bits(), baseline);
+                assert_eq!(
+                    reader.predict(row.left, row.right).map(f64::to_bits),
+                    scores
+                );
+            }
+        }
+        let inference = parse(&corpus, false).unwrap();
+        assert!(inference.train.is_empty() && inference.test.is_empty());
+        assert!(EdgeReader::installed(&corpus[..corpus.len() - 1]).is_none());
+        let corrupted = format!("!{}", &corpus[1..]);
+        assert!(EdgeReader::installed(&corrupted).is_none());
     }
 }
