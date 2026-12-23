@@ -409,3 +409,10 @@ targets after an aggregation repair. Original Python search took
 126.289 s, Python distinct-query control 16.224 s and the Rust
 client 0.059 s median with pipes. The remaining corpus construction
 alone took 58.184 s. No publication or suite speedup is established.
+
+[Full module shadow](adr/0187-analogy-module.md) preserved the
+complete no-checkpoint output and all six analogy test outcomes.
+The module process took 182.388 s compared with 307.082 s in
+the earlier isolated measurement. This saves about two minutes
+on one module under the observed conditions. The release gate
+still runs the original code.

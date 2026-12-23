@@ -1,0 +1,31 @@
+{
+  "bridge": {
+    "all": 0.0843417999567464,
+    "bytes": 1810994,
+    "inside_us": 45596,
+    "process": 0.06938530004117638,
+    "write": 0.005615799920633435
+  },
+  "cases": 121.72145149984863,
+  "load": 1.411365000065416,
+  "name": "test_corpus_analogy",
+  "original_module_seconds": 307.0822775,
+  "run": 180.58685449999757,
+  "setup": 58.86523809994105,
+  "setups": {
+    "CorpusAnalogyTests": 58.86523809994105
+  },
+  "sha": "4ed35ea31e9a2bbe96f579b6b487487d0dba79a509cd2986073a4d06398be139",
+  "shadow_module_seconds": 182.3875394,
+  "tag_no_checkpoint_seconds": 186.4036727,
+  "tag_result_bytes": 941,
+  "tag_result_sha256": "b43c64592017d50ca87895f117f94eec35d6d44f56e80780431f005a4db164b3",
+  "times": {
+    "test_corpus_analogy.CorpusAnalogyTests.test_baselines_are_computed_on_the_live_targets": 60.79360670002643,
+    "test_corpus_analogy.CorpusAnalogyTests.test_every_target_is_reconstructible_only_from_pointed_input": 0.00037139991763979197,
+    "test_corpus_analogy.CorpusAnalogyTests.test_literal_checkpoint_vocabulary_is_not_silently_claimed": 0.00040499994065612555,
+    "test_corpus_analogy.CorpusAnalogyTests.test_live_corpus_has_novel_cross_discipline_quadruples": 1.373056499985978,
+    "test_corpus_analogy.CorpusAnalogyTests.test_specialization_ledger_is_load_bearing": 59.55359170003794,
+    "test_corpus_analogy.CorpusAnalogyTests.test_vocabulary_refusal_depends_on_the_supplied_vocabulary": 0.00042019993998110294
+  }
+}
