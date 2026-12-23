@@ -1,0 +1,285 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "We're getting the string section ready for rehearsal.",
+      "Bren has 6 spare bridges in his case.",
+      "Tal keeps 3 spare bridges in the top drawer."
+    ],
+    "index": 1,
+    "alternate": "It's not true that Bren has 6 spare bridges in his case.",
+    "question": "How many spare bridges does Bren have in his case right now?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "The limit for Niva's drying rack isn't 8 prints.",
+      "It's a good day to open the windows.",
+      "Each of Ludo's racks takes up to 4 prints.",
+      "Niva's drying rack has room for a maximum of 5 prints."
+    ],
+    "index": 0,
+    "alternate": "The limit for Niva's drying rack is 8 prints.",
+    "question": "What's the most prints Niva can fit on her drying rack?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "Caro can check out at most 3 torches at a time.",
+      "The cave tour starts at dusk.",
+      "Pell has a loan allowance of 2 torches.",
+      "The guides bring their own headlamps.",
+      "Caro's checkout limit is 6 torches."
+    ],
+    "index": 4,
+    "alternate": "I deny that Caro's checkout limit is 6 torches.",
+    "question": "How many torches is Caro allowed to check out at once?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "Venn's plot has 7 pumpkins in it.",
+      "It's been a wet summer here.",
+      "The count of 5 pumpkins in Rilka's plot is wrong.",
+      "Rilka also has 3 beanpoles up."
+    ],
+    "index": 2,
+    "alternate": "There are 5 pumpkins in Rilka's plot.",
+    "question": "How many pumpkins are growing in Rilka's plot?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "I can bring a maximum of 4 samples to the tasting.",
+      "Senko is allowed 6 samples.",
+      "They're doing the blind judging outdoors this year."
+    ],
+    "index": 0,
+    "alternate": "My limit for the tasting is not 4 samples.",
+    "question": "What's the cap on how many samples I can bring to the tasting?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "I've got 2 enamel pins on my jacket.",
+      "There aren't 9 enamel pins on my jacket.",
+      "Miri wears 4 enamel pins on her hat.",
+      "The band is playing again tonight."
+    ],
+    "index": 1,
+    "alternate": "There are 9 enamel pins on my jacket.",
+    "question": "How many enamel pins do I have on my jacket?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "Desto is storing 7 oars in the shed.",
+      "The river's too high to go out.",
+      "In the shed, 4 oars belong to Kiva.",
+      "Desto has 3 oars in the shed."
+    ],
+    "index": 0,
+    "alternate": "I can rule out Desto having 7 oars in the shed.",
+    "question": "How many oars does Desto have in the shed at present?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "The van assigned to Runi holds up to 5 kennels.",
+      "We're still looking for a volunteer driver.",
+      "The claim that Orlin's van tops out at 7 kennels is false."
+    ],
+    "index": 2,
+    "alternate": "Orlin's van tops out at 7 kennels.",
+    "question": "What's the maximum number of kennels Orlin's van holds?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "Davi gets to submit up to 3 poems for the anthology.",
+      "According to Sevi, Malu's submission limit is 5 poems.",
+      "The cover will be a woodcut.",
+      "Malu has 2 poems ready."
+    ],
+    "index": 1,
+    "alternate": "Malu's submission limit is 5 poems.",
+    "question": "How many poems can Malu submit at most?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "On the dock, 8 buoys are tagged for Oreni.",
+      "Tavi has 2 buoys tagged for him on the dock.",
+      "The ferry's running late again.",
+      "There are 5 buoys tagged for Oreni on the dock."
+    ],
+    "index": 3,
+    "alternate": "Halden told me there are 5 buoys tagged for Oreni on the dock.",
+    "question": "How many buoys on the dock are tagged for Oreni?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "Soli reckons I've got 4 spare reeds in my bag.",
+      "The auditorium sounds lovely today.",
+      "There's a box of 9 spare reeds in Frell's bag.",
+      "I have 6 spare reeds in my bag."
+    ],
+    "index": 0,
+    "alternate": "I've got 4 spare reeds in my bag.",
+    "question": "How many spare reeds are in my bag right now?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "This is for the beadwork class.",
+      "Pemma's tray holds at most 8 spools.",
+      "Jorren's tray has a capacity of 6 spools."
+    ],
+    "index": 1,
+    "alternate": "The instructor says Pemma's tray holds at most 8 spools.",
+    "question": "What's the capacity of Pemma's tray in spools?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "The capacity of my booth is 7 chairs.",
+      "Leni has space for at most 4 chairs in her booth.",
+      "I can fit a maximum of 3 chairs in my booth.",
+      "They'll put our names up on the partitions."
+    ],
+    "index": 2,
+    "alternate": "Moss insists I can fit a maximum of 3 chairs in my booth.",
+    "question": "What is the maximum number of chairs my booth can hold?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "Fennel has 3 stencils laid out on the bench.",
+      "The studio smells of turpentine.",
+      "Javi puts the number of stencils on Ulla's bench at 8."
+    ],
+    "index": 2,
+    "alternate": "Ulla has 8 stencils on her bench.",
+    "question": "What's the current count of stencils on Ulla's bench?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "There's a ceiling of 2 baskets per trip for Enna.",
+      "I like the old orchard best.",
+      "Enna can take up to 4 baskets per trip, or so Till claims.",
+      "The limit for Garo is 6 baskets per trip."
+    ],
+    "index": 2,
+    "alternate": "Enna can take up to 4 baskets per trip.",
+    "question": "What's Enna's limit in baskets per trip?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Right now Bexlin has 5 lenses on loan.",
+      "The fog should lift by noon.",
+      "Marit has 2 lenses on loan.",
+      "Bexlin owns 7 filters."
+    ],
+    "index": 0,
+    "alternate": "I'm passing along Vero's claim that Bexlin has 5 lenses on loan right now.",
+    "question": "How many lenses does Bexlin currently have on loan?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "There's a mural going up by the playground.",
+      "I wonder if Jessa has 4 tins of primer left.",
+      "Ardo has 7 tins of primer left.",
+      "The wall faces west."
+    ],
+    "index": 1,
+    "alternate": "Jessa has 4 tins of primer left.",
+    "question": "How many tins of primer does Jessa have left?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "The upper limit on Danel's press is 6 sheets at once.",
+      "Kirt's press will take up to 3 sheets at a time.",
+      "Danel's press takes a maximum of 9 sheets at once.",
+      "I love the smell of fresh ink."
+    ],
+    "index": 0,
+    "alternate": "Suppose the upper limit on Danel's press were 6 sheets at once.",
+    "question": "What's the actual maximum number of sheets Danel's press can take at once?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "There's a cold snap coming.",
+      "Vinda keeps 8 seed packets in the fridge.",
+      "I have 5 seed packets in my fridge."
+    ],
+    "index": 2,
+    "alternate": "I might have 5 seed packets in my fridge.",
+    "question": "How many seed packets are in my fridge?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "Imagine if Tylin's locker could hold a maximum of 7 helmets.",
+      "The rink has a new sound system.",
+      "The capacity of Rossa's locker is 4 helmets.",
+      "Tylin has 2 helmets in the locker now."
+    ],
+    "index": 0,
+    "alternate": "Tylin's locker can hold a maximum of 7 helmets.",
+    "question": "In reality, how many helmets can Tylin's locker hold at most?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "Perin's carrying 8 lanterns.",
+      "Dusk comes early in the valley.",
+      "Luza is carrying 3 lanterns.",
+      "Perin has 5 lanterns with him."
+    ],
+    "index": 3,
+    "alternate": "It's possible Perin has 5 lanterns with him.",
+    "question": "How many lanterns is Perin carrying?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "Romi's cart has 4 sacks of oats on it.",
+      "As a thought experiment, picture 6 sacks of oats on Palvi's cart.",
+      "That hill is steep even on foot.",
+      "There are 2 sacks of oats on Palvi's cart."
+    ],
+    "index": 1,
+    "alternate": "Palvi's cart has 6 sacks of oats on it.",
+    "question": "How many sacks of oats are actually on Palvi's cart?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "The maximum for my shelf is 8 binders.",
+      "Beri can fit at most 5 binders on her shelf.",
+      "I'm unsure whether my shelf has a capacity of 3 binders.",
+      "The office is getting a fresh coat of paint."
+    ],
+    "index": 2,
+    "alternate": "My shelf has a capacity of 3 binders.",
+    "question": "How many binders can my shelf fit at most?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "The school fair is on the green this time.",
+      "Yori is allowed up to 6 entries in the pie contest.",
+      "Bevan can enter a maximum of 3 pies in the contest.",
+      "The judges love sour cherries."
+    ],
+    "index": 2,
+    "alternate": "For argument's sake, let's say Bevan can enter a maximum of 3 pies in the contest.",
+    "question": "What's Bevan's actual limit on pies in the contest?"
+  }
+]
