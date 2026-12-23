@@ -8298,3 +8298,17 @@ kept 51 actual CLI histories and 650 HTTP texts and extensions
 unchanged. No new language score. The warm renderer took about
 30 ms per 325 turns on both implementations. The bridge alone
 got slower and memory rose. Shared decisions are the benefit.
+
+
+[Owner claims](../docs/adr/0194-owner-claims.md) solved the
+opened container dispute but produced only three grounded hits
+in 43 new numerical targets. A fourth numerical match was stale.
+[Source choices](../docs/adr/0195-reporters.md) preserved every
+earlier value, repaired that citation and added the immediate
+answer. The next [frozen trial](live_session/reporters.json)
+gave 5/48 correct, 43 unanswered, 1/9 two-way clarifications and
+one complete dialogue. No correct number on 32 freer targets.
+The previous prompt gave two hits and no complete conversation.
+HTTP matched 116/116 on each path, visible prompt 20/116.
+No writes or checkpoint changes. Warm verification reduced
+repeat startup but provided no fresh-process guarantee.

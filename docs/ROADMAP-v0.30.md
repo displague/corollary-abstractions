@@ -316,3 +316,15 @@ unanswered corrections in the next live comparison.
 kept all 325 earlier outcomes across 51 sessions. The next
 language test must follow the disputed source through clarification
 and on to the other owner. Recheck every answered pair.
+
+
+**Source choices integrated, broad goal open.**
+[Same-turn alternatives](adr/0194-owner-claims.md) now distinguish
+Lina's reports and leave Oscar independent. The first new set
+exposed a stale numerical coincidence. [Reporter selection](adr/0195-reporters.md)
+fixed that and finished 1/12 independently authored histories,
+5/48 numerical targets and 1/9 genuine ambiguities. Zero of
+32 freer numerical targets. Keep all cases in the shared evaluation.
+Next trace the rate, missing repeated units, changed quantities
+and custody through ordinary conversation, including the next
+turn, with each rejected hypothesis still inspectable.

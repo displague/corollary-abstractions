@@ -1,0 +1,142 @@
+[
+  [
+    "Every 3 shells can be traded for 12 tokens.",
+    "A pouch holds 6 shells and a tin holds 15 shells.",
+    "Inez has a pouch and Simon has a tin.",
+    "How many tokens can Inez get for her shells?",
+    "Mara says Inez has the tin instead.",
+    "Leif says Inez has the pouch.",
+    "How many tokens can Inez get?",
+    "Mara.",
+    "How many tokens can Inez get now?",
+    "How many tokens can Simon get for his shells?"
+  ],
+  [
+    "Turn in 2 vouchers to get 5 stamps.",
+    "A sleeve contains 8 vouchers and a folder contains 14 vouchers.",
+    "Dario has a folder and Noemi has a sleeve.",
+    "How many stamps does Dario qualify for?",
+    "Opal says Dario has the folder.",
+    "Finn says Dario has the sleeve instead.",
+    "How many stamps does Dario qualify for now?",
+    "Finn.",
+    "How many stamps does Dario qualify for?",
+    "How many stamps does Noemi qualify for?"
+  ],
+  [
+    "Each batch of 4 beads yields 20 buttons.",
+    "The basket has 12 beads and the crate has 24 beads.",
+    "Yuki has the crate and Rosa has the basket.",
+    "How many buttons can Yuki make?",
+    "Nel says Yuki has the basket.",
+    "Hugo says Yuki has the crate instead.",
+    "How many buttons can Yuki make?",
+    "Hugo.",
+    "So how many buttons can Yuki make?",
+    "How many buttons can Rosa make?"
+  ],
+  [
+    "Trade 5 tickets for 15 points.",
+    "A wallet contains 10 tickets and an envelope contains 25 tickets.",
+    "Arlo has the wallet and Celia has the envelope.",
+    "How many points can Arlo collect?",
+    "Lina says Arlo has the wallet.",
+    "Noor says Arlo has the envelope.",
+    "How many points can Arlo collect?",
+    "Lina.",
+    "How many points does Arlo get?",
+    "How many points does Celia get?"
+  ],
+  [
+    "At the shop they redeem three coupons for one pencil.",
+    "There are nine coupons in the satchel and eighteen in the packet.",
+    "Reva is holding the packet and Oscar has the satchel.",
+    "If Reva redeems all her coupons, how many pencils could she get?",
+    "Eli insists Reva was handed the satchel.",
+    "June insists Reva actually got the packet.",
+    "How many pencils could Reva get if those reports are all we have?",
+    "Let's use Eli's account of what Reva received.",
+    "How many pencils does that leave Reva able to get?",
+    "How many pencils can Oscar get with his coupons?"
+  ],
+  [
+    "The craft room can turn two scraps of felt into three patches.",
+    "One carton has sixteen scraps, while another container, a bag, has ten.",
+    "Neither Tessa nor Karim has told me which container they received.",
+    "How many patches can Karim make?",
+    "Paulo reports Karim was assigned the carton; Bess reports he got the bag.",
+    "How many patches can Karim make if he uses them all?",
+    "I believe Bess about Karim's container.",
+    "How many patches can Karim make from his container?",
+    "I found out Tessa had the carton.",
+    "How many patches can Tessa make?"
+  ],
+  [
+    "For six tickets the amusement stand gives two rides.",
+    "The blue box holds forty-two tickets, but the drawstring sack holds eighteen.",
+    "My sister Amira is carrying the box and her friend Joss is carrying the sack.",
+    "How many rides could Amira pay for with everything she has?",
+    "Wes checked the inventory and says Amira is carrying the sack, not the box.",
+    "Devi says Wes is mistaken and Amira is still carrying the box.",
+    "How many rides could Amira pay for?",
+    "Devi was the one who saw Amira in person, so use her report.",
+    "How many rides does that buy Amira?",
+    "How many rides could Joss pay for?"
+  ],
+  [
+    "Every seven finished tiles earns four credits at the workshop.",
+    "The tray contains twenty-one tiles and the tub contains thirty-five.",
+    "Lars says he has the tray, and Beatriz has the tub.",
+    "How many credits will Lars earn for his tiles?",
+    "Saanvi heard that Lars actually had the tub.",
+    "Jude claims Lars had the tray after all.",
+    "How many credits will Lars earn using all the tiles in his container?",
+    "Saanvi has withdrawn her claim and I accept Jude's account.",
+    "With that settled, how many credits will Lars earn?",
+    "How many credits will Beatriz earn?"
+  ],
+  [
+    "Milo has 19 apples and Gia has 7.",
+    "Milo gives Gia 5 of his apples.",
+    "How many apples does Gia have now?",
+    "Imagine that Gia gave Milo 3 apples back, purely as a what-if.",
+    "In that imagined situation how many apples would Milo have?",
+    "Outside that imagined situation, how many does Milo really have?",
+    "Actually Milo had 21 apples at the start, before the transfer.",
+    "What is his actual remaining number of apples?",
+    "How many apples does Gia have in reality?"
+  ],
+  [
+    "A bakery made 36 buns in the morning.",
+    "They packed four buns in each of three bags.",
+    "How many buns remain outside the bags?",
+    "Then a customer bought 9 of the loose buns.",
+    "How many loose buns are left?",
+    "The cashier corrected that transaction: the customer bought 6 loose buns, not 9.",
+    "How many loose buns should be left after the corrected purchase?",
+    "If someone bought 2 more loose buns tomorrow, how many would remain?"
+  ],
+  [
+    "Ruth paid 12 dollars for her lunch and Omar paid 8 for his.",
+    "Then Omar bought coffee for 3 dollars.",
+    "How many dollars has Omar spent in total?",
+    "I have a receipt for another lunch that costs 6 dollars, but it doesn't indicate who bought it.",
+    "Who spent the money on that other lunch, Ruth or Omar?",
+    "That other lunch was Ruth's.",
+    "How many dollars has Ruth spent?",
+    "Omar's coffee receipt was corrected to 5 dollars.",
+    "How many dollars has Omar spent now?"
+  ],
+  [
+    "Each spindle holds seven meters of thread.",
+    "At first Ellis has five spindles of thread.",
+    "How many meters does Ellis have?",
+    "Ellis gives away two full spindles.",
+    "How many meters remain with Ellis?",
+    "Picture a different day when Ellis gives away only one spindle from that original five.",
+    "How many meters would be left on that different day?",
+    "How many meters does Ellis have after the actual gift?",
+    "Ellis then buys three more full spindles.",
+    "How many meters of thread does Ellis have now?"
+  ]
+]

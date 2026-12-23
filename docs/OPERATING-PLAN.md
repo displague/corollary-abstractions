@@ -28,10 +28,17 @@ on opened histories and zero of 33 fresh. [Quantity evidence](adr/0192-quantity-
 added one correct owner switch, with 3/35 new numbers overall,
 no unrestricted successes and two missed disputes. Protect
 refusals. [Rust now owns the prompt decision and API extension](adr/0193-session-adapters.md).
-Python still hosts the transports. Next keep competing evidence
-about the same container through a correction, including the
-unsolved Lina dispute. Check the following owner and amount and
-the explanation across the same live clients.
+Python still hosts the transports. [Single-owner alternatives](adr/0194-owner-claims.md)
+resolved the opened Lina case. [Named reports](adr/0195-reporters.md)
+finished one independently authored conversation, including a
+clarification and the other person's follow-up. Only 5/48 numbers
+and 1/9 ambiguities succeeded. Neither the freer paraphrases nor
+the transaction cases yielded numbers. Next generalize the raw
+quantity and event bindings that survive preprocessing. Test
+externally grounded number forms, unit ellipsis and changes of
+custody together. Keep source substitution, the cookie and van
+failures, negative scope tests and both actual HTTP endpoints
+in the same comparison.
 
 The shared Rust kernel and adjudicator come first. Use
 [the lesson study](adr/0166-lesson-use.md) as the first workload.

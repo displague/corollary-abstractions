@@ -1,0 +1,247 @@
+{
+  "retained": {
+    "histories": 76,
+    "turns": 560,
+    "replies": {
+      "observe": 177,
+      "answer": 83,
+      "clarify": 31,
+      "defer": 268,
+      "reset": 1
+    },
+    "matches": {
+      "cli_text_match": 338,
+      "chat_text_match": 560,
+      "responses_text_match": 560,
+      "chat_reasoning_match": 560,
+      "responses_reasoning_match": 560
+    },
+    "per_history": [
+      "OOOAAOCAA",
+      "OOOOAA",
+      "OOOOCCAA",
+      "OOOOAA",
+      "DDD",
+      "DDDD",
+      "DDDDDD",
+      "DDD",
+      "OOOOC",
+      "OOOOC",
+      "OOOOC",
+      "OOOD",
+      "OOOD",
+      "OOOD",
+      "OOOOCDAARD",
+      "OOOAA",
+      "OOOADOCD",
+      "DDDDDD",
+      "DDDDD",
+      "DDDDDDD",
+      "DDDDDDD",
+      "OOOODOD",
+      "OOODDDDD",
+      "DDDDDDD",
+      "OOOAODD",
+      "DDDDDD",
+      "DDDDDDD",
+      "OOODDODOD",
+      "OOODDODDD",
+      "OOOAA",
+      "OOODDODD",
+      "OOOAAOC",
+      "OOODD",
+      "DDDDDDD",
+      "DDDDD",
+      "DDDDDD",
+      "DDDDDDD",
+      "DDDDDD",
+      "DDDDDDDD",
+      "OOODDOD",
+      "OOOADD",
+      "OOODDOD",
+      "OOODDOD",
+      "OOOAAOCOA",
+      "OOODDODD",
+      "DDDDDD",
+      "DDDDDD",
+      "DDDDDDD",
+      "DDDDDD",
+      "DDDDDD",
+      "DDDDDD",
+      "OOOAAOCOAAA",
+      "OOOAAOCAAAA",
+      "OOOAAOCOAAA",
+      "OOOAAOCAAAA",
+      "OOOAAOCOAAA",
+      "OOOAAOCAAAA",
+      "OOOAAOCOAAA",
+      "OOOAAOCAAAA",
+      "OOOAAOCOC",
+      "OOOAAOCOC",
+      "OOOAAOCOC",
+      "OOOAAOCOC",
+      "OOOAAOCOC",
+      "DDDDDDDDD",
+      "OOOAOCAAA",
+      "OOOAOCODC",
+      "DDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDD"
+    ],
+    "semantic_sha256": "4380653235aff2f1ac8e7dd48cfd9bb8c8cb8e9e8275f08ec9af5f00c74968b7",
+    "median_process_ms": {
+      "rust": 454.006,
+      "cli": 790.415
+    },
+    "roundtrip_ms_p50_p95": {
+      "chat": [
+        1.987,
+        27.348
+      ],
+      "responses": [
+        2.599,
+        26.898
+      ]
+    },
+    "server_boot_seconds": 11.265
+  },
+  "speakers": {
+    "histories": 12,
+    "turns": 108,
+    "replies": {
+      "observe": 48,
+      "answer": 40,
+      "clarify": 20
+    },
+    "matches": {
+      "cli_text_match": 108,
+      "chat_text_match": 108,
+      "responses_text_match": 108,
+      "chat_reasoning_match": 108,
+      "responses_reasoning_match": 108
+    },
+    "per_history": [
+      "OOOAOCAAA",
+      "OOOAOCAAA",
+      "OOOAOCCCA",
+      "OOOAOCAAA",
+      "OOOAOCAAA",
+      "OOOAOCCCA",
+      "OOOAOCAAA",
+      "OOOAOCAAA",
+      "OOOAOCCCA",
+      "OOOAOCAAA",
+      "OOOAOCAAA",
+      "OOOAOCCCA"
+    ],
+    "semantic_sha256": "f2ba978c0171f8aa7268e64df2c853e53bff97d6eef24ec7ac3f9fbe7b9f0096",
+    "median_process_ms": {
+      "rust": 449.808,
+      "cli": 673.554
+    },
+    "roundtrip_ms_p50_p95": {
+      "chat": [
+        1.665,
+        25.145
+      ],
+      "responses": [
+        2.524,
+        26.644
+      ]
+    },
+    "server_boot_seconds": 9.415
+  },
+  "fifth": {
+    "histories": 12,
+    "turns": 116,
+    "replies": {
+      "defer": 96,
+      "observe": 11,
+      "answer": 5,
+      "clarify": 4
+    },
+    "matches": {
+      "cli_text_match": 20,
+      "chat_text_match": 116,
+      "responses_text_match": 116,
+      "chat_reasoning_match": 116,
+      "responses_reasoning_match": 116
+    },
+    "per_history": [
+      "DDDDDDDDDD",
+      "DDDDDDDDDD",
+      "OOOAOOCOCC",
+      "OOOAOOCAAA",
+      "DDDDDDDDDD",
+      "DDDDDDDDDD",
+      "DDDDDDDDDD",
+      "DDDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDDDD"
+    ],
+    "semantic_sha256": "9678491b29056a5560b3f7e3261a7d90d323004399d46eccad68888446d48b98",
+    "median_process_ms": {
+      "rust": 489.481,
+      "cli": 1077.086
+    },
+    "roundtrip_ms_p50_p95": {
+      "chat": [
+        2.38,
+        30.891
+      ],
+      "responses": [
+        2.883,
+        32.633
+      ]
+    },
+    "server_boot_seconds": 10.835
+  },
+  "arlo": {
+    "histories": 6,
+    "turns": 60,
+    "replies": {
+      "observe": 30,
+      "answer": 20,
+      "clarify": 10
+    },
+    "matches": {
+      "cli_text_match": 60,
+      "chat_text_match": 60,
+      "responses_text_match": 60,
+      "chat_reasoning_match": 60,
+      "responses_reasoning_match": 60
+    },
+    "per_history": [
+      "OOOAOOCAAA",
+      "OOOAOOCAAA",
+      "OOOAOOCCCA",
+      "OOOAOOCAAA",
+      "OOOAOOCAAA",
+      "OOOAOOCCCA"
+    ],
+    "semantic_sha256": "a8e3e7e629dc3b815dd930f895ff30ef40caffd15d9fd42fd31b4381297f88e8",
+    "median_process_ms": {
+      "rust": 460.555,
+      "cli": 747.709
+    },
+    "roundtrip_ms_p50_p95": {
+      "chat": [
+        1.783,
+        26.316
+      ],
+      "responses": [
+        3.069,
+        30.941
+      ]
+    },
+    "server_boot_seconds": 10.189
+  }
+}

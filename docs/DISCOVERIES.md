@@ -3825,3 +3825,15 @@ removed the case or possessive relation from the grammar corpus.
 Lina's answer and Oscar's follow-up both disappeared. Removing
 punctuation annotations kept both. The explicit calculation
 without a repeated input unit survived all three edits.
+
+
+### A correct number can conceal a lost dispute
+
+[The seed-bank case](adr/0194-owner-claims.md) returned 30 for
+the selected witness, the opposite witness and a stranger.
+An internal conjunction had scoped a report to one question.
+[Tracking the speaker separately](adr/0195-reporters.md) now
+selects 20, 30 or neither and leaves the other participant
+unchanged. In a fresh case a witness again agreed with the
+opening. Switching that witness changed 30 to 75 in both orders.
+Measure the counterfactual and the next owner alongside accuracy.

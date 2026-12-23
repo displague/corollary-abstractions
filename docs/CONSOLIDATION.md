@@ -220,3 +220,26 @@ HTTP 63 / 40,779, evaluation 402 / 66,446. Release-mode build
 217 ordinary Rust tests in 11.759 s, 13 enabled data tests in
 1.52 s and 388 targeted Python tests in 205.264 s. Same hosts
 and rollback path. No release-gate credit.
+
+[Named sources](adr/0195-reporters.md) at `46b0829` followed by
+`ceb2493` moved Rust from 79 / 23,418 to 79 / 23,449. Python
+counts and static reach are unchanged from the owner-claim cut,
+up three lines since `5ea8a4b` and 721 since `51175a9`. Same
+support matrix and lexical builder retirement target. No
+capability or checkpoint retired. Both cuts passed five native
+qualifications in addition to ordinary session approval.
+
+| Cut | Release build | Ordinary approval | 219 Rust tests | 14 enabled data tests | 388 focused Python tests |
+|---|---:|---:|---:|---:|---:|
+| `46b0829` | 11.026 s | 1.702 s | 11.303 s | 1.46 s | 209.953 s |
+| `ceb2493` | 11.191 s | 1.581 s | 11.092 s | 2.14 s | 242.207 s |
+
+On the same 560 prior turns the warm prompt bridge slowed from
+63.981 to 80.024 ms per pass. Peak working set rose from
+54,398,976 to 57,778,176 bytes. Import and approval went from
+520.480 to 532.797 ms. Compare `5ea8a4b` with `ceb2493` in
+the same alternating order and twelve passes per process as
+[the adapter study](adr/0193-session-adapters.md). Keep this
+cost distinct from the HTTP and full-process timings. The
+narrow coverage improvement cost time and memory. No
+release-gate credit.

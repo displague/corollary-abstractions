@@ -6412,7 +6412,7 @@ The native adapters still require Python and a local qualification.
   Rust library on 244/244 turns. CLI fallback changed 106. Move the
   remaining adapter policy into Rust, protect the historical paths
   and address the 12-turn limit without silently discarding sources.
-- **OPEN — distinguish an input unit from a competing claim.**
+- **PARTIAL — distinguish an input unit from a competing claim.**
   All six new parallel openings carried a usable arithmetic plan.
   None reached an answer. Check the source of the repeated unit,
   possessive and requested operation before revisiting ownership.
@@ -6421,12 +6421,29 @@ The native adapters still require Python and a local qualification.
 
 - **PARTIAL — ground the amount before requesting another assignment.**
   [One of six fresh parallel stories](adr/0192-quantity-references.md)
-  now answers both owners. The following dispute about which
-  container Lina received still fails. Preserve both reports and
-  distinguish confirming a source from introducing another one.
+  now answers both owners. [The opened Lina dispute](adr/0194-owner-claims.md)
+  now separates two same-turn sources. One fresh number relied on
+  an expired dispute. [Named sources](adr/0195-reporters.md) corrected
+  that error and finished one new dialogue. Keep the unknown and
+  swapped witness controls. Nested quotations still need scope.
 
 
 - **PARTIAL — move the prompt and ordinary HTTP policy.** [ADR 0193](adr/0193-session-adapters.md)
   transferred the action and extension into Rust. Python owns
   process startup, input, the historical engines and HTTP. Test
   independent host parity and reduce startup before retiring a host.
+
+
+- **OPEN — retain quantity and event alternatives in ordinary chat.**
+  [Fifth-set results](adr/0195-reporters.md) include a correctly
+  answered opening for Yuki followed by zero surviving claims.
+  Test the contribution of the extra modifier without erasing a
+  negation or uncertainty. Freer rate questions use written numbers,
+  elided repeated units and indirect ownership. Isolate their
+  individual and joint costs before training another model. Preserve
+  82 earlier numerical outcomes, inspect changed citations and
+  verify the other participant after a transfer or correction.
+- **OPEN — reduce cold verification cost.** Warm hosts matched
+  every earlier result on 784 turns. Measure state isolation,
+  qualification drift and cold-process failures independently
+  before considering any reuse in release checks.

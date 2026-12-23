@@ -1,0 +1,123 @@
+[
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports \"that Vik has the envelope, while Noel reports that Vik has the binder.\" I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "\"June\"",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports \u201cthat Vik has the envelope, while Noel reports that Vik has the binder.\u201d I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "\u201cJune\u201d",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports 'that Vik has the envelope, while Noel reports that Vik has the binder.' I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "'June'",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports \u2018that Vik has the envelope, while Noel reports that Vik has the binder.\u2019 I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "\u2018June\u2019",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports \u00abthat Vik has the envelope, while Noel reports that Vik has the binder.\u00bb I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "Noel",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ],
+  [
+    "At the seed bank, 2 vouchers buy 5 seedlings.",
+    "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+    "Sonia has the envelope, and Vik has the binder.",
+    "How many seedlings can Vik buy?",
+    "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.",
+    "How many seedlings can Vik buy?",
+    "\u00abJune\u00bb",
+    "How many seedlings can Vik buy then?",
+    "How many seedlings can Sonia buy?"
+  ]
+]
