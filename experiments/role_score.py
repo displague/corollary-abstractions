@@ -33,6 +33,8 @@ BLIND = "858dd9271c80c024aee6f2b11f50824e1c716bb1fb720c6edc02af2d20e9b475"
 KEYS = "156c6dd8f120037b4ec3326218e24d2af65dc01ef4cf8c712faa33560d30ce74"
 SECOND = "3d3d37181626f0e382c2ab629b7abeb342932cd3792ff78e8f444ac257ab04bf"
 SECOND_KEYS = "f299022a3c5a9d953e0dc49a93af576a84b9ed207da6578ec1d7dea3efc0012b"
+THIRD = "620c5eec2120b63344d2882c807b50f3803367fbbc004592a28ae0dfaf3e6f6b"
+THIRD_KEYS = "3413ab960d2bacae599aa079d0f9032328af18dac11536a796dcd0e2b2a9e77b"
 PROMPT = ("Solve the user's word problem. Return only the signed integer answer in digits, "
           "using a minus sign for negative values. Return MISSING if the answer cannot be determined.")
 
@@ -133,14 +135,23 @@ def _fresh_key(row, values):
     return answer, choice
 
 
-def fresh(infer, *, second=False):
+def cohort(second, third):
+    if second and third:
+        raise ValueError("Select one cohort")
+    if third:
+        return "vector_role", THIRD, THIRD_KEYS
+    if second:
+        return "second_role", SECOND, SECOND_KEYS
+    return "role", BLIND, KEYS
+
+
+def fresh(infer, *, second=False, third=False):
     """Independent calls on all 80 questions. No targets or story IDs reach infer."""
-    stories = (_read("second_role_blind.json", SECOND) if second
-               else _read("role_blind.json", BLIND))
+    name, blind, labels = cohort(second, third)
+    stories = _read(name+"_blind.json", blind)
     prompts = [s["body"].strip()+" "+s[q].strip() for s in stories for q in ("a", "b")]
     predictions, times = _predict(prompts, infer)
-    keys = (_read("second_role_keys.json", SECOND_KEYS) if second
-            else _read("role_keys.json", KEYS))
+    keys = _read(name+"_keys.json", labels)
     rows = []
     for i, (story, key) in enumerate(zip(stories, keys, strict=True)):
         values = tuple(map(int, re.findall(r"[0-9]+", story["body"])))
@@ -205,7 +216,7 @@ def strict(text, cut):
     return int(token) if re.fullmatch(r"[+-]?[0-9]+", token) else None
 
 
-def reference(*, second=False):
+def reference(*, second=False, third=False):
     # Avoid shadowing Hugging Face's tokenizers package with experiments/tokenizers.py.
     clean = [str(HERE.parent), *(p for p in sys.path if Path(p).resolve() != HERE)]
     with (patch.object(sys, "path", clean),
@@ -227,12 +238,13 @@ def reference(*, second=False):
                 replies.append((text, cut))
                 return strict(text, cut), None
 
-            if second:
-                result.update(blind=SECOND, keys=SECOND_KEYS)
+            if second or third:
+                _, blind, labels = cohort(second, third)
+                result.update(blind=blind, keys=labels)
                 del result["svamp"]
-            for score in ((fresh,) if second else (fresh, public)):
+            for score in ((fresh,) if second or third else (fresh, public)):
                 replies = []
-                report = score(ask, second=True) if second else score(ask)
+                report = score(ask, second=second, third=third) if score is fresh else score(ask)
                 report.update(cuts=sum(cut for _, cut in replies),
                               replies_sha256=sha256(json.dumps(replies).encode()).hexdigest())
                 result[score.__name__] = report
@@ -243,6 +255,7 @@ def reference(*, second=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["reference", "replication"])
+    parser.add_argument("mode", choices=["reference", "replication", "vector"])
     args = parser.parse_args()
-    print(json.dumps(reference(second=args.mode == "replication"), indent=2, sort_keys=True))
+    print(json.dumps(reference(second=args.mode == "replication", third=args.mode == "vector"),
+                     indent=2, sort_keys=True))

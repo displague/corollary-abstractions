@@ -1,0 +1,41 @@
+{
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "parameter_bytes": 90852864,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "transformers": "5.13.1"
+  },
+  "load_s": 2.8411,
+  "source": "736b65f6c10c6a863271c985d4f8360b65f431fd6c6c3e32813c642701efbd1b",
+  "torch": "2.10.0+cu130",
+  "weights": {
+    "context": {
+      "bytes": 66537,
+      "features_s": 64.4083,
+      "fit_s": 1.2602,
+      "parameters": 8106,
+      "sha256": "a0dc70d55e072fee8e02dcc0f758a6227baabdf9779a359b691aa8d38f648951"
+    },
+    "lexical": {
+      "bytes": 88041,
+      "features_s": 1.2565,
+      "fit_s": 1.9932,
+      "parameters": 10794,
+      "sha256": "b500645fc586ee624b3bc39f0533cf281ae2b960308f6b1813bf67a12d64892a"
+    },
+    "mentions": {
+      "bytes": 66537,
+      "features_s": 65.974,
+      "fit_s": 1.203,
+      "parameters": 8106,
+      "sha256": "7bfdb1fab5f043caf44b215951b0b969a6705ce8f0e5654136ff0cecfef7f655"
+    },
+    "pooled": {
+      "bytes": 23529,
+      "features_s": 0.0,
+      "fit_s": 0.3358,
+      "parameters": 2730,
+      "sha256": "69a98dbc0c8530d9d110503bf6b682cd30ac65db0cdbca5d3d0daacb839b2b8b"
+    }
+  }
+}
