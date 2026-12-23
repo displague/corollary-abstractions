@@ -39,3 +39,70 @@ both cuts before grading. Compare text, evidence, state,
 coverage, writes, losses, cost and route. Check prior histories
 and earlier approvals. Restore `98e7f89` and its own approvals
 for rollback. This is development verification.
+
+
+## Freeze at `5497678`
+
+[A paired measurement](../../experiments/live_session/request_amount.json)
+uses `98e7f89` as the reference. The label `controls` here
+means [placement](../../experiments/live_session/placement.json)
+and [its audit labels](../../experiments/live_session/placement-key.json).
+These are opened checks developed alongside the implementation.
+The [independent conversations](../../experiments/live_session/twelfth.json)
+and [key](../../experiments/live_session/twelfth-key.json)
+were written after freeze. Both outputs were locked before
+opening either file.
+
+| Set | Turns | Direct numbers before → after | New native prompt turns |
+|---|---:|---:|---:|
+| Original activities | 66 | 25 → 25 | 54 |
+| Opened eleventh | 47 | 0 → 1 | 11 |
+| Placement pairs | 6 | 3 → 6 | 6 |
+| Additional controls | 39 | 1 → 15 | 24 |
+| Fresh twelfth | 41 | 0 → 0 | 8 |
+
+Both endpoints matched the direct session on all 199 turns per
+cut, including sources and subsequent state. Zero native writes.
+Prompt tracing verified the same library decisions and 103/199
+native replies, including deferrals. Repeated controls overlap.
+No service profile change. All 1,456 older warm turns matched
+the preceding per-set Rust digests. Across 1,569 warm turns only
+the three-turn felt-bird history changed from the previous cut,
+without losing a supported answer. 38.088 s including startup.
+
+The moved amounts all worked. The additional controls yielded
+15/15 requested numbers and three targeted questions about missing
+inputs, one followed by a supported quantity. No numerical answer
+on the 17 withhold turns. An amount supplied only as a question
+remains temporary. A separate stated batch survives. Review caught
+an earlier version that described the requested size as the whole.
+The structural and joint readers both gave 24 buttons with review,
+neither did with zero review. No neural gain demonstrated.
+
+Only one of the previous 27 missed numbers recovered. The first
+request for 40 birds now gives 120 buttons. Both follow-ups miss.
+Four erroneous calculations through the older prompt survive,
+including an incorrect 864 grams. Both older prompt successes
+of 90 labels and 65/4 eggs remain available.
+
+The fresh prediction failed on all four surfaces. All 26 numerical
+requests missed with no numerical errors or unsolicited calculations.
+Two unnecessary requests to restate rates, zero useful questions,
+one unresolved ambiguity and two appropriate withholds with no
+subsequent recovery. The first-two-digit product missed 22, got
+four wrong and emitted two extras. The four close cases fold the
+activity into the rate, use written numbers and often add clauses
+or unit complements. Neither cut retained a complete reading.
+Reordering the final calculation cannot rescue absent proposals.
+
+## Follow-up registration
+
+Review also found a working example lost when split before the
+question and an omitted purpose witness. Retain the shortened
+object as a tentative alternative for one turn. Require independent
+evidence again before executing. Cite the second predicate and
+qualifier, preserve the original addresses on replay and test
+[adjacency and invalidation](../../experiments/live_session/adjacent.json).
+Predict four supported calculations, none on the five negative
+histories. Replay the opened sets and disclose any change to the
+frozen measurements. No new blind claim.

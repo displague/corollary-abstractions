@@ -1,0 +1,608 @@
+{
+  "98e7f89": {
+    "activities": {
+      "histories": 22,
+      "turns": 66,
+      "replies": {
+        "answer": 25,
+        "defer": 28,
+        "observe": 11,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 54,
+        "chat_text_match": 66,
+        "responses_text_match": 66,
+        "chat_reasoning_match": 66,
+        "responses_reasoning_match": 66
+      },
+      "per_history": [
+        "ADDDOAA",
+        "DOAOAA",
+        "DAOAA",
+        "AOAA",
+        "D",
+        "AOAA",
+        "ADOAOAA",
+        "ADD",
+        "ADD",
+        "AODDD",
+        "ADD",
+        "AODA",
+        "C",
+        "D",
+        "C",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "ODD",
+        "DDD"
+      ],
+      "semantic_sha256": "e2ee71c433ae0db591bf3a237cd25107956011347d43fd4b7ab735633e1a5efd",
+      "median_process_ms": {
+        "rust": 578.32,
+        "cli": 798.264
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.253,
+          25.439
+        ],
+        "responses": [
+          1.297,
+          18.224
+        ]
+      },
+      "server_boot_seconds": 7.307,
+      "raw_turns_sha256": "9f2d961ac4b2d86259143a8868883f15de9ce0a94bb06425ba17dd52c8482787",
+      "visible_sha256": "a857a4929016d66c30d391b496f13f33afe4698f000eb0e5fab3e2c2d60874cf",
+      "writes": 0
+    },
+    "eleventh": {
+      "histories": 12,
+      "turns": 47,
+      "replies": {
+        "defer": 45,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 8,
+        "chat_text_match": 47,
+        "responses_text_match": 47,
+        "chat_reasoning_match": 47,
+        "responses_reasoning_match": 47
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DCDDD",
+        "DCDDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "6cc6e5fb3ae35d21b4cbe7b7c3eee6aae9f3f96c008d74af0c35c2777f633553",
+      "median_process_ms": {
+        "rust": 581.247,
+        "cli": 2342.294
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          0.997,
+          17.366
+        ],
+        "responses": [
+          1.043,
+          16.408
+        ]
+      },
+      "server_boot_seconds": 7.344,
+      "raw_turns_sha256": "fd2fb548ea5b0039fba011dc27ba410a87dbd3a89d9573ae11b32c5639928b02",
+      "visible_sha256": "28b8b851cbe05717822cc8fb6e92a8a3ab99ce24bc30f732da19fbcbef9499f6",
+      "writes": 0
+    },
+    "position": {
+      "histories": 6,
+      "turns": 6,
+      "replies": {
+        "answer": 3,
+        "defer": 3
+      },
+      "matches": {
+        "cli_text_match": 3,
+        "chat_text_match": 6,
+        "responses_text_match": 6,
+        "chat_reasoning_match": 6,
+        "responses_reasoning_match": 6
+      },
+      "per_history": [
+        "A",
+        "D",
+        "A",
+        "D",
+        "A",
+        "D"
+      ],
+      "semantic_sha256": "d0881ecaf36be1b2a49baa2767f0280fa102526bdf2d5d712bc3cd34df5dca38",
+      "median_process_ms": {
+        "rust": 578.311,
+        "cli": 1542.114
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          14.905,
+          24.718
+        ],
+        "responses": [
+          1.306,
+          15.262
+        ]
+      },
+      "server_boot_seconds": 7.463,
+      "raw_turns_sha256": "f16bfcf0a3828a9142143c4d09971c40605ccb146399d2af07b9236f538d5ac8",
+      "visible_sha256": "1138b681f9863c29283c2ce6b41fb1a6362550dd9ec8a1ca7740ad8e54db9c54",
+      "writes": 0
+    },
+    "controls": {
+      "histories": 25,
+      "turns": 39,
+      "replies": {
+        "defer": 38,
+        "answer": 1
+      },
+      "matches": {
+        "cli_text_match": 3,
+        "chat_text_match": 39,
+        "responses_text_match": 39,
+        "chat_reasoning_match": 39,
+        "responses_reasoning_match": 39
+      },
+      "per_history": [
+        "DDDD",
+        "ADD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "DD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "semantic_sha256": "f56eb34976559e5aadc7aaa0491cd6addc34f949285c8c5de457f8a4f6754157",
+      "median_process_ms": {
+        "rust": 578.924,
+        "cli": 2334.414
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.655,
+          23.908
+        ],
+        "responses": [
+          1.249,
+          23.912
+        ]
+      },
+      "server_boot_seconds": 7.682,
+      "raw_turns_sha256": "b5ebbd783dbd84d66a8f246111f234c7332dedc5df1b8265cd7699c4025c4ada",
+      "visible_sha256": "6ecfd026b3b6c7220f7a0d5ab97428327b1d2735bbc7173a5acb41e810b91954",
+      "writes": 0
+    },
+    "twelfth": {
+      "histories": 12,
+      "turns": 41,
+      "replies": {
+        "defer": 39,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 8,
+        "chat_text_match": 41,
+        "responses_text_match": 41,
+        "chat_reasoning_match": 41,
+        "responses_reasoning_match": 41
+      },
+      "per_history": [
+        "DDDD",
+        "CDDD",
+        "DDDD",
+        "CDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "d20313ffd33919633754b85e1cbfe77fa3fbe11485d27edcad8a42b977a25ecf",
+      "median_process_ms": {
+        "rust": 584.826,
+        "cli": 789.797
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.359,
+          22.117
+        ],
+        "responses": [
+          1.274,
+          16.035
+        ]
+      },
+      "server_boot_seconds": 7.782,
+      "raw_turns_sha256": "6b376302d320af9edbf9a58adbdb27f29364bf3bcf20cfa112b22ea2db5bd01f",
+      "visible_sha256": "3f2f7cce49d34519cc137274b4d86f1064b3ba00708f1a8b4c4b4d363a35c73e",
+      "writes": 0
+    }
+  },
+  "5497678": {
+    "activities": {
+      "histories": 22,
+      "turns": 66,
+      "replies": {
+        "answer": 25,
+        "defer": 28,
+        "observe": 11,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 54,
+        "chat_text_match": 66,
+        "responses_text_match": 66,
+        "chat_reasoning_match": 66,
+        "responses_reasoning_match": 66
+      },
+      "per_history": [
+        "ADDDOAA",
+        "DOAOAA",
+        "DAOAA",
+        "AOAA",
+        "D",
+        "AOAA",
+        "ADOAOAA",
+        "ADD",
+        "ADD",
+        "AODDD",
+        "ADD",
+        "AODA",
+        "C",
+        "D",
+        "C",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "ODD",
+        "DDD"
+      ],
+      "semantic_sha256": "e2ee71c433ae0db591bf3a237cd25107956011347d43fd4b7ab735633e1a5efd",
+      "median_process_ms": {
+        "rust": 581.543,
+        "cli": 781.068
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.318,
+          23.469
+        ],
+        "responses": [
+          1.288,
+          25.47
+        ]
+      },
+      "server_boot_seconds": 7.328,
+      "raw_turns_sha256": "9f2d961ac4b2d86259143a8868883f15de9ce0a94bb06425ba17dd52c8482787",
+      "visible_sha256": "a857a4929016d66c30d391b496f13f33afe4698f000eb0e5fab3e2c2d60874cf",
+      "writes": 0,
+      "prompt_legacy": 12,
+      "answer_http_ms_p50_p95": {
+        "chat_completions": [
+          1.501,
+          25.706
+        ],
+        "responses": [
+          1.707,
+          28.009
+        ]
+      },
+      "temporary_answers": 7
+    },
+    "eleventh": {
+      "histories": 12,
+      "turns": 47,
+      "replies": {
+        "answer": 1,
+        "defer": 44,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 11,
+        "chat_text_match": 47,
+        "responses_text_match": 47,
+        "chat_reasoning_match": 47,
+        "responses_reasoning_match": 47
+      },
+      "per_history": [
+        "ADD",
+        "DDD",
+        "DCDDD",
+        "DCDDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "efa4b3c2da65c7d4b5f035c5b723519afadb58a0297ce94f48f2025939c98af7",
+      "median_process_ms": {
+        "rust": 586.191,
+        "cli": 2317.883
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.145,
+          22.035
+        ],
+        "responses": [
+          1.18,
+          21.765
+        ]
+      },
+      "server_boot_seconds": 7.504,
+      "raw_turns_sha256": "fd2fb548ea5b0039fba011dc27ba410a87dbd3a89d9573ae11b32c5639928b02",
+      "visible_sha256": "423520f546d415be7b7f2f3723afbb552fa2f2020ffa7d7924201a7ba845d81d",
+      "writes": 0,
+      "prompt_legacy": 36,
+      "numerical_audit": {
+        "targets": 27,
+        "product_wrong": 23,
+        "rust_hit": 1,
+        "rust_miss": 26,
+        "product_extra": 17,
+        "rust_extra": 0,
+        "product_hit": 2,
+        "product_miss": 2,
+        "clarifications_needed": 2,
+        "clarify_kind_on_target": 0
+      },
+      "answer_http_ms_p50_p95": {
+        "chat_completions": [
+          25.496,
+          25.496
+        ],
+        "responses": [
+          1.352,
+          1.352
+        ]
+      },
+      "temporary_answers": 1
+    },
+    "position": {
+      "histories": 6,
+      "turns": 6,
+      "replies": {
+        "answer": 6
+      },
+      "matches": {
+        "cli_text_match": 6,
+        "chat_text_match": 6,
+        "responses_text_match": 6,
+        "chat_reasoning_match": 6,
+        "responses_reasoning_match": 6
+      },
+      "per_history": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "semantic_sha256": "5fa91cd00bd7de1857024adc6724916392bf072f96c9525b7072bce06f812558",
+      "median_process_ms": {
+        "rust": 590.992,
+        "cli": 783.648
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.648,
+          23.329
+        ],
+        "responses": [
+          8.468,
+          21.824
+        ]
+      },
+      "server_boot_seconds": 7.446,
+      "raw_turns_sha256": "f16bfcf0a3828a9142143c4d09971c40605ccb146399d2af07b9236f538d5ac8",
+      "visible_sha256": "895048c9fa6a22a280fb1671c5e1bbe29ef6ead60209a0e2b191817868872d28",
+      "writes": 0,
+      "prompt_legacy": 0,
+      "answer_http_ms_p50_p95": {
+        "chat_completions": [
+          1.592,
+          23.329
+        ],
+        "responses": [
+          1.141,
+          21.824
+        ]
+      },
+      "temporary_answers": 3
+    },
+    "controls": {
+      "histories": 25,
+      "turns": 39,
+      "replies": {
+        "answer": 15,
+        "observe": 2,
+        "defer": 19,
+        "clarify": 3
+      },
+      "matches": {
+        "cli_text_match": 24,
+        "chat_text_match": 39,
+        "responses_text_match": 39,
+        "chat_reasoning_match": 39,
+        "responses_reasoning_match": 39
+      },
+      "per_history": [
+        "AOAA",
+        "AAA",
+        "DOA",
+        "CAA",
+        "CDD",
+        "CDD",
+        "A",
+        "A",
+        "A",
+        "A",
+        "AA",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "semantic_sha256": "c57612497db528dcbbf2e995bda76599ef33766ef03497f65a9f7f9c6d5240a1",
+      "median_process_ms": {
+        "rust": 582.962,
+        "cli": 2277.692
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.579,
+          24.71
+        ],
+        "responses": [
+          1.292,
+          19.3
+        ]
+      },
+      "server_boot_seconds": 7.632,
+      "raw_turns_sha256": "b5ebbd783dbd84d66a8f246111f234c7332dedc5df1b8265cd7699c4025c4ada",
+      "visible_sha256": "772bedfe7dd19c286a9f6b464dce892254d8ecb696ed979ed15828b449f5cb29",
+      "writes": 0,
+      "prompt_legacy": 15,
+      "numerical_audit": {
+        "targets": 15,
+        "product_wrong": 15,
+        "rust_hit": 15,
+        "product_extra": 18,
+        "rust_extra": 0,
+        "clarifications_needed": 3,
+        "clarify_kind_on_target": 3,
+        "withheld": 17
+      },
+      "answer_http_ms_p50_p95": {
+        "chat_completions": [
+          1.385,
+          24.71
+        ],
+        "responses": [
+          1.276,
+          17.518
+        ]
+      },
+      "temporary_answers": 10
+    },
+    "twelfth": {
+      "histories": 12,
+      "turns": 41,
+      "replies": {
+        "defer": 39,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 8,
+        "chat_text_match": 41,
+        "responses_text_match": 41,
+        "chat_reasoning_match": 41,
+        "responses_reasoning_match": 41
+      },
+      "per_history": [
+        "DDDD",
+        "CDDD",
+        "DDDD",
+        "CDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "d20313ffd33919633754b85e1cbfe77fa3fbe11485d27edcad8a42b977a25ecf",
+      "median_process_ms": {
+        "rust": 586.712,
+        "cli": 794.397
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.137,
+          15.961
+        ],
+        "responses": [
+          1.076,
+          19.289
+        ]
+      },
+      "server_boot_seconds": 7.564,
+      "raw_turns_sha256": "6b376302d320af9edbf9a58adbdb27f29364bf3bcf20cfa112b22ea2db5bd01f",
+      "visible_sha256": "3f2f7cce49d34519cc137274b4d86f1064b3ba00708f1a8b4c4b4d363a35c73e",
+      "writes": 0,
+      "prompt_legacy": 33,
+      "numerical_audit": {
+        "product_extra": 2,
+        "rust_extra": 0,
+        "targets": 26,
+        "product_miss": 22,
+        "rust_miss": 26,
+        "product_wrong": 4,
+        "clarifications_needed": 1,
+        "clarify_kind_on_target": 0,
+        "withheld": 2
+      }
+    }
+  }
+}

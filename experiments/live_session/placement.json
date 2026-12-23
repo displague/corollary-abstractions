@@ -1,0 +1,91 @@
+[
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?",
+    "Assume you want 12 cookies.",
+    "How many eggs will be needed for your cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "How many eggs do I need for twelve cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking cookies.",
+    "It calls for 3 eggs for every dozen cookies.",
+    "How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "64 cookies.",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "64 bags.",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I was wrong about the amount.",
+    "64 cookies."
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs will I need for my 64 cookies?"
+  ],
+  [
+    "I make birds. I use 15 buttons for every 5 birds. How many buttons do I need to make 40 birds?"
+  ],
+  [
+    "I make paper birds. I use 15 buttons for every 5 birds. How many buttons do I need to make 40 birds?"
+  ],
+  [
+    "I make gift bags. I need 3 buttons for every 6 gift bags. How many buttons do I need for 48 gift bags?"
+  ],
+  [
+    "I'm baking 48 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?",
+    "How many eggs do I need?"
+  ],
+  [
+    "I'm not baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "I'm possibly baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "She's baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "He says I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for your 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cakes?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies and 12 bags?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for 0 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need for -64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need to sell 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many cookies do I need for 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 eggs for every dozen cookies. How many eggs do you need for 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It calls for 3 fewer eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ],
+  [
+    "I'm baking cookies. It does not require 3 eggs for every dozen cookies. How many eggs do I need for 64 cookies?"
+  ]
+]
