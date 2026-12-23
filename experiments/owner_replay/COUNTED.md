@@ -74,3 +74,28 @@ from an unused random placeholder before freezing. All synthetic
 items end in “s”, so include the first alphabetic token ending
 in “s” after the number as a further head control and report
 abstentions. Keep the one repeated project pattern in all arms.
+
+## Follow-up after seeing the first scores
+
+Freeze the initial four conditions. On the 32 new sentences
+the selected vote got 30 items versus 26 for the suffix baseline.
+Its only item errors were “white mice” and “fossilized teeth”.
+The new writer is now open. Treat these next comparisons only as
+diagnostics. Do not replace the selected reader or reuse the
+sentences for training.
+
+Train a fifth, project-only group using exactly the same modifier
+renderer as the selected group to complete the factorial comparison.
+Expect it to recover at least half the 21-item gap from plain
+project training on this writer. Compare the eight non-adjacent
+treebank dev cases too. Total training updates still vary.
+
+On the 23 new sentences with one intervening alphabetic word,
+replace the modifier and counted word with two distinct anonymous
+out-of-vocabulary tokens. Vary only their final-s flags in all
+four combinations. Compare the selected, both project-only and
+other two votes and the suffix baseline. Include a position-only
+second-token control. Expect the selected vote to lose at least
+five items with the s only on the modifier versus only on the item.
+This uses supplied positions and edited synthetic features. It
+cannot increase the measured generalization score.
