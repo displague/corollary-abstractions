@@ -89,10 +89,16 @@ found both nouns in 29 and 30 sentences out of 32 from two writers.
 These are separate tests of single sentences. The spelling of
 the modifier can still make the reader lose the counted item.
 
-## Reproduce the 112 post-freeze weights
+Training with [independent endings](adr/0122-balanced-items.md)
+recovered 20/23 of the spelling failures and found 31/32 items
+from another writer. On EWT development the same reader dropped
+from 26 to 17 of 38. [Reusing reverse states](adr/0123-reverse-states.md)
+reduced the median for two Rust votes by 17–18%.
 
-All eight sets were rebuilt and checked against their original
-bytes. The 6,954,972 bytes of parameters and checkpoint metadata
+## Reproduce the 118 post-freeze weights
+
+All nine sets were rebuilt and checked against their original
+bytes. The 7,225,668 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -106,6 +112,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | User and other judgments | 3 | 135,348 | [Three word readers and a separate external vocabulary](adr/0116-verb-transfer.md) |
 | Opening facts | 9 | 406,044 | [Three seeds each for context, modifiers and both](adr/0119-initial-facts.md#reproduction) |
 | Counted item and container | 15 | 676,740 | [Project, EWT, joint and two modifier conditions](adr/0121-counted.md#cost-and-reproduction) |
+| Independent endings | 6 | 270,696 | [Project and joint](adr/0122-balanced-items.md#reproduction-and-cost) |
 
 ### First 21 weights
 
