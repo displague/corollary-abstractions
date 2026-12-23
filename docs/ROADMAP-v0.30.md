@@ -345,3 +345,12 @@ all 28 new numerical questions. Next protect the ordinary
 prompt from multiplying a statement of rates and recover
 complete nominal alternatives before choosing the relation.
 Keep the independently measured fallback separate.
+
+
+**Partial.** [Distributive evidence](adr/0198-rate-premises.md)
+prevented ten unsupported prompt replies and supported eight
+opened calculations. No success on 17 fresh numerical targets.
+Next ground an implicit single unit and preserve competing
+quantities before multiplying. Carry the same extraction into
+the multi-clause batch, rate and portion request. Preserve
+full-batch questions after hypothetical portions.

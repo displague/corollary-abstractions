@@ -299,3 +299,36 @@ revision, twelve repetitions per process. Median bridge pass
 peak bytes 57,700,352 → 60,370,944. The six outputs agreed.
 Concurrent checks, small sample. The extra lexical index and
 neural proposer incur cost. No observed speed improvement.
+
+
+[Distributive evidence](adr/0198-rate-premises.md) at `f3ccdba`
+has 84 Rust files / 26,067 physical lines (+1 / +791).
+Python 1,406 / 338,665 (+13 lines). Runtime 205 / 65,404,
+research 577 / 87,139, tests 461 / 97,242, tooling 163 /
+88,880. Exclusive archive zero. Static reach CLI 152 /
+28,995, HTTP 63 / 40,795, evaluation 402 / 66,446. Recount
+2.915 s. The extra Python pins an installed checkpoint and
+checks three qualification failure modes. Remove these checks
+from the Python host when a Rust loader owns qualification
+and negative probe parity. No net removal, no retirement.
+The prompt and ordinary HTTP route gain conditional rate
+application after an explicit request for the quantity.
+No previously successful Rust answers lost. No change to
+three historical service profiles. The prompt still uses
+legacy responses on 80/148 turns, including every fresh turn.
+
+Measured build 8.539 s, ordinary qualification 1.257 s,
+221 Rust tests 4.843 s, 24 additional session tests 1.54 s,
+three library data checks 0.56 s including exact rebuild and
+29,461 edge comparisons. Five historical native approvals
+and all 388 focused Python tests passed in the final run,
+143.205 s for unittest. The first development run took
+140.550 s for unittest before addressing the question bypass.
+No full discovery or release credit.
+
+Same alternating 560-turn measurement against `db9e860`.
+Median bridge pass 65.703 → 66.108 ms, import and approval
+407.984 → 517.756 ms, peak bytes 60,280,832 → 62,816,256.
+Three processes per build, twelve repetitions each. Stable
+within each cut, changed in one of the 560-turn histories.
+About 110 ms added to setup on this host. No warm speed claim.

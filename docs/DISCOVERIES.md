@@ -3855,3 +3855,12 @@ positives on labeled English than a positional control, but
 grammar alone tied it in the session. All 69 fresh turns
 deferred. The downstream reader never got an adequate frame.
 One fallback multiplied a rate before a question was asked.
+
+
+[All four boundary estimates](adr/0198-rate-premises.md)
+missed “enamel badges”. Plural witnesses and a repeated
+unit rescued it. Eight opened answers succeeded. All 36
+fresh turns still deferred in Rust. One opening claimed
+10 or 12 students per class. Python multiplied the competing
+reports. The distinction between operands and alternatives
+must precede both numerical execution and fallback.

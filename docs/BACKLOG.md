@@ -6467,9 +6467,18 @@ The native adapters still require Python and a local qualification.
   multiword nominal heads and modifiers through the first rate
   decision. Test swapped heads with common modifiers and swapped
   modifiers with common heads. Preserve exact source offsets.
-- **OPEN — unsupported prompt multiplication.**
-  [History 5](../experiments/live_session/seventh.json) first
-  turn produces “36 enamel” via the earlier Python fallback.
-  Compare statement vs requested computation, valid recipes,
-  genuine unit conversions and later questions. Preserve CLI
-  and API history. Do not count a suppressed number as an answer.
+- **PARTIAL — unsupported prompt multiplication.**
+  [Rate evidence](adr/0198-rate-premises.md) prevents “36
+  enamel”. The eleventh [fresh conversation](../experiments/live_session/eighth.json)
+  still multiplies competing reports. Preserve both claims
+  before fallback. Establish how many units a singular head
+  denotes, and retain the user’s corrected quantity separately.
+  Challenge with generic versus particular reference, two
+  incompatible counts, negated amounts, units and exceptions.
+  Check both surfaces and the next question.
+- **OPEN — compound requests.** Recover cardinal synonyms
+  with independent grammatical evidence, preserve literal
+  offsets within one turn and separate the requested output
+  from the stated rate and batch. Carry the original 64-cookie
+  request and a hypothetical portion of 12 on the ordinary
+  Rust path. Test the entire batch again after the portion.

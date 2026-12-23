@@ -8342,3 +8342,18 @@ matched direct Rust 211/211. Prompt showed native responses
 60/211. One unsolicited numerical error via fallback on
 both cuts. No unsupported native writes. Preserved 1,043
 earlier direct replies. The fresh prediction failed.
+
+
+## Conditional rates in ordinary chat
+
+[ADR 0198](../docs/adr/0198-rate-premises.md) and
+[paired results](live_session/rates.json). At `f3ccdba`
+ten erroneous numerical turns in opened prompt controls
+were removed and eight proportional answers succeeded.
+No observed gain from three frozen neural votes. Direct
+library and each HTTP path agreed on all 148 cold turns,
+prompt 68 native and 80 legacy. The seventh set remained
+0/28 and the independent eighth set was 0/17 with 0/1
+genuine clarifications. Both prompts asserted 120 students
+on incompatible reports. No Rust writes. Previously
+successful Rust answers survived the 1,254-turn replay.

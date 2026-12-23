@@ -36,9 +36,13 @@ and 1/9 ambiguities succeeded. Neither the freer paraphrases nor
 the transaction cases yielded numbers. [Written amounts](adr/0196-written-quantities.md)
 now survive spelling changes on working examples. Both fresh sets
 still returned zero numerical answers. [Joint grounding](adr/0197-requested-head.md)
-restored 14 opened answers, zero fresh ones. Next preserve
-the complete nominal alternatives before testing rates and
-prevent unsupported calculations on statements in ordinary chat. Keep unit ellipsis, packaged and loose
+restored 14 opened answers, zero fresh ones. [Competing rate
+readings](adr/0198-rate-premises.md) eliminated ten unsupported
+numerical replies and added eight conditional calculations on
+opened controls. No gains on 17 fresh targets. Next preserve
+conflicting claims before dispatch and ground an implicit
+single unit, then apply this to multi-clause offers and portions.
+Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual
 HTTP endpoints in the same comparison.
