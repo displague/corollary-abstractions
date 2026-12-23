@@ -9,6 +9,7 @@ pub mod participant;
 pub mod quantity;
 pub mod role_features;
 pub mod stance;
+pub mod turn;
 
 const MAX_LITERAL: i64 = 99_999_999;
 const INVALID: i64 = i64::MIN;
