@@ -1,0 +1,37 @@
+from std.Path use ◌≡◌, refl
+
+-- The caller provides the fact type and an authorization family indexed by
+-- the exact fact. Separate proposals carry no authorization witness.
+pub data Decision (Fact : Type 0) (Permit : Fact → Type 0) : Type 0 where
+  tentative : Fact → Decision Fact Permit
+  dispute : Fact → Fact → Decision Fact Permit
+  clarification : Fact → Decision Fact Permit
+  conditionalAnswer : Fact → Fact → Decision Fact Permit
+  authorizedAssertion : (p : Fact) → Permit p → Decision Fact Permit
+
+abbrev pub nextFact : {F : Type 0} {P : F → Type 0} → F → Decision F P → F
+nextFact old (tentative p) = old
+nextFact old (dispute p q) = old
+nextFact old (clarification p) = old
+nextFact old (conditionalAnswer premise p) = old
+nextFact old (authorizedAssertion p permission) = p
+
+pub tentativeKeeps : {F : Type 0} {P : F → Type 0} (old p : F) →
+    nextFact {P = P} old (tentative p) ≡ old
+tentativeKeeps old p = refl
+
+pub disputeKeeps : {F : Type 0} {P : F → Type 0} (old p q : F) →
+    nextFact {P = P} old (dispute p q) ≡ old
+disputeKeeps old p q = refl
+
+pub clarificationKeeps : {F : Type 0} {P : F → Type 0} (old p : F) →
+    nextFact {P = P} old (clarification p) ≡ old
+clarificationKeeps old p = refl
+
+pub conditionalKeeps : {F : Type 0} {P : F → Type 0} (old premise p : F) →
+    nextFact {P = P} old (conditionalAnswer premise p) ≡ old
+conditionalKeeps old premise p = refl
+
+pub assertionWrites : {F : Type 0} {P : F → Type 0} (old p : F)
+    (permission : P p) → nextFact {P = P} old (authorizedAssertion p permission) ≡ p
+assertionWrites old p permission = refl

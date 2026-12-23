@@ -3657,3 +3657,8 @@ alias comparisons under a single history-wide identity table.
 Restart the same table for each teaching turn and the definitions
 collide in isolation. The missing information is in how the earlier
 labels recur in later observations. Keep the text and its offsets.
+
+### Order explained the apparent gain (ADR 0168)
+
+With sorted occurrences and absolute distances, monotone alignment always minimizes the total. A heuristic that checks disjoint local groups cannot select a crossing. Keep positional controls even after a 140-answer gain.
+[Evidence](adr/0168-disputed-bindings.md)

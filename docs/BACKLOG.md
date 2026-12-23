@@ -6260,3 +6260,8 @@ and unit occurrence together through a detour and a correction. Grade
 both owners and refusal to write before an assertion, even when no
 numerical question follows. Keep panel refusal and all single fits
 as independent replay targets. See [the audit](adr/0166-lesson-use.md).
+
+### When does checking a second time help? (ADR 0168)
+
+Open. Check signed quantities, lexical opposition, non-assertions and swapped links. Require source-addressed independent evidence of a disputed attachment. Test owner-specific clarifications. Measure against immediate order with the identical extraction.
+[Evidence](adr/0168-disputed-bindings.md)

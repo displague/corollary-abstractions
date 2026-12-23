@@ -1,0 +1,15 @@
+{
+  "version": "Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "source_sha256": "7f8bd6badd9663bd9dffa83a20069cef3d2b2b9789b4cad9a62add3c656a568d",
+  "wrong_transfer_sha256": "ecd315cc3f892fd3cd812ad27db45bcfb7339377dbca09535f47e0f0be131fef",
+  "accepted": {
+    "ms": 457.838,
+    "exit_code": 0,
+    "output": "'Corollary.Lesson.exactQuotient' depends on axioms: [propext]\n'Corollary.Lesson.inverseAmount' depends on axioms: [propext]\n'Corollary.Lesson.computedInverse' depends on axioms: [propext]\n'Corollary.Lesson.uniqueAnswer' does not depend on any axioms\n'Corollary.Lesson.uniqueQuotient' depends on axioms: [propext]\n'Corollary.Lesson.positiveQuotient' depends on axioms: [propext]\n'Corollary.Lesson.transfer' does not depend on any axioms\n'Corollary.Lesson.positiveExample' does not depend on any axioms\n'Corollary.Lesson.rejectWrongTransfer' does not depend on any axioms\n"
+  },
+  "wrong_transfer": {
+    "ms": 453.605,
+    "exit_code": 1,
+    "output": "<work>\\RateTransfer.lean:42:2: error: Type mismatch: After simplification, term\n  h\n has type\n  y * d = n * m\nbut is expected to have type\n  y * d = d * m\n'Corollary.Lesson.exactQuotient' depends on axioms: [propext]\n'Corollary.Lesson.inverseAmount' depends on axioms: [propext]\n'Corollary.Lesson.computedInverse' depends on axioms: [propext]\n'Corollary.Lesson.uniqueAnswer' does not depend on any axioms\n'Corollary.Lesson.uniqueQuotient' depends on axioms: [propext]\n'Corollary.Lesson.positiveQuotient' depends on axioms: [propext]\n'Corollary.Lesson.transfer' depends on axioms: [sorryAx]\n'Corollary.Lesson.positiveExample' does not depend on any axioms\n'Corollary.Lesson.rejectWrongTransfer' does not depend on any axioms\n"
+  }
+}

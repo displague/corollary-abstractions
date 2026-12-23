@@ -58,6 +58,12 @@ even if no answer reveals it. No live write privileges follow.
 
 ## 2. Test a lesson inside a conversation
 
+**First open comparison complete.** [ADR 0168](adr/0168-disputed-bindings.md)
+got 140/160 with the shared Rust adjudicator. Immediate monotone
+pairing tied every answer with fewer checks. Zero explained groups
+once the question must concern the right owner. No live activation.
+Next require evidence capable of distinguishing reversed links.
+
 **Design only.** [Did my lesson change the answer?](DESIGN-did-the-lesson-matter.md)
 is the next test of §1. Teach two new names for colored marks.
 Swap the meanings, swap clause order, leave the lesson out or

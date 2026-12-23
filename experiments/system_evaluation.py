@@ -353,6 +353,8 @@ def main():
     report["prior_contender"] = prior
     import lesson_replay
     report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
+    import lesson_decisions
+    report["decisions"] = lesson_decisions.saved() if args.saved else lesson_decisions.measure(args.reverse)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -365,3 +367,4 @@ def main():
         print(f'On {overlap["scored"]} jointly scored rows, errors changed '
               f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')
         lesson_replay.display(report["lessons"])
+        lesson_decisions.display(report["decisions"])

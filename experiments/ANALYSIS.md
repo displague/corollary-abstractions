@@ -8081,3 +8081,8 @@ assemblies. First and last each got 40 with 120 errors and 32 extra
 numbers. The graph got eight. No group passed. Individual readers
 could acknowledge an owner before the assignment even when the panel
 later abstained. See the [full record](results/lesson_diagnostic.json).
+
+### When reconsideration ties order (ADR 0168)
+
+Both got 140/160 on open lessons with no extra numbers. A separate reviewer accepted 140 explanations. Only eight unresolved histories prompted a request for the right alias. No explained group passed.
+[Evidence](../docs/adr/0168-disputed-bindings.md)
