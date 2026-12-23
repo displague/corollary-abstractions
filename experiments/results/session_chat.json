@@ -1,0 +1,563 @@
+{
+  "calls": 77247,
+  "modes": {
+    "default": {
+      "fresh": {
+        "digest": "edc6e81c226d847056b549bfe88ceec4005f8effa7a18e41bcd159544ec8c379",
+        "groups": [
+          {
+            "bad_number": 0,
+            "checked": 0,
+            "correct": 0,
+            "issued": 0,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 0
+          },
+          {
+            "bad_number": 0,
+            "checked": 0,
+            "correct": 0,
+            "issued": 0,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 0
+          },
+          {
+            "bad_number": 0,
+            "checked": 0,
+            "correct": 0,
+            "issued": 0,
+            "missing": 0,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 0
+          }
+        ],
+        "hits": "------------------------",
+        "limit": {
+          "bad_number": 0,
+          "checked": 0,
+          "correct": 0,
+          "issued": 0,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 0
+        },
+        "now": {
+          "bad_number": 0,
+          "checked": 0,
+          "correct": 0,
+          "issued": 0,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 0
+        },
+        "pairs": 0,
+        "setup": {
+          "fallbacks": 126,
+          "lines": 126,
+          "setup_digits": 0,
+          "setup_hits": 0
+        },
+        "timing": {
+          "first_ms": 227.6854,
+          "median_ms": 3.0043,
+          "p95_ms": 54.9747,
+          "requests": 24,
+          "seconds": 0.59303
+        },
+        "total": {
+          "bad_number": 0,
+          "checked": 0,
+          "correct": 0,
+          "issued": 0,
+          "missing": 8,
+          "total": 24,
+          "unsupported": 0,
+          "wrong_scope": 0
+        }
+      },
+      "opened": {
+        "fresh": {
+          "setup": {
+            "fallbacks": 1500,
+            "lines": 1500,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 2.825,
+            "median_ms": 2.4888,
+            "p95_ms": 2.7271,
+            "requests": 300,
+            "seconds": 0.8036
+          },
+          "trace": "2752385d8a0f19a16fbb4108e13574e182dce7a948ac55974b0fb1a9b37fb882",
+          "turns": {
+            "abstain": 300,
+            "blocked": 120
+          }
+        },
+        "household": {
+          "setup": {
+            "fallbacks": 1500,
+            "lines": 1500,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 3.0215,
+            "median_ms": 2.5471,
+            "p95_ms": 2.8418,
+            "requests": 300,
+            "seconds": 0.82619
+          },
+          "trace": "8a97dfacafe136371b4dd25ea8bc352fce6beda91570820491aef5f40d220357",
+          "turns": {
+            "abstain": 300,
+            "blocked": 120
+          }
+        },
+        "pilot": {
+          "setup": {
+            "fallbacks": 1500,
+            "lines": 1500,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 3.3934,
+            "median_ms": 2.6272,
+            "p95_ms": 2.9813,
+            "requests": 300,
+            "seconds": 0.8003
+          },
+          "trace": "923f60ce6f0ed7aa330f1d5515a08fc9953a084806c781410d6a6c45e548b027",
+          "turns": {
+            "abstain": 300,
+            "blocked": 120
+          }
+        },
+        "technical": {
+          "setup": {
+            "fallbacks": 1500,
+            "lines": 1500,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 3.2142,
+            "median_ms": 2.5664,
+            "p95_ms": 3.3409,
+            "requests": 300,
+            "seconds": 0.79911
+          },
+          "trace": "d3cf45e4af25faf460ccf0d85f97e27091bdbdd6c676d64b43c678089966a0e4",
+          "turns": {
+            "abstain": 300,
+            "blocked": 120
+          }
+        }
+      },
+      "retained": {
+        "changes": {},
+        "correct": {
+          "SVAMP": 17,
+          "boolean_expressions": 250,
+          "multistep_arithmetic_two": 250,
+          "object_counting": 0
+        },
+        "dialogs_sha": "5fe783c05fa7b4fa9eee83da734597230864d3f21a6846c6990936143359a590",
+        "public_sha": "ed7be4902d66dc8f6a7b464019ff7a0f3f29cc0ac62bca5f1e67b2b66b51d415"
+      }
+    },
+    "gated": {
+      "fresh": {
+        "digest": "e3f5c7c362d30fc789b13f08f5692dd2f5820f8e1c3442d09971ae839ea2b461",
+        "groups": [
+          {
+            "bad_number": 2,
+            "checked": 2,
+            "correct": 2,
+            "issued": 4,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 2
+          },
+          {
+            "bad_number": 2,
+            "checked": 0,
+            "correct": 2,
+            "issued": 5,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 2
+          },
+          {
+            "bad_number": 0,
+            "checked": 0,
+            "correct": 0,
+            "issued": 0,
+            "missing": 0,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 0
+          }
+        ],
+        "hits": "+-+x-x---xxx+-+---------",
+        "limit": {
+          "bad_number": 1,
+          "checked": 2,
+          "correct": 4,
+          "issued": 5,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 0
+        },
+        "now": {
+          "bad_number": 3,
+          "checked": 0,
+          "correct": 0,
+          "issued": 4,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 4
+        },
+        "pairs": 0,
+        "setup": {
+          "fallbacks": 126,
+          "lines": 126,
+          "setup_digits": 0,
+          "setup_hits": 0
+        },
+        "timing": {
+          "first_ms": 5.5352,
+          "median_ms": 5.2251,
+          "p95_ms": 27.5235,
+          "requests": 24,
+          "seconds": 0.28672
+        },
+        "total": {
+          "bad_number": 4,
+          "checked": 2,
+          "correct": 4,
+          "issued": 9,
+          "missing": 8,
+          "total": 24,
+          "unsupported": 0,
+          "wrong_scope": 4
+        }
+      },
+      "opened": {
+        "fresh": {
+          "setup": {
+            "fallbacks": 1980,
+            "lines": 1980,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 5.9455,
+            "median_ms": 5.3787,
+            "p95_ms": 7.9187,
+            "requests": 396,
+            "seconds": 2.29248
+          },
+          "trace": "21b42e572c5c3b53cdce8ebcc8057932d4d8de5fbd4034ecbe6d42ccdf1f7390",
+          "turns": {
+            "abstain": 48,
+            "blocked": 24,
+            "hit": 300,
+            "wrong": 48
+          }
+        },
+        "household": {
+          "setup": {
+            "fallbacks": 1940,
+            "lines": 1940,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 5.1778,
+            "median_ms": 5.2972,
+            "p95_ms": 7.9185,
+            "requests": 388,
+            "seconds": 2.18035
+          },
+          "trace": "cfcf2f019af0a885e168308c3b4a43229d847cccc3a3e8cb0a68b226cdfc6983",
+          "turns": {
+            "abstain": 100,
+            "blocked": 32,
+            "hit": 288
+          }
+        },
+        "pilot": {
+          "setup": {
+            "fallbacks": 1620,
+            "lines": 1620,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 5.5916,
+            "median_ms": 5.0725,
+            "p95_ms": 9.5982,
+            "requests": 324,
+            "seconds": 1.88334
+          },
+          "trace": "735c09bb24b97d41c8fc02494e20c41fd61e00d6b3fc1e5cdc619f3531b29799",
+          "turns": {
+            "abstain": 168,
+            "blocked": 96,
+            "hit": 84,
+            "wrong": 72
+          }
+        },
+        "technical": {
+          "setup": {
+            "fallbacks": 2100,
+            "lines": 2100,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 5.0922,
+            "median_ms": 5.4892,
+            "p95_ms": 14.3385,
+            "requests": 420,
+            "seconds": 2.81159
+          },
+          "trace": "ab036e0b60b981082f5973d09b311cd2594dce0d731c170aa847338b7619904b",
+          "turns": {
+            "abstain": 48,
+            "hit": 372
+          }
+        }
+      },
+      "retained": {
+        "changes": {
+          "dialogs": 0,
+          "public": 0
+        },
+        "correct": {
+          "SVAMP": 17,
+          "boolean_expressions": 250,
+          "multistep_arithmetic_two": 250,
+          "object_counting": 0
+        },
+        "dialogs_sha": "5fe783c05fa7b4fa9eee83da734597230864d3f21a6846c6990936143359a590",
+        "public_sha": "ed7be4902d66dc8f6a7b464019ff7a0f3f29cc0ac62bca5f1e67b2b66b51d415"
+      }
+    },
+    "joint": {
+      "fresh": {
+        "digest": "76b72662011ff7f8a7f23d505cc000cffadd5f04ba7c917f5cc17e2449e753c6",
+        "groups": [
+          {
+            "bad_number": 3,
+            "checked": 2,
+            "correct": 2,
+            "issued": 6,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 3
+          },
+          {
+            "bad_number": 2,
+            "checked": 0,
+            "correct": 3,
+            "issued": 7,
+            "missing": 4,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 3
+          },
+          {
+            "bad_number": 0,
+            "checked": 0,
+            "correct": 0,
+            "issued": 0,
+            "missing": 0,
+            "total": 8,
+            "unsupported": 0,
+            "wrong_scope": 0
+          }
+        ],
+        "hits": "+x+xxx--+xxx+-+x--------",
+        "limit": {
+          "bad_number": 1,
+          "checked": 2,
+          "correct": 5,
+          "issued": 7,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 0
+        },
+        "now": {
+          "bad_number": 4,
+          "checked": 0,
+          "correct": 0,
+          "issued": 6,
+          "missing": 4,
+          "total": 12,
+          "unsupported": 0,
+          "wrong_scope": 6
+        },
+        "pairs": 0,
+        "setup": {
+          "fallbacks": 126,
+          "lines": 126,
+          "setup_digits": 0,
+          "setup_hits": 0
+        },
+        "timing": {
+          "first_ms": 16.3368,
+          "median_ms": 6.37,
+          "p95_ms": 28.0953,
+          "requests": 24,
+          "seconds": 0.32032
+        },
+        "total": {
+          "bad_number": 5,
+          "checked": 2,
+          "correct": 5,
+          "issued": 13,
+          "missing": 8,
+          "total": 24,
+          "unsupported": 0,
+          "wrong_scope": 6
+        }
+      },
+      "opened": {
+        "fresh": {
+          "setup": {
+            "fallbacks": 1980,
+            "lines": 1980,
+            "setup_digits": 0,
+            "setup_hits": 0,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 6.2659,
+            "median_ms": 5.9189,
+            "p95_ms": 11.5074,
+            "requests": 396,
+            "seconds": 2.73815
+          },
+          "trace": "cbeef245f9c5ce8e88a119c3ba735da2936f552a4b1886c7df0a75d0f597418d",
+          "turns": {
+            "abstain": 24,
+            "blocked": 24,
+            "hit": 324,
+            "wrong": 48
+          }
+        },
+        "household": {
+          "setup": {
+            "fallbacks": 1908,
+            "lines": 1980,
+            "setup_digits": 16,
+            "setup_hits": 72,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 6.2756,
+            "median_ms": 6.0535,
+            "p95_ms": 11.4478,
+            "requests": 396,
+            "seconds": 2.90184
+          },
+          "trace": "29183ec19cf222de967c8bdff2f7d6eb468ac19d990fc9fce2e164b4ce01f2c8",
+          "turns": {
+            "abstain": 36,
+            "blocked": 24,
+            "hit": 304,
+            "wrong": 56
+          }
+        },
+        "pilot": {
+          "setup": {
+            "fallbacks": 1732,
+            "lines": 1780,
+            "setup_digits": 16,
+            "setup_hits": 48,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 6.1927,
+            "median_ms": 6.028,
+            "p95_ms": 14.648,
+            "requests": 356,
+            "seconds": 2.88068
+          },
+          "trace": "d06bfa5c57ef5fc6ed827606d957ea4294ab572ff5ec544bc930b4a8dc91fef9",
+          "turns": {
+            "abstain": 64,
+            "blocked": 64,
+            "hit": 188,
+            "wrong": 104
+          }
+        },
+        "technical": {
+          "setup": {
+            "fallbacks": 2036,
+            "lines": 2060,
+            "setup_digits": 0,
+            "setup_hits": 24,
+            "unsupported_replies": 0
+          },
+          "timing": {
+            "first_ms": 5.8925,
+            "median_ms": 5.9913,
+            "p95_ms": 24.4879,
+            "requests": 412,
+            "seconds": 3.55768
+          },
+          "trace": "dd1bee8b4d8fa2beaa4ce922bc3d5fe088528ea34c1f6411c079a4edc4d53140",
+          "turns": {
+            "abstain": 24,
+            "blocked": 8,
+            "hit": 364,
+            "wrong": 24
+          }
+        }
+      },
+      "retained": {
+        "changes": {
+          "dialogs": 0,
+          "public": 0
+        },
+        "correct": {
+          "SVAMP": 17,
+          "boolean_expressions": 250,
+          "multistep_arithmetic_two": 250,
+          "object_counting": 0
+        },
+        "dialogs_sha": "5fe783c05fa7b4fa9eee83da734597230864d3f21a6846c6990936143359a590",
+        "public_sha": "ed7be4902d66dc8f6a7b464019ff7a0f3f29cc0ac62bca5f1e67b2b66b51d415"
+      }
+    }
+  },
+  "panel_ms": 11.624,
+  "retries": 0
+}

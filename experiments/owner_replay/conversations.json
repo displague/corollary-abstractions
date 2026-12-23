@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "I'm sorting out the clarinet gear for rehearsal.",
+      "Mavi's case holds a maximum of 6 reeds.",
+      "There's room for at most 3 mouthpieces in Orin's case.",
+      "By the way, the plum tree finally bloomed.",
+      "Orin's case has a capacity of 8 reeds.",
+      "The limit on mouthpieces for Mavi's case is 2."
+    ],
+    "limit": "What's the largest number of reeds that will fit in Mavi's case?",
+    "now": "How many reeds are in Mavi's case right now?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "I've got the bakery tray sizes here.",
+      "For tarts, the tray that belongs to Fen tops out at 9.",
+      "Fen's tray fits up to 5 muffins.",
+      "Luma can fit a maximum of 7 muffins on her tray.",
+      "As for tarts, Luma's tray takes 4 at most.",
+      "Oh, I finished that mystery novel last night."
+    ],
+    "limit": "How many muffins will fit on Luma's tray when it's full of them?",
+    "now": "How many muffins are on Luma's tray at the moment?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "I'll give you the specs for the tool belts.",
+      "The belt Sefi uses has space for up to 4 spanners.",
+      "Daro's belt takes 6 screwdrivers at most.",
+      "I just heard thunder outside.",
+      "The maximum number of screwdrivers Sefi's belt can carry is 5.",
+      "Daro has a belt with a limit of 3 spanners."
+    ],
+    "limit": "What is the screwdriver capacity of the belt Daro uses?",
+    "now": "How many screwdrivers is Daro carrying in his belt now?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "Here are the inventory rules for our game characters.",
+      "Vela's inventory is capped at 7 potions.",
+      "The scroll limit in Kivo's inventory is 8.",
+      "For Vela, the cap on scrolls in her inventory is 6.",
+      "I should really water the basil after this.",
+      "Kivo's inventory allows up to 5 potions."
+    ],
+    "limit": "How many potions does the game let Kivo keep in his inventory at most?",
+    "now": "What's the current potion count in Kivo's inventory?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "We're checking what's packed for school.",
+      "I see 3 notebooks in Tavi's backpack.",
+      "There are 5 folders in that backpack of Tavi's.",
+      "The bus stop got a new bench yesterday.",
+      "Nima has 2 folders in her backpack.",
+      "In Nima's backpack I count 4 notebooks."
+    ],
+    "limit": "If Nima filled her backpack with folders, how many could it hold?",
+    "now": "How many folders does Nima currently have in her backpack?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "Let me tell you what's living in the garden ponds.",
+      "Perrin has 7 snails in his pond.",
+      "Yara's pond is home to 6 goldfish.",
+      "I can see 4 goldfish swimming in Perrin's pond.",
+      "Yara's pond also has 9 snails.",
+      "Side note, the bread turned out beautifully."
+    ],
+    "limit": "What's the maximum number of goldfish Yara's pond can accommodate?",
+    "now": "How many goldfish live in Yara's pond today?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "I'm taking stock in the changing room.",
+      "In Zeno's locker there are 2 helmets.",
+      "Oh, I took up pottery last week.",
+      "The locker belonging to Iona contains 3 helmets.",
+      "Iona keeps 6 jerseys in her locker.",
+      "Zeno has 4 jerseys hanging in his locker."
+    ],
+    "limit": "How many helmets can Zeno fit in his locker at full capacity?",
+    "now": "What's the helmet count in Zeno's locker at this point?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "I'm looking at the carts at the market now.",
+      "Sula's cart is carrying 8 cabbages.",
+      "Sula has 3 pumpkins in her cart.",
+      "I just remembered where I left my umbrella.",
+      "Rafi's cart has 7 cabbages in it.",
+      "The cart Rafi owns holds 5 pumpkins right now."
+    ],
+    "limit": "At most, how many pumpkins could the cart Rafi owns carry?",
+    "now": "How many pumpkins are in the cart belonging to Rafi right now?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "We looked through Esra's postcard binder after lunch. It has 31 postcards in it now, though the label says it holds up to 48 postcards.",
+      "The binder on the other end of the shelf belongs to Jori. That one has 26 postcards in it.",
+      "Anyway, the forecast says we might get snow tonight."
+    ],
+    "limit": "According to the label, how many postcards can Esra's binder hold in total?",
+    "now": "What's the present tally of postcards in Esra's binder?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "We're comparing the pizza freezers at the food stalls.",
+      "A full load for Runa's freezer is 24 pizzas, and for Tevo's freezer it's 18 pizzas.",
+      "I finally got my bike bell working again!",
+      "Back to the stalls. Tevo's freezer currently has 9 pizzas and Runa's has 16."
+    ],
+    "limit": "How many pizzas make up a full load for Tevo's freezer?",
+    "now": "If I opened Tevo's freezer now, how many pizzas would I find?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "The greenhouse by the gate is Omi's. There are 13 hanging baskets in it at the moment.",
+      "It also has 42 seed trays on the benches.",
+      "My favorite radio show is back on the air.",
+      "I found the greenhouse plans. They give a maximum of 60 seed trays for the benches and a separate limit of 28 hanging baskets for the greenhouse."
+    ],
+    "limit": "What limit do the plans give for the number of hanging baskets in Omi's greenhouse?",
+    "now": "How many hanging baskets are in Omi's greenhouse at present?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "A quick detail for the fishing trip. Lio's tackle box fits at most 35 lures.",
+      "I still think the curtains look better in blue.",
+      "I checked the gear just now. Lio has 19 lures and 14 floats in his tackle box, while Pavi has 22 lures in hers.",
+      "Pavi's tackle box is the larger model, with room for up to 50 lures."
+    ],
+    "limit": "If packed to its limit with lures, how many would Lio's tackle box hold?",
+    "now": "As things stand, how many lures does Lio have in his tackle box?"
+  }
+]
