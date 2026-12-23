@@ -19,6 +19,9 @@ The reader still remembered the assistant as having 28 cookies
 that nobody assigned. The six correct requested shares fell to
 four when the independent check covered both people. Scoring
 only the visible answer misses writes that can affect later turns.
+Providing the [correct memory](../experiments/PORTION-INTERVENTION.md)
+did not rescue a single pair that changed only the question.
+Providing the requested person rescued two of four.
 
 ## December 23, 2026 UTC — A legal calculation can lack an owner
 

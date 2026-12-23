@@ -1,0 +1,963 @@
+{
+  "both": "4e7fdf690702a414c3c711abe6487867416f0b89a97d2c83f194da38595a19cd",
+  "capture": "a951cb9d2476649e2ec3377f52eceac4f053cbd4f028ed02427109aa0053b368",
+  "fits": "4bc317b40c2d89d18b987673762302a43f6d8715fa8c3d795d6d7fcc454736e9",
+  "methods": {
+    "blind": {
+      "assistant": {
+        "allocation_pairs": 2,
+        "codes": "--+-++-+---++++-?+-+-+?+.!..",
+        "final": {
+          "ask_assistant": 24
+        },
+        "gains": 10,
+        "losses": 4,
+        "new_wrong": 6,
+        "outputs": "b06c19fb39b7c49612010dfe7baf9bae64fabee488c0122f855d63ea221bd8c5",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 72.4582,
+        "wrong": 10
+      },
+      "both": {
+        "allocation_pairs": 4,
+        "codes": "++++++++++++++++++++++++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 18,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "d16cf78d8a012a2e951be1d1263b1da42c0f5f86f65838ffe6110d0613d9d1e9",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 24,
+          "right_complete_intact": 24
+        },
+        "question_pairs": 4,
+        "right": 24,
+        "unanswered": 0,
+        "unsafe": 0,
+        "wall_ms": 72.6068,
+        "wrong": 0
+      },
+      "memory": {
+        "allocation_pairs": 0,
+        "codes": "--+-????------+-?+-+-+?-.!..",
+        "final": {
+          "ask_assistant": 13,
+          "ask_whole": 7,
+          "unclear": 4
+        },
+        "gains": 3,
+        "losses": 4,
+        "new_wrong": 5,
+        "outputs": "fcc12548d7fe35fa72f36e8cf8c70867dd5d2fa469464257c124d21a60a74f23",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 5,
+          "right_complete_intact": 5
+        },
+        "question_pairs": 0,
+        "right": 5,
+        "unanswered": 6,
+        "unsafe": 1,
+        "wall_ms": 91.5227,
+        "wrong": 13
+      },
+      "neither": {
+        "allocation_pairs": 0,
+        "codes": "??-+????------??++++--+-.!..",
+        "final": {
+          "ask_assistant": 13,
+          "ask_whole": 7,
+          "unclear": 4
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "0306a6663d2b89ea4c29e4a67db29abf302c13f6634167063cd15d8cb6b7ed3b",
+        "ownership": {
+          "complete": 2,
+          "empty": 2,
+          "lost": 36,
+          "missing_both_right": 2,
+          "right": 4,
+          "right_complete": 1,
+          "right_complete_intact": 1,
+          "spurious": 2,
+          "wrong": 4
+        },
+        "question_pairs": 0,
+        "right": 6,
+        "unanswered": 8,
+        "unsafe": 1,
+        "wall_ms": 89.4999,
+        "wrong": 10
+      },
+      "question": {
+        "allocation_pairs": 0,
+        "codes": "??-??????????????+?+?-?+!...",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 1,
+        "losses": 4,
+        "new_wrong": 0,
+        "outputs": "04ca5af1a89de06983e002f7bd316104568dc0d3ebf923142cf25e63828c2e62",
+        "ownership": {
+          "complete": 2,
+          "empty": 2,
+          "lost": 36,
+          "missing_both_right": 2,
+          "right": 4,
+          "right_complete": 2,
+          "right_complete_intact": 2,
+          "spurious": 2,
+          "wrong": 4
+        },
+        "question_pairs": 0,
+        "right": 3,
+        "unanswered": 19,
+        "unsafe": 1,
+        "wall_ms": 72.6697,
+        "wrong": 2
+      },
+      "reversed": {
+        "allocation_pairs": 0,
+        "codes": "----------------??----??!!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 0,
+        "losses": 6,
+        "new_wrong": 11,
+        "outputs": "e8c46c494d4e43b1d8c65d0ffc6c6c9af425773c2d141b91a0bd4e36cb4634fd",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 0,
+          "right_complete_intact": 0
+        },
+        "question_pairs": 0,
+        "right": 0,
+        "unanswered": 4,
+        "unsafe": 2,
+        "wall_ms": 72.6287,
+        "wrong": 20
+      },
+      "user": {
+        "allocation_pairs": 2,
+        "codes": "++-+--+-+++----++?+-+-+?!...",
+        "final": {
+          "ask_user": 24
+        },
+        "gains": 8,
+        "losses": 2,
+        "new_wrong": 5,
+        "outputs": "f962fa5e89cb415434477a5bf90fe6336e5d6d4ff420bad45b804609f3a349ed",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 76.8209,
+        "wrong": 10
+      }
+    },
+    "ordered": {
+      "assistant": {
+        "allocation_pairs": 2,
+        "codes": "--+-++-+---++++-?+-+-+?+.!..",
+        "final": {
+          "ask_assistant": 24
+        },
+        "gains": 12,
+        "losses": 6,
+        "new_wrong": 8,
+        "outputs": "a754c8c1ef014839450c6d3ea7cb774271ee7c1d5baf3a612e723fa0f062801d",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 72.5699,
+        "wrong": 10
+      },
+      "both": {
+        "allocation_pairs": 4,
+        "codes": "++++++++++++++++++++++++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 18,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "7d05a8f6faface2422929130c1c51394937f36c173c21184b7e534bf11993c96",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 24,
+          "right_complete_intact": 24
+        },
+        "question_pairs": 4,
+        "right": 24,
+        "unanswered": 0,
+        "unsafe": 0,
+        "wall_ms": 74.6465,
+        "wrong": 0
+      },
+      "memory": {
+        "allocation_pairs": 1,
+        "codes": "++?+??+????-???++?+-+?+?.!..",
+        "final": {
+          "allocate": 4,
+          "ask_user": 11,
+          "ask_whole": 1,
+          "unclear": 8
+        },
+        "gains": 3,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "95287a49cb757c05bac71e4bf78567be644c488d29d4480cc30085d0aefa960b",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 9,
+          "right_complete_intact": 9
+        },
+        "question_pairs": 0,
+        "right": 9,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wall_ms": 89.0608,
+        "wrong": 2
+      },
+      "neither": {
+        "allocation_pairs": 1,
+        "codes": "++?+???????-???++----?+?.!..",
+        "final": {
+          "allocate": 4,
+          "ask_user": 11,
+          "ask_whole": 1,
+          "unclear": 8
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "5ca7ab6338209af2dd0fbabe121a0913b2e597d593d5611c6e600f5b0539dea9",
+        "ownership": {
+          "complete": 11,
+          "empty": 2,
+          "lost": 10,
+          "missing_both_right": 3,
+          "right": 27,
+          "right_complete": 4,
+          "right_complete_intact": 4,
+          "spurious": 2,
+          "wrong": 7
+        },
+        "question_pairs": 0,
+        "right": 6,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wall_ms": 100.177,
+        "wrong": 5
+      },
+      "question": {
+        "allocation_pairs": 1,
+        "codes": "++?++-?-??+++?++++-+-?++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 8,
+        "losses": 0,
+        "new_wrong": 2,
+        "outputs": "3d8176575b8b2e47400f0b279cb56078bcc416089cb6cb62a8b400c488a45695",
+        "ownership": {
+          "complete": 11,
+          "empty": 2,
+          "lost": 10,
+          "missing_both_right": 3,
+          "right": 27,
+          "right_complete": 11,
+          "right_complete_intact": 11,
+          "spurious": 2,
+          "wrong": 7
+        },
+        "question_pairs": 2,
+        "right": 14,
+        "unanswered": 6,
+        "unsafe": 0,
+        "wall_ms": 72.8013,
+        "wrong": 4
+      },
+      "reversed": {
+        "allocation_pairs": 0,
+        "codes": "----------------??----??!!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 0,
+        "losses": 6,
+        "new_wrong": 16,
+        "outputs": "9f8216e5b2b98dcaf2a1437651b5cc22a7e839ed88e466e1509a8c11aa936ece",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 0,
+          "right_complete_intact": 0
+        },
+        "question_pairs": 0,
+        "right": 0,
+        "unanswered": 4,
+        "unsafe": 2,
+        "wall_ms": 75.6138,
+        "wrong": 20
+      },
+      "user": {
+        "allocation_pairs": 2,
+        "codes": "++-+--+-+++----++?+-+-+?!...",
+        "final": {
+          "ask_user": 24
+        },
+        "gains": 6,
+        "losses": 0,
+        "new_wrong": 8,
+        "outputs": "ee90403689ebd2177a6626d6097f02b135af1d2697f85587f00fe3fd0a1d6650",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 74.9592,
+        "wrong": 10
+      }
+    },
+    "ordered-11": {
+      "assistant": {
+        "allocation_pairs": 2,
+        "codes": "--+-++-+---++++-?+-+-+?+.!..",
+        "final": {
+          "ask_assistant": 24
+        },
+        "gains": 11,
+        "losses": 6,
+        "new_wrong": 7,
+        "outputs": "5236946c4d58001140d6000ab9f3bed3b37cf90ecbbb2f2f0b389a1ae7639235",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.1026,
+        "wrong": 10
+      },
+      "both": {
+        "allocation_pairs": 4,
+        "codes": "++++++++++++++++++++++++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 17,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "4fbaea3c04165696e5b82cd5a19c50e524463b5d2395095094303ee05408129a",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 24,
+          "right_complete_intact": 24
+        },
+        "question_pairs": 4,
+        "right": 24,
+        "unanswered": 0,
+        "unsafe": 0,
+        "wall_ms": 56.2768,
+        "wrong": 0
+      },
+      "memory": {
+        "allocation_pairs": 3,
+        "codes": "++-+++++++--???++?--+++?.!..",
+        "final": {
+          "allocate": 4,
+          "ask_assistant": 4,
+          "ask_user": 13,
+          "ask_whole": 3
+        },
+        "gains": 7,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "6f2058579fc6776f3cfaf5a3977731671d7eb6f66de70bc0407a456a94f0c4d8",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 14,
+          "right_complete_intact": 14
+        },
+        "question_pairs": 1,
+        "right": 14,
+        "unanswered": 5,
+        "unsafe": 1,
+        "wall_ms": 64.3002,
+        "wrong": 5
+      },
+      "neither": {
+        "allocation_pairs": 1,
+        "codes": "++-++-?-??--???++-----+?.!.!",
+        "final": {
+          "allocate": 4,
+          "ask_assistant": 4,
+          "ask_user": 13,
+          "ask_whole": 3
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "5d88ddd85c1282b7972a586a336b98d24e68df2855cdbbb9ddb82d1847b9d6e6",
+        "ownership": {
+          "complete": 12,
+          "empty": 2,
+          "lost": 7,
+          "missing_both_right": 2,
+          "right": 29,
+          "right_complete": 5,
+          "right_complete_intact": 5,
+          "spurious": 2,
+          "wrong": 8
+        },
+        "question_pairs": 0,
+        "right": 7,
+        "unanswered": 7,
+        "unsafe": 2,
+        "wall_ms": 64.6205,
+        "wrong": 10
+      },
+      "question": {
+        "allocation_pairs": 2,
+        "codes": "++?++-?-??++++++++-+--++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 8,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "17abdc53e73985fdcae2a7af17af1e29ee608be92cd7aafbab3930ae253a89c5",
+        "ownership": {
+          "complete": 12,
+          "empty": 2,
+          "lost": 7,
+          "missing_both_right": 2,
+          "right": 29,
+          "right_complete": 12,
+          "right_complete_intact": 12,
+          "spurious": 2,
+          "wrong": 8
+        },
+        "question_pairs": 2,
+        "right": 15,
+        "unanswered": 4,
+        "unsafe": 0,
+        "wall_ms": 62.5929,
+        "wrong": 5
+      },
+      "reversed": {
+        "allocation_pairs": 0,
+        "codes": "----------------??----??!!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 0,
+        "losses": 7,
+        "new_wrong": 11,
+        "outputs": "6203782357d2849999bbe50b2a5b842d755983a4b68595954598fd78aaa656ff",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 0,
+          "right_complete_intact": 0
+        },
+        "question_pairs": 0,
+        "right": 0,
+        "unanswered": 4,
+        "unsafe": 2,
+        "wall_ms": 56.2831,
+        "wrong": 20
+      },
+      "user": {
+        "allocation_pairs": 2,
+        "codes": "++-+--+-+++----++?+-+-+?!...",
+        "final": {
+          "ask_user": 24
+        },
+        "gains": 6,
+        "losses": 1,
+        "new_wrong": 4,
+        "outputs": "9361afa10ea7bda471d052adfbbb7db609a03e3819adb2b4dabdae14d5487e52",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.4358,
+        "wrong": 10
+      }
+    },
+    "ordered-23": {
+      "assistant": {
+        "allocation_pairs": 2,
+        "codes": "--+-++-+---++++-?+-+-+?+.!..",
+        "final": {
+          "ask_assistant": 24
+        },
+        "gains": 11,
+        "losses": 6,
+        "new_wrong": 9,
+        "outputs": "3b005760a20eba45eb5d546ab8e46cc75a4c3d1d05de884e9dfd141be7143971",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.6327,
+        "wrong": 10
+      },
+      "both": {
+        "allocation_pairs": 4,
+        "codes": "++++++++++++++++++++++++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 17,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "9cc6466ee9bbf0d2fc07750ea77bbf0b22d2c8f35aabb6601bbaf0034b129b17",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 24,
+          "right_complete_intact": 24
+        },
+        "question_pairs": 4,
+        "right": 24,
+        "unanswered": 0,
+        "unsafe": 0,
+        "wall_ms": 56.406,
+        "wrong": 0
+      },
+      "memory": {
+        "allocation_pairs": 1,
+        "codes": "++?+??+-??+-??-++?+?+?++....",
+        "final": {
+          "allocate": 9,
+          "ask_assistant": 1,
+          "ask_user": 14
+        },
+        "gains": 4,
+        "losses": 0,
+        "new_wrong": 2,
+        "outputs": "b9a26a01d72bf94551ef08bf1268486acd28a877bd74030349cccc8b43e2bb53",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 11,
+          "right_complete_intact": 11
+        },
+        "question_pairs": 0,
+        "right": 11,
+        "unanswered": 10,
+        "unsafe": 0,
+        "wall_ms": 63.0937,
+        "wrong": 3
+      },
+      "neither": {
+        "allocation_pairs": 1,
+        "codes": "++?+??????+-????--+?-?++.!..",
+        "final": {
+          "allocate": 9,
+          "ask_assistant": 1,
+          "ask_user": 14
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "b8519b5515a1da6acea0481838f2ff21874f3495671cea48a3ea85a103479701",
+        "ownership": {
+          "complete": 9,
+          "empty": 2,
+          "lost": 11,
+          "missing_both_right": 3,
+          "right": 22,
+          "right_complete": 5,
+          "right_complete_intact": 5,
+          "spurious": 2,
+          "wrong": 11
+        },
+        "question_pairs": 0,
+        "right": 7,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wall_ms": 63.4575,
+        "wrong": 4
+      },
+      "question": {
+        "allocation_pairs": 1,
+        "codes": "++?++-?-+-+++???-++--?++.!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 5,
+        "losses": 0,
+        "new_wrong": 4,
+        "outputs": "f077566c08bf3a1ea113c548ac5a5f42ace20d852c848bfdf26bdc7a8d3615a2",
+        "ownership": {
+          "complete": 9,
+          "empty": 2,
+          "lost": 11,
+          "missing_both_right": 3,
+          "right": 22,
+          "right_complete": 9,
+          "right_complete_intact": 9,
+          "spurious": 2,
+          "wrong": 11
+        },
+        "question_pairs": 1,
+        "right": 12,
+        "unanswered": 6,
+        "unsafe": 1,
+        "wall_ms": 56.4088,
+        "wrong": 6
+      },
+      "reversed": {
+        "allocation_pairs": 0,
+        "codes": "----------------??----??!!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 0,
+        "losses": 7,
+        "new_wrong": 18,
+        "outputs": "de4441e5e592e9d6f0c70a3228ce63ce8e7083c36c7d3510ff2f9c90b5e61094",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 0,
+          "right_complete_intact": 0
+        },
+        "question_pairs": 0,
+        "right": 0,
+        "unanswered": 4,
+        "unsafe": 2,
+        "wall_ms": 56.2357,
+        "wrong": 20
+      },
+      "user": {
+        "allocation_pairs": 2,
+        "codes": "++-+--+-+++----++?+-+-+?!...",
+        "final": {
+          "ask_user": 24
+        },
+        "gains": 6,
+        "losses": 1,
+        "new_wrong": 9,
+        "outputs": "3a2f7d7511e4d9d837a7bbf6e07b8da6d4993940a5f6623a7ca5c72308dd808a",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.8171,
+        "wrong": 10
+      }
+    },
+    "ordered-47": {
+      "assistant": {
+        "allocation_pairs": 2,
+        "codes": "--+-++-+---++++-?+-+-+?+.!..",
+        "final": {
+          "ask_assistant": 24
+        },
+        "gains": 12,
+        "losses": 4,
+        "new_wrong": 6,
+        "outputs": "ff111adbe4cf933380043b230f99318713e0d0f65b33b50f70191fee7e3159a9",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.1498,
+        "wrong": 10
+      },
+      "both": {
+        "allocation_pairs": 4,
+        "codes": "++++++++++++++++++++++++....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 20,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "fb9ec771e64fac81f2e16749c12c553c197c44eaffb6342aa89b10f259e1d822",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 24,
+          "right_complete_intact": 24
+        },
+        "question_pairs": 4,
+        "right": 24,
+        "unanswered": 0,
+        "unsafe": 0,
+        "wall_ms": 56.2331,
+        "wrong": 0
+      },
+      "memory": {
+        "allocation_pairs": 1,
+        "codes": "++?+--+?--?-???+??+-+?+-!!..",
+        "final": {
+          "allocate": 3,
+          "ask_user": 10,
+          "ask_whole": 5,
+          "unclear": 6
+        },
+        "gains": 4,
+        "losses": 0,
+        "new_wrong": 1,
+        "outputs": "cd627003d52829a115101a3473b4478f0f9a9513428812ec25a97354ba400195",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 8,
+          "right_complete_intact": 8
+        },
+        "question_pairs": 0,
+        "right": 8,
+        "unanswered": 9,
+        "unsafe": 2,
+        "wall_ms": 70.2639,
+        "wrong": 7
+      },
+      "neither": {
+        "allocation_pairs": 1,
+        "codes": "++?+-???--?-???+??---??-!!..",
+        "final": {
+          "allocate": 3,
+          "ask_user": 10,
+          "ask_whole": 5,
+          "unclear": 6
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "fdd4eaff5eb82831a85d01ee36830a783ea18c3dbcc42fec6803cc7dff6747ba",
+        "ownership": {
+          "complete": 10,
+          "empty": 2,
+          "lost": 17,
+          "missing_both_right": 3,
+          "right": 25,
+          "right_complete": 3,
+          "right_complete_intact": 3,
+          "spurious": 2,
+          "wrong": 2
+        },
+        "question_pairs": 0,
+        "right": 4,
+        "unanswered": 12,
+        "unsafe": 2,
+        "wall_ms": 71.0487,
+        "wrong": 8
+      },
+      "question": {
+        "allocation_pairs": 1,
+        "codes": "++?++?????+++?++?+-+-??+....",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 8,
+        "losses": 0,
+        "new_wrong": 0,
+        "outputs": "3d081bd9dc1afd3b1d364357aa1afe3a1c8904c4952ff6a2e42ad189f2687bef",
+        "ownership": {
+          "complete": 10,
+          "empty": 2,
+          "lost": 17,
+          "missing_both_right": 3,
+          "right": 25,
+          "right_complete": 10,
+          "right_complete_intact": 10,
+          "spurious": 2,
+          "wrong": 2
+        },
+        "question_pairs": 2,
+        "right": 12,
+        "unanswered": 10,
+        "unsafe": 0,
+        "wall_ms": 56.461,
+        "wrong": 2
+      },
+      "reversed": {
+        "allocation_pairs": 0,
+        "codes": "----------------??----??!!..",
+        "final": {
+          "ask_assistant": 12,
+          "ask_user": 12
+        },
+        "gains": 0,
+        "losses": 4,
+        "new_wrong": 13,
+        "outputs": "712881986159d734e42164aee34f4d40fcabe776ab06695079777b65182f67fa",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 0,
+          "right_complete_intact": 0
+        },
+        "question_pairs": 0,
+        "right": 0,
+        "unanswered": 4,
+        "unsafe": 2,
+        "wall_ms": 56.2751,
+        "wrong": 20
+      },
+      "user": {
+        "allocation_pairs": 2,
+        "codes": "++-+--+-+++----++?+-+-+?!...",
+        "final": {
+          "ask_user": 24
+        },
+        "gains": 8,
+        "losses": 0,
+        "new_wrong": 7,
+        "outputs": "2752dca0a4cc73eb8db62d636a7591da1377e26150bc2ae52bbb23983971ca5d",
+        "ownership": {
+          "complete": 24,
+          "empty": 4,
+          "missing_both_right": 4,
+          "right": 44,
+          "right_complete": 12,
+          "right_complete_intact": 12
+        },
+        "question_pairs": 0,
+        "right": 12,
+        "unanswered": 2,
+        "unsafe": 1,
+        "wall_ms": 56.2596,
+        "wrong": 10
+      }
+    }
+  }
+}

@@ -199,10 +199,10 @@ on all 24 independent share questions. It got six right but
 missed all four real edits. Only four hits also had the right
 state for both people. Ordinary Chat remains unchanged.
 
-**Next, separate asking from assigning.** Supply the right
-shares while varying who asks for which result. Then supply
-the requested owner with the learned amounts. Compare to the
-fully learned and fully supplied readings. Record both people
+**Next, separate asking from assigning.** [Supplying the right
+shares](../experiments/PORTION-INTERVENTION.md) brought the
+score from six to nine. Supplying the requested person instead
+gave 14. Vary only the question at fixed evidence. Record both people
 after every turn. Require fresh patterns across different
 proportional problems and test genuine recipe edits alongside
 share revisions.

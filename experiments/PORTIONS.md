@@ -185,9 +185,10 @@ to the old reader. Reset, interruption or replacing the problem
 drops the shares. No phrase triggers, local generator or task
 switch enter the learned path.
 
-Next vary the question independently of the allocation. Compare
-the full system against supplied shares and supplied query
-roles. Include questions that must leave the original intact,
+The [supplied-input experiment](PORTION-INTERVENTION.md) gained
+eight hits with the requested owner supplied and three with
+correct amounts supplied. Next include questions that must
+leave the original intact,
 negative clauses, genuine edits and a different source domain.
 Reserve whole patterns before handing cases to the next grader.
 Check every owner after every turn before promoting any writer.

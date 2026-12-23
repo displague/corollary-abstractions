@@ -7,6 +7,11 @@ The learned panel missed every genuine edit. The only complete
 reversal pair repeated training inputs after masking its
 assignments. No promotion.
 
+The [opened crossover](PORTION-INTERVENTION.md) reached 9/24
+with supplied shares, 14/24 with the requested person supplied
+and 24/24 with both. An always-user choice got 12/24 with the
+same supplied amounts, while failing every question swap.
+
 [Executable programs](PROGRAMS.md) were available on 28/28
 solvable turns from writer seven. Supplying the source put seven
 first and 18 in the top three. Two exact answers reached Chat.

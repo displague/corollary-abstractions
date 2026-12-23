@@ -5,12 +5,12 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — query a known share without changing it.** On
-  [24 share questions](../experiments/PORTIONS.md) the right
-  amount survived until the question 14 times. Four questions
-  became assignments. Compare supplied owners, supplied amounts,
-  both and neither. Test in another domain and reject overlap
-  after encoding. Retain social turns and questions without support.
+- **NEXT — vary the requested person at fixed evidence.**
+  [Supplying the owner](../experiments/PORTION-INTERVENTION.md)
+  gained eight answers but exposed two new errors. Four questions
+  were read as assignments. Balance user, assistant, whole, no
+  question and missing evidence. Test in another domain and
+  reject overlap after encoding. Keep both owners in the audit.
 
 - **PARTIAL — assign a share without editing the whole.** The
   [action reader](adr/0143-personal-quantities.md) prevented all

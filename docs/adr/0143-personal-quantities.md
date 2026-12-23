@@ -32,3 +32,8 @@ requested amount, only four also retained the other owner's
 correct state. Qwen wait and the learned panel each got six
 visible answers right across 28 answerable questions after
 anonymous review. Retain as an offline candidate only.
+
+The [opened crossover](../../experiments/PORTION-INTERVENTION.md)
+improved six answers to nine with the shares supplied and 14
+with the requested person supplied. Keep the deterministic
+execution control separate from the trained reader.
