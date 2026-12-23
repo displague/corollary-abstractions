@@ -202,8 +202,11 @@ state for both people. Ordinary Chat remains unchanged.
 **PARTIAL — separate asking from assigning.** [New contrasts](adr/0144-role-queries.md)
 raised target decisions from 6 to 16 of 24. Only two of twelve
 splits had both amounts right. Rust saved 43% of replay time.
-Next test conflicting opening roles on unscreened word problems,
-then address the source of each amount in longer clauses.
+The [opening test](adr/0145-legal-roles.md) scored 13/40.
+Preserving division gave 14/40 on the opened comparison, behind
+27 and 29 for Qwen. Rust reduced the repair's time by 25.8%.
+Next learn joint operation and address selection without being
+told the operation, then test longer assignment clauses.
 [Supplying the right
 shares](../experiments/PORTION-INTERVENTION.md) brought the
 score from six to nine. Supplying the requested person instead

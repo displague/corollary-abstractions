@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 
 import portion_chat as chat
+import quantity_native
 from portion_chat import fit
 
 
@@ -61,6 +62,10 @@ class Guarded:
     """Private snapshot. A close call in any head reruns the entire original vote."""
     @torch.inference_mode()
     def __init__(self, panel, library):
+        if (Path(library).resolve() != quantity_native.BINARY.resolve()
+                or not quantity_native.stamp().is_file()
+                or quantity_native.stamp().read_bytes() != quantity_native.receipt()):
+            raise ValueError("Qualify the local quantity build before loading")
         if (type(panel) is not chat.Panel or panel.arm not in fit.ARMS
                 or len(panel.models) != 3 or torch.is_autocast_enabled("cpu")
                 or any(m.vocab != panel.models[0].vocab for m in panel.models)

@@ -54,11 +54,11 @@ def history(session, lines):
     return dict(input=digest(lines), turns=turns, turn_ns=times, ns=sum(times))
 
 
-def compare(policies, schedules):
+def compare(policies, schedules, factory=chat.factory):
     start = perf_counter_ns()
     methods = dict(plain=None, **policies())
     ready = perf_counter_ns()
-    sessions = {k: chat.factory(v) for k, v in methods.items()}
+    sessions = {k: factory(v) for k, v in methods.items()}
     for c in sessions.values():
         c._load()
         c.problems._models()

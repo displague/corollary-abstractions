@@ -175,7 +175,7 @@ def scripts(results, expected):
                 changed=changes, changed_turns=sum(map(len, changes.values())), gained=gained, lost=lost)
 
 
-def run(policies=portion_chat.policies, against_previous=None):
+def run(policies=portion_chat.policies, against_previous=None, factory=portion_chat.factory):
     groups = program_cases.groups()
     if sum(len(lines) for _, lines, _ in groups) != 1312:
         raise ValueError("Incomplete prefix schedule")
@@ -189,7 +189,7 @@ def run(policies=portion_chat.policies, against_previous=None):
     names = (*ARMS, "previous") if against_previous else ARMS
     for name in names:
         start = perf_counter_ns()
-        chat = portion_chat.factory(candidate=options[name])
+        chat = factory(candidate=options[name])
         chat._load()
         chat.problems._models()
         if (chat.local or chat.scale.assist or chat.profile != "reuse" or chat.reader != "loaded"
@@ -201,7 +201,7 @@ def run(policies=portion_chat.policies, against_previous=None):
         captured = perf_counter_ns()
         single[name] = replay.standalone(chat, None, items)[2]
         public_done = perf_counter_ns()
-        exercises[name] = ROLE._scripts(portion_chat.factory, options[name], SUITE)
+        exercises[name] = ROLE._scripts(factory, options[name], SUITE)
         end = perf_counter_ns()
         costs[name] = dict(setup_and_warmup_ms=(ready-start)/1e6,
                            prefixes_wall_ms=(captured-ready)/1e6, standalone_wall_ms=(public_done-captured)/1e6,

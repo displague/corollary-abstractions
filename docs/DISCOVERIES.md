@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Correct address after supplying the operation
+
+The [ratio test](../experiments/LEGAL.md) got zero of eight
+answers when the divisor was mentioned first. Every request
+passed. All three readers chose a new problem each time.
+Supply only the ratio family and the majority ranks seven
+divisors correctly. This isolates information present in the
+frozen weights that the complete decision failed to use.
+
 ## December 23, 2026 UTC — Better memory can amplify wrong commitments
 
 On [held-out splits](../experiments/QUERIES.md), giving the

@@ -1,5 +1,11 @@
 # v0.29 in development
 
+[Legal programs](LEGAL.md) recovered two ratio answers and
+lost a sum. The first repair added 35 wrong public answers.
+Conserving division removed all 35 but kept public accuracy
+at 851/1,750. The opened variant got 14/40 versus reviewed
+Qwen at 27 and 29. Rust cut the repair's replay time by 25.8%.
+
 [Question roles](QUERIES.md) improved target readings from 6 to
 16 of 24. Only two of twelve assignments were complete. With
 both shares supplied the model got 16/24 personal answers, up

@@ -1,0 +1,290 @@
+[
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "Distance and travel time give speed. Fuel consumption is unknown."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "408",
+    "reason": "17 rows times 24 seats per row."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "9",
+    "reason": "45 meters times 3 liters per 15 meters."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "184",
+    "reason": "23 dollars per month times 8 months."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "900",
+    "reason": "6 meters times 750 grams per 5 meters."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "96",
+    "reason": "Each group of 5 saplings covers 4 meters, so 120 saplings cover 24 such lengths."
+  },
+  {
+    "kind": "sum",
+    "divisor": null,
+    "answer": "103",
+    "reason": "Add the 65 dollars saved Monday and the 38 saved Friday."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "30",
+    "reason": "240 liters require six 40-liter doses of 5 milliliters each."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "84",
+    "reason": "Divide 180 pages by 15 minutes and multiply by 7 minutes."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "72",
+    "reason": "36 envelopes times 2 stamps each."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "282",
+    "reason": "The 6 lists of 47 households have no overlap."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "35",
+    "reason": "14 centimeters times 10 kilometers per 4 centimeters."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "Revenue depends on how many of the 200 tickets were sold at each price."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "The perimeter fixes the sum of adjacent side lengths. Their product depends on the dimensions."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "99",
+    "reason": "Divide 72 dollars by 8 handles and multiply by 11 handles."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "120",
+    "reason": "45 readings per 15 seconds gives 3 per second for 40 seconds."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "24",
+    "reason": "75 kilograms is three batches of 25 kilograms yielding 8 liters each."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "105",
+    "reason": "84 bales over 28 days gives 3 bales per day for 35 days."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "252",
+    "reason": "63 badges make nine groups of 7, each using 28 inches."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "300",
+    "reason": "135 pesos divided by 9 dollars gives 15 pesos per dollar for 20 dollars."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "117",
+    "reason": "36 birds over 4 days gives 9 birds per day for the next 13 days."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "48",
+    "reason": "88 green stitches make eight sets of 11, each paired with 6 gold stitches."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "154",
+    "reason": "11 liters per minute times 14 minutes."
+  },
+  {
+    "kind": "sum",
+    "divisor": null,
+    "answer": "51",
+    "reason": "Add the counts of oaks, pines and birches."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "630",
+    "reason": "420 gallons divided by 6 hours gives 70 gallons per hour for 9 hours."
+  },
+  {
+    "kind": "difference",
+    "divisor": null,
+    "answer": "149",
+    "reason": "Subtract both fares of 64 and 37 dollars from the initial 250 dollars."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "The library gives counts by genre without the checkout count or availability of mysteries."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "63",
+    "reason": "14 hours contain seven 2-hour periods costing 9 dollars each."
+  },
+  {
+    "kind": "difference",
+    "divisor": null,
+    "answer": "555",
+    "reason": "Subtract both withdrawals of 85 and 120 liters from 760 liters."
+  },
+  {
+    "kind": "difference",
+    "divisor": null,
+    "answer": "27",
+    "reason": "Subtract the 68 chairs already set out from the 95 rented."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "Different uneven distributions of 96 cans across 6 bins can have different maxima."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "180",
+    "reason": "15 consecutive clips of 12 seconds each have no gaps or overlaps."
+  },
+  {
+    "kind": "difference",
+    "divisor": null,
+    "answer": "23",
+    "reason": "Subtract the previous 89 miles from the current 112 miles."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "16",
+    "reason": "96 square meters times 9 rolls per 54 square meters."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "72",
+    "reason": "16 meters contain eight 2-meter lengths, each yielding 9 labels."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "21",
+    "reason": "56 red tiles make seven sets of 8, each paired with 3 blue tiles."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "36",
+    "reason": "Multiply the rectangular driveway dimensions of 9 and 4 meters."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "The total gives one equation for two unknown prices. Multiple prices in dollars and cents fit."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "576",
+    "reason": "360 tickets make 72 bundles of 5 at 8 dollars per bundle."
+  },
+  {
+    "kind": "sum",
+    "divisor": null,
+    "answer": "14",
+    "reason": "Add the 4, 7 and 3 kilometer legs of the walk."
+  },
+  {
+    "kind": "rate",
+    "divisor": 1,
+    "answer": "35",
+    "reason": "84 dollars divided by 12 passes gives 7 dollars per pass for 5 passes."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "The number of passengers who boarded is unknown."
+  },
+  {
+    "kind": "missing",
+    "divisor": null,
+    "answer": null,
+    "reason": "The total includes an unknown number of red marbles."
+  },
+  {
+    "kind": "sum",
+    "divisor": null,
+    "answer": "224",
+    "reason": "Add the 128 morning and 96 afternoon swimmers because the groups are disjoint."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "36",
+    "reason": "900 photos make six batches of 150, each taking 6 minutes."
+  },
+  {
+    "kind": "product",
+    "divisor": null,
+    "answer": "234",
+    "reason": "13 trays times 18 samples per tray."
+  },
+  {
+    "kind": "rate",
+    "divisor": 2,
+    "answer": "195",
+    "reason": "330 kilometers divided by 22 liters gives 15 kilometers per liter for 13 liters."
+  },
+  {
+    "kind": "rate",
+    "divisor": 3,
+    "answer": "195",
+    "reason": "52 miles contain thirteen 4-mile stretches taking 15 minutes each."
+  }
+]

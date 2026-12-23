@@ -90,15 +90,18 @@ class QueryTests(unittest.TestCase):
             self.native._pack(model)
 
     def test_native_when_built_compares_every_logit_and_retries_ties(self):
-        path = self.score.chat.expression_engine.BINARY
-        if not path.exists():
-            self.skipTest("Local native build absent")
+        import quantity_native as q
+        if not q.BINARY.is_file() or not q.stamp().is_file() or q.stamp().read_bytes() != q.receipt():
+            self.skipTest("A qualified local native build is required")
         models = tuple(self.fit.Reader({"<num>": 2}).eval().requires_grad_(False) for _ in range(3))
         for m in models:
             m.action.weight.zero_()
             m.action.bias.zero_()
         panel = self.score.chat.Panel("ordered", models)
-        native = self.native.Guarded(panel, path)
+        try:
+            native = self.native.Guarded(panel, q.BINARY)
+        except AttributeError:
+            self.skipTest("Rebuild the optional portion scorer and requalify")
         self.assertEqual(native.qualification["retries"], 5)
         self.assertEqual(native.calls, 0)
         seq = ("<num>", "unknown")

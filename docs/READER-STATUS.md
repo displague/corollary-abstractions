@@ -192,11 +192,14 @@ The [follow-up reader](adr/0144-role-queries.md) identified
 The Rust trial reduced median session time from 2.27 to 1.05 ms.
 It retained the same unsupported and unsolicited answers.
 
+The [ratio experiment](adr/0145-legal-roles.md) reuses the
+frozen quantity model. Rust reduced its extra work but the
+reader still missed every rate with the divisor first.
+
 ## Reproduce the 253 post-freeze weights
 
-The twenty-two sets contain 15,489,312 bytes of parameters and checkpoint metadata.
-The sizes
-exclude encoder downloads, reference weights and source datasets.
+All twenty-two sets reproduced byte for byte. The 15,489,312
+bytes exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
 | Set | Files | Bytes | Rebuild and verification |

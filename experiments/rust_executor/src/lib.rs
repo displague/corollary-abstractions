@@ -8,6 +8,7 @@ pub mod observation;
 pub mod participant;
 pub mod portion;
 pub mod quantity;
+pub mod ratio;
 pub mod role;
 pub mod role_features;
 pub mod stance;

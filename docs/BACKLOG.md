@@ -5,7 +5,14 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — test unscreened openings and the decision to answer.**
+- **NEXT — learn to select the operation and literal addresses together.**
+  On [fresh questions](adr/0145-legal-roles.md) none of eight
+  rates with the divisor first succeeded. A majority ranked
+  seven correctly given the operation. Train with competing
+  non-ratios, missing information and corrections. Reserve
+  syntax after encoding and test complete decision accuracy.
+
+- **PARTIAL — test unscreened openings and the decision to answer.**
   Six of ten [opening substitutions](adr/0144-role-queries.md)
   failed. Investigate incompatible factor and divisor choices.
   Separately test anonymous turn and literal addresses in longer
