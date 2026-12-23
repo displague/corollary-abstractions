@@ -1,0 +1,663 @@
+[
+  {
+    "id": 1,
+    "targets": [
+      "fruit",
+      "drinks"
+    ],
+    "items": [
+      [
+        3,
+        "pears",
+        0
+      ],
+      [
+        2,
+        "lemonades",
+        1
+      ],
+      [
+        1,
+        "peach",
+        0
+      ],
+      [
+        4,
+        "iced teas",
+        1
+      ]
+    ],
+    "answers": [
+      4,
+      6
+    ]
+  },
+  {
+    "id": 2,
+    "targets": [
+      "toys",
+      "garments"
+    ],
+    "items": [
+      [
+        2,
+        "shirts",
+        1
+      ],
+      [
+        1,
+        "teddy bear",
+        0
+      ],
+      [
+        3,
+        "dolls",
+        0
+      ],
+      [
+        4,
+        "coats",
+        1
+      ],
+      [
+        1,
+        "toy train",
+        0
+      ]
+    ],
+    "answers": [
+      5,
+      6
+    ]
+  },
+  {
+    "id": 3,
+    "targets": [
+      "mammals",
+      "birds"
+    ],
+    "items": [
+      [
+        4,
+        "robins",
+        1
+      ],
+      [
+        2,
+        "squirrels",
+        0
+      ],
+      [
+        1,
+        "woodpecker",
+        1
+      ],
+      [
+        3,
+        "rabbits",
+        0
+      ],
+      [
+        2,
+        "sparrows",
+        1
+      ],
+      [
+        1,
+        "fox",
+        0
+      ]
+    ],
+    "answers": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": 4,
+    "targets": [
+      "vehicles",
+      "trees"
+    ],
+    "items": [
+      [
+        6,
+        "buses",
+        0
+      ],
+      [
+        2,
+        "pines",
+        1
+      ],
+      [
+        1,
+        "taxi",
+        0
+      ],
+      [
+        9,
+        "oaks",
+        1
+      ]
+    ],
+    "answers": [
+      7,
+      11
+    ]
+  },
+  {
+    "id": 5,
+    "targets": [
+      "furniture",
+      "musical instruments"
+    ],
+    "items": [
+      [
+        1,
+        "violin",
+        1
+      ],
+      [
+        9,
+        "stools",
+        0
+      ],
+      [
+        3,
+        "flutes",
+        1
+      ],
+      [
+        2,
+        "benches",
+        0
+      ],
+      [
+        1,
+        "cello",
+        1
+      ]
+    ],
+    "answers": [
+      11,
+      5
+    ]
+  },
+  {
+    "id": 6,
+    "targets": [
+      "utensils",
+      "flowers"
+    ],
+    "items": [
+      [
+        7,
+        "spoons",
+        0
+      ],
+      [
+        2,
+        "tulips",
+        1
+      ],
+      [
+        1,
+        "fork",
+        0
+      ],
+      [
+        3,
+        "roses",
+        1
+      ],
+      [
+        4,
+        "knives",
+        0
+      ]
+    ],
+    "answers": [
+      12,
+      5
+    ]
+  },
+  {
+    "id": 7,
+    "targets": [
+      "books",
+      "puzzles"
+    ],
+    "items": [
+      [
+        4,
+        "novels",
+        0
+      ],
+      [
+        1,
+        "jigsaw puzzle",
+        1
+      ],
+      [
+        2,
+        "dictionaries",
+        0
+      ],
+      [
+        3,
+        "crossword puzzles",
+        1
+      ]
+    ],
+    "answers": [
+      6,
+      4
+    ]
+  },
+  {
+    "id": 8,
+    "targets": [
+      "footwear",
+      "tools"
+    ],
+    "items": [
+      [
+        2,
+        "hammers",
+        1
+      ],
+      [
+        6,
+        "sandals",
+        0
+      ],
+      [
+        1,
+        "axe",
+        1
+      ],
+      [
+        8,
+        "boots",
+        0
+      ],
+      [
+        3,
+        "saws",
+        1
+      ]
+    ],
+    "answers": [
+      14,
+      6
+    ]
+  },
+  {
+    "id": 9,
+    "targets": [
+      "insects",
+      "reptiles"
+    ],
+    "items": [
+      [
+        1,
+        "beetle",
+        0
+      ],
+      [
+        3,
+        "lizards",
+        1
+      ],
+      [
+        6,
+        "crickets",
+        0
+      ],
+      [
+        1,
+        "turtle",
+        1
+      ],
+      [
+        8,
+        "ants",
+        0
+      ],
+      [
+        2,
+        "snakes",
+        1
+      ]
+    ],
+    "answers": [
+      15,
+      6
+    ]
+  },
+  {
+    "id": 10,
+    "targets": [
+      "bats",
+      "balls"
+    ],
+    "items": [
+      [
+        2,
+        "footballs",
+        1
+      ],
+      [
+        3,
+        "baseball bats",
+        0
+      ],
+      [
+        8,
+        "tennis balls",
+        1
+      ],
+      [
+        1,
+        "cricket bat",
+        0
+      ]
+    ],
+    "answers": [
+      4,
+      10
+    ]
+  },
+  {
+    "id": 11,
+    "targets": [
+      "aircraft",
+      "boats"
+    ],
+    "items": [
+      [
+        3,
+        "sailboats",
+        1
+      ],
+      [
+        2,
+        "helicopters",
+        0
+      ],
+      [
+        1,
+        "canoe",
+        1
+      ],
+      [
+        1,
+        "airplane",
+        0
+      ],
+      [
+        6,
+        "kayaks",
+        1
+      ]
+    ],
+    "answers": [
+      3,
+      10
+    ]
+  },
+  {
+    "id": 12,
+    "targets": [
+      "vegetables",
+      "fish"
+    ],
+    "items": [
+      [
+        3,
+        "onions",
+        0
+      ],
+      [
+        2,
+        "salmon",
+        1
+      ],
+      [
+        4,
+        "carrots",
+        0
+      ],
+      [
+        1,
+        "trout",
+        1
+      ]
+    ],
+    "answers": [
+      7,
+      3
+    ]
+  },
+  {
+    "id": 13,
+    "targets": [
+      "jewelry",
+      "writing implements"
+    ],
+    "items": [
+      [
+        2,
+        "necklaces",
+        0
+      ],
+      [
+        1,
+        "pen",
+        1
+      ],
+      [
+        4,
+        "bracelets",
+        0
+      ],
+      [
+        3,
+        "pencils",
+        1
+      ],
+      [
+        1,
+        "engagement ring",
+        0
+      ],
+      [
+        5,
+        "markers",
+        1
+      ]
+    ],
+    "answers": [
+      7,
+      9
+    ]
+  },
+  {
+    "id": 14,
+    "targets": [
+      "dogs",
+      "people"
+    ],
+    "items": [
+      [
+        5,
+        "nurses",
+        1
+      ],
+      [
+        1,
+        "beagle",
+        0
+      ],
+      [
+        2,
+        "doctors",
+        1
+      ],
+      [
+        3,
+        "poodles",
+        0
+      ]
+    ],
+    "answers": [
+      4,
+      7
+    ]
+  },
+  {
+    "id": 15,
+    "targets": [
+      "coins",
+      "leaves"
+    ],
+    "items": [
+      [
+        1,
+        "penny",
+        0
+      ],
+      [
+        3,
+        "oak leaves",
+        1
+      ],
+      [
+        8,
+        "dimes",
+        0
+      ],
+      [
+        2,
+        "quarters",
+        0
+      ],
+      [
+        4,
+        "maple leaves",
+        1
+      ],
+      [
+        5,
+        "birch leaves",
+        1
+      ],
+      [
+        1,
+        "nickel",
+        0
+      ],
+      [
+        3,
+        "elm leaves",
+        1
+      ]
+    ],
+    "answers": [
+      12,
+      15
+    ]
+  },
+  {
+    "id": 16,
+    "targets": [
+      "pies",
+      "cookies"
+    ],
+    "items": [
+      [
+        5,
+        "gingersnaps",
+        1
+      ],
+      [
+        1,
+        "apple pie",
+        0
+      ],
+      [
+        2,
+        "oatmeal cookies",
+        1
+      ],
+      [
+        3,
+        "cherry pies",
+        0
+      ],
+      [
+        1,
+        "sugar cookie",
+        1
+      ],
+      [
+        1,
+        "peach pie",
+        0
+      ]
+    ],
+    "answers": [
+      5,
+      8
+    ]
+  },
+  {
+    "id": 17,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 18,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 19,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 20,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 21,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 22,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 23,
+    "answers": [
+      null
+    ]
+  },
+  {
+    "id": 24,
+    "answers": [
+      7
+    ]
+  }
+]

@@ -48,3 +48,16 @@ independent component test, not sufficient for promotion.
 Retain all checkpoints whether successful or not. The stronger
 requirement is better coverage on like-for-like language problems
 and complete independent histories without new false numbers.
+
+After the first capture, the public system instruction elicited
+Boolean endings on many counting questions. Keep that outcome.
+As a separate sensitivity check, use the project's pre-existing
+numeric word-problem prompt on all 40 cases. Predict more correct
+answers and fewer Boolean endings. Keep both references and review
+visible answers without model names or keys. Neither score changes
+the selection or constitutes a replacement result.
+
+Clarification on scoring. The requested arithmetic control has
+a valid standalone answer, so the eight controls comprise seven
+refusals and one positive. See [the results](../docs/adr/0132-inventory-context.md)
+for the training conflict, failed predictions and review.

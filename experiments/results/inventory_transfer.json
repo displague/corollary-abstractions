@@ -1,0 +1,706 @@
+{
+  "chat": {
+    "single": {
+      "diverse": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "60269dc231277aeaa61a83d909df596f6f4920adaeeb778762d94f5c77c5fa30",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "timing": {
+          "first_ms": 0.4299,
+          "median_ms": 0.9368,
+          "p95_ms": 1.0764,
+          "requests": 40,
+          "seconds": 0.02837
+        },
+        "transcript": "f2756c463c32652d78400fe3edea4a296f6e6e1220f67f13e4d696f83984c463"
+      },
+      "masked": {
+        "evidence": {
+          "codes": "?+???????+??????????????????????",
+          "coincidental": 0,
+          "exact": 2,
+          "pairs": 0
+        },
+        "history": "5558e125b2fb9520da0a90db1d99a49143a0004f86b9cbd38e0cd8e321c720a0",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "?+???????+?-?????????-????????-?",
+          "control_commitments": 0,
+          "right": 2,
+          "unscored": 27,
+          "wrong": 3
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "?+???????+?-?????????-????????-?",
+          "control_commitments": 0,
+          "right": 2,
+          "unscored": 27,
+          "wrong": 3
+        },
+        "timing": {
+          "first_ms": 0.4268,
+          "median_ms": 0.4928,
+          "p95_ms": 1.2254,
+          "requests": 40,
+          "seconds": 0.02919
+        },
+        "transcript": "58a196ee115f9ed84cbeca898a1d6e73c2433bfdb0127f16eb50b20388b29a43"
+      },
+      "original": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "60269dc231277aeaa61a83d909df596f6f4920adaeeb778762d94f5c77c5fa30",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "timing": {
+          "first_ms": 0.4865,
+          "median_ms": 0.949,
+          "p95_ms": 1.0869,
+          "requests": 40,
+          "seconds": 0.02888
+        },
+        "transcript": "f2756c463c32652d78400fe3edea4a296f6e6e1220f67f13e4d696f83984c463"
+      },
+      "plain": {
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "timing": {
+          "first_ms": 0.0734,
+          "median_ms": 0.6167,
+          "p95_ms": 0.6875,
+          "requests": 40,
+          "seconds": 0.01457
+        },
+        "transcript": "f2756c463c32652d78400fe3edea4a296f6e6e1220f67f13e4d696f83984c463"
+      },
+      "repeat": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "f4f871403bb3fe2fa26e78c0be918140de0196631c51e8f5b1089b951164ddc6",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "??????????????????????????????-?",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 31,
+          "wrong": 1
+        },
+        "timing": {
+          "first_ms": 0.4414,
+          "median_ms": 0.9587,
+          "p95_ms": 1.0864,
+          "requests": 40,
+          "seconds": 0.02858
+        },
+        "transcript": "f2756c463c32652d78400fe3edea4a296f6e6e1220f67f13e4d696f83984c463"
+      },
+      "torch": {
+        "evidence": {
+          "codes": "?+???????+??????????????????????",
+          "coincidental": 0,
+          "exact": 2,
+          "pairs": 0
+        },
+        "history": "5558e125b2fb9520da0a90db1d99a49143a0004f86b9cbd38e0cd8e321c720a0",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "?+???????+?-?????????-????????-?",
+          "control_commitments": 0,
+          "right": 2,
+          "unscored": 27,
+          "wrong": 3
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "?+???????+?-?????????-????????-?",
+          "control_commitments": 0,
+          "right": 2,
+          "unscored": 27,
+          "wrong": 3
+        },
+        "timing": {
+          "first_ms": 0.8263,
+          "median_ms": 0.9148,
+          "p95_ms": 1.4866,
+          "requests": 40,
+          "seconds": 0.0432
+        },
+        "transcript": "58a196ee115f9ed84cbeca898a1d6e73c2433bfdb0127f16eb50b20388b29a43"
+      }
+    },
+    "split": {
+      "diverse": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "912ef9e66d5976881ac417d0560ed672cb21e9af76ad24ea7e4d4e21118e13cc",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.3936,
+          "median_ms": 0.9176,
+          "p95_ms": 1.0943,
+          "requests": 40,
+          "seconds": 0.02776
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      },
+      "masked": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "e4f02c5f8290bbab0cea2d7e11669e334bec54240c813f0fc7488e5cdd7d7ffe",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.4159,
+          "median_ms": 0.9114,
+          "p95_ms": 1.1043,
+          "requests": 40,
+          "seconds": 0.02803
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      },
+      "original": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "b1f70ae9bf3c95e0b6900f7ef9a2f26047cf28e1b5039d028da6b2b4129825f3",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.4961,
+          "median_ms": 0.9117,
+          "p95_ms": 1.1098,
+          "requests": 40,
+          "seconds": 0.0372
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      },
+      "plain": {
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.212,
+          "median_ms": 0.6232,
+          "p95_ms": 0.7241,
+          "requests": 40,
+          "seconds": 0.01558
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      },
+      "repeat": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "8fde5b1e89109c7824a1274198135ef17db74997c10fd212d936702037bb09cf",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.4132,
+          "median_ms": 0.9064,
+          "p95_ms": 1.0759,
+          "requests": 40,
+          "seconds": 0.02805
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      },
+      "torch": {
+        "evidence": {
+          "codes": "????????????????????????????????",
+          "coincidental": 0,
+          "exact": 0,
+          "pairs": 0
+        },
+        "history": "e4f02c5f8290bbab0cea2d7e11669e334bec54240c813f0fc7488e5cdd7d7ffe",
+        "reviewed": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": false,
+          "both": 0,
+          "codes": "????????????????????????????????",
+          "control_commitments": 0,
+          "right": 0,
+          "unscored": 32,
+          "wrong": 0
+        },
+        "timing": {
+          "first_ms": 0.8534,
+          "median_ms": 1.3288,
+          "p95_ms": 1.5132,
+          "requests": 40,
+          "seconds": 0.04526
+        },
+        "transcript": "ada5e45f003359040bf718266d4a8c9c1244173a2e4751560acdaadd73ade891"
+      }
+    }
+  },
+  "checks": {
+    "diverse": {
+      "nonempty": 2,
+      "proposal_mismatches": 0,
+      "questions": 120,
+      "seeds": {
+        "11": {
+          "eligible": 81,
+          "max_abs": 9.5367431640625e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "23": {
+          "eligible": 81,
+          "max_abs": 7.62939453125e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "47": {
+          "eligible": 81,
+          "max_abs": 3.814697265625e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        }
+      }
+    },
+    "masked": {
+      "nonempty": 8,
+      "proposal_mismatches": 0,
+      "questions": 120,
+      "seeds": {
+        "11": {
+          "eligible": 81,
+          "max_abs": 4.76837158203125e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "23": {
+          "eligible": 81,
+          "max_abs": 6.67572021484375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "47": {
+          "eligible": 81,
+          "max_abs": 5.7220458984375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        }
+      }
+    },
+    "original": {
+      "nonempty": 0,
+      "proposal_mismatches": 0,
+      "questions": 120,
+      "seeds": {
+        "11": {
+          "eligible": 81,
+          "max_abs": 7.62939453125e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "23": {
+          "eligible": 81,
+          "max_abs": 4.76837158203125e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "47": {
+          "eligible": 81,
+          "max_abs": 5.7220458984375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        }
+      }
+    },
+    "repeat": {
+      "nonempty": 3,
+      "proposal_mismatches": 0,
+      "questions": 120,
+      "seeds": {
+        "11": {
+          "eligible": 81,
+          "max_abs": 5.7220458984375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "23": {
+          "eligible": 81,
+          "max_abs": 5.7220458984375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        },
+        "47": {
+          "eligible": 81,
+          "max_abs": 5.7220458984375e-06,
+          "raw_gate_mismatches": 0,
+          "raw_tag_mismatches": 0,
+          "retries": 0,
+          "skipped": 39,
+          "vote_mismatches": 0
+        }
+      }
+    }
+  },
+  "inputs": "bad197bc7a42d1c2caee60466fd53d98500823828f39dfe4d90053861f83424f",
+  "key": "23635b2713f79f832d0ae656453b97097cbabab0521e4a00714354e5f479bf85",
+  "lessons": {
+    "diverse": {
+      "encoded_overlap": 0,
+      "exact_overlap": 0,
+      "invalid_labels": 157,
+      "unusable_positives": 106
+    },
+    "masked": {
+      "encoded_overlap": 0,
+      "exact_overlap": 0,
+      "invalid_labels": 157,
+      "unusable_positives": 106
+    },
+    "repeat": {
+      "encoded_overlap": 0,
+      "exact_overlap": 0,
+      "invalid_labels": 0,
+      "unusable_positives": 0
+    }
+  },
+  "numeric": {
+    "booleans": 0,
+    "cuts": 0,
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "gpu_peak_allocated": 3113137664,
+    "inputs": "bad197bc7a42d1c2caee60466fd53d98500823828f39dfe4d90053861f83424f",
+    "instruction": "Solve the user's word problem. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number without units. When the facts are insufficient, use 'Final: Unknown'.",
+    "reviewed": {
+      "arithmetic": true,
+      "both": 0,
+      "codes": "--------------------+----+------",
+      "control_commitments": 7,
+      "right": 2,
+      "unscored": 0,
+      "wrong": 30
+    },
+    "setup_ns": 4366252900,
+    "strict": {
+      "arithmetic": true,
+      "both": 0,
+      "codes": "--------------------+----+------",
+      "control_commitments": 6,
+      "right": 2,
+      "unscored": 0,
+      "wrong": 30
+    },
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    },
+    "timing": {
+      "first_ms": 1559.1216,
+      "median_ms": 136.2621,
+      "p95_ms": 2507.437,
+      "requests": 40,
+      "seconds": 14.62701
+    },
+    "transcript": "8843f39ea958e5a842887b5ffe30a1570420186105bf636a20d741319f800f62"
+  },
+  "receipts": {
+    "diverse": "407a15dfe63635d9ffafccd5195fffe0dc5cf1e8409d065336c96ebd051de47e",
+    "masked": "8aa94c733ad023869aad715c4e85080f8985d61868aec4f8f7bf4a5f2e5b3364",
+    "repeat": "52f5c3044d87a07b3d809b1bf04f44d2c37a170abba17d5c5e2f0bd404463590"
+  },
+  "review": "b336e772b9458f6b2762eac88089b34b8e7455770c331dbfa7e2d2895f0aefb8",
+  "setup": {
+    "diverse": {
+      "load_ms": 112.1163,
+      "qualify_ms": 8.8404
+    },
+    "masked": {
+      "load_ms": 125.0354,
+      "qualify_ms": 9.0617
+    },
+    "original": {
+      "load_ms": 7.7511,
+      "qualify_ms": 11.1994
+    },
+    "repeat": {
+      "load_ms": 92.1012,
+      "qualify_ms": 8.4351
+    }
+  },
+  "shared": {
+    "booleans": 13,
+    "cuts": 0,
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "gpu_peak_allocated": 3111474688,
+    "inputs": "bad197bc7a42d1c2caee60466fd53d98500823828f39dfe4d90053861f83424f",
+    "instruction": "Answer the user's question. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number, True or False, without units.",
+    "reviewed": {
+      "arithmetic": true,
+      "both": 1,
+      "codes": "--+----------------++++---+-----",
+      "control_commitments": 5,
+      "right": 6,
+      "unscored": 0,
+      "wrong": 26
+    },
+    "setup_ns": 4458499900,
+    "strict": {
+      "arithmetic": false,
+      "both": 0,
+      "codes": "?-+---?-?-?-??--?----++---??----",
+      "control_commitments": 5,
+      "right": 3,
+      "unscored": 9,
+      "wrong": 20
+    },
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    },
+    "timing": {
+      "first_ms": 1687.4081,
+      "median_ms": 215.7256,
+      "p95_ms": 2844.7805,
+      "requests": 40,
+      "seconds": 23.16864
+    },
+    "transcript": "c3122e3eccd6d98457b931ff974f0fd4723f0a6d4d0ea0a3192708d33ee1561c"
+  },
+  "sum_codes": "--------------------------------",
+  "supplied_codes": "++??++++++?-+++++++++-+++++?????"
+}

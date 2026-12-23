@@ -1,0 +1,33 @@
+{
+  "arm": "diverse",
+  "contexts": "d0a64ba4c68422e6c5d1ecdd01fd55c4f5c0295b8bc841a4520cefd8ad19936f",
+  "epochs": 8,
+  "examples": 4800,
+  "labels": {
+    "0": 1600,
+    "1": 3200
+  },
+  "lengths": 73,
+  "source": "424231f23b7297902e45937ba57dbca46042a05243e28b0accd764342c0a6689",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 54210,
+      "parameters": 11238,
+      "seconds": 5.1231,
+      "sha256": "c839504b682b3ad7feaf50549f5fae0fda3f47d841fe4b00649f796ed3967467"
+    },
+    "words-23": {
+      "bytes": 54210,
+      "parameters": 11238,
+      "seconds": 4.2214,
+      "sha256": "faeaaa9d21ef3376d2c2fddec85f5babfe904b05aeff979e661a211f3f4ec2ea"
+    },
+    "words-47": {
+      "bytes": 54210,
+      "parameters": 11238,
+      "seconds": 4.0913,
+      "sha256": "670bc6b7977aa9a9bf1571976d1412fd78b996f91f9a5f59822994b2ea1692a8"
+    }
+  }
+}

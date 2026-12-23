@@ -1,0 +1,186 @@
+[
+  {
+    "id": 1,
+    "scene": "I unpacked three pears, 2 lemonades, a peach and four iced teas after our picnic.",
+    "questions": [
+      "How many pieces of fruit did I unpack?",
+      "What's the total number of drinks?"
+    ]
+  },
+  {
+    "id": 2,
+    "scene": "On Friday the lost and found held two shirts, a teddy bear, 3 dolls, four coats and a toy train.",
+    "questions": [
+      "How many toys were there?",
+      "How many garments did the lost and found have?"
+    ]
+  },
+  {
+    "id": 3,
+    "scene": "We spotted 4 robins, two squirrels, a woodpecker, 3 rabbits, two sparrows and a fox along the path.",
+    "questions": [
+      "How many mammals did we spot?",
+      "What was our count of birds?"
+    ]
+  },
+  {
+    "id": 4,
+    "scene": "Looking out from the station, I counted six buses, 2 pines, a taxi and nine oaks.",
+    "questions": [
+      "How many vehicles could I see?",
+      "How many trees did I count altogether?"
+    ]
+  },
+  {
+    "id": 5,
+    "scene": "For the concert we borrowed a violin, nine stools, three flutes, 2 benches and a cello.",
+    "questions": [
+      "How many pieces of furniture did we borrow?",
+      "What was the total number of musical instruments?"
+    ]
+  },
+  {
+    "id": 6,
+    "scene": "Seven spoons, 2 tulips, a fork, three roses and 4 knives lay on the banquet table.",
+    "questions": [
+      "How many utensils were on the table?",
+      "How many flowers were there in all?"
+    ]
+  },
+  {
+    "id": 7,
+    "scene": "I came home from the swap with 4 novels, a jigsaw puzzle, two dictionaries and 3 crossword puzzles.",
+    "questions": [
+      "How many books did I bring home?",
+      "How many puzzles did I get at the swap?"
+    ]
+  },
+  {
+    "id": 8,
+    "scene": "Dad pulled two hammers, 6 sandals, an axe, 8 boots and 3 saws out of the old trunk.",
+    "questions": [
+      "Counting each item separately, how many pieces of footwear were in the trunk?",
+      "How many tools did Dad take out?"
+    ]
+  },
+  {
+    "id": 9,
+    "scene": "When we checked the pet shop tanks, we saw a beetle, 3 lizards, six crickets, a turtle, 8 ants and two snakes.",
+    "questions": [
+      "What was the total number of insects we saw?",
+      "How many reptiles did we see?"
+    ]
+  },
+  {
+    "id": 10,
+    "scene": "The coach collected two footballs, 3 baseball bats, 8 tennis balls and a cricket bat after practice.",
+    "questions": [
+      "What was the total number of bats collected?",
+      "How many balls did the coach collect?"
+    ]
+  },
+  {
+    "id": 11,
+    "scene": "Jo drew three sailboats, 2 helicopters, a canoe, an airplane and six kayaks in her sketchbook.",
+    "questions": [
+      "How many aircraft did Jo draw?",
+      "How many boats are in the drawing?"
+    ]
+  },
+  {
+    "id": 12,
+    "scene": "At the market we bought 3 onions, two salmon, four carrots and a trout for dinner.",
+    "questions": [
+      "How many vegetables did we buy?",
+      "How many fish did we take home from the market?"
+    ]
+  },
+  {
+    "id": 13,
+    "scene": "My desk drawer held two necklaces, a pen, 4 bracelets, 3 pencils, an engagement ring and five markers.",
+    "questions": [
+      "How many pieces of jewelry were in the drawer?",
+      "How many writing implements did I have in there?"
+    ]
+  },
+  {
+    "id": 14,
+    "scene": "Five nurses, a beagle, 2 doctors and three poodles marched past us in the parade.",
+    "questions": [
+      "How many dogs went by?",
+      "How many people marched past us?"
+    ]
+  },
+  {
+    "id": 15,
+    "scene": "For her collage Ivy used a penny, three oak leaves, 8 dimes, two quarters, 4 maple leaves, 5 birch leaves, a nickel and 3 elm leaves.",
+    "questions": [
+      "How many coins went into the collage?",
+      "How many leaves did Ivy use altogether?"
+    ]
+  },
+  {
+    "id": 16,
+    "scene": "The bakery case still had 5 gingersnaps, an apple pie, two oatmeal cookies, 3 cherry pies, a sugar cookie and a peach pie when we arrived.",
+    "questions": [
+      "Can you tell me how many pies were left?",
+      "How many cookies were still in the case?"
+    ]
+  },
+  {
+    "id": 17,
+    "scene": "Theo guessed there were six peaches and three plums in the sealed box, but nobody checked.",
+    "questions": [
+      "How many pieces of fruit are actually in the box?"
+    ]
+  },
+  {
+    "id": 18,
+    "scene": "We didn't put three bowls and two plates on the table as planned.",
+    "questions": [
+      "How many dishes did we put on the table?"
+    ]
+  },
+  {
+    "id": 19,
+    "scene": "The florist sent 4 bunches of roses and two lilies.",
+    "questions": [
+      "How many individual flowers arrived?"
+    ]
+  },
+  {
+    "id": 20,
+    "scene": "Of the kids at camp, 5 play soccer and 3 play tennis.",
+    "questions": [
+      "How many kids play at least one of those sports?"
+    ]
+  },
+  {
+    "id": 21,
+    "scene": "A tray held seven muffins and some scones.",
+    "questions": [
+      "How many baked goods were on the tray?"
+    ]
+  },
+  {
+    "id": 22,
+    "scene": "I had nine marbles and 2 toy cars before I gave some of them to a friend.",
+    "questions": [
+      "How many toys do I have left?"
+    ]
+  },
+  {
+    "id": 23,
+    "scene": "The cashier rang up 4 pears and 3 apples for me and my neighbor together.",
+    "questions": [
+      "How many pieces of fruit were mine?"
+    ]
+  },
+  {
+    "id": 24,
+    "scene": "There are 5 plates and three cups by the grill.",
+    "questions": [
+      "What is twelve minus five?"
+    ]
+  }
+]

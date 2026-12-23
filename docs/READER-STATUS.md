@@ -114,10 +114,16 @@ used gave 7 and 5. The address reader still offered numbers for
 four missing observations. [Faster Rust qualification](adr/0127-qualification-reuse.md)
 saved 122 ms in a six-fit test, with no warm speed change.
 
-## Reproduce the 154 post-freeze weights
+The [experimental inventory reader](adr/0132-inventory-context.md)
+got two of 32 independent counts right, three wrong and left
+27 unscored. It lost both right answers when the question came
+later. A [Rust backend](adr/0131-inventory-native.md) cut inference
+cost while keeping the same errors. No default promotion.
 
-All twelve sets were rebuilt and checked against their original
-bytes. The 8,849,844 bytes of parameters and checkpoint metadata
+## Reproduce the 163 post-freeze weights
+
+All thirteen sets were rebuilt and checked against their original
+bytes. The 9,289,158 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -135,6 +141,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Authority of an observation | 9 | 406,044 | [Collapsed, restored and no address loss](adr/0126-speech-authority.md#reproduction) |
 | Signed vocabulary and paired lessons | 18 | 812,088 | [Three lookups with and without new examples](adr/0128-lexical-authority.md#reproduction) |
 | Speaker and predicate | 9 | 406,044 | [Extra lessons and two address treatments](adr/0129-judgment-addresses.md#reproduction) |
+| Quantity and category | 9 | 439,314 | [Repeated, diverse and masked contexts](adr/0132-inventory-context.md#reproduction) |
 
 ### First 21 weights
 

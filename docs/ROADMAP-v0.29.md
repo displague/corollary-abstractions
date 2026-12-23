@@ -100,12 +100,24 @@ raised the simpler reader to 8/16 on two additional writers.
 The selected address reader got 7 and 5. Report class as well as
 address accuracy, including the failures before the dictionary runs.
 
-**NEXT — separate a proposed revision from a new observation.**
-Drop the target observation and vary a competing owner or item.
-Measure unsupported insertions before looking at the final reply.
-Preserve exact positive citations. Pair this with an independent
-public language task where the default lacks coverage. Keep supplied
-addresses and reference routing out of the primary comparison.
+**PARTIAL — separate a proposed revision from a new observation.**
+The [omission audit](../experiments/owner_replay/MISSING.md) found
+12 unsupported writes, six rejected and four of those silent at the
+end. A first-turn shortcut matched a supplied veto on every omission
+and lost 32 sourced answers on intact histories. Test a new observation
+and a proposed change in the same turn position, varying the other
+owner and item. Check both hidden writes and positive citations.
+
+**SHIPPED for experimental use.** [Rust](adr/0131-inventory-native.md)
+halved warm time for three inventory readers and agreement. Complete
+public replies for the selected fits fell from 1.23 to 0.91 ms median.
+
+**PARTIAL — bind amounts across messages.** The [opening audit](adr/0130-inventory-coverage.md)
+found no unanimous parse on twenty older questions. [New contexts](adr/0132-inventory-context.md)
+gave two supported numbers on 32 fresh questions and none over two
+turns. Test learned article roles and an explicit link to the previous
+utterance against a symbolic reader. Check wrong sources and missing
+paths. Keep supplied addresses and task routing out of the comparison.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

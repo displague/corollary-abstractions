@@ -1,5 +1,19 @@
 # v0.29 in development
 
+[Counting in context](../docs/adr/0132-inventory-context.md)
+gave 2/32 supported numbers, three wrong and 27 unscored
+against six reviewed right and 26 wrong for shared Qwen.
+No Chat variant answered any of the 32 split questions.
+The selected reader got 657/1,750 public, including 500 exact
+expressions, versus [688 for the original](../docs/adr/0130-inventory-coverage.md).
+[Native inference](INVENTORY-NATIVE.md) kept all 278 decisions
+and saved about 52% on three predictions and agreement.
+
+[Omitting a source](owner_replay/MISSING.md) exposed 12 direct
+insertions, six of them rejected. Supplying a proposal veto
+removed all twelve. A first-turn restriction matched that result
+but lost 32 sourced answers when both observations were present.
+
 [Learning both subject orders](../docs/adr/0129-judgment-addresses.md)
 gave the extended binary reader 8/16 supported quartets from
 each of two writers. The selected address reader passed 7 and 5,

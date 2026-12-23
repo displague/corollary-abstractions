@@ -1,0 +1,33 @@
+{
+  "arm": "repeat",
+  "contexts": "d0a64ba4c68422e6c5d1ecdd01fd55c4f5c0295b8bc841a4520cefd8ad19936f",
+  "epochs": 8,
+  "examples": 4800,
+  "labels": {
+    "0": 1600,
+    "1": 3200
+  },
+  "lengths": 67,
+  "source": "2941df74b7b0969136e27dad173cb79f6de191ba94d6e5edd373b62d4855813c",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "seconds": 5.1792,
+      "sha256": "420b6ac7db7f906e0940312144b1527813bc34023d6b85f9d3865dab45bc9cbd"
+    },
+    "words-23": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "seconds": 4.1977,
+      "sha256": "2c171a3490594176e36f709c2dd03c312c997138d4542219d6c66a2fea255bac"
+    },
+    "words-47": {
+      "bytes": 38018,
+      "parameters": 8262,
+      "seconds": 4.0094,
+      "sha256": "9eec97c2d3d5ef0009f805634a6e26cb6fb8fecab3bf87ae1c2c201ca96b264d"
+    }
+  }
+}

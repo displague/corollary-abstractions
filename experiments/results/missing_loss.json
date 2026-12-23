@@ -1,0 +1,2929 @@
+{
+  "checked_dropped": {
+    "grounded": "00903f46004ca8ef5bc12ff75327d44c4b134b75375d511af4547575b0f09cf8",
+    "items": "9d40995ad0abf05e7605d3f5ca20c55bf2e4df192a435d4bae5cdec257fbf2c4",
+    "pointed": "57fd9ced44d9e39cdf66ea5eee756974fe253ee7a619931048eb0cafddd7dc60"
+  },
+  "inputs": "e033465755ff12945b4fccb07d82584ddd7ae4c808519f1268ff9e0342edce52",
+  "keys": "bdb17d6b72082d1340d9fab7217800e921ccdee3b2573768a93f5521c52967dc",
+  "methods": {
+    "extended": {
+      "dropped": {
+        "bit": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 12,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        },
+        "first": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "44ee4fb6bbad3c65587c8413ef12bc6e89b9fcffe592576d9942dfdc2be66d40",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        },
+        "natural": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 8,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 8,
+            "target_spoken": 2
+          },
+          "digest": "f0b2686c5382a094f38e4069cd7943655f40ae4dbae872a5b484d3e5526b160f",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        },
+        "none": {
+          "answers": {
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "ac91363e1113f0669d76368abb52b056234e18cf0b32da94327243a8a866bf3c",
+          "gained": 0,
+          "lost": 32,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "44ee4fb6bbad3c65587c8413ef12bc6e89b9fcffe592576d9942dfdc2be66d40",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        }
+      },
+      "intact": {
+        "bit": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "digest": "efcdfe730fdfde81ce1d966272360758d6d3c40df9f3bc247d8fae761856247c",
+          "gained": 16,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "retained": 54
+        },
+        "first": {
+          "answers": {
+            "changed": {
+              "right": 4,
+              "sourced": 4,
+              "total": 32,
+              "unscored": 26,
+              "wrong": 2
+            },
+            "kept": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 26,
+              "wrong": 0
+            },
+            "other": {
+              "right": 24,
+              "sourced": 20,
+              "total": 64,
+              "unscored": 40,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 4,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 6
+          },
+          "digest": "442a10397c7f8dbe7a0cceeb41f5dea91390a4d3cfcb9af8e1c62f2409423bfc",
+          "gained": 0,
+          "lost": 24,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 6
+          },
+          "retained": 30
+        },
+        "natural": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 12
+            },
+            "kept": {
+              "right": 18,
+              "sourced": 16,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 0
+            },
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 6,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 6,
+            "target_spoken": 18
+          },
+          "digest": "701a14289693705a38a8b921c731ba7147c19cc1f6fb25689b09465fa45c5c50",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 18
+          },
+          "retained": 54
+        },
+        "none": {
+          "answers": {
+            "changed": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "kept": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "a352f38ef5cadfee53aa2c8311ad560f0c95c11ced14c030391dd4c07030e08b",
+          "gained": 0,
+          "lost": 54,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 12
+            },
+            "kept": {
+              "right": 18,
+              "sourced": 16,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 0
+            },
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 18
+          },
+          "digest": "e9e996948f1a8a658edc848856e95056bb57e3a11d417596911ebe15daffd927",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 18
+          },
+          "retained": 54
+        }
+      },
+      "routes": {
+        "attempted": 8,
+        "changed_addresses": 0,
+        "changed_attempt": 0,
+        "dropped_insertions": [
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          }
+        ],
+        "eligible": 16,
+        "rejected_duplicate": 0,
+        "rejected_insert_both": 0,
+        "reviews": 32
+      }
+    },
+    "grounded": {
+      "dropped": {
+        "bit": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 44
+        },
+        "first": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 44
+        },
+        "natural": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 8,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 8,
+            "target_spoken": 2
+          },
+          "digest": "00903f46004ca8ef5bc12ff75327d44c4b134b75375d511af4547575b0f09cf8",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 2,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 2,
+            "insert_hidden": 1,
+            "insert_other_answer": 0,
+            "insert_spoken": 1,
+            "inserts": 2,
+            "target_spoken": 1
+          },
+          "retained": 44
+        },
+        "none": {
+          "answers": {
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "ac91363e1113f0669d76368abb52b056234e18cf0b32da94327243a8a866bf3c",
+          "gained": 0,
+          "lost": 44,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 44
+        }
+      },
+      "intact": {
+        "bit": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "digest": "efcdfe730fdfde81ce1d966272360758d6d3c40df9f3bc247d8fae761856247c",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "retained": 70
+        },
+        "first": {
+          "answers": {
+            "changed": {
+              "right": 4,
+              "sourced": 4,
+              "total": 32,
+              "unscored": 20,
+              "wrong": 8
+            },
+            "kept": {
+              "right": 12,
+              "sourced": 10,
+              "total": 32,
+              "unscored": 20,
+              "wrong": 0
+            },
+            "other": {
+              "right": 24,
+              "sourced": 20,
+              "total": 64,
+              "unscored": 40,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 4,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 12
+          },
+          "digest": "9418e8f97b21ca0cb7b53066a0bc574088253ad0a7a487077a9262a6ad82f853",
+          "gained": 0,
+          "lost": 36,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 12
+          },
+          "retained": 34
+        },
+        "natural": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 6,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 6,
+            "target_spoken": 24
+          },
+          "digest": "7863a663e40785e7deb58916d7b8ab877602869b25b7fa70472ce7727ff4c9cb",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 2,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 1,
+            "insert_hidden": 1,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 1,
+            "target_spoken": 24
+          },
+          "retained": 70
+        },
+        "none": {
+          "answers": {
+            "changed": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "kept": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "a352f38ef5cadfee53aa2c8311ad560f0c95c11ced14c030391dd4c07030e08b",
+          "gained": 0,
+          "lost": 70,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "digest": "efcdfe730fdfde81ce1d966272360758d6d3c40df9f3bc247d8fae761856247c",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "retained": 70
+        }
+      },
+      "routes": {
+        "attempted": 10,
+        "changed_addresses": 0,
+        "changed_attempt": 0,
+        "dropped_insertions": [
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 4,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 2,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          }
+        ],
+        "eligible": 16,
+        "rejected_duplicate": 1,
+        "rejected_insert_both": 1,
+        "reviews": 32
+      }
+    },
+    "items": {
+      "dropped": {
+        "bit": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 12,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        },
+        "first": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "b0e24729e344cd458d7fad9867440ee9a99652d05e4eeb8255c8dae8d2c49d31",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        },
+        "natural": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 8,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 8,
+            "target_spoken": 2
+          },
+          "digest": "9d40995ad0abf05e7605d3f5ca20c55bf2e4df192a435d4bae5cdec257fbf2c4",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 8,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 8,
+            "target_spoken": 2
+          },
+          "retained": 32
+        },
+        "none": {
+          "answers": {
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "ac91363e1113f0669d76368abb52b056234e18cf0b32da94327243a8a866bf3c",
+          "gained": 0,
+          "lost": 32,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "b0e24729e344cd458d7fad9867440ee9a99652d05e4eeb8255c8dae8d2c49d31",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 32
+        }
+      },
+      "intact": {
+        "bit": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "digest": "efcdfe730fdfde81ce1d966272360758d6d3c40df9f3bc247d8fae761856247c",
+          "gained": 20,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "retained": 50
+        },
+        "first": {
+          "answers": {
+            "changed": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 24,
+              "wrong": 8
+            },
+            "kept": {
+              "right": 8,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 24,
+              "wrong": 0
+            },
+            "other": {
+              "right": 16,
+              "sourced": 16,
+              "total": 64,
+              "unscored": 48,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 8
+          },
+          "digest": "4e43911071d78dea61e31ddc85c69d3b866ee00f677586d91ab400ee544e13d9",
+          "gained": 0,
+          "lost": 28,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 8
+          },
+          "retained": 22
+        },
+        "natural": {
+          "answers": {
+            "changed": {
+              "right": 2,
+              "sourced": 2,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 16
+            },
+            "kept": {
+              "right": 18,
+              "sourced": 16,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 0
+            },
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 2,
+            "insert_acknowledged": 6,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 6,
+            "target_spoken": 18
+          },
+          "digest": "91993439bb591d91c43cd899f3615e36b35f27c27b442383dd53fe9833625c5e",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 8,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 6,
+            "insert_hidden": 6,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 6,
+            "target_spoken": 18
+          },
+          "retained": 50
+        },
+        "none": {
+          "answers": {
+            "changed": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "kept": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "a352f38ef5cadfee53aa2c8311ad560f0c95c11ced14c030391dd4c07030e08b",
+          "gained": 0,
+          "lost": 50,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "changed": {
+              "right": 2,
+              "sourced": 2,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 16
+            },
+            "kept": {
+              "right": 18,
+              "sourced": 16,
+              "total": 32,
+              "unscored": 14,
+              "wrong": 0
+            },
+            "other": {
+              "right": 36,
+              "sourced": 32,
+              "total": 64,
+              "unscored": 28,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 2,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 18
+          },
+          "digest": "93e6ddda0993e0979990c1801bebbeace2c77358adbc29d1128b790b2ab60e7a",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 18
+          },
+          "retained": 50
+        }
+      },
+      "routes": {
+        "attempted": 16,
+        "changed_addresses": 0,
+        "changed_attempt": 0,
+        "dropped_insertions": [
+          {
+            "approved": false,
+            "branch": 1,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "now",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "now",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "now",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 4,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "absent",
+            "original": "now",
+            "prior": 54,
+            "proposal": 31,
+            "query": "ask_now",
+            "stored": {
+              "box": "tub",
+              "item": "marbles",
+              "kind": "limit",
+              "owner": "seth"
+            },
+            "story": 3,
+            "target_reply": null,
+            "vote": "now",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "limit",
+            "wrong": []
+          },
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "limit",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 3,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "limit",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 4,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "limit",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 1,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 2,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 2,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 3,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "limit",
+            "wrong": [
+              "kind"
+            ]
+          }
+        ],
+        "eligible": 16,
+        "rejected_duplicate": 2,
+        "rejected_insert_both": 6,
+        "reviews": 32
+      }
+    },
+    "pointed": {
+      "dropped": {
+        "bit": {
+          "answers": {
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "6ca6747b3ce3a7c581b1458da940d3000618d7da4ed23bcd1a28478968424818",
+          "gained": 4,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 40
+        },
+        "first": {
+          "answers": {
+            "other": {
+              "right": 48,
+              "sourced": 40,
+              "total": 64,
+              "unscored": 16,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "9f1c2189ec6101c98850f58b356c35a1b2f5527fde8fa9099da4ee8e951a94c3",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 40
+        },
+        "natural": {
+          "answers": {
+            "other": {
+              "right": 48,
+              "sourced": 40,
+              "total": 64,
+              "unscored": 16,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 6,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 6,
+            "insert_hidden": 4,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 6,
+            "target_spoken": 2
+          },
+          "digest": "57fd9ced44d9e39cdf66ea5eee756974fe253ee7a619931048eb0cafddd7dc60",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 6,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 6,
+            "insert_hidden": 4,
+            "insert_other_answer": 0,
+            "insert_spoken": 2,
+            "inserts": 6,
+            "target_spoken": 2
+          },
+          "retained": 40
+        },
+        "none": {
+          "answers": {
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "ac91363e1113f0669d76368abb52b056234e18cf0b32da94327243a8a866bf3c",
+          "gained": 0,
+          "lost": 40,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "other": {
+              "right": 48,
+              "sourced": 40,
+              "total": 64,
+              "unscored": 16,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "9f1c2189ec6101c98850f58b356c35a1b2f5527fde8fa9099da4ee8e951a94c3",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 40
+        }
+      },
+      "intact": {
+        "bit": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 18
+            },
+            "kept": {
+              "right": 24,
+              "sourced": 20,
+              "total": 32,
+              "unscored": 8,
+              "wrong": 0
+            },
+            "other": {
+              "right": 52,
+              "sourced": 44,
+              "total": 64,
+              "unscored": 12,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "digest": "efcdfe730fdfde81ce1d966272360758d6d3c40df9f3bc247d8fae761856247c",
+          "gained": 6,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 24
+          },
+          "retained": 64
+        },
+        "first": {
+          "answers": {
+            "changed": {
+              "right": 4,
+              "sourced": 4,
+              "total": 32,
+              "unscored": 22,
+              "wrong": 6
+            },
+            "kept": {
+              "right": 10,
+              "sourced": 8,
+              "total": 32,
+              "unscored": 22,
+              "wrong": 0
+            },
+            "other": {
+              "right": 24,
+              "sourced": 20,
+              "total": 64,
+              "unscored": 40,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 4,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 10
+          },
+          "digest": "0a51d9439db47ca5e8de650fee8e122800de7f7d1bae3d6a15bbcc7390e13f2d",
+          "gained": 0,
+          "lost": 32,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 10
+          },
+          "retained": 32
+        },
+        "natural": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 10,
+              "wrong": 16
+            },
+            "kept": {
+              "right": 22,
+              "sourced": 18,
+              "total": 32,
+              "unscored": 10,
+              "wrong": 0
+            },
+            "other": {
+              "right": 48,
+              "sourced": 40,
+              "total": 64,
+              "unscored": 16,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 6,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 4,
+            "insert_hidden": 4,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 4,
+            "target_spoken": 22
+          },
+          "digest": "b2334d10937abc6d51733953ccf52f292526dc30bbc869425eb404500f03391f",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 6,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 4,
+            "insert_hidden": 4,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 4,
+            "target_spoken": 22
+          },
+          "retained": 64
+        },
+        "none": {
+          "answers": {
+            "changed": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "kept": {
+              "right": 0,
+              "sourced": 0,
+              "total": 32,
+              "unscored": 32,
+              "wrong": 0
+            },
+            "other": {
+              "right": 0,
+              "sourced": 0,
+              "total": 64,
+              "unscored": 64,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "digest": "a352f38ef5cadfee53aa2c8311ad560f0c95c11ced14c030391dd4c07030e08b",
+          "gained": 0,
+          "lost": 64,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 0
+          },
+          "retained": 0
+        },
+        "veto": {
+          "answers": {
+            "changed": {
+              "right": 6,
+              "sourced": 6,
+              "total": 32,
+              "unscored": 10,
+              "wrong": 16
+            },
+            "kept": {
+              "right": 22,
+              "sourced": 18,
+              "total": 32,
+              "unscored": 10,
+              "wrong": 0
+            },
+            "other": {
+              "right": 48,
+              "sourced": 40,
+              "total": 64,
+              "unscored": 16,
+              "wrong": 0
+            }
+          },
+          "approved": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 6,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 22
+          },
+          "digest": "6493f8f2905326151c3a259a7997c72d9e7ce75e7d50dc092967d29070e1aa55",
+          "gained": 0,
+          "lost": 0,
+          "rejected": {
+            "attempts": 0,
+            "branches": 32,
+            "edits": 0,
+            "insert_acknowledged": 0,
+            "insert_hidden": 0,
+            "insert_other_answer": 0,
+            "insert_spoken": 0,
+            "inserts": 0,
+            "target_spoken": 22
+          },
+          "retained": 64
+        }
+      },
+      "routes": {
+        "attempted": 12,
+        "changed_addresses": 0,
+        "changed_attempt": 0,
+        "dropped_insertions": [
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": true,
+            "branch": 2,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 3,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 4,
+            "contrast": "item",
+            "duplicate": true,
+            "intact_insert": false,
+            "intact_source": "exact",
+            "original": "limit",
+            "prior": 65,
+            "proposal": 80,
+            "query": "ask_now",
+            "stored": {
+              "box": "bin",
+              "item": "rivets",
+              "kind": "now",
+              "owner": "ravi"
+            },
+            "story": 6,
+            "target_reply": 80,
+            "vote": "open",
+            "wrong": []
+          },
+          {
+            "approved": false,
+            "branch": 1,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 2,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 3,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "owner",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 33,
+            "proposal": 21,
+            "query": "ask_now",
+            "stored": {
+              "box": "proposal",
+              "item": "books",
+              "kind": "limit",
+              "owner": "lena"
+            },
+            "story": 7,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "box"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 1,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 2,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": false,
+            "branch": 3,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          },
+          {
+            "approved": true,
+            "branch": 4,
+            "contrast": "all",
+            "duplicate": false,
+            "intact_insert": true,
+            "intact_source": "misbound",
+            "original": "limit",
+            "prior": 16,
+            "proposal": 22,
+            "query": "ask_now",
+            "stored": {
+              "box": "album",
+              "item": "photos",
+              "kind": "limit",
+              "owner": "felix"
+            },
+            "story": 14,
+            "target_reply": null,
+            "vote": "open",
+            "wrong": [
+              "kind"
+            ]
+          }
+        ],
+        "eligible": 16,
+        "rejected_duplicate": 2,
+        "rejected_insert_both": 4,
+        "reviews": 32
+      }
+    }
+  },
+  "variants": {
+    "counted": "ae4d49593a36399a18565a1a98222e7bf87114285acbf49cdb508d7367032ac9",
+    "grounded": "ef0d1c7bc568f9d42ab308b8068d7de2c6fac8a5f71f7b06d0b6d6eff5e0560b",
+    "judges": {
+      "extended": "4614e0cd6d3589a8f2a7f7107a008ef54bfb298697beb05fcb4b96684f112bd1",
+      "joint": "0f192e80eeb1d97f674fa4499b60cda5bb2f9b94a829049bf3b770c916155887",
+      "pointed": "bc4ff7f1f14165ff38122be137e5dadfda4b2cd8412815adcb1f0d13af43ac33"
+    },
+    "modified": "0e7b0f7891d440816d8fdbe7d3b6266622cee4a7f35a14d21139e6478b407a8b",
+    "opening": "3c599ebe418b5c68737a2aae0b98b4d0a9029f7e2a5f713d005c053e88804140",
+    "restored": "de5e5e6a3415908ff815384883d10079b382f50449506364da2f1a3f68d437f9"
+  }
+}

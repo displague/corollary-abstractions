@@ -3,6 +3,7 @@
 pub mod address;
 pub mod choice;
 pub mod expression;
+pub mod inventory;
 pub mod participant;
 pub mod quantity;
 pub mod stance;

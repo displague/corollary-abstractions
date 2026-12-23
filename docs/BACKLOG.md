@@ -5,10 +5,19 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — when a source disappears, what still permits a write?**
-  [The address reader](adr/0129-judgment-addresses.md) stored six
-  rejected proposals after the target was removed. It spoke four
-  numbers for that missing source. Compare a genuine new claim
+- **NEXT — pair the question with its source.** [Masked contexts](adr/0132-inventory-context.md)
+  gave 2/32 supported counts and 0/32 after a turn break. An
+  article outside the list invalidates 106 new positive lessons.
+  Compare constrained noun spans, explicit prior-message evidence
+  and learned roles with a symbolic reader and a memory ablation.
+  Include unrelated, missing, hypothetical and conflicting sources.
+  Check ordinary Chat on all four public tasks.
+
+- **PARTIAL — when a source disappears, what still permits a write?**
+  [The omission audit](../experiments/owner_replay/MISSING.md)
+  found six rejected insertions. Duplicates hid two of them on
+  intact sessions. A position shortcut tied the privileged veto
+  only on the omissions. Compare a genuine new claim
   with a proposed edit in the same history, then remove its premise.
   Test a second owner with the same item and one owner with two
   items. Count hidden insertions even on abstentions and require

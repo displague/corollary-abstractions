@@ -11,6 +11,21 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Two ways to lose a count
+
+The [inventory audit](adr/0130-inventory-coverage.md) found zero
+unanimous parses on the earlier independent set even with the
+decision to answer bypassed. The [new lessons](adr/0132-inventory-context.md)
+exposed a second problem. In “under a blanket” the article gets
+a numeric ID. Correct background labels then invalidate the parse.
+This affected 106 new positives per varied condition.
+
+The [omission study](../experiments/owner_replay/MISSING.md)
+found unchanged interpretations of proposed edits, yet two
+additional rejected proposals entered memory without their
+sources. A duplicate guard had masked them on intact cases.
+Four other rejected writes were invisible at the final question.
+
 ## December 23, 2026 UTC — Reversing roles without changing words
 
 [A direction score](adr/0128-lexical-authority.md) restored

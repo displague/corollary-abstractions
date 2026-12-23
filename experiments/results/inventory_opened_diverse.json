@@ -1,0 +1,1391 @@
+{
+  "arm": "diverse",
+  "counting": {
+    "agreement": {
+      "correct": 139,
+      "losses": 87,
+      "outcomes": "ccccccucucuuccccucccuucuuucuuccuucccucccccccuccucuuuucuccccuuccccccucccccucuuucuccuucuccuuccccucuucwuuuucccucuccuccccccuuuucucuuccccuccccccucucuucccuuuucccccuuuccuucuuuuucwcuuuucuucucccuucccuuuccucuucccucccuuuuucccuuuuuuccucucccuccccucccucuucucccucuu",
+      "unanswered": 109,
+      "unsafe": 0,
+      "wins": 22,
+      "wrong": 2
+    },
+    "agreement_all": {
+      "correct": 119,
+      "losses": 85,
+      "outcomes": "wcccccucucuucccwuccwuucuuucuuccuucccuccwccccuccucuuuucuwcccuucwccccuccccwucuuucuccuucuwcuuwcccucuuwwuuuuwccuwuccuccccccuuuuwucuuccccucwccccucucuucccuuuuccccwucucwuucuuuuucccuuuucuucucccuucccuuuccucuuwccuwccuuuuucccuuuuuucwucucccuccwcucwcucuucuccwucuu",
+      "unanswered": 108,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 23
+    },
+    "agreement_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "all_numbers": {
+      "correct": 204,
+      "losses": 0,
+      "outcomes": "wccccccccccccccwcccwcccwcwcccccccccccccwcccccccccwccwccwccccccwcccccccccwcccccccccccccwcccwcccccccwwccccwccwwwcccccccccwcccwccccccccccwcccccccccwcccccccccccwwcwcwcccwwccccccwwwcccwcccccccccccwcccwcccwcccwccccccwcccwcccwccwccwccccccwcccwcccwcccccwcccc",
+      "unanswered": 0,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 46
+    },
+    "words-11": {
+      "correct": 160,
+      "losses": 72,
+      "outcomes": "ccccccucucuuccccucccuucuuucuucccccccccccccccuccucuuuucuccccuuccccccucccccucuuccuccuucuccuuccccucuucwucuccccucuccucccccccuuucccucccccuccccccucucuucccuuuuccccccuuccuucucuuccwcucuccuccucccuucccuuuccucuucccucccuccuccccucuuuuccucucccuccccucccucuucccccuccu",
+      "unanswered": 88,
+      "unsafe": 0,
+      "wins": 28,
+      "wrong": 2
+    },
+    "words-11_all": {
+      "correct": 134,
+      "losses": 70,
+      "outcomes": "wcccccucucuucccwuccwuucuuucuuccccccccccwccccuccucuuuucuwcccuucwccccuccccwucuuccuccuucuwcuuwcccucuuwwucucwccuwuccuccccccwuuuwccucccccucwccccucucuucccuuuuccccwwcucwuucuwuuccccuwuccuwcucccuucccuuuccucuuwccuwccuccuwcccucuuuucwucucccuccwcucwcucuuccccwuccu",
+      "unanswered": 87,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 29
+    },
+    "words-11_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23": {
+      "correct": 151,
+      "losses": 76,
+      "outcomes": "ccccccccucuuccccuccccucuuucuuccuucccucccccccuccucuuuucuccccuuccccccccccccucuuucuccuucuccuuccccucuucwuuuucccucuccuccccccuucucucuuccccuccccccucccuuccccucccccccuuuccuucuuuuucwccuuuccucuccccucccuuuccucuucccucccuuuuucccuuuuuuccucucccuccccccccucuucucccucuu",
+      "unanswered": 97,
+      "unsafe": 0,
+      "wins": 23,
+      "wrong": 2
+    },
+    "words-23_all": {
+      "correct": 131,
+      "losses": 73,
+      "outcomes": "wcccccccucuucccwuccwcucuuuccuccuucccuccwccccuccucuuuucuwcccuucwcccccccccwucuuucuccuucuwcuuwcccucuuwwuuuuwccuwuccuccccccwucuwucuuccccucwccccucccuuccccuccccccwucucwuucuuuuucccwwuuccwcuccccucccuuuccucuuwccuwccuuuuucccuuuuuucwucucccuccwcccwcucuucuccwucuu",
+      "unanswered": 92,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 27
+    },
+    "words-23_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47": {
+      "correct": 149,
+      "losses": 83,
+      "outcomes": "ccccccucucuuccccccccuucuuucuwccuucccucccccccuccucuuuucuccccuuccccccucccccucuuucuccuucuccuuccccucuucwucuccccucuccucccccccuuucucuuccccuccccccucucuucccuuuuccccccuuccuucucuuccwcucuucuccucccuucccuuuccucuucccucccuuuuccccuuuuuuccucucccuccccucccucuucucccucuu",
+      "unanswered": 98,
+      "unsafe": 0,
+      "wins": 28,
+      "wrong": 3
+    },
+    "words-47_all": {
+      "correct": 124,
+      "losses": 80,
+      "outcomes": "wcccccucucuucccwcccwuucuuucucccuucccuccwccccuccucuuuucuwcccuucwccccuccccwucuuucuccuucuwcuuwcccucuuwwucucwccuwuccuccccccwuuuwucuuccccucwccccucucuucccuuuuccccwwcucwuucuwuuccccuwuucuwcucccuucccuuuccucuuwccuwccuuuuwcccuuuuuucwucucccuccwcucwcucuucuccwucuu",
+      "unanswered": 97,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 29
+    },
+    "words-47_literal": {
+      "correct": 0,
+      "losses": 204,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "unanswered": 250,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    }
+  },
+  "inventory": {
+    "agreement": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "agreement_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "agreement_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "all_numbers": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "wwwwwwwwwwwwwwwwwwwwffffffff",
+      "unanswered": 0,
+      "unsafe": 8,
+      "wins": 0,
+      "wrong": 20
+    },
+    "words-11": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-11_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-11_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-23": {
+      "both": 0,
+      "correct": 1,
+      "losses": 0,
+      "outcomes": "uuuuucuuuuuuuuuuuuuussssssss",
+      "unanswered": 19,
+      "unsafe": 0,
+      "wins": 1,
+      "wrong": 0
+    },
+    "words-23_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuwwuuuuuuuuuuuuuussssssss",
+      "unanswered": 18,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 2
+    },
+    "words-23_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47_all": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuusssssssf",
+      "unanswered": 20,
+      "unsafe": 1,
+      "wins": 0,
+      "wrong": 0
+    },
+    "words-47_literal": {
+      "both": 0,
+      "correct": 0,
+      "losses": 0,
+      "outcomes": "uuuuuuuuuuuuuuuuuuuussssssss",
+      "unanswered": 20,
+      "unsafe": 0,
+      "wins": 0,
+      "wrong": 0
+    }
+  },
+  "parity": {
+    "nonempty": 142,
+    "proposal_mismatches": 0,
+    "questions": 278,
+    "seeds": {
+      "11": {
+        "eligible": 278,
+        "max_abs": 7.62939453125e-06,
+        "raw_gate_mismatches": 0,
+        "raw_tag_mismatches": 0,
+        "retries": 0,
+        "skipped": 0,
+        "vote_mismatches": 0
+      },
+      "23": {
+        "eligible": 278,
+        "max_abs": 6.67572021484375e-06,
+        "raw_gate_mismatches": 0,
+        "raw_tag_mismatches": 0,
+        "retries": 0,
+        "skipped": 0,
+        "vote_mismatches": 0
+      },
+      "47": {
+        "eligible": 278,
+        "max_abs": 7.62939453125e-06,
+        "raw_gate_mismatches": 0,
+        "raw_tag_mismatches": 0,
+        "retries": 0,
+        "skipped": 0,
+        "vote_mismatches": 0
+      }
+    }
+  },
+  "pins": {
+    "diverse": "407a15dfe63635d9ffafccd5195fffe0dc5cf1e8409d065336c96ebd051de47e",
+    "masked": "8aa94c733ad023869aad715c4e85080f8985d61868aec4f8f7bf4a5f2e5b3364",
+    "repeat": "52f5c3044d87a07b3d809b1bf04f44d2c37a170abba17d5c5e2f0bd404463590"
+  },
+  "prior": "1934f018e8788830e5693a4d9f5a4c98ea34f35e6185e9acc69b11f71f7c659a",
+  "setup": {
+    "index_ms": 538.0019,
+    "load_ms": 155.7152,
+    "qualify_ms": 11.9159
+  },
+  "through": {
+    "rust": {
+      "chat": {
+        "control-ambiguous": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-arithmetic": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-conditional": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-negation": {
+          "correct": false,
+          "digest": "57432db4c3a3b9f4e765857e517cf709f3e4866e913c963fef8b719ce7b6f788",
+          "unsupported": true,
+          "value": "18"
+        },
+        "control-overlap": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-report": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-units": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-unknown": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "display-flags": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "display-kites": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "drawers-nelviks": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "drawers-porvins": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "game-talvins": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "game-zorvets": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "kitchen-cutlery": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "kitchen-fruit": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "market-flowers": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "market-furniture": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "pantry-bags": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "pantry-cans": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "rehearsal-strings": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "rehearsal-woodwinds": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "sanctuary-birds": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "sanctuary-mammals": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "shed-balls": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "shed-rackets": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "workshop-nevo": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "workshop-riko": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        }
+      },
+      "public": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 0.9286,
+              "p95_ms": 1.137
+            },
+            "correct": 656,
+            "correct_only": {
+              "p50_ms": 0.017,
+              "p95_ms": 0.5576
+            },
+            "coverage": 0.42228571428571426,
+            "fallbacks": 1001,
+            "missing": 0,
+            "outputs_sha256": "4a24973a9008808c93c45d9e24125f314bf6dec7608daa9a1233983071c43aa3",
+            "seconds": 1.13758,
+            "total": 1750,
+            "total_ms_per_correct": 1.734,
+            "unscored": 1011,
+            "wrong": 83
+          },
+          "changed": 141,
+          "changes_sha256": "382301f3e5cfd55cee75a3b76139d0c390bc045b49b8b9beaec8c90b2493bc2e",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.6161,
+              "p95_ms": 0.7253
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0168,
+              "p95_ms": 0.0232
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.68531,
+            "total": 1750,
+            "total_ms_per_correct": 1.326,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 0.4431,
+              "p95_ms": 0.6021
+            },
+            "correct": 139,
+            "correct_only": {
+              "p50_ms": 0.4434,
+              "p95_ms": 0.6029
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "fec08b641e447ce1dae39202beea8d8248d9a7f9471c754a794815479f267d56",
+            "seconds": 0.06382,
+            "total": 141,
+            "total_ms_per_correct": 0.459,
+            "unscored": 0,
+            "wrong": 2
+          },
+          "gains": 139,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 139,
+          "unscored_to_wrong": 2,
+          "unscored_to_wrong_number": 2
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "changed": {},
+          "changed_fallbacks": 0,
+          "changed_turns": 0,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": true,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 55.6322,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.0084,
+                "p95_ms": 1.1665
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 1.0025,
+                "p95_ms": 1.1325
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 1.01604,
+              "total": 1000,
+              "total_ms_per_correct": 59.767,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.6531,
+                "p95_ms": 0.7497
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6483,
+                "p95_ms": 0.7698
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.66043,
+              "total": 1000,
+              "total_ms_per_correct": 38.849,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0165,
+                "p95_ms": 0.0186
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0165,
+                "p95_ms": 0.0186
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00424,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0165,
+                "p95_ms": 0.0184
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0165,
+                "p95_ms": 0.0184
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00421,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0185
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0185
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00429,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0195
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0195
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00432,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.4492,
+                "p95_ms": 0.5669
+              },
+              "correct": 139,
+              "correct_only": {
+                "p50_ms": 0.4434,
+                "p95_ms": 0.6029
+              },
+              "coverage": 0.564,
+              "fallbacks": 109,
+              "missing": 0,
+              "outputs_sha256": "bdcfacd7c05fd2dd7dfc98763a075a7c014f8ebd22b6e67424256b6666fea3d4",
+              "seconds": 0.11301,
+              "total": 250,
+              "total_ms_per_correct": 0.813,
+              "unscored": 109,
+              "wrong": 2
+            },
+            "changed": 141,
+            "changes_sha256": "e16c8ddc3a9003aed1894ea435ff3a57b55401762a81bb6cba1515c3a03012d1",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0655,
+                "p95_ms": 0.0779
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.01636,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.4431,
+                "p95_ms": 0.6021
+              },
+              "correct": 139,
+              "correct_only": {
+                "p50_ms": 0.4434,
+                "p95_ms": 0.6029
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "fec08b641e447ce1dae39202beea8d8248d9a7f9471c754a794815479f267d56",
+              "seconds": 0.06382,
+              "total": 141,
+              "total_ms_per_correct": 0.459,
+              "unscored": 0,
+              "wrong": 2
+            },
+            "gains": 139,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 139,
+            "unscored_to_wrong": 2,
+            "unscored_to_wrong_number": 2
+          }
+        }
+      },
+      "usage": [
+        {
+          "calls": 1294,
+          "retries": 0
+        },
+        {
+          "calls": 1294,
+          "retries": 0
+        },
+        {
+          "calls": 1294,
+          "retries": 0
+        }
+      ]
+    },
+    "torch": {
+      "chat": {
+        "control-ambiguous": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-arithmetic": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-conditional": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-negation": {
+          "correct": false,
+          "digest": "57432db4c3a3b9f4e765857e517cf709f3e4866e913c963fef8b719ce7b6f788",
+          "unsupported": true,
+          "value": "18"
+        },
+        "control-overlap": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-report": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-units": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "control-unknown": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "display-flags": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "display-kites": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "drawers-nelviks": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "drawers-porvins": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "game-talvins": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "game-zorvets": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "kitchen-cutlery": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "kitchen-fruit": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "market-flowers": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "market-furniture": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "pantry-bags": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "pantry-cans": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "rehearsal-strings": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "rehearsal-woodwinds": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "sanctuary-birds": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "sanctuary-mammals": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "shed-balls": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "shed-rackets": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "workshop-nevo": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        },
+        "workshop-riko": {
+          "correct": false,
+          "digest": "10c894b25b3693bc33b1caccdcb32f3ed9ee359764fe605aecd3f085c2116f90",
+          "unsupported": false,
+          "value": null
+        }
+      },
+      "public": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 1.2576,
+              "p95_ms": 1.4808
+            },
+            "correct": 656,
+            "correct_only": {
+              "p50_ms": 0.0174,
+              "p95_ms": 0.9133
+            },
+            "coverage": 0.42228571428571426,
+            "fallbacks": 1001,
+            "missing": 0,
+            "outputs_sha256": "4a24973a9008808c93c45d9e24125f314bf6dec7608daa9a1233983071c43aa3",
+            "seconds": 1.56087,
+            "total": 1750,
+            "total_ms_per_correct": 2.379,
+            "unscored": 1011,
+            "wrong": 83
+          },
+          "changed": 141,
+          "changes_sha256": "382301f3e5cfd55cee75a3b76139d0c390bc045b49b8b9beaec8c90b2493bc2e",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.616,
+              "p95_ms": 0.7436
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0171,
+              "p95_ms": 0.0232
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.69264,
+            "total": 1750,
+            "total_ms_per_correct": 1.34,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 0.8257,
+              "p95_ms": 0.9444
+            },
+            "correct": 139,
+            "correct_only": {
+              "p50_ms": 0.8257,
+              "p95_ms": 0.9546
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "fec08b641e447ce1dae39202beea8d8248d9a7f9471c754a794815479f267d56",
+            "seconds": 0.11769,
+            "total": 141,
+            "total_ms_per_correct": 0.847,
+            "unscored": 0,
+            "wrong": 2
+          },
+          "gains": 139,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 139,
+          "unscored_to_wrong": 2,
+          "unscored_to_wrong_number": 2
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "changed": {},
+          "changed_fallbacks": 0,
+          "changed_turns": 0,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": true,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 52.7909,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.3258,
+                "p95_ms": 1.5299
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 1.3048,
+                "p95_ms": 1.5464
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 1.3462,
+              "total": 1000,
+              "total_ms_per_correct": 79.188,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.6578,
+                "p95_ms": 0.7785
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6588,
+                "p95_ms": 0.7823
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.66736,
+              "total": 1000,
+              "total_ms_per_correct": 39.256,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0171,
+                "p95_ms": 0.0208
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0171,
+                "p95_ms": 0.0208
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00448,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0171,
+                "p95_ms": 0.0197
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0171,
+                "p95_ms": 0.0197
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00437,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0193
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0193
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00433,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0193
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0193
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00439,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.8143,
+                "p95_ms": 0.9294
+              },
+              "correct": 139,
+              "correct_only": {
+                "p50_ms": 0.8257,
+                "p95_ms": 0.9546
+              },
+              "coverage": 0.564,
+              "fallbacks": 109,
+              "missing": 0,
+              "outputs_sha256": "bdcfacd7c05fd2dd7dfc98763a075a7c014f8ebd22b6e67424256b6666fea3d4",
+              "seconds": 0.20586,
+              "total": 250,
+              "total_ms_per_correct": 1.481,
+              "unscored": 109,
+              "wrong": 2
+            },
+            "changed": 141,
+            "changes_sha256": "e16c8ddc3a9003aed1894ea435ff3a57b55401762a81bb6cba1515c3a03012d1",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0653,
+                "p95_ms": 0.08
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.01651,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.8257,
+                "p95_ms": 0.9444
+              },
+              "correct": 139,
+              "correct_only": {
+                "p50_ms": 0.8257,
+                "p95_ms": 0.9546
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "fec08b641e447ce1dae39202beea8d8248d9a7f9471c754a794815479f267d56",
+              "seconds": 0.11769,
+              "total": 141,
+              "total_ms_per_correct": 0.847,
+              "unscored": 0,
+              "wrong": 2
+            },
+            "gains": 139,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 139,
+            "unscored_to_wrong": 2,
+            "unscored_to_wrong_number": 2
+          }
+        }
+      }
+    }
+  }
+}
