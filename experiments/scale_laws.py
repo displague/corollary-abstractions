@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import json
 import sys
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass, replace
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -173,9 +175,10 @@ def _powers(tree: tuple) -> dict[str, int]:
     return powers
 
 
-def _compile(node: dict) -> Law:
+def _compile(node: dict, names: dict | None = None) -> Law:
     sid = node["statement_id"]
-    names = _NAMES[sid]
+    if names is None:
+        names = _NAMES[sid]
     signature = node["structural_signature"]
     parser = ms.Parser(ms.tokenize(signature["anonymized_template"]))
     tree = parser.parse()
@@ -207,15 +210,29 @@ def _compile(node: dict) -> Law:
     )
 
 
-def laws() -> tuple[Law, ...]:
-    """Load only the source corpora for this vocabulary, in lexicon order."""
+@lru_cache(maxsize=1)
+def _from_sources(sources, declarations) -> tuple[Law, ...]:
+    """Private templates only. Use the same ordered declarations for the key and parser."""
+    names = {sid: dict(slots) for sid, slots in declarations}
     nodes = {}
-    for domain in ("physics", "chemistry", "geometry", "differential_geometry"):
-        corpus = json.loads((_DATA / domain / "nodes.json").read_text(encoding="utf-8"))
+    for source in sources:
+        corpus = json.loads(source.decode("utf-8"))
         for node in corpus["statement_nodes"]:
             sid = node["statement_id"]
-            if sid in _NAMES:
+            if sid in names:
                 if sid in nodes:
                     raise ValueError(f"duplicate statement {sid}")
                 nodes[sid] = node
-    return tuple(_compile(nodes[sid]) for sid in _NAMES)
+    return tuple(_compile(nodes[sid], slots) for sid, slots in names.items())
+
+
+def laws() -> tuple[Law, ...]:
+    """Re-read the four corpora on each call. Only reuse identical compiled knowledge."""
+    sources = tuple((_DATA / domain / "nodes.json").read_bytes()
+                    for domain in ("physics", "chemistry", "geometry", "differential_geometry"))
+    declarations = tuple((sid, tuple(names.items())) for sid, names in _NAMES.items())
+    # A frozen Law still contains mutable dictionaries. A caller can also
+    # supply structured conditions in a modified corpus.
+    return tuple(replace(law, powers=law.powers.copy(), classes=law.classes.copy(), formula=deepcopy(law.formula),
+                         conditions=deepcopy(law.conditions))
+                 for law in _from_sources(sources, declarations))

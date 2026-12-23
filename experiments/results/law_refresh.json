@@ -1,0 +1,340 @@
+{
+  "calls": 6656,
+  "checks": {
+    "calls": 247,
+    "digest": "b88c8f2f81f65827edb339f8580961818f8a7db808c20f70a9e657bcf82d89d2",
+    "retries": 0
+  },
+  "cold": {
+    "first_ms": 3.7064,
+    "median_ms": 1.6659,
+    "p95_ms": 1.9179,
+    "requests": 32,
+    "seconds": 0.08696
+  },
+  "faster": true,
+  "fresh": {
+    "answers": "e6c9987d1c302b9c1270daa0ce0a75b548aa50803f281bd7ba11a808faea78ca",
+    "trace": "097c37685b58cae61c841e641a6740df96e5b49b216b6b8daaf63d4c64e63d4d",
+    "trials": [
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.90083,
+          "loader": {
+            "first_ms": 2.1222,
+            "median_ms": 1.8273,
+            "p95_ms": 2.1113,
+            "requests": 128,
+            "seconds": 0.23713
+          },
+          "reset": {
+            "first_ms": 2.332,
+            "median_ms": 2.0262,
+            "p95_ms": 2.355,
+            "requests": 128,
+            "seconds": 0.26323
+          },
+          "total": {
+            "first_ms": 3.0571,
+            "median_ms": 2.7435,
+            "p95_ms": 3.1671,
+            "requests": 128,
+            "seconds": 0.35664
+          }
+        },
+        "refresh": {
+          "fraction": 0.67849,
+          "loader": {
+            "first_ms": 0.508,
+            "median_ms": 0.3904,
+            "p95_ms": 0.5086,
+            "requests": 128,
+            "seconds": 0.05177
+          },
+          "reset": {
+            "first_ms": 0.7152,
+            "median_ms": 0.578,
+            "p95_ms": 0.7158,
+            "requests": 128,
+            "seconds": 0.0763
+          },
+          "total": {
+            "first_ms": 1.4329,
+            "median_ms": 1.3017,
+            "p95_ms": 1.556,
+            "requests": 128,
+            "seconds": 0.1714
+          }
+        }
+      },
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.89909,
+          "loader": {
+            "first_ms": 1.7694,
+            "median_ms": 1.7771,
+            "p95_ms": 1.8232,
+            "requests": 128,
+            "seconds": 0.22247
+          },
+          "reset": {
+            "first_ms": 1.9637,
+            "median_ms": 1.9683,
+            "p95_ms": 2.0201,
+            "requests": 128,
+            "seconds": 0.24744
+          },
+          "total": {
+            "first_ms": 2.6713,
+            "median_ms": 2.6455,
+            "p95_ms": 2.73,
+            "requests": 128,
+            "seconds": 0.33798
+          }
+        },
+        "refresh": {
+          "fraction": 0.6624,
+          "loader": {
+            "first_ms": 0.372,
+            "median_ms": 0.3618,
+            "p95_ms": 0.3845,
+            "requests": 128,
+            "seconds": 0.04586
+          },
+          "reset": {
+            "first_ms": 0.5534,
+            "median_ms": 0.5429,
+            "p95_ms": 0.5709,
+            "requests": 128,
+            "seconds": 0.06924
+          },
+          "total": {
+            "first_ms": 1.2586,
+            "median_ms": 1.2516,
+            "p95_ms": 1.3088,
+            "requests": 128,
+            "seconds": 0.16017
+          }
+        }
+      },
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.9002,
+          "loader": {
+            "first_ms": 1.6593,
+            "median_ms": 1.7895,
+            "p95_ms": 1.8621,
+            "requests": 128,
+            "seconds": 0.22429
+          },
+          "reset": {
+            "first_ms": 1.8494,
+            "median_ms": 1.9828,
+            "p95_ms": 2.0567,
+            "requests": 128,
+            "seconds": 0.24916
+          },
+          "total": {
+            "first_ms": 2.541,
+            "median_ms": 2.6801,
+            "p95_ms": 2.8055,
+            "requests": 128,
+            "seconds": 0.34023
+          }
+        },
+        "refresh": {
+          "fraction": 0.66564,
+          "loader": {
+            "first_ms": 0.3709,
+            "median_ms": 0.3641,
+            "p95_ms": 0.4157,
+            "requests": 128,
+            "seconds": 0.04707
+          },
+          "reset": {
+            "first_ms": 0.5626,
+            "median_ms": 0.5478,
+            "p95_ms": 0.6059,
+            "requests": 128,
+            "seconds": 0.07072
+          },
+          "total": {
+            "first_ms": 1.2821,
+            "median_ms": 1.263,
+            "p95_ms": 1.3562,
+            "requests": 128,
+            "seconds": 0.16282
+          }
+        }
+      }
+    ]
+  },
+  "ledger": "8ba6a46d032d356ddaa6e80380493879ab64af04a6141573d59c91b4c006eef7",
+  "prediction": true,
+  "previous": {
+    "answers": "ffccc33b367a2e439553619aec4700bd31ecf4135ef7021f1811632496d8aeaf",
+    "trace": "2eade41237f046f901c977be8fb1ccba842c0ef84d77148d0c40cc03954751b8",
+    "trials": [
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.8994,
+          "loader": {
+            "first_ms": 1.948,
+            "median_ms": 1.7899,
+            "p95_ms": 1.8884,
+            "requests": 128,
+            "seconds": 0.22588
+          },
+          "reset": {
+            "first_ms": 2.2121,
+            "median_ms": 1.9832,
+            "p95_ms": 2.1119,
+            "requests": 128,
+            "seconds": 0.25115
+          },
+          "total": {
+            "first_ms": 2.894,
+            "median_ms": 2.6393,
+            "p95_ms": 2.8469,
+            "requests": 128,
+            "seconds": 0.33617
+          }
+        },
+        "refresh": {
+          "fraction": 0.66308,
+          "loader": {
+            "first_ms": 0.5589,
+            "median_ms": 0.3667,
+            "p95_ms": 0.4347,
+            "requests": 128,
+            "seconds": 0.04787
+          },
+          "reset": {
+            "first_ms": 0.7537,
+            "median_ms": 0.5506,
+            "p95_ms": 0.6367,
+            "requests": 128,
+            "seconds": 0.07219
+          },
+          "total": {
+            "first_ms": 1.5148,
+            "median_ms": 1.2152,
+            "p95_ms": 1.414,
+            "requests": 128,
+            "seconds": 0.15985
+          }
+        }
+      },
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.89974,
+          "loader": {
+            "first_ms": 1.7171,
+            "median_ms": 1.7634,
+            "p95_ms": 1.8353,
+            "requests": 128,
+            "seconds": 0.22257
+          },
+          "reset": {
+            "first_ms": 1.9126,
+            "median_ms": 1.9557,
+            "p95_ms": 2.0284,
+            "requests": 128,
+            "seconds": 0.24738
+          },
+          "total": {
+            "first_ms": 2.6137,
+            "median_ms": 2.5856,
+            "p95_ms": 2.7195,
+            "requests": 128,
+            "seconds": 0.33121
+          }
+        },
+        "refresh": {
+          "fraction": 0.66621,
+          "loader": {
+            "first_ms": 0.3645,
+            "median_ms": 0.3586,
+            "p95_ms": 0.4143,
+            "requests": 128,
+            "seconds": 0.04622
+          },
+          "reset": {
+            "first_ms": 0.5508,
+            "median_ms": 0.5393,
+            "p95_ms": 0.5999,
+            "requests": 128,
+            "seconds": 0.06938
+          },
+          "total": {
+            "first_ms": 1.2497,
+            "median_ms": 1.1927,
+            "p95_ms": 1.2882,
+            "requests": 128,
+            "seconds": 0.15369
+          }
+        }
+      },
+      {
+        "lower": true,
+        "rebuild": {
+          "fraction": 0.90013,
+          "loader": {
+            "first_ms": 1.7334,
+            "median_ms": 1.7705,
+            "p95_ms": 1.809,
+            "requests": 128,
+            "seconds": 0.22121
+          },
+          "reset": {
+            "first_ms": 1.9259,
+            "median_ms": 1.9631,
+            "p95_ms": 2.002,
+            "requests": 128,
+            "seconds": 0.24575
+          },
+          "total": {
+            "first_ms": 2.5886,
+            "median_ms": 2.6065,
+            "p95_ms": 2.7321,
+            "requests": 128,
+            "seconds": 0.32939
+          }
+        },
+        "refresh": {
+          "fraction": 0.6623,
+          "loader": {
+            "first_ms": 0.3797,
+            "median_ms": 0.3566,
+            "p95_ms": 0.399,
+            "requests": 128,
+            "seconds": 0.04552
+          },
+          "reset": {
+            "first_ms": 0.5763,
+            "median_ms": 0.5377,
+            "p95_ms": 0.5841,
+            "requests": 128,
+            "seconds": 0.06872
+          },
+          "total": {
+            "first_ms": 1.2768,
+            "median_ms": 1.1918,
+            "p95_ms": 1.2932,
+            "requests": 128,
+            "seconds": 0.15335
+          }
+        }
+      }
+    ]
+  },
+  "python": "3.13.12",
+  "retries": 0,
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}
