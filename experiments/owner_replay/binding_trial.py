@@ -52,10 +52,10 @@ def summarize(pairs):
     return dict(stories=len(pairs), **result)
 
 
-def evaluate(run, reference=False):
-    stories = crossed.read("binding_blind.json", HISTORY)
+def evaluate(run, reference=False, *, source="binding", history=HISTORY, labels=KEYS):
+    stories = crossed.read(source+"_blind.json", history)
     outputs = [run(list(s["lines"]), s[branch]) for s in stories for branch in ("a", "b")]
-    keys = crossed.read("binding_keys.json", KEYS)
+    keys = crossed.read(source+"_keys.json", labels)
     pairs = [[item(outputs[2*i+j], key[k], s["lines"], reference) for j, k in enumerate(("a", "b"))]
              for i, (s, key) in enumerate(zip(stories, keys, strict=True))]
     by_voice = {name: summarize([pair for pair, key in zip(pairs, keys, strict=True)
@@ -98,7 +98,7 @@ def chat():
     return results
 
 
-def reference():
+def reference(**source):
     import torch
     from experiments import long_reference
     from experiments.owner_choice.reference import decode
@@ -116,7 +116,8 @@ def reference():
                 answer = None
             return dict(ns=perf_counter_ns()-start, spoken=spoken, value=answer,
                         evidence=(), setup_hits=0, attribute=None)
-        return dict(files=pins, system=system, prompt=INSTRUCTION, fresh=evaluate(request, reference=True))
+        return dict(files=pins, system=system, prompt=INSTRUCTION,
+                    fresh=evaluate(request, reference=True, **source))
 
 
 if __name__ == "__main__":

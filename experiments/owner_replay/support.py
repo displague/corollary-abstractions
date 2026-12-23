@@ -36,9 +36,9 @@ class Verdict:
     rows: tuple[Statement, ...]
 
 
-def decide(rows, query):
+def decide(rows, query, identify=discriminators):
     """Every mentioned discriminator must appear on the same supporting line."""
-    terms = discriminators(rows, query)
+    terms = identify(rows, query)
     if len(terms) < 2:
         return None
     matching = tuple(r for r in rows if terms <= r.terms)
@@ -108,9 +108,10 @@ class Reader:
 
 
 class Candidate:
-    def __init__(self, reader, *, hide_request=False):
+    def __init__(self, reader, *, hide_request=False, identify=discriminators):
         self.reader = reader
         self.hide_request = hide_request
+        self.identify = identify
         self.reset()
 
     def reset(self):
@@ -128,7 +129,7 @@ class Candidate:
                 if prior is None or prior.kind is None:
                     return None
                 row = Statement("", prior.terms, prior.kind, None)
-            verdict = decide(rows, row)
+            verdict = decide(rows, row, self.identify)
             if verdict:
                 self.last = render(row, verdict)
                 return self.last.text, self.last.basis
