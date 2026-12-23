@@ -1,0 +1,131 @@
+[
+  {
+    "audit": {
+      "retries": 0,
+      "retry_ms": 0.0,
+      "tokenization_ms": 1.5555,
+      "tokenizations": 640
+    },
+    "histories": "a3f45afd8fc2ec7b4fdcbaacc34693a2fe3f15bc31c43ed5c13f832c0afe79b7",
+    "inputs": "e033465755ff12945b4fccb07d82584ddd7ae4c808519f1268ff9e0342edce52",
+    "panels": {
+      "items": {
+        "calls": 200,
+        "retries": 0
+      },
+      "judgment": {
+        "calls": 384,
+        "retries": 0
+      }
+    },
+    "process_with_audit_ms": 2758.0841,
+    "resets": {
+      "first_ms": 0.6905,
+      "median_ms": 0.5078,
+      "p95_ms": 0.5425,
+      "requests": 128,
+      "seconds": 0.06563
+    },
+    "setup_ms": {
+      "chat": 36.8409,
+      "lexicon_and_sparse": 192.9622,
+      "load": 25.8141,
+      "qualification": 354.779,
+      "total": 610.3962
+    },
+    "timing": {
+      "first_ms": 2.5607,
+      "median_ms": 0.5562,
+      "p95_ms": 0.8031,
+      "requests": 128,
+      "seconds": 0.08584
+    },
+    "transcripts": "3ab6bfc5a02ac66affbb8804ef4912edf8ba4dd5a5287c63cb3cafa27cdb7c1a"
+  },
+  {
+    "audit": {
+      "retries": 0,
+      "retry_ms": 0.0,
+      "tokenization_ms": 1.5559,
+      "tokenizations": 640
+    },
+    "histories": "a3f45afd8fc2ec7b4fdcbaacc34693a2fe3f15bc31c43ed5c13f832c0afe79b7",
+    "inputs": "e033465755ff12945b4fccb07d82584ddd7ae4c808519f1268ff9e0342edce52",
+    "panels": {
+      "items": {
+        "calls": 200,
+        "retries": 0
+      },
+      "judgment": {
+        "calls": 384,
+        "retries": 0
+      }
+    },
+    "process_with_audit_ms": 2764.0284,
+    "resets": {
+      "first_ms": 0.704,
+      "median_ms": 0.5043,
+      "p95_ms": 0.5411,
+      "requests": 128,
+      "seconds": 0.06539
+    },
+    "setup_ms": {
+      "chat": 34.7809,
+      "lexicon_and_sparse": 192.5218,
+      "load": 23.0834,
+      "qualification": 354.4162,
+      "total": 604.8023
+    },
+    "timing": {
+      "first_ms": 2.6007,
+      "median_ms": 0.5568,
+      "p95_ms": 0.8049,
+      "requests": 128,
+      "seconds": 0.08656
+    },
+    "transcripts": "3ab6bfc5a02ac66affbb8804ef4912edf8ba4dd5a5287c63cb3cafa27cdb7c1a"
+  },
+  {
+    "audit": {
+      "retries": 0,
+      "retry_ms": 0.0,
+      "tokenization_ms": 1.5274,
+      "tokenizations": 640
+    },
+    "histories": "a3f45afd8fc2ec7b4fdcbaacc34693a2fe3f15bc31c43ed5c13f832c0afe79b7",
+    "inputs": "e033465755ff12945b4fccb07d82584ddd7ae4c808519f1268ff9e0342edce52",
+    "panels": {
+      "items": {
+        "calls": 200,
+        "retries": 0
+      },
+      "judgment": {
+        "calls": 384,
+        "retries": 0
+      }
+    },
+    "process_with_audit_ms": 2692.9959,
+    "resets": {
+      "first_ms": 0.759,
+      "median_ms": 0.501,
+      "p95_ms": 0.5382,
+      "requests": 128,
+      "seconds": 0.06497
+    },
+    "setup_ms": {
+      "chat": 35.1719,
+      "lexicon_and_sparse": 200.7792,
+      "load": 22.0313,
+      "qualification": 358.3807,
+      "total": 616.3631
+    },
+    "timing": {
+      "first_ms": 2.6874,
+      "median_ms": 0.5615,
+      "p95_ms": 0.8305,
+      "requests": 128,
+      "seconds": 0.08663
+    },
+    "transcripts": "3ab6bfc5a02ac66affbb8804ef4912edf8ba4dd5a5287c63cb3cafa27cdb7c1a"
+  }
+]

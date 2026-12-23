@@ -95,6 +95,12 @@ from another writer. On EWT development the same reader dropped
 from 26 to 17 of 38. [Reusing reverse states](adr/0123-reverse-states.md)
 reduced the median for two Rust votes by 17–18%.
 
+In [four-turn conversations](adr/0124-item-histories.md) the
+experimental pair of readers reached 56/128 against 77 after
+review for Qwen. The candidate applied two of 32 approved changes.
+Although 50 correct answers had exact support, six rejected
+proposals entered memory. Keep the released readers in plain Chat.
+
 ## Reproduce the 118 post-freeze weights
 
 All nine sets were rebuilt and checked against their original

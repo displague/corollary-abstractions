@@ -70,15 +70,26 @@ owner with two similar objects unanswered. [Two noun pointers](adr/0121-counted.
 found both the item and container on 29 and 30 of 32 standalone
 sentences. Moving one suffix broke all 23 controlled readings.
 
-**NEXT — change only the intended quantity.** Vary the two word
-endings independently during training. Hold out new structures,
-irregular plurals and genuinely different positions within each
-pair. Test two items in the same container and the same item in
-two containers. Confirm the old fact survives a rejected change,
-even when a source has been forgotten. Compare single sentences
-and full histories separately, retaining both prior writers and
-the same ordinary Chat entry point. Require no new unsupported
-writes, independent grading and fresh conversations before replacement.
+**PARTIAL — identify the counted object.** [Independent word
+endings](adr/0122-balanced-items.md) recovered 20/23 on the spelling
+test and found 31/32 items from a third writer. EWT development
+fell to 17/38. [Making the container optional](adr/0125-optional-container.md)
+helped some questions and accepted a denied count as a fact.
+Retain full conversation histories and inspect each write even when
+the final answer or the script score stays unchanged.
+
+**NEXT — learn what a speaker commits to.** [The item reader](adr/0124-item-histories.md)
+got 56/128 against 24 for the previous joint reader and 77 for
+Qwen after review. Supplying opening speech acts gained 28. Giving
+the correct revision act and verb addresses gained 12 and prevented
+12 hidden insertions. Changing only the opening noun frames gained
+two. Test speech-act supervision independently of argument
+extraction before adding more nouns. Vary only the speaker and
+polarity, hold out constructions and judgment verbs, keep all
+three writers for retention, and ask a fourth independent author.
+Test wrong writes on denials even when the last reply abstains.
+Keep the public tasks, including the two language scores, separate
+from any test using supplied labels.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
@@ -155,6 +166,11 @@ success. Separate CPU and GPU work and prompted references. Require
 a fresh blind set, three seeds for learned comparisons and independent
 checkpoints. A win on the formal subset cannot establish conversational
 superiority. Measure real users separately when available.
+
+**SHIPPED for qualified choice inference.** [Reusing the backward
+state](adr/0123-reverse-states.md) preserved 1,356 raw scores
+and reduced the warm median for two consecutive three-fit votes
+by 17–18%. Cold time varied.
 
 See [the current implementations](READER-STATUS.md). Profile
 the remaining cost of the **whole** reply. For a Rust

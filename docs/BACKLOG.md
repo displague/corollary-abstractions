@@ -5,13 +5,28 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — break the final-s shortcut.** [Separate item and
-  container training](adr/0121-counted.md) found 30/32 counted
-  items twice, yet 23/23 became 0/23 when the modifier alone
-  carried the plural ending. Balance the endings independently.
-  Change head distance within pairs and cross two owners, items
-  and containers. Preserve the actual words and test unresolved
-  cases, absent facts and hidden insertions through Chat.
+- **NEXT — identify the authority of a quantity before storing it.**
+  The [fresh trial](adr/0124-item-histories.md) admitted six rejected
+  proposals and eight when the earlier target was missing. Replace
+  the joint assertion decision only if it improves all three
+  writers, preserves the evidence chain and keeps denied quantities
+  out of history. Compare a separate learned decision with a shared
+  trunk and an external verb lookup. Count token collisions first.
+  Keep no-dictionary and shuffled controls. They exposed a tied
+  transcript even though the supplied-address test did very well.
+
+- **PARTIAL — break the final-s shortcut.** [Balancing the two
+  endings](adr/0122-balanced-items.md) recovered 20/23, but cost
+  nine hits on EWT development. Check verb and noun confusion
+  in examples like “Just 1 brass key lies in Otto's pouch.”
+  [Optional containers](adr/0125-optional-container.md) recovered
+  ten hits on the second earlier writer while admitting a denial.
+  Add hidden writes to the script comparison before replacement.
+
+- **SHIPPED — reuse the backward padding state.** [Six entries per
+  thread](adr/0123-reverse-states.md) saved 17–18% on pairs of
+  Rust votes, including their separate vocabulary lookups. Check
+  the cache cost again when running more than six fits in sequence.
 
 - **SHIPPED — avoid computing unused padded states.** [Rust choice](adr/0118-forward-padding.md)
   preserved all 2,430 raw comparisons. The prepared vote took

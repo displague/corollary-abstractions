@@ -38,10 +38,12 @@ and scored 60/128 against 91 for Qwen after blind review.
 [More varied grammar](docs/adr/0119-initial-facts.md) helped locate
 the speaker's verb but the experimental reader retained only
 four of 32 opening facts with the right roles on new stories.
-In a [separate sentence test](docs/adr/0121-counted.md), a reader
-trained to distinguish the beans from the tin found both nouns
-on 29 and 30 of 32 examples from two writers. It still relies
-heavily on plural endings. Plain chat does not load that reader.
+The [next reader](docs/adr/0124-item-histories.md) distinguished
+items in a shared container. Across 128 new four-turn sessions
+it gave 56 correct answers against 24 for its predecessor and 77
+for Qwen after blind review. Its warm median was 0.59 ms for the
+four turns. It sometimes stored rejected proposals as facts, so
+plain chat still uses the released readers.
 
 `python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
 on reset when the underlying files are unchanged.

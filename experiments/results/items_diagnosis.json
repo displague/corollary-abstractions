@@ -1,0 +1,1188 @@
+{
+  "cells": {
+    "natural": {
+      "bindings": {
+        "answers": {
+          "right": 56,
+          "right_exact": 50,
+          "spoken": 72,
+          "total": 128,
+          "unscored": 56,
+          "wrong": 16
+        },
+        "changes": {
+          "applied": 2,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 2,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 16,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 16,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 16
+        },
+        "codes": "+++++-+-?????????+?+?+?+?+?+?+?+????????+-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-+++????????????????????????++-+++-+",
+        "conflict": {
+          "right": 28,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 8
+        },
+        "coverage": 0.5625,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 56,
+        "risk": 0.22222,
+        "stories": 0,
+        "unscored": 56,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 16
+      },
+      "supplied": {}
+    },
+    "nouns": {
+      "bindings": {
+        "answers": {
+          "right": 58,
+          "right_exact": 58,
+          "spoken": 76,
+          "total": 128,
+          "unscored": 52,
+          "wrong": 18
+        },
+        "changes": {
+          "applied": 2,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 2,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 21,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 16,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 18
+        },
+        "codes": "+++++-+-?????????+?+?+?+?+?+?+?+????????+-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-+++?????????-?+?+?-????????++-+++-+",
+        "conflict": {
+          "right": 29,
+          "total": 64,
+          "unscored": 26,
+          "wrong": 9
+        },
+        "coverage": 0.59375,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "right": 58,
+        "risk": 0.23684,
+        "stories": 0,
+        "unscored": 52,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 18
+      },
+      "supplied": {
+        "nouns": 168
+      }
+    },
+    "nouns+question": {
+      "bindings": {
+        "answers": {
+          "right": 64,
+          "right_exact": 64,
+          "spoken": 84,
+          "total": 128,
+          "unscored": 44,
+          "wrong": 20
+        },
+        "changes": {
+          "applied": 2,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 2,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 21,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 18,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 20
+        },
+        "codes": "+++++-+-?????????+?+?+?+?+?+?+?+????????+-+-++++++++-+-+-+++++-++-+++-+++-+-++++-+++++-+++-+-+++?????????-?+?+?-????????++-+++-+",
+        "conflict": {
+          "right": 32,
+          "total": 64,
+          "unscored": 22,
+          "wrong": 10
+        },
+        "coverage": 0.65625,
+        "rejected": {
+          "right": 22,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 0
+        },
+        "right": 64,
+        "risk": 0.2381,
+        "stories": 0,
+        "unscored": 44,
+        "untouched": {
+          "right": 40,
+          "total": 64,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "wrong": 20
+      },
+      "supplied": {
+        "nouns": 168,
+        "question": 128
+      }
+    },
+    "nouns+review": {
+      "bindings": {
+        "answers": {
+          "right": 74,
+          "right_exact": 74,
+          "spoken": 76,
+          "total": 128,
+          "unscored": 52,
+          "wrong": 2
+        },
+        "changes": {
+          "applied": 20,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 20,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 21,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 30,
+        "changed": {
+          "right": 18,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 2
+        },
+        "codes": "++++++++?????????+?+?+?+?+?+?+?+????????++++++++????????+++++++++++++++++-+-++++++++++++++++++++?????????+?+?+?+????????++++++++",
+        "conflict": {
+          "right": 37,
+          "total": 64,
+          "unscored": 26,
+          "wrong": 1
+        },
+        "coverage": 0.59375,
+        "rejected": {
+          "right": 20,
+          "total": 32,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "right": 74,
+        "risk": 0.02632,
+        "stories": 7,
+        "unscored": 52,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 2
+      },
+      "supplied": {
+        "nouns": 168,
+        "review": 128
+      }
+    },
+    "nouns+review+question": {
+      "bindings": {
+        "answers": {
+          "right": 82,
+          "right_exact": 82,
+          "spoken": 84,
+          "total": 128,
+          "unscored": 44,
+          "wrong": 2
+        },
+        "changes": {
+          "applied": 20,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 20,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 21,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 34,
+        "changed": {
+          "right": 20,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 2
+        },
+        "codes": "++++++++?????????+?+?+?+?+?+?+?+????????+++++++++++++++++++++++++++++++++-+-++++++++++++++++++++?????????+?+?+?+????????++++++++",
+        "conflict": {
+          "right": 41,
+          "total": 64,
+          "unscored": 22,
+          "wrong": 1
+        },
+        "coverage": 0.65625,
+        "rejected": {
+          "right": 22,
+          "total": 32,
+          "unscored": 10,
+          "wrong": 0
+        },
+        "right": 82,
+        "risk": 0.02381,
+        "stories": 8,
+        "unscored": 44,
+        "untouched": {
+          "right": 40,
+          "total": 64,
+          "unscored": 24,
+          "wrong": 0
+        },
+        "wrong": 2
+      },
+      "supplied": {
+        "nouns": 168,
+        "question": 128,
+        "review": 128
+      }
+    },
+    "opening": {
+      "bindings": {
+        "answers": {
+          "right": 84,
+          "right_exact": 72,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 20
+        },
+        "changes": {
+          "applied": 6,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 6,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 24,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 32,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 20
+        },
+        "codes": "+++++-+-++++++++++-+-+++++++++++????????+-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-++++++-+++-????????++++++++++-+++-+",
+        "conflict": {
+          "right": 42,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 10
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 84,
+        "risk": 0.19231,
+        "stories": 3,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 20
+      },
+      "supplied": {
+        "opening": 256
+      }
+    },
+    "opening+nouns": {
+      "bindings": {
+        "answers": {
+          "right": 84,
+          "right_exact": 84,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 20
+        },
+        "changes": {
+          "applied": 6,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 6,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 32,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 32,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 20
+        },
+        "codes": "+++++-+-++++++++++-+-+++++++++++????????+-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-+++????????+-+++++-++++++++++-+++-+",
+        "conflict": {
+          "right": 42,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 10
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 84,
+        "risk": 0.19231,
+        "stories": 3,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 20
+      },
+      "supplied": {
+        "nouns": 256,
+        "opening": 256
+      }
+    },
+    "opening+nouns+question": {
+      "bindings": {
+        "answers": {
+          "right": 102,
+          "right_exact": 102,
+          "spoken": 128,
+          "total": 128,
+          "unscored": 0,
+          "wrong": 26
+        },
+        "changes": {
+          "applied": 6,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 6,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 32,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 38,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 26
+        },
+        "codes": "+++++-+-++++++++++-+-++++++++++++-+-+++++-+-++++++++-+-+-+++++-++-+++-+++-+-++++-+++++-+++-+-++++++-+++-+-+++++-++++++++++-+++-+",
+        "conflict": {
+          "right": 51,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 13
+        },
+        "coverage": 1.0,
+        "rejected": {
+          "right": 32,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "right": 102,
+        "risk": 0.20312,
+        "stories": 3,
+        "unscored": 0,
+        "untouched": {
+          "right": 64,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "wrong": 26
+      },
+      "supplied": {
+        "nouns": 256,
+        "opening": 256,
+        "question": 128
+      }
+    },
+    "opening+nouns+review": {
+      "bindings": {
+        "answers": {
+          "right": 102,
+          "right_exact": 102,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 2
+        },
+        "changes": {
+          "applied": 30,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 30,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 32,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 50,
+        "changed": {
+          "right": 24,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 2
+        },
+        "codes": "++++++++++++++++++++++++++++++++????????++++++++????????+++++++++++++++++-+-++++++++++++++++++++????????++++++++++++++++++++++++",
+        "conflict": {
+          "right": 51,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 1
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 102,
+        "risk": 0.01923,
+        "stories": 12,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 2
+      },
+      "supplied": {
+        "nouns": 256,
+        "opening": 256,
+        "review": 128
+      }
+    },
+    "opening+nouns+review+question": {
+      "bindings": {
+        "answers": {
+          "right": 126,
+          "right_exact": 126,
+          "spoken": 128,
+          "total": 128,
+          "unscored": 0,
+          "wrong": 2
+        },
+        "changes": {
+          "applied": 30,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 30,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 32,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 62,
+        "changed": {
+          "right": 30,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 2
+        },
+        "codes": "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-+-++++++++++++++++++++++++++++++++++++++++++++++++++++",
+        "conflict": {
+          "right": 63,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 1
+        },
+        "coverage": 1.0,
+        "rejected": {
+          "right": 32,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "right": 126,
+        "risk": 0.01562,
+        "stories": 15,
+        "unscored": 0,
+        "untouched": {
+          "right": 64,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "wrong": 2
+      },
+      "supplied": {
+        "nouns": 256,
+        "opening": 256,
+        "question": 128,
+        "review": 128
+      }
+    },
+    "opening+nouns+review+question+signs": {
+      "bindings": {
+        "answers": {
+          "right": 128,
+          "right_exact": 128,
+          "spoken": 128,
+          "total": 128,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "changes": {
+          "applied": 32,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 32,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 32,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 64,
+        "changed": {
+          "right": 32,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "codes": "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++",
+        "conflict": {
+          "right": 64,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "coverage": 1.0,
+        "rejected": {
+          "right": 32,
+          "total": 32,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "right": 128,
+        "risk": 0.0,
+        "stories": 16,
+        "unscored": 0,
+        "untouched": {
+          "right": 64,
+          "total": 64,
+          "unscored": 0,
+          "wrong": 0
+        },
+        "wrong": 0
+      },
+      "supplied": {
+        "nouns": 256,
+        "opening": 256,
+        "question": 128,
+        "review": 128,
+        "signs": 256
+      }
+    },
+    "opening+question": {
+      "bindings": {
+        "answers": {
+          "right": 84,
+          "right_exact": 78,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 20
+        },
+        "changes": {
+          "applied": 6,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 6,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 24,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 32,
+        "changed": {
+          "right": 6,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 20
+        },
+        "codes": "+++++-+-++++++++++-+-++++++++++++-+-+++++-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-+++????????????????++++++++++-+++-+",
+        "conflict": {
+          "right": 42,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 10
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 84,
+        "risk": 0.19231,
+        "stories": 3,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 20
+      },
+      "supplied": {
+        "opening": 256,
+        "question": 128
+      }
+    },
+    "opening+review": {
+      "bindings": {
+        "answers": {
+          "right": 98,
+          "right_exact": 86,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 6
+        },
+        "changes": {
+          "applied": 22,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 22,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 24,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 46,
+        "changed": {
+          "right": 20,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 6
+        },
+        "codes": "++++++++++++++++++++++++++++++++????????++++++++????????+++++++++++++++++-+-+++++++++++++++++++++++-+++-????????++++++++++-+++-+",
+        "conflict": {
+          "right": 49,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 3
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 98,
+        "risk": 0.05769,
+        "stories": 10,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 6
+      },
+      "supplied": {
+        "opening": 256,
+        "review": 128
+      }
+    },
+    "opening+review+question": {
+      "bindings": {
+        "answers": {
+          "right": 100,
+          "right_exact": 94,
+          "spoken": 104,
+          "total": 128,
+          "unscored": 24,
+          "wrong": 4
+        },
+        "changes": {
+          "applied": 22,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 22,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 24,
+          "inserted": 32,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 48,
+        "changed": {
+          "right": 22,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 4
+        },
+        "codes": "++++++++++++++++++++++++++++++++++++++++++++++++????????+++++++++++++++++-+-++++++++++++++++++++????????????????++++++++++-+++-+",
+        "conflict": {
+          "right": 50,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 2
+        },
+        "coverage": 0.8125,
+        "rejected": {
+          "right": 26,
+          "total": 32,
+          "unscored": 6,
+          "wrong": 0
+        },
+        "right": 100,
+        "risk": 0.03846,
+        "stories": 11,
+        "unscored": 24,
+        "untouched": {
+          "right": 52,
+          "total": 64,
+          "unscored": 12,
+          "wrong": 0
+        },
+        "wrong": 4
+      },
+      "supplied": {
+        "opening": 256,
+        "question": 128,
+        "review": 128
+      }
+    },
+    "question": {
+      "bindings": {
+        "answers": {
+          "right": 56,
+          "right_exact": 50,
+          "spoken": 72,
+          "total": 128,
+          "unscored": 56,
+          "wrong": 16
+        },
+        "changes": {
+          "applied": 2,
+          "approved": 32,
+          "attempted": 16,
+          "exact": 2,
+          "inserted": 12,
+          "missing_source": 0,
+          "rejected_attempt": 8,
+          "rejected_insert": 6,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 16,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 16,
+        "changed": {
+          "right": 2,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 16
+        },
+        "codes": "+++++-+-?????????+?+?+?+?+?+?+?+????????+-+-++++????????-+++++-++-+++-+++-+-++++-+++++-+++-+-+++????????????????????????++-+++-+",
+        "conflict": {
+          "right": 28,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 8
+        },
+        "coverage": 0.5625,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 56,
+        "risk": 0.22222,
+        "stories": 0,
+        "unscored": 56,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 16
+      },
+      "supplied": {
+        "question": 128
+      }
+    },
+    "review": {
+      "bindings": {
+        "answers": {
+          "right": 68,
+          "right_exact": 62,
+          "spoken": 72,
+          "total": 128,
+          "unscored": 56,
+          "wrong": 4
+        },
+        "changes": {
+          "applied": 14,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 14,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 16,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 28,
+        "changed": {
+          "right": 14,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 4
+        },
+        "codes": "++++++++?????????+?+?+?+?+?+?+?+????????++++++++????????+++++++++++++++++-+-++++++++++++++++++++????????????????????????++-+++-+",
+        "conflict": {
+          "right": 34,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "coverage": 0.5625,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 68,
+        "risk": 0.05556,
+        "stories": 6,
+        "unscored": 56,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 4
+      },
+      "supplied": {
+        "review": 128
+      }
+    },
+    "review+question": {
+      "bindings": {
+        "answers": {
+          "right": 68,
+          "right_exact": 62,
+          "spoken": 72,
+          "total": 128,
+          "unscored": 56,
+          "wrong": 4
+        },
+        "changes": {
+          "applied": 14,
+          "approved": 32,
+          "attempted": 0,
+          "exact": 14,
+          "inserted": 0,
+          "missing_source": 0,
+          "rejected_attempt": 0,
+          "rejected_insert": 0,
+          "turns": 64,
+          "unsupported": 0,
+          "wrong_target": 0
+        },
+        "setup": {
+          "edits": 0,
+          "exact": 16,
+          "inserted": 21,
+          "turns": 32
+        }
+      },
+      "scores": {
+        "both": 28,
+        "changed": {
+          "right": 14,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 4
+        },
+        "codes": "++++++++?????????+?+?+?+?+?+?+?+????????++++++++????????+++++++++++++++++-+-++++++++++++++++++++????????????????????????++-+++-+",
+        "conflict": {
+          "right": 34,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 2
+        },
+        "coverage": 0.5625,
+        "rejected": {
+          "right": 18,
+          "total": 32,
+          "unscored": 14,
+          "wrong": 0
+        },
+        "right": 68,
+        "risk": 0.05556,
+        "stories": 6,
+        "unscored": 56,
+        "untouched": {
+          "right": 36,
+          "total": 64,
+          "unscored": 28,
+          "wrong": 0
+        },
+        "wrong": 4
+      },
+      "supplied": {
+        "question": 128,
+        "review": 128
+      }
+    }
+  },
+  "digest": "5e5619b879f185df7b47a2a9b5f3568d94f5857e341e99e351b1e4bf78a39848",
+  "inputs": "e033465755ff12945b4fccb07d82584ddd7ae4c808519f1268ff9e0342edce52",
+  "keys": "bdb17d6b72082d1340d9fab7217800e921ccdee3b2573768a93f5521c52967dc",
+  "mean_marginal_answers": {
+    "nouns": 11.167,
+    "opening": 33.167,
+    "question": 8.833,
+    "review": 16.833
+  }
+}

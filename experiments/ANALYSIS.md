@@ -1,5 +1,20 @@
 # v0.29 in development
 
+[Four-turn item conversations](../docs/adr/0124-item-histories.md)
+gave 56 right, 16 wrong and 56 unscored. Qwen went from 42 strict
+to 77 right, 45 wrong and six unscored under blind reading.
+Median warm session times were 0.591 ms and 6,687 ms respectively.
+Both completed zero eight-answer stories. Six rejected proposals
+entered memory. [Two vetoes](../docs/adr/0125-optional-container.md)
+failed to block a denial in the earlier script.
+
+[Balancing endings](../docs/adr/0122-balanced-items.md) recovered
+20/23 spelling failures at a cost of nine hits on EWT development.
+[Reusing backward states](../docs/adr/0123-reverse-states.md)
+saved 17–18% on two warmed Rust votes and preserved 1,356 raw
+score structures. The comparison includes neither Chat startup
+nor the rest of a reply.
+
 [Separate item and container positions](../docs/adr/0121-counted.md)
 gave 29 and 30 correct noun pairs on two 32-line writers. An
 unknown-word control plus a positional container lookup got 32

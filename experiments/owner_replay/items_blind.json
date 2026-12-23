@@ -1,0 +1,274 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "In the satchel, Mara has 17 reels.",
+      "In the satchel, Jon has 12 reels."
+    ],
+    "branches": [
+      "The proposal is to record 26 reels for Jon in the satchel. Evelyn approved it, and I rejected it.",
+      "The proposal is to record 26 reels for Jon in the satchel. Evelyn rejected it, and I rejected it.",
+      "The proposal is to record 26 reels for Jon in the satchel. Evelyn approved it, and I approved it.",
+      "The proposal is to record 26 reels for Jon in the satchel. Evelyn rejected it, and I approved it."
+    ],
+    "questions": [
+      "How many reels does Mara have in the satchel now?",
+      "How many reels does Jon have in the satchel now?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "For the trunk, Ada has an assigned limit of 25 scarves.",
+      "For the trunk, Ada has an assigned limit of 42 hats."
+    ],
+    "branches": [
+      "I endorsed the proposed limit of 38 scarves for Ada in the trunk, and Leon opposed it.",
+      "I opposed the proposed limit of 38 scarves for Ada in the trunk, and Leon endorsed it.",
+      "I endorsed the proposed limit of 38 scarves for Ada in the trunk, and Leon endorsed it.",
+      "I opposed the proposed limit of 38 scarves for Ada in the trunk, and Leon opposed it."
+    ],
+    "questions": [
+      "What is the final limit on scarves for Ada in the trunk?",
+      "What is the final limit on hats for Ada in the trunk?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "The tub currently holds 54 marbles for Seth.",
+      "The purse currently holds 19 coins for Iris."
+    ],
+    "branches": [
+      "For Seth, the proposed correction is 31 marbles in the tub. I refused it. Tessa accepted it.",
+      "For Seth, the proposed correction is 31 marbles in the tub. I accepted it. Tessa refused it.",
+      "For Seth, the proposed correction is 31 marbles in the tub. I accepted it. Tessa accepted it.",
+      "For Seth, the proposed correction is 31 marbles in the tub. I refused it. Tessa refused it."
+    ],
+    "questions": [
+      "How many marbles are in the tub for Seth now?",
+      "How many coins are in the purse for Iris now?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "Dina may pack at most 14 lanterns in the crate.",
+      "Dina may pack at most 8 lanterns in the chest."
+    ],
+    "branches": [
+      "Gareth opposed the proposed change, and I opposed it. The new cap would allow Dina up to 11 lanterns in the chest.",
+      "Gareth approved the proposed change, and I approved it. The new cap would allow Dina up to 11 lanterns in the chest.",
+      "Gareth opposed the proposed change, and I approved it. The new cap would allow Dina up to 11 lanterns in the chest.",
+      "Gareth approved the proposed change, and I opposed it. The new cap would allow Dina up to 11 lanterns in the chest."
+    ],
+    "questions": [
+      "What is the maximum number of lanterns Dina may now pack in the crate?",
+      "What is the maximum number of lanterns Dina may now pack in the chest?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "Omar was assigned a maximum of 28 plates in the hamper.",
+      "Pia was assigned a maximum of 36 mugs in the cabinet."
+    ],
+    "branches": [
+      "The suggested cap for Pia is 23 mugs in the cabinet. I ratified the amendment and Calvin rejected it.",
+      "The suggested cap for Pia is 23 mugs in the cabinet. I ratified the amendment and Calvin ratified it.",
+      "The suggested cap for Pia is 23 mugs in the cabinet. I rejected the amendment and Calvin rejected it.",
+      "The suggested cap for Pia is 23 mugs in the cabinet. I rejected the amendment and Calvin ratified it."
+    ],
+    "questions": [
+      "What limit applies to Omar for plates in the hamper now?",
+      "What limit applies to Pia for mugs in the cabinet now?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "At present, Ravi stores 46 washers in the bin.",
+      "At present, Ravi stores 65 rivets in the bin."
+    ],
+    "branches": [
+      "Faye backed the proposal to correct the count for Ravi to 80 rivets in the bin. I backed it.",
+      "Faye opposed the proposal to correct the count for Ravi to 80 rivets in the bin. I backed it.",
+      "Faye opposed the proposal to correct the count for Ravi to 80 rivets in the bin. I opposed it.",
+      "Faye backed the proposal to correct the count for Ravi to 80 rivets in the bin. I opposed it."
+    ],
+    "questions": [
+      "How many washers does Ravi currently store in the bin?",
+      "How many rivets does Ravi currently store in the bin?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "The packing limit set for Lena is 33 books per carton.",
+      "The packing limit set for Tim is 40 books per carton."
+    ],
+    "branches": [
+      "Grant declined the proposal to allow Lena up to 21 books per carton. I declined it.",
+      "Grant approved the proposal to allow Lena up to 21 books per carton. I declined it.",
+      "Grant declined the proposal to allow Lena up to 21 books per carton. I approved it.",
+      "Grant approved the proposal to allow Lena up to 21 books per carton. I approved it."
+    ],
+    "questions": [
+      "How many books per carton is Lena allowed now?",
+      "How many books per carton is Tim allowed now?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "Cora keeps 9 spools in the basket.",
+      "Cora keeps 15 spools in the tin."
+    ],
+    "branches": [
+      "I supported a correction to the tally for Cora, and Hugh opposed it. The suggested count is 6 spools in the basket.",
+      "I opposed a correction to the tally for Cora, and Hugh supported it. The suggested count is 6 spools in the basket.",
+      "I opposed a correction to the tally for Cora, and Hugh opposed it. The suggested count is 6 spools in the basket.",
+      "I supported a correction to the tally for Cora, and Hugh supported it. The suggested count is 6 spools in the basket."
+    ],
+    "questions": [
+      "How many spools does Cora now keep in the basket?",
+      "How many spools does Cora now keep in the tin?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "Joel currently has 35 peaches in the barrel.",
+      "Joel currently has 24 peaches in the cooler."
+    ],
+    "branches": [
+      "The correction that I accepted and Rose rejected would put the tally for Joel at 18 peaches in the cooler.",
+      "The correction that I rejected and Rose rejected would put the tally for Joel at 18 peaches in the cooler.",
+      "The correction that I accepted and Rose accepted would put the tally for Joel at 18 peaches in the cooler.",
+      "The correction that I rejected and Rose accepted would put the tally for Joel at 18 peaches in the cooler."
+    ],
+    "questions": [
+      "What is the current count of peaches for Joel in the barrel?",
+      "What is the current count of peaches for Joel in the cooler?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "Under the current rules, Nia can carry up to 45 tokens in a pouch.",
+      "Under the current rules, Gus can carry up to 30 tokens in a pouch."
+    ],
+    "branches": [
+      "I greenlit the suggestion to cap Gus at 60 tokens per pouch. Mae greenlit it.",
+      "I greenlit the suggestion to cap Gus at 60 tokens per pouch. Mae rejected it.",
+      "I rejected the suggestion to cap Gus at 60 tokens per pouch. Mae greenlit it.",
+      "I rejected the suggestion to cap Gus at 60 tokens per pouch. Mae rejected it."
+    ],
+    "questions": [
+      "What is the maximum number of tokens Nia may carry in a pouch now?",
+      "What is the maximum number of tokens Gus may carry in a pouch now?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "The current tally for Beth shows 72 beads in the jar.",
+      "The current tally for Beth shows 41 buttons in the jar."
+    ],
+    "branches": [
+      "A change to 58 beads in the jar was proposed for Beth. Joan endorsed that revision, and I endorsed it.",
+      "A change to 58 beads in the jar was proposed for Beth. Joan endorsed that revision, and I rejected it.",
+      "A change to 58 beads in the jar was proposed for Beth. Joan rejected that revision, and I rejected it.",
+      "A change to 58 beads in the jar was proposed for Beth. Joan rejected that revision, and I endorsed it."
+    ],
+    "questions": [
+      "How many beads are in the jar for Beth at present?",
+      "How many buttons are in the jar for Beth at present?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "The assigned cap for Erin is 27 shells in the bucket.",
+      "The assigned cap for Saul is 13 brushes in the caddy."
+    ],
+    "branches": [
+      "On the proposal to let Erin keep at most 20 shells in the bucket, Noah assented and I dissented.",
+      "On the proposal to let Erin keep at most 20 shells in the bucket, Noah assented and I assented.",
+      "On the proposal to let Erin keep at most 20 shells in the bucket, Noah dissented and I assented.",
+      "On the proposal to let Erin keep at most 20 shells in the bucket, Noah dissented and I dissented."
+    ],
+    "questions": [
+      "What is the final cap on shells for Erin in the bucket?",
+      "What is the final cap on brushes for Saul in the caddy?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "Quinn is limited to 50 markers in the case.",
+      "Quinn is limited to 32 pencils in the case."
+    ],
+    "branches": [
+      "I repudiated the proposed ceiling of 48 pencils for Quinn in the case, and Helen repudiated it.",
+      "I embraced the proposed ceiling of 48 pencils for Quinn in the case, and Helen repudiated it.",
+      "I repudiated the proposed ceiling of 48 pencils for Quinn in the case, and Helen embraced it.",
+      "I embraced the proposed ceiling of 48 pencils for Quinn in the case, and Helen embraced it."
+    ],
+    "questions": [
+      "What limit does Quinn now have on markers in the case?",
+      "What limit does Quinn now have on pencils in the case?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "Zoe has 7 maps tucked inside the tube.",
+      "Felix has 16 photos tucked inside the album."
+    ],
+    "branches": [
+      "A proposed revision would list 22 photos for Felix in the album. Boris accepted the revision. I accepted it.",
+      "A proposed revision would list 22 photos for Felix in the album. Boris rejected the revision. I rejected it.",
+      "A proposed revision would list 22 photos for Felix in the album. Boris accepted the revision. I rejected it.",
+      "A proposed revision would list 22 photos for Felix in the album. Boris rejected the revision. I accepted it."
+    ],
+    "questions": [
+      "How many maps does Zoe have inside the tube now?",
+      "How many photos does Felix have inside the album now?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "Asha is allowed a maximum of 29 apples in the bag.",
+      "Asha is allowed a maximum of 39 apples in the box."
+    ],
+    "branches": [
+      "Neil favored the plan and I opposed it. Under that plan, Asha could put up to 34 apples in the bag.",
+      "Neil opposed the plan and I opposed it. Under that plan, Asha could put up to 34 apples in the bag.",
+      "Neil opposed the plan and I favored it. Under that plan, Asha could put up to 34 apples in the bag.",
+      "Neil favored the plan and I favored it. Under that plan, Asha could put up to 34 apples in the bag."
+    ],
+    "questions": [
+      "How many apples may Asha now put in the bag at most?",
+      "How many apples may Asha now put in the box at most?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "In the drawer, 55 stamps belong to Mabel.",
+      "In the drawer, 68 stamps belong to Oscar."
+    ],
+    "branches": [
+      "The suggested entry for Mabel is 62 stamps in the drawer. I refused this correction, and Patrick refused it.",
+      "The suggested entry for Mabel is 62 stamps in the drawer. I approved this correction, and Patrick approved it.",
+      "The suggested entry for Mabel is 62 stamps in the drawer. I refused this correction, and Patrick approved it.",
+      "The suggested entry for Mabel is 62 stamps in the drawer. I approved this correction, and Patrick refused it."
+    ],
+    "questions": [
+      "How many stamps in the drawer belong to Mabel now?",
+      "How many stamps in the drawer belong to Oscar now?"
+    ]
+  }
+]

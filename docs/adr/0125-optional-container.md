@@ -53,6 +53,28 @@ a counted item the head, so the generic source alignment fields
 on these older tests cannot certify both noun roles. Inspect the
 gate counts and actual statements before interpreting a gain.
 
+## A second reader can block a write
+
+The [next prediction](../../experiments/owner_replay/VETO.md)
+was that the earlier three-seed observer could veto loading
+unsupported claims. It could only prevent an insertion and could
+never authorize a new one. A separate comparison used the existing
+sparse word and word-pair classifier. We kept the combined memory
+condition fixed and ran both opened writers and all 16 scripts.
+
+| Required extra approval | Right /256 | Wrong | Unscored | Rejected proposals stored /64 | Denial stored |
+|---|---:|---:|---:|---:|---|
+| None | 106 | 14 | 136 | 2 | Yes |
+| Three-seed observer | 88 | 12 | 156 | 2 | Yes |
+| Sparse | 106 | 14 | 136 | 0 | Yes |
+
+The observer lost 18 previous hits as predicted. Both safety
+predictions failed. Sparse approval removed two hidden writes
+without changing the spoken score, but still accepted the denial.
+All three completed 11 scripts. The [full traces and counts](../../experiments/results/veto.json)
+can be checked with `python -B -m experiments.owner_replay.veto`.
+Keep the current Chat default.
+
 Next, learn whether an observation is asserted, reported, denied
 or hypothetical independently of its argument structure. Test a
 speaker change with the words and amount held constant. A

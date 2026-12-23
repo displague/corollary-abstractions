@@ -11,6 +11,23 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A good dictionary can be unreachable
+
+The [speaker and item trial](adr/0124-item-histories.md) located
+the user's verb in just 20 of 64 proposals. Given its location,
+the external dictionary got the sign of 62 right with two missing.
+Shuffling that dictionary left the full candidate transcripts
+unchanged. Supplying the opening speech acts helped more than
+supplying all four noun-frame addresses and the property.
+
+## December 23, 2026 UTC — A correct test total can hide a new false belief
+
+[Two memory changes](adr/0125-optional-container.md) left 11/16
+scripts complete but admitted a denial as a new observation.
+When two records collided, retaining both turned four correct and
+four wrong answers into eight abstentions. Count missed, unearned
+and wrongly attributed answers and inspect state transitions separately.
+
 ## December 23, 2026 UTC — A useful grammatical link with a spelling shortcut
 
 The [two-position reader](adr/0121-counted.md) kept 30 counted nouns
