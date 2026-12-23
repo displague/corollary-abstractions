@@ -1,0 +1,266 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "We just loaded the kiln with 4 jugs belonging to Dorren.",
+      "I love the way that green glaze turned out.",
+      "There are 6 bowls from Nelvi in the kiln.",
+      "Nelvi also has 3 jugs in the kiln."
+    ],
+    "present": "How many of Nelvi's bowls are in the kiln right now?",
+    "absent": "How many of Dorren's bowls are in the kiln right now?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "I counted 7 pears for Seldo in the basket.",
+      "Cavri's share of the lemons in the basket is 2.",
+      "That wind has finally died down.",
+      "Of the lemons in the basket, 5 belong to Seldo."
+    ],
+    "present": "What's the count for Cavri's lemons in the basket?",
+    "absent": "What's the count for Cavri's pears in the basket?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "Pavloi packed 5 banners and they're still in the van.",
+      "The van has 7 flags belonging to Ursem.",
+      "Pavloi left 2 flags in the van too.",
+      "I'm looking forward to the parade."
+    ],
+    "present": "How many banners does Pavloi have in the van?",
+    "absent": "How many banners does Ursem have in the van?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "The display looks lovely with that new lighting.",
+      "Kovan has 6 brooches in the display just now.",
+      "Those 8 rings in the display are Kovan's.",
+      "There are 3 of Breli's brooches in the display."
+    ],
+    "present": "Can you tell me how many brooches Breli has in the display today?",
+    "absent": "Can you tell me how many rings Breli has in the display today?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "For the lab inventory, I've got Tavren down for 8 swabs.",
+      "Tavren's samples in the lab include 5 slides.",
+      "The new labels are much easier to read.",
+      "I'm seeing 9 swabs for Veska in the lab."
+    ],
+    "present": "In the lab, how many slides are Tavren's?",
+    "absent": "In the lab, how many slides are Veska's?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "Esmik has 6 scarves at the stall today.",
+      "Lunai's stock at the stall includes 4 scarves.",
+      "There's a lovely breeze this morning.",
+      "I've just checked the stall and Lunai has 7 hats."
+    ],
+    "present": "At the stall today, what number of scarves does Esmik have?",
+    "absent": "At the stall today, what number of hats does Esmik have?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "Sorry for the delay, I had to take a call.",
+      "Waiting at the depot for Ardeli are 3 letters.",
+      "Zoven has 6 letters waiting at the depot.",
+      "The depot is holding 2 parcels for Ardeli."
+    ],
+    "present": "How many parcels are waiting for Ardeli at the depot?",
+    "absent": "How many parcels are waiting for Zoven at the depot?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "Ravika's collection in the gallery includes 5 prints.",
+      "I quite like the old monochrome style.",
+      "Hanging in the gallery are 4 posters by Kelnu.",
+      "The gallery has another 2 posters by Ravika."
+    ],
+    "present": "Do you know how many posters by Kelnu are in the gallery?",
+    "absent": "Do you know how many prints by Kelnu are in the gallery?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "As of this morning, 4 of Mireth's bicycles are in the garage.",
+      "As for scooters, Osven has 3 in the garage.",
+      "Mireth has 2 scooters in the garage as well.",
+      "It's so nice to have dry weather again."
+    ],
+    "present": "What is the current tally of bicycles for Mireth in the garage?",
+    "absent": "What is the current tally of bicycles for Osven in the garage?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "Farnel is baking 9 rolls in the oven.",
+      "Farnel also has 7 pasties in the oven.",
+      "Deyra's batch of 5 pasties is in the oven now.",
+      "The smell is making me hungry."
+    ],
+    "present": "How many of Deyra's pasties are baking in the oven?",
+    "absent": "How many of Deyra's rolls are baking in the oven?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "The nursery is caring for 8 cuttings from Nasko.",
+      "Liorin has 5 seedlings growing at the nursery.",
+      "Have you noticed how early it gets light lately?",
+      "I see 7 cuttings for Liorin in the nursery as well."
+    ],
+    "present": "How many seedlings does Liorin currently have at the nursery?",
+    "absent": "How many seedlings does Nasko currently have at the nursery?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "The latch has stopped squeaking at last.",
+      "Vosel keeps 2 spades in the shed.",
+      "I can see 4 spades marked with Temra's name in the shed.",
+      "I checked the shed and found 3 rakes marked for Vosel."
+    ],
+    "present": "What count do we have for Temra's spades in the shed?",
+    "absent": "What count do we have for Temra's rakes in the shed?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "For masks at the theater, Irula's allowance is 3.",
+      "The theater permits Calven to bring at most 8 masks.",
+      "Rehearsal was quite a laugh.",
+      "Calven can bring no more than 4 puppets to the theater."
+    ],
+    "present": "How many puppets is Calven allowed to bring to the theater at most?",
+    "absent": "How many puppets is Irula allowed to bring to the theater at most?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "Orlith can keep up to 5 kayaks at the marina.",
+      "I hear the weather is clearing up.",
+      "Besin's marina permit covers a maximum of 3 canoes.",
+      "At the marina the limit for Besin is 7 kayaks."
+    ],
+    "present": "What is the greatest number of kayaks Orlith can keep at the marina?",
+    "absent": "What is the greatest number of canoes Orlith can keep at the marina?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "The chess club is starting up again in May.",
+      "The library lets Jasri borrow at most 6 comics at a time.",
+      "The borrowing limit on albums at the library is 3 for Jasri.",
+      "Evlon's library card allows up to 8 comics at once."
+    ],
+    "present": "What's the library limit on albums for Jasri?",
+    "absent": "What's the library limit on albums for Evlon?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "Tirel has room for at most 4 vases in the cabinet.",
+      "Sovra's space in the cabinet fits a maximum of 7 vases.",
+      "The brass handles polished up beautifully.",
+      "For platters, Tirel's section of the cabinet tops out at 3."
+    ],
+    "present": "How many vases will fit in Sovra's space in the cabinet at most?",
+    "absent": "How many platters will fit in Sovra's space in the cabinet at most?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "Pelinor may keep up to 5 donkeys at the stable.",
+      "The stable sets a ceiling of 2 ponies for Aldreth.",
+      "There's a new foal on the way.",
+      "The most donkeys Aldreth is allowed at the stable is 4."
+    ],
+    "present": "At the stable, what's the maximum number of ponies permitted for Aldreth?",
+    "absent": "At the stable, what's the maximum number of ponies permitted for Pelinor?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "Quorin's rental agreement allows as many as 8 cymbals in the studio.",
+      "Quorin is limited to 6 drums in the studio.",
+      "The new song has been stuck in my head all day.",
+      "Nirvae's studio agreement puts the upper limit at 3 drums."
+    ],
+    "present": "What limit does the agreement set on drums for Nirvae in the studio?",
+    "absent": "What limit does the agreement set on cymbals for Nirvae in the studio?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "Bronel's booth quota for frames is 9.",
+      "These wooden carvings look amazing.",
+      "A maximum of 2 mirrors is allowed for Yavri at the booth.",
+      "Bronel has a limit of 5 mirrors at the booth."
+    ],
+    "present": "What is Bronel's quota for frames at the booth?",
+    "absent": "What is Yavri's quota for frames at the booth?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "I'm glad we're back on schedule.",
+      "The festival rules cap Averek's entries at 4 gliders.",
+      "For kites, the festival allows Talmi a maximum of 6.",
+      "Averek can enter at most 3 kites in the festival."
+    ],
+    "present": "What cap does the festival set on kites for Talmi?",
+    "absent": "What cap does the festival set on gliders for Talmi?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "The campsite allows Lethan up to 6 hammocks.",
+      "Under the campsite rules, Ondra may put up at most 4 hammocks.",
+      "Ondra's campsite permit sets a maximum of 3 tents.",
+      "The stars were brilliant last night."
+    ],
+    "present": "What is the largest number of tents Ondra may put up at the campsite?",
+    "absent": "What is the largest number of tents Lethan may put up at the campsite?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "Mavsa can take no more than 5 suitcases on the coach.",
+      "The booking confirmation finally came through.",
+      "The coach operator gives Revik a baggage allowance of 2 suitcases.",
+      "Mavsa is allowed up to 3 backpacks on the coach."
+    ],
+    "present": "What's Revik's allowance for suitcases on the coach?",
+    "absent": "What's Revik's allowance for backpacks on the coach?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "The workshop allows Vesrin to bring up to 7 canvases.",
+      "Vesrin is allowed a maximum of 3 easels at the workshop.",
+      "I'm trying watercolors for a change.",
+      "As for Holva, the workshop limit is 2 easels."
+    ],
+    "present": "What's the workshop limit on canvases for Vesrin?",
+    "absent": "What's the workshop limit on canvases for Holva?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "The wardrobe has space for at most 8 wigs assigned to Drenko.",
+      "For Kalri the wardrobe can accommodate a maximum of 5 robes.",
+      "Drenko has room for no more than 4 robes in the wardrobe.",
+      "I wish velvet were easier to clean."
+    ],
+    "present": "What's the maximum number of robes the wardrobe can hold for Kalri?",
+    "absent": "What's the maximum number of wigs the wardrobe can hold for Kalri?"
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "Delvi has 4 portraits in her album at the moment.",
+      "The new darkroom smells like vinegar.",
+      "Ruvik's album has room for 9 portraits at most.",
+      "There's space for a maximum of 7 portraits in Delvi's album.",
+      "Ruvik has put 5 portraits in his album so far."
+    ],
+    "a": "How many portraits are in Delvi's album now?",
+    "b": "What's the most portraits Delvi's album can hold?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "The cycle club has a van for each driver.",
+      "There are 3 bicycles in Norva's van right now.",
+      "Only 5 bicycles will fit in Kesrin's van.",
+      "Fog has closed the coastal road.",
+      "Norva's van tops out at 8 bicycles."
+    ],
+    "a": "What's the upper limit on bicycles for Norva's van?",
+    "b": "What's the actual number of bicycles aboard Norva's van?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "I'm voting at a local film festival.",
+      "I can put no more than 6 shorts on my ballot.",
+      "On Bretli's ballot there are already 5 shorts.",
+      "The theater has excellent popcorn.",
+      "I've got 2 shorts on my ballot so far."
+    ],
+    "a": "How many shorts am I allowed to put on my ballot altogether?",
+    "b": "How many shorts are on my ballot as it stands?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "At the lake, Zovren's cabin sleeps a maximum of 9 guests.",
+      "Right now 7 guests are staying in Amselvi's cabin.",
+      "The ferry is out of service until Friday.",
+      "Zovren's cabin is currently home to 4 guests."
+    ],
+    "a": "How many guests are staying in Zovren's cabin?",
+    "b": "At full occupancy, how many guests can Zovren's cabin sleep?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "There's a limit of 8 jobs in Fenlo's queue.",
+      "Varshu has 5 jobs waiting in her queue.",
+      "Fenlo's queue currently lists 3 jobs.",
+      "The network seems much faster today.",
+      "Varshu's queue accepts at most 6 jobs."
+    ],
+    "a": "What's the current tally of jobs in Varshu's queue?",
+    "b": "How many jobs does Varshu's queue allow in total?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "The opening band just arrived.",
+      "Jenvik can mount no more than 7 pedals on his board.",
+      "Olsaen's board has a capacity of 5 pedals.",
+      "The drummer forgot the set list.",
+      "At the moment, 2 pedals are mounted on Olsaen's board.",
+      "Jenvik has 4 pedals on his board."
+    ],
+    "a": "How many pedals can Olsaen's board accommodate at most?",
+    "b": "How many pedals does Olsaen actually have on the board?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "By the rules of this game, Brinza can have up to 6 cards in hand.",
+      "The cards in Brinza's hand number 3 at present.",
+      "An old jazz record is playing in the background.",
+      "Meklan holds 4 cards in hand right now."
+    ],
+    "a": "What's the maximum number of cards allowed in Brinza's hand?",
+    "b": "How many cards is Brinza holding in hand right now?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "My aquarium has 5 snails living in it.",
+      "There's a thunderstorm rolling in.",
+      "The club set a ceiling of 8 snails for my aquarium.",
+      "I've also got 3 plants in my aquarium.",
+      "Veldra's aquarium is home to 4 snails."
+    ],
+    "a": "What's the count of snails in my aquarium today?",
+    "b": "What's my aquarium's limit for snails?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "At the fair, Gesla's lanyard has 6 badges on it.",
+      "The raffle has been postponed.",
+      "On Tovren's lanyard there are 3 ribbons.",
+      "Gesla also has 2 ribbons on her lanyard."
+    ],
+    "a": "How many badges are on Tovren's lanyard right now?",
+    "b": "How many badges are on Gesla's lanyard right now?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "A pass for the music weekend covers different events.",
+      "Almori's pass admits her to a maximum of 4 workshops.",
+      "Druven's pass has a cap of 7 recitals.",
+      "The park has a lovely view of the bay.",
+      "Druven's pass is good for up to 3 workshops."
+    ],
+    "a": "How many workshops does Almori's pass cover at most?",
+    "b": "How many recitals does Almori's pass cover at most?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "The posted limit for Kelshi's pen is 5 rabbits.",
+      "Worlen's pen is approved for up to 8 ducks.",
+      "The farmer's market opens early on weekends.",
+      "No more than 3 ducks are permitted in Kelshi's pen."
+    ],
+    "a": "What's the limit on rabbits for Kelshi's pen?",
+    "b": "What's the limit on rabbits for Worlen's pen?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "Packing for the trail, I have 3 maps in my pack.",
+      "Reska's pack contains 2 compasses.",
+      "My boots are still muddy from yesterday.",
+      "Reska has 5 maps in her pack too."
+    ],
+    "a": "How many maps am I carrying in my pack?",
+    "b": "How many compasses am I carrying in my pack?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "I have the rules for my display panel.",
+      "I can pin up to 6 prints on my panel.",
+      "Solvir's panel is allowed a maximum of 3 posters.",
+      "There's a new coffee shop across the street.",
+      "The limit for prints on Solvir's panel is 8."
+    ],
+    "a": "What's the most posters my panel is allowed to display?",
+    "b": "What's the most prints my panel is allowed to display?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "Tilven has 2 robes in a locker at the pool.",
+      "In that same locker, Tilven keeps 5 towels.",
+      "The diving competition is on Sunday.",
+      "Pavri's locker currently contains 4 robes."
+    ],
+    "a": "How many towels does Tilven have in the locker?",
+    "b": "How many towels does Pavri have in the locker?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "According to the studio calendar, Nemru has 7 lessons booked this week.",
+      "Voshin's calendar shows 3 concerts this week.",
+      "The piano needs tuning again.",
+      "This week Voshin also has 4 lessons on the calendar."
+    ],
+    "a": "How many concerts are on Nemru's calendar this week?",
+    "b": "How many lessons are on Nemru's calendar this week?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "The slideshow tool has a few restrictions.",
+      "Clips in Osrik's slideshow are capped at 4.",
+      "There's a ceiling of 9 captions for Maevra's slideshow.",
+      "The rehearsal ended early.",
+      "Osrik's slideshow can contain at most 7 captions."
+    ],
+    "a": "What's the greatest number of clips Maevra can include in the slideshow?",
+    "b": "What's the greatest number of clips Osrik can include in the slideshow?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "The attendance lists are for the same choir rehearsal today.",
+      "At today's rehearsal, the blue list puts 6 sopranos in Niveth's choir.",
+      "The organ bench has a loose leg.",
+      "Garvik's choir has 5 sopranos here today.",
+      "The white list gives today's attendance in Niveth's choir as 8 sopranos."
+    ],
+    "a": "How many sopranos are present in Garvik's choir today?",
+    "b": "How many sopranos are present in Niveth's choir today?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "I have the rental paperwork for my trailer in front of me.",
+      "My contract allows a maximum of 3 trunks in my trailer.",
+      "My trailer is cleared to carry up to 7 suitcases.",
+      "The highway finally reopened.",
+      "The attached rules for that same rental say my trailer is limited to 5 trunks."
+    ],
+    "a": "How many suitcases can I carry in my trailer at most?",
+    "b": "How many trunks can I carry in my trailer at most?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "On the box, Hovri's player has an upper limit of 8 playlists.",
+      "For Linvak's player the maximum is 6 playlists.",
+      "The mail arrived late today.",
+      "The manual for Hovri's player says the limit is 4 playlists."
+    ],
+    "a": "What's the maximum number of playlists for Hovri's player?",
+    "b": "What's the maximum number of playlists for Linvak's player?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "The counts for Emvra's crate were taken at the same time.",
+      "The tally on the clipboard shows 5 pears in Emvra's crate.",
+      "The count of figs in Emvra's crate is 9.",
+      "The delivery truck has a flat tire.",
+      "The tally on the tablet shows 3 pears in Emvra's crate."
+    ],
+    "a": "How many pears are in Emvra's crate?",
+    "b": "How many figs are in Emvra's crate?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "These are the limits on tonight's tasting menu.",
+      "The kitchen sheet allows up to 4 desserts on Dolven's menu.",
+      "The chairs in the dining room were just reupholstered.",
+      "The manager's sheet caps desserts on Dolven's menu at 6.",
+      "There's room for at most 3 starters on Dolven's menu."
+    ],
+    "a": "What's the cap on desserts for Dolven's menu tonight?",
+    "b": "What's the cap on starters for Dolven's menu tonight?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "The library has duplicate inventories for the same afternoon pickup.",
+      "Elzun's cart is carrying 7 novels.",
+      "The desk inventory lists 2 novels on Ralvi's cart.",
+      "The elevator is down for maintenance.",
+      "The floor inventory lists 5 novels on Ralvi's cart."
+    ],
+    "a": "How many novels does Ralvi's cart contain for this pickup?",
+    "b": "How many novels does Elzun's cart contain for this pickup?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "I've got conflicting notes from the laundry about the same basket.",
+      "My paper slip lists 8 socks in my basket.",
+      "There are 4 shirts in my basket.",
+      "The laundromat just changed its hours.",
+      "My digital slip lists 6 socks in my basket."
+    ],
+    "a": "How many shirts are in my basket?",
+    "b": "How many socks are in my basket?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "The spec sheet says Darsin's rover can carry up to 5 cameras.",
+      "The robotics club meets after lunch.",
+      "Yevra's rover has a maximum capacity of 3 cameras.",
+      "The assembly guide puts the maximum for Darsin's rover at 7 cameras.",
+      "Yevra's rover also has space for at most 4 microphones."
+    ],
+    "a": "How many cameras can Yevra's rover carry at most?",
+    "b": "How many cameras can Darsin's rover carry at most?"
+  }
+]
