@@ -24,10 +24,11 @@ of this milestone. Defer new isolated studies.
 
 **First operation wired, milestone open.** [Live replay](adr/0191-grounded-followups.md)
 reached both HTTP paths and the prompt, with four recovered numbers
-on opened histories and zero of 33 fresh. The next changes must
-reach those same clients. Resolve quantity references, protect
-refusals and move adapter decisions into the library. Python still
-hosts the transports.
+on opened histories and zero of 33 fresh. [Quantity evidence](adr/0192-quantity-references.md)
+added one correct owner switch, with 3/35 new numbers overall,
+no unrestricted successes and two missed disputes. Protect
+refusals and move adapter decisions into the library. Python
+still hosts the transports.
 
 The shared Rust kernel and adjudicator come first. Use
 [the lesson study](adr/0166-lesson-use.md) as the first workload.

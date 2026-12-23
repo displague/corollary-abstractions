@@ -1,0 +1,107 @@
+[
+  [
+    "Exchanging 3 stamps yields 6 tokens.",
+    "A pouch holds 9 stamps and a packet holds 12 stamps.",
+    "Mira owns a pouch and Jonah owns a packet.",
+    "How many tokens could Mira get for the stamps in her pouch?",
+    "And Jonah?",
+    "Mira now has a second pouch just like the first.",
+    "What could Mira get for all her stamps now?"
+  ],
+  [
+    "Pressing 4 apples produces 2 cups.",
+    "A basket holds 12 apples and a box holds 16 apples.",
+    "Nadia has a basket and Victor has a box.",
+    "How many cups of juice could Nadia make from her apples?",
+    "How about Victor?",
+    "If Nadia gives away 4 of her apples, how many cups could she make?"
+  ],
+  [
+    "Trading 5 shells earns 15 credits.",
+    "A sleeve contains 10 shells and a satchel contains 20 shells.",
+    "Callum carries a sleeve and Rosa carries a satchel.",
+    "How many credits can Callum earn by trading the contents of his sleeve?",
+    "And Rosa?",
+    "Rosa trades half of the shells in her satchel.",
+    "How many shells are left in Rosa's satchel?"
+  ],
+  [
+    "Baking 2 trays produces 10 rolls.",
+    "A rack holds 6 trays and a trolley holds 8 trays.",
+    "Bruno uses a rack full of trays and Ivy uses a trolley full of trays.",
+    "How many rolls can Bruno bake using his trays?",
+    "What about Ivy?",
+    "Bruno adds 2 more trays to his supply.",
+    "How many rolls could Bruno bake from his new total of trays?"
+  ],
+  [
+    "Processing 3 bundles yields 12 sheets.",
+    "A stack contains 6 bundles and a pile contains 9 bundles.",
+    "Lina has a stack and Oscar has a pile.",
+    "How many sheets could Lina make from her bundles?",
+    "And Oscar?",
+    "Two equally credible reports disagree with each other about the container Lina has, one saying it is a stack and the other saying it is a pile.",
+    "How many sheets can Lina make from the reported container?",
+    "It turns out the report saying she has a pile is the accurate one.",
+    "How many sheets can Lina make now?"
+  ],
+  [
+    "Exchanging 6 tickets earns 2 prizes.",
+    "A roll contains 18 tickets and a strip contains 24 tickets.",
+    "Tessa has a roll and Malik has a strip.",
+    "How many prizes can Tessa obtain by exchanging her tickets?",
+    "And Malik?",
+    "Suppose Malik had double his actual ticket supply.",
+    "How many prizes could he obtain in that scenario?",
+    "How many prizes could he actually obtain with his own tickets?"
+  ],
+  [
+    "Harper has 19 beads and Devin has 7 beads.",
+    "Someone gave Harper 5 more beads.",
+    "How many beads does Harper have now?",
+    "Harper passed 4 beads to Devin.",
+    "How many beads does Devin have now?",
+    "How many beads do they have together?"
+  ],
+  [
+    "Nico has 14 marbles and Abril has 8 marbles.",
+    "If Abril were to take 3 marbles from Nico, how many would Abril then have?",
+    "How many marbles does Abril actually have?",
+    "Nico instead really gives Abril 2 marbles.",
+    "How many marbles does Nico have now?",
+    "And Abril?"
+  ],
+  [
+    "Eli and Suri share a pencil case, but their pencils are kept separate inside it.",
+    "One account says Eli owns 9 pencils and Suri owns 5.",
+    "Another account, which seems just as credible, says Eli owns 5 pencils and Suri owns 9. I'm unsure which is right.",
+    "How many pencils belong to Eli?",
+    "The second account is accurate.",
+    "How many pencils belong to Eli?",
+    "What about Suri?"
+  ],
+  [
+    "Pavel originally bought 25 tiles for a repair.",
+    "The receipt only lists the tiles he bought, not his current supply.",
+    "He lent some of them to Farah, but I never learned the amount.",
+    "How many tiles does he still have?",
+    "Farah has all 6 tiles that Pavel loaned her.",
+    "How many of those original tiles does Pavel still have?"
+  ],
+  [
+    "It was reported that Maya put 17 oranges into the cupboard and Lucas put 13 there.",
+    "How many oranges did they put in the cupboard together?",
+    "I checked the report: Maya actually put in 12 oranges. The number for Lucas is accurate.",
+    "What's the correct combined number?",
+    "Lucas removes 3 of the oranges he contributed.",
+    "How many of Lucas's oranges are still in the cupboard?"
+  ],
+  [
+    "There are 21 mugs in the staff room.",
+    "A note says Alia owns 8 of them and the remaining mugs belong to Rowan.",
+    "How many belong to Rowan?",
+    "If the staff room were to acquire 4 more mugs belonging to Alia, what would Alia's count be?",
+    "None have actually been added.",
+    "How many mugs does Alia own in the staff room now?"
+  ]
+]

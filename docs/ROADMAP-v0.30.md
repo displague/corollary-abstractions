@@ -304,3 +304,9 @@ recovered 4/32 opened numbers and missed all 33 new ones. Resolve
 unit references in the same session, revisit unsupported links,
 and move the remaining Python adapter decisions into Rust. Require
 fresh conversation successes before extending the claim.
+
+
+**One fresh owner switch.** [Quantity references](adr/0192-quantity-references.md)
+recovered two opened pairs, 3/19 fresh parallel answers and
+0/16 unrestricted. Keep the failed source dispute and the
+unanswered corrections in the next live comparison.

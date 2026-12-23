@@ -8284,3 +8284,10 @@ controls. [All 244 replies](live_session/followup.json) matched
 both HTTP paths including evidence. CLI matched 138 visibly
 and 244 before fallback. Earlier Python skills retain the runner
 and batch conversions. No win, no new fit and no retirement.
+
+
+[Quantity evidence](../docs/adr/0192-quantity-references.md) kept
+16 earlier numbers, added four opened and three fresh answers,
+and got neither fresh dispute. [All 325 turns](live_session/references.json)
+matched on both HTTP paths. Only 187 visibly matched on the CLI.
+Zero of sixteen fresh unrestricted numbers reached the user.

@@ -31,8 +31,10 @@ And Omar?
 ```
 
 The answers are six and nine, conditional on the stated assignments.
-This example was used for development. On the next unseen set the
-system missed all 33 numbers. Use `reset` to switch back to an older
+This example was used for development. After missing all 33 numbers
+on a new test, the [next reader](docs/adr/0192-quantity-references.md)
+answered 3/35 on another fresh set, including a complete owner
+switch. It still missed both disputes. Use `reset` to return to an older
 skill or after 12 turns. Run `python scripts/serve_chat.py` and
 select `corollary/ordinary` when advertised for the same native
 reasoning on Chat Completions or Responses. HTTP reports a refusal

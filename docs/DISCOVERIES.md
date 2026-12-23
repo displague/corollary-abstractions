@@ -3818,3 +3818,10 @@ reached the user. Asking how many scarves Rosa could make from
 her skeins repeated the input unit, which triggered the same
 interruption as a disputed assignment. Preserve the distinction
 between repeating a unit and changing the source of a quantity.
+
+
+A [counterfactual on the same inputs](adr/0192-quantity-references.md)
+removed the case or possessive relation from the grammar corpus.
+Lina's answer and Oscar's follow-up both disappeared. Removing
+punctuation annotations kept both. The explicit calculation
+without a repeated input unit survived all three edits.

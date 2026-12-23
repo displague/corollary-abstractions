@@ -181,3 +181,15 @@ checks passed. The targeted 42 Python modules including actual
 service tests passed 388 cases in 144.966 s. No full release run.
 A full transcript now requires reset even after only deferrals.
 The CLI still hosts old skills. No model retirement.
+
+
+[Quantity evidence](adr/0192-quantity-references.md) at `c2a77d3`
+added no Python. Recount 3.968 s, runtime 205 / 65,404, research
+577 / 87,139, tests 461 / 97,235, other 163 / 88,880 and exclusive
+archive zero. Total 1,406 / 338,658. Rust 77 / 21,680 plus 41
+test lines for the subsequent masked-corpus check. Build 8.563 s,
+ordinary qualification 1.560 s, 217 Rust tests 10.965 s, all ten
+enabled corpus tests 1.33 s including the control, five native
+checks passed, 388 focused Python tests passed in 170.609 s.
+Same support matrix. New numerical coverage 3/35, no numerical
+regression on the previous 244 turns. No full-gate credit.

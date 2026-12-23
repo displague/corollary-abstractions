@@ -399,3 +399,44 @@ fn distinguish_quantity_references_from_new_premises() {
         assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{q}");
     }
 }
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
+    use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v2.tsv")).unwrap();
+    // Only this test constructs alternative corpora. No edits to the archive.
+    // Keep forms, tags, heads and sentence boundaries, mask one relation.
+    for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
+        let masked = original.replace(&format!("\t{relation}\t"), "\tdep\t");
+        assert_ne!(masked, original);
+        let test_pin = CorpusPin {
+            source: "counterfactual",
+            bytes: masked.len(),
+            fnv1a64: fingerprint(masked.as_bytes()),
+        };
+        let resources = Resources::from_pinned_conllu(test_pin, &masked).unwrap();
+        let mut s = Session::new(&resources, &lexicon);
+        introduce(
+            &mut s,
+            "Processing 3 bundles yields 12 sheets.",
+            "A stack contains 6 bundles and a pile contains 9 bundles.",
+            "Lina has a stack and Oscar has a pile.",
+        );
+        let opened = s
+            .reply("How many sheets could Lina make from her bundles?")
+            .unwrap();
+        let changed = s.reply("And Oscar?").unwrap();
+        if retained {
+            answer(&s, &opened, "Lina", "stack", 24);
+            answer(&s, &changed, "Oscar", "pile", 36);
+        } else {
+            assert_ne!(opened.kind, Kind::Answer);
+            assert_ne!(changed.kind, Kind::Answer);
+        }
+        let direct = s.reply("How many sheets could Lina make?").unwrap();
+        answer(&s, &direct, "Lina", "stack", 24);
+    }
+}

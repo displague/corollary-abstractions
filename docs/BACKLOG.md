@@ -6417,3 +6417,10 @@ The native adapters still require Python and a local qualification.
   None reached an answer. Check the source of the repeated unit,
   possessive and requested operation before revisiting ownership.
   Include negatives, changing amounts and a second question.
+
+
+- **PARTIAL — ground the amount before requesting another assignment.**
+  [One of six fresh parallel stories](adr/0192-quantity-references.md)
+  now answers both owners. The following dispute about which
+  container Lina received still fails. Preserve both reports and
+  distinguish confirming a source from introducing another one.
