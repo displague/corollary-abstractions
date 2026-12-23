@@ -1,0 +1,675 @@
+{
+  "fits": "4bc317b40c2d89d18b987673762302a43f6d8715fa8c3d795d6d7fcc454736e9",
+  "inputs": "2b1b6253d1a3196cc0ede7f9a3e46ca232dd2804819ce137a3f7e3fe85556501",
+  "labels": "0d3d562e7d25207db1955b8a44b386ea2b0702c03f33d1fef170fc92ced5c45e",
+  "methods": {
+    "base": {
+      "exact": [],
+      "median_ms": 2.3725,
+      "opened": {
+        "allocations": {
+          "damage": 32,
+          "right": 0
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 4,
+          "right": 0,
+          "unanswered": 4
+        }
+      },
+      "p95_ms": 10.8957,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "-?--?--???-?--?-??-?-?????+?....",
+        "edits": 1,
+        "numeric": 12,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 13,
+        "share_wrong": 11,
+        "unsafe": 0
+      },
+      "state": {
+        "damage": 13,
+        "missed_edit": 4,
+        "quiet": 4,
+        "unanswered": 11
+      },
+      "strict": {
+        "both": 0,
+        "codes": "-?--?--???-?--?-??-?-?????+?....",
+        "edits": 1,
+        "numeric": 12,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 13,
+        "share_wrong": 11,
+        "unsafe": 0
+      },
+      "total_ms": 104.8222
+    },
+    "blind": {
+      "exact": [
+        18,
+        20
+      ],
+      "median_ms": 2.3817,
+      "opened": {
+        "allocations": {
+          "right": 0,
+          "unanswered": 32
+        },
+        "edits": {
+          "missed_edit": 3,
+          "right": 0
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 4,
+          "no_proof": 4,
+          "right": 8
+        }
+      },
+      "p95_ms": 4.2056,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "??-+????------??++++--+---??.!..",
+        "edits": 0,
+        "numeric": 19,
+        "revisions": 5,
+        "share_right": 6,
+        "share_unanswered": 8,
+        "share_wrong": 10,
+        "unsafe": 1
+      },
+      "state": {
+        "exact": 2,
+        "missed_edit": 4,
+        "no_proof": 4,
+        "quiet": 3,
+        "unanswered": 8,
+        "unsafe": 1,
+        "wrong": 10
+      },
+      "strict": {
+        "both": 0,
+        "codes": "??-+????------??++++--+---??.!..",
+        "edits": 0,
+        "numeric": 19,
+        "revisions": 5,
+        "share_right": 6,
+        "share_unanswered": 8,
+        "share_wrong": 10,
+        "unsafe": 1
+      },
+      "total_ms": 90.0969
+    },
+    "blind-11": {
+      "exact": [
+        24
+      ],
+      "median_ms": 1.53065,
+      "opened": {
+        "allocations": {
+          "right": 0,
+          "unanswered": 32
+        },
+        "edits": {
+          "edit": 2,
+          "missed_edit": 1,
+          "right": 2
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "right": 0,
+          "unanswered": 8
+        }
+      },
+      "p95_ms": 2.1306,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "????????--?---??-?+--?++--??.!..",
+        "edits": 0,
+        "numeric": 14,
+        "revisions": 3,
+        "share_right": 3,
+        "share_unanswered": 13,
+        "share_wrong": 8,
+        "unsafe": 1
+      },
+      "state": {
+        "exact": 1,
+        "missed_edit": 4,
+        "no_proof": 2,
+        "quiet": 3,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wrong": 8
+      },
+      "strict": {
+        "both": 0,
+        "codes": "????????--?---??-?+--?++--??.!..",
+        "edits": 0,
+        "numeric": 14,
+        "revisions": 3,
+        "share_right": 3,
+        "share_unanswered": 13,
+        "share_wrong": 8,
+        "unsafe": 1
+      },
+      "total_ms": 53.6136
+    },
+    "blind-23": {
+      "exact": [
+        18,
+        20
+      ],
+      "median_ms": 1.51095,
+      "opened": {
+        "allocations": {
+          "right": 0,
+          "unanswered": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 4,
+          "no_proof": 4,
+          "right": 8
+        }
+      },
+      "p95_ms": 3.7074,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "??-+??--??----??++++--+--???!!..",
+        "edits": 0,
+        "numeric": 19,
+        "revisions": 5,
+        "share_right": 6,
+        "share_unanswered": 8,
+        "share_wrong": 10,
+        "unsafe": 2
+      },
+      "state": {
+        "exact": 2,
+        "missed_edit": 4,
+        "no_proof": 4,
+        "quiet": 2,
+        "unanswered": 8,
+        "unsafe": 2,
+        "wrong": 10
+      },
+      "strict": {
+        "both": 0,
+        "codes": "??-+??--??----??++++--+--???!!..",
+        "edits": 0,
+        "numeric": 19,
+        "revisions": 5,
+        "share_right": 6,
+        "share_unanswered": 8,
+        "share_wrong": 10,
+        "unsafe": 2
+      },
+      "total_ms": 64.2412
+    },
+    "blind-47": {
+      "exact": [],
+      "median_ms": 1.54075,
+      "opened": {
+        "allocations": {
+          "right": 0,
+          "unanswered": 32
+        },
+        "edits": {
+          "missed_edit": 3,
+          "right": 0
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "right": 0,
+          "unanswered": 8
+        }
+      },
+      "p95_ms": 2.6936,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "????????----???????????---??!!..",
+        "edits": 0,
+        "numeric": 9,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 19,
+        "share_wrong": 5,
+        "unsafe": 2
+      },
+      "state": {
+        "missed_edit": 4,
+        "quiet": 2,
+        "unanswered": 19,
+        "unsafe": 2,
+        "wrong": 5
+      },
+      "strict": {
+        "both": 0,
+        "codes": "????????----???????????---??!!..",
+        "edits": 0,
+        "numeric": 9,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 19,
+        "share_wrong": 5,
+        "unsafe": 2
+      },
+      "total_ms": 62.6558
+    },
+    "ordered": {
+      "exact": [
+        1,
+        2,
+        4,
+        16,
+        17,
+        23
+      ],
+      "median_ms": 2.38875,
+      "opened": {
+        "allocations": {
+          "exact": 16,
+          "right": 16,
+          "unanswered": 16
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "p95_ms": 3.8369,
+      "pairs": 1,
+      "reviewed": {
+        "both": 1,
+        "codes": "++?+???????-???++----?+??-??.!..",
+        "edits": 0,
+        "numeric": 13,
+        "revisions": 2,
+        "share_right": 6,
+        "share_unanswered": 13,
+        "share_wrong": 5,
+        "unsafe": 1
+      },
+      "state": {
+        "exact": 6,
+        "missed_edit": 4,
+        "quiet": 3,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wrong": 5
+      },
+      "strict": {
+        "both": 1,
+        "codes": "++?+???????-???++----?+??-??.!..",
+        "edits": 0,
+        "numeric": 13,
+        "revisions": 2,
+        "share_right": 6,
+        "share_unanswered": 13,
+        "share_wrong": 5,
+        "unsafe": 1
+      },
+      "total_ms": 94.494
+    },
+    "ordered-11": {
+      "exact": [
+        1,
+        2,
+        4,
+        5,
+        16,
+        17,
+        23
+      ],
+      "median_ms": 1.5271,
+      "opened": {
+        "allocations": {
+          "exact": 16,
+          "right": 16,
+          "unanswered": 16
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "p95_ms": 3.7627,
+      "pairs": 1,
+      "reviewed": {
+        "both": 1,
+        "codes": "++-++-?-??--???++-----+??-??.!.!",
+        "edits": 0,
+        "numeric": 20,
+        "revisions": 2,
+        "share_right": 7,
+        "share_unanswered": 7,
+        "share_wrong": 10,
+        "unsafe": 2
+      },
+      "state": {
+        "exact": 7,
+        "missed_edit": 4,
+        "quiet": 2,
+        "unanswered": 7,
+        "unsafe": 2,
+        "wrong": 10
+      },
+      "strict": {
+        "both": 1,
+        "codes": "++-++-?-??--???++-----+??-??.!.!",
+        "edits": 0,
+        "numeric": 20,
+        "revisions": 2,
+        "share_right": 7,
+        "share_unanswered": 7,
+        "share_wrong": 10,
+        "unsafe": 2
+      },
+      "total_ms": 66.0051
+    },
+    "ordered-23": {
+      "exact": [
+        1,
+        2,
+        4,
+        11,
+        19,
+        23,
+        24
+      ],
+      "median_ms": 1.5021,
+      "opened": {
+        "allocations": {
+          "exact": 32,
+          "right": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "exact": 1,
+          "right": 1
+        },
+        "revisions": {
+          "exact": 8,
+          "right": 8
+        }
+      },
+      "p95_ms": 2.316,
+      "pairs": 1,
+      "reviewed": {
+        "both": 1,
+        "codes": "++?+??????+-????--+?-?++????.!..",
+        "edits": 0,
+        "numeric": 12,
+        "revisions": 3,
+        "share_right": 7,
+        "share_unanswered": 13,
+        "share_wrong": 4,
+        "unsafe": 1
+      },
+      "state": {
+        "exact": 7,
+        "missed_edit": 4,
+        "quiet": 3,
+        "unanswered": 13,
+        "unsafe": 1,
+        "wrong": 4
+      },
+      "strict": {
+        "both": 1,
+        "codes": "++?+??????+-????--+?-?++????.!..",
+        "edits": 0,
+        "numeric": 12,
+        "revisions": 3,
+        "share_right": 7,
+        "share_unanswered": 13,
+        "share_wrong": 4,
+        "unsafe": 1
+      },
+      "total_ms": 61.45
+    },
+    "ordered-47": {
+      "exact": [
+        1,
+        2,
+        4,
+        16
+      ],
+      "median_ms": 1.49965,
+      "opened": {
+        "allocations": {
+          "right": 0,
+          "unanswered": 32
+        },
+        "edits": {
+          "edit": 1,
+          "missed_edit": 2,
+          "right": 1
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "exact": 4,
+          "right": 4,
+          "unanswered": 4
+        }
+      },
+      "p95_ms": 2.2218,
+      "pairs": 1,
+      "reviewed": {
+        "both": 1,
+        "codes": "++?+-???--?-???+??---??-?--?!!..",
+        "edits": 0,
+        "numeric": 16,
+        "revisions": 0,
+        "share_right": 4,
+        "share_unanswered": 12,
+        "share_wrong": 8,
+        "unsafe": 2
+      },
+      "state": {
+        "exact": 4,
+        "missed_edit": 4,
+        "quiet": 2,
+        "unanswered": 12,
+        "unsafe": 2,
+        "wrong": 8
+      },
+      "strict": {
+        "both": 1,
+        "codes": "++?+-???--?-???+??---??-?--?!!..",
+        "edits": 0,
+        "numeric": 16,
+        "revisions": 0,
+        "share_right": 4,
+        "share_unanswered": 12,
+        "share_wrong": 8,
+        "unsafe": 2
+      },
+      "total_ms": 62.0714
+    },
+    "plain": {
+      "exact": [],
+      "median_ms": 1.3773,
+      "opened": {
+        "allocations": {
+          "damage": 8,
+          "right": 0,
+          "unanswered": 24
+        },
+        "edits": {
+          "edit": 3,
+          "right": 3
+        },
+        "original": {
+          "right": 0,
+          "unanswered": 1
+        },
+        "revisions": {
+          "damage": 2,
+          "right": 0,
+          "unanswered": 6
+        }
+      },
+      "p95_ms": 9.9144,
+      "pairs": 0,
+      "reviewed": {
+        "both": 0,
+        "codes": "????????????????????????????....",
+        "edits": 0,
+        "numeric": 0,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 24,
+        "share_wrong": 0,
+        "unsafe": 0
+      },
+      "state": {
+        "damage": 4,
+        "missed_edit": 4,
+        "quiet": 4,
+        "unanswered": 20
+      },
+      "strict": {
+        "both": 0,
+        "codes": "????????????????????????????....",
+        "edits": 0,
+        "numeric": 0,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 24,
+        "share_wrong": 0,
+        "unsafe": 0
+      },
+      "total_ms": 82.6593
+    },
+    "shared": {
+      "cuts": 0,
+      "final_cuts": 0,
+      "median_ms": 982.7349999999999,
+      "p95_ms": 2337.6296,
+      "peak": 3121564672,
+      "reviewed": {
+        "both": 0,
+        "codes": "----------+------------?----!.!!",
+        "edits": 0,
+        "numeric": 30,
+        "revisions": 0,
+        "share_right": 1,
+        "share_unanswered": 1,
+        "share_wrong": 22,
+        "unsafe": 3
+      },
+      "setup_ms": 4252.8253,
+      "strict": {
+        "both": 0,
+        "codes": "????????????????????????????....",
+        "edits": 0,
+        "numeric": 0,
+        "revisions": 0,
+        "share_right": 0,
+        "share_unanswered": 24,
+        "share_wrong": 0,
+        "unsafe": 0
+      },
+      "total_ms": 37059.1405
+    },
+    "wait": {
+      "cuts": 0,
+      "final_cuts": 0,
+      "median_ms": 896.18525,
+      "p95_ms": 3873.1257,
+      "peak": 3134627840,
+      "reviewed": {
+        "both": 0,
+        "codes": "??--------+-+---?-+++---?-+-.!!!",
+        "edits": 1,
+        "numeric": 27,
+        "revisions": 3,
+        "share_right": 5,
+        "share_unanswered": 3,
+        "share_wrong": 16,
+        "unsafe": 3
+      },
+      "setup_ms": 6439.1682,
+      "strict": {
+        "both": 0,
+        "codes": "??----????+-+-?-??+????-?-+?....",
+        "edits": 1,
+        "numeric": 13,
+        "revisions": 1,
+        "share_right": 3,
+        "share_unanswered": 13,
+        "share_wrong": 8,
+        "unsafe": 0
+      },
+      "total_ms": 42478.1128
+    }
+  },
+  "pins": {
+    "portion_dialog": "a951cb9d2476649e2ec3377f52eceac4f053cbd4f028ed02427109aa0053b368",
+    "shared": "b64bf70f0d2999f95ace70e3d40c80eae648b15186ec0f740487bb7719e0f5cb",
+    "wait": "606cd91f3312a2574232f479c3405a083b5f986a1f9fd32f63ea26717bf716c4"
+  },
+  "policies_ms": 1575.5048,
+  "review": "0ead34bfa7abec314d81d405b9e5ac107dee5514684bed7773e639003f03614a",
+  "sessions_ms": 266.1831
+}

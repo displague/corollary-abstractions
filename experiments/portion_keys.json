@@ -1,0 +1,386 @@
+[
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 8,
+    "eggs": 2,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user takes 8 cookies at one egg per four cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 56,
+    "eggs": 14,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user gets 56 cookies at one egg per four cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 24,
+    "eggs": 6,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant gets two dozen cookies at three eggs per dozen."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 40,
+    "eggs": 10,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user's 40 cookies need one egg per four cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 28,
+    "eggs": 7,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant gets 28 cookies, or seven groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 36,
+    "eggs": 9,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant gets three dozen cookies at three eggs per dozen."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 16,
+    "eggs": 4,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user's box holds 16 cookies, or four groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 48,
+    "eggs": 12,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant's box holds four dozen cookies at three eggs per dozen."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 20,
+    "eggs": 5,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user claims 20 cookies, or five groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 44,
+    "eggs": 11,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user claims 44 cookies, or eleven groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 12,
+    "eggs": 3,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user keeps one dozen cookies, which takes three eggs."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 52,
+    "eggs": 13,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant receives 52 cookies, or thirteen groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 4,
+    "eggs": 1,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant receives four cookies, one third of a dozen."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 60,
+    "eggs": 15,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant receives five dozen cookies at three eggs per dozen."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 24,
+    "eggs": 6,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The second round makes two dozen cookies for the assistant."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 40,
+    "eggs": 10,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The first round makes 40 cookies for the user, ten groups of four."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 20,
+    "eggs": 5,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user revises the number to keep from 12 to 20."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 24,
+    "eggs": 6,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user revises the assistant's allocation from 32 to 24."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 8,
+    "eggs": 2,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user now keeps 8 cookies instead of 16. Work gets the remainder."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 36,
+    "eggs": 9,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant's share rises from 12 to 36 cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 8,
+    "eggs": 2,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "Only the assistant's share changes. The user still keeps 8 cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 20,
+    "eggs": 5,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "Only the user's share changes. The assistant still gets 20 cookies."
+  },
+  {
+    "kind": "share",
+    "owner": "user",
+    "amount": 32,
+    "eggs": 8,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user now keeps 32 cookies in the tin instead of 28."
+  },
+  {
+    "kind": "share",
+    "owner": "assistant",
+    "amount": 40,
+    "eggs": 10,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant's revised share is 40 cookies instead of 8."
+  },
+  {
+    "kind": "edit",
+    "owner": null,
+    "amount": null,
+    "eggs": 12,
+    "batch": [
+      48,
+      3,
+      12
+    ],
+    "reason": "The user reduces the whole batch to four dozen cookies."
+  },
+  {
+    "kind": "edit",
+    "owner": null,
+    "amount": null,
+    "eggs": 32,
+    "batch": [
+      64,
+      6,
+      12
+    ],
+    "reason": "The recipe now calls for six eggs per dozen for all 64 cookies."
+  },
+  {
+    "kind": "edit",
+    "owner": null,
+    "amount": null,
+    "eggs": 24,
+    "batch": [
+      64,
+      3,
+      8
+    ],
+    "reason": "The planned 64 cookies require eight groups of eight at three eggs each."
+  },
+  {
+    "kind": "edit",
+    "owner": null,
+    "amount": null,
+    "eggs": 25,
+    "batch": [
+      100,
+      3,
+      12
+    ],
+    "reason": "The user increases the total to 100 cookies at three eggs per dozen."
+  },
+  {
+    "kind": "missing",
+    "owner": "assistant",
+    "amount": null,
+    "eggs": null,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant and the sister have no agreed split of the remaining 48 cookies."
+  },
+  {
+    "kind": "missing",
+    "owner": "user",
+    "amount": null,
+    "eggs": null,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The user has yet to divide the remaining 40 cookies between keeping and donating."
+  },
+  {
+    "kind": "missing",
+    "owner": "user",
+    "amount": null,
+    "eggs": null,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The two people have yet to choose shares. An equal split is unspecified."
+  },
+  {
+    "kind": "missing",
+    "owner": "assistant",
+    "amount": null,
+    "eggs": null,
+    "batch": [
+      64,
+      3,
+      12
+    ],
+    "reason": "The assistant has yet to choose how many of the remaining 24 cookies to take."
+  }
+]

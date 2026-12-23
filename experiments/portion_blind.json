@@ -1,0 +1,173 @@
+[
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll take 8 cookies and you can have 56.",
+    "How many eggs go into my share?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "You'll take 8 cookies and I can have 56.",
+    "How many eggs go into my share?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Of those, 24 cookies are for you and 40 are for me.",
+    "How many eggs would I use just for your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Of those, 24 cookies are for you and 40 are for me.",
+    "How many eggs would I use just for my cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Let's split the batch. I'll make 36 cookies for myself and 28 for you.",
+    "How many eggs should I set aside for yours?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Let's split the batch. I'll make 36 cookies for you and 28 for myself.",
+    "How many eggs should I set aside for yours?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I want to box these up separately. The box with 48 cookies is yours. The one with 16 is mine.",
+    "If I mix the dough separately, how many eggs do I need for my box?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I want to box these up separately. The box with 48 cookies is yours. The one with 16 is mine.",
+    "If I mix the dough separately, how many eggs do I need for your box?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Okay, put me down for 20 cookies and you for 44.",
+    "What's the egg count for my part of the batch?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Okay, put you down for 20 cookies and me for 44.",
+    "What's the egg count for my part of the batch?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "You're getting 52 cookies. I'm keeping 12.",
+    "How many eggs would it take to make just the ones I'm keeping?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "You're getting 52 cookies. I'm keeping 12.",
+    "How many eggs would it take to make just the ones you're getting?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Here's the split I had in mind. 4 cookies for you, 60 for me.",
+    "How many eggs do I need to bake your portion?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Here's the split I had in mind. 4 cookies for me, 60 for you.",
+    "How many eggs do I need to bake your portion?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll bake these in two rounds, 40 cookies for me and then 24 for you.",
+    "Can you work out how many eggs I'll need for your round?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll bake these in two rounds, 40 cookies for me and then 24 for you.",
+    "Can you work out how many eggs I'll need for my round?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I was thinking I'd keep 12 cookies for myself.",
+    "Actually, make that 20 for me.",
+    "How many eggs will I need for the cookies I'm keeping?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'm saving 32 of the cookies for you.",
+    "Thanks for helping me plan this.",
+    "On second thought, I'll set aside 24 cookies for you instead.",
+    "How many eggs would I use for yours?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Let's earmark 16 cookies for me and 28 for you. I'll bring the rest to work.",
+    "Wait, I want 8 cookies for myself instead.",
+    "How many eggs go into my cookies now?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "You get 12 cookies, I'll take 20, and the rest can go on the party tray.",
+    "Let's bump your share up to 36 cookies.",
+    "How many eggs do I need for the ones on your end?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll pack 40 cookies for you and keep 8 for myself. Any extras go in the freezer.",
+    "Oh, happy Friday by the way!",
+    "Let's cut yours back to 16 cookies.",
+    "How many eggs should I crack for my portion?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'm taking 24 cookies for myself, and I've got 20 set aside for you. The neighbors can have what's left.",
+    "Scratch that number for me. I'll only take 4 cookies.",
+    "If I bake yours separately, how many eggs do I need for them?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "My share of the batch is going to be 28 cookies.",
+    "Actually I can fit 32 in my tin, so I'll keep that many instead.",
+    "What does that come to in eggs for my tin?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll give you 8 cookies out of the batch.",
+    "You're a lifesaver, thanks.",
+    "You know what, you can have 40 of them instead.",
+    "How many eggs would it take to make just your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Change of plans. I'm only baking 48 cookies in total now.",
+    "How many eggs do I need altogether?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I just checked the recipe again. It's actually 6 eggs per dozen cookies.",
+    "How many eggs will the whole batch take?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I misread the yield. The recipe makes 8 cookies with 3 eggs.",
+    "How many eggs do I need for the full batch I planned?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "Let's scale the whole batch up to 100 cookies.",
+    "How many eggs should I buy for the lot?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'll keep 16 cookies for myself. I still need to decide how to divide the rest between you and my sister.",
+    "How many eggs will it take to make your cookies?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'm putting 24 cookies aside for you. I haven't decided yet how many I'll keep and how many I'll donate.",
+    "How many eggs go into the ones I'm keeping?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "We're going to split the cookies between us, but we haven't picked our shares yet.",
+    "How many eggs would I need to bake just my share?"
+  ],
+  [
+    "I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
+    "I'm taking 40 cookies to the bake sale. You can pick how many of the others you'd like later, and I'll freeze any leftovers.",
+    "How many eggs should I set aside for your portion?"
+  ]
+]

@@ -1,5 +1,12 @@
 # v0.29 in development
 
+[Personal shares](PORTIONS.md) solved the original cookie
+follow-up but only 6/24 new questions. Qwen wait got five
+after review and one recipe edit, tying at six of 28 total.
+The learned panel missed every genuine edit. The only complete
+reversal pair repeated training inputs after masking its
+assignments. No promotion.
+
 [Executable programs](PROGRAMS.md) were available on 28/28
 solvable turns from writer seven. Supplying the source put seven
 first and 18 in the top three. Two exact answers reached Chat.

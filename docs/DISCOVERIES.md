@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — The right answer can conceal an extra owner
+
+The [personal share experiment](../experiments/PORTIONS.md) got
+eight eggs after the user changed a share from 28 to 32 cookies.
+The reader still remembered the assistant as having 28 cookies
+that nobody assigned. The six correct requested shares fell to
+four when the independent check covered both people. Scoring
+only the visible answer misses writes that can affect later turns.
+
 ## December 23, 2026 UTC — A legal calculation can lack an owner
 
 [Every turn that called for no number](../experiments/PROGRAMS.md)

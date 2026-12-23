@@ -5,10 +5,19 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — assign a share without editing the whole.** A repeated
-  amount [changed the recipe](../experiments/PORTION-LOSS.md)
-  in eight role-swap histories. Measure unintended writes alongside
-  correctly answered personal shares, missing owners and real edits.
+- **NEXT — query a known share without changing it.** On
+  [24 share questions](../experiments/PORTIONS.md) the right
+  amount survived until the question 14 times. Four questions
+  became assignments. Compare supplied owners, supplied amounts,
+  both and neither. Test in another domain and reject overlap
+  after encoding. Retain social turns and questions without support.
+
+- **PARTIAL — assign a share without editing the whole.** The
+  [action reader](adr/0143-personal-quantities.md) prevented all
+  eight opened changes to the recipe. It missed two previously
+  successful edits and all four on new conversations. Test whether
+  writing a share and editing a rate are distinguishable before
+  allowing either to change state.
 
 - **SHIPPED for diagnosis — locate the lost calculation.**
   The [source audit](../experiments/PROGRAMS.md) found 295 of 730

@@ -192,12 +192,20 @@ replay wall time by 12.4%. Test a common ranking of complete
 programs with explicit no-request and insufficient choices.
 Keep the external lexical test of answering versus rephrasing.
 
-**Next, distinguish personal shares from changes to a whole.**
-On the [opened example](../experiments/PORTION-LOSS.md), 8/32
-assignments corrupted the recipe. Preserve the original formula
-and amounts. Test who is speaking, who receives each amount,
-which amount gets revised and whether a question has evidence.
-Retain genuine edits and unrelated conversations.
+**PARTIAL — distinguish shares from changes to the whole.**
+The [experimental reader](adr/0143-personal-quantities.md)
+prevented all eight opened corruptions and preserved the original
+on all 24 independent share questions. It got six right but
+missed all four real edits. Only four hits also had the right
+state for both people. Ordinary Chat remains unchanged.
+
+**Next, separate asking from assigning.** Supply the right
+shares while varying who asks for which result. Then supply
+the requested owner with the learned amounts. Compare to the
+fully learned and fully supplied readings. Record both people
+after every turn. Require fresh patterns across different
+proportional problems and test genuine recipe edits alongside
+share revisions.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

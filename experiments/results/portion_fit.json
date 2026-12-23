@@ -1,0 +1,65 @@
+{
+  "data": {
+    "blind": {
+      "distinct": 131,
+      "forced": 1200,
+      "inputs": "57c0bb182f493c6db529cad568bf57ef36f4076c75773e499dbfbcfd09ae4f42"
+    },
+    "ordered": {
+      "distinct": 177,
+      "forced": 0,
+      "inputs": "36e70079b1e5482e703cc73874b3292a309f48a988d5247ee5b502770bd2f938"
+    }
+  },
+  "epochs": 12,
+  "rows": 4170,
+  "seconds": 27.74661,
+  "torch": "2.13.0+cu130",
+  "training": "20436bf9550bdf014268927bccda60a0cbbdbf42bdc499421d5fb0eab3b2c9fe",
+  "vocab": "fdcc6ed77d323b704fc6d91acc0becc5b9ea3597074424976c355592657b213e",
+  "weights": {
+    "blind-11": {
+      "bytes": 109122,
+      "initial": "6dc9eff9910fa47239893d4f519607a334fd6fa29bfcd3e8615c35928459af6d",
+      "parameters": 25643,
+      "seconds": 4.39311,
+      "sha256": "f91645514258ad323a603f2bc59b3e4d2102ea51f9d5cd6743b02fbb6a884eb8"
+    },
+    "blind-23": {
+      "bytes": 109122,
+      "initial": "2e07189ddecbf4648e06fb238b648f345ef80a96e3934ff5e6a663b950ffce65",
+      "parameters": 25643,
+      "seconds": 4.37862,
+      "sha256": "9b6f5968522b5c7fb9eec126cd55eab3e23195709f5ca45b0ea047db573d3b90"
+    },
+    "blind-47": {
+      "bytes": 109122,
+      "initial": "f4f4ef05a446d9d0a50a59d3812670b93d85110e5ff7b5abab845a47899898ab",
+      "parameters": 25643,
+      "seconds": 4.32281,
+      "sha256": "19fe7ed38a913fd34ad31987426b83e8545c3f9a6061bbe9a9a089fafd15e12e"
+    },
+    "ordered-11": {
+      "bytes": 109122,
+      "initial": "6dc9eff9910fa47239893d4f519607a334fd6fa29bfcd3e8615c35928459af6d",
+      "parameters": 25643,
+      "seconds": 5.43921,
+      "sha256": "6d79db7f836fd88c65de87f05452ff1b2c96cd49d7b8911abf465dada270e1d2"
+    },
+    "ordered-23": {
+      "bytes": 109122,
+      "initial": "2e07189ddecbf4648e06fb238b648f345ef80a96e3934ff5e6a663b950ffce65",
+      "parameters": 25643,
+      "seconds": 4.60899,
+      "sha256": "6022c86863424b125f20f4930e420344f3840f2a083dc7c2db6ff7e2cce29ee8"
+    },
+    "ordered-47": {
+      "bytes": 109122,
+      "initial": "f4f4ef05a446d9d0a50a59d3812670b93d85110e5ff7b5abab845a47899898ab",
+      "parameters": 25643,
+      "seconds": 4.50699,
+      "sha256": "0f279db00ec64e22d63b446944949f2a06bc14b3d45d37b70d4664e7c3b0d033"
+    }
+  },
+  "words": 176
+}

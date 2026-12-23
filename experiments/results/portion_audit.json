@@ -1,0 +1,215 @@
+{
+  "both_sha256": "4e7fdf690702a414c3c711abe6487867416f0b89a97d2c83f194da38595a19cd",
+  "denominator": 22,
+  "failures": {
+    "blind": {
+      "last": {
+        "absent": 1,
+        "ask_whole": 7,
+        "exact": 2,
+        "other_owner": 8,
+        "unclear": 4,
+        "wrong_amount": 2
+      },
+      "storage": {
+        "correct": 3,
+        "different": 2,
+        "missing": 19
+      }
+    },
+    "ordered": {
+      "last": {
+        "absent": 1,
+        "allocate": 4,
+        "ask_whole": 1,
+        "exact": 6,
+        "other_owner": 2,
+        "unclear": 8,
+        "wrong_amount": 2
+      },
+      "storage": {
+        "correct": 14,
+        "different": 4,
+        "missing": 6
+      }
+    }
+  },
+  "overlap": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "ownership": {
+    "base": {
+      "complete": 0,
+      "empty": 4,
+      "lost": 44,
+      "missing_both_right": 2,
+      "right_complete": 0,
+      "right_complete_intact": 0
+    },
+    "blind": {
+      "complete": 2,
+      "empty": 2,
+      "lost": 36,
+      "missing_both_right": 2,
+      "right": 4,
+      "right_complete": 1,
+      "right_complete_intact": 1,
+      "spurious": 2,
+      "wrong": 4
+    },
+    "blind-11": {
+      "complete": 2,
+      "empty": 2,
+      "lost": 34,
+      "missing_both_right": 1,
+      "right": 4,
+      "right_complete": 1,
+      "right_complete_intact": 1,
+      "spurious": 2,
+      "wrong": 6
+    },
+    "blind-23": {
+      "complete": 2,
+      "empty": 2,
+      "lost": 36,
+      "missing_both_right": 3,
+      "right": 4,
+      "right_complete": 1,
+      "right_complete_intact": 1,
+      "spurious": 2,
+      "wrong": 4
+    },
+    "blind-47": {
+      "complete": 0,
+      "empty": 2,
+      "lost": 31,
+      "missing_both_right": 3,
+      "right": 9,
+      "right_complete": 0,
+      "right_complete_intact": 0,
+      "spurious": 2,
+      "wrong": 4
+    },
+    "ordered": {
+      "complete": 11,
+      "empty": 2,
+      "lost": 10,
+      "missing_both_right": 3,
+      "right": 27,
+      "right_complete": 4,
+      "right_complete_intact": 4,
+      "spurious": 2,
+      "wrong": 7
+    },
+    "ordered-11": {
+      "complete": 12,
+      "empty": 2,
+      "lost": 7,
+      "missing_both_right": 2,
+      "right": 29,
+      "right_complete": 5,
+      "right_complete_intact": 5,
+      "spurious": 2,
+      "wrong": 8
+    },
+    "ordered-23": {
+      "complete": 9,
+      "empty": 2,
+      "lost": 11,
+      "missing_both_right": 3,
+      "right": 22,
+      "right_complete": 5,
+      "right_complete_intact": 5,
+      "spurious": 2,
+      "wrong": 11
+    },
+    "ordered-47": {
+      "complete": 10,
+      "empty": 2,
+      "lost": 17,
+      "missing_both_right": 3,
+      "right": 25,
+      "right_complete": 3,
+      "right_complete_intact": 3,
+      "spurious": 2,
+      "wrong": 2
+    },
+    "plain": {
+      "complete": 0,
+      "empty": 4,
+      "lost": 44,
+      "missing_both_right": 2,
+      "right_complete": 0,
+      "right_complete_intact": 0
+    }
+  },
+  "unseen": {
+    "base": {
+      "right": 0,
+      "unanswered": 12,
+      "wrong": 10
+    },
+    "blind": {
+      "right": 6,
+      "unanswered": 6,
+      "wrong": 10
+    },
+    "blind-11": {
+      "right": 3,
+      "unanswered": 11,
+      "wrong": 8
+    },
+    "blind-23": {
+      "right": 6,
+      "unanswered": 6,
+      "wrong": 10
+    },
+    "blind-47": {
+      "right": 0,
+      "unanswered": 17,
+      "wrong": 5
+    },
+    "ordered": {
+      "right": 4,
+      "unanswered": 13,
+      "wrong": 5
+    },
+    "ordered-11": {
+      "right": 5,
+      "unanswered": 7,
+      "wrong": 10
+    },
+    "ordered-23": {
+      "right": 5,
+      "unanswered": 13,
+      "wrong": 4
+    },
+    "ordered-47": {
+      "right": 2,
+      "unanswered": 12,
+      "wrong": 8
+    },
+    "plain": {
+      "right": 0,
+      "unanswered": 22,
+      "wrong": 0
+    },
+    "shared": {
+      "right": 1,
+      "unanswered": 1,
+      "wrong": 20
+    },
+    "wait": {
+      "right": 5,
+      "unanswered": 1,
+      "wrong": 16
+    }
+  }
+}

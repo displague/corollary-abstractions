@@ -178,10 +178,19 @@ solvable requests it got two right and missed 13 requests outright.
 Replacing the request decision alone cannot justify a default
 change. Ordinary Chat retains the earlier behavior.
 
-## Reproduce the 241 post-freeze weights
+The [guarded Rust scorer](adr/0142-program-availability.md)
+accelerates the three linked arithmetic fits in the offline
+comparison. Complete replay wall time fell 12.4% without answer
+changes. The [share reader](adr/0143-personal-quantities.md)
+answered the original 12-cookie follow-up with three eggs.
+It got 6/24 fresh share questions right and missed all four
+genuine recipe edits. Ordinary Chat still has no offline
+share reader.
 
-All twenty sets were rebuilt and checked against their original
-bytes. The 14,149,128 bytes of parameters and checkpoint metadata
+## Reproduce the 247 post-freeze weights
+
+All twenty-one sets were rebuilt and checked against their original
+bytes. The 14,803,860 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -207,6 +216,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Operation across turns | 15 | 1,183,815 | [Full and four matched controls](../experiments/TURN-PROGRAMS.md#cost-and-reproduction) |
 | Selecting amount pairs | 15 | 1,033,095 | [Five panels with three seeds](../experiments/BINDING.md#cost-and-reproduction) |
 | Current numerical request | 9 | 599,058 | [Ordered, sorted and generated labels](../experiments/ASKING.md#cost-and-reproduction) |
+| Personal shares | 6 | 654,732 | [Three ordered and three pronoun-masked fits](../experiments/PORTIONS.md#cost-and-reproduction) |
 
 ### First 21 weights
 
