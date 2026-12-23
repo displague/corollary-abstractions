@@ -1,0 +1,270 @@
+{
+  "loss": {
+    "bag": {
+      "all": {
+        "conflicts": [
+          [
+            62,
+            64
+          ]
+        ],
+        "distinct": 71,
+        "forced": 1
+      },
+      "identical_pairs": [
+        16
+      ],
+      "unique": {
+        "conflicts": [
+          [
+            46,
+            48
+          ]
+        ],
+        "distinct": 71,
+        "forced": 1
+      }
+    },
+    "masked": {
+      "all": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      },
+      "identical_pairs": [],
+      "unique": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      }
+    },
+    "masked_sorted": {
+      "all": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      },
+      "identical_pairs": [],
+      "unique": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      }
+    },
+    "ordered": {
+      "all": {
+        "conflicts": [
+          [
+            62,
+            64
+          ]
+        ],
+        "distinct": 71,
+        "forced": 1
+      },
+      "identical_pairs": [
+        16
+      ],
+      "unique": {
+        "conflicts": [
+          [
+            46,
+            48
+          ]
+        ],
+        "distinct": 71,
+        "forced": 1
+      }
+    },
+    "raw": {
+      "all": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      },
+      "identical_pairs": [],
+      "unique": {
+        "conflicts": [],
+        "distinct": 72,
+        "forced": 0
+      }
+    }
+  },
+  "ordered": {
+    "digest": "eccaaf95634141dcb0ad14768073b1f4439bc82c02f112c803f1ec4c6c9a0b57",
+    "exact": [
+      29,
+      64
+    ],
+    "marks": {
+      "codes": "-?*?.?????.?.---..?.?.....?.+....?.*...?...?.?...*.-.-...?...*.+.?.....-...?.?...!.*.....*.!....",
+      "complete": [
+        15,
+        32
+      ],
+      "coverage": 17,
+      "paired": [
+        8
+      ],
+      "right": 2,
+      "testable": 24,
+      "unsafe": 2,
+      "unscored": 19,
+      "unsolicited": 6,
+      "wrong": 7
+    },
+    "routes": {
+      "early": {
+        "new_word": 2,
+        "standalone": 2
+      },
+      "final": {
+        "memory": 13
+      },
+      "steps": {
+        "earlier_active": 0,
+        "earlier_blocked": 39,
+        "earlier_queried": 48,
+        "final_active": 2,
+        "final_blocked": 28,
+        "final_queried": 48
+      }
+    },
+    "stages": {
+      "memory rejected": [
+        2,
+        4,
+        34,
+        40
+      ],
+      "no memory attempt": [
+        19,
+        21
+      ],
+      "request denied": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        27,
+        44,
+        46,
+        58,
+        66,
+        76,
+        78
+      ],
+      "right": [
+        29,
+        64
+      ],
+      "wrong operation": [
+        52,
+        54
+      ],
+      "wrong pair": [
+        1,
+        14,
+        16,
+        72
+      ],
+      "wrong without trace": [
+        15
+      ]
+    }
+  },
+  "supplied": {
+    "digest": "f4e6c912bd20e885e22b6f1bb36e7d5f51e4bbd79632e5d246adcbd30eed8537",
+    "exact": [
+      29,
+      46,
+      64
+    ],
+    "marks": {
+      "codes": "-?.?.-?-??.?.---..?.?.....-.+....?.....?...-.+.....-.-...?.....+.?.....-...-.?...!.........!....",
+      "complete": [
+        15,
+        23,
+        32
+      ],
+      "coverage": 17,
+      "paired": [
+        8,
+        12,
+        16
+      ],
+      "right": 3,
+      "testable": 24,
+      "unsafe": 2,
+      "unscored": 13,
+      "unsolicited": 0,
+      "wrong": 12
+    },
+    "routes": {
+      "early": {
+        "new_word": 1,
+        "standalone": 3
+      },
+      "final": {
+        "memory": 11,
+        "standalone": 2
+      },
+      "steps": {
+        "earlier_active": 0,
+        "earlier_blocked": 40,
+        "earlier_queried": 48,
+        "final_active": 1,
+        "final_blocked": 24,
+        "final_queried": 48
+      }
+    },
+    "stages": {
+      "memory no program": [
+        66,
+        78
+      ],
+      "memory rejected": [
+        2,
+        4,
+        10,
+        12,
+        34,
+        40,
+        58
+      ],
+      "no memory attempt": [
+        7,
+        9,
+        19,
+        21
+      ],
+      "right": [
+        29,
+        46,
+        64
+      ],
+      "wrong operation": [
+        6,
+        8,
+        44,
+        52,
+        54
+      ],
+      "wrong pair": [
+        1,
+        14,
+        16,
+        27,
+        72
+      ],
+      "wrong source": [
+        76
+      ],
+      "wrong without trace": [
+        15
+      ]
+    }
+  }
+}

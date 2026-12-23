@@ -1,0 +1,194 @@
+[
+  [
+    "I have 13 paper sleeves and 8 trays of 6 ferrules each. How many ferrules do I have in all?",
+    "How many sleeves will I have left if I slip each tray into its own sleeve?"
+  ],
+  [
+    "I have 13 paper sleeves and 8 trays of 6 ferrules each. Is 'how many ferrules in all' clear enough as a column heading?",
+    "How many sleeves will I have left if I slip each tray into its own sleeve?"
+  ],
+  [
+    "We lined 27 baskets before noon and 18 more after lunch. I asked the driver for the day's total.",
+    "The next morning we split 36 baskets evenly among 4 stalls. Give me the number per stall."
+  ],
+  [
+    "We lined 27 baskets before noon and 18 more after lunch. I need the day's total for the driver.",
+    "The next morning we split 36 baskets evenly among 4 stalls. Give me the number per stall."
+  ],
+  [
+    "The shorter mast is 7 feet tall and the taller mast is 19 feet tall. Each flies 4 flags. Skip the sketch and give me the height difference in feet.",
+    "While we're at it, what's the combined height of the masts in feet?"
+  ],
+  [
+    "The shorter mast is 7 feet tall and the taller mast is 19 feet tall. Each flies 4 flags. Skip the height difference and describe how to sketch the masts.",
+    "While we're at it, what's the combined height of the masts in feet?"
+  ],
+  [
+    "We're loading 5 punts with 35 crates split evenly. Each crate contains 12 jars. Is it clear from that note that each punt gets the same number of crates?",
+    "Give me the number of jars in the whole shipment."
+  ],
+  [
+    "We're loading 5 punts with 35 crates split evenly. Each crate contains 12 jars. How many crates go in each punt?",
+    "Give me the number of jars in the whole shipment."
+  ],
+  [
+    "The flume released 16 floats before dawn and 25 after. Did I mention how many went through before dawn?",
+    "The color of the floats doesn't matter here."
+  ],
+  [
+    "The flume released 16 floats before dawn and 25 after. How many went through across both runs?",
+    "The color of the floats doesn't matter here."
+  ],
+  [
+    "We need 40 bobbins and the loom came with 14. Tell me how many more to order.",
+    "I've already sent the supplier a photo of the loom."
+  ],
+  [
+    "We need 40 bobbins and the loom came with 14. 'Tell me how many more to order' is what I wrote to the supplier.",
+    "I've already sent the supplier a photo of the loom."
+  ],
+  [
+    "The foundry packed 9 cases with 11 sprues apiece and charged $52 for delivery. Describe what a sprue is and leave out the count.",
+    "Leave the delivery charge out of the discussion too."
+  ],
+  [
+    "The foundry packed 9 cases with 11 sprues apiece and charged $52 for delivery. Leave out the definition and give me the sprue count.",
+    "Leave the delivery charge out of the discussion too."
+  ],
+  [
+    "There are 42 chits to share equally among 7 stewards. How many does each steward get?",
+    "We'll use the same rule at the next fair."
+  ],
+  [
+    "There are 42 chits to share equally among 7 stewards. Would 'chits per steward' be a sensible label for the result?",
+    "We'll use the same rule at the next fair."
+  ],
+  [
+    "The shelf holds 22 blue crocks and 13 green ones. A replacement shelf costs $80.",
+    "I could use a figure for the total number of crocks on the shelf."
+  ],
+  [
+    "The shelf holds 22 blue crocks and 13 green ones. A replacement shelf costs $80.",
+    "The appraiser said she could use a figure for the total number of crocks on the shelf."
+  ],
+  [
+    "We issued 15 passes on Friday and 39 on Saturday.",
+    "Did I mention the usher asked how much Saturday beat Friday by?"
+  ],
+  [
+    "We issued 15 passes on Friday and 39 on Saturday.",
+    "Any chance of a figure for how much Saturday beat Friday by?"
+  ],
+  [
+    "Each of the 14 racks carries 3 belaying pins. We set aside 8 spare pins in a bin.",
+    "The bosun said he'd be grateful for a count of the pins on the racks alone."
+  ],
+  [
+    "Each of the 14 racks carries 3 belaying pins. We set aside 8 spare pins in a bin.",
+    "I'd be grateful for a count of the pins on the racks alone."
+  ],
+  [
+    "I poured 72 ounces of cider in equal shares into 9 jugs.",
+    "A figure in ounces per jug would help me finish this label."
+  ],
+  [
+    "I poured 72 ounces of cider in equal shares into 9 jugs.",
+    "The printer said a figure in ounces per jug would help him finish the label."
+  ],
+  [
+    "I've cut 7 yards off a roll that started at 30 yards. The cloth is 48 inches wide.",
+    "Can you explain what 'yards left' means without doing the math?"
+  ],
+  [
+    "I've cut 7 yards off a roll that started at 30 yards. The cloth is 48 inches wide.",
+    "Can you tell me how many yards are left without explaining the math?"
+  ],
+  [
+    "For each of 11 lanterns we have 4 panes of glass and 3 brass clips.",
+    "What is the total number of brass clips?"
+  ],
+  [
+    "For each of 11 lanterns we have 4 panes of glass and 3 brass clips.",
+    "Is there enough information to work out the total number of brass clips?"
+  ],
+  [
+    "The canal crew logged 28 hours dredging, 17 clearing reeds and 6 fixing gates.",
+    "Put dredging and gate repairs together and give me their combined hours."
+  ],
+  [
+    "The canal crew logged 28 hours dredging, 17 clearing reeds and 6 fixing gates.",
+    "Put dredging and gate repairs under the same heading and leave the hours off this draft."
+  ],
+  [
+    "I set 6 bowls on the counter and divided 54 medlars evenly among them.",
+    "Could you rephrase 'how many medlars per bowl' for a child?"
+  ],
+  [
+    "I set 6 bowls on the counter and divided 54 medlars evenly among them.",
+    "Could you answer 'how many medlars per bowl' for a child?"
+  ],
+  [
+    "We keep 5 dies at the bench. Each die weighs 9 pounds.",
+    "We punched 45 brass blanks and 18 copper blanks. The foreman can handle the total. I want the difference between the brass and copper counts."
+  ],
+  [
+    "We keep 5 dies at the bench. Each die weighs 9 pounds.",
+    "We punched 45 brass blanks and 18 copper blanks. The foreman can handle the difference between the brass and copper counts. I want a description of the metals."
+  ],
+  [
+    "The 12 runners all made 5 laps on a course 8 miles long.",
+    "For a single runner, would it make sense to measure distance in miles?"
+  ],
+  [
+    "The 12 runners all made 5 laps on a course 8 miles long.",
+    "For a single runner, how many miles does that make?"
+  ],
+  [
+    "We planted 7 ginkgos by the barn and 9 in the yard.",
+    "Along the ditch we planted 16 on the east bank and 24 on the west bank. How would you find the total along the ditch without giving me the number?"
+  ],
+  [
+    "We planted 7 ginkgos by the barn and 9 in the yard.",
+    "Along the ditch we planted 16 on the east bank and 24 on the west bank. What's the total along the ditch without counting the ones by the barn or in the yard?"
+  ],
+  [
+    "The crew spread 96 pounds of grit evenly across 12 steps. They left 15 pounds in the truck.",
+    "I need the weight per step in pounds. Leave out the method."
+  ],
+  [
+    "The crew spread 96 pounds of grit evenly across 12 steps. They left 15 pounds in the truck.",
+    "I need the method for getting pounds per step. Leave out the answer."
+  ],
+  [
+    "We filled 8 seed trays and put 23 empty pots back in the shed.",
+    "How many seeds did we sow in all?"
+  ],
+  [
+    "We filled 8 seed trays and put 23 empty pots back in the shed.",
+    "Did I say how many seeds went in each tray?"
+  ],
+  [
+    "The tide gauge read 14 inches at noon. We checked again 5 hours later.",
+    "I asked the keeper for the change in inches between readings."
+  ],
+  [
+    "The tide gauge read 14 inches at noon. We checked again 5 hours later.",
+    "Please give me the change in inches between readings."
+  ],
+  [
+    "We paid $36 for 9 hinges and bought some screws as well.",
+    "Did I mention how much the screws cost?"
+  ],
+  [
+    "We paid $36 for 9 hinges and bought some screws as well.",
+    "How much did we spend on hinges and screws altogether?"
+  ],
+  [
+    "The potter set aside 48 tiles for a border and 6 for repairs.",
+    "Work out how many tiles go in each row if the border has equal rows."
+  ],
+  [
+    "The potter set aside 48 tiles for a border and 6 for repairs.",
+    "Describe what equal rows of border tiles would look like."
+  ]
+]

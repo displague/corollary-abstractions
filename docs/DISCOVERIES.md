@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — The same number can answer the wrong request
+
+The [current-message experiment](adr/0141-current-requests.md)
+gave 9 when asked to answer a question and again when asked to
+rephrase it. Both verbs became one unknown symbol. That was
+the only mandatory conflict on 72 distinct messages. Supplying
+the true request decision fixed unsolicited answers but recovered
+just one of the 26 missed supported turns. Sorting the words
+forced 480 training errors and zero additional errors on the
+fresh writer. Measure the actual challenge in every split.
+
 ## December 23, 2026 UTC — A repeated quantity can mark an exclusion
 
 On the [sixth writer](../experiments/BINDING.md#sixth-writer),

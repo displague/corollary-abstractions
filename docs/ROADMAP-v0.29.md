@@ -177,14 +177,20 @@ on split SVAMP and 15/40 supported answers against 24 for Qwen
 asked to wait. Only one of 12 quantity changes worked. The Rust
 batch saved 21.7% on complete sessions. Keep it experimental.
 
-**Next, decide when to answer.** Distinguish a request for a
-calculation from sufficient evidence for it. Test current messages
-before either standalone or memory arithmetic, retaining facts for
-later use. Vary punctuation, quotation and turn order. Include
-genuine earlier questions and final remarks. Preserve all other
-tools. Measure supported answers lost, premature numbers avoided,
-unsupported answers, coverage and whole-session time against the
-same references before revisiting operand exclusions and roles.
+**PARTIAL — decide when to answer.** [A current-message reader](adr/0141-current-requests.md)
+kept all 263 split hits while reducing premature numbers from
+416 to one. It lost four standalone answers. On new messages it
+got 73/96 decisions and 2/28 solvable answers correct against
+15 for Qwen asked to wait. Supplying the right request decisions
+only brought the reader to three. No promotion.
+
+**Next, measure which readings are available.** Compare proposed
+programs from current and earlier turns before and after evidence
+checks. Test whether the correct source, operands, operation and
+direction survive together. Distinguish exact programs from lucky
+numbers. Retain missing evidence, explicit exclusions, corrections
+and roles. Check an external lexical distinction between asking
+for an answer and asking for a rephrasing on previously unseen verbs.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

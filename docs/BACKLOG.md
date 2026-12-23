@@ -5,15 +5,25 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — recognize a request independently from its support.**
+- **NEXT — determine where the correct calculation disappears.**
+  Even with [supplied decisions](../experiments/ASKING.md#why-better-timing-did-not-restore-the-answers)
+  only three of 28 requests succeeded. Test current vs prior
+  source, all candidate programs, evidence checks, ranking and
+  rejection on the same fixed inputs. Report the cost and error
+  introduced at each step before adding another trained head.
+  Retain unsupported questions with executable alternatives.
+
+- **PARTIAL — recognize a request independently from its support.**
+  The [current-turn experiment](adr/0141-current-requests.md)
+  traced all 112 unaccounted first numbers to the ordinary word
+  reader. The classifier missed 13 supported requests and did
+  worse than sorted inputs on the independent contrasts.
   [Closing memory](../experiments/BINDING.md#open-diagnosis-before-changing-admission)
   left all 416 early public numbers. Opening it gained 11 hits
   across six writers but added ten wrong and 13 unsupported
-  answers. Keep the evidence and calculation heads frozen.
-  Test a current-turn reader on matched requests and remarks,
-  with punctuation and position controls. Check whether the
-  112 premature first numbers without candidate traces can be
-  addressed at the same boundary.
+  answers. Preserve the punctuation and position controls.
+  Test unseen live and quoted requests with matched word bags
+  and explicit lexical roles for unfamiliar words.
 
 - **PARTIAL — train with the same facts and different targets.**
   [Paired training](../experiments/BINDING.md) solved one of 12

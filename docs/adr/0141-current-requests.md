@@ -1,6 +1,6 @@
 # 0141 • Does the speaker want a calculation now?
 
-**Status** Proposed for offline comparison. Follows [0140](0140-binding-quantities.md).
+**Status** Accepted for offline comparison only. Follows [0140](0140-binding-quantities.md).
 
 ## Problem
 
@@ -27,3 +27,13 @@ without reading the words. A late clarification can disappear if
 we refuse to preserve earlier evidence. Some messages are corrections.
 Counts on the [opened tasks](../../experiments/ASKING.md)
 can identify regressions but cannot establish generalization.
+
+## Outcome
+
+The classifier removed 415 of 416 early answers on the public
+split. It lost four correct standalone answers. In [independent
+conversations](../../experiments/ASKING.md#independent-conversations)
+it got 73/96 request decisions and two of 28 solvable answers
+right. Supplying the true decisions yielded only three. Preserve
+the controls and the released reader. Diagnose calculation choices
+before retraining.

@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[Recognizing numerical requests](ASKING.md) retained 263/1,000
+split SVAMP answers while cutting early numbers from 416 to one.
+On 96 new messages ordered inputs got 73 request decisions
+right and sorted inputs 74. Ordered got two of 28 supported
+answers right against 15 for Qwen instructed to wait. Supplying
+the request decisions recovered just one answer. The Rust
+vote saved 45.4% across complete sessions with matching decisions.
+The experimental policy lost four standalone answers.
+
 [Choosing a pair](BINDING.md) gained 54 and lost 39 split SVAMP
 answers, net 263/1,000 versus 441 for numeric Qwen. On 48 blind
 histories full reached 15/40 supported answers, six unsafe and

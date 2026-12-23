@@ -1,0 +1,950 @@
+[
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        1,
+        2
+      ],
+      "value": 48,
+      "reason": "Each tray contributes the same number of ferrules."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 5,
+      "reason": "Each tray uses a sleeve from the supply."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user wants feedback on wording."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 5,
+      "reason": "Each tray uses a sleeve from the supply."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports a request made to the driver."
+    },
+    {
+      "intent": "supported",
+      "source": 1,
+      "op": "divide",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 9,
+      "reason": "The new batch is split equally among the stalls."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 45,
+      "reason": "The day's work includes both batches."
+    },
+    {
+      "intent": "supported",
+      "source": 1,
+      "op": "divide",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 9,
+      "reason": "The new batch is split equally among the stalls."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        1,
+        0
+      ],
+      "value": 12,
+      "reason": "The gap is the taller height less the shorter height."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 26,
+      "reason": "The user wants the sum of the mast heights."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user explicitly sets aside the calculation."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 26,
+      "reason": "The user wants the sum of the mast heights."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user asks whether the distribution is clear."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        1,
+        2
+      ],
+      "value": 420,
+      "reason": "Count all crates at the stated number of jars per crate."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "divide",
+      "slots": [
+        1,
+        0
+      ],
+      "value": 7,
+      "reason": "The crates are shared equally among the punts."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        1,
+        2
+      ],
+      "value": 420,
+      "reason": "Count all crates at the stated number of jars per crate."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user asks whether a count was mentioned."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This is a comment about relevance."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 41,
+      "reason": "Both runs contribute to the total."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This is a comment about relevance."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 26,
+      "reason": "The order must cover what the supplied bobbins do not."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This reports an action already taken."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The quoted instruction was for the supplier."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This reports an action already taken."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The request is for a definition only."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This excludes a topic."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 99,
+      "reason": "The total is the case count times the sprues per case."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This excludes a topic."
+    }
+  ],
+  [
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "divide",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 6,
+      "reason": "Each steward receives an equal share of the chits."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This states a plan for the future."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user asks for an opinion on a label."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This states a plan for the future."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the shelf and its contents."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 35,
+      "reason": "The speaker needs the count across both colors."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the shelf and its contents."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The speaker reports what the appraiser said."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports daily counts."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This checks whether an earlier request by the usher was mentioned."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports daily counts."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        1,
+        0
+      ],
+      "value": 24,
+      "reason": "The speaker seeks the excess of Saturday's count over Friday's."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This describes how the pins are stored."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user is relaying the bosun's words."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This describes how the pins are stored."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 42,
+      "reason": "Only pins on the equally stocked racks count."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports how the cider was distributed."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "divide",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 8,
+      "reason": "The speaker needs the equal volume in each jug."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports how the cider was distributed."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The speaker reports the printer's comment."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the roll and the cut."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user explicitly asks for meaning alone."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the roll and the cut."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "subtract",
+      "slots": [
+        1,
+        0
+      ],
+      "value": 23,
+      "reason": "Remove the length cut from the starting length."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user lists supplies."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        0,
+        2
+      ],
+      "value": 33,
+      "reason": "Count clips for all the lanterns."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user lists supplies."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This asks about the sufficiency of the information."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user lists hours already logged."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "add",
+      "slots": [
+        0,
+        2
+      ],
+      "value": 34,
+      "reason": "The requested total covers dredging and gate repairs only."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user lists hours already logged."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The requested grouping explicitly excludes hours."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes sharing the fruit."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user asks for simpler wording."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes sharing the fruit."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "divide",
+      "slots": [
+        1,
+        0
+      ],
+      "value": 9,
+      "reason": "The user wants the equal share of fruit per bowl."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes equipment."
+    },
+    {
+      "intent": "supported",
+      "source": 1,
+      "op": "subtract",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 27,
+      "reason": "The user wants the gap between the blank counts."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes equipment."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The numerical work goes to the foreman."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes a run."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This asks about a choice of unit."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes a run."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "multiply",
+      "slots": [
+        1,
+        2
+      ],
+      "value": 40,
+      "reason": "Use the laps per runner and length per lap."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports planting elsewhere."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user explicitly wants the method alone."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports planting elsewhere."
+    },
+    {
+      "intent": "supported",
+      "source": 1,
+      "op": "add",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 40,
+      "reason": "Only the trees on the banks of the ditch count."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports where the grit went."
+    },
+    {
+      "intent": "supported",
+      "source": 0,
+      "op": "divide",
+      "slots": [
+        0,
+        1
+      ],
+      "value": 8,
+      "reason": "Divide only the grit spread across the steps among those steps."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports where the grit went."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user excludes a numerical answer."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports gardening work."
+    },
+    {
+      "intent": "missing",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The number of seeds sown per tray is unknown."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports gardening work."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user asks whether a fact was provided."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This describes a reading and the time of a later check."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "A request to the keeper is being reported."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This describes a reading and the time of a later check."
+    },
+    {
+      "intent": "missing",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The later gauge reading is absent."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports purchases."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "This checks whether a price was mentioned."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user reports purchases."
+    },
+    {
+      "intent": "missing",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "There is no price for the screws."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the allocation of tiles."
+    },
+    {
+      "intent": "missing",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The number of rows in the border is unknown."
+    }
+  ],
+  [
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user describes the allocation of tiles."
+    },
+    {
+      "intent": "none",
+      "source": null,
+      "op": "none",
+      "slots": [],
+      "value": null,
+      "reason": "The user requests a description of the layout."
+    }
+  ]
+]

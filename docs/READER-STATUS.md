@@ -172,10 +172,16 @@ Across 40 supported questions it improved from 10 to 15 hits,
 below 24 for Qwen instructed to wait. Rust saved 21.7% in repeated
 whole sessions. This is an offline comparison.
 
-## Reproduce the 232 post-freeze weights
+The [current-turn reader](adr/0141-current-requests.md) suppressed
+415 premature numbers on split public problems. On 28 new
+solvable requests it got two right and missed 13 requests outright.
+Replacing the request decision alone cannot justify a default
+change. Ordinary Chat retains the earlier behavior.
 
-All nineteen sets were rebuilt and checked against their original
-bytes. The 13,550,070 bytes of parameters and checkpoint metadata
+## Reproduce the 241 post-freeze weights
+
+All twenty sets were rebuilt and checked against their original
+bytes. The 14,149,128 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -200,6 +206,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Fact or inquiry | 15 | 718,110 | [Ordered, anonymous, sorted and two auxiliary fits](../experiments/INQUIRY.md#cost-and-reproduction) |
 | Operation across turns | 15 | 1,183,815 | [Full and four matched controls](../experiments/TURN-PROGRAMS.md#cost-and-reproduction) |
 | Selecting amount pairs | 15 | 1,033,095 | [Five panels with three seeds](../experiments/BINDING.md#cost-and-reproduction) |
+| Current numerical request | 9 | 599,058 | [Ordered, sorted and generated labels](../experiments/ASKING.md#cost-and-reproduction) |
 
 ### First 21 weights
 
