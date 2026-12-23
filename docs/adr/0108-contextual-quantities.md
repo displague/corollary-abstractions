@@ -126,6 +126,15 @@ existing installation. Add `--install` only for missing files.
 Installation verifies every candidate before creating any file.
 After interruption, inspect any partial write before retrying.
 
+The first Windows rebuild trained 24 fits, then failed importing
+the socket module. The Python 3.13 environment had exported its
+own library location to Python 3.14. The driver now clears
+`PYTHONHOME` only in the child environment. A new run took about
+480 seconds from launch to final log write. It reproduced all
+28 distinct checkpoints byte for byte, 3,673,812 bytes in total.
+The sorted path and digest list has SHA-256
+`b6c4af0eca7cfad3fe3d93f8df25d4e7834c9ce2b4d9d1f13275b9c24e97b372`.
+
 ```powershell
 & $py -B -m experiments.reproduce_roles ../roles-rebuild --encoder-python (Get-Command python.exe).Source
 & $py -B -m experiments.reproduce_roles --verify

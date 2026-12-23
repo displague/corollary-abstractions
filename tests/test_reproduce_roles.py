@@ -22,7 +22,8 @@ class RoleLedgerTests(unittest.TestCase):
         encoder = out/"encoder.exe"
         with (patch.object(rebuild.shutil, "which", return_value=str(encoder)),
               patch.object(rebuild.subprocess, "run") as run):
-            rebuild._train(out, "encoder")
+            with patch.dict(rebuild.os.environ, {"PYTHONHOME": "another-runtime"}):
+                rebuild._train(out, "encoder")
         self.assertEqual(run.call_count, 3)
         first, sources, vector = run.call_args_list
         self.assertEqual(first.args[0][-3:], [
@@ -34,6 +35,7 @@ class RoleLedgerTests(unittest.TestCase):
         self.assertEqual(Path(vector.kwargs["stdout"].name), out/"vector_role_training.json")
         for call in run.call_args_list:
             self.assertTrue(call.kwargs["check"])
+            self.assertNotIn("PYTHONHOME", call.kwargs["env"])
             self.assertEqual(call.kwargs["env"]["HF_HUB_OFFLINE"], "1")
             self.assertEqual(call.kwargs["env"]["CUDA_VISIBLE_DEVICES"], "")
 

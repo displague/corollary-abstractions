@@ -134,6 +134,9 @@ def _train(directory, encoder_python):
         raise FileNotFoundError(f"Missing encoder interpreter: {encoder_python}")
     env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", CUDA_VISIBLE_DEVICES="",
                HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
+    # A Windows venv launcher can export its own base runtime. Let each
+    # executable locate its standard library, especially across minor versions.
+    env.pop("PYTHONHOME", None)
 
     def run(python, *args, stdout=None):
         subprocess.run([python, "-B", "-X", "utf8", *args], cwd=ROOT, env=env, check=True, stdout=stdout)
