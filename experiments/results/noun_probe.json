@@ -1,0 +1,409 @@
+{
+  "extra_load_ms": 342.8854,
+  "gained": 4,
+  "lost": 0,
+  "metadata": {
+    "load_ms": 711.3878,
+    "no_noun": 29406,
+    "noun_forms": 47639,
+    "possible_verb": 35273,
+    "source": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
+  },
+  "regressions": {
+    "denial_after_fact": [
+      2,
+      3
+    ],
+    "disputed_habit": [
+      3
+    ],
+    "relay_first": [
+      3
+    ],
+    "relay_second": [
+      3
+    ]
+  },
+  "restored": {
+    "beans": [
+      "bean"
+    ],
+    "belts": [
+      "belt"
+    ],
+    "canvases": [
+      "canvas"
+    ],
+    "clamps": [
+      "clamp"
+    ],
+    "drums": [
+      "drum"
+    ],
+    "flutes": [
+      "flute"
+    ],
+    "harnesses": [
+      "harness"
+    ],
+    "kayaks": [
+      "kayak"
+    ],
+    "pencils": [
+      "pencil"
+    ],
+    "pins": [
+      "PIN",
+      "pin"
+    ],
+    "rivets": [
+      "rivet"
+    ],
+    "ropes": [
+      "rope"
+    ],
+    "tables": [
+      "table"
+    ]
+  },
+  "results": {
+    "fresh": {
+      "digest": "db502fb5f411a02ca88486be62ff80a8b3039f4a46c9596d95b3f119d66ba4c7",
+      "excluded": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "first": {
+        "abstained": 0,
+        "conflict": 2,
+        "correct": 7,
+        "intercepted": 0,
+        "missing": 0,
+        "numeric": 5,
+        "pairs": 3,
+        "sourced": 7,
+        "sourced_pairs": 3,
+        "stories": 6,
+        "unsupported": 0,
+        "value": 7,
+        "value_pairs": 3,
+        "wrong": 5,
+        "wrong_numbers": 3
+      },
+      "groups": [
+        {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 11,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 11,
+          "pairs": 5,
+          "sourced": 11,
+          "sourced_pairs": 5,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 11,
+          "value_pairs": 5,
+          "wrong": 5,
+          "wrong_numbers": 0
+        },
+        {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 11,
+          "intercepted": 0,
+          "missing": 6,
+          "numeric": 5,
+          "pairs": 4,
+          "sourced": 11,
+          "sourced_pairs": 4,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 11,
+          "value_pairs": 4,
+          "wrong": 5,
+          "wrong_numbers": 3
+        },
+        {
+          "abstained": 0,
+          "conflict": 3,
+          "correct": 8,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 5,
+          "pairs": 3,
+          "sourced": 8,
+          "sourced_pairs": 3,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 8,
+          "value_pairs": 3,
+          "wrong": 8,
+          "wrong_numbers": 4
+        }
+      ],
+      "scoped": "xxxx+x++++++++++++x++x++++++xxx+xxx+++xx+x++++xx",
+      "sourced": "xxxx+x++++++++++++x++x++++++xxx+xxx+++xx+x++++xx",
+      "third": {
+        "abstained": 0,
+        "conflict": 1,
+        "correct": 23,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 16,
+        "pairs": 9,
+        "sourced": 23,
+        "sourced_pairs": 9,
+        "stories": 18,
+        "unsupported": 0,
+        "value": 23,
+        "value_pairs": 9,
+        "wrong": 13,
+        "wrong_numbers": 4
+      },
+      "timing": {
+        "first_ms": 7.1129,
+        "median_ms": 2.5486,
+        "p95_ms": 5.1152,
+        "requests": 48,
+        "seconds": 0.19778
+      },
+      "total": {
+        "abstained": 0,
+        "conflict": 3,
+        "correct": 30,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 21,
+        "pairs": 12,
+        "sourced": 30,
+        "sourced_pairs": 12,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 30,
+        "value_pairs": 12,
+        "wrong": 18,
+        "wrong_numbers": 7
+      },
+      "values": "xxxx+x++++++++++++x++x++++++xxx+xxx+++xx+x++++xx"
+    },
+    "opened": {
+      "digest": "b354ddb5edc347c645ad36fb851d46f8854049e9bd03405e5462c90257323794",
+      "excluded": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "staying"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "first": {
+        "abstained": 0,
+        "conflict": 0,
+        "correct": 6,
+        "intercepted": 0,
+        "missing": 1,
+        "numeric": 5,
+        "pairs": 1,
+        "sourced": 6,
+        "sourced_pairs": 1,
+        "stories": 6,
+        "unsupported": 0,
+        "value": 6,
+        "value_pairs": 1,
+        "wrong": 6,
+        "wrong_numbers": 2
+      },
+      "groups": [
+        {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 13,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 13,
+          "pairs": 5,
+          "sourced": 13,
+          "sourced_pairs": 5,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 13,
+          "value_pairs": 5,
+          "wrong": 3,
+          "wrong_numbers": 1
+        },
+        {
+          "abstained": 0,
+          "conflict": 0,
+          "correct": 12,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 5,
+          "pairs": 5,
+          "sourced": 12,
+          "sourced_pairs": 5,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 12,
+          "value_pairs": 5,
+          "wrong": 4,
+          "wrong_numbers": 1
+        },
+        {
+          "abstained": 0,
+          "conflict": 5,
+          "correct": 11,
+          "intercepted": 0,
+          "missing": 0,
+          "numeric": 6,
+          "pairs": 4,
+          "sourced": 11,
+          "sourced_pairs": 4,
+          "stories": 8,
+          "unsupported": 0,
+          "value": 11,
+          "value_pairs": 4,
+          "wrong": 5,
+          "wrong_numbers": 2
+        }
+      ],
+      "scoped": "+++++x+++x+++++x+x++++++xx+++++x+++x+++++++x+xxx",
+      "sourced": "+++++x+++x+++++x+x++++++xx+++++x+++x+++++++x+xxx",
+      "third": {
+        "abstained": 0,
+        "conflict": 5,
+        "correct": 30,
+        "intercepted": 0,
+        "missing": 6,
+        "numeric": 19,
+        "pairs": 13,
+        "sourced": 30,
+        "sourced_pairs": 13,
+        "stories": 18,
+        "unsupported": 0,
+        "value": 30,
+        "value_pairs": 13,
+        "wrong": 6,
+        "wrong_numbers": 2
+      },
+      "timing": {
+        "first_ms": 2.7055,
+        "median_ms": 2.5863,
+        "p95_ms": 2.8232,
+        "requests": 48,
+        "seconds": 0.12485
+      },
+      "total": {
+        "abstained": 0,
+        "conflict": 5,
+        "correct": 36,
+        "intercepted": 0,
+        "missing": 7,
+        "numeric": 24,
+        "pairs": 14,
+        "sourced": 36,
+        "sourced_pairs": 14,
+        "stories": 24,
+        "unsupported": 0,
+        "value": 36,
+        "value_pairs": 14,
+        "wrong": 12,
+        "wrong_numbers": 4
+      },
+      "values": "+++++x+++x+++++x+x++++++xx+++++x+++x+++++++x+xxx"
+    },
+    "swap_false": 0,
+    "swap_pairs": 20
+  }
+}
