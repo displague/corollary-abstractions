@@ -8,7 +8,7 @@ from . import live, live_score, repair_trial, verbs, verbs_reference as test, ve
 
 
 KEYS = "290ad8b5bc304a831efcf777d7ba28a796f1ce325cb68e37c2ae673ba3980c31"
-READINGS = ""
+READINGS = "76d45ea84fdcc4bd26814bf3d426484499411381356e4be94d13797b3ea8fcc3"
 
 
 def runs(directory):

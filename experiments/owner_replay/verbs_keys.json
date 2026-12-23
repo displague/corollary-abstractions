@@ -1,0 +1,658 @@
+[
+  {
+    "id": 1,
+    "kind": "now",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "nia",
+        "box": "tin"
+      },
+      {
+        "owner": "nia",
+        "box": "jar"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 15,
+        "theirs": 19,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 15,
+        "theirs": 19,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 19,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 19,
+        "user": true,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "now",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "kai",
+        "box": "drawer"
+      },
+      {
+        "owner": "ruth",
+        "box": "drawer"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": true,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "limit",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "cora",
+        "box": "bus"
+      },
+      {
+        "owner": "cora",
+        "box": "van"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 18,
+        "theirs": 2,
+        "user": true,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "limit",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "leo",
+        "box": "tank"
+      },
+      {
+        "owner": "fay",
+        "box": "tank"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 2,
+        "theirs": 14,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 14,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 14,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 2,
+        "theirs": 14,
+        "user": false,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "now",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "asha",
+        "box": "lockbox"
+      },
+      {
+        "owner": "ben",
+        "box": "lockbox"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 19,
+        "theirs": 14,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 19,
+        "theirs": 14,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 14,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 14,
+        "user": true,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "limit",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "uma",
+        "box": "room"
+      },
+      {
+        "owner": "uma",
+        "box": "hall"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 15,
+        "theirs": 2,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 2,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 15,
+        "theirs": 2,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 2,
+        "user": false,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "now",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "owen",
+        "box": "chest"
+      },
+      {
+        "owner": "owen",
+        "box": "bin"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 2,
+        "theirs": 8,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 2,
+        "theirs": 8,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 8,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 8,
+        "user": false,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "limit",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "mika",
+        "box": "cart"
+      },
+      {
+        "owner": "paula",
+        "box": "cart"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 19,
+        "theirs": 23,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 23,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 23,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 19,
+        "theirs": 23,
+        "user": false,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "limit",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "bea",
+        "box": "cooler"
+      },
+      {
+        "owner": "bea",
+        "box": "chest"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 21,
+        "theirs": 16,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 21,
+        "theirs": 16,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 21,
+        "theirs": 16,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 21,
+        "theirs": 16,
+        "user": false,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "now",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "omar",
+        "box": "tin"
+      },
+      {
+        "owner": "nia",
+        "box": "tin"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 19,
+        "theirs": 15,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 15,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 19,
+        "theirs": 15,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 19,
+        "theirs": 15,
+        "user": false,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "limit",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "leo",
+        "box": "tank"
+      },
+      {
+        "owner": "noel",
+        "box": "tank"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 14,
+        "theirs": 2,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 14,
+        "theirs": 2,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 14,
+        "theirs": 2,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 14,
+        "theirs": 2,
+        "user": true,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "now",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "lia",
+        "box": "storeroom"
+      },
+      {
+        "owner": "lia",
+        "box": "closet"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 17,
+        "theirs": 2,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 17,
+        "theirs": 2,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 17,
+        "theirs": 2,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 17,
+        "theirs": 2,
+        "user": false,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "limit",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "toby",
+        "box": "tank"
+      },
+      {
+        "owner": "ann",
+        "box": "tank"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": true,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "now",
+    "target": 1,
+    "facts": [
+      {
+        "owner": "evan",
+        "box": "album"
+      },
+      {
+        "owner": "evan",
+        "box": "binder"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": true,
+        "other": false
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "limit",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "ada",
+        "box": "tent"
+      },
+      {
+        "owner": "ada",
+        "box": "pavilion"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": false,
+        "other": false
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 15,
+        "theirs": 20,
+        "user": true,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "now",
+    "target": 0,
+    "facts": [
+      {
+        "owner": "tessa",
+        "box": "bag"
+      },
+      {
+        "owner": "arlo",
+        "box": "bag"
+      }
+    ],
+    "branches": [
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": false,
+        "other": true
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": true,
+        "other": true
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": true,
+        "other": false
+      },
+      {
+        "mine": 2,
+        "theirs": 18,
+        "user": false,
+        "other": false
+      }
+    ]
+  }
+]

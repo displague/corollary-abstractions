@@ -84,3 +84,21 @@ made by delegated turns. Expect to recover at least half the
 lost correct responses on both older writers, with fewer correct
 changes on the new author than the preselected reader. This
 comparison cannot select a winner for the original test.
+
+## Diagnosis after opening all results
+
+The preselected reader gave 60 correct answers with 64 unscored.
+All 64 speaker verbs immediately follow “I”. Count the success
+of that shortcut and locate subject swaps across stories as well
+as within them. Quantify the possible gains from identifying
+observations and compound nouns. Keep the frozen answers as a
+control. In a separate keyed replay, supply the two opening frames,
+the proposed change frame, or all three to the same updater.
+Also supply just the object heads, or just the assertion and
+review decisions including property and absent verb slots.
+Keep the dictionary and final question reader fixed. Predict
+at least 20 extra correct responses from supplying both initial
+facts and fewer than ten from supplying just the change frame.
+Report correct source occurrences, strict head agreement and
+stale numbers as well as the numeric total. These interventions
+are explanatory only and cannot count against another system.
