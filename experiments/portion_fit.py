@@ -120,10 +120,17 @@ def train(folder, extra=()):
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
     vocab, cases, source = examples(extra)
+    return train_panels(folder, vocab, cases, source, start)
+
+
+def train_panels(folder, vocab, cases, source, start, *, repeat=None):
+    """Optionally include a budget-matched panel using earlier training examples."""
+    if repeat is not None and len(cases) != len(repeat):
+        raise ValueError("Unmatched lesson counts")
     receipt = dict(training=source, rows=len(cases), words=len(vocab), vocab=digest(vocab),
                    torch=str(torch.__version__), epochs=EPOCHS, weights={}, data={})
-    for arm in ARMS:
-        rows, audit = data(vocab, cases, arm)
+    for arm in (*ARMS, "repeat") if repeat is not None else ARMS:
+        rows, audit = data(vocab, repeat, "ordered") if arm == "repeat" else data(vocab, cases, arm)
         receipt["data"][arm] = audit
         for seed in SEEDS:
             name = f"{arm}-{seed}"
@@ -143,8 +150,9 @@ def train(folder, extra=()):
     return dict(**receipt, seconds=round(perf_counter()-start, 5))
 
 
-def load(folder, record):
-    roster = {f"{arm}-{seed}" for arm in ARMS for seed in SEEDS}
+def load(folder, record, *, include_repeat=False):
+    arms = (*ARMS, "repeat") if include_repeat else ARMS
+    roster = {f"{arm}-{seed}" for arm in arms for seed in SEEDS}
     if (folder.is_symlink() or set(record["weights"]) != roster
             or {p.name for p in folder.iterdir()} != {k+".pt" for k in roster}):
         raise ValueError("Changed reader roster")

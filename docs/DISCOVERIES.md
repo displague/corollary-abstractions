@@ -11,6 +11,15 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A stranger can inherit the entire group
+
+In the [allocation trial](../experiments/CLAUSES.md) all six
+third-party names became the same unknown token. Five distinct
+questions about separate people elicited the whole. Replacing
+only their names across all six contexts led to 40 whole
+decisions for eight unseen names and 19 for eight familiar
+ones. The new names are repetitions at the encoding level.
+
 ## December 23, 2026 UTC — The right question after an unrecorded split
 
 In the [joint plan trial](../experiments/PLANS.md), three

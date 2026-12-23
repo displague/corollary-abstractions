@@ -1,0 +1,3023 @@
+{
+  "diagnostic": true,
+  "inputs": "47d4af88f326d81b54997d6f6b8a4821bb96f22c83dba6dddd741f656dcd4eec",
+  "methods": {
+    "blind": {
+      "assignment": {
+        "counts": {
+          "both_and_allocate": 1,
+          "both_links": 1,
+          "correct_links": 2,
+          "distinct": 6,
+          "encoding_match": 0,
+          "rows_with_unknown": 12,
+          "sequence_match": 0,
+          "tokens": 214,
+          "total": 12,
+          "unknown": 60,
+          "unknown_types": 28,
+          "unseen": 60,
+          "unseen_types": 28
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 4
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 4
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          }
+        ]
+      },
+      "final": {
+        "counts": {
+          "distinct": 24,
+          "encoding_match": 0,
+          "personal": 24,
+          "role": 10,
+          "rows_with_unknown": 46,
+          "sequence_match": 0,
+          "tokens": 636,
+          "total": 60,
+          "unknown": 120,
+          "unknown_types": 34,
+          "unseen": 120,
+          "unseen_types": 34
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 1,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 2,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 3,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 4,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 5,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 8,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 9,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 10,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 11,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 12,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 13,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 15,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 16,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 17,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 18,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 19,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 20,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 21,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 22,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 23,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 25,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 26,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 27,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 28,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 29,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 30,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 32,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 33,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 34,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 35,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 36,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 38,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 39,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 40,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 42,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 44,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 46,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 47,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 48,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 49,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 50,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 51,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 52,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 54,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 55,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 57,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 58,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 59,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          }
+        ]
+      },
+      "ordinary": {
+        "exact_rows": [
+          41
+        ],
+        "outputs": "f7b15cde6799fd03e5bcb6b06afbadc778082481d47f31b91d984ac5b2204a68",
+        "personal": {
+          "exact": 1,
+          "question_called": 24,
+          "reversals": 0,
+          "right": 2,
+          "role": 10,
+          "total": 24,
+          "unanswered": 16,
+          "wrong": 6
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 1,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 1,
+          "stored_both": 1,
+          "total": 12,
+          "user": 1
+        },
+        "stored_rows": [
+          41
+        ]
+      },
+      "supplied": {
+        "exact_rows": [
+          41
+        ],
+        "outputs": "f7b15cde6799fd03e5bcb6b06afbadc778082481d47f31b91d984ac5b2204a68",
+        "personal": {
+          "exact": 1,
+          "question_called": 24,
+          "reversals": 0,
+          "right": 2,
+          "role": 10,
+          "total": 24,
+          "unanswered": 16,
+          "wrong": 6
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 1,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 1,
+          "stored_both": 1,
+          "total": 12,
+          "user": 1
+        },
+        "stored_rows": [
+          41
+        ]
+      }
+    },
+    "ordered": {
+      "assignment": {
+        "counts": {
+          "both_and_allocate": 3,
+          "both_links": 3,
+          "correct_links": 7,
+          "distinct": 12,
+          "encoding_match": 0,
+          "rows_with_unknown": 12,
+          "sequence_match": 0,
+          "tokens": 214,
+          "total": 12,
+          "unknown": 60,
+          "unknown_types": 28,
+          "unseen": 60,
+          "unseen_types": 28
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 4
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 4
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          }
+        ]
+      },
+      "final": {
+        "counts": {
+          "distinct": 30,
+          "encoding_match": 0,
+          "personal": 24,
+          "role": 24,
+          "rows_with_unknown": 46,
+          "sequence_match": 0,
+          "tokens": 636,
+          "total": 60,
+          "unknown": 120,
+          "unknown_types": 34,
+          "unseen": 120,
+          "unseen_types": 34
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 1,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 2,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 3,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 4,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 5,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 8,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 9,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 10,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 11,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 12,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 13,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 15,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 16,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 17,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 18,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 19,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 20,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 21,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 22,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 23,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 25,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 26,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 27,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 28,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 29,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 30,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 32,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 33,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 34,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 35,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 36,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 38,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 39,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 40,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 42,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 44,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 46,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 47,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 48,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 49,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 50,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 51,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 52,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 54,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 55,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 57,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 58,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 59,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          }
+        ]
+      },
+      "ordinary": {
+        "exact_rows": [
+          2,
+          3,
+          12,
+          31,
+          41,
+          60
+        ],
+        "outputs": "c8c830672b5e6251c4bf32d97dd1458f276654b28f5441727b5f0b61087f3779",
+        "personal": {
+          "exact": 6,
+          "question_called": 24,
+          "reversals": 1,
+          "right": 7,
+          "role": 24,
+          "total": 24,
+          "unanswered": 17,
+          "wrong": 0
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 4,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 3,
+          "stored_both": 3,
+          "total": 12,
+          "user": 3
+        },
+        "stored_rows": [
+          31,
+          41,
+          60
+        ]
+      },
+      "supplied": {
+        "exact_rows": [
+          2,
+          3,
+          12,
+          31,
+          41,
+          60
+        ],
+        "outputs": "c8c830672b5e6251c4bf32d97dd1458f276654b28f5441727b5f0b61087f3779",
+        "personal": {
+          "exact": 6,
+          "question_called": 24,
+          "reversals": 1,
+          "right": 7,
+          "role": 24,
+          "total": 24,
+          "unanswered": 17,
+          "wrong": 0
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 4,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 3,
+          "stored_both": 3,
+          "total": 12,
+          "user": 3
+        },
+        "stored_rows": [
+          31,
+          41,
+          60
+        ]
+      }
+    },
+    "previous": {
+      "assignment": {
+        "counts": {
+          "both_and_allocate": 0,
+          "both_links": 0,
+          "correct_links": 0,
+          "distinct": 12,
+          "encoding_match": 0,
+          "rows_with_unknown": 12,
+          "sequence_match": 0,
+          "tokens": 214,
+          "total": 12,
+          "unknown": 68,
+          "unknown_types": 31,
+          "unseen": 66,
+          "unseen_types": 30
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 7,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 7,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 4,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 4,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 7,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 7,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          }
+        ]
+      },
+      "final": {
+        "counts": {
+          "distinct": 30,
+          "encoding_match": 0,
+          "personal": 24,
+          "role": 22,
+          "rows_with_unknown": 46,
+          "sequence_match": 0,
+          "tokens": 636,
+          "total": 60,
+          "unknown": 120,
+          "unknown_types": 34,
+          "unseen": 120,
+          "unseen_types": 34
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 1,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 2,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 3,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 4,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 5,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 8,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 9,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 10,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 11,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 12,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 13,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 15,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 16,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 17,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 18,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 19,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 20,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 21,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 22,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 23,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 25,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 26,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 27,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 28,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 29,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 30,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 32,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 33,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 34,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 35,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 36,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 38,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 39,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 40,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 42,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 44,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 46,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 47,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 48,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 49,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 50,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 51,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 52,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 54,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 55,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 57,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 58,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 59,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          }
+        ]
+      },
+      "ordinary": {
+        "exact_rows": [],
+        "outputs": "87c588fa538b81ba7b1e6bd18d963a4f99272dcca524271251d49dd5338a696b",
+        "personal": {
+          "exact": 0,
+          "question_called": 24,
+          "reversals": 0,
+          "right": 0,
+          "role": 22,
+          "total": 24,
+          "unanswered": 22,
+          "wrong": 2
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 0,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 0,
+          "stored_both": 0,
+          "total": 12,
+          "user": 0
+        },
+        "stored_rows": []
+      },
+      "supplied": {
+        "exact_rows": [],
+        "outputs": "87c588fa538b81ba7b1e6bd18d963a4f99272dcca524271251d49dd5338a696b",
+        "personal": {
+          "exact": 0,
+          "question_called": 24,
+          "reversals": 0,
+          "right": 0,
+          "role": 22,
+          "total": 24,
+          "unanswered": 22,
+          "wrong": 2
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 0,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 0,
+          "stored_both": 0,
+          "total": 12,
+          "user": 0
+        },
+        "stored_rows": []
+      }
+    },
+    "repeat": {
+      "assignment": {
+        "counts": {
+          "both_and_allocate": 3,
+          "both_links": 3,
+          "correct_links": 7,
+          "distinct": 12,
+          "encoding_match": 0,
+          "rows_with_unknown": 12,
+          "sequence_match": 0,
+          "tokens": 214,
+          "total": 12,
+          "unknown": 60,
+          "unknown_types": 28,
+          "unseen": 66,
+          "unseen_types": 30
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 22,
+            "unknown": 6,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 17,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 15,
+            "unknown": 4,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 21,
+            "unknown": 6,
+            "unseen": 7
+          },
+          {
+            "encoding_match": false,
+            "kind": "assignment",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 6,
+            "unseen": 6
+          }
+        ]
+      },
+      "final": {
+        "counts": {
+          "distinct": 30,
+          "encoding_match": 0,
+          "personal": 24,
+          "role": 24,
+          "rows_with_unknown": 46,
+          "sequence_match": 0,
+          "tokens": 636,
+          "total": 60,
+          "unknown": 120,
+          "unknown_types": 34,
+          "unseen": 120,
+          "unseen_types": 34
+        },
+        "rows": [
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 1,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 2,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 3,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 4,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 5,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 6,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 7,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 8,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 9,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 10,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 11,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 12,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 13,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 14,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 15,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 16,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 17,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 18,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 19,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 20,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 21,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 22,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 23,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 24,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 25,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 26,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 27,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 28,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 29,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 30,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 6,
+            "unseen": 6
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 31,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 32,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 33,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 34,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 35,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 36,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 37,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 38,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 39,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 40,
+            "sequence_match": false,
+            "tokens": 18,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 41,
+            "sequence_match": false,
+            "tokens": 7,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 42,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 43,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 44,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 45,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 46,
+            "sequence_match": false,
+            "tokens": 13,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 47,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 48,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 49,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 50,
+            "sequence_match": false,
+            "tokens": 11,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 51,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 52,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 53,
+            "sequence_match": false,
+            "tokens": 6,
+            "unknown": 1,
+            "unseen": 1
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 54,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          },
+          {
+            "encoding_match": false,
+            "kind": "edit",
+            "row": 55,
+            "sequence_match": false,
+            "tokens": 14,
+            "unknown": 3,
+            "unseen": 3
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 56,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "whole",
+            "row": 57,
+            "sequence_match": false,
+            "tokens": 8,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "assistant",
+            "row": 58,
+            "sequence_match": false,
+            "tokens": 9,
+            "unknown": 0,
+            "unseen": 0
+          },
+          {
+            "encoding_match": false,
+            "kind": "missing",
+            "row": 59,
+            "sequence_match": false,
+            "tokens": 12,
+            "unknown": 5,
+            "unseen": 5
+          },
+          {
+            "encoding_match": false,
+            "kind": "user",
+            "row": 60,
+            "sequence_match": false,
+            "tokens": 10,
+            "unknown": 2,
+            "unseen": 2
+          }
+        ]
+      },
+      "ordinary": {
+        "exact_rows": [
+          3,
+          6,
+          12,
+          27,
+          41,
+          60
+        ],
+        "outputs": "34a53e0f1b05f9b41357d8fc39a47712ca6010d6a2f39730e3f69b259d333b6c",
+        "personal": {
+          "exact": 6,
+          "question_called": 24,
+          "reversals": 1,
+          "right": 7,
+          "role": 24,
+          "total": 24,
+          "unanswered": 17,
+          "wrong": 0
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 4,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 3,
+          "stored_both": 3,
+          "total": 12,
+          "user": 3
+        },
+        "stored_rows": [
+          6,
+          41,
+          60
+        ]
+      },
+      "supplied": {
+        "exact_rows": [
+          3,
+          6,
+          12,
+          27,
+          41,
+          60
+        ],
+        "outputs": "34a53e0f1b05f9b41357d8fc39a47712ca6010d6a2f39730e3f69b259d333b6c",
+        "personal": {
+          "exact": 6,
+          "question_called": 24,
+          "reversals": 1,
+          "right": 7,
+          "role": 24,
+          "total": 24,
+          "unanswered": 17,
+          "wrong": 0
+        },
+        "prefixes": {
+          "assignment_called": 12,
+          "assistant": 4,
+          "opened": 12,
+          "opening_called": 12,
+          "ready": 3,
+          "stored_both": 3,
+          "total": 12,
+          "user": 3
+        },
+        "stored_rows": [
+          6,
+          41,
+          60
+        ]
+      }
+    }
+  },
+  "predictions_met": {
+    "beats_masked": true,
+    "direct_majority": true,
+    "incomplete": true,
+    "no_echo": true,
+    "stores_four": false,
+    "unknown": true
+  },
+  "training": {
+    "added": 5280,
+    "inputs": "3329bb80a6a5ccfb6760cfb64b49749c9b8b670e00a4c32f9dbe2db03439afab",
+    "matched": {
+      "arity": 480,
+      "links": 4800
+    },
+    "previous": "5c6471f4ce42c5aa26add217272ec5719c691f39e7fbad0c46587d01f1c3217b"
+  }
+}

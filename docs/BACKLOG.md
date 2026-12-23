@@ -5,7 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — bind both people across longer assignment clauses.**
+- **NEXT — keep unseen people distinct when selecting a quantity.**
+  [Name substitutions](../experiments/CLAUSES.md) exposed
+  unsupported whole answers on ten of twelve missing quantities.
+  Compare session-local identity and external grammatical
+  features with common-word and unknown-token controls.
+  Contrast the same question with and without evidence for the
+  named person. Include whole corrections. Require earlier
+  share retention and measure accidental silence as well as
+  unsupported answers. Break the [mention-order shortcut](../experiments/CLAUSES.md)
+  with attributions, recipient changes, other participants
+  and reversed roles. Require the cheap baseline to fail
+  before interpreting the result as action understanding.
+
+- **PARTIAL — bind both people across longer assignment clauses.**
+  [The longer lessons](adr/0148-assignment-clauses.md) reached
+  three exact splits in twelve and six personal answers with
+  complete evidence, tied with the repeated-lesson control.
   The [allocation intervention](../experiments/PLANS.md)
   recovered six of eight personal answers by supplying only
   the recorded split. Train on disjoint actions, interrupted

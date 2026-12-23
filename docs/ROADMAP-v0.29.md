@@ -211,11 +211,15 @@ independent ratios. [Joint operation and address selection](adr/0147-joint-plans
 got 15/36 singles on an opened repeat, with a public loss
 of 23 answers. Supplying both shares recovered six personal
 answers out of eight. Supplying just the requested person
-recovered none. Next test longer assignments with new verbs
-and implicit units. Cross both owners and both orders before
-asking independent writers for unseen phrasings. Audit both
-stored mentions and the whole after each turn. Keep genuine
-corrections alongside personal share revisions.
+recovered none. [Longer assignments](adr/0148-assignment-clauses.md)
+stored both shares on 3/12 prefixes, tied with repeating old
+lessons. Both Rust panels together saved 56.6% of warm replay
+time. The ordered reader got 19/48 against 10 and 11 for
+reviewed Qwen but lost nine earlier share answers. Next
+separate the identity of an unfamiliar person from an unknown
+word, and require evidence tying the requested person to the
+chosen amount. Include third parties with and without known
+shares, allocation reversals and changes to the whole.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

@@ -1,5 +1,12 @@
 # v0.29 in development
 
+[Allocation clauses](CLAUSES.md) reached 19/48 on new
+answerable histories versus 10 and 11 for reviewed Qwen.
+The panel left 29 unanswered and gave 10 unsupported numbers
+on 12 third-party questions. Repetition tied its three exact
+splits, and earlier share answers fell from 16 to seven.
+Both neural panels in Rust cut warm replay time by 56.6%.
+
 [Joint plans](PLANS.md) got 15/36 single answers on the
 corrected, opened replay. Generated training tied the mixed
 condition. Public retention fell from 851 to 828/1,750.

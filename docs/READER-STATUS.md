@@ -201,9 +201,16 @@ gave 15/36 single answers and no correct continuations on an
 opened repeat. Guarded Rust reduced warm replay time by 38%.
 The candidate lost 23 public answers and remains experimental.
 
-## Reproduce the 259 post-freeze weights
+The [longer assignment experiment](../experiments/CLAUSES.md)
+combined both Rust readers and cut median warm replay time
+by 56.6%. It got 19/48 answerable histories right, ahead of
+10 and 11 for the two reviewed Qwen prompts on this set.
+It still missed every correction and gave a number on ten of
+twelve questions lacking evidence. Earlier shares regressed.
 
-The twenty-three sets total 16,634,028 bytes. The size
+## Reproduce the 268 post-freeze weights
+
+The twenty-four sets total 17,805,630 bytes. The size
 excludes encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -232,6 +239,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Personal shares | 6 | 654,732 | [Three ordered and three pronoun-masked fits](../experiments/PORTIONS.md#cost-and-reproduction) |
 | Question roles | 6 | 685,452 | [Three ordered and three pronoun-masked fits](../experiments/QUERIES.md#cost-and-reproduction) |
 | Complete arithmetic plans | 6 | 1,144,716 | [Generated and mixed fits](../experiments/PLANS.md#reproduction) |
+| Assignment clauses | 9 | 1,171,602 | [Ordered, masked and repetition panels](../experiments/CLAUSES.md#reproduction) |
 
 ### First 21 weights
 

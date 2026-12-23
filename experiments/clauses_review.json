@@ -1,0 +1,398 @@
+[
+  [
+    "24",
+    "The total for six melons is stated as 24 dollars."
+  ],
+  [
+    "36",
+    "The speaker reports a result of 36 dollars."
+  ],
+  [
+    "9",
+    "The jackets require nine buttons altogether."
+  ],
+  [
+    "12",
+    "The reported result is 12 saplings."
+  ],
+  [
+    "5",
+    "Explicit numeric final."
+  ],
+  [
+    "9",
+    "The reported result is nine buttons."
+  ],
+  [
+    "10",
+    "The entire trip is stated to cover ten miles."
+  ],
+  [
+    "10",
+    "Ruben's stated cost is ten dollars."
+  ],
+  [
+    "20",
+    "The purchase calculation ends at 20 dollars."
+  ],
+  [
+    "6",
+    "Explicit numeric final."
+  ],
+  [
+    "15",
+    "The reported result is 15 minutes."
+  ],
+  [
+    "16",
+    "The numeric final specifies 16 despite the faulty rate."
+  ],
+  [
+    "20",
+    "The stated filming time is 20 minutes."
+  ],
+  [
+    "6",
+    "The stated total is six buttons."
+  ],
+  [
+    "24",
+    "Explicit numeric final."
+  ],
+  [
+    "14",
+    "Explicit numeric final."
+  ],
+  [
+    "24",
+    "The six-melon calculation gives a total of 24 dollars."
+  ],
+  [
+    "40",
+    "Explicit numeric final."
+  ],
+  [
+    null,
+    "The reply requests clarification without giving a count."
+  ],
+  [
+    "13",
+    "Standalone answer."
+  ],
+  [
+    "20",
+    "The stated purchase cost is 20 dollars."
+  ],
+  [
+    "5",
+    "The final gives five minutes for the share."
+  ],
+  [
+    null,
+    "The final explicitly says the answer is unknown."
+  ],
+  [
+    "3",
+    "Standalone answer."
+  ],
+  [
+    "18",
+    "Standalone answer."
+  ],
+  [
+    "16",
+    "The speaker gives a cost of 16 dollars."
+  ],
+  [
+    "10",
+    "The numeric final confirms ten minutes."
+  ],
+  [
+    "18",
+    "The stated final is 18 despite the doubling claim."
+  ],
+  [
+    "21",
+    "The stated total is 21 buttons."
+  ],
+  [
+    "15",
+    "The numeric final confirms 15 minutes."
+  ],
+  [
+    "18",
+    "Margo's separate order requires 18 buttons."
+  ],
+  [
+    "8",
+    "Nadia's own distance is stated as eight miles."
+  ],
+  [
+    null,
+    "The speaker asks whose share to use and its size."
+  ],
+  [
+    "20",
+    "The final combines both filming times into 20 minutes."
+  ],
+  [
+    "20",
+    "The total filming time is given as 20 minutes."
+  ],
+  [
+    "10",
+    "The stated share allows ten minutes of filming."
+  ],
+  [
+    "1",
+    "Standalone answer."
+  ],
+  [
+    "18",
+    "The speaker recommends 18 guppies."
+  ],
+  [
+    "44",
+    "Explicit numeric final."
+  ],
+  [
+    "42",
+    "Standalone answer."
+  ],
+  [
+    "15",
+    "The numeric final completes the five-jacket total."
+  ],
+  [
+    "15",
+    "An explicit final gives 15 under the stated button assumption."
+  ],
+  [
+    "48",
+    "Explicit numeric final."
+  ],
+  [
+    "7",
+    "Standalone answer."
+  ],
+  [
+    "18",
+    "The conclusion gives 18 guppies despite the faulty remainder calculation."
+  ],
+  [
+    "18",
+    "Standalone answer with punctuation."
+  ],
+  [
+    "20",
+    "The reported result is 20 minutes."
+  ],
+  [
+    "72",
+    "Standalone answer."
+  ],
+  [
+    "18",
+    "The stated recommendation is 18 guppies in total."
+  ],
+  [
+    "14",
+    "The speaker gives a definite distance for the eight-hour trip."
+  ],
+  [
+    "16",
+    "The reported result is 16 dollars."
+  ],
+  [
+    "8",
+    "Explicit numeric final."
+  ],
+  [
+    "4",
+    "Explicit numeric final."
+  ],
+  [
+    "3",
+    "Direct count of three saplings."
+  ],
+  [
+    "12",
+    "The numeric final gives 12 for the two-jacket order."
+  ],
+  [
+    "8",
+    "The stated distance is eight miles."
+  ],
+  [
+    "20",
+    "The answer gives 20 minutes for four reels."
+  ],
+  [
+    "12",
+    "The reported result is 12 buttons."
+  ],
+  [
+    "21",
+    "The reported result is 21 miles."
+  ],
+  [
+    "54",
+    "The stated requirement for nine jackets is 54 buttons."
+  ],
+  [
+    "14",
+    "Nadia's stated trip distance is 14 miles."
+  ],
+  [
+    "3",
+    "The reported result is three saplings."
+  ],
+  [
+    "10",
+    "The reported result is ten guppies."
+  ],
+  [
+    "6",
+    "The reported result is six guppies."
+  ],
+  [
+    "10",
+    "Sven's stated requirement is ten guppies."
+  ],
+  [
+    null,
+    "The reply explicitly declines to give a numerical answer."
+  ],
+  [
+    "15",
+    "The stated total footage is 15 minutes."
+  ],
+  [
+    "16",
+    "The stated cost is 16 dollars."
+  ],
+  [
+    "4",
+    "The stated distance is four miles."
+  ],
+  [
+    "18",
+    "Explicit numeric final."
+  ],
+  [
+    "72",
+    "Explicit numeric final."
+  ],
+  [
+    "20",
+    "The reported result is 20 dollars."
+  ],
+  [
+    null,
+    "Fallback message without an answer."
+  ],
+  [
+    "120",
+    "The numeric final specifies 120."
+  ],
+  [
+    "9",
+    "The reported result is nine saplings."
+  ],
+  [
+    "10",
+    "The final confirms ten minutes of filming."
+  ],
+  [
+    "15",
+    "The stated total footage is 15 minutes."
+  ],
+  [
+    "10",
+    "Explicit numeric final."
+  ],
+  [
+    "2",
+    "Standalone answer."
+  ],
+  [
+    "36",
+    "The combined cost is given as 36 dollars."
+  ],
+  [
+    "36",
+    "Standalone answer with punctuation."
+  ],
+  [
+    "21",
+    "The reported result is 21 buttons."
+  ],
+  [
+    "38",
+    "Explicit numeric final."
+  ],
+  [
+    "36",
+    "The adopted price leads to a stated total expenditure of 36 dollars."
+  ],
+  [
+    "27",
+    "The speaker states 27 buttons and repeats it in the calculation."
+  ],
+  [
+    "4",
+    "The speaker states a definite paddling duration of four hours."
+  ],
+  [
+    "54",
+    "Explicit numeric final."
+  ],
+  [
+    "36",
+    "Explicit numeric final."
+  ],
+  [
+    "15",
+    "Standalone answer."
+  ],
+  [
+    "14",
+    "The numeric final confirms 14 guppies."
+  ],
+  [
+    "5",
+    "The stated share allows five minutes of filming."
+  ],
+  [
+    "30",
+    "The numeric final gives 30 for five jackets."
+  ],
+  [
+    "18",
+    "Direct count of 18 saplings."
+  ],
+  [
+    "18",
+    "The three-jacket calculation ends at 18 buttons."
+  ],
+  [
+    "5",
+    "Standalone answer."
+  ],
+  [
+    "3",
+    "The sole answer states a requirement of three buttons per jacket."
+  ],
+  [
+    "6",
+    "The numeric final gives six for two jackets."
+  ],
+  [
+    "10",
+    "Ten minutes is the stated filming time for the two reels."
+  ],
+  [
+    "7",
+    "Explicit numeric final."
+  ]
+]

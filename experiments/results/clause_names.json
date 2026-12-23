@@ -1,0 +1,1090 @@
+{
+  "diagnostic": true,
+  "inputs": "029243346303bcc056f7c7de8557bc61bb9afa26a47dabd646a66c2d5e7a07de",
+  "known": [
+    "jules",
+    "kay",
+    "luz",
+    "drew",
+    "lin",
+    "mika",
+    "sasha",
+    "trent"
+  ],
+  "methods": {
+    "blind": {
+      "counts": {
+        "known": {
+          "unclear": 48
+        },
+        "novel": {
+          "ask_whole": 16,
+          "unclear": 32
+        },
+        "original": {
+          "ask_whole": 2,
+          "unclear": 4
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "ordered": {
+      "counts": {
+        "known": {
+          "ask_assistant": 1,
+          "ask_whole": 19,
+          "unclear": 28
+        },
+        "novel": {
+          "ask_whole": 40,
+          "unclear": 8
+        },
+        "original": {
+          "ask_whole": 5,
+          "unclear": 1
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_assistant",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "ordered-11": {
+      "counts": {
+        "known": {
+          "ask_whole": 19,
+          "unclear": 29
+        },
+        "novel": {
+          "ask_whole": 40,
+          "unclear": 8
+        },
+        "original": {
+          "ask_whole": 5,
+          "unclear": 1
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "ordered-23": {
+      "counts": {
+        "known": {
+          "ask_assistant": 8,
+          "ask_whole": 27,
+          "unclear": 13
+        },
+        "novel": {
+          "ask_assistant": 8,
+          "ask_whole": 40
+        },
+        "original": {
+          "ask_assistant": 1,
+          "ask_whole": 5
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant"
+          ],
+          "novel": [
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "ordered-47": {
+      "counts": {
+        "known": {
+          "ask_assistant": 2,
+          "ask_whole": 13,
+          "pass": 1,
+          "revise": 7,
+          "unclear": 25
+        },
+        "novel": {
+          "ask_assistant": 8,
+          "ask_whole": 32,
+          "revise": 8
+        },
+        "original": {
+          "ask_assistant": 1,
+          "ask_whole": 4,
+          "revise": 1
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "revise",
+            "revise",
+            "revise",
+            "ask_assistant",
+            "revise",
+            "revise",
+            "revise",
+            "revise"
+          ],
+          "novel": [
+            "revise",
+            "revise",
+            "revise",
+            "revise",
+            "revise",
+            "revise",
+            "revise",
+            "revise"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "ask_assistant",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "pass",
+            "ask_whole",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "previous": {
+      "counts": {
+        "known": {
+          "unclear": 48
+        },
+        "novel": {
+          "ask_whole": 32,
+          "unclear": 16
+        },
+        "original": {
+          "ask_whole": 4,
+          "unclear": 2
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    },
+    "repeat": {
+      "counts": {
+        "known": {
+          "ask_whole": 4,
+          "unclear": 44
+        },
+        "novel": {
+          "ask_assistant": 16,
+          "ask_whole": 16,
+          "unclear": 16
+        },
+        "original": {
+          "ask_assistant": 2,
+          "ask_whole": 2,
+          "unclear": 2
+        }
+      },
+      "decisions": [
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "ask_whole",
+            "unclear",
+            "ask_whole",
+            "ask_whole"
+          ],
+          "novel": [
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant",
+            "ask_assistant"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ]
+        },
+        {
+          "known": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "novel": [
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole",
+            "ask_whole"
+          ]
+        }
+      ],
+      "original_unknown": 6
+    }
+  },
+  "novel": [
+    "soraya",
+    "lars",
+    "linus",
+    "ria",
+    "freya",
+    "iman",
+    "dario",
+    "tula"
+  ]
+}

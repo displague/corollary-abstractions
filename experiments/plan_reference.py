@@ -24,8 +24,8 @@ def schedule(directory):
     return rows
 
 
-def run(directory):
-    schedule_rows = schedule(directory)
+def run(directory, *, reader=schedule, inputs=INPUT):
+    schedule_rows = reader(directory)
     reference = history.reference
     files = reference.files()
     start = perf_counter_ns()
@@ -40,7 +40,7 @@ def run(directory):
             results[name].append(history._session(generate, line, history.PROMPTS[name]))
     if files != reference.files():
         raise ValueError("Changed model")
-    return dict(inputs=INPUT, system=system, files=files, instructions=history.PROMPTS,
+    return dict(inputs=inputs, system=system, files=files, instructions=history.PROMPTS,
                 records=results, setup_ns=setup, gpu_peak_allocated=torch.cuda.max_memory_allocated())
 
 

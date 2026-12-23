@@ -149,12 +149,12 @@ def provenance(rows, histories, keys, groups):
     return result
 
 
-def prior_results(runs, schedules):
+def prior_results(runs, schedules, names=("plain", "base", "previous", "ordered", "generated")):
     queries, _ = query_score.labels(schedules["query"])
     earlier = g.labels()
     legal = legal_score.labels([x[0] for x in schedules["legal"]])
     results = {}
-    for name in ("plain", "base", "previous", "ordered", "generated"):
+    for name in names:
         data = {k: rows[name] for k, rows in runs.items() if k != "blind"}
         for k, rows in data.items():
             if [r["input"] for r in rows] != list(map(g.capture.digest, schedules[k])):

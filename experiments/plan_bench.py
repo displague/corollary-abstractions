@@ -18,18 +18,29 @@ from portion_capture import history, suite
 from portion_score import stable
 
 
-def run(directory):
-    dialog = json.loads((directory/"plan_dialog.json").read_bytes())
-    previous = json.loads((directory/"plan_retention.json").read_bytes())
-    groups = capture.schedules()
-    methods = capture.policies()
+def run(directory, *, combined=False):
+    if combined:
+        import clause_capture as study
+        import portion_native
+        name = "clause"
+    else:
+        study, name = capture, "plan"
+    dialog = json.loads((directory/(name+"_dialog.json")).read_bytes())
+    previous = json.loads((directory/(name+"_retention.json")).read_bytes())
+    if dialog["fit"] != study.FIT:
+        raise ValueError("Changed reader receipt")
+    groups = study.schedules()
+    methods = study.policies()
     original = methods["ordered"]
     start = perf_counter_ns()
     guard = native.Guarded(original.opening, native.quantity_native.BINARY)
+    candidate = replace(original, opening=guard)
+    if combined:
+        panel = portion_native.Guarded(original.panel, native.quantity_native.BINARY)
+        candidate = replace(candidate, panel=panel)
     setup = perf_counter_ns()-start
     factory = capture.chat.factory
-    candidate = replace(original, opening=guard)
-    receipt = retention.run(lambda: dict(methods, ordered=candidate), capture.PREVIOUS, factory)
+    receipt = retention.run(lambda: dict(methods, ordered=candidate), study.PREVIOUS, factory)
     if receipt["evidence_sha256"] != previous["evidence_sha256"]:
         raise ValueError("Public or earlier writer drift")
     sessions = {}
@@ -48,6 +59,14 @@ def run(directory):
         raise ValueError("Missing audit")
     guard.audit = False
     guard.reset()
+    extra = {}
+    if combined:
+        if panel.failures or not panel.calls:
+            raise ValueError("Missing allocation audit")
+        extra["allocation"] = dict(calls=panel.calls, retries=panel.retries, errors=panel.errors,
+                                   packed_bytes=panel.bytes, qualification=panel.qualification)
+        panel.audit = False
+        panel.calls = panel.retries = 0
     samples = {k: [] for k in sessions}
     times = {k: [] for k in sessions}
     for i in range(6):
@@ -61,15 +80,23 @@ def run(directory):
             times[name].extend(r["ns"]/1e6 for r in rows)
     if guard.failures or not guard.calls:
         raise ValueError("Native scorer unavailable")
+    if combined:
+        if panel.failures or not panel.calls:
+            raise ValueError("Native allocation scorer unavailable")
+        extra["allocation"].update(timed_calls=panel.calls, timed_retries=panel.retries)
     return dict(openings=capture.fit.digest(stable(dialog)), retention=receipt["evidence_sha256"],
                 packed_bytes=guard.bytes, setup_ms=setup/1e6, qualification=guard.qualification,
                 audit=audit, timed=guard.report(), total_ms=samples,
                 median_ms={k: median(v) for k, v in samples.items()},
-                history_ms={k: dict(p50=median(v), p95=sorted(v)[int(len(v)*.95)]) for k, v in times.items()})
+                history_ms={k: dict(p50=median(v), p95=sorted(v)[(len(v)*95-1)//100]) for k, v in times.items()},
+                **extra)
 
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
     with (capture.fit.plain.offline(), torch.inference_mode(),
           patch("local_dialogue.request", side_effect=AssertionError("Local model"))):
-        print(json.dumps(run(Path(sys.argv[1])), sort_keys=True, indent=2, allow_nan=False))
+        if sys.argv[2:] not in ([], ["--combined"]):
+            raise SystemExit("Unknown trial")
+        print(json.dumps(run(Path(sys.argv[1]), combined=bool(sys.argv[2:])),
+                         sort_keys=True, indent=2, allow_nan=False))
