@@ -1,0 +1,210 @@
+[
+  [
+    "I'm going over today's dispatches.",
+    "The bindery sent 34 folios by bike and 19 by van.",
+    "How many folios went out altogether?"
+  ],
+  [
+    "I'm going over today's dispatches.",
+    "Did the bindery send 34 folios by bike and 19 by van?",
+    "How many folios went out altogether?"
+  ],
+  [
+    "Did I tie 7 sachets to each of the 13 rafters",
+    "I saved 6 sprigs for the cook",
+    "How many sachets did I hang in all"
+  ],
+  [
+    "I tied 7 sachets to each of the 13 rafters",
+    "I saved 6 sprigs for the cook",
+    "How many sachets did I hang in all"
+  ],
+  [
+    "The kitchen is closed.",
+    "I wonder whether we portioned 84 dumplings equally onto 7 trays.",
+    "How many dumplings were on each tray?"
+  ],
+  [
+    "The kitchen is closed.",
+    "I checked and we portioned 84 dumplings equally onto 7 trays.",
+    "How many dumplings were on each tray?"
+  ],
+  [
+    "I know that the rinse lasted 38 minutes and the soak took 65 minutes.",
+    "What's the difference in length between the two stages, in minutes?"
+  ],
+  [
+    "I only suspect that the rinse lasted 38 minutes and the soak took 65 minutes.",
+    "What's the difference in length between the two stages, in minutes?"
+  ],
+  [
+    "The gilders took the week off.",
+    "It is true that we burnished 17 plaques on Monday and 24 on Tuesday.",
+    "How many plaques did we polish over those two days?"
+  ],
+  [
+    "The gilders took the week off.",
+    "It isn't true that we burnished 17 plaques on Monday and 24 on Tuesday.",
+    "How many plaques did we polish over those two days?"
+  ],
+  [
+    "I take back my claim that we had 63 persimmons and sold 18 of them.",
+    "The stall has closed now.",
+    "How many persimmons went unsold?"
+  ],
+  [
+    "I stand by my claim that we had 63 persimmons and sold 18 of them.",
+    "The stall has closed now.",
+    "How many persimmons went unsold?"
+  ],
+  [
+    "The apprentices have finished for the day.",
+    "Suppose we split 96 spools evenly among 12 apprentices.",
+    "In reality, how many spools did each apprentice get?"
+  ],
+  [
+    "The apprentices have finished for the day.",
+    "Suppose we split 96 spools evenly among 12 apprentices.",
+    "Under that assumption, how many spools would each apprentice get?"
+  ],
+  [
+    "For a thought experiment, say the scribe inks 14 initials in red on each of 9 leaves.",
+    "The rest of the lettering is black.",
+    "How many initials would be red in that scenario?"
+  ],
+  [
+    "For a thought experiment, say the scribe inks 14 initials in red on each of 9 leaves.",
+    "The rest of the lettering is black.",
+    "How many initials did the scribe actually color red?"
+  ],
+  [
+    "Neda told me she'd brought 28 stools inside and left 16 outside.",
+    "I have no independent count.",
+    "According to Neda, how many stools were there in all?"
+  ],
+  [
+    "Neda told me she'd brought 28 stools inside and left 16 outside.",
+    "I have no independent count.",
+    "By independent confirmation, how many stools were there in all?"
+  ],
+  [
+    "There are two cisterns by the mill.",
+    "As I heard it from Ivo, the upper one holds 330 liters and the lower one holds 215.",
+    "Nobody has measured them to check his figures.",
+    "What difference in capacity, in liters, has been verified by a separate measurement?"
+  ],
+  [
+    "There are two cisterns by the mill.",
+    "As I heard it from Ivo, the upper one holds 330 liters and the lower one holds 215.",
+    "Nobody has measured them to check his figures.",
+    "What difference in capacity, in liters, follows from Ivo's figures?"
+  ],
+  [
+    "Omar supplied a map but gave no counts.",
+    "Sabine says each of 6 crews coppiced 23 willows.",
+    "How many trees were cut back in total according to Omar?"
+  ],
+  [
+    "Omar supplied a map but gave no counts.",
+    "Sabine says each of 6 crews coppiced 23 willows.",
+    "How many trees were cut back in total according to Sabine?"
+  ],
+  [
+    "According to Leif, the potter made 9 equal lumps from 72 kilos of clay.",
+    "Judith told me only what kiln the potter used.",
+    "On Leif's account, how heavy was each lump in kilos?"
+  ],
+  [
+    "According to Leif, the potter made 9 equal lumps from 72 kilos of clay.",
+    "Judith told me only what kiln the potter used.",
+    "On Judith's account, how heavy was each lump in kilos?"
+  ],
+  [
+    "The hall is empty now.",
+    "I'm unsure of the driver's name, but I know we borrowed 56 chairs and returned 29 of them.",
+    "How many chairs do we still owe the rental shop?"
+  ],
+  [
+    "The hall is empty now.",
+    "I know the driver's name, but I'm unsure whether we borrowed 56 chairs and returned 29 of them.",
+    "How many chairs do we still owe the rental shop?"
+  ],
+  [
+    "We may have folded 40 signatures in the morning and 58 after lunch, though I can vouch for the paper color",
+    "It was all for the same book",
+    "How many signatures did we fold across both shifts"
+  ],
+  [
+    "We folded 40 signatures in the morning and 58 after lunch, though I can't vouch for the paper color",
+    "It was all for the same book",
+    "How many signatures did we fold across both shifts"
+  ],
+  [
+    "I had 12 bobbins and bought 4 more.",
+    "I had 12 thimbles and gave 4 away.",
+    "How many bobbins did I end up with?"
+  ],
+  [
+    "I had 12 bobbins and bought 4 more.",
+    "I had 12 thimbles and gave 4 away.",
+    "How many thimbles did I end up with?"
+  ],
+  [
+    "I helped out on the farm.",
+    "At the apiary we divided 132 frames evenly among 11 hives.",
+    "In the orchard we planted 15 equal rows using 270 saplings.",
+    "The rain held off until evening.",
+    "How many young trees went into each row?"
+  ],
+  [
+    "I helped out on the farm.",
+    "At the apiary we divided 132 frames evenly among 11 hives.",
+    "In the orchard we planted 15 equal rows using 270 saplings.",
+    "The rain held off until evening.",
+    "How many frames went into each hive?"
+  ],
+  [
+    "I cut 48 strips and spoiled 9 of them.",
+    "I was off. I cut 51 strips and spoiled 7 of them.",
+    "How many of my strips were unspoiled?"
+  ],
+  [
+    "I cut 48 strips and spoiled 9 of them.",
+    "Nuri says he cut 51 strips and spoiled 7 of them.",
+    "How many of my strips were unspoiled?"
+  ],
+  [
+    "Bess and I packed separate kits.",
+    "I packed 19 rolls of film in one case and 12 in the other.",
+    "For her kit, Bess says she packed 22 rolls of film in one case and 14 in the other.",
+    "How much film did I pack, in rolls?"
+  ],
+  [
+    "Bess and I packed separate kits.",
+    "I packed 19 rolls of film in one case and 12 in the other.",
+    "For my kit, I meant I packed 22 rolls of film in one case and 14 in the other.",
+    "How much film did I pack, in rolls?"
+  ],
+  [
+    "For our first delivery I packed 81 pears in 9 equal layers.",
+    "For our next delivery I packed 96 pears in 6 equal layers.",
+    "How many pears per layer in the delivery of 81?"
+  ],
+  [
+    "For our first delivery I packed 81 pears in 9 equal layers.",
+    "For our next delivery I packed 96 pears in 6 equal layers.",
+    "How many pears per layer in the delivery of 96?"
+  ],
+  [
+    "One troupe rehearsed 5 scenes for 23 minutes apiece",
+    "The next troupe rehearsed 8 scenes for 14 minutes apiece",
+    "Both used the small stage",
+    "How many minutes in all did the troupe with 8 scenes spend rehearsing"
+  ],
+  [
+    "One troupe rehearsed 5 scenes for 23 minutes apiece",
+    "The next troupe rehearsed 8 scenes for 14 minutes apiece",
+    "Both used the small stage",
+    "How many minutes in all did the troupe with 5 scenes spend rehearsing"
+  ]
+]

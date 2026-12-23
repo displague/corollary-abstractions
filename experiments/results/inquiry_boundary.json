@@ -1,0 +1,2240 @@
+{
+  "ordered": "b66f7efd0cc9247b43ded2334c7cb0ac2c3d58118fdc9adb5eac844ec3221427",
+  "weights": "8859114bfce3b4e2e655012642bca8273eb9428b4f2afdb8cdde9be747a5cff9",
+  "writers": {
+    "guarded": {
+      "four": {
+        "inferred": {
+          "calls": 34,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "-??+?+--?????++-+????+-?+?-?++?-+???+?+?",
+          "coverage": 19,
+          "digest": "805bb94eede0b275052b11e9a80786f51585e6b9cd7183d78ceee07ec9cbaa28",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            29,
+            30,
+            33,
+            37,
+            39
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 8,
+          "pairs": [
+            2,
+            3,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "right": 12,
+          "unscored": 10,
+          "unsupported": [
+            8,
+            16,
+            27
+          ],
+          "wrong": 4
+        },
+        "turn": {
+          "calls": 34,
+          "changed_earlier": [
+            [
+              27,
+              2
+            ],
+            [
+              28,
+              2
+            ]
+          ],
+          "changed_final": [
+            28
+          ],
+          "changed_offsets": 8,
+          "changed_unsupported": [],
+          "codes": "-??+?+--?????++-+????+-?+?-+++?-+???+?+?",
+          "coverage": 20,
+          "digest": "61c2cbb3248d345b2ba917a47df1b2bee8424927dae6ef27706b21055a7fc23c",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            39
+          ],
+          "gained": [
+            28
+          ],
+          "lost": [],
+          "missed_turns": 8,
+          "pairs": [
+            2,
+            3,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "right": 13,
+          "unscored": 9,
+          "unsupported": [
+            8,
+            16,
+            27
+          ],
+          "wrong": 4
+        },
+        "zero": {
+          "calls": 34,
+          "changed_earlier": [],
+          "changed_final": [
+            1,
+            6,
+            17,
+            18,
+            20,
+            30,
+            32,
+            33
+          ],
+          "changed_offsets": 26,
+          "changed_unsupported": [
+            {
+              "after": "448",
+              "before": null,
+              "id": 18
+            }
+          ],
+          "codes": "+??+??--?????++---?-?+-?+?-?+-?+-???+?+?",
+          "coverage": 20,
+          "digest": "a1be235412f5722535f81f0fecf9956e150a9234dc68476fd1f4f8a5ae1407f1",
+          "exact": [
+            1,
+            4,
+            14,
+            15,
+            22,
+            25,
+            29,
+            32,
+            37,
+            39
+          ],
+          "gained": [
+            1,
+            32
+          ],
+          "lost": [
+            6,
+            17,
+            30,
+            33
+          ],
+          "missed_turns": 8,
+          "pairs": [
+            1,
+            2,
+            7,
+            11,
+            13
+          ],
+          "right": 10,
+          "unscored": 10,
+          "unsupported": [
+            8,
+            16,
+            18,
+            27
+          ],
+          "wrong": 6
+        }
+      },
+      "one": {
+        "inferred": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--?+--++---+---+-??+++-",
+          "coverage": 21,
+          "digest": "0dfb7f573ebd27619d92e82ff7d5c2f72f04c54d0a48632345b4704b19d2c670",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 3
+        },
+        "turn": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--?+--++---+---+-??+++-",
+          "coverage": 21,
+          "digest": "0dfb7f573ebd27619d92e82ff7d5c2f72f04c54d0a48632345b4704b19d2c670",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 3
+        },
+        "zero": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [
+            2,
+            5,
+            10,
+            13,
+            14,
+            16
+          ],
+          "changed_offsets": 17,
+          "changed_unsupported": [
+            {
+              "after": "54",
+              "before": "15",
+              "id": 2
+            },
+            {
+              "after": "65",
+              "before": "18",
+              "id": 10
+            },
+            {
+              "after": null,
+              "before": "20",
+              "id": 14
+            }
+          ],
+          "codes": "+--?---++---??-++-??+++-",
+          "coverage": 19,
+          "digest": "b6578fdfa5b93bcf7455fe1a7f3e8f8e814460f0c2e6431fa8a6f148b3f64fb4",
+          "exact": [
+            1,
+            8,
+            9,
+            16,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [
+            16
+          ],
+          "lost": [
+            5,
+            13
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 8,
+          "unscored": 3,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            15,
+            18
+          ],
+          "wrong": 3
+        }
+      },
+      "three": {
+        "inferred": {
+          "calls": 41,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "coverage": 25,
+          "digest": "2b137e6ff3594d95dc5a5b5632cc829980ecbd3f9888e611b293ce00433e7739",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "right": 16,
+          "unscored": 4,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 2
+        },
+        "turn": {
+          "calls": 41,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "coverage": 25,
+          "digest": "2b137e6ff3594d95dc5a5b5632cc829980ecbd3f9888e611b293ce00433e7739",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "right": 16,
+          "unscored": 4,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 2
+        },
+        "zero": {
+          "calls": 41,
+          "changed_earlier": [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              2
+            ]
+          ],
+          "changed_final": [
+            5,
+            6,
+            15,
+            16,
+            23,
+            27,
+            28
+          ],
+          "changed_offsets": 41,
+          "changed_unsupported": [
+            {
+              "after": "48",
+              "before": "432",
+              "id": 6
+            }
+          ],
+          "codes": "+--++--+-++-++--??++?+-???--+?--",
+          "coverage": 25,
+          "digest": "62412a28831dd367a532aa4b5c7a2eb83284db096909ad556134d496eff546ca",
+          "exact": [
+            1,
+            4,
+            5,
+            8,
+            10,
+            11,
+            13,
+            14,
+            19,
+            20,
+            22,
+            29
+          ],
+          "gained": [
+            5
+          ],
+          "lost": [
+            15,
+            16,
+            23,
+            27,
+            28
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            10,
+            11,
+            15
+          ],
+          "right": 12,
+          "unscored": 4,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 6
+        }
+      },
+      "two": {
+        "inferred": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+?+--+-+---++-",
+          "coverage": 23,
+          "digest": "ae98e7b784f13a23156f6837d8e6f524d38f8c079d09235b3811779c5677730b",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "turn": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+?+--+-+---++-",
+          "coverage": 23,
+          "digest": "ae98e7b784f13a23156f6837d8e6f524d38f8c079d09235b3811779c5677730b",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "zero": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [
+            3,
+            4,
+            9,
+            13,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "changed_offsets": 21,
+          "changed_unsupported": [
+            {
+              "after": "6",
+              "before": "294",
+              "id": 3
+            },
+            {
+              "after": "336",
+              "before": "37",
+              "id": 9
+            },
+            {
+              "after": "9",
+              "before": "32",
+              "id": 20
+            }
+          ],
+          "codes": "+--+-+----+?---+--+-+-+-",
+          "coverage": 23,
+          "digest": "32db16995e336064eb540d1acba38ffcb09260afde4bb44bd7bd93bfbcfba086",
+          "exact": [
+            1,
+            4,
+            6,
+            11,
+            16,
+            19,
+            21,
+            23
+          ],
+          "gained": [
+            4,
+            19,
+            21
+          ],
+          "lost": [
+            13,
+            18,
+            22
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        }
+      }
+    },
+    "ordered": {
+      "four": {
+        "inferred": {
+          "calls": 36,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "-??+?+--?????++-+????+-?+?-?++?-+???+???",
+          "coverage": 18,
+          "digest": "90b935af0f7f5775f29477d4e00b5224418ef75a51a75bb2eb451b9383dbf66b",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            29,
+            30,
+            33,
+            37
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 10,
+          "pairs": [
+            2,
+            3,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "right": 11,
+          "unscored": 11,
+          "unsupported": [
+            8,
+            16,
+            27
+          ],
+          "wrong": 4
+        },
+        "turn": {
+          "calls": 36,
+          "changed_earlier": [
+            [
+              27,
+              2
+            ],
+            [
+              28,
+              2
+            ],
+            [
+              33,
+              2
+            ]
+          ],
+          "changed_final": [
+            28,
+            39,
+            40
+          ],
+          "changed_offsets": 10,
+          "changed_unsupported": [],
+          "codes": "-??+?+--?????++-+????+-?+?-+++?-+???+?+-",
+          "coverage": 21,
+          "digest": "acc2e468d2b6d010860c00660e658af7112f8ee75e6c134e5424a71fd5b3000f",
+          "exact": [
+            4,
+            6,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            39
+          ],
+          "gained": [
+            28,
+            39
+          ],
+          "lost": [],
+          "missed_turns": 10,
+          "pairs": [
+            2,
+            3,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "right": 13,
+          "unscored": 8,
+          "unsupported": [
+            8,
+            16,
+            27
+          ],
+          "wrong": 5
+        },
+        "zero": {
+          "calls": 36,
+          "changed_earlier": [
+            [
+              33,
+              2
+            ]
+          ],
+          "changed_final": [
+            1,
+            6,
+            17,
+            18,
+            20,
+            30,
+            32,
+            33
+          ],
+          "changed_offsets": 27,
+          "changed_unsupported": [
+            {
+              "after": "448",
+              "before": null,
+              "id": 18
+            }
+          ],
+          "codes": "+??+??--?????++---?-?+-?+?-?+-?+-???+???",
+          "coverage": 19,
+          "digest": "73cb8a90394034e88584e1bbc1530928b8593d3adbb03bacf9ba7577d1074d25",
+          "exact": [
+            1,
+            4,
+            14,
+            15,
+            22,
+            25,
+            29,
+            32,
+            37
+          ],
+          "gained": [
+            1,
+            32
+          ],
+          "lost": [
+            6,
+            17,
+            30,
+            33
+          ],
+          "missed_turns": 10,
+          "pairs": [
+            1,
+            2,
+            7,
+            11,
+            13
+          ],
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            8,
+            16,
+            18,
+            27
+          ],
+          "wrong": 6
+        }
+      },
+      "one": {
+        "inferred": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--?+--++---+---+-??+++-",
+          "coverage": 21,
+          "digest": "0dfb7f573ebd27619d92e82ff7d5c2f72f04c54d0a48632345b4704b19d2c670",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 3
+        },
+        "turn": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--?+--++---+---+-??+++-",
+          "coverage": 21,
+          "digest": "0dfb7f573ebd27619d92e82ff7d5c2f72f04c54d0a48632345b4704b19d2c670",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 3
+        },
+        "zero": {
+          "calls": 17,
+          "changed_earlier": [],
+          "changed_final": [
+            2,
+            5,
+            10,
+            13,
+            14,
+            16
+          ],
+          "changed_offsets": 17,
+          "changed_unsupported": [
+            {
+              "after": "54",
+              "before": "15",
+              "id": 2
+            },
+            {
+              "after": "65",
+              "before": "18",
+              "id": 10
+            },
+            {
+              "after": null,
+              "before": "20",
+              "id": 14
+            }
+          ],
+          "codes": "+--?---++---??-++-??+++-",
+          "coverage": 19,
+          "digest": "b6578fdfa5b93bcf7455fe1a7f3e8f8e814460f0c2e6431fa8a6f148b3f64fb4",
+          "exact": [
+            1,
+            8,
+            9,
+            16,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [
+            16
+          ],
+          "lost": [
+            5,
+            13
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 8,
+          "unscored": 3,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            15,
+            18
+          ],
+          "wrong": 3
+        }
+      },
+      "three": {
+        "inferred": {
+          "calls": 47,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "coverage": 25,
+          "digest": "72b687282a42d6cd83efe91c1a3176b21199c46c5fc722e4cc9229d060ed5991",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "right": 16,
+          "unscored": 4,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 2
+        },
+        "turn": {
+          "calls": 47,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++??++?++???+++?--",
+          "coverage": 25,
+          "digest": "72b687282a42d6cd83efe91c1a3176b21199c46c5fc722e4cc9229d060ed5991",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "right": 16,
+          "unscored": 4,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 2
+        },
+        "zero": {
+          "calls": 48,
+          "changed_earlier": [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              15,
+              4
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              2
+            ]
+          ],
+          "changed_final": [
+            5,
+            6,
+            15,
+            16,
+            23,
+            27,
+            28
+          ],
+          "changed_offsets": 48,
+          "changed_unsupported": [
+            {
+              "after": "48",
+              "before": "432",
+              "id": 6
+            }
+          ],
+          "codes": "+--++--+-++-++--??++?+-????-+?--",
+          "coverage": 24,
+          "digest": "f1e22215d49e71da52ec9c97eaff6e6d98359d04ffa60b3fbd5432a5196c7140",
+          "exact": [
+            1,
+            4,
+            5,
+            8,
+            10,
+            11,
+            13,
+            14,
+            19,
+            20,
+            22,
+            29
+          ],
+          "gained": [
+            5
+          ],
+          "lost": [
+            15,
+            16,
+            23,
+            27,
+            28
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            10,
+            11,
+            15
+          ],
+          "right": 12,
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            31
+          ],
+          "wrong": 5
+        }
+      },
+      "two": {
+        "inferred": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+?+--+-+---++-",
+          "coverage": 23,
+          "digest": "ae98e7b784f13a23156f6837d8e6f524d38f8c079d09235b3811779c5677730b",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "turn": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+?+--+-+---++-",
+          "coverage": 23,
+          "digest": "ae98e7b784f13a23156f6837d8e6f524d38f8c079d09235b3811779c5677730b",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "zero": {
+          "calls": 21,
+          "changed_earlier": [],
+          "changed_final": [
+            3,
+            4,
+            9,
+            13,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "changed_offsets": 21,
+          "changed_unsupported": [
+            {
+              "after": "6",
+              "before": "294",
+              "id": 3
+            },
+            {
+              "after": "336",
+              "before": "37",
+              "id": 9
+            },
+            {
+              "after": "9",
+              "before": "32",
+              "id": 20
+            }
+          ],
+          "codes": "+--+-+----+?---+--+-+-+-",
+          "coverage": 23,
+          "digest": "32db16995e336064eb540d1acba38ffcb09260afde4bb44bd7bd93bfbcfba086",
+          "exact": [
+            1,
+            4,
+            6,
+            11,
+            16,
+            19,
+            21,
+            23
+          ],
+          "gained": [
+            4,
+            19,
+            21
+          ],
+          "lost": [
+            13,
+            18,
+            22
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            6
+          ],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        }
+      }
+    },
+    "overlap": {
+      "four": {
+        "inferred": {
+          "calls": 68,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "---+?+-----+-++-+????+--+--?++?-+---++??",
+          "coverage": 31,
+          "digest": "0f175d70d23227971cc5973f7a791128cb4cd27601a5935f3681a7ed6810e311",
+          "exact": [
+            4,
+            6,
+            12,
+            14,
+            15,
+            17,
+            22,
+            25,
+            29,
+            30,
+            33,
+            37,
+            38
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 15,
+          "pairs": [
+            3,
+            9,
+            11,
+            15,
+            19
+          ],
+          "right": 13,
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            8,
+            10,
+            11,
+            13,
+            16,
+            24,
+            26,
+            27
+          ],
+          "wrong": 8
+        },
+        "turn": {
+          "calls": 68,
+          "changed_earlier": [
+            [
+              4,
+              2
+            ],
+            [
+              27,
+              2
+            ],
+            [
+              28,
+              2
+            ],
+            [
+              33,
+              2
+            ]
+          ],
+          "changed_final": [
+            28,
+            39,
+            40
+          ],
+          "changed_offsets": 15,
+          "changed_unsupported": [],
+          "codes": "---+?+-----+-++-+????+--+--+++?-+---+++-",
+          "coverage": 34,
+          "digest": "392d68ba05227bb0b7a125a58a91fe86659e028a03db4bf4ec3ac91e1fba754f",
+          "exact": [
+            4,
+            6,
+            12,
+            14,
+            15,
+            17,
+            22,
+            25,
+            28,
+            29,
+            30,
+            33,
+            37,
+            38,
+            39
+          ],
+          "gained": [
+            28,
+            39
+          ],
+          "lost": [],
+          "missed_turns": 15,
+          "pairs": [
+            3,
+            9,
+            11,
+            15,
+            19
+          ],
+          "right": 15,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            8,
+            10,
+            11,
+            13,
+            16,
+            24,
+            26,
+            27
+          ],
+          "wrong": 9
+        },
+        "zero": {
+          "calls": 68,
+          "changed_earlier": [
+            [
+              19,
+              3
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              35,
+              3
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              37,
+              2
+            ],
+            [
+              38,
+              2
+            ]
+          ],
+          "changed_final": [
+            1,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            17,
+            18,
+            19,
+            20,
+            24,
+            30,
+            32,
+            33,
+            34
+          ],
+          "changed_offsets": 54,
+          "changed_unsupported": [
+            {
+              "after": "588",
+              "before": null,
+              "id": 5
+            },
+            {
+              "after": null,
+              "before": "7",
+              "id": 10
+            },
+            {
+              "after": "1134",
+              "before": "45",
+              "id": 11
+            },
+            {
+              "after": "448",
+              "before": null,
+              "id": 18
+            },
+            {
+              "after": "545",
+              "before": null,
+              "id": 19
+            },
+            {
+              "after": "648",
+              "before": "8",
+              "id": 24
+            }
+          ],
+          "codes": "+--+-?--??---++-----?+--+--?+-?+----++??",
+          "coverage": 32,
+          "digest": "f5c777e06060e12771a09a8a82fbe6e90b4dbefa598b80f11eb79808be184a83",
+          "exact": [
+            1,
+            4,
+            14,
+            15,
+            22,
+            25,
+            29,
+            32,
+            37,
+            38
+          ],
+          "gained": [
+            1,
+            32
+          ],
+          "lost": [
+            6,
+            12,
+            17,
+            30,
+            33
+          ],
+          "missed_turns": 15,
+          "pairs": [
+            11,
+            19
+          ],
+          "right": 10,
+          "unscored": 6,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            11,
+            13,
+            16,
+            18,
+            19,
+            24,
+            26,
+            27
+          ],
+          "wrong": 10
+        }
+      },
+      "one": {
+        "inferred": {
+          "calls": 18,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+---+--++---+---+-??+++-",
+          "coverage": 22,
+          "digest": "c0ff683a734cf664c0745d33e1cde22adb5455ea05041918ccbb27f048527b49",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 1,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 4
+        },
+        "turn": {
+          "calls": 18,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+---+--++---+---+-??+++-",
+          "coverage": 22,
+          "digest": "c0ff683a734cf664c0745d33e1cde22adb5455ea05041918ccbb27f048527b49",
+          "exact": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "unscored": 1,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 4
+        },
+        "zero": {
+          "calls": 18,
+          "changed_earlier": [],
+          "changed_final": [
+            2,
+            5,
+            10,
+            13,
+            14,
+            16
+          ],
+          "changed_offsets": 18,
+          "changed_unsupported": [
+            {
+              "after": "54",
+              "before": "15",
+              "id": 2
+            },
+            {
+              "after": "65",
+              "before": "18",
+              "id": 10
+            },
+            {
+              "after": null,
+              "before": "20",
+              "id": 14
+            }
+          ],
+          "codes": "+------++---??-++-??+++-",
+          "coverage": 20,
+          "digest": "a5a1892c4ae9ccbbf4e626082312913e661096801adaacda5ffdc706a77c83a8",
+          "exact": [
+            1,
+            8,
+            9,
+            16,
+            17,
+            21,
+            22,
+            23
+          ],
+          "gained": [
+            16
+          ],
+          "lost": [
+            5,
+            13
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            11
+          ],
+          "right": 8,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            15,
+            18
+          ],
+          "wrong": 4
+        }
+      },
+      "three": {
+        "inferred": {
+          "calls": 65,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++++++-++---+++?--",
+          "coverage": 31,
+          "digest": "0711e60c68bfc87983c6a173b39f26aa061a6e2648a76a8c795b90e0366a6d67",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            9,
+            10,
+            14,
+            15
+          ],
+          "right": 18,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            21,
+            24,
+            31
+          ],
+          "wrong": 4
+        },
+        "turn": {
+          "calls": 65,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+--+---+-++-++++++++-++---+++?--",
+          "coverage": 31,
+          "digest": "0711e60c68bfc87983c6a173b39f26aa061a6e2648a76a8c795b90e0366a6d67",
+          "exact": [
+            1,
+            4,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            27,
+            28,
+            29
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            8,
+            9,
+            10,
+            14,
+            15
+          ],
+          "right": 18,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            21,
+            24,
+            31
+          ],
+          "wrong": 4
+        },
+        "zero": {
+          "calls": 65,
+          "changed_earlier": [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              15,
+              4
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              19,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              26,
+              2
+            ]
+          ],
+          "changed_final": [
+            5,
+            6,
+            15,
+            16,
+            23,
+            25,
+            26,
+            27,
+            28
+          ],
+          "changed_offsets": 65,
+          "changed_unsupported": [
+            {
+              "after": "48",
+              "before": "432",
+              "id": 6
+            }
+          ],
+          "codes": "+--++--+-++-++--++++-+--?+?-+?--",
+          "coverage": 29,
+          "digest": "dfe8cc3b768e247596234b6cd557dcead88ecb099e1b9518561a6ee67a358c10",
+          "exact": [
+            1,
+            4,
+            5,
+            8,
+            10,
+            11,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            22,
+            26,
+            29
+          ],
+          "gained": [
+            5,
+            26
+          ],
+          "lost": [
+            15,
+            16,
+            23,
+            27,
+            28
+          ],
+          "missed_turns": 0,
+          "pairs": [
+            7,
+            9,
+            10,
+            15
+          ],
+          "right": 15,
+          "unscored": 2,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            21,
+            24,
+            31
+          ],
+          "wrong": 5
+        }
+      },
+      "two": {
+        "inferred": {
+          "calls": 22,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+-+--+-+---++-",
+          "coverage": 24,
+          "digest": "af3c118aa27d6331f8b35263c2a42542d42e40c80f51ab9385074665d20e75e2",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "turn": {
+          "calls": 22,
+          "changed_earlier": [],
+          "changed_final": [],
+          "changed_offsets": 0,
+          "changed_unsupported": [],
+          "codes": "+----+----+-+--+-+---++-",
+          "coverage": 24,
+          "digest": "af3c118aa27d6331f8b35263c2a42542d42e40c80f51ab9385074665d20e75e2",
+          "exact": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "gained": [],
+          "lost": [],
+          "missed_turns": 0,
+          "pairs": [],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        },
+        "zero": {
+          "calls": 22,
+          "changed_earlier": [],
+          "changed_final": [
+            3,
+            4,
+            9,
+            13,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "changed_offsets": 22,
+          "changed_unsupported": [
+            {
+              "after": "6",
+              "before": "294",
+              "id": 3
+            },
+            {
+              "after": "336",
+              "before": "37",
+              "id": 9
+            },
+            {
+              "after": "9",
+              "before": "32",
+              "id": 20
+            }
+          ],
+          "codes": "+--+-+----+----+--+-+-+-",
+          "coverage": 24,
+          "digest": "a878ff910503f5cd083d102cb3893e4400149afe9c274d516c7663b6400af59f",
+          "exact": [
+            1,
+            4,
+            6,
+            11,
+            16,
+            19,
+            21,
+            23
+          ],
+          "gained": [
+            4,
+            19,
+            21
+          ],
+          "lost": [
+            13,
+            18,
+            22
+          ],
+          "missed_turns": 0,
+          "pairs": [],
+          "right": 8,
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        }
+      }
+    }
+  }
+}

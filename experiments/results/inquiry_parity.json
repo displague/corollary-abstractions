@@ -1,0 +1,272 @@
+{
+  "fits": {
+    "anonymous": {
+      "allowed": 120,
+      "calls": 1062,
+      "cases": 177,
+      "drift": [
+        1.9073486328125e-06,
+        2.384185791015625e-06,
+        1.9073486328125e-06
+      ],
+      "inputs": "af7ebd804817b8eae8ea4891f18004d2f20624ec2324fbbd5f259cd5689b5503",
+      "no": 231,
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 112.95,
+            "p95_us": 159.8,
+            "total_ms": 41.4896
+          },
+          "typed": {
+            "median_us": 384.5,
+            "p95_us": 428.4,
+            "total_ms": 138.4406
+          }
+        },
+        {
+          "native": {
+            "median_us": 112.75,
+            "p95_us": 160.1,
+            "total_ms": 41.375
+          },
+          "typed": {
+            "median_us": 383.7,
+            "p95_us": 409.5,
+            "total_ms": 137.4054
+          }
+        },
+        {
+          "native": {
+            "median_us": 113.3,
+            "p95_us": 157.9,
+            "total_ms": 41.3539
+          },
+          "typed": {
+            "median_us": 385.05,
+            "p95_us": 416.1,
+            "total_ms": 138.3993
+          }
+        }
+      ],
+      "votes": "21afb5157ecaff2cb178469b8bc5974cd643e56e4f5dad4015810590b00a6d41",
+      "yes": 300
+    },
+    "auxiliary": {
+      "allowed": 128,
+      "calls": 1062,
+      "cases": 177,
+      "drift": [
+        3.814697265625e-06,
+        4.76837158203125e-06,
+        5.7220458984375e-06
+      ],
+      "inputs": "bed2e609899d3537eba5614a0977e19a69335f4d51a001e15d549fdae9ae2ece",
+      "no": 156,
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 116.5,
+            "p95_us": 161.9,
+            "total_ms": 44.0779
+          },
+          "typed": {
+            "median_us": 401.85,
+            "p95_us": 523.7,
+            "total_ms": 153.4068
+          }
+        },
+        {
+          "native": {
+            "median_us": 118.2,
+            "p95_us": 162.5,
+            "total_ms": 44.7104
+          },
+          "typed": {
+            "median_us": 499.4,
+            "p95_us": 560.7,
+            "total_ms": 182.9314
+          }
+        },
+        {
+          "native": {
+            "median_us": 115.6,
+            "p95_us": 179.6,
+            "total_ms": 46.457
+          },
+          "typed": {
+            "median_us": 396.55,
+            "p95_us": 524.7,
+            "total_ms": 153.0039
+          }
+        }
+      ],
+      "votes": "fef54ce5edbfe3fb32441bd880b8c4076fc27792a29c2b6e0842b69d1ffceb60",
+      "yes": 375
+    },
+    "bag": {
+      "allowed": 72,
+      "calls": 1062,
+      "cases": 177,
+      "drift": [
+        1.430511474609375e-06,
+        9.5367431640625e-07,
+        1.9073486328125e-06
+      ],
+      "inputs": "b3b729d0fefbda8ffcd1a1c4ce4e2dd8cfe30809affa2ca2736dc2daec87ef0f",
+      "no": 308,
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 115.9,
+            "p95_us": 157.4,
+            "total_ms": 41.9262
+          },
+          "typed": {
+            "median_us": 395.9,
+            "p95_us": 407.0,
+            "total_ms": 140.5662
+          }
+        },
+        {
+          "native": {
+            "median_us": 112.4,
+            "p95_us": 157.3,
+            "total_ms": 41.0843
+          },
+          "typed": {
+            "median_us": 384.75,
+            "p95_us": 405.4,
+            "total_ms": 137.5043
+          }
+        },
+        {
+          "native": {
+            "median_us": 112.35,
+            "p95_us": 156.2,
+            "total_ms": 41.1781
+          },
+          "typed": {
+            "median_us": 383.85,
+            "p95_us": 405.8,
+            "total_ms": 137.2327
+          }
+        }
+      ],
+      "votes": "c8a91c6eaaf5967a5bdeab6269e50a3be8fce99274a5b0d08fecce6d69e25c37",
+      "yes": 223
+    },
+    "ordered": {
+      "allowed": 124,
+      "calls": 1062,
+      "cases": 177,
+      "drift": [
+        3.814697265625e-06,
+        4.76837158203125e-06,
+        3.814697265625e-06
+      ],
+      "inputs": "bed2e609899d3537eba5614a0977e19a69335f4d51a001e15d549fdae9ae2ece",
+      "no": 170,
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 112.5,
+            "p95_us": 156.7,
+            "total_ms": 41.2634
+          },
+          "typed": {
+            "median_us": 385.1,
+            "p95_us": 411.4,
+            "total_ms": 137.9323
+          }
+        },
+        {
+          "native": {
+            "median_us": 115.65,
+            "p95_us": 161.9,
+            "total_ms": 44.6778
+          },
+          "typed": {
+            "median_us": 396.2,
+            "p95_us": 425.3,
+            "total_ms": 143.5311
+          }
+        },
+        {
+          "native": {
+            "median_us": 114.45,
+            "p95_us": 163.1,
+            "total_ms": 41.9076
+          },
+          "typed": {
+            "median_us": 397.1,
+            "p95_us": 424.2,
+            "total_ms": 146.81
+          }
+        }
+      ],
+      "votes": "7b843e3dc0b9571c7995236d785ff4a75d5777e47b6eccd19adc49a1516d0542",
+      "yes": 361
+    },
+    "shuffled": {
+      "allowed": 133,
+      "calls": 1062,
+      "cases": 177,
+      "drift": [
+        2.86102294921875e-06,
+        3.814697265625e-06,
+        2.86102294921875e-06
+      ],
+      "inputs": "bed2e609899d3537eba5614a0977e19a69335f4d51a001e15d549fdae9ae2ece",
+      "no": 156,
+      "retries": 0,
+      "rounds": [
+        {
+          "native": {
+            "median_us": 113.0,
+            "p95_us": 160.3,
+            "total_ms": 41.6622
+          },
+          "typed": {
+            "median_us": 388.25,
+            "p95_us": 506.2,
+            "total_ms": 146.5288
+          }
+        },
+        {
+          "native": {
+            "median_us": 117.2,
+            "p95_us": 162.2,
+            "total_ms": 42.899
+          },
+          "typed": {
+            "median_us": 487.25,
+            "p95_us": 567.3,
+            "total_ms": 179.9953
+          }
+        },
+        {
+          "native": {
+            "median_us": 114.3,
+            "p95_us": 158.8,
+            "total_ms": 42.7555
+          },
+          "typed": {
+            "median_us": 386.85,
+            "p95_us": 425.3,
+            "total_ms": 140.2443
+          }
+        }
+      ],
+      "votes": "5a910798b324cd3ed4308ef3ffc1b5fb457909671f57c83aec371c0d59330aac",
+      "yes": 375
+    }
+  },
+  "library_sha256": "b304c8598a2c8815ca6c79f2ec3ffad326af3a244b90690cf5fcb58199516d88",
+  "sources": "2c03913584d8d9c8c2d63501fd2116984a71565069d4c8ad21304046a1b877d7",
+  "weights": "8859114bfce3b4e2e655012642bca8273eb9428b4f2afdb8cdde9be747a5cff9"
+}

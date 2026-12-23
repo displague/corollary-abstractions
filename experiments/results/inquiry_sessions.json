@@ -1,0 +1,103 @@
+{
+  "calls": 408,
+  "ordered": "b66f7efd0cc9247b43ded2334c7cb0ac2c3d58118fdc9adb5eac844ec3221427",
+  "retries": 0,
+  "rounds": [
+    {
+      "ordered": {
+        "first_ms": 1.8782,
+        "median_ms": 1.8784,
+        "p95_ms": 3.3199,
+        "requests": 40,
+        "seconds": 0.08164
+      },
+      "typed": {
+        "first_ms": 2.9259,
+        "median_ms": 2.5405,
+        "p95_ms": 5.9641,
+        "requests": 40,
+        "seconds": 0.11741
+      }
+    },
+    {
+      "ordered": {
+        "first_ms": 1.7444,
+        "median_ms": 1.899,
+        "p95_ms": 3.4579,
+        "requests": 40,
+        "seconds": 0.08083
+      },
+      "typed": {
+        "first_ms": 2.067,
+        "median_ms": 2.5314,
+        "p95_ms": 4.5234,
+        "requests": 40,
+        "seconds": 0.10461
+      }
+    },
+    {
+      "ordered": {
+        "first_ms": 1.694,
+        "median_ms": 1.8566,
+        "p95_ms": 3.3249,
+        "requests": 40,
+        "seconds": 0.07919
+      },
+      "typed": {
+        "first_ms": 2.0621,
+        "median_ms": 2.4863,
+        "p95_ms": 4.3667,
+        "requests": 40,
+        "seconds": 0.1071
+      }
+    },
+    {
+      "ordered": {
+        "first_ms": 1.7993,
+        "median_ms": 1.9169,
+        "p95_ms": 3.3178,
+        "requests": 40,
+        "seconds": 0.07995
+      },
+      "typed": {
+        "first_ms": 2.0514,
+        "median_ms": 2.3681,
+        "p95_ms": 4.3638,
+        "requests": 40,
+        "seconds": 0.10199
+      }
+    },
+    {
+      "ordered": {
+        "first_ms": 1.7508,
+        "median_ms": 1.897,
+        "p95_ms": 3.3948,
+        "requests": 40,
+        "seconds": 0.07981
+      },
+      "typed": {
+        "first_ms": 2.0081,
+        "median_ms": 2.4268,
+        "p95_ms": 4.5087,
+        "requests": 40,
+        "seconds": 0.10224
+      }
+    },
+    {
+      "ordered": {
+        "first_ms": 1.7733,
+        "median_ms": 1.9277,
+        "p95_ms": 3.4106,
+        "requests": 40,
+        "seconds": 0.08265
+      },
+      "typed": {
+        "first_ms": 2.0752,
+        "median_ms": 2.5449,
+        "p95_ms": 4.4223,
+        "requests": 40,
+        "seconds": 0.1053
+      }
+    }
+  ]
+}

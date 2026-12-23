@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Withholding a number has two causes
+
+The [inquiry reader](adr/0138-inquiry.md) gave no number on 11
+of 14 unsupported questions. Only nine were rejected as evidence.
+Two reached arithmetic and failed there. A question without a
+question mark was correctly withheld, yet a hypothetical was
+accepted as fact. The unseen writer exposed eight failures after
+selecting and admitting a correct source. Preserve each stage in
+the record before treating a refusal as evidence of understanding.
+
 ## December 23, 2026 UTC — Matching a question can preserve a false premise
 
 [Which message contains the numbers?](adr/0137-observations.md)

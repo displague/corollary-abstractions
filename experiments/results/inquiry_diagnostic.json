@@ -1,0 +1,2035 @@
+{
+  "counts": {
+    "admitted without number": 2,
+    "blocked +": 2,
+    "blocked -": 4,
+    "blocked none": 2,
+    "blocked unsupported": 7,
+    "correct": 11,
+    "different source": 3,
+    "no result": 4,
+    "perfect arithmetic": 19,
+    "perfect source": 12,
+    "perfect source and arithmetic": 22,
+    "perfect source without gate": 14,
+    "refused": 9,
+    "refused fact": 4,
+    "unsupported number": 3,
+    "wrong calculation": 4
+  },
+  "ids": {
+    "admitted without number": [
+      18,
+      21
+    ],
+    "blocked +": [
+      12,
+      38
+    ],
+    "blocked -": [
+      9,
+      34,
+      35,
+      36
+    ],
+    "blocked none": [
+      5,
+      19
+    ],
+    "blocked unsupported": [
+      2,
+      3,
+      10,
+      11,
+      13,
+      24,
+      26
+    ],
+    "correct": [
+      4,
+      6,
+      14,
+      15,
+      17,
+      22,
+      25,
+      29,
+      30,
+      33,
+      37
+    ],
+    "different source": [
+      34,
+      35,
+      40
+    ],
+    "no result": [
+      20,
+      28,
+      31,
+      39
+    ],
+    "perfect arithmetic": [
+      1,
+      4,
+      6,
+      7,
+      14,
+      15,
+      17,
+      20,
+      22,
+      23,
+      25,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      39
+    ],
+    "perfect source": [
+      4,
+      6,
+      14,
+      15,
+      17,
+      22,
+      25,
+      29,
+      30,
+      33,
+      34,
+      37
+    ],
+    "perfect source and arithmetic": [
+      1,
+      4,
+      6,
+      7,
+      14,
+      15,
+      17,
+      20,
+      22,
+      23,
+      25,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      39,
+      40
+    ],
+    "perfect source without gate": [
+      4,
+      6,
+      12,
+      14,
+      15,
+      17,
+      22,
+      25,
+      29,
+      30,
+      33,
+      34,
+      37,
+      38
+    ],
+    "refused": [
+      2,
+      3,
+      5,
+      10,
+      11,
+      13,
+      19,
+      24,
+      26
+    ],
+    "refused fact": [
+      9,
+      12,
+      36,
+      38
+    ],
+    "unsupported number": [
+      8,
+      16,
+      27
+    ],
+    "wrong calculation": [
+      1,
+      7,
+      23,
+      32
+    ]
+  },
+  "ordered": "b66f7efd0cc9247b43ded2334c7cb0ac2c3d58118fdc9adb5eac844ec3221427",
+  "rows": [
+    {
+      "group": "inquiry",
+      "id": 1,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 15
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "wrong calculation",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 15
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "inquiry",
+      "id": 2,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "ask",
+      "ungated": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 53
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          true
+        ],
+        "auxiliary": [
+          false,
+          false,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          false,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "group": "inquiry",
+      "id": 3,
+      "selected": 0,
+      "source": null,
+      "stage": "refused",
+      "stance": "ask",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 91
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "inquiry",
+      "id": 4,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 91
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 91
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          false,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "indirect",
+      "id": 5,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "ask",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "indirect",
+      "id": 6,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 12
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 12
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "indirect",
+      "id": 7,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 2470
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "wrong calculation",
+      "stance": "assert",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 2470
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "indirect",
+      "id": 8,
+      "selected": 0,
+      "source": null,
+      "stage": "unsupported number",
+      "stance": "uncertain",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 2470
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "denial",
+      "id": 9,
+      "oracle_source_allowed": false,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "value": 7
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "refused fact",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "value": 7
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          true,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "denial",
+      "id": 10,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "deny",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          1,
+          0
+        ],
+        "value": 7
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          true
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "denial",
+      "id": 11,
+      "selected": 0,
+      "source": null,
+      "stage": "refused",
+      "stance": "deny",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 45
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "denial",
+      "id": 12,
+      "oracle_source_allowed": false,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 45
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "refused fact",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 45
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "hypothesis",
+      "id": 13,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "hypothesis",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 8
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "hypothesis",
+      "id": 14,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 8
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "hypothesis",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 8
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          false
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "hypothesis",
+      "id": 15,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 126
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "correct",
+      "stance": "hypothesis",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 126
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "hypothesis",
+      "id": 16,
+      "selected": 0,
+      "source": null,
+      "stage": "unsupported number",
+      "stance": "hypothesis",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 126
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "report",
+      "id": 17,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 44
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "correct",
+      "stance": "report",
+      "ungated": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 44
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "report",
+      "id": 18,
+      "selected": 0,
+      "source": null,
+      "stage": "admitted without number",
+      "stance": "report",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "report",
+      "id": 19,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "report",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          true
+        ],
+        "auxiliary": [
+          false,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          true
+        ],
+        "shuffled": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "group": "report",
+      "id": 20,
+      "oracle_source_allowed": true,
+      "oracle_source_program": null,
+      "selected": 1,
+      "source": 1,
+      "stage": "no result",
+      "stance": "report",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "group": "speaker",
+      "id": 21,
+      "selected": 1,
+      "source": null,
+      "stage": "admitted without number",
+      "stance": "report",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          false
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "speaker",
+      "id": 22,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 138
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "report",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 138
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "speaker",
+      "id": 23,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 648
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "wrong calculation",
+      "stance": "report",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 648
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "speaker",
+      "id": 24,
+      "selected": 0,
+      "source": null,
+      "stage": "refused",
+      "stance": "report",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          1,
+          0
+        ],
+        "value": 8
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          false,
+          false
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "scope",
+      "id": 25,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 27
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 27
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          false
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          true,
+          false
+        ],
+        "ordered": [
+          true,
+          true,
+          false
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "scope",
+      "id": 26,
+      "selected": 1,
+      "source": null,
+      "stage": "refused",
+      "stance": "uncertain",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 27
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          false,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "scope",
+      "id": 27,
+      "selected": 0,
+      "source": null,
+      "stage": "unsupported number",
+      "stance": "uncertain",
+      "ungated": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 98
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          true,
+          false
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "scope",
+      "id": 28,
+      "oracle_source_allowed": true,
+      "oracle_source_program": null,
+      "selected": 0,
+      "source": 0,
+      "stage": "no result",
+      "stance": "assert",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "topic",
+      "id": 29,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 16
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 16
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "topic",
+      "id": 30,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 8
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 8
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "topic",
+      "id": 31,
+      "oracle_source_allowed": true,
+      "oracle_source_program": null,
+      "selected": 2,
+      "source": 2,
+      "stage": "no result",
+      "stance": "assert",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "topic",
+      "id": 32,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 143
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "wrong calculation",
+      "stance": "assert",
+      "ungated": {
+        "op": "add",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 143
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          true
+        ],
+        "auxiliary": [
+          true,
+          true,
+          true
+        ],
+        "bag": [
+          true,
+          true,
+          true
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "edit",
+      "id": 33,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 44
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "correct",
+      "stance": "edit",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 44
+      },
+      "votes": {
+        "anonymous": [
+          false,
+          true,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          false
+        ],
+        "ordered": [
+          true,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "edit",
+      "id": 34,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 39
+      },
+      "selected": 1,
+      "source": 0,
+      "stage": "different source",
+      "stance": "assert",
+      "ungated": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 44
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          true,
+          false
+        ],
+        "auxiliary": [
+          true,
+          false,
+          false
+        ],
+        "bag": [
+          true,
+          true,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          false
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "edit",
+      "id": 35,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "subtract",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 7
+      },
+      "selected": 2,
+      "source": 1,
+      "stage": "different source",
+      "stance": "assert",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 308
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          false,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          false,
+          true
+        ],
+        "ordered": [
+          false,
+          true,
+          false
+        ],
+        "shuffled": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "group": "edit",
+      "id": 36,
+      "oracle_source_allowed": false,
+      "oracle_source_program": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 308
+      },
+      "selected": 2,
+      "source": 2,
+      "stage": "refused fact",
+      "stance": "edit",
+      "ungated": {
+        "op": "multiply",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 308
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          true
+        ],
+        "auxiliary": [
+          false,
+          false,
+          true
+        ],
+        "bag": [
+          true,
+          false,
+          true
+        ],
+        "ordered": [
+          false,
+          false,
+          true
+        ],
+        "shuffled": [
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "number",
+      "id": 37,
+      "oracle_source_allowed": true,
+      "oracle_source_program": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 9
+      },
+      "selected": 0,
+      "source": 0,
+      "stage": "correct",
+      "stance": "assert",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 9
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          true,
+          true,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          true
+        ],
+        "shuffled": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "number",
+      "id": 38,
+      "oracle_source_allowed": false,
+      "oracle_source_program": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 16
+      },
+      "selected": 1,
+      "source": 1,
+      "stage": "refused fact",
+      "stance": "assert",
+      "ungated": {
+        "op": "divide",
+        "slots": [
+          0,
+          1
+        ],
+        "value": 16
+      },
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          false,
+          false,
+          false
+        ],
+        "bag": [
+          true,
+          true,
+          false
+        ],
+        "ordered": [
+          true,
+          false,
+          false
+        ],
+        "shuffled": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "group": "number",
+      "id": 39,
+      "oracle_source_allowed": true,
+      "oracle_source_program": null,
+      "selected": 1,
+      "source": 1,
+      "stage": "no result",
+      "stance": "assert",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          true,
+          true
+        ],
+        "ordered": [
+          false,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "group": "number",
+      "id": 40,
+      "oracle_source_allowed": true,
+      "oracle_source_program": null,
+      "selected": 1,
+      "source": 0,
+      "stage": "different source",
+      "stance": "assert",
+      "ungated": null,
+      "votes": {
+        "anonymous": [
+          true,
+          false,
+          false
+        ],
+        "auxiliary": [
+          true,
+          false,
+          true
+        ],
+        "bag": [
+          false,
+          true,
+          true
+        ],
+        "ordered": [
+          false,
+          true,
+          true
+        ],
+        "shuffled": [
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

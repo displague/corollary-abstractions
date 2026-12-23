@@ -136,3 +136,36 @@ cargo build --release --locked --offline --manifest-path experiments/rust_execut
 python experiments/inquiry_native.py ../../.git/inquiry-f8f4944/native/release/corollary_executor.dll --out ../../.git/inquiry-f8f4944/native/replay.json
 python -m unittest tests.test_inquiry_native tests.test_inventory_panel tests.test_inventory_native
 ```
+
+## Follow-up on trained panels
+
+The first writer run with the new fits showed a larger drop in the
+whole-history median than predicted, but only 4% less total time and
+a slightly higher p95. Repeat both implementations in isolation on
+the same 40 histories, reversing order on alternating histories and
+rounds. Predict a lower median each round and at least 10% less
+aggregate time over six rounds. Fail on any transcript, evidence
+or decision drift from the sealed run. Count all sessions in totals.
+Continue reporting the original run separately.
+
+The [isolated check](results/inquiry_parity.json) used all 177
+length-eligible selections from every user turn across four writers.
+This includes possible inputs that earlier routing could preempt.
+Across five panels and six passes per panel, all 5,310 native calls
+matched all three typed votes, with zero retries. Maximum absolute
+logit drift was below 5.73e-6. Majority admissions on one pass ranged
+from 72 to 133. The ordered panel admitted 124. Its median time per
+three-vote call was 112.50 / 115.65 / 114.45 µs in Rust versus
+385.10 / 396.20 / 397.10 µs in typed Torch.
+
+For [paired sessions](results/inquiry_sessions.json), only the
+admission implementation varied. Both arms used the same Rust
+arithmetic features and executor. The median fell in all six
+rounds, to 1.86–1.93 ms from 2.37–2.54 ms. All 240 sessions per
+method together cost 0.484 versus 0.639 seconds, a 24.2% saving.
+Neither the 408 calls nor any of the earlier comparisons required
+a natural retry. As in [the original trial](INQUIRY.md), medians
+and p95 exclude the first history in each pass. The predicted
+aggregate saving held here. The original mixed run showed more
+noise. This is a gain on a workload exercising the new reader.
+Standalone public inputs never need this decision.

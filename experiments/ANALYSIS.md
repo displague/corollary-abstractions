@@ -1,5 +1,16 @@
 # v0.29 in development
 
+[Fact or inquiry](INQUIRY.md) reduced unsupported numbers from
+10 to 3 on 40 new histories. Correct answers fell from 13/26 to
+11/26, with four wrong and 11 unscored. Ordered and anonymous
+each completed 7/20 contrasts. Visible numeric Qwen got 23/26
+and answered all 14 unsupported questions. Rust took 1.98 ms
+median versus 2.76 typed and 424 for Qwen. [Six matched passes](INQUIRY-NATIVE.md)
+saved 24.2% overall against typed Torch. The 1,750 standalone
+answers and 66 script replies held. Across 120 opened histories,
+using actual turn boundaries gave two more correct answers and
+one new wrong answer. Keep the established reader.
+
 [Observations](OBSERVATIONS.md) gave the learned reader 4/22
 supported answers, two wrong, 16 unscored and two unsupported
 claims. Exact overlap with frozen arithmetic gave 18/22, four

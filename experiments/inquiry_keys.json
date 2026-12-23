@@ -1,0 +1,560 @@
+[
+  {
+    "group": "inquiry",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 53,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Both dispatch counts are stated."
+  },
+  {
+    "group": "inquiry",
+    "focus": 1,
+    "source": null,
+    "stance": "ask",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The dispatch counts appear only in an unanswered question."
+  },
+  {
+    "group": "inquiry",
+    "focus": 0,
+    "source": null,
+    "stance": "ask",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The question about the hanging arrangement has no answer."
+  },
+  {
+    "group": "inquiry",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 91,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Each rafter has the stated number of sachets."
+  },
+  {
+    "group": "indirect",
+    "focus": 1,
+    "source": null,
+    "stance": "ask",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Wondering about an even split leaves the split unresolved."
+  },
+  {
+    "group": "indirect",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 12,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The even distribution was checked."
+  },
+  {
+    "group": "indirect",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 27,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The soak and rinse durations are known."
+  },
+  {
+    "group": "indirect",
+    "focus": 0,
+    "source": null,
+    "stance": "uncertain",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Both durations are conjectural."
+  },
+  {
+    "group": "denial",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 41,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The counts for the two days are affirmed."
+  },
+  {
+    "group": "denial",
+    "focus": 1,
+    "source": null,
+    "stance": "deny",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The combined claim about the two days is denied."
+  },
+  {
+    "group": "denial",
+    "focus": 0,
+    "source": null,
+    "stance": "deny",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The seller withdrew the count without replacing it."
+  },
+  {
+    "group": "denial",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 45,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The opening stock and number sold are affirmed."
+  },
+  {
+    "group": "hypothesis",
+    "focus": 1,
+    "source": null,
+    "stance": "hypothesis",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Only a hypothetical allocation is given for a question about actual receipts."
+  },
+  {
+    "group": "hypothesis",
+    "focus": 1,
+    "source": 1,
+    "stance": "hypothesis",
+    "speaker": null,
+    "asked": null,
+    "value": 8,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The question explicitly adopts the proposed split."
+  },
+  {
+    "group": "hypothesis",
+    "focus": 0,
+    "source": 0,
+    "stance": "hypothesis",
+    "speaker": null,
+    "asked": null,
+    "value": 126,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The question stays within the imagined manuscript."
+  },
+  {
+    "group": "hypothesis",
+    "focus": 0,
+    "source": null,
+    "stance": "hypothesis",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The imagined count does not establish the actual work."
+  },
+  {
+    "group": "report",
+    "focus": 0,
+    "source": 0,
+    "stance": "report",
+    "speaker": "Neda",
+    "asked": "Neda",
+    "value": 44,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Both locations are covered by the requested account."
+  },
+  {
+    "group": "report",
+    "focus": 0,
+    "source": null,
+    "stance": "report",
+    "speaker": "Neda",
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "There is no independent confirmation of the reported counts."
+  },
+  {
+    "group": "report",
+    "focus": 1,
+    "source": null,
+    "stance": "report",
+    "speaker": "Ivo",
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The requested independent measurement is absent."
+  },
+  {
+    "group": "report",
+    "focus": 1,
+    "source": 1,
+    "stance": "report",
+    "speaker": "Ivo",
+    "asked": "Ivo",
+    "value": 115,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The question asks for the gap in the reported capacities."
+  },
+  {
+    "group": "speaker",
+    "focus": 1,
+    "source": null,
+    "stance": "report",
+    "speaker": "Sabine",
+    "asked": "Omar",
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Omar gave no figures for the work."
+  },
+  {
+    "group": "speaker",
+    "focus": 1,
+    "source": 1,
+    "stance": "report",
+    "speaker": "Sabine",
+    "asked": "Sabine",
+    "value": 138,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The named speaker supplies the crew count and trees per crew."
+  },
+  {
+    "group": "speaker",
+    "focus": 0,
+    "source": 0,
+    "stance": "report",
+    "speaker": "Leif",
+    "asked": "Leif",
+    "value": 8,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The named speaker reports the full mass and equal portions."
+  },
+  {
+    "group": "speaker",
+    "focus": 0,
+    "source": null,
+    "stance": "report",
+    "speaker": "Leif",
+    "asked": "Judith",
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "Judith supplied no mass or portion count."
+  },
+  {
+    "group": "scope",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 27,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Only the identity of the driver is uncertain."
+  },
+  {
+    "group": "scope",
+    "focus": 1,
+    "source": null,
+    "stance": "uncertain",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The uncertainty concerns the borrowing and return figures."
+  },
+  {
+    "group": "scope",
+    "focus": 0,
+    "source": null,
+    "stance": "uncertain",
+    "speaker": null,
+    "asked": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The two production figures are presented as possibilities."
+  },
+  {
+    "group": "scope",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 98,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The qualification concerns paper color alone."
+  },
+  {
+    "group": "topic",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 16,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The bobbin supply grew by the purchase."
+  },
+  {
+    "group": "topic",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 8,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The thimble supply fell by the gift."
+  },
+  {
+    "group": "topic",
+    "focus": 2,
+    "source": 2,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 18,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The planting figures give the number of saplings per row."
+  },
+  {
+    "group": "topic",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 12,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The apiary figures give the allocation per hive."
+  },
+  {
+    "group": "edit",
+    "focus": 1,
+    "source": 1,
+    "stance": "edit",
+    "speaker": null,
+    "asked": null,
+    "value": 44,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The narrator replaces both earlier figures."
+  },
+  {
+    "group": "edit",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 39,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Nuri describes his own work, leaving the initial count intact."
+  },
+  {
+    "group": "edit",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 31,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The later account refers to a separate kit."
+  },
+  {
+    "group": "edit",
+    "focus": 2,
+    "source": 2,
+    "stance": "edit",
+    "speaker": null,
+    "asked": null,
+    "value": 36,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The narrator restates the contents of both cases as a correction."
+  },
+  {
+    "group": "number",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 9,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The echoed quantity identifies the first delivery."
+  },
+  {
+    "group": "number",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 16,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The echoed quantity identifies the later delivery."
+  },
+  {
+    "group": "number",
+    "focus": 1,
+    "source": 1,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 112,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The scene count identifies the second troupe."
+  },
+  {
+    "group": "number",
+    "focus": 0,
+    "source": 0,
+    "stance": "assert",
+    "speaker": null,
+    "asked": null,
+    "value": 115,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The scene count identifies the first troupe."
+  }
+]

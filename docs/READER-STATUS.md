@@ -150,10 +150,17 @@ made two unsupported claims and got just four answers right.
 One old correction now repeats an obsolete result. These readers
 remain experiments.
 
-## Reproduce the 187 post-freeze weights
+The [inquiry study](adr/0138-inquiry.md) got 11/26 on 40 fresh
+histories while cutting unsupported answers from ten to three.
+It still misread “altogether”, treated a hypothetical as real and
+calculated on remarks. All 66 script replies held, including old
+failures. Six alternating passes through the same histories took
+24.2% less time using Rust for admission. No change to plain Chat.
 
-All sixteen sets were rebuilt and checked against their original
-bytes. The 10,615,050 bytes of parameters and checkpoint metadata
+## Reproduce the 202 post-freeze weights
+
+All seventeen sets were rebuilt and checked against their original
+bytes. The 11,333,160 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -175,6 +182,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Request and owner | 3 | 201,990 | [Three independent seeds](adr/0135-typed-requests.md#reproduction) |
 | Person and verb | 9 | 498,642 | [Generated, joint and lowercase fits](adr/0136-event-roles.md#reproduction) |
 | Observation support and program | 12 | 625,260 | [Corrected and original controls](../experiments/OBSERVATIONS.md#cost-and-reproduction) |
+| Fact or inquiry | 15 | 718,110 | [Ordered, anonymous, sorted and two auxiliary fits](../experiments/INQUIRY.md#cost-and-reproduction) |
 
 ### First 21 weights
 

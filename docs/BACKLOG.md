@@ -5,16 +5,25 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — separate the best match from evidence for a claim.**
+- **NEXT — distinguish a total from a difference on the same facts.**
+  The [admission study](adr/0138-inquiry.md) subtracted 19 folios
+  from 34 when asked how many went out altogether. Test the
+  real question boundary, query-hidden control and changed operands
+  with the same selected source. Keep an explicit missing option,
+  guard against calculation on setup turns, and hold out a writer
+  with competing sources and corrections. Compare all earlier
+  outputs. The two troupe questions exposed a wrong-source reply.
+
+- **PARTIAL — separate the best match from evidence for a claim.**
+  [Learning to withhold](adr/0138-inquiry.md) gave 11/26 correct
+  and three unsupported numbers on 40 fresh cases. The reader
+  admitted five unsupported claims and lost two answers. Test
+  reports with confusable witnesses and changes in certainty.
   [Observation selection](adr/0137-observations.md) found 22/22
   supporting messages by overlap while answering 9/10 unsupported
   questions. Both unsupported linked answers came from earlier
-  questions. Compare a fact, an inquiry, a hypothesis, a correction
-  and a denial with the same words and speaker. Balance punctuation,
-  position, distractors and novelty of numbers. Hold candidate
-  retrieval and arithmetic fixed. Include a no-gate control and a
-  punctuation control. Test a fresh writer and preserve source-level
-  diagnostics. Check every changed script reply even at equal scores.
+  questions. Preserve source-level diagnostics. Check every
+  changed script reply even at equal scores.
 
 - **PARTIAL — keep observations available after an early reply.**
   The [four-turn experiment](adr/0137-observations.md) recovered

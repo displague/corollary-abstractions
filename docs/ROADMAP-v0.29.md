@@ -150,12 +150,19 @@ unsupported questions. The [Rust link path](../experiments/OBSERVATION-NATIVE.md
 and [arithmetic specialization](../experiments/ROLE-KERNEL.md)
 passed parity. Neither changes the default.
 
-**Next, distinguish a fact from a question about it.** Keep the
-retrieval and arithmetic baselines fixed. Vary speech act and
-authority independently of punctuation, word overlap and recency.
-Test a repeated quantity as a selector against new operands and
-corrections. Include unsupported cases and measure obsolete replies
-that the existing script score can miss.
+**PARTIAL — distinguish a fact from a question about it.**
+[Forty new histories](adr/0138-inquiry.md) reduced unsupported
+numbers from ten to three at the cost of two correct answers.
+The ordered reader got 11/26 supported cases, numeric Qwen 23.
+Rust saved 24.2% on six alternating passes. The released paths
+remain unchanged.
+
+**Next, select a calculation from the actual question.** Of 19
+admitted correct sources, eight yielded wrong or missing results.
+Preserving turn boundaries recovered two answers and added a wrong
+one on opened data. Freeze the gate. Compare matched pairs with
+the same story and different questions, including quantity echoes,
+ambiguous ownership and unrequested remarks. Evaluate every turn.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
