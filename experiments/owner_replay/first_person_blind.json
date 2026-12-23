@@ -1,0 +1,210 @@
+[
+  {
+    "id": "fp01",
+    "facts": [
+      "I counted 18 plums in Maya's basket and called the tally out to Joel.",
+      "I trust Nina's count. She told Omar she found 24 plums in Hugo's basket."
+    ],
+    "a": "I need to correct that. The true count is 21.",
+    "b": "I can rule out 21. The original count still stands.",
+    "questions": [
+      "How many plums are in Maya's basket?",
+      "How many plums are in Hugo's basket?"
+    ]
+  },
+  {
+    "id": "fp02",
+    "facts": [
+      "Tess filled Amir's album and told Gus it takes at most 36 postcards. I accept her result.",
+      "I tried filling Rose's album myself. Its limit is 48 postcards."
+    ],
+    "a": "With thinner sleeves the album might hold 42 postcards.",
+    "b": "I checked again and the actual maximum is 42.",
+    "questions": [
+      "How many postcards can Amir's album hold at most?",
+      "What's the maximum number of postcards that fit in Rose's album?"
+    ]
+  },
+  {
+    "id": "fp03",
+    "facts": [
+      "I tested Ravi's ice tray myself. It makes at most 14 cubes.",
+      "Bea told Ned that June's ice tray made a maximum of 18 cubes in her test. I trust that result."
+    ],
+    "a": "Someone suggested 16 cubes might be the limit but nobody has verified it.",
+    "b": "I got the limit wrong and can now confirm it is 16 cubes.",
+    "questions": [
+      "How many ice cubes can Ravi's tray make at most?",
+      "How many ice cubes can June's tray make at most?"
+    ]
+  },
+  {
+    "id": "fp04",
+    "facts": [
+      "Lee reported to Inez that he counted 53 washers in Vera's toolbox. I take his figure as accurate.",
+      "When Ben asked about Malik's toolbox I told him I counted 38 washers inside."
+    ],
+    "a": "I checked the total again, and there are actually 35 washers.",
+    "b": "If we took some out, there could be just 35 washers.",
+    "questions": [
+      "How many washers does Vera have in her toolbox?",
+      "How many washers does Malik have in his toolbox?"
+    ]
+  },
+  {
+    "id": "fp05",
+    "facts": [
+      "I believe the count Ada gave Cal after inspecting Bruno's freezer. She told him there were 29 dumplings inside.",
+      "Looking through Lena's freezer just now, I counted 41 dumplings."
+    ],
+    "a": "A neighbor claims there are 39 dumplings. That remains unconfirmed.",
+    "b": "I read the tally sheet wrong. There are 39 dumplings.",
+    "questions": [
+      "How many dumplings are in Bruno's freezer right now?",
+      "How many dumplings are in Lena's freezer right now?"
+    ]
+  },
+  {
+    "id": "fp06",
+    "facts": [
+      "I tried every slot on Yara's rack and showed Eli that it holds at most 7 fishing rods.",
+      "Phil tested Cole's rack and texted Beth that it holds up to 10 fishing rods. I agree with his finding."
+    ],
+    "a": "On closer inspection I was off. The rack actually holds up to 9 rods.",
+    "b": "I still stand by that figure. A limit of 9 rods is definitely wrong.",
+    "questions": [
+      "How many fishing rods can fit on Yara's rack at most?",
+      "What is the maximum number of fishing rods Cole's rack can hold?"
+    ]
+  },
+  {
+    "id": "fp07",
+    "facts": [
+      "After testing Lila's charging cabinet, Kit told Dawn it fits a maximum of 32 tablets. I accept that limit.",
+      "I told Sal the most I could fit in Pablo's charging cabinet was 28 tablets. I tested it myself."
+    ],
+    "a": "If we added another shelf, the cabinet could take 40 tablets.",
+    "b": "To correct my mistake, the cabinet takes at most 40 tablets.",
+    "questions": [
+      "At full capacity how many tablets fit in Lila's charging cabinet?",
+      "At full capacity how many tablets fit in Pablo's charging cabinet?"
+    ]
+  },
+  {
+    "id": "fp08",
+    "facts": [
+      "I looked in Anya's jar and counted 62 seashells.",
+      "I trust Finn on this. He told Dina he counted 46 seashells in Luca's jar."
+    ],
+    "a": "My notes had a typo. The jar actually contains 56 seashells.",
+    "b": "A visitor guessed 56 seashells. I have yet to confirm that.",
+    "questions": [
+      "How many seashells does Anya have in her jar?",
+      "How many seashells does Luca have in his jar?"
+    ]
+  },
+  {
+    "id": "fp09",
+    "facts": [
+      "I accept the inventory Kim sent to Abe. She told him she counted 17 spools of thread in Olive's sewing box.",
+      "I found 23 spools of thread in Theo's sewing box and mentioned the count to Pat."
+    ],
+    "a": "I made a mistake about Olive's box. It actually contains 19 spools.",
+    "b": "The count for Olive's box stands. It is definitely not 19 spools.",
+    "questions": [
+      "How many spools of thread are in Olive's sewing box?",
+      "How many spools of thread are in Theo's sewing box?"
+    ]
+  },
+  {
+    "id": "fp10",
+    "facts": [
+      "Mira tested Ian's bike trailer and told Ash it carries at most 6 crates. I trust her figures.",
+      "I loaded Zora's bike trailer to its limit myself and it took 4 crates."
+    ],
+    "a": "I stand by my figure for Ian's trailer. The limit is not 5 crates.",
+    "b": "My earlier figure for Ian's trailer was wrong. It takes at most 5 crates.",
+    "questions": [
+      "What is the largest number of crates Ian's bike trailer can carry?",
+      "What is the largest number of crates Zora's bike trailer can carry?"
+    ]
+  },
+  {
+    "id": "fp11",
+    "facts": [
+      "I just went through Nadia's purse and found 13 coins in it.",
+      "Ezra told Fay he found 8 coins when he checked Anton's purse. I believe his count."
+    ],
+    "a": "Make that 11 coins in Anton's purse. I copied the number incorrectly.",
+    "b": "Word is that Anton's purse contains 11 coins. Nobody has confirmed this.",
+    "questions": [
+      "How many coins are in Nadia's purse?",
+      "How many coins are in Anton's purse?"
+    ]
+  },
+  {
+    "id": "fp12",
+    "facts": [
+      "I counted the seedlings in Ruby's planter myself and got 15.",
+      "Cam told Jane his count came to 22 seedlings in Tim's planter. I take his word for it."
+    ],
+    "a": "If we planted more, Ruby's planter might have 26 seedlings in it.",
+    "b": "After a careful recount, I see Ruby's planter actually has 26 seedlings.",
+    "questions": [
+      "How many seedlings are growing in Ruby's planter?",
+      "How many seedlings are growing in Tim's planter?"
+    ]
+  },
+  {
+    "id": "fp13",
+    "facts": [
+      "I showed Mona how I packed Gil's suitcase. Even packed tightly it holds a maximum of 12 sweaters.",
+      "I agree with Oren's result. He tested Mae's suitcase and told Luz it can hold no more than 9 sweaters."
+    ],
+    "a": "If we used vacuum bags, Mae's suitcase might hold 14 sweaters.",
+    "b": "Contrary to my notes, Mae's suitcase holds at most 14 sweaters.",
+    "questions": [
+      "How many sweaters can Gil's suitcase hold at most?",
+      "At most how many sweaters can Mae's suitcase hold?"
+    ]
+  },
+  {
+    "id": "fp14",
+    "facts": [
+      "I packed Alma's pencil case and showed Roy it holds a maximum of 30 pencils.",
+      "By filling Noah's pencil case, Pia found a limit of 25 pencils and reported it to Val. I accept that result."
+    ],
+    "a": "I was mistaken about Alma's case. The true limit is 28 pencils.",
+    "b": "The limit for Alma's case stands. It definitely is not 28 pencils.",
+    "questions": [
+      "What's the maximum number of pencils that fit in Alma's pencil case?",
+      "What's the maximum number of pencils that fit in Noah's pencil case?"
+    ]
+  },
+  {
+    "id": "fp15",
+    "facts": [
+      "Jade told Leon she filled Otis's bookshelf to capacity with 72 books. I accept her measurement.",
+      "I tried every arrangement on Hana's bookshelf. It can take up to 60 books."
+    ],
+    "a": "My figure for Hana's bookshelf was a mistake. The maximum is 68 books.",
+    "b": "A friend suggested Hana's bookshelf takes 68 books. I consider that claim unverified.",
+    "questions": [
+      "At most how many books can Otis's bookshelf hold?",
+      "At most how many books can Hana's bookshelf hold?"
+    ]
+  },
+  {
+    "id": "fp16",
+    "facts": [
+      "I trust the tally Meg read aloud to Jake. She told him she counted 34 stamps in Rosa's envelope.",
+      "When I checked Dev's envelope I counted 27 stamps and told Sue the total."
+    ],
+    "a": "The rumor about 31 stamps in Dev's envelope is false. My count stands.",
+    "b": "I gave you the wrong count for Dev's envelope. It contains 31 stamps.",
+    "questions": [
+      "How many stamps are in Rosa's envelope?",
+      "How many stamps are in Dev's envelope?"
+    ]
+  }
+]

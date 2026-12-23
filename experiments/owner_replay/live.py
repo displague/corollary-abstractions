@@ -23,8 +23,9 @@ def read(filename, pin):
     return json.loads(raw)
 
 
-def schedule():
-    rows = read("live_blind.json", INPUTS)
+def schedule(rows=None):
+    if rows is None:
+        rows = read("live_blind.json", INPUTS)
     if [r["id"] for r in rows] != list(range(1, 17)):
         raise ValueError("Unexpected population")
     for r in rows:
@@ -59,7 +60,7 @@ def capture(generate, lines):
     return dict(ns=elapsed, replies=replies)
 
 
-def reference():
+def reference(*, rows=None):
     from experiments import long_reference
     files = long_reference.files()
     start = perf_counter_ns()
@@ -67,7 +68,7 @@ def reference():
     loaded = (perf_counter_ns()-start)/1e6
     torch.cuda.reset_peak_memory_stats()
     records = []
-    for i, lines in enumerate(schedule(), 1):
+    for i, lines in enumerate(schedule(rows), 1):
         records.append(capture(lambda x: dialogue(generate, x), lines))
         if i % 8 == 0:
             print(i, file=sys.stderr, flush=True)

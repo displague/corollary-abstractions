@@ -1,0 +1,44 @@
+{
+  "epochs": 24,
+  "examples": 840,
+  "source": "4bd2d64dd6d5bebdafecea1a822f2627deba5bb40280d526f59e26fd90011d3e",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "shape-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.1999,
+      "sha256": "2a67bbb1ae25d54f3ff8933038426c8ccfdb44d6765027bf2fe30962288de498"
+    },
+    "shape-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.2317,
+      "sha256": "89c65913a10b23a42107ce77b5f51bbea92cc924c1a161654eb5b4b8ea8e46ae"
+    },
+    "shape-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.1885,
+      "sha256": "37249c747e6185510f28bcf220fe654f9194b08bb60ab95735b17f56c605e7f7"
+    },
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 7.3108,
+      "sha256": "04cbe391863ad2f9a411e987699d48b6eac688effd45b4d71609051a99786410"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.1323,
+      "sha256": "8653f34a0ab3b2bc26fae885c2e37616c750bb25fd3e80f133b43c87934c1496"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 6.1788,
+      "sha256": "b93e806967ba4ffac4a11b33eead6d7e170d55d22c1a192f9c68dab859c8a32b"
+    }
+  }
+}

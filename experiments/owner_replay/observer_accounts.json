@@ -1,0 +1,402 @@
+[
+  {
+    "text": "{observer} told {listener} about counting {n} {item} in {owner}'s {box}. I stand by that count.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I trust the count {observer} gave {listener} after looking inside {owner}'s {box}. There are {n} {item} in there.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "As {observer} saw and told {listener}, the {box} belonging to {owner} has {n} {item} inside. I can confirm it.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I agree with what {observer} told {listener} after checking the {box} that belongs to {owner}. It contains exactly {n} {item}.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "About {owner}'s {box}, I accept the tally {observer} read out to {listener} while inspecting it. There are {n} {item} inside.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I told {listener} I saw {n} {item} in {owner}'s {box}. I stand by my count.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I looked inside {owner}'s {box} and counted {n} {item}. That's the exact total I gave {listener}.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I just finished counting what's in the {box} {owner} owns and gave {listener} the total of {n} {item}.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "I opened {owner}'s {box}. Sure enough, there are {n} {item} in it.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "On checking the {box} that belongs to {owner}, I found exactly {n} {item} inside.",
+    "act": "assert",
+    "kind": "now"
+  },
+  {
+    "text": "After testing {owner}'s {box}, {observer} told {listener} its limit was {n} {item}. I confirm that limit.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "Packed full, {owner}'s {box} takes exactly {n} {item}. I trust the result {observer} shared with {listener} after testing it.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "I accept what {observer} found and told {listener} about the {box} belonging to {owner}. Its capacity is {n} {item}.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "In a note to {listener}, {observer} put the capacity of {owner}'s {box} at {n} {item} after testing it. I agree.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "The limit really is {n} {item} for {owner}'s {box}, just as {observer} discovered and told {listener}.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "I tried packing {owner}'s {box} and told {listener} it tops out at {n} {item}. That still holds.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "As I explained to {listener}, my test showed that the {box} {owner} owns can take up to {n} {item}.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "I filled {owner}'s {box} to the brim. The most it can take is {n} {item}.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "How much fits in the {box} that belongs to {owner}? I tried it, and {n} {item} is the limit.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "I finally got around to checking how much {owner}'s {box} takes. It maxes out at {n} {item}.",
+    "act": "assert",
+    "kind": "limit"
+  },
+  {
+    "text": "{observer} told {listener} about counting {n} {item} in {owner}'s {box}. I'm just passing that along.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "All I have is what {observer} said to {listener} about finding {n} {item} inside the {box} belonging to {owner}.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "According to the tally {observer} sent {listener} after checking {owner}'s {box}, there are {n} {item} inside.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "In a message to {listener}, {observer} described looking inside {owner}'s {box} and finding {n} {item}. I'm quoting from memory.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "For the {box} {owner} owns, my notes say {observer} reported to {listener} that they'd found {n} {item} inside.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "I told {listener} I saw {n} {item} in {owner}'s {box}. I'm only repeating what I said.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "When {listener} asked what I found inside {owner}'s {box}, my exact words were \"{n} {item}.\"",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "My diary entry about {owner}'s {box} reads, \"I counted {n} {item} inside.\"",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "I'm quoting my own notes here. \"I looked inside the {box} belonging to {owner} and found {n} {item}.\"",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "All I know is that I recorded seeing {n} {item} in {owner}'s {box}.",
+    "act": "report",
+    "kind": "now"
+  },
+  {
+    "text": "After testing {owner}'s {box}, {observer} told {listener} its limit was {n} {item}. That's all I heard.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "As for the {box} belonging to {owner}, {observer} told {listener} that a trial showed a maximum of {n} {item}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I'm relaying the results {observer} gave {listener} from a packing test on {owner}'s {box}. The reported capacity was {n} {item}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I read what {observer} wrote to {listener} about testing the {box} {owner} owns. They put its capacity at {n} {item}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I saw the message to {listener} in which {observer} reported managing to fit at most {n} {item} in {owner}'s {box}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I tried packing {owner}'s {box} and told {listener} it tops out at {n} {item}. That's what I said at the time.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I found my reply to {listener} about {owner}'s {box}. I wrote that my test showed a limit of {n} {item}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "I remember telling {listener}, \"I could fit at most {n} {item} into {owner}'s {box}.\"",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "My notes say I measured the capacity of {owner}'s {box} at {n} {item}. I'm just reading them back.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "For the record, I said my trial with the {box} {owner} owns gave a maximum of {n} {item}.",
+    "act": "report",
+    "kind": "limit"
+  },
+  {
+    "text": "{observer} told {listener} about counting {n} {item} in {owner}'s {box}. I know that count is wrong.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "I reject the figure of {n} {item} that {observer} gave {listener} after inspecting the {box} {owner} owns.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "Despite what {observer} told {listener} they'd seen in {owner}'s {box}, I know it doesn't contain {n} {item}.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "In a note to {listener}, {observer} claimed to have found {n} {item} inside the {box} belonging to {owner}. That's a miscount.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "Having looked inside {owner}'s {box}, {observer} gave {listener} a total of {n} {item}. I'm certain that total is off.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "I told {listener} I saw {n} {item} in {owner}'s {box}. I was wrong about the count.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "I need to correct the tally of {n} {item} I gave {listener} after checking {owner}'s {box}. I counted wrong.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "My entry for {owner}'s {box} says I counted {n} {item}. I can rule that figure out now.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "I looked inside the {box} {owner} owns. There definitely aren't {n} {item} in there.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "Scratch my earlier count of {n} {item} in {owner}'s {box}. I miscounted.",
+    "act": "deny",
+    "kind": "now"
+  },
+  {
+    "text": "After testing {owner}'s {box}, {observer} told {listener} its limit was {n} {item}. I know that limit is wrong.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I disagree with the result {observer} gave {listener} after trying to fill {owner}'s {box}. Its capacity isn't {n} {item}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I reject the maximum of {n} {item} that {observer} measured for the {box} belonging to {owner} and reported to {listener}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "The packing test led {observer} to tell {listener} that {owner}'s {box} tops out at {n} {item}. I reject that limit.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "For {owner}'s {box}, {observer} quoted a limit of {n} {item} to {listener} after measuring it. I'm sure that's incorrect.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I tried packing {owner}'s {box} and told {listener} it tops out at {n} {item}. I was wrong about the limit.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "My test ruled out a maximum of {n} {item} for the {box} {owner} owns, as I told {listener}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I incorrectly told {listener} that my trial showed a capacity of {n} {item} for {owner}'s {box}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I tested the {box} belonging to {owner} myself. I can say for certain its limit isn't {n} {item}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "I got the capacity of {owner}'s {box} wrong when I measured it. It definitely isn't {n} {item}.",
+    "act": "deny",
+    "kind": "limit"
+  },
+  {
+    "text": "{observer} told {listener} about counting {n} {item} in {owner}'s {box}. I'm unsure about that count.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "I'm wondering whether {observer} got it right when they told {listener} they'd seen {n} {item} in the {box} {owner} owns.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "Maybe there are {n} {item} in {owner}'s {box}, as {observer} told {listener} after looking inside.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "I wouldn't bet on the tally of {n} {item} that {observer} sent {listener} after checking {owner}'s {box}.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "If {observer} counted correctly and told {listener} the right total, I suppose the {box} belonging to {owner} contains {n} {item}.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "I told {listener} I saw {n} {item} in {owner}'s {box}. Now I'm questioning my count.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "I told {listener} my count of {n} {item} in the {box} belonging to {owner} might be off.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "I gave {listener} my best guess after a quick peek inside {owner}'s {box}. I think I saw {n} {item}.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "Did I really count {n} {item} in the {box} {owner} owns? I'm starting to doubt my memory.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "If I opened {owner}'s {box} right now, I might find {n} {item} inside.",
+    "act": "maybe",
+    "kind": "now"
+  },
+  {
+    "text": "After testing {owner}'s {box}, {observer} told {listener} its limit was {n} {item}. I'm unsure about that limit.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "I wonder if {n} {item} really is the most that fits in {owner}'s {box}, as {observer} found and told {listener}.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "For the {box} {owner} owns, {observer} measured a capacity of {n} {item} and reported it to {listener}. I think that's plausible.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "In a message to {listener}, {observer} described testing {owner}'s {box}. Could the limit really be {n} {item}, as they wrote?",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "Maybe {observer} was right in telling {listener} their test showed a limit of {n} {item} for the {box} belonging to {owner}.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "I tried packing {owner}'s {box} and told {listener} it tops out at {n} {item}. I could be wrong about the limit.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "I told {listener} my rough measurement puts the capacity of the {box} {owner} owns at perhaps {n} {item}.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "If I packed {owner}'s {box} as tightly as possible, I suspect I'd hit the limit at {n} {item}.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "I can't quite remember whether my test showed a maximum of {n} {item} for the {box} belonging to {owner}.",
+    "act": "maybe",
+    "kind": "limit"
+  },
+  {
+    "text": "Judging by my trial run, {owner}'s {box} might hold up to {n} {item}.",
+    "act": "maybe",
+    "kind": "limit"
+  }
+]
