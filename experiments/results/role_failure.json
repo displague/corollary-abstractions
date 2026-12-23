@@ -1,0 +1,5197 @@
+{
+  "affinity": {
+    "force_hold": {
+      "11": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 3,
+          "order": 1,
+          "proximity": 1
+        }
+      },
+      "23": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 2,
+          "eligible": 6,
+          "omitted": 3,
+          "order": 1
+        }
+      },
+      "47": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 3,
+          "eligible": 6,
+          "omitted": 3
+        }
+      },
+      "panel": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 4,
+          "order": 1
+        }
+      }
+    },
+    "learned": {
+      "11": {
+        "bijective_nearest": {},
+        "nearest": {
+          "eligible": 6,
+          "omitted": 5,
+          "order": 1
+        }
+      },
+      "23": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 4,
+          "order": 1
+        }
+      },
+      "47": {
+        "bijective_nearest": {},
+        "nearest": {
+          "eligible": 6,
+          "omitted": 6
+        }
+      },
+      "panel": {
+        "bijective_nearest": {},
+        "nearest": {
+          "eligible": 6,
+          "omitted": 5,
+          "order": 1
+        }
+      }
+    },
+    "supply_owner_tags": {
+      "11": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 4,
+          "order": 1
+        }
+      },
+      "23": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 2,
+          "eligible": 6,
+          "omitted": 2,
+          "order": 2
+        }
+      },
+      "47": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 3,
+          "order": 2
+        }
+      },
+      "panel": {
+        "bijective_nearest": {},
+        "nearest": {
+          "different": 1,
+          "eligible": 6,
+          "omitted": 4,
+          "order": 1
+        }
+      }
+    }
+  },
+  "controls": {
+    "bijective_nearest": {
+      "codes": "cwwccwwccwuucwwccwwcuuwc",
+      "complete": 0,
+      "exact": 10,
+      "omitted": 4,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "wrong": 10
+    },
+    "nearest": {
+      "codes": "cwwccpwccwwwcwwpcwwcwwwc",
+      "complete": 0,
+      "exact": 9,
+      "omitted": 0,
+      "partial": 2,
+      "same_pairs": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "wrong": 13
+    },
+    "order": {
+      "codes": "cwwccwwccwwccwwccwwccwwc",
+      "complete": 0,
+      "exact": 12,
+      "omitted": 0,
+      "partial": 0,
+      "same_pairs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "wrong": 12
+    },
+    "supplied": {
+      "codes": "cccccccccccccccccccccccc",
+      "complete": 12,
+      "exact": 24,
+      "omitted": 0,
+      "partial": 0,
+      "same_pairs": [],
+      "wrong": 0
+    }
+  },
+  "expanded": "f6a3379596cc2f4aa5113ad181ada2e03efb4754a9bd13de364b9cc181839f32",
+  "invalid_hold_tags": {
+    "11": {
+      "term_in_hold": 1,
+      "unbound_numeric_tag": 7,
+      "valid": 9
+    },
+    "23": {
+      "term_in_hold": 1,
+      "unbound_numeric_tag": 5,
+      "valid": 13
+    },
+    "47": {
+      "term_in_hold": 1,
+      "unbound_numeric_tag": 9,
+      "valid": 11
+    }
+  },
+  "labels": "4f45ca1ec5562aa0f3cc3bd7dc0ea24bc5676036ff92820b49f4f509bffc83c5",
+  "mapping_shapes": {
+    "force_hold": {
+      "11": {
+        "duplicate_owner": 6,
+        "mention_order": 5,
+        "nonparticipant": 2,
+        "omitted": 11
+      },
+      "23": {
+        "duplicate_owner": 6,
+        "mention_order": 6,
+        "nonparticipant": 3,
+        "omitted": 8,
+        "reversed_order": 1
+      },
+      "47": {
+        "duplicate_owner": 4,
+        "mention_order": 6,
+        "nonparticipant": 3,
+        "omitted": 10,
+        "reversed_order": 1
+      },
+      "panel": {
+        "duplicate_owner": 1,
+        "mention_order": 6,
+        "nonparticipant": 1,
+        "omitted": 16
+      }
+    },
+    "learned": {
+      "11": {
+        "duplicate_owner": 4,
+        "mention_order": 4,
+        "nonparticipant": 1,
+        "omitted": 15
+      },
+      "23": {
+        "duplicate_owner": 6,
+        "mention_order": 6,
+        "nonparticipant": 1,
+        "omitted": 11
+      },
+      "47": {
+        "duplicate_owner": 4,
+        "mention_order": 6,
+        "omitted": 13,
+        "reversed_order": 1
+      },
+      "panel": {
+        "duplicate_owner": 1,
+        "mention_order": 5,
+        "omitted": 18
+      }
+    },
+    "supply_owner_tags": {
+      "11": {
+        "mention_order": 8,
+        "omitted": 7,
+        "reversed_order": 9
+      },
+      "23": {
+        "mention_order": 9,
+        "omitted": 5,
+        "reversed_order": 10
+      },
+      "47": {
+        "mention_order": 11,
+        "omitted": 3,
+        "reversed_order": 10
+      },
+      "panel": {
+        "mention_order": 9,
+        "omitted": 5,
+        "reversed_order": 10
+      }
+    }
+  },
+  "omission_cases": {
+    "insufficient_hold_actions": [
+      1,
+      11,
+      12,
+      21,
+      22
+    ],
+    "invalid_hold_tags": [
+      2,
+      3,
+      6,
+      7,
+      15,
+      18,
+      20,
+      23
+    ],
+    "role_disagreement": [
+      4,
+      8,
+      10,
+      17,
+      19
+    ]
+  },
+  "questions": "65c3ee54b2d0a1bcdbe3202ee1b1a8ff8abd401ac13a8b79db90f476d2aed221",
+  "results": {
+    "force_hold": {
+      "11": {
+        "codes": "wuucuuuwcwuwcuucwuwcwuuw",
+        "complete": 0,
+        "exact": 5,
+        "omitted": 11,
+        "partial": 0,
+        "same_pairs": [
+          3
+        ],
+        "wrong": 8
+      },
+      "23": {
+        "codes": "wuuwwuwwcwuuwwwcwuwuwwuc",
+        "complete": 0,
+        "exact": 3,
+        "omitted": 8,
+        "partial": 0,
+        "same_pairs": [
+          5,
+          6
+        ],
+        "wrong": 13
+      },
+      "47": {
+        "codes": "ccwuwuucuuwwcwuuwuwcuwuc",
+        "complete": 1,
+        "exact": 6,
+        "omitted": 10,
+        "partial": 0,
+        "same_pairs": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "wrong": 8
+      },
+      "panel": {
+        "codes": "uuuuwuuucuuwcwucuuucuuuc",
+        "complete": 0,
+        "exact": 5,
+        "omitted": 16,
+        "partial": 0,
+        "same_pairs": [
+          1,
+          2,
+          4,
+          7,
+          9,
+          11
+        ],
+        "wrong": 3
+      }
+    },
+    "learned": {
+      "11": {
+        "codes": "uuucuuuwcwuucuucwuwuuuuw",
+        "complete": 0,
+        "exact": 4,
+        "omitted": 15,
+        "partial": 0,
+        "same_pairs": [
+          1,
+          3,
+          6,
+          11
+        ],
+        "wrong": 5
+      },
+      "23": {
+        "codes": "uuuwwuwwcwuuwwwcuuwuuwuc",
+        "complete": 0,
+        "exact": 3,
+        "omitted": 11,
+        "partial": 0,
+        "same_pairs": [
+          1,
+          5,
+          6,
+          9
+        ],
+        "wrong": 10
+      },
+      "47": {
+        "codes": "ccwuwuucuuuucwuuwuwcuuuc",
+        "complete": 1,
+        "exact": 6,
+        "omitted": 13,
+        "partial": 0,
+        "same_pairs": [
+          5,
+          6,
+          7,
+          8,
+          11
+        ],
+        "wrong": 5
+      },
+      "panel": {
+        "codes": "uuuuwuuucuuucwucuuuuuuuc",
+        "complete": 0,
+        "exact": 4,
+        "omitted": 18,
+        "partial": 0,
+        "same_pairs": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "wrong": 2
+      }
+    },
+    "supply_owner_tags": {
+      "11": {
+        "codes": "ucccccccccuucucccccuuucc",
+        "complete": 7,
+        "exact": 17,
+        "omitted": 7,
+        "partial": 0,
+        "same_pairs": [
+          6,
+          11
+        ],
+        "wrong": 0
+      },
+      "23": {
+        "codes": "uuccccccccucccccucccuccc",
+        "complete": 8,
+        "exact": 19,
+        "omitted": 5,
+        "partial": 0,
+        "same_pairs": [
+          1
+        ],
+        "wrong": 0
+      },
+      "47": {
+        "codes": "ccccccccccuucccccccccucc",
+        "complete": 10,
+        "exact": 21,
+        "omitted": 3,
+        "partial": 0,
+        "same_pairs": [
+          6
+        ],
+        "wrong": 0
+      },
+      "panel": {
+        "codes": "ucccccccccuuccccccccuucc",
+        "complete": 9,
+        "exact": 19,
+        "omitted": 5,
+        "partial": 0,
+        "same_pairs": [
+          6,
+          11
+        ],
+        "wrong": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": 1,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "nearest": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "order": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "supplied": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "neris",
+          12
+        ],
+        [
+          "pelin",
+          18
+        ]
+      ],
+      "omission": "insufficient_hold_actions",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "skip",
+          "mapping": []
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "neris",
+                12
+              ],
+              [
+                "neris",
+                18
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                18
+              ],
+              [
+                "neris",
+                12
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name0>",
+            "group"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "neris",
+                12
+              ],
+              [
+                "pelin",
+                18
+              ]
+            ],
+            "learned": [
+              [
+                "neris",
+                12
+              ],
+              [
+                "pelin",
+                18
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "neris",
+                12
+              ],
+              [
+                "pelin",
+                18
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Neris kept 12 skeins, having allocated a separate batch to Pelin containing 18 skeins."
+    },
+    {
+      "case": 2,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "nearest": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "order": [
+          [
+            "neris",
+            12
+          ],
+          [
+            "pelin",
+            18
+          ]
+        ],
+        "supplied": [
+          [
+            "neris",
+            18
+          ],
+          [
+            "pelin",
+            12
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "neris",
+          18
+        ],
+        [
+          "pelin",
+          12
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "neris",
+              18
+            ],
+            [
+              "pelin",
+              12
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "term_in_hold",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "neris",
+                18
+              ],
+              [
+                "pelin",
+                12
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "term"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": "term_in_hold",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name1>",
+            "term"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "neris",
+                18
+              ],
+              [
+                "pelin",
+                12
+              ]
+            ],
+            "learned": [
+              [
+                "neris",
+                18
+              ],
+              [
+                "pelin",
+                12
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "neris",
+                18
+              ],
+              [
+                "pelin",
+                12
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Neris allocated 12 skeins to Pelin and kept a separate batch of 18 skeins."
+    },
+    {
+      "case": 3,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "nearest": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "order": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "supplied": [
+          [
+            "merovin",
+            21
+          ],
+          [
+            "tavren",
+            14
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "merovin",
+          21
+        ],
+        [
+          "tavren",
+          14
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "merovin",
+              21
+            ],
+            [
+              "tavren",
+              14
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                21
+              ],
+              [
+                "tavren",
+                14
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                21
+              ],
+              [
+                "tavren",
+                14
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "merovin",
+                21
+              ]
+            ],
+            "learned": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "merovin",
+                21
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                21
+              ],
+              [
+                "tavren",
+                14
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Merovin recorded 14 crates of apples for Tavren and ordered 21 crates of apples for personal use."
+    },
+    {
+      "case": 4,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "nearest": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "order": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ],
+        "supplied": [
+          [
+            "merovin",
+            14
+          ],
+          [
+            "tavren",
+            21
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "merovin",
+          14
+        ],
+        [
+          "tavren",
+          21
+        ]
+      ],
+      "omission": "role_disagreement",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "merovin",
+              14
+            ],
+            [
+              "tavren",
+              21
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "tavren",
+                21
+              ]
+            ],
+            "learned": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "tavren",
+                21
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "tavren",
+                21
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "merovin",
+                21
+              ]
+            ],
+            "learned": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "merovin",
+                21
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "tavren",
+                21
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "merovin",
+                14
+              ],
+              [
+                "tavren",
+                21
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Merovin recorded 14 crates of apples for personal use, with Tavren ordering 21 crates of apples."
+    },
+    {
+      "case": 5,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ],
+        "nearest": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ],
+        "order": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ],
+        "supplied": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "lomar",
+          24
+        ],
+        [
+          "sivren",
+          16
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "lomar",
+              16
+            ],
+            [
+              "lomar",
+              24
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "lomar",
+              16
+            ],
+            [
+              "lomar",
+              24
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "lomar",
+              24
+            ],
+            [
+              "sivren",
+              16
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                24
+              ],
+              [
+                "sivren",
+                16
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "lomar",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "lomar",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                24
+              ],
+              [
+                "sivren",
+                16
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "lomar",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "lomar",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                24
+              ],
+              [
+                "sivren",
+                16
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Sivren has 16 tiles, compared with Lomar's allotment of 24 tiles."
+    },
+    {
+      "case": 6,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ],
+        "nearest": [
+          [
+            "lomar",
+            24
+          ]
+        ],
+        "order": [
+          [
+            "lomar",
+            24
+          ],
+          [
+            "sivren",
+            16
+          ]
+        ],
+        "supplied": [
+          [
+            "lomar",
+            16
+          ],
+          [
+            "sivren",
+            24
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "lomar",
+          16
+        ],
+        [
+          "sivren",
+          24
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "lomar",
+              16
+            ],
+            [
+              "sivren",
+              24
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "sivren",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "sivren",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "lomar",
+                16
+              ],
+              [
+                "sivren",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Sivren counted out 16 tiles for Lomar and kept 24 tiles personally."
+    },
+    {
+      "case": 7,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "nearest": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "order": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "supplied": [
+          [
+            "kessa",
+            20
+          ],
+          [
+            "orlen",
+            15
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "kessa",
+          20
+        ],
+        [
+          "orlen",
+          15
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "kessa",
+              20
+            ],
+            [
+              "orlen",
+              15
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                20
+              ],
+              [
+                "orlen",
+                15
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "orlen",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "learned": [
+              [
+                "orlen",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                20
+              ],
+              [
+                "orlen",
+                15
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                20
+              ],
+              [
+                "orlen",
+                15
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Kessa allocated 15 bracelets to Orlen and reserved 20 bracelets for herself."
+    },
+    {
+      "case": 8,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "nearest": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "order": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ],
+        "supplied": [
+          [
+            "kessa",
+            15
+          ],
+          [
+            "orlen",
+            20
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "kessa",
+          15
+        ],
+        [
+          "orlen",
+          20
+        ]
+      ],
+      "omission": "role_disagreement",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "kessa",
+              15
+            ],
+            [
+              "orlen",
+              20
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "orlen",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "learned": [
+              [
+                "orlen",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "kessa",
+                20
+              ]
+            ],
+            "learned": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "kessa",
+                20
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "learned": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kessa",
+                15
+              ],
+              [
+                "orlen",
+                20
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Kessa reserved 15 bracelets for herself, while Orlen was allocated 20 bracelets."
+    },
+    {
+      "case": 9,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "nearest": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "order": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "supplied": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "aroven",
+          18
+        ],
+        [
+          "dalka",
+          24
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "aroven",
+              18
+            ],
+            [
+              "dalka",
+              24
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "aroven",
+              18
+            ],
+            [
+              "dalka",
+              24
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "aroven",
+              18
+            ],
+            [
+              "dalka",
+              24
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Aroven pulled out 18 seeds for personal use and handed Dalka 24 seeds."
+    },
+    {
+      "case": 10,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "nearest": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "order": [
+          [
+            "aroven",
+            18
+          ],
+          [
+            "dalka",
+            24
+          ]
+        ],
+        "supplied": [
+          [
+            "aroven",
+            24
+          ],
+          [
+            "dalka",
+            18
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "aroven",
+          24
+        ],
+        [
+          "dalka",
+          18
+        ]
+      ],
+      "omission": "role_disagreement",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "aroven",
+              24
+            ],
+            [
+              "dalka",
+              18
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "dalka",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "dalka",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                24
+              ],
+              [
+                "dalka",
+                18
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "learned": [
+              [
+                "aroven",
+                18
+              ],
+              [
+                "dalka",
+                24
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                24
+              ],
+              [
+                "dalka",
+                18
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "aroven",
+                24
+              ],
+              [
+                "dalka",
+                18
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Aroven pulled out 18 seeds to hand to Dalka and reserved 24 seeds for personal use."
+    },
+    {
+      "case": 11,
+      "controls": {
+        "bijective_nearest": [],
+        "nearest": [
+          [
+            "neska",
+            35
+          ],
+          [
+            "neska",
+            45
+          ]
+        ],
+        "order": [
+          [
+            "jolren",
+            35
+          ],
+          [
+            "neska",
+            45
+          ]
+        ],
+        "supplied": [
+          [
+            "jolren",
+            45
+          ],
+          [
+            "neska",
+            35
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "jolren",
+          45
+        ],
+        [
+          "neska",
+          35
+        ]
+      ],
+      "omission": "insufficient_hold_actions",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "skip",
+          "mapping": []
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "group",
+            "<name2>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": "term_in_hold",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "term",
+            "term"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                35
+              ],
+              [
+                "jolren",
+                45
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "group",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        }
+      },
+      "text": "Jolren and Neska brought in their respective collections, the latter with 35 stamps and the former with 45 stamps."
+    },
+    {
+      "case": 12,
+      "controls": {
+        "bijective_nearest": [],
+        "nearest": [
+          [
+            "neska",
+            35
+          ],
+          [
+            "neska",
+            45
+          ]
+        ],
+        "order": [
+          [
+            "jolren",
+            35
+          ],
+          [
+            "neska",
+            45
+          ]
+        ],
+        "supplied": [
+          [
+            "jolren",
+            35
+          ],
+          [
+            "neska",
+            45
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "jolren",
+          35
+        ],
+        [
+          "neska",
+          45
+        ]
+      ],
+      "omission": "insufficient_hold_actions",
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "group",
+              35
+            ],
+            [
+              "jolren",
+              45
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "skip",
+          "mapping": []
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                35
+              ],
+              [
+                "jolren",
+                45
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "group",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "term_in_hold",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "jolren",
+                35
+              ],
+              [
+                "neska",
+                45
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "term",
+            "term"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                35
+              ],
+              [
+                "jolren",
+                45
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "group",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        }
+      },
+      "text": "Jolren and Neska brought in their respective collections, the former with 35 stamps and the latter with 45 stamps."
+    },
+    {
+      "case": 13,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "nearest": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "order": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "supplied": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "jessa",
+          36
+        ],
+        [
+          "varek",
+          27
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              36
+            ],
+            [
+              "varek",
+              27
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              36
+            ],
+            [
+              "varek",
+              27
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              36
+            ],
+            [
+              "varek",
+              27
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "learned": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "varek",
+                27
+              ],
+              [
+                "varek",
+                36
+              ]
+            ],
+            "learned": [
+              [
+                "varek",
+                27
+              ],
+              [
+                "varek",
+                36
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "learned": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "In the allotment for Varek there are 27 packets of tea, and for Jessa there are 36 packets of tea."
+    },
+    {
+      "case": 14,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "nearest": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "order": [
+          [
+            "jessa",
+            36
+          ],
+          [
+            "varek",
+            27
+          ]
+        ],
+        "supplied": [
+          [
+            "jessa",
+            27
+          ],
+          [
+            "varek",
+            36
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "jessa",
+          27
+        ],
+        [
+          "varek",
+          36
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              36
+            ],
+            [
+              "varek",
+              27
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              36
+            ],
+            [
+              "varek",
+              27
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "jessa",
+              27
+            ],
+            [
+              "varek",
+              36
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name2>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "learned": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "jessa",
+                27
+              ],
+              [
+                "varek",
+                36
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "learned": [
+              [
+                "jessa",
+                36
+              ],
+              [
+                "varek",
+                27
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "jessa",
+                27
+              ],
+              [
+                "varek",
+                36
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "The tally by Varek lists 27 packets of tea belonging to Jessa and 36 packets of tea belonging to the tally's author."
+    },
+    {
+      "case": 15,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ],
+        "nearest": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ],
+        "order": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ],
+        "supplied": [
+          [
+            "rilka",
+            33
+          ],
+          [
+            "saven",
+            22
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "rilka",
+          33
+        ],
+        [
+          "saven",
+          22
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "rilka",
+              33
+            ],
+            [
+              "saven",
+              22
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                33
+              ],
+              [
+                "saven",
+                22
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "saven",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "learned": [
+              [
+                "saven",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                33
+              ],
+              [
+                "saven",
+                22
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                33
+              ],
+              [
+                "saven",
+                22
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Rilka awarded 22 tokens to Saven and earned 33 tokens separately."
+    },
+    {
+      "case": 16,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ],
+        "nearest": [
+          [
+            "saven",
+            33
+          ]
+        ],
+        "order": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ],
+        "supplied": [
+          [
+            "rilka",
+            22
+          ],
+          [
+            "saven",
+            33
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "rilka",
+          22
+        ],
+        [
+          "saven",
+          33
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "rilka",
+              22
+            ],
+            [
+              "saven",
+              33
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "rilka",
+              22
+            ],
+            [
+              "saven",
+              33
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "rilka",
+              22
+            ],
+            [
+              "saven",
+              33
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "learned": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "learned": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "rilka",
+                22
+              ],
+              [
+                "saven",
+                33
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Rilka was awarded 22 tokens by Saven, who earned 33 tokens separately."
+    },
+    {
+      "case": 17,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "nearest": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "order": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "supplied": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "kivra",
+          40
+        ],
+        [
+          "nolvar",
+          32
+        ]
+      ],
+      "omission": "role_disagreement",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "kivra",
+              40
+            ],
+            [
+              "nolvar",
+              32
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                40
+              ],
+              [
+                "kivra",
+                32
+              ]
+            ],
+            "learned": [
+              [
+                "group",
+                40
+              ],
+              [
+                "kivra",
+                32
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kivra",
+                40
+              ],
+              [
+                "nolvar",
+                32
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "group"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                40
+              ],
+              [
+                "nolvar",
+                32
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name0>",
+            "group"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "nolvar",
+                32
+              ],
+              [
+                "nolvar",
+                40
+              ]
+            ],
+            "learned": [
+              [
+                "nolvar",
+                32
+              ],
+              [
+                "nolvar",
+                40
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "kivra",
+                40
+              ],
+              [
+                "nolvar",
+                32
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Nolvar ordered 32 labels for personal use and Kivra got a separate order of 40 labels."
+    },
+    {
+      "case": 18,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "nearest": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "order": [
+          [
+            "kivra",
+            40
+          ],
+          [
+            "nolvar",
+            32
+          ]
+        ],
+        "supplied": [
+          [
+            "kivra",
+            32
+          ],
+          [
+            "nolvar",
+            40
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "kivra",
+          32
+        ],
+        [
+          "nolvar",
+          40
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "kivra",
+              32
+            ],
+            [
+              "nolvar",
+              40
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "kivra",
+                32
+              ],
+              [
+                "nolvar",
+                40
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "kivra",
+                32
+              ],
+              [
+                "nolvar",
+                40
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "kivra",
+                32
+              ],
+              [
+                "nolvar",
+                40
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Nolvar ordered 32 labels for Kivra and 40 labels for personal use."
+    },
+    {
+      "case": 19,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "nearest": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "order": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "supplied": [
+          [
+            "fenka",
+            42
+          ],
+          [
+            "lirven",
+            54
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "fenka",
+          42
+        ],
+        [
+          "lirven",
+          54
+        ]
+      ],
+      "omission": "role_disagreement",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "fenka",
+              42
+            ],
+            [
+              "lirven",
+              54
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "fenka",
+                42
+              ],
+              [
+                "fenka",
+                54
+              ]
+            ],
+            "learned": [
+              [
+                "fenka",
+                42
+              ],
+              [
+                "fenka",
+                54
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "fenka",
+                42
+              ],
+              [
+                "lirven",
+                54
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ],
+            "learned": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "fenka",
+                42
+              ],
+              [
+                "lirven",
+                54
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "lirven",
+                42
+              ],
+              [
+                "lirven",
+                54
+              ]
+            ],
+            "learned": [
+              [
+                "lirven",
+                42
+              ],
+              [
+                "lirven",
+                54
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "fenka",
+                42
+              ],
+              [
+                "lirven",
+                54
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name0>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Lirven counted out 42 spools of thread for Fenka's share and 54 spools of thread for personal use."
+    },
+    {
+      "case": 20,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "nearest": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "order": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ],
+        "supplied": [
+          [
+            "fenka",
+            54
+          ],
+          [
+            "lirven",
+            42
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "fenka",
+          54
+        ],
+        [
+          "lirven",
+          42
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "fenka",
+              54
+            ],
+            [
+              "lirven",
+              42
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "fenka",
+              54
+            ],
+            [
+              "lirven",
+              42
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ],
+            "learned": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "fenka",
+                54
+              ],
+              [
+                "lirven",
+                42
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Lirven's share comprised 42 spools of thread, with Fenka's share comprising 54 spools of thread."
+    },
+    {
+      "case": 21,
+      "controls": {
+        "bijective_nearest": [],
+        "nearest": [
+          [
+            "nuvin",
+            28
+          ],
+          [
+            "nuvin",
+            36
+          ]
+        ],
+        "order": [
+          [
+            "nuvin",
+            36
+          ],
+          [
+            "teyra",
+            28
+          ]
+        ],
+        "supplied": [
+          [
+            "nuvin",
+            36
+          ],
+          [
+            "teyra",
+            28
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "nuvin",
+          36
+        ],
+        [
+          "teyra",
+          28
+        ]
+      ],
+      "omission": "insufficient_hold_actions",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "skip",
+          "mapping": []
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "nuvin",
+                28
+              ],
+              [
+                "nuvin",
+                36
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "nuvin",
+                28
+              ],
+              [
+                "teyra",
+                36
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "term_in_hold",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "nuvin",
+                36
+              ],
+              [
+                "teyra",
+                28
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "user",
+            "term"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Teyra assigned both Nuvin and herself a workload: 28 posters for herself and 36 posters for her colleague."
+    },
+    {
+      "case": 22,
+      "controls": {
+        "bijective_nearest": [],
+        "nearest": [
+          [
+            "nuvin",
+            28
+          ],
+          [
+            "nuvin",
+            36
+          ]
+        ],
+        "order": [
+          [
+            "nuvin",
+            36
+          ],
+          [
+            "teyra",
+            28
+          ]
+        ],
+        "supplied": [
+          [
+            "nuvin",
+            28
+          ],
+          [
+            "teyra",
+            36
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "nuvin",
+          28
+        ],
+        [
+          "teyra",
+          36
+        ]
+      ],
+      "omission": "insufficient_hold_actions",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "skip",
+          "mapping": []
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "<name2>",
+            "<name0>"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "assistant",
+                28
+              ],
+              [
+                "user",
+                36
+              ]
+            ],
+            "learned": [
+              [
+                "assistant",
+                28
+              ],
+              [
+                "user",
+                36
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "nuvin",
+                28
+              ],
+              [
+                "teyra",
+                36
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "assistant",
+            "user"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "skip",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "skip",
+            "supply_owner_tags": "skip"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "group",
+                28
+              ],
+              [
+                "user",
+                36
+              ]
+            ],
+            "learned": [],
+            "supply_owner_tags": []
+          },
+          "numeric_tags": [
+            "group",
+            "user"
+          ],
+          "omission": "insufficient_hold_actions",
+          "tag_ties": []
+        }
+      },
+      "text": "Teyra assigned both Nuvin and herself a workload: 28 posters for her colleague and 36 posters for herself."
+    },
+    {
+      "case": 23,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "nearest": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "order": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "supplied": [
+          [
+            "melva",
+            45
+          ],
+          [
+            "odrin",
+            60
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "melva",
+          45
+        ],
+        [
+          "odrin",
+          60
+        ]
+      ],
+      "omission": "invalid_hold_tags",
+      "panel": {
+        "force_hold": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "learned": {
+          "kind": "skip",
+          "mapping": []
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "melva",
+              45
+            ],
+            [
+              "odrin",
+              60
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "melva",
+                45
+              ],
+              [
+                "odrin",
+                60
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "melva",
+                45
+              ],
+              [
+                "odrin",
+                60
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "skip",
+            "learned": "skip",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": "unbound_numeric_tag",
+          "mappings": {
+            "force_hold": [],
+            "learned": [],
+            "supply_owner_tags": [
+              [
+                "melva",
+                45
+              ],
+              [
+                "odrin",
+                60
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name2>"
+          ],
+          "omission": "invalid_hold_tags",
+          "tag_ties": []
+        }
+      },
+      "text": "Odrin put 45 seedlings aside for Melva and collected 60 seedlings for personal use."
+    },
+    {
+      "case": 24,
+      "controls": {
+        "bijective_nearest": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "nearest": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "order": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ],
+        "supplied": [
+          [
+            "melva",
+            60
+          ],
+          [
+            "odrin",
+            45
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "melva",
+          60
+        ],
+        [
+          "odrin",
+          45
+        ]
+      ],
+      "omission": null,
+      "panel": {
+        "force_hold": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "melva",
+              60
+            ],
+            [
+              "odrin",
+              45
+            ]
+          ]
+        },
+        "learned": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "melva",
+              60
+            ],
+            [
+              "odrin",
+              45
+            ]
+          ]
+        },
+        "supply_owner_tags": {
+          "kind": "hold",
+          "mapping": [
+            [
+              "melva",
+              60
+            ],
+            [
+              "odrin",
+              45
+            ]
+          ]
+        }
+      },
+      "seeds": {
+        "11": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "melva",
+                45
+              ],
+              [
+                "melva",
+                60
+              ]
+            ],
+            "learned": [
+              [
+                "melva",
+                45
+              ],
+              [
+                "melva",
+                60
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name1>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "23": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ],
+            "learned": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        },
+        "47": {
+          "action": "hold",
+          "decoded": {
+            "force_hold": "hold",
+            "learned": "hold",
+            "supply_owner_tags": "hold"
+          },
+          "invalid_hold_reason": null,
+          "mappings": {
+            "force_hold": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ],
+            "learned": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ],
+            "supply_owner_tags": [
+              [
+                "melva",
+                60
+              ],
+              [
+                "odrin",
+                45
+              ]
+            ]
+          },
+          "numeric_tags": [
+            "<name0>",
+            "<name1>"
+          ],
+          "omission": null,
+          "tag_ties": []
+        }
+      },
+      "text": "Odrin took 45 seedlings at the nursery and Melva collected 60 seedlings."
+    }
+  ],
+  "seed_actions": {
+    "11": {
+      "hold": 17,
+      "skip": 7
+    },
+    "23": {
+      "hold": 19,
+      "skip": 5
+    },
+    "47": {
+      "hold": 21,
+      "skip": 3
+    }
+  },
+  "seed_omissions": {
+    "11": {
+      "insufficient_hold_actions": [
+        1,
+        11,
+        12,
+        14,
+        20,
+        21,
+        22
+      ],
+      "invalid_hold_tags": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        15,
+        18,
+        23
+      ]
+    },
+    "23": {
+      "insufficient_hold_actions": [
+        1,
+        2,
+        11,
+        17,
+        21
+      ],
+      "invalid_hold_tags": [
+        3,
+        6,
+        12,
+        18,
+        20,
+        23
+      ]
+    },
+    "47": {
+      "insufficient_hold_actions": [
+        11,
+        12,
+        22
+      ],
+      "invalid_hold_tags": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        15,
+        16,
+        18,
+        21,
+        23
+      ]
+    }
+  }
+}

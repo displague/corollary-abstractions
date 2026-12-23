@@ -1,0 +1,202 @@
+[
+  [
+    "At the glazing table, we use 3 jars of glaze for every 12 tiles.",
+    "Zevrinna has 36 tiles to coat.",
+    "I gave the wrong glazing rate. We use 4 jars of glaze for every 12 tiles.",
+    "How many jars of glaze will Zevrinna need?"
+  ],
+  [
+    "At the glazing table, we use 3 jars of glaze for every 12 tiles.",
+    "Zevrinna has 36 tiles to coat.",
+    "Sovrilo arranged 4 jars of glaze beside 12 tiles for a window display.",
+    "How many jars of glaze will Zevrinna need?"
+  ],
+  [
+    "At the glazing table, we use 3 jars of glaze for every 12 tiles.",
+    "Zevrinna has 36 tiles to coat.",
+    "Forget the glaze rate I gave earlier. I don't know how much glaze the tiles require.",
+    "How many jars of glaze will Zevrinna need?"
+  ],
+  [
+    "At the glazing table, we use 3 jars of glaze for every 12 tiles.",
+    "Zevrinna has 36 tiles to coat.",
+    "Forget the glaze rate I gave earlier. I don't know how much glaze the tiles require.",
+    "I've checked the instructions now. The glazing rate is 5 jars of glaze for every 12 tiles.",
+    "How many jars of glaze will Zevrinna need?"
+  ],
+  [
+    "For this fundraiser, every 2 tickets come with 6 raffle entries.",
+    "Mavrel bought 14 tickets.",
+    "Actually, for this fundraiser every 2 tickets come with 8 raffle entries.",
+    "So how many raffle entries does Mavrel get?"
+  ],
+  [
+    "For this fundraiser, every 2 tickets come with 6 raffle entries.",
+    "Mavrel bought 14 tickets.",
+    "Someone suggested offering 8 raffle entries for every 2 tickets at next year's fundraiser.",
+    "So how many raffle entries does Mavrel get?"
+  ],
+  [
+    "For this fundraiser, every 2 tickets come with 6 raffle entries.",
+    "Mavrel bought 14 tickets.",
+    "Disregard the rate I gave for the raffle entries. The actual rate for this fundraiser hasn't been confirmed.",
+    "So how many raffle entries does Mavrel get?"
+  ],
+  [
+    "For this fundraiser, every 2 tickets come with 6 raffle entries.",
+    "Mavrel bought 14 tickets.",
+    "Disregard the rate I gave for the raffle entries. The actual rate for this fundraiser hasn't been confirmed.",
+    "The organizer just confirmed that every 2 tickets come with 4 raffle entries.",
+    "So how many raffle entries does Mavrel get?"
+  ],
+  [
+    "On our seed-packing line, we use 20 packets for every 5 trays.",
+    "Yimbera is packing 15 trays.",
+    "I misread the instructions. It's 25 packets for every 5 trays on our line.",
+    "Can you work out how many packets Yimbera needs for the trays?"
+  ],
+  [
+    "On our seed-packing line, we use 20 packets for every 5 trays.",
+    "Yimbera is packing 15 trays.",
+    "The lab next door is experimenting with 25 packets for every 5 trays on its own line.",
+    "Can you work out how many packets Yimbera needs for the trays?"
+  ],
+  [
+    "On our seed-packing line, we use 20 packets for every 5 trays.",
+    "Yimbera is packing 15 trays.",
+    "That rate I quoted for our seed-packing line is unreliable. I have no confirmed rate for the packets.",
+    "Can you work out how many packets Yimbera needs for the trays?"
+  ],
+  [
+    "On our seed-packing line, we use 20 packets for every 5 trays.",
+    "Yimbera is packing 15 trays.",
+    "That rate I quoted for our seed-packing line is unreliable. I have no confirmed rate for the packets.",
+    "The supervisor has given me the correct rate for our line, which is 15 packets for every 5 trays.",
+    "Can you work out how many packets Yimbera needs for the trays?"
+  ],
+  [
+    "The workshop allocates 8 bolts for every 2 racks we assemble.",
+    "Nolliven is assembling 10 racks.",
+    "The workshop's allocation should read 10 bolts for every 2 racks.",
+    "What's the total number of bolts to allocate to Nolliven?"
+  ],
+  [
+    "The workshop allocates 8 bolts for every 2 racks we assemble.",
+    "Nolliven is assembling 10 racks.",
+    "We found 10 bolts and 2 racks in a pile of scrap materials from another project.",
+    "What's the total number of bolts to allocate to Nolliven?"
+  ],
+  [
+    "The workshop allocates 8 bolts for every 2 racks we assemble.",
+    "Nolliven is assembling 10 racks.",
+    "The bolt allocation I mentioned was a guess. Take it out of consideration because I have no other rate.",
+    "What's the total number of bolts to allocate to Nolliven?"
+  ],
+  [
+    "The workshop allocates 8 bolts for every 2 racks we assemble.",
+    "Nolliven is assembling 10 racks.",
+    "The bolt allocation I mentioned was a guess. Take it out of consideration because I have no other rate.",
+    "The workshop manager corrected the allocation to 6 bolts for every 2 racks.",
+    "What's the total number of bolts to allocate to Nolliven?"
+  ],
+  [
+    "At the bakery, we pack 12 muffins into every 3 boxes.",
+    "Ovrali has 9 boxes to fill.",
+    "Correction, Ovrali has 15 boxes to fill.",
+    "How many muffins should Ovrali pack?"
+  ],
+  [
+    "At the bakery, we pack 12 muffins into every 3 boxes.",
+    "Ovrali has 9 boxes to fill.",
+    "Pelluvo has 15 boxes to fill at the other end of the counter.",
+    "How many muffins should Ovrali pack?"
+  ],
+  [
+    "At the bakery, we pack 12 muffins into every 3 boxes.",
+    "Ovrali has 9 boxes to fill.",
+    "I retract the box count I gave for Ovrali. I don't know the current count.",
+    "How many muffins should Ovrali pack?"
+  ],
+  [
+    "At the bakery, we pack 12 muffins into every 3 boxes.",
+    "Ovrali has 9 boxes to fill.",
+    "I retract the box count I gave for Ovrali. I don't know the current count.",
+    "I've just counted them. Ovrali has 12 boxes to fill.",
+    "How many muffins should Ovrali pack?"
+  ],
+  [
+    "For every 8 books returned, the library gives out 4 stickers.",
+    "Wivessa returned 24 books.",
+    "I had Wivessa's return count wrong. She returned 32 books.",
+    "How many stickers is Wivessa entitled to for her return?"
+  ],
+  [
+    "For every 8 books returned, the library gives out 4 stickers.",
+    "Wivessa returned 24 books.",
+    "Wivessa hopes to return 32 books during another visit next month.",
+    "How many stickers is Wivessa entitled to for her return?"
+  ],
+  [
+    "For every 8 books returned, the library gives out 4 stickers.",
+    "Wivessa returned 24 books.",
+    "I take back the count of books Wivessa returned. Her return hasn't been counted yet.",
+    "How many stickers is Wivessa entitled to for her return?"
+  ],
+  [
+    "For every 8 books returned, the library gives out 4 stickers.",
+    "Wivessa returned 24 books.",
+    "I take back the count of books Wivessa returned. Her return hasn't been counted yet.",
+    "The return slip is ready now. Wivessa returned 40 books.",
+    "How many stickers is Wivessa entitled to for her return?"
+  ],
+  [
+    "Our packing guide calls for 6 straps for every 3 crates.",
+    "Treunilo is using 30 straps for this shipment.",
+    "For this shipment Treunilo is actually using 42 straps.",
+    "How many crates does that work out to for Treunilo's shipment?"
+  ],
+  [
+    "Our packing guide calls for 6 straps for every 3 crates.",
+    "Treunilo is using 30 straps for this shipment.",
+    "Treunilo is considering ordering 42 straps for a different shipment next week.",
+    "How many crates does that work out to for Treunilo's shipment?"
+  ],
+  [
+    "Our packing guide calls for 6 straps for every 3 crates.",
+    "Treunilo is using 30 straps for this shipment.",
+    "The number I supplied for Treunilo's straps is incorrect. I don't have a valid count for this shipment.",
+    "How many crates does that work out to for Treunilo's shipment?"
+  ],
+  [
+    "Our packing guide calls for 6 straps for every 3 crates.",
+    "Treunilo is using 30 straps for this shipment.",
+    "The number I supplied for Treunilo's straps is incorrect. I don't have a valid count for this shipment.",
+    "Treunilo has confirmed that the actual count for this shipment is 48 straps.",
+    "How many crates does that work out to for Treunilo's shipment?"
+  ],
+  [
+    "At the arcade it costs 4 tokens for every 2 rides.",
+    "Felzora paid for 8 rides with tokens.",
+    "I checked Felzora's receipt again. Felzora paid for 14 rides with tokens.",
+    "How many tokens did Felzora spend?"
+  ],
+  [
+    "At the arcade it costs 4 tokens for every 2 rides.",
+    "Felzora paid for 8 rides with tokens.",
+    "Felzora's cousin paid for 14 rides with tokens last week.",
+    "How many tokens did Felzora spend?"
+  ],
+  [
+    "At the arcade it costs 4 tokens for every 2 rides.",
+    "Felzora paid for 8 rides with tokens.",
+    "Please ignore my statement about how many rides Felzora paid for. That count is unknown.",
+    "How many tokens did Felzora spend?"
+  ],
+  [
+    "At the arcade it costs 4 tokens for every 2 rides.",
+    "Felzora paid for 8 rides with tokens.",
+    "Please ignore my statement about how many rides Felzora paid for. That count is unknown.",
+    "The arcade attendant has confirmed that Felzora paid for 10 rides with tokens.",
+    "How many tokens did Felzora spend?"
+  ]
+]

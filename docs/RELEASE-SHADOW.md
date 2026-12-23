@@ -1,5 +1,15 @@
 # How much of the release gate can we replay quickly?
 
+## v0.29 development
+
+The [45-test analogy replay](adr/0159-suite-cost.md) and the
+103-test WRITE comparison cover distinct modules in the last full
+roster. Even combining the faster observed times with the last
+publication interval gives 20.66 minutes serially for this subset.
+This mixes measurements from different revisions. It supplies no
+full-suite speed estimate. Keep all release requirements and record
+the fixture intervals in the next full run.
+
 ## v0.28.0 from first launch to verified download
 
 The [published release](https://github.com/displague/corollary-abstractions/releases/tag/v0.28.0)

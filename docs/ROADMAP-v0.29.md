@@ -16,13 +16,26 @@ and gives four unsupported numbers. Keep the default.
 got 5/24 fresh answers and 4/24 with units. The order control
 got 16/24. Keeping mention order fixed exposed [zero complete
 pairs](adr/0157-order-contrast.md) for the panel and that control.
-The current runner compares ten configurations on 1,932 histories.
+That comparison covered ten configurations on 1,932 histories.
 
-**NEXT.** Protect against stale answers after refused changes and
-bind units per amount. Distinguish action refusal, owner errors
-and failed agreement before another fit. Preserve the independent
-chat comparisons. Measure a Rust replacement only after the same
-semantic contract works in the reference.
+**PARTIAL.** The [occurrence verifier](adr/0158-disputed-evidence.md)
+withheld the stale 56. On new correction quartets it cut wrong
+answers from seven to one and unsupported numbers from seven to
+three. Correct fell from 12 to eight. All 18 fixed assemblies ran
+through 1,964 histories. Keep ordinary chat unchanged.
+
+**MEASURED.** [Decoding](adr/0160-owner-failure.md) and disagreement
+explained 13 of 18 missing owner mappings. Excluding [absent
+people](adr/0161-candidate-mask.md) raised exact mappings from four
+to eight with supplied units. The masked panel solved zero complete
+matched-order pairs through Chat. Keep the mask as a control.
+
+**NEXT.** Learn links between numbers and actual participants.
+Isolate changes to the same event from another person's or another
+project's quantities and from withdrawal. Test new conversations,
+preservation and recovery as well as direct corrections. Measure a
+Rust replacement only after the same semantic contract works in
+the reference.
 Continue §5 in parallel and keep §4 independent.
 
 ## 1. Check the conclusion before asking for clarification
@@ -373,6 +386,12 @@ an independent verifier on every visible prefix. Nothing in §§1–3
 can establish receipt or authorize an action.
 
 ## 5. Shorten the release interval
+
+**MEASURED.** The [analogy comparison](adr/0159-suite-cost.md)
+retained all 45 outcomes at the same revision. A faster distance
+function reduced 378.59 to 328.10 seconds. Three independent
+rebuilds still took 185.93 seconds. Retain discovery and measure
+fixture setup separately from test bodies on the next complete run.
 
 **MEASURED.** The [guarded worker](adr/0156-fixture-reuse.md)
 cut four real WRITE tests from 433.64 to 92.24 seconds. A second

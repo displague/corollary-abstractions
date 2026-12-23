@@ -11,6 +11,25 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A correct inverse can have the wrong premise
+
+The [rate check](adr/0158-disputed-evidence.md) still returned three
+old numbers after withdrawals and accepted a different laboratory's
+rate once. The arithmetic balanced in all four cases. A verified
+occurrence and an inverse check leave the scope judgment unresolved.
+
+Of [18 missing owner mappings](adr/0160-owner-failure.md), eight
+failed during decoding. [Suppressing nonexistent people](adr/0161-candidate-mask.md)
+recovered two full matched-order pairs given the units, with more
+wrong links. The complete session gained two correct cases and
+zero complete pairs over the unmasked verifier.
+
+## December 23, 2026 UTC — A faster distance function leaves the rebuild cost
+
+Across 1,092,312 edit distances an [exact bit-vector alternative](adr/0159-suite-cost.md)
+saved 54.65 seconds of kernel time. The module saved 50.49 seconds.
+Three rebuilds alone used 56.7% of the faster run.
+
 ## December 23, 2026 UTC — Is an owner reversal a grammar test?
 
 Simple mention order got all eight [initial pairs](adr/0155-remember-rates.md).

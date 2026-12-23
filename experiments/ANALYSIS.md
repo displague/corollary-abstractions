@@ -1,5 +1,26 @@
 # v0.29 in development
 
+The [18-assembly comparison](results/assembled_revisions.json)
+extends the previous schedule with [32 new histories](../docs/adr/0158-disputed-evidence.md).
+The expanded panel got 12 right, seven wrong and five unscored,
+with seven extra numbers. Checking disputed premises got 8/1/15
+with three extras. The masked panel matched that result.
+Across eight corrections, eight irrelevant changes and eight
+repairs the checked panel got 2, 1 and 5. No panel completed a
+quartet. A post-opening control taking latest quantities and
+the first queried unit got 16 right and eight extras. No promotion.
+
+The [owner audit](../docs/adr/0160-owner-failure.md) found 21
+nonexistent name proposals across 24 invalid raw holds.
+With supplied units the [mask](../docs/adr/0161-candidate-mask.md)
+raised exact mappings from four to eight on 24 matched statements.
+Both the masked and unmasked assembled panels got zero complete
+matched pairs even with the new evidence checks.
+
+The [ordinary](results/suite_cost_ordinary.json) and [bit-vector](results/suite_cost_candidate.json)
+analogy runs kept 45/45 outcomes. The [candidate](../docs/adr/0159-suite-cost.md)
+cut 378.59 to 328.10 seconds. Full verification remains unchanged.
+
 Ten [complete assemblies](results/assembled_rates.json) ran
 1,932 histories each. Six new weights reproduced exactly. The
 [expanded panel](../docs/adr/0155-remember-rates.md) got 5/24

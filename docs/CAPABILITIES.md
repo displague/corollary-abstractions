@@ -49,7 +49,18 @@ constructors. No comparison here grants deployment authority.
 
 ## Current comparison
 
-The [current runner](../experiments/results/assembled_rates.json)
+The [current runner](../experiments/results/assembled_revisions.json)
+compares 18 configurations on 1,964 histories each. The new
+[source checks](adr/0158-disputed-evidence.md) and [owner mask](adr/0161-candidate-mask.md)
+are experimental. Both panels got 8 right, 1 wrong and 15
+unscored on 24 answerable revision histories and offered three
+numbers on eight unknowns. The prior expanded panel got 12 right,
+7 wrong, 5 unscored and seven extras. All three completed zero
+quartets. Read the full [case comparison](adr/0158-disputed-evidence.md)
+before interpreting an improvement. The new profiles use the
+existing expanded weights. No new installation or promotion.
+
+The [earlier runner](../experiments/results/assembled_rates.json)
 extends the first four configurations below with the same composed
 chat and [two new fits](adr/0155-remember-rates.md). It compares
 ten configurations, including individual seeds and a constraint
@@ -147,7 +158,7 @@ the replay cost and do not establish a performance advantage.
 ## Next integration decision
 
 Keep [supplied addresses](adr/0153-deferred-rates.md) as a ceiling.
-Refuse to use an old answer when a revision is unresolved. Require
-positive support for each unit and owner across turns and audit
-other routes that still answer after the reader declines. Keep
-the earlier controls and acquire fresh evidence before promotion.
+Test which event a correction or withdrawal actually changes.
+Track losses on unrelated turns alongside stale answers. Compare
+the next learned owner reader with the fixed mask at both the
+assignment and complete answer boundaries.

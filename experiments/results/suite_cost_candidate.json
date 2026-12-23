@@ -1,0 +1,312 @@
+{
+  "reference": "af95758cddb836f1e73bc69d7d61af9f08523c2f",
+  "head": "526b981ce6afdc3d58406bc96e4189e5b54cbbb0",
+  "pinned_paths": [
+    "data",
+    "scripts",
+    "experiments/corpus_analogy_split.py",
+    "experiments/nearest_authored.py",
+    "tests/test_corpus_analogy_split.py",
+    "experiments/results/corpus_analogy_v07_ceilings.json"
+  ],
+  "comparison": {
+    "full": {
+      "tests": 4362,
+      "seconds": 11777.6,
+      "passed": 4357,
+      "skipped": 5,
+      "stream_sha256": "833ce086a495c895ac06fbef927d3ddfaa5915dd30e3f4c00fa3966f58d9bf6c"
+    },
+    "guarded_write": {
+      "tests": 103,
+      "differences": {
+        "test_write_stage.AcceptedWriteApplicationTests.test_acceptance_never_executes_candidate_code": {
+          "receipts": [
+            0
+          ]
+        },
+        "test_write_stage.MaliciousPathTests.test_absolute_or_traversing_corpus_cannot_escape_scratch": {
+          "receipts": [
+            0
+          ]
+        },
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_prover_never_executes": {
+          "receipts": [
+            0
+          ]
+        },
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_root_never_executes": {
+          "receipts": [
+            0
+          ]
+        },
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_schema_never_executes": {
+          "receipts": [
+            0
+          ]
+        },
+        "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_scripts_never_executes": {
+          "receipts": [
+            0
+          ]
+        }
+      },
+      "forward_calls": {
+        "parsed": 87,
+        "reused": 3135
+      },
+      "reverse_calls": {
+        "parsed": 87,
+        "reused": 3135
+      },
+      "observations": {
+        "forward": {
+          "tip": "af95758cddb836f1e73bc69d7d61af9f08523c2f",
+          "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+          "execution_sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+          "reports": 117,
+          "deltas": 58,
+          "receipt_calls": 135,
+          "seconds": 860.8,
+          "cpu_seconds": 335.562,
+          "peak_mib": 589.7,
+          "read_write_bytes": [
+            67469247753,
+            11062404702
+          ],
+          "log_sha256": "b63f13f6b493d994cd757f950f37db4188d3c7c6ad413db28b304956b2baa075",
+          "reports_sha256": "79f957e9cd9dda76755e442e1d399666feb32c52d62a26c75ec748e1b415ce99",
+          "receipts_sha256": "4930d91af26c96f605b5996c5a9de9edca23dd4544036a839b7b0042295e9c42",
+          "readbacks": 134,
+          "failures": 1
+        },
+        "reverse": {
+          "tip": "af95758cddb836f1e73bc69d7d61af9f08523c2f",
+          "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+          "execution_sha256": "8154e285d2f6d9c6f21ff2cbe94c3ce45aba6281008f597ae826e76fb08ea752",
+          "reports": 117,
+          "deltas": 58,
+          "receipt_calls": 135,
+          "seconds": 862.499,
+          "cpu_seconds": 342.109,
+          "peak_mib": 590.4,
+          "read_write_bytes": [
+            67469247753,
+            11062404702
+          ],
+          "log_sha256": "0dcdccbf722d86a95867ca4da9d38babbb485ae7a3089bfde81f916e97a67061",
+          "reports_sha256": "79f957e9cd9dda76755e442e1d399666feb32c52d62a26c75ec748e1b415ce99",
+          "receipts_sha256": "3e10ee21c307a6306f3f57ffada8ba8e2fd683c50f786de4af72b56598c7d687",
+          "readbacks": 134,
+          "failures": 1
+        }
+      }
+    },
+    "guarded_coverage": 0.02361302154974782,
+    "analogy_coverage": 0.01031636863823934,
+    "remaining_ordinary_tests": 4214
+  },
+  "module": {
+    "seconds": 328.09528960008174,
+    "cpu_seconds": 322.59375,
+    "timed_test_seconds": 193.33074940019287,
+    "rows": {
+      "test_corpus_analogy_split.ControlTests.test_blind_ceiling_is_below_one_on_every_holdout": {
+        "status": "ok",
+        "seconds": 3.720005042850971e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_ceilings_match_the_committed_numbers": {
+        "status": "ok",
+        "seconds": 2.7699978090822697e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_committed_ceiling_report_is_not_stale": {
+        "status": "ok",
+        "seconds": 0.022512600058689713
+      },
+      "test_corpus_analogy_split.ControlTests.test_no_blind_control_can_see_the_answer": {
+        "status": "ok",
+        "seconds": 6.740634500049055
+      },
+      "test_corpus_analogy_split.ControlTests.test_novelty_sanity_controls_are_pinned_at_zero": {
+        "status": "ok",
+        "seconds": 2.6000081561505795e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_shuffling_c_collapses_every_control": {
+        "status": "ok",
+        "seconds": 1.1199968867003918e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_the_blind_ceiling_is_untyped_shape_leakage": {
+        "status": "ok",
+        "seconds": 8.600065484642982e-06
+      },
+      "test_corpus_analogy_split.ControlTests.test_the_blind_context_does_not_carry_corpus_metadata": {
+        "status": "ok",
+        "seconds": 0.23787940002512187
+      },
+      "test_corpus_analogy_split.ControlTests.test_the_shape_holdout_closes_the_leak_by_construction": {
+        "status": "ok",
+        "seconds": 1.7900019884109497e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_the_symbolic_roof_is_exactly_the_declared_slot_classes": {
+        "status": "ok",
+        "seconds": 1.5400000847876072e-05
+      },
+      "test_corpus_analogy_split.ControlTests.test_the_v06_killer_fails_on_every_holdout": {
+        "status": "ok",
+        "seconds": 7.3999399319291115e-06
+      },
+      "test_corpus_analogy_split.DedupTests.test_dedup_actually_removes_rows": {
+        "status": "ok",
+        "seconds": 1.1100084520876408e-05
+      },
+      "test_corpus_analogy_split.DedupTests.test_dedup_holds_across_every_split": {
+        "status": "ok",
+        "seconds": 0.0042085000313818455
+      },
+      "test_corpus_analogy_split.DedupTests.test_dedup_is_order_independent": {
+        "status": "ok",
+        "seconds": 0.01570660003926605
+      },
+      "test_corpus_analogy_split.DedupTests.test_dedup_leaves_one_row_per_distinct_target": {
+        "status": "ok",
+        "seconds": 0.0004899000050500035
+      },
+      "test_corpus_analogy_split.DedupTests.test_the_task_is_a_function_of_its_input": {
+        "status": "ok",
+        "seconds": 0.0009952000109478831
+      },
+      "test_corpus_analogy_split.DeterminismTests.test_generator_is_deterministic": {
+        "status": "ok",
+        "seconds": 61.20186649996322
+      },
+      "test_corpus_analogy_split.DeterminismTests.test_pointer_rows_are_deterministic": {
+        "status": "ok",
+        "seconds": 0.011315500014461577
+      },
+      "test_corpus_analogy_split.DeterminismTests.test_split_files_regenerate_byte_identically": {
+        "status": "ok",
+        "seconds": 63.00658939999994
+      },
+      "test_corpus_analogy_split.DeterminismTests.test_written_rows_carry_the_split_assignment": {
+        "status": "ok",
+        "seconds": 0.0362440999597311
+      },
+      "test_corpus_analogy_split.FamilyTests.test_at_least_three_families_exist_before_a_family_split_is_named": {
+        "status": "ok",
+        "seconds": 2.2400054149329662e-05
+      },
+      "test_corpus_analogy_split.FamilyTests.test_every_family_has_a_cross_discipline_witness": {
+        "status": "ok",
+        "seconds": 2.159993164241314e-05
+      },
+      "test_corpus_analogy_split.FamilyTests.test_families_are_non_isomorphic_under_the_stricter_untyped_quotient": {
+        "status": "ok",
+        "seconds": 8.22999281808734e-05
+      },
+      "test_corpus_analogy_split.FamilyTests.test_the_family_holdout_removes_whole_untyped_shapes_too": {
+        "status": "ok",
+        "seconds": 0.0016629000892862678
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_all_splits_exist_and_all_are_two_sided": {
+        "status": "ok",
+        "seconds": 7.259997073560953e-05
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_axis_entanglement_is_pinned_not_assumed": {
+        "status": "ok",
+        "seconds": 0.020072099985554814
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_discipline_holdout_actually_removes_disciplines": {
+        "status": "ok",
+        "seconds": 0.0008575000101700425
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_each_split_covers_every_deduplicated_target_exactly_once": {
+        "status": "ok",
+        "seconds": 0.0007927999831736088
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_family_holdout_actually_removes_skeletons": {
+        "status": "ok",
+        "seconds": 0.0008508000755682588
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_shape_holdout_actually_removes_whole_untyped_shapes": {
+        "status": "ok",
+        "seconds": 0.0014815999893471599
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_shape_holdout_is_a_pinned_structural_sibling_of_family": {
+        "status": "ok",
+        "seconds": 0.019791499944403768
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_splits_are_not_seeded_and_cannot_be_re_rolled": {
+        "status": "ok",
+        "seconds": 0.014400599990040064
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_the_original_three_holdouts_are_not_one_partition_renamed": {
+        "status": "ok",
+        "seconds": 0.01993640000000596
+      },
+      "test_corpus_analogy_split.HoldoutTests.test_vocabulary_holdout_removes_tokens_from_training_targets": {
+        "status": "ok",
+        "seconds": 0.0018494999967515469
+      },
+      "test_corpus_analogy_split.PointabilityTests.test_compound_expansion_leaves_are_the_point_of_the_lane": {
+        "status": "ok",
+        "seconds": 0.000547999981790781
+      },
+      "test_corpus_analogy_split.PointabilityTests.test_every_target_token_is_pointed_at_in_the_input": {
+        "status": "ok",
+        "seconds": 0.004130400018766522
+      },
+      "test_corpus_analogy_split.PointabilityTests.test_head_kind_table_matches_every_authored_template": {
+        "status": "ok",
+        "seconds": 0.046579199959523976
+      },
+      "test_corpus_analogy_split.PointabilityTests.test_no_target_introduces_a_token_the_input_lacks": {
+        "status": "ok",
+        "seconds": 0.002418200019747019
+      },
+      "test_corpus_analogy_split.PointabilityTests.test_serialization_round_trips_on_every_authored_statement": {
+        "status": "ok",
+        "seconds": 0.17335109994746745
+      },
+      "test_corpus_analogy_split.VerificationTests.test_both_constructions_agree_on_every_admitted_row": {
+        "status": "ok",
+        "seconds": 0.0016564000397920609
+      },
+      "test_corpus_analogy_split.VerificationTests.test_head_identity_collapses_are_refused_as_unpointable": {
+        "status": "ok",
+        "seconds": 9.299954399466515e-06
+      },
+      "test_corpus_analogy_split.VerificationTests.test_no_target_is_an_authored_statement": {
+        "status": "ok",
+        "seconds": 0.0010310999350622296
+      },
+      "test_corpus_analogy_split.VerificationTests.test_specialization_ledger_is_load_bearing": {
+        "status": "ok",
+        "seconds": 61.72436019999441
+      },
+      "test_corpus_analogy_split.VerificationTests.test_specializer_independently_accepts_c_to_d": {
+        "status": "ok",
+        "seconds": 0.01367540005594492
+      },
+      "test_corpus_analogy_split.VerificationTests.test_target_never_occurs_verbatim_in_the_input": {
+        "status": "ok",
+        "seconds": 0.0024907999904826283
+      }
+    }
+  },
+  "edit": {
+    "tuple": {
+      "calls": 827154,
+      "candidate_seconds": 8.980700829415582,
+      "sampled": 101,
+      "sample_candidate_seconds": 0.0010696003446355462,
+      "sample_reference_seconds": 0.0064640993950888515
+    },
+    "str": {
+      "calls": 265158,
+      "candidate_seconds": 3.959681596723385,
+      "sampled": 33,
+      "sample_candidate_seconds": 0.0004690997302532196,
+      "sample_reference_seconds": 0.0026134001091122627
+    }
+  }
+}

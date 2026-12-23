@@ -5,19 +5,36 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — veto an answer when its evidence is disputed.**
+- **PARTIAL — veto an answer when its evidence is disputed.**
+  The [new guard](adr/0158-disputed-evidence.md) blocks the
+  stale answer, but still gives three numbers after eight withdrawals.
+  It lost five valid answers in unrelated contexts. Learn which
+  event a message changes and test recovery after clarification.
   [History 23](adr/0155-remember-rates.md) returned 56 after
   asking for a correction that implies 42. Invalidate dependent
   claims until a correction is resolved. Bind each unit to its
   actual occurrence and keep all claim addresses. Check scope,
   mixed units, ambiguous edits and unrelated topics.
 
-- **NEXT — locate the ownership failure.** In the
+- **MEASURED — locate the ownership failure.** In the
   [matched-order study](adr/0157-order-contrast.md) no token
   sequences collided, but the majority panel omitted 18/24
-  mappings even with supplied units. Separate action disagreement
-  from pointer disagreement. Compare learned attachments with
-  order, proximity and supplied links before a new blind test.
+  mappings even with supplied units. [Five](adr/0160-owner-failure.md)
+  lacked sufficient action votes, eight had invalid tags and five
+  had conflicting decisions. Order and proximity both got zero pairs.
+
+- **NEXT — learn links to people actually present.** A [legal
+  candidate mask](adr/0161-candidate-mask.md) solved two pairs
+  given units. Its assembled panel still solved zero. Compare a
+  shared grammatical scorer with order, proximity, mask and optional
+  uniqueness. Test changes of possession at fixed mention order and
+  unsupported assignments. Preserve individual checkpoints.
+
+- **PARTIAL — locate the cost outside WRITE.** On the same HEAD a
+  [distance replacement](adr/0159-suite-cost.md) saved 50.49 seconds
+  in one 45-test module. Outside that and WRITE, 4,214 outcomes in
+  the last complete suite have no matching accelerated run. Measure
+  fixture setup, rebuild and runner costs on the full critical path.
 
 - **PARTIAL — package the full post-freeze roster.** The
   [local preflight](adr/0154-asset-inventory.md) verifies 277
