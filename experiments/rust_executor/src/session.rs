@@ -209,6 +209,7 @@ impl Reading {
         if let Some(c) = &self.claim {
             spans.extend([c.speaker_relation.span, c.custody.span]);
             spans.extend(c.head);
+            spans.extend(c.speaker);
             if let Some((subject, prior, _, _)) = &c.prior {
                 spans.extend([*subject, prior.case, prior.possessive, prior.unit]);
             }
@@ -355,10 +356,12 @@ impl Reply {
                     .join(",");
                 format!(
                     concat!(
-                        r#","claim":{{"source":{},"owner":{},"object":{},"value":{},"#,
+                        r#","claim":{{"source":{}{},"owner":{},"object":{},"value":{},"#,
                         r#""lexical":[{}],"grammar":[{}],"endorsement":[{}]}}"#
                     ),
                     span(c.speaker_relation.span),
+                    c.speaker
+                        .map_or_else(String::new, |s| format!(r#","speaker":{}"#, span(s))),
                     span(c.owner),
                     span(c.object),
                     r.selected().value,
@@ -633,7 +636,15 @@ impl<'a> Session<'a> {
             if !in_scope {
                 return Reply::defer();
             }
-            let mut reply = if conditional {
+            // A subordinate clause *within* an attributed report is
+            // insufficient to scope the whole observation as hypothetical.
+            // Keep unresolved evidence in the history instead of losing
+            // it when the first question is answered or clarified.
+            let reported = tokens
+                .iter()
+                .take_while(|t| self.resources.usage(t).caution_line.is_none())
+                .any(|t| self.lexicon.speech(t).is_some());
+            let mut reply = if conditional && !reported {
                 self.scenario = Some((turn, line));
                 Reply::new(
                     Kind::Observe,
@@ -673,6 +684,18 @@ impl<'a> Session<'a> {
                 readings[1].selected().reference.text(&text).unwrap()
             ),
         );
+        let reporter = |r: &Reading| r.claim.as_ref()?.speaker?.text(&text);
+        if let (Some(left), Some(right)) = (reporter(&readings[0]), reporter(&readings[1])) {
+            reply.text = format!(
+                "{} says {} has {}. {} says {} has {}. Whose account should I use?",
+                left,
+                first.person.text(&text).unwrap(),
+                first.reference.text(&text).unwrap(),
+                right,
+                first.person.text(&text).unwrap(),
+                readings[1].selected().reference.text(&text).unwrap()
+            );
+        }
         reply.readings = readings;
         reply
     }
@@ -811,6 +834,12 @@ impl<'a> Session<'a> {
                 .sources()
                 .iter()
                 .filter_map(|&s| history.at(s))
+                .chain(
+                    claims
+                        .iter()
+                        .flatten()
+                        .filter_map(|c| history.at(c.speaker?)),
+                )
                 .filter(|t| t.word)
                 .map(|t| &t.key)
                 .collect::<BTreeSet<_>>();

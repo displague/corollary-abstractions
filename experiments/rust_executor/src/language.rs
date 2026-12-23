@@ -63,6 +63,21 @@ impl Resources {
     pub(crate) fn subject(&self, token: &Token) -> Option<usize> {
         self.cues.subject(&token.key)
     }
+    pub(crate) fn complement(&self, token: &Token) -> Option<usize> {
+        self.cues.complement(&token.key)
+    }
+    pub(crate) fn connector(&self, token: &Token) -> Option<usize> {
+        self.cues.connector(&token.key)
+    }
+    pub(crate) fn negative(&self, token: &Token) -> Option<usize> {
+        self.cues.negative(&token.key)
+    }
+    pub(crate) fn first_subject(&self, token: &Token) -> Option<usize> {
+        self.cues.first_subject(&token.key)
+    }
+    pub(crate) fn indefinite(&self, token: &Token) -> Option<usize> {
+        self.cues.indefinite(&token.key)
+    }
 
     /// One-based EWT lines supporting case and third-person possession.
     /// These are distinct training observations, not pronoun resolution.

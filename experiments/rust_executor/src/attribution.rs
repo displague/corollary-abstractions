@@ -11,6 +11,7 @@ use crate::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Claim {
+    pub speaker: Option<Span>,
     pub speaker_relation: Witness,
     pub owner: Span,
     pub custody: Witness,
@@ -130,7 +131,7 @@ impl Grounder<'_> {
                     || self.resources.article(t)
                 {
                     source = true;
-                } else if !predominant(self.resources, t, &[Upos::Cconj]) {
+                } else if self.resources.connector(t).is_none() {
                     return None;
                 }
             }
@@ -162,6 +163,7 @@ impl Grounder<'_> {
             let object = ts.get(at)?.span;
             prefix_end = at + 1;
             result.push(Claim {
+                speaker: None,
                 speaker_relation,
                 owner,
                 custody,
@@ -174,6 +176,178 @@ impl Grounder<'_> {
             });
         }
         (prefix_end == ts.len()).then_some(result)
+    }
+
+    // A second grammatical analysis of the same report relation. Source,
+    // subject and object are distinct roles. A speaker only identifies
+    // an alternative, and does not establish credibility or ownership.
+    fn named(&self, ts: &[&Token], h: &Transcript<'_>) -> Option<Vec<Claim>> {
+        let mut result = Vec::new();
+        let mut at = 0;
+        let boundary = |left: &Token, right: &Token| {
+            h.text(Span {
+                turn: left.span.turn,
+                start: left.span.end,
+                end: right.span.start,
+            })
+        };
+        while at < ts.len() && result.len() < 2 {
+            let mut grammar = vec![];
+            if at != 0 {
+                let t = *ts.get(at)?;
+                if let Some(line) = self.resources.connector(t) {
+                    if self.resources.usage(t).caution_line.is_some()
+                        && !boundary(ts[at - 1], t)?.contains(',')
+                    {
+                        return None;
+                    }
+                    grammar.push((t.span, line));
+                    at += 1;
+                } else if !boundary(ts[at - 1], t)?.contains(['.', ';']) {
+                    return None;
+                }
+            }
+            let speaker = *ts.get(at)?;
+            let voice = *ts.get(at + 1)?;
+            if !speaker.titlecase
+                || predominant(
+                    self.resources,
+                    speaker,
+                    &[Upos::Pron, Upos::Det, Upos::Cconj, Upos::Sconj],
+                )
+                || self.resources.article(speaker)
+                || self.lex.lexical(&speaker.key, CONTRAST).is_some()
+            {
+                return None;
+            }
+            let speech = self.lex.speech(voice)?;
+            grammar.push((voice.span, self.resources.present(voice)?));
+            at += 2;
+            let marker = *ts.get(at)?;
+            if let Some(line) = self.resources.complement(marker) {
+                grammar.push((marker.span, line));
+                at += 1;
+            }
+            let person = *ts.get(at)?;
+            let verb = *ts.get(at + 1)?;
+            if !person.titlecase || person.key == speaker.key {
+                return None;
+            }
+            let custody = self.lex.possession(verb)?;
+            grammar.push((verb.span, self.resources.present(verb)?));
+            at += 2;
+            if self.resources.article(ts.get(at)?) {
+                at += 1
+            }
+            let object = *ts.get(at)?;
+            if !self.positive(&[speaker, voice, person, verb, object]) {
+                return None;
+            }
+            if boundary(voice, person)?.contains(['.', ';', '?'])
+                || boundary(speaker, voice)?.contains(['.', ';', '?'])
+                || boundary(person, object)?.contains(['.', ';', '?'])
+            {
+                return None;
+            }
+            result.push(Claim {
+                speaker: Some(speaker.span),
+                speaker_relation: speech,
+                owner: person.span,
+                custody,
+                object: object.span,
+                head: None,
+                prior: None,
+                evidence: vec![],
+                nominal: vec![],
+                grammar,
+            });
+            at += 1;
+        }
+        if at != ts.len() {
+            if result.len() != 2 || !boundary(ts[at - 1], ts[at])?.contains('.') {
+                return None;
+            }
+            // Retain an explicit lack of verification as a qualifier.
+            // Negation on a reported possession never reaches this path.
+            let rest = &ts[at..];
+            let mut predicate = None;
+            let mut actor = None;
+            let mut negative = None;
+            let mut account = None;
+            let mut indefinite = None;
+            let mut lines = vec![];
+            let mut auxiliary = None;
+            for &t in rest {
+                if !t.word {
+                    return None;
+                }
+                let line = if let Some(w) = self.lex.verification(t) {
+                    if predicate.replace(w).is_some() {
+                        return None;
+                    }
+                    continue;
+                } else if let Some(code) = self.account(t) {
+                    if account.replace((t.span, code)).is_some() {
+                        return None;
+                    }
+                    continue;
+                } else if let Some(line) = self.resources.first_subject(t) {
+                    if actor.replace(t.span).is_some() {
+                        return None;
+                    }
+                    line
+                } else if let Some(line) = self.resources.negative(t) {
+                    if negative.replace(t.span).is_some() {
+                        return None;
+                    }
+                    line
+                } else if let Some(line) = self.resources.indefinite(t) {
+                    if indefinite.replace(t.span).is_some() {
+                        return None;
+                    }
+                    line
+                } else if self
+                    .resources
+                    .usage(t)
+                    .tags
+                    .is_some_and(|x| x.tags().contains_key(&Upos::Aux))
+                    && self.resources.usage(t).caution_line.is_none()
+                {
+                    if auxiliary.replace(t.span).is_some() {
+                        return None;
+                    }
+                    self.resources.present(t)?
+                } else {
+                    return None;
+                };
+                lines.push((t.span, line));
+            }
+            if auxiliary.is_some_and(|a| {
+                actor.is_none_or(|s| a.start <= s.end)
+                    || predicate.is_none_or(|w| a.end >= w.span.start)
+            }) {
+                return None;
+            }
+            let scope = [actor?, negative?, predicate?.span, indefinite?, account?.0];
+            if !scope.windows(2).all(|p| {
+                p[0].end <= p[1].start
+                    && !h
+                        .text(Span {
+                            start: p[0].end,
+                            end: p[1].start,
+                            ..p[0]
+                        })
+                        .is_none_or(|s| s.contains(['.', ';', '?']))
+            }) {
+                return None;
+            }
+            for claim in &mut result {
+                claim.evidence.push(predicate?);
+                claim.grammar.extend_from_slice(&lines);
+                claim.nominal.push(account?);
+            }
+        }
+        Some(result)
     }
 
     pub fn proposals(
@@ -190,7 +364,7 @@ impl Grounder<'_> {
                 .filter(|t| t.span.turn == i)
                 .collect::<Vec<_>>();
             if ts.iter().any(|t| self.lex.speech(t).is_some()) {
-                if let Some(mut claims) = self.extract(&ts) {
+                if let Some(mut claims) = self.named(&ts, h).or_else(|| self.extract(&ts)) {
                     reports.append(&mut claims)
                 }
             }
@@ -238,15 +412,17 @@ impl Grounder<'_> {
         let a = readings.first()?.claim.as_ref()?;
         let b = readings.get(1)?.claim.as_ref()?;
         let matches = |s: Span, t: &Token| s.text(turns).is_some_and(|w| w.to_lowercase() == t.key);
-        let mut labels = ts
-            .iter()
-            .enumerate()
-            .filter(|(_, t)| matches(a.object, t) || matches(b.object, t));
+        let mut labels = ts.iter().enumerate().filter(|(_, t)| {
+            [a, b]
+                .iter()
+                .any(|c| matches(c.object, t) || c.speaker.is_some_and(|s| matches(s, t)))
+        });
         let (i, label) = labels.next()?;
         if labels.next().is_some() {
             return None;
         }
-        let keep = if matches(a.object, label) {
+        let source_choice = |c: &Claim| c.speaker.is_some_and(|s| matches(s, label));
+        let keep = if matches(a.object, label) || source_choice(a) {
             a.object
         } else {
             b.object
@@ -261,6 +437,11 @@ impl Grounder<'_> {
         };
         if ts.len() == 1 {
             return Some(c);
+        }
+        // A name can itself be evaluated for accuracy. It cannot
+        // occupy the object position of another ownership assertion.
+        if (source_choice(a) || source_choice(b)) && i != 0 {
+            return None;
         }
         let mut before = &ts[..i];
         let after = &ts[i + 1..];
@@ -358,6 +539,23 @@ pub(crate) fn alternatives(
         .both
         .iter()
         .position(|a| key(a.person) == Some(owner))?;
+    match (claims[0].speaker, claims[1].speaker) {
+        (Some(a), Some(b)) => {
+            if key(a)? == key(b)?
+                || [a, b].iter().any(|&s| {
+                    base.answer.both.iter().any(|p| {
+                        [p.person, p.reference]
+                            .iter()
+                            .any(|&other| key(s) == key(other))
+                    })
+                })
+            {
+                return None;
+            }
+        }
+        (None, None) => {}
+        _ => return None,
+    }
     let mut result = vec![];
     for claim in claims {
         let matched = base

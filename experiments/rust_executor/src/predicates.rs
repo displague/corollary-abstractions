@@ -32,7 +32,12 @@ pub struct Witness {
 
 // Report relations. Keep other parts of speech separate even if
 // OEWN reuses the same numeric offset in another domain.
-const REPORT: &[u32] = &[1011267, 1011848, 1018011, 1018787, 758383, 967067, 968841];
+const REPORT: &[u32] = &[
+    1011267, 1011848, 1018011, 1018787, 758383, 967067, 968841, 718950,
+];
+// Validation of truth and corroboration. Polarity and scope are
+// checked separately on the original user utterance.
+const VERIFY: &[u32] = &[666401, 667804, 1014100];
 const DISAGREE: &[u32] = &[806464, 2724418];
 const COPULA: &[u32] = &[2610777, 2622439];
 const DISCOVER: &[u32] = &[2639962, 2640214];
@@ -112,7 +117,7 @@ impl Predicates {
             if parents.contains_key(&id)
                 || [
                     CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE, REPORT,
-                    DISAGREE, COPULA, DISCOVER,
+                    DISAGREE, COPULA, DISCOVER, VERIFY,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -156,6 +161,9 @@ impl Predicates {
             .iter()
             .copied()
             .find(|k| class.contains(k))
+    }
+    pub(crate) fn verification(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[VERIFY])
     }
     pub(crate) fn speech(&self, t: &Token) -> Option<Witness> {
         self.sense(t, &[REPORT])

@@ -19,6 +19,10 @@ impl Counts {
         (self.examples.len() >= 8 && self.examples.len() * 2 >= self.seen)
             .then(|| *self.examples.first_key_value().unwrap().1)
     }
+
+    fn witnessed_usage(&self) -> Option<usize> {
+        (self.examples.len() >= 8).then(|| *self.examples.first_key_value().unwrap().1)
+    }
 }
 
 #[derive(Default)]
@@ -31,9 +35,68 @@ pub struct Cues {
     singular: BTreeMap<String, Counts>,
     nominal_cases: BTreeMap<String, Counts>,
     possessors: BTreeMap<String, Counts>,
+    complements: BTreeMap<String, Counts>,
+    coordinate: BTreeMap<String, Counts>,
+    adjunct_after_comma: BTreeMap<String, Counts>,
+    negatives: BTreeMap<String, Counts>,
+    first_subjects: BTreeMap<String, Counts>,
+    indefinites: BTreeMap<String, Counts>,
 }
 
 impl Cues {
+    // Train on complete utterances. A boundary alone says nothing
+    // about polarity. Demand independent witnesses with two finite
+    // clauses, both subjects, punctuation and no modal, negator or
+    // question. Keep at most one sentence of dependency arcs in memory.
+    fn clauses(&mut self, sentence: usize, rows: &[(usize, Vec<&str>)]) {
+        let find = |id: &str| rows.iter().find(|(_, r)| r[0] == id).map(|(_, r)| r);
+        let finite = |id: &str| {
+            rows.iter()
+                .any(|(_, r)| r[6] == id && matches!(r[7], "nsubj" | "nsubj:pass"))
+                && rows.iter().any(|(_, r)| {
+                    (r[0] == id || r[6] == id && matches!(r[7], "cop" | "aux" | "aux:pass"))
+                        && r[5].split('|').any(|f| f == "VerbForm=Fin")
+                })
+        };
+        let positive = rows.iter().any(|(_, r)| r[1] == ",")
+            && !rows
+                .iter()
+                .any(|(_, r)| r[4] == "MD" || r[1] == "?" || r[5].contains("=Neg"));
+        let mut comma = false;
+        for (line, r) in rows {
+            comma |= r[1] == ",";
+            if !matches!(r[7], "mark" | "cc") {
+                continue;
+            }
+            let head = find(r[6]);
+            let key = r[1].to_lowercase();
+            if r[7] == "mark" {
+                self.complements.entry(key.clone()).or_default().add(
+                    sentence,
+                    *line,
+                    head.is_some_and(|x| x[7] == "ccomp"),
+                );
+            }
+            let Some(clause) = head else { continue };
+            if !positive || !finite(clause[0]) || !finite(clause[6]) {
+                continue;
+            }
+            match (r[7], clause[7]) {
+                ("cc", "conj") => self
+                    .coordinate
+                    .entry(key)
+                    .or_default()
+                    .add(sentence, *line, true),
+                ("mark", "advcl") if comma => self
+                    .adjunct_after_comma
+                    .entry(key)
+                    .or_default()
+                    .add(sentence, *line, true),
+                _ => (),
+            }
+        }
+    }
+
     /// Call after the pinned EWT loader has verified the bytes.
     pub fn train(text: &str) -> Self {
         let mut result = Self::default();
@@ -41,8 +104,11 @@ impl Cues {
         // Use the same line iterator and boundary test for both passes.
         // Splitting on two LF bytes loses head alignments on CRLF corpora.
         let mut heads = vec![BTreeMap::new()];
-        for line in text.lines() {
+        let mut rows = Vec::new();
+        for (i, line) in text.lines().enumerate() {
             if line.trim().is_empty() {
+                result.clauses(heads.len(), &rows);
+                rows.clear();
                 heads.push(BTreeMap::new());
             } else if !line.starts_with('#') {
                 let fields: Vec<_> = line.split('\t').collect();
@@ -52,8 +118,12 @@ impl Cues {
                         .unwrap()
                         .insert(fields[0], fields[5].split('|').any(|x| x == "Number=Sing"));
                 }
+                if fields.len() == 10 && fields[0].parse::<usize>().is_ok() {
+                    rows.push((i + 1, fields));
+                }
             }
         }
+        result.clauses(heads.len(), &rows);
         let mut block = 0;
         let mut case = None;
         for (i, line) in text.lines().enumerate() {
@@ -74,6 +144,32 @@ impl Cues {
             }
             let form = fields[1].to_lowercase();
             let feature = |s| fields[5].split('|').any(|f| f == s);
+            let dependency = fields[7];
+            if dependency == "advmod" && feature("Polarity=Neg") {
+                result
+                    .negatives
+                    .entry(form.clone())
+                    .or_default()
+                    .add(sentence, i + 1, true);
+            }
+            if fields[3] == "PRON"
+                && feature("Person=1")
+                && feature("Number=Sing")
+                && matches!(dependency, "nsubj" | "nsubj:pass")
+            {
+                result
+                    .first_subjects
+                    .entry(form.clone())
+                    .or_default()
+                    .add(sentence, i + 1, true);
+            }
+            if feature("PronType=Ind") && matches!(dependency, "det" | "amod" | "advmod") {
+                result
+                    .indefinites
+                    .entry(form.clone())
+                    .or_default()
+                    .add(sentence, i + 1, true);
+            }
             if feature("Tense=Pres")
                 && feature("VerbForm=Fin")
                 && matches!(fields[3], "AUX" | "VERB")
@@ -190,6 +286,34 @@ impl Cues {
     pub(crate) fn subject(&self, word: &str) -> Option<usize> {
         self.subjects.get(word)?.witness()
     }
+    /// Learn complements only from the marker's own dependency distribution.
+    pub(crate) fn complement(&self, word: &str) -> Option<usize> {
+        let counts = self.complements.get(word)?;
+        if counts.examples.len() * 2 <= counts.seen {
+            return None;
+        }
+        counts.witnessed_usage()
+    }
+    /// A marker used for complements cannot independently license an adjunct
+    /// boundary. The comma witness describes corpus usage, not a parse here.
+    pub(crate) fn connector(&self, word: &str) -> Option<usize> {
+        if let Some(line) = self.coordinate.get(word).and_then(Counts::witnessed_usage) {
+            return Some(line);
+        }
+        if !self.complements.get(word)?.examples.is_empty() {
+            return None;
+        }
+        self.adjunct_after_comma.get(word)?.witnessed_usage()
+    }
+    pub(crate) fn negative(&self, word: &str) -> Option<usize> {
+        self.negatives.get(word)?.witnessed_usage()
+    }
+    pub(crate) fn first_subject(&self, word: &str) -> Option<usize> {
+        self.first_subjects.get(word)?.witnessed_usage()
+    }
+    pub(crate) fn indefinite(&self, word: &str) -> Option<usize> {
+        self.indefinites.get(word)?.witnessed_usage()
+    }
     pub fn caution(&self, word: &str) -> Option<usize> {
         self.caution.get(word)?.witness()
     }
@@ -232,5 +356,88 @@ mod tests {
         let c = Cues::train(&fixture(8, "Plur"));
         assert!(c.singular("zix").is_none());
         assert!(c.caution("norp").is_none());
+    }
+
+    #[test]
+    fn clause_cues_follow_head_roles_and_prior_commas() {
+        let mut corpus = String::new();
+        for i in 0..24 {
+            let disputed_head = if i < 8 { "ccomp" } else { "advcl" };
+            corpus.push_str(&format!(
+                concat!(
+                    "# sent_id = s{}\n",
+                    "1\tflim\tflim\tSCONJ\t_\t_\t2\tmark\t_\t_\n",
+                    "2\tplox\tplox\tVERB\t_\t_\t10\tadvcl\t_\t_\n",
+                    "3\t,\t,\tPUNCT\t_\t_\t10\tpunct\t_\t_\n",
+                    "4\tfrad\tfrad\tSCONJ\t_\t_\t5\tmark\t_\t_\n",
+                    "5\tplox\tplox\tVERB\t_\tVerbForm=Fin\t10\tadvcl\t_\t_\n",
+                    "6\tgex\tgex\tSCONJ\t_\t_\t7\tmark\t_\t_\n",
+                    "7\tplox\tplox\tVERB\t_\t_\t10\tccomp\t_\t_\n",
+                    "8\tdal\tdal\tSCONJ\t_\t_\t9\tmark\t_\t_\n",
+                    "9\tplox\tplox\tVERB\t_\t_\t10\t{}\t_\t_\n",
+                    "10\tplox\tplox\tVERB\t_\tVerbForm=Fin\t0\troot\t_\t_\n",
+                    "11\tfen\tfen\tCCONJ\t_\t_\t12\tcc\t_\t_\n",
+                    "12\tplox\tplox\tVERB\t_\tVerbForm=Fin\t10\tconj\t_\t_\n",
+                    "13\ta\ta\tNOUN\t_\t_\t12\tnsubj\t_\t_\n",
+                    "14\tb\tb\tNOUN\t_\t_\t10\tnsubj\t_\t_\n",
+                    "15\tc\tc\tNOUN\t_\t_\t5\tnsubj\t_\t_\n\n"
+                ),
+                i, disputed_head
+            ));
+        }
+        let cues = Cues::train(&corpus);
+        assert_eq!(cues.complement("gex"), Some(7));
+        assert_eq!(cues.connector("frad"), Some(5));
+        assert_eq!(cues.connector("fen"), Some(12));
+        for word in ["flim", "dal"] {
+            assert_eq!(cues.complement(word), None);
+            assert_eq!(cues.connector(word), None);
+        }
+        assert_eq!(cues.connector("gex"), None);
+        assert_eq!(cues.complement("frad"), None);
+        let modal = Cues::train(&corpus.replace("VERB\t_", "VERB\tMD"));
+        let absent = Cues::train(&corpus.replace("nsubj", "obj"));
+        for excluded in [modal, absent] {
+            assert_eq!(excluded.connector("frad"), None);
+            assert_eq!(excluded.connector("fen"), None);
+        }
+    }
+
+    #[test]
+    fn scope_cues_require_independent_role_specific_examples() {
+        let corpus = |n: usize| {
+            (0..n)
+                .map(|i| {
+                    format!(
+                        concat!(
+                            "# sent_id = s{}\n",
+                            "1\tnez\tnez\tPART\t_\tPolarity=Neg\t9\tadvmod\t_\t_\n",
+                            "2\tplip\tplip\tPRON\t_\tPerson=1|Number=Sing\t9\tnsubj\t_\t_\n",
+                            "3\tzel\tzel\tDET\t_\tPronType=Ind\t9\tdet\t_\t_\n",
+                            "4\tjor\tjor\tPART\t_\tPolarity=Neg\t9\tdiscourse\t_\t_\n",
+                            "5\tmel\tmel\tPRON\t_\tPerson=1|Number=Sing\t9\tobj\t_\t_\n",
+                            "6\tser\tser\tPRON\t_\tPerson=1|Number=Plur\t9\tnsubj\t_\t_\n",
+                            "7\tvas\tvas\tDET\t_\tPronType=Art|Definite=Ind\t9\tdet\t_\t_\n",
+                            "8\tnem\tnem\tADV\t_\tPronType=Ind\t9\tadvmod\t_\t_\n",
+                            "9\trux\trux\tVERB\t_\t_\t0\troot\t_\t_\n\n"
+                        ),
+                        i
+                    )
+                })
+                .collect::<String>()
+        };
+        let scarce = Cues::train(&corpus(7));
+        assert_eq!(scarce.negative("nez"), None);
+        assert_eq!(scarce.first_subject("plip"), None);
+        assert_eq!(scarce.indefinite("zel"), None);
+        let cues = Cues::train(&corpus(8));
+        assert_eq!(cues.negative("nez"), Some(2));
+        assert_eq!(cues.first_subject("plip"), Some(3));
+        assert_eq!(cues.indefinite("zel"), Some(4));
+        assert_eq!(cues.indefinite("nem"), Some(9));
+        assert_eq!(cues.negative("jor"), None);
+        assert_eq!(cues.first_subject("mel"), None);
+        assert_eq!(cues.first_subject("ser"), None);
+        assert_eq!(cues.indefinite("vas"), None);
     }
 }

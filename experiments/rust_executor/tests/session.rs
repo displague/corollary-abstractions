@@ -636,3 +636,113 @@ fn distinguish_present_source_evidence_from_unrelated_or_tentative_mentions() {
     assert_eq!(s.reply("pile").unwrap().kind, Kind::Defer);
     assert_eq!(s.reply(dialogue[8]).unwrap().kind, Kind::Defer);
 }
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn named_sources_are_alternatives_not_authority() {
+    let (resources, predicates) = resources();
+    let report = "June reports that Vik has the envelope, while Noel reports that Vik has the binder. I have not confirmed either report.";
+    let vik = "How many seedlings can Vik buy?";
+    let start = |line: &str| {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(
+            &mut s,
+            "At the seed bank, 2 vouchers buy 5 seedlings.",
+            "The envelope holds 8 vouchers and the binder holds 12 vouchers.",
+            "Sonia has the envelope, and Vik has the binder.",
+        );
+        let first = s.reply(vik).unwrap();
+        answer(&s, &first, "Vik", "binder", 30);
+        s.reply(line).unwrap();
+        s
+    };
+    for order in [false, true] {
+        for swapped in [false, true] {
+            for june in [true, false] {
+                let speakers = if order {
+                    ["Noel", "June"]
+                } else {
+                    ["June", "Noel"]
+                };
+                let labels = if swapped == order {
+                    ["envelope", "binder"]
+                } else {
+                    ["binder", "envelope"]
+                };
+                let row = format!(
+                    "{} reports that Vik has the {}, while {} reports that Vik has the {}. I have not confirmed either report.",
+                    speakers[0], labels[0], speakers[1], labels[1]
+                );
+                let mut s = start(&row);
+                let ask = s.reply(vik).unwrap();
+                assert_eq!(ask.kind, Kind::Clarify, "{ask:?}");
+                assert_eq!(ask.readings.len(), 2);
+                assert!(ask.json().contains(r#""speaker":["#));
+                let source = if june { "June" } else { "Noel" };
+                let label = if june != swapped {
+                    "envelope"
+                } else {
+                    "binder"
+                };
+                let n = if label == "binder" { 30 } else { 20 };
+                let chosen = s.reply(source).unwrap();
+                answer(&s, &chosen, "Vik", label, n);
+                let follow = s.reply(vik).unwrap();
+                answer(&s, &follow, "Vik", label, n);
+                let turns = s.history().iter().map(String::as_str).collect::<Vec<_>>();
+                assert_eq!(follow.selected_by.unwrap().text(&turns), Some(source));
+                assert_eq!(
+                    follow.readings[0]
+                        .claim
+                        .as_ref()
+                        .unwrap()
+                        .speaker
+                        .unwrap()
+                        .text(&turns),
+                    Some(source)
+                );
+                let other = s.reply("How many seedlings can Sonia buy?").unwrap();
+                answer(&s, &other, "Sonia", "envelope", 20);
+                assert!(other.selected_by.is_none());
+                s.reply(&format!("{source} was mistaken.")).unwrap();
+                assert_ne!(s.reply(vik).unwrap().kind, Kind::Answer);
+            }
+        }
+    }
+    for bad in [
+        "Morgan",
+        "June is not right.",
+        "June or Noel.",
+        "Noel is mistaken.",
+    ] {
+        let mut s = start(report);
+        let ask = s.reply(vik).unwrap();
+        assert_eq!(ask.readings.len(), 2);
+        assert!(s.reply(bad).unwrap().selected_by.is_none());
+        assert_ne!(s.reply(vik).unwrap().kind, Kind::Answer);
+    }
+    for bad in [
+        report.replace("Noel", "June"),
+        report.replace("Noel", "Sonia"),
+        report.replacen("Vik", "Sonia", 1),
+        report.replacen("has", "does not have", 1),
+        format!("If {report}"),
+        format!("{report} Sonia has a binder."),
+        report.replace("while", "if"),
+        report.replace("while", "unless"),
+        report.replace("while", "or"),
+        report.replacen("reports", "reports?", 1),
+    ] {
+        let mut s = start(&bad);
+        let reply = s.reply(vik).unwrap();
+        assert!(reply.readings.is_empty(), "{bad}: {reply:?}");
+        assert_ne!(reply.kind, Kind::Answer);
+    }
+    let mut s = start("June claims Vik has the envelope. Noel says Vik has the binder.");
+    assert_eq!(s.reply(vik).unwrap().readings.len(), 2);
+    let noted = s.reply("June is right.").unwrap();
+    assert_eq!(noted.kind, Kind::Observe);
+    assert!(noted.selected_by.is_some());
+    let result = s.reply(vik).unwrap();
+    answer(&s, &result, "Vik", "envelope", 20);
+}
