@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A denial may be longer than an assertion
+
+The shorter sentence identified the direct claim in 21 of 24
+[matched histories](adr/0105-endorsement.md). An online word-count
+control beat three frozen readers in the first set and completed
+zero pairs with the correct property when both versions had equal
+length. The learned panel then completed six. It still left 31 of
+48 requests unanswered. **Status** is a small replicated contrast,
+with a major coverage regression on prior histories.
+
 ## December 22, 2026 UTC — An arithmetic constraint can imitate understanding
 
 In the [question experiment](adr/0091-requested-program.md), the best

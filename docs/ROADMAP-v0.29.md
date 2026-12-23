@@ -5,17 +5,13 @@
 
 ## 1. Check the conclusion before asking for clarification
 
-**First prerequisite, unbuilt at the v0.28 freeze.** Complete
-[what follows under an assumption](DESIGN-what-follows.md). A report
-can be evidence of what Jo said without being evidence that a box
-is full. Freeze the readings and cases, then independently label
-all four assignments, both objects and both views. Require matched
-speaker changes. Test always open, last mention and treating every
-report as true before building an evaluator. Verify every witness
-and every planted corruption independently. A zero-coverage reader
-leaves language untested.
+**SHIPPED for supplied readings.** The [two-view check](../experiments/possibilities/README.md)
+got all 64 conclusions and rejected nine planted corruptions.
+Ignoring speakers got 55. A report can establish what Jo said
+without establishing that a box is full. This comparison supplies
+the premises and measures no English.
 
-**Selected design, awaiting that prerequisite.** [When does it
+**PARTIAL.** [When does it
 matter whose box you meant?](DESIGN-whose-box.md) A chat partner
 should answer if either interpretation gives eight, ask if one
 gives five, and acknowledge missing data if neither has a known
@@ -23,17 +19,24 @@ capacity. Test the same ambiguous question across those three
 situations. Vary an unrelated item's state independently. An early
 design let a reader win by looking only at the other item.
 
-Freeze the 45 paired cases before scoring. Use all 420 turns, 420
-interventions and 90 separate refusals. A usable question has to
-partition the readings. Both actual continuations must pass in the
-same conversation, in both orders. An unnecessary question counts
-against the reader. Score exact reasoning with supplied readings
-separately from new language. Stop a learned advantage claim if the
-literal matcher already wins every case. Keep writes disabled.
+The [joint reader](adr/0096-joint-reading.md) solved 408/420
+turns and 40/45 paired cases on two new populations. It still
+failed refusal tests on earlier populations. The controlled test
+supplies the intent. Keep both continuations, unrelated-item
+changes and independent refusal probes. [Ordinary chat](adr/0099-session-questions.md)
+could mistake a capacity for the number present. Keep writes disabled.
 
 ## 2. Answer the question that was asked
 
-**Prerequisite for §1 in English.** Trace the default chat from
+**PARTIAL for English.** [Property training](adr/0101-inventory-properties.md)
+helped on 24 new stories. Keeping [constant terms](adr/0104-constant-words.md)
+helped locate the source. A [frozen stance panel](adr/0105-endorsement.md)
+recovered 12 after a denial of 25, then abandoned 31/48 requests
+on a matched test. Its old replication score collapsed to one
+pair. Next separate unsupported quantities from an unreadable
+sentence and a missing quantity. Preserve both the positive
+observation and the speaker of the denial through a topic switch.
+Trace the default chat from
 `python chat.py` through speaker, listener, owner, action, item,
 requested result and state change. Reproduce the three lost scaling
 scripts and the bystander errors. Keep both sentence orders and
@@ -45,8 +48,12 @@ actually holds four.” Then ask about Jo, the actual limit and why.
 Check denial, uncertainty, quotations, bystanders and a what-if
 before attempting any reader replacement.
 
-**The question changed while all numbers stayed fixed.** Start with
-[the failed prediction](adr/0091-requested-program.md). Compare net
+**The question changed while all numbers stayed fixed.** The
+[new order features](adr/0098-question-order.md) recovered 33 of
+35 lost distinctions but solved only 0, 1 and 3 of 24 signed
+pairs. Keep the [failed prediction](adr/0091-requested-program.md).
+Change supervision and compare exact word links against broken
+links on the same examples. Compare net
 change, receipts, payments and final holdings. Include missing
 opening stock, implicit follow-ups and a second item. First separate
 what exact mention, position and legal arithmetic can do. Compare
@@ -66,7 +73,8 @@ a fresh blind set, three seeds for learned comparisons and independent
 checkpoints. A win on the formal subset cannot establish conversational
 superiority. Measure real users separately when available.
 
-Profile the remaining cost of the **whole** reply. For a Rust
+See [the current implementations](READER-STATUS.md). Profile
+the remaining cost of the **whole** reply. For a Rust
 replacement, compare a cheaper Python control, reproduce votes, state
 and error handling, then qualify and allow rollback as in the
 [quantity comparison](adr/0089-native-quantity.md). Keep the
@@ -75,7 +83,9 @@ chat command. No new phrase rules or required generator.
 
 ## 3. External knowledge and transfer
 
-**Depends on §2.** A selected source can still support the wrong
+**Depends on §2.** Filtering words with only a verb entry lost
+four answers. Resolving the [missing plural forms](adr/0104-constant-words.md)
+restored the unfiltered outputs at extra cost. A selected source can still support the wrong
 relationship. Bind a passage revision and cite the span that gives
 a rate. Compare two recipes with the same units and different rates.
 Ask for missing cost and time. Check a direction-sensitive reranker

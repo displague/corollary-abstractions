@@ -5,13 +5,17 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **Prerequisite for clarification.** Start with [explicit
-  commitments](DESIGN-what-follows.md), then build the
-  [two-owner test](DESIGN-whose-box.md). Vary the unrelated item
-  independently. A fixed rotation leaks when to ask. Count both
-  continuations of the actual question and keep negative snapshots
-  out of that score. Require independent wording before a language
-  claim. The [audit](TRIAGE-v0.28.md) keeps the earlier parks.
+- **PARTIAL — justify each observation.** The [two-view evaluator](../experiments/possibilities/README.md)
+  covers supplied readings. The [two-owner comparison](adr/0096-joint-reading.md)
+  still misses refusal probes from older writers. Keep independent
+  changes of subject, both orders and both real continuations.
+  The [audit](TRIAGE-v0.28.md) keeps the earlier parks.
+- **OPEN — why was a quantity declined?** A [denied amount](adr/0105-endorsement.md)
+  no longer competes with a known capacity, but the stance panel
+  loses eleven previously complete pairs. Separate a missing value,
+  an uncertain reading and a rejected claim. Check whether an older
+  reason for the value is still available. Preserve both equal-length
+  contrasts and the old relay tests before changing default chat.
 - **After the next measured profile.** Keep the cheaper Python
   comparison and [failed reset](adr/0089-native-quantity.md).
   Recheck qualification, fallback and complete memory traces for

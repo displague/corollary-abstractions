@@ -22,6 +22,13 @@ every public answer and cut median reply time from about 8 ms
 to 0.62 ms. The [comparison](docs/adr/0089-native-quantity.md)
 counts unanswered questions too.
 
+**What runs together?** The [reader guide](docs/READER-STATUS.md)
+shows which components run here, which can use Rust, and which
+remain experiments. For example, the experimental reader can now
+use a reported denial to avoid changing a capacity. It still
+leaves most questions on that test unanswered. Keep using
+`python chat.py` for the ordinary offline session.
+
 **Where it struggles.** Try asking both how many plums you picked
 over two days and how many fewer you picked on Friday, given 24
 on Friday and 57 on Saturday. The [experimental readers](docs/blog/the-second-basket.md)

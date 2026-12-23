@@ -201,3 +201,26 @@ vote, memory and explanation. Run
 `python experiments/participant_native.py --disable` to return to
 PyTorch in new sessions. Ordinary chat does not load this reader.
 Requalify each enabled component after rebuilding the shared library.
+
+## Additional research readers
+
+Use the [separate reader checkpoints](../../docs/READER-STATUS.md)
+with a trusted release build. These commands leave ordinary chat
+unchanged. Choice approval is per checkout. Question-order,
+property and stance qualification live within the current process.
+
+```powershell
+python -m experiments.owner_choice.native --qualify
+python -m experiments.owner_replay.scope_native
+python experiments/address_native.py --qualify
+python -m experiments.owner_replay.stance_compare
+```
+
+The [stance comparison](../../docs/adr/0105-endorsement.md) tests
+the shared recurrent layer with 48 hidden units per direction.
+The existing [choice](../../docs/adr/0095-reading-the-owner.md)
+and quantity readers use 24. Python retains tokenization, scoring
+policy, state and fallback. The research comparison validates
+inputs and checks the native output before using the decision.
+Disable the persistent choice approval with
+`python -m experiments.owner_choice.native --disable`.

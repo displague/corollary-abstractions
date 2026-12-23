@@ -1,3 +1,15 @@
+# v0.29 in development
+
+The [reader guide](../docs/READER-STATUS.md) connects the supplied
+premise, owner, quantity and conversation experiments. A structured
+408/420 became unreliable in ordinary language. On [two further
+populations](../docs/adr/0105-endorsement.md) the same frozen
+stance panel got 2 and 6 of 24 complete pairs. The eight-word
+control got 5 and 0. Qwen got zero pairs on both and more individual
+values on the first. Rust preserved every measured output and
+reduced the panel's complete median from 8.27–8.48 to 3.16–3.19 ms.
+Three of 16 prior transcripts still differ from plain chat.
+
 # v0.28.0 — Paired release comparisons
 
 The [four-task totals and fresh cases](../docs/RELEASE-v0.28.0.md)
