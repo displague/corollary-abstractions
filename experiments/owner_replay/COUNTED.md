@@ -1,0 +1,68 @@
+# Learn the counted noun separately from its container
+
+The [contrast pairs](FACT_LOSS.md) revealed an incompatible role.
+A tin containing beans and a stock of beans both count **beans**.
+The tin is a separate address. Compare a fixed size reader with a
+separate pointer for each before integrating with memory. Only
+measure the grammatical link. A correct noun cannot authorize a
+write or settle whose assertion to believe.
+
+## Training
+
+Keep the existing 9,545 parameter architecture, three seeds 11/23/47,
+24 epochs, one CPU thread and 154-word vocabulary from the earlier
+training-only property patterns. Use four outputs for the positions
+of the owner, container, counted item and amount. On project data
+also distinguish whether a count or limit was mentioned, regardless
+of stance. This task does not authorize accepting the mention.
+
+Use the two observer and two judgment training sources directly,
+with no previously opened examples. Compare these four conditions.
+
+1. The 320 patterns with randomized names, containers, counted nouns,
+   quantities and judgment predicates.
+2. English Web Treebank r2.19 training sentences with exactly one
+   decimal integer token attached by [nummod](https://universaldependencies.org/en/dep/nummod.html)
+   to an alphabetic common noun. Supervise only item and amount.
+3. The union, keeping the same per-source sampling. This increases
+   the number of training updates. Avoid causal attribution of a
+   difference to the corpus alone.
+4. The same union with zero, one or two random alphabetic modifiers
+   before the counted item on project examples. Supervise its head
+   at its new position. Keep the same template count. **Select this
+   arm before evaluation.** Add no phrase rules at inference.
+
+Use the project's ordinary tokenization on the space-joined basic
+treebank words. Count exclusions and remove exact masked token
+repeats of training lines from dev reporting separately. Keep
+test untouched. Use only the [pinned source](../../data_sources/manifest.json).
+Never publish raw external examples. Save independent model files
+and confirm byte reproducibility. Check native and Python decisions.
+
+## Tests
+
+Score the existing opened contrast pairs for engineering only,
+the eligible EWT dev rows, and a new writer after all fits freeze.
+Use the matched first alphabetic token after the number and the
+last alphabetic token as controls. The previous model's box pointer
+is a diagnostic of role mismatch. Require all three individual
+results and the majority vote. Include coverage and abstentions
+from disagreement, adjacency versus non-adjacency, right container
+and item together where available, and both members of pairs.
+Report fractions and time separately from Chat. No task routing,
+Ollama or comparison of isolated pointers to conversational answers.
+
+Ask a fresh writer for 16 pairs with one owner, one integer and
+one named container on each line. Each pair changes which noun the
+number counts, with at least one head separated from the amount by a
+modifier. Vary order, including clauses where a container follows
+the count. Keep all pairs and measure whether the requested contrasts
+actually hold. Obtain independent annotations apart from the writer.
+
+Expect the project-only item reader to improve on using the old
+box location for counted items, yet struggle with intervening
+modifiers. Expect the selected vote to beat first-after on fresh
+pairs, improve over the project-only arm on non-adjacent dev heads
+and recover at least half the fresh cases with both roles right.
+Failing any prediction remains reportable. This study cannot
+replace the current reader.
