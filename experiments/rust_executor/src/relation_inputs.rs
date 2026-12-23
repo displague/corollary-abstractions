@@ -10,7 +10,7 @@ pub struct Span {
 }
 
 impl Span {
-    pub fn text<'a>(&self, turns: &'a [&str]) -> Option<&'a str> {
+    pub fn text<'a>(&self, turns: &[&'a str]) -> Option<&'a str> {
         let turn = turns.get(self.turn)?;
         let start = byte_at(turn, self.start)?;
         let end = byte_at(turn, self.end)?;

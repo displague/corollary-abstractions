@@ -80,3 +80,8 @@ pub mod lessons {
         }
     }
 }
+
+/// Resume a source dispute under explicitly supplied scope evidence.
+pub mod reports {
+    pub use crate::reports::*;
+}

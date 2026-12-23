@@ -7,6 +7,7 @@ mod conversion;
 mod conversion_check;
 mod lesson_reasoning;
 mod relation_inputs;
+mod reports;
 pub mod v1;
 
 pub mod address;
