@@ -13,32 +13,33 @@ class Votes(c.Structure):
     _fields_ = [("status", c.c_int32), ("choices", c.c_uint8 * 5)]
 
 
-def decode(result, active):
+def decode(result, active, *, acts=model.fit.ACTS, reading=model.Reading):
     if result.status or not 2 <= active <= learn.WIDTH:
         raise ValueError("Invalid vote status or input length")
     intent, *roles = (None if n == 255 else n for n in result.choices)
-    if ((intent is not None and intent >= len(model.fit.ACTS))
+    if ((intent is not None and intent >= len(acts))
             or any(n is not None and n >= active for n in roles)):
         raise ValueError("Decision out of range")
-    return model.Reading(None if intent is None else model.fit.ACTS[intent], *roles)
+    return reading(None if intent is None else acts[intent], *roles)
 
 
 class Fused:
-    def __init__(self, reference, weights, call):
+    def __init__(self, reference, weights, call, *, acts=model.fit.ACTS, reading=model.Reading):
         self.reference = reference
+        self.acts, self.reading = acts, reading
         self.weights, self.call = weights, call
         self.vocab, self.arm = reference.vocab, reference.arm
         self.calls = self.fallbacks = 0
 
     def __call__(self, tokens):
         if not 0 < len(tokens) < learn.WIDTH:
-            return model.Reading(*(None,)*5)
+            return self.reading(*(None,)*5)
         self.calls += 1
         try:
             ids, flags = learn.encode(tokens, self.vocab, self.arm)
             data = bytes(ids) + bytes(chain.from_iterable(flags))
             sentence = native.Sentence.from_buffer_copy(data)
-            return decode(self.call(self.weights, sentence), len(tokens)+1)
+            return decode(self.call(self.weights, sentence), len(tokens)+1, acts=self.acts, reading=self.reading)
         except (ValueError, OverflowError, c.ArgumentError, OSError):
             self.fallbacks += 1
             return self.reference(tokens)
@@ -61,7 +62,10 @@ def compare(panel, lines):
 
 def panels():
     """Load all six approved single fits, then qualify both panels in this process."""
-    models = model.qualified()
+    return qualify_panels(model.qualified(), learn.ARMS)
+
+
+def qualify_panels(models, arms, *, acts=model.fit.ACTS, reading=model.Reading):
     model.approval()
     if (c.sizeof(Weights) != 114540 or c.sizeof(native.Sentence) != 96
             or c.sizeof(Votes) != 12 or native.TOLERANCE != 1.e-4):
@@ -70,13 +74,13 @@ def panels():
     call.argtypes = [c.POINTER(Weights), c.POINTER(native.Sentence)]
     call.restype = Votes
     result = {}
-    for arm in learn.ARMS:
+    for arm in arms:
         voters = [models[f"{arm}-{seed}"] for seed in learn.SEEDS]
-        reference = model.Panel([m.reference for m in voters])
-        panel = Fused(reference, Weights(*(m.weights for m in voters)), call)
+        reference = model.Panel([m.reference for m in voters], acts=acts, reading=reading)
+        panel = Fused(reference, Weights(*(m.weights for m in voters)), call, acts=acts, reading=reading)
         panel.qualification = compare(panel, model.scope_native.probes())
         panel.calls = panel.fallbacks = 0
-        result[arm] = (model.Panel(voters), panel)
+        result[arm] = (model.Panel(voters, acts=acts, reading=reading), panel)
     model.approval()
     return result
 

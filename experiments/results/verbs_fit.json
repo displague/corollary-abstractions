@@ -1,0 +1,26 @@
+{
+  "epochs": 24,
+  "examples": 1000,
+  "source": "35bc4e445a15088b05664db03cbef070a26d14b40767d781bc2535c45e460433",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.48,
+      "sha256": "4871a6abe6aeafba18831d7e7cd777bd19a0476ecce1f6089c995fe221d07727"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.7916,
+      "sha256": "07a4d3534e77b9b73cbdb7687428846ed4215d0957dad65a75b7c0564084c3f5"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.4707,
+      "sha256": "83dfb7a7988945599ac06f8f981520307ae9e2c67e6025465a43c4be7a77f096"
+    }
+  }
+}

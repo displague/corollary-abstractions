@@ -21,14 +21,18 @@ ROSTER = {f"{arm}-{seed}" for arm in learn.ARMS for seed in learn.SEEDS}
 
 
 def load(directory=DIRECTORY):
-    raw = (fit.ROOT/"observer_fit.json").read_text(encoding="utf8")
-    if sha256(raw.encode()).hexdigest() != PIN:
+    examples = list(fit.examples())
+    return load_files(directory, "observer_fit.json", PIN, examples, fit.vocabulary(examples),
+                      ROSTER, fit.ROLES, fit.ACTS)
+
+
+def load_files(directory, ledger, pin, examples, vocab, roster, roles, acts):
+    raw = (fit.ROOT/ledger).read_text(encoding="utf8")
+    if sha256(raw.encode()).hexdigest() != pin:
         raise ValueError("Changed training ledger")
     data = json.loads(raw)
-    examples = list(fit.examples())
-    vocab = fit.vocabulary(examples)
-    if (data["source"] != fit.fingerprint(examples) or data["weights"].keys() != ROSTER
-            or {p.name for p in directory.iterdir()} != {k+".pt" for k in ROSTER}):
+    if (data["source"] != fit.fingerprint(examples) or data["weights"].keys() != roster
+            or {p.name for p in directory.iterdir()} != {k+".pt" for k in roster}):
         raise ValueError("Wrong training source or checkpoint roster")
     models = {}
     for key, receipt in data["weights"].items():
@@ -42,7 +46,7 @@ def load(directory=DIRECTORY):
         d = torch.load(BytesIO(payload), weights_only=True, map_location="cpu")
         state = d.pop("state")
         arm, seed = key.split("-")
-        if d != dict(source=data["source"], vocab=vocab, roles=fit.ROLES, acts=fit.ACTS,
+        if d != dict(source=data["source"], vocab=vocab, roles=roles, acts=acts,
                      seed=int(seed), arm=arm):
             raise ValueError("Unexpected training metadata")
         model = learn.Reader(vocab, arm)
@@ -60,7 +64,11 @@ def approval():
 
 def qualified(directory=DIRECTORY):
     approval()
-    models = load(directory)
+    return qualify_files(load(directory))
+
+
+def qualify_files(models):
+    approval()
     call = c.CDLL(str(native.BINARY.resolve(strict=True))).corollary_choice_v1
     call.argtypes = [c.POINTER(native.Weights), c.POINTER(native.Sentence)]
     call.restype = native.Scores
@@ -102,10 +110,11 @@ class Reading:
 
 
 class Panel:
-    def __init__(self, models):
+    def __init__(self, models, *, acts=fit.ACTS, reading=Reading):
         if not models or len(models) != len(set(map(id, models))):
             raise ValueError("Expected distinct voters")
         self.models = tuple(models)
+        self.acts, self.reading = acts, reading
         first = self.models[0]
         self.vocab, self.arm = first.vocab, first.arm
         if any(m.vocab != self.vocab or m.arm != self.arm for m in self.models):
@@ -114,15 +123,15 @@ class Panel:
     @torch.inference_mode()
     def __call__(self, tokens):
         if not 0 < len(tokens) < learn.WIDTH:
-            return Reading(*(None,)*5)
+            return self.reading(*(None,)*5)
         encoded = tuple(torch.tensor([v]) for v in learn.encode(tokens, self.vocab, self.arm))
         votes = []
         for m in self.models:
             scores, pointers = m(*encoded)
             if not scores.isfinite().all() or not pointers.isfinite().all():
-                return Reading(*(None,)*5)
-            votes.append((fit.ACTS[scores[0].argmax().item()], *pointers[0].argmax(0).tolist()))
-        return Reading(*(majority(column) for column in zip(*votes, strict=True)))
+                return self.reading(*(None,)*5)
+            votes.append((self.acts[scores[0].argmax().item()], *pointers[0].argmax(0).tolist()))
+        return self.reading(*(majority(column) for column in zip(*votes, strict=True)))
 
 
 def features(tokens):

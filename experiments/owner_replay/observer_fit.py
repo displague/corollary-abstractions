@@ -143,7 +143,7 @@ def training_loss(scores, locations, acts, slots):
     return intents + 2*pointers/slots.ne(IGNORE).sum().clamp(min=1)
 
 
-def fit_one(rows, vocab, seed, arm):
+def fit_one(rows, vocab, seed, arm, *, renderer=render, roles=ROLES):
     rng = Random(seed)
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
@@ -152,8 +152,8 @@ def fit_one(rows, vocab, seed, arm):
         for _ in range(EPOCHS):
             inputs = []
             for row in rows:
-                for _ in range(3 if row.supervised == ROLES else 1):
-                    tokens, pos = render(row, rng)
+                for _ in range(3 if row.supervised == roles else 1):
+                    tokens, pos = renderer(row, rng)
                     ids, flags = learn.encode(tokens, vocab, arm)
                     ids = tuple(learn.UNKNOWN if rng.random() < .08 and i >= 4 else i for i in ids)
                     inputs.append((ids, flags, row.act, pos))
@@ -176,16 +176,19 @@ def fingerprint(rows):
 
 def fit(directory):
     rows = list(examples())
-    vocab = vocabulary(rows)
+    return train(directory, rows, vocabulary(rows), learn.ARMS, ACTS, ROLES, render)
+
+
+def train(directory, rows, vocab, arms, acts, roles, renderer):
     source = fingerprint(rows)
     directory.mkdir(parents=True, exist_ok=False)
     records = {}
-    for arm in learn.ARMS:
+    for arm in arms:
         for seed in learn.SEEDS:
             start = perf_counter()
             key = f"{arm}-{seed}"
-            net = fit_one(rows, vocab, seed, arm)
-            payload = dict(arm=arm, seed=seed, acts=ACTS, roles=ROLES, vocab=vocab,
+            net = fit_one(rows, vocab, seed, arm, renderer=renderer, roles=roles)
+            payload = dict(arm=arm, seed=seed, acts=acts, roles=roles, vocab=vocab,
                            source=source, state=net.state_dict())
             stream = BytesIO()
             torch.save(payload, stream)

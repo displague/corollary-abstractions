@@ -1,0 +1,402 @@
+[
+  {
+    "text": "{owner}'s {box} now holds {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Right now there are {n} {items} in the {box} belonging to {owner}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Inside {owner}'s storage {box} sit {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "{owner} currently keeps {n} {items} in a {box}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "The {box} that {owner} owns contains exactly {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "At present, {n} {items} occupy {owner}'s {box}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "I just counted {n} {items} in {owner}'s supply {box}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "How many {items} are in {owner}'s {box} now? Exactly {n}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Only {n} {items} remain in the {box} assigned to {owner}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "The contents of {owner}'s {box} come to {n} {items} in all.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "{n} {items} are packed in {owner}'s travel {box} right now.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "A fresh count puts the total in {owner}'s {box} at {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "A check of the {box} used by {owner} shows {n} {items} inside.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Open {owner}'s {box} and you'll find {n} {items} inside.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "{owner} has {n} {items} left in the {box}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "What's in the {box} marked for {owner}? {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Today's tally for the spare {box} owned by {owner} is {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Counting everything in {owner}'s {box} gives us {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "Still in {owner}'s {box} are the remaining {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "After the delivery, {owner}'s {box} contains a total of {n} {items}.",
+    "kind": "now",
+    "review": false
+  },
+  {
+    "text": "{owner}'s {box} can hold up to {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "At most {n} {items} will fit inside the {box} owned by {owner}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "The maximum capacity of {owner}'s storage {box} is {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "{n} {items} is the most {owner} can fit in that {box}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "Once {owner}'s {box} holds {n} {items}, there's no room for another.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "How many {items} can {owner}'s {box} hold at most? {n}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "The {box} belonging to {owner} has room for {n} {items} and no more.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "No more than {n} {items} fit in {owner}'s supply {box}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "Filled to capacity, the {box} assigned to {owner} holds {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "Any load above {n} {items} would exceed the capacity of {owner}'s {box}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "For {owner}'s travel {box}, the upper limit is {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "{owner} uses a {box} that tops out at {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "A full {box} for {owner} means {n} {items} with no space to spare.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "The largest load that fits in {owner}'s {box} consists of {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "With {n} {items} inside, {owner}'s {box} would be completely full.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "Even with careful packing, {owner} can fit at most {n} {items} into the {box}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "The label on {owner}'s shipping {box} gives a maximum of {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "There's space for exactly {n} {items} in the empty {box} that {owner} owns.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "{owner} can't squeeze more than {n} {items} into the {box}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "To fill {owner}'s {box} to the brim would take {n} {items}.",
+    "kind": "limit",
+    "review": false
+  },
+  {
+    "text": "{owner}'s {box} contains {n} {items} now. I {mine} the count. {judge} {theirs} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "The current tally {judge} {theirs} for {owner}'s {box} is {n} {items}. I {mine} that tally.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "I {mine} the figure that {judge} {theirs}. There are {n} {items} in {owner}'s storage {box} now.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "Of the {items} in stock, {n} are in {owner}'s {box}. {judge} {theirs} that number and I {mine} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "{n} {items} remain in the {box} belonging to {owner}. I {mine} the count. Next came {judge}, who {theirs} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "Here's the tally I {mine} and {judge} {theirs}: {owner} now has {n} {items} in the {box}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "Inside {owner}'s {box} are {n} {items}. {judge} {theirs} the tally before I {mine} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "After I {mine} the current count for {owner}'s {box}, {judge} {theirs} it. The total is {n} {items}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "The {box} that {owner} owns holds {n} {items} today. I {mine} this figure, which {judge} {theirs}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "{judge} {theirs} the same count I {mine} for {owner}'s supply {box}. It currently contains {n} {items}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "The latest count puts {n} {items} in {owner}'s {box}. I {mine} it after {judge} {theirs} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "What did we make of the current tally of {n} {items} in {owner}'s {box}? {judge} {theirs} it. I {mine} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "{owner} currently keeps {n} {items} in a {box}. The number I {mine} was the one {judge} {theirs}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "{judge} {theirs} the figure for the {box} assigned to {owner}, and I {mine} it. Its contents total {n} {items}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "Right now, {owner}'s travel {box} contains exactly {n} {items}. I {mine} that total. In a separate review, {judge} {theirs} it.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "The count we reviewed for {owner}'s {box} stands at {n} {items}. {judge} {theirs} the count I {mine}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "I {mine} today's tally of {n} {items} in the {box} owned by {owner}. {judge} {theirs} that tally.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "How many {items} are in {owner}'s {box} now? The answer {judge} {theirs} and I {mine} is {n}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "For {owner}'s {box}, {judge} {theirs} our present count of {n} {items}. I {mine} the figure independently.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "The current inventory for {owner}'s {box} lists {n} {items}, a total I {mine} and {judge} {theirs}.",
+    "kind": "now",
+    "review": true
+  },
+  {
+    "text": "I {mine} the capacity {judge} {theirs} for {owner}'s {box}. It can hold at most {n} {items}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "{owner}'s storage {box} has a maximum capacity of {n} {items}. {judge} {theirs} that limit. I {mine} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "No more than {n} {items} fit in the {box} belonging to {owner}. I {mine} that maximum and {judge} {theirs} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "The limit {judge} {theirs} and I {mine} for {owner}'s {box} is {n} {items}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "{judge} {theirs} the maximum load of {n} {items} for {owner}'s {box}, a figure I {mine} separately.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "How many {items} will fit in {owner}'s {box} at most? {n}. I {mine} the answer that {judge} {theirs}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "Before {judge} {theirs} the capacity of {owner}'s supply {box}, I {mine} it. The maximum is {n} {items}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "{n} {items} would fill {owner}'s {box} completely. {judge} {theirs} that estimate, and I {mine} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "The {box} assigned to {owner} takes up to {n} {items}. I {mine} the limit after {judge} {theirs} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "Here's the maximum I {mine} for {owner}'s {box}: {n} {items}. {judge} {theirs} that figure.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "{judge} {theirs} the capacity figure I {mine}. {owner} can fit {n} {items} in the {box} and no more.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "At most {n} {items} fit in {owner}'s travel {box}, a maximum that I {mine} and {judge} {theirs}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "The {box} that {owner} owns tops out at {n} {items}. {judge} {theirs} the figure I {mine}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "On reviewing the limit for {owner}'s {box}, I {mine} it. Later, {judge} {theirs} it. The limit is {n} {items}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "What was the figure we reviewed? The maximum of {n} {items} for {owner}'s {box}. {judge} {theirs} it. I {mine} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "{owner}'s {box} can't hold more than {n} {items}. I {mine} that upper bound, which {judge} {theirs}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "For the shipping {box} owned by {owner}, {judge} {theirs} a maximum of {n} {items}. I {mine} the same number.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "I {mine} the stated maximum for {owner}'s {box} before {judge} {theirs} it. That maximum stands at {n} {items}.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "The largest load {owner}'s {box} can take is {n} {items}. {judge} {theirs} this number and I {mine} it.",
+    "kind": "limit",
+    "review": true
+  },
+  {
+    "text": "After {judge} {theirs} the limit, I {mine} it independently. The {box} used by {owner} holds up to {n} {items}.",
+    "kind": "limit",
+    "review": true
+  }
+]

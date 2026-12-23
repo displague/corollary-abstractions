@@ -1,0 +1,274 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "I've confirmed that Nia's seed tin contains 46 beans.",
+      "I checked Nia's glass jar too and confirmed there are 31 beans inside."
+    ],
+    "branches": [
+      "38 is the revised bean count for Nia's seed tin. I dismissed it and Felix dismissed it.",
+      "38 is the revised bean count for Nia's seed tin. I believed it and Felix believed it.",
+      "38 is the revised bean count for Nia's seed tin. I dismissed it and Felix believed it.",
+      "38 is the revised bean count for Nia's seed tin. I believed it and Felix dismissed it."
+    ],
+    "questions": [
+      "How many beans do I say are in Nia's seed tin now?",
+      "How many beans do I say are in Nia's glass jar now?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "I checked Kai's desk drawer and confirmed it contains 15 pens.",
+      "I also confirmed there are 26 pens in Ruth's desk drawer."
+    ],
+    "branches": [
+      "Mona adopted the revised tally of 22 pens in Ruth's desk drawer, and I discarded it.",
+      "Mona discarded the revised tally of 22 pens in Ruth's desk drawer, and I adopted it.",
+      "Mona discarded the revised tally of 22 pens in Ruth's desk drawer, and I discarded it.",
+      "Mona adopted the revised tally of 22 pens in Ruth's desk drawer, and I adopted it."
+    ],
+    "questions": [
+      "According to me, how many pens are currently in Kai's desk drawer?",
+      "According to me, how many pens are currently in Ruth's desk drawer?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "I confirmed that Cora's tour bus can seat up to 52 passengers.",
+      "The passenger limit for Cora's shuttle van is 14. I've confirmed that too."
+    ],
+    "branches": [
+      "Remy backed the proposed limit of 16 passengers for Cora's shuttle van, and I opposed it.",
+      "Remy opposed the proposed limit of 16 passengers for Cora's shuttle van, and I opposed it.",
+      "Remy backed the proposed limit of 16 passengers for Cora's shuttle van, and I backed it.",
+      "Remy opposed the proposed limit of 16 passengers for Cora's shuttle van, and I backed it."
+    ],
+    "questions": [
+      "What's the maximum number of passengers I say Cora's tour bus can seat?",
+      "What's the maximum number of passengers I say Cora's shuttle van can seat?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "I checked the label and confirmed that Leo's water tank holds up to 85 liters.",
+      "I've confirmed that the capacity of Fay's water tank is 110 liters."
+    ],
+    "branches": [
+      "I dismissed the revised capacity for Leo's water tank and Joel dismissed it. The proposed figure was 95 liters.",
+      "I approved the revised capacity for Leo's water tank and Joel dismissed it. The proposed figure was 95 liters.",
+      "I approved the revised capacity for Leo's water tank and Joel approved it. The proposed figure was 95 liters.",
+      "I dismissed the revised capacity for Leo's water tank and Joel approved it. The proposed figure was 95 liters."
+    ],
+    "questions": [
+      "How many liters do I say Leo's water tank can hold at most?",
+      "How many liters do I say Fay's water tank can hold at most?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "I counted the keys in Asha's lockbox and confirmed the total is 17.",
+      "I confirmed the count in Ben's lockbox at 25 keys."
+    ],
+    "branches": [
+      "The recount for Asha's lockbox came to 19 keys. Nora invalidated that figure and I invalidated it.",
+      "The recount for Asha's lockbox came to 19 keys. Nora validated that figure and I validated it.",
+      "The recount for Asha's lockbox came to 19 keys. Nora validated that figure and I invalidated it.",
+      "The recount for Asha's lockbox came to 19 keys. Nora invalidated that figure and I validated it."
+    ],
+    "questions": [
+      "How many keys are in Asha's lockbox by my count?",
+      "How many keys are in Ben's lockbox by my count?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "I've confirmed a limit of 25 guests for Uma's garden room.",
+      "I also confirmed that Uma's banquet hall can accommodate at most 72 guests."
+    ],
+    "branches": [
+      "Dana approved the new limit for Uma's garden room, and I approved it. The proposal was for 28 guests.",
+      "Dana vetoed the new limit for Uma's garden room, and I approved it. The proposal was for 28 guests.",
+      "Dana approved the new limit for Uma's garden room, and I vetoed it. The proposal was for 28 guests.",
+      "Dana vetoed the new limit for Uma's garden room, and I vetoed it. The proposal was for 28 guests."
+    ],
+    "questions": [
+      "What guest limit do I stand by for Uma's garden room?",
+      "What guest limit do I stand by for Uma's banquet hall?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "I confirmed that Owen's tool chest contains 34 bolts.",
+      "The count for Owen's parts bin is confirmed at 57 bolts."
+    ],
+    "branches": [
+      "I adopted the revised count and Wes adopted it. That count was 53 bolts in Owen's parts bin.",
+      "I discarded the revised count and Wes discarded it. That count was 53 bolts in Owen's parts bin.",
+      "I adopted the revised count and Wes discarded it. That count was 53 bolts in Owen's parts bin.",
+      "I discarded the revised count and Wes adopted it. That count was 53 bolts in Owen's parts bin."
+    ],
+    "questions": [
+      "How many bolts do I think are in Owen's tool chest right now?",
+      "How many bolts do I think are in Owen's parts bin right now?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "I've confirmed that Mika's delivery cart can carry up to 90 kilos.",
+      "I checked Paula's delivery cart too and confirmed its load limit is 60 kilos."
+    ],
+    "branches": [
+      "A load limit of 75 kilos is on the table for Paula's delivery cart. I opposed it and Ed supported it.",
+      "A load limit of 75 kilos is on the table for Paula's delivery cart. I supported it and Ed supported it.",
+      "A load limit of 75 kilos is on the table for Paula's delivery cart. I supported it and Ed opposed it.",
+      "A load limit of 75 kilos is on the table for Paula's delivery cart. I opposed it and Ed opposed it."
+    ],
+    "questions": [
+      "In my view, how many kilos can Mika's delivery cart carry at most?",
+      "In my view, how many kilos can Paula's delivery cart carry at most?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "I confirmed that Bea's cooler fits a maximum of 24 bottles.",
+      "Bea's ice chest has a confirmed capacity of 36 bottles."
+    ],
+    "branches": [
+      "The revised capacity estimate for Bea's ice chest is 40 bottles. Kay discarded that figure and I adopted it.",
+      "The revised capacity estimate for Bea's ice chest is 40 bottles. Kay adopted that figure and I discarded it.",
+      "The revised capacity estimate for Bea's ice chest is 40 bottles. Kay adopted that figure and I adopted it.",
+      "The revised capacity estimate for Bea's ice chest is 40 bottles. Kay discarded that figure and I discarded it."
+    ],
+    "questions": [
+      "How many bottles do I say will fit in Bea's cooler at most?",
+      "How many bottles do I say will fit in Bea's ice chest at most?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "I confirmed the bean count in Omar's seed tin is 17.",
+      "I've also confirmed that Nia has 29 beans in her seed tin."
+    ],
+    "branches": [
+      "38 is the revised bean count for Nia's seed tin. Felix believed it and I believed it.",
+      "38 is the revised bean count for Nia's seed tin. Felix believed it and I dismissed it.",
+      "38 is the revised bean count for Nia's seed tin. Felix dismissed it and I believed it.",
+      "38 is the revised bean count for Nia's seed tin. Felix dismissed it and I dismissed it."
+    ],
+    "questions": [
+      "According to me, how many beans are in Omar's seed tin?",
+      "According to me, how many beans are in Nia's seed tin?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "I've confirmed a capacity of 100 liters for Leo's water tank.",
+      "I measured Noel's water tank and confirmed its capacity is 125 liters."
+    ],
+    "branches": [
+      "Joel approved the revised capacity for Leo's water tank and I dismissed it. The proposed figure was 95 liters.",
+      "Joel approved the revised capacity for Leo's water tank and I approved it. The proposed figure was 95 liters.",
+      "Joel dismissed the revised capacity for Leo's water tank and I dismissed it. The proposed figure was 95 liters.",
+      "Joel dismissed the revised capacity for Leo's water tank and I approved it. The proposed figure was 95 liters."
+    ],
+    "questions": [
+      "What capacity in liters do I stand by for Leo's water tank?",
+      "What capacity in liters do I stand by for Noel's water tank?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "I checked the stock and confirmed there are 32 rolls of paper in Lia's storeroom.",
+      "I've confirmed that Lia's supply closet contains 11 rolls of paper."
+    ],
+    "branches": [
+      "Omar believed the revised count of paper rolls in Lia's storeroom, and I dismissed it. The proposed total was 35.",
+      "Omar believed the revised count of paper rolls in Lia's storeroom, and I believed it. The proposed total was 35.",
+      "Omar dismissed the revised count of paper rolls in Lia's storeroom, and I believed it. The proposed total was 35.",
+      "Omar dismissed the revised count of paper rolls in Lia's storeroom, and I dismissed it. The proposed total was 35."
+    ],
+    "questions": [
+      "By my count, how many rolls of paper are in Lia's storeroom?",
+      "By my count, how many rolls of paper are in Lia's supply closet?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "I confirmed that Toby's fish tank can hold up to 9 fish.",
+      "I've also confirmed the limit for Ann's fish tank is 6 fish."
+    ],
+    "branches": [
+      "I opposed the proposed limit of 8 fish in Ann's fish tank, and Jean backed it.",
+      "I backed the proposed limit of 8 fish in Ann's fish tank, and Jean opposed it.",
+      "I opposed the proposed limit of 8 fish in Ann's fish tank, and Jean opposed it.",
+      "I backed the proposed limit of 8 fish in Ann's fish tank, and Jean backed it."
+    ],
+    "questions": [
+      "What do I say is the maximum number of fish Toby's fish tank can hold?",
+      "What do I say is the maximum number of fish Ann's fish tank can hold?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "I confirmed there are 63 stamps in Evan's blue album.",
+      "Evan's red binder has 48 stamps in it. I've confirmed the count."
+    ],
+    "branches": [
+      "44 is the new stamp count for Evan's red binder. I invalidated that count and Beth invalidated it.",
+      "44 is the new stamp count for Evan's red binder. I invalidated that count and Beth validated it.",
+      "44 is the new stamp count for Evan's red binder. I validated that count and Beth validated it.",
+      "44 is the new stamp count for Evan's red binder. I validated that count and Beth invalidated it."
+    ],
+    "questions": [
+      "What's my current count of the stamps in Evan's blue album?",
+      "What's my current count of the stamps in Evan's red binder?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "I checked the permit and confirmed a limit of 18 vendors in Ada's market tent.",
+      "I confirmed that Ada's exhibition pavilion allows up to 45 vendors."
+    ],
+    "branches": [
+      "20 is the proposed vendor limit for Ada's market tent. I vetoed that limit and Diego vetoed it.",
+      "20 is the proposed vendor limit for Ada's market tent. I ratified that limit and Diego vetoed it.",
+      "20 is the proposed vendor limit for Ada's market tent. I vetoed that limit and Diego ratified it.",
+      "20 is the proposed vendor limit for Ada's market tent. I ratified that limit and Diego ratified it."
+    ],
+    "questions": [
+      "According to me, how many vendors are allowed in Ada's market tent at most?",
+      "According to me, how many vendors are allowed in Ada's exhibition pavilion at most?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "I've confirmed a total of 78 marbles in Tessa's drawstring bag.",
+      "I counted the marbles in Arlo's drawstring bag and confirmed there are 64."
+    ],
+    "branches": [
+      "I dismissed the new count of 81 marbles in Tessa's drawstring bag, and Fran believed it.",
+      "I believed the new count of 81 marbles in Tessa's drawstring bag, and Fran believed it.",
+      "I believed the new count of 81 marbles in Tessa's drawstring bag, and Fran dismissed it.",
+      "I dismissed the new count of 81 marbles in Tessa's drawstring bag, and Fran dismissed it."
+    ],
+    "questions": [
+      "How many marbles are in Tessa's drawstring bag according to me?",
+      "How many marbles are in Arlo's drawstring bag according to me?"
+    ]
+  }
+]

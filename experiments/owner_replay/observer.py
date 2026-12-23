@@ -104,6 +104,9 @@ class Candidate:
             named = facts[-1:]
         else:
             named = []
+        return self.replace_fact(event, named)
+
+    def replace_fact(self, event, named):
         if (len(named) != 1 or not named[0].supported or not named[0].owner
                 or len(named[0].evidence) >= 7):
             self.advance(None)

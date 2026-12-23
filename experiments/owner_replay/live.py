@@ -60,7 +60,7 @@ def capture(generate, lines):
     return dict(ns=elapsed, replies=replies)
 
 
-def reference(*, rows=None):
+def reference(*, rows=None, prompts=None):
     from experiments import long_reference
     files = long_reference.files()
     start = perf_counter_ns()
@@ -68,7 +68,7 @@ def reference(*, rows=None):
     loaded = (perf_counter_ns()-start)/1e6
     torch.cuda.reset_peak_memory_stats()
     records = []
-    for i, lines in enumerate(schedule(rows), 1):
+    for i, lines in enumerate(schedule(rows) if prompts is None else prompts, 1):
         records.append(capture(lambda x: dialogue(generate, x), lines))
         if i % 8 == 0:
             print(i, file=sys.stderr, flush=True)
