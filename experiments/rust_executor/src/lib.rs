@@ -1,5 +1,6 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
+pub mod address;
 pub mod expression;
 pub mod quantity;
 
