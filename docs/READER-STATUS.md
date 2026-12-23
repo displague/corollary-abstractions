@@ -120,7 +120,10 @@ got two of 32 independent counts right, three wrong and left
 later. A [Rust backend](adr/0131-inventory-native.md) cut inference
 cost while keeping the same errors. An [adjacent-turn trial](adr/0133-source-counts.md)
 recovered 17 answers and got six of 24 on a new writer at
-the cost of 99 new wrong public numbers. No default promotion.
+the cost of 99 new wrong public numbers. [Using the learned
+phrase boundaries](adr/0134-noun-boundaries.md) raised six to
+13 on the second writer but fell from 17 to ten on the first.
+No default promotion.
 
 ## Reproduce the 163 post-freeze weights
 

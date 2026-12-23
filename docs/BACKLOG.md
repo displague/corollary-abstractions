@@ -5,13 +5,26 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — distinguish objects from modifiers.** [One adjacent
+- **NEXT — decide whether the count belongs to the question.**
+  [The boundary study](adr/0134-noun-boundaries.md) retained 24
+  previously wrong cases and introduced 17 new errors. Preserve
+  the source, owner, unit and whole item. Test prices versus
+  quantities, guesses versus facts and a change of owner on
+  otherwise identical messages. Vary compound meaning at fixed
+  head noun. Compare fresh conversation pairs, existing scripts
+  and both language tasks. Report lost correct answers separately
+  from repairs and new abstentions.
+
+- **PARTIAL — distinguish objects from modifiers.** [One adjacent
   turn](adr/0133-source-counts.md) got all three representable
   answers with evidence. “Plastic cups” became “plastic”. Compare
   full spans with lookup by syntactic head and keep both for
   inspection. Preserve compound senses, distinguish an asserted
   count from a question, and require the right owner and units.
-  Recheck every one of the 99 new wrong public numbers.
+  [Replaying all 99](adr/0134-noun-boundaries.md) found three
+  repairs and 72 abstentions. Suffix lookup endorsed a rubber
+  duck as a bird. The address probe repeats many inputs. Test
+  genuinely different encoded patterns and preserve units.
 
 - **PARTIAL — pair the question with its source.** [Masked contexts](adr/0132-inventory-context.md)
   gave 2/32 supported counts and 0/32 after a turn break. An

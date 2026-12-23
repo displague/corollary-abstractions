@@ -117,9 +117,11 @@ found no unanimous parse on twenty older questions. [New contexts](adr/0132-inve
 gave two supported numbers on 32 fresh questions and none over two
 turns. [One preceding message](adr/0133-source-counts.md) recovered
 17 numbers and got six of 24 on another writer. Three had full
-evidence. Test compositional noun phrases, query intent and scope
-before admitting a total. Keep supplied addresses and task routing
-out of the comparison.
+evidence. [Learning the boundaries](adr/0134-noun-boundaries.md)
+raised six to 13 and lost seven earlier answers. Three public
+errors became correct and 72 became unscored. Test query intent,
+scope and compound meaning before admitting a total. Keep supplied
+addresses and task routing out of the comparison.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

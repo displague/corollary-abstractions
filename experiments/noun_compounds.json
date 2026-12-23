@@ -1,0 +1,194 @@
+[
+  {
+    "item": "hot dog",
+    "category": "animal",
+    "member": false,
+    "reason": "A hot dog is a sausage served in a bun."
+  },
+  {
+    "item": "shoulder blade",
+    "category": "body part",
+    "member": true,
+    "reason": "The shoulder blade is a bone in the upper back."
+  },
+  {
+    "item": "fire engine",
+    "category": "vehicle",
+    "member": true,
+    "reason": "Firefighters drive it to the scene of a fire."
+  },
+  {
+    "item": "shooting star",
+    "category": "star",
+    "member": false,
+    "reason": "The streak of light comes from a meteor in the atmosphere."
+  },
+  {
+    "item": "rubber duck",
+    "category": "bird",
+    "member": false,
+    "reason": "It is a bath toy shaped like a duck."
+  },
+  {
+    "item": "kidney bean",
+    "category": "legume",
+    "member": true,
+    "reason": "It is an edible seed from a bean plant."
+  },
+  {
+    "item": "wedding dress",
+    "category": "garment",
+    "member": true,
+    "reason": "It is a dress worn for a wedding."
+  },
+  {
+    "item": "chocolate chip",
+    "category": "computer part",
+    "member": false,
+    "reason": "It is a small piece of chocolate used in baking."
+  },
+  {
+    "item": "fruit bat",
+    "category": "mammal",
+    "member": true,
+    "reason": "A fruit bat nurses its young with milk."
+  },
+  {
+    "item": "peanut butter",
+    "category": "dairy product",
+    "member": false,
+    "reason": "It is a spread made from ground peanuts."
+  },
+  {
+    "item": "orange juice",
+    "category": "beverage",
+    "member": true,
+    "reason": "People drink the liquid squeezed from oranges."
+  },
+  {
+    "item": "piano bench",
+    "category": "musical instrument",
+    "member": false,
+    "reason": "It provides a seat for the pianist."
+  },
+  {
+    "item": "couch potato",
+    "category": "vegetable",
+    "member": false,
+    "reason": "The expression describes a person who spends a lot of time sitting around."
+  },
+  {
+    "item": "guinea pig",
+    "category": "pig",
+    "member": false,
+    "reason": "The animal is a rodent."
+  },
+  {
+    "item": "depth charge",
+    "category": "explosive",
+    "member": true,
+    "reason": "It is a weapon designed to explode underwater."
+  },
+  {
+    "item": "apple pie",
+    "category": "dessert",
+    "member": true,
+    "reason": "This sweet pastry with an apple filling is commonly served after a meal."
+  },
+  {
+    "item": "bicycle pump",
+    "category": "vehicle",
+    "member": false,
+    "reason": "It is a tool for inflating tires."
+  },
+  {
+    "item": "red giant",
+    "category": "star",
+    "member": true,
+    "reason": "A red giant is a star that has expanded late in its life."
+  },
+  {
+    "item": "barn owl",
+    "category": "bird",
+    "member": true,
+    "reason": "It is a feathered bird of prey."
+  },
+  {
+    "item": "sweet tooth",
+    "category": "body part",
+    "member": false,
+    "reason": "Having a sweet tooth means having a fondness for sugary food."
+  },
+  {
+    "item": "sour cream",
+    "category": "dairy product",
+    "member": true,
+    "reason": "It is made by fermenting cream from milk."
+  },
+  {
+    "item": "tea kettle",
+    "category": "beverage",
+    "member": false,
+    "reason": "It is a vessel used to heat water for tea."
+  },
+  {
+    "item": "dust bunny",
+    "category": "mammal",
+    "member": false,
+    "reason": "It is a clump of lint and dust."
+  },
+  {
+    "item": "graphics card",
+    "category": "computer part",
+    "member": true,
+    "reason": "This hardware processes images for a computer display."
+  },
+  {
+    "item": "sea lion",
+    "category": "animal",
+    "member": true,
+    "reason": "It is a marine mammal with flippers."
+  },
+  {
+    "item": "cake pan",
+    "category": "dessert",
+    "member": false,
+    "reason": "It is the container in which a cake bakes."
+  },
+  {
+    "item": "sweet potato",
+    "category": "vegetable",
+    "member": true,
+    "reason": "It is a root vegetable grown for its edible flesh."
+  },
+  {
+    "item": "bath bomb",
+    "category": "explosive",
+    "member": false,
+    "reason": "It is a bath product that fizzes as it dissolves in water."
+  },
+  {
+    "item": "electric guitar",
+    "category": "musical instrument",
+    "member": true,
+    "reason": "A musician plucks or strums its strings to play music."
+  },
+  {
+    "item": "jelly bean",
+    "category": "legume",
+    "member": false,
+    "reason": "It is a small candy shaped like a bean."
+  },
+  {
+    "item": "kitchen towel",
+    "category": "garment",
+    "member": false,
+    "reason": "It is a cloth for drying dishes or wiping kitchen surfaces."
+  },
+  {
+    "item": "wild boar",
+    "category": "pig",
+    "member": true,
+    "reason": "The wild boar is a wild species of pig."
+  }
+]

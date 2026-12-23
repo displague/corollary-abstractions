@@ -13,6 +13,14 @@ bindings), **near-miss** (informative failure, kept deliberately).
 
 ## December 23, 2026 UTC — Two ways to lose a count
 
+[Supplying complete noun spans](adr/0134-noun-boundaries.md)
+and permitting shorter lookups raised three matched groups of
+inclusions to 22 on the second writer. It also turned a dust
+bunny into a mammal. The frozen head reader actually sees just
+five and nine distinct encodings on the two writers. None had
+conflicting head addresses within a writer. Repetition and
+information loss need separate checks.
+
 [One-turn recall](adr/0133-source-counts.md) answered 17 questions
 that were previously lost. On the next independent set, even perfect
 spans could only support three of 24 answers under the dictionary

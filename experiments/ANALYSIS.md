@@ -1,5 +1,13 @@
 # v0.29 in development
 
+[Learned noun boundaries](../docs/adr/0134-noun-boundaries.md)
+gave 10/32 and 13/24 on the two opened split sets. The last
+word tied the longest known suffix on both, yet falsely endorsed
+nine independent compounds versus two for suffix lookup.
+Selected got 193/1,250 public language questions. Of 99 prior
+new errors, three became correct and 72 were now unscored.
+Another 17 became wrong. Keep the released reader.
+
 [One preceding message](../docs/adr/0133-source-counts.md)
 recovered 17/32 earlier answers. On 24 new two-turn questions
 selected got six right, three wrong and 15 unscored, with three
