@@ -2,6 +2,9 @@
 
 use crate::quantity::Cursor;
 
+#[path = "binding.rs"]
+mod binding;
+
 const WIDTH: usize = 96;
 const ROWS: usize = 4096 + 2;
 const H: usize = 32;
@@ -34,26 +37,42 @@ fn convolve<const C: usize>(
     cursor: &mut Cursor<'_>,
     input: &[[f32; C]],
 ) -> Option<[[f32; H]; WIDTH]> {
+    let mut out = [[0.; H]; WIDTH];
+    refresh(cursor, input, &mut out, u128::MAX)?;
+    Some(out)
+}
+
+/// Recompute complete windows at the indicated output positions. The
+/// accumulator order remains identical for isolated and batched inference.
+fn refresh<const C: usize>(
+    cursor: &mut Cursor<'_>,
+    input: &[[f32; C]],
+    out: &mut [[f32; H]; WIDTH],
+    dirty: u128,
+) -> Option<()> {
     let kernel = cursor.matrix::<{ 5 * H }, C>()?;
     let (bias, rest) = cursor.0.split_first_chunk::<H>()?;
     cursor.0 = rest;
-    let mut out = [[0.; H]; WIDTH];
     for (i, dst) in out[..input.len()].iter_mut().enumerate() {
+        if dirty & (1 << i) == 0 {
+            continue;
+        }
+        let mut sum = [0.; H];
         for (c, channel) in kernel.iter().enumerate() {
             for (k, tap) in channel.as_chunks::<H>().0.iter().enumerate() {
                 if let Some(row) = input.get((i + k).wrapping_sub(2)) {
                     let x = row[c];
-                    for (v, &w) in dst.iter_mut().zip(tap) {
+                    for (v, &w) in sum.iter_mut().zip(tap) {
                         *v += x * w;
                     }
                 }
             }
         }
-        for (v, &b) in dst.iter_mut().zip(bias) {
-            *v = (*v + b).max(0.);
+        for ((v, s), &b) in dst.iter_mut().zip(sum).zip(bias) {
+            *v = (s + b).max(0.);
         }
     }
-    Some(out)
+    Some(())
 }
 
 fn forward(w: &Weights, x: &Input) -> Option<[f32; 8]> {
@@ -75,8 +94,12 @@ fn forward(w: &Weights, x: &Input) -> Option<[f32; 8]> {
     let mut cursor = Cursor(&w.body);
     let local = convolve(&mut cursor, &rows[..n])?;
     let context = convolve(&mut cursor, &local[..n])?;
+    readout(cursor, &context[..n], &x.flags)
+}
+
+fn readout(mut cursor: Cursor<'_>, context: &[[f32; H]], flags: &[[f32; 6]]) -> Option<[f32; 8]> {
     let mut pooled = [0f32; 2 * H];
-    for (row, flags) in context[..n].iter().zip(&x.flags) {
+    for (row, flags) in context.iter().zip(flags) {
         let start = (flags[2] as usize) * H;
         for (v, &value) in pooled[start..].iter_mut().zip(row) {
             *v = v.max(value);

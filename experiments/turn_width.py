@@ -57,6 +57,9 @@ class Attempt(chat.Attempt):
         super().__init__(policy)
         self.split = split
 
+    def memory_plan(self, source, raw, words, query, values):
+        return program(self.policy.arithmetic, source, raw, self.split)
+
     def reply(self, raw):
         options = list(candidates(self.history, raw, 2 if self.split == "narrow" else SLOTS))
         if not options:
@@ -66,7 +69,7 @@ class Attempt(chat.Attempt):
         allowed = self.condition.permit(words, query)
         step = self.decision = dict(distance=distance, allowed=allowed, stage="rejected")
         if allowed:
-            plan = program(self.policy.arithmetic, source, raw, self.split)
+            plan = self.memory_plan(source, raw, words, query, values)
             step["stage"] = "no program" if plan is None else "program"
             if plan is not None:
                 answer = plan.execute(values, self.method.engine)

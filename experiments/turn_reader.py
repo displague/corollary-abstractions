@@ -21,19 +21,23 @@ SINGLES = tuple(f"full-{seed}" for seed in fit.SEEDS)
 
 
 def load(directory=ROOT/"turn-programs"):
-    receipt = (ROOT/"turn_fit.json").read_text(encoding="utf8")
-    if sha256(receipt.encode()).hexdigest() != PIN:
+    return load_panels(directory, ROOT/"turn_fit.json", PIN, fit)
+
+
+def load_panels(directory, path, pin, training):
+    receipt = path.read_text(encoding="utf8")
+    if sha256(receipt.encode()).hexdigest() != pin:
         raise ValueError("Changed program receipt")
     report = json.loads(receipt)
     weights = report["weights"]
-    roster = {f"{arm}-{seed}" for arm in fit.ARMS for seed in fit.SEEDS}
+    roster = {f"{arm}-{seed}" for arm in training.ARMS for seed in training.SEEDS}
     if (set(weights) != roster or directory.is_symlink()
             or {f.name for f in directory.iterdir()} != {k+".pt" for k in roster}):
         raise ValueError("Unrecognized program roster")
     panels = {}
-    for arm in fit.ARMS:
+    for arm in training.ARMS:
         models = []
-        for seed in fit.SEEDS:
+        for seed in training.SEEDS:
             key = f"{arm}-{seed}"
             path = directory/(key+".pt")
             if not path.is_file() or path.is_symlink() or path.stat().st_nlink != 1:
@@ -43,7 +47,7 @@ def load(directory=ROOT/"turn-programs"):
                 raise ValueError("Different weights")
             row = torch.load(BytesIO(raw), weights_only=True, map_location="cpu")
             vocab = row["vocab"]
-            if ((row["format"], row["arm"], row["seed"]) != (fit.FORMAT, arm, seed)
+            if ((row["format"], row["arm"], row["seed"]) != (training.FORMAT, arm, seed)
                     or fit.digest(vocab) != report["vocabulary"]):
                 raise ValueError("Different reader or vocabulary")
             model = fit.base.Reader(fit.table(vocab))
