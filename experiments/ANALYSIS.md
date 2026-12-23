@@ -8357,3 +8357,19 @@ prompt 68 native and 80 legacy. The seventh set remained
 genuine clarifications. Both prompts asserted 120 students
 on incompatible reports. No Rust writes. Previously
 successful Rust answers survived the 1,254-turn replay.
+
+
+## Implicit units and competing reports
+
+[ADR 0199](../docs/adr/0199-singular-distribution.md)
+preserves the [first failure](live_session/distribution.json)
+and [amended comparison](live_session/distribution_recheck.json).
+`132e834` lost a useful fallback and scored 0/24 fresh.
+`6327882` restored that fallback and blocked both 120 students
+and 80 apples. Three of 17 and two of 24 opened numbers,
+ten additional conditional controls, no gain from neural votes
+in the ablation. Fresh 0/21 numerical, 0/5 clarifications.
+Both APIs matched Rust 159/159, prompt 31/159 native.
+Fallback still says 72 cases on a shipment of 72 bottles.
+No native writes. Four of the 1,333-turn replay's histories
+changed, all prior native answers retained.

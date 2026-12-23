@@ -332,3 +332,35 @@ Median bridge pass 65.703 → 66.108 ms, import and approval
 Three processes per build, twelve repetitions each. Stable
 within each cut, changed in one of the 560-turn histories.
 About 110 ms added to setup on this host. No warm speed claim.
+
+
+[Implicit units](adr/0199-singular-distribution.md) at
+`132e834` and `6327882`. Rust 86 files, 27,019 then 27,308
+physical lines. Python unchanged on both cuts at 1,406 files
+and 338,665 lines. Runtime 205 / 65,404, research 577 /
+87,139, tests 461 / 97,242, tooling 163 / 88,880, frozen
+only zero. Static reach CLI 152 / 28,995, HTTP 63 / 40,795,
+evaluation 402 / 66,446. Recounts 2.900 and 2.847 s. No
+retirement or Python reduction. The Python hosts and prompt
+fallback remain. The qualified prompt displayed 31/159
+native replies on the second comparison. Fifteen conditional
+answers including follow-ups on opened examples. No gains
+on the fresh tenth. All three older service profiles retained.
+
+First and amended offline release builds took 8.893 and
+8.832 s, ordinary qualification 1.237 and 1.236 s. Both
+passed 221 Rust tests in 5.199 and 4.861 s, 27 then 29
+enabled session checks in 1.59 and 1.61 s, five enabled
+library checks in 0.57 and 0.58 s. Five older approvals
+each and 388 focused Python tests in 142.277 and 143.230 s
+respectively. No full discovery or release credit.
+
+Alternating 560-turn comparison against `0e691bd`,
+three fresh processes per side, twelve passes per process.
+Identical output digests. First bridge pass medians
+67.610 → 73.873 ms, import and approval 520.177 → 525.329 ms,
+peak bytes 62,771,200 → 63,406,080. Amended comparison
+67.170 → 69.200 ms, 521.377 → 528.230 ms and
+62,701,568 → 63,037,440 bytes. Concurrent checks. No speed
+gain. Fresh tenth HTTP medians 1.050 / 0.979 ms, p95
+25.776 / 16.311 ms, server boot 7.265 s, all deferrals.

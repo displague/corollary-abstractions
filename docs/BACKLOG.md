@@ -6470,9 +6470,11 @@ The native adapters still require Python and a local qualification.
 - **PARTIAL — unsupported prompt multiplication.**
   [Rate evidence](adr/0198-rate-premises.md) prevents “36
   enamel”. The eleventh [fresh conversation](../experiments/live_session/eighth.json)
-  still multiplies competing reports. Preserve both claims
-  before fallback. Establish how many units a singular head
-  denotes, and retain the user’s corrected quantity separately.
+  multiplied competing reports. [ADR 0199](adr/0199-singular-distribution.md)
+  blocked that product and the later apple error. A new fallback
+  still multiplies on a statement and calls bottles cases.
+  Test the decision to calculate separately from its output
+  unit. Preserve a corrected quantity independently.
   Challenge with generic versus particular reference, two
   incompatible counts, negated amounts, units and exceptions.
   Check both surfaces and the next question.

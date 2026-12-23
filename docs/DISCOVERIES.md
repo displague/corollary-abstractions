@@ -3864,3 +3864,13 @@ fresh turns still deferred in Rust. One opening claimed
 10 or 12 students per class. Python multiplied the competing
 reports. The distinction between operands and alternatives
 must precede both numerical execution and fallback.
+
+
+[Implicit units](adr/0199-singular-distribution.md) exposed
+a cost of premature clarification. An unsolicited question
+about large lanterns blocked a later supported calculation for
+small lanterns. Retaining the premise without taking over the
+prompt preserved that answer. The new author placed a question
+in a separate turn in all four short histories. No numbers
+survived. Correct multiplication still gave the wrong object
+when a fallback called 72 bottles “72 cases”.

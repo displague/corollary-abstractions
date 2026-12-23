@@ -354,3 +354,13 @@ Next ground an implicit single unit and preserve competing
 quantities before multiplying. Carry the same extraction into
 the multi-clause batch, rate and portion request. Preserve
 full-batch questions after hypothetical portions.
+
+
+**Partial.** [Implicit units](adr/0199-singular-distribution.md)
+recovers a three-turn request, clarification and changed
+amount on opened material. No numbers in either independent
+round. Stop extending fixed positions. Test learned relations
+between quantities, their governing predicate and the requested
+output across clause and turn boundaries. Use the same
+ordinary session for the batch, the portion and the whole
+again. Protect prior fallback answers.

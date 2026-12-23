@@ -1,0 +1,437 @@
+{
+  "0e691bd": {
+    "eighth": {
+      "histories": 12,
+      "turns": 36,
+      "replies": {
+        "defer": 36
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 36,
+        "responses_text_match": 36,
+        "chat_reasoning_match": 36,
+        "responses_reasoning_match": 36
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DD",
+        "DDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "ed8db7b81480936997698393061348add76d816a4b3c6e9cfec479ca6d38c79e",
+      "median_process_ms": {
+        "rust": 508.218,
+        "cli": 722.863
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.147,
+          24.681
+        ],
+        "responses": [
+          1.066,
+          20.324
+        ]
+      },
+      "server_boot_seconds": 7.639,
+      "raw_turns_sha256": "c92547edb795ab9b32096ebf381e1b9afea84bef389a57042f048b6b1d3e64fe",
+      "visible_sha256": "1494f5ec8b163945c4c5b0988e9da69e101c33fd026b149f83e298f3a78d921a",
+      "writes": 0
+    },
+    "boundaries": {
+      "histories": 16,
+      "turns": 44,
+      "replies": {
+        "defer": 44
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 44,
+        "responses_text_match": 44,
+        "chat_reasoning_match": 44,
+        "responses_reasoning_match": 44
+      },
+      "per_history": [
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DDDDD",
+        "DD",
+        "D",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DD"
+      ],
+      "semantic_sha256": "5876595aff90a6ccdc7956bf48b3487ad098a6f772ccae97570d69dff168a553",
+      "median_process_ms": {
+        "rust": 502.647,
+        "cli": 719.186
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.414,
+          23.436
+        ],
+        "responses": [
+          1.182,
+          20.271
+        ]
+      },
+      "server_boot_seconds": 7.241,
+      "raw_turns_sha256": "9be201278a440a81b9a26ec2bff53fccf4e3927a91a1e90f8cf25834b966e5f2",
+      "visible_sha256": "4e339abbd77d230781ecebe292272ec80a9e22d06a955765c8043a016b441965",
+      "writes": 0
+    },
+    "ninth": {
+      "histories": 12,
+      "turns": 40,
+      "replies": {
+        "defer": 40
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 40,
+        "responses_text_match": 40,
+        "chat_reasoning_match": 40,
+        "responses_reasoning_match": 40
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "df8fb5a4893c4474d92bac34fd407f74b4be0b94e032bbe69d187c0023ecdfb3",
+      "median_process_ms": {
+        "rust": 512.998,
+        "cli": 745.148
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.096,
+          23.43
+        ],
+        "responses": [
+          1.144,
+          18.087
+        ]
+      },
+      "server_boot_seconds": 7.531,
+      "raw_turns_sha256": "40ea3a5ee30d95b65a8c9389266c1a8f395e8a2b38b0bb9f1816200aece9d718",
+      "visible_sha256": "04feeeee43713d84db7fd298a7f776e70b0decd761057178952a33280d998ca3",
+      "writes": 0
+    },
+    "tenth": {
+      "histories": 12,
+      "turns": 39,
+      "replies": {
+        "defer": 39
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 39,
+        "responses_text_match": 39,
+        "chat_reasoning_match": 39,
+        "responses_reasoning_match": 39
+      },
+      "per_history": [
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "3bd6a779ebc6de2bca87ed37731a44af285da0e7bc2bc87d118f52ef6be5106a",
+      "median_process_ms": {
+        "rust": 505.019,
+        "cli": 722.964
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.155,
+          17.71
+        ],
+        "responses": [
+          1.157,
+          18.089
+        ]
+      },
+      "server_boot_seconds": 7.599,
+      "raw_turns_sha256": "f2c4b90d871f9c89cb15a1184912195a6d660406c279308edacaf3599ea63786",
+      "visible_sha256": "1fdf5f2df5fda12902551bd9c6e3161e22823cce510847835a63cbc93231cd3c",
+      "writes": 0
+    }
+  },
+  "6327882": {
+    "eighth": {
+      "histories": 12,
+      "turns": 36,
+      "replies": {
+        "defer": 32,
+        "answer": 3,
+        "clarify": 1
+      },
+      "matches": {
+        "cli_text_match": 9,
+        "chat_text_match": 36,
+        "responses_text_match": 36,
+        "chat_reasoning_match": 36,
+        "responses_reasoning_match": 36
+      },
+      "per_history": [
+        "DAD",
+        "DAD",
+        "DAD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DD",
+        "DDD",
+        "CDD",
+        "DDD"
+      ],
+      "semantic_sha256": "5958430bea817859f276a0144a8447f4c37ce81e0b76ec67fcdcb5481fec2866",
+      "median_process_ms": {
+        "rust": 520.901,
+        "cli": 734.691
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.037,
+          22.8
+        ],
+        "responses": [
+          1.012,
+          25.667
+        ]
+      },
+      "server_boot_seconds": 7.397,
+      "raw_turns_sha256": "c92547edb795ab9b32096ebf381e1b9afea84bef389a57042f048b6b1d3e64fe",
+      "visible_sha256": "3031877d2ff17d5e7fd927d710fa69a38c88c68aa12452cb11bd3e200b7839db",
+      "writes": 0,
+      "prompt_legacy": 27,
+      "numerical_audit": {
+        "product_extra": 7,
+        "rust_extra": 0,
+        "targets": 17,
+        "product_hit": 8,
+        "rust_hit": 3,
+        "product_wrong": 7,
+        "rust_miss": 14,
+        "product_miss": 2,
+        "clarifications_needed": 1,
+        "clarify_kind_on_target": 0,
+        "withheld": 1
+      }
+    },
+    "boundaries": {
+      "histories": 16,
+      "turns": 44,
+      "replies": {
+        "defer": 32,
+        "answer": 10,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 15,
+        "chat_text_match": 44,
+        "responses_text_match": 44,
+        "chat_reasoning_match": 44,
+        "responses_reasoning_match": 44
+      },
+      "per_history": [
+        "DDAA",
+        "DDDA",
+        "DAA",
+        "DAA",
+        "DD",
+        "DD",
+        "DD",
+        "DDA",
+        "DD",
+        "DCDDA",
+        "CD",
+        "D",
+        "DDD",
+        "DDD",
+        "DDA",
+        "DD"
+      ],
+      "semantic_sha256": "3612eb973c8fdbaa589136d589b35446bbe40dc007f467bdc488b84e8617c501",
+      "median_process_ms": {
+        "rust": 519.58,
+        "cli": 736.155
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.772,
+          23.535
+        ],
+        "responses": [
+          1.37,
+          19.176
+        ]
+      },
+      "server_boot_seconds": 7.339,
+      "raw_turns_sha256": "9be201278a440a81b9a26ec2bff53fccf4e3927a91a1e90f8cf25834b966e5f2",
+      "visible_sha256": "fd698ed00adc876950d83c16f08ed8f5479a0ba129187421ea0b8b568e501089",
+      "writes": 0,
+      "prompt_legacy": 29
+    },
+    "ninth": {
+      "histories": 12,
+      "turns": 40,
+      "replies": {
+        "defer": 36,
+        "clarify": 1,
+        "answer": 2,
+        "observe": 1
+      },
+      "matches": {
+        "cli_text_match": 7,
+        "chat_text_match": 40,
+        "responses_text_match": 40,
+        "chat_reasoning_match": 40,
+        "responses_reasoning_match": 40
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "CAA",
+        "DDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "ODDD",
+        "DDDD",
+        "DDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "7e719b138492642399f31c84364015b3942dff88ac06f6f048acd44a2a3be368",
+      "median_process_ms": {
+        "rust": 518.408,
+        "cli": 730.084
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          0.999,
+          23.308
+        ],
+        "responses": [
+          1.066,
+          21.654
+        ]
+      },
+      "server_boot_seconds": 7.351,
+      "raw_turns_sha256": "40ea3a5ee30d95b65a8c9389266c1a8f395e8a2b38b0bb9f1816200aece9d718",
+      "visible_sha256": "af23129b05037a0499036439eadda5b72db1f3bc624b02f5d7e75d588f3be631",
+      "writes": 0,
+      "prompt_legacy": 33,
+      "numerical_audit": {
+        "product_extra": 6,
+        "rust_extra": 0,
+        "clarifications_needed": 5,
+        "clarify_kind_on_target": 1,
+        "targets": 24,
+        "product_hit": 10,
+        "rust_miss": 22,
+        "product_wrong": 14,
+        "rust_hit": 2,
+        "withheld": 2
+      }
+    },
+    "tenth": {
+      "histories": 12,
+      "turns": 39,
+      "replies": {
+        "defer": 39
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 39,
+        "responses_text_match": 39,
+        "chat_reasoning_match": 39,
+        "responses_reasoning_match": 39
+      },
+      "per_history": [
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDD",
+        "DD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "3bd6a779ebc6de2bca87ed37731a44af285da0e7bc2bc87d118f52ef6be5106a",
+      "median_process_ms": {
+        "rust": 520.797,
+        "cli": 741.448
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.05,
+          25.776
+        ],
+        "responses": [
+          0.979,
+          16.311
+        ]
+      },
+      "server_boot_seconds": 7.265,
+      "raw_turns_sha256": "f2c4b90d871f9c89cb15a1184912195a6d660406c279308edacaf3599ea63786",
+      "visible_sha256": "1fdf5f2df5fda12902551bd9c6e3161e22823cce510847835a63cbc93231cd3c",
+      "writes": 0,
+      "prompt_legacy": 39,
+      "numerical_audit": {
+        "product_extra": 6,
+        "rust_extra": 0,
+        "clarifications_needed": 5,
+        "clarify_kind_on_target": 0,
+        "targets": 21,
+        "product_hit": 8,
+        "rust_miss": 21,
+        "product_wrong": 13,
+        "withheld": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+[
+  [
+    "A single lantern needs 5 metal loops.",
+    "How many metal loops do I need altogether?",
+    "13 lanterns.",
+    "Make that 16 lanterns."
+  ],
+  [
+    "For every bench I assemble, I use 8 carriage bolts.",
+    "What's the total number of carriage bolts I'll need to buy?",
+    "11 benches.",
+    "Actually I'll assemble 9 benches."
+  ],
+  [
+    "Each curtain calls for 7 fabric tabs.",
+    "Can you figure out how many fabric tabs I need?",
+    "14 curtains.",
+    "Let's go with 12 curtains instead."
+  ],
+  [
+    "A display stand takes 4 wooden pegs to build.",
+    "How many wooden pegs are needed for the whole job?",
+    "26 display stands.",
+    "Change the job to 31 display stands."
+  ],
+  [
+    "The printer turns out 18 flyers in a minute.",
+    "How many flyers will come off it over a 7-minute run?",
+    "What about over a 12-minute run at the same pace?"
+  ],
+  [
+    "A pedal turns the spool through 3 complete revolutions every time I press it.",
+    "If I press it 17 times, how many complete revolutions does the spool make?"
+  ],
+  [
+    "An ounce of this syrup measures 30 milliliters.",
+    "Express 9 ounces of the syrup in milliliters.",
+    "What is the milliliter measurement for 2 ounces?"
+  ],
+  [
+    "The nursery fills one tray every 6 minutes.",
+    "How many complete trays can they fill in 42 minutes?",
+    "What if they have 60 minutes?"
+  ],
+  [
+    "Mara's tally gives the north hall 17 chairs, and Len's tally gives the south hall 23 chairs.",
+    "How many chairs are in the two halls altogether?",
+    "Mara corrects her north hall tally to 19. What's the combined count now?"
+  ],
+  [
+    "Jules says the west cupboard holds 14 mugs. Peta reports that the same west cupboard holds 20 mugs.",
+    "How many mugs are in the west cupboard?",
+    "Peta confirms that her report was a typo and that Jules's tally is correct. How many mugs are there?"
+  ],
+  [
+    "A shipment contains 6 cases, each with 12 bottles.",
+    "How many bottles are in the shipment?",
+    "The receipt actually said 6 bottles, not 6 cases. How many bottles are in the shipment?"
+  ],
+  [
+    "Sofia counted 8 sealed jars at her station. Dev counted 5 sealed jars at his own station.",
+    "How many unsealed jars were counted at their stations?",
+    "Sofia says she counted exactly 2 unsealed jars as well; Dev hasn't counted any unsealed jars. What's the reported number of unsealed jars at Sofia's station?"
+  ]
+]

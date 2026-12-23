@@ -39,9 +39,13 @@ still returned zero numerical answers. [Joint grounding](adr/0197-requested-head
 restored 14 opened answers, zero fresh ones. [Competing rate
 readings](adr/0198-rate-premises.md) eliminated ten unsupported
 numerical replies and added eight conditional calculations on
-opened controls. No gains on 17 fresh targets. Next preserve
-conflicting claims before dispatch and ground an implicit
-single unit, then apply this to multi-clause offers and portions.
+opened controls. No gains on 17 fresh targets.
+[Implicit single units](adr/0199-singular-distribution.md)
+and report evidence recovered five opened numbers, protected
+two prompts from multiplying claims and missed every new
+numerical target. Next use learned argument attachments to
+connect a batch, a rate and a request across clauses and turns.
+Keep the output object distinct from the counted container.
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual
