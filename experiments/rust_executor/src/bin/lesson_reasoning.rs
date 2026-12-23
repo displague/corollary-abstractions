@@ -13,6 +13,8 @@ mod assignment_check;
 mod attachment;
 #[path = "../attachment_worker.rs"]
 mod attachment_worker;
+#[path = "../claims.rs"]
+mod claims;
 #[path = "../conditional.rs"]
 mod conditional;
 #[path = "../conversion.rs"]
@@ -279,11 +281,14 @@ fn main() -> io::Result<()> {
         unit_edges::study(&args);
         return Ok(());
     }
-    if args == ["actions"] || args == ["routes"] || args == ["request"] || args == ["expressions"] {
+    let claims = args == ["claims"];
+    let expressions = args == ["expressions"] || claims;
+    if args == ["actions"] || args == ["routes"] || args == ["request"] || expressions {
         return action_worker::run(
             args != ["actions"],
-            args == ["request"] || args == ["expressions"],
-            args == ["expressions"],
+            args == ["request"] || expressions,
+            expressions,
+            claims,
         );
     }
     if args == ["fit-heads"] {

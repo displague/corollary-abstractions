@@ -204,6 +204,10 @@ pub struct Bundle {
 }
 
 impl Bundle {
+    pub fn shared(&self) -> Option<Span> {
+        self.query.alternatives.alternatives[0].interpretation
+    }
+
     fn agrees(&self) -> Option<Span> {
         let all = std::iter::once(&self.query).chain(&self.measurements);
         all.into_iter()

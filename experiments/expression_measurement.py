@@ -20,9 +20,9 @@ def frozen():
     return line.decode("ascii")
 
 
-def run(lines):
+def run(lines, mode="expressions"):
     wire = "\n".join((worker.heads.frozen()[0], frozen(), *lines, "")).encode()
-    raw, seconds, peak = native_measurement.execute(worker.BINARY, wire, "expressions", cwd=HERE.parent)
+    raw, seconds, peak = native_measurement.execute(worker.BINARY, wire, mode, cwd=HERE.parent)
     rows = list(map(json.loads, raw.splitlines()))
     if not rows or len(rows) != len(lines):
         raise ValueError("missing expression proposals")

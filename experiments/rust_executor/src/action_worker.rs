@@ -208,6 +208,7 @@ fn render(
     independent: bool,
     request: bool,
     edges: Option<&crate::unit_edges::EdgeReader>,
+    claims: bool,
 ) -> String {
     let pool = attachment_worker::gather(turns, ranker, &k.nouns);
     let mut graph = independent.then(|| crate::routes::enumerate(turns, k, &pool));
@@ -319,6 +320,50 @@ fn render(
         } else {
             ask.clone()
         };
+        if claims {
+            let decision = crate::claims::decide(
+                turns,
+                &k.grammar,
+                &alt,
+                &rows.iter().map(|r| r.repeated).collect::<Vec<_>>(),
+                &rows
+                    .iter()
+                    .map(|r| r.answers[2].is_some())
+                    .collect::<Vec<_>>(),
+            );
+            let shared = graph
+                .as_ref()
+                .unwrap()
+                .selected
+                .and_then(|i| phrases[i].shared());
+            let (said, question) = match (decision.selected, shared) {
+                (Some(i), Some(s)) => (
+                    explain(
+                        turns,
+                        &alt.frames[i].reading,
+                        rows[i].answers[2].unwrap(),
+                        Some(s),
+                    ),
+                    "null".to_owned(),
+                ),
+                (Some(_), None) => (
+                    "null".to_owned(),
+                    quote("Which exact unit is shared by the measurements and the question?"),
+                ),
+                (None, _) => (
+                    "null".to_owned(),
+                    if answer.is_some() {
+                        quote("Which item did each person actually receive?")
+                    } else {
+                        ask.clone()
+                    },
+                ),
+            };
+            detail.push_str(&format!(
+                r#","claims":{{{},"spoken":{said},"ask":{question}}}"#,
+                decision.report
+            ));
+        }
         let items = phrases
             .iter()
             .map(|p| p.render())
@@ -356,7 +401,7 @@ fn render(
     )
 }
 
-pub fn run(independent: bool, request: bool, expressions: bool) -> io::Result<()> {
+pub fn run(independent: bool, request: bool, expressions: bool, claims: bool) -> io::Result<()> {
     let corpus = std::fs::read_to_string(EWT_TRAIN_PIN.source)?;
     let grammar = Grammar::from_pinned_conllu(EWT_TRAIN_PIN, &corpus)
         .map_err(|_| io::ErrorKind::InvalidData)?;
@@ -394,6 +439,7 @@ pub fn run(independent: bool, request: bool, expressions: bool) -> io::Result<()
             independent,
             request,
             reader.as_ref(),
+            claims,
         );
         println!(
             r#"{{"record":{result},"ns":{}}}"#,
