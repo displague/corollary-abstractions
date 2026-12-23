@@ -69,6 +69,13 @@ pairing tied every answer with fewer checks. Zero explained groups
 once the question must concern the right owner. No live activation.
 Next require evidence capable of distinguishing reversed links.
 
+**Early role scores measured.** [ADR 0171](adr/0171-early-evidence.md)
+found all 160 numbers when the neural tagger broke ties. The length
+control tied it. External grammar identified 24 of 32 relevant
+questions. All arms missed ten new answerable questions spanning
+separate messages and mixed units. Preserve transfers and individual
+occurrences across those messages before collecting new authors.
+
 **Design only.** [Did my lesson change the answer?](DESIGN-did-the-lesson-matter.md)
 is the next test of §1. Teach two new names for colored marks.
 Swap the meanings, swap clause order, leave the lesson out or

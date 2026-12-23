@@ -58,3 +58,16 @@ class DecisionReceiptTests(unittest.TestCase):
                 self.assertEqual(len(proof["refusals"]), 2)
                 for failure in proof["refusals"].values():
                     self.assertEqual(failure["exit_code"], 1)
+
+
+    def test_new_trail_cannot_lose_a_sibling_or_invent_evidence(self):
+        n = native
+        n.verify_audit({"gap": "ambiguous"}, None)
+        with self.assertRaises(n.oracle.EvidenceError):
+            n.verify_audit({"gap": "ambiguous"}, {})
+        row = {"plans": [[[0, 1]], [[1, 0]]], "proposals": [{}]}
+        for arm in n.ARMS:
+            row[arm] = dict(revised=[], excluded=[], live=[0], pending=[], checks=1)
+        trail = {arm: dict(failures=[], revisions=[]) for arm in n.ARMS}
+        with self.assertRaisesRegex(n.oracle.EvidenceError, "lost branch"):
+            n.verify_audit(row, trail)

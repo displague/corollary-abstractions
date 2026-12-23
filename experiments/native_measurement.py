@@ -23,9 +23,9 @@ def peak_bytes(proc):
     return counters.peak
 
 
-def execute(binary, wire):
+def execute(binary, wire, *args, cwd=None):
     start = perf_counter()
-    with subprocess.Popen([str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+    with subprocess.Popen([str(binary), *args], cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
         try:
             raw, _ = proc.communicate(input=wire, timeout=30)
         except subprocess.TimeoutExpired:

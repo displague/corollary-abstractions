@@ -1,6 +1,7 @@
 //! Shared, side-effect-free decision stage. A binding is conditional on its sources.
 //! Readers may disagree even when all arithmetic is exact.
-use std::collections::{BTreeMap, BTreeSet};
+//! Resolve only after every combination in each declared scope is accounted for.
+use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Specialist {
@@ -58,6 +59,14 @@ pub struct Revision<V, A> {
     pub evidence: Vec<A>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FailedCheck {
+    pub branch: usize,
+    /// One-based execution counter; cached failures do not create new entries.
+    pub evaluation: usize,
+    pub binding: usize,
+}
+
 #[derive(Clone, Debug)]
 pub struct Review<V, A, T> {
     pub accepted: Option<T>,
@@ -66,9 +75,13 @@ pub struct Review<V, A, T> {
     pub requests: usize,
     pub revisions: Vec<Revision<V, A>>,
     pub evaluations: usize,
-    /// Branch index and the check which excluded it. Other branches remain live.
+    /// Failed executions, including those replayed or excluded by later evidence.
+    pub failed_checks: Vec<FailedCheck>,
+    /// Branch index and the evidence request which excluded it.
     pub excluded: Vec<(usize, usize)>,
+    /// Live branches with no cached evaluation under the current constraints.
     pub pending: Vec<usize>,
+    /// Live branches with cached evaluations, including unresolved failures.
     pub surviving: Vec<usize>,
 }
 
@@ -85,6 +98,35 @@ pub struct Limits {
 #[derive(Clone, Debug)]
 pub struct Branch<V> {
     pub inputs: Vec<(usize, V)>,
+}
+
+/// Compare assignments on the same scope, holding every other input fixed.
+fn single_change<V: Eq>(left: &[(usize, &V)], right: &[(usize, &V)]) -> Option<usize> {
+    if left.len() != right.len() {
+        return None;
+    }
+    let mut changed = None;
+    for ((at, value), (other_at, other_value)) in left.iter().zip(right) {
+        if at != other_at {
+            return None;
+        }
+        if value != other_value {
+            if changed.is_some() {
+                return None;
+            }
+            changed = Some(*at);
+        }
+    }
+    changed
+}
+
+fn record_live<V, A, T>(
+    review: &mut Review<V, A, T>,
+    active: &[usize],
+    cache: &BTreeMap<usize, Result<T, usize>>,
+) {
+    (review.surviving, review.pending) =
+        active.iter().copied().partition(|i| cache.contains_key(i));
 }
 
 pub fn decide<V, A, T>(
@@ -116,8 +158,28 @@ pub fn bounded<V, A, T>(
     bindings: &[Binding<V, A>],
     branches: &[Branch<V>],
     limits: Limits,
+    execute: impl FnMut(&Branch<V>) -> Result<T, usize>,
+    seek: impl FnMut(usize, &Binding<V, A>) -> Option<Revision<V, A>>,
+) -> Review<V, A, T>
+where
+    V: Clone + Ord,
+    A: Eq,
+    T: Eq + Clone,
+{
+    bounded_with_evidence(bindings, branches, limits, execute, seek, |_, _| true)
+}
+
+/// A caller with access to the source can also validate the evidence for a
+/// revision before the revision is recorded or any branch is excluded.
+/// The generic checks alone cannot establish whether a new address is genuine
+/// or whether evidence from another source is relevant to this binding.
+pub fn bounded_with_evidence<V, A, T>(
+    bindings: &[Binding<V, A>],
+    branches: &[Branch<V>],
+    limits: Limits,
     mut execute: impl FnMut(&Branch<V>) -> Result<T, usize>,
     mut seek: impl FnMut(usize, &Binding<V, A>) -> Option<Revision<V, A>>,
+    mut validate_evidence: impl FnMut(&Binding<V, A>, &Revision<V, A>) -> bool,
 ) -> Review<V, A, T>
 where
     V: Clone + Ord,
@@ -131,11 +193,16 @@ where
         requests: 0,
         revisions: Vec::new(),
         evaluations: 0,
+        failed_checks: vec![],
         excluded: vec![],
         pending: (0..branches.len()).collect(),
         surviving: vec![],
     };
-    if bindings.iter().map(|b| b.alternatives.len()).sum::<usize>() > limits.proposals {
+    if bindings
+        .iter()
+        .try_fold(0usize, |n, b| n.checked_add(b.alternatives.len()))
+        .is_none_or(|n| n > limits.proposals)
+    {
         result.stop = Stop::Budget;
         return result;
     }
@@ -150,90 +217,116 @@ where
     {
         return result;
     }
-    let mut active: Vec<_> = (0..branches.len()).collect();
     // Validate the dependency graph before invoking a specialist or calculating.
+    let candidates: Vec<BTreeSet<_>> = bindings
+        .iter()
+        .map(|b| b.alternatives.iter().map(|h| &h.interpretation).collect())
+        .collect();
+    let mut canonical = Vec::with_capacity(branches.len());
+    let mut scopes = BTreeMap::<Vec<usize>, BTreeSet<Vec<&V>>>::new();
+    let mut used = BTreeSet::new();
     for branch in branches {
-        let mut seen = BTreeSet::new();
+        let mut inputs: Vec<_> = branch.inputs.iter().map(|(at, v)| (*at, v)).collect();
+        inputs.sort_by_key(|(at, _)| *at);
         if branch.inputs.is_empty()
-            || branch.inputs.iter().any(|(at, v)| {
-                !seen.insert(*at)
-                    || *at >= bindings.len()
-                    || !bindings[*at]
-                        .alternatives
-                        .iter()
-                        .any(|p| p.interpretation == *v)
-            })
+            || inputs.windows(2).any(|p| p[0].0 == p[1].0)
+            || inputs
+                .iter()
+                .any(|(at, v)| *at >= candidates.len() || !candidates[*at].contains(v))
         {
             return result;
         }
+        let scope: Vec<_> = inputs.iter().map(|(at, _)| *at).collect();
+        used.extend(scope.iter().copied());
+        scopes
+            .entry(scope)
+            .or_default()
+            .insert(inputs.iter().map(|(_, v)| *v).collect());
+        canonical.push(inputs);
     }
-    // An unconsulted specialist must not silently disappear at compilation.
-    for (at, binding) in bindings.iter().enumerate() {
-        if binding.alternatives.iter().any(|h| {
-            !branches.iter().any(|b| {
-                b.inputs
-                    .iter()
-                    .any(|(index, v)| *index == at && *v == h.interpretation)
-            })
-        }) {
+    if used.len() != bindings.len() {
+        return result;
+    }
+    // Every scope must represent all combinations of its cited bindings.
+    // Diagonals can hide disagreements even if every marginal value appears.
+    // Distinct scopes do not require a product of their union.
+    for (scope, assignments) in scopes {
+        let expected = scope
+            .iter()
+            .try_fold(1usize, |n, &at| n.checked_mul(candidates[at].len()));
+        if expected != Some(assignments.len()) {
             return result;
         }
     }
+    let mut active: Vec<_> = (0..branches.len()).collect();
     let mut cache = BTreeMap::new();
     let mut visited = BTreeSet::new();
     let mut checked_missing = BTreeSet::new();
     loop {
-        if !visited.insert((active.clone(), checked_missing.clone())) {
-            result.stop = Stop::Repeated;
-            return result;
-        }
+        visited.insert((active.clone(), checked_missing.clone()));
         let mut failed = BTreeSet::new();
-        let mut values = BTreeMap::<usize, BTreeSet<&V>>::new();
         let mut answer = None;
         let mut different = false;
-        result.pending.clear();
-        result.surviving.clear();
-        for (position, &i) in active.iter().enumerate() {
-            if !cache.contains_key(&i) && result.evaluations == limits.nodes {
-                result.stop = Stop::Budget;
-                result.pending.extend_from_slice(&active[position..]);
-                return result;
-            }
-            result.surviving.push(i);
+        for &i in &active {
             let branch = &branches[i];
-            for (at, v) in &branch.inputs {
-                values.entry(*at).or_default().insert(v);
-            }
-            match cache.entry(i).or_insert_with(|| {
-                result.evaluations += 1;
-                execute(branch)
-            }) {
+            let outcome = match cache.entry(i) {
+                Entry::Occupied(entry) => entry.into_mut(),
+                Entry::Vacant(entry) => {
+                    if result.evaluations >= limits.nodes {
+                        record_live(&mut result, &active, &cache);
+                        result.stop = Stop::Budget;
+                        return result;
+                    }
+                    result.evaluations += 1;
+                    let outcome = execute(branch);
+                    if let Err(binding) = outcome {
+                        result.failed_checks.push(FailedCheck {
+                            branch: i,
+                            evaluation: result.evaluations,
+                            binding,
+                        });
+                    }
+                    entry.insert(outcome)
+                }
+            };
+            match outcome {
                 Ok(value) => match &answer {
                     None => answer = Some(value.clone()),
                     Some(previous) => different |= previous != value,
                 },
                 Err(at) => {
                     if !branch.inputs.iter().any(|(key, _)| key == at) {
+                        record_live(&mut result, &active, &cache);
                         return result;
                     }
                     failed.insert(*at);
                 }
             }
         }
+        record_live(&mut result, &active, &cache);
         if failed.is_empty() && !different && answer.is_some() {
             result.accepted = answer;
             result.stop = Stop::Equivalent;
             result.dispute = None;
             return result;
         }
-        let disputed = values
-            .into_iter()
-            .filter(|(_, candidates)| candidates.len() > 1)
-            .map(|(at, _)| at)
-            .chain(failed.iter().copied())
-            .min();
+        let mut disputed = failed.iter().next().copied();
+        for (position, &i) in active.iter().enumerate() {
+            for &j in &active[position + 1..] {
+                if let Some(at) = single_change(&canonical[i], &canonical[j]) {
+                    if cache[&i] != cache[&j] {
+                        disputed = Some(disputed.map_or(at, |previous| previous.min(at)));
+                    }
+                }
+            }
+        }
         result.dispute = disputed;
-        let Some(at) = disputed else { return result };
+        let Some(at) = disputed else {
+            // Different scope-level answers cannot be resolved by a binding
+            // that has no demonstrated effect. Ask for a scope distinction.
+            result.stop = Stop::NoEvidence;
+            return result;
+        };
         if result.requests == limits.requests {
             result.stop = Stop::Budget;
             return result;
@@ -251,6 +344,7 @@ where
                     .iter()
                     .any(|h| h.interpretation == *v)
             })
+            || !validate_evidence(&bindings[at], &check)
         {
             return result;
         }
@@ -268,12 +362,17 @@ where
             }
             retain
         });
-        result.surviving.clone_from(&active);
         result.revisions.push(check);
         if !active
             .iter()
             .any(|&i| branches[i].inputs.iter().any(|(n, _)| *n == at))
         {
+            record_live(&mut result, &active, &cache);
+            return result;
+        }
+        if visited.contains(&(active.clone(), checked_missing.clone())) {
+            record_live(&mut result, &active, &cache);
+            result.stop = Stop::Repeated;
             return result;
         }
         // Only branches that consume the revised binding need a new check.
@@ -282,6 +381,7 @@ where
                 cache.remove(&i);
             }
         }
+        result.dispute = None;
     }
 }
 

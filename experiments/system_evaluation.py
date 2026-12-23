@@ -360,6 +360,8 @@ def main():
     report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
     import lesson_decisions
     report["decisions"] = lesson_decisions.saved() if args.saved else lesson_decisions.measure(args.reverse)
+    import role_suggestions
+    report["early_roles"] = role_suggestions.saved() if args.saved else role_suggestions.measure()
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -374,3 +376,4 @@ def main():
         lesson_replay.display(report["lessons"])
         lesson_decisions.display(report["decisions"])
         historical_agreement.display(history)
+        role_suggestions.display(report["early_roles"])

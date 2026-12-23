@@ -4,10 +4,14 @@
 mod adjudication;
 #[path = "../conditional.rs"]
 mod conditional;
+#[path = "../grammar.rs"]
+mod grammar;
 #[path = "../lesson_reasoning.rs"]
 mod lesson_reasoning;
 #[path = "../relation_inputs.rs"]
 mod relation_inputs;
+#[path = "../role_suggestions.rs"]
+mod role_suggestions;
 use lesson_reasoning::{Pool, Review};
 use relation_inputs::{Gap, Scene, Span};
 use std::io::{self, BufRead};
@@ -134,8 +138,33 @@ fn outcome(turns: &[&str], scene: &Scene, pool: &Pool, review: &Review) -> Strin
     )
 }
 
-fn process(turns: &[&str]) -> String {
-    let scene = match relation_inputs::propose(turns) {
+// Keep execution failures distinct from exclusions. An unresolved branch
+// can fail several checks across revisions and is never a negative vote.
+fn audit(review: &Review) -> String {
+    let failed = review
+        .failed_checks
+        .iter()
+        .map(|f| [f.branch, f.evaluation, f.binding])
+        .collect::<Vec<_>>();
+    let corrections = review.revisions.iter().map(|r|{
+        let spans = r.evidence.iter().copied().map(loc).collect::<Vec<_>>().join(",");
+        let kept:Vec<_>=r.admissible.iter().collect();
+        format!(r#"{{"binding":{},"predicate":"disjoint_local_groups","citations":[{spans}],"kept":{kept:?}}}"#,r.at)
+    }).collect::<Vec<_>>().join(",");
+    format!(r#"{{"failures":{failed:?},"revisions":[{corrections}]}}"#)
+}
+
+fn process(turns: &[&str], receipt: &mut String) -> String {
+    render(turns, relation_inputs::propose(turns), receipt, false)
+}
+
+fn render(
+    turns: &[&str],
+    proposal: Result<Scene, Gap>,
+    receipt: &mut String,
+    ordered_only: bool,
+) -> String {
+    let scene = match proposal {
         Ok(s) => s,
         Err(Gap::Missing(at)) => {
             let term = at.text(turns).expect("source span");
@@ -151,6 +180,23 @@ fn process(turns: &[&str]) -> String {
     let Some(pool) = lesson_reasoning::prepare(&scene, turns) else {
         return r#"{"gap":"address"}"#.into();
     };
+    if ordered_only {
+        let ordered = lesson_reasoning::ordered(&scene, turns, &pool);
+        let inputs = [
+            scene.target,
+            scene.answer_unit,
+            scene.divisor,
+            scene.unit,
+            scene.output,
+            scene.source,
+        ]
+        .map(loc)
+        .join(",");
+        return format!(
+            r#"{{"inputs":[{inputs}],"order":{}}}"#,
+            outcome(turns, &scene, &pool, &ordered)
+        );
+    }
     let plans = pool
         .plans
         .iter()
@@ -171,6 +217,12 @@ fn process(turns: &[&str]) -> String {
     let start = Instant::now();
     let ordered = lesson_reasoning::ordered(&scene, turns, &pool);
     let simple = start.elapsed().as_nanos();
+    *receipt = format!(
+        r#"{{"first":{},"review":{},"order":{}}}"#,
+        audit(&initial),
+        audit(&revised),
+        audit(&ordered)
+    );
     format!(
         r#"{{"inputs":[{},{},{},{},{},{}],"proposals":[{sources}],"plans":{plans:?},"first":{},"review":{},"order":{},"decision_ns":[{first},{later},{simple}]}}"#,
         loc(scene.target),
@@ -186,13 +238,21 @@ fn process(turns: &[&str]) -> String {
 }
 
 fn main() -> io::Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["roles"] {
+        return role_suggestions::run();
+    }
+    if !args.is_empty() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
     for line in io::stdin().lock().lines() {
         let line = line?;
         let turns = line.split('\t').collect::<Vec<_>>();
         let start = Instant::now();
-        let result = process(&turns);
+        let mut receipt = "null".to_owned();
+        let result = process(&turns, &mut receipt);
         println!(
-            r#"{{"record":{result},"elapsed_ns":{}}}"#,
+            r#"{{"record":{result},"audit":{receipt},"elapsed_ns":{}}}"#,
             start.elapsed().as_nanos()
         );
     }

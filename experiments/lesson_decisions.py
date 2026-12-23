@@ -92,7 +92,40 @@ def reviews():
     return data
 
 
-def replay(histories):
+AUDIT = "8a82f0e98c10942d6404f49c760a571db31882c107e6eac726db039a9ad14a64"
+
+
+def verify_audit(row, audit):
+    """Check revisions against the actual bindings and the partition of branches."""
+    if "gap" in row:
+        oracle.require(audit is None, "invented evidence on an unparsed scene")
+        return
+    for arm in ARMS:
+        record, trail = row[arm], audit[arm]
+        plans = [[[0, 1] for _ in row["proposals"]]] if arm == "order" else row["plans"]
+        revisions = trail["revisions"]
+        oracle.require([r["binding"] for r in revisions] == record["revised"], "hidden revision")
+        remaining = set(range(len(plans)))
+        removed = set()
+        for step, change in enumerate(revisions, 1):
+            at = change["binding"]
+            proposal = row["proposals"][at]
+            oracle.require(change["predicate"] == "disjoint_local_groups"
+                           and sorted(proposal["sides"]) == change["citations"]
+                           and all(v in proposal["readings"] for v in change["kept"]), "uncited binding")
+            reject = {i for i in remaining if plans[i][at] not in change["kept"]}
+            remaining -= reject
+            removed.update((i, step) for i in reject)
+        oracle.require(sorted(removed) == sorted(map(tuple, record["excluded"])), "wrong exclusion")
+        oracle.require(sorted(remaining) == sorted(record["live"] + record["pending"]), "lost branch")
+        previous = 0
+        for plan, check, at in trail["failures"]:
+            oracle.require(0 <= plan < len(plans) and 0 <= at < len(plans[plan])
+                           and previous < check <= record["checks"], "unaccounted failure")
+            previous = check
+
+
+def replay(histories, reverse=False):
     """Only raw turns through the question enter the Rust process."""
     if any(not h or h[-1] != "Why?" or any(c in x for x in h for c in "\t\r\n") for h in histories):
         raise ValueError("invalid lesson transport")
@@ -104,6 +137,10 @@ def replay(histories):
     if len(outputs) != len(histories):
         raise ValueError("lost native reply")
     records = [row["record"] for row in outputs]
+    audit = [row["audit"] for row in outputs]
+    for record, trail in zip(records, audit, strict=True):
+        verify_audit(record, trail)
+    oracle.require(digest(audit[::-1] if reverse else audit) == AUDIT, "changed decision trail")
     decisions = [r.pop("decision_ns") for r in records if "decision_ns" in r]
 
     def timing(samples):
@@ -179,8 +216,8 @@ def grade(histories, records):
 
 def measure(reverse=False):
     rows = originals.source()
-    records, first = replay(rows[::-1] if reverse else rows)
-    other, second = replay(rows if reverse else rows[::-1])
+    records, first = replay(rows[::-1] if reverse else rows, reverse)
+    other, second = replay(rows if reverse else rows[::-1], not reverse)
     oracle.require(records == other[::-1], "history order changed native interpretation")
     evidence = grade(rows, other if reverse else records)
     return validate(dict(evidence=evidence, semantic_sha256=digest(evidence),

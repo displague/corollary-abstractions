@@ -94,6 +94,45 @@ fn tokenize(turn: usize, text: &str) -> Vec<Token> {
     tokens
 }
 
+// This reader promises positive unsigned integers only. Token splitting
+// must not silently reinterpret signed, grouped or fractional quantities.
+fn unsupported_literal(text: &str) -> bool {
+    // Require a bare unsigned token and whitespace before the unit.
+    // Check the next nonspace character too, so a separated sign or
+    // magnitude suffix cannot vanish during tokenization.
+    let mut previous = None;
+    let mut visible = None;
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c.is_numeric() {
+            if !c.is_ascii_digit() {
+                return true;
+            }
+            let boundary = |x: char| matches!(x, '(' | '[' | '{' | ':' | '“' | '"');
+            if previous.is_some_and(|x: char| !x.is_whitespace() && !boundary(x))
+                || visible.is_some_and(|x: char| {
+                    !x.is_alphabetic() && !boundary(x) && !matches!(x, ',' | '.' | ';' | '?' | '!')
+                })
+            {
+                return true;
+            }
+            while chars.next_if(char::is_ascii_digit).is_some() {}
+            if !chars.peek().is_some_and(|x| x.is_whitespace()) {
+                return true;
+            }
+            while chars.next_if(|x| x.is_whitespace()).is_some() {}
+            if !chars.peek().is_some_and(|x| x.is_alphabetic()) {
+                return true;
+            }
+        }
+        if !c.is_whitespace() {
+            visible = Some(c);
+        }
+        previous = Some(c);
+    }
+    false
+}
+
 type Indices = [usize; 2];
 
 #[derive(Clone, Copy)]
@@ -272,6 +311,31 @@ pub fn propose(turns: &[&str]) -> Result<Scene, Gap> {
 /// `ignore` is an optional external inventory for mark, label and alias
 /// discovery. It receives the lowercase token identity, never a full turn.
 pub fn propose_with(turns: &[&str], ignore: &dyn Fn(&str) -> bool) -> Result<Scene, Gap> {
+    filtered(
+        turns,
+        Filter {
+            ignore,
+            owner_ok: &|_, _| true,
+            targeted: false,
+        },
+        &mut Vec::new(),
+    )
+}
+
+pub struct Filter<'a> {
+    pub ignore: &'a dyn Fn(&str) -> bool,
+    pub owner_ok: &'a dyn Fn(Span, &str) -> bool,
+    pub targeted: bool,
+}
+
+/// Every complete role frame is copied out before structural comparison.
+/// Missing and ambiguous are outcomes, never votes against another frame.
+pub fn filtered(
+    turns: &[&str],
+    filter: Filter<'_>,
+    proposed: &mut Vec<Scene>,
+) -> Result<Scene, Gap> {
+    let ignore = filter.ignore;
     const MAX_TURNS: usize = 12;
     const MAX_TURN_SCALARS: usize = 4096;
     const MAX_TURN_TOKENS: usize = 128;
@@ -280,7 +344,7 @@ pub fn propose_with(turns: &[&str], ignore: &dyn Fn(&str) -> bool) -> Result<Sce
     if !(4..=MAX_TURNS).contains(&turns.len())
         || turns
             .iter()
-            .any(|turn| turn.chars().count() > MAX_TURN_SCALARS)
+            .any(|turn| turn.chars().count() > MAX_TURN_SCALARS || unsupported_literal(turn))
     {
         return Err(Gap::Unsupported);
     }
@@ -342,6 +406,7 @@ pub fn propose_with(turns: &[&str], ignore: &dyn Fn(&str) -> bool) -> Result<Sce
                     .enumerate()
                     .filter_map(|(index, token)| {
                         (token.titlecase
+                            && (filter.owner_ok)(token.span, &token.key)
                             && !rate_keys.contains(&token.key.as_str())
                             && unique(assignment, &token.key) == Some(index))
                         .then_some(index)
@@ -460,6 +525,9 @@ pub fn propose_with(turns: &[&str], ignore: &dyn Fn(&str) -> bool) -> Result<Sce
                             });
                             let first_missing = match known {
                                 [true, false] => labels[1],
+                                [false, false] if filter.targeted => {
+                                    labels[usize::from(target_mentions[1].is_some())]
+                                }
                                 [false, true] | [false, false] => labels[0],
                                 [true, true] => continue,
                             };
@@ -486,6 +554,7 @@ pub fn propose_with(turns: &[&str], ignore: &dyn Fn(&str) -> bool) -> Result<Sce
         }
     }
 
+    proposed.extend(candidates.iter().map(|candidate| candidate.scene.clone()));
     let mut maximal = candidates.iter().filter(|candidate| {
         !candidates.iter().any(|other| {
             candidate.frame == other.frame && other.support.dominates(candidate.support)
@@ -527,6 +596,24 @@ mod tests {
 
     fn words<'a>(spans: [Span; 2], turns: &'a [&str]) -> [&'a str; 2] {
         spans.map(|span| span.text(turns).unwrap())
+    }
+
+    #[test]
+    fn unsupported_numbers_cannot_become_a_positive_quantity() {
+        for n in [
+            "-6", "- 6", "−6", "+6", "²", ".6", "2.6", "6%", "6/7", "1,006", "6e1", "6₀", "6 %",
+            "＋6", "＋ 6", "6 ‰", "6 .5", "6 / 2", "6.2",
+        ] {
+            let observation = format!("Amber holds {n} crates and violet holds 9 crates.");
+            let turns = [
+                "3 crates yield 12 cups.",
+                &observation,
+                "Alice has amber and Bob has violet.",
+                "How many cups for Alice?",
+            ];
+            assert_eq!(propose(&turns), Err(Gap::Unsupported), "{n}");
+        }
+        assert!(!unsupported_literal("3 crates, 12 cups. 6 crates."));
     }
 
     #[test]

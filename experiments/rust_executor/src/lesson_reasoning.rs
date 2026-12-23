@@ -247,12 +247,28 @@ fn evaluate(
 pub type Review = adjudication::Review<Map, Span, Answer>;
 
 pub fn answer(scene: &Scene, turns: &[&str], pool: &Pool, budget: usize) -> Review {
-    adjudication::decide(
+    adjudication::bounded_with_evidence(
         &pool.readings,
         &pool.plans,
-        budget,
+        adjudication::Limits {
+            proposals: 64,
+            nodes: 256,
+            requests: budget,
+        },
         |plan| evaluate(scene, turns, &pool.links, plan),
         |at, b| inspect(at, b, pool.links[at].1),
+        |binding, revision| {
+            let mut cited = revision.evidence.clone();
+            cited.sort();
+            cited.len() == 4
+                && cited.windows(2).all(|p| p[0] != p[1])
+                && cited.iter().all(|s| address(*s, turns).is_some())
+                && binding.alternatives.iter().all(|h| {
+                    let mut original = h.citations.clone();
+                    original.sort();
+                    original == cited
+                })
+        },
     )
 }
 

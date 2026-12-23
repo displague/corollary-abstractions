@@ -102,6 +102,96 @@ fn equivalent_conditional_answers_need_no_reconsideration() {
 }
 
 #[test]
+fn only_the_later_binding_can_change_the_conditional_answer() {
+    let bindings = [binding(&[1, 2]), binding(&[5, 6])];
+    let branches = [
+        branch(&[(0, 1), (1, 5)]),
+        branch(&[(1, 6), (0, 1)]),
+        branch(&[(1, 5), (0, 2)]),
+        branch(&[(0, 2), (1, 6)]),
+    ];
+    let review = decide(
+        &bindings,
+        &branches,
+        1,
+        |b| Ok(b.inputs.iter().find(|(at, _)| *at == 1).unwrap().1),
+        |at, _| {
+            assert_eq!(at, 1);
+            Some(revision(at, &[6]))
+        },
+    );
+    assert_eq!(review.stop, Stop::Equivalent);
+    assert_eq!(review.accepted, Some(6));
+    assert_eq!(review.excluded, vec![(0, 1), (2, 1)]);
+    assert_eq!(review.surviving, vec![1, 3]);
+    assert_eq!(review.evaluations, 6);
+}
+
+#[test]
+fn interaction_can_make_both_bindings_consequential() {
+    let bindings = [binding(&[0, 1]), binding(&[0, 1])];
+    let branches = [
+        branch(&[(0, 0), (1, 0)]),
+        branch(&[(0, 0), (1, 1)]),
+        branch(&[(0, 1), (1, 0)]),
+        branch(&[(0, 1), (1, 1)]),
+    ];
+    let mut requests = vec![];
+    let review = decide(
+        &bindings,
+        &branches,
+        2,
+        |b| Ok(b.inputs[0].1 ^ b.inputs[1].1),
+        |at, _| {
+            requests.push(at);
+            Some(revision(at, &[1]))
+        },
+    );
+    assert_eq!(requests, vec![0, 1]);
+    assert_eq!(review.accepted, Some(0));
+    assert_eq!(review.evaluations, 7);
+}
+
+#[test]
+fn an_earlier_binding_with_no_effect_on_a_failed_check_is_not_disputed() {
+    let bindings = [binding(&[1, 2]), binding(&[5, 6])];
+    let branches = [
+        branch(&[(0, 1), (1, 5)]),
+        branch(&[(0, 1), (1, 6)]),
+        branch(&[(0, 2), (1, 5)]),
+        branch(&[(0, 2), (1, 6)]),
+    ];
+    let review = decide(
+        &bindings,
+        &branches,
+        1,
+        |b| {
+            if b.inputs[1].1 == 5 { Err(1) } else { Ok(6) }
+        },
+        |at, _| {
+            assert_eq!(at, 1);
+            Some(revision(at, &[6]))
+        },
+    );
+    assert_eq!(review.accepted, Some(6));
+    assert_eq!(
+        review.failed_checks,
+        vec![
+            FailedCheck {
+                branch: 0,
+                evaluation: 1,
+                binding: 1
+            },
+            FailedCheck {
+                branch: 2,
+                evaluation: 3,
+                binding: 1
+            },
+        ]
+    );
+}
+
+#[test]
 fn distinct_answers_stop_at_the_budget() {
     let bindings = [binding(&[1, 2])];
     let branches = [branch(&[(0, 1)]), branch(&[(0, 2)])];
@@ -135,6 +225,8 @@ fn repeated_state_stops_even_with_remaining_budget() {
     assert_eq!(review.dispute, Some(0));
     assert_eq!(review.requests, 1);
     assert_eq!(review.revisions.len(), 1);
+    assert_eq!(review.pending, vec![]);
+    assert_eq!(review.surviving, vec![0, 1]);
 }
 
 #[test]
@@ -303,6 +395,71 @@ fn invalid_branches_are_rejected_before_execution() {
 }
 
 #[test]
+fn complete_marginals_or_duplicate_joint_rows_cannot_certify_missing_combinations() {
+    let bindings = [binding(&[1, 2]), binding(&[3, 4])];
+    let diagonal = [branch(&[(0, 1), (1, 3)]), branch(&[(0, 2), (1, 4)])];
+    assert_invalid_input(&bindings, &diagonal);
+    let repeated_diagonal = [
+        diagonal[0].clone(),
+        diagonal[1].clone(),
+        branch(&[(1, 3), (0, 1)]),
+        diagonal[1].clone(),
+    ];
+    assert_invalid_input(&bindings, &repeated_diagonal);
+}
+
+#[test]
+fn an_unrepresentable_joint_product_is_rejected_without_execution() {
+    let count = usize::BITS as usize;
+    let bindings = vec![binding(&[1, 2]); count];
+    let branches = [
+        Branch {
+            inputs: (0..count).map(|at| (at, 1)).collect(),
+        },
+        Branch {
+            inputs: (0..count).map(|at| (at, 2)).collect(),
+        },
+    ];
+    let review: Review<i32, &str, i32> = bounded(
+        &bindings,
+        &branches,
+        Limits {
+            proposals: count * 2,
+            nodes: 2,
+            requests: 1,
+        },
+        |_| panic!("the joint product is incomplete"),
+        |_, _| panic!("validate before seeking evidence"),
+    );
+    assert_eq!(review.stop, Stop::Invalid);
+    assert_eq!(review.evaluations, 0);
+    assert_eq!(review.pending, vec![0, 1]);
+}
+
+#[test]
+fn distinct_dependency_scopes_need_no_cross_scope_product() {
+    let bindings = [binding(&[1, 2]), binding(&[3, 4])];
+    let branches = [
+        branch(&[(0, 1)]),
+        branch(&[(0, 2)]),
+        branch(&[(1, 3)]),
+        branch(&[(1, 4)]),
+    ];
+    let equivalent = decide(&bindings, &branches, 1, |_| Ok(5), |_, _| panic!());
+    assert_eq!(equivalent.accepted, Some(5));
+    let ambiguous = decide(
+        &bindings,
+        &branches,
+        1,
+        |b| Ok(b.inputs[0].0),
+        |_, _| panic!("no demonstrated effect from varying a binding"),
+    );
+    assert_eq!(ambiguous.stop, Stop::NoEvidence);
+    assert_eq!(ambiguous.accepted, None);
+    assert_eq!(ambiguous.dispute, None);
+}
+
+#[test]
 fn invalid_revision_cannot_target_a_different_binding_or_invent_an_alternative() {
     let bindings = [binding(&[1, 2])];
     let branches = [branch(&[(0, 1)]), branch(&[(0, 2)])];
@@ -324,6 +481,47 @@ fn invalid_revision_cannot_target_a_different_binding_or_invent_an_alternative()
 }
 
 #[test]
+fn source_validation_can_reject_irrelevant_evidence_before_excluding_a_branch() {
+    let bindings = [binding(&[1, 2])];
+    let branches = [branch(&[(0, 1)]), branch(&[(0, 2)])];
+    for (address, accepted) in [("other source", None), ("source", Some(1))] {
+        let review = bounded_with_evidence(
+            &bindings,
+            &branches,
+            Limits {
+                proposals: 2,
+                nodes: 3,
+                requests: 1,
+            },
+            |b| Ok(b.inputs[0].1),
+            |at, _| {
+                let mut check = revision(at, &[1]);
+                check.evidence = vec![address];
+                Some(check)
+            },
+            |binding, check| {
+                check.evidence.iter().all(|address| {
+                    binding
+                        .alternatives
+                        .iter()
+                        .any(|h| h.citations.contains(address))
+                })
+            },
+        );
+        assert_eq!(review.accepted, accepted);
+        if accepted.is_none() {
+            assert_eq!(review.stop, Stop::Invalid);
+            assert!(review.excluded.is_empty());
+            assert!(review.revisions.is_empty());
+            assert_eq!(review.surviving, vec![0, 1]);
+        } else {
+            assert_eq!(review.stop, Stop::Equivalent);
+            assert_eq!(review.excluded, vec![(1, 1)]);
+        }
+    }
+}
+
+#[test]
 fn an_execution_failure_must_point_to_a_declared_dependency() {
     let bindings = [binding(&[1])];
     let branches = [branch(&[(0, 1)])];
@@ -337,6 +535,14 @@ fn an_execution_failure_must_point_to_a_declared_dependency() {
     assert_eq!(review.stop, Stop::Invalid);
     assert_eq!(review.accepted, None);
     assert_eq!(review.requests, 0);
+    assert_eq!(
+        review.failed_checks,
+        vec![FailedCheck {
+            branch: 0,
+            evaluation: 1,
+            binding: 1
+        }]
+    );
 }
 
 #[test]
@@ -404,4 +610,67 @@ fn unexpanded_sibling_remains_pending_and_cannot_certify_the_first() {
     assert_eq!(r.surviving, vec![1]);
     assert_eq!(r.excluded, vec![(0, 1)]);
     assert!(r.pending.is_empty());
+}
+
+#[test]
+fn replay_budget_keeps_unaffected_cached_checks_separate_from_pending_and_excluded() {
+    let bindings = [binding(&[1, 2]), binding(&[5])];
+    let branches = [branch(&[(0, 1)]), branch(&[(0, 2)]), branch(&[(1, 5)])];
+    let review = bounded(
+        &bindings,
+        &branches,
+        Limits {
+            proposals: 3,
+            nodes: 3,
+            requests: 1,
+        },
+        |b| Ok(if b.inputs[0].1 == 2 { 22 } else { 11 }),
+        |at, _| Some(revision(at, &[1])),
+    );
+    assert_eq!(review.stop, Stop::Budget);
+    assert_eq!(review.evaluations, 3);
+    assert_eq!(review.pending, vec![0]);
+    assert_eq!(review.excluded, vec![(1, 1)]);
+    assert_eq!(review.surviving, vec![2]);
+    assert_eq!(review.dispute, None);
+    assert!(review.accepted.is_none());
+}
+
+#[test]
+fn cached_failures_are_logged_once_and_remain_live() {
+    let bindings = [binding(&[1, 2]), binding(&[5])];
+    let branches = [branch(&[(0, 1)]), branch(&[(0, 2)]), branch(&[(1, 5)])];
+    let review = decide(
+        &bindings,
+        &branches,
+        2,
+        |b| {
+            if b.inputs[0].0 == 1 {
+                Err(1)
+            } else {
+                Ok(b.inputs[0].1)
+            }
+        },
+        |at, _| {
+            if at == 0 {
+                Some(revision(at, &[1]))
+            } else {
+                None
+            }
+        },
+    );
+    assert_eq!(review.stop, Stop::NoEvidence);
+    assert_eq!(review.dispute, Some(1));
+    assert_eq!(
+        review.failed_checks,
+        vec![FailedCheck {
+            branch: 2,
+            evaluation: 3,
+            binding: 1
+        }]
+    );
+    assert_eq!(review.surviving, vec![0, 2]);
+    assert_eq!(review.excluded, vec![(1, 1)]);
+    assert_eq!(review.evaluations, 4);
+    assert!(review.pending.is_empty());
 }

@@ -3667,3 +3667,8 @@ With sorted occurrences and absolute distances, monotone alignment always minimi
 
 Ten wrong answers survived six-way agreement on 174 public language rows. More related votes cannot establish a premise. The masked proposals have to be examined earlier.
 [Evidence](adr/0169-historical-agreement.md)
+
+### A proper noun score is a proposal (ADR 0171)
+
+One turn containing a sentence-initial pronoun and two other capitalized words accounted for 20 answers recovered by both neural filtering and token length. The eight open situations cannot establish a neural improvement.
+[Evidence](adr/0171-early-evidence.md)

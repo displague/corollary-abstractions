@@ -8091,3 +8091,8 @@ Both got 140/160 on open lessons with no extra numbers. A separate reviewer acce
 
 The six-way retrospective ceiling reached 1,037 hits. On the same inputs 429 of 1,299 agreements including singletons were wrong. Reconsidering with no new evidence changed zero.
 [Evidence](../docs/adr/0169-historical-agreement.md)
+
+### A useful tie-break and a simpler rival (ADR 0171)
+
+Hard neural name filtering lost 60 correct answers and gained 20. As a tie-break it gained all 20 without loss. Length alone also did so. All arms missed all ten answerable split-quantity questions.
+[Evidence](../docs/adr/0171-early-evidence.md)

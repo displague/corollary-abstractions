@@ -6270,3 +6270,8 @@ Open. Check signed quantities, lexical opposition, non-assertions and swapped li
 
 Open. Keep the scope quorum as a proposer and preserve the ordered request suppression. Replay early plans, typed refusals and operation addresses on fresh contrasts before attempting an activation. Keep open quorum withheld.
 [Evidence](adr/0169-historical-agreement.md)
+
+### Preserve mixed quantities across turns (ADR 0171)
+
+Open. The independently sealed 12-history layout challenge gave ten misses and two unresolved cases. Check implicit unit rates, separate observations and owners with equal totals. Track which lot an owner holds even after a later edit changes one quantity.
+[Evidence](adr/0171-early-evidence.md)
