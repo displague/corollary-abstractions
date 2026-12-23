@@ -1,0 +1,214 @@
+{
+  "methods": {
+    "accept": {
+      "explicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+        "replies": [
+          "I read 18 as the maximum."
+        ],
+        "spoken": "I have conflicting values for the limit. Which one should I use?",
+        "value": "conflict"
+      },
+      "handled": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "54"
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "implicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "I read 18 as the current count."
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "plain": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "reset": {
+        "after": 0,
+        "before": 2,
+        "explanation": "I don't have a calculation or source for that turn.",
+        "replies": [
+          "I've cleared this chat, including your details and our examples."
+        ],
+        "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "value": null
+      }
+    },
+    "agree": {
+      "explicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+        "replies": [
+          "I read 18 as the maximum."
+        ],
+        "spoken": "I have conflicting values for the limit. Which one should I use?",
+        "value": "conflict"
+      },
+      "handled": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "54"
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "implicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "plain": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "reset": {
+        "after": 0,
+        "before": 2,
+        "explanation": "I don't have a calculation or source for that turn.",
+        "replies": [
+          "I've cleared this chat, including your details and our examples."
+        ],
+        "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "value": null
+      }
+    },
+    "panel": {
+      "explicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+        "replies": [
+          "I read 18 as the maximum."
+        ],
+        "spoken": "I have conflicting values for the limit. Which one should I use?",
+        "value": "conflict"
+      },
+      "handled": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "54"
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "implicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "plain": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "reset": {
+        "after": 0,
+        "before": 2,
+        "explanation": "I don't have a calculation or source for that turn.",
+        "replies": [
+          "I've cleared this chat, including your details and our examples."
+        ],
+        "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "value": null
+      }
+    },
+    "words": {
+      "explicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+        "replies": [
+          "I read 18 as the maximum."
+        ],
+        "spoken": "I have conflicting values for the limit. Which one should I use?",
+        "value": "conflict"
+      },
+      "handled": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "54"
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "implicit": {
+        "after": 3,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [
+          "I read 18 as the current count."
+        ],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "plain": {
+        "after": 2,
+        "before": 2,
+        "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+        "replies": [],
+        "spoken": "The limit is 12.",
+        "value": 12
+      },
+      "reset": {
+        "after": 0,
+        "before": 2,
+        "explanation": "I don't have a calculation or source for that turn.",
+        "replies": [
+          "I've cleared this chat, including your details and our examples."
+        ],
+        "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+        "value": null
+      }
+    }
+  },
+  "panel": {
+    "checked": 21,
+    "max_abs": 4.76837158203125e-06
+  },
+  "projections": 102,
+  "python": "3.13.12",
+  "retries": 0,
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "word": "31a4665ae3c113959613f317d1ed74f7ef8e41aa7ba254541b371339f1ef1b18"
+}

@@ -153,4 +153,8 @@ class Candidate:
                 self.last = render(row, verdict)
                 return self.last.text, self.last.basis
         self.lines = (*self.lines, row)[-7:]
+        return self.observed(row)
+
+    def observed(self, row):
+        """An experimental subclass may respond to a forwarded observation."""
         return None
