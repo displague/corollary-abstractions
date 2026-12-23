@@ -6292,3 +6292,9 @@ attachment alternatives. Resolve the repeated unit “box” by its
 actual role in the rate, and compare noun links on irrelevant digits.
 The current classifier is conditional on a count being present.
 Use independent action and factuality proposals before answering.
+
+[The ownership comparison](adr/0174-ownership-evidence.md)
+exposed a missing conversion path. Compare zero, one and two
+converted quantities on identical participant evidence. Retain
+the incorrect second owner “We” as a regression test. Recover
+the aliases before any replacement. Test action changes separately.

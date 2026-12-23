@@ -3688,3 +3688,10 @@ Retain the losses as explicit tests for earlier proposals.
 over distance across document folds. It disambiguated “3 sleeves
 of filters” but two occurrences of “box” still tied. Keep these
 results separate from ownership and authorization to answer.
+
+[An infinitive mistaken for an event](adr/0174-ownership-evidence.md).
+One “to” tagged as a verbal typo among 5,137 examples supplied
+spurious support for two planned actions. Requiring a majority
+removed that error. On 32 independently authored histories,
+the assumption that one amount already had the requested unit
+prevented every owner comparison.

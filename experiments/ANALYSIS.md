@@ -8120,3 +8120,11 @@ went from 14 for immediate to 20 for structure and 22 for
 lexical or ranked structure. See [the projections](results/attachment_study.json)
 and [the frozen weights](attachment_weights.json). No owner or
 answer credit.
+
+[Conditional ownership](../docs/adr/0174-ownership-evidence.md)
+gave 5/10 and 9/19 on opened examples with both sources
+correct, zero extras and no advantage over direct alignment
+given identical evidence. The two inquiry panels each got
+10/19 with one or two extras. All missed 28/28 answerable new
+histories before binding participants. Keep all source traces
+in the common runner and vary conversion topology next.

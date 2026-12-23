@@ -195,3 +195,9 @@ whole-session contender. Measure the unchanged assemblies too.
 linked 72/72 numbers on the 24 opened misses and recovered
 22/24 full unit links. Keep its ten checkpoints separate from
 the v0.29 cut. The next hurdle is binding actions and authority.
+
+[Ownership evidence](adr/0174-ownership-evidence.md) recovered
+nine of 19 on those opened cases but none of 28 on fresh ones.
+The graph silently required a direct amount. Let every amount
+find its own conversion path. Retain the more conservative
+decision, the earlier alias reader and both inquiry panels.
