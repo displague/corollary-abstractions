@@ -54,7 +54,7 @@ constructors. No comparison here grants deployment authority.
 | [Ordinary chat](../chat.py) | One offline front door. Same default, optional qualified native operations and explicit modes as 0.29. | No new lesson or report decisions in user sessions. |
 | [Local HTTP](../scripts/serve_chat.py) | Historical graph, conversation and protocol profiles. | Different engines from ordinary chat. No equivalence claim or native Ollama endpoint. |
 | [Rust v1](../experiments/rust_executor/src/v1.rs) | Prepare a two-owner lesson, inspect options, request evidence, verify conditional answers and enforce single-slot transitions in a library client. | Experimental. [Report search](adr/0182-report-frontier.md) needs supplied scope. No general parser, persistent memory or implicit write authority. |
-| [Cumulative runner](../evaluate.py) | The 22 assemblies, fixed [v0.28 contender](adr/0167-prior-contender.md), [six historical streams](adr/0169-historical-agreement.md), and separate studies through [two reports](adr/0180-source-pairs.md). | Studies supply different inputs. Their successes cannot be added to chat scores. |
+| [Cumulative runner](../evaluate.py) | The 22 assemblies, fixed [v0.28 contender](adr/0167-prior-contender.md), [six historical streams](adr/0169-historical-agreement.md), and separate studies through [report scope](adr/0183-source-scope.md). | Studies supply different inputs. Their successes cannot be added to chat scores. |
 | [Verification experiments](RELEASE-SHADOW.md) | [Native shapes](adr/0165-native-shapes.md), [guarded validation](adr/0170-guarded-validation.md) and [parallel staging](adr/0176-parallel-staging.md). | Shadow measurements only. Full discovery remains required. |
 
 [Lesson diagnosis](adr/0166-lesson-use.md) found zero of 160
@@ -167,6 +167,10 @@ the historical loader's identity check. Follow the
 [full setup](CHECKPOINTS-v0.29.0.md#replay-whole-conversations).
 Its separate `prior_contender.semantic_sha256` covers the four
 public tasks in their original order in either direction.
+For [report scope](adr/0183-source-scope.md) rebuild all release
+binaries, including `report_scope`. The three neural fits got 13/24
+fresh pairs right together and the linear control got 16. Neither
+can certify a report in the library or make a chat decision.
 The archived report needs none of these. No model is trained or
 downloaded by the runner. Do not use `--saved` as verification.
 

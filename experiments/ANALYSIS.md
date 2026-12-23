@@ -8215,3 +8215,13 @@ source order and scope first. Both gave 68 answers, 4 disputes,
 two-node budget resolved 208 versus 220 outcomes. Fixed inputs,
 explicit evidence and repeated resumptions isolate scheduling.
 This does not regrade the six needless questions from text.
+
+### Is one report authoritative? (ADR 0183)
+
+On [24 unseen record pairs](../docs/adr/0183-source-scope.md)
+the three-seed Rust reader got 13 right in both orders. Linear
+got 16, shuffled 11, nearest 9 and always asking 8. The two
+independent keys agreed on every case. Four previously needless
+questions disappeared on an opened panel, but two actual disputes
+would get an unjustified answer. No release, ordinary chat change
+or external LLM use. Both trials are in `evaluate.py`.

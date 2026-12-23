@@ -1,0 +1,11 @@
+method	total	correct	pairs_correct	swap_inconsistencies	answered_ab	correct_ab	wrong_ab	needless_c	warranted_c	missed_c	mean_brier	high_confidence	high_confidence_wrong	numeric_selection_errors	numeric_selection_total	warranted_selection_errors	warranted_selection_total
+ask	20	8	4	0	0	0	0	12	8	0	1.20000000	20	12	0	0	0	8
+first	20	6	0	10	20	6	14	0	0	8	1.40000000	20	14	6	12	8	8
+last	20	6	0	10	20	6	14	0	0	8	1.40000000	20	14	6	12	8	8
+linear	20	12	6	0	14	8	6	2	4	4	0.54182715	4	0	2	10	4	8
+nearest	20	6	3	0	16	4	12	2	2	6	1.40000000	20	14	6	10	6	8
+reader	20	12	6	0	14	8	6	2	4	4	0.50700793	6	2	2	10	4	8
+reader-11	20	14	7	0	12	8	4	2	6	2	0.44848670	14	4	2	10	2	8
+reader-23	20	12	6	0	14	8	6	2	4	4	0.59748211	8	4	2	10	4	8
+reader-47	20	12	6	0	14	8	6	2	4	4	0.54651994	8	2	2	10	4	8
+shuffled	20	8	4	0	16	6	10	2	2	6	0.68419464	0	0	4	10	6	8

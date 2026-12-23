@@ -337,6 +337,26 @@ def display(report):
     print("Use --json for coverage, turn changes, costs and controls.")
 
 
+def report_scope(saved):
+    """Pin the Rust study as a separate diagnostic. No inference from archived labels."""
+    import csv
+    root = HERE / "authority"
+    files = {p.name: p.read_text(encoding="utf8") for p in root.iterdir() if p.suffix in (".tsv", ".txt")}
+    digest = cases.suite.digest(files)
+    if digest != "f1e8ba029ec74159b31e4669224dd9054ef311c4b5cf26ddcc4f7bb0fb069f20":
+        raise ValueError("Changed source scope snapshot")
+    results = {}
+    for name, scores in (("fresh", "fresh-author-all"), ("opened", "opened")):
+        if not saved:
+            binary = HERE / "rust_executor/target/release" / ("report_scope.exe" if os.name == "nt" else "report_scope")
+            raw = subprocess.check_output([binary, "predict", root, root / f"{name}.tsv"], encoding="utf8", timeout=60)
+            if raw != files[f"{name}-predictions.tsv"]:
+                raise ValueError(f"Changed {name} report predictions")
+        rows = csv.DictReader(files[f"{scores}-scores.tsv"].splitlines(), delimiter="\t")
+        results[name] = {r["method"]: r for r in rows}
+    return dict(semantic_sha256=digest, evidence=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -356,31 +376,22 @@ def main():
         prior, history = historical_agreement.measure()
     report["historical_agreement"] = history
     report["prior_contender"] = prior
-    import lesson_replay
-    report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
-    import lesson_decisions
-    report["decisions"] = lesson_decisions.saved() if args.saved else lesson_decisions.measure(args.reverse)
-    import role_suggestions
-    report["early_roles"] = role_suggestions.saved() if args.saved else role_suggestions.measure()
-    import mixed_checks
-    report["split_measurements"] = mixed_checks.saved() if args.saved else mixed_checks.measure()
-    import attachment_evaluation
-    report["unit_heads"] = attachment_evaluation.saved() if args.saved else attachment_evaluation.measure()
-    import action_study
-    report["ownership_evidence"] = action_study.saved() if args.saved else action_study.measure()
-    import route_study
-    report["quantity_routes"] = route_study.run(report["ownership_evidence"], saved=args.saved)
-    import expression_study
-    report["unit_expressions"] = expression_study.run(
-        report["ownership_evidence"], report["quantity_routes"], saved=args.saved)
-    import claim_study
-    report["ownership_claims"] = claim_study.run(
-        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
-        saved=args.saved)
-    import report_pair_study
-    report["report_pairs"] = report_pair_study.run(
-        report["ownership_evidence"], report["quantity_routes"], report["unit_expressions"],
-        report["ownership_claims"], saved=args.saved)
+    import lesson_replay, lesson_decisions, role_suggestions, mixed_checks, attachment_evaluation
+    import action_study, route_study, expression_study, claim_study, report_pair_study
+    lessons = (("lessons", lesson_replay), ("decisions", lesson_decisions))
+    readers = (("early_roles", role_suggestions), ("split_measurements", mixed_checks),
+               ("unit_heads", attachment_evaluation), ("ownership_evidence", action_study))
+    extensions = (("quantity_routes", route_study), ("unit_expressions", expression_study),
+                  ("ownership_claims", claim_study), ("report_pairs", report_pair_study))
+    for key, study in lessons:
+        report[key] = study.saved() if args.saved else study.measure(args.reverse)
+    for key, study in readers:
+        report[key] = study.saved() if args.saved else study.measure()
+    inputs = [report["ownership_evidence"]]
+    for key, study in extensions:
+        report[key] = study.run(*inputs, saved=args.saved)
+        inputs.append(report[key])
+    report["report_scope"] = report_scope(args.saved)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -392,14 +403,9 @@ def main():
             print(f'{name:12} {tally(row[key]["language"])}')
         print(f'On {overlap["scored"]} jointly scored rows, errors changed '
               f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')
-        lesson_replay.display(report["lessons"])
-        lesson_decisions.display(report["decisions"])
-        historical_agreement.display(history)
-        role_suggestions.display(report["early_roles"])
-        mixed_checks.display(report["split_measurements"])
-        attachment_evaluation.display(report["unit_heads"])
-        action_study.display(report["ownership_evidence"])
-        route_study.display(report["quantity_routes"])
-        expression_study.display(report["unit_expressions"])
-        claim_study.display(report["ownership_claims"])
-        report_pair_study.display(report["report_pairs"])
+        for key, study in (*lessons, ("historical_agreement", historical_agreement), *readers, *extensions):
+            study.display(report[key])
+        print("\nScope on conflicting reports. Supplied boundaries, both orders correct. Outside chat.")
+        for name, methods in report["report_scope"]["evidence"].items():
+            count = int(methods["reader"]["total"]) // 2
+            print(name, *(f"{k} {methods[k]['pairs_correct']}/{count}" for k in ("reader", "linear", "nearest", "shuffled", "ask")))

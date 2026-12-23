@@ -86,3 +86,21 @@ The tree has 60 Rust files and 17,442 lines. Recount in 3.04 s
 returned the same five Python partitions as `c66635f`. No Python
 was added or removed. The new API is available for structured
 inputs only. No ordinary interface acquired a new capability.
+
+## Report interpretation cycle
+
+[ADR 0183](adr/0183-source-scope.md) added training, inference,
+a separate grader and receipt checks in Rust. At the staged
+implementation before documentation, the 2.899 s recount gave
+64 Rust paths / 18,255 lines. The Python partitions were runtime
+204 / 64,922, research 576 / 86,977, tests 461 / 97,172, tooling
+163 / 88,880 and exclusively archived 0. Total 1,404 / 337,951.
+CLI, HTTP and evaluation still reach 151, 57 and 402 Python paths.
+Net Python change **+6 lines**, no files. The existing evaluation
+dispatcher now checks predictions against a pinned dataset in
+both live and saved workflows, running inference only in live mode.
+Replace its dispatch and snapshot reading together when a Rust
+client reproduces all digests, comparison order and failure modes.
+No lost, retired or newly activated ordinary-chat capability.
+The [timings](adr/0183-source-scope.md#reproduction-and-cost)
+describe this offline experiment.

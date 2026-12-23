@@ -3760,3 +3760,12 @@ Checking both source statuses before evaluating quantities saved
 The small search can preserve equal-valued owner swaps and
 distinguish a budget stop from unavailable evidence. It relies
 on an external validator for report status.
+
+### Clarification costs differ even at similar accuracy (ADR 0183)
+
+With [two supplied reports](adr/0183-source-scope.md), the neural
+reader asked six unnecessary questions on 24 new problems. The
+linear reader asked just one but resolved four disputed cases
+without evidence against three for the neural one. Swapping
+entire reports tests position bias. It leaves who did what
+inside a report untested.

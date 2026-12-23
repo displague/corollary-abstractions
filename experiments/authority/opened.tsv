@@ -1,0 +1,20 @@
+The clerk says Mira has Aster and Tomas has Basil.	The porter puts Basil with Mira and Aster with Tomas.
+The clerk initially said Mira had Basil and Tomas had Aster.	The porter gives the final corrected account: Basil belongs to Tomas and Aster to Mira.
+The shipping sheet says Maple went to Inez and Harbor to Nolan.	The receiving sheet explicitly rules out the proposed swap of Inez to Harbor and Nolan to Maple.
+The steward has Zora down for Birch and Emil for Pine.	The dock record puts Pine with Zora and Birch with Emil.
+The steward has Zora down for Pine and Emil for Birch.	The dock record supersedes that entry: Zora has Birch and Emil has Pine.
+The distributor says Rafi took Clover while Greta took Willow.	The intake worker denies the colleague’s suggestion that Greta took Clover and Rafi took Willow.
+An allocation list shows Oak beside Dara and Linden beside Omar.	A collection list has Dara next to Linden and Omar next to Oak.
+An allocation list shows Linden beside Dara and Oak beside Omar, but that is a proposed arrangement.	A collection list confirms who actually took them: Dara has Oak and Omar has Linden.
+The transfer register puts Nadia with Copper and Otis with Juniper.	The staff log assigns Juniper to Nadia and Copper to Otis.
+The transfer register puts Nadia with Copper and Otis with Juniper.	The staff log rules out Nadia having Juniper and Otis having Copper.
+The porter puts Basil with Mira and Aster with Tomas.	The clerk says Mira has Aster and Tomas has Basil.
+The porter gives the final corrected account: Basil belongs to Tomas and Aster to Mira.	The clerk initially said Mira had Basil and Tomas had Aster.
+The receiving sheet explicitly rules out the proposed swap of Inez to Harbor and Nolan to Maple.	The shipping sheet says Maple went to Inez and Harbor to Nolan.
+The dock record puts Pine with Zora and Birch with Emil.	The steward has Zora down for Birch and Emil for Pine.
+The dock record supersedes that entry: Zora has Birch and Emil has Pine.	The steward has Zora down for Pine and Emil for Birch.
+The intake worker denies the colleague’s suggestion that Greta took Clover and Rafi took Willow.	The distributor says Rafi took Clover while Greta took Willow.
+A collection list has Dara next to Linden and Omar next to Oak.	An allocation list shows Oak beside Dara and Linden beside Omar.
+A collection list confirms who actually took them: Dara has Oak and Omar has Linden.	An allocation list shows Linden beside Dara and Oak beside Omar, but that is a proposed arrangement.
+The staff log assigns Juniper to Nadia and Copper to Otis.	The transfer register puts Nadia with Copper and Otis with Juniper.
+The staff log rules out Nadia having Juniper and Otis having Copper.	The transfer register puts Nadia with Copper and Otis with Juniper.

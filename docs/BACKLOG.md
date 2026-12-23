@@ -6363,6 +6363,9 @@ hypotheses preserves live contributions from all six contenders.
 
 [Search](adr/0182-report-frontier.md) can now preserve a rival,
 ask when two live assignments differ and resume on a validated
-withdrawal. The English reader still lacks this scope evidence.
-Freeze a text-only trial, reversal controls and a second author.
-Keep scheduling and the introduction of new evidence separate.
+withdrawal. The [frozen English trial](adr/0183-source-scope.md)
+is complete. The linear comparison was more often right, but it
+missed four of eight genuine disputes. Protect the two-reader
+keys. Check owner swaps, date changes and order collisions.
+Compare priorities over the same proposals and evidence budget.
+Only an actual verified source can settle a pending branch.

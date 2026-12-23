@@ -256,3 +256,10 @@ typed dispute. Checking scope first used 136 calculations versus
 clarification. A change in assignment alone flagged 144. Learn
 which report is live from independent evidence before allowing
 the experiment to interrupt a real conversation.
+
+**English probe complete, use withheld.** [ADR 0183](adr/0183-source-scope.md)
+resolved four of six needless questions on the opened cases but
+silently picked a side in two genuine disputes. With supplied
+boundaries the neural reader got 13/24 fresh pairs and the linear
+comparison 16. Test which evidence to look for first without
+letting a priority score establish a fact.
