@@ -11,6 +11,18 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Matching a question can preserve a false premise
+
+[Which message contains the numbers?](adr/0137-observations.md)
+Token overlap found all 22 supported sources across 32 new
+conversations. It also used a question about 17 regular and 25
+student passes as evidence that 42 had sold. The paired reader
+made the same mistake and one other unsupported claim. Hiding
+repeated digits from arithmetic after ranking recovered one
+postcard order on opened material. The other order was intercepted
+by a request to clarify a correction. Earlier replies therefore
+affect what reaches the reader even when their text is excluded.
+
 ## December 23, 2026 UTC — A reply can erase a source
 
 [Identical first replies](adr/0136-event-roles.md) with different

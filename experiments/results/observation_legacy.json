@@ -1,0 +1,5898 @@
+{
+  "fits": "b31f106fe37e4458224d0bf4256bc38d8e80e7687a02cce4baf052f3769ee4aa",
+  "opened": {
+    "both": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 2.0328,
+            "median_ms": 1.0096,
+            "p95_ms": 2.071,
+            "requests": 24,
+            "seconds": 0.03268
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0742,
+            "median_ms": 0.0497,
+            "p95_ms": 0.1252,
+            "requests": 24,
+            "seconds": 0.00142
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??????????-????????????",
+          "coverage": 2,
+          "decisions": {
+            "ambiguous": 4,
+            "lemma": 3,
+            "other action": 3,
+            "other person": 3,
+            "regular": 2
+          },
+          "digest": "b0811be93207d23ce1e389bf2855bab0440589f8384bc3fa318fe8b3045115fb",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [
+            1
+          ],
+          "pairs": [
+            1
+          ],
+          "right": 1,
+          "sources": [
+            1
+          ],
+          "timing": {
+            "first_ms": 26.0505,
+            "median_ms": 1.2436,
+            "p95_ms": 2.4287,
+            "requests": 24,
+            "seconds": 0.05968
+          },
+          "unscored": 12,
+          "unsupported": [],
+          "wrong": 1
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.8986,
+            "median_ms": 1.1316,
+            "p95_ms": 2.4524,
+            "requests": 24,
+            "seconds": 0.03195
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0696,
+            "median_ms": 0.0607,
+            "p95_ms": 0.0674,
+            "requests": 24,
+            "seconds": 0.00147
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "???????????????+??-?????",
+          "coverage": 2,
+          "decisions": {
+            "ambiguous": 6,
+            "lemma": 3,
+            "other action": 4,
+            "regular": 1
+          },
+          "digest": "77335fee75455e4d0bdd941d4c00301771a7d9fccad2de088e8442ea69a756a7",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [
+            16
+          ],
+          "pairs": [
+            8
+          ],
+          "right": 1,
+          "sources": [
+            16
+          ],
+          "timing": {
+            "first_ms": 1.1139,
+            "median_ms": 1.3791,
+            "p95_ms": 2.7858,
+            "requests": 24,
+            "seconds": 0.03195
+          },
+          "unscored": 12,
+          "unsupported": [],
+          "wrong": 1
+        }
+      }
+    },
+    "frozen": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.2656,
+            "median_ms": 0.6599,
+            "p95_ms": 2.6198,
+            "requests": 40,
+            "seconds": 0.03682
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0541,
+            "median_ms": 0.0476,
+            "p95_ms": 0.0797,
+            "requests": 40,
+            "seconds": 0.0021
+          }
+        },
+        "split": {
+          "digest": "49059aa5a0a598d020b8e821f96e22b27c4e26b52e803d0ea4430212fcee1b3f",
+          "evidence": "....++++++..++.+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 16,
+            "program": 3,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++????????",
+            "pairs": 5,
+            "right": 13,
+            "unscored": 14,
+            "unsupported": [
+              23
+            ],
+            "wrong": 5
+          },
+          "supported": 12,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.4666,
+            "median_ms": 0.757,
+            "p95_ms": 2.834,
+            "requests": 40,
+            "seconds": 0.04016
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 2.6159,
+            "median_ms": 1.1889,
+            "p95_ms": 3.6062,
+            "requests": 24,
+            "seconds": 0.04401
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0588,
+            "median_ms": 0.0498,
+            "p95_ms": 0.0893,
+            "requests": 24,
+            "seconds": 0.00131
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+-????????--??????????+-",
+          "coverage": 6,
+          "decisions": {},
+          "digest": "908ffe65d52deef73baab52db06be618ef22094384de0b109df39273c745b285",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 2,
+          "sources": [
+            1,
+            23
+          ],
+          "timing": {
+            "first_ms": 26.4018,
+            "median_ms": 1.1974,
+            "p95_ms": 4.306,
+            "requests": 24,
+            "seconds": 0.06908
+          },
+          "unscored": 10,
+          "unsupported": [
+            2,
+            11
+          ],
+          "wrong": 2
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.4384,
+            "median_ms": 0.3401,
+            "p95_ms": 0.6672,
+            "requests": 36,
+            "seconds": 0.01537
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0576,
+            "median_ms": 0.0473,
+            "p95_ms": 0.0514,
+            "requests": 36,
+            "seconds": 0.00171
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.6182,
+            "median_ms": 0.6127,
+            "p95_ms": 1.0155,
+            "requests": 36,
+            "seconds": 0.02431
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7614,
+            "median_ms": 0.9215,
+            "p95_ms": 2.5808,
+            "requests": 24,
+            "seconds": 0.0296
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0581,
+            "median_ms": 0.0486,
+            "p95_ms": 0.0527,
+            "requests": 24,
+            "seconds": 0.00116
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "????????--????-+??--??+-",
+          "coverage": 8,
+          "decisions": {},
+          "digest": "cfd429e8ad2170f7ab61d12e69c076246213965e430f65bb92a5d8e215f9b5ec",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 2,
+          "sources": [
+            16,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.0449,
+            "median_ms": 1.1499,
+            "p95_ms": 3.1751,
+            "requests": 24,
+            "seconds": 0.03818
+          },
+          "unscored": 9,
+          "unsupported": [
+            9,
+            15,
+            20
+          ],
+          "wrong": 3
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.7388,
+            "median_ms": 1.2108,
+            "p95_ms": 2.844,
+            "requests": 24,
+            "seconds": 0.04176
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0645,
+            "median_ms": 0.055,
+            "p95_ms": 0.1581,
+            "requests": 24,
+            "seconds": 0.00153
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+??????+-??--+++-+?++",
+          "coverage": 13,
+          "decisions": {},
+          "digest": "7920b51e153613467a1ee9fcc31a2507910cad53a6f7ee0eefe5a3f589f98454",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 1.8431,
+            "median_ms": 2.5279,
+            "p95_ms": 3.1385,
+            "requests": 24,
+            "seconds": 0.05012
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            12,
+            15
+          ],
+          "wrong": 2
+        }
+      }
+    },
+    "inventory": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.3448,
+            "median_ms": 1.1243,
+            "p95_ms": 2.4935,
+            "requests": 40,
+            "seconds": 0.04286
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0863,
+            "median_ms": 0.0666,
+            "p95_ms": 0.0856,
+            "requests": 40,
+            "seconds": 0.00291
+          }
+        },
+        "split": {
+          "digest": "2776ee27f43c71c7cc20dcedc7cb3cfedf9d17e3f35f0f0fc3104e2e3a65578c",
+          "evidence": "....++++++..++.+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 16,
+            "program": 1,
+            "unscored": 23
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++??++-+??-++-++????????",
+            "pairs": 5,
+            "right": 13,
+            "unscored": 15,
+            "unsupported": [],
+            "wrong": 4
+          },
+          "supported": 12,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.6193,
+            "median_ms": 0.9781,
+            "p95_ms": 2.6533,
+            "requests": 40,
+            "seconds": 0.04647
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6857,
+            "median_ms": 1.0008,
+            "p95_ms": 1.7166,
+            "requests": 24,
+            "seconds": 0.02851
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0568,
+            "median_ms": 0.0508,
+            "p95_ms": 0.054,
+            "requests": 24,
+            "seconds": 0.00123
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??++??++?--+??++???+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "795efdfaaf67de7a653b22312f9bd054979c25bf6224e8a8bd4334180a864a7c",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            9,
+            13,
+            16,
+            17,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 26.9584,
+            "median_ms": 1.706,
+            "p95_ms": 2.607,
+            "requests": 24,
+            "seconds": 0.06763
+          },
+          "unscored": 1,
+          "unsupported": [
+            11
+          ],
+          "wrong": 3
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5932,
+            "median_ms": 0.3797,
+            "p95_ms": 0.7904,
+            "requests": 36,
+            "seconds": 0.0178
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0733,
+            "median_ms": 0.0633,
+            "p95_ms": 0.0796,
+            "requests": 36,
+            "seconds": 0.00232
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.8013,
+            "median_ms": 0.6611,
+            "p95_ms": 1.06,
+            "requests": 36,
+            "seconds": 0.02626
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7463,
+            "median_ms": 0.9208,
+            "p95_ms": 1.6875,
+            "requests": 24,
+            "seconds": 0.0241
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0591,
+            "median_ms": 0.0515,
+            "p95_ms": 0.0741,
+            "requests": 24,
+            "seconds": 0.00137
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++??+??+??+?++??-+-",
+          "coverage": 12,
+          "decisions": {},
+          "digest": "b555845173c8981f737ce234ca4626988d86869f5bf01ca469b707d5d7c77e1c",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            10,
+            13,
+            16,
+            18,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6582,
+            "median_ms": 1.574,
+            "p95_ms": 2.294,
+            "requests": 24,
+            "seconds": 0.03902
+          },
+          "unscored": 2,
+          "unsupported": [],
+          "wrong": 2
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.7067,
+            "median_ms": 1.2359,
+            "p95_ms": 2.0162,
+            "requests": 24,
+            "seconds": 0.03161
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0614,
+            "median_ms": 0.0553,
+            "p95_ms": 0.1489,
+            "requests": 24,
+            "seconds": 0.00152
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+????????????+++-+???",
+          "coverage": 7,
+          "decisions": {},
+          "digest": "4156c40bfb013bf8f5882da55dda0dd3b75ecb9c5bdadc0502af689f428c1d64",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9
+          ],
+          "right": 5,
+          "sources": [
+            4,
+            17,
+            18,
+            19,
+            21
+          ],
+          "timing": {
+            "first_ms": 1.8629,
+            "median_ms": 2.3402,
+            "p95_ms": 3.3726,
+            "requests": 24,
+            "seconds": 0.05318
+          },
+          "unscored": 10,
+          "unsupported": [
+            3
+          ],
+          "wrong": 1
+        }
+      }
+    },
+    "linked": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.2656,
+            "median_ms": 0.874,
+            "p95_ms": 2.2024,
+            "requests": 40,
+            "seconds": 0.03496
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0764,
+            "median_ms": 0.0648,
+            "p95_ms": 0.0869,
+            "requests": 40,
+            "seconds": 0.00286
+          }
+        },
+        "split": {
+          "digest": "6815a8ff4167e26be14b28ab0354270795128c37587c3faeacf039af9565c85a",
+          "evidence": "......++++.....+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 10,
+            "program": 1,
+            "unscored": 29
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-???++++????-+????+-++????????",
+            "pairs": 3,
+            "right": 8,
+            "unscored": 21,
+            "unsupported": [],
+            "wrong": 3
+          },
+          "supported": 8,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5212,
+            "median_ms": 0.8138,
+            "p95_ms": 1.5965,
+            "requests": 40,
+            "seconds": 0.03826
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.688,
+            "median_ms": 1.0123,
+            "p95_ms": 1.7296,
+            "requests": 24,
+            "seconds": 0.02868
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0586,
+            "median_ms": 0.0646,
+            "p95_ms": 0.1738,
+            "requests": 24,
+            "seconds": 0.00202
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??++??++?--+??++???+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "795efdfaaf67de7a653b22312f9bd054979c25bf6224e8a8bd4334180a864a7c",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            9,
+            13,
+            16,
+            17,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 31.1102,
+            "median_ms": 1.8219,
+            "p95_ms": 2.7808,
+            "requests": 24,
+            "seconds": 0.07467
+          },
+          "unscored": 1,
+          "unsupported": [
+            11
+          ],
+          "wrong": 3
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.4242,
+            "median_ms": 0.4135,
+            "p95_ms": 0.6935,
+            "requests": 36,
+            "seconds": 0.01643
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.079,
+            "median_ms": 0.0642,
+            "p95_ms": 0.0721,
+            "requests": 36,
+            "seconds": 0.00235
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.7613,
+            "median_ms": 0.6369,
+            "p95_ms": 1.0282,
+            "requests": 36,
+            "seconds": 0.0236
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.9653,
+            "median_ms": 1.1472,
+            "p95_ms": 2.1279,
+            "requests": 24,
+            "seconds": 0.03061
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0758,
+            "median_ms": 0.0648,
+            "p95_ms": 0.1474,
+            "requests": 24,
+            "seconds": 0.00181
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++??+??+??+?++??-+-",
+          "coverage": 12,
+          "decisions": {},
+          "digest": "b555845173c8981f737ce234ca4626988d86869f5bf01ca469b707d5d7c77e1c",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            10,
+            13,
+            16,
+            18,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.8101,
+            "median_ms": 1.5694,
+            "p95_ms": 2.3774,
+            "requests": 24,
+            "seconds": 0.04001
+          },
+          "unscored": 2,
+          "unsupported": [],
+          "wrong": 2
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.8672,
+            "median_ms": 1.5712,
+            "p95_ms": 2.6832,
+            "requests": 24,
+            "seconds": 0.04048
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0949,
+            "median_ms": 0.0745,
+            "p95_ms": 0.2223,
+            "requests": 24,
+            "seconds": 0.00213
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+????????????+++-+???",
+          "coverage": 7,
+          "decisions": {},
+          "digest": "4156c40bfb013bf8f5882da55dda0dd3b75ecb9c5bdadc0502af689f428c1d64",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9
+          ],
+          "right": 5,
+          "sources": [
+            4,
+            17,
+            18,
+            19,
+            21
+          ],
+          "timing": {
+            "first_ms": 1.873,
+            "median_ms": 1.7447,
+            "p95_ms": 2.4957,
+            "requests": 24,
+            "seconds": 0.04518
+          },
+          "unscored": 10,
+          "unsupported": [
+            3
+          ],
+          "wrong": 1
+        }
+      }
+    },
+    "linked-17": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6973,
+            "median_ms": 1.267,
+            "p95_ms": 2.0317,
+            "requests": 24,
+            "seconds": 0.03304
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0586,
+            "median_ms": 0.0516,
+            "p95_ms": 0.059,
+            "requests": 24,
+            "seconds": 0.00126
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??++?-+-?--+??+????+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "a53cf74ee39799d9947210dccd9ae4b6f244ed0c56e4ac731c396cb8983cd528",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            7,
+            8
+          ],
+          "right": 8,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            13,
+            16,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 25.4456,
+            "median_ms": 1.1944,
+            "p95_ms": 2.634,
+            "requests": 24,
+            "seconds": 0.05903
+          },
+          "unscored": 2,
+          "unsupported": [
+            7,
+            11
+          ],
+          "wrong": 4
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7402,
+            "median_ms": 0.9355,
+            "p95_ms": 1.6955,
+            "requests": 24,
+            "seconds": 0.02415
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0603,
+            "median_ms": 0.0512,
+            "p95_ms": 0.0557,
+            "requests": 24,
+            "seconds": 0.00123
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++?????+????++??-+-",
+          "coverage": 10,
+          "decisions": {},
+          "digest": "66546a39fa75d9736e0da9a4814ee4c2571afefc22c3d4f8b4cd859a96279aab",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            9,
+            10
+          ],
+          "right": 8,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            13,
+            18,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.3605,
+            "median_ms": 1.2895,
+            "p95_ms": 1.8719,
+            "requests": 24,
+            "seconds": 0.03164
+          },
+          "unscored": 4,
+          "unsupported": [],
+          "wrong": 2
+        }
+      }
+    },
+    "linked-29": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6912,
+            "median_ms": 1.0162,
+            "p95_ms": 1.7007,
+            "requests": 24,
+            "seconds": 0.02855
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0579,
+            "median_ms": 0.0513,
+            "p95_ms": 0.0554,
+            "requests": 24,
+            "seconds": 0.00125
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??-??-++?--???++???-++-",
+          "coverage": 13,
+          "decisions": {},
+          "digest": "e64403cdf44f78323d4d932b575300c6cac72c71ecf1ebd9325b073d7c28b50d",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            5,
+            8,
+            9
+          ],
+          "right": 7,
+          "sources": [
+            1,
+            8,
+            9,
+            16,
+            17,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 24.3465,
+            "median_ms": 1.156,
+            "p95_ms": 2.6124,
+            "requests": 24,
+            "seconds": 0.05745
+          },
+          "unscored": 3,
+          "unsupported": [
+            7,
+            11
+          ],
+          "wrong": 4
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7469,
+            "median_ms": 0.9225,
+            "p95_ms": 1.8381,
+            "requests": 24,
+            "seconds": 0.0255
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.1045,
+            "median_ms": 0.0604,
+            "p95_ms": 0.0909,
+            "requests": 24,
+            "seconds": 0.00155
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++??++?+??+?++?+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "953e61bdee83af15fcd53459efa97f1535d4a692704ffd9b54f9c68702dc2d03",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "right": 12,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            10,
+            11,
+            13,
+            16,
+            18,
+            19,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.437,
+            "median_ms": 1.0165,
+            "p95_ms": 1.8416,
+            "requests": 24,
+            "seconds": 0.02665
+          },
+          "unscored": 0,
+          "unsupported": [],
+          "wrong": 2
+        }
+      }
+    },
+    "linked-43": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6718,
+            "median_ms": 1.0274,
+            "p95_ms": 2.0449,
+            "requests": 24,
+            "seconds": 0.02967
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0606,
+            "median_ms": 0.0511,
+            "p95_ms": 0.0636,
+            "requests": 24,
+            "seconds": 0.00131
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "????+???+?--+???????+?+-",
+          "coverage": 8,
+          "decisions": {},
+          "digest": "742e5ba280f1b841e991593ec4b6ad1d306f2e8bd4e260855880ff4ea767d135",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            3,
+            5,
+            7
+          ],
+          "right": 5,
+          "sources": [
+            5,
+            9,
+            13,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 25.8353,
+            "median_ms": 1.2501,
+            "p95_ms": 2.5878,
+            "requests": 24,
+            "seconds": 0.06049
+          },
+          "unscored": 7,
+          "unsupported": [
+            11
+          ],
+          "wrong": 2
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7143,
+            "median_ms": 0.9207,
+            "p95_ms": 1.6718,
+            "requests": 24,
+            "seconds": 0.02414
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0581,
+            "median_ms": 0.0506,
+            "p95_ms": 0.0543,
+            "requests": 24,
+            "seconds": 0.00123
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "-??-?++??+??+??+??+??-+-",
+          "coverage": 11,
+          "decisions": {},
+          "digest": "03b4b0101cce1d53c20ccd134aa60ae31c4622bfdcfe11d5f1a173ec8dd8922e",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            3,
+            4,
+            5,
+            7,
+            8,
+            10
+          ],
+          "right": 7,
+          "sources": [
+            6,
+            7,
+            10,
+            13,
+            16,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.339,
+            "median_ms": 1.1061,
+            "p95_ms": 2.2881,
+            "requests": 24,
+            "seconds": 0.03006
+          },
+          "unscored": 3,
+          "unsupported": [],
+          "wrong": 4
+        }
+      }
+    },
+    "native": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.2788,
+            "median_ms": 0.8439,
+            "p95_ms": 2.1356,
+            "requests": 40,
+            "seconds": 0.03566
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0595,
+            "median_ms": 0.0535,
+            "p95_ms": 0.0646,
+            "requests": 40,
+            "seconds": 0.00236
+          }
+        },
+        "split": {
+          "digest": "6815a8ff4167e26be14b28ab0354270795128c37587c3faeacf039af9565c85a",
+          "evidence": "......++++.....+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 10,
+            "program": 1,
+            "unscored": 29
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-???++++????-+????+-++????????",
+            "pairs": 3,
+            "right": 8,
+            "unscored": 21,
+            "unsupported": [],
+            "wrong": 3
+          },
+          "supported": 8,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5002,
+            "median_ms": 0.7933,
+            "p95_ms": 1.4545,
+            "requests": 40,
+            "seconds": 0.0381
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6941,
+            "median_ms": 0.9924,
+            "p95_ms": 1.68,
+            "requests": 24,
+            "seconds": 0.02849
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0584,
+            "median_ms": 0.0518,
+            "p95_ms": 0.0619,
+            "requests": 24,
+            "seconds": 0.00127
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??++??++?--+??++???+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "795efdfaaf67de7a653b22312f9bd054979c25bf6224e8a8bd4334180a864a7c",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            9,
+            13,
+            16,
+            17,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 24.8756,
+            "median_ms": 1.3587,
+            "p95_ms": 2.6141,
+            "requests": 24,
+            "seconds": 0.06177
+          },
+          "unscored": 1,
+          "unsupported": [
+            11
+          ],
+          "wrong": 3
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5111,
+            "median_ms": 0.3474,
+            "p95_ms": 0.6994,
+            "requests": 36,
+            "seconds": 0.01588
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0586,
+            "median_ms": 0.0521,
+            "p95_ms": 0.0953,
+            "requests": 36,
+            "seconds": 0.00203
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.6398,
+            "median_ms": 0.6689,
+            "p95_ms": 1.1769,
+            "requests": 36,
+            "seconds": 0.02485
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7414,
+            "median_ms": 0.9235,
+            "p95_ms": 1.6428,
+            "requests": 24,
+            "seconds": 0.02394
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0576,
+            "median_ms": 0.0508,
+            "p95_ms": 0.0569,
+            "requests": 24,
+            "seconds": 0.00123
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++??+??+??+?++??-+-",
+          "coverage": 12,
+          "decisions": {},
+          "digest": "b555845173c8981f737ce234ca4626988d86869f5bf01ca469b707d5d7c77e1c",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            10,
+            13,
+            16,
+            18,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.48,
+            "median_ms": 1.2281,
+            "p95_ms": 1.8455,
+            "requests": 24,
+            "seconds": 0.03104
+          },
+          "unscored": 2,
+          "unsupported": [],
+          "wrong": 2
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.6717,
+            "median_ms": 1.2233,
+            "p95_ms": 1.9019,
+            "requests": 24,
+            "seconds": 0.03118
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0629,
+            "median_ms": 0.0601,
+            "p95_ms": 0.2717,
+            "requests": 24,
+            "seconds": 0.00414
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+????????????+++-+???",
+          "coverage": 7,
+          "decisions": {},
+          "digest": "4156c40bfb013bf8f5882da55dda0dd3b75ecb9c5bdadc0502af689f428c1d64",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9
+          ],
+          "right": 5,
+          "sources": [
+            4,
+            17,
+            18,
+            19,
+            21
+          ],
+          "timing": {
+            "first_ms": 1.4967,
+            "median_ms": 1.3771,
+            "p95_ms": 2.2298,
+            "requests": 24,
+            "seconds": 0.03936
+          },
+          "unscored": 10,
+          "unsupported": [
+            3
+          ],
+          "wrong": 1
+        }
+      }
+    },
+    "overlap": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 2.0017,
+            "median_ms": 1.248,
+            "p95_ms": 2.138,
+            "requests": 24,
+            "seconds": 0.0381
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0595,
+            "median_ms": 0.0527,
+            "p95_ms": 0.0598,
+            "requests": 24,
+            "seconds": 0.00128
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+---+--++---+---+-??+++-",
+          "coverage": 22,
+          "decisions": {},
+          "digest": "9d74d8f53ebf98c736b698d1776230cd3ed81aab2d8ae7819968d40cd9482d93",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 9,
+          "sources": [
+            1,
+            5,
+            8,
+            9,
+            13,
+            17,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 29.0243,
+            "median_ms": 2.1016,
+            "p95_ms": 3.1961,
+            "requests": 24,
+            "seconds": 0.08027
+          },
+          "unscored": 1,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 4
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7607,
+            "median_ms": 1.1487,
+            "p95_ms": 2.2577,
+            "requests": 24,
+            "seconds": 0.03064
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0719,
+            "median_ms": 0.0647,
+            "p95_ms": 0.0722,
+            "requests": 24,
+            "seconds": 0.00157
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+----+----+-+--+-+---++-",
+          "coverage": 24,
+          "decisions": {},
+          "digest": "6287dafe9ab39629eb745a909c36be159b7c18b1fa1b885c4b7064e09c283a38",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 8,
+          "sources": [
+            1,
+            6,
+            11,
+            13,
+            16,
+            18,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.761,
+            "median_ms": 1.5843,
+            "p95_ms": 1.8288,
+            "requests": 24,
+            "seconds": 0.03853
+          },
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 6
+        }
+      }
+    },
+    "retain": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6866,
+            "median_ms": 1.0003,
+            "p95_ms": 2.7506,
+            "requests": 24,
+            "seconds": 0.0328
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0635,
+            "median_ms": 0.0548,
+            "p95_ms": 0.0907,
+            "requests": 24,
+            "seconds": 0.00145
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+-??+--+??--????????+++-",
+          "coverage": 12,
+          "decisions": {},
+          "digest": "a567b06af472b1cba7020ea611ecff8b0b54864926db5035fe8010b046296825",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 30.975,
+            "median_ms": 1.7722,
+            "p95_ms": 2.8676,
+            "requests": 24,
+            "seconds": 0.07086
+          },
+          "unscored": 6,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11
+          ],
+          "wrong": 2
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7549,
+            "median_ms": 0.9811,
+            "p95_ms": 1.6852,
+            "requests": 24,
+            "seconds": 0.02674
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0555,
+            "median_ms": 0.0502,
+            "p95_ms": 0.0564,
+            "requests": 24,
+            "seconds": 0.00131
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "ec0b18e5309963b69d48bd4d918de7939148b6223c23d31847cd05cadcdbe8e9",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            6,
+            16,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.1656,
+            "median_ms": 1.6904,
+            "p95_ms": 1.9681,
+            "requests": 24,
+            "seconds": 0.03475
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        }
+      }
+    },
+    "sum": {
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.6932,
+            "median_ms": 0.9864,
+            "p95_ms": 1.7079,
+            "requests": 24,
+            "seconds": 0.02855
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0583,
+            "median_ms": 0.0509,
+            "p95_ms": 0.0544,
+            "requests": 24,
+            "seconds": 0.00123
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+-------+---+-----??+-+-",
+          "coverage": 22,
+          "decisions": {},
+          "digest": "3025a11f1526c2a1ca9b4c121fcf3e4478947919d04c39dc170c5b16f50838b9",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 5,
+          "sources": [
+            1,
+            9,
+            13,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 23.7027,
+            "median_ms": 0.9609,
+            "p95_ms": 2.5865,
+            "requests": 24,
+            "seconds": 0.05246
+          },
+          "unscored": 1,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 8
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7471,
+            "median_ms": 0.9302,
+            "p95_ms": 1.6476,
+            "requests": 24,
+            "seconds": 0.02408
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.058,
+            "median_ms": 0.0657,
+            "p95_ms": 0.0818,
+            "requests": 24,
+            "seconds": 0.00164
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+--------+--+-------+-+-",
+          "coverage": 24,
+          "decisions": {},
+          "digest": "7b3c0793f75b02dbd7ebf2382b6c3f0adb53222ef1c999485b800f966a14fa5d",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 5,
+          "sources": [
+            1,
+            10,
+            13,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 0.9981,
+            "median_ms": 0.7398,
+            "p95_ms": 1.8629,
+            "requests": 24,
+            "seconds": 0.02015
+          },
+          "unscored": 0,
+          "unsupported": [
+            2,
+            3,
+            5,
+            8,
+            9,
+            12,
+            14,
+            15,
+            17,
+            20
+          ],
+          "wrong": 9
+        }
+      }
+    },
+    "typed": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.3005,
+            "median_ms": 0.6962,
+            "p95_ms": 2.1516,
+            "requests": 40,
+            "seconds": 0.04206
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0587,
+            "median_ms": 0.0517,
+            "p95_ms": 0.0615,
+            "requests": 40,
+            "seconds": 0.00224
+          }
+        },
+        "split": {
+          "digest": "6815a8ff4167e26be14b28ab0354270795128c37587c3faeacf039af9565c85a",
+          "evidence": "......++++.....+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 10,
+            "program": 1,
+            "unscored": 29
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-???++++????-+????+-++????????",
+            "pairs": 3,
+            "right": 8,
+            "unscored": 21,
+            "unsupported": [],
+            "wrong": 3
+          },
+          "supported": 8,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5054,
+            "median_ms": 0.9474,
+            "p95_ms": 1.7198,
+            "requests": 40,
+            "seconds": 0.04533
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.7828,
+            "median_ms": 1.0173,
+            "p95_ms": 2.0909,
+            "requests": 24,
+            "seconds": 0.0317
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0577,
+            "median_ms": 0.0506,
+            "p95_ms": 0.055,
+            "requests": 24,
+            "seconds": 0.00124
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??++??++?--+??++???+-+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "795efdfaaf67de7a653b22312f9bd054979c25bf6224e8a8bd4334180a864a7c",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            9,
+            13,
+            16,
+            17,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 24.5423,
+            "median_ms": 1.3697,
+            "p95_ms": 2.7147,
+            "requests": 24,
+            "seconds": 0.06256
+          },
+          "unscored": 1,
+          "unsupported": [
+            11
+          ],
+          "wrong": 3
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.4212,
+            "median_ms": 0.4653,
+            "p95_ms": 0.8846,
+            "requests": 36,
+            "seconds": 0.01724
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0593,
+            "median_ms": 0.0504,
+            "p95_ms": 0.0593,
+            "requests": 36,
+            "seconds": 0.00189
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5913,
+            "median_ms": 0.6538,
+            "p95_ms": 1.0621,
+            "requests": 36,
+            "seconds": 0.02527
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7561,
+            "median_ms": 0.9114,
+            "p95_ms": 1.7233,
+            "requests": 24,
+            "seconds": 0.02436
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0578,
+            "median_ms": 0.0515,
+            "p95_ms": 0.0558,
+            "requests": 24,
+            "seconds": 0.00124
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+??+?++??+??+??+?++??-+-",
+          "coverage": 12,
+          "decisions": {},
+          "digest": "b555845173c8981f737ce234ca4626988d86869f5bf01ca469b707d5d7c77e1c",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "right": 10,
+          "sources": [
+            1,
+            4,
+            6,
+            7,
+            10,
+            13,
+            16,
+            18,
+            19,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.4469,
+            "median_ms": 1.2213,
+            "p95_ms": 1.9177,
+            "requests": 24,
+            "seconds": 0.03095
+          },
+          "unscored": 2,
+          "unsupported": [],
+          "wrong": 2
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.6751,
+            "median_ms": 1.6928,
+            "p95_ms": 2.4548,
+            "requests": 24,
+            "seconds": 0.0346
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.7071,
+            "median_ms": 0.0569,
+            "p95_ms": 0.1475,
+            "requests": 24,
+            "seconds": 0.00224
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+????????????+++-+???",
+          "coverage": 7,
+          "decisions": {},
+          "digest": "4156c40bfb013bf8f5882da55dda0dd3b75ecb9c5bdadc0502af689f428c1d64",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9
+          ],
+          "right": 5,
+          "sources": [
+            4,
+            17,
+            18,
+            19,
+            21
+          ],
+          "timing": {
+            "first_ms": 1.5486,
+            "median_ms": 1.3961,
+            "p95_ms": 2.0551,
+            "requests": 24,
+            "seconds": 0.03643
+          },
+          "unscored": 10,
+          "unsupported": [
+            3
+          ],
+          "wrong": 1
+        }
+      }
+    },
+    "unlinked": {
+      "earlier": {
+        "joined": {
+          "digest": "a0c2550613c4b1c5360fd5bb065916a34f3e0accc80d6f4ac0985d9d3e33a493",
+          "evidence": "....++++++..++.+....+.++.+......",
+          "first": [],
+          "kinds": {
+            "count": 17,
+            "other": 1,
+            "program": 4,
+            "unscored": 18
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-?++++++-?++-+??-++-++?+????--",
+            "pairs": 5,
+            "right": 14,
+            "unscored": 11,
+            "unsupported": [
+              23
+            ],
+            "wrong": 7
+          },
+          "supported": 13,
+          "supported_pairs": 5,
+          "timing": {
+            "first_ms": 0.2601,
+            "median_ms": 0.8305,
+            "p95_ms": 1.7547,
+            "requests": 40,
+            "seconds": 0.03428
+          }
+        },
+        "removed": {
+          "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+          "evidence": "................................",
+          "first": [],
+          "kinds": {
+            "unscored": 40
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "????????????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 32,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0758,
+            "median_ms": 0.0515,
+            "p95_ms": 0.1005,
+            "requests": 40,
+            "seconds": 0.00352
+          }
+        },
+        "split": {
+          "digest": "419eedec54e35c77baf06c4ed10a3e4dd16231859398f9010f6654cc24b1b335",
+          "evidence": "......++++.....+....+.++........",
+          "first": [
+            25,
+            26,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kinds": {
+            "count": 10,
+            "program": 11,
+            "unscored": 19
+          },
+          "strict": {
+            "arithmetic": false,
+            "codes": "??-???++++-----+???-+-+++-????-+",
+            "pairs": 3,
+            "right": 10,
+            "unscored": 12,
+            "unsupported": [
+              23
+            ],
+            "wrong": 10
+          },
+          "supported": 8,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.5044,
+            "median_ms": 0.909,
+            "p95_ms": 2.2808,
+            "requests": 40,
+            "seconds": 0.0415
+          }
+        }
+      },
+      "one": {
+        "joined": {
+          "codes": "+-??+--+??----??????+++-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "52711c48a4c87535f61329e9d229dddd7b8a5c7e85882aeb0f1a60fc4a6f0b9b",
+          "first": [],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 6,
+          "sources": [
+            1,
+            5,
+            8,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.7207,
+            "median_ms": 1.0011,
+            "p95_ms": 1.7384,
+            "requests": 24,
+            "seconds": 0.02875
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            6,
+            7,
+            11,
+            14
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "ad054aacd2eb137221a6816331ca169715674a9a5e7c0dcbb090d9a1fa174022",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0574,
+            "median_ms": 0.0499,
+            "p95_ms": 0.0547,
+            "requests": 24,
+            "seconds": 0.00121
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+--++--++---+--++-??+++-",
+          "coverage": 22,
+          "decisions": {},
+          "digest": "2c238e2c9daa219a90d61aab142523a5c275c6096085e692006a4f938ca45d8e",
+          "first": [
+            5,
+            6,
+            7,
+            8,
+            21,
+            22
+          ],
+          "named": [],
+          "pairs": [
+            11
+          ],
+          "right": 11,
+          "sources": [
+            1,
+            4,
+            5,
+            8,
+            9,
+            13,
+            16,
+            17,
+            21,
+            22,
+            23
+          ],
+          "timing": {
+            "first_ms": 39.7738,
+            "median_ms": 1.7202,
+            "p95_ms": 3.6035,
+            "requests": 24,
+            "seconds": 0.0841
+          },
+          "unscored": 1,
+          "unsupported": [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18
+          ],
+          "wrong": 2
+        }
+      },
+      "recent": {
+        "joined": {
+          "digest": "914eed733d9042f2003c1acfbafd58a1deac1f22262468f67749e885a42853d6",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.4211,
+            "median_ms": 0.4618,
+            "p95_ms": 0.683,
+            "requests": 36,
+            "seconds": 0.0164
+          }
+        },
+        "removed": {
+          "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+          "evidence": "........................",
+          "first": [],
+          "kinds": {
+            "unscored": 36
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "????????????????????????",
+            "pairs": 0,
+            "right": 0,
+            "unscored": 24,
+            "unsupported": [],
+            "wrong": 0
+          },
+          "supported": 0,
+          "supported_pairs": 0,
+          "timing": {
+            "first_ms": 0.0607,
+            "median_ms": 0.0497,
+            "p95_ms": 0.0565,
+            "requests": 36,
+            "seconds": 0.00237
+          }
+        },
+        "split": {
+          "digest": "b7f838f432b4bd66af63b6ec4ab32e94fe5f7457c96d227448515d787d03ec4b",
+          "evidence": ".+..+++++.++.++.+.......",
+          "first": [],
+          "kinds": {
+            "count": 15,
+            "unscored": 21
+          },
+          "strict": {
+            "arithmetic": null,
+            "codes": "?+?+++++++++?++?+-??-???",
+            "pairs": 4,
+            "right": 13,
+            "unscored": 9,
+            "unsupported": [],
+            "wrong": 2
+          },
+          "supported": 11,
+          "supported_pairs": 3,
+          "timing": {
+            "first_ms": 0.6771,
+            "median_ms": 0.6159,
+            "p95_ms": 1.0411,
+            "requests": 36,
+            "seconds": 0.02351
+          }
+        }
+      },
+      "two": {
+        "joined": {
+          "codes": "??---+??----??-+??--??+-",
+          "coverage": 14,
+          "decisions": {},
+          "digest": "411c79af2367ba1f72e6118cb19f42d3625465f7418233f8ec8a333a8b1728ac",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 3,
+          "sources": [
+            23
+          ],
+          "timing": {
+            "first_ms": 0.7453,
+            "median_ms": 1.0706,
+            "p95_ms": 1.9677,
+            "requests": 24,
+            "seconds": 0.02894
+          },
+          "unscored": 6,
+          "unsupported": [
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "wrong": 5
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "83baddfa3fe0100725adb97c3f4fdbd177d02d5444b806ef9d9c12c66d585bef",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0649,
+            "median_ms": 0.05,
+            "p95_ms": 0.0544,
+            "requests": 24,
+            "seconds": 0.00122
+          },
+          "unscored": 14,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "+-??-++--++-+-????+-+-+-",
+          "coverage": 18,
+          "decisions": {},
+          "digest": "20c2b2fc9ce1188ce766f9af2e81b6910a19b462ccfa2060f4680f22442ee304",
+          "first": [
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "named": [],
+          "pairs": [],
+          "right": 9,
+          "sources": [
+            1,
+            6,
+            7,
+            10,
+            11,
+            13,
+            19,
+            21,
+            23
+          ],
+          "timing": {
+            "first_ms": 1.4724,
+            "median_ms": 1.2103,
+            "p95_ms": 1.848,
+            "requests": 24,
+            "seconds": 0.0314
+          },
+          "unscored": 3,
+          "unsupported": [
+            2,
+            5,
+            8,
+            9,
+            12,
+            14,
+            20
+          ],
+          "wrong": 2
+        }
+      },
+      "typed": {
+        "joined": {
+          "codes": "---+????-?+-?---+++-+?++",
+          "coverage": 17,
+          "decisions": {},
+          "digest": "176cb761694908055b1d6fd6e052592877d793b55e67707555d9a7c0e373bac8",
+          "first": [],
+          "named": [],
+          "pairs": [
+            9,
+            12
+          ],
+          "right": 8,
+          "sources": [
+            4,
+            11,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24
+          ],
+          "timing": {
+            "first_ms": 0.8567,
+            "median_ms": 1.4946,
+            "p95_ms": 1.9269,
+            "requests": 24,
+            "seconds": 0.03252
+          },
+          "unscored": 5,
+          "unsupported": [
+            2,
+            3,
+            9,
+            12,
+            14,
+            15
+          ],
+          "wrong": 3
+        },
+        "removed": {
+          "codes": "????????????????????????",
+          "coverage": 0,
+          "decisions": {},
+          "digest": "0346ac206e6f3764de26f67bde962d02f26ee03c9d6a099cc10009b6c8a24af1",
+          "first": [],
+          "named": [],
+          "pairs": [],
+          "right": 0,
+          "sources": [],
+          "timing": {
+            "first_ms": 0.0616,
+            "median_ms": 0.0557,
+            "p95_ms": 0.1449,
+            "requests": 24,
+            "seconds": 0.00152
+          },
+          "unscored": 16,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "split": {
+          "codes": "??-+????-+-?+-??+++-????",
+          "coverage": 11,
+          "decisions": {},
+          "digest": "6e154e05ab9f9231e459a7a317ab24ad86f775fc09f06cb347f073489646f88f",
+          "first": [
+            14
+          ],
+          "named": [],
+          "pairs": [
+            9
+          ],
+          "right": 6,
+          "sources": [
+            4,
+            10,
+            13,
+            17,
+            18,
+            19
+          ],
+          "timing": {
+            "first_ms": 2.1214,
+            "median_ms": 1.5273,
+            "p95_ms": 2.5564,
+            "requests": 24,
+            "seconds": 0.04149
+          },
+          "unscored": 8,
+          "unsupported": [
+            3,
+            9,
+            14
+          ],
+          "wrong": 2
+        }
+      }
+    }
+  },
+  "public": {
+    "inventory": {
+      "report": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 0.8549,
+              "p95_ms": 2.2289
+            },
+            "correct": 855,
+            "correct_only": {
+              "p50_ms": 0.0251,
+              "p95_ms": 2.0448
+            },
+            "coverage": 0.7405714285714285,
+            "fallbacks": 444,
+            "missing": 0,
+            "outputs_sha256": "a9240cd849473a9cdd9993e4c50331f03081e486295d9d1fd3b7bba048b898b8",
+            "seconds": 1.67932,
+            "total": 1750,
+            "total_ms_per_correct": 1.964,
+            "unscored": 454,
+            "wrong": 441
+          },
+          "changed": 698,
+          "changes_sha256": "746ab46473c1e62339ed16b98fa1186924a05000221c5a558a4b8757c8820ca1",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.6219,
+              "p95_ms": 0.8769
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0197,
+              "p95_ms": 0.0297
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.74763,
+            "total": 1750,
+            "total_ms_per_correct": 1.446,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 1.7367,
+              "p95_ms": 2.4176
+            },
+            "correct": 338,
+            "correct_only": {
+              "p50_ms": 0.8929,
+              "p95_ms": 2.2834
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "91cd64b9d852d1c6128dc29b6cf6444768e2bdefd752b3c72e26396bdc7dbae7",
+            "seconds": 1.09338,
+            "total": 698,
+            "total_ms_per_correct": 3.235,
+            "unscored": 0,
+            "wrong": 360
+          },
+          "gains": 338,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 338,
+          "unscored_to_wrong": 360,
+          "unscored_to_wrong_number": 360
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+            "reset_failures": [],
+            "trace": "4d27f67bfbbdd7c5df5f8e387956961598c3df4586117acb92cf821f3e4e2486"
+          },
+          "changed": {
+            "bracelet_correction": [
+              0
+            ],
+            "catalog_subtraction": [
+              0
+            ]
+          },
+          "changed_fallbacks": 2,
+          "changed_turns": 2,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": false,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 67.2091,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.6466,
+                "p95_ms": 2.3722
+              },
+              "correct": 182,
+              "correct_only": {
+                "p50_ms": 1.77,
+                "p95_ms": 2.389
+              },
+              "coverage": 0.607,
+              "fallbacks": 383,
+              "missing": 0,
+              "outputs_sha256": "72b038029289b91b746e837546c561327b24d87c877ec85bfab3e3b30e94c7c2",
+              "seconds": 1.51325,
+              "total": 1000,
+              "total_ms_per_correct": 8.315,
+              "unscored": 393,
+              "wrong": 425
+            },
+            "changed": 509,
+            "changes_sha256": "4f418c7bbc86e26433091a6c177a8e7e4c732fd0124d5f7f5d490a2fa0aab6e5",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.67,
+                "p95_ms": 0.9228
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6726,
+                "p95_ms": 1.014
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.71993,
+              "total": 1000,
+              "total_ms_per_correct": 42.349,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 1.8328,
+                "p95_ms": 2.4732
+              },
+              "correct": 165,
+              "correct_only": {
+                "p50_ms": 1.8014,
+                "p95_ms": 2.4086
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "503ccf102a08f208f1b920ba751daa8d95494c19f663f39bc6fae5a017a338e5",
+              "seconds": 0.97445,
+              "total": 509,
+              "total_ms_per_correct": 5.906,
+              "unscored": 0,
+              "wrong": 344
+            },
+            "gains": 165,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 165,
+            "unscored_to_wrong": 344,
+            "unscored_to_wrong_number": 344
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.018,
+                "p95_ms": 0.0249
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.018,
+                "p95_ms": 0.0249
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00479,
+              "total": 250,
+              "total_ms_per_correct": 0.019,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0168,
+                "p95_ms": 0.0252
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0168,
+                "p95_ms": 0.0252
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00448,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.024,
+                "p95_ms": 0.0322
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.024,
+                "p95_ms": 0.0322
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00618,
+              "total": 250,
+              "total_ms_per_correct": 0.025,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0225,
+                "p95_ms": 0.0288
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0225,
+                "p95_ms": 0.0288
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00582,
+              "total": 250,
+              "total_ms_per_correct": 0.023,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.6108,
+                "p95_ms": 0.8389
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.6086,
+                "p95_ms": 0.8389
+              },
+              "coverage": 0.756,
+              "fallbacks": 61,
+              "missing": 0,
+              "outputs_sha256": "d9934ecb9c97bd1afc174a7837296bda19e97f166899bfb6c03a6d44e2aad366",
+              "seconds": 0.1551,
+              "total": 250,
+              "total_ms_per_correct": 0.897,
+              "unscored": 61,
+              "wrong": 16
+            },
+            "changed": 189,
+            "changes_sha256": "9dc872df41d97dd04202c97137ee9256888317a6b46962ef007b02c634cc0a59",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0679,
+                "p95_ms": 0.0925
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.0174,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.6203,
+                "p95_ms": 0.8715
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.6086,
+                "p95_ms": 0.8389
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "f64a34e078a7180cc25be9774ffe620193e5aa256177214949a5dc9412b1f9e6",
+              "seconds": 0.11893,
+              "total": 189,
+              "total_ms_per_correct": 0.687,
+              "unscored": 0,
+              "wrong": 16
+            },
+            "gains": 173,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 173,
+            "unscored_to_wrong": 16,
+            "unscored_to_wrong_number": 16
+          }
+        }
+      },
+      "traces": "7693c99b831020e08fa6b365e9ee9625fbbf58f418b8f9c0d21bae68745b8ff4"
+    },
+    "linked": {
+      "report": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 0.8196,
+              "p95_ms": 2.1062
+            },
+            "correct": 855,
+            "correct_only": {
+              "p50_ms": 0.0184,
+              "p95_ms": 1.9723
+            },
+            "coverage": 0.7405714285714285,
+            "fallbacks": 444,
+            "missing": 0,
+            "outputs_sha256": "a9240cd849473a9cdd9993e4c50331f03081e486295d9d1fd3b7bba048b898b8",
+            "seconds": 1.6084,
+            "total": 1750,
+            "total_ms_per_correct": 1.881,
+            "unscored": 454,
+            "wrong": 441
+          },
+          "changed": 698,
+          "changes_sha256": "746ab46473c1e62339ed16b98fa1186924a05000221c5a558a4b8757c8820ca1",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.6019,
+              "p95_ms": 0.8466
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0164,
+              "p95_ms": 0.0186
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.72066,
+            "total": 1750,
+            "total_ms_per_correct": 1.394,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 1.6843,
+              "p95_ms": 2.2736
+            },
+            "correct": 338,
+            "correct_only": {
+              "p50_ms": 0.8538,
+              "p95_ms": 2.2249
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "91cd64b9d852d1c6128dc29b6cf6444768e2bdefd752b3c72e26396bdc7dbae7",
+            "seconds": 1.05007,
+            "total": 698,
+            "total_ms_per_correct": 3.107,
+            "unscored": 0,
+            "wrong": 360
+          },
+          "gains": 338,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 338,
+          "unscored_to_wrong": 360,
+          "unscored_to_wrong_number": 360
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+            "reset_failures": [],
+            "trace": "4d27f67bfbbdd7c5df5f8e387956961598c3df4586117acb92cf821f3e4e2486"
+          },
+          "changed": {
+            "bracelet_correction": [
+              0
+            ],
+            "catalog_subtraction": [
+              0
+            ]
+          },
+          "changed_fallbacks": 2,
+          "changed_turns": 2,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": false,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 90.5683,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.582,
+                "p95_ms": 2.2289
+              },
+              "correct": 182,
+              "correct_only": {
+                "p50_ms": 1.7212,
+                "p95_ms": 2.2689
+              },
+              "coverage": 0.607,
+              "fallbacks": 383,
+              "missing": 0,
+              "outputs_sha256": "72b038029289b91b746e837546c561327b24d87c877ec85bfab3e3b30e94c7c2",
+              "seconds": 1.45472,
+              "total": 1000,
+              "total_ms_per_correct": 7.993,
+              "unscored": 393,
+              "wrong": 425
+            },
+            "changed": 509,
+            "changes_sha256": "4f418c7bbc86e26433091a6c177a8e7e4c732fd0124d5f7f5d490a2fa0aab6e5",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.647,
+                "p95_ms": 0.8832
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6315,
+                "p95_ms": 0.8674
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.69622,
+              "total": 1000,
+              "total_ms_per_correct": 40.954,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 1.7549,
+                "p95_ms": 2.3515
+              },
+              "correct": 165,
+              "correct_only": {
+                "p50_ms": 1.7494,
+                "p95_ms": 2.2709
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "503ccf102a08f208f1b920ba751daa8d95494c19f663f39bc6fae5a017a338e5",
+              "seconds": 0.93936,
+              "total": 509,
+              "total_ms_per_correct": 5.693,
+              "unscored": 0,
+              "wrong": 344
+            },
+            "gains": 165,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 165,
+            "unscored_to_wrong": 344,
+            "unscored_to_wrong_number": 344
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0181
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.017,
+                "p95_ms": 0.0181
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00427,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0159,
+                "p95_ms": 0.017
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0159,
+                "p95_ms": 0.017
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00402,
+              "total": 250,
+              "total_ms_per_correct": 0.016,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0181,
+                "p95_ms": 0.0197
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0181,
+                "p95_ms": 0.0197
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00455,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0181
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0181
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00424,
+              "total": 250,
+              "total_ms_per_correct": 0.017,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.5666,
+                "p95_ms": 0.7602
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.5559,
+                "p95_ms": 0.7754
+              },
+              "coverage": 0.756,
+              "fallbacks": 61,
+              "missing": 0,
+              "outputs_sha256": "d9934ecb9c97bd1afc174a7837296bda19e97f166899bfb6c03a6d44e2aad366",
+              "seconds": 0.14486,
+              "total": 250,
+              "total_ms_per_correct": 0.837,
+              "unscored": 61,
+              "wrong": 16
+            },
+            "changed": 189,
+            "changes_sha256": "9dc872df41d97dd04202c97137ee9256888317a6b46962ef007b02c634cc0a59",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0638,
+                "p95_ms": 0.0792
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.01617,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.5614,
+                "p95_ms": 0.7754
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.5559,
+                "p95_ms": 0.7754
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "f64a34e078a7180cc25be9774ffe620193e5aa256177214949a5dc9412b1f9e6",
+              "seconds": 0.1107,
+              "total": 189,
+              "total_ms_per_correct": 0.64,
+              "unscored": 0,
+              "wrong": 16
+            },
+            "gains": 173,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 173,
+            "unscored_to_wrong": 16,
+            "unscored_to_wrong_number": 16
+          }
+        }
+      },
+      "traces": "7693c99b831020e08fa6b365e9ee9625fbbf58f418b8f9c0d21bae68745b8ff4"
+    },
+    "native": {
+      "report": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 0.8269,
+              "p95_ms": 1.9708
+            },
+            "correct": 855,
+            "correct_only": {
+              "p50_ms": 0.0217,
+              "p95_ms": 1.8388
+            },
+            "coverage": 0.7405714285714285,
+            "fallbacks": 444,
+            "missing": 0,
+            "outputs_sha256": "a9240cd849473a9cdd9993e4c50331f03081e486295d9d1fd3b7bba048b898b8",
+            "seconds": 1.58556,
+            "total": 1750,
+            "total_ms_per_correct": 1.854,
+            "unscored": 454,
+            "wrong": 441
+          },
+          "changed": 698,
+          "changes_sha256": "746ab46473c1e62339ed16b98fa1186924a05000221c5a558a4b8757c8820ca1",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.612,
+              "p95_ms": 0.8036
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0179,
+              "p95_ms": 0.0299
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.70083,
+            "total": 1750,
+            "total_ms_per_correct": 1.356,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 1.6929,
+              "p95_ms": 2.197
+            },
+            "correct": 338,
+            "correct_only": {
+              "p50_ms": 1.1025,
+              "p95_ms": 2.0883
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "91cd64b9d852d1c6128dc29b6cf6444768e2bdefd752b3c72e26396bdc7dbae7",
+            "seconds": 1.03134,
+            "total": 698,
+            "total_ms_per_correct": 3.051,
+            "unscored": 0,
+            "wrong": 360
+          },
+          "gains": 338,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 338,
+          "unscored_to_wrong": 360,
+          "unscored_to_wrong_number": 360
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+            "reset_failures": [],
+            "trace": "4d27f67bfbbdd7c5df5f8e387956961598c3df4586117acb92cf821f3e4e2486"
+          },
+          "changed": {
+            "bracelet_correction": [
+              0
+            ],
+            "catalog_subtraction": [
+              0
+            ]
+          },
+          "changed_fallbacks": 2,
+          "changed_turns": 2,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": false,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 65.287,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.6053,
+                "p95_ms": 2.0882
+              },
+              "correct": 182,
+              "correct_only": {
+                "p50_ms": 1.7089,
+                "p95_ms": 2.197
+              },
+              "coverage": 0.607,
+              "fallbacks": 383,
+              "missing": 0,
+              "outputs_sha256": "72b038029289b91b746e837546c561327b24d87c877ec85bfab3e3b30e94c7c2",
+              "seconds": 1.4207,
+              "total": 1000,
+              "total_ms_per_correct": 7.806,
+              "unscored": 393,
+              "wrong": 425
+            },
+            "changed": 509,
+            "changes_sha256": "4f418c7bbc86e26433091a6c177a8e7e4c732fd0124d5f7f5d490a2fa0aab6e5",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.6498,
+                "p95_ms": 0.856
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6537,
+                "p95_ms": 1.9425
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.67355,
+              "total": 1000,
+              "total_ms_per_correct": 39.62,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 1.7477,
+                "p95_ms": 2.296
+              },
+              "correct": 165,
+              "correct_only": {
+                "p50_ms": 1.7305,
+                "p95_ms": 2.2248
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "503ccf102a08f208f1b920ba751daa8d95494c19f663f39bc6fae5a017a338e5",
+              "seconds": 0.91226,
+              "total": 509,
+              "total_ms_per_correct": 5.529,
+              "unscored": 0,
+              "wrong": 344
+            },
+            "gains": 165,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 165,
+            "unscored_to_wrong": 344,
+            "unscored_to_wrong_number": 344
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0185,
+                "p95_ms": 0.0278
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0185,
+                "p95_ms": 0.0278
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00493,
+              "total": 250,
+              "total_ms_per_correct": 0.02,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0173,
+                "p95_ms": 0.0253
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0173,
+                "p95_ms": 0.0253
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00457,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0196,
+                "p95_ms": 0.0261
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0196,
+                "p95_ms": 0.0261
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00516,
+              "total": 250,
+              "total_ms_per_correct": 0.021,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0182,
+                "p95_ms": 0.0262
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0182,
+                "p95_ms": 0.0262
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00484,
+              "total": 250,
+              "total_ms_per_correct": 0.019,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.5903,
+                "p95_ms": 0.8131
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.5784,
+                "p95_ms": 0.8534
+              },
+              "coverage": 0.756,
+              "fallbacks": 61,
+              "missing": 0,
+              "outputs_sha256": "d9934ecb9c97bd1afc174a7837296bda19e97f166899bfb6c03a6d44e2aad366",
+              "seconds": 0.15477,
+              "total": 250,
+              "total_ms_per_correct": 0.895,
+              "unscored": 61,
+              "wrong": 16
+            },
+            "changed": 189,
+            "changes_sha256": "9dc872df41d97dd04202c97137ee9256888317a6b46962ef007b02c634cc0a59",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0661,
+                "p95_ms": 0.0832
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.01787,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.5886,
+                "p95_ms": 0.8593
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.5784,
+                "p95_ms": 0.8534
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "f64a34e078a7180cc25be9774ffe620193e5aa256177214949a5dc9412b1f9e6",
+              "seconds": 0.11908,
+              "total": 189,
+              "total_ms_per_correct": 0.688,
+              "unscored": 0,
+              "wrong": 16
+            },
+            "gains": 173,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 173,
+            "unscored_to_wrong": 16,
+            "unscored_to_wrong_number": 16
+          }
+        }
+      },
+      "traces": "7693c99b831020e08fa6b365e9ee9625fbbf58f418b8f9c0d21bae68745b8ff4"
+    },
+    "typed": {
+      "report": {
+        "default_sha256": "000568f10639fe1f7bac2c9cf79e61629f53f5152b742ce288cc47da771622c5",
+        "overall": {
+          "candidate": {
+            "all_replies": {
+              "p50_ms": 0.815,
+              "p95_ms": 2.0488
+            },
+            "correct": 855,
+            "correct_only": {
+              "p50_ms": 0.0241,
+              "p95_ms": 1.9203
+            },
+            "coverage": 0.7405714285714285,
+            "fallbacks": 444,
+            "missing": 0,
+            "outputs_sha256": "a9240cd849473a9cdd9993e4c50331f03081e486295d9d1fd3b7bba048b898b8",
+            "seconds": 1.61733,
+            "total": 1750,
+            "total_ms_per_correct": 1.892,
+            "unscored": 454,
+            "wrong": 441
+          },
+          "changed": 698,
+          "changes_sha256": "746ab46473c1e62339ed16b98fa1186924a05000221c5a558a4b8757c8820ca1",
+          "default": {
+            "all_replies": {
+              "p50_ms": 0.6073,
+              "p95_ms": 0.7993
+            },
+            "correct": 517,
+            "correct_only": {
+              "p50_ms": 0.0179,
+              "p95_ms": 0.0361
+            },
+            "coverage": 0.3417142857142857,
+            "fallbacks": 1142,
+            "missing": 0,
+            "outputs_sha256": "c798de52e72fd1e158ebfb953e3491ddb585521d62ef64d134a90b14378bfdba",
+            "seconds": 0.70356,
+            "total": 1750,
+            "total_ms_per_correct": 1.361,
+            "unscored": 1152,
+            "wrong": 81
+          },
+          "fallback_changes": {
+            "all_replies": {
+              "p50_ms": 1.7504,
+              "p95_ms": 2.3211
+            },
+            "correct": 338,
+            "correct_only": {
+              "p50_ms": 0.8137,
+              "p95_ms": 2.0904
+            },
+            "coverage": 1.0,
+            "fallbacks": 0,
+            "missing": 0,
+            "outputs_sha256": "91cd64b9d852d1c6128dc29b6cf6444768e2bdefd752b3c72e26396bdc7dbae7",
+            "seconds": 1.06703,
+            "total": 698,
+            "total_ms_per_correct": 3.157,
+            "unscored": 0,
+            "wrong": 360
+          },
+          "gains": 338,
+          "losses": 0,
+          "total": 1750,
+          "unscored_to_correct": 338,
+          "unscored_to_wrong": 360,
+          "unscored_to_wrong_number": 360
+        },
+        "quantity_native": {
+          "candidate": true,
+          "default": true
+        },
+        "scripts": {
+          "candidate": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+            "reset_failures": [],
+            "trace": "4d27f67bfbbdd7c5df5f8e387956961598c3df4586117acb92cf821f3e4e2486"
+          },
+          "changed": {
+            "bracelet_correction": [
+              0
+            ],
+            "catalog_subtraction": [
+              0
+            ]
+          },
+          "changed_fallbacks": 2,
+          "changed_turns": 2,
+          "default": {
+            "changed_capacity": [],
+            "codes": {
+              "bracelet_correction": "xxx",
+              "catalog_subtraction": "xx",
+              "denial_after_fact": "xxxx",
+              "density_edit_and_reset": "+++-+",
+              "disputed_habit": "-+++",
+              "earlier_question_expires": "++++",
+              "forget_one_preference": "---+-++",
+              "names_after_typo": "++++",
+              "ratio_in_another_domain": "+++",
+              "relay_first": "xxxx",
+              "relay_second": "xxxx",
+              "reset_after_trip": "++++++",
+              "reversed_ratio_reference": "+++",
+              "schedule_and_undo": "+++++",
+              "trip_after_reference": "++++",
+              "two_riders": "+-++"
+            },
+            "complete": 11,
+            "local_toggle": true,
+            "replies_sha256": "eda21546a92aa53cfa2f7461a21501fbf239c8875787320024532feec1abcba5",
+            "reset_failures": [],
+            "trace": "d3a09ac8364903d11f2548b431647a61d758a698c2046feb6e5f0856495016fc"
+          },
+          "gained": [],
+          "lost": [],
+          "same_trace": false,
+          "total": 16,
+          "turns": 66
+        },
+        "setup_ms": 49.8131,
+        "tasks": {
+          "SVAMP": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 1.649,
+                "p95_ms": 2.2145
+              },
+              "correct": 182,
+              "correct_only": {
+                "p50_ms": 1.7767,
+                "p95_ms": 2.2024
+              },
+              "coverage": 0.607,
+              "fallbacks": 383,
+              "missing": 0,
+              "outputs_sha256": "72b038029289b91b746e837546c561327b24d87c877ec85bfab3e3b30e94c7c2",
+              "seconds": 1.46426,
+              "total": 1000,
+              "total_ms_per_correct": 8.045,
+              "unscored": 393,
+              "wrong": 425
+            },
+            "changed": 509,
+            "changes_sha256": "4f418c7bbc86e26433091a6c177a8e7e4c732fd0124d5f7f5d490a2fa0aab6e5",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.6459,
+                "p95_ms": 0.8446
+              },
+              "correct": 17,
+              "correct_only": {
+                "p50_ms": 0.6531,
+                "p95_ms": 0.8978
+              },
+              "coverage": 0.098,
+              "fallbacks": 892,
+              "missing": 0,
+              "outputs_sha256": "511d829070ca17559bda37af46db293aaaa701921c0c859688de92a631a14217",
+              "seconds": 0.67716,
+              "total": 1000,
+              "total_ms_per_correct": 39.833,
+              "unscored": 902,
+              "wrong": 81
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 1.8135,
+                "p95_ms": 2.3858
+              },
+              "correct": 165,
+              "correct_only": {
+                "p50_ms": 1.7923,
+                "p95_ms": 2.2025
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "503ccf102a08f208f1b920ba751daa8d95494c19f663f39bc6fae5a017a338e5",
+              "seconds": 0.9588,
+              "total": 509,
+              "total_ms_per_correct": 5.811,
+              "unscored": 0,
+              "wrong": 344
+            },
+            "gains": 165,
+            "losses": 0,
+            "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+            "total": 1000,
+            "unscored_to_correct": 165,
+            "unscored_to_wrong": 344,
+            "unscored_to_wrong_number": 344
+          },
+          "boolean_expressions": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0181,
+                "p95_ms": 0.0243
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0181,
+                "p95_ms": 0.0243
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00469,
+              "total": 250,
+              "total_ms_per_correct": 0.019,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0238
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0169,
+                "p95_ms": 0.0238
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+              "seconds": 0.00452,
+              "total": 250,
+              "total_ms_per_correct": 0.018,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "multistep_arithmetic_two": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.0199,
+                "p95_ms": 0.0294
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0199,
+                "p95_ms": 0.0294
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00545,
+              "total": 250,
+              "total_ms_per_correct": 0.022,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "changed": 0,
+            "changes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0188,
+                "p95_ms": 0.0294
+              },
+              "correct": 250,
+              "correct_only": {
+                "p50_ms": 0.0188,
+                "p95_ms": 0.0294
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+              "seconds": 0.00521,
+              "total": 250,
+              "total_ms_per_correct": 0.021,
+              "unscored": 0,
+              "wrong": 0
+            },
+            "fallback_changes": null,
+            "gains": 0,
+            "losses": 0,
+            "source": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+            "total": 250,
+            "unscored_to_correct": 0,
+            "unscored_to_wrong": 0,
+            "unscored_to_wrong_number": 0
+          },
+          "object_counting": {
+            "candidate": {
+              "all_replies": {
+                "p50_ms": 0.5655,
+                "p95_ms": 0.7465
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.559,
+                "p95_ms": 0.7489
+              },
+              "coverage": 0.756,
+              "fallbacks": 61,
+              "missing": 0,
+              "outputs_sha256": "d9934ecb9c97bd1afc174a7837296bda19e97f166899bfb6c03a6d44e2aad366",
+              "seconds": 0.14293,
+              "total": 250,
+              "total_ms_per_correct": 0.826,
+              "unscored": 61,
+              "wrong": 16
+            },
+            "changed": 189,
+            "changes_sha256": "9dc872df41d97dd04202c97137ee9256888317a6b46962ef007b02c634cc0a59",
+            "default": {
+              "all_replies": {
+                "p50_ms": 0.0645,
+                "p95_ms": 0.0812
+              },
+              "correct": 0,
+              "correct_only": null,
+              "coverage": 0.0,
+              "fallbacks": 250,
+              "missing": 0,
+              "outputs_sha256": "32c84aee0921a9be80fd3144100dd0129acacfedd3ad902948a237e0dd75259c",
+              "seconds": 0.01667,
+              "total": 250,
+              "total_ms_per_correct": null,
+              "unscored": 250,
+              "wrong": 0
+            },
+            "fallback_changes": {
+              "all_replies": {
+                "p50_ms": 0.5628,
+                "p95_ms": 0.7489
+              },
+              "correct": 173,
+              "correct_only": {
+                "p50_ms": 0.559,
+                "p95_ms": 0.7489
+              },
+              "coverage": 1.0,
+              "fallbacks": 0,
+              "missing": 0,
+              "outputs_sha256": "f64a34e078a7180cc25be9774ffe620193e5aa256177214949a5dc9412b1f9e6",
+              "seconds": 0.10823,
+              "total": 189,
+              "total_ms_per_correct": 0.626,
+              "unscored": 0,
+              "wrong": 16
+            },
+            "gains": 173,
+            "losses": 0,
+            "source": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+            "total": 250,
+            "unscored_to_correct": 173,
+            "unscored_to_wrong": 16,
+            "unscored_to_wrong_number": 16
+          }
+        }
+      },
+      "traces": "7693c99b831020e08fa6b365e9ee9625fbbf58f418b8f9c0d21bae68745b8ff4"
+    }
+  },
+  "setup": {
+    "observations_ms": 41.6404,
+    "previous_ms": 1322.4676
+  }
+}

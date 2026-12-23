@@ -141,6 +141,22 @@ changes of subject and corrections. Sharing arithmetic features
 in Rust saved over 10% on full public replies versus three
 encodings. Explicitly typed Python was competitive.
 
+**PARTIAL — preserve user observations across replies.** On
+[32 fresh histories](adr/0137-observations.md) the new reader
+got four of 22 supported answers and gave two unsupported numbers.
+Token overlap selected 22/22 sources. Frozen arithmetic then tied
+the numeric reference at 18 correct and committed on 9/10
+unsupported questions. The [Rust link path](../experiments/OBSERVATION-NATIVE.md)
+and [arithmetic specialization](../experiments/ROLE-KERNEL.md)
+passed parity. Neither changes the default.
+
+**Next, distinguish a fact from a question about it.** Keep the
+retrieval and arithmetic baselines fixed. Vary speech act and
+authority independently of punctuation, word overlap and recency.
+Test a repeated quantity as a selector against new operands and
+corrections. Include unsupported cases and measure obsolete replies
+that the existing script score can miss.
+
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
 shortcut. Matching punctuation took the shortcut from 24 complete

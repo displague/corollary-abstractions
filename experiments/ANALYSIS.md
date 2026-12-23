@@ -1,5 +1,17 @@
 # v0.29 in development
 
+[Observations](OBSERVATIONS.md) gave the learned reader 4/22
+supported answers, two wrong, 16 unscored and two unsupported
+claims. Exact overlap with frozen arithmetic gave 18/22, four
+wrong and nine unsupported. Numeric Qwen got 18 with ten
+unsupported. Median whole histories took 2.14, 2.73 and 570 ms.
+After opening, hiding echoed amounts recovered one answer.
+[Shared arithmetic forwards](ROLE-KERNEL.md) cut median calls
+27% with Rust encoding. [Rust spelling links](OBSERVATION-NATIVE.md)
+saved 28–35% warm on both earlier writers and cost more on the
+first passes. The public outputs held, but a script repeated a
+stale result. Retain the released reader.
+
 [Event roles](../docs/adr/0136-event-roles.md) gave 12/16 named
 positions on earlier material and zero correct numbers on the
 first independent set. Regular inflections and sentence selection

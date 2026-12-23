@@ -1,0 +1,867 @@
+{
+  "one": {
+    "paths": [
+      {
+        "emitted": true,
+        "first": null,
+        "linked": "lemma",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "15"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other person",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other person",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "lemma",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "28",
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "28",
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "6",
+        "linked": "ambiguous",
+        "op": "divide",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "6",
+        "linked": "ambiguous",
+        "op": "divide",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other person",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": null,
+        "linked": "lemma",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "40"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "regular",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "divide",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "regular",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          2,
+          0
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          2,
+          0
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": "126",
+        "linked": "unchecked",
+        "op": "add",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "25"
+      },
+      {
+        "emitted": true,
+        "first": "126",
+        "linked": "unchecked",
+        "op": "subtract",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "11"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "divide",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      }
+    ],
+    "results": {
+      "add": {
+        "codes": "+-------+---+-------+---",
+        "coverage": 24,
+        "pairs": [],
+        "right": 4,
+        "unscored": 0,
+        "unsupported": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          14,
+          15,
+          18,
+          19
+        ],
+        "wrong": 10
+      },
+      "checked": {
+        "codes": "+??????????-????????++??",
+        "coverage": 4,
+        "pairs": [
+          1,
+          11
+        ],
+        "right": 3,
+        "unscored": 10,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "direct": {
+        "codes": "+---+--++---+---+---+++-",
+        "coverage": 24,
+        "pairs": [
+          11
+        ],
+        "right": 9,
+        "unscored": 0,
+        "unsupported": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          14,
+          15,
+          18,
+          19
+        ],
+        "wrong": 5
+      },
+      "ordinary": {
+        "codes": "????????????????????????",
+        "coverage": 0,
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "pending": {
+        "codes": "+??????????-????????????",
+        "coverage": 2,
+        "pairs": [
+          1
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "permission": {
+        "codes": "+??-+??++??-+??-+??-+++-",
+        "coverage": 14,
+        "pairs": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "right": 9,
+        "unscored": 0,
+        "unsupported": [],
+        "wrong": 5
+      },
+      "refuse": {
+        "codes": "????????????????????????",
+        "coverage": 0,
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "retained": {
+        "codes": "+-??+--+??--????????+++-",
+        "coverage": 12,
+        "pairs": [
+          11
+        ],
+        "right": 6,
+        "unscored": 6,
+        "unsupported": [
+          2,
+          6,
+          7,
+          11
+        ],
+        "wrong": 2
+      }
+    }
+  },
+  "two": {
+    "paths": [
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "294",
+        "linked": "other person",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": "294",
+        "linked": "literal",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "42"
+      },
+      {
+        "emitted": false,
+        "first": "54",
+        "linked": "other person",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": "54",
+        "linked": "regular",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "54"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "52",
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": "52",
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": false,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "lemma",
+        "op": "add",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": null,
+        "linked": "regular",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "35"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "lemma",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          1,
+          0
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": true,
+        "first": null,
+        "linked": "lemma",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": "32"
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "other action",
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": false,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": null,
+        "op": "subtract",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      },
+      {
+        "emitted": false,
+        "first": null,
+        "linked": "ambiguous",
+        "op": "multiply",
+        "pending": true,
+        "slots": [
+          0,
+          1
+        ],
+        "supported": true,
+        "visible": null
+      }
+    ],
+    "results": {
+      "add": {
+        "codes": "+--------+--+-------+---",
+        "coverage": 24,
+        "pairs": [],
+        "right": 4,
+        "unscored": 0,
+        "unsupported": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "wrong": 10
+      },
+      "checked": {
+        "codes": "???-?+?????????+??-?????",
+        "coverage": 4,
+        "pairs": [
+          3,
+          8
+        ],
+        "right": 2,
+        "unscored": 10,
+        "unsupported": [],
+        "wrong": 2
+      },
+      "direct": {
+        "codes": "+----+----+-+--+-+---++-",
+        "coverage": 24,
+        "pairs": [],
+        "right": 8,
+        "unscored": 0,
+        "unsupported": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          20
+        ],
+        "wrong": 6
+      },
+      "ordinary": {
+        "codes": "????????????????????????",
+        "coverage": 0,
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "pending": {
+        "codes": "???????????????+??-?????",
+        "coverage": 2,
+        "pairs": [
+          8
+        ],
+        "right": 1,
+        "unscored": 12,
+        "unsupported": [],
+        "wrong": 1
+      },
+      "permission": {
+        "codes": "+??-?+-??-+?+??+?+-?-++-",
+        "coverage": 14,
+        "pairs": [
+          1,
+          3,
+          6,
+          7,
+          8,
+          9
+        ],
+        "right": 8,
+        "unscored": 0,
+        "unsupported": [],
+        "wrong": 6
+      },
+      "refuse": {
+        "codes": "????????????????????????",
+        "coverage": 0,
+        "pairs": [],
+        "right": 0,
+        "unscored": 14,
+        "unsupported": [],
+        "wrong": 0
+      },
+      "retained": {
+        "codes": "??---+??----??-+??--??+-",
+        "coverage": 14,
+        "pairs": [],
+        "right": 3,
+        "unscored": 6,
+        "unsupported": [
+          3,
+          5,
+          9,
+          12,
+          15,
+          20
+        ],
+        "wrong": 5
+      }
+    }
+  }
+}

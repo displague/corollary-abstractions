@@ -1,0 +1,47 @@
+{
+  "epochs": 9,
+  "ewt": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+  "examples": "8cc9878435127a85da04e3543a390c29b290618b1f212778195b88e5eef6ce10",
+  "rows": 8192,
+  "setup_ms": 599.084,
+  "torch": "2.13.0+cu130",
+  "vocab": 112,
+  "weights": {
+    "linked-17": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 6.281,
+      "sha256": "a78f242bd37fea116d86bc1ae13a3d557e12e44e87100dc89ebdcdae170b90a7"
+    },
+    "linked-29": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 3.8469,
+      "sha256": "aca349c16abba6e300178849067dacec2424ab51d544ee7cb8a9c2371e0081c9"
+    },
+    "linked-43": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 3.734,
+      "sha256": "7203ea46d1d82cd02f7d0f96af5577fc00fb9b77d74d902194d111a84683e87f"
+    },
+    "unlinked-17": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 3.7297,
+      "sha256": "07bf0af59e22772ad37d74946ee6f14a0fbccf4541fac0474891a00779a6f58c"
+    },
+    "unlinked-29": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 3.8789,
+      "sha256": "714e26faa9c78379693701181fa79f344c41381d237a6cc43b1c4e800807dca3"
+    },
+    "unlinked-43": {
+      "bytes": 52105,
+      "parameters": 11776,
+      "seconds": 3.8519,
+      "sha256": "aef2e8c4eb0cb47c79025c8518e0b3ee100490fd26f72f43753b2b6574740d84"
+    }
+  }
+}

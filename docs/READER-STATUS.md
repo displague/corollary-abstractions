@@ -141,10 +141,19 @@ gave just two numbers on 24 questions. Sharing arithmetic input
 preparation in Rust preserved public replies, with similar total
 time to sharing explicitly typed Python tensors.
 
-## Reproduce the 175 post-freeze weights
+The [observation experiment](adr/0137-observations.md) recovered
+three exact answers from nonadjacent messages. On the same 32
+histories, exact token overlap with the existing arithmetic models
+matched the numeric reference on 18/22 supported questions. It
+also answered 9/10 unsupported questions. The new learned reader
+made two unsupported claims and got just four answers right.
+One old correction now repeats an obsolete result. These readers
+remain experiments.
 
-All fifteen sets were rebuilt and checked against their original
-bytes. The 9,989,790 bytes of parameters and checkpoint metadata
+## Reproduce the 187 post-freeze weights
+
+All sixteen sets were rebuilt and checked against their original
+bytes. The 10,615,050 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -165,6 +174,7 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Quantity and category | 9 | 439,314 | [Repeated, diverse and masked contexts](adr/0132-inventory-context.md#reproduction) |
 | Request and owner | 3 | 201,990 | [Three independent seeds](adr/0135-typed-requests.md#reproduction) |
 | Person and verb | 9 | 498,642 | [Generated, joint and lowercase fits](adr/0136-event-roles.md#reproduction) |
+| Observation support and program | 12 | 625,260 | [Corrected and original controls](../experiments/OBSERVATIONS.md#cost-and-reproduction) |
 
 ### First 21 weights
 

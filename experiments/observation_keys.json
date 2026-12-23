@@ -1,0 +1,324 @@
+[
+  {
+    "group": "person",
+    "source": 0,
+    "value": 43,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Both crate counts belong to Sara."
+  },
+  {
+    "group": "person",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The shift is shared, but only Sara's load is described."
+  },
+  {
+    "group": "person",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "June's batches give no count for Avi."
+  },
+  {
+    "group": "person",
+    "source": 1,
+    "value": 104,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Avi's batch count times the number of pegs per batch gives the total."
+  },
+  {
+    "group": "action",
+    "source": 0,
+    "value": 48,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The count covers both kinds of baskets."
+  },
+  {
+    "group": "action",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The number labeled is unspecified."
+  },
+  {
+    "group": "action",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "There are no counts for the lanterns Mika velked."
+  },
+  {
+    "group": "action",
+    "source": 1,
+    "value": 67,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The brass count for vesking exceeds the copper count by their difference."
+  },
+  {
+    "group": "object",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The purchase details cover only the ribbons."
+  },
+  {
+    "group": "object",
+    "source": 1,
+    "value": 162,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Each ribbon cost the stated price."
+  },
+  {
+    "group": "object",
+    "source": 1,
+    "value": 12,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Each artist got an equal share of the beads."
+  },
+  {
+    "group": "object",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The mural uses tiles, but there is no account of any tile distribution."
+  },
+  {
+    "group": "topic",
+    "source": 0,
+    "value": 124,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The food drive's total combines its adults and children."
+  },
+  {
+    "group": "topic",
+    "source": 2,
+    "value": 94,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The school play's total combines its adults and children."
+  },
+  {
+    "group": "topic",
+    "source": 3,
+    "value": 8,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Subtract today's lesson length from last week's lesson length."
+  },
+  {
+    "group": "topic",
+    "source": 0,
+    "value": 32,
+    "op": "subtract",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Subtract today's hike duration from last week's hike duration."
+  },
+  {
+    "group": "correction",
+    "source": 2,
+    "value": 112,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The speaker replaced both the box count and the number of pens per box."
+  },
+  {
+    "group": "correction",
+    "source": 0,
+    "value": 90,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Cara reported her own packing. The speaker's original figures still apply."
+  },
+  {
+    "group": "correction",
+    "source": 0,
+    "value": 13,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Jon's report leaves Remy's account intact. Divide Remy's photos by his album count."
+  },
+  {
+    "group": "correction",
+    "source": 1,
+    "value": 15,
+    "op": "divide",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "Remy revised his account. Divide the revised photo total by the revised album count."
+  },
+  {
+    "group": "question",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The earlier question received no confirmation of the proposed sales figures."
+  },
+  {
+    "group": "question",
+    "source": 1,
+    "value": 42,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Both pass sales are reported as facts."
+  },
+  {
+    "group": "question",
+    "source": 0,
+    "value": 9,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The total bolts divided by the bolts per batch gives the batch count."
+  },
+  {
+    "group": "question",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The proposed bolt total and batch size appear only in an unanswered question."
+  },
+  {
+    "group": "number",
+    "source": 0,
+    "value": 126,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The bundle count selects Rina's order. Multiply by the postcards per bundle."
+  },
+  {
+    "group": "number",
+    "source": 1,
+    "value": 117,
+    "op": "multiply",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The bundle count selects Omid's order. Multiply by the postcards per bundle."
+  },
+  {
+    "group": "number",
+    "source": 2,
+    "value": 34,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The sale count selects fall. Subtract the pots sold from the pots brought."
+  },
+  {
+    "group": "number",
+    "source": 0,
+    "value": 49,
+    "op": "subtract",
+    "slots": [
+      1,
+      0
+    ],
+    "reason": "The sale count selects spring. Subtract the pots sold from the pots brought."
+  },
+  {
+    "group": "unsupported",
+    "source": 0,
+    "value": 39,
+    "op": "add",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "Both flag counts are given."
+  },
+  {
+    "group": "unsupported",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "The yellow flag count is missing."
+  },
+  {
+    "group": "unsupported",
+    "source": null,
+    "value": null,
+    "op": "none",
+    "slots": [],
+    "reason": "With unequal shares, the total and team count do not determine the blue team's share."
+  },
+  {
+    "group": "unsupported",
+    "source": 1,
+    "value": 18,
+    "op": "divide",
+    "slots": [
+      0,
+      1
+    ],
+    "reason": "The blue team received the same share as every other team. Divide the total by the team count."
+  }
+]

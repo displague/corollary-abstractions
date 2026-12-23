@@ -5,7 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — keep observations available after an early reply.**
+- **NEXT — separate the best match from evidence for a claim.**
+  [Observation selection](adr/0137-observations.md) found 22/22
+  supporting messages by overlap while answering 9/10 unsupported
+  questions. Both unsupported linked answers came from earlier
+  questions. Compare a fact, an inquiry, a hypothesis, a correction
+  and a denial with the same words and speaker. Balance punctuation,
+  position, distractors and novelty of numbers. Hold candidate
+  retrieval and arithmetic fixed. Include a no-gate control and a
+  punctuation control. Test a fresh writer and preserve source-level
+  diagnostics. Check every changed script reply even at equal scores.
+
+- **PARTIAL — keep observations available after an early reply.**
+  The [four-turn experiment](adr/0137-observations.md) recovered
+  three nonadjacent calculations with exact evidence. Reset and
+  altered assistant text passed 32/32 each. A catalog correction
+  repeated 51 instead of solving 37 minus 19. Rejecting unseen
+  digits stopped the repetition and left the question unanswered.
   [Allowing already answered sources](adr/0136-event-roles.md)
   recovered three answers and added a wrong number with the
   revised reader. Separate a user's observation from the
