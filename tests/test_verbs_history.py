@@ -141,6 +141,18 @@ class VerbsHistoryTest(unittest.TestCase):
                     self.assertEqual(self.chat.last.action, "conflict")
                     self.assertEqual(basis, f"“{first}” “{second}”")
 
+    def test_layered_delegation_requires_an_explicit_vote_against_both_roles(self):
+        self.chat.method = "layered"
+        self.sparse.scores.return_value = ("other", None)
+        for act, a, b in (("other", None, 0), ("now", 0, None), ("limit", 5, 0),
+                          (None, 0, 0), ("review_now", 0, 0)):
+            self.reader.return_value = verbs.Frame(act, 1, 2, a, b)
+            self.chat.reply("Nia bin 8 I approved Jo rejected")
+            self.prior.panel.assert_not_called()
+        self.prior.panel.return_value.act = "other"
+        self.tell("Nia bin holds 3 bolts", "other")
+        self.prior.panel.assert_called_once()
+
     def test_reset_clears_readings_history_and_citations(self):
         self.tell("Nia bin holds 3 bolts")
         self.review("Nia bin 8 I approved Jo rejected")

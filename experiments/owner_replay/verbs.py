@@ -14,7 +14,7 @@ CACHE_PIN = "8e617e7418f8cdbe32e874a96af90bedfa04ccfb8fd64fa5a84c8b0ac3ecc702"
 PIN = "e92e29d9ab17feaf58f11b00ec0b061076e6ce3efc2faf7a65beb149e53ac248"
 SINGLES = tuple(f"words-{s}" for s in learn.SEEDS)
 COLUMNS = ("minilm", "trigrams", "domains", "identity")
-VARIANTS = (*COLUMNS, "absent", "shuffled", "other", "sparse", *SINGLES)
+VARIANTS = (*COLUMNS, "absent", "shuffled", "other", "sparse", *SINGLES, "layered")
 
 
 @dataclass(frozen=True)
@@ -87,11 +87,14 @@ class Candidate(observer.Candidate):
         if value is None:
             return super().reply(text)
         self.frame = f = self.reader(tokens)
+        if (self.method == "layered" and f.act in ("now", "limit", "other")
+                and f.mine == 0 and f.theirs == 0):
+            return super().reply(text)
         self.last = self.heard = self.addresses = None
         self.selected = ()
         self.index += 1
-        # A split or unrelated numeric message cannot authorize a weaker
-        # last-owner edit via the previous reader.
+        # Only the exploratory layer above allows an outside reading to
+        # reach the earlier last-owner edit. Never delegate a split act.
         if f.act in (None, "other"):
             return self.advance(None)
         kind = f.act.removeprefix("review_")
@@ -109,7 +112,7 @@ class Candidate(observer.Candidate):
             return f"I read {value} as the {name}.", f"I used your observation “{text}”"
 
         mine, theirs = (f.resolve(tokens, key) for key in ("mine", "theirs"))
-        method = "minilm" if self.method in ("other", "sparse", *SINGLES) else self.method
+        method = self.method if self.method in (*COLUMNS, "absent", "shuffled") else "minilm"
         scores = [self.dictionary.score(word, method) for word in (mine, theirs)]
         score = scores[int(self.method == "other")]
         if self.method == "sparse":

@@ -136,9 +136,12 @@ def probes(factory):
         chat = Chat(candidate=factory())
         turns, events = trace(chat, script)
         answers = [t[0] for t in turns]
+        state = events[2] or {}
+        heard = state.get("heard")
         examples[name] = dict(lines=script, answers=answers, success=live_score.number(*turns[-1]) == 13,
-                              edited=bool(events[2] and events[2]["selected"]),
-                              inserted=bool(events[2] and events[2]["heard"]), reset=True)
+                              edited=bool(state.get("selected")), heard=heard,
+                              inserted=bool(heard and heard["act"] == "assert" and heard in state["lines"]),
+                              reset=True)
     return examples
 
 
@@ -173,8 +176,13 @@ def opened(factory, stem, rows, keys):
                 lost=sum(a == "+" and b != "+" for a, b in zip(prior, codes, strict=True)))
 
 
-def retention():
-    factory, _, header = create()
+def retention(method="minilm"):
+    readers, _, header = create()
+    header["method"] = method
+
+    def factory():
+        return readers(method)
+
     return dict(header=header, old=observer_retention.run(factory), probes=probes(factory),
                 earlier=opened(factory, "previous", live.read("live_blind.json", live.INPUTS),
                                live.read("live_keys.json", live_score.KEYS)),
@@ -183,8 +191,9 @@ def retention():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("capture", "retention"))
+    parser.add_argument("mode", choices=("capture", "retention", "layered"))
     torch.set_num_threads(1)
     with patch.object(sys, "path", [str(learn.ROOT), *sys.path]), plain.offline(), torch.inference_mode():
-        result = capture() if parser.parse_args().mode == "capture" else retention()
+        mode = parser.parse_args().mode
+        result = capture() if mode == "capture" else retention("layered" if mode == "layered" else "minilm")
         print(json.dumps(result))

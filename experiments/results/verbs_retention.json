@@ -822,6 +822,7 @@
         "The current count is 13."
       ],
       "edited": false,
+      "heard": null,
       "inserted": false,
       "lines": [
         "I counted 13 buttons in Eve's purse.",
@@ -840,6 +841,7 @@
         "The current count is 13."
       ],
       "edited": false,
+      "heard": null,
       "inserted": false,
       "lines": [
         "I counted 13 buttons in Eve's purse.",
@@ -858,6 +860,7 @@
         "The current count is 13."
       ],
       "edited": false,
+      "heard": null,
       "inserted": false,
       "lines": [
         "I counted 13 buttons in Eve's purse.",
@@ -876,6 +879,19 @@
         "The current count is 13."
       ],
       "edited": false,
+      "heard": {
+        "act": "assert",
+        "box": "jar",
+        "count": 21,
+        "evidence": [
+          3
+        ],
+        "index": 3,
+        "kind": "now",
+        "listener": null,
+        "observer": null,
+        "owner": "eve"
+      },
       "inserted": true,
       "lines": [
         "I counted 13 buttons in Eve's purse.",
@@ -894,6 +910,7 @@
         "The current count is 13."
       ],
       "edited": false,
+      "heard": null,
       "inserted": false,
       "lines": [
         "I counted 13 buttons in Eve's purse.",
