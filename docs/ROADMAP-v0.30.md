@@ -228,3 +228,22 @@ oppositions. It reconstructed both readings on 18/32 new
 histories. Six of ten proposed questions ignored an existing
 resolution. Test scope and source authority independently of
 word order, with the conditional readings frozen.
+
+## Share the working operations
+
+[ADR 0181](adr/0181-shared-kernel.md) exposes the lesson and
+historical decisions in a Rust library. Four streams preserve
+observed output sets, with 1,358 changed multiplicities. Keep all
+six until live contributions are measured. Track [Python migration](CONSOLIDATION.md)
+and use the [operating plan](OPERATING-PLAN.md#handoff-after-the-shared-library-extraction)
+for the interface and disputed-source trials.
+
+## Verification in parallel
+
+The [two-worker trial](adr/0176-parallel-staging.md) cut the
+guarded staging module observation to 399.296 seconds on the
+earlier cut. Native requests nearly doubled. The [corrected
+release](adr/0179-discovery-intervals.md) took 12,266.004 seconds
+through verified download. Over 46 minutes preceded that module.
+Time the earlier census and analogy groups in isolation next.
+Preserve ordinary discovery, review and ledger requirements.

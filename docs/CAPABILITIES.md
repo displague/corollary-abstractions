@@ -6,7 +6,7 @@ Run `python evaluate.py` to measure every listed configuration on
 this machine after [installing the research inputs](#replay).
 
 The audit starts from `7ad9884` and covers release families 0.1
-through 0.28 plus current development. A release describes what
+through [0.29](EVIDENCE-v0.29.0.md) plus current development. A release describes what
 was demonstrated at the time. The **route** column says how to
 reach it today. The inventory groups capabilities by behavior.
 The [reader inventory](READER-STATUS.md) lists individual sets of
@@ -47,9 +47,41 @@ also forced that profile and disabled expressions. Its result
 describes that historical run. The new runner calls the actual
 constructors. No comparison here grants deployment authority.
 
+## Development since v0.29.0
+
+| Surface | Supported now | Still withheld or separate |
+|---|---|---|
+| [Ordinary chat](../chat.py) | One offline front door. Same default, optional qualified native operations and explicit modes as 0.29. | No new lesson or report decisions in user sessions. |
+| [Local HTTP](../scripts/serve_chat.py) | Historical graph, conversation and protocol profiles. | Different engines from ordinary chat. No equivalence claim or native Ollama endpoint. |
+| [Rust v1](../experiments/rust_executor/src/v1.rs) | Prepare a two-owner lesson, inspect options, request evidence, verify conditional answers and enforce single-slot transitions in a library client. | Experimental. No general parser, persistent memory or implicit write authority. |
+| [Cumulative runner](../evaluate.py) | The 22 assemblies, fixed [v0.28 contender](adr/0167-prior-contender.md), [six historical streams](adr/0169-historical-agreement.md), and separate studies through [two reports](adr/0180-source-pairs.md). | Studies supply different inputs. Their successes cannot be added to chat scores. |
+| [Verification experiments](RELEASE-SHADOW.md) | [Native shapes](adr/0165-native-shapes.md), [guarded validation](adr/0170-guarded-validation.md) and [parallel staging](adr/0176-parallel-staging.md). | Shadow measurements only. Full discovery remains required. |
+
+[Lesson diagnosis](adr/0166-lesson-use.md) found zero of 160
+warranted numbers across all 22 assemblies. The [Rust decision
+study](adr/0168-disputed-bindings.md) obtained 140 on opened
+lessons. A simpler control tied it. [Earlier proposals](adr/0171-early-evidence.md),
+[separate quantities](adr/0172-split-quantities.md), [neural attachment](adr/0173-attachment.md)
+and [owner checks](adr/0174-ownership-evidence.md) exposed losses
+before selection. [Independent unit paths](adr/0175-quantity-routes.md)
+gave four strict answers in 30 fresh answerable cases. The more
+conservative [unit reader](adr/0177-unit-expressions.md) deferred
+on all 32 new histories. [Checking claims](adr/0178-mention-claims.md)
+recovered 12 of 20 on another fresh set. A direct check tied it.
+In the next 32 histories, six of ten proposed questions would
+interrupt an already resolved exchange. Measure governing evidence
+before promoting any clarification. No contender was retired.
+
+The [source and support inventory](CONSOLIDATION.md) distinguishes
+library access, ordinary deployment and retirement. For live
+research, follow [the prior setup](adr/0174-ownership-evidence.md#replay-and-cost)
+and build all locked library and binary targets. The [attachment
+weights](../experiments/attachment_weights.json) and [edge weights](../experiments/unit_edge_weights.txt)
+are subsequent research fits, outside the v0.29.0 checkpoint pack.
+
 ## Current comparison
 
-The [current runner](../experiments/results/assembled_assignments.json)
+The [base runner](../experiments/results/assembled_assignments.json)
 compares 22 configurations across 2,032 histories and 2,714
 messages each. The [learned ownership scorer](adr/0162-learn-assignments.md)
 solves both directions in four of twelve pairs. Masking solves two.

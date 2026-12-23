@@ -3744,3 +3744,11 @@ In [v0.29](adr/0179-discovery-intervals.md) the first visible
 WRITE test arrived about 47 minutes after launch. Even a free
 WRITE pass would leave that sequence outside fifteen minutes.
 The final push through download verification took 20.903 seconds.
+
+### Equal output sets lose support information (ADR 0181)
+
+[Four of six readers](adr/0181-shared-kernel.md) preserved the
+response options on all 1,750 public inputs. A shared representation
+also reproduced all six original source slots. Discarding two readers
+would change supplied vote counts on 1,358 inputs. Test intermediate
+roles before any retirement.

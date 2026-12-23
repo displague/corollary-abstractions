@@ -1,0 +1,79 @@
+# What has moved into Rust?
+
+[Capability matrix](CAPABILITIES.md#development-since-v0290) ·
+[Operating plan](OPERATING-PLAN.md) · [Decision API](adr/0181-shared-kernel.md)
+
+## Baseline and first combined cycle
+
+**Python grew.** The combined work added 77 Python paths and
+12,013 physical lines relative to v0.29.0. No Python path left
+ordinary use. The subsequent library extraction added zero Python.
+The ordinary CLI and HTTP dependency estimates were unchanged.
+A Rust worker or a Python wrapper alone does not establish migration.
+
+| Primary role | v0.29.0 files / lines | Integrated 0e7bf39 | Shared library c66635f |
+|---|---:|---:|---:|
+| Python reachable from CLI or HTTP | 204 / 64,922 | 204 / 64,922 | 204 / 64,922 |
+| Other Python research and evaluation | 530 / 78,123 | 576 / 86,971 | 576 / 86,971 |
+| Python tests | 430 / 94,007 | 461 / 97,172 | 461 / 97,172 |
+| Other Python tooling | 163 / 88,880 | 163 / 88,880 | 163 / 88,880 |
+| Python exclusively archived in the checkout | 0 | 0 | 0 |
+| All Python | 1,327 / 325,932 | 1,404 / 337,945 | 1,404 / 337,945 |
+| All Rust including embedded tests | 25 / 5,646 | 54 / 16,233 | 57 / 16,585 |
+
+Frozen behavior is still exercised by live comparisons. No Python
+file has been certified archive-only. Keep the v0.28 references
+and the independent grader. Research growth covers trial orchestration,
+capturing inputs, measurement, independent verification and release
+isolation. First replace repeated capture and process adapters with
+one Rust library client after it reproduces the source, grade and
+state streams including refusal paths. In ordinary chat, protect the
+[expression fallback](../tests/test_expression_engine.py) until
+a supported offline install can qualify the native implementation
+independently and roll back. Report actual removals and lost
+capabilities each cycle. Do not remove scripts based on import counts.
+
+## Recount
+
+Read the objects at each Git ref with `git ls-tree -r -z` and
+`git cat-file --batch`. Count physical lines with byte `splitlines()`
+including comments and blanks. Use all `.py` and `.rs` blobs.
+For a conservative reachability screen parse Python AST imports,
+including optional and local imports, without executing code.
+For `import x` try x. For `from x import y` try x and x.y.
+Resolve dotted paths to the first existing module or package init
+in the importer directory, root, experiments, then scripts. Ignore
+relative depth. Traverse transitively from each entry. Assign the
+union from `chat.py` and `scripts/serve_chat.py` to runtime.
+Tests are `tests/` and `prover/pychecks/test_*.py`. Classify remaining
+`experiments/` and `evaluate.py` reach as research, then other tooling.
+This screen may overcount optional training or qualification imports
+and omit dynamically loaded modules and subprocesses. It measures
+potential dependencies. The measured chat experience is separate.
+
+At `c66635f` this took 2.98 seconds locally. The CLI reached 151
+files, the service 57 and evaluation 402. Of those, 146, 3 and
+397 were under experiments respectively. Directory counts were
+724 / 113,180 in experiments, 449 / 96,818 in tests and 196 /
+123,314 in scripts. These overlap the primary roles above.
+
+## Migration checks
+
+* Preserve all four public tasks, 16 scripts, unsupported requests,
+  state, citations, corrections, unique proposals and the next turn.
+  The [released numbers](EVIDENCE-v0.29.0.md) still describe default
+  coverage. No new ordinary-chat operation was promoted.
+* The two existing front doors use different engines. Preserve
+  `corollary/kernel`, `corollary/conversation` and `corollary/protocol`
+  on the loopback service and its `/v1/models`, `/v1/capabilities`,
+  `/v1/chat/completions` and `/v1/responses` subset. Check prefix replay,
+  errors, streaming, ownership, conflicts, tool results and reset on
+  identical histories. Ordinary chat needs a distinct truthful
+  capability declaration. Keep Ollama optional and outbound only.
+* Compare cold startup, p50/p95, memory, duplicated code, qualification
+  and test time, maintenance and rollback. The combined build took
+  7.33 s and test compilation 6.49 s locally. The subsequent library
+  rebuild took 6.19 s and test compilation 5.90 s on a warm workspace.
+  Different cache conditions preclude a speed comparison. The earlier
+  [release clock](adr/0179-discovery-intervals.md) remains the full-gate
+  baseline. Preserve the separate corrected-request and receipt studies.

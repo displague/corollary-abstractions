@@ -12,10 +12,18 @@ configurations through the same 2,032 histories. On 1,250
 language questions, ordinary chat got 17 right, the combined
 experiment got 328 and the frozen Qwen reference got 358.
 Five hundred typed expressions are scored separately. The
-[latest experiment](docs/blog/she-traded-boxes.md) sometimes
+[released experiment](docs/blog/she-traded-boxes.md) sometimes
 kept the original owner after two people traded boxes. Those
 weights are available for research. Installing them leaves
 ordinary chat unchanged.
+
+In development, the [Rust library](docs/adr/0181-shared-kernel.md)
+can inspect alternative readings of a short lesson independently
+of chat. A [two-report study](docs/adr/0180-source-pairs.md) recovered
+both assignments on 18 of 32 new histories. It still needs to tell
+a correction from an unresolved disagreement. See the
+[route and support matrix](docs/CAPABILITIES.md#development-since-v0290)
+before using a result in an application.
 
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask

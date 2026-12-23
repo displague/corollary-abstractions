@@ -166,3 +166,14 @@ asserts, rejects, hypothesizes or supersedes one of them.
 Check each selected source and the effect of a later update.
 Require fresh paraphrases, reversals and a cheaper positional
 control before activating any question.
+
+## Independent replay
+
+At `531649d`, `python -B evaluate.py --reverse --json` finished
+in 606.942 seconds on the shared Windows host. The top-level
+semantic digest and twelve component digests matched the saved
+report, including `report_pairs`. The combined checkout at
+`0e7bf39` also reproduced these thirteen saved digests. The
+earlier forward run through ADR 0178 took 581.424 seconds and
+matched its twelve digests. These are differently scoped
+evaluation costs, separate from release verification.

@@ -78,3 +78,43 @@ No benchmark label, family name, key or desired output enters chat.
   minutes through publication and downloaded-asset verification.
   Compare against full ordinary discovery before changing release
   requirements. Preserve failed attempts and the scope of each rerun.
+
+## Handoff after the shared library extraction
+
+Use [v1](adr/0181-shared-kernel.md) from an external Rust client.
+Move complete operations and inherited tests together. Publish a
+[cycle inventory](CONSOLIDATION.md) of active runtime, research,
+tests and frozen references. Price temporary Python additions and
+name their replacement. Keep an independent grader. Port ordinary
+interfaces to thin Rust clients of shared parser, analysis, resolution,
+search, decision, verification and session APIs. Preserve the three
+HTTP profiles, capability sheet and existing trust boundaries.
+Measure direct, CLI and HTTP results on identical histories through
+the following turn before declaring a migration. Preserve missing
+or changed rewrite evidence even if two canonical trees match.
+
+Construct typed partial plans. Ask which report governs before
+expanding its dependants. Preserve each source, pending work and
+the distinction between unknown, refuted and budget-limited.
+Compare fixed, cheap structural and learned scheduling with the
+same evidence, node and proposal budgets. Exercise the
+[old search controls](../tests/test_search_controller.py), the
+[cited and sham changes](../scripts/run_session_gate.py) and the
+[unmerged ambiguity design](https://github.com/displague/corollary-abstractions/blob/dda8e40/docs/DESIGN-verified-ambiguity.md).
+Verify two genuinely live possibilities, elimination of just
+the rival, and preservation on a later turn including equal totals.
+A suspended search needs a resumable frontier tied to its premises.
+Never send labels to the solver.
+
+The six frozen configurations remain available. Compare six, four
+and shared proponents on fresh role evidence, active state,
+refusal quality, corrections, citations, unique contributions and
+leave-one-out losses. Open quorum stays isolated. A missing route
+is different from a retired capability. After verified parity or
+an explicit measured tradeoff and a clean replay and rollback,
+remove superseded implementations from normal execution, install
+and discovery. A removal commit identifies last good tree and path,
+artifact and digest or rebuild, successor contract, inherited tests,
+per-case losses, recovery evidence and outstanding gaps. Archive
+via Git and release assets. Do not accumulate permanent duplicate
+Python trees or automatically clean worktrees.

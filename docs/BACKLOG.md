@@ -6350,3 +6350,11 @@ already elapsed before WRITE. Repeat guarded checks on the actual
 cut in both orders, profile the census and analogy setup and
 compare isolated module groups. Preserve the original failure
 case and check cost through verified publication.
+
+### Shared Rust clients (ADR 0181, partial)
+
+The lesson and historical workers now link one decision library.
+The [inventory](CONSOLIDATION.md) still finds different HTTP and
+ordinary engines. Check the same histories with their next turns
+before moving a complete operation. Measure whether sharing
+hypotheses preserves live contributions from all six contenders.

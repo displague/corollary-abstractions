@@ -8196,3 +8196,13 @@ intervals under polling. The observed WRITE window spans
 9,298.37–9,302.88 seconds under the stated clock assumptions.
 The launch-to-download clock was 12,266.004 seconds.
 Retain ordinary discovery and both separate execution ledgers.
+
+### A Rust client without chat (ADR 0181)
+
+The lesson and historical workers now use [one library](../docs/adr/0181-shared-kernel.md).
+All 63 subsets of six proposals were checked on 1,750 rows.
+Four configurations preserve the output set but change multiplicity
+on 1,358 rows. Sharing equal fields kept the six source identities.
+No default changes. The [inventory](../docs/CONSOLIDATION.md)
+records 77 additional Python paths since the release, none added
+by this extraction.
