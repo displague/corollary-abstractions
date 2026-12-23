@@ -1,0 +1,28 @@
+{
+  "arm": "project",
+  "epochs": 24,
+  "ewt": {},
+  "examples": 320,
+  "source": "9b27c9c949a7152a6f38e89a540649bcdba7d058bc8126dbe4475dde7da3eb31",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 5.0694,
+      "sha256": "0f682ab4ac8cf6fe1a604d444f050d562bb9acc386958b2adc274cb52815afb7"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 3.9604,
+      "sha256": "902b02a87f23fed479d42af2e159e29fac0db23573c4b3372a8286b7815dab1d"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 3.9407,
+      "sha256": "9cef444f1e71e80ac87727f9d58b6ed8b4e7b7233636a9d05bf6df8566a0209e"
+    }
+  }
+}

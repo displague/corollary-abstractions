@@ -52,6 +52,30 @@
       "purpose": "Exclusion only. Never fit on these problems or their labels."
     },
     {
+      "id": "ewt-train",
+      "group": "ewt",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/6b021622f3ab7902730f313fa5955a8b8cdd52b8/en_ewt-ud-train.conllu",
+      "filename": "ewt/en_ewt-ud-train.conllu",
+      "sha256": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+      "size_bytes": 15040965,
+      "access": "direct",
+      "license": "CC BY-SA 4.0 (Universal Dependencies English Web Treebank r2.19)",
+      "verified": "2026-12-23",
+      "purpose": "Train a reader to locate the noun modified by an integer using basic nummod dependencies. Keep source text local."
+    },
+    {
+      "id": "ewt-dev",
+      "group": "ewt",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/6b021622f3ab7902730f313fa5955a8b8cdd52b8/en_ewt-ud-dev.conllu",
+      "filename": "ewt/en_ewt-ud-dev.conllu",
+      "sha256": "ebd876f58675824910a380e1c28145739856a0d595fc44851d577d0e7047f356",
+      "size_bytes": 1899904,
+      "access": "direct",
+      "license": "CC BY-SA 4.0 (Universal Dependencies English Web Treebank r2.19)",
+      "verified": "2026-12-23",
+      "purpose": "Evaluate the frozen counted noun reader. Exclude this split from fitting and vocabulary construction. Keep source text local."
+    },
+    {
       "id": "wordnet-2025-json",
       "group": "wordnet",
       "url": "https://en-word.net/downloads/english-wordnet-2025-json.zip",

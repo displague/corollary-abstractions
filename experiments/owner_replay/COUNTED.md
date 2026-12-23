@@ -66,3 +66,11 @@ pairs, improve over the project-only arm on non-adjacent dev heads
 and recover at least half the fresh cases with both roles right.
 Failing any prediction remains reportable. This study cannot
 replace the current reader.
+
+Before any evaluation, training review found two confounds.
+The modifier generator consumed the same random stream as the
+training examples. Rebuild that arm with an independent stream
+from an unused random placeholder before freezing. All synthetic
+items end in “s”, so include the first alphabetic token ending
+in “s” after the number as a further head control and report
+abstentions. Keep the one repeated project pattern in all arms.

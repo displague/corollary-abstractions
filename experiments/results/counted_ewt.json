@@ -1,0 +1,37 @@
+{
+  "arm": "ewt",
+  "epochs": 24,
+  "ewt": {
+    "alignment": 1,
+    "kept": 238,
+    "length": 1529,
+    "multiple_numbers": 867,
+    "no_number": 9208,
+    "not_noun": 55,
+    "not_nummod": 489,
+    "partial_number": 157
+  },
+  "examples": 238,
+  "source": "de65c7759904fba123ed76d0e89a10e4f3b757009e4608d7c30f67c759a80bd7",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 2.0837,
+      "sha256": "20a5cc8df9cca8a3c046d892b71dabcb82f90a892291842f29354a2539539ffc"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 1.1594,
+      "sha256": "92405c10b3d816b86005865fb34f9b35260a5de11096c2377961b29c0c33833f"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 1.0638,
+      "sha256": "fa4a8a1ff6f92a36e42fc4fa73cfe61f89ec91e2545828aa8b5493b434d5e1f1"
+    }
+  }
+}
