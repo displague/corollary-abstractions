@@ -396,3 +396,33 @@ One changed history. Concurrent checks. HTTP medians for the
 25 opened answers were 1.405 / 1.414 ms. Fresh medians
 0.997 / 1.043 ms, p95 17.366 / 16.408 ms, boot 7.344 s,
 no fresh answers. No speed claim.
+
+
+[Amounts from requests](adr/0201-request-amount.md) at
+`5497678` and `110a85a`. Rust 89 / 29,622 then 89 / 29,686,
+net +505 lines over ADR 0200. Python unchanged at 1,406 /
+338,665. Runtime 205 / 65,404, research 577 / 87,139,
+tests 461 / 97,242, tooling 163 / 88,880, exclusive archive
+zero. Static prompt 152 / 28,995, HTTP 63 / 40,795, evaluation
+402 / 66,446. Recounts 2.874 and 2.877 s. No retirement or
+net Python reduction. Python still hosts both transports and
+served 103 of 224 final prompt turns. All three earlier profiles
+remain. No change to the frozen models. The new temporary input
+and adjacent clarification support preserve all 25 opened
+activity answers. Zero of 26 fresh targets.
+
+First and final builds 9.452 / 9.453 s, ordinary qualification
+1.279 / 1.310 s, five older approvals per cut, 224 Rust tests,
+35 / 36 enabled session cases (1.93 / 2.03 s), seven additional
+data checks (1.15 / 1.14 s) and 388 focused Python tests each
+(144.728 / 145.355 s). No release discovery or review credit.
+
+Alternating `98e7f89` and `110a85a` on 560 turns, three
+processes per cut, twelve repetitions each. Median bridge pass
+78.433 → 77.884 ms, import and qualification check 596.343 →
+599.597 ms, peak working bytes 65,994,752 → 66,011,136.
+Concurrent work. Six fingerprint changes only on this panel.
+Fresh Chat Completions and Responses median 1.010 / 1.105 ms,
+p95 24.343 / 23.889 ms, startup 7.499 s. Zero fresh answers,
+so these do not measure successful reasoning latency. See
+[individual split-turn answer times](../experiments/live_session/request_followup.json).

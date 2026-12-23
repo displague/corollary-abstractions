@@ -3883,3 +3883,14 @@ below threshold. Repeated source and requested unit recovered it.
 All four close independent paraphrases moved the count to the
 request. The assumed location of a quantity defeated the reader
 before object ranking. The 27 fresh numerical misses stand.
+
+
+Moving the count into a question lost [three of three
+answers](adr/0201-request-amount.md) in the old session.
+Citing the event separately from the counted object restored
+them. A shorter head still needed the purpose predicate
+and a second mention of the input. The next 26 independent
+questions yielded no number. In the four closest dialogues
+there was no independent activity sentence at all.
+Before ranking plans, check whether a rate clause alone can
+supply the participating objects and the event.

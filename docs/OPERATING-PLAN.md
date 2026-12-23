@@ -47,8 +47,13 @@ numerical target. [Event arguments](adr/0200-argument-links.md)
 connect a batch, a rate and a request across turns. The
 12-cookie share and return to the whole work. Social
 questions remain unanswered. All 27 new numbers missed.
-Next bind a missing quantity from the question and preserve
-the requested object before any arithmetic, including fallback.
+[Request amounts](adr/0201-request-amount.md) now fill a missing
+input while preserving the whole. Only 1/27 opened and 0/26
+fresh numbers. Before fitting another ranker, measure where the
+raw conversation first loses a candidate. Test learned attachment
+of quantities and unit complements within a single rate clause.
+Check the requested object and permission to calculate before
+any arithmetic, including fallback.
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

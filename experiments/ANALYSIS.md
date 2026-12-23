@@ -8388,3 +8388,15 @@ and 16 for the whole again, also with structural checks alone.
 HTTP paths 113/113, prompt 62/113 native. No writes. Fresh
 0/27 numbers and 0/2 disputes, four wrong prompt calculations.
 No conclusion about general language understanding.
+
+
+[ADR 0201](../docs/adr/0201-request-amount.md) recovers
+3/3 moved quantities and 15/15 opened targets in related
+controls. Only one opened eleventh target recovered.
+New independent grade 0/26 numbers, 0/1 clarifications.
+[Both cuts](live_session/request_amount.json) and the
+[follow-up](live_session/request_followup.json) distinguish
+temporary input from a stated amount. The final build restores
+four split-turn replies. All 224 direct results match both
+HTTP routes, 121 reach the prompt natively, 51 are conditional
+answers including repeats. No neural advantage on the probes.

@@ -6480,10 +6480,13 @@ The native adapters still require Python and a local qualification.
   Check both surfaces and the next question.
 - **PARTIAL — compound requests.** [ADR 0200](adr/0200-argument-links.md)
   recovered the full batch, hypothetical portion and return.
-  Preserve a predicate without a count, then bind its quantity
-  from the request across turns. Challenge multiple activities,
+  [ADR 0201](adr/0201-request-amount.md) retained the predicate,
+  accepted amounts from the question and resolved a missing
+  amount after clarification. Only one of the 27 earlier misses
+  recovered. All 26 further targets missed. Measure the earliest
+  lost attachment before a new fit. Challenge multiple activities,
   ratios expressed in either direction, unknown or repeated
   owners, withdrawn portions and material units with complements.
-  All 27 fresh numbers missed. Preserve 90 labels and 65/4 eggs
+  Preserve 90 labels and 65/4 eggs
   before replacing legacy arithmetic. Block the four unsupported
   prompt calculations and test how the subsequent correction works.

@@ -106,3 +106,47 @@ qualifier, preserve the original addresses on replay and test
 Predict four supported calculations, none on the five negative
 histories. Replay the opened sets and disclose any change to the
 frozen measurements. No new blind claim.
+
+
+## Follow-up at `110a85a`
+
+[Paired replays](../../experiments/live_session/request_followup.json)
+preserve both cuts. All four expected answers on the split
+paper-bird histories now give 120 buttons. Five negative
+histories produce no calculations. The purpose predicate
+and the activity cite `01620211-v` at distinct addresses.
+The additional noun witness is `03827711-n` for paper in
+the live audit and `03331740-n` for felt in the Rust test.
+Neither establishes that any arbitrary modifier can be dropped.
+A mismatched purpose, changed quantity unit or interruption
+cannot consume the proposal.
+
+Both HTTP paths match direct Rust on 224/224 turns, zero
+native writes, 121/224 native prompt turns, 51 conditional
+answers. All 199 previously measured visible replies are
+unchanged. New metadata adds three purpose citations and
+two modifier citations. Adding optional fields to the stored
+estimate changes 67 state fingerprints on these 199 turns.
+Across the 1,456 older warm turns, nine fingerprints changed
+(six in retained and three in pilot). Comparing the prior
+and final binaries with an absolute executable path showed
+identical replies and evidence apart from these fingerprints.
+Fingerprints currently include a debug representation and
+are unsuitable as a stable cross-build state identifier.
+The 41 fresh turns reproduce unchanged, including all misses.
+
+### Reproduction
+
+Follow [the ordinary replay procedure](0198-rate-premises.md#replay)
+using each cut's own build and qualifications. Take the JSON
+inputs from this revision. Run `position`, `placement`,
+`activities`, `eleventh` and `twelfth` at `98e7f89`,
+`5497678` and `110a85a`. Add `adjacent` on the latter two.
+The independent collector takes only a dialogue file and
+a distinct output path per run. Keep keys separate. Check
+the per-history kinds and semantic digests in the paired
+measurements. Compare each prompt, both routes, state and
+next turn. Enable ignored library and session tests with
+the pinned corpus installed. See [costs](../CONSOLIDATION.md).
+The two reviewer fixes address narrow defects. They do not
+change the failed generalization result. No release credit.

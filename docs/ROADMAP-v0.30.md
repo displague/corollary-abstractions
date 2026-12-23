@@ -372,3 +372,12 @@ Three intervening social replies still defer. Fresh 0/27.
 Next retain an unfilled activity and allow the question
 to bind its quantity. Check both the decision to calculate
 and the requested object before legacy execution.
+
+
+**Partial.** [Request amounts](adr/0201-request-amount.md)
+restore all three moved inputs and four split-turn answers.
+Only one opened miss recovered, zero of 26 new numbers.
+Measure which quantities, predicates, complements and requests
+survive on natural single-clause rates before choosing a plan.
+Prevent a deferred statement from opening a legacy calculation.
+Keep the first question and subsequent corrections under test.
