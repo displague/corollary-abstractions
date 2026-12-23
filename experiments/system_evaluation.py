@@ -351,6 +351,8 @@ def main():
     import contender_replay
     prior = contender_replay.saved() if args.saved else contender_replay.measure()
     report["prior_contender"] = prior
+    import lesson_replay
+    report["lessons"] = lesson_replay.saved() if args.saved else lesson_replay.measure(args.reverse)
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -362,3 +364,4 @@ def main():
             print(f'{name:12} {tally(row[key]["language"])}')
         print(f'On {overlap["scored"]} jointly scored rows, errors changed '
               f'from {overlap["old_wrong"]} to {overlap["new_wrong"]}.')
+        lesson_replay.display(report["lessons"])

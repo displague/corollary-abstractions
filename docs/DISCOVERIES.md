@@ -3649,3 +3649,11 @@ on correct answers with at most as many wrong offers. On two corrections
 all three solved and the dedicated rule declined, the transferred
 symbolic reader also succeeded. This comparison supplies no general
 ranking without specifying how much an incorrect offer costs.
+
+### Anonymous labels need continuity (ADR 0166)
+
+[Opposite definitions](adr/0166-lesson-use.md) differ in all 32
+alias comparisons under a single history-wide identity table.
+Restart the same table for each teaching turn and the definitions
+collide in isolation. The missing information is in how the earlier
+labels recur in later observations. Keep the text and its offsets.

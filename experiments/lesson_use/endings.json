@@ -1,0 +1,418 @@
+[
+  [
+    [
+      "10",
+      "I used your earlier message “Counted in the tall stack are 4 trays. In the short stack there are 6 trays.” and assumed you meant 4 + 6 = 10. I may have misunderstood the connection."
+    ],
+    [
+      10,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "15",
+      "I used your earlier message “At the arcade, trading in 3 tickets earns exactly 5 points.” and assumed you meant 3 * 5 = 15. I may have misunderstood the connection."
+    ],
+    [
+      15,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "15",
+      "I used your earlier message “The workshop makes exactly 3 scarves from every 5 spools of yarn.” and assumed you meant 3 * 5 = 15. I may have misunderstood the connection."
+    ],
+    [
+      15,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "28",
+      "I used your earlier message “The recycling station gives 7 tokens in exchange for 4 bottles.” and assumed you meant 7 * 4 = 28. I may have misunderstood the connection."
+    ],
+    [
+      28,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "30",
+      "I used your earlier message “For every 6 minutes on the exercise bike, the challenge awards exactly 5 points.” and assumed you meant 6 * 5 = 30. I may have misunderstood the connection."
+    ],
+    [
+      30,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "36",
+      "I used your earlier message “The recycling drive hands out exactly 4 vouchers for every 9 cans collected.” and assumed you meant 4 * 9 = 36. I may have misunderstood the connection."
+    ],
+    [
+      36,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "7",
+      "I used your earlier message “A set of 5 coupons can be exchanged for 2 stickers at the fair.” and assumed you meant 5 + 2 = 7. I may have misunderstood the connection."
+    ],
+    [
+      7,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I couldn't tell which capacity you meant.",
+      "I haven't changed any capacity records."
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a collect in general.",
+      "I used “How many tokens can Gavrik collect?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a collect in general.",
+      "I used “How many tokens can Korell collect?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a earn in general.",
+      "I used “How many points does Gevlin earn?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a earn in general.",
+      "I used “How many points does Kavren earn?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a receive in general.",
+      "I used “How many vouchers will Rivena receive?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I don't know the capacity of a receive in general.",
+      "I used “How many vouchers will Telmo receive?”"
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+      "I don't have a calculation or source for that turn."
+    ],
+    [
+      null,
+      null,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Gavrik's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Gevlin's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Gorven's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Kaldren's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Kavren's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Korell's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Ressa's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Rinna's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Rivena's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Rulon's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Tamis's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Tavren's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Telmo's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What amount should I use for Torel's share?",
+      "I couldn't link the requested amount to the other side of the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What's the current rate between minutes and points?",
+      "I couldn't verify the rate in message 2. I'll wait for both quantities before using it again."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "What's the current rate between minutes and points?",
+      "I couldn't verify the rate in message 3. I'll wait for both quantities before using it again."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ],
+  [
+    [
+      "Whose amount should I use, and in which unit?",
+      "I need a clear link between the person, the amount and the rate."
+    ],
+    [
+      null,
+      null,
+      true,
+      false,
+      false
+    ]
+  ]
+]

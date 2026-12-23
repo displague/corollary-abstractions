@@ -6251,3 +6251,12 @@ Preserve validated local model responses if testing a response format
 again. Keep the current examples as development material. The
 [evidence experiment](DESIGN-corrected-requests.md) needs separate,
 independently labeled histories before it can start.
+
+### Ownership before assignment (ADR 0166, open)
+
+Ten single-fit profiles prematurely acknowledged 1,056 owner links
+across 528 turns. Freeze proposals before selection. Keep the amount
+and unit occurrence together through a detour and a correction. Grade
+both owners and refusal to write before an assertion, even when no
+numerical question follows. Keep panel refusal and all single fits
+as independent replay targets. See [the audit](adr/0166-lesson-use.md).

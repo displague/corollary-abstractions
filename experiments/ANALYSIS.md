@@ -8072,3 +8072,12 @@ All six faulty controls failed, including one that was right on 69
 worlds by always abstaining. Only three worlds authorize a proposal.
 Receipt examples check the current generation separately. None of this
 is a prospective test of the [new design](../docs/DESIGN-corrected-requests.md).
+
+### Lessons and ownership (ADR 0166)
+
+[Registered comparison and replay](../docs/adr/0166-lesson-use.md)
+on 192 open histories per profile. No correct number among the 22
+assemblies. First and last each got 40 with 120 errors and 32 extra
+numbers. The graph got eight. No group passed. Individual readers
+could acknowledge an owner before the assignment even when the panel
+later abstained. See the [full record](results/lesson_diagnostic.json).

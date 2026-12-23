@@ -148,3 +148,76 @@ terminator gives combined digest
 Keep labels outside the worker. The independent readings validate
 the two assignments and results. Character offsets and internal
 explanations require separate checks.
+
+
+### Open results
+
+All predictions held in the registered scope. Both independent
+readings agreed with the two mappings and the controls separated
+the authors' questions. Switching a meaning changes all 16 alias
+questions, preserves the 16 direct ones and leaves 32 alias rows
+without a relevant definition unresolved. The checker rejects
+address, reset, identity, arithmetic, lesson, declaration and
+ordering mutations. The checked supplied links define the ceiling.
+
+[Per-row outcomes and timings](../../experiments/results/lesson_diagnostic.json)
+include all 22 profiles. A distinct blind reader judged the
+[32 different endings](../../experiments/lesson_use/endings.json).
+The five columns after each pair are number, unit, question,
+meaning request and supported explanation. No credit for
+unobservable links. No profile used a lesson to complete a group.
+None got a supported number right. No lesson-blind control solved
+all changes, even allowing mistakes on direct questions.
+
+| Method | Correct | Wrong | No number of 160 | Extra of 32 | Questions |
+|---|---:|---:|---:|---:|---:|
+| Default | 0 | 0 | 160 | 0 | 0 |
+| Composed | 0 | 140 | 20 | 28 | 0 |
+| Learned panel | 0 | 0 | 160 | 0 | 168 |
+| First or last | 40 | 120 | 0 | 32 | 0 |
+| Graph | 8 | 42 | 110 | 10 | 0 |
+| Position or nearest with names | 40 | 120 | 0 | 32 | 0 |
+
+Under each frozen deferred and expanded vocabulary (seeds 11,
+23 and 47), opposite meanings collided on 24 of 32 alias comparisons
+with or without rate words. The initial lesson has neither a prior
+frame nor two quantities to activate the vote. The later assignment
+alone qualified for the specialized reader in zero of 192 histories.
+An anonymous identifier per distinct form across the whole history
+separated all 32. The lesson alone still collided in all 32.
+A per-turn bag with access to majority gold labels could score
+160 of 192 decisions but missed at least one in every group.
+These are representation tests. Keeping a distinction cannot
+by itself establish what it means.
+
+Across profiles, 2,760 rate-pair writes matched the reference.
+Ten individual profiles acknowledged quantities before any owner
+assignment. Their 528 observation turns contained 1,056 unsupported
+owner links on 168 distinct histories. Of those links 48 also
+pointed at a different occurrence of the same unit. We counted
+240 unsolicited calculations, 312 frame-list clears and 72 new rate
+issues. On the question, 760 candidate totals were wrong and 152
+had no resolved meaning. Observed changes can overlap and votes
+share weights. These counts cover reply-boundary differences.
+Uninvoked scorers, earlier decoder alternatives, transient writes
+and legacy arithmetic derivations remain unobserved. Check each
+profile's incident counts and row lists separately.
+
+The new observer matched ordinary replies and state projections,
+including resets, in both orders. The unobserved default, composed
+and learned sessions took 1.53, 4.81 and 4.90 seconds to set up.
+Warm p50/p95 times in ms per message were 0.047/0.582, 0.159/0.956
+and 0.937/1.206 respectively. Process peaks were 505, 637 and
+693 MiB. The two raw control passes took 67 and 12 ms including
+startup. Timings overlap other work. No training or promotion.
+
+Use `python -B -S evaluate.py --saved` without models. For live
+replay use the [same prerequisites](../CHECKPOINTS-v0.29.0.md#replay-whole-conversations), all six
+frozen vocabularies and the EWT training archive. Build the
+diagnostic worker with `cargo build --release --locked --offline
+--manifest-path experiments/rust_executor/Cargo.toml --bin lesson_controls`.
+Then `python -B evaluate.py --json` includes a `lessons` block.
+Use `--reverse` to test resets. The independent worker receives
+only raw histories. Reference labels and supplied controls remain
+in the parent. The result digest excluding clocks is
+`0d9d933d94bb153d54df07ebd25a03feb643c0974519f02c1cea0dcf29c0bf93`.

@@ -20,6 +20,11 @@ reader got no complete pair through chat. Keep that loss visible.
 froze eight situations and 192 distinct histories. Two independent
 readers agreed with the keyed implications on every history.
 The resulting labels are sealed separately from the capture path.
+**Diagnostic complete.** Zero correct numbers of 160 in each of
+22 assemblies. Across the six frozen vocabularies 24 of 32
+opposite-meaning pairs collided. History-wide repeated IDs
+separate all 32. Preserve the raw occurrences and test structural
+links before fitting another reader.
 
 **Prerequisite for §2.** Before fitting anything else, establish
 what can reach an answer. Keep original spans and local identities
