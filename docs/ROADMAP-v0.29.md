@@ -85,17 +85,27 @@ the correct revision act and verb addresses gained 12 and prevented
 12 hidden insertions. Changing only the opening noun frames gained
 two. [Restoring 48 labels](adr/0126-speech-authority.md) added
 46 correct replies over the collapsed control, yet on 32 new
-contrasts it made 13 correct opening decisions on both sides,
-behind 21 for the sparse classifier.
+contrasts it passed 11 isolated vote pairs and 13 pairs of guarded
+attempts, behind 19 and 21 for the sparse classifier.
 
-**NEXT — retain a predicate's meaning and who said it.** Word
-IDs and flags erased the sole change in 16 verb contrasts. Test
-adding an external lexical feature at each candidate predicate.
-Vary only the speaker and polarity. Hold out constructions and
-judgment verbs, keep the four writers and obtain independent tests.
-Test wrong writes on denials even when the last reply abstains.
-Keep the public tasks, including the two language scores, separate
-from any test using supplied labels.
+**SHIPPED for experimental panels.** [Reuse verified Torch
+outputs](adr/0127-qualification-reuse.md) during one Rust check.
+Median qualification fell 33.6%, launch through one session 4.5%.
+Warm four-turn median stayed at 0.558 ms.
+
+**PARTIAL — retain a predicate's meaning and who said it.**
+[A signed dictionary](adr/0128-lexical-authority.md) tied shuffled
+training on two complete quartets. [Both subject orders](adr/0129-judgment-addresses.md)
+raised the simpler reader to 8/16 on two additional writers.
+The selected address reader got 7 and 5. Report class as well as
+address accuracy, including the failures before the dictionary runs.
+
+**NEXT — separate a proposed revision from a new observation.**
+Drop the target observation and vary a competing owner or item.
+Measure unsupported insertions before looking at the final reply.
+Preserve exact positive citations. Pair this with an independent
+public language task where the default lacks coverage. Keep supplied
+addresses and reference routing out of the primary comparison.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

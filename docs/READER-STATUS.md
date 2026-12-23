@@ -102,14 +102,22 @@ Although 50 correct answers had exact support, six rejected
 proposals entered memory. Keep the released readers in plain Chat.
 
 Restoring [48 commitment labels](adr/0126-speech-authority.md)
-helped earlier sessions but the reader made the correct opening
-decision on both statements of just 13/32 new pairs. The word
-and word-pair classifier passed 21.
+helped earlier sessions. On 32 new pairs, 11 had both votes
+correct and 13 had both attempts correct after the guard. The
+sparse classifier passed 19 and 21 respectively.
 
-## Reproduce the 127 post-freeze weights
+[Signed word features](adr/0128-lexical-authority.md) recovered
+2/16 four-way contrasts. [Reversing two subjects](adr/0129-judgment-addresses.md)
+during training gave 8/16 complete stories on two additional
+writers. Predicting who judged the claim and which verb they
+used gave 7 and 5. The address reader still offered numbers for
+four missing observations. [Faster Rust qualification](adr/0127-qualification-reuse.md)
+saved 122 ms in a six-fit test, with no warm speed change.
 
-All ten sets were rebuilt and checked against their original
-bytes. The 7,631,712 bytes of parameters and checkpoint metadata
+## Reproduce the 154 post-freeze weights
+
+All twelve sets were rebuilt and checked against their original
+bytes. The 8,849,844 bytes of parameters and checkpoint metadata
 exclude encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
 
@@ -125,6 +133,8 @@ These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.
 | Counted item and container | 15 | 676,740 | [Project, EWT, joint and two modifier conditions](adr/0121-counted.md#cost-and-reproduction) |
 | Independent endings | 6 | 270,696 | [Project and joint](adr/0122-balanced-items.md#reproduction-and-cost) |
 | Authority of an observation | 9 | 406,044 | [Collapsed, restored and no address loss](adr/0126-speech-authority.md#reproduction) |
+| Signed vocabulary and paired lessons | 18 | 812,088 | [Three lookups with and without new examples](adr/0128-lexical-authority.md#reproduction) |
+| Speaker and predicate | 9 | 406,044 | [Extra lessons and two address treatments](adr/0129-judgment-addresses.md#reproduction) |
 
 ### First 21 weights
 

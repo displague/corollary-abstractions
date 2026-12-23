@@ -5,12 +5,21 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — a lexical feature must reach the right speaker.**
+- **NEXT — when a source disappears, what still permits a write?**
+  [The address reader](adr/0129-judgment-addresses.md) stored six
+  rejected proposals after the target was removed. It spoke four
+  numbers for that missing source. Compare a genuine new claim
+  with a proposed edit in the same history, then remove its premise.
+  Test a second owner with the same item and one owner with two
+  items. Count hidden insertions even on abstentions and require
+  correct, cited positive answers. Recheck existing scripts.
+
+- **PARTIAL — a lexical feature must reach the right speaker.**
   [The authority test](adr/0126-speech-authority.md) lost the only
-  difference in 16 controlled verb changes. Before fitting larger
-  embeddings, compare sparse and tiny classifiers with correct,
-  missing and shuffled word scores. Cross “I” with a named reporter.
-  Test an embedded denial and insist on retaining its source.
+  difference in 16 controlled verb changes. [Word scores](adr/0128-lexical-authority.md)
+  recovered only two complete quartets. Exchanging both subjects
+  in training helped. Investigate why a judgment becomes a direct
+  observation before lookup, even with correct predicate addresses.
 
 - **PARTIAL — identify the authority of a quantity before storing it.**
   The [fresh trial](adr/0124-item-histories.md) admitted six rejected

@@ -1,10 +1,24 @@
 # v0.29 in development
 
+[Learning both subject orders](../docs/adr/0129-judgment-addresses.md)
+gave the extended binary reader 8/16 supported quartets from
+each of two writers. The selected address reader passed 7 and 5,
+including three equal-bag reversals each. Removing its lookup
+gave zero both times. It still stored three unsupported claims
+on the excluded verbs and answered four missing-source questions.
+[An earlier signed reader](../docs/adr/0128-lexical-authority.md)
+tied shuffled training at 2/16. Public replies were unchanged.
+
+[Qualifying six Rust fits](../docs/adr/0127-qualification-reuse.md)
+fell from 362.41 to 240.50 ms in the paired test. All 128
+transcripts and histories matched. Launch through one conversation
+fell from 2.27 to 2.17 seconds. No visible warm change.
+
 [Restored speech-act labels](../docs/adr/0126-speech-authority.md)
 gave 178 right of 384 earlier conversations against 132 with the
 collapsed labels and 188 with the sparse alternative. On 32 new
-matched pairs the restored reader got both opening decisions right
-13 times, behind 15 for the prior reader and 21 for sparse. Seven
+matched pairs the restored reader got both votes right 11 times
+and passed both guarded attempts 13 times. Sparse got 19 and 21. Seven
 unconfirmed quantities entered memory. Keep the prior default.
 
 [Four-turn item conversations](../docs/adr/0124-item-histories.md)

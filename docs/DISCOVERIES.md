@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Reversing roles without changing words
+
+[A direction score](adr/0128-lexical-authority.md) restored
+distinctions for nine of 16 claims. The trained reader completed
+two. It had learned from examples where “I” always judged and
+“me” always listened. [Swapping two grammatical subjects](adr/0129-judgment-addresses.md)
+closed part of the gap on two other writers. In the excluded-verb
+test the address model had both pointers right on 46 statements
+and the judgment class right as well on 42. The simpler change
+of adding examples alone completed more whole stories.
+
 ## December 23, 2026 UTC — A fact can lack a property label
 
 [Forty-eight direct statements](adr/0126-speech-authority.md)

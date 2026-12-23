@@ -45,6 +45,13 @@ for Qwen after blind review. Its warm median was 0.59 ms for the
 four turns. It sometimes stored rejected proposals as facts, so
 plain chat still uses the released readers.
 
+When “I listened as Zoe agreed” becomes “Zoe listened as I agreed”,
+the words stay the same but the source changes. [Swapping subjects
+in training](docs/adr/0129-judgment-addresses.md) helped a tiny
+reader get all four versions of a claim right on 8/16 stories from
+each of two writers. Three unsupported statements still entered
+memory on the second set. These readers remain experimental.
+
 `python chat.py` now [reuses compiled formulas](docs/adr/0117-law-refresh.md)
 on reset when the underlying files are unchanged.
 
