@@ -3,7 +3,7 @@ from copy import deepcopy
 from itertools import product
 import unittest
 
-from experiments.owner_replay import verbs_audit as audit, verbs_score as score
+from experiments.owner_replay import verbs_audit as audit, verbs_intervene as probe, verbs_score as score
 
 
 class JudgmentScoreTest(unittest.TestCase):
@@ -90,3 +90,28 @@ class JudgmentScoreTest(unittest.TestCase):
     def test_score_magnitude_does_not_discard_sign_or_missing(self):
         self.assertEqual([audit.confidence(x) for x in (None, 0, -.04, .05, -.15)],
                          ["missing_or_zero", "missing_or_zero", "below_05", "05_to_15", "at_least_15"])
+
+    def test_supplied_labels_do_not_leak_across_diagnostic_arms(self):
+        natural = probe.verbs.Frame("other", 0, 0, 0, 0)
+        label = self.labels[0]
+        tokens = self.rows[0]["branches"][0].split()
+        annotation = probe.annotation(tokens, self.keys[0], label, 2)
+        self.assertEqual(annotation, probe.verbs.Frame("review_now", 1, 2, 5, 7))
+        for method in ("natural", "initial"):
+            self.assertIs(probe.supply(natural, annotation, 2, method), natural)
+        self.assertIs(probe.supply(natural, annotation, 0, "revision"), natural)
+        self.assertEqual(probe.supply(natural, annotation, 2, "heads"),
+                         probe.verbs.Frame("other", 0, 2, 0, 0))
+        self.assertEqual(probe.supply(natural, annotation, 2, "acts"),
+                         probe.verbs.Frame("review_now", 0, 0, 5, 7))
+        with self.assertRaises(ValueError):
+            probe.annotation(tokens + ["bag"], self.keys[0], label, 2)
+        with self.assertRaises(ValueError):
+            probe.supply(natural, annotation, 2, "unregistered")
+
+    def test_adjacency_shortcut_loses_intervening_adverb(self):
+        self.assertEqual(probe.shortcuts(self.rows, self.keys)["after_i"], 4)
+        row = self.rows[0]
+        row["branches"][1] = row["branches"][1].replace("I deny", "I firmly deny")
+        self.keys[0]["branches"][1].update(mine=6, theirs=8)
+        self.assertEqual(probe.shortcuts(self.rows, self.keys)["after_i"], 3)
