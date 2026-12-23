@@ -712,6 +712,8 @@ fn named_sources_are_alternatives_not_authority() {
     for bad in [
         "Morgan",
         "June is not right.",
+        "\"June\"",
+        "‘June’",
         "June or Noel.",
         "Noel is mistaken.",
     ] {
@@ -732,6 +734,12 @@ fn named_sources_are_alternatives_not_authority() {
         report.replace("while", "unless"),
         report.replace("while", "or"),
         report.replacen("reports", "reports?", 1),
+        report
+            .replacen("that Vik", "\"that Vik", 1)
+            .replace("binder.", "binder.\""),
+        report
+            .replacen("that Vik", "“that Vik", 1)
+            .replace("binder.", "binder.”"),
     ] {
         let mut s = start(&bad);
         let reply = s.reply(vik).unwrap();

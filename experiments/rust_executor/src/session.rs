@@ -411,6 +411,15 @@ struct Selection {
     citation: Span,
 }
 
+// Tokenization strips scope delimiters. Until nested speech can be
+// attributed, do not project mentions across a possible quotation.
+fn quoted(raw: &str) -> bool {
+    raw.contains([
+        '"', '\'', '“', '”', '‘', '’', '«', '»', '„', '‹', '›', '「', '」', '『', '』', '＂', '＇',
+        '`',
+    ])
+}
+
 /// State is entirely reconstructed from original user turns. A selection only
 /// constrains the reports it actually distinguished. No owner ledger is written.
 pub struct Session<'a> {
@@ -510,6 +519,10 @@ impl<'a> Session<'a> {
         let question = raw.trim_end().ends_with('?');
         if let Some(dispute) = self.pending.take() {
             let scoped = dispute.readings[0].claim.is_some();
+            if !question && (scoped || tokens.len() == 1) && quoted(raw) {
+                self.pending = Some(dispute.clone());
+                return self.ask(dispute.readings);
+            }
             if scoped && !question {
                 let text = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
                 let ground = Grounder {
@@ -755,6 +768,16 @@ impl<'a> Session<'a> {
             return Reply::defer();
         }
         let claims = self.claims(&history, question);
+        if claims
+            .iter()
+            .flatten()
+            .any(|claim| quoted(turns[claim.speaker_relation.span.turn]))
+        {
+            return Reply::new(
+                Kind::Clarify,
+                "I can't separate the quoted accounts. Please start over with the two reports in your own words.",
+            );
+        }
         let attributed = |i| {
             claims
                 .as_ref()
