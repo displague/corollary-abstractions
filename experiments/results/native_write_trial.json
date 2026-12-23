@@ -1,0 +1,84 @@
+{
+  "driver": "native shapes in GuardedWorker",
+  "baseline_sha256": "1920e19d25fdbfc9ca3ceece6d75b9af21cd597e3cd1fe5f92f9556ad25c4b62",
+  "binary_sha256": "63aff44cd59b6bacebceede1b2e24a417f4f2a1bb8b5631be8df99dea4c5b345",
+  "native_calls": 7690,
+  "above": 2712,
+  "single": 2441,
+  "changed": [
+    "test_write_stage.AcceptedWriteApplicationTests.test_acceptance_never_executes_candidate_code",
+    "test_write_stage.MaliciousPathTests.test_absolute_or_traversing_corpus_cannot_escape_scratch",
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_prover_never_executes",
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_root_never_executes",
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_schema_never_executes",
+    "test_write_stage.WorkingTreeIntegrityTests.test_candidate_code_targeting_scripts_never_executes"
+  ],
+  "calls": {
+    "fixture_digest": 62,
+    "fixture": 103,
+    "writer_digest": 379,
+    "scratch_copy": 61,
+    "snapshot": 156,
+    "validation": 69,
+    "load": 117,
+    "report": 117,
+    "fixture_cleanup": 103,
+    "files": 34
+  },
+  "ns": {
+    "fixture_digest": 42951874200,
+    "fixture": 15070811500,
+    "writer_digest": 186858154800,
+    "scratch_copy": 9242839100,
+    "snapshot": 25762220000,
+    "validation": 283515084300,
+    "load": 39187534000,
+    "report": 13273515300,
+    "fixture_cleanup": 4024511700,
+    "files": 1922453800
+  },
+  "raw_sha256": "d9e6a1f8e1758e9f1cd88cb7b7490d81d3b6d32b27d382bcaaa10434f4392e1e",
+  "original": {
+    "tip": "591f721e043893a0d9cc7a7b31165debcfd13954",
+    "tests": 103,
+    "successes": 103,
+    "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+    "verdict": "passed",
+    "order": "forward",
+    "worker": "GuardedWorker",
+    "loads": 117,
+    "reports": 117,
+    "deltas": 58,
+    "receipt_calls": 135,
+    "seconds": 894.436,
+    "cpu_seconds": 355.5,
+    "peak_mib": 590.6
+  },
+  "trial": {
+    "tip": "591f721e043893a0d9cc7a7b31165debcfd13954",
+    "tests": 103,
+    "successes": 103,
+    "sha256": "921ce5b0ef8afcb90247d67d29a82f342696f73c2fd64ca20751eb205c02ff41",
+    "verdict": "passed",
+    "order": "forward",
+    "worker": "GuardedWorker",
+    "loads": 117,
+    "reports": 117,
+    "deltas": 58,
+    "receipt_calls": 135,
+    "seconds": 817.951,
+    "cpu_seconds": 295.484,
+    "peak_mib": 590.1
+  },
+  "common": {
+    "rows": "28ec6a180be5240ae0a584cb86ef8b6405f29ec111ea15f052fcce3d9d0e0d7b",
+    "trace": "852067c8bc936eb94c6ecf5028468197eec016a7ac1d2f3e3c8fafb57911624f",
+    "report_hashes": "79f957e9cd9dda76755e442e1d399666feb32c52d62a26c75ec748e1b415ce99",
+    "calls": "51feab8f3684ce50b1b33a0f0c85a6a4e852c251484751918a1ff6c418ed4165"
+  },
+  "sources": {
+    "experiments/native_write_trial.py": "746b17abbda9e34115b0158a3752f5621ceb862f8c19b22d5b97c96347dfab56",
+    "experiments/native_shapes.py": "c9a956f7cecbe5f9c2aac630d208e2c541122a623128d176f5cfe86563bfa844",
+    "experiments/rust_executor/src/bin/shape_search.rs": "34d880d7fba2945edda029c3ac44434a7e688cfb511a4adb16c2d940e1847908"
+  }
+}

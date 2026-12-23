@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "python": "3.13.12",
+    "system": "Windows",
+    "binary_sha256": "63aff44cd59b6bacebceede1b2e24a417f4f2a1bb8b5631be8df99dea4c5b345",
+    "sources": {
+      "scripts/match_signatures.py": "f0aee75dc1f3c9b2e1aa2c66ddefaf252cde8979382fed5f208f7302f6ded885",
+      "experiments/native_shapes.py": "c9a956f7cecbe5f9c2aac630d208e2c541122a623128d176f5cfe86563bfa844",
+      "experiments/native_shape_trial.py": "5cb70ee21722ee1785708a3b2957919646f05877fe367635b595bab733b4ff77",
+      "experiments/shape_probe.py": "51f781f40cdca23acec7e0634720bd1c60be669a62b0c6003087ba62db3e96a2",
+      "experiments/rust_executor/src/bin/shape_search.rs": "34d880d7fba2945edda029c3ac44434a7e688cfb511a4adb16c2d940e1847908"
+    }
+  },
+  "pilot": {
+    "nodes": 32,
+    "candidates": 23660,
+    "moved": 6,
+    "groups": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "launch_s": 0.027268499950878322,
+    "search_s": {
+      "ordinary": 0.2674147996585816,
+      "native": 0.01213370030745864,
+      "python": 0.20702970039565116
+    },
+    "sha256": "c4dc0b4a35fb988d19e36ddd0da856c46e465b5f80a720e9e921e4be86736708",
+    "worker": {
+      "sent": 16,
+      "single": 8,
+      "above": 8,
+      "child": {
+        "peak_mib": 4.55,
+        "cpu_s": 0.015625
+      }
+    }
+  },
+  "full": {
+    "nodes": 12777,
+    "candidates": 4186860,
+    "moved": 3031,
+    "groups": [
+      2436,
+      6341,
+      1288,
+      2712
+    ],
+    "launch_s": 0.004794799955561757,
+    "search_s": {
+      "ordinary": 59.782330008922145,
+      "native": 4.360415896750055,
+      "python": 48.41218769561965
+    },
+    "sha256": "026eff99bfd374ee84e8d8c203ccd32bda1728f0279f929476b41123ff721e52",
+    "worker": {
+      "sent": 7629,
+      "single": 2436,
+      "above": 2712,
+      "child": {
+        "peak_mib": 4.62,
+        "cpu_s": 2.25
+      }
+    }
+  },
+  "load": {
+    "ordinary": {
+      "arm": "ordinary",
+      "nodes": 12777,
+      "problems": 0,
+      "report_sha256": "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "ordered_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+      "launch_s": 1.0199961252510548e-05,
+      "load_s": 60.53652060008608,
+      "report_s": 0.10365699999965727,
+      "seconds": 60.64553870004602,
+      "cpu_s": 60.09375,
+      "parent_peak_mib": 224.6,
+      "worker": null,
+      "process_wall_s": 61.03067580005154
+    },
+    "native": {
+      "arm": "native",
+      "nodes": 12777,
+      "problems": 0,
+      "report_sha256": "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "ordered_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+      "launch_s": 0.004437999916262925,
+      "load_s": 9.184845500043593,
+      "report_s": 0.11462610005401075,
+      "seconds": 9.312981299939565,
+      "cpu_s": 7.515625,
+      "parent_peak_mib": 225.4,
+      "worker": {
+        "sent": 7629,
+        "single": 2436,
+        "above": 2712,
+        "child": {
+          "peak_mib": 4.62,
+          "cpu_s": 1.71875
+        }
+      },
+      "process_wall_s": 9.637197599979118
+    },
+    "python": {
+      "arm": "python",
+      "nodes": 12777,
+      "problems": 0,
+      "report_sha256": "af599658b2cd8e5c9df3f527ddbaa3a228c70a240c9acd7bd43d2ad49f33dc57",
+      "ordered_sha256": "d6878854ae51a43879f6ce454a4d98d36a22dfb4adc237c22663cd27aab1768d",
+      "launch_s": 8.599949069321156e-06,
+      "load_s": 47.835142500000075,
+      "report_s": 0.08788660005666316,
+      "seconds": 47.92920360004064,
+      "cpu_s": 47.609375,
+      "parent_peak_mib": 224.9,
+      "worker": null,
+      "process_wall_s": 48.264965199981816
+    }
+  }
+}
