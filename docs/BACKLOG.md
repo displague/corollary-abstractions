@@ -6329,3 +6329,24 @@ elliptical references under an explicit completeness assumption.
 Protect the alternatives when totals match. Require evidence
 before acting on a denial or correction and recheck who owns
 each item on the next turn.
+
+## Keep versioned inputs and test process separation
+
+[ADR 0170](adr/0170-guarded-validation.md) validated the local
+cache on an isolated suite. Compare partitioned execution on the
+same 103 cases with full receipt, rollback and report accounting.
+The 441 fixture and writer integrity scans still take 227.368 s.
+Keep byte coverage, dynamic paths and real file changes protected.
+
+**Partial.** [Two staging workers](adr/0176-parallel-staging.md)
+differed by 98.7 s despite near-equal delta counts. Test scheduling
+by measured class cost and investigate repeated hashing while
+retaining real changes, failures and readbacks. Repeat on the
+release revision and in both orders before considering adoption.
+
+**Measured, still open.** [Full discovery timing](adr/0179-discovery-intervals.md)
+put roughly 155 minutes in the WRITE interval. About 47 minutes
+already elapsed before WRITE. Repeat guarded checks on the actual
+cut in both orders, profile the census and analogy setup and
+compare isolated module groups. Preserve the original failure
+case and check cost through verified publication.

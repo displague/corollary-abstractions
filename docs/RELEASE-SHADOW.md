@@ -374,3 +374,26 @@ try { python -B -X utf8 $driver } finally { Pop-Location }
 The exact lookup was subsequently [shared with the normal
 control](ANALOGY-COST.md). No selection, reuse of a test pass, change to
 expected answers or reduction in release coverage follows from this run.
+
+## Isolated local validation on the v0.29 research checkout
+
+[ADR 0170](adr/0170-guarded-validation.md) measured 680.137 s
+for WRITE on the isolated `591f721` research checkout. A separate
+paired run compared full validator output on all 69 calls. The
+release candidate contains a later fixture fix. Require the
+ordinary ordered WRITE digest at that cut before comparing it
+with this research roster. The 5–15 minute objective includes
+all other checks, publication and asset verification.
+
+[Parallel staging](adr/0176-parallel-staging.md) passed
+103/103 twice with the final adapter. Worker launch through
+exit took 569.778 s paired and 399.296 s guarded. Preparing
+and running both comparisons took about 997 s. Two independent
+caches nearly doubled native calls. This is still a module
+comparison on `591f721`. Ordinary discovery remains required.
+
+[Full v0.29 timing](adr/0179-discovery-intervals.md) matched
+all 417 module fingerprints. From corrected launch to verified
+download took 12,266.004 seconds. The interval before the first
+visible WRITE test was about 47 minutes. Measure class setup
+across isolated module groups alongside guarded WRITE.
