@@ -1,0 +1,29 @@
+{
+  "direct": 328,
+  "epochs": 24,
+  "examples": 1000,
+  "name": "collapsed",
+  "pointer_loss": true,
+  "source": "9cce38b55d4be18f86453faddfa6c2c1ec680cac5513d484d67991332ab730e1",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.1337,
+      "sha256": "cccea0a7aab7227ab9144c8f6203bf3dbe5eaae91cd4dd5170869f8dad7300a6"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.0765,
+      "sha256": "1bb3ca2d0593fe93f4bff85b97031d5038a0289cf297e35a04d8b1f7cba2fd51"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.0731,
+      "sha256": "d3c45885cfcfb5c42d4a30318a0a30eddbe7a1fde60e54831f7b6d8d446e814d"
+    }
+  }
+}

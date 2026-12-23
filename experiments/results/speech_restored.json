@@ -1,0 +1,29 @@
+{
+  "direct": 376,
+  "epochs": 24,
+  "examples": 1000,
+  "name": "restored",
+  "pointer_loss": true,
+  "source": "01741002a19cb9a6e9564b599b73ba5170bbad374f21e884d5c41c866d5a122a",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.1278,
+      "sha256": "43660b4590c8762c912c8df23dfd8af0ffeb81e7c8994937343df59e54d03cff"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.9785,
+      "sha256": "fd4434d4e172bbc754aeb0ea4254a3eeacd15a841a651d872b69b674aba54f7c"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.1162,
+      "sha256": "f426f80e03e759f72c980244bf7012a6b6bce2522a44ee1ab37ed0e6b3d61416"
+    }
+  }
+}

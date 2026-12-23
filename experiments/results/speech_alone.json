@@ -1,0 +1,29 @@
+{
+  "direct": 376,
+  "epochs": 24,
+  "examples": 1000,
+  "name": "alone",
+  "pointer_loss": false,
+  "source": "01741002a19cb9a6e9564b599b73ba5170bbad374f21e884d5c41c866d5a122a",
+  "torch": "2.13.0+cu130",
+  "weights": {
+    "words-11": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 10.0728,
+      "sha256": "b0060344f95e4b4d668f907fd53b75adf092bea3b25f274b6eae90d226424b38"
+    },
+    "words-23": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 8.9863,
+      "sha256": "f341d129649e4b1e9137e3497fae915d4f3c8abb521d1fada15c4b957babc8c3"
+    },
+    "words-47": {
+      "bytes": 45116,
+      "parameters": 9545,
+      "seconds": 9.1227,
+      "sha256": "3055791bb53d54a60ea022d2b1efbcea81a11c849be0d2cef9f33a48e13bc110"
+    }
+  }
+}
