@@ -28,6 +28,34 @@ could mistake a capacity for the number present. Keep writes disabled.
 
 ## 2. Answer the question that was asked
 
+**Next, track the exact claim being revised.** Two independent
+[tests of corrections](adr/0111-quantity-repairs.md) exposed a
+shortcut. Matching punctuation took the shortcut from 24 complete
+stories to zero. Extra examples prevented premature edits to the
+two initial observations. The resulting offline conversation
+still solved just 3/32 against 11 for the prompted reference.
+Vary the earlier speaker and target independently. Keep the same
+correction text, literal count, punctuation and distractors.
+For “I meant 18” after a report about another person, inspect
+which earlier fact can be changed, whether the reporter can change
+it, and what the answer was before the correction. Test cases
+where neither, one or both prior statements are plausible targets.
+Request clarification only when the answer depends on the choice.
+Check the explanation and both owners in each branch. Require
+untouched copies of the prior state for ambiguous or unsupported
+edits. Include the previous two populations as regressions only.
+
+**Measure complete sessions.** [Learning who endorsed a claim](adr/0109-commitment.md)
+completed more paired stories than strict prompted Qwen on two
+authors, yet [acknowledging it](adr/0110-acknowledgment.md)
+still accepted unsupported numbers. Withhold promotion. Check
+every setup reply, reported speaker, concrete object, source
+occurrence and property through reset and undo. Continue to use
+one offline Chat entry point. Give both systems the same policy,
+turn boundaries, retry allowance and required response format in
+the next head-to-head trial. Compare correctness and latency at
+matched coverage, including cold startup and failures.
+
 **PARTIAL for English.** [Property training](adr/0101-inventory-properties.md)
 helped on 24 new stories. Keeping [constant terms](adr/0104-constant-words.md)
 helped locate the source. A [frozen stance panel](adr/0105-endorsement.md)
@@ -51,7 +79,10 @@ before attempting any reader replacement.
 **The question changed while all numbers stayed fixed.** The
 [new order features](adr/0098-question-order.md) recovered 33 of
 35 lost distinctions but solved only 0, 1 and 3 of 24 signed
-pairs. Keep the [failed prediction](adr/0091-requested-program.md).
+pairs. [Word problems](adr/0107-english-sources.md) improved
+SVAMP accuracy, but introduced new wrong numbers and broke undo.
+[Context at the number](adr/0108-contextual-quantities.md) solved
+one of 16 reversals. Keep the [failed prediction](adr/0091-requested-program.md).
 Change supervision and compare exact word links against broken
 links on the same examples. Compare net
 change, receipts, payments and final holdings. Include missing
@@ -121,9 +152,12 @@ can establish receipt or authorize an action.
 launch through verification of fresh downloads. Budget **5–15
 minutes** for routine publication. [Measure](RELEASE-SHADOW.md)
 the cost of discovery, seven ledgers, review, publication and
-downloads separately and account for overlaps. Compare the
-settings-aware [WRITE worker](WRITE-BATCH.md) on the full workload,
-then isolate workers and vary order. Include rule changes, failure
+downloads separately and account for overlaps. The settings-aware
+[WRITE worker](WRITE-BATCH.md) ran all 103 tests in both orders
+with matching reports at `af95758`. One module alone took
+14.35 minutes. Six receipt differences followed temporary paths.
+Next measure repeated input reads and distinguish paths that affect
+behavior from incidental names. Include rule changes, failure
 paths, permissions, cleanup, receipts and warmed caches. A changed
 failure is a regression. Reuse only results with a measured
 dependency boundary and a reviewed comparison against same-revision

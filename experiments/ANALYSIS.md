@@ -1,5 +1,15 @@
 # v0.29 in development
 
+On [quantity revisions](../docs/adr/0111-quantity-repairs.md),
+words with supplied prior slots gave 102/128 matched values but
+only nine complete stories. The augmented chat path got 71 values
+and three stories. Prompted Qwen got 101 and eleven. Protecting
+the setup still left eight false edits on control continuations.
+Keep the two initial statements, the proposed correction and both
+question responses as independent evidence. The [stance comparison](../docs/adr/0109-commitment.md)
+and the [word problem trials](../docs/adr/0107-english-sources.md)
+also remain experimental. No aggregate claim across different tasks.
+
 The [reader guide](../docs/READER-STATUS.md) connects the supplied
 premise, owner, quantity and conversation experiments. A structured
 408/420 became unreliable in ordinary language. On [two further

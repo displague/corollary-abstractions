@@ -11,6 +11,17 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — An unchanged answer can hide an edit
+
+On [two correction tests](adr/0111-quantity-repairs.md), leaving
+the state alone gets three of every four values but never answers
+all four questions. Punctuation with a literal target link solved
+24 stories, then zero when punctuation was matched. On the matched
+test the augmented reader returned 12 correct new numbers. Only
+ten had the requested property and both source lines after a clean
+setup. An observed answer and the transition that produced it need
+separate checks. Keep this as a diagnostic for future readers.
+
 ## December 23, 2026 UTC — A denial may be longer than an assertion
 
 The shorter sentence identified the direct claim in 21 of 24

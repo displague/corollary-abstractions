@@ -34,9 +34,56 @@ requested details. Even then a [denial](adr/0105-endorsement.md)
 can mention a perfectly plausible number. Tests keep the sentence
 and the evidence behind the answer available separately.
 
-## Reproduce the first 21 post-freeze weights
+## Which parts have moved to Rust?
 
-These are separate from the [57 v0.28 checkpoints](CHECKPOINTS-v0.28.0.md).
+The [build and rollback instructions](../experiments/rust_executor/README.md)
+cover module qualification. Native execution is optional. The
+default expression and quantity readers and the participant option
+above have separate checks. In research trials the [question reader](adr/0100-native-addresses.md)
+repeated all 9,432 outputs. It retried 28 close calls in Python.
+Warm per-fit medians fell from 0.494–0.515 to 0.174–0.182 ms on
+the repeat. The [stance panel](adr/0109-commitment.md) reduced
+whole-history medians to 3.24–3.28 ms from 5.88–5.97 for batched
+Python. Neither trial qualifies its language decisions for chat.
+
+## What happens when I change my mind?
+
+The experimental reader can follow “Dev's lufel holds 3 pins.”
+and “Tara's lufel holds 12 pins.” with “I meant 18.” It can tell
+you which statement changed and show both lines. Repeating the
+owner's name in a longer correction can still make it see a
+conflict. This is an [offline trial](adr/0111-quantity-repairs.md)
+in the Chat interface. Plain chat does not load this candidate.
+
+| Test | What improved | Why the candidate stays experimental |
+|---|---|---|
+| [English word problems](adr/0107-english-sources.md) | In chat, 517 to 565 correct public answers | 73 new wrong numbers and a lost schedule and undo script |
+| [Frozen vector features](adr/0108-contextual-quantities.md) | Better operation selection with contextual quantities | One of 16 new signed pairs. Forcing answers added 31 hits and 317 wrong numbers |
+| [Topics and speakers](adr/0109-commitment.md) | Ordinary word features got 9 and 6 complete pairs out of 24 against 1 and 1 for strict Qwen | Only 26 and 25 individual answers out of 48 were right. A [follow-up](adr/0110-acknowledgment.md) exposed false acknowledgments |
+| [Corrections](adr/0111-quantity-repairs.md) | Adding examples of stable statements protected every initial setup on the matched test | Eight wrong edits on controls. Only 3 of 32 complete stories against 11 for prompted Qwen |
+
+These comparisons have different inputs and units of work. A
+reader handed two accepted statements skips much of the hard
+part of conversation. No experiment uses the identity of a
+benchmark to select the best reader. Rejecting a replacement
+leaves both the weights and their measurements available.
+
+## Reproduce the 79 post-freeze weights
+
+All four sets were rebuilt and checked against their original
+bytes. The 5,466,144 bytes of parameters and checkpoint metadata
+exclude encoder downloads, reference weights and source datasets.
+These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).
+
+| Set | Files | Bytes | Rebuild and verification |
+|---|---:|---:|---|
+| Owner, question and property | 21 | 1,290,102 | Commands below |
+| Amount roles and frozen readouts | 28 | 3,673,812 | [Two-interpreter build](adr/0108-contextual-quantities.md) |
+| Evidence for a claim | 27 | 282,471 | [Masked sentences](adr/0109-commitment.md) |
+| Quantity corrections | 3 | 219,759 | [Independent edit classifiers](adr/0111-quantity-repairs.md) |
+
+### First 21 weights
+
 The six choice, nine question-order and six property files are
 independent CPU fits. The local rebuild used Python 3.13.12,
 Torch 2.13.0+cu130, PyArrow, the pinned GSM8K main training archive

@@ -24,9 +24,11 @@ counts unanswered questions too.
 
 **What runs together?** The [reader guide](docs/READER-STATUS.md)
 shows which components run here, which can use Rust, and which
-remain experiments. For example, the experimental reader can now
-use a reported denial to avoid changing a capacity. It still
-leaves most questions on that test unanswered. Keep using
+remain experiments. In [a correction test](docs/adr/0111-quantity-repairs.md)
+an experimental reader can use “I meant 18” to revise Tara's
+capacity and cite both statements. It still confused a named
+correction with a conflict and solved only three of 32 matched
+stories. Keep using
 `python chat.py` for the ordinary offline session.
 
 **Where it struggles.** Try asking both how many plums you picked

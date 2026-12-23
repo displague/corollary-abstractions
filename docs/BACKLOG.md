@@ -5,6 +5,23 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
+- **NEXT — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
+  protected the initial state after 96 additional negatives, yet
+  rewrote eight controls. Balance literal count, name, punctuation
+  and length. Vary the authority of the speaker while keeping the
+  last sentence fixed. Check both old and new sources by occurrence,
+  property, target, untouched party, revision and reset. Compare
+  a supplied state with raw setup messages and a matched multi-turn
+  reference. Count harmful edits even when a later answer abstains.
+- **PARTIAL — check all turns.** On [two stance populations](adr/0109-commitment.md)
+  the new fallback position preserved earlier passing scripts.
+  A reader can still [acknowledge unsupported claims](adr/0110-acknowledgment.md).
+  Compare the decision to speak with what the sentence actually
+  establishes and whether a later explanation can justify it.
+- **PARTIAL — training language.** [Earlier English problems](adr/0107-english-sources.md)
+  improved the score but broke undo. [Frozen contextual features](adr/0108-contextual-quantities.md)
+  still failed 15 of 16 signed pairs. Retain the wrong numbers
+  and the full schedule script as replacement tests.
 - **PARTIAL — justify each observation.** The [two-view evaluator](../experiments/possibilities/README.md)
   covers supplied readings. The [two-owner comparison](adr/0096-joint-reading.md)
   still misses refusal probes from older writers. Keep independent
@@ -110,8 +127,10 @@ or commit history. Each item names the evidence that motivated it.
 - **PARTIAL — release cost.** [Parser reuse](WRITE-BATCH.md)
   matched receipts on three methods and all 103 module outcomes.
   The fixed-rule worker returned a stale alias after an in-place
-  rule change. A settings snapshot passed small controls. Test
-  it on a full worker before estimating any further gain. Skipping
+  rule change. The guarded settings snapshot matched all 117
+  reports in both test orders. Preserve the six raw receipt
+  differences attributed to temporary paths. Measure the cost
+  of revisiting inputs and invalidating the cache. Skipping
   identical [restore writes](RESTORE-PROBE.md) changes the
   result on read-only files. Keep both probes isolated.
 - **PARTIAL — learn which person supplied a fact.** On
