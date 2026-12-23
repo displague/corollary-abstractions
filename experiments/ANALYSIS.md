@@ -1,5 +1,16 @@
 # v0.29 in development
 
+[Which amounts?](TURN-OPERANDS.md) On the wider reader's 336
+certified executions with three or four source quantities, 109
+were exact, 109 used the wrong pair alone, 43 used the wrong
+operation alone and 75 missed both. Four wrong pairs got the
+right number. No eligible contrasts shared an identical body.
+After crossing requests within masked families, 9/92 comparisons
+were fully correct, including 4/56 varying only the pair.
+All 98 strict training stories with three or four source
+amounts allowed a legal distractor. None changed the requested
+pair on the same masked body. This is an opened diagnosis.
+
 [Choosing an operation](TURN-PROGRAMS.md) preserved the right
 source on 40/40 supported requests but got 14 right, 12 wrong and
 14 unscored. It answered 5/8 unsupported questions. Earlier

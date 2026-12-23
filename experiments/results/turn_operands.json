@@ -1,0 +1,896 @@
+{
+  "methods": {
+    "add": {
+      "absent": {
+        "no attempt": 12,
+        "rejected": 183
+      },
+      "answers": "78f0e100bb9f3b58f1678276a496992cd398e410fcd30dcfa39e8e4c4a791bee",
+      "by_size": {
+        "1": {
+          "grades": {
+            "u": 12
+          },
+          "items": 12,
+          "keys": {
+            "question_operand": 12
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 12
+          }
+        },
+        "2": {
+          "grades": {
+            "c": 38,
+            "u": 85,
+            "w": 236
+          },
+          "items": 359,
+          "keys": {
+            "question_operand": 10,
+            "source": 314,
+            "uncertified": 35
+          },
+          "lucky": {},
+          "matched_pairs": {
+            "executed": 236,
+            "first": 236,
+            "last": 236,
+            "reader": 236
+          },
+          "repair_operands": 0,
+          "repair_operation": 198,
+          "stages": {
+            "exact": 38,
+            "no_memory_program": 85,
+            "operation": 198,
+            "question_operand": 9,
+            "uncertified": 29
+          }
+        },
+        "3": {
+          "grades": {
+            "c": 23,
+            "u": 70,
+            "w": 384
+          },
+          "items": 477,
+          "keys": {
+            "question_operand": 3,
+            "source": 275,
+            "uncertified": 199
+          },
+          "lucky": {
+            "both": 1
+          },
+          "matched_pairs": {
+            "executed": 238,
+            "first": 78,
+            "last": 95,
+            "reader": 78
+          },
+          "repair_operands": 37,
+          "repair_operation": 56,
+          "stages": {
+            "both": 123,
+            "exact": 22,
+            "no_memory_program": 70,
+            "operands": 37,
+            "operation": 56,
+            "question_operand": 3,
+            "uncertified": 166
+          }
+        },
+        "4": {
+          "grades": {
+            "c": 2,
+            "u": 28,
+            "w": 122
+          },
+          "items": 152,
+          "keys": {
+            "source": 141,
+            "uncertified": 11
+          },
+          "lucky": {
+            "both": 1
+          },
+          "matched_pairs": {
+            "executed": 114,
+            "first": 10,
+            "last": 29,
+            "reader": 10
+          },
+          "repair_operands": 19,
+          "repair_operation": 9,
+          "stages": {
+            "both": 85,
+            "exact": 1,
+            "no_memory_program": 28,
+            "operands": 19,
+            "operation": 9,
+            "uncertified": 10
+          }
+        }
+      },
+      "contrasts": {},
+      "equal_answers": {},
+      "first_numbers": 416,
+      "multiple": {
+        "grades": {
+          "c": 25,
+          "u": 98,
+          "w": 506
+        },
+        "items": 629,
+        "keys": {
+          "question_operand": 3,
+          "source": 416,
+          "uncertified": 210
+        },
+        "lucky": {
+          "both": 2
+        },
+        "matched_pairs": {
+          "executed": 352,
+          "first": 88,
+          "last": 124,
+          "reader": 88
+        },
+        "repair_operands": 56,
+        "repair_operation": 65,
+        "stages": {
+          "both": 208,
+          "exact": 23,
+          "no_memory_program": 98,
+          "operands": 56,
+          "operation": 65,
+          "question_operand": 3,
+          "uncertified": 176
+        }
+      },
+      "total": {
+        "grades": {
+          "c": 63,
+          "u": 195,
+          "w": 742
+        },
+        "items": 1000,
+        "keys": {
+          "question_operand": 25,
+          "source": 730,
+          "uncertified": 245
+        },
+        "lucky": {
+          "both": 2
+        },
+        "matched_pairs": {
+          "executed": 588,
+          "first": 324,
+          "last": 360,
+          "reader": 324
+        },
+        "repair_operands": 56,
+        "repair_operation": 263,
+        "stages": {
+          "both": 208,
+          "exact": 61,
+          "no_memory_program": 195,
+          "operands": 56,
+          "operation": 263,
+          "question_operand": 12,
+          "uncertified": 205
+        }
+      }
+    },
+    "inferred": {
+      "absent": {
+        "no attempt": 12,
+        "no program": 49,
+        "rejected": 183
+      },
+      "answers": "421a6355b2ca6b3b52b53bfbe939e672426475d4d6797ad362647ab963b973e1",
+      "by_size": {
+        "1": {
+          "grades": {
+            "u": 12
+          },
+          "items": 12,
+          "keys": {
+            "question_operand": 12
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 12
+          }
+        },
+        "2": {
+          "grades": {
+            "c": 131,
+            "u": 105,
+            "w": 123
+          },
+          "items": 359,
+          "keys": {
+            "question_operand": 10,
+            "source": 314,
+            "uncertified": 35
+          },
+          "lucky": {},
+          "matched_pairs": {
+            "executed": 225,
+            "first": 225,
+            "last": 225,
+            "reader": 225
+          },
+          "repair_operands": 0,
+          "repair_operation": 94,
+          "stages": {
+            "exact": 131,
+            "no_memory_program": 105,
+            "operation": 94,
+            "question_operand": 7,
+            "uncertified": 22
+          }
+        },
+        "3": {
+          "grades": {
+            "c": 85,
+            "u": 91,
+            "w": 301
+          },
+          "items": 477,
+          "keys": {
+            "question_operand": 3,
+            "source": 275,
+            "uncertified": 199
+          },
+          "lucky": {
+            "operands": 1
+          },
+          "matched_pairs": {
+            "executed": 225,
+            "first": 73,
+            "last": 91,
+            "reader": 114
+          },
+          "repair_operands": 72,
+          "repair_operation": 33,
+          "stages": {
+            "both": 38,
+            "exact": 81,
+            "no_memory_program": 91,
+            "operands": 73,
+            "operation": 33,
+            "uncertified": 161
+          }
+        },
+        "4": {
+          "grades": {
+            "c": 27,
+            "u": 36,
+            "w": 89
+          },
+          "items": 152,
+          "keys": {
+            "source": 141,
+            "uncertified": 11
+          },
+          "lucky": {
+            "operands": 3
+          },
+          "matched_pairs": {
+            "executed": 108,
+            "first": 10,
+            "last": 29,
+            "reader": 29
+          },
+          "repair_operands": 38,
+          "repair_operation": 7,
+          "stages": {
+            "both": 38,
+            "exact": 22,
+            "no_memory_program": 36,
+            "operands": 41,
+            "operation": 7,
+            "uncertified": 8
+          }
+        }
+      },
+      "contrasts": {},
+      "equal_answers": {},
+      "first_numbers": 416,
+      "multiple": {
+        "grades": {
+          "c": 112,
+          "u": 127,
+          "w": 390
+        },
+        "items": 629,
+        "keys": {
+          "question_operand": 3,
+          "source": 416,
+          "uncertified": 210
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 333,
+          "first": 83,
+          "last": 120,
+          "reader": 143
+        },
+        "repair_operands": 110,
+        "repair_operation": 40,
+        "stages": {
+          "both": 76,
+          "exact": 103,
+          "no_memory_program": 127,
+          "operands": 114,
+          "operation": 40,
+          "uncertified": 169
+        }
+      },
+      "total": {
+        "grades": {
+          "c": 243,
+          "u": 244,
+          "w": 513
+        },
+        "items": 1000,
+        "keys": {
+          "question_operand": 25,
+          "source": 730,
+          "uncertified": 245
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 558,
+          "first": 308,
+          "last": 345,
+          "reader": 368
+        },
+        "repair_operands": 110,
+        "repair_operation": 134,
+        "stages": {
+          "both": 76,
+          "exact": 234,
+          "no_memory_program": 244,
+          "operands": 114,
+          "operation": 134,
+          "question_operand": 7,
+          "uncertified": 191
+        }
+      }
+    },
+    "narrow": {
+      "absent": {
+        "no attempt": 436,
+        "no program": 20,
+        "other answer": 205,
+        "rejected": 85
+      },
+      "answers": "c50f8b5b91b4b43c4369d957672798b967466f5075205df731521be2c28d0532",
+      "by_size": {
+        "1": {
+          "grades": {
+            "u": 12
+          },
+          "items": 12,
+          "keys": {
+            "question_operand": 12
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 12
+          }
+        },
+        "2": {
+          "grades": {
+            "c": 130,
+            "u": 105,
+            "w": 124
+          },
+          "items": 359,
+          "keys": {
+            "question_operand": 10,
+            "source": 314,
+            "uncertified": 35
+          },
+          "lucky": {},
+          "matched_pairs": {
+            "executed": 226,
+            "first": 226,
+            "last": 226,
+            "reader": 226
+          },
+          "repair_operands": 0,
+          "repair_operation": 96,
+          "stages": {
+            "exact": 130,
+            "no_memory_program": 105,
+            "operation": 96,
+            "question_operand": 7,
+            "uncertified": 21
+          }
+        },
+        "3": {
+          "grades": {
+            "c": 31,
+            "u": 341,
+            "w": 105
+          },
+          "items": 477,
+          "keys": {
+            "question_operand": 3,
+            "source": 275,
+            "uncertified": 199
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 477
+          }
+        },
+        "4": {
+          "grades": {
+            "c": 10,
+            "u": 83,
+            "w": 59
+          },
+          "items": 152,
+          "keys": {
+            "source": 141,
+            "uncertified": 11
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 152
+          }
+        }
+      },
+      "contrasts": {},
+      "equal_answers": {},
+      "first_numbers": 416,
+      "multiple": {
+        "grades": {
+          "c": 41,
+          "u": 424,
+          "w": 164
+        },
+        "items": 629,
+        "keys": {
+          "question_operand": 3,
+          "source": 416,
+          "uncertified": 210
+        },
+        "lucky": {},
+        "matched_pairs": {},
+        "repair_operands": 0,
+        "repair_operation": 0,
+        "stages": {
+          "no_memory_program": 629
+        }
+      },
+      "total": {
+        "grades": {
+          "c": 171,
+          "u": 541,
+          "w": 288
+        },
+        "items": 1000,
+        "keys": {
+          "question_operand": 25,
+          "source": 730,
+          "uncertified": 245
+        },
+        "lucky": {},
+        "matched_pairs": {
+          "executed": 226,
+          "first": 226,
+          "last": 226,
+          "reader": 226
+        },
+        "repair_operands": 0,
+        "repair_operation": 96,
+        "stages": {
+          "exact": 130,
+          "no_memory_program": 746,
+          "operation": 96,
+          "question_operand": 7,
+          "uncertified": 21
+        }
+      }
+    },
+    "open": {
+      "absent": {
+        "no attempt": 12,
+        "no program": 60
+      },
+      "answers": "4e737f32c272c3c32087310d74c34dbec52c6f23d66f8e3d6d113297e344921d",
+      "by_size": {
+        "1": {
+          "grades": {
+            "u": 12
+          },
+          "items": 12,
+          "keys": {
+            "question_operand": 12
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 12
+          }
+        },
+        "2": {
+          "grades": {
+            "c": 166,
+            "u": 27,
+            "w": 166
+          },
+          "items": 359,
+          "keys": {
+            "question_operand": 10,
+            "source": 314,
+            "uncertified": 35
+          },
+          "lucky": {},
+          "matched_pairs": {
+            "executed": 299,
+            "first": 299,
+            "last": 299,
+            "reader": 299
+          },
+          "repair_operands": 0,
+          "repair_operation": 133,
+          "stages": {
+            "exact": 166,
+            "no_memory_program": 27,
+            "operation": 133,
+            "question_operand": 7,
+            "uncertified": 26
+          }
+        },
+        "3": {
+          "grades": {
+            "c": 96,
+            "u": 22,
+            "w": 359
+          },
+          "items": 477,
+          "keys": {
+            "question_operand": 3,
+            "source": 275,
+            "uncertified": 199
+          },
+          "lucky": {
+            "operands": 1
+          },
+          "matched_pairs": {
+            "executed": 264,
+            "first": 84,
+            "last": 107,
+            "reader": 133
+          },
+          "repair_operands": 76,
+          "repair_operation": 41,
+          "stages": {
+            "both": 54,
+            "exact": 92,
+            "no_memory_program": 22,
+            "operands": 77,
+            "operation": 41,
+            "uncertified": 191
+          }
+        },
+        "4": {
+          "grades": {
+            "c": 41,
+            "u": 11,
+            "w": 100
+          },
+          "items": 152,
+          "keys": {
+            "source": 141,
+            "uncertified": 11
+          },
+          "lucky": {
+            "operands": 3
+          },
+          "matched_pairs": {
+            "executed": 132,
+            "first": 18,
+            "last": 34,
+            "reader": 45
+          },
+          "repair_operands": 49,
+          "repair_operation": 9,
+          "stages": {
+            "both": 35,
+            "exact": 36,
+            "no_memory_program": 11,
+            "operands": 52,
+            "operation": 9,
+            "uncertified": 9
+          }
+        }
+      },
+      "contrasts": {},
+      "equal_answers": {},
+      "first_numbers": 416,
+      "multiple": {
+        "grades": {
+          "c": 137,
+          "u": 33,
+          "w": 459
+        },
+        "items": 629,
+        "keys": {
+          "question_operand": 3,
+          "source": 416,
+          "uncertified": 210
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 396,
+          "first": 102,
+          "last": 141,
+          "reader": 178
+        },
+        "repair_operands": 125,
+        "repair_operation": 50,
+        "stages": {
+          "both": 89,
+          "exact": 128,
+          "no_memory_program": 33,
+          "operands": 129,
+          "operation": 50,
+          "uncertified": 200
+        }
+      },
+      "total": {
+        "grades": {
+          "c": 303,
+          "u": 72,
+          "w": 625
+        },
+        "items": 1000,
+        "keys": {
+          "question_operand": 25,
+          "source": 730,
+          "uncertified": 245
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 695,
+          "first": 401,
+          "last": 440,
+          "reader": 477
+        },
+        "repair_operands": 125,
+        "repair_operation": 183,
+        "stages": {
+          "both": 89,
+          "exact": 294,
+          "no_memory_program": 72,
+          "operands": 129,
+          "operation": 183,
+          "question_operand": 7,
+          "uncertified": 226
+        }
+      }
+    },
+    "turn": {
+      "absent": {
+        "no attempt": 12,
+        "no program": 47,
+        "rejected": 183
+      },
+      "answers": "2a160b542b99faf95cb8de11ffc75079f55283abae756a593ebf829ae1e27963",
+      "by_size": {
+        "1": {
+          "grades": {
+            "u": 12
+          },
+          "items": 12,
+          "keys": {
+            "question_operand": 12
+          },
+          "lucky": {},
+          "matched_pairs": {},
+          "repair_operands": 0,
+          "repair_operation": 0,
+          "stages": {
+            "no_memory_program": 12
+          }
+        },
+        "2": {
+          "grades": {
+            "c": 130,
+            "u": 105,
+            "w": 124
+          },
+          "items": 359,
+          "keys": {
+            "question_operand": 10,
+            "source": 314,
+            "uncertified": 35
+          },
+          "lucky": {},
+          "matched_pairs": {
+            "executed": 226,
+            "first": 226,
+            "last": 226,
+            "reader": 226
+          },
+          "repair_operands": 0,
+          "repair_operation": 96,
+          "stages": {
+            "exact": 130,
+            "no_memory_program": 105,
+            "operation": 96,
+            "question_operand": 7,
+            "uncertified": 21
+          }
+        },
+        "3": {
+          "grades": {
+            "c": 85,
+            "u": 89,
+            "w": 303
+          },
+          "items": 477,
+          "keys": {
+            "question_operand": 3,
+            "source": 275,
+            "uncertified": 199
+          },
+          "lucky": {
+            "operands": 1
+          },
+          "matched_pairs": {
+            "executed": 228,
+            "first": 74,
+            "last": 91,
+            "reader": 117
+          },
+          "repair_operands": 65,
+          "repair_operation": 36,
+          "stages": {
+            "both": 45,
+            "exact": 81,
+            "no_memory_program": 89,
+            "operands": 66,
+            "operation": 36,
+            "uncertified": 160
+          }
+        },
+        "4": {
+          "grades": {
+            "c": 33,
+            "u": 36,
+            "w": 83
+          },
+          "items": 152,
+          "keys": {
+            "source": 141,
+            "uncertified": 11
+          },
+          "lucky": {
+            "operands": 3
+          },
+          "matched_pairs": {
+            "executed": 108,
+            "first": 10,
+            "last": 29,
+            "reader": 35
+          },
+          "repair_operands": 40,
+          "repair_operation": 7,
+          "stages": {
+            "both": 30,
+            "exact": 28,
+            "no_memory_program": 36,
+            "operands": 43,
+            "operation": 7,
+            "uncertified": 8
+          }
+        }
+      },
+      "contrasts": {},
+      "equal_answers": {},
+      "first_numbers": 416,
+      "multiple": {
+        "grades": {
+          "c": 118,
+          "u": 125,
+          "w": 386
+        },
+        "items": 629,
+        "keys": {
+          "question_operand": 3,
+          "source": 416,
+          "uncertified": 210
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 336,
+          "first": 84,
+          "last": 120,
+          "reader": 152
+        },
+        "repair_operands": 105,
+        "repair_operation": 43,
+        "stages": {
+          "both": 75,
+          "exact": 109,
+          "no_memory_program": 125,
+          "operands": 109,
+          "operation": 43,
+          "uncertified": 168
+        }
+      },
+      "total": {
+        "grades": {
+          "c": 248,
+          "u": 242,
+          "w": 510
+        },
+        "items": 1000,
+        "keys": {
+          "question_operand": 25,
+          "source": 730,
+          "uncertified": 245
+        },
+        "lucky": {
+          "operands": 4
+        },
+        "matched_pairs": {
+          "executed": 562,
+          "first": 310,
+          "last": 346,
+          "reader": 378
+        },
+        "repair_operands": 105,
+        "repair_operation": 139,
+        "stages": {
+          "both": 75,
+          "exact": 239,
+          "no_memory_program": 242,
+          "operands": 109,
+          "operation": 139,
+          "question_operand": 7,
+          "uncertified": 189
+        }
+      }
+    }
+  },
+  "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e"
+}

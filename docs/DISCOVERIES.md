@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A plausible distractor may require no question
+
+[All 98 screened word problems](../experiments/TURN-OPERANDS.md)
+with three or four source quantities have another executable
+pair under the same operation. Each masked story occurs only
+once. Ignoring the question creates zero conflicting targets.
+On opened public comparisons where both choices work on both
+histories, the earlier reader solved just 4/56 pair changes.
+Contrast the requests themselves before crediting generalization.
+
 ## December 23, 2026 UTC — One pair can test several skills
 
 Of three successful pairs for the [operation reader](adr/0139-turn-programs.md),

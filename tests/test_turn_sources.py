@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments import turn_sources as turns
+from experiments import turn_distractors as distractors
 
 
 def problem(body="Lea saw number0 waxwings and number1 starlings.",
@@ -18,6 +19,29 @@ def rows(records):
 
 
 class SourceTests(unittest.TestCase):
+    def test_same_operation_needs_a_different_legal_answer(self):
+        alternatives = distractors.alternatives
+        self.assertEqual(list(alternatives((1, 2, 0), (1, 2, 3))), [(0, 1), (1, 2)])
+        self.assertEqual(list(alternatives((3, 1, 0), (2, 6, 12))), [(0, 2), (1, 2)])
+        self.assertEqual(list(alternatives((3, 1, 0), (2, 6, 5))), [])
+        self.assertEqual(list(alternatives((0, 0, 1), (2, 6, 6))), [(1, 2)])
+        with self.assertRaises(ValueError):
+            list(alternatives((3, 0, 1), (2, 6, 9)))
+
+    def test_changed_pair_differs_from_changed_operation_on_same_pair(self):
+        body = "I saw number0 owls, number1 kites and number2 swans."
+        records = [problem(body, "Owls and kites?", numbers="3 12 7"),
+                   problem(body, "Owls versus kites?", "- number1 number0", "9", "3 12 7"),
+                   problem(body, "Swans and kites?", "+ number1 number2", "19", "3 12 7")]
+        strict = rows(records)
+        self.assertEqual(turns._recover(strict, records)[0], [])
+        data, _ = turns._recover(strict, records, arities=(3, 4))
+        self.assertEqual(len(data), 3)
+        self.assertEqual(distractors.report(data[:2])["changed_pairs"], 0)
+        result = distractors.report(data)
+        self.assertEqual((result["changed_pairs"], result["hidden_min_errors"]), (1, 1))
+        self.assertNotIn("owls", json.dumps(result))
+
     def test_strict_order_unseen_records_and_masked_duplicates(self):
         original = problem()
         duplicate = problem(numbers="4 2", answer="6")

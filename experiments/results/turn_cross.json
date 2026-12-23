@@ -1,0 +1,140 @@
+{
+  "histories": 2124,
+  "methods": {
+    "add": {
+      "answers": "78f0e100bb9f3b58f1678276a496992cd398e410fcd30dcfa39e8e4c4a791bee",
+      "contrasts": {
+        "both": {
+          "attempted": 12,
+          "exact": 0,
+          "groups": 15,
+          "invariant": 12,
+          "originals": 0,
+          "pairs": 23,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operands": {
+          "attempted": 43,
+          "exact": 0,
+          "groups": 39,
+          "invariant": 43,
+          "originals": 0,
+          "pairs": 56,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operation": {
+          "attempted": 10,
+          "exact": 0,
+          "groups": 11,
+          "invariant": 10,
+          "originals": 0,
+          "pairs": 13,
+          "repeated": 0,
+          "repeated_exact": 0
+        }
+      },
+      "decisions": "8602abf89293cc5ffa5e34393d3159fc1bc9106a47fcb42036207dcb62236c2f",
+      "excluded": {
+        "invalid": 222,
+        "same key": 3,
+        "tied": 7,
+        "uncertified": 238
+      },
+      "unique_groups": 50,
+      "unique_rows": 130
+    },
+    "inferred": {
+      "answers": "421a6355b2ca6b3b52b53bfbe939e672426475d4d6797ad362647ab963b973e1",
+      "contrasts": {
+        "both": {
+          "attempted": 12,
+          "exact": 1,
+          "groups": 15,
+          "invariant": 5,
+          "originals": 1,
+          "pairs": 23,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operands": {
+          "attempted": 41,
+          "exact": 4,
+          "groups": 39,
+          "invariant": 17,
+          "originals": 4,
+          "pairs": 56,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operation": {
+          "attempted": 10,
+          "exact": 4,
+          "groups": 11,
+          "invariant": 1,
+          "originals": 4,
+          "pairs": 13,
+          "repeated": 0,
+          "repeated_exact": 0
+        }
+      },
+      "decisions": "39007e6f9b25be7746c5eeeba08fe7f043c247d9c6d745bedbbddd195b3a35d5",
+      "excluded": {
+        "invalid": 222,
+        "same key": 3,
+        "tied": 7,
+        "uncertified": 238
+      },
+      "unique_groups": 50,
+      "unique_rows": 130
+    },
+    "turn": {
+      "answers": "2a160b542b99faf95cb8de11ffc75079f55283abae756a593ebf829ae1e27963",
+      "contrasts": {
+        "both": {
+          "attempted": 12,
+          "exact": 1,
+          "groups": 15,
+          "invariant": 3,
+          "originals": 1,
+          "pairs": 23,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operands": {
+          "attempted": 42,
+          "exact": 4,
+          "groups": 39,
+          "invariant": 16,
+          "originals": 4,
+          "pairs": 56,
+          "repeated": 1,
+          "repeated_exact": 0
+        },
+        "operation": {
+          "attempted": 10,
+          "exact": 4,
+          "groups": 11,
+          "invariant": 2,
+          "originals": 4,
+          "pairs": 13,
+          "repeated": 0,
+          "repeated_exact": 0
+        }
+      },
+      "decisions": "9f0b2bf9a83330cf794e29d9be0414df6190e5dfc795c1ca6db75c633e795041",
+      "excluded": {
+        "invalid": 222,
+        "same key": 3,
+        "tied": 7,
+        "uncertified": 238
+      },
+      "unique_groups": 50,
+      "unique_rows": 130
+    }
+  },
+  "order": "5caf99e5578a5e56398ff0f9e5d080890ca61398c859c781632744dee2a6d507",
+  "pairs": 562,
+  "source": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e"
+}

@@ -33,7 +33,7 @@ def _digest(rows):
     return sha256(json.dumps(rows).encode()).hexdigest()
 
 
-def _recover(strict, records):
+def _recover(strict, records, *, arities=(2,)):
     """Join on the full screened prompt. A punctuation prefix is never a split key."""
     matches = defaultdict(list)
     for record in records:
@@ -77,7 +77,7 @@ def _recover(strict, records):
             continue
         _, _, source, query = group[0]
         body = parse(source)
-        if len(text.values) != 2:
+        if len(text.values) not in arities:
             excluded["wrong_arity"] += 1
             continue
         if not body or body.values != text.values:
@@ -104,12 +104,13 @@ def _recover(strict, records):
     return rows, counts
 
 
-def dataset():
+def dataset(*, arities=(2,)):
     """Return screened (body, request, program) rows in their original order."""
     strict, audit = mawps.dataset(strict=True)
     if audit["train_sha256"] != STRICT or _digest(strict) != STRICT:
         raise ValueError("Changed strict MAWPS screen")
-    return _recover(strict, mawps._read("cv_mawps/train.csv")+mawps._read("cv_mawps/dev.csv"))
+    records = mawps._read("cv_mawps/train.csv")+mawps._read("cv_mawps/dev.csv")
+    return _recover(strict, records, arities=arities)
 
 
 if __name__ == "__main__":

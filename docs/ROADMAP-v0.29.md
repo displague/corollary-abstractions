@@ -164,7 +164,14 @@ and 35 for Qwen instructed to wait. It solved one of 15 pairs
 changing operation on one source. Rust saved 21.9% on six passes
 with the full reader. Keep it experimental.
 
-**Next, separate which quantities from which operation.** Vary
+**PARTIAL — separate which quantities from which operation.**
+The [operand audit](../experiments/TURN-OPERANDS.md) found 109
+pair-only errors and 43 operation-only errors on 336 certified
+executions with three or four amounts. On 56 crossed comparisons
+changing just the pair, the frozen reader solved four. No training
+story in the corresponding 98-row MAWPS screen varied the request.
+
+**Next, train for changes to the requested quantities.** Vary
 the requested people, actions and objects independently of the
 operation on the same three or four quantities. Include unsupported
 questions with legal distractor calculations and number echoes.

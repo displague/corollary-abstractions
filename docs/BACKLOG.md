@@ -5,7 +5,19 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — choose amounts independently of the operation.**
+- **NEXT — train with the same facts and different targets.**
+  The [three and four quantity screen](../experiments/TURN-OPERANDS.md#what-the-existing-training-examples-can-teach)
+  found 98 distinct stories and no conflicting pair labels if
+  the reader ignores the request. Keep the authentic examples,
+  compare paired supervision against repeating one question,
+  hide the request and separately break word links. Hold out
+  writers with different people and objects, viable wrong
+  calculations, number echoes and unsupported cases.
+
+- **PARTIAL — choose amounts independently of the operation.**
+  [Crossing the questions](../experiments/TURN-OPERANDS.md#crossed-questions)
+  yielded 4/56 complete contrasts at fixed operation. Sixteen
+  reused the same guess on at least one source.
   The [wider replay](../experiments/TURN-PROGRAMS.md#more-quantities)
   gained 85 correct answers, lost eight and added 247 wrong ones
   on split SVAMP. Start with frozen panels on three and four
