@@ -3787,3 +3787,15 @@ one of 40 original source indices and distances on the first try.
 Naive addition moved the final mean by two floating-point steps.
 Compensated addition matched the measured Python result. Protect
 both per-item identity and the reported statistic.
+
+
+### Seeing a change before deciding what it means
+
+[Ordered words](adr/0189-ordered-evidence.md) distinguish half
+the reversals. Adding literal digits distinguishes all twelve.
+Two corpus passes once disagreed about whitespace, letting a
+singular head cross a sentence boundary. An expanded lowercase
+letter lost true witnesses. Both are now regression tests.
+The [earlier chat examples](adr/0188-qualification-bridges.md)
+still show a missing distinction between a hypothetical share
+and a correction. Test that distinction through the live session.

@@ -276,3 +276,13 @@ preserved all 40 selected source indices and distances. Correcting
 summation restored the last two floating-point steps of the mean.
 Next test the entire module and rollback, keeping corpus generation
 and independent specializer verification live.
+
+
+**Next milestone — one live conversation.** [The operating plan](OPERATING-PLAN.md)
+now requires ordinary chat and both HTTP transports to reach the
+same Rust session, from words to verified consequences and the
+following turn. [Ordered evidence](adr/0189-ordered-evidence.md)
+preserves all twelve source contrasts, with selection unresolved.
+The [qualification change](adr/0188-qualification-bridges.md)
+preserved all 14 live fingerprints. The [analogy trial](adr/0187-analogy-module.md)
+saved 124.695 s on one module. Keep the full gate in force.

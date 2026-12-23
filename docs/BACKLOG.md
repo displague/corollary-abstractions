@@ -6380,3 +6380,19 @@ the first-authored tie and the weighted v0.6 result. Verify the
 entire module, refusal paths and explicit rollback. A lexical
 tie belongs to a different operation. Do not infer a replacement
 for poisoned split controls or eliminate the original evidence.
+
+
+[Whole analogy module](adr/0187-analogy-module.md) checked with
+all six original results and restored reference. Three full
+corpus builds still dominate. No gate change. [Local approvals](adr/0188-qualification-bridges.md)
+now share three writers. Requalify the installed native library
+after rebuilding.
+
+### Ordinary session and HTTP (next milestone)
+
+[Word order and exact digits](adr/0189-ordered-evidence.md) now
+survive extraction in the shared library. Use those observations
+in one raw-turn session for ordinary chat and both HTTP endpoints.
+Keep the historical profiles. Prove selection and next-turn state
+on real clients under the [operating plan](OPERATING-PLAN.md).
+Include an actual unresolved conflict and its clarification.

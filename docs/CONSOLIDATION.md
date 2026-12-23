@@ -125,3 +125,26 @@ two cycles. Search used under 0.1 s with pipes on the measured
 pool. The original v0.6 evaluator still runs in release discovery.
 No Python reduction, retirement or new ordinary routing. Preserve
 the split evaluator's different tie contract.
+
+
+## Qualification and language extraction
+
+The [analogy module](adr/0187-analogy-module.md) changed no
+installed path. The [bridge refactor](adr/0188-qualification-bridges.md)
+removed 33 runtime lines and added ten test lines. With the
+[ordered library](adr/0189-ordered-evidence.md), `51175a9`
+has 72 Rust files / 20,033 lines. The 3.004 s recount showed
+Python runtime 204 / 64,889, research 576 / 86,977, tests
+461 / 97,182, other tooling 163 / 88,880 and archive-only zero.
+Total 1,404 / 337,928. This is still 77 files and 11,996 lines
+above the release. Static CLI, HTTP and evaluation reach was
+151 / 28,548, 57 / 39,712 and 402 / 66,446 respectively.
+
+The combined tree built in 6.935 s. All 216 Rust tests passed
+in 8.377 s, all five native checks succeeded, and 230 targeted
+Python tests passed in 39.403 s. These include changed test
+modules since v0.29, native bridges with real-build switches,
+role rebuild, inquiry and cumulative replay checks. Ordinary
+chat gave byte-identical answers on the opened examples. No
+change to [routes](CAPABILITIES.md#development-since-v0290),
+default coverage or historical eligibility. No release-gate credit.

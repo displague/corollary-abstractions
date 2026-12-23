@@ -1,5 +1,27 @@
 # How Corollary chooses an answer
 
+## Next milestone — one live Rust conversation
+
+Put ordinary chat without switches and the live Chat Completions
+and Responses endpoints on thin clients of one Rust session.
+Keep all three historical profiles intact and negotiate support
+explicitly. Start with [ordered observations](adr/0189-ordered-evidence.md).
+From raw user turns, ground competing readings, check their sources,
+revisit disputed links and compute exact consequences. Answer or
+ask a warranted clarification. Check the following turn as well.
+
+Verify the library and both real transports independently with
+the same natural histories and fresh blinded paraphrases. Include
+ambiguity followed by resolution, corrections, hypothetical and
+actual ownership, conflicting reports and source citations. Protect
+against unsupported writes. Keep the 12-cookie share and the van
+dispute as open diagnostics. Report routes, state, latency, coverage,
+losses and remaining Python. No caller-supplied premises or roles,
+answer keys, hidden routing, Ollama dependency or new phrase rules.
+Agreement on refusals, a shared type or a Python fallback cannot
+qualify a Rust outcome. Keep verification acceleration in support
+of this milestone. Defer new isolated studies.
+
 The shared Rust kernel and adjudicator come first. Use
 [the lesson study](adr/0166-lesson-use.md) as the first workload.
 Keep one chat and [one evaluation path](CAPABILITIES.md).

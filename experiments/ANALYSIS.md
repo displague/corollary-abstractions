@@ -8249,3 +8249,15 @@ query once. A Rust client queried every row in 58.554 ms median
 including launch with pipes. All indices and distances matched.
 Compensated summation repaired a two-ulp aggregate drift. Corpus
 preparation alone took 58.184 s. No release gate changed.
+
+
+### Preserving decisions and source evidence (ADRs 0187–0189)
+
+The six [analogy tests](../docs/adr/0187-analogy-module.md)
+took 182.388 s with the temporary Rust substitution versus
+307.082 s originally. [Bridge consolidation](../docs/adr/0188-qualification-bridges.md)
+removed 33 runtime lines. All 14 live digests matched in 597.960 s.
+After [lexical extraction](../docs/adr/0189-ordered-evidence.md),
+119 worker calls returned 3,770 rows matching all nine affected
+diagnostics. Word bags, masked order and literal order distinguished
+0, 6 and 12 of 12 contrasts. Interpretation remains unresolved.
