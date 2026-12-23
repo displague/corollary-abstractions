@@ -90,3 +90,8 @@ pub mod reports {
 pub mod source_scope {
     pub use crate::source_scope::*;
 }
+
+/// Evidence lookup and competing interpretations of two opposed reports.
+pub mod agenda {
+    pub use crate::agenda::*;
+}

@@ -1,6 +1,7 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
 mod adjudication;
+mod agenda;
 mod conditional;
 mod conversion;
 #[cfg(test)]
