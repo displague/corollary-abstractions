@@ -2,6 +2,7 @@
 //! never authority to change external facts. All numbers are conditional.
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
+pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
 use crate::{
     grammar::{Upos, fingerprint},
@@ -97,7 +98,7 @@ impl InputReference {
 }
 
 /// Each address refers to the original user stream, excluding assistant replies.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct Reading {
     pub scene: Scene,
     pub answer: Answer,
@@ -106,10 +107,32 @@ pub struct Reading {
     pub exclusions: usize,
     pub predicates: Vec<Witness>,
     pub input_reference: Option<InputReference>,
+    pub attachment: Option<Attachment>,
     /// The original paired frame supplies the measurement vocabulary.
     /// A later claim only replaces the requested person's binding.
     pub claim: Option<Claim>,
     choice: Option<Choice>,
+}
+
+// Preserve the historical pending-dispute checksum when the new
+// optional evidence is absent. The checksum is never a decision input.
+impl std::fmt::Debug for Reading {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut r = f.debug_struct("Reading");
+        r.field("scene", &self.scene)
+            .field("answer", &self.answer)
+            .field("plans", &self.plans)
+            .field("requests", &self.requests)
+            .field("exclusions", &self.exclusions)
+            .field("predicates", &self.predicates)
+            .field("input_reference", &self.input_reference);
+        if let Some(a) = &self.attachment {
+            r.field("attachment", a);
+        }
+        r.field("claim", &self.claim)
+            .field("choice", &self.choice)
+            .finish()
+    }
 }
 
 impl Reading {
@@ -139,7 +162,7 @@ impl Reading {
         if after_review(None, &review).is_some() || !review.pending.is_empty() {
             return None;
         }
-        let mut predicates =
+        let (mut predicates, attachment) =
             lexicon.inspect(history, resources, scene, review.accepted.as_ref()?)?;
         let operation = predicates.last()?.span;
         let input_reference = InputReference::ground(scene, operation, history, resources);
@@ -160,7 +183,7 @@ impl Reading {
                 return None;
             }
             predicates.push(w);
-        } else if input_reference.is_none() {
+        } else if input_reference.is_none() && attachment.is_none() {
             let mut rest = history
                 .tokens()
                 .iter()
@@ -191,6 +214,7 @@ impl Reading {
             scene: scene.clone(),
             predicates,
             input_reference,
+            attachment,
             claim: None,
             choice: None,
             answer: review.accepted?,
@@ -209,6 +233,12 @@ impl Reading {
             s.output,
             s.source,
         ];
+        if let Some(ref a) = self.attachment {
+            if a.subject != s.target {
+                spans.push(a.subject);
+            }
+            spans.push(a.input);
+        }
         if let Some(reference) = self.input_reference {
             spans.push(reference.unit);
         }
@@ -344,6 +374,14 @@ impl Reply {
                 r#","input_reference":{{"case":{},"possessive":{},"unit":{},"ewt_lines":[{},{}]}}"#,
                 span(x.case), span(x.possessive), span(x.unit), x.lines[0], x.lines[1]
             ));
+            let joint = r.attachment.as_ref().map_or_else(String::new,|a|{
+                let grammar=a.grammar.iter().map(|&(s,n)|format!("[{},{n}]",span(s))).collect::<Vec<_>>().join(",");
+                let senses=a.lexical.iter().map(|&(s,k)|format!(r#"[{},"{k}"]"#,span(s))).collect::<Vec<_>>().join(",");
+                let scores=a.scores.map_or_else(||"null".into(),|v|format!("{v:?}"));
+                let nominal=a.nominal.map_or_else(||"null".into(),|(uses,id)|format!(r#"[[{}],"{id:08}-n"]"#,uses.map(span).join(",")));
+                format!(r#","attachment":{{"requested":{},"input":{},"subject":{},"operation":{},"grammar":[{}],"lexical":[{}],"head_scores":{},"nominal":{}}}"#,
+                    span(a.requested),span(a.input),span(a.subject),span(a.operation.span),grammar,senses,scores,nominal)
+            });
             let claim = if let Some(c) = &r.claim {
                 let mut noun = c.nominal.clone();
                 let mut grammar = c.grammar.clone();
@@ -393,13 +431,13 @@ impl Reply {
                 String::new()
             };
             branches.push(format!(
-                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]{}{}}}"#,
+                r#"{{"report":{},"who":{},"plans":{},"requests":{},"excluded":{},"spans":[{}],"oewn":[{}]{}{}{}}}"#,
                 r.report(),
                 r.answer.who,
                 r.plans,
                 r.requests,
                 r.exclusions,
-                citations,witnesses,reference,claim
+                citations,witnesses,reference,claim,joint
             ));
         }
         format!(
@@ -918,6 +956,10 @@ impl<'a> Session<'a> {
                         && t.span != scene.target
                         && t.span != scene.answer_unit
                         && !reading.input_reference.is_some_and(|x| x.unit == t.span)
+                        && !reading
+                            .attachment
+                            .as_ref()
+                            .is_some_and(|a| a.input == t.span)
                 } else {
                     !cited.contains(&t.span.turn)
                         && !reports.contains(&t.span.turn)
@@ -1025,6 +1067,21 @@ impl<'a> Session<'a> {
         if tokens.len() > 5 || self.lexicon.numbers.mentions_number(&tokens) {
             return None;
         }
+        // For an explicit repeated input, only coordinated or bare
+        // substitution preserves its full-amount interpretation.
+        let coordinated = tokens.len() <= 2
+            && tokens.iter().enumerate().all(|(i, t)| {
+                if i + 1 == tokens.len() {
+                    names.contains(&t.key)
+                } else {
+                    self.resources.coordinated(t)
+                }
+            })
+            && turns[at]
+                .trim_end()
+                .strip_suffix('?')?
+                .chars()
+                .all(|c| c.is_alphanumeric() || c.is_whitespace());
         let mut new_target = None;
         for t in tokens {
             if names.contains(&t.key) {
@@ -1055,6 +1112,9 @@ impl<'a> Session<'a> {
             self.resources,
             claims.as_ref(),
         )?;
+        if reading.attachment.is_some() && !coordinated {
+            return None;
+        }
         if let Some(cs) = claims {
             let mut readings = attribution::alternatives(reading, cs, &history)?;
             let selected_by = self.constrain(&mut readings);
@@ -1082,10 +1142,19 @@ impl<'a> Session<'a> {
                 .lookup(word(s))
                 .map_or_else(|| word(s).to_owned(), |(n, _)| n.to_string())
         };
+        let head = r
+            .attachment
+            .as_ref()
+            .and_then(|e| e.nominal)
+            .map(|(uses, _)| word(uses[0]));
+        let object = head.map_or_else(
+            || word(a.reference).to_owned(),
+            |noun| format!("the {} {noun}", word(a.reference)),
+        );
         let explanation = format!(
             "If {} has {} ({} {}), then {} × {} ÷ {} gives {} {}. I used turns {}.",
             word(a.person),
-            word(a.reference),
+            object,
             word(a.amount),
             word(a.measured_unit),
             number(a.amount),
@@ -1104,7 +1173,11 @@ impl<'a> Session<'a> {
                 .join(", ")
         );
         let mut reply = Reply::new(Kind::Answer, explanation);
-        if r.input_reference.is_some() {
+        if r.attachment.is_some() {
+            reply
+                .text
+                .push_str(" That's for the full amount at the stated rate.");
+        } else if r.input_reference.is_some() {
             reply.text.push_str(&format!(
                 " I assumed {} uses all {} {}.",
                 word(a.person),

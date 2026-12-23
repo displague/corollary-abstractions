@@ -2,6 +2,7 @@
 //! meanings may fit other readings too. A hit never authorizes a write.
 use crate::{
     grammar::{Upos, fingerprint},
+    joint::{Attachment, Policy, Relation},
     language::{Resources, Transcript},
     relation_inputs::{Span, Token},
 };
@@ -20,6 +21,14 @@ const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
 const COMPLETE: &[u32] = &[453467];
+pub(crate) const VALUE: &[&str] = &["02511965-s"];
+pub(crate) const QUANTITY: &[&str] = &["01555990-a", "01557986-a"];
+// A sum as subject denotes purchasing power. A person as subject
+// instead acquires the object of a purchase. Do not conflate senses.
+pub(crate) const POWER: &[u32] = &[2652841];
+pub(crate) const PURCHASE: &[u32] = &[2211988];
+pub(crate) const BARTER: &[u32] = &[2262178, 2263812, 2262040];
+pub(crate) const EQUIVALENT: &[u32] = &[2670846];
 const EQUAL: &[u32] = &[2670846, 2639615, 2705339];
 const DENOTE: &[u32] = &[933814, 933429, 934123];
 
@@ -60,8 +69,10 @@ pub(crate) const CONTRAST: &[&str] = &[
 ];
 
 pub struct Predicates {
+    pub(crate) policy: Policy,
     pub(crate) numbers: crate::cardinals::Lexicon,
     nominal: BTreeMap<String, Vec<&'static str>>,
+    nouns: BTreeMap<String, u32>,
     entries: BTreeMap<String, Vec<u32>>,
     parents: BTreeMap<u32, Vec<u32>>,
 }
@@ -83,6 +94,7 @@ impl Predicates {
         }
         let mut numbers = crate::cardinals::Lexicon::default();
         let mut nominal = BTreeMap::new();
+        let mut nouns = BTreeMap::new();
         let mut entries = BTreeMap::new();
         let mut parents = BTreeMap::new();
         for row in raw.lines() {
@@ -91,8 +103,13 @@ impl Predicates {
                 numbers.register(pair, id)?;
                 continue;
             }
+            if let Some(id) = id.strip_suffix("-n") {
+                nouns
+                    .entry(word.to_owned())
+                    .or_insert(id.parse().map_err(|_| "bad nominal")?);
+            }
             if !id.ends_with("-v") {
-                if let Some(&code) = [ACCOUNT, CONTAINER, ACCURACY, CONTRAST]
+                if let Some(&code) = [ACCOUNT, CONTAINER, ACCURACY, CONTRAST, VALUE, QUANTITY]
                     .into_iter()
                     .flatten()
                     .find(|&&c| c == id)
@@ -123,7 +140,7 @@ impl Predicates {
             if parents.contains_key(&id)
                 || [
                     CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE, REPORT,
-                    DISAGREE, COPULA, DISCOVER, VERIFY,
+                    DISAGREE, COPULA, DISCOVER, VERIFY, POWER, PURCHASE, BARTER,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -135,14 +152,23 @@ impl Predicates {
             }
         }
         Ok(Self {
+            policy: Policy::Joint,
             numbers,
+            nouns,
             entries,
             parents,
             nominal,
         })
     }
 
-    fn sense(&self, token: &Token, allowed: &[&[u32]]) -> Option<Witness> {
+    /// Fixed ablation for independent Rust replay. Ordinary clients
+    /// always use the installed policy.
+    pub fn with_policy(mut self, policy: Policy) -> Self {
+        self.policy = policy;
+        self
+    }
+
+    pub(crate) fn sense(&self, token: &Token, allowed: &[&[u32]]) -> Option<Witness> {
         let ids = self.entries.get(&token.key)?;
         let admits = |id: &u32| allowed.iter().any(|s| s.contains(id));
         if let Some(&synset) = ids.iter().find(|id| admits(id)) {
@@ -210,7 +236,7 @@ impl Predicates {
     }
 
     // Initial context detection and final review use the same relation.
-    fn rate(&self, tokens: &[Token], resources: &Resources) -> Option<(Span, Span, Witness)> {
+    fn rate(&self, tokens: &[Token], resources: &Resources) -> Option<(Span, Span, Relation)> {
         let mut numbers = tokens.iter().enumerate().filter(|(_, t)| t.digit);
         let (i, divisor) = numbers.next()?;
         let (j, output) = numbers.next()?;
@@ -223,7 +249,15 @@ impl Predicates {
         {
             return None;
         }
-        let predicate = match &tokens[i + 2..j] {
+        let between = &tokens[i + 2..j];
+        if self.policy.rates()
+            && i == 0
+            && j + 2 == tokens.len()
+            && let Some(extra) = Relation::extend(between, self, resources)
+        {
+            return Some((divisor.span, output.span, extra));
+        }
+        let predicate = match between {
             [adp]
                 if i > 0
                     && predominant(resources, adp, &[Upos::Adp])
@@ -237,7 +271,7 @@ impl Predicates {
             }
             _ => return None,
         };
-        Some((divisor.span, output.span, predicate))
+        Some((divisor.span, output.span, Relation::ordinary(predicate)))
     }
 
     pub(crate) fn starts_calculation(
@@ -260,7 +294,7 @@ impl Predicates {
         tokens: &[Token],
         a: Span,
         b: Span,
-        link: Witness,
+        link: Relation,
         resources: &Resources,
     ) -> bool {
         let Some(i) = tokens.iter().position(|t| t.span == a) else {
@@ -271,8 +305,9 @@ impl Predicates {
         };
         tokens.iter().enumerate().all(|(k, t)| {
             [i, i + 1, j, j + 1].contains(&k)
-                || t.span == link.span
-                || (link.span.end <= a.start
+                || t.span == link.verb.span
+                || link.extra() == Some(t.span)
+                || (link.verb.span.end <= a.start
                     && k > i + 1
                     && k < j
                     && predominant(resources, t, &[Upos::Adp]))
@@ -312,7 +347,7 @@ impl Predicates {
         resources: &Resources,
         scene: &crate::relation_inputs::Scene,
         answer: &crate::lesson_reasoning::Answer,
-    ) -> Option<Vec<Witness>> {
+    ) -> Option<(Vec<Witness>, Option<Attachment>)> {
         let source = history.tokens();
         let start = source.partition_point(|t| t.span.turn < scene.unit.turn);
         let end = source.partition_point(|t| t.span.turn <= scene.unit.turn);
@@ -320,10 +355,60 @@ impl Predicates {
         if (divisor, output) != (scene.divisor, scene.output) {
             return None;
         }
-        let mut proof = vec![rate];
+        let mut joint = Attachment::propose(history, resources, self, scene, rate);
+        // Extending the rate never licenses a previously unchecked
+        // interpretation of the question, even with digit quantities.
+        if rate.extended() && joint.is_none() && self.policy != Policy::RateOnly {
+            return None;
+        }
+        // Infer a common nominal head only across all four references.
+        // No single noun sense can establish the type of an object.
+        if let Some(ref mut evidence) = joint {
+            let marks = [scene.amounts.left, scene.owners.right].concat();
+            let heads = marks
+                .iter()
+                .filter_map(|at| {
+                    source
+                        .iter()
+                        .find(|t| t.span.turn == at.turn && t.span.start >= at.end)
+                })
+                .collect::<Vec<_>>();
+            if let Some(head) = heads.first()
+                && heads.len() == 4
+                && heads.iter().all(|t| t.key == head.key)
+                && let Some(&id) = self.nouns.get(&head.key)
+            {
+                evidence.nominal = Some((std::array::from_fn(|i| heads[i].span), id));
+            }
+        }
+        let mut proof = vec![joint.as_ref().map_or(rate.verb, |e| e.rate)];
         for a in &answer.both {
-            proof.push(self.link(history, resources, a.person, a.reference, &[CUSTODY, GET])?);
-            proof.push(self.link(history, resources, a.mark, a.amount, &[CONTAIN, CUSTODY])?);
+            let owner = self.link(history, resources, a.person, a.reference, &[CUSTODY, GET])?;
+            let mark = joint
+                .as_ref()
+                .and_then(|e| e.nominal)
+                .and_then(|(heads, _)| {
+                    scene
+                        .amounts
+                        .left
+                        .iter()
+                        .position(|&m| m == a.mark)
+                        .map(|j| heads[j])
+                })
+                .unwrap_or(a.mark);
+            let quantity = self.link(history, resources, mark, a.amount, &[CONTAIN, CUSTODY])?;
+            if let Some(ref evidence) = joint {
+                // Require present possession and positive containment, not
+                // adjacent verbs from another event or an older assignment.
+                if !CUSTODY.contains(&owner.synset)
+                    || resources.present(history.at(owner.span)?).is_none()
+                    || resources.present(history.at(quantity.span)?).is_none()
+                    || !evidence.covers(history, resources, a, owner, quantity, scene)
+                {
+                    return None;
+                }
+            }
+            proof.extend([owner, quantity]);
             if let Some((alias, mark)) = a.lesson {
                 proof.push(self.link(history, resources, alias, mark, &[DENOTE, EQUAL])?);
             }
@@ -366,18 +451,20 @@ impl Predicates {
         }
         // Extra modifiers can change a nominal number. A lexical match
         // cannot license an unconsumed qualification or an internal question.
-        if [
-            scene.divisor,
-            scene.output,
-            scene.amounts.right[0],
-            scene.amounts.right[1],
-        ]
-        .iter()
-        .any(|&s| {
-            history
-                .text(s)
-                .is_some_and(|raw| self.numbers.lookup(raw).is_some())
-        }) {
+        if joint.is_some()
+            || [
+                scene.divisor,
+                scene.output,
+                scene.amounts.right[0],
+                scene.amounts.right[1],
+            ]
+            .iter()
+            .any(|&s| {
+                history
+                    .text(s)
+                    .is_some_and(|raw| self.numbers.lookup(raw).is_some())
+            })
+        {
             if !Self::complete_rate(&source[start..end], divisor, output, rate, resources) {
                 return None;
             }
@@ -423,7 +510,12 @@ impl Predicates {
                 }
             }
         }
+        if let Some(ref evidence) = joint {
+            proof.push(evidence.operation);
+            return Some((proof, joint));
+        }
         // A different operation on the same named object needs separate evidence.
+        let rate = rate.verb;
         let operations: &[&[u32]] = if COMPLETE.contains(&rate.synset) {
             &[COMPLETE]
         } else if PRODUCE.contains(&rate.synset) {
@@ -444,7 +536,7 @@ impl Predicates {
         if asked.next().is_some() {
             return None;
         }
-        Some(proof)
+        Some((proof, None))
     }
 }
 

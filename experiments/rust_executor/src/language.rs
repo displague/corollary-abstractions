@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 pub struct Resources {
     grammar: Grammar,
     units: Lexicon,
-    cues: Cues,
+    pub(crate) cues: Cues,
 }
 
 pub struct Usage<'a> {

@@ -10,11 +10,13 @@ mod conversion;
 #[cfg(test)]
 mod conversion_check;
 mod grammar;
+mod joint;
 mod language;
 mod lesson_reasoning;
 mod predicates;
 mod relation_inputs;
 mod reports;
+mod request_head;
 mod retrieval;
 mod scope_cues;
 mod session;

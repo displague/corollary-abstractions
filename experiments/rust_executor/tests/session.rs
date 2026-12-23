@@ -1068,3 +1068,115 @@ fn spelling_cannot_hide_scope_or_turn_location_into_price() {
     let reply = s.reply(BOB).unwrap();
     answer(&s, &reply, "Bob", "Violet", 84);
 }
+
+#[test]
+#[ignore = "requires pinned EWT training and the installed OEWN projection"]
+fn preserve_owner_and_interrogative_head_across_turns() {
+    let (resources, predicates) = resources();
+    let mut session = Session::new(&resources, &predicates);
+    let rate = "Four coupons are worth twelve tokens.";
+    let amounts = "The red pouch holds eight coupons and the blue pouch holds twenty-four coupons.";
+    let owners = "Mara owns the blue pouch and Eli owns the red pouch.";
+    introduce(&mut session, rate, amounts, owners);
+    let q = "How many tokens are Mara’s coupons worth?";
+    let first = session.reply(q).unwrap();
+    answer(&session, &first, "Mara", "blue", 72);
+    assert!(first.text.contains("the blue pouch"));
+    let evidence = first.readings[0].attachment.as_ref().unwrap();
+    let turns = [rate, amounts, owners, q];
+    assert_eq!(evidence.subject.text(&turns), Some("Mara"));
+    assert_eq!(evidence.requested.text(&turns), Some("tokens"));
+    assert_eq!(evidence.input.text(&turns), Some("coupons"));
+    assert!(
+        evidence
+            .grammar
+            .iter()
+            .any(|(s, n)| *n > 0 && s.text(&turns) == Some("’s"))
+    );
+    assert!(
+        evidence
+            .lexical
+            .iter()
+            .any(|(s, code)| *code == "02511965-s" && s.text(&turns) == Some("worth"))
+    );
+    let [a, b] = evidence.scores.unwrap();
+    assert!(a.iter().all(|v| *v > 0) && b.iter().all(|v| *v <= 0));
+    let second = session.reply("And Eli?").unwrap();
+    answer(&session, &second, "Eli", "red", 24);
+    assert_eq!(
+        second.readings[0].attachment.as_ref().unwrap().subject,
+        evidence.subject
+    );
+    let third = session.reply(q).unwrap();
+    answer(&session, &third, "Mara", "blue", 72);
+    let mut blocked = Session::new(&resources, &predicates);
+    introduce(&mut blocked, rate, amounts, owners);
+    for msg in [
+        "How many coupons are Mara's tokens worth?",
+        "How many tokens are Mara's remaining coupons worth?",
+        "How many tokens are Mara's coupons not worth?",
+        "How many tokens are Eli s coupons worth?",
+        "How many tokens are Mara's and Eli's coupons worth?",
+        "How many tokens are Mara's stamps worth?",
+        "How many tokens are Mara's coupons 'worth'?",
+    ] {
+        assert_ne!(blocked.reply(msg).unwrap().kind, Kind::Answer, "{msg}");
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT training and the installed OEWN projection"]
+fn capacity_is_neither_obligation_nor_an_event() {
+    let (resources, predicates) = resources();
+    let rate = "1 fish buys 3 points.";
+    let amounts = "Amber holds 4 fish and violet holds 10 fish.";
+    let start = |owners: &str| {
+        let mut s = Session::new(&resources, &predicates);
+        introduce(&mut s, rate, amounts, owners);
+        s
+    };
+    let q = "How many points can Alice buy for the fish?";
+    let mut s = start(OWNERS);
+    let first = s.reply(q).unwrap();
+    answer(&s, &first, "Alice", "amber", 12);
+    let second = s.reply("And Bob?").unwrap();
+    answer(&s, &second, "Bob", "violet", 30);
+    for modified in [
+        "must", "will", "should", "might", "would", "cannot", "does not",
+    ] {
+        let mut s = start(OWNERS);
+        assert_ne!(
+            s.reply(&q.replace("can", modified)).unwrap().kind,
+            Kind::Answer,
+            "{modified}"
+        );
+        assert_ne!(s.reply("And Bob?").unwrap().kind, Kind::Answer);
+    }
+    for verb in [
+        "borrow", "destroy", "sell", "owe", "claim", "lose", "accept",
+    ] {
+        let mut s = start(OWNERS);
+        assert_ne!(
+            s.reply(&q.replace("buy", verb)).unwrap().kind,
+            Kind::Answer,
+            "{verb}"
+        );
+    }
+    for change in ["or vice versa", "or neither", "until Monday", "in the past"] {
+        let mut s = start(&format!("{} {change}.", OWNERS.trim_end_matches('.')));
+        assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{change}");
+    }
+    for change in ["Everyone except Bob?", "Without Bob?", "Not Bob?", "'Bob'?"] {
+        let mut s = start(OWNERS);
+        assert_eq!(s.reply(q).unwrap().kind, Kind::Answer);
+        assert_ne!(s.reply(change).unwrap().kind, Kind::Answer, "{change}");
+    }
+    let mut s = start(OWNERS);
+    let old = s.reply("How many points can Alice buy?").unwrap();
+    answer(&s, &old, "Alice", "amber", 12);
+    assert!(old.readings[0].attachment.is_none());
+    let mut s = start(OWNERS);
+    assert_eq!(s.reply(q).unwrap().kind, Kind::Answer);
+    s.reply("Bob no longer owns violet.").unwrap();
+    assert_ne!(s.reply("And Bob?").unwrap().kind, Kind::Answer);
+}

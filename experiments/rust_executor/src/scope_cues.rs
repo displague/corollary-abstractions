@@ -27,6 +27,7 @@ impl Counts {
 
 #[derive(Default)]
 pub struct Cues {
+    pub(crate) reader: crate::request_head::Reader,
     caution: BTreeMap<String, Counts>,
     present: BTreeMap<String, usize>,
     articles: BTreeMap<String, Counts>,
@@ -38,6 +39,13 @@ pub struct Cues {
     complements: BTreeMap<String, Counts>,
     coordinate: BTreeMap<String, Counts>,
     prices: BTreeMap<String, Counts>,
+    pub(crate) degrees: BTreeMap<String, usize>,
+    pub(crate) question_modifiers: BTreeMap<String, usize>,
+    pub(crate) genitives: BTreeMap<String, usize>,
+    pub(crate) definite: BTreeMap<String, usize>,
+    instruments: BTreeMap<String, Counts>,
+    pub(crate) capacity: BTreeMap<String, usize>,
+    pub(crate) copulas: BTreeMap<String, usize>,
     adjunct_after_comma: BTreeMap<String, Counts>,
     negatives: BTreeMap<String, Counts>,
     first_subjects: BTreeMap<String, Counts>,
@@ -66,6 +74,59 @@ impl Cues {
         let mut comma = false;
         for (line, r) in rows {
             comma |= r[1] == ",";
+            // Independent UD edges, not observed sequences of spellings.
+            // Require a proper or common noun possessor of a noun and
+            // the *intact* clitic, excluding corrections of spelling.
+            let word = || r[1].to_lowercase();
+            if r[4] == "POS"
+                && r[7] == "case"
+                && !r[5].contains("Typo=Yes")
+                && find(r[6]).is_some_and(|p| {
+                    p[7] == "nmod:poss"
+                        && matches!(p[3], "PROPN" | "NOUN")
+                        && find(p[6]).is_some_and(|n| n[3] == "NOUN")
+                })
+            {
+                self.genitives.entry(word()).or_insert(*line);
+            }
+            if r[7] == "det" && r[5].contains("Definite=Def") && r[5].contains("PronType=Art") {
+                self.definite.entry(word()).or_insert(*line);
+            }
+            // Manually annotated modal senses on the pinned training
+            // split (ADR 0197). A possible ability reading only.
+            if matches!(*line, 49475 | 132981 | 165227 | 174508)
+                && r[4] == "MD"
+                && r[7] == "aux"
+                && !r[5].contains("Polarity=Neg")
+            {
+                self.capacity.entry(word()).or_insert(*line);
+            }
+            if r[7] == "case"
+                && r[3] == "ADP"
+                && r[9].split('|').any(|x| x == "Supersense=p.Instrument")
+            {
+                self.instruments
+                    .entry(word())
+                    .or_default()
+                    .add(sentence, *line, true);
+            }
+            if r[7] == "cop"
+                && r[5].contains("Tense=Pres")
+                && find(r[6]).is_some_and(|h| h[3] == "ADJ")
+            {
+                self.copulas.entry(word()).or_insert(*line);
+            }
+            if r[7] == "advmod"
+                && r[5].contains("PronType=Int")
+                && let Some(head) = find(r[6])
+                && head[7] == "amod"
+                && find(head[6]).is_some_and(|n| n[3] == "NOUN")
+            {
+                self.degrees.entry(word()).or_insert(*line);
+                self.question_modifiers
+                    .entry(head[1].to_lowercase())
+                    .or_insert(*line);
+            }
             // A quantified currency oblique with an earlier direct
             // object. Keep one vote per sentence and the source line.
             if r[3] == "ADP" && r[7] == "case" {
@@ -140,6 +201,9 @@ impl Cues {
                         .insert(fields[0], fields[5].split('|').any(|x| x == "Number=Sing"));
                 }
                 if fields.len() == 10 && fields[0].parse::<usize>().is_ok() {
+                    if fields[6].parse::<usize>().is_ok() {
+                        result.reader.observe(&fields, i + 1);
+                    }
                     rows.push((i + 1, fields));
                 }
             }
@@ -316,12 +380,14 @@ impl Cues {
         counts.witnessed_usage()
     }
     pub(crate) fn price(&self, word: &str) -> Option<usize> {
-        let hits = &self.prices.get(word)?.examples;
-        let total = self
-            .prices
-            .values()
-            .map(|s| s.examples.len())
-            .sum::<usize>();
+        Self::majority(&self.prices, word)
+    }
+    pub(crate) fn instrument(&self, word: &str) -> Option<usize> {
+        Self::majority(&self.instruments, word)
+    }
+    fn majority(cases: &BTreeMap<String, Counts>, word: &str) -> Option<usize> {
+        let hits = &cases.get(word)?.examples;
+        let total = cases.values().map(|s| s.examples.len()).sum::<usize>();
         (hits.len() >= 2 && hits.len() * 2 > total).then(|| *hits.first_key_value().unwrap().1)
     }
     pub(crate) fn coordination(&self, word: &str) -> Option<usize> {
