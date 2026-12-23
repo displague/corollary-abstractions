@@ -17,6 +17,8 @@ const TRADE: &[u32] = &[2215637, 2262178];
 // clarification even when no repeated owner or label identifies the source.
 const REVOKE: &[u32] = &[800379, 800738, 801045];
 const GET: &[u32] = &[2215637, 2214901, 2240906, 2293158, 2364339, 2360592];
+// Necessity and material requirements in OEWN 2025.
+const REQUIRE: &[u32] = &[2634015];
 const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
@@ -149,8 +151,8 @@ impl Predicates {
             }
             if parents.contains_key(&id)
                 || [
-                    CUSTODY, GET, CONTAIN, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE, REVOKE, REPORT,
-                    DISAGREE, COPULA, DISCOVER, VERIFY, POWER, PURCHASE, BARTER,
+                    CUSTODY, GET, CONTAIN, REQUIRE, PRODUCE, COMPLETE, EQUAL, DENOTE, TRADE,
+                    REVOKE, REPORT, DISAGREE, COPULA, DISCOVER, VERIFY, POWER, PURCHASE, BARTER,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -207,6 +209,10 @@ impl Predicates {
             .iter()
             .copied()
             .find(|k| class.contains(k))
+    }
+    pub(crate) fn distributes(&self, verb: &Token) -> Option<Witness> {
+        self.sense(verb, &[CONTAIN, REQUIRE, PRODUCE])
+            .filter(|w| w.parent.is_none())
     }
     pub(crate) fn verification(&self, t: &Token) -> Option<Witness> {
         self.sense(t, &[VERIFY])

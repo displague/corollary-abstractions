@@ -60,6 +60,16 @@ impl Resources {
         }
     }
 
+    pub(crate) fn observed_singular(&self, key: &str) -> Option<usize> {
+        self.units.noun_singulars.contains(key).then_some(())?;
+        Some(
+            self.grammar
+                .evidence(key)?
+                .tags()
+                .get(&crate::grammar::Upos::Noun)?
+                .first_line,
+        )
+    }
     pub(crate) fn present(&self, token: &Token) -> Option<usize> {
         self.cues.present(&token.key)
     }

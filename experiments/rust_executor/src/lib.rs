@@ -5,6 +5,7 @@ mod adjudication;
 mod agenda;
 mod attribution;
 mod cardinals;
+mod competing;
 mod conditional;
 mod conversion;
 #[cfg(test)]
@@ -21,6 +22,7 @@ mod retrieval;
 mod scope_cues;
 mod session;
 mod session_wire;
+mod singular;
 mod source_scope;
 mod terms;
 mod unit_edges;

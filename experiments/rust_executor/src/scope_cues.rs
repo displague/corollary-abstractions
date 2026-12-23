@@ -30,6 +30,10 @@ pub struct Cues {
     pub(crate) reader: crate::request_head::Reader,
     caution: BTreeMap<String, Counts>,
     present: BTreeMap<String, usize>,
+    pub(crate) existential: BTreeMap<(String, String), [usize; 2]>,
+    pub(crate) singular_verbs: BTreeMap<String, usize>,
+    pub(crate) degree_or_participle: BTreeMap<String, usize>,
+    pub(crate) gerunds: BTreeMap<String, usize>,
     articles: BTreeMap<String, Counts>,
     subjects: BTreeMap<String, Counts>,
     agreement: BTreeMap<String, BTreeMap<&'static str, Counts>>,
@@ -89,6 +93,19 @@ impl Cues {
                 })
             {
                 self.genitives.entry(word()).or_insert(*line);
+            }
+            if r[7] == "expl"
+                && r[4] == "EX"
+                && let Some((predicate, v)) = rows.iter().find(|(_, v)| v[0] == r[6])
+                && v[5].contains("Tense=Pres")
+                && v[5].contains("Number=Plur")
+                && rows.iter().any(|(_, subject)| {
+                    subject[6] == v[0] && subject[7] == "nsubj" && subject[3] == "NOUN"
+                })
+            {
+                self.existential
+                    .entry((word(), v[1].to_lowercase()))
+                    .or_insert([*line, *predicate]);
             }
             if r[7] == "det"
                 && r[5].split('|').any(|f| f == "PronType=Tot")
@@ -237,6 +254,12 @@ impl Cues {
             let form = fields[1].to_lowercase();
             let feature = |s| fields[5].split('|').any(|f| f == s);
             let dependency = fields[7];
+            if feature("Degree=Cmp") || feature("Degree=Sup") || feature("VerbForm=Part") {
+                result
+                    .degree_or_participle
+                    .entry(form.clone())
+                    .or_insert(i + 1);
+            }
             if dependency == "advmod" && feature("Polarity=Neg") {
                 result
                     .negatives
@@ -267,6 +290,12 @@ impl Cues {
                 && matches!(fields[3], "AUX" | "VERB")
             {
                 result.present.entry(form.clone()).or_insert(i + 1);
+                if fields[3] == "VERB" && feature("Number=Sing") && feature("Person=3") {
+                    result.singular_verbs.entry(form.clone()).or_insert(i + 1);
+                }
+            }
+            if fields[3] == "VERB" && feature("VerbForm=Ger") {
+                result.gerunds.entry(form.clone()).or_insert(i + 1);
             }
             if fields[3] == "DET" {
                 result.articles.entry(form.clone()).or_default().add(

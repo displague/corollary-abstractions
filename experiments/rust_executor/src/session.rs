@@ -2,8 +2,10 @@
 //! never authority to change external facts. All numbers are conditional.
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
+pub use crate::competing::Competing;
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
+pub use crate::singular::Singular;
 pub use crate::terms::{Application, Nominal, Terms, Witnesses};
 use crate::{
     grammar::{Upos, fingerprint},
@@ -282,6 +284,8 @@ pub struct Reply {
     /// Original spelling span, positive integer and OEWN satellite adjective.
     pub numerals: Vec<(Span, u64, u32)>,
     pub terms: Option<Terms>,
+    pub distribution: Option<Singular>,
+    pub competing_reports: Option<Competing>,
 }
 
 impl Reply {
@@ -296,6 +300,8 @@ impl Reply {
             cue_line: None,
             numerals: vec![],
             terms: None,
+            distribution: None,
+            competing_reports: None,
         }
     }
     fn defer() -> Self {
@@ -465,10 +471,42 @@ impl Reply {
                     .terms
                     .as_ref()
                     .map_or_else(String::new, |t| t.json(span))
+                + &self
+                    .distribution
+                    .as_ref()
+                    .map_or_else(String::new, |s| s.json(span))
+                + &self
+                    .competing_reports
+                    .as_ref()
+                    .map_or_else(String::new, |s| s.json(span))
         )
     }
 }
 
+enum Offer {
+    Explicit(Terms),
+    Singular(Singular),
+}
+impl Offer {
+    fn anchors(&self) -> [Span; 2] {
+        match self {
+            Self::Explicit(t) => [t.input.amount, t.output.amount],
+            Self::Singular(t) => [t.subject.amount, t.output.amount],
+        }
+    }
+    fn units(&self) -> Option<[Span; 2]> {
+        match self {
+            Self::Explicit(t) => t.units,
+            Self::Singular(t) => Some(t.units),
+        }
+    }
+    fn attach(&self, reply: &mut Reply) {
+        match self {
+            Self::Explicit(t) => reply.terms = Some(t.clone()),
+            Self::Singular(t) => reply.distribution = Some(t.clone()),
+        }
+    }
+}
 #[derive(Debug, Clone)]
 struct Dispute {
     question: usize,
@@ -500,7 +538,7 @@ pub struct Session<'a> {
     reports: Vec<usize>,
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
-    waiting: Option<Terms>,
+    waiting: Option<Offer>,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
     attachments: Vec<(Scene, InputReference)>,
@@ -563,6 +601,23 @@ impl<'a> Session<'a> {
                 }
             }
         }
+        if reply.kind == Kind::Defer
+            && let Some(reports) =
+                Competing::propose(&tokenize(turn, raw), self.resources, self.lexicon)
+        {
+            reply = if reports.alternatives().is_empty() {
+                Reply::new(
+                    Kind::Observe,
+                    "I'll treat those as separate reports. I can't combine their amounts safely.",
+                )
+            } else {
+                Reply::new(
+                    Kind::Clarify,
+                    "Those reports may give different amounts. Please restate the complete rate you want me to use.",
+                )
+            };
+            reply.competing_reports = Some(reports);
+        }
         if reply.kind == Kind::Answer && !reply.temporary && !reply.readings.is_empty() {
             let r = &reply.readings[0];
             if let Some(reference) = r.input_reference {
@@ -581,7 +636,10 @@ impl<'a> Session<'a> {
             self.turns, self.reports, self.scenario, self.pending, self.selections, self.focus
         );
         if let Some(offer) = &self.waiting {
-            state.push_str(&format!("{offer:?}"));
+            state.push_str(&match offer {
+                Offer::Explicit(t) => format!("{t:?}"),
+                Offer::Singular(t) => format!("{t:?}"),
+            });
         }
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
@@ -605,22 +663,32 @@ impl<'a> Session<'a> {
         let mut previous = self.waiting.take();
         if let Some(terms) = &mut previous {
             let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
-            if let Some(answer) = terms.apply(&turns, self.lexicon, 2) {
+            let answer = match terms {
+                Offer::Explicit(t) => t.apply(&turns, self.lexicon, 2),
+                Offer::Singular(t) => t.apply(&turns, self.resources, self.lexicon, 2),
+            };
+            if let Some(answer) = answer {
                 let mut reply = Reply::new(Kind::Answer, answer);
-                reply.terms = Some(terms.clone());
+                terms.attach(&mut reply);
                 self.waiting = previous;
                 return reply;
             }
             if Terms::quantity(&tokens, raw, self.resources, self.lexicon) {
-                let source = terms.units.unwrap()[0].text(&turns).unwrap();
+                let source = terms.units().unwrap()[0].text(&turns).unwrap();
                 let mut reply = Reply::new(
                     Kind::Clarify,
                     format!(
                         "I can't apply that amount exactly. What amount in {source} should I use?"
                     ),
                 );
-                terms.application = None;
-                reply.terms = Some(terms.clone());
+                match terms {
+                    Offer::Explicit(t) => t.application = None,
+                    Offer::Singular(t) => {
+                        t.application = None;
+                        t.plural_lines.clear();
+                    }
+                }
+                terms.attach(&mut reply);
                 self.waiting = previous;
                 return reply;
             }
@@ -767,22 +835,37 @@ impl<'a> Session<'a> {
             && !context
             && self.scenario.is_none()
             && let Some(mut terms) = Terms::propose(&tokens, raw, self.resources, self.lexicon)
+                .map(Offer::Explicit)
+                .or_else(|| {
+                    Singular::propose(&tokens, raw, self.resources, self.lexicon)
+                        .map(Offer::Singular)
+                })
         {
             let text = if let Some(prior) = previous
-                && !self.turns[prior.input.amount.turn]
+                && !self.turns[prior.anchors()[0].turn]
                     .trim()
                     .eq_ignore_ascii_case(raw.trim())
             {
-                terms.competing = Some([prior.input.amount, prior.output.amount]);
+                match &mut terms {
+                    Offer::Explicit(t) => t.competing = Some(prior.anchors()),
+                    Offer::Singular(t) => t.competing = Some(prior.anchors()),
+                }
                 "I can't choose between those rates. Please repeat just the rate you intend."
-            } else if terms.units.is_some() {
-                self.waiting = Some(terms.clone());
+            } else if terms.units().is_some() {
                 "What amount should I apply that rate to? Include the full unit."
             } else {
                 "Those figures may describe a rate. Can you give me just the two amounts and their units as a rate?"
             };
             let mut reply = Reply::new(Kind::Clarify, text);
-            reply.terms = Some(terms);
+            terms.attach(&mut reply);
+            if terms.units().is_some()
+                && match &terms {
+                    Offer::Explicit(t) => t.competing.is_none(),
+                    Offer::Singular(t) => t.competing.is_none(),
+                }
+            {
+                self.waiting = Some(terms);
+            }
             return reply;
         }
         let overlaps = self.reports.iter().any(|&i| {

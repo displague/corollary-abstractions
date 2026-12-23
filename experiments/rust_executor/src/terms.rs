@@ -25,7 +25,7 @@ pub struct Witnesses {
     pub modifier: Option<u32>,
 }
 impl Nominal {
-    fn new(ts: &[Token], at: usize, raw: &str, r: &Resources) -> Option<Self> {
+    pub(super) fn new(ts: &[Token], at: usize, raw: &str, r: &Resources) -> Option<Self> {
         let word = ts.get(at + 1).filter(|x| x.word)?;
         let mut item = Self {
             support: Witnesses::default(),
@@ -255,12 +255,74 @@ impl Terms {
                 .text(turns)
                 .is_some_and(|gap| gap.chars().all(char::is_whitespace))
         };
+        self.application = Some(
+            Rate {
+                units: [source, result],
+                mentions: [&self.input, &self.output],
+                factors: [amount, output, divisor],
+                boundary: self.case,
+            }
+            .check(budget, n.span, unit, same_input, covers_output)?,
+        );
+        let value = self.application.as_ref()?.value;
+        Some(format!(
+            "Assuming a proportional rate of {output} {} for every {divisor} {}, {amount} × {output} ÷ {divisor} gives {value} {}. I used turns {} and {}.",
+            word(result),
+            word(source),
+            word(result),
+            self.input.amount.turn + 1,
+            n.span.turn + 1
+        ))
+    }
+
+    pub(crate) fn json(&self, span: fn(Span) -> String) -> String {
+        let competing = self.competing.map_or_else(
+            || "null".into(),
+            |u| format!("[{},{}]", span(u[0]), span(u[1])),
+        );
+        let units = self.units.map_or_else(
+            || "null".into(),
+            |u| format!("[{},{}]", span(u[0]), span(u[1])),
+        );
+        let application = application_json(&self.application, span);
+        format!(
+            r#","terms":{{"input":{},"output":{},"case":{},"determiner":{},"sense":"{:08}-s","ewt_lines":{:?},"units":{},"competing":{competing},"application":{}}}"#,
+            nominal_json(&self.input, span),
+            nominal_json(&self.output, span),
+            span(self.case),
+            span(self.determiner),
+            self.sense,
+            self.witnesses,
+            units,
+            application
+        )
+    }
+}
+
+pub(super) struct Rate<'a> {
+    pub units: [Span; 2],
+    pub mentions: [&'a Nominal; 2],
+    pub factors: [u64; 3],
+    pub boundary: Span,
+}
+
+impl Rate<'_> {
+    pub fn check(
+        &self,
+        budget: usize,
+        at: Span,
+        unit: Span,
+        same_input: impl Fn(Span) -> bool,
+        covers_output: impl Fn(Span) -> bool,
+    ) -> Option<Application> {
+        let [source, result] = self.units;
+        let [amount, output, divisor] = self.factors;
         if !same_input(source) || !covers_output(result) {
             return None;
         }
         // Keep the single-word and extended candidates even if the
         // edge model disagrees. Revisit only the disputed binding.
-        let bindings = [self.input.options(), self.output.options()];
+        let bindings = [self.mentions[0].options(), self.mentions[1].options()];
         let candidates = bindings
             .each_ref()
             .map(|b| b.support().keys().map(|v| **v).collect::<Vec<_>>());
@@ -292,7 +354,7 @@ impl Terms {
                     evidence: if at == 0 {
                         vec![source, unit]
                     } else {
-                        vec![result, self.case]
+                        vec![result, self.boundary]
                     },
                 })
             },
@@ -303,119 +365,63 @@ impl Terms {
         {
             return None;
         }
-        self.application = Some(Application {
-            amount: n.span,
+        Some(Application {
+            amount: at,
             unit,
             value,
             checked: review.evaluations,
             revisions: review.requests,
-        });
-        Some(format!(
-            "Assuming a proportional rate of {output} {} for every {divisor} {}, {amount} × {output} ÷ {divisor} gives {value} {}. I used turns {} and {}.",
-            word(result),
-            word(source),
-            word(result),
-            self.input.amount.turn + 1,
-            n.span.turn + 1
-        ))
+        })
     }
+}
 
-    pub(crate) fn json(&self, span: fn(Span) -> String) -> String {
-        let nominal = |n: &Nominal| {
+pub(super) fn nominal_json(n: &Nominal, span: fn(Span) -> String) -> String {
+    format!(
+        r#"{{"amount":{},"first":{},"pair":{},"ewt_lines":{:?},"head_noun":{},"modifier_noun":{},"edge":{}}}"#,
+        span(n.amount),
+        span(n.first),
+        n.pair.map_or_else(|| "null".into(), span),
+        n.support.lines,
+        n.support
+            .head
+            .map_or_else(|| "null".into(), |id| format!("\"{id:08}-n\"")),
+        n.support
+            .modifier
+            .map_or_else(|| "null".into(), |id| format!("\"{id:08}-n\"")),
+        n.edge
+            .map_or_else(|| "null".into(), |scores| format!("{scores:?}"))
+    )
+}
+pub(super) fn application_json(
+    application: &Option<Application>,
+    span: fn(Span) -> String,
+) -> String {
+    application.as_ref().map_or_else(
+        || "null".into(),
+        |a| {
             format!(
-                r#"{{"amount":{},"first":{},"pair":{},"ewt_lines":{:?},"head_noun":{},"modifier_noun":{},"edge":{}}}"#,
-                span(n.amount),
-                span(n.first),
-                n.pair.map_or_else(|| "null".into(), span),
-                n.support.lines,
-                n.support
-                    .head
-                    .map_or_else(|| "null".into(), |id| format!("\"{id:08}-n\"")),
-                n.support
-                    .modifier
-                    .map_or_else(|| "null".into(), |id| format!("\"{id:08}-n\"")),
-                n.edge
-                    .map_or_else(|| "null".into(), |scores| format!("{scores:?}"))
+                r#"{{"amount":{},"unit":{},"value":{},"checked":{},"revisions":{}}}"#,
+                span(a.amount),
+                span(a.unit),
+                a.value,
+                a.checked,
+                a.revisions
             )
-        };
-        let competing = self.competing.map_or_else(
-            || "null".into(),
-            |u| format!("[{},{}]", span(u[0]), span(u[1])),
-        );
-        let units = self.units.map_or_else(
-            || "null".into(),
-            |u| format!("[{},{}]", span(u[0]), span(u[1])),
-        );
-        let application = self.application.as_ref().map_or_else(
-            || "null".into(),
-            |a| {
-                format!(
-                    r#"{{"amount":{},"unit":{},"value":{},"checked":{},"revisions":{}}}"#,
-                    span(a.amount),
-                    span(a.unit),
-                    a.value,
-                    a.checked,
-                    a.revisions
-                )
-            },
-        );
-        format!(
-            r#","terms":{{"input":{},"output":{},"case":{},"determiner":{},"sense":"{:08}-s","ewt_lines":{:?},"units":{},"competing":{competing},"application":{}}}"#,
-            nominal(&self.input),
-            nominal(&self.output),
-            span(self.case),
-            span(self.determiner),
-            self.sense,
-            self.witnesses,
-            units,
-            application
-        )
-    }
+        },
+    )
 }
-
-fn plain(raw: &str) -> bool {
-    let s = raw.trim();
-    s.strip_suffix('.')
-        .unwrap_or(s)
-        .chars()
-        .all(|c| c.is_alphanumeric() || c.is_whitespace())
-}
-
-/// Demand a plural head, not just one historical noun tag on a
-/// possible predicate. Record the plural observation or independent
-/// training examples for the transfer to a dictionary lemma.
-fn nominal(
+pub(super) fn modifier_supported(
     tokens: &[Token],
     r: &Resources,
     lex: &Predicates,
     evidence: &mut Witnesses,
-) -> Option<Span> {
+) -> Option<()> {
     use crate::grammar::Upos;
-    let head = tokens.last()?;
-    if !head.word || tokens.len() > 2 || head.key.len() > 96 {
-        return None;
-    }
-    let prefixes = head
-        .key
-        .char_indices()
-        .skip(2)
-        .map(|(i, _)| &head.key[..i])
-        .filter(|p| lex.noun(p).is_some())
-        .collect::<Vec<_>>();
-    let lookup = r.units(head, &prefixes);
-    if lookup.attested_plural_lemmas.len() == 1 {
-        let (lemma, lines) = lookup.attested_plural_lemmas.first_key_value()?;
-        evidence.lines.push(lines.first()?.line);
-        evidence.head = lex.noun(lemma);
-    } else {
-        let transfer = &lookup.proposals[lookup.selected?];
-        evidence.head = Some(lex.noun(&transfer.lemma)?);
-        evidence
-            .lines
-            .extend(transfer.independent_examples.iter().map(|p| p.address.line));
-    }
     if let [modifier, _] = tokens {
-        if !modifier.word || !r.units(modifier, &[]).attested_plural_lemmas.is_empty() {
+        if !modifier.word
+            || r.cues.degree_or_participle.contains_key(&modifier.key)
+            || !r.units(modifier, &[]).attested_plural_lemmas.is_empty()
+        {
             return None;
         }
         let tags = r.usage(modifier).tags.map(|x| x.tags());
@@ -443,6 +449,53 @@ fn nominal(
             return None;
         }
     }
+    Some(())
+}
+
+pub(super) fn plain(raw: &str) -> bool {
+    let s = raw.trim();
+    s.strip_suffix('.')
+        .unwrap_or(s)
+        .chars()
+        .all(|c| c.is_alphanumeric() || c.is_whitespace())
+}
+
+/// Demand a plural head, not just one historical noun tag on a
+/// possible predicate. Record the plural observation or independent
+/// training examples for the transfer to a dictionary lemma.
+pub(super) fn nominal(
+    tokens: &[Token],
+    r: &Resources,
+    lex: &Predicates,
+    evidence: &mut Witnesses,
+) -> Option<Span> {
+    let head = tokens.last()?;
+    if !head.word || tokens.len() > 2 || head.key.len() > 96 {
+        return None;
+    }
+    let prefixes = head
+        .key
+        .char_indices()
+        .skip(2)
+        .map(|(i, _)| &head.key[..i])
+        .filter(|p| lex.noun(p).is_some() || r.observed_singular(p).is_some())
+        .collect::<Vec<_>>();
+    let lookup = r.units(head, &prefixes);
+    if lookup.attested_plural_lemmas.len() == 1 {
+        let (lemma, lines) = lookup.attested_plural_lemmas.first_key_value()?;
+        evidence.lines.push(lines.first()?.line);
+        evidence.head = lex.noun(lemma);
+    } else {
+        let transfer = &lookup.proposals[lookup.selected?];
+        evidence.head = lex.noun(&transfer.lemma);
+        if evidence.head.is_none() {
+            evidence.lines.push(r.observed_singular(&transfer.lemma)?);
+        }
+        evidence
+            .lines
+            .extend(transfer.independent_examples.iter().map(|p| p.address.line));
+    }
+    modifier_supported(tokens, r, lex, evidence)?;
     Some(Span {
         end: head.span.end,
         ..tokens.first()?.span

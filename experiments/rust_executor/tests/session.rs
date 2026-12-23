@@ -1321,3 +1321,112 @@ fn an_interrogative_cannot_fall_through_to_a_legacy_product() {
         assert_ne!(follow.reply().kind, Kind::Answer);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn distributive_clauses_keep_unit_boundaries_across_turns() {
+    let (r, p) = resources();
+    for (offer, mismatch, amount, value) in [
+        (
+            "Each storage bay holds 17 drums.",
+            "4 parking bays",
+            "4 storage bays",
+            68,
+        ),
+        (
+            "Each hiking group needs 6 route maps.",
+            "9 groups",
+            "9 hiking groups",
+            54,
+        ),
+        (
+            "There are 24 bottles for every hamper.",
+            "3 bottles",
+            "3 hampers",
+            72,
+        ),
+        ("Each box holds 4 coins.", "3 bags", "3 boxes", 12),
+    ] {
+        let mut chat = Session::new(&r, &p);
+        let first = chat.reply(offer).unwrap();
+        assert!(first.distribution.is_some(), "{offer}");
+        assert_eq!(first.kind, Kind::Clarify);
+        let wrong = chat.reply(mismatch).unwrap();
+        assert_eq!(wrong.kind, Kind::Clarify, "{mismatch} {wrong:?}");
+        for turn in [2, 3] {
+            let answer = chat.reply(amount).unwrap();
+            assert_eq!(answer.kind, Kind::Answer, "{offer}, {amount}");
+            assert!(answer.json().contains(r#""writes":0"#));
+            let distribution = answer.distribution.unwrap();
+            let evidence = distribution.application.unwrap();
+            assert_eq!(evidence.value, value);
+            assert_eq!(evidence.unit.turn, turn);
+            assert_eq!(distribution.units[0].turn, 0);
+            assert!(distribution.plural_lines.len() >= 2);
+        }
+        chat.reply("reset").unwrap();
+        assert_ne!(chat.reply(amount).unwrap().kind, Kind::Answer);
+    }
+}
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn singular_cues_do_not_entitle_every_product() {
+    let (r, p) = resources();
+    for offer in [
+        "Each box holds 4 fewer coins.",
+        "Each box holds 4 missing coins.",
+        "Each box holds 4 coins except mine.",
+        "Each box holds 4 boxes.",
+        "All boxes hold 4 coins.",
+        "Each box holds 4 thousand coins.",
+        "Each box holds 4 coins?",
+        "Each box doesn't hold 4 coins.",
+        "There are 4 coins for all boxes.",
+        "Each box holds -4 coins.",
+        "Each box holds 4.5 coins.",
+        "Each box holds 4 coins today.",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        assert!(chat.reply(offer).unwrap().distribution.is_none(), "{offer}");
+        assert_ne!(chat.reply("3 boxes").unwrap().kind, Kind::Answer);
+    }
+    for edit in [
+        "I might have 4 boxes.",
+        "That was a mistake.",
+        "Every box contains 6 coins.",
+        "9 points for every 4 boxes.",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        chat.reply("Each box holds 4 coins.").unwrap();
+        assert_ne!(chat.reply(edit).unwrap().kind, Kind::Answer);
+        assert_ne!(chat.reply("3 boxes").unwrap().kind, Kind::Answer);
+    }
+}
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn comparable_reports_require_a_shared_subject_and_relation() {
+    let (r, p) = resources();
+    for line in [
+        "One note says the first bus has 10 passengers; another says the second bus has 12 passengers.",
+        "One note says the class has 10 students; another says the class needs 12 students.",
+        "One note says the class has 10 students; another says the class does not have 12 students.",
+    ] {
+        let mut chat = Session::new(&r, &p);
+        let reply = chat.reply(line).unwrap();
+        assert_eq!(reply.kind, Kind::Observe, "{line}");
+        assert!(reply.competing_reports.unwrap().alternatives().is_empty());
+    }
+    let mut chat = Session::new(&r, &p);
+    let reply = chat
+        .reply("One note says each box holds 4 tickets; another says each box holds 6 tickets.")
+        .unwrap();
+    assert_eq!(reply.kind, Kind::Clarify, "{reply:?}");
+    assert_eq!(reply.competing_reports.unwrap().alternatives(), &[[0, 1]]);
+    assert_ne!(chat.reply("3 boxes").unwrap().kind, Kind::Answer);
+    chat.reply("Each box holds 6 tickets.").unwrap();
+    assert_ne!(chat.reply("1 boxes").unwrap().kind, Kind::Answer);
+    for (q, n) in [("1 box", 6), ("3 boxes", 18)] {
+        let next = chat.reply(q).unwrap();
+        assert_eq!(next.distribution.unwrap().application.unwrap().value, n);
+    }
+}
