@@ -35,3 +35,27 @@ Expect misses with incomplete units and paraphrases and
 no change in native numerical coverage. Freeze before fresh
 independent evaluation. Do not count refusals as solutions.
 Rollback to `64133c9` with matching qualifications.
+
+
+## First result and follow-up registration
+
+`ed51f04` is withheld. On the pinned public replay it
+reduced SVAMP 17 right / 81 wrong / 902 unscored to
+4 / 5 / 991. All 18 prior ordinary calculation replies
+on 120 earlier quantity turns vanished, including edits.
+It did preserve 90 labels, 65/4 eggs and both corrections
+on the opened examples. The unqualified frozen specialist
+still reproduced 318 votes and two edits.
+
+Requiring every number to participate confused coverage of
+the input with use of an amount in the calculation. It also
+rejected unpunctuated clause boundaries. Retain the original
+ordered amounts, allow independent mentions and compare
+possible factor and divisor indices. A distributive cue
+on a repeated unit should discriminate the divisor. Test
+swapped roles and missing operands, a distractor and a
+request without terminal punctuation. Predict partial
+recovery with fewer errors than the original. Require
+all five dangerous or unsolicited outputs on the eleventh
+set to stay blocked. Preserve a separate blind comparison.
+All shared public tasks and previous scripts are open.
