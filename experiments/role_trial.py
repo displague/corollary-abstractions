@@ -22,12 +22,13 @@ RESULTS = HERE/"results"
 MANIFEST = "389aa500ceba97b523073df5d87e0c8d0e9c0467ccbd84319a336301c6950a0b"
 
 
-def verify(directory=RESULTS/"role-readers", manifest=RESULTS/"role_training.json"):
+def verify(directory=RESULTS/"role-readers", manifest=RESULTS/"role_training.json",
+           *, pin=MANIFEST, arms=roles.ARMS):
     raw = manifest.read_bytes().replace(b"\r\n", b"\n")
-    if sha256(raw).hexdigest() != MANIFEST:
+    if sha256(raw).hexdigest() != pin:
         raise ValueError("Changed role ledger")
     info = json.loads(raw)
-    keys = [f"{arm}-{seed}" for arm in roles.ARMS for seed in roles.SEEDS]
+    keys = [f"{arm}-{seed}" for arm in arms for seed in roles.SEEDS]
     expected = set(keys)
     if (info["format"] != roles.FORMAT or info["weights"].keys() != expected
             or {p.name for p in directory.iterdir()} != {k+".pt" for k in keys}):
