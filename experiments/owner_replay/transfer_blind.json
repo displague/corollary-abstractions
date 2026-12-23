@@ -1,0 +1,279 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      "The film vault is holding 11 canisters for Paxon.",
+      "From the count at the vault, 6 canisters belong to Neris.",
+      "The pianist at the screening was terrific.",
+      "Neris can keep at most 14 canisters in the vault."
+    ],
+    "a": "How many canisters does Neris have in the vault right now?",
+    "b": "What's the most canisters Neris is allowed to keep in the vault?"
+  },
+  {
+    "id": 2,
+    "lines": [
+      "I'm allowed to display up to 27 pins at the kiosk.",
+      "At the kiosk, Tovik has put out 16 magnets.",
+      "I wish the band would play a little quieter.",
+      "There are 9 of my pins at the kiosk.",
+      "My magnets at the kiosk number 12."
+    ],
+    "a": "How many pins am I permitted to display at the kiosk at most?",
+    "b": "What's my actual count of pins at the kiosk?"
+  },
+  {
+    "id": 3,
+    "lines": [
+      "Maeko has 8 sails stowed aboard the schooner.",
+      "The stowage allowance on the schooner is 15 ropes for Odran.",
+      "The chef makes a wonderful lemon cake.",
+      "Odran has 4 ropes aboard the schooner as we speak.",
+      "That schooner also carries 2 sails for Odran."
+    ],
+    "a": "How many ropes are aboard the schooner for Odran today?",
+    "b": "What's Odran's upper limit for ropes aboard the schooner?"
+  },
+  {
+    "id": 4,
+    "lines": [
+      "The top drawer contains 23 patches belonging to Solvi.",
+      "Solvi has space for a maximum of 10 belts in the top drawer.",
+      "Somebody's rehearsing a speech downstairs.",
+      "Only 3 of Solvi's belts are in the top drawer.",
+      "Solvi keeps 5 scarves in the top drawer as well."
+    ],
+    "a": "At full capacity, how many belts could Solvi store in the top drawer?",
+    "b": "How many of Solvi's belts are actually in the top drawer?"
+  },
+  {
+    "id": 5,
+    "lines": [
+      "Jaska's share of the locker has room for no more than 13 timers.",
+      "Everyone was surprised when the match ended in a draw.",
+      "Rhela keeps 7 boards in the locker.",
+      "Of the timers in the locker, 5 are Jaska's.",
+      "Rhela accounts for another 8 timers in that locker."
+    ],
+    "a": "What is the maximum number of timers Jaska can fit in the locker?",
+    "b": "What's the number of timers Jaska currently has in the locker?"
+  },
+  {
+    "id": 6,
+    "lines": [
+      "In the workshop cabinet I have 6 chisels.",
+      "The cabinet in the workshop can take up to 19 of my clamps.",
+      "There are 2 of my levels in the workshop cabinet as well.",
+      "The bus stop outside has a roof again.",
+      "I counted 14 of my clamps in the workshop cabinet."
+    ],
+    "a": "How many clamps have I got in the workshop cabinet now?",
+    "b": "What is the workshop cabinet's capacity for my clamps?"
+  },
+  {
+    "id": 7,
+    "lines": [
+      "At the landing, the rental fleet includes 7 kayaks for Zavia.",
+      "The footbridge has been painted bright orange.",
+      "Per the permit, 20 kayaks is the ceiling for Ilven at that landing.",
+      "Ilven has 12 kayaks at the landing right now.",
+      "Zavia's permit caps the number of kayaks at the landing at 9."
+    ],
+    "a": "At the landing, what's the highest number of kayaks Ilven can have under the permit?",
+    "b": "How many kayaks are at the landing for Ilven at the moment?"
+  },
+  {
+    "id": 8,
+    "lines": [
+      "At the gallery, Kestun's works include 18 canvases.",
+      "At present Meiri has 10 canvases at the gallery.",
+      "The street musicians have switched to jazz.",
+      "Meiri also has 3 easels at the gallery.",
+      "The gallery accepts a maximum of 25 canvases from Meiri."
+    ],
+    "a": "What's the present tally of Meiri's canvases at the gallery?",
+    "b": "How many canvases would the gallery accept from Meiri at most?"
+  },
+  {
+    "id": 9,
+    "lines": [
+      "There are 5 finches in the aviary under the care of Dorel.",
+      "Ojela looks after 7 doves in that aviary.",
+      "Someone left an umbrella by the gate.",
+      "The aviary is home to 12 of Ojela's finches."
+    ],
+    "a": "How many doves is Ojela looking after in the aviary now?",
+    "b": "How many doves is Dorel looking after in the aviary now?"
+  },
+  {
+    "id": 10,
+    "lines": [
+      "There's a cap of 15 harnesses for Corven in the equipment cage.",
+      "I can leave no more than 4 helmets in the equipment cage.",
+      "The moon looks enormous tonight.",
+      "Corven's allocation in the equipment cage allows up to 6 helmets."
+    ],
+    "a": "What's my maximum allowance for harnesses in the equipment cage?",
+    "b": "What's my maximum allowance for helmets in the equipment cage?"
+  },
+  {
+    "id": 11,
+    "lines": [
+      "The night train allows Sevrin a maximum of 3 trunks.",
+      "The ticket office smells of fresh paint.",
+      "Sevrin can bring up to 18 parcels aboard the night train.",
+      "On the night train, Falira is entitled to a maximum of 9 parcels."
+    ],
+    "a": "How many trunks can Falira take aboard the night train at most?",
+    "b": "How many trunks can Sevrin take aboard the night train at most?"
+  },
+  {
+    "id": 12,
+    "lines": [
+      "Right now 8 flutes in the band room are assigned to Rovan.",
+      "The band room has 13 drums with Minza's name on them.",
+      "Minza has 6 flutes in the band room too.",
+      "Looks like the rain has finally let up."
+    ],
+    "a": "What's Rovan's current count of drums in the band room?",
+    "b": "What's Rovan's current count of flutes in the band room?"
+  },
+  {
+    "id": 13,
+    "lines": [
+      "At the supply desk, Olek's limit is 24 pencils.",
+      "The new curtains really soften the light.",
+      "At most 11 notebooks can be reserved for Brena at the supply desk.",
+      "Brena's limit on pencils at the supply desk is 30."
+    ],
+    "a": "What's Olek's upper limit on pencils at the supply desk?",
+    "b": "What's Olek's upper limit on notebooks at the supply desk?"
+  },
+  {
+    "id": 14,
+    "lines": [
+      "For the market stall, Belis has 43 apples on hand.",
+      "Thessa's stock at the market stall includes 29 apples.",
+      "The path along the river is open again.",
+      "Among the goods at the market stall are 17 pears belonging to Belis."
+    ],
+    "a": "How many pears does Thessa have at the market stall right now?",
+    "b": "How many pears does Belis have at the market stall right now?"
+  },
+  {
+    "id": 15,
+    "lines": [
+      "My share of the seed bank currently includes 31 beans.",
+      "Ceryn has 26 peas in the seed bank.",
+      "I got a postcard from Lisbon this morning.",
+      "Of the beans in the seed bank, 34 belong to Ceryn."
+    ],
+    "a": "How many beans do I have in the seed bank at present?",
+    "b": "How many peas do I have in the seed bank at present?"
+  },
+  {
+    "id": 16,
+    "lines": [
+      "The dormitory's bike shed allows Vensa to store as many as 4 scooters.",
+      "Someone's been practicing the cello all afternoon.",
+      "There's space for a maximum of 8 bicycles for Vensa in the bike shed.",
+      "In that bike shed, Daxil is allowed up to 5 bicycles."
+    ],
+    "a": "What's the upper limit on scooters Vensa can store in the bike shed?",
+    "b": "What's the upper limit on scooters Daxil can store in the bike shed?"
+  },
+  {
+    "id": 17,
+    "lines": [
+      "The first ledger gives Nalea a current total of 36 pallets at the depot.",
+      "Over at the depot, 17 pallets belong to Ulric.",
+      "The vending machine is taking cards again.",
+      "According to the other ledger, Nalea has 28 pallets at the depot right now."
+    ],
+    "a": "How many pallets are currently at the depot for Nalea?",
+    "b": "How many pallets are currently at the depot for Ulric?"
+  },
+  {
+    "id": 18,
+    "lines": [
+      "The rental shop's copy of the agreement gives Tevik a limit of 12 microphones.",
+      "Elira can hire up to 7 amplifiers from the rental shop.",
+      "That bakery nearby now sells soup.",
+      "Tevik's copy of that agreement sets the maximum at 9 microphones from the rental shop.",
+      "Tevik may hire at most 4 amplifiers from the rental shop."
+    ],
+    "a": "What's the maximum number of microphones Tevik can hire from the rental shop?",
+    "b": "What's the maximum number of amplifiers Tevik can hire from the rental shop?"
+  },
+  {
+    "id": 19,
+    "lines": [
+      "My copy of the permit lists a maximum of 21 orchids at my display stand.",
+      "I can exhibit up to 14 succulents at my display stand.",
+      "The judge's jacket is the same color as mine.",
+      "The steward's copy of my permit states a ceiling of 16 orchids at my display stand."
+    ],
+    "a": "How many succulents am I allowed to show at my display stand at most?",
+    "b": "How many orchids am I allowed to show at my display stand at most?"
+  },
+  {
+    "id": 20,
+    "lines": [
+      "According to the live display, the parcel room has 31 envelopes for Sayer.",
+      "Yulna has 8 tubes waiting in the parcel room.",
+      "The fountain in the courtyard is running again.",
+      "The desk register puts Sayer's current count at 22 envelopes in the parcel room.",
+      "There's a stack of 13 envelopes for Yulna in the parcel room."
+    ],
+    "a": "How many envelopes does Yulna have in the parcel room right now?",
+    "b": "How many envelopes does Sayer have in the parcel room right now?"
+  },
+  {
+    "id": 21,
+    "lines": [
+      "One copy of the council's permit allows Petrel up to 18 hens in the coop.",
+      "Another copy of that same council permit puts Petrel's maximum at 24 hens in the coop.",
+      "The lawnmower next door is really loud.",
+      "For Edris the council sets a maximum of 11 hens in the coop."
+    ],
+    "a": "What's the council's limit on hens in the coop for Edris?",
+    "b": "What's the council's limit on hens in the coop for Petrel?"
+  },
+  {
+    "id": 22,
+    "lines": [
+      "The console shows 62 of my photos in the queue.",
+      "The queue holds 15 of Nyra's videos.",
+      "My headphones have started buzzing.",
+      "My status panel says I have 48 photos in the queue at present.",
+      "I have 9 videos in the queue as well."
+    ],
+    "a": "How many of my photos are in the queue right now?",
+    "b": "How many of my videos are in the queue right now?"
+  },
+  {
+    "id": 23,
+    "lines": [
+      "An inventory card lists 33 rivets as Zeren's current total in the toolbox.",
+      "The canteen has run out of tea.",
+      "There are 16 washers in the toolbox for Zeren.",
+      "A different inventory card says Zeren currently has 27 rivets in the toolbox.",
+      "Zeren also keeps 8 hinges in the toolbox."
+    ],
+    "a": "What is Zeren's current count of washers in the toolbox?",
+    "b": "What is Zeren's current count of rivets in the toolbox?"
+  },
+  {
+    "id": 24,
+    "lines": [
+      "According to the office copy of the handbook, Hollis can reserve at most 9 tables in the pavilion.",
+      "By the way, the lake is frozen over.",
+      "The pavilion can furnish Liora with up to 46 chairs.",
+      "Hollis is limited to 34 chairs in the pavilion.",
+      "Liora's reservation limit at the pavilion is 6 tables.",
+      "The public copy of the handbook puts the ceiling for Hollis at 12 tables in the pavilion."
+    ],
+    "a": "How many tables can Hollis reserve in the pavilion at most?",
+    "b": "How many tables can Liora reserve in the pavilion at most?"
+  }
+]
