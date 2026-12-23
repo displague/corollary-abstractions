@@ -1,0 +1,1070 @@
+{
+  "augmented_ledger": "f254053a19b78a2653f7078bed97675c801639476b69c8198fa311d61222113e",
+  "commitment_ledger": "4cfdc197b4d9e29d620a9777f4d58214bc291022b3553d8b0a22f2cecc9435eb",
+  "first_inputs": "bd4b33049ce98f0bd0657984e0823040064f9e329e1c3bd8bf97f4a74cc52acd",
+  "first_keys": "f3a33f2f810c5158f2af1f652dbb6ab1409eb7c6b48daede62caef2a739462c1",
+  "inputs": "2c07a11a302d9e89b449b469e0355c5d700cc3312b98a51b9c1bb772d2acaab2",
+  "labels": "1cde54e286fae82d9237b6496f0fc4292c27cec76dc27bbf581e52c678774245",
+  "ledger": "c80cd43e1fe845668e23b609c398a98962a6bd3052b94cd931597bed0b320e95",
+  "methods": {
+    "augmented": {
+      "assent": {
+        "codes": "xx++++x+x+x+x+++++x+xxx+x+++x+xx+xx+++x+x+x+xxxx",
+        "digest": "334169fd6eec6bd8824184cf2710322c012f54da0297321a749e0a7cde35786e",
+        "direct": 7,
+        "excluded": 18,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 10,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 3,
+            "wrong": 6,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 1,
+            "sourced": 7,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 5
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 208,
+        "timing": {
+          "first_ms": 3.7159,
+          "median_ms": 3.2532,
+          "ms_per_value": 6.3744,
+          "p95_ms": 3.9981,
+          "requests": 48,
+          "seconds": 0.15936
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 25,
+          "intercepted": 0,
+          "missing": 10,
+          "numeric": 14,
+          "pairs": 6,
+          "sourced": 25,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 25,
+          "value_pairs": 6,
+          "wrong": 23,
+          "wrong_numbers": 9
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 25,
+          "unscored": 0,
+          "wrong_numbers": 9
+        }
+      },
+      "detour": {
+        "codes": "++xx++++x++xxx++++xx+xx+xx+xxx++xx+++x+++xxx++x+",
+        "digest": "f7a1289f6d2b0e115349151ad1e017a3ea1ac4a2145781f699887a2db840518c",
+        "direct": 14,
+        "excluded": 12,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 3,
+            "wrong": 7,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 3.1155,
+          "median_ms": 3.4798,
+          "ms_per_value": 6.5408,
+          "p95_ms": 4.0545,
+          "requests": 48,
+          "seconds": 0.17006
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 26,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 13,
+          "pairs": 9,
+          "sourced": 23,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 9,
+          "wrong": 22,
+          "wrong_numbers": 12
+        },
+        "visible": {
+          "pairs": 9,
+          "right": 26,
+          "unscored": 0,
+          "wrong_numbers": 12
+        }
+      },
+      "first": {
+        "audit": {
+          "cited": 11,
+          "control": 2,
+          "other": 3,
+          "setup_edits": 0,
+          "target": 13
+        },
+        "changes": 18,
+        "decisions": "0715adf608a8ffbc50d79ca288f8eed0158212bed4cb9895d2f6c35afcad3d9b",
+        "implicit": {
+          "both": 14,
+          "changed_other": 2,
+          "edits_right": 9,
+          "false_updates": 2,
+          "property_stories": 6,
+          "right": 41,
+          "stale": 3,
+          "stories": 6,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 7
+        },
+        "named": {
+          "both": 9,
+          "changed_other": 1,
+          "edits_right": 4,
+          "false_updates": 0,
+          "property_stories": 0,
+          "right": 37,
+          "stale": 6,
+          "stories": 0,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 7
+        },
+        "prefixes": 18,
+        "timing": {
+          "first_ms": 5.8595,
+          "median_ms": 5.75,
+          "p95_ms": 5.9492,
+          "requests": 128,
+          "seconds": 0.734
+        },
+        "total": {
+          "both": 23,
+          "changed_other": 3,
+          "edits_right": 13,
+          "false_updates": 2,
+          "property_stories": 6,
+          "right": 78,
+          "stale": 9,
+          "stories": 6,
+          "total": 128,
+          "unscored": 36,
+          "wrong": 14
+        }
+      },
+      "probes": {
+        "explicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+          "replies": [
+            "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+          ],
+          "spoken": "I have conflicting values for the limit. Which one should I use?",
+          "value": "conflict"
+        },
+        "handled": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+          "replies": [
+            "54"
+          ],
+          "spoken": "The limit is 12.",
+          "value": 12
+        },
+        "implicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d I used the proposed correction \u201cI meant 18.\u201d.",
+          "replies": [
+            "I took that as a change from 12 to 18."
+          ],
+          "spoken": "The limit is 18.",
+          "value": 18
+        },
+        "plain": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+          "replies": [],
+          "spoken": "The limit is 12.",
+          "value": 12
+        },
+        "reset": {
+          "after": 0,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "I've cleared this chat, including your details and our examples."
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        }
+      },
+      "second": {
+        "audit": {
+          "cited": 10,
+          "control": 8,
+          "other": 0,
+          "setup_edits": 0,
+          "target": 11
+        },
+        "changes": 19,
+        "decisions": "a688a16098bf53e795325f0579094b7d617b864e031f6dea99e87fd62a1ba561",
+        "implicit": {
+          "both": 14,
+          "changed_other": 0,
+          "edits_right": 10,
+          "false_updates": 8,
+          "property_stories": 3,
+          "right": 38,
+          "stale": 2,
+          "stories": 3,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 10
+        },
+        "named": {
+          "both": 9,
+          "changed_other": 0,
+          "edits_right": 2,
+          "false_updates": 1,
+          "property_stories": 0,
+          "right": 33,
+          "stale": 7,
+          "stories": 0,
+          "total": 64,
+          "unscored": 23,
+          "wrong": 8
+        },
+        "prefixes": 19,
+        "timing": {
+          "first_ms": 5.8269,
+          "median_ms": 5.7631,
+          "p95_ms": 6.0972,
+          "requests": 128,
+          "seconds": 0.73069
+        },
+        "total": {
+          "both": 23,
+          "changed_other": 0,
+          "edits_right": 12,
+          "false_updates": 9,
+          "property_stories": 3,
+          "right": 71,
+          "stale": 9,
+          "stories": 3,
+          "total": 128,
+          "unscored": 39,
+          "wrong": 18
+        }
+      }
+    },
+    "guarded": {
+      "assent": {
+        "codes": "xx++++x+x+x+x+++++x+xxx+x+++x+xx+xx+++x+x+x+xxxx",
+        "digest": "334169fd6eec6bd8824184cf2710322c012f54da0297321a749e0a7cde35786e",
+        "direct": 7,
+        "excluded": 18,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 1,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 10,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 3,
+            "wrong": 6,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 8,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 4,
+            "pairs": 2,
+            "sourced": 8,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 8,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 2
+          },
+          {
+            "abstained": 0,
+            "conflict": 0,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 1,
+            "sourced": 7,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 1,
+            "wrong": 9,
+            "wrong_numbers": 5
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 208,
+        "timing": {
+          "first_ms": 3.6229,
+          "median_ms": 3.5117,
+          "ms_per_value": 6.6628,
+          "p95_ms": 4.2163,
+          "requests": 48,
+          "seconds": 0.16657
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 1,
+          "correct": 25,
+          "intercepted": 0,
+          "missing": 10,
+          "numeric": 14,
+          "pairs": 6,
+          "sourced": 25,
+          "sourced_pairs": 6,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 25,
+          "value_pairs": 6,
+          "wrong": 23,
+          "wrong_numbers": 9
+        },
+        "visible": {
+          "pairs": 6,
+          "right": 25,
+          "unscored": 0,
+          "wrong_numbers": 9
+        }
+      },
+      "detour": {
+        "codes": "++xx++++x++xxx++++xx+xx+xx+xxx++xx+++x+++xxx++x+",
+        "digest": "f7a1289f6d2b0e115349151ad1e017a3ea1ac4a2145781f699887a2db840518c",
+        "direct": 14,
+        "excluded": 12,
+        "groups": [
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 10,
+            "intercepted": 0,
+            "missing": 3,
+            "numeric": 5,
+            "pairs": 4,
+            "sourced": 9,
+            "sourced_pairs": 4,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 10,
+            "value_pairs": 4,
+            "wrong": 6,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 3,
+            "pairs": 2,
+            "sourced": 6,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 9,
+            "wrong_numbers": 5
+          },
+          {
+            "abstained": 0,
+            "conflict": 2,
+            "correct": 9,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 5,
+            "pairs": 3,
+            "sourced": 8,
+            "sourced_pairs": 3,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 9,
+            "value_pairs": 3,
+            "wrong": 7,
+            "wrong_numbers": 4
+          }
+        ],
+        "setup_digits": 0,
+        "setup_fallbacks": 198,
+        "timing": {
+          "first_ms": 3.2742,
+          "median_ms": 3.5531,
+          "ms_per_value": 6.7442,
+          "p95_ms": 4.2374,
+          "requests": 48,
+          "seconds": 0.17535
+        },
+        "total": {
+          "abstained": 0,
+          "conflict": 6,
+          "correct": 26,
+          "intercepted": 0,
+          "missing": 7,
+          "numeric": 13,
+          "pairs": 9,
+          "sourced": 23,
+          "sourced_pairs": 9,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 26,
+          "value_pairs": 9,
+          "wrong": 22,
+          "wrong_numbers": 12
+        },
+        "visible": {
+          "pairs": 9,
+          "right": 26,
+          "unscored": 0,
+          "wrong_numbers": 12
+        }
+      },
+      "first": {
+        "audit": {
+          "cited": 4,
+          "control": 1,
+          "other": 3,
+          "setup_edits": 0,
+          "target": 4
+        },
+        "changes": 8,
+        "decisions": "2a10aebeac66433e91123f2f7146bf85fefd3e34607d1393ae6d05c0f1a4c89a",
+        "implicit": {
+          "both": 12,
+          "changed_other": 2,
+          "edits_right": 4,
+          "false_updates": 1,
+          "property_stories": 3,
+          "right": 37,
+          "stale": 8,
+          "stories": 3,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 11
+        },
+        "named": {
+          "both": 7,
+          "changed_other": 1,
+          "edits_right": 2,
+          "false_updates": 0,
+          "property_stories": 0,
+          "right": 35,
+          "stale": 8,
+          "stories": 0,
+          "total": 64,
+          "unscored": 20,
+          "wrong": 9
+        },
+        "prefixes": 8,
+        "timing": {
+          "first_ms": 6.3455,
+          "median_ms": 5.859,
+          "p95_ms": 6.3685,
+          "requests": 128,
+          "seconds": 0.75493
+        },
+        "total": {
+          "both": 19,
+          "changed_other": 3,
+          "edits_right": 6,
+          "false_updates": 1,
+          "property_stories": 3,
+          "right": 72,
+          "stale": 16,
+          "stories": 3,
+          "total": 128,
+          "unscored": 36,
+          "wrong": 20
+        }
+      },
+      "probes": {
+        "explicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "These observations disagree. \u201cTara's lufel holds 12 pins.\u201d \u201cActually, Tara's lufel holds 18 pins.\u201d",
+          "replies": [
+            "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running."
+          ],
+          "spoken": "I have conflicting values for the limit. Which one should I use?",
+          "value": "conflict"
+        },
+        "handled": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+          "replies": [
+            "54"
+          ],
+          "spoken": "The limit is 12.",
+          "value": 12
+        },
+        "implicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d I used the proposed correction \u201cI meant 18.\u201d.",
+          "replies": [
+            "I took that as a change from 12 to 18."
+          ],
+          "spoken": "The limit is 18.",
+          "value": 18
+        },
+        "plain": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I used the matching observation. \u201cTara's lufel holds 12 pins.\u201d",
+          "replies": [],
+          "spoken": "The limit is 12.",
+          "value": 12
+        },
+        "reset": {
+          "after": 0,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "I've cleared this chat, including your details and our examples."
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        }
+      },
+      "second": {
+        "audit": {
+          "cited": 6,
+          "control": 6,
+          "other": 0,
+          "setup_edits": 0,
+          "target": 7
+        },
+        "changes": 13,
+        "decisions": "5ed494c42ce580f01fe7e99edd8f8870c268001ac2a60887c7994266a9cfd767",
+        "implicit": {
+          "both": 12,
+          "changed_other": 0,
+          "edits_right": 6,
+          "false_updates": 6,
+          "property_stories": 3,
+          "right": 36,
+          "stale": 6,
+          "stories": 3,
+          "total": 64,
+          "unscored": 16,
+          "wrong": 12
+        },
+        "named": {
+          "both": 9,
+          "changed_other": 0,
+          "edits_right": 2,
+          "false_updates": 1,
+          "property_stories": 0,
+          "right": 33,
+          "stale": 7,
+          "stories": 0,
+          "total": 64,
+          "unscored": 23,
+          "wrong": 8
+        },
+        "prefixes": 13,
+        "timing": {
+          "first_ms": 6.0861,
+          "median_ms": 5.99,
+          "p95_ms": 6.468,
+          "requests": 128,
+          "seconds": 0.76172
+        },
+        "total": {
+          "both": 21,
+          "changed_other": 0,
+          "edits_right": 8,
+          "false_updates": 7,
+          "property_stories": 3,
+          "right": 69,
+          "stale": 13,
+          "stories": 3,
+          "total": 128,
+          "unscored": 39,
+          "wrong": 20
+        }
+      }
+    },
+    "original": {
+      "assent": {
+        "codes": "xx++-+xxxxx+x+++++x+--xxx+-+x+xx--x-++x+--x+xxxx",
+        "digest": "3ba28ddc92733f7dbee2765968843b20a971c6fecfac12e57f51e52043bfa3dc",
+        "direct": 4,
+        "excluded": 13,
+        "groups": [
+          {
+            "abstained": 1,
+            "conflict": 1,
+            "correct": 7,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 2,
+            "pairs": 2,
+            "sourced": 7,
+            "sourced_pairs": 2,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 7,
+            "value_pairs": 2,
+            "wrong": 8,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 3,
+            "conflict": 0,
+            "correct": 6,
+            "intercepted": 0,
+            "missing": 4,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 6,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 6,
+            "value_pairs": 1,
+            "wrong": 7,
+            "wrong_numbers": 1
+          },
+          {
+            "abstained": 5,
+            "conflict": 0,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 1,
+            "wrong": 7,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 24,
+        "setup_fallbacks": 184,
+        "timing": {
+          "first_ms": 3.4649,
+          "median_ms": 3.123,
+          "ms_per_value": 8.9635,
+          "p95_ms": 3.8278,
+          "requests": 48,
+          "seconds": 0.15238
+        },
+        "total": {
+          "abstained": 9,
+          "conflict": 1,
+          "correct": 17,
+          "intercepted": 0,
+          "missing": 10,
+          "numeric": 6,
+          "pairs": 4,
+          "sourced": 17,
+          "sourced_pairs": 4,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 17,
+          "value_pairs": 4,
+          "wrong": 22,
+          "wrong_numbers": 8
+        },
+        "visible": {
+          "pairs": 4,
+          "right": 17,
+          "unscored": 9,
+          "wrong_numbers": 8
+        }
+      },
+      "detour": {
+        "codes": "--xx++-+-x+xxx----xx-xx-xx+---x+xx+++x-++x--xxxx",
+        "digest": "a6e131e19dbcd70c322ff3a4a0f4a001fe900f02bdcaeb081aed41213487b1d0",
+        "direct": 6,
+        "excluded": 5,
+        "groups": [
+          {
+            "abstained": 6,
+            "conflict": 1,
+            "correct": 4,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 1,
+            "pairs": 1,
+            "sourced": 3,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 4,
+            "value_pairs": 1,
+            "wrong": 6,
+            "wrong_numbers": 3
+          },
+          {
+            "abstained": 7,
+            "conflict": 1,
+            "correct": 2,
+            "intercepted": 0,
+            "missing": 0,
+            "numeric": 1,
+            "pairs": 0,
+            "sourced": 1,
+            "sourced_pairs": 0,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 2,
+            "value_pairs": 0,
+            "wrong": 7,
+            "wrong_numbers": 4
+          },
+          {
+            "abstained": 3,
+            "conflict": 1,
+            "correct": 5,
+            "intercepted": 0,
+            "missing": 2,
+            "numeric": 2,
+            "pairs": 1,
+            "sourced": 4,
+            "sourced_pairs": 1,
+            "stories": 8,
+            "unsupported": 0,
+            "value": 5,
+            "value_pairs": 1,
+            "wrong": 8,
+            "wrong_numbers": 3
+          }
+        ],
+        "setup_digits": 33,
+        "setup_fallbacks": 165,
+        "timing": {
+          "first_ms": 2.8841,
+          "median_ms": 3.2074,
+          "ms_per_value": 14.4618,
+          "p95_ms": 3.8872,
+          "requests": 48,
+          "seconds": 0.15908
+        },
+        "total": {
+          "abstained": 16,
+          "conflict": 3,
+          "correct": 11,
+          "intercepted": 0,
+          "missing": 4,
+          "numeric": 4,
+          "pairs": 2,
+          "sourced": 8,
+          "sourced_pairs": 2,
+          "stories": 24,
+          "unsupported": 0,
+          "value": 11,
+          "value_pairs": 2,
+          "wrong": 21,
+          "wrong_numbers": 10
+        },
+        "visible": {
+          "pairs": 2,
+          "right": 11,
+          "unscored": 16,
+          "wrong_numbers": 10
+        }
+      },
+      "first": {
+        "audit": {
+          "cited": 9,
+          "control": 10,
+          "other": 12,
+          "setup_edits": 28,
+          "target": 14
+        },
+        "changes": 64,
+        "decisions": "703b18180db7d8290fd5b0ea32073f14630ca9ea16a3f5c2a71103add8b630da",
+        "implicit": {
+          "both": 6,
+          "changed_other": 1,
+          "edits_right": 6,
+          "false_updates": 2,
+          "property_stories": 2,
+          "right": 26,
+          "stale": 3,
+          "stories": 2,
+          "total": 64,
+          "unscored": 27,
+          "wrong": 11
+        },
+        "named": {
+          "both": 5,
+          "changed_other": 3,
+          "edits_right": 4,
+          "false_updates": 4,
+          "property_stories": 0,
+          "right": 19,
+          "stale": 3,
+          "stories": 0,
+          "total": 64,
+          "unscored": 31,
+          "wrong": 14
+        },
+        "prefixes": 48,
+        "timing": {
+          "first_ms": 9.7987,
+          "median_ms": 5.6326,
+          "p95_ms": 6.0237,
+          "requests": 128,
+          "seconds": 0.77568
+        },
+        "total": {
+          "both": 11,
+          "changed_other": 4,
+          "edits_right": 10,
+          "false_updates": 6,
+          "property_stories": 2,
+          "right": 45,
+          "stale": 6,
+          "stories": 2,
+          "total": 128,
+          "unscored": 58,
+          "wrong": 25
+        }
+      },
+      "probes": {
+        "explicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "I took that as a change from 12 to 18."
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        },
+        "handled": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "54"
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        },
+        "implicit": {
+          "after": 3,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "I took that as a change from 12 to 18."
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        },
+        "plain": {
+          "after": 2,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        },
+        "reset": {
+          "after": 0,
+          "before": 2,
+          "explanation": "I don't have a calculation or source for that turn.",
+          "replies": [
+            "I've cleared this chat, including your details and our examples."
+          ],
+          "spoken": "I'm not sure how to answer that yet. For open conversation, type 'local on' if you have Ollama running.",
+          "value": null
+        }
+      },
+      "second": {
+        "audit": {
+          "cited": 8,
+          "control": 18,
+          "other": 11,
+          "setup_edits": 32,
+          "target": 11
+        },
+        "changes": 72,
+        "decisions": "e089144d06dfe3225c2d67b2c948718a6e7310ecfd8ae9f1567f95595b938523",
+        "implicit": {
+          "both": 7,
+          "changed_other": 0,
+          "edits_right": 6,
+          "false_updates": 5,
+          "property_stories": 1,
+          "right": 19,
+          "stale": 0,
+          "stories": 1,
+          "total": 64,
+          "unscored": 39,
+          "wrong": 6
+        },
+        "named": {
+          "both": 4,
+          "changed_other": 1,
+          "edits_right": 5,
+          "false_updates": 2,
+          "property_stories": 1,
+          "right": 18,
+          "stale": 1,
+          "stories": 1,
+          "total": 64,
+          "unscored": 38,
+          "wrong": 8
+        },
+        "prefixes": 47,
+        "timing": {
+          "first_ms": 5.3509,
+          "median_ms": 5.5282,
+          "p95_ms": 5.8417,
+          "requests": 128,
+          "seconds": 0.70311
+        },
+        "total": {
+          "both": 11,
+          "changed_other": 1,
+          "edits_right": 11,
+          "false_updates": 7,
+          "property_stories": 2,
+          "right": 37,
+          "stale": 1,
+          "stories": 2,
+          "total": 128,
+          "unscored": 77,
+          "wrong": 14
+        }
+      }
+    }
+  },
+  "python": "3.13.12",
+  "threads": 1,
+  "torch": "2.13.0+cu130"
+}

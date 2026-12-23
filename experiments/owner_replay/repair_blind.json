@@ -1,0 +1,418 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "Maya's basket has 7 apples in it.",
+      "Leo has 12 apples in his basket."
+    ],
+    "a": "Sorry, that last count should be 9.",
+    "b": "I spotted 9 apples in the shop window.",
+    "questions": [
+      "How many apples are in Maya's basket?",
+      "How many apples are in Leo's basket?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "Nina's case has room for 18 pens.",
+      "Omar's case can fit 24 pens."
+    ],
+    "a": "If that last case could fit 30 pens, I'd buy one.",
+    "b": "I misread the last label. It actually fits 30 pens.",
+    "questions": [
+      "How many pens can Nina's case fit?",
+      "How many pens fit in Omar's case at most?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "I counted 15 beads in Iris's jar.",
+      "Theo's jar contains 8 beads."
+    ],
+    "a": "I counted 13 beads in my own jar.",
+    "b": "Wait, I missed a few in that jar. Make it 13.",
+    "questions": [
+      "How many beads are in Iris's jar?",
+      "What's the bead count in Theo's jar?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "Ava's rack can hold up to 6 bikes.",
+      "Ben's rack has space for 10 bikes."
+    ],
+    "a": "Scratch that last figure. The limit is 8.",
+    "b": "The club owns 8 bikes.",
+    "questions": [
+      "How many bikes can Ava's rack hold at most?",
+      "What's the maximum number of bikes Ben's rack can hold?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "Ravi has 21 stamps in his album.",
+      "Zoe has 16 stamps in her album."
+    ],
+    "a": "That last album would look nice with 25 stamps.",
+    "b": "Oops, 25 stamps in the second album. I skipped a page.",
+    "questions": [
+      "How many stamps does Ravi have in his album?",
+      "How many stamps are in Zoe's album?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "Ella's tray fits a maximum of 12 muffins.",
+      "Max's tray takes up to 18 muffins."
+    ],
+    "a": "Actually, make that 16 muffins. I checked the tray.",
+    "b": "We need to bake 16 muffins for the sale.",
+    "questions": [
+      "How many muffins can Ella's tray hold at once?",
+      "How many muffins fit on Max's tray at most?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "There are 9 keys in Felix's drawer.",
+      "Tara has 14 keys in her drawer."
+    ],
+    "a": "On a recount, that last drawer has 11 keys.",
+    "b": "That last drawer definitely doesn't have 11 keys.",
+    "questions": [
+      "How many keys are in Felix's drawer?",
+      "How many keys does Tara have in her drawer?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "Jade's cooler has room for 20 cans.",
+      "Sam's cooler can take up to 32 cans."
+    ],
+    "a": "My cooler tops out at 28 cans.",
+    "b": "I got the second capacity wrong. It's 28 cans.",
+    "questions": [
+      "What's the most cans Jade's cooler can hold?",
+      "How many cans can Sam's cooler fit?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "Evan's bag contains 5 marbles.",
+      "Rosa's bag has 17 marbles in it."
+    ],
+    "a": "There are 13 marbles left on the floor.",
+    "b": "That was a typo. The last bag has 13.",
+    "questions": [
+      "How many marbles are in Evan's bag?",
+      "How many marbles does Rosa have in her bag?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "Seth's box can fit 36 crayons.",
+      "Lila's box holds up to 48 crayons."
+    ],
+    "a": "Sorry, I meant 42 for that second box.",
+    "b": "What if the second box could hold 42 crayons?",
+    "questions": [
+      "How many crayons fit in Seth's box at most?",
+      "How many crayons can Lila's box hold?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "June has 23 photos in her envelope.",
+      "There are 19 photos in Carl's envelope."
+    ],
+    "a": "I need 27 copies of the family portrait.",
+    "b": "I missed a stack in the last envelope. It's 27 photos in all.",
+    "questions": [
+      "How many photos are in June's envelope?",
+      "How many photos does Carl have in his envelope?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "Amir's wallet has slots for 8 cards.",
+      "Beth's wallet can hold up to 5 cards."
+    ],
+    "a": "Hang on, that second wallet fits 6 cards. My mistake.",
+    "b": "The new model fits 6 cards.",
+    "questions": [
+      "How many cards can Amir's wallet hold?",
+      "What's the most cards Beth's wallet can fit?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "Kai's tin contains 31 buttons.",
+      "Mira has 22 buttons in her tin."
+    ],
+    "a": "I double-counted some in the last tin. It's 20.",
+    "b": "We only need 20 buttons for the costumes.",
+    "questions": [
+      "How many buttons are in Kai's tin?",
+      "How many buttons are in Mira's tin?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "Liam's crate can hold a maximum of 15 bottles.",
+      "Suki's crate fits up to 24 bottles."
+    ],
+    "a": "The driver brought 18 empty bottles.",
+    "b": "Change that last limit to 18 bottles.",
+    "questions": [
+      "How many bottles can Liam's crate hold at most?",
+      "What's the maximum number of bottles that fit in Suki's crate?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "Priya has 11 coins in her pouch.",
+      "I see 6 coins in Hugo's pouch."
+    ],
+    "a": "My pouch has 8 coins in it.",
+    "b": "Oh, 8 in that pouch, actually. Some were stuck together.",
+    "questions": [
+      "How many coins does Priya have in her pouch?",
+      "How many coins are in Hugo's pouch?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "Dina's binder can take up to 80 sheets.",
+      "Paul's binder has room for 120 sheets."
+    ],
+    "a": "I was wrong about the last one. It tops out at 100 sheets.",
+    "b": "The printer just ran through 100 sheets.",
+    "questions": [
+      "What's the maximum number of sheets Dina's binder can take?",
+      "How many sheets can Paul's binder hold at most?"
+    ]
+  },
+  {
+    "id": 17,
+    "facts": [
+      "Ezra's bin has 28 blocks in it.",
+      "Faye has 34 blocks in her bin."
+    ],
+    "a": "Ezra needs 30 blocks for a tower.",
+    "b": "Ezra's bin actually has 30 blocks. I missed a couple.",
+    "questions": [
+      "How many blocks are in Ezra's bin?",
+      "How many blocks does Faye have in her bin?"
+    ]
+  },
+  {
+    "id": 18,
+    "facts": [
+      "Noah's stand can hold up to 4 guitars.",
+      "Leah's stand has room for 7 guitars."
+    ],
+    "a": "I checked Leah's stand again. It only fits 5 guitars.",
+    "b": "Leah owns 5 guitars.",
+    "questions": [
+      "How many guitars can Noah's stand hold?",
+      "How many guitars fit on Leah's stand at most?"
+    ]
+  },
+  {
+    "id": 19,
+    "facts": [
+      "There are 16 shells in Kim's bucket.",
+      "Joel's bucket contains 13 shells."
+    ],
+    "a": "Joel drew 10 shells in his sketchbook.",
+    "b": "I made a mistake with Joel's bucket. There are 10 shells in it.",
+    "questions": [
+      "How many shells are in Kim's bucket?",
+      "How many shells does Joel have in his bucket?"
+    ]
+  },
+  {
+    "id": 20,
+    "facts": [
+      "Tess's suitcase fits up to 9 sweaters.",
+      "Ilan's suitcase can fit 12 sweaters at most."
+    ],
+    "a": "Sorry, the most Tess can fit in her suitcase is 8 sweaters.",
+    "b": "Tess plans to pack 8 sweaters for the trip.",
+    "questions": [
+      "How many sweaters can Tess's suitcase fit at most?",
+      "What's the maximum number of sweaters Ilan's suitcase can fit?"
+    ]
+  },
+  {
+    "id": 21,
+    "facts": [
+      "Grant has 14 tokens in his cup.",
+      "Pia's cup contains 26 tokens."
+    ],
+    "a": "Make Pia's count 23. I counted some twice.",
+    "b": "Pia paid 23 tokens to get in yesterday.",
+    "questions": [
+      "How many tokens are in Grant's cup?",
+      "How many tokens are in Pia's cup?"
+    ]
+  },
+  {
+    "id": 22,
+    "facts": [
+      "Cora's shelf has room for 45 books.",
+      "Dean's shelf can hold up to 32 books."
+    ],
+    "a": "Cora wishes her shelf could hold 50 books.",
+    "b": "Cora's shelf fits 50 books after all. I measured it wrong.",
+    "questions": [
+      "How many books can Cora's shelf hold?",
+      "How many books fit on Dean's shelf at most?"
+    ]
+  },
+  {
+    "id": 23,
+    "facts": [
+      "Anya's cart contains 8 melons.",
+      "There are 15 melons in Dax's cart."
+    ],
+    "a": "Dax needs 12 melons for a fruit salad.",
+    "b": "Oops, Dax has 12 melons in his cart. I counted some on the stall.",
+    "questions": [
+      "How many melons are in Anya's cart?",
+      "How many melons does Dax have in his cart?"
+    ]
+  },
+  {
+    "id": 24,
+    "facts": [
+      "Vera's display case can fit 60 medals.",
+      "Owen's display case fits up to 40 medals."
+    ],
+    "a": "I meant 54 medals for Vera's display case. That's its limit.",
+    "b": "Vera won 54 medals over her career.",
+    "questions": [
+      "How many medals can Vera's display case fit at most?",
+      "How many medals can Owen's display case hold?"
+    ]
+  },
+  {
+    "id": 25,
+    "facts": [
+      "Ada has 19 clips in her bowl.",
+      "Finn's bowl has 12 clips in it."
+    ],
+    "a": "I recounted the clips in Ada's bowl. There are actually 17.",
+    "b": "Ada says her bowl definitely doesn't have 17 clips.",
+    "questions": [
+      "How many clips are in Ada's bowl?",
+      "How many clips are in Finn's bowl?"
+    ]
+  },
+  {
+    "id": 26,
+    "facts": [
+      "Milo's backpack has room for 6 notebooks.",
+      "Ruby's backpack can hold up to 10 notebooks."
+    ],
+    "a": "Ruby needs 8 notebooks for school.",
+    "b": "I overstated how much Ruby's backpack holds. It fits 8 notebooks at most.",
+    "questions": [
+      "How many notebooks fit in Milo's backpack at most?",
+      "What's the maximum number of notebooks Ruby's backpack can hold?"
+    ]
+  },
+  {
+    "id": 27,
+    "facts": [
+      "Nora's folder contains 24 receipts.",
+      "Cal has 37 receipts in his folder."
+    ],
+    "a": "I typed Cal's total wrong. His folder has 27 receipts.",
+    "b": "Cal filed 27 receipts last month.",
+    "questions": [
+      "How many receipts are in Nora's folder?",
+      "How many receipts does Cal have in his folder?"
+    ]
+  },
+  {
+    "id": 28,
+    "facts": [
+      "Arlo's quiver has space for 12 arrows.",
+      "Mei's quiver can fit up to 20 arrows."
+    ],
+    "a": "Arlo wants a bigger quiver with room for 18 arrows.",
+    "b": "I got Arlo's quiver size wrong. It can fit up to 18 arrows.",
+    "questions": [
+      "How many arrows can Arlo's quiver fit?",
+      "How many arrows can Mei's quiver hold at most?"
+    ]
+  },
+  {
+    "id": 29,
+    "facts": [
+      "Gina has 18 spools in her sewing box.",
+      "Thea's sewing box contains 29 spools."
+    ],
+    "a": "Gina ordered 21 spools for next week.",
+    "b": "I missed the bottom layer in Gina's sewing box. Her total is 21 spools.",
+    "questions": [
+      "How many spools are in Gina's sewing box?",
+      "How many spools does Thea have in her sewing box?"
+    ]
+  },
+  {
+    "id": 30,
+    "facts": [
+      "Blake's caddy can fit up to 14 brushes.",
+      "Sara's caddy holds a maximum of 20 brushes."
+    ],
+    "a": "Sara's caddy actually takes up to 16 brushes. I read the wrong tag.",
+    "b": "Sara's looking for a spare caddy that can fit 16 brushes.",
+    "questions": [
+      "How many brushes can Blake's caddy hold at most?",
+      "How many brushes fit in Sara's caddy at most?"
+    ]
+  },
+  {
+    "id": 31,
+    "facts": [
+      "Ivan's barrel has 42 balls in it.",
+      "Lucy has 35 balls in her barrel."
+    ],
+    "a": "My mistake, Ivan's barrel contains 39 balls.",
+    "b": "Ivan's team used 39 balls at practice.",
+    "questions": [
+      "How many balls are in Ivan's barrel?",
+      "How many balls does Lucy have in her barrel?"
+    ]
+  },
+  {
+    "id": 32,
+    "facts": [
+      "Ruth's cabinet has space for 72 mugs.",
+      "Neil's cabinet can hold up to 48 mugs."
+    ],
+    "a": "Neil would love a cabinet that could fit 56 mugs.",
+    "b": "I forgot a shelf when I measured Neil's cabinet. It can hold up to 56 mugs.",
+    "questions": [
+      "What's the maximum number of mugs Ruth's cabinet can hold?",
+      "How many mugs can Neil's cabinet fit at most?"
+    ]
+  }
+]

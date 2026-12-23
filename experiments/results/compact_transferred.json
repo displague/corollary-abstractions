@@ -1,0 +1,210 @@
+{
+  "encoder_load_ms": 2994.1134,
+  "inputs": "2c07a11a302d9e89b449b469e0355c5d700cc3312b98a51b9c1bb772d2acaab2",
+  "labels": "1cde54e286fae82d9237b6496f0fc4292c27cec76dc27bbf581e52c678774245",
+  "ledger": "c80cd43e1fe845668e23b609c398a98962a6bd3052b94cd931597bed0b320e95",
+  "methods": {
+    "pooled-last": {
+      "decisions": "11a63a99372b19a1739e48de36319432c245ada8221d2755679fc3303a699f71",
+      "implicit": {
+        "both": 16,
+        "changed_other": 0,
+        "edits_right": 13,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 48,
+        "stale": 3,
+        "stories": 2,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "named": {
+        "both": 10,
+        "changed_other": 7,
+        "edits_right": 7,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 35,
+        "stale": 9,
+        "stories": 1,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 29
+      },
+      "timing": {
+        "first_ms": 5.9954,
+        "median_ms": 6.1931,
+        "p95_ms": 7.2901,
+        "requests": 64,
+        "seconds": 0.39275
+      },
+      "total": {
+        "both": 26,
+        "changed_other": 7,
+        "edits_right": 20,
+        "false_updates": 26,
+        "property_stories": null,
+        "right": 83,
+        "stale": 12,
+        "stories": 3,
+        "total": 128,
+        "unscored": 0,
+        "wrong": 45
+      }
+    },
+    "pooled-links": {
+      "decisions": "b6f8b7b3fc9dcc87d29e27ec34112fb4ed168bc3e3ff88ef6a1fcf444ca4a836",
+      "implicit": {
+        "both": 16,
+        "changed_other": 0,
+        "edits_right": 13,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 48,
+        "stale": 3,
+        "stories": 2,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 16
+      },
+      "named": {
+        "both": 17,
+        "changed_other": 0,
+        "edits_right": 14,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 49,
+        "stale": 2,
+        "stories": 3,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 15
+      },
+      "timing": {
+        "first_ms": 37.8183,
+        "median_ms": 6.1589,
+        "p95_ms": 7.5055,
+        "requests": 64,
+        "seconds": 0.43038
+      },
+      "total": {
+        "both": 33,
+        "changed_other": 0,
+        "edits_right": 27,
+        "false_updates": 26,
+        "property_stories": null,
+        "right": 97,
+        "stale": 5,
+        "stories": 5,
+        "total": 128,
+        "unscored": 0,
+        "wrong": 31
+      }
+    },
+    "words-last": {
+      "decisions": "87bee01057e749d038b4de7630dcb2629ce67e39a4d7e80df3f6cdbc9b1845ea",
+      "implicit": {
+        "both": 19,
+        "changed_other": 0,
+        "edits_right": 16,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 51,
+        "stale": 0,
+        "stories": 3,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 13
+      },
+      "named": {
+        "both": 15,
+        "changed_other": 4,
+        "edits_right": 6,
+        "false_updates": 7,
+        "property_stories": null,
+        "right": 43,
+        "stale": 10,
+        "stories": 5,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 21
+      },
+      "timing": {
+        "first_ms": 0.3815,
+        "median_ms": 0.3195,
+        "p95_ms": 0.3364,
+        "requests": 64,
+        "seconds": 0.02057
+      },
+      "total": {
+        "both": 34,
+        "changed_other": 4,
+        "edits_right": 22,
+        "false_updates": 20,
+        "property_stories": null,
+        "right": 94,
+        "stale": 10,
+        "stories": 8,
+        "total": 128,
+        "unscored": 0,
+        "wrong": 34
+      }
+    },
+    "words-links": {
+      "decisions": "062c61cc832a95f9bf04568cf447c663e17ca01f89c02fac5485af72f10e1cc0",
+      "implicit": {
+        "both": 19,
+        "changed_other": 0,
+        "edits_right": 16,
+        "false_updates": 13,
+        "property_stories": null,
+        "right": 51,
+        "stale": 0,
+        "stories": 3,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 13
+      },
+      "named": {
+        "both": 19,
+        "changed_other": 0,
+        "edits_right": 10,
+        "false_updates": 7,
+        "property_stories": null,
+        "right": 51,
+        "stale": 6,
+        "stories": 6,
+        "total": 64,
+        "unscored": 0,
+        "wrong": 13
+      },
+      "timing": {
+        "first_ms": 0.5242,
+        "median_ms": 0.3291,
+        "p95_ms": 0.3446,
+        "requests": 64,
+        "seconds": 0.02131
+      },
+      "total": {
+        "both": 38,
+        "changed_other": 0,
+        "edits_right": 26,
+        "false_updates": 20,
+        "property_stories": null,
+        "right": 102,
+        "stale": 6,
+        "stories": 9,
+        "total": 128,
+        "unscored": 0,
+        "wrong": 26
+      }
+    }
+  },
+  "overlap": 0,
+  "prompts": 64,
+  "python": "3.14.3",
+  "threads": 1,
+  "torch": "2.10.0+cu130",
+  "unique": 64
+}

@@ -1,0 +1,27 @@
+{
+  "edits": 58,
+  "encoder": null,
+  "load_s": 0.0,
+  "rows": 296,
+  "source": {
+    "balanced": [
+      "d6ff2db0d37c915120552e128ca15dab87fa15310c2d254e91d032d8761cdfa2",
+      "9e48139b39b022300006169b867f609ae3ab2aef9be76a59d46c6f6afc9bf6eb"
+    ],
+    "endorsement": [
+      "2aa774e0245ba034f7293db22096ae773e71e8d277847329a8a71bd8460798fd",
+      "7349ac59c2788cabceb9f6ed079ea315b62c05034b97250a6d7920e6f4be9da0"
+    ],
+    "quantity_dialogues": "138cf748b66fb028831ada88f0602cd992442b755a5b294a6627bd39303e86e3",
+    "quantity_round2": "ea96641026218f1dcad52f21bea30e3e98ce1662f90d281d5b40e94aa589ea85"
+  },
+  "torch": "2.10.0+cu130",
+  "weights": {
+    "augmented": {
+      "bytes": 116837,
+      "parameters": 4343,
+      "seconds": 0.16948,
+      "sha256": "c6cc29577742b0819919bd7f0c288b9cc8892a1ff3f571d921f5a4a1d96d422b"
+    }
+  }
+}

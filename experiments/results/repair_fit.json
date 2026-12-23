@@ -1,0 +1,30 @@
+{
+  "edits": 58,
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "parameter_bytes": 90852864,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "transformers": "5.13.1"
+  },
+  "load_s": 2.88312,
+  "rows": 200,
+  "source": {
+    "quantity_dialogues": "138cf748b66fb028831ada88f0602cd992442b755a5b294a6627bd39303e86e3",
+    "quantity_round2": "ea96641026218f1dcad52f21bea30e3e98ce1662f90d281d5b40e94aa589ea85"
+  },
+  "torch": "2.10.0+cu130",
+  "weights": {
+    "pooled": {
+      "bytes": 5285,
+      "parameters": 385,
+      "seconds": 1.46644,
+      "sha256": "01f56a139ea9b551ed85568667bac9ffd53d37eb9abafe1e39e1574a17b8ed81"
+    },
+    "words": {
+      "bytes": 97637,
+      "parameters": 3629,
+      "seconds": 0.11441,
+      "sha256": "3fae573fda3e1ed9e2ee86f5ea984cbe1806aa86655c717644e26ce6051437fb"
+    }
+  }
+}

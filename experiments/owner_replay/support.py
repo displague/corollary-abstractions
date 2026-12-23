@@ -126,6 +126,8 @@ class Reader:
 
 
 class Candidate:
+    render = staticmethod(render)
+
     def __init__(self, reader, *, hide_request=False, identify=discriminators, endorsed=None):
         self.reader = reader
         self.hide_request = hide_request
@@ -150,7 +152,7 @@ class Candidate:
                 row = Statement("", prior.terms, prior.kind, None)
             verdict = decide(rows, row, self.identify, endorsed=self.endorsed)
             if verdict:
-                self.last = render(row, verdict)
+                self.last = self.render(row, verdict)
                 return self.last.text, self.last.basis
         self.lines = (*self.lines, row)[-7:]
         return self.observed(row)

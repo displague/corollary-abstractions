@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 2,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 3,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 4,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 5,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 6,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 7,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 8,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 9,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 10,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 11,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 12,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 13,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 14,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 15,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 16,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 17,
+    "kind": "limit",
+    "a": 0,
+    "b": null
+  },
+  {
+    "id": 18,
+    "kind": "now",
+    "a": null,
+    "b": 0
+  },
+  {
+    "id": 19,
+    "kind": "now",
+    "a": null,
+    "b": 0
+  },
+  {
+    "id": 20,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 21,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 22,
+    "kind": "limit",
+    "a": null,
+    "b": 0
+  },
+  {
+    "id": 23,
+    "kind": "now",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 24,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 25,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 26,
+    "kind": "limit",
+    "a": 1,
+    "b": null
+  },
+  {
+    "id": 27,
+    "kind": "limit",
+    "a": null,
+    "b": 0
+  },
+  {
+    "id": 28,
+    "kind": "now",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 29,
+    "kind": "now",
+    "a": 0,
+    "b": null
+  },
+  {
+    "id": 30,
+    "kind": "now",
+    "a": 0,
+    "b": null
+  },
+  {
+    "id": 31,
+    "kind": "limit",
+    "a": null,
+    "b": 1
+  },
+  {
+    "id": 32,
+    "kind": "limit",
+    "a": 0,
+    "b": null
+  }
+]

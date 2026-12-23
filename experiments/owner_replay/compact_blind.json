@@ -1,0 +1,418 @@
+[
+  {
+    "id": 1,
+    "facts": [
+      "There are 73 beads in Hugo's pouch.",
+      "There are 38 beads in Mira's pouch."
+    ],
+    "a": "My mistake it's 43 beads.",
+    "b": "Sorry 43 was a guess.",
+    "questions": [
+      "How many beads are in Hugo's pouch?",
+      "How many beads are in Mira's pouch?"
+    ]
+  },
+  {
+    "id": 2,
+    "facts": [
+      "Ana's tank can hold at most 90 liters.",
+      "Victor's tank can hold at most 65 liters."
+    ],
+    "a": "Ignore the estimate of 80.",
+    "b": "Actually the maximum is 80.",
+    "questions": [
+      "What is the capacity of Ana's tank in liters?",
+      "What is the capacity of Victor's tank in liters?"
+    ]
+  },
+  {
+    "id": 3,
+    "facts": [
+      "The maximum capacity of Esme's binder is 120 sheets.",
+      "The maximum capacity of Omar's binder is 160 sheets."
+    ],
+    "a": "I nearly wrote 180 sheets.",
+    "b": "I should've written 180 sheets.",
+    "questions": [
+      "What's the maximum number of sheets Esme's binder can hold?",
+      "What's the maximum number of sheets Omar's binder can hold?"
+    ]
+  },
+  {
+    "id": 4,
+    "facts": [
+      "Milo's tin has 85 grams of tea in it.",
+      "Ivy's tin has 95 grams of tea in it."
+    ],
+    "a": "I almost said 75 grams.",
+    "b": "I meant to say 75.",
+    "questions": [
+      "How many grams of tea are in Milo's tin?",
+      "How many grams of tea are in Ivy's tin?"
+    ]
+  },
+  {
+    "id": 5,
+    "facts": [
+      "Kai's case has room for up to 24 pencils.",
+      "Alma's case has room for up to 36 pencils."
+    ],
+    "a": "It actually fits 30 pencils.",
+    "b": "Suppose it fit 30 pencils.",
+    "questions": [
+      "How many pencils fit in Kai's case at most?",
+      "How many pencils fit in Alma's case at most?"
+    ]
+  },
+  {
+    "id": 6,
+    "facts": [
+      "Rina's jar contains 18 marbles.",
+      "Cal's jar contains 32 marbles."
+    ],
+    "a": "Make that 25 marbles.",
+    "b": "Imagine having 25 marbles.",
+    "questions": [
+      "How many marbles are in Rina's jar?",
+      "How many marbles are in Cal's jar?"
+    ]
+  },
+  {
+    "id": 7,
+    "facts": [
+      "Zara's crate fits up to 16 bottles.",
+      "Diego's crate fits up to 28 bottles."
+    ],
+    "a": "Actually it's 24 bottles maximum.",
+    "b": "I wish 24 bottles fit.",
+    "questions": [
+      "What's the bottle limit for Zara's crate?",
+      "What's the bottle limit for Diego's crate?"
+    ]
+  },
+  {
+    "id": 8,
+    "facts": [
+      "Tess has 11 apples in her basket.",
+      "Pavel has 17 apples in his basket."
+    ],
+    "a": "Just pretend there are 14.",
+    "b": "Actually there are 14 apples.",
+    "questions": [
+      "How many apples are in Tess's basket?",
+      "How many apples are in Pavel's basket?"
+    ]
+  },
+  {
+    "id": 9,
+    "facts": [
+      "At most 35 coins fit in Dario's tube.",
+      "At most 50 coins fit in Lois's tube."
+    ],
+    "a": "Don't replace that with 40.",
+    "b": "Please replace that with 40.",
+    "questions": [
+      "How many coins fit in Dario's tube at most?",
+      "How many coins fit in Lois's tube at most?"
+    ]
+  },
+  {
+    "id": 10,
+    "facts": [
+      "Noor's flask holds a maximum of 600 milliliters.",
+      "Gus's flask holds a maximum of 850 milliliters."
+    ],
+    "a": "It's 750 milliliters actually.",
+    "b": "It's not 750 milliliters.",
+    "questions": [
+      "How many milliliters can Noor's flask hold at most?",
+      "How many milliliters can Gus's flask hold at most?"
+    ]
+  },
+  {
+    "id": 11,
+    "facts": [
+      "Leon has 42 stamps in his album.",
+      "Clara has 56 stamps in her album."
+    ],
+    "a": "Someone guessed 48 stamps.",
+    "b": "I meant 48 stamps.",
+    "questions": [
+      "How many stamps does Leon have in his album?",
+      "How many stamps does Clara have in her album?"
+    ]
+  },
+  {
+    "id": 12,
+    "facts": [
+      "The limit for Finn's tray is 15 muffins.",
+      "The limit for Jade's tray is 20 muffins."
+    ],
+    "a": "I'd prefer room for 24.",
+    "b": "The actual limit is 24.",
+    "questions": [
+      "What's the muffin limit for Finn's tray?",
+      "What's the muffin limit for Jade's tray?"
+    ]
+  },
+  {
+    "id": 13,
+    "facts": [
+      "Bree's bin contains 57 blocks right now.",
+      "Isaac's bin contains 46 blocks right now."
+    ],
+    "a": "That should read 64 blocks.",
+    "b": "That shouldn't read 64 blocks.",
+    "questions": [
+      "How many blocks does Bree's bin contain?",
+      "How many blocks does Isaac's bin contain?"
+    ]
+  },
+  {
+    "id": 14,
+    "facts": [
+      "Evan keeps 63 photos in his envelope.",
+      "Ada keeps 81 photos in her envelope."
+    ],
+    "a": "Disregard guesses of 72.",
+    "b": "Scratch that it's 72.",
+    "questions": [
+      "How many photos are in Evan's envelope?",
+      "How many photos are in Ada's envelope?"
+    ]
+  },
+  {
+    "id": 15,
+    "facts": [
+      "Nadia's bottle currently contains 450 milliliters of juice.",
+      "Ben's bottle currently contains 250 milliliters of juice."
+    ],
+    "a": "Sorry that should be 350.",
+    "b": "Don't change that to 350.",
+    "questions": [
+      "How many milliliters of juice are in Nadia's bottle?",
+      "How many milliliters of juice are in Ben's bottle?"
+    ]
+  },
+  {
+    "id": 16,
+    "facts": [
+      "The maximum for Nell's bucket is 12 liters.",
+      "The maximum for Sam's bucket is 18 liters."
+    ],
+    "a": "Make it 15 liters instead.",
+    "b": "I wish it held 15.",
+    "questions": [
+      "What is the maximum volume of Nell's bucket in liters?",
+      "What is the maximum volume of Sam's bucket in liters?"
+    ]
+  },
+  {
+    "id": 17,
+    "facts": [
+      "Iris's jug holds up to 950 milliliters.",
+      "Owen's jug holds up to 800 milliliters."
+    ],
+    "a": "I rechecked and the capacity of Iris's jug is 900 milliliters.",
+    "b": "I really wish the capacity of Iris's jug were 900 milliliters.",
+    "questions": [
+      "What is the capacity of Iris's jug in milliliters?",
+      "What is the capacity of Owen's jug in milliliters?"
+    ]
+  },
+  {
+    "id": 18,
+    "facts": [
+      "Quinn's bowl contains 14 cherries.",
+      "Sofia's bowl contains 27 cherries."
+    ],
+    "a": "Just for fun pretend Quinn's bowl contains 19 cherries.",
+    "b": "A recount shows that Quinn's bowl contains 19 cherries.",
+    "questions": [
+      "How many cherries are in Quinn's bowl?",
+      "How many cherries are in Sofia's bowl?"
+    ]
+  },
+  {
+    "id": 19,
+    "facts": [
+      "Right now Rose has 84 cards in her case.",
+      "Right now Amir has 72 cards in his case."
+    ],
+    "a": "I almost put down 78 cards for Rose's case.",
+    "b": "I should've put down 78 cards for Rose's case.",
+    "questions": [
+      "How many cards are in Rose's case now?",
+      "How many cards are in Amir's case now?"
+    ]
+  },
+  {
+    "id": 20,
+    "facts": [
+      "The capacity of Gemma's bookshelf is 85 books.",
+      "The capacity of Luis's bookshelf is 95 books."
+    ],
+    "a": "I was tempted to say 90 books for Luis's bookshelf.",
+    "b": "I meant a capacity of 90 books for Luis's bookshelf.",
+    "questions": [
+      "How many books fit on Gemma's bookshelf at most?",
+      "How many books fit on Luis's bookshelf at most?"
+    ]
+  },
+  {
+    "id": 21,
+    "facts": [
+      "Tara's barrel contains 140 liters of water.",
+      "Max's barrel contains 180 liters of water."
+    ],
+    "a": "I misread the gauge and Max's barrel actually contains 160 liters.",
+    "b": "I don't believe the guess of 160 liters for Max's barrel.",
+    "questions": [
+      "How many liters of water are in Tara's barrel?",
+      "How many liters of water are in Max's barrel?"
+    ]
+  },
+  {
+    "id": 22,
+    "facts": [
+      "Felix's rack can hold up to 45 plates.",
+      "Uma's rack can hold up to 60 plates."
+    ],
+    "a": "I wish Felix's rack could hold 54 plates instead.",
+    "b": "I meant Felix's rack can hold 54 plates maximum.",
+    "questions": [
+      "What is the maximum number of plates Felix's rack can hold?",
+      "What is the maximum number of plates Uma's rack can hold?"
+    ]
+  },
+  {
+    "id": 23,
+    "facts": [
+      "Maya has 29 buttons in her box.",
+      "Joel has 41 buttons in his box."
+    ],
+    "a": "Actually Joel has 34 buttons in his box.",
+    "b": "Imagine Joel had 34 buttons in his box.",
+    "questions": [
+      "How many buttons are in Maya's box?",
+      "How many buttons are in Joel's box?"
+    ]
+  },
+  {
+    "id": 24,
+    "facts": [
+      "There are 31 shells in June's pail.",
+      "There are 26 shells in Ravi's pail."
+    ],
+    "a": "Someone else guessed that Ravi's pail had 23 shells.",
+    "b": "I miscounted and Ravi's pail actually has 23 shells.",
+    "questions": [
+      "How many shells are in June's pail?",
+      "How many shells are in Ravi's pail?"
+    ]
+  },
+  {
+    "id": 25,
+    "facts": [
+      "At most 25 files fit in Walt's drawer.",
+      "At most 40 files fit in Nina's drawer."
+    ],
+    "a": "It turns out Nina's drawer fits a maximum of 35 files.",
+    "b": "Just suppose Nina's drawer could fit a maximum of 35 files.",
+    "questions": [
+      "How many files can Walt's drawer fit at most?",
+      "How many files can Nina's drawer fit at most?"
+    ]
+  },
+  {
+    "id": 26,
+    "facts": [
+      "The upper limit for Arlo's cart is 75 kilograms.",
+      "The upper limit for Beth's cart is 55 kilograms."
+    ],
+    "a": "For Beth's cart the limit should read 65 kilograms.",
+    "b": "For Beth's cart the limit shouldn't read 65 kilograms.",
+    "questions": [
+      "What's the limit for Arlo's cart in kilograms?",
+      "What's the limit for Beth's cart in kilograms?"
+    ]
+  },
+  {
+    "id": 27,
+    "facts": [
+      "Up to 32 crayons fit in Rosa's caddy.",
+      "Up to 46 crayons fit in Jude's caddy."
+    ],
+    "a": "Don't use the estimate of 38 crayons for Rosa's caddy.",
+    "b": "It turns out Rosa's caddy holds at most 38 crayons.",
+    "questions": [
+      "What's the crayon limit for Rosa's caddy?",
+      "What's the crayon limit for Jude's caddy?"
+    ]
+  },
+  {
+    "id": 28,
+    "facts": [
+      "Seth's folder currently contains 67 receipts.",
+      "Etta's folder currently contains 51 receipts."
+    ],
+    "a": "Ignore the unverified claim about 59 receipts in Etta's folder.",
+    "b": "Make that a total of 59 receipts in Etta's folder.",
+    "questions": [
+      "How many receipts are in Seth's folder?",
+      "How many receipts are in Etta's folder?"
+    ]
+  },
+  {
+    "id": 29,
+    "facts": [
+      "Emil's bag contains 550 grams of rice.",
+      "Lena's bag contains 750 grams of rice."
+    ],
+    "a": "The correct weight of rice in Emil's bag is 650 grams.",
+    "b": "The estimate of 650 grams for Emil's rice was clearly mistaken.",
+    "questions": [
+      "How many grams of rice are in Emil's bag?",
+      "How many grams of rice are in Lena's bag?"
+    ]
+  },
+  {
+    "id": 30,
+    "facts": [
+      "Theo has 37 screws in his toolbox.",
+      "Opal has 62 screws in her toolbox."
+    ],
+    "a": "I meant Theo has 47 screws in his toolbox.",
+    "b": "Don't assume Theo has 47 screws in his toolbox.",
+    "questions": [
+      "How many screws are in Theo's toolbox?",
+      "How many screws are in Opal's toolbox?"
+    ]
+  },
+  {
+    "id": 31,
+    "facts": [
+      "Pia's suitcase has a weight limit of 18 kilograms.",
+      "Toby's suitcase has a weight limit of 22 kilograms."
+    ],
+    "a": "Don't change the limit for Toby's suitcase to 26 kilograms.",
+    "b": "Please change the limit for Toby's suitcase to 26 kilograms.",
+    "questions": [
+      "What's the weight limit for Pia's suitcase in kilograms?",
+      "What's the weight limit for Toby's suitcase in kilograms?"
+    ]
+  },
+  {
+    "id": 32,
+    "facts": [
+      "Dora's cooler fits a maximum of 36 cans.",
+      "Remy's cooler fits a maximum of 48 cans."
+    ],
+    "a": "Sorry the limit for Dora's cooler is actually 42 cans.",
+    "b": "Sorry the limit for Dora's cooler is not 42 cans.",
+    "questions": [
+      "What's the can limit for Dora's cooler?",
+      "What's the can limit for Remy's cooler?"
+    ]
+  }
+]

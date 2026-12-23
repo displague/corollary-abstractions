@@ -58,11 +58,10 @@ def lexical(samples, vocab):
 
 
 def features(rows, mode):
-    vectors = torch.stack(rows)
     if mode == "pooled":
-        return vectors[:, 0].double()
+        return torch.stack([row[0] for row in rows]).double()
     if mode == "token":
-        return normalize(vectors.flatten(1).double(), dim=1)
+        return normalize(torch.stack(rows).flatten(1).double(), dim=1)
     raise ValueError("Unknown encoder mode")
 
 

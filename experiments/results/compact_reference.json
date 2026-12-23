@@ -1,0 +1,77 @@
+{
+  "files": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "inputs": "2c07a11a302d9e89b449b469e0355c5d700cc3312b98a51b9c1bb772d2acaab2",
+  "labels": "1cde54e286fae82d9237b6496f0fc4292c27cec76dc27bbf581e52c678774245",
+  "prompt": "The user first gives two facts. An explicit correction replaces the corresponding fact. A short correction without a name revises the most recent fact. A different topic, an unconfirmed suggestion, a denial or a hypothetical does not update either fact. Answer the last question. Output only the nonnegative integer in digits.",
+  "python": "3.14.3",
+  "result": {
+    "decisions": "fd74fc48aca4fba89a81b3ee2d4c591d5a70cf15fef03f1920148a5159e1d083",
+    "implicit": {
+      "both": 17,
+      "changed_other": 8,
+      "edits_right": 6,
+      "false_updates": 1,
+      "property_stories": null,
+      "right": 45,
+      "stale": 10,
+      "stories": 2,
+      "total": 64,
+      "unscored": 0,
+      "wrong": 19
+    },
+    "named": {
+      "both": 25,
+      "changed_other": 0,
+      "edits_right": 14,
+      "false_updates": 6,
+      "property_stories": null,
+      "right": 56,
+      "stale": 1,
+      "stories": 9,
+      "total": 64,
+      "unscored": 0,
+      "wrong": 8
+    },
+    "timing": {
+      "first_ms": 1607.7929,
+      "median_ms": 75.4251,
+      "p95_ms": 100.0046,
+      "requests": 128,
+      "seconds": 11.72598
+    },
+    "total": {
+      "both": 42,
+      "changed_other": 8,
+      "edits_right": 20,
+      "false_updates": 7,
+      "property_stories": null,
+      "right": 101,
+      "stale": 11,
+      "stories": 11,
+      "total": 128,
+      "unscored": 0,
+      "wrong": 27
+    }
+  },
+  "system": {
+    "cap": 192,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "dtype": "float16",
+    "load_ms": 4559.4763,
+    "mode": "greedy",
+    "python": "3.14.3",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "torch": "2.10.0+cu130",
+    "transformers": "5.13.1"
+  },
+  "threads": 1,
+  "torch": "2.10.0+cu130"
+}
