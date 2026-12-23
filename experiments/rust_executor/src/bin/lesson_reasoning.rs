@@ -2,6 +2,10 @@
 //! Keep prototype modules isolated from the shipped library's ABI and qualification.
 #[path = "../adjudication.rs"]
 mod adjudication;
+#[path = "../attachment.rs"]
+mod attachment;
+#[path = "../attachment_worker.rs"]
+mod attachment_worker;
 #[path = "../conditional.rs"]
 mod conditional;
 #[path = "../conversion.rs"]
@@ -255,6 +259,13 @@ fn render(
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["fit-heads"] {
+        attachment::study(&std::fs::read(grammar::EWT_TRAIN_PIN.source)?);
+        return Ok(());
+    }
+    if args == ["heads"] {
+        return attachment_worker::run();
+    }
     if args == ["mixed"] {
         return mixed_worker::run();
     }

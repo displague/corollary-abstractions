@@ -3681,3 +3681,10 @@ of an exchange without changing mention order fooled every
 structural check. On 24 independent histories 12 stopped before
 the unit check, eight more failed there and four failed on people.
 Retain the losses as explicit tests for earlier proposals.
+
+## A learned noun link helps when a modifier intervenes
+
+[ADR 0173](adr/0173-attachment.md) gained 65 and lost 13 links
+over distance across document folds. It disambiguated “3 sleeves
+of filters” but two occurrences of “box” still tied. Keep these
+results separate from ownership and authorization to answer.

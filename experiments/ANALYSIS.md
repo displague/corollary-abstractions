@@ -8109,3 +8109,14 @@ histories each missed all 19 determinate questions. All 21
 numeric interventions and seven whitespace controls passed on
 the seven open hits. The exchange contrast remained wrong.
 The unified evaluator reports both sets apart from chat scores.
+
+## Train-only count attachments
+
+[ADR 0173](../docs/adr/0173-attachment.md) trained two linear
+scorers per document split. Lexical features recovered 552/577
+eligible or 552/592 overall against 500 for majority offset.
+Immediate got 438. On 24 opened failures, complete rate links
+went from 14 for immediate to 20 for structure and 22 for
+lexical or ranked structure. See [the projections](results/attachment_study.json)
+and [the frozen weights](attachment_weights.json). No owner or
+answer credit.

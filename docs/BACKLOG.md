@@ -6286,3 +6286,9 @@ levels of support. Replay direct ownership against exchange,
 denial, partial receipt, corrections and hypotheticals with the
 same names and numbers. A bound on search is no evidence of
 falsehood. Preserve assignments and corrections as separate tasks.
+
+**Partial.** [ADR 0173](adr/0173-attachment.md) preserved
+attachment alternatives. Resolve the repeated unit “box” by its
+actual role in the rate, and compare noun links on irrelevant digits.
+The current classifier is conditional on a count being present.
+Use independent action and factuality proposals before answering.

@@ -190,3 +190,8 @@ open answers including both alias and equal-value reversals.
 None of 19 answerable questions survived on 24 fresh histories.
 Reopen number attachment and scope before proposing another
 whole-session contender. Measure the unchanged assemblies too.
+
+[The train-only attachment study](adr/0173-attachment.md)
+linked 72/72 numbers on the 24 opened misses and recovered
+22/24 full unit links. Keep its ten checkpoints separate from
+the v0.29 cut. The next hurdle is binding actions and authority.

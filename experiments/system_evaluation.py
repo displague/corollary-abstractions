@@ -364,6 +364,8 @@ def main():
     report["early_roles"] = role_suggestions.saved() if args.saved else role_suggestions.measure()
     import mixed_checks
     report["split_measurements"] = mixed_checks.saved() if args.saved else mixed_checks.measure()
+    import attachment_evaluation
+    report["unit_heads"] = attachment_evaluation.saved() if args.saved else attachment_evaluation.measure()
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     else:
@@ -380,3 +382,4 @@ def main():
         historical_agreement.display(history)
         role_suggestions.display(report["early_roles"])
         mixed_checks.display(report["split_measurements"])
+        attachment_evaluation.display(report["unit_heads"])
