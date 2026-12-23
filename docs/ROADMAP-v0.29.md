@@ -1,3 +1,12 @@
+> **Closed at [v0.29.0](RELEASE-v0.29.0.md).** The inventory,
+> shared runner, supplied-view checks, reset cache, qualified
+> native comparisons and checkpoint verifier shipped. The
+> [audit](TRIAGE-v0.29.md) records the failed replacements.
+> The remaining owner, question and intent work in §§1–2
+> continues in [v0.30 §§1–2](ROADMAP-v0.30.md). §3 awaits
+> source roles in §1. §4 remains independent. §5 keeps full
+> verification while measuring faster alternatives.
+
 # Roadmap v0.29 — Whose box, and does it matter?
 
 [Previous release](RELEASE-v0.28.0.md) · [Audit](TRIAGE-v0.28.md) ·

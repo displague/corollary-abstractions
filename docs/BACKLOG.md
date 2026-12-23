@@ -3,7 +3,19 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
-## v0.29 construction and carryover
+## v0.30 construction and carryover
+
+- **OPEN — establish what teaching changed.** Follow [the design](DESIGN-did-the-lesson-matter.md).
+  Seal two independent sets of meanings, reversals, fillers and direct
+  assignments. Establish the symbolic controls and the information
+  lost before inference on the first. Request fresh writers for the
+  second only after locking candidates. Check both owners, the actual
+  cited teaching turn, pre-answer writes and vocabulary after reset.
+- **OPEN — attribute the remaining staging cost.** Keep the [fixture
+  timer](adr/0164-fixture-costs.md) separate from the gate. Measure
+  setup, copies, integrity checks, validation, reporting, receipt
+  readback and cleanup. Check rule, failure and path dependencies
+  before parallel or reusable verification.
 
 - **OPEN — keep the right observations through a change of state.**
   In [the seventh triple](adr/0163-matched-cues.md), the initial
@@ -17,11 +29,6 @@ or commit history. Each item names the evidence that motivated it.
   repeated descriptors, and test lexical opposites with known,
   withheld and conflicting external entries. Report lost links
   before and after intent decisions. Keep the no-training control.
-- **MEASURED — shared fixture clocks.** The [separate profiler](adr/0164-fixture-costs.md)
-  distinguishes shared setup from test execution. Compare retained
-  outcomes, dependency misses and wall time before reusing work.
-  Release verification stays unchanged.
-
 - **PARTIAL — veto an answer when its evidence is disputed.**
   The [new guard](adr/0158-disputed-evidence.md) blocks the
   stale answer, but still gives three numbers after eight withdrawals.
@@ -33,32 +40,11 @@ or commit history. Each item names the evidence that motivated it.
   actual occurrence and keep all claim addresses. Check scope,
   mixed units, ambiguous edits and unrelated topics.
 
-- **MEASURED — locate the ownership failure.** In the
-  [matched-order study](adr/0157-order-contrast.md) no token
-  sequences collided, but the majority panel omitted 18/24
-  mappings even with supplied units. [Five](adr/0160-owner-failure.md)
-  lacked sufficient action votes, eight had invalid tags and five
-  had conflicting decisions. Order and proximity both got zero pairs.
-
-- **NEXT — learn links to people actually present.** A [legal
-  candidate mask](adr/0161-candidate-mask.md) solved two pairs
-  given units. Its assembled panel still solved zero. Compare a
-  shared grammatical scorer with order, proximity, mask and optional
-  uniqueness. Test changes of possession at fixed mention order and
-  unsupported assignments. Preserve individual checkpoints.
-
 - **PARTIAL — locate the cost outside WRITE.** On the same HEAD a
   [distance replacement](adr/0159-suite-cost.md) saved 50.49 seconds
   in one 45-test module. Outside that and WRITE, 4,214 outcomes in
   the last complete suite have no matching accelerated run. Measure
   fixture setup, rebuild and runner costs on the full critical path.
-
-- **PARTIAL — package the full post-freeze roster.** The
-  [local preflight](adr/0154-asset-inventory.md) verifies 277
-  original paths and [six additional readers](adr/0155-remember-rates.md),
-  including three pairs with identical bytes. At release,
-  map each asset to its reproduction evidence, verify downloaded
-  files and account separately for earlier dependencies.
 
 - **PARTIAL — keep a relationship before either a total or a question.**
   The [expanded panel](adr/0155-remember-rates.md) recovered both
@@ -167,10 +153,7 @@ or commit history. Each item names the evidence that motivated it.
   writing a share and editing a rate are distinguishable before
   allowing either to change state.
 
-- **SHIPPED for diagnosis — locate the lost calculation.**
-  The [source audit](../experiments/PROGRAMS.md) found 295 of 730
-  split programs first with a supplied body, compared with 119
-  without the question. Just 256 exact answers reached Chat.
+- **OPEN — rank whole calculations.** See the [source audit](../experiments/PROGRAMS.md).
   Test joint ranking across sources, operands and operations with
   separate alternatives for insufficient evidence and no request.
   Preserve four directed operations, ties and pre-admission controls.
@@ -327,16 +310,11 @@ or commit history. Each item names the evidence that motivated it.
   ten hits on the second earlier writer while admitting a denial.
   Add hidden writes to the script comparison before replacement.
 
-- **SHIPPED — reuse the backward padding state.** [Six entries per
-  thread](adr/0123-reverse-states.md) saved 17–18% on pairs of
-  Rust votes, including their separate vocabulary lookups. Check
-  the cache cost again when running more than six fits in sequence.
-
-- **SHIPPED — avoid computing unused padded states.** [Rust choice](adr/0118-forward-padding.md)
-  preserved all 2,430 raw comparisons. The prepared vote took
-  19–20% less time and the whole session about 9% less. Sparse
-  setup fell 62%. Keep the reverse padding and fallback checks.
-
+- **OPEN — measure longer sequences of readers.** When a session
+  uses more than [six fits in sequence](adr/0123-reverse-states.md),
+  recheck backward-state reuse, cost and fallback. Preserve all four
+  [source reads](adr/0117-law-refresh.md) on reset, restored timestamps
+  and session-isolation tests.
 - **PARTIAL — distinguish a proposal from a fact about an object.**
   [Supplying act alone](adr/0120-counted-or-container.md) removed
   eight bad insertions and yielded 42 of 128 right. Supplying both
@@ -363,10 +341,6 @@ or commit history. Each item names the evidence that motivated it.
   same object for multiple owners. Demand exact source recall and
   no hidden edit on an unknown owner or unverified claim. Cover
   ordinal suffixes and mixed fractions before any promotion.
-- **SHIPPED — measure reset independently.** [Reusing compilation](adr/0117-law-refresh.md)
-  cut median reset from about 2 ms to 0.54–0.58 ms. The four reads
-  remain mandatory for freshness. Any further speedup must keep
-  the restored-timestamp and session-isolation checks.
 - **PARTIAL — whose statement changed?** [Correction transfer](adr/0111-quantity-repairs.md)
   protected the initial state after 96 additional negatives, yet
   rewrote eight controls. Balance literal count, name, punctuation
@@ -405,11 +379,11 @@ or commit history. Each item names the evidence that motivated it.
   yielded four binary training questions and 386 two-step chains.
   With synthetic scenes, the requested program solved no complete
   fresh pair before constraints. Test genuine paraphrase diversity
-  on a held-out writing style, separate conditional selection of
-  the operation from the binding of two mention addresses, and
-  require refusal on missing variables. Keep the numeric-prompt
-  reference (505 SVAMP, 9/24 complete fresh pairs). Verify
-  provenance across related source families before adding data.
+  on a held-out writing style. Audit the 386 training and 101 held
+  chains for shared families. Separate operation choice from binding
+  the two source addresses. Require refusal on missing variables and
+  keep the numeric-prompt reference (505 SVAMP, 9/24 complete fresh
+  pairs). Verify provenance across related families before adding data.
 
 - **OPEN — what operation did the user ask for?** [Question units](adr/0090-requested-units.md)
   helped locate the noun but accepted the change in place of
@@ -504,11 +478,11 @@ or commit history. Each item names the evidence that motivated it.
   Audit ordinary uses of reserved number words such as
   “positive” before training. Keep signed amounts out of
   automatic memory until they can be interpreted safely.
-- The [next test](DESIGN-what-follows.md) needs independent
-  sources, expected truth tables, two separate views and a
-  frozen coverage decision before reading any new input.
+- [Two views](../experiments/possibilities/README.md) passed with
+  supplied readings. Retain both views, independent truth tables
+  and refusal cases before testing interpretations from raw text.
   Preserve the [receipt study](DESIGN-corrected-requests.md)
-  as an independent commitment. Neither substitutes for the other.
+  as an independent commitment. A report cannot establish completion.
 - Park the word-versus-fact correction preview until an
   ambiguous target can be refused. Park unnamed tracking until
   two objects can share a visible history with distinct hidden

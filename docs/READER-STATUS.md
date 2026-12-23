@@ -219,6 +219,10 @@ Rust saved 59.4% on the same 72 histories.
 
 ## Reproduce the 286 post-freeze weights
 
+[Download and verify the v0.29.0 ZIP](CHECKPOINTS-v0.29.0.md#install-and-verify).
+The [replay instructions](CHECKPOINTS-v0.29.0.md#replay-whole-conversations)
+also identify earlier dependencies and three local concept fits.
+
 Run `python -B -S -m experiments.check_assembled_assets` to verify
 the entire installed collection against its training records.
 See [archive preflight](adr/0154-asset-inventory.md) for how to

@@ -7,6 +7,16 @@ are available in that session, open the [capability inventory](docs/CAPABILITIES
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
+The [v0.29 comparison](docs/RELEASE-v0.29.0.md) follows 22
+configurations through the same 2,032 histories. On 1,250
+language questions, ordinary chat got 17 right, the combined
+experiment got 328 and the frozen Qwen reference got 358.
+Five hundred typed expressions are scored separately. The
+[latest experiment](docs/blog/she-traded-boxes.md) sometimes
+kept the original owner after two people traded boxes. Those
+weights are available for research. Installing them leaves
+ordinary chat unchanged.
+
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask
 how far you could travel in three days. The answer depends on
@@ -177,7 +187,7 @@ The first row gives 3 eggs per 12 cookies. That yields **16 eggs**,
 then **24 cookies** and **36 cookies**. You can change the numbers
 and restart chat without retraining. This preview can mistake a
 question about cost or time for a request to calculate a quantity.
-Check the units and the cited row. [What comes next](docs/ROADMAP-v0.29.md#3-external-knowledge-and-transfer).
+Check the units and the cited row. [What comes next](docs/ROADMAP-v0.30.md#3-external-knowledge-and-transfer).
 
 To try the tiny reference reader offline, run `python chat.py --compare`
 with the [reference checkpoints](docs/DESIGN-reference-context.md)
@@ -241,10 +251,16 @@ gh release download v0.26.0 --pattern "natural_reader_v2.pt" --dir experiments/r
 
 [What is connected and what is experimental](docs/NATURAL-QUESTIONS.md) ·
 [Conversation checks and limits](docs/CHAT-RESULTS.md) ·
-[Roadmap](docs/ROADMAP-v0.29.md)
+[Roadmap](docs/ROADMAP-v0.30.md)
 
 <details>
 <summary>Research results, model downloads and reproducible comparisons</summary>
+
+**[v0.29.0 · Who has the tiles now?](docs/RELEASE-v0.29.0.md)**
+[Install and check 286 weights](docs/CHECKPOINTS-v0.29.0.md)
+or run `python -B -S evaluate.py --saved` to compare the
+recorded results offline. [The next test](docs/DESIGN-did-the-lesson-matter.md)
+asks whether teaching a new word changes an answer for the right reason.
 
 **[v0.28.0 · A faster answer to which question?](docs/RELEASE-v0.28.0.md)**
 Use the [four new archives](docs/CHECKPOINTS-v0.28.0.md) to replay
@@ -269,7 +285,7 @@ the differences with `python experiments/compare_natural.py --show`.
 [Release test results](reports/test_gate_v026/runs.md) ·
 [Why the readers agreed on a wrong answer](docs/blog/when-two-readers-agree.md) ·
 [Download the weights](https://github.com/displague/corollary-abstractions/releases/tag/v0.26.0) ·
-[Next experiment](docs/ROADMAP-v0.29.md)
+[Next experiment](docs/ROADMAP-v0.30.md)
 
 ### Where does learning help?
 

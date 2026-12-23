@@ -121,7 +121,8 @@ python -B evaluate.py --json > ../assembled-local.json
 python -B evaluate.py --reverse --json > ../assembled-reverse.json
 ```
 
-The live commands require the [released files](CHECKPOINTS-v0.28.0.md),
+Start with the [v0.29 installer and earlier dependencies](CHECKPOINTS-v0.29.0.md#replay-whole-conversations).
+The live commands require the [earlier weights](CHECKPOINTS-v0.28.0.md),
 [research checkpoints](READER-STATUS.md), [pinned public archives](adr/0080-public-chat.md),
 the local WordNet and EWT training archives, PyTorch and a
 [qualified local build](../experiments/rust_executor/README.md).

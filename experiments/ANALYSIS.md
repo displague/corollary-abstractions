@@ -1,4 +1,9 @@
-# v0.29 in development
+# [v0.29.0](../docs/RELEASE-v0.29.0.md) — Who has the tiles now?
+
+[The audit](../docs/TRIAGE-v0.29.md) connects the decisions
+below to [the next test](../docs/DESIGN-did-the-lesson-matter.md).
+The [checkpoint guide](../docs/CHECKPOINTS-v0.29.0.md) separates
+the saved scores, small diagnostic and complete local replay.
 
 The [22-assembly replay](results/assembled_assignments.json)
 adds two independent conversation sets. On the [first](../docs/adr/0162-learn-assignments.md),
