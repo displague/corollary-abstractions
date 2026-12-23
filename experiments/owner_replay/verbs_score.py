@@ -11,27 +11,36 @@ KEYS = "290ad8b5bc304a831efcf777d7ba28a796f1ce325cb68e37c2ae673ba3980c31"
 READINGS = "76d45ea84fdcc4bd26814bf3d426484499411381356e4be94d13797b3ea8fcc3"
 
 
-def runs(directory):
+def runs(directory, *, cohort=test, arms=verbs_sessions.ARMS, variants=None):
     r = json.loads((directory/"capture.json").read_bytes())
     reference = json.loads((directory/"reference.json").read_bytes())
-    methods = r["methods"]
     extras = reference.pop("methods")
-    if (tuple(methods) != verbs_sessions.ARMS or tuple(r["traces"]) != verbs_sessions.ARMS[1:]
-            or tuple(extras) != ("reference",) or r["inputs"] != test.INPUTS
-            or reference["inputs"] != test.INPUTS or r["header"]["ledger"] != verbs.PIN
+    if tuple(extras) != ("reference",) or reference["inputs"] != cohort.INPUTS:
+        raise ValueError("Wrong reference")
+    validate(r, cohort, arms, variants)
+    validate_sessions(extras["reference"])
+    return {**r["methods"], **extras}, r["traces"], dict(chat=r["header"], reference=reference)
+
+
+def validate(r, cohort, arms, variants):
+    if (tuple(r["methods"]) != arms or tuple(r["traces"]) != arms[1:]
+            or r["inputs"] != cohort.INPUTS or r["header"]["ledger"] != verbs.PIN
+            or r["header"].get("variants") != variants
             or r["header"]["lexicon"] != verbs.CACHE_PIN):
         raise ValueError("Wrong cohort, checkpoints or methods")
-    methods.update(extras)
-    for name, sessions in methods.items():
-        if len(sessions) != 128:
-            raise ValueError("Missing session")
+    for name, sessions in r["methods"].items():
+        validate_sessions(sessions)
         if name in r["traces"] and len(r["traces"][name]) != len(sessions):
             raise ValueError("Missing trace")
-        for row in sessions:
-            if (type(row["ns"]) is not int or row["ns"] <= 0 or len(row["replies"]) != 4
-                    or any(type(s) is not str or type(c) is not bool for s, c in row["replies"])):
-                raise ValueError("Invalid response")
-    return methods, r["traces"], dict(chat=r["header"], reference=reference)
+
+
+def validate_sessions(sessions):
+    if len(sessions) != 128:
+        raise ValueError("Missing session")
+    for row in sessions:
+        if (type(row["ns"]) is not int or row["ns"] <= 0 or len(row["replies"]) != 4
+                or any(type(s) is not str or type(c) is not bool for s, c in row["replies"])):
+            raise ValueError("Invalid response")
 
 
 def expected(rows, keys):
@@ -110,7 +119,11 @@ def answers(rows, labels, ratings):
 
 def evaluate(directory, *, export=None, review=False):
     methods, traces, header = runs(directory)
-    entries, ids = live_score.anonymize(methods, prompts=test.schedule())
+    return grade(methods, traces, header, test, "verbs", KEYS, READINGS, export=export, review=review)
+
+
+def grade(methods, traces, header, cohort, stem, key_pin, reading_pin, *, export=None, review=False):
+    entries, ids = live_score.anonymize(methods, prompts=cohort.schedule())
     digest = live_score.digest(entries)
     if export is not None:
         with export.open("x", encoding="utf8", newline="\n") as stream:
@@ -118,14 +131,14 @@ def evaluate(directory, *, export=None, review=False):
                 print(json.dumps(dict(id=i, **row), ensure_ascii=False), file=stream)
         return dict(count=len(entries), digest=digest)
     if review:
-        readings = live.read("verbs_readings.json", READINGS)
+        readings = live.read(stem+"_readings.json", reading_pin)
         if (readings["digest"] != digest or len(readings["numbers"]) != len(entries)
                 or any(v is not None and (type(v) is not int or v < 0 or e["cut"])
                        for e, v in zip(entries, readings["numbers"], strict=True))):
             raise ValueError("Wrong readings")
     from . import verbs_audit, verbs_inputs
-    rows = test.rows()
-    keys = live.read("verbs_keys.json", KEYS)
+    rows = cohort.rows()
+    keys = live.read(stem+"_keys.json", key_pin)
     labels = expected(rows, keys)
     methods_score = {}
     for name, sessions in methods.items():
@@ -133,7 +146,7 @@ def evaluate(directory, *, export=None, review=False):
         methods_score[name] = answers(sessions, labels, ratings)
     dictionary = verbs.Dictionary()
     vocab = verbs.fit.vocabulary(list(verbs.fit.examples()))
-    return dict(inputs=test.INPUTS, keys=KEYS, review=READINGS if review else None, digest=digest,
+    return dict(inputs=cohort.INPUTS, keys=key_pin, review=reading_pin if review else None, digest=digest,
                 details=header, methods=methods_score, controls=controls(labels),
                 features=verbs_inputs.audit(rows, keys, vocab, dictionary),
                 supplied=verbs_audit.oracle(rows, labels, dictionary),

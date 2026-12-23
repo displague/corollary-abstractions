@@ -84,14 +84,26 @@ def capture():
     chats = dict(plain=Chat(), prior=Chat(candidate=factory.prior()), **{"old-sparse": Chat(candidate=previous)})
     for method in verbs.VARIANTS:
         chats[method] = Chat(candidate=factory(method))
+    if tuple(chats) != ARMS:
+        raise ValueError("Changed live controls")
+    return collect(blind.INPUTS, prompts, header, chats, factory, "minilm")
+
+
+def collect(inputs, prompts, header, chats, factory, selected):
+    """Rotate all readers on identical prompts and verify the selected path against Python."""
+    from dialogue import Chat
+
+    arms = tuple(chats)
+    if arms[0] != "plain" or selected not in arms[1:]:
+        raise ValueError("Invalid method ordering")
     for chat in chats.values():
         old.prepare(chat)
     methods = {k: [] for k in chats}
     elapsed = {k: [] for k in chats}
     counters = (factory.panel.calls, factory.panel.fallbacks)
     for j, prompt in enumerate(prompts):
-        first = j % len(ARMS)
-        for k in ARMS[first:]+ARMS[:first]:
+        first = j % len(arms)
+        for k in arms[first:]+arms[:first]:
             chat = chats[k]
             methods[k].append(live.capture(lambda p: old.batch(chat, p)[0], prompt))
             start = perf_counter_ns()
@@ -102,7 +114,7 @@ def capture():
     if header["calls"] <= header["retries"]:
         raise ValueError("Missing native calls")
     traces = {}
-    for k in ARMS[1:]:
+    for k in arms[1:]:
         traces[k] = []
         for prompt, timed in zip(prompts, methods[k], strict=True):
             turns, events = trace(chats[k], prompt)
@@ -113,9 +125,9 @@ def capture():
     old.prepare(check)
     for j, prompt in enumerate(prompts):
         turns, events = trace(check, prompt)
-        if turns != methods["minilm"][j]["replies"] or events != traces["minilm"][j]:
+        if turns != methods[selected][j]["replies"] or events != traces[selected][j]:
             raise ValueError("Changed history under Rust")
-    return dict(inputs=blind.INPUTS, header=header, methods=methods, traces=traces)
+    return dict(inputs=inputs, header=header, methods=methods, traces=traces)
 
 
 def probes(factory):
@@ -176,8 +188,8 @@ def opened(factory, stem, rows, keys):
                 lost=sum(a == "+" and b != "+" for a, b in zip(prior, codes, strict=True)))
 
 
-def retention(method="minilm"):
-    readers, _, header = create()
+def retention(method="minilm", *, setup=None):
+    readers, _, header = create() if setup is None else setup
     header["method"] = method
 
     def factory():

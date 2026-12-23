@@ -10,8 +10,8 @@ from . import live, repair_trial
 INPUTS = "9ecf6ce022dcb2216cfef9c816302d4c01b8ceb7c05569591f29fdf1db61f376"
 
 
-def rows():
-    data = live.read("verbs_blind.json", INPUTS)
+def rows(filename="verbs_blind.json", pin=INPUTS):
+    data = live.read(filename, pin)
     if [r["id"] for r in data] != list(range(1, 17)):
         raise ValueError("Expected 16 stories")
     for r in data:
@@ -28,9 +28,10 @@ def rows():
     return data
 
 
-def schedule():
+def schedule(stories=None):
     prompts = [(*r["facts"], alternative, question)
-               for r in rows() for alternative in r["branches"] for question in r["questions"]]
+               for r in (rows() if stories is None else stories)
+               for alternative in r["branches"] for question in r["questions"]]
     if len(set(prompts)) != 128:
         raise ValueError("Duplicate session")
     return prompts
