@@ -8083,3 +8083,11 @@ and 21 source fallbacks reproduced. Guarded elapsed through
 comparison was 408.397 s. Independent caches made 15,319 native
 calls. See [both summaries](results/parallel_shadow.json).
 Full discovery and publication remain separate.
+
+### [179. Ordinary discovery timing](../docs/adr/0179-discovery-intervals.md)
+
+5,254 identities, 417 matching module digests, 367 ambiguous
+intervals under polling. The observed WRITE window spans
+9,298.37–9,302.88 seconds under the stated clock assumptions.
+The launch-to-download clock was 12,266.004 seconds.
+Retain ordinary discovery and both separate execution ledgers.

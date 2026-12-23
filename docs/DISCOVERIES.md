@@ -3662,3 +3662,10 @@ module improved from 817.951 to 680.137 s on this host.
 15,319 native requests against 7,690 serial even as the time
 for all 103 staging tests fell. Separate elapsed time, repeated
 work and verification cost when judging parallelism.
+
+### One slow module cannot explain the release target
+
+In [v0.29](adr/0179-discovery-intervals.md) the first visible
+WRITE test arrived about 47 minutes after launch. Even a free
+WRITE pass would leave that sequence outside fifteen minutes.
+The final push through download verification took 20.903 seconds.

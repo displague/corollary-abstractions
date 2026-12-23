@@ -391,3 +391,9 @@ exit took 569.778 s paired and 399.296 s guarded. Preparing
 and running both comparisons took about 997 s. Two independent
 caches nearly doubled native calls. This is still a module
 comparison on `591f721`. Ordinary discovery remains required.
+
+[Full v0.29 timing](adr/0179-discovery-intervals.md) matched
+all 417 module fingerprints. From corrected launch to verified
+download took 12,266.004 seconds. The interval before the first
+visible WRITE test was about 47 minutes. Measure class setup
+across isolated module groups alongside guarded WRITE.

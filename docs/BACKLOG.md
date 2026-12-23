@@ -6291,3 +6291,10 @@ differed by 98.7 s despite near-equal delta counts. Test scheduling
 by measured class cost and investigate repeated hashing while
 retaining real changes, failures and readbacks. Repeat on the
 release revision and in both orders before considering adoption.
+
+**Measured, still open.** [Full discovery timing](adr/0179-discovery-intervals.md)
+put roughly 155 minutes in the WRITE interval. About 47 minutes
+already elapsed before WRITE. Repeat guarded checks on the actual
+cut in both orders, profile the census and analogy setup and
+compare isolated module groups. Preserve the original failure
+case and check cost through verified publication.
