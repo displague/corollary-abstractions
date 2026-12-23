@@ -1,5 +1,44 @@
 # How much of the release gate can we replay quickly?
 
+## v0.28.0 from first launch to verified download
+
+The [published release](https://github.com/displague/corollary-abstractions/releases/tag/v0.28.0)
+is tagged at `9884a2d`. Verification of fresh downloads finished
+**4 hours and 22 seconds** after the first launch, or **3 hours
+17 minutes 29 seconds** after the successful retry began. These
+are elapsed intervals. They include concurrent development, design
+review and release work. Checkout preparation came earlier.
+
+| Event | UTC |
+|---|---|
+| First launch, `552ce73` | 2026-12-22 22:25:26.213 |
+| Corrected launch, `af95758` | 2026-12-22 23:08:19.329 |
+| Stopped the [failed attempt](../reports/test_gate_v028/initial.md) | 2026-12-22 23:39:52 |
+| Clean [full suite](../reports/test_gate_v028/runs.md) exited | 2026-12-23 02:24:56.920 |
+| GitHub publication | 2026-12-23 02:25:38 |
+| Fresh downloads verified | 2026-12-23 02:25:47.909 |
+
+The complete gate had 4,357 passes and five skips. The seven
+ledger checks took 417.031 seconds in parallel with discovery.
+Final documentation, Git operations, publication and download
+verification added 50.989 seconds after discovery. The remote
+annotated tag target, release body, four asset names, byte lengths
+and GitHub SHA-256 digests matched. The four ZIPs were identical
+to the locally audited 6,921,136 bytes. A clean replay reproduced
+all 57 checkpoints in ten groups and the [manifest](CHECKPOINTS-v0.28.0.md).
+The packaging run used the script and ledgers from `552ce73`.
+They are byte-identical at the published tag.
+
+The [guarded WRITE worker](WRITE-BATCH.md) matched the full
+[103-test ordered result](../reports/test_gate_v028/outcomes.tsv)
+on the same `af95758` revision. The two order trials agreed on 117
+report projections, with six path-dependent receipt differences.
+At 860.800 and 862.499 seconds, that one module plus the measured
+publication interval already exceeds 15 minutes. Other work must
+overlap or shrink. Keep the 5–15 minute objective and the full
+gate. Test caching and invalidation against actual failed writes
+and the remaining modules before adopting a shortcut.
+
 ## v0.27.0 from launch to verified download
 
 The [release](https://github.com/displague/corollary-abstractions/releases/tag/v0.27.0)
