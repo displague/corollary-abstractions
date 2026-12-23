@@ -13,6 +13,13 @@ bindings), **near-miss** (informative failure, kept deliberately).
 
 ## December 23, 2026 UTC — Two ways to lose a count
 
+[One-turn recall](adr/0133-source-counts.md) answered 17 questions
+that were previously lost. On the next independent set, even perfect
+spans could only support three of 24 answers under the dictionary
+and phrase-width constraints. Counting a blueberry muffin as a
+blueberry changed the answer about muffins but left the cookie
+total correct. A second question exposes an apparently valid sum.
+
 The [inventory audit](adr/0130-inventory-coverage.md) found zero
 unanimous parses on the earlier independent set even with the
 decision to answer bypassed. The [new lessons](adr/0132-inventory-context.md)

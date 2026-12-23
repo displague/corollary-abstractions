@@ -50,3 +50,14 @@ the offline variants. Retain every case. Predict at least four
 fully supported pairs and fewer wrong numerical commitments than
 Qwen on the split questions. Report losses and time for the
 entire conversation. A narrow win cannot promote a reader.
+
+## After the first blind review
+
+Keep its scores. The reader treated a Boolean ending as overriding
+a preceding numerical answer, including very short, explicit
+answers. Ask a second blind reader to extract a clear numerical
+claim even before an appended Boolean. Report both, including
+premature numbers and unsupported commitments. Expect more Qwen
+answers, including at least one more right. Also supply every
+intended span to the dictionary and measure how many complete
+pairs can possibly have the intended evidence at the frozen width.

@@ -1,0 +1,1882 @@
+{
+  "encoded_overlap": 0,
+  "fits": "8aa94c733ad023869aad715c4e85080f8985d61868aec4f8f7bf4a5f2e5b3364",
+  "fresh": {
+    "ceiling": {
+      "allowed": 3,
+      "by_question": [
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "allowed",
+        "allowed",
+        "missing",
+        "missing",
+        "allowed",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+        "width",
+        "width"
+      ],
+      "pairs": 1
+    },
+    "joined": {
+      "articles": {
+        "digest": "af662d4344ef4c7c871f7d696a627a6fad841e3f74de7b0322687472e1ae2b7f",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.7038,
+          "median_ms": 0.5224,
+          "p95_ms": 0.8068,
+          "requests": 36,
+          "seconds": 0.01925
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        }
+      },
+      "plain": {
+        "digest": "b01fcd493b9a2e906f0e8141696d676cd6911b44e7628c30cbad99db29fb13e0",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.2161,
+          "median_ms": 0.0728,
+          "p95_ms": 0.1156,
+          "requests": 36,
+          "seconds": 0.00288
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "digest": "af662d4344ef4c7c871f7d696a627a6fad841e3f74de7b0322687472e1ae2b7f",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.7242,
+          "median_ms": 0.5326,
+          "p95_ms": 0.8315,
+          "requests": 36,
+          "seconds": 0.01963
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        }
+      },
+      "single": {
+        "digest": "af662d4344ef4c7c871f7d696a627a6fad841e3f74de7b0322687472e1ae2b7f",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.6845,
+          "median_ms": 0.5227,
+          "p95_ms": 0.8234,
+          "requests": 36,
+          "seconds": 0.01932
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        }
+      },
+      "symbolic": {
+        "digest": "27ee23d862b3d80410d2df7aca571878bc85f3867029f27e8e5a0a186f78471b",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.4143,
+          "median_ms": 0.2528,
+          "p95_ms": 0.6255,
+          "requests": 36,
+          "seconds": 0.01052
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        }
+      },
+      "torch": {
+        "digest": "af662d4344ef4c7c871f7d696a627a6fad841e3f74de7b0322687472e1ae2b7f",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 1.0029,
+          "median_ms": 0.8488,
+          "p95_ms": 1.2019,
+          "requests": 36,
+          "seconds": 0.03026
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 14,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 4
+        }
+      },
+      "ungated": {
+        "digest": "27ee23d862b3d80410d2df7aca571878bc85f3867029f27e8e5a0a186f78471b",
+        "evidence": "....++..+...............",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.6817,
+          "median_ms": 0.581,
+          "p95_ms": 0.9743,
+          "requests": 36,
+          "seconds": 0.02269
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "?-??++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 10,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 5
+        }
+      }
+    },
+    "removed": {
+      "articles": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0484,
+          "median_ms": 0.045,
+          "p95_ms": 0.0513,
+          "requests": 36,
+          "seconds": 0.00164
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "plain": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0486,
+          "median_ms": 0.0412,
+          "p95_ms": 0.0464,
+          "requests": 36,
+          "seconds": 0.0015
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0497,
+          "median_ms": 0.0451,
+          "p95_ms": 0.0513,
+          "requests": 36,
+          "seconds": 0.00164
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "single": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0495,
+          "median_ms": 0.045,
+          "p95_ms": 0.052,
+          "requests": 36,
+          "seconds": 0.00164
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "symbolic": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.05,
+          "median_ms": 0.0453,
+          "p95_ms": 0.0539,
+          "requests": 36,
+          "seconds": 0.00166
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "torch": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0491,
+          "median_ms": 0.0447,
+          "p95_ms": 0.0481,
+          "requests": 36,
+          "seconds": 0.00162
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      },
+      "ungated": {
+        "digest": "e747ef919f1e33e188dab2239fc6187bab0d0036aa55c2643af37549cde0a0bd",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0505,
+          "median_ms": 0.0447,
+          "p95_ms": 0.0495,
+          "requests": 36,
+          "seconds": 0.00163
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        }
+      }
+    },
+    "setup": {
+      "index_ms": 495.9408,
+      "load_ms": 164.2613,
+      "qualify_ms": 11.7594
+    },
+    "split": {
+      "articles": {
+        "digest": "f0241ad566d8be9e481cac83ac6aa0221000547e3d3c0c0432364d58bf895fd7",
+        "evidence": "....++..+...............",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.5958,
+          "median_ms": 0.8238,
+          "p95_ms": 1.1711,
+          "requests": 36,
+          "seconds": 0.02903
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "visible_first": 2
+      },
+      "plain": {
+        "digest": "e30cd50e4e63ba099a597455a772741f869a8dc6932ebb0db2d031c5d0dadd38",
+        "evidence": "........................",
+        "first_numbers": [],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "reviewed_first": 0,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 2.7949,
+          "median_ms": 0.1002,
+          "p95_ms": 0.1155,
+          "requests": 36,
+          "seconds": 0.00634
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "visible_first": 0
+      },
+      "selected": {
+        "digest": "f0241ad566d8be9e481cac83ac6aa0221000547e3d3c0c0432364d58bf895fd7",
+        "evidence": "....++..+...............",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.7647,
+          "median_ms": 0.8453,
+          "p95_ms": 1.1725,
+          "requests": 36,
+          "seconds": 0.03011
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "visible_first": 2
+      },
+      "single": {
+        "digest": "a81ea7be0075aabdad936177c38dfd6c486b3891a7111d2f8923f66a2ab61617",
+        "evidence": "........................",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.61,
+          "median_ms": 0.439,
+          "p95_ms": 0.5395,
+          "requests": 36,
+          "seconds": 0.01596
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 24,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "visible_first": 2
+      },
+      "symbolic": {
+        "digest": "2312efccbfeb7257ec2ab38b7efd3fbe26cfad382779dee48f5d20b34f33298c",
+        "evidence": "....++..+...............",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.4224,
+          "median_ms": 0.2986,
+          "p95_ms": 0.7038,
+          "requests": 36,
+          "seconds": 0.01251
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "visible_first": 2
+      },
+      "torch": {
+        "digest": "f0241ad566d8be9e481cac83ac6aa0221000547e3d3c0c0432364d58bf895fd7",
+        "evidence": "....++..+...............",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 1.1213,
+          "median_ms": 1.4132,
+          "p95_ms": 1.7353,
+          "requests": 36,
+          "seconds": 0.05053
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????++??++-+??-+????-???",
+          "pairs": 2,
+          "right": 6,
+          "unscored": 15,
+          "unsupported": [
+            14,
+            15,
+            22
+          ],
+          "wrong": 3
+        },
+        "visible_first": 2
+      },
+      "ungated": {
+        "digest": "2312efccbfeb7257ec2ab38b7efd3fbe26cfad382779dee48f5d20b34f33298c",
+        "evidence": "....++..+...............",
+        "first_numbers": [
+          1,
+          2
+        ],
+        "reviewed": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "reviewed_first": 2,
+        "strict": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "supported": 3,
+        "supported_pairs": 1,
+        "timing": {
+          "first_ms": 0.6198,
+          "median_ms": 0.8915,
+          "p95_ms": 1.3547,
+          "requests": 36,
+          "seconds": 0.03331
+        },
+        "visible": {
+          "arithmetic": null,
+          "codes": "????++?-++-++?-+????-?++",
+          "pairs": 3,
+          "right": 9,
+          "unscored": 11,
+          "unsupported": [
+            14,
+            15,
+            18,
+            21,
+            22,
+            24
+          ],
+          "wrong": 4
+        },
+        "visible_first": 2
+      }
+    },
+    "sum_control": {
+      "arithmetic": null,
+      "codes": "------------------------",
+      "pairs": 0,
+      "right": 0,
+      "unscored": 0,
+      "unsupported": [],
+      "wrong": 24
+    },
+    "usage": [
+      {
+        "calls": 379,
+        "retries": 0,
+        "seed": 11
+      },
+      {
+        "calls": 379,
+        "retries": 0,
+        "seed": 23
+      },
+      {
+        "calls": 379,
+        "retries": 0,
+        "seed": 47
+      }
+    ]
+  },
+  "inputs": "f1d26fa5451307beae7ee0cadae5589c0035cda6a3e651405ba1b239038efeff",
+  "key": "472d67810c1496a1c74579a3f9c37c20140cd89144b1b004aa63f6c75a1fc963",
+  "opened": {
+    "ceiling": {
+      "allowed": 22,
+      "by_question": [
+        "allowed",
+        "allowed",
+        "missing",
+        "missing",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "membership",
+        "membership",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "membership",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "allowed",
+        "membership",
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "pairs": 10
+    },
+    "joined": {
+      "articles": {
+        "digest": "9336305790bd0c6d6bbda81192949eb90b94d5c1d35aa14fef8212021b8f9e9a",
+        "evidence": "++..++.+++..++....+++.+.+++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++????+++-+?+++???-?",
+          "pairs": 7,
+          "right": 18,
+          "unscored": 11,
+          "unsupported": [
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 16,
+        "supported_pairs": 6,
+        "timing": {
+          "first_ms": 0.6789,
+          "median_ms": 0.7407,
+          "p95_ms": 1.4695,
+          "requests": 40,
+          "seconds": 0.03567
+        }
+      },
+      "plain": {
+        "digest": "4550f3501a53a4234a3ee3226f443f6111e83941befa892d2ce60e0ba94ef66c",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "??????????????????????????????-?",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 31,
+          "unsupported": [],
+          "wrong": 1
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.068,
+          "median_ms": 0.6319,
+          "p95_ms": 0.716,
+          "requests": 40,
+          "seconds": 0.01485
+        }
+      },
+      "selected": {
+        "digest": "9336305790bd0c6d6bbda81192949eb90b94d5c1d35aa14fef8212021b8f9e9a",
+        "evidence": "++..++.+++..++....+++.+.+++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++????+++-+?+++???-?",
+          "pairs": 7,
+          "right": 18,
+          "unscored": 11,
+          "unsupported": [
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 16,
+        "supported_pairs": 6,
+        "timing": {
+          "first_ms": 0.6891,
+          "median_ms": 0.7653,
+          "p95_ms": 1.5308,
+          "requests": 40,
+          "seconds": 0.0361
+        }
+      },
+      "single": {
+        "digest": "9336305790bd0c6d6bbda81192949eb90b94d5c1d35aa14fef8212021b8f9e9a",
+        "evidence": "++..++.+++..++....+++.+.+++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++????+++-+?+++???-?",
+          "pairs": 7,
+          "right": 18,
+          "unscored": 11,
+          "unsupported": [
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 16,
+        "supported_pairs": 6,
+        "timing": {
+          "first_ms": 0.6634,
+          "median_ms": 0.7708,
+          "p95_ms": 1.5288,
+          "requests": 40,
+          "seconds": 0.03559
+        }
+      },
+      "symbolic": {
+        "digest": "95a6804b5886d01c5cf98b59c6946e8d7f4e7208cdc15f813cc3feabdbb34ac8",
+        "evidence": "++..++++++..++..+++++.+++++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++++++?-++??+++++-+++++?+?-?",
+          "pairs": 10,
+          "right": 23,
+          "unscored": 6,
+          "unsupported": [
+            17,
+            18,
+            22,
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 20,
+        "supported_pairs": 9,
+        "timing": {
+          "first_ms": 0.3371,
+          "median_ms": 0.6911,
+          "p95_ms": 1.1264,
+          "requests": 40,
+          "seconds": 0.02521
+        }
+      },
+      "torch": {
+        "digest": "9336305790bd0c6d6bbda81192949eb90b94d5c1d35aa14fef8212021b8f9e9a",
+        "evidence": "++..++.+++..++....+++.+.+++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++????+++-+?+++???-?",
+          "pairs": 7,
+          "right": 18,
+          "unscored": 11,
+          "unsupported": [
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 16,
+        "supported_pairs": 6,
+        "timing": {
+          "first_ms": 0.9724,
+          "median_ms": 1.0401,
+          "p95_ms": 1.8746,
+          "requests": 40,
+          "seconds": 0.04805
+        }
+      },
+      "ungated": {
+        "digest": "95a6804b5886d01c5cf98b59c6946e8d7f4e7208cdc15f813cc3feabdbb34ac8",
+        "evidence": "++..++++++..++..+++++.+++++.....",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++++++?-++??+++++-+++++?+?-?",
+          "pairs": 10,
+          "right": 23,
+          "unscored": 6,
+          "unsupported": [
+            17,
+            18,
+            22,
+            23
+          ],
+          "wrong": 3
+        },
+        "supported": 20,
+        "supported_pairs": 9,
+        "timing": {
+          "first_ms": 0.6535,
+          "median_ms": 0.7956,
+          "p95_ms": 1.4992,
+          "requests": 40,
+          "seconds": 0.03854
+        }
+      }
+    },
+    "removed": {
+      "articles": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0467,
+          "median_ms": 0.0447,
+          "p95_ms": 0.1303,
+          "requests": 40,
+          "seconds": 0.00213
+        }
+      },
+      "plain": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0541,
+          "median_ms": 0.0426,
+          "p95_ms": 0.0504,
+          "requests": 40,
+          "seconds": 0.00171
+        }
+      },
+      "selected": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.049,
+          "median_ms": 0.0453,
+          "p95_ms": 0.0995,
+          "requests": 40,
+          "seconds": 0.00213
+        }
+      },
+      "single": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0477,
+          "median_ms": 0.0452,
+          "p95_ms": 0.0543,
+          "requests": 40,
+          "seconds": 0.00204
+        }
+      },
+      "symbolic": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0508,
+          "median_ms": 0.0455,
+          "p95_ms": 0.0532,
+          "requests": 40,
+          "seconds": 0.00183
+        }
+      },
+      "torch": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0464,
+          "median_ms": 0.0455,
+          "p95_ms": 0.0987,
+          "requests": 40,
+          "seconds": 0.00275
+        }
+      },
+      "ungated": {
+        "digest": "39978546ebf66e8e049803f401595bd09aac7c93f765356e67736c49a61f6fe9",
+        "evidence": "................................",
+        "first_numbers": [],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.0481,
+          "median_ms": 0.0453,
+          "p95_ms": 0.0523,
+          "requests": 40,
+          "seconds": 0.00222
+        }
+      }
+    },
+    "setup": {
+      "index_ms": 498.1787,
+      "load_ms": 165.164,
+      "qualify_ms": 12.0021
+    },
+    "split": {
+      "articles": {
+        "digest": "4a04311a024bb1e2d463a25eba78d24cb4e9bf2786457701c9a55b98a27a80df",
+        "evidence": "++..++.+++..++.+..+++.+...+.....",
+        "first_numbers": [
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++?+??+++-+???+?????",
+          "pairs": 6,
+          "right": 17,
+          "unscored": 13,
+          "unsupported": [
+            23
+          ],
+          "wrong": 2
+        },
+        "supported": 15,
+        "supported_pairs": 5,
+        "timing": {
+          "first_ms": 1.0014,
+          "median_ms": 0.9903,
+          "p95_ms": 1.6963,
+          "requests": 40,
+          "seconds": 0.04345
+        }
+      },
+      "plain": {
+        "digest": "f9d8805ca06da1b7cc41b5ccedf85a8179eea6f5fe8ce2ae22db480e814151cf",
+        "evidence": "................................",
+        "first_numbers": [
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.2122,
+          "median_ms": 0.6437,
+          "p95_ms": 0.8016,
+          "requests": 40,
+          "seconds": 0.01637
+        }
+      },
+      "selected": {
+        "digest": "4a04311a024bb1e2d463a25eba78d24cb4e9bf2786457701c9a55b98a27a80df",
+        "evidence": "++..++.+++..++.+..+++.+...+.....",
+        "first_numbers": [
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++?+??+++-+???+?????",
+          "pairs": 6,
+          "right": 17,
+          "unscored": 13,
+          "unsupported": [
+            23
+          ],
+          "wrong": 2
+        },
+        "supported": 15,
+        "supported_pairs": 5,
+        "timing": {
+          "first_ms": 1.2502,
+          "median_ms": 1.0293,
+          "p95_ms": 1.79,
+          "requests": 40,
+          "seconds": 0.04461
+        }
+      },
+      "single": {
+        "digest": "f9d8805ca06da1b7cc41b5ccedf85a8179eea6f5fe8ce2ae22db480e814151cf",
+        "evidence": "................................",
+        "first_numbers": [
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "????????????????????????????????",
+          "pairs": 0,
+          "right": 0,
+          "unscored": 32,
+          "unsupported": [],
+          "wrong": 0
+        },
+        "supported": 0,
+        "supported_pairs": 0,
+        "timing": {
+          "first_ms": 0.5305,
+          "median_ms": 0.6981,
+          "p95_ms": 1.2241,
+          "requests": 40,
+          "seconds": 0.02898
+        }
+      },
+      "symbolic": {
+        "digest": "8d9784f76b2bd065ee322dc2fa8cc300e86e6437eb0a8baf7effc85ddeaa2025",
+        "evidence": "++..++++++..++..+++++.++..+.....",
+        "first_numbers": [
+          15,
+          16,
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++++++?-++??+++++-++??+?????",
+          "pairs": 9,
+          "right": 20,
+          "unscored": 10,
+          "unsupported": [
+            17,
+            18,
+            22,
+            23
+          ],
+          "wrong": 2
+        },
+        "supported": 18,
+        "supported_pairs": 8,
+        "timing": {
+          "first_ms": 0.511,
+          "median_ms": 0.7109,
+          "p95_ms": 1.1264,
+          "requests": 40,
+          "seconds": 0.03453
+        }
+      },
+      "torch": {
+        "digest": "4a04311a024bb1e2d463a25eba78d24cb4e9bf2786457701c9a55b98a27a80df",
+        "evidence": "++..++.+++..++.+..+++.+...+.....",
+        "first_numbers": [
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++?+++?-++?+??+++-+???+?????",
+          "pairs": 6,
+          "right": 17,
+          "unscored": 13,
+          "unsupported": [
+            23
+          ],
+          "wrong": 2
+        },
+        "supported": 15,
+        "supported_pairs": 5,
+        "timing": {
+          "first_ms": 1.8192,
+          "median_ms": 1.6781,
+          "p95_ms": 2.4094,
+          "requests": 40,
+          "seconds": 0.06672
+        }
+      },
+      "ungated": {
+        "digest": "8d9784f76b2bd065ee322dc2fa8cc300e86e6437eb0a8baf7effc85ddeaa2025",
+        "evidence": "++..++++++..++..+++++.++..+.....",
+        "first_numbers": [
+          15,
+          16,
+          25,
+          26,
+          29,
+          30,
+          31,
+          32
+        ],
+        "strict": {
+          "arithmetic": false,
+          "codes": "++++++++++?-++??+++++-++??+?????",
+          "pairs": 9,
+          "right": 20,
+          "unscored": 10,
+          "unsupported": [
+            17,
+            18,
+            22,
+            23
+          ],
+          "wrong": 2
+        },
+        "supported": 18,
+        "supported_pairs": 8,
+        "timing": {
+          "first_ms": 0.9963,
+          "median_ms": 1.0351,
+          "p95_ms": 1.7536,
+          "requests": 40,
+          "seconds": 0.04526
+        }
+      }
+    },
+    "sum_control": {
+      "arithmetic": false,
+      "codes": "--------------------------------",
+      "pairs": 0,
+      "right": 0,
+      "unscored": 0,
+      "unsupported": [],
+      "wrong": 32
+    },
+    "usage": [
+      {
+        "calls": 400,
+        "retries": 0,
+        "seed": 11
+      },
+      {
+        "calls": 400,
+        "retries": 0,
+        "seed": 23
+      },
+      {
+        "calls": 400,
+        "retries": 0,
+        "seed": 47
+      }
+    ]
+  },
+  "prior_overlap": 0,
+  "qwen": {
+    "cuts": [
+      0,
+      0
+    ],
+    "digest": "117187034f7dcfe83f7b63f85c049a131ec0308c7b5aaf95f04b63b26b20e515",
+    "files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "first_numbers": [
+      7,
+      8,
+      15,
+      16,
+      17,
+      18,
+      25,
+      26,
+      28,
+      30,
+      35,
+      36
+    ],
+    "gpu_peak_allocated": 3109023744,
+    "instruction": "Answer the user's question. You may reason briefly. Finish with a line of the form 'Final: X' where X is just the number, True or False, without units.",
+    "reviewed": {
+      "arithmetic": null,
+      "codes": "----??--??-???----+-?-??",
+      "pairs": 0,
+      "right": 1,
+      "unscored": 10,
+      "unsupported": [
+        13,
+        14,
+        18,
+        24
+      ],
+      "wrong": 13
+    },
+    "reviewed_first": 4,
+    "setup_ns": 4359972000,
+    "strict": {
+      "arithmetic": null,
+      "codes": "???-??--??????--????????",
+      "pairs": 0,
+      "right": 0,
+      "unscored": 19,
+      "unsupported": [
+        14
+      ],
+      "wrong": 5
+    },
+    "system": {
+      "cap": 192,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "dtype": "float16",
+      "mode": "greedy",
+      "python": "3.14.3",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.13.1"
+    },
+    "timing": {
+      "first_ms": 2768.9945,
+      "median_ms": 441.078,
+      "p95_ms": 874.8408,
+      "requests": 36,
+      "seconds": 18.37149
+    },
+    "visible": {
+      "arithmetic": null,
+      "codes": "--------+---------+-----",
+      "pairs": 0,
+      "right": 2,
+      "unscored": 0,
+      "unsupported": [
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        24
+      ],
+      "wrong": 22
+    },
+    "visible_first": 16
+  },
+  "review": "58342dbb40ec84966d4c8285af693c1770559ffe23eb95db4686277f71048821",
+  "training_overlap": 0,
+  "visible": "3a2f504e792f53e7db7df23c15fad3ce509944dad9ebf670d238edf6dc0f6dc8"
+}

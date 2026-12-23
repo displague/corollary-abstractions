@@ -5,13 +5,21 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — pair the question with its source.** [Masked contexts](adr/0132-inventory-context.md)
+- **NEXT — distinguish objects from modifiers.** [One adjacent
+  turn](adr/0133-source-counts.md) got all three representable
+  answers with evidence. “Plastic cups” became “plastic”. Compare
+  full spans with lookup by syntactic head and keep both for
+  inspection. Preserve compound senses, distinguish an asserted
+  count from a question, and require the right owner and units.
+  Recheck every one of the 99 new wrong public numbers.
+
+- **PARTIAL — pair the question with its source.** [Masked contexts](adr/0132-inventory-context.md)
   gave 2/32 supported counts and 0/32 after a turn break. An
   article outside the list invalidates 106 new positive lessons.
-  Compare constrained noun spans, explicit prior-message evidence
-  and learned roles with a symbolic reader and a memory ablation.
-  Include unrelated, missing, hypothetical and conflicting sources.
-  Check ordinary Chat on all four public tasks.
+  [The usability vote](adr/0133-source-counts.md) reduced unsupported
+  answers from six to three on a different writer at a cost of
+  three correct answers. Counting articles unconditionally did
+  just as well on both writers and saved four public errors.
 
 - **PARTIAL — when a source disappears, what still permits a write?**
   [The omission audit](../experiments/owner_replay/MISSING.md)

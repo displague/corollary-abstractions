@@ -118,7 +118,9 @@ The [experimental inventory reader](adr/0132-inventory-context.md)
 got two of 32 independent counts right, three wrong and left
 27 unscored. It lost both right answers when the question came
 later. A [Rust backend](adr/0131-inventory-native.md) cut inference
-cost while keeping the same errors. No default promotion.
+cost while keeping the same errors. An [adjacent-turn trial](adr/0133-source-counts.md)
+recovered 17 answers and got six of 24 on a new writer at
+the cost of 99 new wrong public numbers. No default promotion.
 
 ## Reproduce the 163 post-freeze weights
 

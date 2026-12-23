@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "scene": "I unpacked three forks, 2 dinner plates, a teaspoon and four side plates.",
+    "questions": [
+      "How many pieces of cutlery did you unpack?",
+      "How many plates did you unpack?"
+    ]
+  },
+  {
+    "id": 2,
+    "scene": "In the top drawer I found a red pen, five mechanical pencils, two blue pens, 3 colored pencils and a fountain pen.",
+    "questions": [
+      "How many pencils were in the drawer?",
+      "How many pens were in there?"
+    ]
+  },
+  {
+    "id": 3,
+    "scene": "There are four novels, a jigsaw puzzle, 2 dictionaries, three crossword puzzles and a cookbook on the shelf.",
+    "questions": [
+      "How many books are on the shelf?",
+      "How many puzzles are on the shelf?"
+    ]
+  },
+  {
+    "id": 4,
+    "scene": "The bike shop has 2 mountain bikes, three red helmets, five road bikes, a silver helmet, a tandem bike and two green helmets in the window.",
+    "questions": [
+      "How many helmets are in the window?",
+      "How many bikes are in the window?"
+    ]
+  },
+  {
+    "id": 5,
+    "scene": "I packed two sweaters, a tennis ball, 3 shirts, four golf balls and two jackets for the trip.",
+    "questions": [
+      "How many balls did you pack?",
+      "How many items of clothing did you pack?"
+    ]
+  },
+  {
+    "id": 6,
+    "scene": "At the bakery I bought a blueberry muffin, 2 oatmeal cookies, three bran muffins and six chocolate chip cookies.",
+    "questions": [
+      "How many muffins did you buy?",
+      "How many cookies did you buy?"
+    ]
+  },
+  {
+    "id": 7,
+    "scene": "The janitor left two hammers, a brass padlock, 4 wrenches, three steel padlocks, a screwdriver and two combination padlocks in the shed.",
+    "questions": [
+      "How many tools did the janitor leave?",
+      "How many padlocks were left in the shed?"
+    ]
+  },
+  {
+    "id": 8,
+    "scene": "My picnic basket has six oranges, 3 paper cups, two apples, four plastic cups, a banana, two metal cups and three peaches.",
+    "questions": [
+      "How many cups are in the basket?",
+      "How many pieces of fruit are in there?"
+    ]
+  },
+  {
+    "id": 9,
+    "scene": "The music room contains a piano, three wooden chairs, two guitars, 5 folding chairs and four violins.",
+    "questions": [
+      "How many chairs are there?",
+      "How many instruments are in the room?"
+    ]
+  },
+  {
+    "id": 10,
+    "scene": "I put two toy cars, four square blocks, a toy truck, 3 round blocks, two toy buses and six triangular blocks in the playpen.",
+    "questions": [
+      "How many toy vehicles did you put in the playpen?",
+      "How many blocks did you put in?"
+    ]
+  },
+  {
+    "id": 11,
+    "scene": "The florist delivered a glass vase, six roses, 2 ceramic vases and five tulips.",
+    "questions": [
+      "How many flowers arrived?",
+      "How many vases did the florist deliver?"
+    ]
+  },
+  {
+    "id": 12,
+    "scene": "We set out 4 bath towels, two bars of lavender soap, three hand towels, a bar of lemon soap, five beach towels and two bars of mint soap.",
+    "questions": [
+      "How many towels did we set out?",
+      "How many bars of soap did we set out?"
+    ]
+  },
+  {
+    "id": 13,
+    "scene": "I know the blue box doesn't have six pencils and the red one doesn't have four.",
+    "questions": [
+      "How many pencils are in the blue box?"
+    ]
+  },
+  {
+    "id": 14,
+    "scene": "Raj guessed there were 5 forks and two spoons in the drawer, but he never checked.",
+    "questions": [
+      "How many pieces of cutlery are actually in the drawer?"
+    ]
+  },
+  {
+    "id": 15,
+    "scene": "I packed three shirts, a sweater and two jackets. Maya packed her own bag.",
+    "questions": [
+      "How many shirts did Maya pack?"
+    ]
+  },
+  {
+    "id": 16,
+    "scene": "There are two oak chairs and three stools on the porch.",
+    "questions": [
+      "How many windows does the house have?"
+    ]
+  },
+  {
+    "id": 17,
+    "scene": "I put two notebooks in the brown bag and five in the green bag.",
+    "questions": [
+      "How many notebooks did you put in that bag?"
+    ]
+  },
+  {
+    "id": 18,
+    "scene": "If the camp had eight tents and 4 cabins, we could take everyone.",
+    "questions": [
+      "How many tents does the camp have now?"
+    ]
+  },
+  {
+    "id": 19,
+    "scene": "I bought two boxes of markers and three loose markers.",
+    "questions": [
+      "How many markers did you buy altogether?"
+    ]
+  },
+  {
+    "id": 20,
+    "scene": "We started with six white mugs and 3 blue ones, then gave a few away.",
+    "questions": [
+      "How many mugs did we keep?"
+    ]
+  },
+  {
+    "id": 21,
+    "scene": "For lunch I washed seven apples and four pears.",
+    "questions": [
+      "How many of the apples were green?"
+    ]
+  },
+  {
+    "id": 22,
+    "scene": "A ticket costs five dollars for an adult and 2 dollars for a child.",
+    "questions": [
+      "How many tickets did we sell?"
+    ]
+  },
+  {
+    "id": 23,
+    "scene": "There are ten marbles in the jar, some red and the rest blue.",
+    "questions": [
+      "How many blue marbles are there?"
+    ]
+  },
+  {
+    "id": 24,
+    "scene": "The order slip says two picture frames and 4 mirrors, but the delivery is missing something.",
+    "questions": [
+      "How many mirrors arrived?"
+    ]
+  }
+]

@@ -115,9 +115,11 @@ public replies for the selected fits fell from 1.23 to 0.91 ms median.
 **PARTIAL — bind amounts across messages.** The [opening audit](adr/0130-inventory-coverage.md)
 found no unanimous parse on twenty older questions. [New contexts](adr/0132-inventory-context.md)
 gave two supported numbers on 32 fresh questions and none over two
-turns. Test learned article roles and an explicit link to the previous
-utterance against a symbolic reader. Check wrong sources and missing
-paths. Keep supplied addresses and task routing out of the comparison.
+turns. [One preceding message](adr/0133-source-counts.md) recovered
+17 numbers and got six of 24 on another writer. Three had full
+evidence. Test compositional noun phrases, query intent and scope
+before admitting a total. Keep supplied addresses and task routing
+out of the comparison.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a

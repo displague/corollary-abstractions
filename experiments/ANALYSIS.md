@@ -1,5 +1,14 @@
 # v0.29 in development
 
+[One preceding message](../docs/adr/0133-source-counts.md)
+recovered 17/32 earlier answers. On 24 new two-turn questions
+selected got six right, three wrong and 15 unscored, with three
+fully supported. Symbolic got nine right but answered six of
+twelve unsupported controls against three. Counting clear numerical
+claims before Boolean endings gave Qwen two right and 22 wrong.
+Selected scored 223/1,250 public language problems with 99
+additional wrong numbers over default. No promotion.
+
 [Counting in context](../docs/adr/0132-inventory-context.md)
 gave 2/32 supported numbers, three wrong and 27 unscored
 against six reviewed right and 26 wrong for shared Qwen.
