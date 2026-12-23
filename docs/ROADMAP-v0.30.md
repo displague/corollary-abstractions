@@ -310,3 +310,9 @@ fresh conversation successes before extending the claim.
 recovered two opened pairs, 3/19 fresh parallel answers and
 0/16 unrestricted. Keep the failed source dispute and the
 unanswered corrections in the next live comparison.
+
+
+**Adapter decisions integrated.** [Direct and hosted clients](adr/0193-session-adapters.md)
+kept all 325 earlier outcomes across 51 sessions. The next
+language test must follow the disputed source through clarification
+and on to the other owner. Recheck every answered pair.

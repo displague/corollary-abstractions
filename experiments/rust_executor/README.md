@@ -1,8 +1,10 @@
 # Local Rust executor
 
-The dependency-free library takes an explicit operation, validated
-literal values and an already classified turn. The caller owns
-reference resolution, role selection and authority to assert a fact.
+The dependency-free library includes [ordinary clients](#ordinary-clients)
+for a bounded dialogue from raw user turns. The original arithmetic
+interface takes an explicit operation, validated literal values and an
+already classified turn. Its caller owns reference resolution, role
+selection and authority to assert a fact.
 The separate `reader` executable loads three exported models and a
 shared vocabulary for a single arithmetic proposal. It is a research
 comparison with no access to chat history or saved facts.
@@ -287,3 +289,27 @@ returns a source index and exact Unicode edit distance. These are
 independent library calls, with no authority to update a session.
 Run the full locked Cargo test command without test filters to
 include the new controls.
+
+## Ordinary clients
+
+The live Rust [session](src/session.rs) accepts raw user turns.
+Use [the local build and qualification steps](../../docs/adr/0190-live-session.md#replay-and-rollback)
+from the repository root. Give the direct `ordinary` binary one
+line per message. For the normal interactive prompt run `python chat.py`.
+The server advertises `corollary/ordinary` when qualified.
+
+Embed `corollary_executor::v1::adapters::Client` in another host
+that already has the pinned resources and predicates. The session
+needs no HTTP service, Torch, Ollama or Python. The corpus and
+lexicon still need to be installed. For each `turn(text)` inspect
+`reply()`. Use `http_extension()` for the ordinary profile and
+`prompt()` to select the interactive display. Only `Prompt::Legacy`
+can send an ordinary request to historical skills. `ResetBoth`
+also clears historical conversation state. A failed turn returns
+an error without changing either decision. A limit error needs
+an explicit reset. The ordinary HTTP profile always displays the
+native text. Python still handles the terminal and the historical
+HTTP server, including input validation and prefix replay.
+
+[Coverage and limitations](../../docs/adr/0192-quantity-references.md)
+apply to this operation. See [adapter verification](../../docs/adr/0193-session-adapters.md).

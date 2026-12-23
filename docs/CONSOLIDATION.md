@@ -193,3 +193,16 @@ enabled corpus tests 1.33 s including the control, five native
 checks passed, 388 focused Python tests passed in 170.609 s.
 Same support matrix. New numerical coverage 3/35, no numerical
 regression on the previous 244 turns. No full-gate credit.
+
+
+The [adapter migration](adr/0193-session-adapters.md) at `8b7e589`
+reduced Python runtime by 19 lines, added seven transport test
+lines and reduced the total by twelve. Census 3.687 s. Runtime
+205 / 65,385, other research 577 / 87,139, tests 461 / 97,242,
+tooling 163 / 88,880, archive-only zero. Total 1,406 / 338,646,
+still up 718 from `51175a9`. Rust 78 / 21,909. Static CLI reach
+152 / 28,976, HTTP 63 / 40,776, evaluation 402 / 66,446.
+All 325 direct decisions preserved. Rendered costs were similar
+and peak working set increased about 2 MB. The prompt and HTTP
+still require Python. Keep the seven added lines in the independent
+transport double until the HTTP host moves. No automatic retirement.

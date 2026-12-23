@@ -27,8 +27,11 @@ reached both HTTP paths and the prompt, with four recovered numbers
 on opened histories and zero of 33 fresh. [Quantity evidence](adr/0192-quantity-references.md)
 added one correct owner switch, with 3/35 new numbers overall,
 no unrestricted successes and two missed disputes. Protect
-refusals and move adapter decisions into the library. Python
-still hosts the transports.
+refusals. [Rust now owns the prompt decision and API extension](adr/0193-session-adapters.md).
+Python still hosts the transports. Next keep competing evidence
+about the same container through a correction, including the
+unsolved Lina dispute. Check the following owner and amount and
+the explanation across the same live clients.
 
 The shared Rust kernel and adjudicator come first. Use
 [the lesson study](adr/0166-lesson-use.md) as the first workload.

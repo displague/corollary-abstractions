@@ -89,7 +89,9 @@ wire schema. The ordinary profile uses `corollary.chat/2` because conditional
 answers can reach this wire. The capabilities alphabet is unchanged and
 `corollary.capabilities/2` remains valid. Both POST routes replay raw user turns
 through `ordinary_native.Session.reply`, check assistant claims and use the
-same prefix cache. The adapter passes through the native text and carries the
+same prefix cache. The [Rust adapter](adr/0193-session-adapters.md) generates
+the extension. The host validates the ordinary wire contract, adds existing
+session and ignored-input metadata, passes through native text and carries the
 native kind and complete evidence record in `x_corollary.reasoning` as
 `{kind, evidence}`. This record is diagnostic evidence, and `receipt` is
 empty until the profile exposes independently recheckable certificates.

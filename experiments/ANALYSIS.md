@@ -8291,3 +8291,10 @@ and batch conversions. No win, no new fit and no retirement.
 and got neither fresh dispute. [All 325 turns](live_session/references.json)
 matched on both HTTP paths. Only 187 visibly matched on the CLI.
 Zero of sixteen fresh unrestricted numbers reached the user.
+
+
+The [Rust adapter replay](../docs/adr/0193-session-adapters.md)
+kept 51 actual CLI histories and 650 HTTP texts and extensions
+unchanged. No new language score. The warm renderer took about
+30 ms per 325 turns on both implementations. The bridge alone
+got slower and memory rose. Shared decisions are the benefit.

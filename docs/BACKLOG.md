@@ -6424,3 +6424,9 @@ The native adapters still require Python and a local qualification.
   now answers both owners. The following dispute about which
   container Lina received still fails. Preserve both reports and
   distinguish confirming a source from introducing another one.
+
+
+- **PARTIAL — move the prompt and ordinary HTTP policy.** [ADR 0193](adr/0193-session-adapters.md)
+  transferred the action and extension into Rust. Python owns
+  process startup, input, the historical engines and HTTP. Test
+  independent host parity and reduce startup before retiring a host.
