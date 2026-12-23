@@ -1,0 +1,282 @@
+[
+  {
+    "text": "Brenka mentioned that Orenvi dances and Noriel sings. For their costumes, the dancer ordered 11 packs of sequins and the singer ordered 15 packs.",
+    "source": "packs",
+    "output": "costumes"
+  },
+  {
+    "text": "On weekends, Tavren camps and Omlis hikes. Kavri says the hiker packed 5 tins of tuna and the camper packed 13 tins for their sandwiches.",
+    "source": "tins",
+    "output": "sandwiches"
+  },
+  {
+    "text": "Jarvi and Pelra asked Nevron to price bamboo for the rafts. The quotes covered 7 bundles and 9 bundles. No orders were placed.",
+    "source": "bundles",
+    "output": "rafts"
+  },
+  {
+    "text": "Velri and Marnel picked up supplies for the pies. Osven says Velri got 18 bags of apples and Marnel got 9 bags.",
+    "source": "bags",
+    "output": "pies"
+  },
+  {
+    "text": "On weekends, Tavren hikes and Omlis camps. Kavri says the hiker packed 5 tins of tuna and the camper packed 13 tins for their sandwiches.",
+    "source": "tins",
+    "output": "sandwiches"
+  },
+  {
+    "text": "Nirel saw Dorvi and Penrik at the mill getting flour for the loaves. Penrik bought 14 sacks while Dorvi bought 6 sacks.",
+    "source": "sacks",
+    "output": "loaves"
+  },
+  {
+    "text": "Jelra is the calligrapher and Kelvi is the designer. Rasven counted 36 sheets of card for the calligrapher and 54 sheets for the designer to make invitations.",
+    "source": "sheets",
+    "output": "invitations"
+  },
+  {
+    "text": "According to Vesrik, Silven weaves and Yalra knits. The weaver bought 25 skeins of wool for the scarves while the knitter bought 19 skeins.",
+    "source": "skeins",
+    "output": "scarves"
+  },
+  {
+    "text": "For the benches, Telsin works as a builder and Fenra as a carpenter. Kalven confirmed the builder received 4 pallets of lumber and the carpenter received 7 pallets.",
+    "source": "pallets",
+    "output": "benches"
+  },
+  {
+    "text": "Larevi and Tovris are baking cookies. Mavlen found receipts for 21 bags and 14 bags of flour but couldn't tell who bought which.",
+    "source": "bags",
+    "output": "cookies"
+  },
+  {
+    "text": "When Lomra and Gavik ordered wood for the shelves, Selwen recorded 8 bundles for Lomra and 15 bundles for Gavik.",
+    "source": "bundles",
+    "output": "shelves"
+  },
+  {
+    "text": "Merka introduced Solvi as the caterer and Ulvren as the chef. The chef bought 10 cases of eggs and the caterer bought 8 cases for the cakes.",
+    "source": "cases",
+    "output": "cakes"
+  },
+  {
+    "text": "Ravli paints and Dovran sculpts at the studio. Melva says the sculptor got 13 tubes of paint and the painter got 22 tubes for the murals.",
+    "source": "tubes",
+    "output": "murals"
+  },
+  {
+    "text": "Zevlin, our waiter, told Lenro that Marvi is the bartender tonight. The waiter has 27 bottles of juice and the bartender has 39 bottles for mocktails.",
+    "source": "bottles",
+    "output": "mocktails"
+  },
+  {
+    "text": "Harven referees and Lysri coaches at the club. Jemri saw the coach take 6 stacks of paper and the referee take 3 stacks for the posters.",
+    "source": "stacks",
+    "output": "posters"
+  },
+  {
+    "text": "Renvis and Belsin are making smoothies at the fair. Zorli watched Belsin collect 12 crates of peaches and Renvis collect 7 crates.",
+    "source": "crates",
+    "output": "smoothies"
+  },
+  {
+    "text": "Firlis checked in with our guide Nolven and our ranger Dalvi. The guide got 11 pouches of nuts for the snacks and the ranger got 8 pouches.",
+    "source": "pouches",
+    "output": "snacks"
+  },
+  {
+    "text": "Brenka mentioned that Orenvi sings and Noriel dances. For their costumes, the dancer ordered 11 packs of sequins and the singer ordered 15 packs.",
+    "source": "packs",
+    "output": "costumes"
+  },
+  {
+    "text": "Emrin asked Palven to check the string order with Nivra. For the kites, Nivra received 19 spools and Emrin received 23 spools.",
+    "source": "spools",
+    "output": "kites"
+  },
+  {
+    "text": "Vesla met Emlar, the gardener, and Orlin, the florist. The florist took 6 buckets of ivy for the wreaths and the gardener took 9 buckets.",
+    "source": "buckets",
+    "output": "wreaths"
+  },
+  {
+    "text": "Zevlin, our bartender, told Lenro that Marvi is the waiter tonight. The waiter has 27 bottles of juice and the bartender has 39 bottles for mocktails.",
+    "source": "bottles",
+    "output": "mocktails"
+  },
+  {
+    "text": "Vorli fishes and Jorven sails. Nilsa remembers the fisher ordered either 8 reels or 11 reels of twine for the nets but isn't sure which.",
+    "source": "reels",
+    "output": "nets"
+  },
+  {
+    "text": "Verlan is a tailor by trade and Nelmor is a decorator. For the curtains, the decorator ordered 5 bolts of linen and the tailor ordered 3 bolts, says Cevri.",
+    "source": "bolts",
+    "output": "curtains"
+  },
+  {
+    "text": "Zilven works here as a weaver alongside Torvi, our potter. Relmas saw the weaver collect 17 coils of wire and the potter collect 13 coils for the baskets.",
+    "source": "coils",
+    "output": "baskets"
+  },
+  {
+    "text": "Zilven works here as a potter alongside Torvi, our weaver. Relmas saw the weaver collect 17 coils of wire and the potter collect 13 coils for the baskets.",
+    "source": "coils",
+    "output": "baskets"
+  },
+  {
+    "text": "Merka introduced Solvi as the chef and Ulvren as the caterer. The chef bought 10 cases of eggs and the caterer bought 8 cases for the cakes.",
+    "source": "cases",
+    "output": "cakes"
+  },
+  {
+    "text": "Alveth and Sovren are arranging bouquets today. Sovren took 5 trays of roses and Alveth took 8 trays, according to Kirli.",
+    "source": "trays",
+    "output": "bouquets"
+  },
+  {
+    "text": "Rilma trains horses and Telvi rides them. Orsen says the rider picked up 7 jars of molasses and the trainer got 10 jars for the treats.",
+    "source": "jars",
+    "output": "treats"
+  },
+  {
+    "text": "Nirel saw Dorvi and Penrik at the mill getting flour for the loaves. Dorvi bought 14 sacks while Penrik bought 6 sacks.",
+    "source": "sacks",
+    "output": "loaves"
+  },
+  {
+    "text": "Tarvi told Kelsin about making bracelets with Odmir. The bead shop sent Odmir 24 boxes and Tarvi 17 boxes.",
+    "source": "boxes",
+    "output": "bracelets"
+  },
+  {
+    "text": "Rilven asked Alvri, the tailor, and Vilren, the cook, about the aprons. Was it 4 rolls of fabric for the tailor or 6 rolls?",
+    "source": "rolls",
+    "output": "aprons"
+  },
+  {
+    "text": "Firlis checked in with our ranger Nolven and our guide Dalvi. The guide got 11 pouches of nuts for the snacks and the ranger got 8 pouches.",
+    "source": "pouches",
+    "output": "snacks"
+  },
+  {
+    "text": "Lunor checked the canvas order for Javren and Felisra. For the banners, Felisra has 7 rolls and Javren has 12 rolls.",
+    "source": "rolls",
+    "output": "banners"
+  },
+  {
+    "text": "Ravli sculpts and Dovran paints at the studio. Melva says the sculptor got 13 tubes of paint and the painter got 22 tubes for the murals.",
+    "source": "tubes",
+    "output": "murals"
+  },
+  {
+    "text": "When Lomra and Gavik ordered wood for the shelves, Selwen recorded 8 bundles for Gavik and 15 bundles for Lomra.",
+    "source": "bundles",
+    "output": "shelves"
+  },
+  {
+    "text": "Rilma rides horses and Telvi trains them. Orsen says the rider picked up 7 jars of molasses and the trainer got 10 jars for the treats.",
+    "source": "jars",
+    "output": "treats"
+  },
+  {
+    "text": "Selvi designs and Tirven prints. Lerra saw 18 packs of paper and 24 packs on the table for the maps. Neither worker claimed them.",
+    "source": "packs",
+    "output": "maps"
+  },
+  {
+    "text": "Jelra is the designer and Kelvi is the calligrapher. Rasven counted 36 sheets of card for the calligrapher and 54 sheets for the designer to make invitations.",
+    "source": "sheets",
+    "output": "invitations"
+  },
+  {
+    "text": "Emrin asked Palven to check the string order with Nivra. For the kites, Emrin received 19 spools and Nivra received 23 spools.",
+    "source": "spools",
+    "output": "kites"
+  },
+  {
+    "text": "For the benches, Telsin works as a carpenter and Fenra as a builder. Kalven confirmed the builder received 4 pallets of lumber and the carpenter received 7 pallets.",
+    "source": "pallets",
+    "output": "benches"
+  },
+  {
+    "text": "According to Vesrik, Silven knits and Yalra weaves. The weaver bought 25 skeins of wool for the scarves while the knitter bought 19 skeins.",
+    "source": "skeins",
+    "output": "scarves"
+  },
+  {
+    "text": "Lunor checked the canvas order for Javren and Felisra. For the banners, Javren has 7 rolls and Felisra has 12 rolls.",
+    "source": "rolls",
+    "output": "banners"
+  },
+  {
+    "text": "Renvis and Belsin are making smoothies at the fair. Zorli watched Renvis collect 12 crates of peaches and Belsin collect 7 crates.",
+    "source": "crates",
+    "output": "smoothies"
+  },
+  {
+    "text": "Harven coaches and Lysri referees at the club. Jemri saw the coach take 6 stacks of paper and the referee take 3 stacks for the posters.",
+    "source": "stacks",
+    "output": "posters"
+  },
+  {
+    "text": "Alveth and Sovren are arranging bouquets today. Alveth took 5 trays of roses and Sovren took 8 trays, according to Kirli.",
+    "source": "trays",
+    "output": "bouquets"
+  },
+  {
+    "text": "Milva says Orvi and Vasrel shared 12 jars of wax for the candles. Another 5 jars went back to the store unopened.",
+    "source": "jars",
+    "output": "candles"
+  },
+  {
+    "text": "Tarvi told Kelsin about making bracelets with Odmir. The bead shop sent Tarvi 24 boxes and Odmir 17 boxes.",
+    "source": "boxes",
+    "output": "bracelets"
+  },
+  {
+    "text": "At the inn, Wesrin cooks while Elmin bakes. Zilra says the baker got 8 cartons of milk for the puddings and the cook got 4 cartons.",
+    "source": "cartons",
+    "output": "puddings"
+  },
+  {
+    "text": "Nelvis, the baker, and Dalra, the chef, asked Emvar about the berries for the tarts. The invoices for 13 crates and 16 crates had no names.",
+    "source": "crates",
+    "output": "tarts"
+  },
+  {
+    "text": "Vesla met Emlar, the florist, and Orlin, the gardener. The florist took 6 buckets of ivy for the wreaths and the gardener took 9 buckets.",
+    "source": "buckets",
+    "output": "wreaths"
+  },
+  {
+    "text": "Velri and Marnel picked up supplies for the pies. Osven says Marnel got 18 bags of apples and Velri got 9 bags.",
+    "source": "bags",
+    "output": "pies"
+  },
+  {
+    "text": "Sovra says Valren edits and Ilven writes for the newsletter. The editor has 9 reams of paper and the writer has 12 reams for the booklets.",
+    "source": "reams",
+    "output": "booklets"
+  },
+  {
+    "text": "Sovra says Valren writes and Ilven edits for the newsletter. The editor has 9 reams of paper and the writer has 12 reams for the booklets.",
+    "source": "reams",
+    "output": "booklets"
+  },
+  {
+    "text": "Verlan is a decorator by trade and Nelmor is a tailor. For the curtains, the decorator ordered 5 bolts of linen and the tailor ordered 3 bolts, says Cevri.",
+    "source": "bolts",
+    "output": "curtains"
+  },
+  {
+    "text": "Norvi watched Renva and Felvin pool 6 boxes of beads with 15 boxes for the necklaces. They never divided them up.",
+    "source": "boxes",
+    "output": "necklaces"
+  },
+  {
+    "text": "At the inn, Wesrin bakes while Elmin cooks. Zilra says the baker got 8 cartons of milk for the puddings and the cook got 4 cartons.",
+    "source": "cartons",
+    "output": "puddings"
+  }
+]

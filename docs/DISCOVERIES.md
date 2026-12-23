@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A person noun can still point to a witness
+
+The [role lookup](../experiments/REPEATED-ACTIONS.md)
+preserved both readings of a director and a designer that
+the small reader collapsed. On a second writer all 56
+filtered decisions were identical with a simple spelling
+comparison. Both gave eight shares to observers. Restricting
+what can name a person helped more consistently than changing
+how related spellings were found.
+
 ## December 23, 2026 UTC — A quiet answer can hide a wrong assignment
 
 On [72 fresh histories](../experiments/PEOPLE.md) the new

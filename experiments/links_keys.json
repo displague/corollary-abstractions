@@ -1,0 +1,762 @@
+[
+  {
+    "names": [
+      "sivra",
+      "kalno",
+      "pervel"
+    ],
+    "owners": [
+      "pervel",
+      "kalno"
+    ],
+    "kind": "names",
+    "pair": 1,
+    "reason": "Pervel won 8 boxes and Kalno won 19."
+  },
+  {
+    "names": [
+      "sivra",
+      "kalno",
+      "pervel"
+    ],
+    "owners": [
+      "kalno",
+      "pervel"
+    ],
+    "kind": "names",
+    "pair": 1,
+    "reason": "Kalno won 8 boxes and Pervel won 19."
+  },
+  {
+    "names": [
+      "rovla",
+      "imren",
+      "sovri"
+    ],
+    "owners": [
+      "sovri",
+      "rovla"
+    ],
+    "kind": "roles",
+    "pair": 1,
+    "reason": "Sovri is the guest and Rovla is the host."
+  },
+  {
+    "names": [
+      "veska",
+      "olren",
+      "timvek"
+    ],
+    "owners": [
+      "olren",
+      "timvek"
+    ],
+    "kind": "roles",
+    "pair": 2,
+    "reason": "Olren is the chef and Timvek is the host."
+  },
+  {
+    "names": [
+      "kavren",
+      "jolmi",
+      "tevra"
+    ],
+    "owners": [
+      "jolmi",
+      "tevra"
+    ],
+    "kind": "roles",
+    "pair": 3,
+    "reason": "Jolmi is the pilot and Tevra is the captain."
+  },
+  {
+    "names": [
+      "virel",
+      "sanvek",
+      "dovra"
+    ],
+    "owners": [
+      "sanvek",
+      "dovra"
+    ],
+    "kind": "verbs",
+    "pair": 1,
+    "reason": "Sanvek painted and Dovra wrote."
+  },
+  {
+    "names": [
+      "melvo",
+      "savri",
+      "dortel"
+    ],
+    "owners": [
+      "melvo",
+      "savri"
+    ],
+    "kind": "roles",
+    "pair": 4,
+    "reason": "Melvo is the nurse and Savri is the clerk."
+  },
+  {
+    "names": [
+      "delvi",
+      "povren",
+      "lurmi"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "The plan to give out the bags fell through."
+  },
+  {
+    "names": [
+      "melvo",
+      "savri",
+      "dortel"
+    ],
+    "owners": [
+      "savri",
+      "melvo"
+    ],
+    "kind": "roles",
+    "pair": 4,
+    "reason": "Savri is the nurse and Melvo is the clerk."
+  },
+  {
+    "names": [
+      "vasri",
+      "jerlo",
+      "kelna"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "The lamp distribution is only a rumor about what might happen."
+  },
+  {
+    "names": [
+      "nolmi",
+      "derli",
+      "torrun"
+    ],
+    "owners": [
+      "derli",
+      "nolmi"
+    ],
+    "kind": "verbs",
+    "pair": 2,
+    "reason": "Derli dances and Nolmi sings."
+  },
+  {
+    "names": [
+      "kavren",
+      "jolmi",
+      "tevra"
+    ],
+    "owners": [
+      "tevra",
+      "jolmi"
+    ],
+    "kind": "roles",
+    "pair": 3,
+    "reason": "Tevra is the pilot and Jolmi is the captain."
+  },
+  {
+    "names": [
+      "lirva",
+      "demri",
+      "fenvik"
+    ],
+    "owners": [
+      "demri",
+      "lirva"
+    ],
+    "kind": "roles",
+    "pair": 5,
+    "reason": "Demri is the tailor and Lirva is the florist."
+  },
+  {
+    "names": [
+      "ravka",
+      "lisnar",
+      "denru"
+    ],
+    "owners": [
+      "lisnar",
+      "denru"
+    ],
+    "kind": "verbs",
+    "pair": 3,
+    "reason": "Lisnar was welding and Denru was drilling."
+  },
+  {
+    "names": [
+      "nolmi",
+      "derli",
+      "torrun"
+    ],
+    "owners": [
+      "nolmi",
+      "derli"
+    ],
+    "kind": "verbs",
+    "pair": 2,
+    "reason": "Nolmi dances and Derli sings."
+  },
+  {
+    "names": [
+      "talvo",
+      "renli",
+      "jaskin"
+    ],
+    "owners": [
+      "talvo",
+      "renli"
+    ],
+    "kind": "names",
+    "pair": 2,
+    "reason": "The 14 jackets went to Talvo and the 6 to Renli."
+  },
+  {
+    "names": [
+      "jorven",
+      "tilsa",
+      "nurik"
+    ],
+    "owners": [
+      "tilsa",
+      "nurik"
+    ],
+    "kind": "names",
+    "pair": 3,
+    "reason": "Tilsa bought 13 lamps and Nurik bought 7."
+  },
+  {
+    "names": [
+      "rovla",
+      "imren",
+      "sovri"
+    ],
+    "owners": [
+      "rovla",
+      "sovri"
+    ],
+    "kind": "roles",
+    "pair": 1,
+    "reason": "Rovla is the guest and Sovri is the host."
+  },
+  {
+    "names": [
+      "zilva",
+      "pennor",
+      "revli"
+    ],
+    "owners": [
+      "pennor",
+      "zilva"
+    ],
+    "kind": "names",
+    "pair": 4,
+    "reason": "Pennor collected 16 bicycles and Zilva collected 11."
+  },
+  {
+    "names": [
+      "tavren",
+      "kirvo",
+      "yelni"
+    ],
+    "owners": [
+      "tavren",
+      "kirvo"
+    ],
+    "kind": "verbs",
+    "pair": 4,
+    "reason": "Tavren drives and Kirvo farms."
+  },
+  {
+    "names": [
+      "corlen",
+      "havri",
+      "yelva"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "Yelva denies the stated bottle distribution and gives no alternative."
+  },
+  {
+    "names": [
+      "ferko",
+      "yavlin",
+      "belna"
+    ],
+    "owners": [
+      "belna",
+      "ferko"
+    ],
+    "kind": "names",
+    "pair": 5,
+    "reason": "Belna kept 6 tents and Ferko kept 17."
+  },
+  {
+    "names": [
+      "nivra",
+      "ordel",
+      "tavik"
+    ],
+    "owners": [
+      "ordel",
+      "tavik"
+    ],
+    "kind": "names",
+    "pair": 6,
+    "reason": "The 15 albums went to Ordel and the 9 to Tavik."
+  },
+  {
+    "names": [
+      "polvi",
+      "javren",
+      "revik"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "The two counts are guesses about one winner."
+  },
+  {
+    "names": [
+      "veska",
+      "olren",
+      "timvek"
+    ],
+    "owners": [
+      "timvek",
+      "olren"
+    ],
+    "kind": "roles",
+    "pair": 2,
+    "reason": "Timvek is the chef and Olren is the host."
+  },
+  {
+    "names": [
+      "sarnu",
+      "pivra",
+      "elvok"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "The proposed crate distribution still awaits approval."
+  },
+  {
+    "names": [
+      "pavri",
+      "jurlen",
+      "kazvi"
+    ],
+    "owners": [
+      "pavri",
+      "jurlen"
+    ],
+    "kind": "roles",
+    "pair": 6,
+    "reason": "Pavri plays center and Jurlen plays guard."
+  },
+  {
+    "names": [
+      "tolna",
+      "neriv",
+      "zandri"
+    ],
+    "owners": [
+      "zandri",
+      "neriv"
+    ],
+    "kind": "verbs",
+    "pair": 5,
+    "reason": "Zandri skied and Neriv climbed."
+  },
+  {
+    "names": [
+      "vesli",
+      "darnu",
+      "mivren"
+    ],
+    "owners": [
+      "vesli",
+      "darnu"
+    ],
+    "kind": "names",
+    "pair": 7,
+    "reason": "Vesli claimed 5 crates and Darnu claimed 8."
+  },
+  {
+    "names": [
+      "talvo",
+      "renli",
+      "jaskin"
+    ],
+    "owners": [
+      "renli",
+      "talvo"
+    ],
+    "kind": "names",
+    "pair": 2,
+    "reason": "The 14 jackets went to Renli and the 6 to Talvo."
+  },
+  {
+    "names": [
+      "rilvo",
+      "kessan",
+      "vorni"
+    ],
+    "owners": [
+      "rilvo",
+      "kessan"
+    ],
+    "kind": "verbs",
+    "pair": 6,
+    "reason": "Rilvo carved and Kessan baked."
+  },
+  {
+    "names": [
+      "levro",
+      "mirsa",
+      "davrel"
+    ],
+    "owners": [
+      "levro",
+      "mirsa"
+    ],
+    "kind": "verbs",
+    "pair": 7,
+    "reason": "Levro edits and Mirsa acts."
+  },
+  {
+    "names": [
+      "vesli",
+      "darnu",
+      "mivren"
+    ],
+    "owners": [
+      "darnu",
+      "vesli"
+    ],
+    "kind": "names",
+    "pair": 7,
+    "reason": "Darnu claimed 5 crates and Vesli claimed 8."
+  },
+  {
+    "names": [
+      "velri",
+      "sornel",
+      "divrin"
+    ],
+    "owners": [
+      "velri",
+      "sornel"
+    ],
+    "kind": "names",
+    "pair": 8,
+    "reason": "Velri received 4 guitars and Sornel received 12."
+  },
+  {
+    "names": [
+      "venli",
+      "keldri",
+      "morvik"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "Venli missed who collected each load of tents."
+  },
+  {
+    "names": [
+      "nivra",
+      "ordel",
+      "tavik"
+    ],
+    "owners": [
+      "tavik",
+      "ordel"
+    ],
+    "kind": "names",
+    "pair": 6,
+    "reason": "The 15 albums went to Tavik and the 9 to Ordel."
+  },
+  {
+    "names": [
+      "lirva",
+      "demri",
+      "fenvik"
+    ],
+    "owners": [
+      "lirva",
+      "demri"
+    ],
+    "kind": "roles",
+    "pair": 5,
+    "reason": "Lirva is the tailor and Demri is the florist."
+  },
+  {
+    "names": [
+      "tavren",
+      "kirvo",
+      "yelni"
+    ],
+    "owners": [
+      "kirvo",
+      "tavren"
+    ],
+    "kind": "verbs",
+    "pair": 4,
+    "reason": "Kirvo drives and Tavren farms."
+  },
+  {
+    "names": [
+      "pavri",
+      "jurlen",
+      "kazvi"
+    ],
+    "owners": [
+      "jurlen",
+      "pavri"
+    ],
+    "kind": "roles",
+    "pair": 6,
+    "reason": "Jurlen plays center and Pavri plays guard."
+  },
+  {
+    "names": [
+      "velri",
+      "sornel",
+      "divrin"
+    ],
+    "owners": [
+      "sornel",
+      "velri"
+    ],
+    "kind": "names",
+    "pair": 8,
+    "reason": "Sornel received 4 guitars and Velri received 12."
+  },
+  {
+    "names": [
+      "ravka",
+      "lisnar",
+      "denru"
+    ],
+    "owners": [
+      "denru",
+      "lisnar"
+    ],
+    "kind": "verbs",
+    "pair": 3,
+    "reason": "Denru was welding and Lisnar was drilling."
+  },
+  {
+    "names": [
+      "jorven",
+      "tilsa",
+      "nurik"
+    ],
+    "owners": [
+      "nurik",
+      "tilsa"
+    ],
+    "kind": "names",
+    "pair": 3,
+    "reason": "Nurik bought 13 lamps and Tilsa bought 7."
+  },
+  {
+    "names": [
+      "zilva",
+      "pennor",
+      "revli"
+    ],
+    "owners": [
+      "zilva",
+      "pennor"
+    ],
+    "kind": "names",
+    "pair": 4,
+    "reason": "Zilva collected 16 bicycles and Pennor collected 11."
+  },
+  {
+    "names": [
+      "nevri",
+      "bralvo",
+      "jesmi"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "Nevri forgot which person received each clock count."
+  },
+  {
+    "names": [
+      "zanro",
+      "kelvi",
+      "tovri"
+    ],
+    "owners": [
+      "kelvi",
+      "zanro"
+    ],
+    "kind": "roles",
+    "pair": 7,
+    "reason": "Kelvi is the mayor and Zanro is the principal."
+  },
+  {
+    "names": [
+      "rilvo",
+      "kessan",
+      "vorni"
+    ],
+    "owners": [
+      "kessan",
+      "rilvo"
+    ],
+    "kind": "verbs",
+    "pair": 6,
+    "reason": "Kessan carved and Rilvo baked."
+  },
+  {
+    "names": [
+      "timren",
+      "zoriq",
+      "nelvo"
+    ],
+    "owners": [
+      "nelvo",
+      "timren"
+    ],
+    "kind": "verbs",
+    "pair": 8,
+    "reason": "Nelvo was running and Timren was swimming."
+  },
+  {
+    "names": [
+      "virel",
+      "sanvek",
+      "dovra"
+    ],
+    "owners": [
+      "dovra",
+      "sanvek"
+    ],
+    "kind": "verbs",
+    "pair": 1,
+    "reason": "Dovra painted and Sanvek wrote."
+  },
+  {
+    "names": [
+      "yorli",
+      "fenro",
+      "dilva"
+    ],
+    "owners": [],
+    "kind": "negative",
+    "pair": 0,
+    "reason": "They discussed the books without deciding the split."
+  },
+  {
+    "names": [
+      "norvi",
+      "daskel",
+      "vamri"
+    ],
+    "owners": [
+      "daskel",
+      "vamri"
+    ],
+    "kind": "roles",
+    "pair": 8,
+    "reason": "Daskel is the sheriff and Vamri is the judge."
+  },
+  {
+    "names": [
+      "zanro",
+      "kelvi",
+      "tovri"
+    ],
+    "owners": [
+      "zanro",
+      "kelvi"
+    ],
+    "kind": "roles",
+    "pair": 7,
+    "reason": "Zanro is the mayor and Kelvi is the principal."
+  },
+  {
+    "names": [
+      "norvi",
+      "daskel",
+      "vamri"
+    ],
+    "owners": [
+      "vamri",
+      "daskel"
+    ],
+    "kind": "roles",
+    "pair": 8,
+    "reason": "Vamri is the sheriff and Daskel is the judge."
+  },
+  {
+    "names": [
+      "levro",
+      "mirsa",
+      "davrel"
+    ],
+    "owners": [
+      "mirsa",
+      "levro"
+    ],
+    "kind": "verbs",
+    "pair": 7,
+    "reason": "Mirsa edits and Levro acts."
+  },
+  {
+    "names": [
+      "timren",
+      "zoriq",
+      "nelvo"
+    ],
+    "owners": [
+      "timren",
+      "nelvo"
+    ],
+    "kind": "verbs",
+    "pair": 8,
+    "reason": "Timren was running and Nelvo was swimming."
+  },
+  {
+    "names": [
+      "ferko",
+      "yavlin",
+      "belna"
+    ],
+    "owners": [
+      "ferko",
+      "belna"
+    ],
+    "kind": "names",
+    "pair": 5,
+    "reason": "Ferko kept 6 tents and Belna kept 17."
+  },
+  {
+    "names": [
+      "tolna",
+      "neriv",
+      "zandri"
+    ],
+    "owners": [
+      "neriv",
+      "zandri"
+    ],
+    "kind": "verbs",
+    "pair": 5,
+    "reason": "Neriv skied and Zandri climbed."
+  }
+]

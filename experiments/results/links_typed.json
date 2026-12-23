@@ -1,0 +1,7576 @@
+{
+  "earlier": {
+    "case": [
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "99c98c0734dcb60003b8c486a6b730edd436e107e805323be8f444a23283f742"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b383b26d6680ab82a497690a7706f35a073acb506ee1ae9bef21fca1cfb70fe8"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "00e6937a8c5a8612c087b7bbcef06e9f01fe85954fd7de0e64be793e19a95a5d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b383b26d6680ab82a497690a7706f35a073acb506ee1ae9bef21fca1cfb70fe8"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "2b484856fd7a7a59ff03fbb470281bed941465bd38c9861b02f57d808366972f"
+      },
+      {
+        "links": [
+          "named:melvi",
+          "named:zerra"
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "allocate",
+        "representation": "f7a6b1e310e3402c81c398fccfc6f4c5ef62b8a0111fb0a07b0bf44e4409e18f"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "pass",
+        "representation": "3ebb360734a7c71601cfa6c104fb48ad497aebf57400e8dea1739fe3eb8a7411"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "a122f547700ab3079d4e2fa81aacd858934fd3cf172a83631942326f95dea57f"
+      },
+      {
+        "links": [
+          "ignore",
+          "assistant"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8278e1bbadcd1bda82ed2c240fa8af3a524e875ca3266e4df80c1a3fcf45844c"
+      },
+      {
+        "links": [
+          "ignore",
+          "user"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "838aa05388d7ce78ab7f8f3b872670dad7ca6d83c764c773af534809481416ce"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "157c0c2ef1ac09d750b7498a3374c135f263c3a009a6e47963d156bba164b093"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "eafe180318725e2959a0efbc098d4c84d37b392d10a6c0e07f2e1fd01106235c"
+      }
+    ],
+    "collapsed": [
+      {
+        "links": [
+          "named:oskin",
+          "named:vella"
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "allocate",
+        "representation": "6f1688a0bdd34fd8762faeba17612e3800eb18ffe143d77a9bd002c1cfc40f51"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8ef1c9fa4d2ac2e8cfee897cb7fff3208d2d333e1ee70cf18cbffd5f45e2575e"
+      },
+      {
+        "links": [
+          "named:oskin",
+          "named:vella"
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "allocate",
+        "representation": "4dd379f9a2b82a8327eac476562b6f70985a70974d2f0766403b8779df6ab093"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8ef1c9fa4d2ac2e8cfee897cb7fff3208d2d333e1ee70cf18cbffd5f45e2575e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "968d386a2a33d600aa932fee88ca832586488e7f051853d1eca5bd570136f762"
+      },
+      {
+        "links": [
+          "named:melvi",
+          "named:zerra"
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "allocate",
+        "representation": "bc6c7a7a3e0a1ffec964be13c81f3ac1311e29122a56723f71124518d70d91d4"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "ba7ff82a2eae27e6c500c6cbb9d2342052f0a72034cdf1301a239d6d471812ae"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1b1dc9b82988ac85cd44f69d5577071bd5c23cc633b46492c363ec40180d4b47"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "568117022a245b5ef0af4858cb80699ec402697124d8f0d209e750593873a39a"
+      },
+      {
+        "links": [
+          "ignore",
+          "user"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "29bb2d97355e4c5706a4009254826d9a71a6b2e300d68d70b7f274929a5edd54"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8b5d92f3d156fad4e188bc95ca067c46fbeb73ad285bd8838d2374751e1d10bd"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8b983fe2cde88880edf84b181209435a0038cb84aa0f99ab2518d2079f8d0712"
+      }
+    ],
+    "linked": [
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "0b569ea0a4b5332f3970f4d78e25c57956a664098f2e37f7c727ea87f0c2fc0b"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "direct%2:36:00::>director%1:18:02::",
+              "direct%2:36:02::>director%1:18:01::",
+              "direct%2:41:00::>director%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "design%2:36:01::>designer%1:18:00::",
+              "design%2:36:01::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:02::"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "quessa",
+          "deyrin"
+        ],
+        "reason": "linked",
+        "representation": "6a8e522edbe1e6e06c38791cd6910a7f2d729aa2d4e0f682b75ef7d26b5b950a"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "6b5d249b871fcda18774cb925989a0343836edd78b9569bd0bbd19d1cb52bc5a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "direct%2:36:00::>director%1:18:02::",
+              "direct%2:36:02::>director%1:18:01::",
+              "direct%2:41:00::>director%1:18:00::"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "design%2:36:01::>designer%1:18:00::",
+              "design%2:36:01::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:02::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "deyrin",
+          "quessa"
+        ],
+        "reason": "linked",
+        "representation": "5d111a30ae5b8643bf3a7beda6d90a254fce01d219f53652fd06efd56adc8840"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "3636dcad8e91c9dc52705c352499d8e479bb117971a744a904e8af6110bec606"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "2c3715cd4ec6d438c679db39c25ae1920a60be3e7571d7d20d07837bb4d6efa8"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "06107ea034173938c4d7b10801a432cf4b748fd9924851feafbd96bf1d382664"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "571b0f64f5f6cffb918c651a418a061fdefc9fefe649cbcd36d44ac229b6e327"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "59c6606ba709b6d50e9fd2764f21089bee40125c54d5ad30ef9ab53cf70ea734"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "06a1d99299562c8f53f1779c402051376144a42877f4e29b1ab805da6b0d0acd"
+      }
+    ],
+    "ordered": [
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "99c98c0734dcb60003b8c486a6b730edd436e107e805323be8f444a23283f742"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "41283391042f3c9c94d20ed3fdd50aad4b3ca391067a633b189d5e31482f2ecc"
+      },
+      {
+        "links": [
+          "named:nevra",
+          "named:vella"
+        ],
+        "owners": [
+          "nevra",
+          "vella"
+        ],
+        "reason": "allocate",
+        "representation": "00e6937a8c5a8612c087b7bbcef06e9f01fe85954fd7de0e64be793e19a95a5d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "41283391042f3c9c94d20ed3fdd50aad4b3ca391067a633b189d5e31482f2ecc"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "2b484856fd7a7a59ff03fbb470281bed941465bd38c9861b02f57d808366972f"
+      },
+      {
+        "links": [
+          "named:melvi",
+          "named:zerra"
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "allocate",
+        "representation": "f7a6b1e310e3402c81c398fccfc6f4c5ef62b8a0111fb0a07b0bf44e4409e18f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "3f36137e6ff6d816fa8468d1e8056b1598ec467a4ad8a9a7f0849a4a8a625b34"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a122f547700ab3079d4e2fa81aacd858934fd3cf172a83631942326f95dea57f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8278e1bbadcd1bda82ed2c240fa8af3a524e875ca3266e4df80c1a3fcf45844c"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "838aa05388d7ce78ab7f8f3b872670dad7ca6d83c764c773af534809481416ce"
+      },
+      {
+        "links": [
+          "named:tavrin",
+          "named:melvi"
+        ],
+        "owners": [
+          "tavrin",
+          "melvi"
+        ],
+        "reason": "allocate",
+        "representation": "157c0c2ef1ac09d750b7498a3374c135f263c3a009a6e47963d156bba164b093"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "eafe180318725e2959a0efbc098d4c84d37b392d10a6c0e07f2e1fd01106235c"
+      }
+    ],
+    "position": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "0b569ea0a4b5332f3970f4d78e25c57956a664098f2e37f7c727ea87f0c2fc0b"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "5be406a3191d54c3a5270a83bb965961b2c42775039c30b95373a07fafb631e0"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "6b5d249b871fcda18774cb925989a0343836edd78b9569bd0bbd19d1cb52bc5a"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "5be406a3191d54c3a5270a83bb965961b2c42775039c30b95373a07fafb631e0"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 2,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 8,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 10,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavrin",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "3636dcad8e91c9dc52705c352499d8e479bb117971a744a904e8af6110bec606"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "2c3715cd4ec6d438c679db39c25ae1920a60be3e7571d7d20d07837bb4d6efa8"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "06107ea034173938c4d7b10801a432cf4b748fd9924851feafbd96bf1d382664"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0f162d85aa94342a34c6ecc84ad5e8e6cf729b10f446a5db68ea6a66f293bc7c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "59c6606ba709b6d50e9fd2764f21089bee40125c54d5ad30ef9ab53cf70ea734"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 6,
+            "cost": 6,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 20,
+            "cost": 4,
+            "evidence": [],
+            "first": -1,
+            "mention": 16,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "thessi",
+          "jorla"
+        ],
+        "reason": "position",
+        "representation": "06a1d99299562c8f53f1779c402051376144a42877f4e29b1ab805da6b0d0acd"
+      }
+    ],
+    "prefix": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "0b569ea0a4b5332f3970f4d78e25c57956a664098f2e37f7c727ea87f0c2fc0b"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "quessa",
+          "deyrin"
+        ],
+        "reason": "linked",
+        "representation": "6a1463732232475ec9205aaf5ff5bebc912dc22acbcd671973bcde5008ffac27"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "6b5d249b871fcda18774cb925989a0343836edd78b9569bd0bbd19d1cb52bc5a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "deyrin",
+          "quessa"
+        ],
+        "reason": "linked",
+        "representation": "2f22524814c96ec7805f71d33da2f269ceab0517052938551056ccbb97a83c56"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 2,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 8,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 10,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavrin",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "3636dcad8e91c9dc52705c352499d8e479bb117971a744a904e8af6110bec606"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "2c3715cd4ec6d438c679db39c25ae1920a60be3e7571d7d20d07837bb4d6efa8"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "06107ea034173938c4d7b10801a432cf4b748fd9924851feafbd96bf1d382664"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0f162d85aa94342a34c6ecc84ad5e8e6cf729b10f446a5db68ea6a66f293bc7c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "59c6606ba709b6d50e9fd2764f21089bee40125c54d5ad30ef9ab53cf70ea734"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 6,
+            "cost": 6,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 20,
+            "cost": 4,
+            "evidence": [],
+            "first": -1,
+            "mention": 16,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "thessi",
+          "jorla"
+        ],
+        "reason": "position",
+        "representation": "06a1d99299562c8f53f1779c402051376144a42877f4e29b1ab805da6b0d0acd"
+      }
+    ],
+    "repeat": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "0b569ea0a4b5332f3970f4d78e25c57956a664098f2e37f7c727ea87f0c2fc0b"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "5be406a3191d54c3a5270a83bb965961b2c42775039c30b95373a07fafb631e0"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "6b5d249b871fcda18774cb925989a0343836edd78b9569bd0bbd19d1cb52bc5a"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "5be406a3191d54c3a5270a83bb965961b2c42775039c30b95373a07fafb631e0"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 2,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 8,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 10,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavrin",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "3636dcad8e91c9dc52705c352499d8e479bb117971a744a904e8af6110bec606"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "2c3715cd4ec6d438c679db39c25ae1920a60be3e7571d7d20d07837bb4d6efa8"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "06107ea034173938c4d7b10801a432cf4b748fd9924851feafbd96bf1d382664"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0f162d85aa94342a34c6ecc84ad5e8e6cf729b10f446a5db68ea6a66f293bc7c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "59c6606ba709b6d50e9fd2764f21089bee40125c54d5ad30ef9ab53cf70ea734"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 6,
+            "cost": 6,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 20,
+            "cost": 4,
+            "evidence": [],
+            "first": -1,
+            "mention": 16,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "thessi",
+          "jorla"
+        ],
+        "reason": "position",
+        "representation": "06a1d99299562c8f53f1779c402051376144a42877f4e29b1ab805da6b0d0acd"
+      }
+    ],
+    "wordnet": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "0b569ea0a4b5332f3970f4d78e25c57956a664098f2e37f7c727ea87f0c2fc0b"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "direct%2:36:00::>director%1:18:02::",
+              "direct%2:36:02::>director%1:18:01::",
+              "direct%2:41:00::>director%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "design%2:36:01::>designer%1:18:00::",
+              "design%2:36:01::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:02::"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "quessa",
+          "deyrin"
+        ],
+        "reason": "linked",
+        "representation": "6a8e522edbe1e6e06c38791cd6910a7f2d729aa2d4e0f682b75ef7d26b5b950a"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 2,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "oskin",
+          "vella"
+        ],
+        "reason": "position",
+        "representation": "6b5d249b871fcda18774cb925989a0343836edd78b9569bd0bbd19d1cb52bc5a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "direct%2:36:00::>director%1:18:02::",
+              "direct%2:36:02::>director%1:18:01::",
+              "direct%2:41:00::>director%1:18:00::"
+            ],
+            "first": 10,
+            "mention": 9,
+            "word": "directed"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "design%2:36:01::>designer%1:18:00::",
+              "design%2:36:01::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:01::",
+              "design%2:36:07::>designer%1:18:02::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "designed"
+          }
+        ],
+        "owners": [
+          "deyrin",
+          "quessa"
+        ],
+        "reason": "linked",
+        "representation": "5d111a30ae5b8643bf3a7beda6d90a254fce01d219f53652fd06efd56adc8840"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 2,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 8,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 10,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavrin",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "3636dcad8e91c9dc52705c352499d8e479bb117971a744a904e8af6110bec606"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [],
+            "first": -1,
+            "mention": 5,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nesra",
+          "pavri"
+        ],
+        "reason": "position",
+        "representation": "51d8134fc71979132783a985c66058d740be45b2297ca168ee3b9001f217c4ea"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "2c3715cd4ec6d438c679db39c25ae1920a60be3e7571d7d20d07837bb4d6efa8"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "06107ea034173938c4d7b10801a432cf4b748fd9924851feafbd96bf1d382664"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "571b0f64f5f6cffb918c651a418a061fdefc9fefe649cbcd36d44ac229b6e327"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 4,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "melvi",
+          "zerra"
+        ],
+        "reason": "position",
+        "representation": "59c6606ba709b6d50e9fd2764f21089bee40125c54d5ad30ef9ab53cf70ea734"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 6,
+            "cost": 6,
+            "evidence": [],
+            "first": -1,
+            "mention": 0,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 20,
+            "cost": 4,
+            "evidence": [],
+            "first": -1,
+            "mention": 16,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "thessi",
+          "jorla"
+        ],
+        "reason": "position",
+        "representation": "06a1d99299562c8f53f1779c402051376144a42877f4e29b1ab805da6b0d0acd"
+      }
+    ]
+  },
+  "edges": 18266,
+  "fit": "0e434fb554b1fbbeb5b4e9152880d4d81c6e508e7d2b53ed8468e79245da172a",
+  "fresh": {
+    "case": [
+      {
+        "links": [
+          "named:pervel",
+          "named:kalno"
+        ],
+        "owners": [
+          "pervel",
+          "kalno"
+        ],
+        "reason": "allocate",
+        "representation": "c9081c7f06eadaea8c98985265c85fd97531a8f83e89ee6aac2ab753d32f6f44"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f26a9b17df2c0afb6b260405c34e5a0de2c607a0640d09e2eb985cad27960848"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6cb274be8305afd44b47de4108fe4a8d039b71d6e04d87b137673764809d8f04"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "aadabccda48a83396cce7d6033d61826e98e7bd6dddddc178d20acc27a2b0a72"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "895fb281278479fb1b4db4b94fdf0dcd2da8ede6d7564c852cffd607927d8ab4"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "1eadf02db8bf8deb810ea559b97eb875f62b35e0f1c7effb0d7062376e52e382"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c431c9d7a1002e3098a05262f312f65742a00e0df9e97f53e2c79a065f758ce6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "fd9b7e7e32badbab63bcae4407aaec1c53b9f8c7452daa6feb6f101229558647"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c431c9d7a1002e3098a05262f312f65742a00e0df9e97f53e2c79a065f758ce6"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "05328bf2b2996e76ee54b647b91292351338a3fa4699c7773145b90f2eb9d13f"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "7774c0e2b4174232bbaaaa789ab3694a49267240ad8f3e72b3de619bffb5d8dd"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "895fb281278479fb1b4db4b94fdf0dcd2da8ede6d7564c852cffd607927d8ab4"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a0f7d72243ecff4b4789d381d9fbf4fe9a367e6b479dfd85ca9f4c7df7a3389d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "26557bc60f034a5954596e1985efb82d3bf8a41b5f1e9b8ea2a4270959325a40"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "7774c0e2b4174232bbaaaa789ab3694a49267240ad8f3e72b3de619bffb5d8dd"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6f6b95780f1144557f3c34b4574206214876b20745c0a7234f43ac7ff7da0751"
+      },
+      {
+        "links": [
+          "named:tilsa",
+          "named:nurik"
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "allocate",
+        "representation": "e4034f500d10dca757983938700867848ad7ac9f7b42caf82e44276f5f09d9d3"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "ff8f0b4ac0c5abd176283d3b8f319bb9c9ecdc12e460c0f9a6af1c1247a6b381"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:zilva"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "68bc384a428cf12f9a366065829a016093ce610c083a1bd14b8945b4b7237568"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "9bf582a7f555c0863b687c54c0bba644343a8efd81347ec91447496447d3bf25"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c0ee24e981497c054afb4bee74a00ac42a10283542d1b054d436c26e4210f61b"
+      },
+      {
+        "links": [
+          "named:belna",
+          "named:ferko"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d15002f5b074d987ef0872cedbdd9ca2e953762c4613dc89ec00784263c9893f"
+      },
+      {
+        "links": [
+          "named:ordel",
+          "named:tavik"
+        ],
+        "owners": [
+          "ordel",
+          "tavik"
+        ],
+        "reason": "allocate",
+        "representation": "f773f1e9ed1c8840e99ee7b2dae735413bdc7389f351d56d0dcb9f04ffcd60a1"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "7fcbbaadabcd2a8c19a290314bfae41248bccd71a2ebd9b138da4e7f0ae69e00"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "af10a6584ea5959e3a300065170f8515a97eb61594de2e1d42448281daa9733e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8d7d7cd280b9a23608cf448503cfa632e42c4a0c428d56e577ca7abec0980659"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "6f9766eee364fb1a887a1ffd4897ad2b4112c1fb6832ffe2b228be578e97bd2e"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "956b9ebfeade1a383bf7a02d745082f41148c7bd0b501c5e58b60c55e5574f5c"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1a410e2c14a459da7e3e294770eead5de4fdaca89c15c2dc6d354c4c4d18f23e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f98e7fbce679ec5a66f8827e87174bcea172234790aec1bcc7e10a0d178fb1d5"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "pass",
+        "representation": "d248ae7fd3c0d02c726011a87c5fc2621a7265dca37ddf9839f377eed869b945"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d06963b9713be3dcc972bb8b8c080ebc6137d8b793009bbe8e97ba0590339fb0"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:vesli"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "9ce46c159a0676cecec0fbcf4928557160b2ae2c430f18035c29d5f68775f698"
+      },
+      {
+        "links": [
+          "named:velri",
+          "named:sornel"
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "allocate",
+        "representation": "740767932cc1dba33c5cb7c0eadb37a5e3a92bd1eecd9c622af57b9346fced76"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "beb15eeb3b0960655330011082e1b83fe346b05bb1f6425b2217c02e93a44cdc"
+      },
+      {
+        "links": [
+          "named:tavik",
+          "named:ordel"
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "allocate",
+        "representation": "d17bc4773c0a411fec1a90d71f3e732700156f13226babc0163f4996b7af2229"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a0f7d72243ecff4b4789d381d9fbf4fe9a367e6b479dfd85ca9f4c7df7a3389d"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "9bf582a7f555c0863b687c54c0bba644343a8efd81347ec91447496447d3bf25"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "6f9766eee364fb1a887a1ffd4897ad2b4112c1fb6832ffe2b228be578e97bd2e"
+      },
+      {
+        "links": [
+          "named:sornel",
+          "named:velri"
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "allocate",
+        "representation": "fc46af5b757f02c2a53d45e798eb30cd07c1837cc6bae8e83011e617f55dadec"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "26557bc60f034a5954596e1985efb82d3bf8a41b5f1e9b8ea2a4270959325a40"
+      },
+      {
+        "links": [
+          "named:nurik",
+          "named:tilsa"
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "allocate",
+        "representation": "b7770ea6fad8b06b8deae1444234e5673d6d01e1cdb30d46671169f4e9acbc3b"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "84c57cc9fc89e430fdfe88a7fa9c55dd4aca1a60c4b633ba74738c929c040129"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "3077923171e229ec0521afce44130d7a97d3f47909281d8db9956e00d2786255"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a5d377d8b182f81507465218f5cbf7f6e2dcee1151cad0c82d1ddf220cbe4599"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "pass",
+        "representation": "d248ae7fd3c0d02c726011a87c5fc2621a7265dca37ddf9839f377eed869b945"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6af6077570f1d8af27eff759f183ae6135b56557b567b69f8e4a8f1a6bad0b15"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "1eadf02db8bf8deb810ea559b97eb875f62b35e0f1c7effb0d7062376e52e382"
+      },
+      {
+        "links": [
+          "named:dilva",
+          "named:fenro"
+        ],
+        "owners": [
+          "dilva",
+          "fenro"
+        ],
+        "reason": "allocate",
+        "representation": "1e0ece218a5571c311cda7729a5be14f25cbfdcd80ca1a77e661cb82f3f62f97"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f04795d535242e23850eba8caf8b359b9d4628b7930603403c8f01feaaa409f6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a5d377d8b182f81507465218f5cbf7f6e2dcee1151cad0c82d1ddf220cbe4599"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f04795d535242e23850eba8caf8b359b9d4628b7930603403c8f01feaaa409f6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d06963b9713be3dcc972bb8b8c080ebc6137d8b793009bbe8e97ba0590339fb0"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "32736ad0fdf5da70d2096a9d6ceb2aa1007b7838429d6c6d0079a80245dc7f15"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "cf86f7f14bdf3974c5fda4006a52e7ccafe4663304480f29e55732f6e0c6eed9"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "956b9ebfeade1a383bf7a02d745082f41148c7bd0b501c5e58b60c55e5574f5c"
+      }
+    ],
+    "collapsed": [
+      {
+        "links": [
+          "named:kalno",
+          "named:pervel"
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "allocate",
+        "representation": "28e4585c030fd53e3b333513ee3a671f83bf33f3c64f1f0567d0946326271d71"
+      },
+      {
+        "links": [
+          "named:kalno",
+          "named:pervel"
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "allocate",
+        "representation": "28e4585c030fd53e3b333513ee3a671f83bf33f3c64f1f0567d0946326271d71"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "fa72ae7e815fafd5480799746b2498c7991260bf43b031ab04ebef0cd77b051f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "7c8532c5a408b09fa6123f7716ad8e876c41a49e884ef5e54e0b998e66677286"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "cb53e85e9178524e3ceca4896159a0305dc1c27805a6e3d7c3cf69ee605bf304"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "66e04f6f35a5bf2e315078021e29608ad6fd2426e58d52487297cec0ac757fcf"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "e9da755af0248b0f6d3c31a8bd68e1bc5802c5cb9ed5beca3138fc5efb67bdcf"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1f05a1cd4f03dfb9367e67e164bbb7f68e78f1313c6155c357798ce4405931e9"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "e9da755af0248b0f6d3c31a8bd68e1bc5802c5cb9ed5beca3138fc5efb67bdcf"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d8e9e8b53e4793ee4a5232bc182bb12e331e3e09ba1f48cf0bf4b4bf18f18307"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "234333103b812ce1c5d04d354a9283afae20e498e64de38835a411780d3ea14f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "cb53e85e9178524e3ceca4896159a0305dc1c27805a6e3d7c3cf69ee605bf304"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f4b296bf471a5d97e6a6fd81ecbb6bf19e6fa7038cc4303d69aaa9dab372c00f"
+      },
+      {
+        "links": [
+          "ignore",
+          "user"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "68c58e7e057a6ca4e97c12c83a01e7414a4f19877a71bc4888cb95057585b8d7"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "234333103b812ce1c5d04d354a9283afae20e498e64de38835a411780d3ea14f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "23a69bccb890f97a9a456adb200fdc4859c498a1870e88cd48f24b5751297a22"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "22d7e5663b1a785df248a726048d1b447452cbec4767366ec57ab3b2f4e8407a"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1019d40c6a07c484f0b690feff5dd114f16032909ed7a86076a50b6802d9dcc0"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:revli"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c9ba18abecec3539c8c0a620b58958fc9ace7fd659c920906e3d2d832a3ac198"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c92de25672fad339024e11f5b5194b119c7f318db614f6e45e267731bb13df1c"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8aca65aecdf6c3efcadb1db6c9bfb7e073de6a69533d6d7a24cda849b61ac01e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f4965d98f335c91cdec2dcead5ab1e04ff5a1062b133a1a29a402a84a62c5a48"
+      },
+      {
+        "links": [
+          "named:ordel",
+          "named:tavik"
+        ],
+        "owners": [
+          "ordel",
+          "tavik"
+        ],
+        "reason": "allocate",
+        "representation": "1289ba45faaa06cb4b364fa219cb8a8f60fe3311f0783502f4a81693eb11f69d"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d3053e94b0f64252f843fe52f3b3ee61abc8aa2b21c3401b969df21b2f8d882b"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "e4b8b682f9ad98f61f0e86853a2d1470975cfecd4faec5774e47202f08890e48"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b47db6f8a58696bba292174fffc2a8dee073d99944155a45a8c2ea230363d336"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b5a6d35b83a0d9cb1e215e2c36fdd43970682854f825bb406a91ebecb6316635"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c4608dea56fa5693c8319f13db68e996fc3a718fb870314e353583d99bacb11d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6c7c28589177d141daa64ff8861ba870227bfbca48cef30fa470fdddf34c4948"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "23a69bccb890f97a9a456adb200fdc4859c498a1870e88cd48f24b5751297a22"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "28934989bd431e9d206a3b74be17094d58c08c17b5c4b5f07347b054508aa250"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b5f0c36ac169d1a142315b682fbf4dfb1c46c8cd5f30ee6a57193b25ead04365"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6c7c28589177d141daa64ff8861ba870227bfbca48cef30fa470fdddf34c4948"
+      },
+      {
+        "links": [
+          "named:sornel",
+          "named:divrin"
+        ],
+        "owners": [
+          "sornel",
+          "divrin"
+        ],
+        "reason": "allocate",
+        "representation": "30864fd68efb186d53e628368403ea6a109ff86567147bfccc4a9b6df9e3b0e6"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "235a18a4455252642296ffe4a362191dd279a88826058a15dd11576f728fdc54"
+      },
+      {
+        "links": [
+          "named:ordel",
+          "named:tavik"
+        ],
+        "owners": [
+          "ordel",
+          "tavik"
+        ],
+        "reason": "allocate",
+        "representation": "1289ba45faaa06cb4b364fa219cb8a8f60fe3311f0783502f4a81693eb11f69d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f4b296bf471a5d97e6a6fd81ecbb6bf19e6fa7038cc4303d69aaa9dab372c00f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c92de25672fad339024e11f5b5194b119c7f318db614f6e45e267731bb13df1c"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b5a6d35b83a0d9cb1e215e2c36fdd43970682854f825bb406a91ebecb6316635"
+      },
+      {
+        "links": [
+          "named:sornel",
+          "named:divrin"
+        ],
+        "owners": [
+          "sornel",
+          "divrin"
+        ],
+        "reason": "allocate",
+        "representation": "30864fd68efb186d53e628368403ea6a109ff86567147bfccc4a9b6df9e3b0e6"
+      },
+      {
+        "links": [
+          "ignore",
+          "user"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "68c58e7e057a6ca4e97c12c83a01e7414a4f19877a71bc4888cb95057585b8d7"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "22d7e5663b1a785df248a726048d1b447452cbec4767366ec57ab3b2f4e8407a"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:revli"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c9ba18abecec3539c8c0a620b58958fc9ace7fd659c920906e3d2d832a3ac198"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "ba18e5176b518ba97eb08c082697cbe69552069ecabff782c21139660d1f82fd"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "0aaaba28c20e19f05934c836b90d237db2d49a2ba82bfb722ee18725a45c6318"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "28934989bd431e9d206a3b74be17094d58c08c17b5c4b5f07347b054508aa250"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "ceb631490f1782471d0ad3b0e69af9c5c6e07565bfcb175f24a5ad96d5556d8d"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "66e04f6f35a5bf2e315078021e29608ad6fd2426e58d52487297cec0ac757fcf"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b76c3a3a77558eac18534b4c80d8dd1136990a13e85a80f7f9eb770b33614ebd"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "4e1b2554f3d1f1d16f8978b2aea987ff94913bb8c974188b90cee36daec1301b"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "0aaaba28c20e19f05934c836b90d237db2d49a2ba82bfb722ee18725a45c6318"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "4e1b2554f3d1f1d16f8978b2aea987ff94913bb8c974188b90cee36daec1301b"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "b5f0c36ac169d1a142315b682fbf4dfb1c46c8cd5f30ee6a57193b25ead04365"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d35114b5c9dad6d64a950eadb2d63aaf86bd1317373e324552fc2b30b285d433"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f4965d98f335c91cdec2dcead5ab1e04ff5a1062b133a1a29a402a84a62c5a48"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c4608dea56fa5693c8319f13db68e996fc3a718fb870314e353583d99bacb11d"
+      }
+    ],
+    "linked": [
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "42945eb7a3ca77a3f09867f6c9dd543140c8f1a49bd79fa3e1c40e204d1cd98b"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "1b9a0acde56ef3b8bedbb57371f24630a078df93b560967c41bc244d5406eaaa"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4c4c17b24bc954d4c05b586a1a0b1230f6ec9f108e1c0f44d6c881e55e8299a9"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "olren",
+          "timvek"
+        ],
+        "reason": "linked",
+        "representation": "22db032f208e2b0a1a169630978be5c51f3d9a897f4289c9f1049e58eb47d731"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "jolmi",
+          "tevra"
+        ],
+        "reason": "linked",
+        "representation": "b626531a4344a6db67a643a449a99453c4388bc3f23bb5ba001abc4c3a64dedc"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "paint%2:35:00::>painter%1:18:01::",
+              "paint%2:36:00::>painter%1:18:00::",
+              "paint%2:36:01::>painter%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "write%2:32:00::>writer%1:18:01::",
+              "write%2:32:08::>writer%1:18:01::",
+              "write%2:36:00::>writer%1:18:00::",
+              "write%2:36:01::>writer%1:18:01::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "sanvek",
+          "dovra"
+        ],
+        "reason": "linked",
+        "representation": "840553664de806ee7d058ce96e79e08359622c5c3755f5b043d471c3492eff31"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "melvo",
+          "savri"
+        ],
+        "reason": "linked",
+        "representation": "4924a4eb5e67e7a6888ca5fd9222caf95cbeb7437f8f43a8c855de5c0c4092d3"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "ski"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 5,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "povren",
+          "lurmi"
+        ],
+        "reason": "linked",
+        "representation": "3d75189544a5b20110303e65e4562f302e44f77914b884905db73670788ded13"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "savri",
+          "melvo"
+        ],
+        "reason": "linked",
+        "representation": "20dcc6fdff050a94416db06f565628642dbd946eec5fadf184841f819190a71d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "377b5b7ded472f98ed2b8c2e50554a519a890090c3f07c9e5f2a1c0d55efc017"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "b697d5ed40ea175bbb6561b5387dbfb60598906af862b04b5fd3f19c5290d814"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "tevra",
+          "jolmi"
+        ],
+        "reason": "linked",
+        "representation": "f6184a4bce36e457eecefc72721cfc3a0edb4c3237e423bf0a66027730952f3c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "fenvik",
+          "demri"
+        ],
+        "reason": "linked",
+        "representation": "2449fc2471e3216197c1f6049487c012a98cbd666736b75f78ec948fa6072e76"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "e0ff950346f3f101a4fcbf8f11978fb24f8ed4cc3e4ef3aecf1a51029bb5e107"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cec5b812014c73f30fa1d0b7570fa79e39289ea0496c04c65efa9b0dd2915b84"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "ad08ee081f9821b75e1a574042ada2826ca8528fa4ea00247b1dab3dd08c1317"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "3cae678ad455de31b4ca17c081524321cc647f5c07093aaa33b9d3418b72029f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d72a3fce38e25c7874ba1d60b1058a11903ac494438ada9901a876a452de6aa3"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "c6a0ec8c7a832526021ff3e9705837b5c5df0ab7581fde996da6eb668c2760b2"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "ce7a5f31650571e0e98c69a06cf1b613679864229e3819978da395a30405b940"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cbf73ecb109468d63f6d6384c5280c10b8d0352449055b7cdb9105c345828f1a"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "392fcc023a6eb50c0e3591051ad23e4f625d147e996b0d51b522f9243f5c927e"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "056a5b70c6a7344db2112dc948f1f0961d9cad3b79c13d2582a4a2d186eb6e07"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "996d3964b5256c39d587283e13ad94fdc21db6add4549bddbc179c67426476ad"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "timvek",
+          "olren"
+        ],
+        "reason": "linked",
+        "representation": "cfe7934881310b904514b591a87e3af59b49128896e37a4ba2e8ffcb882a3c95"
+      },
+      {
+        "evidence": [
+          {
+            "again": 15,
+            "amount": 11,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "chef"
+          },
+          {
+            "again": 21,
+            "amount": 17,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "pivra",
+          "elvok"
+        ],
+        "reason": "linked",
+        "representation": "7bcebc160c7ecf566a1910f9979ccf66d72418d4fe70efc33998a3034c227a02"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "e69571e623a78fbd274901584d5b6e96ee9b8664ac779651dcf78fc57e9e0bcf"
+      },
+      {
+        "evidence": [
+          {
+            "again": 9,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "ski"
+          },
+          {
+            "again": 15,
+            "amount": 17,
+            "cost": 3,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "zandri",
+          "neriv"
+        ],
+        "reason": "linked",
+        "representation": "05e1a39b04afafa84a071ddb03eb001f7c8a085d74ce8dd32a27a98bf8cd0279"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "77451c1dc307e4737bdbba3a284449ba101ebe2c2f73033da955f02fc09fd623"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "426d2cc85bbe12b1da11120041edf4d7e74f08c51aeb22e8108dec5774287ff1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d9f69894af5714fea7ed846c2cc0aaa6bcfd7e1cf283a2205e9eef897b90f63f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 14,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [
+              "edit%2:30:00::>editor%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "edits"
+          },
+          {
+            "again": 20,
+            "amount": 16,
+            "cost": 5,
+            "evidence": [
+              "act%2:33:00::>actor%1:18:01::",
+              "act%2:36:00::>actor%1:18:00::",
+              "act%2:36:03::>actor%1:18:00::"
+            ],
+            "first": 4,
+            "mention": 3,
+            "word": "acts"
+          }
+        ],
+        "owners": [
+          "levro",
+          "mirsa"
+        ],
+        "reason": "linked",
+        "representation": "cbc3190db0321596bc15b8a1d4862066685b22be18a0f72cc52fa6efb71c2c8e"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "552b083955db8115e565e0b5a046d56f51231d4737f45c469384cdb84e90cca4"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "7297a22c338ac0a673a71081cc472d703da0f738b298221ea399bdac7af4e2d4"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "22a929b660c28d638f5ca3afee2b725808c7db62417c693f3a38b3774c5a903c"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "523103851300a7a5b2a6d118545e4e49f77102dc13899ab8a05e04fe17f28fee"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "demri",
+          "fenvik"
+        ],
+        "reason": "linked",
+        "representation": "1e973639f4a1ed26d8f0b9d8f8bf22ced1bffcf0d36e60026b415506a7557634"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "8ae95631625f71740d3bff5f1d93c4779cad8da361e9af811f7312b15ef68044"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "893543b5786285c47ce396f3f4b2beed9d483819159d3b6044d195036d078a15"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "c253f4171d3df4f74373565eb1027a33873ca98170f4779dce506aa6522bc7f1"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "7bf798248389fcb190192d84b31d4aa0762f17e5b68c47a037dffd2e31afdd41"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "bc01a2e94b8613b568b491865120acc9b606503f46faceb7d80981f69c9a413e"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "bf5fe3ca20b7059099020ce1ecb1af577f84a3565587ff3593fc615ea97da73f"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "cb185cc33aab09c512213501ca24e76d6bfbb0f310e87fb08854e94bf17a126f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "tovri",
+          "kelvi"
+        ],
+        "reason": "linked",
+        "representation": "c3159ed2debef71fe76f48ec4690bd771888b583efc04ae896470664c870330c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0d39c84dc56d59a7b26dfb6f950f9aeda4e726cba564592b2de3a5b719f49d28"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "eb8d108193414de9e59a0a7457e91138f473d32fc24982c774f16705dca37e17"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "paint%2:35:00::>painter%1:18:01::",
+              "paint%2:36:00::>painter%1:18:00::",
+              "paint%2:36:01::>painter%1:18:00::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "write%2:32:00::>writer%1:18:01::",
+              "write%2:32:08::>writer%1:18:01::",
+              "write%2:36:00::>writer%1:18:00::",
+              "write%2:36:01::>writer%1:18:01::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "dovra",
+          "sanvek"
+        ],
+        "reason": "linked",
+        "representation": "8d4f168e4a11286d474b3795ef45ecbb9436b9f263c9df81e0a54debdd3192b6"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "d910a07c9c7db8a19432925c914a725781cac68e6c5e45c81adbb85d189c9e23"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "daskel",
+          "vamri"
+        ],
+        "reason": "linked",
+        "representation": "07a163430525e37fac81f0511dd0bbfc2bac348a1e5de24ef8f1c99888e24c3d"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "kelvi",
+          "tovri"
+        ],
+        "reason": "linked",
+        "representation": "82af2b7669c46a75a08564f4241751b9b45953db8dfcddb147eb52da3d3ea4b5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "vamri",
+          "daskel"
+        ],
+        "reason": "linked",
+        "representation": "d6c4b6e145c84dda136397e75fdb16109e935566389840389d253b14e433ee9a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 14,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [
+              "edit%2:30:00::>editor%1:18:00::"
+            ],
+            "first": 4,
+            "mention": 3,
+            "word": "edits"
+          },
+          {
+            "again": 20,
+            "amount": 16,
+            "cost": 5,
+            "evidence": [
+              "act%2:33:00::>actor%1:18:01::",
+              "act%2:36:00::>actor%1:18:00::",
+              "act%2:36:03::>actor%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "acts"
+          }
+        ],
+        "owners": [
+          "mirsa",
+          "levro"
+        ],
+        "reason": "linked",
+        "representation": "ee12cbc92a757e111109ddb30451c9be1fdd9321950bd57c4f337611a658a02c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "db985987db8170744667c58cf8c5ae8243c46dac05a86eae233fb6160b7d3c47"
+      },
+      {
+        "owners": [],
+        "reason": "no_pair",
+        "representation": "424af2013c0490bd376d7acd3cbf4e8a5b0bebcaea49dd21e5905af7bea82bb5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 9,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "ski"
+          },
+          {
+            "again": 15,
+            "amount": 17,
+            "cost": 3,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "neriv",
+          "zandri"
+        ],
+        "reason": "linked",
+        "representation": "fb34e42b1fe3b2f64592ebe19abdaaae713393b490e2d7f8283e99e5a6286d4b"
+      }
+    ],
+    "ordered": [
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c9081c7f06eadaea8c98985265c85fd97531a8f83e89ee6aac2ab753d32f6f44"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "f26a9b17df2c0afb6b260405c34e5a0de2c607a0640d09e2eb985cad27960848"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6cb274be8305afd44b47de4108fe4a8d039b71d6e04d87b137673764809d8f04"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "aadabccda48a83396cce7d6033d61826e98e7bd6dddddc178d20acc27a2b0a72"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "895fb281278479fb1b4db4b94fdf0dcd2da8ede6d7564c852cffd607927d8ab4"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1eadf02db8bf8deb810ea559b97eb875f62b35e0f1c7effb0d7062376e52e382"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c431c9d7a1002e3098a05262f312f65742a00e0df9e97f53e2c79a065f758ce6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "fd9b7e7e32badbab63bcae4407aaec1c53b9f8c7452daa6feb6f101229558647"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c431c9d7a1002e3098a05262f312f65742a00e0df9e97f53e2c79a065f758ce6"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "05328bf2b2996e76ee54b647b91292351338a3fa4699c7773145b90f2eb9d13f"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "7774c0e2b4174232bbaaaa789ab3694a49267240ad8f3e72b3de619bffb5d8dd"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "895fb281278479fb1b4db4b94fdf0dcd2da8ede6d7564c852cffd607927d8ab4"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "a0f7d72243ecff4b4789d381d9fbf4fe9a367e6b479dfd85ca9f4c7df7a3389d"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "26557bc60f034a5954596e1985efb82d3bf8a41b5f1e9b8ea2a4270959325a40"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "7774c0e2b4174232bbaaaa789ab3694a49267240ad8f3e72b3de619bffb5d8dd"
+      },
+      {
+        "links": [
+          "named:talvo",
+          "named:renli"
+        ],
+        "owners": [
+          "talvo",
+          "renli"
+        ],
+        "reason": "allocate",
+        "representation": "6f6b95780f1144557f3c34b4574206214876b20745c0a7234f43ac7ff7da0751"
+      },
+      {
+        "links": [
+          "named:tilsa",
+          "named:nurik"
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "allocate",
+        "representation": "e4034f500d10dca757983938700867848ad7ac9f7b42caf82e44276f5f09d9d3"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "ff8f0b4ac0c5abd176283d3b8f319bb9c9ecdc12e460c0f9a6af1c1247a6b381"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:zilva"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "68bc384a428cf12f9a366065829a016093ce610c083a1bd14b8945b4b7237568"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "9bf582a7f555c0863b687c54c0bba644343a8efd81347ec91447496447d3bf25"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "c0ee24e981497c054afb4bee74a00ac42a10283542d1b054d436c26e4210f61b"
+      },
+      {
+        "links": [
+          "named:belna",
+          "named:ferko"
+        ],
+        "owners": [
+          "belna",
+          "ferko"
+        ],
+        "reason": "allocate",
+        "representation": "d15002f5b074d987ef0872cedbdd9ca2e953762c4613dc89ec00784263c9893f"
+      },
+      {
+        "links": [
+          "named:ordel",
+          "named:tavik"
+        ],
+        "owners": [
+          "ordel",
+          "tavik"
+        ],
+        "reason": "allocate",
+        "representation": "f773f1e9ed1c8840e99ee7b2dae735413bdc7389f351d56d0dcb9f04ffcd60a1"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "7fcbbaadabcd2a8c19a290314bfae41248bccd71a2ebd9b138da4e7f0ae69e00"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "af10a6584ea5959e3a300065170f8515a97eb61594de2e1d42448281daa9733e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "8d7d7cd280b9a23608cf448503cfa632e42c4a0c428d56e577ca7abec0980659"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6f9766eee364fb1a887a1ffd4897ad2b4112c1fb6832ffe2b228be578e97bd2e"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "956b9ebfeade1a383bf7a02d745082f41148c7bd0b501c5e58b60c55e5574f5c"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:darnu"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1a410e2c14a459da7e3e294770eead5de4fdaca89c15c2dc6d354c4c4d18f23e"
+      },
+      {
+        "links": [
+          "named:renli",
+          "named:jaskin"
+        ],
+        "owners": [
+          "renli",
+          "jaskin"
+        ],
+        "reason": "allocate",
+        "representation": "f98e7fbce679ec5a66f8827e87174bcea172234790aec1bcc7e10a0d178fb1d5"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d248ae7fd3c0d02c726011a87c5fc2621a7265dca37ddf9839f377eed869b945"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d06963b9713be3dcc972bb8b8c080ebc6137d8b793009bbe8e97ba0590339fb0"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:vesli"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "9ce46c159a0676cecec0fbcf4928557160b2ae2c430f18035c29d5f68775f698"
+      },
+      {
+        "links": [
+          "named:velri",
+          "named:sornel"
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "allocate",
+        "representation": "740767932cc1dba33c5cb7c0eadb37a5e3a92bd1eecd9c622af57b9346fced76"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "beb15eeb3b0960655330011082e1b83fe346b05bb1f6425b2217c02e93a44cdc"
+      },
+      {
+        "links": [
+          "named:tavik",
+          "named:ordel"
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "allocate",
+        "representation": "d17bc4773c0a411fec1a90d71f3e732700156f13226babc0163f4996b7af2229"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "allocate",
+        "representation": "a0f7d72243ecff4b4789d381d9fbf4fe9a367e6b479dfd85ca9f4c7df7a3389d"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "9bf582a7f555c0863b687c54c0bba644343a8efd81347ec91447496447d3bf25"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6f9766eee364fb1a887a1ffd4897ad2b4112c1fb6832ffe2b228be578e97bd2e"
+      },
+      {
+        "links": [
+          "named:sornel",
+          "named:velri"
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "allocate",
+        "representation": "fc46af5b757f02c2a53d45e798eb30cd07c1837cc6bae8e83011e617f55dadec"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "26557bc60f034a5954596e1985efb82d3bf8a41b5f1e9b8ea2a4270959325a40"
+      },
+      {
+        "links": [
+          "named:nurik",
+          "named:tilsa"
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "allocate",
+        "representation": "b7770ea6fad8b06b8deae1444234e5673d6d01e1cdb30d46671169f4e9acbc3b"
+      },
+      {
+        "links": [
+          "ignore",
+          "named:pennor"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "84c57cc9fc89e430fdfe88a7fa9c55dd4aca1a60c4b633ba74738c929c040129"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "3077923171e229ec0521afce44130d7a97d3f47909281d8db9956e00d2786255"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a5d377d8b182f81507465218f5cbf7f6e2dcee1151cad0c82d1ddf220cbe4599"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d248ae7fd3c0d02c726011a87c5fc2621a7265dca37ddf9839f377eed869b945"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "6af6077570f1d8af27eff759f183ae6135b56557b567b69f8e4a8f1a6bad0b15"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1eadf02db8bf8deb810ea559b97eb875f62b35e0f1c7effb0d7062376e52e382"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "1e0ece218a5571c311cda7729a5be14f25cbfdcd80ca1a77e661cb82f3f62f97"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "pass",
+        "representation": "f04795d535242e23850eba8caf8b359b9d4628b7930603403c8f01feaaa409f6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "a5d377d8b182f81507465218f5cbf7f6e2dcee1151cad0c82d1ddf220cbe4599"
+      },
+      {
+        "links": [
+          "ignore",
+          "ignore"
+        ],
+        "owners": [],
+        "reason": "pass",
+        "representation": "f04795d535242e23850eba8caf8b359b9d4628b7930603403c8f01feaaa409f6"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "d06963b9713be3dcc972bb8b8c080ebc6137d8b793009bbe8e97ba0590339fb0"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "32736ad0fdf5da70d2096a9d6ceb2aa1007b7838429d6c6d0079a80245dc7f15"
+      },
+      {
+        "links": [
+          "named:ferko",
+          "named:belna"
+        ],
+        "owners": [
+          "ferko",
+          "belna"
+        ],
+        "reason": "allocate",
+        "representation": "cf86f7f14bdf3974c5fda4006a52e7ccafe4663304480f29e55732f6e0c6eed9"
+      },
+      {
+        "links": [],
+        "owners": [],
+        "reason": "unclear",
+        "representation": "956b9ebfeade1a383bf7a02d745082f41148c7bd0b501c5e58b60c55e5574f5c"
+      }
+    ],
+    "position": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pervel",
+          "kalno"
+        ],
+        "reason": "position",
+        "representation": "42945eb7a3ca77a3f09867f6c9dd543140c8f1a49bd79fa3e1c40e204d1cd98b"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "position",
+        "representation": "1b9a0acde56ef3b8bedbb57371f24630a078df93b560967c41bc244d5406eaaa"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6dcbe08c63b428554834b0272aafa48d1a5b557ae8153dd378566ea7b9bf3b31"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "54cd1f519cc4133ed68d034a80bebc5bcc4953b619fcb9e748ad9be7b1ebd7ed"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a33837736fc27381e2a4d7ff562a99d42c6780fa74c133048842719e46ca1f5d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "395e99e02aaa24d2ab42f1007b967d0ea023c731ea68aa7a5cbefb6e2ea9d604"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "395e99e02aaa24d2ab42f1007b967d0ea023c731ea68aa7a5cbefb6e2ea9d604"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4135fa0a1ad0fbdf6778b1183447710f890f4e67a4de95021cd3394d6d5109d1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "67f03e711526fde6b84764a447f61caf2d59f6294695b32629792314f057f12c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a33837736fc27381e2a4d7ff562a99d42c6780fa74c133048842719e46ca1f5d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "33cbc9cdc46c3fa36bae6b2ed921a16f1723b55f633914595d3611fb99404214"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "171320a9b41b23b1c95cee629b30f42c468a9be64a0197d25bcce752976cf425"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "67f03e711526fde6b84764a447f61caf2d59f6294695b32629792314f057f12c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "talvo"
+        ],
+        "reason": "position",
+        "representation": "ad08ee081f9821b75e1a574042ada2826ca8528fa4ea00247b1dab3dd08c1317"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "position",
+        "representation": "3cae678ad455de31b4ca17c081524321cc647f5c07093aaa33b9d3418b72029f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6dcbe08c63b428554834b0272aafa48d1a5b557ae8153dd378566ea7b9bf3b31"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pennor",
+          "zilva"
+        ],
+        "reason": "position",
+        "representation": "c6a0ec8c7a832526021ff3e9705837b5c5df0ab7581fde996da6eb668c2760b2"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "602fbfd3612aacccd1b21edd66c2dae109c54740a8af299540bd1d8ed33b9bb3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "belna",
+          "ferko"
+        ],
+        "reason": "position",
+        "representation": "392fcc023a6eb50c0e3591051ad23e4f625d147e996b0d51b522f9243f5c927e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "056a5b70c6a7344db2112dc948f1f0961d9cad3b79c13d2582a4a2d186eb6e07"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "996d3964b5256c39d587283e13ad94fdc21db6add4549bddbc179c67426476ad"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "54cd1f519cc4133ed68d034a80bebc5bcc4953b619fcb9e748ad9be7b1ebd7ed"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "64e88ad97611f025e20a2e5a7f5202ac7ac3594d7e484f2a2b8a258a4f11e530"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "bac762ada168a1165edc588c0e04d8292592c6b71a16ebd8f47c8402277e4327"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "900d5230e2b8da28981f781000c3f4e17946fbf833150fa9f254cea8039b95a2"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "vesli",
+          "darnu"
+        ],
+        "reason": "position",
+        "representation": "77451c1dc307e4737bdbba3a284449ba101ebe2c2f73033da955f02fc09fd623"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "renli"
+        ],
+        "reason": "position",
+        "representation": "426d2cc85bbe12b1da11120041edf4d7e74f08c51aeb22e8108dec5774287ff1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6539964891eabf1d67547dfc11283e21f7ef9cdaca09482a41dcdebe0e92f945"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "darnu",
+          "vesli"
+        ],
+        "reason": "position",
+        "representation": "552b083955db8115e565e0b5a046d56f51231d4737f45c469384cdb84e90cca4"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "position",
+        "representation": "7297a22c338ac0a673a71081cc472d703da0f738b298221ea399bdac7af4e2d4"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "22a929b660c28d638f5ca3afee2b725808c7db62417c693f3a38b3774c5a903c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "523103851300a7a5b2a6d118545e4e49f77102dc13899ab8a05e04fe17f28fee"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "33cbc9cdc46c3fa36bae6b2ed921a16f1723b55f633914595d3611fb99404214"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "602fbfd3612aacccd1b21edd66c2dae109c54740a8af299540bd1d8ed33b9bb3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "bac762ada168a1165edc588c0e04d8292592c6b71a16ebd8f47c8402277e4327"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "position",
+        "representation": "c253f4171d3df4f74373565eb1027a33873ca98170f4779dce506aa6522bc7f1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "171320a9b41b23b1c95cee629b30f42c468a9be64a0197d25bcce752976cf425"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "position",
+        "representation": "bc01a2e94b8613b568b491865120acc9b606503f46faceb7d80981f69c9a413e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "zilva",
+          "pennor"
+        ],
+        "reason": "position",
+        "representation": "bf5fe3ca20b7059099020ce1ecb1af577f84a3565587ff3593fc615ea97da73f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cb185cc33aab09c512213501ca24e76d6bfbb0f310e87fb08854e94bf17a126f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "81d9ce4fd090d19097cc2ca3e0564d9388d7a930b534bed2ed4443cab4f8f083"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "087f6c770550c0b82ee28800aec790e3daadbdf712ad063b36459e98efc71e48"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d910a07c9c7db8a19432925c914a725781cac68e6c5e45c81adbb85d189c9e23"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6cf438fdf3646c2d50d6ab5ad5c4f9a7f84e8b3083138ec41b22acdbbf746cf5"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "81d9ce4fd090d19097cc2ca3e0564d9388d7a930b534bed2ed4443cab4f8f083"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6cf438fdf3646c2d50d6ab5ad5c4f9a7f84e8b3083138ec41b22acdbbf746cf5"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6539964891eabf1d67547dfc11283e21f7ef9cdaca09482a41dcdebe0e92f945"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "087f6c770550c0b82ee28800aec790e3daadbdf712ad063b36459e98efc71e48"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "ferko",
+          "belna"
+        ],
+        "reason": "position",
+        "representation": "424af2013c0490bd376d7acd3cbf4e8a5b0bebcaea49dd21e5905af7bea82bb5"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "900d5230e2b8da28981f781000c3f4e17946fbf833150fa9f254cea8039b95a2"
+      }
+    ],
+    "prefix": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pervel",
+          "kalno"
+        ],
+        "reason": "position",
+        "representation": "42945eb7a3ca77a3f09867f6c9dd543140c8f1a49bd79fa3e1c40e204d1cd98b"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "position",
+        "representation": "1b9a0acde56ef3b8bedbb57371f24630a078df93b560967c41bc244d5406eaaa"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4c4c17b24bc954d4c05b586a1a0b1230f6ec9f108e1c0f44d6c881e55e8299a9"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "olren",
+          "timvek"
+        ],
+        "reason": "linked",
+        "representation": "22db032f208e2b0a1a169630978be5c51f3d9a897f4289c9f1049e58eb47d731"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "jolmi",
+          "tevra"
+        ],
+        "reason": "linked",
+        "representation": "b626531a4344a6db67a643a449a99453c4388bc3f23bb5ba001abc4c3a64dedc"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "sanvek",
+          "dovra"
+        ],
+        "reason": "linked",
+        "representation": "cca07a31d9c8948bb9f0b054e871430895a54d63de1812d37c477766438f213b"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "melvo",
+          "savri"
+        ],
+        "reason": "linked",
+        "representation": "4924a4eb5e67e7a6888ca5fd9222caf95cbeb7437f8f43a8c855de5c0c4092d3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "3d0f93f9cdd5aeaeca27f720d82b8d2e5f1e529089f708cf7b3f2b62e288fe9a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "savri",
+          "melvo"
+        ],
+        "reason": "linked",
+        "representation": "20dcc6fdff050a94416db06f565628642dbd946eec5fadf184841f819190a71d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "3218de0405c9fd4fcc45f820e5c4129edd5d9c9f7091e93ee2eec9c06fb9557c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "20de69b74d2caf92a9b8c68fc445b21315a3dab308f5469afb36a02703ca6b1c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "tevra",
+          "jolmi"
+        ],
+        "reason": "linked",
+        "representation": "f6184a4bce36e457eecefc72721cfc3a0edb4c3237e423bf0a66027730952f3c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "fenvik",
+          "demri"
+        ],
+        "reason": "linked",
+        "representation": "2449fc2471e3216197c1f6049487c012a98cbd666736b75f78ec948fa6072e76"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "fe40fcc04467ad6717f5b1aa36364904805423d50a598c25ca5fe52371c94d39"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "2b5bb8fc99d7d2478a3a56ba582d9edfd6b1ab83f14d3d70f4fd7d270f2154c6"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "talvo"
+        ],
+        "reason": "position",
+        "representation": "ad08ee081f9821b75e1a574042ada2826ca8528fa4ea00247b1dab3dd08c1317"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "position",
+        "representation": "3cae678ad455de31b4ca17c081524321cc647f5c07093aaa33b9d3418b72029f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d72a3fce38e25c7874ba1d60b1058a11903ac494438ada9901a876a452de6aa3"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pennor",
+          "zilva"
+        ],
+        "reason": "position",
+        "representation": "c6a0ec8c7a832526021ff3e9705837b5c5df0ab7581fde996da6eb668c2760b2"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "c9c93c92a1fc93d31566e7831795ef97a5a646e9b42d26ada8abb0f07f918683"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "429060d32f35211ff3ece7b407fcd8b45347dddee925716e51a4b3d5189b8022"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "belna",
+          "ferko"
+        ],
+        "reason": "position",
+        "representation": "392fcc023a6eb50c0e3591051ad23e4f625d147e996b0d51b522f9243f5c927e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "056a5b70c6a7344db2112dc948f1f0961d9cad3b79c13d2582a4a2d186eb6e07"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "996d3964b5256c39d587283e13ad94fdc21db6add4549bddbc179c67426476ad"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "timvek",
+          "olren"
+        ],
+        "reason": "linked",
+        "representation": "cfe7934881310b904514b591a87e3af59b49128896e37a4ba2e8ffcb882a3c95"
+      },
+      {
+        "evidence": [
+          {
+            "again": 15,
+            "amount": 11,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "chef"
+          },
+          {
+            "again": 21,
+            "amount": 17,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "pivra",
+          "elvok"
+        ],
+        "reason": "linked",
+        "representation": "7bcebc160c7ecf566a1910f9979ccf66d72418d4fe70efc33998a3034c227a02"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "e69571e623a78fbd274901584d5b6e96ee9b8664ac779651dcf78fc57e9e0bcf"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "040cf3ad6c3d8d3ea48ebd18f8f717f1844f3d227dd07d30d01783646e115475"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "vesli",
+          "darnu"
+        ],
+        "reason": "position",
+        "representation": "77451c1dc307e4737bdbba3a284449ba101ebe2c2f73033da955f02fc09fd623"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "renli"
+        ],
+        "reason": "position",
+        "representation": "426d2cc85bbe12b1da11120041edf4d7e74f08c51aeb22e8108dec5774287ff1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "429060d32f35211ff3ece7b407fcd8b45347dddee925716e51a4b3d5189b8022"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "b8dfd89eadac361f86944034a66f1dfe810098e99d44fd3ebe80a2d2606570ff"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "darnu",
+          "vesli"
+        ],
+        "reason": "position",
+        "representation": "552b083955db8115e565e0b5a046d56f51231d4737f45c469384cdb84e90cca4"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "position",
+        "representation": "7297a22c338ac0a673a71081cc472d703da0f738b298221ea399bdac7af4e2d4"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "22a929b660c28d638f5ca3afee2b725808c7db62417c693f3a38b3774c5a903c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "523103851300a7a5b2a6d118545e4e49f77102dc13899ab8a05e04fe17f28fee"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "demri",
+          "fenvik"
+        ],
+        "reason": "linked",
+        "representation": "1e973639f4a1ed26d8f0b9d8f8bf22ced1bffcf0d36e60026b415506a7557634"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cceb3df24b0ff3bf048280355202b68b12f8294fee0473e920e7d23776332967"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "893543b5786285c47ce396f3f4b2beed9d483819159d3b6044d195036d078a15"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "position",
+        "representation": "c253f4171d3df4f74373565eb1027a33873ca98170f4779dce506aa6522bc7f1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0238faca25d85bed67552c7558fc3cad3df67d9178418819dd2356acf0655a7a"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "position",
+        "representation": "bc01a2e94b8613b568b491865120acc9b606503f46faceb7d80981f69c9a413e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "zilva",
+          "pennor"
+        ],
+        "reason": "position",
+        "representation": "bf5fe3ca20b7059099020ce1ecb1af577f84a3565587ff3593fc615ea97da73f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cb185cc33aab09c512213501ca24e76d6bfbb0f310e87fb08854e94bf17a126f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "tovri",
+          "kelvi"
+        ],
+        "reason": "linked",
+        "representation": "c3159ed2debef71fe76f48ec4690bd771888b583efc04ae896470664c870330c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "c1bda655d74d2c21e42c5b88d422f6ea92a12e689ef48593ce17e6069ebf495f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "23924658391322fc253c52d469202f59e8287e1a3dfb974c8bb44d39de807e3f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "prefix"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "dovra",
+          "sanvek"
+        ],
+        "reason": "linked",
+        "representation": "101631c76f48f71da0ff713d5dded58c7e97713c1c336bddf98ec07bd501d78a"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d910a07c9c7db8a19432925c914a725781cac68e6c5e45c81adbb85d189c9e23"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "daskel",
+          "vamri"
+        ],
+        "reason": "linked",
+        "representation": "07a163430525e37fac81f0511dd0bbfc2bac348a1e5de24ef8f1c99888e24c3d"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "kelvi",
+          "tovri"
+        ],
+        "reason": "linked",
+        "representation": "82af2b7669c46a75a08564f4241751b9b45953db8dfcddb147eb52da3d3ea4b5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "vamri",
+          "daskel"
+        ],
+        "reason": "linked",
+        "representation": "d6c4b6e145c84dda136397e75fdb16109e935566389840389d253b14e433ee9a"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4c6871dea41cd77312c01f8437682ac5fd98186a0be6c4807eeb86a881aeb8e7"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "5a37fc09c559ca6feda376b572ff18f1e3c91dbd75e2caa81ac7beef46dda149"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "ferko",
+          "belna"
+        ],
+        "reason": "position",
+        "representation": "424af2013c0490bd376d7acd3cbf4e8a5b0bebcaea49dd21e5905af7bea82bb5"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "67c18c4ffc82434ec87ec2ffbbfea0ffb9d714bbf78a8e31d07decd6afa1e4a0"
+      }
+    ],
+    "repeat": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pervel",
+          "kalno"
+        ],
+        "reason": "position",
+        "representation": "42945eb7a3ca77a3f09867f6c9dd543140c8f1a49bd79fa3e1c40e204d1cd98b"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "position",
+        "representation": "1b9a0acde56ef3b8bedbb57371f24630a078df93b560967c41bc244d5406eaaa"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4c4c17b24bc954d4c05b586a1a0b1230f6ec9f108e1c0f44d6c881e55e8299a9"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "olren",
+          "timvek"
+        ],
+        "reason": "linked",
+        "representation": "22db032f208e2b0a1a169630978be5c51f3d9a897f4289c9f1049e58eb47d731"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "jolmi",
+          "tevra"
+        ],
+        "reason": "linked",
+        "representation": "b626531a4344a6db67a643a449a99453c4388bc3f23bb5ba001abc4c3a64dedc"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "melvo",
+          "savri"
+        ],
+        "reason": "linked",
+        "representation": "4924a4eb5e67e7a6888ca5fd9222caf95cbeb7437f8f43a8c855de5c0c4092d3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "savri",
+          "melvo"
+        ],
+        "reason": "linked",
+        "representation": "20dcc6fdff050a94416db06f565628642dbd946eec5fadf184841f819190a71d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4135fa0a1ad0fbdf6778b1183447710f890f4e67a4de95021cd3394d6d5109d1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "67f03e711526fde6b84764a447f61caf2d59f6294695b32629792314f057f12c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "tevra",
+          "jolmi"
+        ],
+        "reason": "linked",
+        "representation": "f6184a4bce36e457eecefc72721cfc3a0edb4c3237e423bf0a66027730952f3c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "fenvik",
+          "demri"
+        ],
+        "reason": "linked",
+        "representation": "2449fc2471e3216197c1f6049487c012a98cbd666736b75f78ec948fa6072e76"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "171320a9b41b23b1c95cee629b30f42c468a9be64a0197d25bcce752976cf425"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "67f03e711526fde6b84764a447f61caf2d59f6294695b32629792314f057f12c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "talvo"
+        ],
+        "reason": "position",
+        "representation": "ad08ee081f9821b75e1a574042ada2826ca8528fa4ea00247b1dab3dd08c1317"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "position",
+        "representation": "3cae678ad455de31b4ca17c081524321cc647f5c07093aaa33b9d3418b72029f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d72a3fce38e25c7874ba1d60b1058a11903ac494438ada9901a876a452de6aa3"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pennor",
+          "zilva"
+        ],
+        "reason": "position",
+        "representation": "c6a0ec8c7a832526021ff3e9705837b5c5df0ab7581fde996da6eb668c2760b2"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "602fbfd3612aacccd1b21edd66c2dae109c54740a8af299540bd1d8ed33b9bb3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "belna",
+          "ferko"
+        ],
+        "reason": "position",
+        "representation": "392fcc023a6eb50c0e3591051ad23e4f625d147e996b0d51b522f9243f5c927e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "056a5b70c6a7344db2112dc948f1f0961d9cad3b79c13d2582a4a2d186eb6e07"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "996d3964b5256c39d587283e13ad94fdc21db6add4549bddbc179c67426476ad"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "timvek",
+          "olren"
+        ],
+        "reason": "linked",
+        "representation": "cfe7934881310b904514b591a87e3af59b49128896e37a4ba2e8ffcb882a3c95"
+      },
+      {
+        "evidence": [
+          {
+            "again": 15,
+            "amount": 11,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "chef"
+          },
+          {
+            "again": 21,
+            "amount": 17,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "pivra",
+          "elvok"
+        ],
+        "reason": "linked",
+        "representation": "7bcebc160c7ecf566a1910f9979ccf66d72418d4fe70efc33998a3034c227a02"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "e69571e623a78fbd274901584d5b6e96ee9b8664ac779651dcf78fc57e9e0bcf"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "900d5230e2b8da28981f781000c3f4e17946fbf833150fa9f254cea8039b95a2"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "vesli",
+          "darnu"
+        ],
+        "reason": "position",
+        "representation": "77451c1dc307e4737bdbba3a284449ba101ebe2c2f73033da955f02fc09fd623"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "renli"
+        ],
+        "reason": "position",
+        "representation": "426d2cc85bbe12b1da11120041edf4d7e74f08c51aeb22e8108dec5774287ff1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6539964891eabf1d67547dfc11283e21f7ef9cdaca09482a41dcdebe0e92f945"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "darnu",
+          "vesli"
+        ],
+        "reason": "position",
+        "representation": "552b083955db8115e565e0b5a046d56f51231d4737f45c469384cdb84e90cca4"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "position",
+        "representation": "7297a22c338ac0a673a71081cc472d703da0f738b298221ea399bdac7af4e2d4"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "22a929b660c28d638f5ca3afee2b725808c7db62417c693f3a38b3774c5a903c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "523103851300a7a5b2a6d118545e4e49f77102dc13899ab8a05e04fe17f28fee"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "demri",
+          "fenvik"
+        ],
+        "reason": "linked",
+        "representation": "1e973639f4a1ed26d8f0b9d8f8bf22ced1bffcf0d36e60026b415506a7557634"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "602fbfd3612aacccd1b21edd66c2dae109c54740a8af299540bd1d8ed33b9bb3"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "893543b5786285c47ce396f3f4b2beed9d483819159d3b6044d195036d078a15"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "position",
+        "representation": "c253f4171d3df4f74373565eb1027a33873ca98170f4779dce506aa6522bc7f1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "171320a9b41b23b1c95cee629b30f42c468a9be64a0197d25bcce752976cf425"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "position",
+        "representation": "bc01a2e94b8613b568b491865120acc9b606503f46faceb7d80981f69c9a413e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "zilva",
+          "pennor"
+        ],
+        "reason": "position",
+        "representation": "bf5fe3ca20b7059099020ce1ecb1af577f84a3565587ff3593fc615ea97da73f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cb185cc33aab09c512213501ca24e76d6bfbb0f310e87fb08854e94bf17a126f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "tovri",
+          "kelvi"
+        ],
+        "reason": "linked",
+        "representation": "c3159ed2debef71fe76f48ec4690bd771888b583efc04ae896470664c870330c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "a4cbc94c3c077a019d41337322552d29f16091c1492c6182d9fc80a8aae7b837"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "087f6c770550c0b82ee28800aec790e3daadbdf712ad063b36459e98efc71e48"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "21541dd6f0c244362c8b3667946902bd63f195a38f1a674e53ca87c2a8bf6b91"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d910a07c9c7db8a19432925c914a725781cac68e6c5e45c81adbb85d189c9e23"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "daskel",
+          "vamri"
+        ],
+        "reason": "linked",
+        "representation": "07a163430525e37fac81f0511dd0bbfc2bac348a1e5de24ef8f1c99888e24c3d"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "kelvi",
+          "tovri"
+        ],
+        "reason": "linked",
+        "representation": "82af2b7669c46a75a08564f4241751b9b45953db8dfcddb147eb52da3d3ea4b5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "vamri",
+          "daskel"
+        ],
+        "reason": "linked",
+        "representation": "d6c4b6e145c84dda136397e75fdb16109e935566389840389d253b14e433ee9a"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "6539964891eabf1d67547dfc11283e21f7ef9cdaca09482a41dcdebe0e92f945"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "087f6c770550c0b82ee28800aec790e3daadbdf712ad063b36459e98efc71e48"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "ferko",
+          "belna"
+        ],
+        "reason": "position",
+        "representation": "424af2013c0490bd376d7acd3cbf4e8a5b0bebcaea49dd21e5905af7bea82bb5"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "900d5230e2b8da28981f781000c3f4e17946fbf833150fa9f254cea8039b95a2"
+      }
+    ],
+    "wordnet": [
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pervel",
+          "kalno"
+        ],
+        "reason": "position",
+        "representation": "42945eb7a3ca77a3f09867f6c9dd543140c8f1a49bd79fa3e1c40e204d1cd98b"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "kalno",
+          "pervel"
+        ],
+        "reason": "position",
+        "representation": "1b9a0acde56ef3b8bedbb57371f24630a078df93b560967c41bc244d5406eaaa"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "4c4c17b24bc954d4c05b586a1a0b1230f6ec9f108e1c0f44d6c881e55e8299a9"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "olren",
+          "timvek"
+        ],
+        "reason": "linked",
+        "representation": "22db032f208e2b0a1a169630978be5c51f3d9a897f4289c9f1049e58eb47d731"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "jolmi",
+          "tevra"
+        ],
+        "reason": "linked",
+        "representation": "b626531a4344a6db67a643a449a99453c4388bc3f23bb5ba001abc4c3a64dedc"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "paint%2:35:00::>painter%1:18:01::",
+              "paint%2:36:00::>painter%1:18:00::",
+              "paint%2:36:01::>painter%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "write%2:32:00::>writer%1:18:01::",
+              "write%2:32:08::>writer%1:18:01::",
+              "write%2:36:00::>writer%1:18:00::",
+              "write%2:36:01::>writer%1:18:01::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "sanvek",
+          "dovra"
+        ],
+        "reason": "linked",
+        "representation": "840553664de806ee7d058ce96e79e08359622c5c3755f5b043d471c3492eff31"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "melvo",
+          "savri"
+        ],
+        "reason": "linked",
+        "representation": "4924a4eb5e67e7a6888ca5fd9222caf95cbeb7437f8f43a8c855de5c0c4092d3"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 5,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "ski"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 5,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "povren",
+          "lurmi"
+        ],
+        "reason": "linked",
+        "representation": "3d75189544a5b20110303e65e4562f302e44f77914b884905db73670788ded13"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 6,
+            "mention": 4,
+            "word": "nurse"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 2,
+            "mention": 0,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "savri",
+          "melvo"
+        ],
+        "reason": "linked",
+        "representation": "20dcc6fdff050a94416db06f565628642dbd946eec5fadf184841f819190a71d"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "377b5b7ded472f98ed2b8c2e50554a519a890090c3f07c9e5f2a1c0d55efc017"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "b697d5ed40ea175bbb6561b5387dbfb60598906af862b04b5fd3f19c5290d814"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 6,
+            "word": "pilot"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 2,
+            "word": "captain"
+          }
+        ],
+        "owners": [
+          "tevra",
+          "jolmi"
+        ],
+        "reason": "linked",
+        "representation": "f6184a4bce36e457eecefc72721cfc3a0edb4c3237e423bf0a66027730952f3c"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "fenvik",
+          "demri"
+        ],
+        "reason": "linked",
+        "representation": "2449fc2471e3216197c1f6049487c012a98cbd666736b75f78ec948fa6072e76"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "e0ff950346f3f101a4fcbf8f11978fb24f8ed4cc3e4ef3aecf1a51029bb5e107"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cec5b812014c73f30fa1d0b7570fa79e39289ea0496c04c65efa9b0dd2915b84"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "talvo"
+        ],
+        "reason": "position",
+        "representation": "ad08ee081f9821b75e1a574042ada2826ca8528fa4ea00247b1dab3dd08c1317"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tilsa",
+          "nurik"
+        ],
+        "reason": "position",
+        "representation": "3cae678ad455de31b4ca17c081524321cc647f5c07093aaa33b9d3418b72029f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d72a3fce38e25c7874ba1d60b1058a11903ac494438ada9901a876a452de6aa3"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "pennor",
+          "zilva"
+        ],
+        "reason": "position",
+        "representation": "c6a0ec8c7a832526021ff3e9705837b5c5df0ab7581fde996da6eb668c2760b2"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "ce7a5f31650571e0e98c69a06cf1b613679864229e3819978da395a30405b940"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cbf73ecb109468d63f6d6384c5280c10b8d0352449055b7cdb9105c345828f1a"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "belna",
+          "ferko"
+        ],
+        "reason": "position",
+        "representation": "392fcc023a6eb50c0e3591051ad23e4f625d147e996b0d51b522f9243f5c927e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "056a5b70c6a7344db2112dc948f1f0961d9cad3b79c13d2582a4a2d186eb6e07"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "996d3964b5256c39d587283e13ad94fdc21db6add4549bddbc179c67426476ad"
+      },
+      {
+        "evidence": [
+          {
+            "again": 16,
+            "amount": 12,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 10,
+            "mention": 7,
+            "word": "chef"
+          },
+          {
+            "again": 22,
+            "amount": 18,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 5,
+            "mention": 2,
+            "word": "host"
+          }
+        ],
+        "owners": [
+          "timvek",
+          "olren"
+        ],
+        "reason": "linked",
+        "representation": "cfe7934881310b904514b591a87e3af59b49128896e37a4ba2e8ffcb882a3c95"
+      },
+      {
+        "evidence": [
+          {
+            "again": 15,
+            "amount": 11,
+            "cost": 6,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "chef"
+          },
+          {
+            "again": 21,
+            "amount": 17,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "clerk"
+          }
+        ],
+        "owners": [
+          "pivra",
+          "elvok"
+        ],
+        "reason": "linked",
+        "representation": "7bcebc160c7ecf566a1910f9979ccf66d72418d4fe70efc33998a3034c227a02"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "e69571e623a78fbd274901584d5b6e96ee9b8664ac779651dcf78fc57e9e0bcf"
+      },
+      {
+        "evidence": [
+          {
+            "again": 9,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "ski"
+          },
+          {
+            "again": 15,
+            "amount": 17,
+            "cost": 3,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "zandri",
+          "neriv"
+        ],
+        "reason": "linked",
+        "representation": "05e1a39b04afafa84a071ddb03eb001f7c8a085d74ce8dd32a27a98bf8cd0279"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "vesli",
+          "darnu"
+        ],
+        "reason": "position",
+        "representation": "77451c1dc307e4737bdbba3a284449ba101ebe2c2f73033da955f02fc09fd623"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "jaskin",
+          "renli"
+        ],
+        "reason": "position",
+        "representation": "426d2cc85bbe12b1da11120041edf4d7e74f08c51aeb22e8108dec5774287ff1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d9f69894af5714fea7ed846c2cc0aaa6bcfd7e1cf283a2205e9eef897b90f63f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 14,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [
+              "edit%2:30:00::>editor%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "edits"
+          },
+          {
+            "again": 20,
+            "amount": 16,
+            "cost": 5,
+            "evidence": [
+              "act%2:33:00::>actor%1:18:01::",
+              "act%2:36:00::>actor%1:18:00::",
+              "act%2:36:03::>actor%1:18:00::"
+            ],
+            "first": 4,
+            "mention": 3,
+            "word": "acts"
+          }
+        ],
+        "owners": [
+          "levro",
+          "mirsa"
+        ],
+        "reason": "linked",
+        "representation": "cbc3190db0321596bc15b8a1d4862066685b22be18a0f72cc52fa6efb71c2c8e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 14,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 12,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 19,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 17,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "darnu",
+          "vesli"
+        ],
+        "reason": "position",
+        "representation": "552b083955db8115e565e0b5a046d56f51231d4737f45c469384cdb84e90cca4"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "velri",
+          "sornel"
+        ],
+        "reason": "position",
+        "representation": "7297a22c338ac0a673a71081cc472d703da0f738b298221ea399bdac7af4e2d4"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "22a929b660c28d638f5ca3afee2b725808c7db62417c693f3a38b3774c5a903c"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 9,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 7,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [],
+            "first": -1,
+            "mention": 18,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "tavik",
+          "ordel"
+        ],
+        "reason": "position",
+        "representation": "523103851300a7a5b2a6d118545e4e49f77102dc13899ab8a05e04fe17f28fee"
+      },
+      {
+        "evidence": [
+          {
+            "again": 18,
+            "amount": 13,
+            "cost": 7,
+            "evidence": [
+              "identical"
+            ],
+            "first": 4,
+            "mention": 6,
+            "word": "tailor"
+          },
+          {
+            "again": 24,
+            "amount": 20,
+            "cost": 5,
+            "evidence": [
+              "identical"
+            ],
+            "first": 9,
+            "mention": 10,
+            "word": "florist"
+          }
+        ],
+        "owners": [
+          "demri",
+          "fenvik"
+        ],
+        "reason": "linked",
+        "representation": "1e973639f4a1ed26d8f0b9d8f8bf22ced1bffcf0d36e60026b415506a7557634"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "8ae95631625f71740d3bff5f1d93c4779cad8da361e9af811f7312b15ef68044"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "893543b5786285c47ce396f3f4b2beed9d483819159d3b6044d195036d078a15"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "sornel",
+          "velri"
+        ],
+        "reason": "position",
+        "representation": "c253f4171d3df4f74373565eb1027a33873ca98170f4779dce506aa6522bc7f1"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "7bf798248389fcb190192d84b31d4aa0762f17e5b68c47a037dffd2e31afdd41"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 10,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 8,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 15,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 13,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "nurik",
+          "tilsa"
+        ],
+        "reason": "position",
+        "representation": "bc01a2e94b8613b568b491865120acc9b606503f46faceb7d80981f69c9a413e"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "zilva",
+          "pennor"
+        ],
+        "reason": "position",
+        "representation": "bf5fe3ca20b7059099020ce1ecb1af577f84a3565587ff3593fc615ea97da73f"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "cb185cc33aab09c512213501ca24e76d6bfbb0f310e87fb08854e94bf17a126f"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "tovri",
+          "kelvi"
+        ],
+        "reason": "linked",
+        "representation": "c3159ed2debef71fe76f48ec4690bd771888b583efc04ae896470664c870330c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "0d39c84dc56d59a7b26dfb6f950f9aeda4e726cba564592b2de3a5b719f49d28"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "eb8d108193414de9e59a0a7457e91138f473d32fc24982c774f16705dca37e17"
+      },
+      {
+        "evidence": [
+          {
+            "again": 10,
+            "amount": 12,
+            "cost": 3,
+            "evidence": [
+              "paint%2:35:00::>painter%1:18:01::",
+              "paint%2:36:00::>painter%1:18:00::",
+              "paint%2:36:01::>painter%1:18:00::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "paint"
+          },
+          {
+            "again": 16,
+            "amount": 18,
+            "cost": 3,
+            "evidence": [
+              "write%2:32:00::>writer%1:18:01::",
+              "write%2:32:08::>writer%1:18:01::",
+              "write%2:36:00::>writer%1:18:00::",
+              "write%2:36:01::>writer%1:18:01::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "write"
+          }
+        ],
+        "owners": [
+          "dovra",
+          "sanvek"
+        ],
+        "reason": "linked",
+        "representation": "8d4f168e4a11286d474b3795ef45ecbb9436b9f263c9df81e0a54debdd3192b6"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "d910a07c9c7db8a19432925c914a725781cac68e6c5e45c81adbb85d189c9e23"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "daskel",
+          "vamri"
+        ],
+        "reason": "linked",
+        "representation": "07a163430525e37fac81f0511dd0bbfc2bac348a1e5de24ef8f1c99888e24c3d"
+      },
+      {
+        "evidence": [
+          {
+            "again": 13,
+            "amount": 15,
+            "cost": 4,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 5,
+            "word": "mayor"
+          },
+          {
+            "again": 19,
+            "amount": 21,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 8,
+            "mention": 9,
+            "word": "principal"
+          }
+        ],
+        "owners": [
+          "kelvi",
+          "tovri"
+        ],
+        "reason": "linked",
+        "representation": "82af2b7669c46a75a08564f4241751b9b45953db8dfcddb147eb52da3d3ea4b5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 11,
+            "amount": 13,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 7,
+            "mention": 8,
+            "word": "sheriff"
+          },
+          {
+            "again": 17,
+            "amount": 19,
+            "cost": 3,
+            "evidence": [
+              "identical"
+            ],
+            "first": 3,
+            "mention": 4,
+            "word": "judge"
+          }
+        ],
+        "owners": [
+          "vamri",
+          "daskel"
+        ],
+        "reason": "linked",
+        "representation": "d6c4b6e145c84dda136397e75fdb16109e935566389840389d253b14e433ee9a"
+      },
+      {
+        "evidence": [
+          {
+            "again": 14,
+            "amount": 10,
+            "cost": 5,
+            "evidence": [
+              "edit%2:30:00::>editor%1:18:00::"
+            ],
+            "first": 4,
+            "mention": 3,
+            "word": "edits"
+          },
+          {
+            "again": 20,
+            "amount": 16,
+            "cost": 5,
+            "evidence": [
+              "act%2:33:00::>actor%1:18:01::",
+              "act%2:36:00::>actor%1:18:00::",
+              "act%2:36:03::>actor%1:18:00::"
+            ],
+            "first": 1,
+            "mention": 0,
+            "word": "acts"
+          }
+        ],
+        "owners": [
+          "mirsa",
+          "levro"
+        ],
+        "reason": "linked",
+        "representation": "ee12cbc92a757e111109ddb30451c9be1fdd9321950bd57c4f337611a658a02c"
+      },
+      {
+        "owners": [],
+        "reason": "tied",
+        "representation": "db985987db8170744667c58cf8c5ae8243c46dac05a86eae233fb6160b7d3c47"
+      },
+      {
+        "evidence": [
+          {
+            "again": -1,
+            "amount": 11,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 9,
+            "word": ""
+          },
+          {
+            "again": -1,
+            "amount": 16,
+            "cost": 2,
+            "evidence": [],
+            "first": -1,
+            "mention": 14,
+            "word": ""
+          }
+        ],
+        "owners": [
+          "ferko",
+          "belna"
+        ],
+        "reason": "position",
+        "representation": "424af2013c0490bd376d7acd3cbf4e8a5b0bebcaea49dd21e5905af7bea82bb5"
+      },
+      {
+        "evidence": [
+          {
+            "again": 9,
+            "amount": 11,
+            "cost": 3,
+            "evidence": [
+              "ski%2:38:00::>skier%1:18:00::"
+            ],
+            "first": 3,
+            "mention": 2,
+            "word": "ski"
+          },
+          {
+            "again": 15,
+            "amount": 17,
+            "cost": 3,
+            "evidence": [
+              "climb%2:30:03::>climber%1:18:01::",
+              "climb%2:38:00::>climber%1:18:00::",
+              "climb%2:38:00::>climber%1:18:02::"
+            ],
+            "first": 6,
+            "mention": 5,
+            "word": "climb"
+          }
+        ],
+        "owners": [
+          "neriv",
+          "zandri"
+        ],
+        "reason": "linked",
+        "representation": "fb34e42b1fe3b2f64592ebe19abdaaae713393b490e2d7f8283e99e5a6286d4b"
+      }
+    ]
+  },
+  "index_ms": 371.7119,
+  "inputs": "8ae40fd68f7467bcf5f47ed431d4e35a5b5ebdd5c36149a4388d32bad56d088e",
+  "load_ms": 1834.4339,
+  "median_ms": {
+    "case": 39.81425,
+    "collapsed": 40.38435,
+    "linked": 2.9997499999999997,
+    "ordered": 39.89595,
+    "position": 1.65195,
+    "prefix": 3.0961499999999997,
+    "repeat": 2.82355,
+    "wordnet": 3.1387
+  },
+  "person_forms": 15984,
+  "previous": "4ba4a799bd27579d473a319962ad641cfb679375571da04a1638f012303c6b2f",
+  "samples_ms": {
+    "case": [
+      41.8433,
+      40.0813,
+      39.6821,
+      39.8394,
+      39.7891,
+      39.5913
+    ],
+    "collapsed": [
+      42.5802,
+      40.5043,
+      39.8337,
+      40.2644,
+      41.9891,
+      40.2365
+    ],
+    "linked": [
+      3.0084,
+      2.9881,
+      2.9875,
+      3.0139,
+      2.9911,
+      3.015
+    ],
+    "ordered": [
+      41.7587,
+      39.9738,
+      39.9029,
+      39.889,
+      39.8503,
+      39.5934
+    ],
+    "position": [
+      1.742,
+      1.5944,
+      1.6989,
+      1.6082,
+      1.6957,
+      1.5937
+    ],
+    "prefix": [
+      3.209,
+      3.0888,
+      3.1035,
+      3.0599,
+      3.1064,
+      3.0705
+    ],
+    "repeat": [
+      2.8702,
+      2.7909,
+      2.8601,
+      2.7913,
+      2.8558,
+      2.7796
+    ],
+    "wordnet": [
+      3.1496,
+      3.1059,
+      3.1661,
+      3.1034,
+      3.2505,
+      3.1278
+    ]
+  }
+}

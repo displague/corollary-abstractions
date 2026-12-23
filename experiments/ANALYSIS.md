@@ -1,5 +1,11 @@
 # v0.29 in development
 
+[Repeated actions](REPEATED-ACTIONS.md) got 34/48 complete
+splits on a second independent set with supplied units,
+against nine for the frozen reader. The WordNet person
+category and a prefix test tied the richer derivations.
+All eight errors included an observer.
+
 [Unseen people](PEOPLE.md) cut unsupported answers from 16
 to zero in 24 unknown-share questions. All 12 hits came
 from whole problems. Supplying the shares recovered 16/24

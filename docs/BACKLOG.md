@@ -5,7 +5,16 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — bind a participant to the action and amount.**
+- **NEXT — distinguish the participant from the observer.**
+  In the [independent replication](../experiments/REPEATED-ACTIONS.md)
+  every wrong pair gave a share to an observer. Compare learned
+  grammatical attachments against distance with the same
+  candidate names and roles. Include proposed and denied
+  events and check final writes, partial writes and resets.
+  Compare with the person-noun filter plus spelling before
+  claiming that a richer lexical relation helps.
+
+- **PARTIAL — bind a participant to the action and amount.**
   The [unseen-name experiment](../experiments/PEOPLE.md) got
   just one complete allocation in 12 attempts. Compare a
   shared scorer over candidate names and literals with the

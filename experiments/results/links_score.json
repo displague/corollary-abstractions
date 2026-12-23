@@ -1,0 +1,325 @@
+{
+  "inputs": "8ae40fd68f7467bcf5f47ed431d4e35a5b5ebdd5c36149a4388d32bad56d088e",
+  "keys": "a58ebed947bfe479febfbb1b99967a68d120e280352c0e5dc22d4d73cf0a5818",
+  "predictions": "dfcfab1380c0738b2081e923da3fcb7c0217739c2d642187d79392b852262b65",
+  "results": {
+    "case": {
+      "earlier": "?????-??????",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 7,
+            "unanswered": 9,
+            "wrong": 0
+          },
+          "roles": {
+            "collisions": 6,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          },
+          "verbs": {
+            "collisions": 7,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          }
+        },
+        "codes": "+??????.?.??????+???.?+.?.???????+.+???+?+?.????!???????",
+        "extra": 1,
+        "quiet": 7,
+        "reasons": {
+          "allocate": 21,
+          "pass": 2,
+          "unclear": 33
+        },
+        "right": 7,
+        "unanswered": 41,
+        "wrong": 0
+      },
+      "median_ms": 39.956900000000005
+    },
+    "collapsed": {
+      "earlier": "-?+??-??????",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 8,
+            "reversals": 0,
+            "right": 2,
+            "unanswered": 10,
+            "wrong": 4
+          },
+          "roles": {
+            "collisions": 6,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          },
+          "verbs": {
+            "collisions": 7,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          }
+        },
+        "codes": "-+?????.?.??????????.?+.?.???????-.-???-???.????.???????",
+        "extra": 0,
+        "quiet": 8,
+        "reasons": {
+          "allocate": 8,
+          "unclear": 48
+        },
+        "right": 2,
+        "unanswered": 42,
+        "wrong": 4
+      },
+      "median_ms": 40.2666
+    },
+    "linked": {
+      "earlier": "?+?+-?+?????",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 10,
+            "wrong": 6
+          },
+          "roles": {
+            "collisions": 0,
+            "reversals": 2,
+            "right": 7,
+            "unanswered": 1,
+            "wrong": 8
+          },
+          "verbs": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 6,
+            "unanswered": 10,
+            "wrong": 0
+          }
+        },
+        "codes": "---+++-!+!?+-+???-??.??.-.-+-???--.?+??-+??!-??+!+-+???+",
+        "extra": 4,
+        "quiet": 4,
+        "reasons": {
+          "linked": 31,
+          "no_pair": 12,
+          "tied": 13
+        },
+        "right": 13,
+        "unanswered": 21,
+        "wrong": 14
+      },
+      "median_ms": 5.115399999999999
+    },
+    "ordered": {
+      "earlier": "??-??-????+?",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 4,
+            "right": 9,
+            "unanswered": 6,
+            "wrong": 1
+          },
+          "roles": {
+            "collisions": 6,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          },
+          "verbs": {
+            "collisions": 7,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          }
+        },
+        "codes": "???????.?.?????++???.++.?.???-???+.+???+?+?.????.?????+?",
+        "extra": 0,
+        "quiet": 8,
+        "reasons": {
+          "allocate": 14,
+          "pass": 2,
+          "unclear": 40
+        },
+        "right": 9,
+        "unanswered": 38,
+        "wrong": 1
+      },
+      "median_ms": 40.092749999999995
+    },
+    "position": {
+      "earlier": "-?+?---???--",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 6,
+            "right": 13,
+            "unanswered": 0,
+            "wrong": 3
+          },
+          "roles": {
+            "collisions": 8,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          },
+          "verbs": {
+            "collisions": 8,
+            "reversals": 0,
+            "right": 0,
+            "unanswered": 16,
+            "wrong": 0
+          }
+        },
+        "codes": "++?????.?.?????-+?+?.+-.?.??+-??++.+???+?++.????.?????+?",
+        "extra": 0,
+        "quiet": 8,
+        "reasons": {
+          "position": 16,
+          "tied": 40
+        },
+        "right": 13,
+        "unanswered": 32,
+        "wrong": 3
+      },
+      "median_ms": 1.67545
+    },
+    "prefix": {
+      "earlier": "-+++--+???--",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 7,
+            "unanswered": 0,
+            "wrong": 9
+          },
+          "roles": {
+            "collisions": 0,
+            "reversals": 2,
+            "right": 7,
+            "unanswered": 1,
+            "wrong": 8
+          },
+          "verbs": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 6,
+            "unanswered": 10,
+            "wrong": 0
+          }
+        },
+        "codes": "---+++-!+!?+-+?-+-+?.+-.-.-+--??--.++??-+++!-??+!+-+??++",
+        "extra": 4,
+        "quiet": 4,
+        "reasons": {
+          "linked": 31,
+          "position": 10,
+          "tied": 15
+        },
+        "right": 20,
+        "unanswered": 11,
+        "wrong": 17
+      },
+      "median_ms": 5.21815
+    },
+    "repeat": {
+      "earlier": "-++---+???--",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 7,
+            "unanswered": 0,
+            "wrong": 9
+          },
+          "roles": {
+            "collisions": 0,
+            "reversals": 2,
+            "right": 7,
+            "unanswered": 1,
+            "wrong": 8
+          },
+          "verbs": {
+            "collisions": 8,
+            "reversals": 0,
+            "right": 2,
+            "unanswered": 8,
+            "wrong": 6
+          }
+        },
+        "codes": "---+++-!+!-+-?--+-+-!+-.-.----??--.++-?-?++!-??-!+-+??++",
+        "extra": 5,
+        "quiet": 3,
+        "reasons": {
+          "linked": 34,
+          "position": 10,
+          "tied": 12
+        },
+        "right": 16,
+        "unanswered": 9,
+        "wrong": 23
+      },
+      "median_ms": 4.6627
+    },
+    "wordnet": {
+      "earlier": "-+++--+???--",
+      "fresh": {
+        "by_kind": {
+          "names": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 7,
+            "unanswered": 0,
+            "wrong": 9
+          },
+          "roles": {
+            "collisions": 0,
+            "reversals": 2,
+            "right": 7,
+            "unanswered": 1,
+            "wrong": 8
+          },
+          "verbs": {
+            "collisions": 0,
+            "reversals": 3,
+            "right": 6,
+            "unanswered": 10,
+            "wrong": 0
+          }
+        },
+        "codes": "---+++-!+!?+-+?-+-+?.+-.-.-+--??--.++??-+++!-??+!+-+??++",
+        "extra": 4,
+        "quiet": 4,
+        "reasons": {
+          "linked": 31,
+          "position": 10,
+          "tied": 15
+        },
+        "right": 20,
+        "unanswered": 11,
+        "wrong": 17
+      },
+      "median_ms": 5.1777
+    }
+  }
+}

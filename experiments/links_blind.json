@@ -1,0 +1,282 @@
+[
+  {
+    "text": "Sivra reported the raffle results for Kalno and Pervel. Pervel won 8 boxes and Kalno won 19 boxes.",
+    "source": "boxes",
+    "output": "crayons"
+  },
+  {
+    "text": "Sivra reported the raffle results for Kalno and Pervel. Kalno won 8 boxes and Pervel won 19 boxes.",
+    "source": "boxes",
+    "output": "crayons"
+  },
+  {
+    "text": "Rovla was the host when Imren interviewed Sovri, the guest. Imren reported that the guest took 15 barrels and the host took 7 barrels.",
+    "source": "barrels",
+    "output": "liters"
+  },
+  {
+    "text": "Veska recorded Olren as the chef and Timvek as the host, with 12 trays for the chef and 16 trays for the host.",
+    "source": "trays",
+    "output": "muffins"
+  },
+  {
+    "text": "Kavren introduced Jolmi as pilot and Tevra as captain, then reported that the pilot claimed 10 cases and the captain claimed 18 cases.",
+    "source": "cases",
+    "output": "bottles"
+  },
+  {
+    "text": "Virel watched Sanvek paint and Dovra write, then saw the painter buy 3 notebooks and the writer buy 7 notebooks.",
+    "source": "notebooks",
+    "output": "pages"
+  },
+  {
+    "text": "Melvo, the nurse, and Savri, the clerk, attended the fair. Dortel saw the nurse win 19 jars and the clerk win 8 jars.",
+    "source": "jars",
+    "output": "marbles"
+  },
+  {
+    "text": "Delvi watched Povren ski and Lurmi climb, but the plan to give 4 bags to the skier and 10 bags to the climber fell through.",
+    "source": "bags",
+    "output": "beans"
+  },
+  {
+    "text": "Melvo, the clerk, and Savri, the nurse, attended the fair. Dortel saw the nurse win 19 jars and the clerk win 8 jars.",
+    "source": "jars",
+    "output": "marbles"
+  },
+  {
+    "text": "Vasri teaches and Jerlo farms. Kelna heard a rumor that the teacher might get 14 lamps and the farmer might get 8 lamps.",
+    "source": "lamps",
+    "output": "bulbs"
+  },
+  {
+    "text": "Nolmi sings and Derli dances. Torrun says the dancer received 9 bouquets and the singer received 5 bouquets.",
+    "source": "bouquets",
+    "output": "roses"
+  },
+  {
+    "text": "Kavren introduced Jolmi as captain and Tevra as pilot, then reported that the pilot claimed 10 cases and the captain claimed 18 cases.",
+    "source": "cases",
+    "output": "bottles"
+  },
+  {
+    "text": "Lirva works as a florist and Demri as a tailor. Fenvik noted that 6 cabinets went to the tailor and 3 cabinets to the florist.",
+    "source": "cabinets",
+    "output": "drawers"
+  },
+  {
+    "text": "Ravka saw Lisnar welding and Denru drilling at work, then saw the welder take 17 cartons and the driller take 6 cartons.",
+    "source": "cartons",
+    "output": "eggs"
+  },
+  {
+    "text": "Nolmi dances and Derli sings. Torrun says the dancer received 9 bouquets and the singer received 5 bouquets.",
+    "source": "bouquets",
+    "output": "roses"
+  },
+  {
+    "text": "Talvo joined Renli at the market, where Jaskin noted that 14 jackets went to Talvo and 6 jackets to Renli.",
+    "source": "jackets",
+    "output": "buttons"
+  },
+  {
+    "text": "Jorven watched Tilsa and Nurik at the sale. Tilsa bought 13 lamps while Nurik bought 7 lamps.",
+    "source": "lamps",
+    "output": "bulbs"
+  },
+  {
+    "text": "Rovla was the guest when Imren interviewed Sovri, the host. Imren reported that the guest took 15 barrels and the host took 7 barrels.",
+    "source": "barrels",
+    "output": "liters"
+  },
+  {
+    "text": "Zilva met Pennor at the depot where Revli saw Pennor collect 16 bicycles and Zilva collect 11 bicycles.",
+    "source": "bicycles",
+    "output": "wheels"
+  },
+  {
+    "text": "Tavren drives for a living and Kirvo farms. Yelni reports that the driver owns 8 vans and the farmer owns 14 vans.",
+    "source": "vans",
+    "output": "seats"
+  },
+  {
+    "text": "Corlen sings and Havri dances. Yelva denied that the singer got 11 bottles and the dancer got 5 bottles.",
+    "source": "bottles",
+    "output": "ounces"
+  },
+  {
+    "text": "Ferko, according to Yavlin, split a shipment with Belna. Belna kept 6 tents and Ferko kept 17 tents.",
+    "source": "tents",
+    "output": "poles"
+  },
+  {
+    "text": "Nivra recorded the prizes for Ordel and Tavik, with 15 albums going to Ordel and 9 albums to Tavik.",
+    "source": "albums",
+    "output": "photos"
+  },
+  {
+    "text": "Polvi and Javren met at the auction. Revik could only guess whether Polvi won 8 bicycles or 13 bicycles.",
+    "source": "bicycles",
+    "output": "wheels"
+  },
+  {
+    "text": "Veska recorded Olren as the host and Timvek as the chef, with 12 trays for the chef and 16 trays for the host.",
+    "source": "trays",
+    "output": "muffins"
+  },
+  {
+    "text": "Sarnu is the chef and Pivra is the clerk. Elvok proposed 9 crates for the chef and 3 crates for the clerk, pending approval.",
+    "source": "crates",
+    "output": "plums"
+  },
+  {
+    "text": "Pavri plays center and Jurlen plays guard. Kazvi saw the center collect 5 packs and the guard collect 14 packs.",
+    "source": "packs",
+    "output": "cards"
+  },
+  {
+    "text": "Tolna watched Neriv climb and Zandri ski before the skier took 6 radios and the climber took 15 radios.",
+    "source": "radios",
+    "output": "batteries"
+  },
+  {
+    "text": "Vesli and Darnu split the cargo in front of Mivren, who saw Vesli claim 5 crates and Darnu claim 8 crates.",
+    "source": "crates",
+    "output": "pears"
+  },
+  {
+    "text": "Talvo joined Renli at the market, where Jaskin noted that 14 jackets went to Renli and 6 jackets to Talvo.",
+    "source": "jackets",
+    "output": "buttons"
+  },
+  {
+    "text": "Rilvo carved as Kessan baked. Vorni reported that the carver received 4 baskets and the baker received 11 baskets.",
+    "source": "baskets",
+    "output": "apples"
+  },
+  {
+    "text": "Levro edits and Mirsa acts for a living. Davrel recorded 18 books for the editor and 13 books for the actor.",
+    "source": "books",
+    "output": "pages"
+  },
+  {
+    "text": "Vesli and Darnu split the cargo in front of Mivren, who saw Darnu claim 5 crates and Vesli claim 8 crates.",
+    "source": "crates",
+    "output": "pears"
+  },
+  {
+    "text": "Velri and Sornel took delivery as Divrin looked on. Velri received 4 guitars and Sornel received 12 guitars.",
+    "source": "guitars",
+    "output": "strings"
+  },
+  {
+    "text": "Venli saw Keldri and Morvik near the deliveries of 17 tents and 6 tents but missed who collected each load.",
+    "source": "tents",
+    "output": "poles"
+  },
+  {
+    "text": "Nivra recorded the prizes for Ordel and Tavik, with 15 albums going to Tavik and 9 albums to Ordel.",
+    "source": "albums",
+    "output": "photos"
+  },
+  {
+    "text": "Lirva works as a tailor and Demri as a florist. Fenvik noted that 6 cabinets went to the tailor and 3 cabinets to the florist.",
+    "source": "cabinets",
+    "output": "drawers"
+  },
+  {
+    "text": "Tavren farms for a living and Kirvo drives. Yelni reports that the driver owns 8 vans and the farmer owns 14 vans.",
+    "source": "vans",
+    "output": "seats"
+  },
+  {
+    "text": "Pavri plays guard and Jurlen plays center. Kazvi saw the center collect 5 packs and the guard collect 14 packs.",
+    "source": "packs",
+    "output": "cards"
+  },
+  {
+    "text": "Velri and Sornel took delivery as Divrin looked on. Sornel received 4 guitars and Velri received 12 guitars.",
+    "source": "guitars",
+    "output": "strings"
+  },
+  {
+    "text": "Ravka saw Lisnar drilling and Denru welding at work, then saw the welder take 17 cartons and the driller take 6 cartons.",
+    "source": "cartons",
+    "output": "eggs"
+  },
+  {
+    "text": "Jorven watched Tilsa and Nurik at the sale. Nurik bought 13 lamps while Tilsa bought 7 lamps.",
+    "source": "lamps",
+    "output": "bulbs"
+  },
+  {
+    "text": "Zilva met Pennor at the depot where Revli saw Zilva collect 16 bicycles and Pennor collect 11 bicycles.",
+    "source": "bicycles",
+    "output": "wheels"
+  },
+  {
+    "text": "Nevri watched Bralvo and Jesmi collect their prizes but forgot who took 6 clocks and who took 12 clocks.",
+    "source": "clocks",
+    "output": "gears"
+  },
+  {
+    "text": "Zanro is the principal and Kelvi is the mayor. Tovri confirmed that the mayor got 7 buses and the principal got 4 buses.",
+    "source": "buses",
+    "output": "seats"
+  },
+  {
+    "text": "Rilvo baked as Kessan carved. Vorni reported that the carver received 4 baskets and the baker received 11 baskets.",
+    "source": "baskets",
+    "output": "apples"
+  },
+  {
+    "text": "Timren was swimming when Zoriq spotted Nelvo running. Zoriq saw the runner win 12 bags and the swimmer win 10 bags.",
+    "source": "bags",
+    "output": "oranges"
+  },
+  {
+    "text": "Virel watched Sanvek write and Dovra paint, then saw the painter buy 3 notebooks and the writer buy 7 notebooks.",
+    "source": "notebooks",
+    "output": "pages"
+  },
+  {
+    "text": "Yorli overheard Fenro, the nurse, and Dilva, the tailor, discussing 7 books and 16 books without deciding how to split them.",
+    "source": "books",
+    "output": "pages"
+  },
+  {
+    "text": "Norvi saw the sheriff Daskel and the judge Vamri leave, the sheriff with 9 wagons and the judge with 11 wagons.",
+    "source": "wagons",
+    "output": "wheels"
+  },
+  {
+    "text": "Zanro is the mayor and Kelvi is the principal. Tovri confirmed that the mayor got 7 buses and the principal got 4 buses.",
+    "source": "buses",
+    "output": "seats"
+  },
+  {
+    "text": "Norvi saw the judge Daskel and the sheriff Vamri leave, the sheriff with 9 wagons and the judge with 11 wagons.",
+    "source": "wagons",
+    "output": "wheels"
+  },
+  {
+    "text": "Levro acts and Mirsa edits for a living. Davrel recorded 18 books for the editor and 13 books for the actor.",
+    "source": "books",
+    "output": "pages"
+  },
+  {
+    "text": "Timren was running when Zoriq spotted Nelvo swimming. Zoriq saw the runner win 12 bags and the swimmer win 10 bags.",
+    "source": "bags",
+    "output": "oranges"
+  },
+  {
+    "text": "Ferko, according to Yavlin, split a shipment with Belna. Ferko kept 6 tents and Belna kept 17 tents.",
+    "source": "tents",
+    "output": "poles"
+  },
+  {
+    "text": "Tolna watched Neriv ski and Zandri climb before the skier took 6 radios and the climber took 15 radios.",
+    "source": "radios",
+    "output": "batteries"
+  }
+]
