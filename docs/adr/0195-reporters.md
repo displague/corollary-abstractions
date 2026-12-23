@@ -30,3 +30,18 @@ and the direct library. Repeat on an independently authored
 set after freezing, including unstructured inputs. Predict at
 least one real source resolution, fewer than half of complete
 histories and no unsupported writes. Score fallback separately.
+
+
+## Additional safety check before inspecting new replies
+
+The first freeze is `46b0829`. A parallel review then supplied
+a punctuation counterexample. Putting the second source inside a
+quotation by the first still produced two allegedly independent
+statements. Quoting a name alone also selected it. Both failures
+reproduced on all five delimiter pairs tested. Keep that freeze
+as the primary comparison. For the corrective cut, reject a
+quoted ownership attribution or quoted source choice while scope
+is unverified. Predict no supported selection in these ten
+mutations, the unquoted source still works and no change on
+unquoted histories. Compare the amended cut to the frozen one
+before claiming retention.
