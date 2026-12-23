@@ -11,6 +11,13 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — Three control pairs have equal bytes
+
+The [post-freeze roster](adr/0154-asset-inventory.md) has 277 paths
+and 274 distinct digests. The observation controls without links
+match across the legacy and corrected experiments for all three
+seeds. Keep both paths for replay.
+
 ## December 23, 2026 UTC — A rate can precede the question
 
 In [32 independent histories](adr/0152-recover-edits.md) the

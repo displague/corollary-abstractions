@@ -219,6 +219,12 @@ Rust saved 59.4% on the same 72 histories.
 
 ## Reproduce the 277 post-freeze weights
 
+Run `python -B -S -m experiments.check_assembled_assets` to verify
+the entire installed collection against its training records.
+See [archive preflight](adr/0154-asset-inventory.md) for how to
+build and verify a local candidate. Three matching unlinked
+control pairs account for 277 paths and 274 distinct hashes.
+
 The twenty-five sets total 19,068,240 bytes. The size
 excludes encoder downloads, reference weights and source datasets.
 These files are separate from the [57 released checkpoints](CHECKPOINTS-v0.28.0.md).

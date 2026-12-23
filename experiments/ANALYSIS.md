@@ -1,5 +1,10 @@
 # v0.29 in development
 
+The [post-freeze inventory](../docs/adr/0154-asset-inventory.md)
+matched all 277 files to training evidence. Two local builds and
+readbacks took 0.810 and 0.795 s. Both returned the same 16,571,125
+bytes. Separate publication verification is still required.
+
 [Assembled chat](../docs/CAPABILITIES.md) reached 17, 16, 328
 and 328 correct on 1,250 public language questions across default,
 participants, people and composed. Frozen shared Qwen got 358.

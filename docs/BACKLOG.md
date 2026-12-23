@@ -5,6 +5,12 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
+- **PARTIAL — package the full post-freeze roster.** The
+  [local preflight](adr/0154-asset-inventory.md) verifies 277
+  paths, including three pairs with identical bytes. At release,
+  map each asset to its reproduction evidence, verify downloaded
+  files and account separately for earlier dependencies.
+
 - **NEXT — keep a relationship before either a total or a question.**
   In [32 fresh histories](adr/0152-recover-edits.md) the experimental
   share panel never ran. Compare learned address proposals with

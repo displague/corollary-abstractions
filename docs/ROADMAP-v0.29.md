@@ -370,6 +370,10 @@ can establish receipt or authorize an action.
 
 ## 5. Shorten the release interval
 
+**SHIPPED for local preflight.** [The asset verifier](adr/0154-asset-inventory.md)
+matched 277 post-freeze files in two installations. Both local
+ZIPs were byte-identical. Keep the same full publication checks.
+
 **MEASURED.** Two [shape-search experiments](SHAPE-REUSE.md)
 preserved all 12,777 ordered nodes and the retained report on
 one real test. The observed 5.5% and 3.8% matcher-load reductions
