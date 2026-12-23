@@ -9,7 +9,6 @@ def ordinary(native):
     from dialogue import Chat
 
     other = Chat()
-    used = False
     print(other.welcome())
     while True:
         try:
@@ -28,16 +27,13 @@ def ordinary(native):
         except RuntimeError:
             print("The native session is unavailable. Use reset or restart the chat.")
             continue
-        if reply["kind"] == "reset":
-            used = False
-            other.reply(text)
-            print(reply["text"])
-        elif reply["kind"] == "defer" and not used:
+        if native.prompt == "legacy":
             print(other.reply(text))
         else:
-            # Never submit a speculative premise to a second state writer.
-            used = True
-            other.basis = ""
+            if native.prompt == "reset":
+                other.reply(text)
+            else:
+                other.basis = ""
             print(reply["text"])
 
 

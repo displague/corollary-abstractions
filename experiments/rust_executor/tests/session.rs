@@ -440,3 +440,47 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
         answer(&s, &direct, "Lina", "stack", 24);
     }
 }
+
+#[test]
+#[ignore = "requires pinned local EWT corpus and qualified ordinary predicate lexicon"]
+fn prompt_disposition_and_http_contract_share_the_same_session_step() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (resources, predicates) = resources();
+    let mut client = Client::new(&resources, &predicates);
+    let mut direct = Session::new(&resources, &predicates);
+    for (text, prompt, status) in [
+        ("Hello.", Prompt::Legacy, "refused"),
+        (RATE, Prompt::Native, "waiting"),
+        ("What else?", Prompt::Native, "refused"),
+        (AMOUNTS, Prompt::Native, "waiting"),
+        (OWNERS, Prompt::Native, "waiting"),
+        (REVERSED, Prompt::Native, "waiting"),
+        (BOB, Prompt::Native, "waiting"),
+        ("amber", Prompt::Native, "conditional"),
+        ("And Alice?", Prompt::Native, "conditional"),
+        ("reset", Prompt::ResetBoth, "canceled"),
+        (ALICE, Prompt::Legacy, "refused"),
+    ] {
+        assert!(client.turn("").is_err());
+        let delivery = client.turn(text).unwrap();
+        assert_eq!(delivery.reply(), &direct.reply(text).unwrap());
+        assert_eq!(delivery.prompt(), prompt);
+        assert_eq!(delivery.http_status(), status);
+        let extension = delivery.http_extension();
+        assert!(extension.contains(r#""profile":"corollary/ordinary""#));
+        assert!(!extension.contains("legacy"));
+        assert!(extension.contains(r#""writes":0"#));
+        if text == BOB {
+            assert_eq!(delivery.reply().readings.len(), 2);
+        }
+        if text == "And Alice?" {
+            answer(&direct, delivery.reply(), "Alice", "violet", 36);
+        }
+    }
+    for _ in 1..12 {
+        assert_eq!(client.turn(ALICE).unwrap().prompt(), Prompt::Legacy);
+    }
+    assert!(client.turn(RATE).is_err());
+    assert_eq!(client.turn("reset").unwrap().prompt(), Prompt::ResetBoth);
+    assert_eq!(client.turn(ALICE).unwrap().prompt(), Prompt::Legacy);
+}

@@ -1,5 +1,6 @@
 //! Deterministic arithmetic, classified fact updates and bounded expressions.
 
+mod adapters;
 mod adjudication;
 mod agenda;
 mod conditional;

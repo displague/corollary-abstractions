@@ -122,3 +122,8 @@ pub mod language {
 pub mod session {
     pub use crate::session::*;
 }
+
+/// Ordinary prompt selection and OpenAI-compatible response extension.
+pub mod adapters {
+    pub use crate::adapters::{Client, Delivery, Prompt};
+}

@@ -3142,11 +3142,18 @@ class OrdinaryProfile(ServedSkin):
 
             def reply(self, text):
                 self.turns.append(text)
-                return {
-                    "text": " | ".join(self.turns),
-                    "kind": "answer" if len(self.turns) > 1 else "clarify",
-                    "evidence": {"conditional": True, "turns": list(self.turns)},
+                answered = len(self.turns) > 1
+                kind = "answer" if answered else "clarify"
+                reasoning = {"kind": kind, "evidence": {
+                    "conditional": answered, "turns": list(self.turns),
+                }}
+                self.http = {
+                    "schema": "corollary.chat/2", "profile": ORDINARY,
+                    "route": "ordinary_native", "detail": kind,
+                    "status": "conditional" if answered else "waiting",
+                    "receipt": {}, "reasoning": reasoning,
                 }
+                return {"text": " | ".join(self.turns), **reasoning}
 
         bridge = SimpleNamespace(available=lambda: True, Session=NativeSession)
         first, second = "Transport witness alpha", "Transport witness beta"

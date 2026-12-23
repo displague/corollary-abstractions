@@ -1,6 +1,6 @@
 //! Bounded, copied ABI for replaying one raw user transcript.
 use crate::{
-    grammar::EWT_TRAIN_PIN, language::Resources, predicates::Predicates, session::Session,
+    adapters::Client, grammar::EWT_TRAIN_PIN, language::Resources, predicates::Predicates,
 };
 use std::{fs::File, io::Read, panic::catch_unwind, path::Path, sync::OnceLock};
 
@@ -105,7 +105,7 @@ pub extern "C" fn corollary_session_init_v1(path: CorpusPath) -> u64 {
     catch_unwind(|| load(path)).unwrap_or(FAILED)
 }
 
-fn replay(transcript: Transcript) -> WireReply {
+fn replay(transcript: Transcript, deliver: bool) -> WireReply {
     let Some((resources, predicates)) = RESOURCES.get() else {
         return WireReply::new(UNAVAILABLE, "Session resources unavailable");
     };
@@ -115,7 +115,7 @@ fn replay(transcript: Transcript) -> WireReply {
     if !(1..=MAX_TURNS + 1).contains(&count) {
         return WireReply::new(INVALID, "Invalid turn count");
     }
-    let mut session = Session::new(resources, predicates);
+    let mut session = Client::new(resources, predicates);
     for i in 0..count {
         let Ok(size) = usize::try_from(transcript.sizes[i]) else {
             return WireReply::new(INVALID, "Invalid turn size");
@@ -129,8 +129,15 @@ fn replay(transcript: Transcript) -> WireReply {
         if raw.trim().is_empty() || raw.chars().count() > 600 || raw.chars().any(char::is_control) {
             return WireReply::new(INVALID, "Invalid turn");
         }
-        match session.reply(raw) {
-            Ok(reply) if i + 1 == count => return WireReply::new(0, &reply.json()),
+        match session.turn(raw) {
+            Ok(turn) if i + 1 == count => {
+                let json = if deliver {
+                    turn.json()
+                } else {
+                    turn.reply().json()
+                };
+                return WireReply::new(0, &json);
+            }
             Ok(_) => {}
             Err(reason) => return WireReply::new(INVALID, reason),
         }
@@ -141,6 +148,14 @@ fn replay(transcript: Transcript) -> WireReply {
 // SAFETY: Unique prefixed symbol. Input and output have no borrowed pointers.
 #[unsafe(no_mangle)]
 pub extern "C" fn corollary_session_reply_v1(transcript: Transcript) -> WireReply {
-    catch_unwind(|| replay(transcript))
+    catch_unwind(|| replay(transcript, false))
+        .unwrap_or_else(|_| WireReply::new(FAILED, "Session replay failed"))
+}
+
+/// Add the prompt decision and HTTP extension. The raw reply ABI stays available.
+// SAFETY: Unique prefixed symbol. All data crosses by value.
+#[unsafe(no_mangle)]
+pub extern "C" fn corollary_session_delivery_v1(transcript: Transcript) -> WireReply {
+    catch_unwind(|| replay(transcript, true))
         .unwrap_or_else(|_| WireReply::new(FAILED, "Session replay failed"))
 }

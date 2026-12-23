@@ -1872,40 +1872,7 @@ def render_ordinary_turn(session, utterance: str) -> Rendered:
         raise ApiError(
             503, str(exc), "native_reasoning_failed", error_type="server_error"
         ) from None
-    if not isinstance(result, dict) or not isinstance(result.get("kind"), str):
-        raise ApiError(
-            503, "invalid native result", "native_reasoning_failed", error_type="server_error"
-        )
-    status = {
-        "answer": "conditional",
-        "clarify": "waiting",
-        "observe": "waiting",
-        "defer": "refused",
-        "reset": "canceled",
-    }.get(result.get("kind"))
-    if (
-        status is None
-        or not isinstance(result.get("text"), str)
-        or not isinstance(result.get("evidence"), dict)
-    ):
-        raise ApiError(
-            503, "invalid native result", "native_reasoning_failed", error_type="server_error"
-        )
-    if result["kind"] == "answer" and result["evidence"].get("conditional") is not True:
-        raise ApiError(503, "unverified native status", "native_reasoning_failed",
-                       error_type="server_error")
-    return Rendered(
-        result["text"],
-        {
-            "schema": ORDINARY_CHAT_SCHEMA,
-            "profile": ORDINARY_MODEL,
-            "route": "ordinary_native",
-            "status": status,
-            "detail": result["kind"],
-            "receipt": {},
-            "reasoning": {"kind": result["kind"], "evidence": result["evidence"]},
-        },
-    )
+    return Rendered(result["text"], session.http)
 
 
 # --------------------------------------------------------------------------

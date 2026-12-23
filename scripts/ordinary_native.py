@@ -170,7 +170,7 @@ class _Native:
         initialize = self.library.corollary_session_init_v1
         initialize.argtypes = [_CorpusPath]
         initialize.restype = ctypes.c_uint64
-        self.call = self.library.corollary_session_reply_v1
+        self.call = self.library.corollary_session_delivery_v1
         self.call.argtypes = [_Transcript]
         self.call.restype = _Reply
         path = "\0".join(
@@ -185,6 +185,9 @@ class _Native:
             raise RuntimeError("Native session resource initialization failed")
 
     def replay(self, turns):
+        return self.delivery(turns)[0]
+
+    def delivery(self, turns):
         if not 1 <= len(turns) <= MAX_TURNS + 1:
             raise ValueError("Invalid transcript length")
         frame = _Transcript()
@@ -208,21 +211,35 @@ class _Native:
         if result.status:
             raise RuntimeError(payload or "Native session replay failed")
         try:
-            reply = json.loads(payload)
-        except (ValueError, RecursionError) as exc:
+            packet = json.loads(payload)
+            http = packet["http"]
+            prompt = packet["prompt"]
+            reply = {"text": packet["text"], **http["reasoning"]}
+        except (ValueError, RecursionError, KeyError, TypeError) as exc:
             raise RuntimeError("Invalid native reply JSON") from exc
         if (
-            not isinstance(reply, dict)
-            or set(reply) != {"text", "kind", "evidence"}
+            set(http["reasoning"]) != {"kind", "evidence"}
+            or prompt not in ("legacy", "native", "reset")
+            or http.get("profile") != "corollary/ordinary"
+            or http.get("schema") != "corollary.chat/2"
+            or http.get("route") != "ordinary_native"
+            or http.get("detail") != reply["kind"]
+            or http.get("receipt") != {}
+            # Check the public contract independently. Never synthesize a status.
+            or (reply["kind"], http.get("status")) not in (
+                ("answer", "conditional"), ("reset", "canceled"), ("defer", "refused"),
+                ("observe", "waiting"), ("clarify", "waiting"),
+            )
+            or (prompt == "reset") != (reply["kind"] == "reset")
+            or (prompt == "legacy" and reply["kind"] != "defer")
             or not isinstance(reply["text"], str)
-            or reply["kind"] not in ("answer", "clarify", "observe", "defer", "reset")
             or not isinstance(reply["evidence"], dict)
             or reply["evidence"].get("engine") != "rust/session/1"
             or reply["evidence"].get("writes") != 0
             or reply["evidence"].get("conditional") is not (reply["kind"] == "answer")
         ):
             raise RuntimeError("Invalid native reply schema")
-        return reply
+        return reply, prompt, http
 
 
 _lock = threading.Lock()
@@ -263,13 +280,14 @@ class Session:
 
     def reply(self, content):
         _encode(content)
-        reply = self._native.replay([*self._turns, content])
+        reply, prompt, http = self._native.delivery([*self._turns, content])
         if reply["kind"] == "reset":
             self._turns.clear()
         elif len(self._turns) == MAX_TURNS:
             raise ValueError("Conversation limit reached. Reset to continue.")
         else:
             self._turns.append(content)
+        self.prompt, self.http = prompt, http
         return reply
 
 

@@ -18,6 +18,18 @@ pub enum Kind {
     Reset,
 }
 
+impl Kind {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Answer => "answer",
+            Self::Clarify => "clarify",
+            Self::Defer => "defer",
+            Self::Observe => "observe",
+            Self::Reset => "reset",
+        }
+    }
+}
+
 /// A repeated unit is supporting evidence only if its attachment to the
 /// requested operation can be reconstructed. No alternative ownership
 /// assignment is inferred. Record lexical evidence separately from roles.
@@ -213,21 +225,40 @@ impl Reply {
     /// Text consists of fixed rendering and source alphanumerics. Escape all
     /// string values at the boundary, even for a caller-modified public Reply.
     pub fn json(&self) -> String {
-        fn quote(s: &str) -> String {
-            let mut out = String::from("\"");
-            for c in s.chars() {
-                match c {
-                    '"' | '\\' => {
-                        out.push('\\');
-                        out.push(c);
-                    }
-                    '\u{00}'..='\u{1f}' => out.push_str(&format!("\\u{:04x}", c as u32)),
-                    _ => out.push(c),
+        format!(
+            r#"{{"kind":"{}","text":{},"evidence":{}}}"#,
+            self.kind.name(),
+            self.quoted_text(),
+            self.evidence_json()
+        )
+    }
+
+    pub(crate) fn reasoning_json(&self) -> String {
+        format!(
+            r#"{{"kind":"{}","evidence":{}}}"#,
+            self.kind.name(),
+            self.evidence_json()
+        )
+    }
+
+    pub(crate) fn quoted_text(&self) -> String {
+        let s = &self.text;
+        let mut out = String::from("\"");
+        for c in s.chars() {
+            match c {
+                '"' | '\\' => {
+                    out.push('\\');
+                    out.push(c);
                 }
+                '\u{00}'..='\u{1f}' => out.push_str(&format!("\\u{:04x}", c as u32)),
+                _ => out.push(c),
             }
-            out.push('"');
-            out
         }
+        out.push('"');
+        out
+    }
+
+    fn evidence_json(&self) -> String {
         fn span(s: Span) -> String {
             format!("[{},{},{}]", s.turn, s.start, s.end)
         }
@@ -269,12 +300,10 @@ impl Reply {
         }
         format!(
             concat!(
-                r#"{{"kind":"{}","text":{},"evidence":{{"engine":"rust/session/1","#,
+                r#"{{"engine":"rust/session/1","#,
                 r#""conditional":{},"state":"{:016x}","writes":0,"temporary":{},"cue_line":{},"#,
-                r#""selected_by":{},"readings":[{}]}}}}"#
+                r#""selected_by":{},"readings":[{}]}}"#
             ),
-            format!("{:?}", self.kind).to_lowercase(),
-            quote(&self.text),
             self.kind == Kind::Answer,
             self.state,
             self.temporary,
