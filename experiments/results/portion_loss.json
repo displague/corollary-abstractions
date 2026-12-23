@@ -1,0 +1,102 @@
+{
+  "inputs_sha256": "9b13a93afe2a81967c6f09c9b2599bcb55c726090547ab35f2ad7fa52168d119",
+  "matched": {
+    "different": {
+      "assistant_first": {
+        "changed": 0,
+        "divisor_changed": 0,
+        "interim_digits": 0,
+        "no_digits": 8,
+        "same_as_empty": 8,
+        "sessions": 8,
+        "share_stored": 0,
+        "target_mentions": 0
+      },
+      "user_first": {
+        "changed": 0,
+        "divisor_changed": 0,
+        "interim_digits": 0,
+        "no_digits": 8,
+        "same_as_empty": 8,
+        "sessions": 8,
+        "share_stored": 0,
+        "target_mentions": 0
+      }
+    },
+    "echo": {
+      "assistant_first": {
+        "changed": 0,
+        "divisor_changed": 0,
+        "interim_digits": 0,
+        "no_digits": 8,
+        "same_as_empty": 8,
+        "sessions": 8,
+        "share_stored": 0,
+        "target_mentions": 0
+      },
+      "user_first": {
+        "changed": 8,
+        "divisor_changed": 8,
+        "interim_digits": 8,
+        "no_digits": 8,
+        "same_as_empty": 8,
+        "sessions": 8,
+        "share_stored": 0,
+        "target_mentions": 0
+      }
+    }
+  },
+  "original": {
+    "changed": 0,
+    "clarification": true,
+    "divisor_changed": 0,
+    "divisor_votes": 3,
+    "interim_digits": 0,
+    "no_digits": 1,
+    "pass_links": 3,
+    "recent_before_assignment": 4,
+    "same_as_empty": 1,
+    "sessions": 1,
+    "share_stored": 0,
+    "supplied_share": 3,
+    "target_mentions": 0,
+    "turns": 8,
+    "whole": 16
+  },
+  "position_control": {
+    "first": 16,
+    "last": 16
+  },
+  "profile": "reuse",
+  "recipe_edits": {
+    "correct": 3,
+    "total": 3
+  },
+  "revisions": {
+    "I": {
+      "changed": 1,
+      "divisor_changed": 1,
+      "interim_digits": 1,
+      "no_digits": 4,
+      "same_as_empty": 4,
+      "sessions": 4,
+      "share_stored": 0,
+      "target_mentions": 0
+    },
+    "you": {
+      "changed": 1,
+      "divisor_changed": 1,
+      "interim_digits": 1,
+      "no_digits": 4,
+      "same_as_empty": 4,
+      "sessions": 4,
+      "share_stored": 0,
+      "target_mentions": 0
+    }
+  },
+  "sessions": 47,
+  "traces_sha256": "03137371a5aa3dd10646db6669d615869865e244f23398b1e4f7fccb9eb290ba",
+  "turns": 141,
+  "votes_sha256": "4479de82b3e119b54587e972a368012c6f9323538d25a8ddeb1a44990f8ad073",
+  "weights_sha256": "53b9d1fbf07fcc8f3101b92754ced71edfba484198d22b7ca307b05ad10c3166"
+}

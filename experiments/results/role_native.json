@@ -1,0 +1,64 @@
+{
+  "cases": 161,
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "manifest": "0519f51f598b6eb77a2ca8be9c3e1d5a8857af997187e2b26a1426775c10a957",
+  "torch": "2.13.0+cu130",
+  "library_sha256": "586dfaab54d3cad86f799a1db733b2281bf9c751c4bc7395e7783596fe8cd254",
+  "zero_edges_changed": 132,
+  "first_only_changed": 161,
+  "setup_ms": 15.0356,
+  "qualification": [
+    3.337860107421875e-06,
+    7.62939453125e-06,
+    5.7220458984375e-06
+  ],
+  "max_errors": [
+    5.7220458984375e-06,
+    7.62939453125e-06,
+    8.58306884765625e-06
+  ],
+  "calls": 644,
+  "retries": 0,
+  "warm_rounds": [
+    {
+      "torch": {
+        "median_us": 570.9,
+        "p95_us": 670.5,
+        "total_ms": 92.9822
+      },
+      "rust": {
+        "median_us": 99.5,
+        "p95_us": 178.8,
+        "total_ms": 17.6744
+      }
+    },
+    {
+      "torch": {
+        "median_us": 563.3,
+        "p95_us": 663.9,
+        "total_ms": 92.7296
+      },
+      "rust": {
+        "median_us": 98.0,
+        "p95_us": 184.6,
+        "total_ms": 17.5438
+      }
+    },
+    {
+      "torch": {
+        "median_us": 570.0,
+        "p95_us": 664.0,
+        "total_ms": 92.5317
+      },
+      "rust": {
+        "median_us": 98.5,
+        "p95_us": 179.1,
+        "total_ms": 17.6047
+      }
+    }
+  ]
+}

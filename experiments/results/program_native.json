@@ -1,0 +1,223 @@
+{
+  "calls": 7486,
+  "evidence": {
+    "histories": {
+      "five": "cdf2a87fe5824e6899dca1703df1203c11cbd2e58ece9753c02e30268e38699d",
+      "four": "30f0ac616ebf6b1ea6b9aa2b00342698303b9aa32c7f8d2ede51eaee720eddc9",
+      "one": "93bf2fe636bce1b1aa604d39bf2fc1ba5579de434951645de666c7e30b2f0b6b",
+      "public": "b244969b00bd14745fa85d86fadedcbc49cc4189f0b940b513af8281a70c2808",
+      "seven": "0d3e89f4d49af0c23e0731a6dc4fed91840a836bd9c86cd062b47ba44fe58012",
+      "six": "a1e859154d76ef31f7da0e4b1b6149fe16cde1d4c4c27bcd530a2a95870dc16c",
+      "three": "184d05801c814599df962c7a567218838eaddf5a0a0663dd8fbe52ad3ca169f0",
+      "two": "3169dfde3b12d0b267b81da8e08e0e7ebbe1510eb0bc652055b2a36dd956d3ac"
+    },
+    "standalone": {
+      "SVAMP": {
+        "correct": 178,
+        "outputs_sha256": "70854c2e4bc06970f24d079682c25b172dd5e2cd8ed725ae3d76bfc047643a62",
+        "unscored": 411,
+        "wrong": 411
+      },
+      "boolean_expressions": {
+        "correct": 250,
+        "outputs_sha256": "003f83b8dc0a681b6791fe9c64cc372ee0a13aa2b05b1a90a83f66710ecf7f67",
+        "unscored": 0,
+        "wrong": 0
+      },
+      "multistep_arithmetic_two": {
+        "correct": 250,
+        "outputs_sha256": "31d75d1832bb2e55ca3ca3d23379a81705f31b42c107378ea5272132e26781ca",
+        "unscored": 0,
+        "wrong": 0
+      },
+      "object_counting": {
+        "correct": 173,
+        "outputs_sha256": "d9934ecb9c97bd1afc174a7837296bda19e97f166899bfb6c03a6d44e2aad366",
+        "unscored": 61,
+        "wrong": 16
+      }
+    }
+  },
+  "extra_ms": 14.9205,
+  "fallbacks": 0,
+  "library_sha256": "586dfaab54d3cad86f799a1db733b2281bf9c751c4bc7395e7783596fe8cd254",
+  "medians": {
+    "rust": {
+      "combined_ms": 2993.25705,
+      "histories_ms": 1436.586,
+      "histories_wall_ms": 2256.1499999999996,
+      "split_ms": 1122.8046,
+      "standalone_ms": 1544.3851,
+      "wall_ms": 4851.7912,
+      "writers_ms": 309.9985
+    },
+    "torch": {
+      "combined_ms": 3675.75165,
+      "histories_ms": 1929.519,
+      "histories_wall_ms": 2771.7325,
+      "split_ms": 1529.5861,
+      "standalone_ms": 1747.95305,
+      "wall_ms": 5536.3423999999995,
+      "writers_ms": 402.30999999999995
+    }
+  },
+  "python": "3.13.12",
+  "rounds": [
+    {
+      "calls": 1497,
+      "order": [
+        "torch",
+        "rust"
+      ],
+      "retries": 17,
+      "rust": {
+        "combined_ms": 3000.0549,
+        "histories_ms": 1430.9233,
+        "histories_wall_ms": 2236.2679,
+        "split_ms": 1122.7672,
+        "standalone_ms": 1569.1316,
+        "wall_ms": 4836.1572,
+        "writers_ms": 308.1561
+      },
+      "torch": {
+        "combined_ms": 3831.1309,
+        "histories_ms": 1978.6586,
+        "histories_wall_ms": 2854.7665,
+        "split_ms": 1540.0699,
+        "standalone_ms": 1852.4723,
+        "wall_ms": 5789.0971,
+        "writers_ms": 438.5887
+      }
+    },
+    {
+      "calls": 1497,
+      "order": [
+        "rust",
+        "torch"
+      ],
+      "retries": 17,
+      "rust": {
+        "combined_ms": 3008.2848,
+        "histories_ms": 1463.9873,
+        "histories_wall_ms": 2301.8351,
+        "split_ms": 1162.3137,
+        "standalone_ms": 1544.2975,
+        "wall_ms": 4867.4252,
+        "writers_ms": 301.6736
+      },
+      "torch": {
+        "combined_ms": 3667.7438,
+        "histories_ms": 1919.9444,
+        "histories_wall_ms": 2756.4209,
+        "split_ms": 1518.3784,
+        "standalone_ms": 1747.7994,
+        "wall_ms": 5520.6939,
+        "writers_ms": 401.566
+      }
+    },
+    {
+      "calls": 1497,
+      "order": [
+        "rust",
+        "torch"
+      ],
+      "retries": 17,
+      "rust": {
+        "combined_ms": 2943.0026,
+        "histories_ms": 1431.1855,
+        "histories_wall_ms": 2231.0793,
+        "split_ms": 1119.3446,
+        "standalone_ms": 1511.8171,
+        "wall_ms": 4717.8455,
+        "writers_ms": 311.8409
+      },
+      "torch": {
+        "combined_ms": 3683.7595,
+        "histories_ms": 1935.6528,
+        "histories_wall_ms": 2787.0441,
+        "split_ms": 1538.841,
+        "standalone_ms": 1748.1067,
+        "wall_ms": 5551.9909,
+        "writers_ms": 396.8118
+      }
+    },
+    {
+      "calls": 1497,
+      "order": [
+        "torch",
+        "rust"
+      ],
+      "retries": 17,
+      "rust": {
+        "combined_ms": 2986.4592000000002,
+        "histories_ms": 1441.9865,
+        "histories_wall_ms": 2276.0321,
+        "split_ms": 1122.842,
+        "standalone_ms": 1544.4727,
+        "wall_ms": 4921.3943,
+        "writers_ms": 319.1445
+      },
+      "torch": {
+        "combined_ms": 3653.2493999999997,
+        "histories_ms": 1923.3852,
+        "histories_wall_ms": 2753.4765,
+        "split_ms": 1520.3312,
+        "standalone_ms": 1729.8642,
+        "wall_ms": 5467.1066,
+        "writers_ms": 403.054
+      }
+    }
+  ],
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "setup_ms": 1650.027,
+  "snapshot_bytes": 445128,
+  "threads": 1,
+  "torch": "2.13.0+cu130",
+  "warm": {
+    "changed_before_guard": 0,
+    "errors": [
+      1.52587890625e-05,
+      1.1444091796875e-05,
+      1.1444091796875e-05
+    ],
+    "evaluated": 1498,
+    "qualification": [
+      3.337860107421875e-06,
+      7.62939453125e-06,
+      5.7220458984375e-06
+    ],
+    "retries": 17,
+    "script_scores": {
+      "changed_capacity": [],
+      "codes": {
+        "bracelet_correction": "xxx",
+        "catalog_subtraction": "xx",
+        "denial_after_fact": "xxxx",
+        "density_edit_and_reset": "+++-+",
+        "disputed_habit": "-+++",
+        "earlier_question_expires": "++++",
+        "forget_one_preference": "---+-++",
+        "names_after_typo": "++++",
+        "ratio_in_another_domain": "+++",
+        "relay_first": "xxxx",
+        "relay_second": "xxxx",
+        "reset_after_trip": "++++++",
+        "reversed_ratio_reference": "+++",
+        "schedule_and_undo": "+++++",
+        "trip_after_reference": "++++",
+        "two_riders": "+-++"
+      },
+      "complete": 11,
+      "local_toggle": true,
+      "replies_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+      "reset_failures": [],
+      "trace": "4d27f67bfbbdd7c5df5f8e387956961598c3df4586117acb92cf821f3e4e2486"
+    },
+    "scripts_sha256": "0d4a46903c3b2fc2f5dd79d1dfa283d8c54b069eda6a9b255f1d00663a43cab0",
+    "votes": 4924
+  }
+}

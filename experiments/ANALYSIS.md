@@ -1,5 +1,13 @@
 # v0.29 in development
 
+[Executable programs](PROGRAMS.md) were available on 28/28
+solvable turns from writer seven. Supplying the source put seven
+first and 18 in the top three. Two exact answers reached Chat.
+The [Rust implementation](ROLE-NATIVE.md) cut total replay wall
+time 12.4% at unchanged accuracy. Ordinary Chat [mutated the
+recipe](PORTION-LOSS.md) in 8/32 share assignments. It kept
+all three genuine corrections.
+
 [Recognizing numerical requests](ASKING.md) retained 263/1,000
 split SVAMP answers while cutting early numbers from 416 to one.
 On 96 new messages ordered inputs got 73 request decisions

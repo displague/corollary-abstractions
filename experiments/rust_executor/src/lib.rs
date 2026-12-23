@@ -7,6 +7,7 @@ pub mod inventory;
 pub mod observation;
 pub mod participant;
 pub mod quantity;
+pub mod role;
 pub mod role_features;
 pub mod stance;
 pub mod turn;

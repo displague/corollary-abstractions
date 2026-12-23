@@ -5,13 +5,18 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.29 construction and carryover
 
-- **NEXT — determine where the correct calculation disappears.**
-  Even with [supplied decisions](../experiments/ASKING.md#why-better-timing-did-not-restore-the-answers)
-  only three of 28 requests succeeded. Test current vs prior
-  source, all candidate programs, evidence checks, ranking and
-  rejection on the same fixed inputs. Report the cost and error
-  introduced at each step before adding another trained head.
-  Retain unsupported questions with executable alternatives.
+- **NEXT — assign a share without editing the whole.** A repeated
+  amount [changed the recipe](../experiments/PORTION-LOSS.md)
+  in eight role-swap histories. Measure unintended writes alongside
+  correctly answered personal shares, missing owners and real edits.
+
+- **SHIPPED for diagnosis — locate the lost calculation.**
+  The [source audit](../experiments/PROGRAMS.md) found 295 of 730
+  split programs first with a supplied body, compared with 119
+  without the question. Just 256 exact answers reached Chat.
+  Test joint ranking across sources, operands and operations with
+  separate alternatives for insufficient evidence and no request.
+  Preserve four directed operations, ties and pre-admission controls.
 
 - **PARTIAL — recognize a request independently from its support.**
   The [current-turn experiment](adr/0141-current-requests.md)

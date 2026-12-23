@@ -11,6 +11,16 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 23, 2026 UTC — A legal calculation can lack an owner
+
+[Every turn that called for no number](../experiments/PROGRAMS.md)
+on writer seven still admitted arithmetic. Adding more proposals
+cannot by itself make it safe to answer. In a [separate ordinary
+conversation](../experiments/PORTION-LOSS.md), swapping I and you
+with the same two amounts changed a correction into a refusal.
+The recipe's divisor and a person's share could both be 12.
+Their addresses and effects must remain distinct.
+
 ## December 23, 2026 UTC — The same number can answer the wrong request
 
 The [current-message experiment](adr/0141-current-requests.md)

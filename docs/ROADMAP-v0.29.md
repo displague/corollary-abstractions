@@ -184,13 +184,20 @@ got 73/96 decisions and 2/28 solvable answers correct against
 15 for Qwen asked to wait. Supplying the right request decisions
 only brought the reader to three. No promotion.
 
-**Next, measure which readings are available.** Compare proposed
-programs from current and earlier turns before and after evidence
-checks. Test whether the correct source, operands, operation and
-direction survive together. Distinguish exact programs from lucky
-numbers. Retain missing evidence, explicit exclusions, corrections
-and roles. Check an external lexical distinction between asking
-for an answer and asking for a rephrasing on previously unseen verbs.
+**SHIPPED for diagnosis — inspect the available calculations.**
+The [proposal audit](adr/0142-program-availability.md) found
+all 28 solvable turns executable, seven ranked first on a
+supplied source and two correct replies. The Rust scorer cut
+replay wall time by 12.4%. Test a common ranking of complete
+programs with explicit no-request and insufficient choices.
+Keep the external lexical test of answering versus rephrasing.
+
+**Next, distinguish personal shares from changes to a whole.**
+On the [opened example](../experiments/PORTION-LOSS.md), 8/32
+assignments corrupted the recipe. Preserve the original formula
+and amounts. Test who is speaking, who receives each amount,
+which amount gets revised and whether a question has evidence.
+Retain genuine edits and unrelated conversations.
 
 **Then track the exact claim being revised.** Two independent
 [tests of corrections](adr/0111-quantity-repairs.md) exposed a
