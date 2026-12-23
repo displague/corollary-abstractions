@@ -14,6 +14,7 @@ from . import live, observer_fit as fit, scope_fit, verbs_fit
 
 
 ARMS = ("project", "ewt", "joint", "modified")
+FOLLOWUP = "project_modified"
 ROLES = ("owner", "box", "item", "n")
 # The fixed native ABI has five act outputs. Only the first two are supervised.
 ACTS = ("now", "limit", "unused2", "unused3", "unused4")
@@ -49,9 +50,9 @@ def external():
 
 
 def examples(name):
-    if name not in ARMS:
+    if name not in (*ARMS, FOLLOWUP):
         raise ValueError("Unknown arm")
-    rows, stats = ([], {}) if name == "project" else external()
+    rows, stats = ([], {}) if name in ("project", FOLLOWUP) else external()
     return (project() if name != "ewt" else []) + rows, stats
 
 
@@ -87,14 +88,14 @@ def render(row, rng, *, modifiers):
 
 def train(directory, name):
     rows, stats = examples(name)
-    renderer = partial(render, modifiers=name == "modified")
+    renderer = partial(render, modifiers=name in ("modified", FOLLOWUP))
     receipt = fit.train(directory, rows, vocabulary(), ("words",), ACTS, ROLES, renderer)
     return dict(arm=name, ewt=stats, **receipt)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("name", choices=ARMS)
+    ap.add_argument("name", choices=(*ARMS, FOLLOWUP))
     ap.add_argument("directory", type=Path)
     args = ap.parse_args()
     torch.set_num_threads(1)

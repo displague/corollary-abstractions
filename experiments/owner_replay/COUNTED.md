@@ -99,3 +99,35 @@ second-token control. Expect the selected vote to lose at least
 five items with the s only on the modifier versus only on the item.
 This uses supplied positions and edited synthetic features. It
 cannot increase the measured generalization score.
+
+## Second independent writer
+
+A reviewer discovered a post hoc control that appears to solve the
+first writer's item task. Choose two tokens after the integer if
+that token is an alphabetic word outside the learned vocabulary,
+otherwise one token after. Test this on all three sources before
+any new claims. Withhold this cue from the new writer and keyer.
+Keep it out of the conversational runtime.
+
+Freeze all five groups. Ask another writer to use 16 pairs with
+the same roles, changing the counted noun, varying offsets by
+using unmodified items, multiword modifiers and at least four
+head-before-count examples. Include following adverbs, irregular
+plurals and a mix of counts and limits. No substitutions based on
+the actual vocabulary. Obtain a separate independent key. Check
+realized distances, order and how often the same encoded input
+occurs. Report every group, the six controls including the old
+box pointer, all-item and paired accuracies and ties or failures
+before accepting a claim. Predict both the selected panel and the
+new shortcut lose at least six hits from the first 32-line writer.
+Expect the new panel to beat the shortcut on items and to recover
+both roles on at least 16 lines. Retain wrong answers separately
+from abstentions. This remains an isolated component test.
+
+Also include the reviewer's simpler ID-only variant (test for
+an unknown ID at the second position, without the alphabetic
+condition), and the first possessive s plus one, else first in
+plus two for the container. Missing and out-of-range addresses
+abstain. On the second writer request more varied possession
+and container descriptions. These post hoc shortcuts on the
+first writer have no authority to answer chat questions.
