@@ -1,0 +1,766 @@
+{
+  "first": {
+    "binary": "d84b35929489ae42fcd441e3e4b80387db844da5d7077f78e40ec0bb8d0852e6",
+    "binary_bytes": 193024,
+    "load_and_qualify_ms": 120.7899,
+    "results": {
+      "query-11": {
+        "calls": 1048,
+        "decisions": "84e2a9e552bcd8d6f53080e191f68eb2ba0e56b8b71fea85d7d32ca5e9dfac64",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.337860107421875e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1786,
+            "p95_ms": 0.2205,
+            "seconds": 0.18961
+          },
+          "torch": {
+            "p50_ms": 0.513,
+            "p95_ms": 0.5755,
+            "seconds": 0.54507
+          }
+        }
+      },
+      "query-23": {
+        "calls": 1048,
+        "decisions": "03fe415ad30cfc0aa2f019b63d07b41ac4174077482a9762d72fd583eadd8c25",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 4,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1782,
+            "p95_ms": 0.2197,
+            "seconds": 0.18985
+          },
+          "torch": {
+            "p50_ms": 0.5059,
+            "p95_ms": 0.5698,
+            "seconds": 0.53805
+          }
+        }
+      },
+      "query-47": {
+        "calls": 1048,
+        "decisions": "f4d944e7fc3a2d9bd5e53a71c0a09c4902227b789c318a5dc23780568cf1be3d",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 5.7220458984375e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.187,
+            "p95_ms": 0.2776,
+            "seconds": 0.20922
+          },
+          "torch": {
+            "p50_ms": 0.5311,
+            "p95_ms": 0.7116,
+            "seconds": 0.58946
+          }
+        }
+      },
+      "statement-11": {
+        "calls": 1048,
+        "decisions": "a48a65470850d13b73f857220bf2698757bd655d02f3a99ebba511fbf0d91e23",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 2.86102294921875e-06,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "retries": 4,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1801,
+            "p95_ms": 0.2334,
+            "seconds": 0.1952
+          },
+          "torch": {
+            "p50_ms": 0.5162,
+            "p95_ms": 0.5921,
+            "seconds": 0.5507
+          }
+        }
+      },
+      "statement-23": {
+        "calls": 1048,
+        "decisions": "2ce36196706cbc123f7370bf9456b5a6d36e2b7118a096d65ce374811fad2b1d",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.52587890625e-05,
+          "near_ties": 6,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "retries": 6,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1782,
+            "p95_ms": 0.2242,
+            "seconds": 0.19229
+          },
+          "torch": {
+            "p50_ms": 0.5104,
+            "p95_ms": 0.57,
+            "seconds": 0.54354
+          }
+        }
+      },
+      "statement-47": {
+        "calls": 1048,
+        "decisions": "0053f2b148fff582def55d1d2c4fedd10fb3add7dbbfadcd886716a858c7b38c",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 4.76837158203125e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1825,
+            "p95_ms": 0.2339,
+            "seconds": 0.19405
+          },
+          "torch": {
+            "p50_ms": 0.5194,
+            "p95_ms": 0.5893,
+            "seconds": 0.55507
+          }
+        }
+      },
+      "zero-11": {
+        "calls": 1048,
+        "decisions": "e854d3c79d4bef143cb761882e875fb2e4deb197689cc5bcd9866092507e8593",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 5,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 5,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.175,
+            "p95_ms": 0.2163,
+            "seconds": 0.18725
+          },
+          "torch": {
+            "p50_ms": 0.5059,
+            "p95_ms": 0.562,
+            "seconds": 0.53675
+          }
+        }
+      },
+      "zero-23": {
+        "calls": 1048,
+        "decisions": "5569b2ef6d3f6525e6bb6769fac71a090554b4eca3006a23d1d1bd99a2876d67",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "retries": 1,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1752,
+            "p95_ms": 0.2168,
+            "seconds": 0.18773
+          },
+          "torch": {
+            "p50_ms": 0.5067,
+            "p95_ms": 0.5763,
+            "seconds": 0.54462
+          }
+        }
+      },
+      "zero-47": {
+        "calls": 1048,
+        "decisions": "02d37259e1b644c2958289b4326cd69fbc6a5c127c633829e72fbee63bcde872",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 2.86102294921875e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1721,
+            "p95_ms": 0.2065,
+            "seconds": 0.18164
+          },
+          "torch": {
+            "p50_ms": 0.4997,
+            "p95_ms": 0.5431,
+            "seconds": 0.5282
+          }
+        }
+      }
+    },
+    "system": {
+      "numpy": "2.4.4",
+      "python": "3.13.12",
+      "torch": "2.13.0+cu130"
+    },
+    "weights": "d0bde6a741e3370bead0e00eacab76341769c46ba92c137594f4b4198d938c49"
+  },
+  "repeat": {
+    "binary": "d84b35929489ae42fcd441e3e4b80387db844da5d7077f78e40ec0bb8d0852e6",
+    "binary_bytes": 193024,
+    "load_and_qualify_ms": 120.3743,
+    "results": {
+      "query-11": {
+        "batch": {
+          "count": "6a1ed6e19095438de940ca9af65191576c60166c089deec280b4128bb47a5d43",
+          "raw": "808133ab09b0455a0a38885583373a20a0d918ca95e45d9517c42dae111350d1"
+        },
+        "calls": 1048,
+        "decisions": "84e2a9e552bcd8d6f53080e191f68eb2ba0e56b8b71fea85d7d32ca5e9dfac64",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.337860107421875e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1737,
+            "p95_ms": 0.2088,
+            "seconds": 0.18355
+          },
+          "torch": {
+            "p50_ms": 0.4936,
+            "p95_ms": 0.5308,
+            "seconds": 0.51954
+          }
+        }
+      },
+      "query-23": {
+        "batch": {
+          "count": "65e35e808036dcc51b77b6e9f2373137f1c209147419ec81a18d277c900a8c33",
+          "raw": "20b8cc02269d0a50d05b33c2a4beed5024629ff8071bd970c7625d9e71f1be20"
+        },
+        "calls": 1048,
+        "decisions": "03fe415ad30cfc0aa2f019b63d07b41ac4174077482a9762d72fd583eadd8c25",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 4,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1754,
+            "p95_ms": 0.2147,
+            "seconds": 0.18898
+          },
+          "torch": {
+            "p50_ms": 0.4992,
+            "p95_ms": 0.5493,
+            "seconds": 0.5335
+          }
+        }
+      },
+      "query-47": {
+        "batch": {
+          "count": "582f15cb3b19d4128bebaabbfebe70655105d216c4d996a5df5de926c74e7dfb",
+          "raw": "129b60a6b0a8eb3067d5b6e29405d62652f7adb957530c4025a9198f3ab1d563"
+        },
+        "calls": 1048,
+        "decisions": "f4d944e7fc3a2d9bd5e53a71c0a09c4902227b789c318a5dc23780568cf1be3d",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 5.7220458984375e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1781,
+            "p95_ms": 0.2183,
+            "seconds": 0.19128
+          },
+          "torch": {
+            "p50_ms": 0.5071,
+            "p95_ms": 0.5739,
+            "seconds": 0.54394
+          }
+        }
+      },
+      "statement-11": {
+        "batch": {
+          "count": "375521ccde8df2f46f0640fdd18b9edf9fab28e945967a50fd15cc3aeb28486f",
+          "raw": "303638288f27bae6c0eb96671510a3046a6e2803bb9e2cf6f51dcde510082e6a"
+        },
+        "calls": 1048,
+        "decisions": "a48a65470850d13b73f857220bf2698757bd655d02f3a99ebba511fbf0d91e23",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 2.86102294921875e-06,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "retries": 4,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1815,
+            "p95_ms": 0.2301,
+            "seconds": 0.1997
+          },
+          "torch": {
+            "p50_ms": 0.5152,
+            "p95_ms": 0.5853,
+            "seconds": 0.55869
+          }
+        }
+      },
+      "statement-23": {
+        "batch": {
+          "count": "78a78bf44e27d4145d087991e1f0498462e0aac6030e30b4bb8d8a43f59bf606",
+          "raw": "52c5abbe1b3c59dbe311cf13899b252185ed969fec20d0994b40624757ff9860"
+        },
+        "calls": 1048,
+        "decisions": "2ce36196706cbc123f7370bf9456b5a6d36e2b7118a096d65ce374811fad2b1d",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.52587890625e-05,
+          "near_ties": 6,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "retries": 6,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.178,
+            "p95_ms": 0.2195,
+            "seconds": 0.19327
+          },
+          "torch": {
+            "p50_ms": 0.505,
+            "p95_ms": 0.5603,
+            "seconds": 0.53689
+          }
+        }
+      },
+      "statement-47": {
+        "batch": {
+          "count": "70eca9e89f063aece27f80546ffd9fc0ec9ef3b87016a65efc9a710199ac006a",
+          "raw": "519ca9a1345b7160cebe58835b256b5632a28acee2e83ede933433779f8a4e52"
+        },
+        "calls": 1048,
+        "decisions": "0053f2b148fff582def55d1d2c4fedd10fb3add7dbbfadcd886716a858c7b38c",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 4.76837158203125e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1759,
+            "p95_ms": 0.2137,
+            "seconds": 0.18572
+          },
+          "torch": {
+            "p50_ms": 0.5006,
+            "p95_ms": 0.5357,
+            "seconds": 0.52867
+          }
+        }
+      },
+      "zero-11": {
+        "batch": {
+          "count": "0ca99fbccd8f629282a710d04194b05417c4709dcf0b3865c2090cb8523cc908",
+          "raw": "5243db1da9ca2d94c5d630800436502af4598c0f75f89e7769ea2a159824a67d"
+        },
+        "calls": 1048,
+        "decisions": "e854d3c79d4bef143cb761882e875fb2e4deb197689cc5bcd9866092507e8593",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 5,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "retries": 5,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1778,
+            "p95_ms": 0.2354,
+            "seconds": 0.19453
+          },
+          "torch": {
+            "p50_ms": 0.5107,
+            "p95_ms": 0.628,
+            "seconds": 0.55128
+          }
+        }
+      },
+      "zero-23": {
+        "batch": {
+          "count": "f30a1c91283c843b3dad63bcc58229b8758094a29565a8130e033169af8c69ca",
+          "raw": "d9ef28637296c1f41d1c9d5709dcde3c220d62acce2125009a787820ed5aaef5"
+        },
+        "calls": 1048,
+        "decisions": "5569b2ef6d3f6525e6bb6769fac71a090554b4eca3006a23d1d1bd99a2876d67",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 9.5367431640625e-06,
+          "near_ties": 1,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 3.814697265625e-06,
+          "near_ties": 4,
+          "raw_mismatches": 0
+        },
+        "retries": 1,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1735,
+            "p95_ms": 0.2115,
+            "seconds": 0.1837
+          },
+          "torch": {
+            "p50_ms": 0.498,
+            "p95_ms": 0.5488,
+            "seconds": 0.53102
+          }
+        }
+      },
+      "zero-47": {
+        "batch": {
+          "count": "c8bf2d3aa649e82eb3a9f2b0a7c54759470ebd25875f7f8cab8a70eea560040f",
+          "raw": "5b8cc5efca875af1723c5f1850dd292e1ae7973179ed616a110bbc20a8851459"
+        },
+        "calls": 1048,
+        "decisions": "02d37259e1b644c2958289b4326cd69fbc6a5c127c633829e72fbee63bcde872",
+        "parity": {
+          "count_mismatches": 0,
+          "finite": 17280,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 1048,
+          "masked": 401920,
+          "max_error": 1.1444091796875e-05,
+          "near_ties": 2,
+          "raw_mismatches": 0
+        },
+        "qualification": {
+          "count_mismatches": 0,
+          "finite": 1014,
+          "guarded_count_mismatches": 0,
+          "guarded_raw_mismatches": 0,
+          "inputs": 13,
+          "masked": 4186,
+          "max_error": 2.86102294921875e-06,
+          "near_ties": 3,
+          "raw_mismatches": 0
+        },
+        "retries": 2,
+        "timings": {
+          "guarded": {
+            "p50_ms": 0.1781,
+            "p95_ms": 0.2291,
+            "seconds": 0.1929
+          },
+          "torch": {
+            "p50_ms": 0.5151,
+            "p95_ms": 0.6082,
+            "seconds": 0.55873
+          }
+        }
+      }
+    },
+    "system": {
+      "numpy": "2.4.4",
+      "python": "3.13.12",
+      "torch": "2.13.0+cu130"
+    },
+    "weights": "d0bde6a741e3370bead0e00eacab76341769c46ba92c137594f4b4198d938c49"
+  }
+}
