@@ -6622,3 +6622,8 @@ gives each amount its own item and place and reads "twenty-four".
 On 30 new conversations 20 of 42 statements were kept and 4 of 37
 numbers answered, none wrong. An omitted "I", lists sharing a place,
 other question forms and categories are still refused.
+
+**Partial, 2026-12-24.** [ADR 0217](adr/0217-everyday-report-forms.md)
+adds those forms. A new author's set gives 4 of 33 numbers, none wrong,
+against 2 before. One unread word still discards every amount, which
+left no claims for 25 of 33 refused questions. Fix that next.

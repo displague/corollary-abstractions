@@ -201,6 +201,8 @@ A plain fallback to an older reader does not count. The composed
 reader answers 20 when asked for either half of a 7 and 13 split.
 [Totals](adr/0215-checked-totals.md) are the first capability, now read
 from [one claim per amount](adr/0216-claims-per-amount.md).
+No older assembly [passed step 2](adr/0217-everyday-report-forms.md)
+for parts and totals.
 The order after that is comparisons, corrections, then rates and
 ratios, unless a measurement in step 2 argues otherwise.
 

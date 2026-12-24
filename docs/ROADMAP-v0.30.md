@@ -487,5 +487,8 @@ the question arrives.
 
 [One claim per amount](adr/0216-claims-per-amount.md) keeps 20 of 42
 statements from a new author and answers 4 of 37 numbers, none wrong.
-Next, omitted subjects, shared lists and more question forms, then
-older readers as proposers for what is still refused.
+
+[More report and question forms](adr/0217-everyday-report-forms.md)
+reach only 4 of 33 with another author. Older assemblies tested as
+checked proposers add 2 right and 8 wrong, so none is installed. Next,
+keep readable claims when another part of the message is unread.
