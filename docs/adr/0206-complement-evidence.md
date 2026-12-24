@@ -38,3 +38,40 @@ time and remaining Python. Freeze before a further independent
 blind comparison. Verify direct Rust, ordinary chat and both
 HTTP routes on user turns only. Rollback to `bd3d345` and its
 qualifications. Keep the full suite and release process separate.
+
+## Registered comparison
+
+EWT train has only two plain p.Theme examples governed by
+the filling verb in the preliminary inspection, plus one
+scene/coding split. The packing sense has a frame license
+in OEWN, without such an EWT example here. “Hole” occurred
+under three noun labels, including food. Do not trust one
+example or require a direct example of every predicate.
+
+For this first semantic comparison, require all of the following
+before giving a conditional action total without asking first.
+
+- Keep both roles of the case marker in EWT train with an
+  addressed example of each. Require the actual inflected
+  predicate's OEWN sense to license `vtai-with` and the
+  question to agree on action, actor and target.
+- Require an artifact ancestry path to container `03099154-n`.
+  For contents test a single external domain, noun.food,
+  without competing noun domains for the lemma. Use the
+  existing corpus plural evidence. This narrow positive
+  criterion should miss legitimate ambiguous words like
+  cookies. A common word outside the domain supplies no
+  positive evidence. Preserve “holes” and novel items as
+  clarifications even if the requested item is explicit.
+- Do not equate compatibility with the truth of the event.
+  Keep the characteristic interpretation and give an explicitly
+  conditional result. Exclude a raw assumption from corrections
+  and following choices about other people. Keep explicit
+  choices, including a choice of container, authoritative.
+
+Compare always asking for unlocated complements and always
+accepting a matched action request. Measure the joint control
+with each source removed. Expect the strict type check to
+lose coverage but reject the unsupported hole, handle, and
+non-container cases. Retain the conflict on a known item
+with conflicting senses. No claim of neural advantage.
