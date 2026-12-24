@@ -53,6 +53,19 @@ pub(crate) const REGRET: &[&str] = &["01153978-a"];
 pub(crate) const TOTAL: &[&str] = &["00064168-r"];
 // Constituting the full quantity (OEWN adjective).
 pub(crate) const WHOLE_AMOUNT: &[&str] = &["00517305-s"];
+// "In addition", "and nothing more" and "exactly". None changes a count.
+pub(crate) const ADDITIVE: &[&str] = &["00048072-r"];
+// Approximate, unrealized, possible, reported and former amounts or events.
+pub(crate) const HEDGE: &[&str] = &[
+    "00007414-r",
+    "00073433-r",
+    "00119861-r",
+    "00139421-r",
+    "00155440-r",
+    "00155582-r",
+    "00301501-r",
+];
+pub(crate) const EXACT: &[&str] = &["00005103-r", "00159432-r"];
 // Quantify individual members, distinct from the collective senses.
 pub(crate) const DISTRIBUTIVE: &[&str] = &["02277394-s", "02277553-s", "02277945-s"];
 pub(crate) const VALUE: &[&str] = &["02511965-s"];
@@ -182,6 +195,9 @@ impl Predicates {
                     REGRET,
                     TOTAL,
                     WHOLE_AMOUNT,
+                    ADDITIVE,
+                    EXACT,
+                    HEDGE,
                     INTERIOR,
                 ]
                 .into_iter()
@@ -327,6 +343,9 @@ impl Predicates {
     }
     pub(crate) fn possession(&self, t: &Token) -> Option<Witness> {
         self.sense(t, &[CUSTODY])
+    }
+    pub(crate) fn acquisition(&self, t: &Token) -> Option<Witness> {
+        self.sense(t, &[GET])
     }
     pub(crate) fn copula(&self, t: &Token) -> Option<Witness> {
         self.sense(t, &[COPULA])

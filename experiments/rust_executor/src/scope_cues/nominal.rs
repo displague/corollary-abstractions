@@ -1,6 +1,6 @@
 //! Alternative grammatical evidence from the same pinned EWT training
 //! split. A lexical use alone cannot establish the role in a new clause.
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 #[derive(Default)]
 pub(crate) struct NominalUses {
     pub demonstratives: BTreeMap<String, usize>,
@@ -13,6 +13,11 @@ pub(crate) struct NominalUses {
     /// "2 in total": a lone case phrase describing a cardinal. Necessary
     /// evidence only, since "at least" has the same shape.
     pub total_case: BTreeMap<(String, String), [usize; 2]>,
+    /// Lemmas behind each apostrophe form. Only "'s" and "'d" have several.
+    pub contractions: BTreeMap<String, BTreeSet<String>>,
+    /// Case words: all uses, a bare noun describing a noun ("per pack"),
+    /// and a standard of comparison ("than Bo").
+    pub cases: BTreeMap<String, [usize; 4]>,
     pub nominal_topic: BTreeMap<(String, String), [usize; 3]>,
     pub subject_object: Option<[usize; 3]>,
     pub active: BTreeMap<String, usize>,
@@ -24,6 +29,12 @@ pub(crate) struct NominalUses {
     pub fronted: Option<[usize; 5]>,
 }
 impl NominalUses {
+    /// A rate or a comparison. Neither describes the counted group.
+    pub(crate) fn relative_case(&self, word: &str) -> bool {
+        self.cases
+            .get(word)
+            .is_some_and(|&[all, bare, than, senses]| bare * 2 > all || than * 2 > senses)
+    }
     pub(super) fn observe(&mut self, rows: &[(usize, Vec<&str>)]) {
         // Corpus-attested interrogative heads governing a case-marked nominal.
         if let [(at, wh), (prep, p), ..] = rows
@@ -42,6 +53,36 @@ impl NominalUses {
         for (line, w) in rows {
             if w[5].contains("Typo=Yes") || w[5].contains("Polarity=Neg") {
                 continue;
+            }
+            if let Some(form) = w[1].strip_prefix('\'')
+                && !form.is_empty()
+                && form.chars().all(char::is_alphabetic)
+            {
+                self.contractions
+                    .entry(form.to_lowercase())
+                    .or_default()
+                    .insert(w[2].to_lowercase());
+            }
+            if matches!(w[3], "ADP" | "SCONJ") {
+                let bare = w[7] == "case"
+                    && rows.iter().any(|(_, n)| {
+                        n[0] == w[6]
+                            && n[3] == "NOUN"
+                            && n[5].contains("Number=Sing")
+                            && n[7] == "nmod"
+                    })
+                    && !rows.iter().any(|(_, c)| {
+                        c[6] == w[6]
+                            && matches!(
+                                c[7],
+                                "det" | "nummod" | "amod" | "compound" | "nmod:poss"
+                            )
+                    });
+                let use_ = self.cases.entry(w[1].to_lowercase()).or_default();
+                use_[0] += 1;
+                use_[1] += usize::from(bare);
+                use_[2] += usize::from(w[9].contains("p.ComparisonRef"));
+                use_[3] += usize::from(w[9].contains("Supersense=p."));
             }
             if w[3] == "ADP"
                 && w[7] == "case"

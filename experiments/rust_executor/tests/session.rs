@@ -4020,3 +4020,103 @@ fn an_unread_question_keeps_the_reports_for_the_next_one() {
         assert_eq!(value, Some(n), "{q}");
     }
 }
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn each_amount_keeps_its_own_item_place_and_action() {
+    let (r, lex) = resources();
+    let ask = |lines: &[&str], q: &str| {
+        let mut s = Session::new(&r, &lex);
+        for line in lines {
+            s.reply(line).unwrap();
+        }
+        let a = s.reply(q).unwrap();
+        assert!(a.json().contains(r#""writes":0"#));
+        (a.kind == Kind::Answer).then_some(a)
+    };
+    let shed = "I've got nine lemons in the garden shed and another 4 on the old desk.";
+    let gifts = "Mia gave 9 lemons to Bo and 4 to Ann.";
+    let tins = "The red tin holds 9 lemons, the blue tin 4.";
+    let list = "Lemons: 9 in the shed, 4 in the car.";
+    for (line, q, n, amounts) in [
+        (shed, "How many are in the shed?", 9, vec![0]),
+        (shed, "How many lemons are on the desk?", 4, vec![1]),
+        (shed, "How many lemons is that altogether?", 13, vec![0, 1]),
+        (gifts, "How many lemons did Mia give to Ann?", 4, vec![1]),
+        (gifts, "How many did Mia give in total?", 13, vec![0, 1]),
+        (tins, "How many in the blue tin?", 4, vec![1]),
+        (tins, "How many lemons does the red tin hold?", 9, vec![0]),
+        (list, "How many are in the car?", 4, vec![1]),
+    ] {
+        let a = ask(&[line], q).unwrap_or_else(|| panic!("{line} {q}"));
+        assert!(
+            a.text.contains(&format!(" {n} lemons")) || line == list,
+            "{}",
+            a.text
+        );
+        assert_eq!(a.tally.unwrap().selected, amounts, "{line} {q}");
+    }
+    // Swapping the amounts must swap the answers.
+    let swapped = "I've got 4 lemons in the garden shed and another nine on the old desk.";
+    let a = ask(&[swapped], "How many are in the shed?").unwrap();
+    assert!(a.text.contains(" 4 lemons"));
+    // An elliptical later turn, then a change that suspends everything.
+    let later = [shed, "Also two in the kitchen."];
+    assert!(ask(&later, "How many are in the kitchen?").is_some());
+    let changed = [shed, "Bo ate some of them."];
+    assert!(ask(&changed, "How many are in the shed?").is_none());
+
+    for (line, q) in [
+        (shed, "How many are in the kitchen?"),
+        (gifts, "How many lemons did Bo give?"),
+        (gifts, "How many lemons does Bo have?"),
+        (tins, "How many are in the tin?"),
+        (
+            "There are 9 lemons in the bowl and 4 limes in the box.",
+            "How many lemons are in the box?",
+        ),
+        (
+            "The box contains 9 lemons, the bag 4.",
+            "How many lemons are on the box?",
+        ),
+        (
+            "There used to be 9 lemons in the bowl and 4 in the box.",
+            "How many are in the box?",
+        ),
+        (
+            "There were 9 lemons in the bowl and 4 in the box.",
+            "How many are in the box?",
+        ),
+        (
+            "There are probably 9 lemons in the bowl and 4 in the box.",
+            "How many are in the box?",
+        ),
+        (
+            "Mia has 9 lemons, 4 more than Bo.",
+            "How many lemons does Bo have?",
+        ),
+        (
+            "Mia had 9 lemons on Monday and 4 on Friday.",
+            "How many lemons did Mia have in total?",
+        ),
+        (
+            "I have 9 lemons in the bowl. I sold 4 at the market.",
+            "How many lemons are in the bowl?",
+        ),
+        (
+            "I have 9 lemons in the bowl, and 4 of them are ripe.",
+            "How many lemons do I have in total?",
+        ),
+        (
+            "There are 9 red lemons. There are 4 lemons in the bowl.",
+            "How many lemons are there in total?",
+        ),
+        (
+            "We picked 9 lemons on Monday and sold 4 on Friday.",
+            "How many lemons did we pick on Friday?",
+        ),
+        ("I have 9 spare lemons.", "How many lemons do I have?"),
+    ] {
+        assert!(ask(&[line], q).is_none(), "{line} {q}");
+    }
+}

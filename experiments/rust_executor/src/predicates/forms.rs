@@ -35,6 +35,18 @@ impl Forms {
             .then(|| rows.iter().map(|(_, s)| *s).collect())
     }
 
+    /// The one dictionary form behind an inflected spelling.
+    pub(crate) fn root(&self, word: &str) -> Option<&str> {
+        let rows = self.actions.get(word)?;
+        let (root, _) = rows.first()?;
+        rows.iter().all(|(r, _)| r == root).then_some(root)
+    }
+
+    /// An inflected spelling with no noun reading ("swam").
+    pub(crate) fn only_verb(&self, word: &str) -> bool {
+        self.actions.contains_key(word) && !self.nouns.contains_key(word)
+    }
+
     /// The candidate spelling carries no tense claim. Require an attested
     /// finite past form or independently observed regular inflection.
     pub(crate) fn past(&self, v: &Token, r: &Resources) -> Option<(String, Vec<u32>, Vec<usize>)> {

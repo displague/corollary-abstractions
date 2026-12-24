@@ -551,6 +551,9 @@ impl Cues {
             self.possessors.get(possessor)?.witness()?,
         ])
     }
+    pub(crate) fn possessive(&self, word: &str) -> bool {
+        self.possessors.get(word).is_some_and(|c| c.witness().is_some())
+    }
     pub(crate) fn present(&self, word: &str) -> Option<usize> {
         self.present.get(word).copied()
     }

@@ -232,6 +232,19 @@ impl Grounding {
             >= 2
     }
 
+    /// How many fits label this word as part of the counted item.
+    pub(crate) fn votes(&self, head: Span) -> usize {
+        self.labels
+            .iter()
+            .filter(|labels| {
+                self.tokens
+                    .iter()
+                    .zip(labels.iter())
+                    .any(|(t, &k)| *t == head && k == 2)
+            })
+            .count()
+    }
+
     pub(crate) fn claims(anchors: &[(Span, Self)], s: fn(Span) -> String) -> String {
         anchors
             .iter()

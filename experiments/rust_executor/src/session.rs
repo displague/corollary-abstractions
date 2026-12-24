@@ -13,6 +13,7 @@ pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
+pub use crate::tally::Tally;
 pub use crate::terms::{Application, Nominal, Terms, Witnesses};
 use crate::{
     grammar::{Upos, fingerprint},
@@ -296,6 +297,7 @@ pub struct Reply {
     /// Anchored alternatives only. No write authority.
     pub partial: Option<PartialPlan>,
     pub observations: Option<Observations>,
+    pub tally: Option<crate::tally::Tally>,
     pub batches: Option<Box<[Distribution; 2]>>,
     pub competing_reports: Option<Competing>,
     pub estimate: Option<Estimate>,
@@ -319,6 +321,7 @@ impl Reply {
             placement: None,
             partial: None,
             observations: None,
+            tally: None,
             batches: None,
             competing_reports: None,
             estimate: None,
@@ -501,6 +504,10 @@ impl Reply {
                     .as_ref()
                     .map_or_else(String::new, |o| o.json(span))
                 + &self
+                    .tally
+                    .as_ref()
+                    .map_or_else(String::new, |t| t.json(span))
+                + &self
                     .partial
                     .as_ref()
                     .map_or_else(String::new, |p| p.json(span))
@@ -596,6 +603,7 @@ pub struct Session<'a> {
     waiting: Option<Offer>,
     events: crate::distributed::Events,
     observations: Option<Observations>,
+    tally: Option<crate::tally::Tally>,
     context: crate::arguments::Context,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
@@ -617,6 +625,7 @@ impl<'a> Session<'a> {
             waiting: None,
             events: Default::default(),
             observations: None,
+            tally: None,
             context: Default::default(),
             selections: Vec::new(),
             choices: Vec::new(),
@@ -737,6 +746,26 @@ impl<'a> Session<'a> {
             self.observations = result.observations.clone();
             reply = result;
         }
+        // Read every turn, so that a later question can use an earlier
+        // report. Reply only where all established readers declined.
+        let (tally, read) = crate::tally::Tally::step(
+            self.tally.take(),
+            &self.turns.iter().map(String::as_str).collect::<Vec<_>>(),
+            self.resources,
+            self.lexicon,
+        );
+        self.tally = tally;
+        if reply.kind == Kind::Defer
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && self.lexicon.policy == Policy::Joint
+            && let Some(result) = read
+        {
+            let observations = reply.observations.take();
+            reply = result;
+            reply.observations = observations;
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -823,6 +852,9 @@ impl<'a> Session<'a> {
         self.events.fingerprint(&mut state);
         if let Some(counts) = &self.observations {
             state.push_str(&format!("{counts:?}"));
+        }
+        if let Some(tally) = &reply.tally {
+            state.push_str(&format!("{tally:?}"));
         }
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
