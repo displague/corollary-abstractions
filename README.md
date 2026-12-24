@@ -53,9 +53,25 @@ How many pins are in the box?
 ```
 
 Corollary asks which kind you mean, answers two clips, then
-recalls four pins. This is a development example. The new
-reader still missed every numerical question across 24 fresh
-conversations with more varied wording.
+recalls four pins. This is a development example.
+
+The [same session](docs/adr/0212-evidence-recheck.md) can also
+ask you to resolve a location before using it.
+
+```text
+reset
+There are 4 apples and 7 pears in the basket.
+How many apples are in the basket?
+On the table.
+How many pears are in the basket?
+How many apples are on the table?
+```
+
+It asks where the apples are and keeps the pear count intact.
+The last two answers are seven and four. This is a regression
+test. On 24 fresh conversations the session missed all 47
+numbers and four clarification opportunities. General
+conversation is still an open research problem.
 
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask

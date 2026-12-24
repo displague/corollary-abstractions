@@ -456,3 +456,10 @@ are live on qualified builds. 47/48 independent local edges,
 dialogue answers or clarifications. Trace the first failed check
 for shared locations and restricted noun phrases. Keep both
 attachments until independent evidence distinguishes them.
+
+**Partial.** [Rechecked attachments](adr/0212-evidence-recheck.md)
+recover four earlier answers. The narrower site can be confirmed
+or changed while retaining the other count. No fresh answers.
+Next test continuity from qualified items to a category question
+and back to a restricted item. Distinguish overlap, independent
+reports and actual changes. Measure the whole history.

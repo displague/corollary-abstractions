@@ -305,3 +305,13 @@ alternatives separately. No automatic totals. 23 new development
 answers and 7 clarifications, tied by structure. 0/44 fresh
 numbers and 0/4 clarifications. No default activation of any
 historical experimental composition. No prior contender retired.
+
+[Role review and site clarification](adr/0212-evidence-recheck.md)
+are live on qualified builds through the library, ordinary CLI
+and both ordinary HTTP routes. A single checked pair supports
+short unit questions and some singular container references.
+The first group's location can remain open while the second
+is answered. No general category totals or robust discourse
+memory. Four earlier blind numbers recovered. 0/47 fresh.
+The matched advisory control tied mandatory learned pair checks.
+Both controls are retained outside ordinary chat.

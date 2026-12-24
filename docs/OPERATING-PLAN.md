@@ -142,6 +142,15 @@ ambiguous location scope and reference to a previously grounded
 item. Measure independent structural success before making a
 learned check mandatory for other operations.
 
+[Rechecking the missing role](adr/0212-evidence-recheck.md)
+helped on two opened histories and tied structure on the new
+controls. Two successive fresh panels yielded no numbers.
+Next keep one shared set of grounded observations available
+through an unresolved question. Verify which members a question
+names, when two subsets can overlap and which evidence a
+shorter follow-up supplies. Require a comparison against exact
+matching and a fresh independent dialogue check.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

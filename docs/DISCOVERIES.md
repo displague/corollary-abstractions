@@ -3972,3 +3972,10 @@ spans. Eight fresh openings produced two complete proposals,
 yet no dialogue reached an answer. A tagged sentence can measure
 attachment. It cannot measure whether the next question's
 referent is identifiable or the report safe to use.
+
+[Reconsidering a failed grammatical role](adr/0212-evidence-recheck.md)
+recovered all four answers about the counter and the locker.
+The fresh towel example shows the limit. All three readers
+selected both modified groups. The verifier kept neither.
+A broader category question also lost an already accepted pair
+of folder counts before the user asked about one color.

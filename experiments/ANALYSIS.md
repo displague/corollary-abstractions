@@ -8511,3 +8511,14 @@ numeric score rose 1 → 24/30 and clarifications 0 → 7/7.
 Structural ties combined there. Blind 0/44 and 0/4 on both.
 The public 1,750 replies and grades held, with additional evidence
 on language deferrals. No demonstrated conversational transfer.
+
+[0212](../docs/adr/0212-evidence-recheck.md) — the same three
+frozen fits and a bounded search for alternative grammatical
+support recovered four answers across two earlier histories.
+Disabling that search lost eight open answers across three
+panels. Requiring neural agreement on paired objects changed
+no kind or grade in 825 turns compared with using it as advice.
+No fresh numerical hits or useful clarifications. Test the
+connection between evidence for a restricted group and a
+question about the broader class, keeping unresolved evidence
+available to the following question.

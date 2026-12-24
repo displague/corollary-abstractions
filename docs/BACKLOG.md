@@ -6591,6 +6591,12 @@ The native adapters still require Python and a local qualification.
   failed premise, including fronted locations, nominal restrictions,
   alternative attachment and omission on the next turn. Retain the
   exact structural arm. Check if neural vetoes lose warranted answers.
+  [0212](adr/0212-evidence-recheck.md) recovered four open answers
+  after rechecking roles. No measured pair veto effect. Next
+  keep source-bound sets and answer about a member through an
+  unresolved broader question. Check possible overlap, genuinely
+  different sites and changed versus unchanged reports. Stop
+  asking about rates for plain reported counts.
 * [0210](adr/0210-ordinary-expressions.md) — keep public HTTP
   parity. Shadow historical language proposals with independent
   referent, scope and operation checks before considering promotion.

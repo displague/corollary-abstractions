@@ -730,3 +730,40 @@ Language evidence digests changed. The 2,054 prompt records and
 13.70 s. 232 standard Rust tests, 72 pinned session in 3.78 s,
 14 pinned library in 1.93 s and 388 native-enabled Python across
 42 modules in 155.48 s passed. Costs overlap. No full gate or tag.
+
+
+[Rechecking a disputed role](adr/0212-evidence-recheck.md),
+`62abda0`. Census 0.47 s. Rust 108 files / 39,591 physical lines
+(+3 / +867). Python blob IDs and paths match `9f32a8a`. Runtime
+205 / 65,448, research 577 / 87,252, tests 461 / 97,242, other
+163 / 88,880, exclusive archive zero. Total 1,406 / 338,822.
+Static reach unchanged at CLI 152 / 29,039, HTTP 63 / 40,825
+and evaluation 402 / 66,451. No Python removal. Python still
+hosts the prompt and HTTP, fallback and independent evaluation.
+The Rust session owns the new checks and conditional conclusions.
+
+Warm replay 69.15 s. 519 prior answers identical including state
+and proof. One other Rust reply changed in 2,376 turns. A report
+of rolls and loose tokens in two cases now reaches observation.
+That prompt history switches from legacy to native for nine turns
+including eight deferrals. No answer gained there. 1,486 native.
+Cold runs across 247 histories, 825 turns, 298 native prompt and
+527 fallback. Both ordinary HTTP paths match direct Rust text,
+state and evidence on all 3,201 warm and cold turns. Overlapping
+panels, no writes. Median of the 13 panel medians for cold
+process time 673 ms direct and 881 ms CLI. On 11 focused answers
+p50/p95 1.50/26.07 ms Chat Completions and 2.71/28.75 ms
+Responses. Concurrent processes, small sample. No fresh numerical
+answer timing available. Three alternating processes each, twelve
+passes each on 560 matched turns with identical outputs, median
+setup 633.19 → 643.06 ms, pass 124.49 → 125.08 ms, peak working
+bytes 73,723,904 → 74,465,280. No measured speed win.
+
+Public replay 33.79 s, all 1,750 per-row grades and text digests
+held. Rust reached 500/500 formal and deferred on all 1,250
+language items. CLI fallback seven correct and 24 wrong. The
+2,054 prompt records and 318-vote correction digest held.
+Build 12.56 s. Six qualifications 14.96 s. 232 standard Rust
+checks, 74 pinned dialogues in 4.04 s and 14 pinned data checks
+in 1.97 s passed. 388 native-enabled Python tests across 42
+modules in 154.77 s passed. Costs overlap. No full gate or tag.
