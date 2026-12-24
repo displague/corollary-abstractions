@@ -471,3 +471,11 @@ panel. Zero fresh. Disentangle the evidence needed to count by
 property from that needed to count by site. Trace lost bindings
 from the three readers through the shared adjudicator, then
 check reversals and the following turn on all four surfaces.
+
+## Recover the earlier wins
+
+**Open.** Bring the best Python readers into the one Rust session
+as proposers whose suggestions are checked against the conversation.
+The [milestone](OPERATING-PLAN.md#milestone--recover-earlier-wins-through-the-shared-adjudicator)
+has the rules for measuring, installing and retiring each one.
+Start with [totals](adr/0215-checked-totals.md).

@@ -175,6 +175,34 @@ and expect an explanation that identifies the definition and amount.
 Changing only the definition should change a dependent answer.
 Direct evidence should survive that same edit.
 
+## Milestone — recover earlier wins through the shared adjudicator
+
+Agreed 2026-12-24. Hundreds of Python experiments produced readers
+that win on particular questions. Ordinary chat and both HTTP APIs
+use almost none of them. Close that gap one capability at a time.
+
+1. **An earlier reader proposes. The Rust session decides.** It may
+   suggest an operation and the amounts it applies to, as addresses
+   in the user's own words. It never supplies a reply, a value or a
+   state change. The session checks the item, person, action, place
+   and time itself, and may still ask or decline.
+2. **Measure before installing.** Replay the frozen reader beside the
+   session. Report the right answers the session lacks, how many of
+   them pass the checks, and the wrong ones the checks let through.
+   Without a new checked answer, record the result and stop there.
+3. **Install a capability, not a model.** It needs new right answers
+   on conversations written after the freeze, no new wrong ones, no
+   lost protected answer, and identical replies from the prompt, the
+   library and both APIs.
+4. **Retire what it replaces.** Name the Python path that becomes
+   unnecessary, or say why it stays.
+
+A plain fallback to an older reader does not count. The composed
+reader answers 20 when asked for either half of a 7 and 13 split.
+[Totals](adr/0215-checked-totals.md) are the first capability.
+The order after that is comparisons, corrections, then rates and
+ratios, unless a measurement in step 2 argues otherwise.
+
 ## Keep competing interpretations
 
 1. Address observations by turn, revision and character offsets.
