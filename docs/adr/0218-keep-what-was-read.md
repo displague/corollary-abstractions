@@ -73,7 +73,7 @@ session holds:
 | None | 32 |
 
 In 45 of them the report was read well enough and the question was not.
-Examples are "how many hats did I set out?", "the study ones alone?" and
+Examples are "how many hats did I set out?", "how many lemons did I get?" and
 "what do they add up to?". These counts say where to look, not that
 every one can be answered safely: some are comparisons, and a held
 amount may match by chance.
