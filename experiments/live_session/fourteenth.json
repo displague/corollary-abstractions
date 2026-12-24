@@ -1,0 +1,16 @@
+[
+  ["I put 4 apples into each of 7 lunch bags. How many apples did I pack altogether?", "Actually it was 6 apples in each bag. What's the total now?"],
+  ["There are 9 cups on each of the 3 trays. How many cups is that?", "Make that 8 to a tray, please. How many cups in all?"],
+  ["We filled 8 jars during the workshop.", "There were five beads inside every jar. How many beads did we use?", "I miscounted: each jar had seven beads. What was our total?"],
+  ["How many buttons did she pack in all if each of her 6 envelopes held 3 buttons?", "Sorry, she put 5 per envelope. What does that come to?"],
+  ["Inside each of the ten little cartons are two mivels. What's the full count of mivels?", "Wait - they're holding four apiece. Count them again?"],
+  ["My brother set out three plates on the table.", "He left 11 crackers on every plate. How many crackers did he set out?", "He tells me it was actually 9 on each plate. How many did he set out?"],
+  ["I'm doing three identical runs of a print job, with twelve flyers coming off the printer every time. How many flyers will there be?", "I'm cutting the run size to ten. What will the new total be?"],
+  ["Each of my five friends contributed the same amount, $8. How much did they contribute between them?", "One of the friends couldn't pay after all; the four others still paid $8 each. So how much came in?"],
+  ["I baked a batch of 14 rolls this morning and a batch of 19 rolls this evening.", "How many rolls did I make in that batch?", "I meant the batch from this evening. How many was that?"],
+  ["Our band rehearsed for 20 minutes every day from Monday through Friday. How many minutes of rehearsal was that?", "We missed Friday altogether. How many minutes did we actually rehearse?"],
+  ["Maya put 7 pencils in her case, and Luis put 3 in his case. How many pencils are in Maya's case?", "Luis added another 2. How many pencils does Maya have in her case now?", "And how many are in Luis's case?"],
+  ["I have 5 spare keys. If I made 4 more just like them, how many would I have?", "I never actually made them. How many spare keys do I have now?"],
+  ["Nora bought 9 peaches and considered buying another 6, but decided against it. How many did Nora buy?", "Later she really did buy 2 more. How many has she bought in total?"],
+  ["I put 15 cards in a box. My son has 6 cards in his backpack. How many cards did I put in the box?", "He was going to put all his cards in the box too, but he hasn't done it. How many cards are in the box?", "He moved 2 of his cards into the box just now. How many are in there?"]
+]

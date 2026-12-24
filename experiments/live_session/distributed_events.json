@@ -1,0 +1,2359 @@
+{
+  "placements": {
+    "1a4232b": {
+      "histories": 32,
+      "turns": 62,
+      "replies": {
+        "defer": 62
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 62,
+        "responses_text_match": 62,
+        "chat_reasoning_match": 62,
+        "responses_reasoning_match": 62
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DD",
+        "DD",
+        "DD",
+        "D",
+        "DD",
+        "D",
+        "DDDD",
+        "DD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "D",
+        "DD",
+        "DDD"
+      ],
+      "semantic_sha256": "7cff57d15011121594970512a2ed82680e63a55e28958fab128e4c1e48c6133b",
+      "median_process_ms": {
+        "rust": 574.613,
+        "cli": 2272.627
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.62,
+          20.191
+        ],
+        "responses": [
+          1.356,
+          23.88
+        ]
+      },
+      "server_boot_seconds": 7.258,
+      "prompt_sha256": "3af5d05a2b4a97ac36f950956dad1d9813b55ae213d76c99b61b3648251ee881",
+      "prompt_legacy": [
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LL",
+        "LL",
+        "LL",
+        "L",
+        "LL",
+        "L",
+        "LLLL",
+        "LL",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "L",
+        "LL",
+        "LLL"
+      ]
+    },
+    "051298c": {
+      "histories": 32,
+      "turns": 62,
+      "replies": {
+        "answer": 40,
+        "observe": 3,
+        "defer": 19
+      },
+      "matches": {
+        "cli_text_match": 52,
+        "chat_text_match": 62,
+        "responses_text_match": 62,
+        "chat_reasoning_match": 62,
+        "responses_reasoning_match": 62
+      },
+      "per_history": [
+        "AAA",
+        "AAA",
+        "AAA",
+        "AAA",
+        "AAA",
+        "AAA",
+        "AAA",
+        "AA",
+        "AA",
+        "OA",
+        "A",
+        "AA",
+        "A",
+        "OAOA",
+        "AD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "AD",
+        "AD",
+        "AD",
+        "AD",
+        "AD",
+        "D",
+        "AD",
+        "ADD"
+      ],
+      "semantic_sha256": "c949ed5e1a7a293f2dcc9b2f52a0ecda1c50f6e39210767815192a44084ff075",
+      "median_process_ms": {
+        "rust": 593.066,
+        "cli": 806.104
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.446,
+          18.996
+        ],
+        "responses": [
+          1.293,
+          21.419
+        ]
+      },
+      "server_boot_seconds": 7.35,
+      "prompt_sha256": "605b220411bea05275ac1baafea61c47a267def25ea53db6c02a9949cc139f23",
+      "prompt_legacy": [
+        "NNN",
+        "NNN",
+        "NNN",
+        "NNN",
+        "NNN",
+        "NNN",
+        "NNN",
+        "NN",
+        "NN",
+        "NN",
+        "N",
+        "NN",
+        "N",
+        "NNNN",
+        "NN",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "NN",
+        "NN",
+        "NN",
+        "NN",
+        "NN",
+        "L",
+        "NN",
+        "NNN"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.459,
+          15.704
+        ],
+        "responses": [
+          1.328,
+          21.969
+        ]
+      },
+      "changed_prompt": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          31,
+          2
+        ]
+      ],
+      "changed_native": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          31,
+          2
+        ]
+      ]
+    },
+    "values": [
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        54,
+        63,
+        63
+      ],
+      [
+        24,
+        40
+      ],
+      [
+        36,
+        72
+      ],
+      [
+        null,
+        24
+      ],
+      [
+        35
+      ],
+      [
+        88,
+        24
+      ],
+      [
+        54
+      ],
+      [
+        null,
+        54,
+        null,
+        45
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        null
+      ],
+      [
+        54,
+        null
+      ],
+      [
+        54,
+        null,
+        null
+      ]
+    ],
+    "isolated_probe": {
+      "Structural/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Structural/2": [
+        21,
+        "f4d8255c379647234bce92e115dcb3ddc43453a76aafa4be9d09f0b5727141ac"
+      ],
+      "Repeat/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Repeat/2": [
+        40,
+        "9b4290e4c25d24ab33fd4d36de122db55f3454c638cc28414cb05d3cafc57ce2"
+      ],
+      "Seed(0)/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Seed(0)/2": [
+        40,
+        "9b4290e4c25d24ab33fd4d36de122db55f3454c638cc28414cb05d3cafc57ce2"
+      ],
+      "Seed(1)/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Seed(1)/2": [
+        40,
+        "9b4290e4c25d24ab33fd4d36de122db55f3454c638cc28414cb05d3cafc57ce2"
+      ],
+      "Seed(2)/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Seed(2)/2": [
+        40,
+        "9b4290e4c25d24ab33fd4d36de122db55f3454c638cc28414cb05d3cafc57ce2"
+      ],
+      "Joint/0": [
+        0,
+        "5a6fcdeddb2af7f74676e7b3da155b6961232c3ef7cb410389fd57141e62f6a5"
+      ],
+      "Joint/2": [
+        40,
+        "9b4290e4c25d24ab33fd4d36de122db55f3454c638cc28414cb05d3cafc57ce2"
+      ]
+    },
+    "first_two_digit_runs": {
+      "equal": 19,
+      "other": 12
+    }
+  },
+  "batches": {
+    "1a4232b": {
+      "histories": 12,
+      "turns": 32,
+      "replies": {
+        "defer": 32
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 32,
+        "responses_text_match": 32,
+        "chat_reasoning_match": 32,
+        "responses_reasoning_match": 32
+      },
+      "per_history": [
+        "DDDDD",
+        "DDDDD",
+        "DDDDD",
+        "DDDDD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "DDDD",
+        "DD"
+      ],
+      "semantic_sha256": "a1c3313812296f7e31224b492253bba39394eb5128c76f3512d8e163f10b9c84",
+      "median_process_ms": {
+        "rust": 576.252,
+        "cli": 2277.811
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.446,
+          17.215
+        ],
+        "responses": [
+          1.267,
+          17.357
+        ]
+      },
+      "server_boot_seconds": 8.209,
+      "prompt_sha256": "826aa65b7a6ed00bfe81c7d35dc06dec7fcdf829683b874a4be910153d23edbc",
+      "prompt_legacy": [
+        "LLLLL",
+        "LLLLL",
+        "LLLLL",
+        "LLLLL",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "LLLL",
+        "LL"
+      ]
+    },
+    "051298c": {
+      "histories": 12,
+      "turns": 32,
+      "replies": {
+        "observe": 5,
+        "defer": 13,
+        "clarify": 5,
+        "answer": 9
+      },
+      "matches": {
+        "cli_text_match": 26,
+        "chat_text_match": 32,
+        "responses_text_match": 32,
+        "chat_reasoning_match": 32,
+        "responses_reasoning_match": 32
+      },
+      "per_history": [
+        "ODCAA",
+        "ODCAA",
+        "ODCAA",
+        "ODCAA",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "OCDD",
+        "AD"
+      ],
+      "semantic_sha256": "e0c5eec03c2e142d2436ade063a20e3765498b8bc77e1494aa6f437c269cdf75",
+      "median_process_ms": {
+        "rust": 592.274,
+        "cli": 1521.873
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.289,
+          20.824
+        ],
+        "responses": [
+          1.318,
+          12.787
+        ]
+      },
+      "server_boot_seconds": 7.823,
+      "prompt_sha256": "cb501e1f7f44c8806a47150fa32c3b8087968f377f4fdac4e063ad82f0d7388d",
+      "prompt_legacy": [
+        "NNNNN",
+        "NNNNN",
+        "NNNNN",
+        "NNNNN",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "NNNN",
+        "NN"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.133,
+          24.191
+        ],
+        "responses": [
+          1.535,
+          2.157
+        ]
+      },
+      "changed_prompt": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "changed_native": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    "values": [
+      [
+        null,
+        null,
+        null,
+        54,
+        30
+      ],
+      [
+        null,
+        null,
+        null,
+        54,
+        45
+      ],
+      [
+        null,
+        null,
+        null,
+        35,
+        35
+      ],
+      [
+        null,
+        null,
+        null,
+        54,
+        54
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        54,
+        null
+      ]
+    ]
+  },
+  "thirteenth": {
+    "1a4232b": {
+      "histories": 12,
+      "turns": 26,
+      "replies": {
+        "defer": 26
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 26,
+        "responses_text_match": 26,
+        "chat_reasoning_match": 26,
+        "responses_reasoning_match": 26
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD"
+      ],
+      "semantic_sha256": "aef01a178fdc3f957e268ba8dff3949281da78ea4cd8cbb80ad68908e2921313",
+      "median_process_ms": {
+        "rust": 578.702,
+        "cli": 2331.536
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.353,
+          24.642
+        ],
+        "responses": [
+          1.096,
+          15.601
+        ]
+      },
+      "server_boot_seconds": 7.04,
+      "prompt_sha256": "4767ad663b78ace18aee4a32acd42da430144f711b10482b62676bbe993fea40",
+      "prompt_legacy": [
+        "LLL",
+        "LLL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL"
+      ]
+    },
+    "051298c": {
+      "histories": 12,
+      "turns": 26,
+      "replies": {
+        "defer": 24,
+        "answer": 2
+      },
+      "matches": {
+        "cli_text_match": 2,
+        "chat_text_match": 26,
+        "responses_text_match": 26,
+        "chat_reasoning_match": 26,
+        "responses_reasoning_match": 26
+      },
+      "per_history": [
+        "DDD",
+        "DDD",
+        "DD",
+        "DD",
+        "DD",
+        "AA",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "DD"
+      ],
+      "semantic_sha256": "995309fcb329a5dea2dc0e41160ceded22338b7e5348747235385c60be973eef",
+      "median_process_ms": {
+        "rust": 586.447,
+        "cli": 2340.257
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.434,
+          21.611
+        ],
+        "responses": [
+          1.098,
+          16.513
+        ]
+      },
+      "server_boot_seconds": 8.052,
+      "prompt_sha256": "ed04141bc34b41df33310149f3a673d354255cdb83c3ad17b687f2b55f9e79bb",
+      "prompt_legacy": [
+        "LLL",
+        "LLL",
+        "LL",
+        "LL",
+        "LL",
+        "NN",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "LL"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.367,
+          1.528
+        ],
+        "responses": [
+          1.148,
+          1.157
+        ]
+      },
+      "changed_prompt": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "changed_native": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    "values": [
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        54,
+        63
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "isolated_probe": {
+      "Structural/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Structural/2": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Repeat/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Repeat/2": [
+        2,
+        "e67eac039d6d3296f51926142d60e6f3f7dfe57a9ac01b879093cf1a1a6a3eae"
+      ],
+      "Seed(0)/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Seed(0)/2": [
+        2,
+        "e67eac039d6d3296f51926142d60e6f3f7dfe57a9ac01b879093cf1a1a6a3eae"
+      ],
+      "Seed(1)/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Seed(1)/2": [
+        2,
+        "e67eac039d6d3296f51926142d60e6f3f7dfe57a9ac01b879093cf1a1a6a3eae"
+      ],
+      "Seed(2)/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Seed(2)/2": [
+        2,
+        "e67eac039d6d3296f51926142d60e6f3f7dfe57a9ac01b879093cf1a1a6a3eae"
+      ],
+      "Joint/0": [
+        0,
+        "e3b4b190996d2b88f44a2e1fc11073c40adaf16b72eb190373aed2c3e6a66216"
+      ],
+      "Joint/2": [
+        2,
+        "e67eac039d6d3296f51926142d60e6f3f7dfe57a9ac01b879093cf1a1a6a3eae"
+      ]
+    },
+    "first_two_digit_runs": {
+      "other": 11,
+      "equal": 1
+    }
+  },
+  "fourteenth": {
+    "1a4232b": {
+      "histories": 14,
+      "turns": 33,
+      "replies": {
+        "defer": 33
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 33,
+        "responses_text_match": 33,
+        "chat_reasoning_match": 33,
+        "responses_reasoning_match": 33
+      },
+      "per_history": [
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD"
+      ],
+      "semantic_sha256": "5abe9e3a3bc47fc1b0b2950160ed2f5067baec078c546cfec209f323924fc41c",
+      "median_process_ms": {
+        "rust": 600.439,
+        "cli": 2360.759
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.578,
+          20.545
+        ],
+        "responses": [
+          1.22,
+          16.712
+        ]
+      },
+      "server_boot_seconds": 8.025,
+      "prompt_sha256": "421bedc85132e0078852fdee17212149dc93f7278e138f7e5063a2cb9a2920c8",
+      "prompt_legacy": [
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL"
+      ]
+    },
+    "051298c": {
+      "histories": 14,
+      "turns": 33,
+      "replies": {
+        "defer": 33
+      },
+      "matches": {
+        "cli_text_match": 0,
+        "chat_text_match": 33,
+        "responses_text_match": 33,
+        "chat_reasoning_match": 33,
+        "responses_reasoning_match": 33
+      },
+      "per_history": [
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD",
+        "DD",
+        "DDD",
+        "DD",
+        "DD",
+        "DDD"
+      ],
+      "semantic_sha256": "5abe9e3a3bc47fc1b0b2950160ed2f5067baec078c546cfec209f323924fc41c",
+      "median_process_ms": {
+        "rust": 604.267,
+        "cli": 2377.667
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.474,
+          22.266
+        ],
+        "responses": [
+          1.26,
+          21.939
+        ]
+      },
+      "server_boot_seconds": 7.721,
+      "prompt_sha256": "421bedc85132e0078852fdee17212149dc93f7278e138f7e5063a2cb9a2920c8",
+      "prompt_legacy": [
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL",
+        "LL",
+        "LLL",
+        "LL",
+        "LL",
+        "LLL"
+      ],
+      "changed_prompt": [],
+      "changed_native": []
+    },
+    "isolated_probe": {
+      "Structural/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Structural/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Repeat/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Repeat/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(0)/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(0)/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(1)/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(1)/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(2)/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Seed(2)/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Joint/0": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ],
+      "Joint/2": [
+        0,
+        "dd46fd2543ce2ba91c724056a0940bf96d1fb781431977998755b8eab029c86e"
+      ]
+    },
+    "first_two_digit_runs": {
+      "equal": 3,
+      "other": 1,
+      "different": 4
+    }
+  },
+  "activities": {
+    "1a4232b": {
+      "histories": 22,
+      "turns": 66,
+      "replies": {
+        "answer": 25,
+        "defer": 28,
+        "observe": 11,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 54,
+        "chat_text_match": 66,
+        "responses_text_match": 66,
+        "chat_reasoning_match": 66,
+        "responses_reasoning_match": 66
+      },
+      "per_history": [
+        "ADDDOAA",
+        "DOAOAA",
+        "DAOAA",
+        "AOAA",
+        "D",
+        "AOAA",
+        "ADOAOAA",
+        "ADD",
+        "ADD",
+        "AODDD",
+        "ADD",
+        "AODA",
+        "C",
+        "D",
+        "C",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "ODD",
+        "DDD"
+      ],
+      "semantic_sha256": "83c0c2bf87b9f0d1abb88733eb58f81055f7740f73442b3b1b6320e6b54fb3b9",
+      "median_process_ms": {
+        "rust": 581.395,
+        "cli": 796.627
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.242,
+          22.915
+        ],
+        "responses": [
+          1.346,
+          20.856
+        ]
+      },
+      "server_boot_seconds": 7.252,
+      "prompt_sha256": "a857a4929016d66c30d391b496f13f33afe4698f000eb0e5fab3e2c2d60874cf",
+      "prompt_legacy": [
+        "NNNNNNN",
+        "LNNNNN",
+        "LNNNN",
+        "NNNN",
+        "L",
+        "NNNN",
+        "NNNNNNN",
+        "NNN",
+        "NNN",
+        "NNNNN",
+        "NNN",
+        "NNNN",
+        "N",
+        "L",
+        "N",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "NNN",
+        "LLL"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.259,
+          17.427
+        ],
+        "responses": [
+          1.682,
+          20.856
+        ]
+      }
+    },
+    "051298c": {
+      "histories": 22,
+      "turns": 66,
+      "replies": {
+        "answer": 25,
+        "defer": 28,
+        "observe": 11,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 54,
+        "chat_text_match": 66,
+        "responses_text_match": 66,
+        "chat_reasoning_match": 66,
+        "responses_reasoning_match": 66
+      },
+      "per_history": [
+        "ADDDOAA",
+        "DOAOAA",
+        "DAOAA",
+        "AOAA",
+        "D",
+        "AOAA",
+        "ADOAOAA",
+        "ADD",
+        "ADD",
+        "AODDD",
+        "ADD",
+        "AODA",
+        "C",
+        "D",
+        "C",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "ODD",
+        "DDD"
+      ],
+      "semantic_sha256": "83c0c2bf87b9f0d1abb88733eb58f81055f7740f73442b3b1b6320e6b54fb3b9",
+      "median_process_ms": {
+        "rust": 599.542,
+        "cli": 825.12
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.415,
+          19.196
+        ],
+        "responses": [
+          1.414,
+          23.327
+        ]
+      },
+      "server_boot_seconds": 7.866,
+      "prompt_sha256": "a857a4929016d66c30d391b496f13f33afe4698f000eb0e5fab3e2c2d60874cf",
+      "prompt_legacy": [
+        "NNNNNNN",
+        "LNNNNN",
+        "LNNNN",
+        "NNNN",
+        "L",
+        "NNNN",
+        "NNNNNNN",
+        "NNN",
+        "NNN",
+        "NNNNN",
+        "NNN",
+        "NNNN",
+        "N",
+        "L",
+        "N",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "NNN",
+        "LLL"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.795,
+          19.902
+        ],
+        "responses": [
+          1.967,
+          24.211
+        ]
+      },
+      "changed_prompt": [],
+      "changed_native": []
+    }
+  },
+  "specialist": {
+    "1a4232b": {
+      "histories": 19,
+      "turns": 30,
+      "replies": {
+        "defer": 25,
+        "observe": 2,
+        "answer": 3
+      },
+      "matches": {
+        "cli_text_match": 6,
+        "chat_text_match": 30,
+        "responses_text_match": 30,
+        "chat_reasoning_match": 30,
+        "responses_reasoning_match": 30
+      },
+      "per_history": [
+        "DDD",
+        "D",
+        "OD",
+        "D",
+        "D",
+        "DD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "AOAA"
+      ],
+      "semantic_sha256": "73362677cd503e7fecdcf35fd07ed52cba32c14f3d96827ee636daf8e6846b82",
+      "median_process_ms": {
+        "rust": 580.499,
+        "cli": 2338.978
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.451,
+          25.965
+        ],
+        "responses": [
+          1.092,
+          22.581
+        ]
+      },
+      "server_boot_seconds": 7.372,
+      "prompt_sha256": "2a52539a6b7c965899caf2582a355a237e1b70cd25d816650f256c56198be6fd",
+      "prompt_legacy": [
+        "LLL",
+        "L",
+        "NN",
+        "L",
+        "L",
+        "LL",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "NNNN"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.476,
+          14.722
+        ],
+        "responses": [
+          1.494,
+          1.573
+        ]
+      }
+    },
+    "051298c": {
+      "histories": 19,
+      "turns": 30,
+      "replies": {
+        "defer": 25,
+        "observe": 2,
+        "answer": 3
+      },
+      "matches": {
+        "cli_text_match": 6,
+        "chat_text_match": 30,
+        "responses_text_match": 30,
+        "chat_reasoning_match": 30,
+        "responses_reasoning_match": 30
+      },
+      "per_history": [
+        "DDD",
+        "D",
+        "OD",
+        "D",
+        "D",
+        "DD",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "AOAA"
+      ],
+      "semantic_sha256": "73362677cd503e7fecdcf35fd07ed52cba32c14f3d96827ee636daf8e6846b82",
+      "median_process_ms": {
+        "rust": 576.467,
+        "cli": 2249.127
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.316,
+          22.834
+        ],
+        "responses": [
+          1.162,
+          20.467
+        ]
+      },
+      "server_boot_seconds": 7.499,
+      "prompt_sha256": "2a52539a6b7c965899caf2582a355a237e1b70cd25d816650f256c56198be6fd",
+      "prompt_legacy": [
+        "LLL",
+        "L",
+        "NN",
+        "L",
+        "L",
+        "LL",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "LL",
+        "LL",
+        "LL",
+        "LL",
+        "NNNN"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.069,
+          2.901
+        ],
+        "responses": [
+          14.264,
+          25.23
+        ]
+      },
+      "changed_prompt": [],
+      "changed_native": []
+    }
+  },
+  "eleventh": {
+    "1a4232b": {
+      "histories": 12,
+      "turns": 47,
+      "replies": {
+        "answer": 1,
+        "defer": 44,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 11,
+        "chat_text_match": 47,
+        "responses_text_match": 47,
+        "chat_reasoning_match": 47,
+        "responses_reasoning_match": 47
+      },
+      "per_history": [
+        "ADD",
+        "DDD",
+        "DCDDD",
+        "DCDDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "823066ce9ce4fd3293729cb7fb980536628cc9034d867b0f91ef0fe1c243ea71",
+      "median_process_ms": {
+        "rust": 579.715,
+        "cli": 2310.267
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.048,
+          22.914
+        ],
+        "responses": [
+          1.155,
+          17.489
+        ]
+      },
+      "server_boot_seconds": 7.401,
+      "prompt_sha256": "18b5d804ab80c7096e4afb51f1ae47520e3fcac75dc2e523146ef755a905e401",
+      "prompt_legacy": [
+        "NNN",
+        "LLL",
+        "LNNNN",
+        "LNNNN",
+        "LLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          1.734,
+          1.734
+        ],
+        "responses": [
+          1.749,
+          1.749
+        ]
+      }
+    },
+    "051298c": {
+      "histories": 12,
+      "turns": 47,
+      "replies": {
+        "answer": 1,
+        "defer": 44,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 11,
+        "chat_text_match": 47,
+        "responses_text_match": 47,
+        "chat_reasoning_match": 47,
+        "responses_reasoning_match": 47
+      },
+      "per_history": [
+        "ADD",
+        "DDD",
+        "DCDDD",
+        "DCDDD",
+        "DDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD",
+        "DDDD"
+      ],
+      "semantic_sha256": "823066ce9ce4fd3293729cb7fb980536628cc9034d867b0f91ef0fe1c243ea71",
+      "median_process_ms": {
+        "rust": 601.846,
+        "cli": 2389.368
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.265,
+          25.447
+        ],
+        "responses": [
+          1.305,
+          17.369
+        ]
+      },
+      "server_boot_seconds": 7.737,
+      "prompt_sha256": "18b5d804ab80c7096e4afb51f1ae47520e3fcac75dc2e523146ef755a905e401",
+      "prompt_legacy": [
+        "NNN",
+        "LLL",
+        "LNNNN",
+        "LNNNN",
+        "LLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL",
+        "LLLL"
+      ],
+      "answer_ms_p50_p95": {
+        "chat_completions": [
+          23.424,
+          23.424
+        ],
+        "responses": [
+          1.535,
+          1.535
+        ]
+      },
+      "changed_prompt": [],
+      "changed_native": []
+    }
+  },
+  "twelfth": {
+    "1a4232b": {
+      "histories": 12,
+      "turns": 41,
+      "replies": {
+        "defer": 39,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 8,
+        "chat_text_match": 41,
+        "responses_text_match": 41,
+        "chat_reasoning_match": 41,
+        "responses_reasoning_match": 41
+      },
+      "per_history": [
+        "DDDD",
+        "CDDD",
+        "DDDD",
+        "CDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "d20313ffd33919633754b85e1cbfe77fa3fbe11485d27edcad8a42b977a25ecf",
+      "median_process_ms": {
+        "rust": 583.796,
+        "cli": 783.356
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.088,
+          18.904
+        ],
+        "responses": [
+          1.102,
+          16.035
+        ]
+      },
+      "server_boot_seconds": 7.594,
+      "prompt_sha256": "3f2f7cce49d34519cc137274b4d86f1064b3ba00708f1a8b4c4b4d363a35c73e",
+      "prompt_legacy": [
+        "LLLL",
+        "NNNN",
+        "LLLL",
+        "NNNN",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLLL",
+        "LLL",
+        "LLL"
+      ]
+    },
+    "051298c": {
+      "histories": 12,
+      "turns": 41,
+      "replies": {
+        "defer": 39,
+        "clarify": 2
+      },
+      "matches": {
+        "cli_text_match": 8,
+        "chat_text_match": 41,
+        "responses_text_match": 41,
+        "chat_reasoning_match": 41,
+        "responses_reasoning_match": 41
+      },
+      "per_history": [
+        "DDDD",
+        "CDDD",
+        "DDDD",
+        "CDDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDD",
+        "DDDD",
+        "DDD",
+        "DDD"
+      ],
+      "semantic_sha256": "d20313ffd33919633754b85e1cbfe77fa3fbe11485d27edcad8a42b977a25ecf",
+      "median_process_ms": {
+        "rust": 586.626,
+        "cli": 784.924
+      },
+      "roundtrip_ms_p50_p95": {
+        "chat": [
+          1.227,
+          19.094
+        ],
+        "responses": [
+          1.075,
+          17.519
+        ]
+      },
+      "server_boot_seconds": 7.462,
+      "prompt_sha256": "3f2f7cce49d34519cc137274b4d86f1064b3ba00708f1a8b4c4b4d363a35c73e",
+      "prompt_legacy": [
+        "LLLL",
+        "NNNN",
+        "LLLL",
+        "NNNN",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLL",
+        "LLLL",
+        "LLL",
+        "LLL"
+      ],
+      "changed_prompt": [],
+      "changed_native": []
+    }
+  },
+  "warm": {
+    "retained": {
+      "turns": 560,
+      "semantic_sha256": "91ff6c821189c8ac08b96bb169169d444b87b309f408d24af4917cdee601a0c6"
+    },
+    "speakers": {
+      "turns": 108,
+      "semantic_sha256": "f2ba978c0171f8aa7268e64df2c853e53bff97d6eef24ec7ac3f9fbe7b9f0096"
+    },
+    "fifth": {
+      "turns": 116,
+      "semantic_sha256": "9678491b29056a5560b3f7e3261a7d90d323004399d46eccad68888446d48b98"
+    },
+    "quotes": {
+      "turns": 99,
+      "semantic_sha256": "54c052bdffa505d35db004684e6ea17731f5e61c47d8d402ac6b69852b254d31"
+    },
+    "inputs": {
+      "turns": 160,
+      "semantic_sha256": "75cd7f032c1643f807b53346234453d7b2428a76faec79bac7b051116b239a61"
+    },
+    "sixth": {
+      "turns": 102,
+      "semantic_sha256": "290344ffacc1765dff671dd76824a8c6509454974a7398c955f85c1029bada82"
+    },
+    "simple": {
+      "turns": 40,
+      "semantic_sha256": "69d46fb3f7c8bb248822853c92fb48b3b780fc51c9ef1f7bf4b291885328d42e"
+    },
+    "seventh": {
+      "turns": 69,
+      "semantic_sha256": "1f1f728e71a3004f6681b71d47777f3ee61f1e7f2c37b874a5ccd164384068cd"
+    },
+    "pilot": {
+      "turns": 43,
+      "semantic_sha256": "85c254d330034d7d755133dbe8b82bd87f10316c6b734a00d3104d9ada41c3bc"
+    },
+    "eighth": {
+      "turns": 36,
+      "semantic_sha256": "5958430bea817859f276a0144a8447f4c37ce81e0b76ec67fcdcb5481fec2866"
+    },
+    "ninth": {
+      "turns": 40,
+      "semantic_sha256": "7e719b138492642399f31c84364015b3942dff88ac06f6f048acd44a2a3be368"
+    },
+    "boundaries": {
+      "turns": 44,
+      "semantic_sha256": "3612eb973c8fdbaa589136d589b35446bbe40dc007f467bdc488b84e8617c501"
+    },
+    "tenth": {
+      "turns": 39,
+      "semantic_sha256": "9b52079fb8e5bc78638c39ac3eb5ae0e9920fef0be220fb65d70acc179c069d2"
+    }
+  }
+}

@@ -66,3 +66,20 @@ one is unclear. Test the intervening turn and two live counts,
 a distinguishing answer and the corrected result. Predict no
 numerical answer until the source has been resolved. Include
 both role orders, changed counts and equal-total counterfactuals.
+
+## Open diagnosis after freezing 051298c
+
+The first unseen request has two independent obstacles. Removing
+the noun modifier alone or repeating the verb alone did not restore
+28 apples. Doing both did. The elliptical correction to 42 still
+failed. An existential instead of an explicit actor loses 27 cups.
+
+Changing the verb in the boxes control from putting to packing
+exposed an unsupported 54 holes. A filling sense alone cannot
+distinguish contents from a characteristic. Predict that asking for
+the direct object on unlocated projections will cost a glippet
+answer. Compare the same statement with either choice and an
+irrelevant reply, including a later question. A separately located
+quantity can support a count. Make the assumption explicit when
+projecting it onto the action. Keep the unmodified pre-change
+results. All fourteenth-set results after this point are open.
