@@ -41,3 +41,22 @@ ordinary prompt and both real HTTP paths and record legacy
 exposure, unsupported writes, earlier losses and costs. Keep
 the release process, historical profiles and corrected-request
 work separate.
+
+## After opening the first independent comparison
+
+`38b853d` deferred on all 60 fresh turns. Keep all 41 missed
+numbers and the missed clarification. The new cases required
+direct counts, ellipsis, aggregation, transfer and revision.
+None required multiplying a quantity by the number of groups
+under an explicit distributive. This exposes an architectural
+mistake. Too often the system requires a particular operation
+to accept an observation in the first place.
+
+Before changing any code, request a second independent diagnostic
+limited to equal distributions and natural paraphrases, including
+ambiguous locations and actual versus hypothetical statements.
+Predict at least one correct number but fewer than half the
+numerical targets. Do not pool this narrower challenge with the
+general one. Score both frozen builds, check the next turn and
+keep all misses. This probe cannot establish general performance
+or change promotion criteria.
