@@ -126,3 +126,54 @@ regressing on negatives, denials, pending splits, or `links_blind.json`?
     negatives (including denials and pending splits), and
   - no loss on `links_blind.json`.
 - **Fail**: any seed fails any of the criteria above.
+
+## Results and decision
+
+**Verdict: FAIL.** All three seeds (`11`, `23`, `47`) failed every pass
+criterion on both opened sets (`experiments/observer_attachment.py`,
+`10,337` parameters, 1 CPU thread, `149–163 ms` per 56 messages).
+Per plan, no features, seeds, or thresholds were changed after scoring,
+and no self-written blind set was created.
+
+- **EWT training & dev**: `13,503` `ewt-train` pairs, `1,952` `ewt-dev`
+  pairs. Held-out `ewt-dev` accuracy and frozen margin thresholds:
+  - Seed 11: `acc = 0.7705`, `dev_tau = 1.1221`
+  - Seed 23: `acc = 0.7772`, `dev_tau = 1.4592`
+  - Seed 47: `acc = 0.7869`, `dev_tau = 1.3465`
+
+### `links_repeat.json` (48 positive pairs, 8 negatives)
+
+| Method / Seed | Rule | Right / wrong / unans | Observer | Partial | Extra | Denials | Gain / Loss vs `filtered_wordnet` |
+|---|---|---|---:|---:|---:|---|---|
+| `position` | native | 14 / 4 / 30 | 4 | 0 | 0 | 0/1 | — |
+| `exact_repeat` | native | 22 / 8 / 18 | 8 | 0 | 0 | 0/1 | — |
+| `filtered_prefix` | native | 34 / 8 / 6 | 8 | 0 | 0 | 0/1 | — |
+| `filtered_wordnet` | native | 34 / 8 / 6 | 8 | 0 | 0 | 0/1 | — |
+| Seed 11 | primary (`tau=1.122`) | 4 / 18 / 26 | 18 | 0 | 4 | 0/1 | +3 / -33 |
+| Seed 11 | top-k (`k=42`) | 8 / 27 / 13 | 26 | 0 | 7 | 0/1 | +5 / -31 |
+| Seed 23 | primary (`tau=1.459`) | 7 / 8 / 33 | 8 | 0 | 6 | 1/1 | +2 / -29 |
+| Seed 23 | top-k (`k=42`) | 15 / 20 / 13 | 20 | 0 | 7 | 1/1 | +2 / -21 |
+| Seed 47 | primary (`tau=1.346`) | 13 / 10 / 25 | 10 | 0 | 0 | 0/1 | +3 / -24 |
+| Seed 47 | top-k (`k=42`) | 19 / 16 / 13 | 15 | 0 | 7 | 1/1 | +3 / -18 |
+
+### `links_blind.json` (48 positive pairs, 8 negatives)
+
+| Method / Seed | Rule | Right / wrong / unans | Observer | Partial | Extra | Denials / Pending | Gain / Loss vs `filtered_wordnet` |
+|---|---|---|---:|---:|---:|---|---|
+| `position` | native | 13 / 3 / 32 | 2 | 0 | 0 | 0/1, 0/2 | — |
+| `exact_repeat` | native | 21 / 7 / 20 | 6 | 0 | 1 | 0/1, 1/2 | — |
+| `filtered_prefix` | native | 23 / 7 / 18 | 6 | 0 | 1 | 0/1, 1/2 | — |
+| `filtered_wordnet` | native | 27 / 7 / 14 | 6 | 0 | 2 | 0/1, 2/2 | — |
+| Seed 11 | primary (`tau=1.122`) | 6 / 16 / 26 | 16 | 0 | 1 | 0/1, 1/2 | +3 / -24 |
+| Seed 11 | top-k (`k=36`) | 7 / 26 / 15 | 26 | 0 | 4 | 1/1, 1/2 | +4 / -24 |
+| Seed 23 | primary (`tau=1.459`) | 10 / 9 / 29 | 9 | 0 | 2 | 0/1, 1/2 | +3 / -20 |
+| Seed 23 | top-k (`k=36`) | 16 / 16 / 16 | 15 | 0 | 4 | 1/1, 2/2 | +3 / -14 |
+| Seed 47 | primary (`tau=1.346`) | 7 / 13 / 28 | 13 | 0 | 3 | 1/1, 1/2 | +2 / -22 |
+| Seed 47 | top-k (`k=36`) | 13 / 19 / 16 | 17 | 0 | 4 | 1/1, 1/2 | +3 / -17 |
+
+While the EWT-trained scorer recovered 2–3 observer-confused pairs
+missed by `filtered_wordnet` (`[10, 34, 47]` on `repeat`, `[15, 22, 29]`
+on `blind`), replacing raw token-distance with uncalibrated neural
+attachment costs lost 14–33 previously correct pairs and raised
+observer assignments and false writes on negatives. Reject this
+approach; do not advance to Chat, Rust, or a blind-writer stage.
