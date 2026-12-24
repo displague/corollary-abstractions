@@ -8442,3 +8442,16 @@ repeated-target control ties the joint request head on all five
 probes. No established neural advantage. In an opened comparison
 after grading, changing number spelling alone failed. Changing
 the predicate and argument order recovered 24 bowls and 18 tickets.
+
+### How far does a different subject transfer?
+
+[ADR 0205](../docs/adr/0205-counted-arguments.md) and
+[paired results](live_session/argument_live.json) show 8 → 16
+native answers on the 16 order controls. Two prior missed
+answers recovered, none of 27 fresh. The object scores change
+the ordering but removing them from review retains all 75
+selected answers. Repeating the requested head still ties
+the joint request reader on all six isolated probes. The
+prompt withholds nine incorrect SVAMP products and loses
+one correct one, plus buttons and ferry passengers outside
+the public set. Preserve these failures in the next comparison.

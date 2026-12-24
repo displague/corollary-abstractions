@@ -405,3 +405,13 @@ the same plan survives changing which noun comes first. Separate
 the predicate change from number spelling, keep multiple
 possible subjects, and measure follow-up losses in ordinary chat
 and both real HTTP paths.
+
+**Partial.** [Counted arguments](adr/0205-counted-arguments.md)
+recover the order comparison, leave every fresh number
+unanswered and cost three earlier hits in the legacy path.
+Prioritize the link between an action and its contents. A
+question can identify what to count while leaving the action
+itself uncertain. Check a second source of evidence before
+asking the speaker. Test what survives the next transfer,
+correction, owner change and hypothetical. Keep all three
+interfaces in the measurement.

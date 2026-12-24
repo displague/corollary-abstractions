@@ -242,3 +242,14 @@ fail. The fresh set yielded no answers or clarifications.
 Rebuild and requalify after updating. The v6 lexicon reserves
 material entries for modifiers. Rust callers now handle an
 optional actor.
+
+[Counted subjects](adr/0205-counted-arguments.md) support
+“Each of the 5 boxes contains 8 red pins. How many red pins?”
+then “Each of the 5 boxes contains 9 red pins instead.
+How many red pins?” and “How many red pins?” The qualified
+ordinary session returns 40, 45 and 45 with assumptions about
+actual counts and overlap. Rust callers can use
+`Distribution::from_turn` on one message or `Session::reply`
+across turns. A placement can now expose optional
+`CountedArguments`. Capacity, shared objects, shortened edits
+and changes of owner remain unreliable.

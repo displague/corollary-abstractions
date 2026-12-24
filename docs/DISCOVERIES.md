@@ -3921,3 +3921,12 @@ would have missed the regression. On the fresh dialogues,
 converting number words to digits recovered nothing. Changing
 the construction recovered both opened examples with the
 original nouns and number words.
+
+The tiny object reader ranked the correct head first on
+74/75 selected [counted answers](adr/0205-counted-arguments.md).
+The last candidate got 64. Once grammar excluded both a trailing
+location and the distributive marker, a cheap control got all
+75. The real error is often earlier. On the fresh sandwich
+question even the full noun groups and the question were
+available. What remained unresolved was the relationship
+between packing the bags and packing their contents.

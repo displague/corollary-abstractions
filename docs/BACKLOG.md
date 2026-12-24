@@ -6524,3 +6524,17 @@ The native adapters still require Python and a local qualification.
   whether a grouping has a quantity of its own without requiring
   the first numeral to be the item count. Include different
   predicates and held-out constructions. Keep the one chat path.
+
+- **PARTIAL — [counted arguments](adr/0205-counted-arguments.md).**
+  All 16 order comparisons now work. No independent numerical
+  success. Preserve the 21 versus 28 batch correction and the
+  three earlier legacy hits as recovery tests. The broad guard
+  against multiplication also suppressed nine public errors.
+- **OPEN — decide which objects took part in an action.**
+  Compare the predicate's licensed complement frames, noun
+  types and grammatical links with the question alone. Keep
+  dependent properties distinct from movable contents and
+  unknown words. Require evidence from the premise. Preserve
+  the clarifying answer on real ambiguity and its effect on
+  the next turn. Test transfers separately from inventory
+  totals. Require fresh live histories and honest costs.

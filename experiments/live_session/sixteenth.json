@@ -1,0 +1,68 @@
+[
+  [
+    "I packed four lunch bags with three sandwiches apiece. How many sandwiches did I pack?",
+    "I took one sandwich out of every bag. How many are still in the bags?"
+  ],
+  [
+    "On the counter are six glasses, and in the fridge are two cartons with ten eggs in each. How many eggs are in the fridge?",
+    "Actually it's three cartons, all the same size. What's the egg total now?"
+  ],
+  [
+    "At the craft stall, Jess has two envelopes each holding seven stickers. Noah has five stickers loose in his pocket.",
+    "How many stickers does Jess have?",
+    "And how many does Noah have?"
+  ],
+  [
+    "Three bunches of five carrots belong to Val, and four more carrots are in my shopping bag.",
+    "How many carrots are mine?",
+    "Val gives me one whole bunch. How many carrots do I have now?",
+    "How many does Val have left?"
+  ],
+  [
+    "For the picnic I bought two boxes, with eight juice pouches in either box. There are five guests so far.",
+    "Suppose I were to buy another identical box. How many pouches would I have?",
+    "I might do that later. How many pouches do I actually have at the moment?"
+  ],
+  [
+    "Hal and Noor jointly own two crates of records, twelve in one crate and nine in the other. Noor also owns three records outright.",
+    "How many records do they jointly own?",
+    "How many records does Noor own outright?"
+  ],
+  [
+    "In the hallway there's a basket of nine scarves and a basket of four hats. Both baskets belong to me.",
+    "How many things are in my basket?",
+    "I meant the one full of scarves."
+  ],
+  [
+    "There are two drawers with six forks in each. Three spoons are in the top drawer as well.",
+    "How many forks are in the drawers altogether?",
+    "I miscounted: seven forks in each drawer. How many forks altogether?"
+  ],
+  [
+    "On each of the three upper shelves I put two stacks of four cereal bowls.",
+    "How many cereal bowls did I put on the upper shelves?",
+    "A stack came off each shelf to go on the table. How many bowls remain on the shelves?"
+  ],
+  [
+    "I have a pair of tins containing eleven marbles each. The dog has a box of six toys and doesn't care about marbles. How many marbles are in my tins?",
+    "I combine all my marbles into one tin. How many marbles are in my tins altogether now?"
+  ],
+  [
+    "The blue bench has three trays of four seedlings and the red bench has two trays of six seedlings. Which bench has more seedlings, and by how many?",
+    "One seedling on the red bench dies and is removed. By how many does the blue bench now have more live seedlings?"
+  ],
+  [
+    "Keiko put eight buttons in her sewing bag and I put five in mine. We left the bags on the same bed.",
+    "She moved two of her buttons to my bag for me to keep. How many buttons do I have?",
+    "How many buttons does Keiko have now?"
+  ],
+  [
+    "There's a bundle of fourteen postcards and another bundle of unknown size in the cupboard.",
+    "How many postcards are in the cupboard altogether?",
+    "I just counted the other bundle: it's got nine. What's the total?"
+  ],
+  [
+    "I've got seven packets of seeds. Each has five seeds inside apart from one, which has only two. How many seeds have I got?",
+    "I give away the packet with two seeds. How many seeds are left with me?"
+  ]
+]

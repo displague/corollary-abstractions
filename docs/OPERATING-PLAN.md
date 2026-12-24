@@ -83,6 +83,17 @@ when the links vanish, what the evidence can exclude and whether
 a follow-up about a different owner changes only that owner's
 answer. Preserve the single chat path and the independent keys.
 
+[Counted subjects](adr/0205-counted-arguments.md) restored all
+16 order controls, with no new independent numerical success.
+Keep the next step on the shared live path. For action questions
+separate the requested item from evidence that the action
+actually involved that item. Use independently grounded
+complement frames and noun senses. Keep both property and
+contents readings, reject unsupported writes and check whether
+the following edit still works. Compare a cheap structural
+control and a request-only control before crediting a model.
+Carry the lost 18 buttons, 42 passengers and 308 beads forward.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

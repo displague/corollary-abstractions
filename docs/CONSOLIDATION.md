@@ -523,3 +523,36 @@ Concurrent workloads. No speed advantage established. For the
 24.438 ms for Chat Completions and 1.656 / 24.032 ms for
 Responses, boot 8.405 s. Fresh deferrals cost 1.538 / 23.544
 and 1.380 / 22.484 ms respectively, boot 8.683 s.
+
+[Counted subjects](adr/0205-counted-arguments.md) at `4b4ba00`.
+Rust 92 / 32,649 (+842 physical lines including checks).
+Python unchanged at 1,406 / 338,687. Active runtime 205 /
+65,426, research 577 / 87,139, tests 461 / 97,242, other
+163 / 88,880, exclusively archived zero. Static prompt
+152 / 29,017, HTTP 63 / 40,811, evaluation 402 / 66,451.
+Census 3.76 s. No net reduction. Keep the projection builder
+until the Rust replacement reproduces all lexical channels
+and qualification. No retirement. Historical profiles remain.
+The qualified reader delivered 452/764 prompt turns, all
+254 Rust numerical replies, no fresh numbers. Legacy lost
+the bead, button and ferry hits. See the paired record.
+
+Build 10.35 s, ordinary qualification 1.36 s, all six native
+qualifications successful. Standard Rust 224 in 4.90 s on
+warm artifacts, 53 additional session checks in 2.97 s and
+10 additional library checks in 1.26 s excluding compilation.
+Focused Python 388 across 42 modules with native checks
+enabled in 165.479 s. Warm replay 1,456 turns in 40.76 s
+including boot after explicitly accounting for the newly
+recognized 56 pears. Full discovery and release reviews
+remain separate. No release credit.
+
+Three processes per cut, alternating order, 12 repeats per
+process on 560 turns. Median bridge pass 101.813 → 104.841
+ms. Setup 766.163 → 738.736 ms. Peak working bytes 68,067,328
+→ 69,128,192. Changed replies, concurrent work, no speed claim.
+On the 42 governor answers HTTP p50 / p95 in milliseconds
+were 1.838 / 25.625 for Chat Completions and 2.177 / 25.312
+for Responses. Boot 8.195 s. On the 38 fresh turns, 1.430 /
+25.517 and 1.395 / 23.887, boot 8.860 s. Median fresh
+cold process 709 ms direct and 970 ms for the prompt.
