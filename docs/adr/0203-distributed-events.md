@@ -241,3 +241,47 @@ links to a verifier. Measure lost hypotheses before action
 selection, errors after it and the cost of asking. Preserve
 unrelated nouns, owner changes and corrections as negative
 controls. No new whole-utterance templates.
+
+### Rebuilt main and the discarded noun group
+
+From `9ac6209`, built and qualified in the ordinary checkout,
+22 selected dialogues including the opened misses replayed
+69 turns. The prompt delivered 58 natively. All 27 Rust answers,
+16 clarifications, ten observations and 16 deferrals, including
+state and subsequent replies on both HTTP endpoints, reproduced
+the measured build. The 2,054 open prompt records matched
+byte for byte. Another selected 51 histories reproduced all
+201 earlier turns across the prompt and both endpoints, including
+77 numerical answers. These are retention checks.
+
+A read-only Rust client then called the existing
+[adjacent-word proposal](0177-unit-expressions.md) via
+`v1::unit_edges::EdgeReader::frozen` with EWT train and
+`experiments/unit_edge_weights.txt`. Below are the baseline
+and `predict` outputs rounded to basis points, on opened
+examples. These scores are uncalibrated.
+
+| Pair | Cheap | Seed 11 | Seed 23 | Seed 47 |
+|---|---:|---:|---:|---:|
+| lunch bags | 5892 | 9682 | 9837 | 9836 |
+| little cartons | 4648 | 350 | 574 | 502 |
+| print job | 2619 | 69 | 659 | 502 |
+| spare keys | 3045 | 9051 | 9630 | 9510 |
+| identical runs | 617 | 10 | 67 | 437 |
+| enamel badges | 869 | 12 | 93 | 49 |
+| cups on | 26 | 0 | 0 | 0 |
+| friends contributed | 384 | 0 | 1 | 1 |
+| trays with | 8 | 0 | 0 | 0 |
+| glippets on | 29 | 0 | 0 | 0 |
+| apples into | 43 | 0 | 0 | 0 |
+| holes each | 89 | 0 | 0 | 0 |
+
+The installed model already proposes “lunch bags”. So does
+the cheaper baseline. The partitive reader checks the first
+word and advances past a single noun. The pair never reaches
+the existing rate verifier there. “Spare keys” is a distinct
+neural proposal on this diagnostic. The surrounding ownership
+and hypothetical questions still failed. Keep both spans until
+independent evidence has checked which noun heads the unit.
+Use the same interventions on the other losses even when an
+earlier proposal succeeds.
