@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -1537,7 +1537,7 @@ fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
     let (r, p) = resources();
     for policy in [Policy::Joint, Policy::Structural] {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv"))
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv"))
             .unwrap()
             .with_policy(policy);
         let mut chat = Session::new(&r, &p);
@@ -3279,7 +3279,7 @@ fn two_items_preserve_original_edges_and_disambiguate_without_writing() {
     let (r, lex) = resources();
     let structural = Predicates::load(
         &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("target/release/ordinary-senses-v8.tsv"),
+            .join("target/release/ordinary-senses-v9.tsv"),
     )
     .unwrap()
     .with_policy(Policy::Structural);
@@ -4130,5 +4130,104 @@ fn each_amount_keeps_its_own_item_place_and_action() {
         ("I have 9 spare lemons.", "How many lemons do I have?"),
     ] {
         assert!(ask(&[line], q).is_none(), "{line} {q}");
+    }
+}
+
+#[test]
+#[ignore = "requires the pinned EWT archive"]
+fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
+    let (r, lex) = resources();
+    let ask = |lines: &[&str]| {
+        let mut s = Session::new(&r, &lex);
+        let mut last = None;
+        for line in lines {
+            last = Some(s.reply(line).unwrap());
+        }
+        last.filter(|a| a.kind == Kind::Answer).map(|a| a.text)
+    };
+    let bought = "Bought 9 lemons and 4 limes.";
+    let more = "I bought 4 more.";
+    let birds = "We keep seven hens and three ducks.";
+    let cans = "6 cans of plums, 9 cans of beans";
+    let boxes = "I packed 9 lemons, 4 limes and 2 t-shirts.";
+    for (lines, n) in [
+        (&[bought, "How many limes did I buy?"][..], 4),
+        (&[bought, "And the lemons?"], 9),
+        (&[bought, "What was the number of limes?"], 4),
+        (
+            &[
+                "I bought 9 lemons.",
+                more,
+                "How many lemons did I buy in total?",
+            ],
+            13,
+        ),
+        (
+            &[
+                "Bought 9 lemons.",
+                "then 4 green ones",
+                "How many lemons in total?",
+            ],
+            13,
+        ),
+        (&[birds, "How many birds do we have altogether?"], 10),
+        (&[birds, "How many of them are ducks?"], 3),
+        (&[cans, "total cans?"], 15),
+        (&[cans, "beans only?"], 9),
+        (&[boxes, "How many t-shirts did I pack?"], 2),
+        (
+            &[
+                "There were 9 cups on the sofa.",
+                "How many cups were on the sofa?",
+            ],
+            9,
+        ),
+    ] {
+        let text = ask(lines).unwrap_or_else(|| panic!("{lines:?}"));
+        assert!(text.contains(&format!(" {n} ")), "{lines:?} {text}");
+    }
+    for lines in [
+        // Somebody else may be the one who acted.
+        &[
+            "Bo came over.",
+            "Baked 9 cakes.",
+            "How many cakes did I bake?",
+        ][..],
+        &[
+            "Bo went out, bought 9 lemons.",
+            "How many lemons did I buy?",
+        ],
+        &["9 kids left on the bus.", "How many kids are on the bus?"],
+        // Hens are birds, so the birds are not only the other birds.
+        &[
+            "We keep 3 dogs, 2 birds and 4 hens.",
+            "How many birds do we have?",
+        ],
+        &[
+            "There are 9 women and 4 teachers in the room.",
+            "How many people in total?",
+        ],
+        &[
+            "We keep 3 dogs and 4 snorks.",
+            "How many animals do we have?",
+        ],
+        &[bought, "Any plums?"],
+        &[bought, "Limes left?"],
+        &["My dog has 9 toys.", "How many toys do I have?"],
+        &[
+            "In the shed are 4 cups plus 1 spare.",
+            "How many are in the shed?",
+        ],
+        &[
+            "I have 9 lemons.",
+            more,
+            "How many lemons do I have in total?",
+        ],
+        &[
+            "Shopping list: 9 lemons, 4 limes.",
+            "How many lemons do I have?",
+        ],
+    ] {
+        assert_eq!(ask(lines), None, "{lines:?}");
     }
 }

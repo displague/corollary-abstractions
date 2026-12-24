@@ -11,6 +11,10 @@ pub(crate) struct CargoRoles {
     foods: LexicalSenses,
     other_nouns: LexicalSenses,
     parents: BTreeMap<u32, BTreeSet<u32>>,
+    /// Animals, plants and food, with the kinds above them.
+    kinds: LexicalSenses,
+    kinds_of: BTreeMap<u32, BTreeSet<u32>>,
+    whole: BTreeSet<String>,
 }
 
 fn synset(id: &str, suffix: &str) -> Result<u32, &'static str> {
@@ -29,6 +33,16 @@ impl CargoRoles {
             Some(b'&') => (&mut self.artifacts, "-n"),
             Some(b'%') => (&mut self.foods, "-n"),
             Some(b'^') => (&mut self.other_nouns, "-n"),
+            Some(b'$') if word.as_bytes().get(1).is_some_and(u8::is_ascii_digit) => {
+                let (child, parent) = (synset(&word[1..], "-n")?, synset(id, "-n")?);
+                self.kinds_of.entry(child).or_default().insert(parent);
+                return Ok(true);
+            }
+            Some(b'$') if id.ends_with("-r") => {
+                self.whole.insert(word[1..].to_owned());
+                return Ok(true);
+            }
+            Some(b'$') => (&mut self.kinds, "-n"),
             Some(b'+') => {
                 let child = synset(&word[1..], "-n")?;
                 let parent = synset(id, "-n")?;
@@ -94,6 +108,53 @@ impl CargoRoles {
             }
         }
         None
+    }
+
+    /// "In all" and other phrases for a full amount.
+    pub(crate) fn whole(&self, phrase: &str) -> bool {
+        self.whole.contains(phrase)
+    }
+
+    pub(crate) fn names(&self, lemma: &str, sense: u32) -> bool {
+        [&self.kinds, &self.artifacts]
+            .iter()
+            .any(|m| m.get(lemma).is_some_and(|s| s.contains(&sense)))
+    }
+
+    pub(crate) fn classified(&self, lemma: &str) -> bool {
+        self.kinds.contains_key(lemma) || self.artifacts.contains_key(lemma)
+    }
+
+    /// Is some sense of the member strictly below some sense of the kind?
+    pub(crate) fn kind(&self, member: &str, kind: &str) -> bool {
+        let senses = |lemma: &str| -> BTreeSet<u32> {
+            [&self.kinds, &self.artifacts]
+                .iter()
+                .filter_map(|m| m.get(lemma))
+                .flatten()
+                .copied()
+                .collect()
+        };
+        let above = |s: &u32| {
+            [&self.kinds_of, &self.parents]
+                .iter()
+                .filter_map(|m| m.get(s))
+                .flatten()
+                .copied()
+                .collect::<Vec<_>>()
+        };
+        let goal = senses(kind);
+        let mut pending: Vec<u32> = senses(member).iter().flat_map(above).collect();
+        let mut seen = BTreeSet::new();
+        while let Some(sense) = pending.pop() {
+            if goal.contains(&sense) {
+                return true;
+            }
+            if seen.insert(sense) {
+                pending.extend(above(&sense));
+            }
+        }
+        false
     }
 
     pub(crate) fn food(&self, lemma: &str) -> Option<Vec<u32>> {

@@ -10,8 +10,9 @@ use crate::{
     grounding::Grounding,
     language::Resources,
     predicates::{
-        ADDITIVE, CONTENTS, DISTRIBUTIVE, EXACT, HEDGE, INDIVIDUAL, INTERIOR, PLACEMENT,
-        Predicates, QUANTITY, TOTAL,
+        ADDITIVE, AGAIN, CONTENTS, DISTRIBUTIVE, EXACT, HEDGE, INDIVIDUAL, INSTANCE, INTERIOR,
+        LEAVING, NUMBER_OF, PLACEMENT, PLUS, Predicates, QUANTITY, SEQUEL, SUM, TOTAL,
+        WHOLE_AMOUNT,
     },
     relation_inputs::{Span, Token, tokenize},
     session::{Kind, Reply},
@@ -48,6 +49,12 @@ pub struct Claim {
     /// "Have got": acquiring something and still having it.
     held: bool,
     details: Vec<Word>,
+    /// "Picked up 9 lemons" leaves out the speaker.
+    dropped: bool,
+    /// Said to come on top of the claims before it.
+    added: bool,
+    /// The last word of "cans of soup".
+    of: Option<Token>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -72,13 +79,30 @@ struct Reader<'a> {
 enum Ask {
     /// An existential or copular question about a present state.
     State,
+    /// "How many were in the bowl?"
+    Past,
     /// The subject and verb of the event that was asked about.
     Event(Vec<Token>, Token, bool),
     /// "How many on Tuesday?" and "How many is that?"
     Open,
 }
 
+/// How a clause stands to the clauses around it.
+#[derive(Clone, Copy)]
+struct Shape<'a> {
+    joined: bool,
+    /// Every amount in the sentence has its own item and no verb.
+    listed: bool,
+    /// Nobody but the speaker has been named as a subject.
+    speaking: bool,
+    /// "And 6 for the table", in a new sentence.
+    continues: bool,
+    last: Option<&'a Claim>,
+}
+
 struct Question {
+    /// "And the lemons?"
+    clipped: bool,
     head: Option<Token>,
     modifiers: Vec<Token>,
     ask: Ask,
@@ -126,6 +150,17 @@ impl Reader<'_> {
                 }
             } else if !t.word {
                 return None;
+            } else {
+                // "T-shirts" is one word.
+                while hyphen(t.span.end, it.peek())
+                    && it
+                        .peek()
+                        .is_some_and(|n| n.word && self.lex.numbers.lookup(&n.key).is_none())
+                {
+                    let next = it.next()?;
+                    t.key = format!("{}-{}", t.key, next.key);
+                    t.span.end = next.span.end;
+                }
             }
             out.push(t);
         }
@@ -166,9 +201,18 @@ impl Reader<'_> {
                 && ts.get(i + 2).is_none_or(|t| {
                     self.and(t) || self.gap(&w[1], t).contains([',', '.', ';', ':', '!', '?'])
                 });
+            // "I have 30 glue sticks": the plural of a noun, after a verb.
+            let listed = i > 0
+                && self.nominal(&w[0])
+                && ts[i - 1].digit
+                && ts[..i - 1].iter().any(|t| self.verbal(t))
+                && w[1]
+                    .key
+                    .strip_suffix('s')
+                    .is_some_and(|one| self.lex.noun(one).is_some());
             let class = if form && noun && (opens || w[0].digit) {
                 Upos::Adj
-            } else if form && (opens || closes) {
+            } else if form && (opens || closes || listed) {
                 Upos::Noun
             } else if noun && self.contracted(&w[1]) && self.nominal(&w[0]) && w[1].key == "s" {
                 Upos::Part
@@ -206,7 +250,9 @@ impl Reader<'_> {
                 .max_by_key(|(_, v)| v.occurrences)
                 .map(|(&k, _)| k);
         }
-        if self.lex.forms.past(t, self.r).is_some() || self.lex.forms.only_verb(&t.key) {
+        if self.lex.forms.past(t, self.r).is_some()
+            || self.lex.forms.only_verb(&t.key) && self.lex.noun(&t.key).is_none()
+        {
             Some(Upos::Verb)
         } else {
             Some(Upos::Noun)
@@ -235,6 +281,7 @@ impl Reader<'_> {
     fn and(&self, t: &Token) -> bool {
         self.r.cues.shared_counts.contains_key(&t.key)
             || self.r.cues.counted_pair.contains_key(&t.key)
+            || self.lex.lexical(&t.key, PLUS).is_some() && self.class(t) == Some(Upos::Cconj)
     }
 
     fn role(&self, t: &Token, role: Role) -> bool {
@@ -286,7 +333,7 @@ impl Reader<'_> {
         for t in ts {
             match self.class(t) {
                 Some(Upos::Adp) => case = Some(t.key.clone()),
-                Some(Upos::Det | Upos::Part) => {}
+                Some(Upos::Det | Upos::Part | Upos::Intj) => {}
                 Some(Upos::Verb | Upos::Aux) => case = None,
                 _ => out.push(Word {
                     token: t.clone(),
@@ -297,7 +344,13 @@ impl Reader<'_> {
         out
     }
 
-    fn report(&self, sentence: &[Token], tally: &mut Tally, text: &str) -> Option<()> {
+    fn report(
+        &self,
+        sentence: &[Token],
+        tally: &mut Tally,
+        text: &str,
+        mut speaking: bool,
+    ) -> Option<()> {
         if !self.plain(sentence) {
             return None;
         }
@@ -363,8 +416,16 @@ impl Reader<'_> {
             .then(|| last.clone())
         });
         let mut read = 0;
+        let stated = || chunks.iter().filter(|c| amounts(c) == 1);
+        let listed = stated().count() > 1 && stated().all(|c| !c.iter().any(|t| self.verbal(t)));
+        speaking &= tally
+            .claims
+            .last()
+            .is_none_or(|c| c.dropped || c.subject.iter().all(|t| self.speaker(t)));
         for (i, c) in chunks.iter().enumerate() {
-            if amounts(c) == 1 {
+            if amounts(c) == 0 {
+                speaking &= self.speaks(c);
+            } else {
                 // A leading case phrase belongs to the clause it opens.
                 let lead = if i == 1
                     && amounts(chunks[0]) == 0
@@ -374,18 +435,19 @@ impl Reader<'_> {
                 } else {
                     &[]
                 };
-                let prior = tally.claims.last();
-                let claim = if read > 0 {
-                    self.claim(lead, c, prior, true, heading.as_ref())
-                } else {
-                    self.claim(
-                        lead,
-                        c,
-                        prior.filter(|p| heading.is_none() && self.parallel(p, c)),
-                        false,
-                        heading.as_ref(),
-                    )
-                }?;
+                let last = tally.claims.last();
+                let continues =
+                    read == 0 && i == 0 && last.is_some_and(|p| self.continues(p, &sentence[0], c));
+                let shape = Shape {
+                    joined: read > 0,
+                    listed,
+                    speaking,
+                    continues,
+                    last,
+                };
+                let prior = last
+                    .filter(|p| read > 0 || continues || heading.is_none() && self.parallel(p, c));
+                let claim = self.claim(lead, c, prior, shape, heading.as_ref())?;
                 // "Oops, it has 52" may correct or update any earlier claim.
                 if !tally.claims.is_empty()
                     && matches!(&claim.subject[..], [t] if self.refers_back(t))
@@ -402,6 +464,46 @@ impl Reader<'_> {
             }
         }
         (tally.claims.len() <= MAX_CLAIMS).then_some(())
+    }
+
+    fn speaker(&self, t: &Token) -> bool {
+        self.role(t, Role::Speaker) || self.role(t, Role::Group)
+    }
+
+    /// A past form that cannot be an instruction, unlike "put".
+    fn finished(&self, t: &Token) -> bool {
+        self.class(t) == Some(Upos::Verb)
+            && self
+                .lex
+                .forms
+                .past(t, self.r)
+                .is_some_and(|(root, _, _)| root != t.key)
+    }
+
+    /// No clause names a subject other than the speaker.
+    fn speaks(&self, ts: &[Token]) -> bool {
+        !ts.iter().any(|t| self.verbal(t))
+            || ts
+                .iter()
+                .find(|t| !self.and(t) && !matches!(self.class(t), Some(Upos::Adv | Upos::Intj)))
+                .is_none_or(|t| self.speaker(t) || self.finished(t))
+    }
+
+    /// An event of its own, not a state, a holding or a placement.
+    fn happened(&self, v: &Token) -> bool {
+        self.class(v) == Some(Upos::Verb)
+            && self.lex.copula(v).is_none()
+            && self.lex.possession(v).is_none()
+            && self.lex.sense(v, &[PLACEMENT, CONTENTS]).is_none()
+    }
+
+    /// "Then 18 white ones" and "and 6 for the table" repeat an event.
+    fn continues(&self, prior: &Claim, first: &Token, ts: &[Token]) -> bool {
+        (self.and(first) || self.lex.lexical(&first.key, SEQUEL).is_some())
+            && prior.verb.as_ref().is_some_and(|v| self.happened(v))
+            && !ts
+                .iter()
+                .any(|t| self.verbal(t) || self.r.cues.locus(&t.key).is_some())
     }
 
     /// An undetermined noun or an indefinite may be another group.
@@ -430,16 +532,23 @@ impl Reader<'_> {
         lead: &[Token],
         ts: &[Token],
         prior: Option<&Claim>,
-        joined: bool,
+        shape: Shape<'_>,
         heading: Option<&Token>,
     ) -> Option<Claim> {
+        let joined = shape.joined;
         let source = Span {
             end: ts.last()?.span.end,
             ..ts.first()?.span
         };
         let ts: Vec<Token> = ts
             .iter()
-            .filter(|t| t.digit || self.lex.lexical(&t.key, ADDITIVE).is_none())
+            .enumerate()
+            .filter(|(i, t)| {
+                t.digit
+                    || self.lex.lexical(&t.key, ADDITIVE).is_none()
+                        && (*i > 0 || self.lex.lexical(&t.key, SEQUEL).is_none())
+            })
+            .map(|(_, t)| t)
             .cloned()
             .collect();
         let ts = &ts[..];
@@ -497,15 +606,20 @@ impl Reader<'_> {
                 &after[i + 1..],
             ),
             found => {
-                let named = heading
-                    .map(|h| (h.span, h.key.clone()))
-                    .or_else(|| prior.map(|p| (p.head, p.head_key.clone())))?;
-                let n = found.unwrap_or(0);
-                let skip = found.map_or(0, |i| i + 1);
+                let named = heading.map(|h| (h.span, h.key.clone())).or_else(|| {
+                    // "I bought 4 more."
+                    let more = after[..run].iter().any(|t| !self.modifier(t));
+                    prior
+                        .or(shape.last.filter(|_| more))
+                        .map(|p| (p.head, p.head_key.clone()))
+                })?;
+                let n = found.unwrap_or(run);
+                let skip = found.map_or(run, |i| i + 1);
                 (named, true, after[..n].to_vec(), &after[skip..])
             }
         };
         let mut modifiers = modifiers;
+        let mut of_what = None;
         // "16 cans of soup": the complement describes the item.
         if !inherited
             && let [of, tail @ ..] = rest
@@ -516,17 +630,15 @@ impl Reader<'_> {
                 return None;
             }
             modifiers.extend_from_slice(&tail[..n]);
+            of_what = tail[..n].last().cloned();
             rest = &tail[n..];
         }
         // "4 more" is a new group only at a place of its own.
-        if modifiers.iter().any(|t| !self.modifier(t))
+        let further = modifiers.iter().any(|t| !self.modifier(t))
             && !rest
                 .iter()
                 .chain(lead)
-                .any(|t| self.r.cues.locus(&t.key).is_some())
-        {
-            return None;
-        }
+                .any(|t| self.r.cues.locus(&t.key).is_some());
         let verbal = |t: &&Token| self.verbal(t);
         let lexical = ts
             .iter()
@@ -537,6 +649,7 @@ impl Reader<'_> {
         }
         let mut details = vec![];
         let mut held = false;
+        let mut dropped = false;
         let (subject, verb) = if gapped {
             let p = prior?;
             held = p.held;
@@ -557,7 +670,17 @@ impl Reader<'_> {
             }
             let front = &before[..first];
             let subject = match front {
-                [] => prior.map(|p| p.subject.clone())?,
+                _ if front.iter().all(|t| self.class(t) == Some(Upos::Adv)) => match prior {
+                    Some(p) => {
+                        dropped = p.dropped;
+                        p.subject.clone()
+                    }
+                    None if shape.speaking && first == v && self.finished(&before[v]) => {
+                        dropped = true;
+                        vec![]
+                    }
+                    None => return None,
+                },
                 _ => {
                     // "On Monday Dee" and "this morning I".
                     let last = front
@@ -589,9 +712,9 @@ impl Reader<'_> {
             let last = rest.iter().rposition(|t| verbal(&t))?;
             let verb = rest[last].clone();
             let listed = prior.filter(|p| {
-                inherited
-                    && joined
-                    && self.role(&verb, Role::Participle)
+                joined
+                    && (self.role(&verb, Role::Participle)
+                        || verb.key.ends_with("ing") && self.lex.forms.acts(&verb.key))
                     && p.verb.as_ref().is_none_or(|v| self.lex.copula(v).is_some())
             });
             rest = &rest[last + 1..];
@@ -607,8 +730,9 @@ impl Reader<'_> {
             }
         } else {
             match prior {
-                Some(p) if joined || inherited => {
+                Some(p) if joined || inherited || shape.continues => {
                     held = p.held;
+                    dropped = p.dropped;
                     (p.subject.clone(), p.verb.clone())
                 }
                 _ => (vec![], None),
@@ -624,6 +748,7 @@ impl Reader<'_> {
         }) || rest.first().is_some_and(|t| self.r.indefinite(t).is_some());
         if rate
             || verb.is_none()
+                && !(shape.listed && !inherited)
                 && !details.iter().any(|w| {
                     w.case
                         .as_ref()
@@ -632,7 +757,26 @@ impl Reader<'_> {
         {
             return None;
         }
+        // "I spotted 29 more" adds to what the same subject did before.
+        let again = shape.last.is_some_and(|p| {
+            verb.as_ref().is_some_and(|v| {
+                self.happened(v) && p.verb.as_ref().is_some_and(|w| w.key == v.key)
+            }) && p.dropped == dropped
+                && p.subject
+                    .iter()
+                    .map(|t| &t.key)
+                    .eq(subject.iter().map(|t| &t.key))
+        });
+        if further {
+            if !again {
+                return None;
+            }
+            modifiers.retain(|t| self.modifier(t));
+        }
         Some(Claim {
+            dropped,
+            added: again && (further || shape.continues),
+            of: of_what,
             amount: ts[at].span,
             value,
             head: head.0,
@@ -674,8 +818,34 @@ impl Reader<'_> {
             .collect()
     }
 
+    fn tense(&self, cop: &Token) -> Option<Ask> {
+        if self.r.present(cop).is_some() {
+            return Some(Ask::State);
+        }
+        (self.r.cues.agreement(&cop.key) == Some("past")
+            || self
+                .r
+                .cues
+                .nominal_uses
+                .past
+                .values()
+                .any(|forms| forms.contains_key(&cop.key)))
+        .then_some(Ask::Past)
+    }
+
     fn total(&self, ts: &[Token]) -> Option<(Span, usize)> {
         let last = ts.last()?;
+        if let [.., a, b] = ts
+            && self.lex.roles.whole(&format!("{} {}", a.key, b.key))
+        {
+            return Some((
+                Span {
+                    end: b.span.end,
+                    ..a.span
+                },
+                2,
+            ));
+        }
         if self.lex.lexical(&last.key, TOTAL).is_some() {
             return Some((last.span, 1));
         }
@@ -697,20 +867,61 @@ impl Reader<'_> {
     }
 
     fn question(&self, ts: &[Token]) -> Option<Question> {
-        let at = ts.windows(2).position(|w| {
+        let mut body: Vec<Token>;
+        let mut total = None;
+        let mut clipped = false;
+        let degree = ts.windows(2).position(|w| {
             self.r.cues.degrees.contains_key(&w[0].key)
                 && self.lex.lexical(&w[1].key, QUANTITY).is_some()
-        })?;
-        if at > 2
-            || !ts[..at].iter().all(|t| {
-                self.and(t) || matches!(self.class(t), Some(Upos::Adv | Upos::Intj | Upos::Cconj))
-            })
-        {
-            return None;
+        });
+        if let Some(at) = degree {
+            let front = &ts[..at];
+            // "Lemons - how many again?"
+            let topic = at > 0
+                && front.iter().all(|t| self.nominal(t))
+                && self.gap(&ts[at - 1], &ts[at]).contains(['-', ',', ':']);
+            if !topic
+                && !(at <= 2
+                    && front.iter().all(|t| {
+                        self.and(t)
+                            || matches!(self.class(t), Some(Upos::Adv | Upos::Intj | Upos::Cconj))
+                    }))
+                && !self.request(front)
+            {
+                return None;
+            }
+            body = ts[at + 2..].to_vec();
+            while body
+                .last()
+                .is_some_and(|t| self.lex.lexical(&t.key, AGAIN).is_some())
+            {
+                body.pop();
+            }
+            if topic {
+                if !body.is_empty() {
+                    return None;
+                }
+                body = front.to_vec();
+            }
+            // "How many of them are lemons?"
+            if let [of, them, be, tail @ ..] = &body[..]
+                && self.r.cues.partitive(&of.key).is_some()
+                && self.refers_back(them)
+                && self.lex.copula(be).is_some()
+                && !tail.is_empty()
+            {
+                let named = tail.iter().all(|t| self.nominal(t));
+                body = body[if named { 3 } else { 2 }..].to_vec();
+            }
+        } else {
+            let (rest, sum, short) = self.clipped(ts)?;
+            body = rest.to_vec();
+            (total, clipped) = (sum, short);
         }
-        let mut q = &ts[at + 2..];
-        let total = self.total(q);
-        if let Some((_, n)) = total {
+        let mut q = &body[..];
+        if let Some((span, n)) = self.total(q) {
+            total = Some(span);
+            clipped = false;
             q = &q[..q.len() - n];
         }
         let that = q
@@ -773,20 +984,8 @@ impl Reader<'_> {
                 {
                     (Ask::Open, &tail[1..])
                 }
-                [ex, more @ ..]
-                    if self
-                        .r
-                        .cues
-                        .counted_subjects
-                        .contains_key(&(ex.key.clone(), cop.key.clone())) =>
-                {
-                    self.r.present(cop)?;
-                    (Ask::State, more)
-                }
-                _ => {
-                    self.r.present(cop)?;
-                    (Ask::State, tail)
-                }
+                [ex, more @ ..] if self.existential(ex) => (self.tense(cop)?, more),
+                _ => (self.tense(cop)?, tail),
             },
             [aux, tail @ ..]
                 if self.role(aux, Role::PastAux) || self.role(aux, Role::PresentAux) =>
@@ -794,6 +993,12 @@ impl Reader<'_> {
                 // "Have" is most often tagged as an auxiliary.
                 let v = tail.iter().position(|t| {
                     self.class(t) == Some(Upos::Verb) || self.lex.possession(t).is_some()
+                });
+                // "Did I fold": a word that is usually a noun.
+                let v = v.or_else(|| {
+                    (self.class(tail.first()?) == Some(Upos::Pron)
+                        && self.lex.forms.acts(&tail.get(1)?.key))
+                    .then_some(1)
                 })?;
                 let subject = self.subject(&tail[..v]);
                 if subject.is_empty() {
@@ -807,6 +1012,9 @@ impl Reader<'_> {
             [case, ..] if self.class(case) == Some(Upos::Adp) => (Ask::Open, rest),
             _ => return None,
         };
+        if degree.is_none() && !matches!(ask, Ask::Open) {
+            return None;
+        }
         // Every remaining word must describe a claim.
         if rest.iter().any(|t| {
             matches!(
@@ -826,18 +1034,94 @@ impl Reader<'_> {
             modifiers.push(head.take()?);
         }
         Some(Question {
+            clipped,
             head,
             modifiers,
             ask,
             details: self.words(rest),
-            total: total.map(|t| t.0),
+            total,
         })
     }
 
+    /// "Could you tell me" and "remind me".
+    fn request(&self, ts: &[Token]) -> bool {
+        ts.len() <= 6
+            && ts.iter().all(|t| {
+                !t.digit
+                    && self.r.negative(t).is_none()
+                    && match self.class(t) {
+                        Some(Upos::Adv | Upos::Intj | Upos::Cconj | Upos::Aux | Upos::Pron) => true,
+                        Some(Upos::Verb) => !self.finished(t),
+                        _ => false,
+                    }
+            })
+    }
+
+    /// Questions without "how many": "the total number of cans",
+    /// "and the lemons?". Returns the words left to describe a group.
+    fn clipped<'t>(&self, mut ts: &'t [Token]) -> Option<(&'t [Token], Option<Span>, bool)> {
+        while let [t, rest @ ..] = ts
+            && (self.and(t) || self.lex.lexical(&t.key, EXACT).is_some())
+        {
+            ts = rest;
+        }
+        while let [rest @ .., t] = ts
+            && (self.lex.lexical(&t.key, EXACT).is_some()
+                || self.lex.lexical(&t.key, AGAIN).is_some())
+        {
+            ts = rest;
+        }
+        let mut asked = false;
+        if let [what, next, rest @ ..] = ts
+            && what.key == "what"
+        {
+            asked = self.lex.copula(next).is_some() || self.contracted(next) && next.key == "s";
+            if !asked && self.class(next) != Some(Upos::Adp) {
+                return None;
+            }
+            ts = rest;
+        }
+        let definite = |ts: &'t [Token]| match ts {
+            [t, rest @ ..] if self.r.cues.definite.contains_key(&t.key) => rest,
+            _ => ts,
+        };
+        ts = definite(ts);
+        let mut total = None;
+        let mut counted = false;
+        if let [t, rest @ ..] = ts
+            && !rest.is_empty()
+            && self.lex.lexical(&t.key, WHOLE_AMOUNT).is_some()
+        {
+            total = Some(t.span);
+            ts = rest;
+        }
+        if let [t, rest @ ..] = ts {
+            let of = rest
+                .first()
+                .is_some_and(|t| self.r.cues.partitive(&t.key).is_some());
+            let sum = self.lex.roles.names(&t.key, SUM);
+            if of && (sum || self.lex.roles.names(&t.key, NUMBER_OF)) {
+                counted = true;
+                ts = definite(&rest[1..]);
+                if sum {
+                    total = Some(t.span);
+                }
+            } else if sum && rest.is_empty() {
+                total = Some(t.span);
+                ts = rest;
+            }
+        }
+        (!(asked && total.is_none() && !counted) && (total.is_some() || !ts.is_empty()))
+            .then_some((ts, total, total.is_none() && !counted))
+    }
+
     fn placed(&self, c: &Claim) -> bool {
-        c.verb
-            .as_ref()
-            .is_some_and(|v| self.lex.sense(v, &[PLACEMENT]).is_some())
+        c.verb.as_ref().is_some_and(|v| {
+            self.lex.sense(v, &[PLACEMENT]).is_some()
+                    // "Bo left 9 there", not "9 left on the bus".
+                    || v.span.start < c.amount.start
+                        && self.lex.sense(v, &[LEAVING]).is_some()
+        })
     }
     fn holds(&self, c: &Claim) -> bool {
         c.held
@@ -870,15 +1154,38 @@ impl Reader<'_> {
         if speaker
             && self.lex.possession(verb).is_some()
             && c.verb.as_ref().is_none_or(|v| self.lex.copula(v).is_some())
+            && (c.verb.is_some() || !c.details.is_empty())
             && self.state(c)
             && !c.owned
             && c.details.iter().all(|w| !w.token.titlecase)
         {
             return true;
         }
+        // "My tank has 9" says that I have them.
+        if speaker
+            && self.lex.possession(verb).is_some()
+            && self.holds(c)
+            && self.state(c)
+            && c.subject
+                .first()
+                .is_some_and(|t| self.role(t, Role::PossessiveFirst))
+            && c.subject
+                .last()
+                .is_some_and(|t| self.lex.roles.container(&t.key).is_some())
+        {
+            return true;
+        }
         let Some(own) = &c.verb else { return false };
+        // To buy or find something is one way to get it.
+        let gained = past
+            && self.lex.acquisition(own).is_some()
+            && self
+                .lex
+                .acquisition(verb)
+                .is_some_and(|w| w.parent.is_none());
         let present = own.key.starts_with(&verb.key) && own.key.ends_with('s');
-        let same = own.key == verb.key
+        let same = gained
+            || own.key == verb.key
             || self.lex.forms.root(&own.key) == Some(&verb.key) && past != present
             || !past && present && own.key.len() == verb.key.len() + 1
             || past
@@ -904,11 +1211,14 @@ impl Reader<'_> {
                 && self.state(c)
                 && (self.lex.possession(verb).is_some()
                     || self.lex.sense(verb, &[CONTENTS]).is_some()));
-        same && c
-            .subject
-            .iter()
-            .map(|t| &t.key)
-            .eq(subject.iter().map(|t| &t.key))
+        same && if c.dropped {
+            speaker
+        } else {
+            c.subject
+                .iter()
+                .map(|t| &t.key)
+                .eq(subject.iter().map(|t| &t.key))
+        }
     }
 
     /// The word and its case marker must both fit. A holder can answer
@@ -940,25 +1250,72 @@ impl Reader<'_> {
     }
 
     fn fits(&self, c: &Claim, q: &Question, alone: bool) -> bool {
-        q.head
-            .as_ref()
-            .is_none_or(|h| self.same_item(&c.head_key, h))
-            && q.modifiers
-                .iter()
-                .all(|m| c.modifiers.iter().any(|t| t.key == m.key))
+        self.fits_item(c, q) && self.fits_rest(c, q, alone)
+    }
+
+    fn fits_item(&self, c: &Claim, q: &Question) -> bool {
+        q.head.as_ref().is_none_or(|h| {
+            self.same_item(&c.head_key, h)
+                || c.of
+                    .as_ref()
+                    .is_some_and(|of| q.clipped && self.same_item(&of.key, h))
+                || q.total.is_some() && self.kind(&c.head_key, &h.key)
+        })
+    }
+
+    fn fits_rest(&self, c: &Claim, q: &Question, alone: bool) -> bool {
+        q.modifiers
+            .iter()
+            .all(|m| c.modifiers.iter().any(|t| t.key == m.key))
             && q.details.iter().all(|w| self.described(c, w))
             && (!alone || !self.shortened(c, q))
             && match &q.ask {
                 Ask::State => self.state(c),
+                Ask::Past => {
+                    self.placed(c)
+                        || self.holds(c)
+                        || c.verb.as_ref().is_none_or(|v| self.lex.copula(v).is_some())
+                }
                 Ask::Event(s, v, past) => self.event(c, s, v, *past),
                 Ask::Open => true,
             }
+    }
+
+    fn roots(&self, word: &str) -> Vec<String> {
+        let mut out: Vec<String> = self
+            .lex
+            .forms
+            .noun_roots(word)
+            .map(String::from)
+            .chain([word.to_owned()])
+            .collect();
+        out.extend(word.strip_suffix("ies").map(|w| format!("{w}y")));
+        out.extend(word.strip_suffix("es").map(String::from));
+        out.extend(word.strip_suffix('s').map(String::from));
+        out
+    }
+
+    fn classified(&self, word: &str) -> bool {
+        self.roots(word)
+            .iter()
+            .any(|w| self.lex.roles.classified(w))
+    }
+
+    /// Hens are birds. People are never compared.
+    fn kind(&self, member: &str, kind: &str) -> bool {
+        let kinds = self.roots(kind);
+        self.roots(member)
+            .iter()
+            .any(|m| kinds.iter().any(|k| self.lex.roles.kind(m, k)))
     }
 
     /// Do two descriptions name different groups? They must differ in the
     /// same respect: holder, place or kind. "5 red pins" and "4 pins in
     /// the box" may well overlap.
     fn separate(&self, a: &Claim, b: &Claim) -> bool {
+        if b.added || a.added {
+            return true;
+        }
         let keys = |v: Vec<&Token>| v.iter().map(|t| t.key.clone()).collect::<BTreeSet<_>>();
         let differ = |x: &BTreeSet<String>, y: &BTreeSet<String>| {
             !x.is_empty() && !y.is_empty() && !x.is_subset(y) && !y.is_subset(x)
@@ -991,12 +1348,13 @@ impl Tally {
         reader: &Reader<'_>,
         sentences: &[Vec<Token>],
         text: &str,
+        mut speaking: bool,
     ) -> Option<Self> {
         self.selected.clear();
         self.excluded.clear();
         for s in sentences {
             if s.iter().any(|t| t.digit) {
-                reader.report(s, &mut self, text)?;
+                reader.report(s, &mut self, text, speaking)?;
             } else if reader.plain(s)
                 && (self.claims.is_empty()
                     || !s.iter().any(|t| {
@@ -1010,13 +1368,52 @@ impl Tally {
             } else {
                 return None;
             }
+            speaking &= reader.speaks(s);
         }
         (!self.claims.is_empty()).then_some(self)
     }
 
-    fn ask(&mut self, reader: &Reader<'_>, q: &Question, turns: &[&str]) -> Option<Reply> {
+    fn ask(&mut self, reader: &Reader<'_>, mut q: Question, turns: &[&str]) -> Option<Reply> {
         self.selected.clear();
         self.excluded.clear();
+        let named = |q: &Question, c: &Claim| {
+            q.head
+                .as_ref()
+                .is_some_and(|h| reader.same_item(&c.head_key, h))
+        };
+        // "Pieces of fruit" are fruit, unless pieces were reported.
+        if let Some(h) = &q.head
+            && let [kind] = &q.modifiers[..]
+            && reader
+                .roots(&h.key)
+                .iter()
+                .any(|w| reader.lex.roles.names(w, INSTANCE))
+            && !self.claims.iter().any(|c| named(&q, c))
+        {
+            q.head = Some(kind.clone());
+            q.modifiers.clear();
+        }
+        if let Some(h) = &q.head {
+            let members = self
+                .claims
+                .iter()
+                .filter(|c| reader.kind(&c.head_key, &h.key))
+                .count();
+            let exact = self.claims.iter().any(|c| named(&q, c));
+            // Priya's cookies are not my brownies, though brownies are cookies.
+            if exact
+                && self
+                    .claims
+                    .iter()
+                    .any(|c| reader.kind(&c.head_key, &h.key) && reader.fits_rest(c, &q, false))
+            {
+                return None;
+            }
+            if members > 1 && !exact && q.total.is_none() {
+                q.total = Some(h.span);
+            }
+        }
+        let q = &q;
         let current = matches!(q.ask, Ask::State)
             || matches!(&q.ask, Ask::Event(_, v, _) if reader.lex.possession(v).is_some());
         // An event reported after a state may have changed that state.
@@ -1064,6 +1461,7 @@ impl Tally {
                 && q.details.is_empty()
                 && c.modifiers
                     .iter()
+                    .filter(|t| !(q.clipped && c.of.as_ref().is_some_and(|of| of.key == t.key)))
                     .any(|t| !q.modifiers.iter().any(|m| m.key == t.key))
         };
         if self
@@ -1130,6 +1528,18 @@ impl Tally {
         if fits.iter().filter(|x| **x).count() != 1 {
             return None;
         }
+        // "4 in the shed and 1 spare": the spare may be there too.
+        let c = &self.claims[i];
+        if !q.details.is_empty()
+            && self.claims.iter().enumerate().any(|(j, d)| {
+                j > i
+                    && d.details.is_empty()
+                    && (q.head.is_none() || d.head_key == c.head_key)
+                    && d.subject == c.subject
+            })
+        {
+            return None;
+        }
         // A later sentence about the item must describe another group.
         let c = &self.claims[i];
         if self.claims[i + 1..]
@@ -1162,11 +1572,22 @@ impl Tally {
         if self.unread || !q.details.is_empty() {
             return None;
         }
+        let of_kind = |c: &Claim| {
+            q.head
+                .as_ref()
+                .is_some_and(|h| reader.kind(&c.head_key, &h.key))
+        };
+        let by_kind = self.claims.iter().any(of_kind);
+        // An unknown item may or may not belong to the category.
+        if by_kind && !self.claims.iter().all(|c| reader.classified(&c.head_key)) {
+            return None;
+        }
         let about: Vec<usize> = (0..self.claims.len())
             .filter(|&i| {
-                q.head
-                    .as_ref()
-                    .is_none_or(|h| reader.same_item(&self.claims[i].head_key, h))
+                of_kind(&self.claims[i])
+                    || q.head
+                        .as_ref()
+                        .is_none_or(|h| reader.same_item(&self.claims[i].head_key, h))
             })
             .collect();
         let first = &self.claims[*about.first()?];
@@ -1192,9 +1613,18 @@ impl Tally {
             if lapsed || !alike || !who || !reader.fits(c, q, false) {
                 return None;
             }
+            // "7 hens and 3 ducks" are listed as different birds.
+            let distinct = |j: usize| {
+                let d = &self.claims[j];
+                by_kind
+                    && c.head_key != d.head_key
+                    && !reader.kind(&c.head_key, &d.head_key)
+                    && !reader.kind(&d.head_key, &c.head_key)
+                    && self.claims[j + 1..=i].iter().all(|c| c.joined)
+            };
             if about[..k]
                 .iter()
-                .any(|&j| !reader.separate(c, &self.claims[j]))
+                .any(|&j| !distinct(j) && !reader.separate(c, &self.claims[j]))
             {
                 return None;
             }
@@ -1220,7 +1650,11 @@ impl Tally {
             Kind::Answer,
             format!(
                 "If those groups are separate, that comes to {value} {}. I added {} from turn{} {}.",
-                first.head.text(turns)?,
+                q.head
+                    .as_ref()
+                    .filter(|_| by_kind)
+                    .map_or(first.head, |h| h.span)
+                    .text(turns)?,
                 list(
                     about
                         .iter()
@@ -1276,14 +1710,21 @@ impl Tally {
         let question = if asks { sentences.pop() } else { None };
         let mut state = previous;
         if !sentences.is_empty() && !sentences[0].is_empty() {
-            state = state.unwrap_or_default().observe(&reader, &sentences, text);
+            // "Bo came over." / "Baked 9 cakes." Whose cakes?
+            let speaking = state.is_some()
+                || turn == 0
+                || turns[turn - 1].trim_end().ends_with('?')
+                || reader.speaks(&tokenize(turn - 1, turns[turn - 1]));
+            state = state
+                .unwrap_or_default()
+                .observe(&reader, &sentences, text, speaking);
         }
         let Some(tally) = &mut state else {
             return (None, None);
         };
         let reply = match question {
             Some(words) => match reader.question(&words) {
-                Some(q) => tally.ask(&reader, &q, turns),
+                Some(q) => tally.ask(&reader, q, turns),
                 // An unread question may report another change.
                 None if words.iter().enumerate().any(|(i, t)| {
                     // "The three days" refers back.

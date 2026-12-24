@@ -155,7 +155,7 @@ mod controls {
             "theme",
         ] {
             let mut p =
-                Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+                Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
             match source {
                 "all" => {}
                 "structural" => p = p.with_policy(Policy::Structural),

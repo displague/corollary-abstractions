@@ -642,7 +642,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let input = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &input).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
         let path = std::env::var_os("COROLLARY_LINK_PROBE");
         let text = path
             .as_ref()

@@ -1453,7 +1453,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
         // One raw message per line, blank line between histories.
         let sample = "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?\nI packed 7 glippets on each tray instead. How many glippets?";
         let eval = |raw: &str, head, budget| {
@@ -1537,7 +1537,7 @@ mod nominal_controls {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
         let file = std::env::var_os("COROLLARY_NOMINAL_PROBE");
         let raw = file
             .as_ref()

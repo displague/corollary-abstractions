@@ -121,7 +121,7 @@ fn rebuild_anchors() {
     let pin = crate::grammar::EWT_TRAIN_PIN;
     let raw = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
     let r = Resources::from_pinned_conllu(pin, &raw).unwrap();
-    let lex = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
+    let lex = Predicates::load(&root.join("target/release/ordinary-senses-v9.tsv")).unwrap();
     let cc = r.cues.counted_pair.keys().next().unwrap();
     let mut examples = vec![];
     for split in SETS {

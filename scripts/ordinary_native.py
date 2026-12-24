@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v8.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v9.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "0415ceb90d8731906d06207a71e143cc0d6d98e86b81966a431f927b25b8e08f"
-LEXICON_SIZE = 4_050_208
+LEXICON_PIN = "d28806f0eee97bf90a1705b2fe86966e5db4e92941b7182a256b359899dded05"
+LEXICON_SIZE = 4_521_500
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -126,6 +126,16 @@ def _project_lexicon():
                         rows.update((word.lower(), code) for word in forms if word.isalpha())
                         if {"vtai-with", "vtai-pp"}.issubset(sense.get("subcat", ())):
                             rows.update(("!" + w.lower(), code) for w in forms if w.isalpha())
+        # Kinds of animals, plants and food, for categories asked by name.
+        # Artifacts already have their own channel. People are left out.
+        for name in ("noun.animal", "noun.plant", "noun.food"):
+            for sense, entry in json.loads(archive.read(name + ".json")).items():
+                rows.update(("$" + w.lower(), sense) for w in entry["members"] if w.isalpha())
+                rows.update(("$" + sense, parent) for parent in entry.get("hypernym", ()))
+        # "The number of", "the total" and "in all" ask for an amount.
+        for name, sense in (("noun.attribute", "05128718-n"), ("noun.cognition", "05869651-n"), ("adv.all", "00064168-r")):
+            members = json.loads(archive.read(name + ".json"))[sense]["members"]
+            rows.update(("$" + w.lower(), sense) for w in members)
     projection = "".join(f"{word}\t{sense}\n" for word, sense in sorted(rows)).encode("utf-8")
     if len(projection) != LEXICON_SIZE or sha256(projection).hexdigest() != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")

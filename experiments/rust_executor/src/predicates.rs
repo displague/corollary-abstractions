@@ -65,6 +65,17 @@ pub(crate) const HEDGE: &[&str] = &[
     "00155582-r",
     "00301501-r",
 ];
+/// Leave something behind, on purpose or not.
+pub(crate) const LEAVING: &[u32] = &[615374];
+pub(crate) const AGAIN: &[&str] = &["00040777-r"];
+/// "Then", a later event in a sequence.
+pub(crate) const SEQUEL: &[&str] = &["00118799-r"];
+/// The sign of addition. It joins amounts only where it is a conjunction.
+pub(crate) const PLUS: &[&str] = &["06824844-n"];
+/// "Number" and "total" as countable amounts, "piece" as an instance.
+pub(crate) const NUMBER_OF: u32 = 5128718;
+pub(crate) const SUM: u32 = 5869651;
+pub(crate) const INSTANCE: u32 = 3938737;
 pub(crate) const EXACT: &[&str] = &["00005103-r", "00159432-r"];
 // Quantify individual members, distinct from the collective senses.
 pub(crate) const DISTRIBUTIVE: &[&str] = &["02277394-s", "02277553-s", "02277945-s"];
@@ -147,8 +158,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 4_050_208;
-        const PIN: u64 = 0x639a130796e15cde;
+        const BYTES: u64 = 4_521_500;
+        const PIN: u64 = 0x4fda5a3cf2fefc49;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -197,6 +208,9 @@ impl Predicates {
                     WHOLE_AMOUNT,
                     ADDITIVE,
                     EXACT,
+                    AGAIN,
+                    SEQUEL,
+                    PLUS,
                     HEDGE,
                     INTERIOR,
                 ]
@@ -254,6 +268,7 @@ impl Predicates {
                     POWER,
                     PURCHASE,
                     BARTER,
+                    LEAVING,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))

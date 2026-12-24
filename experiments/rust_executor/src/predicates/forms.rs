@@ -35,11 +35,19 @@ impl Forms {
             .then(|| rows.iter().map(|(_, s)| *s).collect())
     }
 
+    pub(crate) fn noun_roots(&self, word: &str) -> impl Iterator<Item = &str> {
+        self.nouns.get(word).into_iter().flatten().map(|r| &r.0[..])
+    }
+
     /// The one dictionary form behind an inflected spelling.
     pub(crate) fn root(&self, word: &str) -> Option<&str> {
         let rows = self.actions.get(word)?;
         let (root, _) = rows.first()?;
         rows.iter().all(|(r, _)| r == root).then_some(root)
+    }
+
+    pub(crate) fn acts(&self, word: &str) -> bool {
+        self.actions.contains_key(word)
     }
 
     /// An inflected spelling with no noun reading ("swam").
