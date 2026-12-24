@@ -1,4 +1,4 @@
-# 0214. Learn person-to-role and person-to-action attachment before accepting a share
+# Draft: Learn person-to-role and person-to-action attachment before accepting a share
 
 ## Plan (before scoring)
 
@@ -247,4 +247,6 @@ here with no further variants.
 
 Every seed on both rules failed `right >= baseline`, `observer <= 4`,
 `0` extra on negatives, and no loss on `links_blind`. Reject this
-approach; do not advance to Chat, Rust, or a blind-writer stage.
+scorer (trained on proper-noun mentions only), not learned attachment
+in general; do not advance this scorer to Chat, Rust, or a blind-writer
+stage.

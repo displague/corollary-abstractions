@@ -1,4 +1,4 @@
-"""ADR 0214: Tiny shared EWT-trained person-to-role / person-to-action attachment scorer.
+"""Draft: Tiny shared EWT-trained person-to-role / person-to-action attachment scorer.
 
 Trains on UD English EWT r2.19 (CC BY-SA 4.0) dependency attachments without any
 evaluation names or phrase rules, then compares at matched coverage against

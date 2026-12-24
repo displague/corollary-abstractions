@@ -1,4 +1,4 @@
-"""Unit tests for ADR 0214 observer_attachment raw-text features and model bounds."""
+"""Unit tests for draft observer_attachment raw-text features and model bounds."""
 from importlib.util import find_spec
 from pathlib import Path
 import sys
