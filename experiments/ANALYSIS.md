@@ -8522,3 +8522,16 @@ No fresh numerical hits or useful clarifications. Test the
 connection between evidence for a restricted group and a
 question about the broader class, keeping unresolved evidence
 available to the following question.
+
+
+[0213](../docs/adr/0213-group-questions.md) — 116 → 147/531
+numbers, 25 → 39/71 keyed clarifications in 16 overlapping
+cold panels. No lost answer or unsupported numerical conclusion.
+The 14 focused histories supplied 25 gains and all 14 extra
+keyed questions. Structure tied every new gain. Seven requests
+for evidence on turns keyed as numerical. Neither build got any
+of 49 numbers or five clarifications on independent fresh prose.
+The cheap first and last digit controls each got eight right
+and 26 wrong there. Three seeds identified the scarf bindings
+while confusing the locations. No training or benchmark gain.
+[Results](live_session/groups_live.json).

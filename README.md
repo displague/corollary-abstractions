@@ -69,9 +69,26 @@ How many apples are on the table?
 
 It asks where the apples are and keeps the pear count intact.
 The last two answers are seven and four. This is a regression
-test. On 24 fresh conversations the session missed all 47
-numbers and four clarification opportunities. General
-conversation is still an open research problem.
+test. The build in that study missed all 47 numbers on its
+fresh conversations. The next build recovered two of them.
+
+Try a [count with possible overlap](docs/adr/0213-group-questions.md)
+on the qualified build.
+
+```text
+reset
+The box contains 5 red pins and 7 brass pins.
+How many pins are in the box?
+2
+How many pins are red?
+```
+
+It asks how many pins are both red and brass. With two in
+both groups, it counts ten distinct pins and still remembers
+the five red ones. This is a development example. The same
+build missed all 49 numbers and all five clarification
+opportunities on 24 new conversations with different wording
+and structure. General conversation remains open.
 
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask

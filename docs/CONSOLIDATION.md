@@ -767,3 +767,40 @@ Build 12.56 s. Six qualifications 14.96 s. 232 standard Rust
 checks, 74 pinned dialogues in 4.04 s and 14 pinned data checks
 in 1.97 s passed. 388 native-enabled Python tests across 42
 modules in 154.77 s passed. Costs overlap. No full gate or tag.
+
+
+[Group questions](adr/0213-group-questions.md), `556ca60`.
+Census 0.47 s. Rust 111 files / 40,873 physical lines (+3 /
++1,282). Identical Python paths and blobs to `dd4a2fe`. Total
+1,406 / 338,822. Runtime 205 / 65,448, research 577 / 87,252,
+tests 461 / 97,242, other 163 / 88,880, exclusive archive zero.
+Static reach CLI 152 / 29,039, HTTP 63 / 40,825 and evaluation
+402 / 66,451. No Python removal. Python still hosts the prompt,
+HTTP, fallback and independent evaluation. New reasoning and
+tests in Rust. No training or weights change.
+
+Warm replay 70.94 s, 2,376 turns, 1,486 native prompt turns.
+519 identical answers including proof. One different Rust
+packet, two conflicting counts now acknowledged separately
+instead of asking about a rate. Cold replay across 16 overlapping
+panels and 1,045 turns, 378 native prompt and 667 fallback.
+Direct Rust and both ordinary HTTP paths agreed on text,
+evidence and state on all 3,421 turns. No reported writes.
+Median of cold panel medians 688.67 ms direct and 916.31 ms CLI.
+On 25 focused numerical answers p50/p95 1.34/26.03 ms Chat
+Completions and 2.25/18.16 ms Responses. No numerical latency
+sample on the fresh panel. Concurrent tests. Three alternating
+processes per cut, twelve repeats of 560 identical bridge
+replies per process. Median setup 709.28 → 710.88 ms, pass
+138.89 → 140.55 ms, peak working bytes 74,530,816 → 74,629,120.
+No measured speed gain.
+
+Public live replay 34.09 s plus 5.73 s prompt tracing. Identical
+grades, text and evidence digests on 1,750 rows. 500 formal right,
+1,250 Rust language deferrals. CLI fallback seven right, 24 wrong.
+The 2,054 prompt records and 318-vote correction digest held.
+Build 12.73 s, six qualifications 14.79 s. 234 ordinary Rust,
+77 pinned session (4.11 s), 14 pinned data (2.01 s) and 388
+native-enabled Python checks across 42 modules (157.43 s wall)
+passed. Costs overlap. These are development checks. No full
+release suite, change to the release gate or tag.

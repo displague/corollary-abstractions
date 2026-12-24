@@ -6597,6 +6597,13 @@ The native adapters still require Python and a local qualification.
   unresolved broader question. Check possible overlap, genuinely
   different sites and changed versus unchanged reports. Stop
   asking about rates for plain reported counts.
+  [0213](adr/0213-group-questions.md) fixed that rate error
+  and recovered both subset answers. Still no fresh hit. Inspect
+  local count edges independently of the full event. Test the
+  same property question with one, two, exchanged and unknown
+  locations. Require the corresponding location questions to
+  change or remain unresolved. Include source disagreement,
+  interrupted queries, explicit corrections and unseen verbs.
 * [0210](adr/0210-ordinary-expressions.md) — keep public HTTP
   parity. Shadow historical language proposals with independent
   referent, scope and operation checks before considering promotion.

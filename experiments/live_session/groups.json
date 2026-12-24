@@ -1,0 +1,128 @@
+[
+  [
+    "There are 4 blue folders and 7 green folders on the desk.",
+    "How many folders are on the desk?",
+    "How many of the folders are blue?"
+  ],
+  [
+    "We packed 6 wool hats and 3 cotton hats.",
+    "How many hats did we pack?",
+    "How many cotton hats did we pack?"
+  ],
+  [
+    "The case holds 8 red lenses and 2 amber lenses.",
+    "How many lenses are in the case?",
+    "How many red lenses are in the case?"
+  ],
+  [
+    "I bought 5 paper cups and 9 metal cups.",
+    "How many cups did I buy?",
+    "How many of them are metal?"
+  ],
+  [
+    "A tray holds 7 square tiles and 4 round tiles.",
+    "How many tiles are on the tray?",
+    "How many are square?"
+  ],
+  [
+    "The shop made 2 oak benches and 6 pine benches this week.",
+    "How many benches did the shop make this week?",
+    "How many were pine?"
+  ],
+  [
+    "I have 3 small notebooks and 10 large notebooks.",
+    "How many notebooks do I have?",
+    "How many small notebooks do I have?"
+  ],
+  [
+    "The box contains 12 glass beads and 5 clay beads.",
+    "How many beads are in the box?",
+    "How many clay beads are in the box?"
+  ],
+  [
+    "Of the 9 mugs on the rack, 4 are red and 6 are ceramic. Some are both.",
+    "How many mugs are on the rack?",
+    "How many red ceramic mugs are there?"
+  ],
+  [
+    "On the mat are 6 canvas pouches and 5 striped pouches. Exactly 2 pouches are both canvas and striped, and every pouch is in at least one group.",
+    "How many pouches are on the mat?",
+    "How many are striped but not canvas?"
+  ],
+  [
+    "There are 4 steel bowls and 7 wooden bowls on the shelf. Each bowl is made of just one of those materials.",
+    "How many bowls are on the shelf?",
+    "How many wooden bowls are there?"
+  ],
+  [
+    "I logged 8 waterproof jackets and 6 orange jackets. I do not know how many are in both groups.",
+    "How many different jackets did I log?",
+    "I found the overlap. Exactly 3 jackets are in both groups.",
+    "How many different jackets did I log now that we know that?"
+  ],
+  [
+    "All 11 jars are glass. Four of those jars have red lids and the rest have black lids.",
+    "How many glass jars are there?",
+    "How many glass jars have black lids?"
+  ],
+  [
+    "At the east kiosk there are 4 folding chairs. At the west kiosk there are 9 folding chairs.",
+    "How many folding chairs are at the kiosk?",
+    "I mean the west kiosk.",
+    "How many folding chairs are there?"
+  ],
+  [
+    "There are 6 white crates in the upstairs storeroom and 3 white crates in the downstairs storeroom.",
+    "How many white crates are in the storeroom?",
+    "The upstairs one, please. How many white crates?"
+  ],
+  [
+    "Priya says there are 5 blue buckets at the dock. Luis independently says there are 8 blue buckets at that same dock at the same time.",
+    "How many blue buckets are actually at the dock?",
+    "What count did Luis report?"
+  ],
+  [
+    "Last night's tally for the field office was 7 orange cones. The signed tally taken there this morning says 4 orange cones and replaces last night's tally.",
+    "How many orange cones does the current tally give for the field office?",
+    "How many were recorded last night?"
+  ],
+  [
+    "North and South are two distinct depots. North has 3 aluminum ramps and South has 10 aluminum ramps.",
+    "How many aluminum ramps are at South?",
+    "And how many across the two depots?"
+  ],
+  [
+    "Nia has 4 red scarves and 6 gray scarves.",
+    "Nia gives away 2 gray scarves but keeps all her red ones.",
+    "How many scarves does Nia have now?",
+    "How many of her scarves are red now?"
+  ],
+  [
+    "The bin holds 2 brass keys and 8 iron keys.",
+    "I misread the brass count. It is 5 brass keys, and the iron count is still 8.",
+    "How many keys are in the bin?",
+    "How many are brass?"
+  ],
+  [
+    "The rack has 3 blue helmets and 7 yellow helmets. There are no other colors on it.",
+    "How many helmets on the rack are not blue?",
+    "I didn't remove any. How many helmets are still on the rack?"
+  ],
+  [
+    "Sam has 6 green apples and 3 red apples.",
+    "If Sam gave Jo 2 green apples, how many apples would Sam have?",
+    "Sam did not give Jo anything. How many apples does Sam actually have?"
+  ],
+  [
+    "Leah has 4 brown envelopes. Mo has 7 brown envelopes.",
+    "Leah gives Mo 2 of her brown envelopes.",
+    "How many brown envelopes does Mo have now?",
+    "How many brown envelopes does Leah have now?"
+  ],
+  [
+    "The indoor counter has 3 tablet stands. The outdoor counter has 8 tablet stands.",
+    "How many tablet stands are at the counter?",
+    "I mean indoors. If we moved one outdoor stand indoors, how many would be indoors?",
+    "That move didn't happen. How many stands are indoors now?"
+  ]
+]

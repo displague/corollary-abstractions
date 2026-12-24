@@ -463,3 +463,11 @@ or changed while retaining the other count. No fresh answers.
 Next test continuity from qualified items to a category question
 and back to a restricted item. Distinguish overlap, independent
 reports and actual changes. Measure the whole history.
+
+
+**Partial.** [Group questions](adr/0213-group-questions.md)
+recovered two earlier numbers and four on an open development
+panel. Zero fresh. Disentangle the evidence needed to count by
+property from that needed to count by site. Trace lost bindings
+from the three readers through the shared adjudicator, then
+check reversals and the following turn on all four surfaces.

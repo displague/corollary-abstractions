@@ -1,0 +1,87 @@
+[
+  [
+    "In the box, there are 4 red pins and 7 brass pins.",
+    "How many pins are in the box?",
+    "2",
+    "How many are brass?",
+    "And how many are red?"
+  ],
+  [
+    "The box contains 4 blue pins and 3 green pins.",
+    "How many pins?",
+    "zero",
+    "How many are green?"
+  ],
+  [
+    "There are 4 blue pins and 3 green pins in the box.",
+    "How many pins are in the box?",
+    "In the box.",
+    "0",
+    "How many of them are blue?"
+  ],
+  [
+    "There are 4 blue pins and 3 green pins in the box.",
+    "How many pins are in the box?",
+    "On the shelf.",
+    "How many green pins are in the box?"
+  ],
+  [
+    "There are 4 blue pins and 3 green pins in the box.",
+    "How many are green?",
+    "How many are blue?"
+  ],
+  [
+    "The box holds 5 red pins and 7 blue pins.",
+    "How many pins are in the box?",
+    "How many pins are blue?",
+    "And the red pins?"
+  ],
+  [
+    "The box holds 5 red pins and 7 blue pins.",
+    "How many pins are in the box?",
+    "18",
+    "How many pins are blue?"
+  ],
+  [
+    "I have 3 small notebooks and 10 large notebooks.",
+    "How many notebooks do I have?",
+    "zero",
+    "How many small notebooks do I have?",
+    "How many large notebooks do we have?"
+  ],
+  [
+    "I bought 5 paper cups and 9 metal cups.",
+    "How many cups did I buy?",
+    "2",
+    "How many of them are metal?",
+    "How many of them are paper?"
+  ],
+  [
+    "I bought 5 paper cups and 9 metal cups.",
+    "How many cups did I pack?",
+    "How many paper cups did I buy?"
+  ],
+  [
+    "The box holds 4 red pins and 7 brass pins.",
+    "How many are red?",
+    "How many of them are brass?",
+    "How many brass pins?"
+  ],
+  [
+    "The box holds 4 red pins and 7 brass pins.",
+    "How many of them are there?",
+    "How many are red?"
+  ],
+  [
+    "The box holds 4 red pins and 7 brass pins.",
+    "How many pins are green?",
+    "How many are red?"
+  ],
+  [
+    "I have 5 red pens and 9 blue pens.",
+    "How many pens do I have?",
+    "3",
+    "How many are red?",
+    "How many pens do I have?"
+  ]
+]

@@ -151,6 +151,17 @@ names, when two subsets can overlap and which evidence a
 shorter follow-up supplies. Require a comparison against exact
 matching and a fresh independent dialogue check.
 
+[Group projection](adr/0213-group-questions.md) recovered two
+earlier answers. Three successive fresh panels now have no
+numbers. Prioritize a shared graph of source-addressed partial
+claims in ordinary Rust. Compare whole-frame rejection against
+validating the premises each question actually needs. Measure
+each lost binding through to the next reply. Contrast property
+questions with questions that require distinguishing two sites,
+then change one site or action and check both answers again.
+Protect earlier scope and refusal behavior. Defer further
+grammar expansion until that comparison.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

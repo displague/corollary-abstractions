@@ -315,3 +315,14 @@ is answered. No general category totals or robust discourse
 memory. Four earlier blind numbers recovered. 0/47 fresh.
 The matched advisory control tied mandatory learned pair checks.
 Both controls are retained outside ordinary chat.
+
+
+[Group questions](adr/0213-group-questions.md) in the qualified
+Rust session can retain two restricted groups while their union
+is unknown. The ordinary CLI and both ordinary HTTP routes can
+ask for their overlap, use a short number, check it and cite the
+contributing turns. `v1::cardinality` is available independently.
+Limited two-word descriptions, locations and transitive actions.
+The new reader missed all 49 numbers and five needed questions on
+fresh dialogue. Earlier candidate configurations remain available
+for research. No historical promotion or retirement.

@@ -3979,3 +3979,13 @@ The fresh towel example shows the limit. All three readers
 selected both modified groups. The verifier kept neither.
 A broader category question also lost an already accepted pair
 of folder counts before the user asked about one color.
+
+
+[Preserving a subset](adr/0213-group-questions.md) let the
+session recover the blue folders and grey towels while leaving
+a broader question open. Fresh dialogue showed the same problem
+earlier in processing. Each tiny reader paired both scarf
+counts with the correct material but attached both drawers to
+each. Asking about wool requires less evidence than asking
+about a drawer. Test that distinction before demanding a
+complete assignment for every answer.

@@ -1,0 +1,135 @@
+[
+  [
+    "I tucked seven wool scarves into the top drawer and four silk scarves into the bottom drawer.",
+    "How many of the scarves are wool?",
+    "What about the silk ones?"
+  ],
+  [
+    "We hung 3 landscape prints in the hallway and 8 portrait prints in the office.",
+    "How many prints did we hang in the office?",
+    "And in the hallway?"
+  ],
+  [
+    "Mara rinsed six small jars and dried five large jars.",
+    "How many of the large jars did Mara dry?",
+    "How many small ones did she rinse?"
+  ],
+  [
+    "At the gate I collected two expired permits and nine current permits.",
+    "How many current ones did you count in what I collected?",
+    "How many were expired?"
+  ],
+  [
+    "There are eleven iced buns on the cooling rack. The six plain buns are still on the tray.",
+    "How many plain buns are there?",
+    "And the iced kind?"
+  ],
+  [
+    "I repaired four wooden chairs yesterday and seven metal chairs this morning.",
+    "How many chairs did I repair this morning?",
+    "Yesterday?"
+  ],
+  [
+    "On the west wall the electrician fitted 12 round switches. On the east wall she fitted 3 square switches.",
+    "How many switches are square?",
+    "How many on the west wall?"
+  ],
+  [
+    "We counted five striped shells in the first bucket and ten spotted shells in the second bucket.",
+    "What was the count for the striped shells?",
+    "The spotted ones?"
+  ],
+  [
+    "Of the cyclists in our survey, 16 ride to work and 11 ride to school. Everyone surveyed does at least one of those.",
+    "How many cyclists did we survey altogether?",
+    "Five ride to both places.",
+    "So what's the headcount?",
+    "How many ride to school but not to work?"
+  ],
+  [
+    "The class has 13 students in choir and 9 students in band, and some do both.",
+    "How many different students are in either choir or band?",
+    "Exactly 4 are in both.",
+    "How many different students is that, then?",
+    "And how many are only in choir?"
+  ],
+  [
+    "I flagged 10 receipts for a missing date and 7 for a missing signature. Some receipts have both problems.",
+    "How many receipts did I flag?",
+    "Three of those receipts have neither a date nor a signature.",
+    "What's the total number of flagged receipts now that you know that?",
+    "How many have a missing signature but do have a date?"
+  ],
+  [
+    "There were 8 swimmers who signed up for backstroke and 6 who signed up for freestyle. A swimmer could sign up for both.",
+    "How many distinct swimmers signed up for at least one of those two races?",
+    "Two swimmers signed up for both of them.",
+    "How many signed up for at least one?",
+    "How many signed up for backstroke only?"
+  ],
+  [
+    "Ravi says the shed has 15 rakes. Bea says there are 18.",
+    "According to Ravi, how many rakes are in the shed?",
+    "What count did Bea give?"
+  ],
+  [
+    "We put 14 stools in the studio and 5 in the kitchen.",
+    "I had the numbers backwards. It was 5 in the studio and 14 in the kitchen.",
+    "How many stools are in the kitchen?",
+    "And in the studio?"
+  ],
+  [
+    "I have 13 clay tiles and Luis has 4.",
+    "If I gave Luis 3 tiles, how many would he have?",
+    "How many does he actually have?",
+    "How many do I have in that hypothetical?"
+  ],
+  [
+    "Nina packed the black crate with 6 cables. Omar packed the blue crate with 9 cables.",
+    "How many cables did the person with the blue crate pack?",
+    "What was the count for the other crate?"
+  ],
+  [
+    "I brought 8 apples for the picnic. Felix brought 5.",
+    "Felix gave two of his to me when we arrived.",
+    "How many do I have now?",
+    "How many are still with Felix?"
+  ],
+  [
+    "Mina first told me the lantern count was 19, then texted to say she had counted one shelf twice. She gave me a corrected count of 12.",
+    "What figure should I use from Mina's report?",
+    "What was the first number she gave me?"
+  ],
+  [
+    "The red cart has 5 blankets. The green one has 9. The rack by the door has 3 more blankets.",
+    "How many blankets are on the carts?",
+    "And if I include the rack?"
+  ],
+  [
+    "Only four of the eleven sockets on the board are grounded.",
+    "How many sockets on the board aren't grounded?",
+    "How many are grounded?"
+  ],
+  [
+    "I know there are 6 sealed boxes in the storeroom. Another 4 might arrive tomorrow.",
+    "How many are confirmed to be there now?",
+    "Those 4 didn't arrive after all. How many of the expected delivery boxes arrived?"
+  ],
+  [
+    "Leah and Jo each brought a basket. Leah put 8 plums in hers, and Jo put 12 in hers.",
+    "How many plums were in her basket?",
+    "I meant Jo's.",
+    "How many were in Leah's?"
+  ],
+  [
+    "The left shelf holds 4 mugs and the right shelf holds 8 mugs. We haven't counted the cupboard yet.",
+    "How many mugs are on the shelves?",
+    "How many exactly are in the cupboard and on the shelves combined?",
+    "The cupboard is empty. What's the combined count now?"
+  ],
+  [
+    "The yard has 10 tall stakes and 6 short stakes. I took 2 tall stakes into the garage and left the short ones alone.",
+    "How many tall stakes are still in the yard?",
+    "How many stakes are in the yard if you count both heights?"
+  ]
+]
