@@ -207,3 +207,44 @@ Map EWT `train` and `dev` tokens the same way as inference (`PROPN` ->
 identical: same seeds (`11`, `23`, `47`), `AttachmentScorer` size
 (`10,337` parameters), `12` epochs, `ewt-dev` `tau` rule, and pass
 criteria. Run once and stop regardless of outcome.
+
+## Repair run, after the opened sets had been scored
+
+**Verdict: FAIL.** With `SLOT_*` and `NUM` mapped identically in EWT
+training and inference (`ca5baa1`), `ewt-dev` accuracy rose (`0.7864`,
+`0.7848`, `0.7976`), and all three seeds still failed every pass
+criterion on both opened sets (`169–222 ms` per 56 messages). As
+planned, `score_pair(seq, j, n)` (role-noun-to-amount) remained out of
+distribution (trained on `PROPN` mentions only), and this study ends
+here with no further variants.
+
+- **Held-out `ewt-dev` accuracy and frozen margin thresholds**:
+  - Seed 11: `acc = 0.7864`, `dev_tau = 1.0602`
+  - Seed 23: `acc = 0.7848`, `dev_tau = 0.6901`
+  - Seed 47: `acc = 0.7976`, `dev_tau = 0.7496`
+
+### `links_repeat.json` (repair run, 48 positive pairs, 8 negatives)
+
+| Seed | Rule | Right / wrong / unans | Observer | Extra | Denials | Gain / Loss vs `filtered_wordnet` |
+|---|---|---|---:|---:|---|---|
+| Seed 11 | primary (`tau=1.060`) | 13 / 9 / 26 | 8 | 7 | 0/1 | +3 / -24 |
+| Seed 11 | top-k (`k=42`) | 19 / 16 / 13 | 14 | 8 | 1/1 | +3 / -18 |
+| Seed 23 | primary (`tau=0.690`) | 9 / 19 / 20 | 19 | 6 | 1/1 | +2 / -27 |
+| Seed 23 | top-k (`k=42`) | 10 / 24 / 14 | 23 | 8 | 1/1 | +2 / -26 |
+| Seed 47 | primary (`tau=0.750`) | 14 / 12 / 22 | 12 | 4 | 1/1 | +0 / -20 |
+| Seed 47 | top-k (`k=42`) | 18 / 19 / 11 | 19 | 5 | 1/1 | +2 / -18 |
+
+### `links_blind.json` (repair run, 48 positive pairs, 8 negatives)
+
+| Seed | Rule | Right / wrong / unans | Observer | Extra | Denials / Pending | Gain / Loss vs `filtered_wordnet` |
+|---|---|---|---:|---:|---|---|
+| Seed 11 | primary (`tau=1.060`) | 12 / 13 / 23 | 13 | 4 | 1/1, 1/2 | +3 / -18 |
+| Seed 11 | top-k (`k=36`) | 13 / 18 / 17 | 18 | 5 | 1/1, 1/2 | +3 / -17 |
+| Seed 23 | primary (`tau=0.690`) | 14 / 18 / 16 | 17 | 3 | 1/1, 1/2 | +3 / -16 |
+| Seed 23 | top-k (`k=36`) | 14 / 19 / 15 | 18 | 3 | 1/1, 1/2 | +3 / -16 |
+| Seed 47 | primary (`tau=0.750`) | 18 / 12 / 18 | 12 | 4 | 0/1, 1/2 | +1 / -10 |
+| Seed 47 | top-k (`k=36`) | 19 / 12 / 17 | 12 | 5 | 1/1, 1/2 | +1 / -9 |
+
+Every seed on both rules failed `right >= baseline`, `observer <= 4`,
+`0` extra on negatives, and no loss on `links_blind`. Reject this
+approach; do not advance to Chat, Rust, or a blind-writer stage.
