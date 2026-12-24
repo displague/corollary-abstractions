@@ -52,7 +52,7 @@ pub enum Gap {
     Unsupported,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Token {
     pub span: Span,
     pub key: String,

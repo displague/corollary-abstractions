@@ -3076,3 +3076,198 @@ fn scoped_counts_compare_neural_and_structural_on_reversed_places() {
         assert_eq!(hits, [2, 2, 4]);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn exact_turns_explain_the_original_operation_without_asserting_a_premise() {
+    let (r, lex) = resources();
+    let mut chat = Session::new(&r, &lex);
+    let op = chat.reply(" (8-11)*4 ").unwrap();
+    assert_eq!(op.text, "-12");
+    assert!(op.json().contains(r#""source":[0,0,10]"#));
+    for q in ["Why?", "Show me the math"] {
+        let follow = chat.reply(q).unwrap();
+        assert!(follow.text.contains("“(8-11)*4”"));
+        assert_eq!(follow.expression, op.expression);
+    }
+    let logic = chat.reply("NOT true AND false").unwrap();
+    assert_eq!(logic.text, "False");
+    assert!(logic.json().contains(r#""value":false"#));
+    assert_eq!(chat.reply("reset").unwrap().kind, Kind::Reset);
+    for raw in ["Why?", "I think 4-3", "true or 2", "8/3", "0/0", "6"] {
+        assert!(chat.reply(raw).unwrap().expression.is_none());
+    }
+    chat.reply("reset").unwrap();
+    introduce(&mut chat, RATE, AMOUNTS, OWNERS);
+    assert_eq!(chat.reply("9+6").unwrap().text, "15");
+    let result = chat.reply(BOB).unwrap();
+    answer(&chat, &result, "Bob", "violet", 36);
+    assert!(chat.reply("Why?").unwrap().expression.is_none());
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn exact_calculations_suspend_unconfirmed_choices() {
+    let (r, lex) = resources();
+    let mut chat = Session::new(&r, &lex);
+    introduce(&mut chat, RATE, AMOUNTS, OWNERS);
+    chat.reply(REVERSED).unwrap();
+    let dispute = chat.reply(BOB).unwrap();
+    assert_eq!(dispute.kind, Kind::Clarify);
+    assert_eq!(dispute.readings.len(), 2);
+    assert_eq!(chat.reply("2+2").unwrap().text, "4");
+    assert!(chat.reply("Why?").unwrap().expression.is_some());
+    let stale = chat.reply("amber").unwrap();
+    assert_eq!(stale.kind, Kind::Clarify);
+    assert_eq!(stale.readings, dispute.readings);
+    assert!(stale.selected_by.is_none());
+    let confirmed = chat.reply("amber").unwrap();
+    answer(&chat, &confirmed, "Bob", "amber", 24);
+    assert_eq!(confirmed.selected_by.unwrap().turn, 8);
+
+    let mut chat = Session::new(&r, &lex);
+    chat.reply("I packed 7 trays with 6 lemon tarts on each tray.")
+        .unwrap();
+    let offered = chat
+        .reply("I packed 7 trays with 8 lemon tarts on each tray. How many lemon tarts?")
+        .unwrap();
+    assert_eq!(offered.kind, Kind::Clarify);
+    assert!(offered.batches.is_some());
+    assert_eq!(chat.reply("2+2").unwrap().text, "4");
+    let stale = chat.reply("6 lemon tarts").unwrap();
+    assert_ne!(stale.kind, Kind::Answer);
+    assert!(stale.selected_by.is_none());
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn exact_calculation_expires_one_turn_scope_and_keeps_reported_values() {
+    let (r, lex) = resources();
+    let mut chat = Session::new(&r, &lex);
+    introduce(&mut chat, RATE, AMOUNTS, OWNERS);
+    let hypothetical = chat
+        .reply("If Alice has violet and Bob has amber.")
+        .unwrap();
+    assert_eq!(hypothetical.kind, Kind::Observe);
+    assert_eq!(chat.reply("2+2?").unwrap().text, "4");
+    let actual = chat.reply(BOB).unwrap();
+    answer(&chat, &actual, "Bob", "violet", 36);
+    assert!(!actual.temporary);
+
+    let mut chat = Session::new(&r, &lex);
+    chat.reply("I'm baking cookies.").unwrap();
+    chat.reply("It calls for 3 eggs for every dozen cookies.")
+        .unwrap();
+    assert_eq!(chat.reply("2+2").unwrap().text, "4");
+    let stale = chat
+        .reply("How many eggs do I need for 64 cookies?")
+        .unwrap();
+    assert_ne!(stale.kind, Kind::Answer);
+
+    let mut chat = Session::new(&r, &lex);
+    chat.reply("There are 6 books on the shelf in the hall.")
+        .unwrap();
+    assert_eq!(chat.reply("2+2").unwrap().text, "4");
+    let count = chat
+        .reply("How many books are on the shelf in the hall?")
+        .unwrap();
+    assert_eq!(count.kind, Kind::Answer);
+    let counts = count.observations.unwrap();
+    assert_eq!(counts.counts[counts.selected.unwrap()].value, 6);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn checked_bindings_revisit_the_place_and_keep_the_original_evidence() {
+    use corollary_executor::v1::session::Policy;
+    let (r, lex) = resources();
+    let statement = "The box contains 5 lemons. The bag holds 8 lemons.";
+    let mut s = Session::new(&r, &lex);
+    let seen = s.reply(statement).unwrap().observations.unwrap();
+    assert_eq!(seen.links.len(), 2);
+    for (c, link) in seen.counts.iter().zip(&seen.links) {
+        let roles = link.proposals.accepted.unwrap();
+        assert_eq!(roles.item, Some(c.unit));
+        assert_eq!(roles.number, Some(c.amount));
+        assert_eq!(roles.predicate, Some(c.predicate));
+        assert_eq!(link.container_path.last(), Some(&3099154));
+    }
+    let choice = s.reply("How many lemons are there?").unwrap();
+    assert_eq!(choice.kind, Kind::Clarify);
+    assert_eq!(choice.observations.unwrap().surviving.len(), 2);
+    let first = s.reply("in the box").unwrap();
+    assert!(first.text.contains("5 lemons in the box"), "{first:?}");
+    assert_ne!(first.observations.unwrap().revisions, 0);
+    assert_eq!(s.reply("8-3").unwrap().text, "5");
+    let other = s.reply("How many lemons does the bag contain?").unwrap();
+    assert!(other.text.contains("8 lemons in the bag"), "{other:?}");
+    assert!(other.json().contains(r#""bindings""#));
+    assert_eq!(other.observations.unwrap().selected, Some(1));
+    let bare = lex.with_policy(Policy::Structural);
+    let mut control = Session::new(&r, &bare);
+    control.reply(statement).unwrap();
+    assert_ne!(
+        control
+            .reply("How many lemons are in the box?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_site_and_a_number_do_not_establish_present_contents() {
+    let (r, lex) = resources();
+    for (premise, query) in [
+        (
+            "The box contains 5 lemons.",
+            "How many lemons are on the box?",
+        ),
+        (
+            "The box contains 5 lemons.",
+            "How many red lemons are in the box?",
+        ),
+        (
+            "The box contains 5 lemons.",
+            "How many lemons are in the red box?",
+        ),
+        (
+            "The box might contain 5 lemons.",
+            "How many lemons are in the box?",
+        ),
+        (
+            "The box does not contain 5 lemons.",
+            "How many lemons are in the box?",
+        ),
+        (
+            "The box contains 5 lemons per tray.",
+            "How many lemons are in the box?",
+        ),
+        (
+            "The box can hold 5 lemons.",
+            "How many lemons are in the box?",
+        ),
+        (
+            "I put 5 lemons in the box.",
+            "How many lemons does the box contain?",
+        ),
+        (
+            "5 lemons are on the box.",
+            "How many lemons does the box contain?",
+        ),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(premise).unwrap();
+        let reply = s.reply(query).unwrap();
+        assert_ne!(reply.kind, Kind::Answer, "{premise} {query} {reply:?}");
+    }
+    let mut s = Session::new(&r, &lex);
+    s.reply("6 books are on the top shelf.").unwrap();
+    assert!(
+        s.reply("How many books on the top shelf?")
+            .unwrap()
+            .text
+            .contains("6 books")
+    );
+}

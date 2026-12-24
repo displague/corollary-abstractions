@@ -146,7 +146,8 @@ def _receipt():
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
     sources = [
-        Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "quantity_chat.py",
+        Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "dialogue.py",
+        ROOT / "experiments" / "quantity_chat.py",
         ROOT / "experiments" / "quantity_literals.py",
         CRATE / "Cargo.toml",
         CRATE / "Cargo.lock",

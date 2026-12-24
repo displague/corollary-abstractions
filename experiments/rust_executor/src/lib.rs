@@ -28,6 +28,7 @@ mod session;
 mod session_wire;
 mod singular;
 mod source_scope;
+mod standalone;
 mod terms;
 mod unit_edges;
 mod unit_lexicon;

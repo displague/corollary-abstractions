@@ -15,7 +15,15 @@ const SIZE: usize = BH + CLASSES * (HIDDEN + 1);
 const Q: i64 = 4096;
 type Weights = [i16; SIZE];
 type Features = [i16; INPUTS];
-include!("grounding_weights.rs");
+#[cfg(test)]
+mod original {
+    use super::Weights;
+    include!("grounding_weights.rs");
+    pub(super) const ORIGINAL: [Weights; 3] = WEIGHTS;
+}
+#[cfg(test)]
+use original::ORIGINAL;
+include!("grounding_varied.rs");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BindingSpans {

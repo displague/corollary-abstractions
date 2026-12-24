@@ -21,7 +21,7 @@ mod observed;
 pub use complement::{Contents, ObjectChoice};
 pub use counted::CountedArguments;
 pub use links::{HeadCheck, HeadProposal, Location, PartialPlan, Question, Site};
-pub use observed::{Observations, ObservedCount};
+pub use observed::{Link as BindingLink, Observations, ObservedCount};
 
 // A quantity associated with a container need not describe an
 // object of the action. Keep that distinction through follow-ups.

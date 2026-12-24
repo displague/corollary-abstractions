@@ -124,7 +124,8 @@ pub mod language {
 
 /// Bounded conversation from raw user turns to a cited conditional result.
 pub mod session {
-    pub use crate::grounding::{Grounding,BindingSpans};
+    pub use crate::distributed::BindingLink;
+    pub use crate::grounding::{BindingSpans, Grounding};
     pub use crate::session::*;
 }
 

@@ -847,6 +847,14 @@ impl Context {
             state.push_str(&format!("{pending:?}"));
         }
     }
+
+    pub(crate) fn interrupt_calculation(&mut self) {
+        self.pending = None;
+        if let Some(estimate) = &mut self.estimate {
+            estimate.portion = None;
+        }
+    }
+
     // Only a checked request can turn a newly supplied count into
     // an estimate. With no request the partial plan lives for one
     // adjacent turn. A clarification also retains the disputed target.

@@ -33,6 +33,11 @@ const PERSONAL_NEED: &[u32] = &[1191258];
 pub(crate) const ASSUME: &[u32] = &[633898];
 pub(crate) const DESIRE: &[u32] = &[1829179];
 const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
+// OEWN 2025. Actual containment under an explicit conditional reading.
+// A capacity-only sense cannot support this operation. Interior adverbs
+// require an independent UD locative case witness to license the link.
+pub(crate) const CONTENTS: &[u32] = &[2706727];
+pub(crate) const INTERIOR: &[&str] = &["00504204-r", "00111558-r"];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
 const COMPLETE: &[u32] = &[453467];
@@ -155,6 +160,7 @@ impl Predicates {
                     INDIVIDUAL,
                     REGRET,
                     TOTAL,
+                    INTERIOR,
                 ]
                 .into_iter()
                 .flatten()

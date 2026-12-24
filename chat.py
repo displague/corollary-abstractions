@@ -34,6 +34,9 @@ def ordinary(native):
             if native.prompt == "reset":
                 other.reply(text)
             else:
+                if "expression" in reply["evidence"]:
+                    other.calculation_interrupt()
+                    other.remember_turn(text.strip(), reply["text"])
                 other.basis = ""
             print(reply["text"])
 

@@ -269,6 +269,8 @@ impl<'a> Client<'a> {
                 Prompt::ResetBoth
             }
             Kind::Defer if !self.engaged => Prompt::Legacy,
+            // Exact calculation leaves the preceding conversation available.
+            Kind::Answer if reply.expression.is_some() => Prompt::Native,
             _ => {
                 self.engaged = true;
                 Prompt::Native

@@ -11,6 +11,7 @@ pub use crate::distributed::{
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
 pub use crate::singular::Singular;
+pub use crate::standalone::Standalone;
 pub use crate::terms::{Application, Nominal, Terms, Witnesses};
 use crate::{
     grammar::{Upos, fingerprint},
@@ -298,6 +299,7 @@ pub struct Reply {
     pub competing_reports: Option<Competing>,
     pub estimate: Option<Estimate>,
     pub unbound: Option<Unbound>,
+    pub expression: Option<Standalone>,
 }
 
 impl Reply {
@@ -320,6 +322,7 @@ impl Reply {
             competing_reports: None,
             estimate: None,
             unbound: None,
+            expression: None,
         }
     }
     fn defer() -> Self {
@@ -486,6 +489,13 @@ impl Reply {
             branches.join(","),
             numerals
                 + &self
+                    .expression
+                    .as_ref()
+                    .map_or_else(String::new, |x| format!(
+                        r#","expression":{}"#,
+                        x.evidence_json()
+                    ))
+                + &self
                     .observations
                     .as_ref()
                     .map_or_else(String::new, |o| o.json(span))
@@ -581,6 +591,7 @@ pub struct Session<'a> {
     reports: Vec<usize>,
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
+    choice_paused: bool,
     waiting: Option<Offer>,
     events: crate::distributed::Events,
     observations: Option<Observations>,
@@ -589,6 +600,7 @@ pub struct Session<'a> {
     choices: Vec<Choice>,
     attachments: Vec<(Scene, InputReference)>,
     focus: Option<(Scene, Option<Span>)>,
+    expression: Option<Standalone>,
 }
 
 impl<'a> Session<'a> {
@@ -600,6 +612,7 @@ impl<'a> Session<'a> {
             reports: Vec::new(),
             scenario: None,
             pending: None,
+            choice_paused: false,
             waiting: None,
             events: Default::default(),
             observations: None,
@@ -608,6 +621,7 @@ impl<'a> Session<'a> {
             choices: Vec::new(),
             attachments: Vec::new(),
             focus: None,
+            expression: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -641,6 +655,21 @@ impl<'a> Session<'a> {
         }
         let turn = self.turns.len();
         self.turns.push(raw.to_owned());
+        // An explicit calculation is self-contained. Do not submit it to
+        // the language readers as a new claim or an answer to a dispute.
+        let previous = self.expression.take();
+        let exact = if crate::standalone::asks_why(&command) {
+            previous.and_then(|x| Some((x.explanation(&self.turns)?, x)))
+        } else {
+            Standalone::resolve(turn, raw).map(|x| (x.text(), x))
+        };
+        if let Some((text, proof)) = exact {
+            self.interrupt_for_calculation();
+            let mut reply = Reply::new(Kind::Answer, text);
+            self.expression = Some(proof.clone());
+            reply.expression = Some(proof);
+            return Ok(self.finish(reply));
+        }
         let prior = self.focus.take();
         let mut reply = self.process(turn, raw);
         if reply.kind == Kind::Defer && raw.trim_end().ends_with('?') {
@@ -741,16 +770,51 @@ impl<'a> Session<'a> {
         {
             reply.partial = Some(plan);
         }
+        Ok(self.finish(reply))
+    }
+
+    fn interrupt_for_calculation(&mut self) {
+        // End one-turn scope and suspend abbreviated choices while keeping
+        // checked relations, reported counts and unresolved source evidence.
+        self.scenario = None;
+        self.choice_paused = self.pending.is_some();
+        self.events.interrupt();
+        self.context.interrupt_calculation();
+        match &self.waiting {
+            Some(Offer::Explicit(rate)) if rate.application.is_some() => {}
+            Some(Offer::Singular(rate)) if rate.application.is_some() => {}
+            _ => self.waiting = None,
+        }
+        if let Some(counts) = &mut self.observations {
+            *counts = Observations {
+                links: std::mem::take(&mut counts.links)
+                    .into_iter()
+                    .filter(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()))
+                    .collect(),
+                counts: std::mem::take(&mut counts.counts),
+                preference: counts.preference,
+                ..Observations::default()
+            };
+        }
+    }
+
+    fn finish(&self, mut reply: Reply) -> Reply {
         // Observable replay checksum only, never used to choose or accept a plan.
         let mut state = format!(
             "{:?}{:?}{:?}{:?}{:?}{:?}",
             self.turns, self.reports, self.scenario, self.pending, self.selections, self.focus
         );
+        if self.choice_paused {
+            state.push_str("choice paused");
+        }
         if let Some(offer) = &self.waiting {
             state.push_str(&match offer {
                 Offer::Explicit(t) => format!("{t:?}"),
                 Offer::Singular(t) => format!("{t:?}"),
             });
+        }
+        if let Some(x) = &self.expression {
+            state.push_str(&format!("{x:?}"));
         }
         self.context.fingerprint(&mut state);
         self.events.fingerprint(&mut state);
@@ -770,7 +834,7 @@ impl<'a> Session<'a> {
             }
         }
         reply.state = fingerprint(state.as_bytes());
-        Ok(reply)
+        reply
     }
 
     fn process(&mut self, turn: usize, raw: &str) -> Reply {
@@ -829,8 +893,11 @@ impl<'a> Session<'a> {
             }
         }
         if let Some(dispute) = self.pending.take() {
+            let paused = std::mem::take(&mut self.choice_paused);
             let scoped = dispute.readings[0].claim.is_some();
-            if !question && (scoped || tokens.len() == 1) && quoted(raw) {
+            let one_word = tokens.len() == 1 && tokens[0].word;
+            if !question && ((paused && one_word) || ((scoped || tokens.len() == 1) && quoted(raw)))
+            {
                 self.pending = Some(dispute.clone());
                 return self.ask(dispute.readings);
             }
@@ -879,7 +946,7 @@ impl<'a> Session<'a> {
                     return self.ask(dispute.readings);
                 }
             }
-            if !question && tokens.len() == 1 && tokens[0].word {
+            if !question && one_word {
                 let text = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
                 let offered = [dispute.readings[0].report(), dispute.readings[1].report()];
                 let matches = dispute
@@ -920,6 +987,7 @@ impl<'a> Session<'a> {
                     .any(|raw| tokens.iter().any(|t| t.key == raw.to_lowercase()));
             if !related {
                 self.pending = Some(dispute);
+                self.choice_paused = paused;
                 return Reply::defer();
             }
         }

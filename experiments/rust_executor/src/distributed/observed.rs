@@ -3,6 +3,8 @@
 use super::*;
 use crate::adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialist};
 use crate::terms::Witnesses;
+mod learned;
+pub use learned::Link;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ObservedCount {
@@ -19,8 +21,9 @@ pub struct ObservedCount {
     pub noun: Witnesses,
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Default, PartialEq, Eq)]
 pub struct Observations {
+    pub links: Vec<Link>,
     pub counts: Vec<ObservedCount>,
     pub requested: Option<Span>,
     pub selector: Option<Span>,
@@ -32,6 +35,27 @@ pub struct Observations {
     pub sum: Option<(Span, u64)>,
     /// Explicit local preference between two otherwise indistinguishable reports.
     pub preference: Option<(Span, usize, usize)>,
+}
+
+// Keep the published replay checksum when there are no learned edges.
+impl std::fmt::Debug for Observations {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut view = f.debug_struct("Observations");
+        view.field("counts", &self.counts);
+        view.field("requested", &self.requested);
+        view.field("selector", &self.selector);
+        view.field("surviving", &self.surviving);
+        view.field("excluded", &self.excluded);
+        view.field("checked", &self.checked);
+        view.field("revisions", &self.revisions);
+        view.field("selected", &self.selected);
+        view.field("sum", &self.sum);
+        view.field("preference", &self.preference);
+        if !self.links.is_empty() {
+            view.field("links", &self.links);
+        }
+        view.finish()
+    }
 }
 
 fn span(ts: &[Token]) -> Option<Span> {
@@ -98,6 +122,38 @@ impl Reader<'_> {
             self.site(&words[i..], &mut vec![])?;
         }
         span(words)
+    }
+
+    fn counted_unit(&self, items: &[Token], noun: &mut Witnesses) -> Option<Span> {
+        terms::nominal(items, self.r, self.lex, noun).or_else(|| {
+            // With no lexical entry retain a local spelling only. Require
+            // productive plural evidence. Do not pick a singular lemma.
+            // No dictionary sense or relationship to any other spelling.
+            let [t] = items else { return None };
+            if !t.word
+                || t.key.len() > 64
+                || self.r.usage(t).tags.is_some()
+                || self.lex.lexical(&t.key, DISTRIBUTIVE).is_some()
+            {
+                return None;
+            }
+            let prefixes = t.key.char_indices().skip(2).map(|(i, _)| &t.key[..i]);
+            for prefix in prefixes {
+                let lookup = self.r.units(t, &[prefix]);
+                if let Some(i) = lookup.selected {
+                    noun.lines.extend(
+                        lookup.proposals[i]
+                            .independent_examples
+                            .iter()
+                            .map(|x| x.address.line),
+                    );
+                }
+            }
+            if noun.lines.is_empty() {
+                return None;
+            }
+            Some(t.span)
+        })
     }
 
     fn clause_count(
@@ -201,35 +257,7 @@ impl Reader<'_> {
             noun = old.noun.clone();
             old.unit
         } else {
-            terms::nominal(items, self.r, self.lex, &mut noun).or_else(|| {
-                // With no lexical entry retain a local spelling only. Require
-                // productive plural evidence. Do not pick a singular lemma.
-                // No dictionary sense or relationship to any other spelling.
-                let [t] = items else { return None };
-                if !t.word
-                    || t.key.len() > 64
-                    || self.r.usage(t).tags.is_some()
-                    || self.lex.lexical(&t.key, DISTRIBUTIVE).is_some()
-                {
-                    return None;
-                }
-                let prefixes = t.key.char_indices().skip(2).map(|(i, _)| &t.key[..i]);
-                for prefix in prefixes {
-                    let lookup = self.r.units(t, &[prefix]);
-                    if let Some(i) = lookup.selected {
-                        noun.lines.extend(
-                            lookup.proposals[i]
-                                .independent_examples
-                                .iter()
-                                .map(|x| x.address.line),
-                        );
-                    }
-                }
-                if noun.lines.is_empty() {
-                    return None;
-                }
-                Some(t.span)
-            })?
+            self.counted_unit(items, &mut noun)?
         };
         if let Some((old, _)) = shared
             && !same(old.unit, unit, self.turns)
@@ -251,7 +279,7 @@ impl Reader<'_> {
         })
     }
 
-    fn observations(&self, words: &[Token]) -> Option<Vec<ObservedCount>> {
+    fn observations(&self, words: &[Token], links: &mut Vec<Link>) -> Option<Vec<ObservedCount>> {
         let mut counts = vec![];
         let mut start = 0;
         for i in 1..=words.len() {
@@ -276,11 +304,11 @@ impl Reader<'_> {
                 if cc.next().is_some() {
                     return None;
                 }
-                let first = self.clause_count(&clause[..at], None)?;
-                let second = self.clause_count(&clause[at + 1..], Some((&first, join)))?;
+                let first = self.read_count(&clause[..at], None, links)?;
+                let second = self.read_count(&clause[at + 1..], Some((&first, join)), links)?;
                 counts.extend([first, second]);
             } else {
-                counts.push(self.clause_count(clause, None)?)
+                counts.push(self.read_count(clause, None, links)?)
             }
             start = i;
         }
@@ -325,6 +353,9 @@ impl Observations {
             Some(name)
         };
         let requested = self.requested?;
+        self.links
+            .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
+        let selector = reader.read_selector(q, requested, tail);
         self.sum = None;
         let total = tail
             .last()
@@ -356,7 +387,12 @@ impl Observations {
                 reader.actor(std::slice::from_ref(actor), None, &mut vec![])?;
                 Some((actor, predicate, reader.lex.sense(predicate, &[PLACEMENT])?))
             }
-            _ => return None,
+            _ => {
+                let (name, link) = selector?;
+                self.selector = Some(name);
+                self.links.push(link);
+                None
+            }
         };
         let mut eligible = vec![];
         for (i, c) in self.counts.iter().enumerate() {
@@ -419,16 +455,21 @@ impl Observations {
         {
             eligible.retain(|&i| i != discard);
         }
-        self.select(&eligible, turns)
+        self.select(&eligible, reader)
     }
 
-    fn select(&mut self, eligible: &[usize], turns: &[&str]) -> Option<()> {
+    fn select(&mut self, eligible: &[usize], reader: &Reader<'_>) -> Option<()> {
+        let turns = reader.turns;
         let mut alternatives = vec![];
         let mut branches = vec![];
         for &id in eligible {
             let c = self.counts.get(id)?;
             alternatives.push(Hypothesis {
-                reader: Specialist::Structure,
+                reader: if self.link(c).is_some() {
+                    Specialist::Learned
+                } else {
+                    Specialist::Structure
+                },
                 interpretation: id,
                 lineage: 0,
                 citations: vec![c.amount, c.unit, c.place],
@@ -439,9 +480,8 @@ impl Observations {
             });
         }
         let supports = |i: usize| {
-            self.selector.is_none_or(|s| {
-                same(s, self.counts[i].place, turns) || same(s, self.counts[i].full(), turns)
-            })
+            self.selector
+                .is_none_or(|s| self.matches_site(&self.counts[i], s, reader))
         };
         let review = adjudication::bounded_with_evidence(
             &[Binding { alternatives }],
@@ -485,17 +525,18 @@ impl Observations {
                         .all(|&i| change.admissible.contains(&i) == supports(i))
             },
         );
-        self.surviving = review.surviving.iter().map(|&i| eligible[i]).collect();
+        let surviving: Vec<_> = review.surviving.iter().map(|&i| eligible[i]).collect();
+        if !review.pending.is_empty()
+            || surviving.is_empty()
+            || surviving.iter().any(|&i| !supports(i))
+        {
+            return None;
+        }
+        self.surviving = surviving;
         self.excluded = review.excluded.iter().map(|&(i, _)| eligible[i]).collect();
         self.checked = review.evaluations;
         self.revisions = review.revisions.len();
         self.selected = review.accepted;
-        if !review.pending.is_empty()
-            || self.surviving.is_empty()
-            || self.surviving.iter().any(|&i| !supports(i))
-        {
-            return None;
-        }
         Some(())
     }
 
@@ -519,13 +560,17 @@ impl Observations {
             )
         } else if let Some(i) = self.selected {
             let c = &self.counts[i];
-            let condition = if c.placement.is_some() {
+            let container = self.link(c).is_some_and(|l| l.contents.is_some());
+            let condition = if container {
+                "If that describes the current contents"
+            } else if c.placement.is_some() {
                 "If you mean the items placed there in that event"
             } else {
                 "From your report"
             };
+            let case = if container { "in " } else { "" };
             let text = format!(
-                "{condition}, that's {} {} {}. I used turn {}.",
+                "{condition}, that's {} {} {case}{}. I used turn {}.",
                 c.value,
                 c.unit.text(turns)?,
                 c.full().text(turns)?.to_lowercase(),
@@ -619,7 +664,14 @@ impl Observations {
         {
             return None;
         }
-        if previous.is_none() && !words.iter().any(|t| r.cues.locus(&t.key).is_some()) {
+        if previous.is_none()
+            && !words.iter().any(|t| {
+                r.cues.locus(&t.key).is_some()
+                    || (head == Head::Joint
+                        && r.cues.singular_verbs.contains_key(&t.key)
+                        && lex.sense(t, &[crate::predicates::CONTENTS]).is_some())
+            })
+        {
             return None;
         }
         let mut numerals = vec![];
@@ -657,12 +709,18 @@ impl Observations {
                 }
                 _ => return None,
             };
-            current.counts.extend(reader.observations(&words[..end])?);
+            current
+                .links
+                .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
+            current
+                .counts
+                .extend(reader.observations(&words[..end], &mut current.links)?);
             if current.counts.len() > 4 {
                 return None;
             }
             current = Self {
                 counts: current.counts,
+                links: current.links,
                 ..Default::default()
             };
             if end < words.len() {
@@ -679,7 +737,7 @@ impl Observations {
             && terms::plain(raw)
         {
             current.selector = Some(reader.requested_site(&words)?);
-            current.select(&current.surviving.clone(), turns)?;
+            current.select(&current.surviving.clone(), &reader)?;
         } else {
             return None;
         }
@@ -699,8 +757,20 @@ impl Observations {
             format!(r#"{{"predicate":{},"actor":{},"sense":{sense},"amount":{},"value":{},"unit":{},"place":{},"restriction":{},"inherited":{},"grammar":[{lines}],"noun_lines":{:?}}}"#,
                 s(c.predicate),opt(c.actor),s(c.amount),c.value,s(c.unit),s(c.place),opt(c.restriction),opt(c.inherited),c.noun.lines)
         }).collect::<Vec<_>>().join(",");
+        let links = if self.links.is_empty() {
+            String::new()
+        } else {
+            format!(
+                r#","bindings":[{}]"#,
+                self.links
+                    .iter()
+                    .map(|l| l.json(s))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        };
         format!(
-            r#","observations":{{"counts":[{records}],"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
+            r#","observations":{{"counts":[{records}]{links},"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
             opt(self.requested),
             opt(self.selector),
             self.surviving,
