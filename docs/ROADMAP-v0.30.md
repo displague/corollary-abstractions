@@ -431,3 +431,10 @@ independent of the eventual operation. Recall a single count by
 location, contrast with a second place, then aggregate only if
 the two sets are independent. Test the same raw inputs against
 both the distribution and direct-count interpretations.
+
+**Partial.** [Reports by place](adr/0208-scoped-observations.md)
+recover the two lemon counts but none of 38 fresh targets.
+Prioritize learned joint attachment over adding more complete
+sentence forms. Measure how often all required edges survive,
+including conflict, uncertainty and correction, on histories
+that neither the trainer nor the implementer supplied.

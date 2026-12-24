@@ -8482,3 +8482,14 @@ all matched the complete-prefix control. The median neural
 priority ranked the eventual head first 194 times against 193
 in source order. No final selection or check-count advantage.
 See [0207](../docs/adr/0207-partial-bindings.md).
+
+### Does accepting a direct count restore conversational recall?
+
+[Matched results](live_session/scoped_live.json) on [0208](../docs/adr/0208-scoped-observations.md)
+give two earlier correct numbers on nineteenth and 18 on the
+opened controls. No numbers out of 38 or clarifications out
+of two on fresh conversations. First and last quantity alone
+each got 2/4 on a place reversal with an unfamiliar spelling.
+Both the structural and joint readers got 4/4. No evidence
+of a neural advantage. All 516 earlier Rust answers across
+the two overlapping warm groups retained. No public change.

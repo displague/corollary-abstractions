@@ -1,0 +1,22 @@
+[
+  ["I put eight apples in the blue bowl and five in the red one.", "How many are in the red bowl?", "And how many altogether?"],
+  ["There are four spare mugs in the kitchen cabinet. The office cabinet holds eleven.", "How many mugs are in the office cabinet?", "What about the kitchen?"],
+  ["On the porch I counted twelve pebbles, and on the garden path I counted seven.", "Actually the porch count was nine. How many pebbles are on the porch now?", "How many in the two places combined?"],
+  ["I stocked drawer A with six pencils and drawer B with thirteen.", "If I took four from drawer B and put them into drawer A, how many would be in drawer A?", "I haven't moved anything yet. How many are actually in drawer B?"],
+  ["Lena claims there are fourteen towels in the hall cupboard. Nikhil says there are ten there.", "How many towels does the hall cupboard contain?", "I checked the cupboard myself just now, and counted ten. Lena agrees she was mistaken.", "So how many do we have in there?"],
+  ["Our shed has three crates and our attic has eight crates.", "How many crates are there?", "I meant just the attic; how many?"],
+  ["Twelve clean forks are in the dining room. In the backpack there are two more clean forks.", "Where did I leave the spoons and how many are there?", "Then tell me how many clean forks I left in the backpack."],
+  ["Each of the five boxes on the landing holds three candlesticks. There are also two loose candlesticks on the workbench.", "How many candlesticks are in the boxes on the landing?", "Including the workbench ones?"],
+  ["I have seven stamps in my desk and ten in the upstairs album.", "Since the upstairs album has eight stamps, what's the difference between its count and the count in my desk?", "Sorry, I really did mean ten upstairs. How many more upstairs than in my desk?"],
+  ["Three spools in the little case, and in the big case nine.", "Count for the big case?", "Little one?", "All of them?"],
+  ["At the market stall there are sixteen packets of farli. At the warehouse there's one packet of farli.", "How many packets at the warehouse?", "And how many at the market stall?"],
+  ["The shelves in the garage hold six jars, and the pantry shelves hold the same number.", "How many jars are on the pantry shelves?", "How many between both sets of shelves?"],
+  ["The crate by the window contains five lemons. The crate by the door contains seventeen limes and three lemons.", "How many lemons are in the crate by the door?", "Then how many lemons altogether?"],
+  ["I've got sixteen cups in the break room and four in the meeting room.", "I just carried two cups out of the break room and into the meeting room.", "How many cups are in the break room now?", "How many in the other room?"],
+  ["Seven tiles sit by the stairs upstairs, and twenty more are by the stairs downstairs.", "How many tiles by the stairs?", "The upstairs stairs, I mean.", "How many tiles are there by those stairs?"],
+  ["At the studio there are nine nalfs and four at the repair shop.", "I meant the repair shop has nine, and the studio has four. I had the places swapped.", "How many nalfs at the studio?", "What about the repair shop?"],
+  ["The West Library has eleven returned books. The East Library has fifteen returned books.", "How many more returned books does the East Library have?", "If both libraries received another two returned books, what would the new total be?", "What was East's original count?"],
+  ["I counted six lanterns at the camp entrance, while the register says eight are at the camp entrance.", "The register was for yesterday. My count was taken just now. What's the current entrance count?", "What about lanterns over by the lake?"],
+  ["The trunk has two folding chairs. There are fourteen folding chairs in the supply room.", "How many chairs have wheels?", "How many folding chairs are in the trunk?"],
+  ["The crate in the cellar holds twenty oranges. The crate on the balcony holds nine.", "If I eat three oranges from the balcony crate, how many would that leave there?", "Never mind, I actually ate one from the cellar crate instead. How many oranges are in the cellar crate now?", "And on the balcony?", "How many oranges are left across both crates?"]
+]

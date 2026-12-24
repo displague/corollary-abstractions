@@ -6565,3 +6565,16 @@ The native adapters still require Python and a local qualification.
   reports from natural dialogue. Measure early candidate recall
   on both new panels and repeat with new unseen material. Carry
   the button, ferry and bead losses and equal-total controls.
+
+- **PARTIAL — [counts before operations](adr/0208-scoped-observations.md).**
+  Two quantities can share a unit and keep distinct sites.
+  The shared session still suspends both after an unrelated
+  message. Preserve individually supported observations across
+  an independent clause, while blocking reuse after a possible
+  change. Carry unresolved and contradictory reports explicitly.
+- **OPEN — learn joint grammatical attachments.** Compare
+  structural, nearest and neural proposals before sentence-level
+  rejection. Hold out entire constructions. Score anaphoric
+  nouns, place as subject, nominal modifiers, number scope and
+  the subsequent question with all earlier controls retained.
+  Do not reward agreement on unsupported answers or fallback.

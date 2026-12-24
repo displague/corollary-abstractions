@@ -1,0 +1,89 @@
+[
+  [
+    "There are 7 tickets in the envelope and there are 12 tickets in the folder.",
+    "How many tickets are in the envelope?",
+    "How many tickets are in the folder?"
+  ],
+  [
+    "There are 7 tickets in the envelope and there are 12 tickets in the folder.",
+    "How many tickets are in the folder?",
+    "How many tickets are in the envelope?"
+  ],
+  [
+    "There are 7 tickets in the folder and there are 12 tickets in the envelope.",
+    "How many tickets are in the envelope?",
+    "How many tickets are in the folder?"
+  ],
+  [
+    "There are 7 tickets in the folder and there are 12 tickets in the envelope.",
+    "How many tickets are in the folder?",
+    "How many tickets are in the envelope?"
+  ],
+  [
+    "There are 4 washers in the drawer and 11 in the cupboard.",
+    "How many washers are in the drawer?",
+    "How many washers are in the cupboard?"
+  ],
+  [
+    "In the drawer there are 4 washers, and in the cupboard 11.",
+    "How many washers are in the cupboard?",
+    "How many washers are in the drawer?"
+  ],
+  [
+    "I put 6 badges in the tin and 10 in the tray.",
+    "How many badges are in the tin?",
+    "How many badges are in the tray?"
+  ],
+  [
+    "In the tray I put 10 badges, and in the tin I put 6 badges.",
+    "How many badges are in the tray?",
+    "How many badges are in the tin?"
+  ],
+  [
+    "There are 7 red marbles in the bowl. There are 3 blue marbles in the jar.",
+    "How many red marbles are in the bowl?",
+    "How many blue marbles are in the jar?",
+    "How many blue marbles are in the bowl?"
+  ],
+  [
+    "There are 5 pears in the basket.",
+    "There are 5 pears in the crate.",
+    "How many pears are in the crate?",
+    "How many pears are in the basket?"
+  ],
+  [
+    "There are 13 coins in the box. Pat reports that there are 8 coins in the purse.",
+    "Lee reports that there are 5 coins in the same purse at the same time. I haven't checked either report.",
+    "How many coins are in the purse?",
+    "I have checked for myself now: there are 5 coins in the purse.",
+    "How many coins are in the purse?",
+    "How many coins are in the box?"
+  ],
+  [
+    "I put 8 pencils in the case and 14 in the cup.",
+    "My appointment is at 11 tomorrow.",
+    "How many pencils are in the cup?",
+    "How many pencils are in the case?"
+  ],
+  [
+    "There are 9 shells in the jar and 6 in the bucket.",
+    "I removed some of the shells from the jar but haven't counted what's left.",
+    "How many shells are in the jar?",
+    "How many shells are in the bucket?"
+  ],
+  [
+    "There are 7 bolts in the toolbox, and there are not 10 bolts in the cabinet.",
+    "How many bolts are in the cabinet?",
+    "How many bolts are in the toolbox?"
+  ],
+  [
+    "There are 8 buttons in the tin. If the delivery arrives, there will be 14 buttons in the bag.",
+    "How many buttons are in the tin?",
+    "How many buttons are in the bag?"
+  ],
+  [
+    "There are 11 oranges in the bowl. In the basket there are 3 oranges per packet. I don't know how many packets are in it.",
+    "How many oranges are in the basket?",
+    "How many oranges are in the bowl?"
+  ]
+]

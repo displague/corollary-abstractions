@@ -3948,3 +3948,10 @@ arithmetic. Conversely even 55 raw quantity candidates in
 the new distribution probe yielded no answer. The current
 evidence for a word's role does not establish the scope of a
 whole clause.
+
+[Equal candidate counts](adr/0208-scoped-observations.md)
+in two panels concealed a large difference in grounding.
+Both produced 29 possible amounts and 30 places on opening
+turns. The 16 open histories yielded 18 correct numbers.
+The 20 unseen histories yielded zero. Isolating sentences
+from the new openings still gave 0/29 accepted observations.

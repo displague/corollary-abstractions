@@ -275,3 +275,11 @@ survive correction. 23/23 numbers and 10/10 clarifications there,
 panels deferred completely. A single-location reading is not
 a general inventory or transfer model. The prompt and both
 HTTP routes still differ on deferrals. No contender retired.
+
+[Scoped counts](adr/0208-scoped-observations.md) are live in
+the shared ordinary Rust path on qualified builds. Preserve the
+location of direct counts and an elliptical second quantity,
+ask which site or conflicting value, and cite the original
+event. The opened location controls reached 18/28. The new
+panel had no numerical success. No general inventory, custody
+updates or reliable recovery through unrelated interruptions.

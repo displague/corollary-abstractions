@@ -625,3 +625,32 @@ The open location panel's 11 numerical replies took p50 / p95
 on Responses. Median cold process 634 ms direct, 1,703 ms
 at the prompt. Preserve the v7 qualification and rollback to
 `711f363`. No release gate credit.
+
+[Scoped observations](adr/0208-scoped-observations.md) at `27883c9`.
+The 0.52 s Git blob census returned 96 Rust files / 35,509
+lines (+981). All 1,406 Python paths and blob IDs identical
+to `bcd430c`. Retain the same 338,700 lines by role above.
+No net Python reduction, archive or retirement. Python still
+hosts the transports. Of 2,376 overlapping earlier turns,
+1,452 were served in Rust at the prompt (was 1,437). Those
+15 changes include 13 later refusals. No new number there.
+The six additional panels reached 138 of 369 at the prompt
+and all 369 on both HTTP endpoints including deferrals.
+Direct and both HTTP results agreed on 2,745 turns each,
+including evidence, state, status 200 and empty receipts.
+Neither this count nor fallback agreement measures correctness.
+
+The focused pass covered 229 standard Rust, 65 pinned sessions
+(3.54 s) and 12 pinned data checks (1.28 s). The final filtered
+compile took 12.96 s, then the incremental build 1.05 s.
+All six native qualifications passed. All 388 native-enabled
+Python checks across 42 modules passed in 161.08 s during
+concurrent replay. The warm 2,376-turn comparison took 84.33 s.
+On the paired 560-turn bridge workload with three processes
+and twelve repeats each, median setup 647.04 → 634.19 ms,
+batch 100.70 → 100.33 ms and peak bytes 73,728,000 → 73,523,200.
+No demonstrated speed advantage. The 18 open scoped numerical
+replies took p50/p95 1.64/26.88 ms on Chat Completions and
+1.86/21.25 ms on Responses. Median cold process 713 ms direct,
+1,022 ms prompt. Roll back to `bcd430c` with its v7 resources
+and requalify. No model change or release gate credit.

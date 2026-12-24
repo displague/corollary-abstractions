@@ -113,6 +113,17 @@ comparison and aggregation alongside distribution. Require
 the live reader to distinguish different places from different
 reports about one place. Keep both blind failures in view.
 
+[Scoped observations](adr/0208-scoped-observations.md)
+recover 4 and 9 lemons on the older inventory example. No
+fresh numerical successes. Even segmenting the new opening
+turns yields zero complete observations. The next training
+target is the set of grammatical links required together.
+Keep the raw alternatives before accepting or rejecting the
+sentence. Check if an ungrounded claim destroys an independent
+one and compare the same candidates with and without learning.
+Require a fresh, construction-held-out comparison through
+the live interfaces. Keep generalization as the criterion.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual
