@@ -36,3 +36,22 @@ HTTP paths against the direct Rust library. Count deferrals and
 unsupported answers, including regressions hidden by a changed
 route. Preserve qualified rollback to `f6b2ebd`. No new phrase
 rules, generated premises or Ollama. Keep the release gates intact.
+
+
+## Additional control before opening independent tags or conversations
+
+The original three fits are frozen in `f954853`. The two authors
+favored long noun phrases. On open probes the models left every
+role blank for "The box contains 5 lemons." All three found the
+complete spans for "The red box contains 7 yellow lemons." This is
+evidence of a possible length shortcut. Add one second fit for the
+live candidate, retaining the former checkpoint for comparison.
+During training only, remove premodifiers within either or both
+labeled noun phrases. Keep heads, all other tokens, the unmodified
+examples and every denial. Balance the controls by repeating them
+four times in total. Recompute contextual features. Keep architecture,
+seeds and evaluation fixed. Train within each author split. Predict
+higher complete recovery on short spans, with a risk of more false
+proposals. Report both fits. The 60 independently tagged sentences
+have already been authored and remain unopened. Commission the next
+natural conversations after freezing the executable candidate.
