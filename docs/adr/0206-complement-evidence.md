@@ -75,3 +75,35 @@ with each source removed. Expect the strict type check to
 lose coverage but reject the unsupported hole, handle, and
 non-container cases. Retain the conflict on a known item
 with conflicting senses. No claim of neural advantage.
+
+## After the blind run, before testing segmentation
+
+All 47 new turns deferred. Test whether retaining each sentence
+separately is enough for the existing shared session. Split on
+whitespace following a period, question mark or exclamation mark.
+Keep every word and the order. Compare the last reply per
+original turn on the fifteenth through seventeenth panels. Count
+intermediate outputs separately. Predict fewer than three
+new correct numerical responses on seventeenth. Inspect cases
+where a correct isolated distribution loses a location, owner
+or earlier qualifier. Never install such a rewrite in chat.
+
+## Hold the first freeze for a follow-up regression
+
+At `940cee6` the 44 open contents turns gave 29 numerical
+answers instead of 11. Independent review found three older
+answers that disappeared. The earlier system had asked a
+question and accepted “boxes” or “sandwiches”. After the
+conditional answer no such request remained. Treating an
+unsolicited noun as confirmation had been unsafe in a pilot.
+Withholding it entirely also loses the follow-up.
+
+Make the two possible responses explicit in the offer on
+action questions only. Keep the original addresses and both
+readings when a selection is actually given. Neither a
+generic count nor a delayed or extraneous reply should
+confirm a role. Predict recovery of all three prior answers,
+no change to the first blind result, and no loss in the
+earlier prompt histories. Count the optional invitation as
+an interaction cost. The opened seventeenth can only serve
+as regression evidence after this change.

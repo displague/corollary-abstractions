@@ -1,0 +1,81 @@
+[
+  [
+    "I loaded three cartons of yogurt into the cooler, eight yogurts to a carton. How many yogurts did I load?",
+    "Actually I only put two of those cartons in the cooler. How many yogurts are in there from my delivery?"
+  ],
+  [
+    "My workbench has four drawers and each drawer has two handles. I put three rolls of tape in each drawer.",
+    "How many rolls of tape did I put away?",
+    "And how many handles do the drawers have altogether?"
+  ],
+  [
+    "Nora filled two crates with six peaches apiece. Elise filled four crates with five peaches apiece.",
+    "How many peaches did she pack?",
+    "I mean Elise."
+  ],
+  [
+    "We made up five lunch bags for the hike with two wraps in every bag. We also made up three lunch bags for the picnic with four wraps in every bag.",
+    "How many wraps were packed for that outing?",
+    "For the hike."
+  ],
+  [
+    "Two of the little boxes in the bottom drawer contain a dozen safety pins each.",
+    "What's the total number of safety pins in those boxes?",
+    "I found another full box just like those two. How many pins do I have across the three boxes now?"
+  ],
+  [
+    "During my shift I packed four sacks of flour into each of seven shipping bins.",
+    "How many sacks did I pack?",
+    "It was the evening crew that packed all those sacks, sorry. How many did they pack?"
+  ],
+  [
+    "There were already five cartons of juice in the van. I added three cases, with ten cartons of juice inside each case.",
+    "How many cartons did I bring out?",
+    "How many cartons of juice are in the van now?"
+  ],
+  [
+    "The cook's assistant arranged nine cookies on each of three plates. At the other end of the room a guest set out glasses.",
+    "How many cookies did the assistant put out?",
+    "New question. What's in the two picnic boxes if both have six apples? I just need the total number of apples."
+  ],
+  [
+    "For the clinic I have six bags. Every bag contains one pair of scissors and nothing else. How many pairs of scissors are in these bags?",
+    "Actually make that five bags. How many pairs of scissors now?"
+  ],
+  [
+    "All the sockets in that case are sorted. There are four removable trays in it, seven sockets on every tray.",
+    "How many sockets are there in the case?",
+    "I copied the count from the wrong case. This case has four trays with exactly three sockets on each. What's the new count?"
+  ],
+  [
+    "The produce buyer received nine baskets, each with five pears in it. The baskets that came from another farm contained plums.",
+    "What's the count of pears we received?",
+    "Four of the nine pear baskets went straight into storage, untouched. How many pears are in those four?"
+  ],
+  [
+    "I have enough room in each of six trays for four muffins, but at the moment they're empty.",
+    "How many muffins have I put on the trays so far?",
+    "I just filled two of the trays to capacity. How many muffins did I put on the trays now?"
+  ],
+  [
+    "Say Dev were to load five cartons of bottled water with eight bottles inside every carton.",
+    "In that case how many bottles would Dev load?",
+    "Dev didn't end up loading any water. Mira loaded two of those cartons instead. How many bottles did Dev actually load?",
+    "How many bottles did Mira load?"
+  ],
+  [
+    "Three bags came from our shop with a half dozen buttons in each bag. A runner delivered them along with two coffee mugs.",
+    "How many buttons were delivered from our shop?",
+    "And if another one of those full button bags arrives, how many buttons will we have received in all?"
+  ],
+  [
+    "I've got four orange tubs, each one containing nine toy cars, and two blue tubs with six toy cars in each.",
+    "How many cars are in the blue tubs?",
+    "How many cars are there across all six tubs?"
+  ],
+  [
+    "The shelf beside the window holds eight sealed jars of olives. Every jar has exactly eleven olives. Next to them there are two empty drinking glasses.",
+    "How many olives are on the shelf?",
+    "Forget the olives for a minute. I put two screws in each of three envelopes. How many screws did I put in the envelopes?"
+  ]
+]
