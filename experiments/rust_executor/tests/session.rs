@@ -2138,3 +2138,64 @@ fn a_number_per_container_does_not_identify_the_object_of_a_verb() {
         EventAttachment::Located(_)
     ));
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn object_choices_keep_counts_and_dependencies_without_granting_action_authority() {
+    use corollary_executor::v1::session::EventAttachment;
+    let (r, p) = resources();
+    let mut c = Session::new(&r, &p);
+    let q = "I packed 9 boxes with 6 holes each. How many holes did I pack?";
+    assert_eq!(c.reply(q).unwrap().kind, Kind::Clarify);
+    let chosen = c.reply("boxes").unwrap().selected_by.unwrap();
+    let count = c.reply("How many holes?").unwrap().placement.unwrap();
+    assert_eq!(count.attachment, EventAttachment::Group(chosen));
+    assert_eq!(count.application.unwrap().value, 54);
+    let unsupported = c.reply("How many holes did I pack?").unwrap();
+    assert_eq!(unsupported.kind, Kind::Observe);
+    assert!(unsupported.placement.unwrap().application.is_none());
+    assert_eq!(
+        c.reply("I packed 9 trays with 6 tarts on each tray. How many tarts did I pack?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+
+    let mut c = Session::new(&r, &p);
+    let q = "I packed 8 boxes with 3 glippets each. How many glippets did I pack?";
+    assert_eq!(c.reply(q).unwrap().kind, Kind::Clarify);
+    c.reply("trays").unwrap();
+    assert_ne!(c.reply("glippets").unwrap().kind, Kind::Answer);
+    assert_eq!(c.reply(q).unwrap().kind, Kind::Clarify);
+    assert_eq!(
+        c.reply("glippets")
+            .unwrap()
+            .placement
+            .unwrap()
+            .groups
+            .0
+            .turn,
+        3
+    );
+
+    let mut c = Session::new(&r, &p);
+    c.reply(q).unwrap();
+    let batch = c
+        .reply("I packed 5 boxes with 4 glippets each. How many glippets did I pack?")
+        .unwrap();
+    assert!(batch.batches.is_some());
+    assert_eq!(c.reply("glippets").unwrap().batches, batch.batches);
+    let select = c.reply("8 boxes").unwrap();
+    assert_eq!(select.kind, Kind::Clarify);
+    let item = c.reply("glippets").unwrap();
+    let next = c.reply("How many glippets did I pack?").unwrap();
+    for answer in [&item, &next] {
+        let d = answer.placement.as_ref().unwrap();
+        assert_eq!(d.batch_choice.unwrap().turn, 3);
+        assert_eq!(
+            d.attachment,
+            EventAttachment::Confirmed(item.selected_by.unwrap())
+        );
+        assert_eq!(d.application.as_ref().unwrap().value, 24);
+    }
+}

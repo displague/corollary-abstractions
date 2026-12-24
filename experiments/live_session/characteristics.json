@@ -29,5 +29,35 @@
     "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
     "glippets",
     "How many glippets did I pack?"
+  ],
+  [
+    "I packed 9 boxes with 6 holes each. How many holes did I pack?",
+    "boxes",
+    "How many holes?",
+    "How many holes did I pack?",
+    "I packed 9 trays with 6 tarts on each tray. How many tarts did I pack?"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "trays",
+    "glippets",
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "glippets"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "I packed 5 boxes with 4 glippets each. How many glippets did I pack?",
+    "glippets",
+    "8 boxes",
+    "glippets",
+    "How many glippets did I pack?"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "I packed 5 boxes with 4 glippets each. How many glippets did I pack?",
+    "5 boxes",
+    "boxes",
+    "How many glippets?",
+    "How many glippets did I pack?"
   ]
 ]

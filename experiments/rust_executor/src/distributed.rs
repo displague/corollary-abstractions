@@ -22,11 +22,13 @@ pub enum Attachment {
     Located(Span),
     Characteristic,
     Confirmed(Span),
+    Group(Span),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Distribution {
     pub attachment: Attachment,
+    pub batch_choice: Option<Span>,
     pub actor: Span,
     pub predicate: Witness,
     pub groups: (Span, u64, Span),
@@ -406,6 +408,7 @@ impl Reader<'_> {
         } else {
             Distribution {
                 attachment,
+                batch_choice: None,
                 actor,
                 predicate: action,
                 groups,
@@ -464,6 +467,15 @@ impl Events {
                 return None;
             }
             let words = tokenize(turn, raw);
+            // Naming an object common to both readings cannot select
+            // a batch. Nor does it justify discarding those readings.
+            if let [t] = words.as_slice()
+                && let Some(current) = &self.current
+                && (same(t.span, current.items.first, turns)
+                    || same(t.span, current.groups.2, turns))
+            {
+                return self.ask_batch(current.clone(), other.clone(), turns);
+            }
             let [n, unit] = words.as_slice() else {
                 return None;
             };
@@ -476,6 +488,7 @@ impl Events {
                 return None;
             }
             drop(matching);
+            selected.batch_choice = Some(n.span);
             let mut answer = selected.answer(turns, budget)?;
             answer.selected_by = Some(n.span);
             answer.placement = Some(selected.clone());
@@ -491,22 +504,14 @@ impl Events {
             && let [choice] = tokenize(turn, raw).as_slice()
         {
             let choice = choice.span;
-            if same(choice, proposal.groups.2, turns) {
-                let mut reply = Reply::new(
-                    Kind::Observe,
-                    format!(
-                        "That identifies the {}. I can't infer how many {} were involved in the action.",
-                        proposal.groups.2.text(turns)?,
-                        proposal.items.first.text(turns)?
-                    ),
-                );
-                reply.selected_by = Some(choice);
-                reply.placement = self.current.take();
-                return Some(reply);
-            }
-            if same(choice, proposal.items.first, turns) {
+            let group = same(choice, proposal.groups.2, turns);
+            if group || same(choice, proposal.items.first, turns) {
                 let mut selected = proposal.clone();
-                selected.attachment = Attachment::Confirmed(choice);
+                selected.attachment = if group {
+                    Attachment::Group(choice)
+                } else {
+                    Attachment::Confirmed(choice)
+                };
                 let mut reply = selected.answer(turns, budget)?;
                 reply.selected_by = Some(choice);
                 self.current = Some(selected.clone());
@@ -530,6 +535,19 @@ impl Events {
         }
         let mut prior = self.current.clone()?;
         let mut second = Distribution::read(turns, None, r, lex, budget, head)?.placement?;
+        // After interruption only a complete restatement can reopen
+        // an unresolved object choice. Carry no old binding into it.
+        if (!active && prior.needs_object() && second.needs_object())
+            || (matches!(prior.attachment, Attachment::Group(_))
+                && !same(prior.items.first, second.items.first, turns)
+                && !same(prior.groups.2, second.groups.2, turns))
+        {
+            let mut reply = second.answer(turns, budget)?;
+            self.current = Some(second.clone());
+            self.paused = false;
+            reply.placement = Some(second);
+            return Some(reply);
+        }
         if prior.groups.1 == second.groups.1
             || !same(prior.actor, second.actor, turns)
             || !same(prior.groups.2, second.groups.2, turns)
@@ -557,6 +575,15 @@ impl Events {
         // not. Do not promote either before asking which source applies.
         prior.application = None;
         second.application = None;
+        self.ask_batch(prior, second, turns)
+    }
+
+    fn ask_batch(
+        &mut self,
+        prior: Distribution,
+        second: Distribution,
+        turns: &[&str],
+    ) -> Option<Reply> {
         let label = prior.groups.2.text(turns)?;
         let mut reply = Reply::new(
             Kind::Clarify,
@@ -580,6 +607,21 @@ impl Distribution {
 
     fn answer(&mut self, turns: &[&str], budget: usize) -> Option<Reply> {
         let (amount, qty, unit) = self.groups;
+        if self.question_action.is_some()
+            && let Attachment::Group(choice) = self.attachment
+        {
+            self.application = None;
+            let mut reply = Reply::new(
+                Kind::Observe,
+                format!(
+                    "You identified the {}. I can't tell how many {} were involved in the action.",
+                    unit.text(turns)?,
+                    self.items.first.text(turns)?
+                ),
+            );
+            reply.selected_by = Some(choice);
+            return Some(reply);
+        }
         if self.needs_object() {
             self.application = None;
             return Some(Reply::new(
@@ -736,6 +778,7 @@ impl Distribution {
             Attachment::Direct => r#"{"role":"direct"}"#.to_owned(),
             Attachment::Characteristic => r#"{"role":"characteristic"}"#.to_owned(),
             Attachment::Located(at) => format!(r#"{{"role":"located","by":{}}}"#, s(at)),
+            Attachment::Group(at) => format!(r#"{{"role":"group","by":{}}}"#, s(at)),
             Attachment::Confirmed(at) => format!(r#"{{"role":"confirmed","by":{}}}"#, s(at)),
         };
         let verb = |w: Witness| format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset);
@@ -743,7 +786,7 @@ impl Distribution {
             concat!(
                 r#"{{"actor":{},"action":{},"groups":[{},{},{}],"group":{},"items":{},"per_group":{},"#,
                 r#""requested":{},"question_action":{},"scores":{},"grammar":[{}],"lexical":[{}],"numbers":[{}],"#,
-                r#""attachment":{},"replacement":{},"application":{}}}"#
+                r#""attachment":{},"batch_choice":{},"replacement":{},"application":{}}}"#
             ),
             s(self.actor),
             verb(self.predicate),
@@ -760,6 +803,7 @@ impl Distribution {
             lexical,
             numbers,
             attachment,
+            self.batch_choice.map_or("null".into(), s),
             self.replacement
                 .map_or("null".into(), |(cue, amount, action)| format!(
                     "[{},{},{}]",
