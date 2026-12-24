@@ -31,7 +31,11 @@ impl Observations {
                 unit: c.unit,
             }));
         }
-        Some(self.pairs.first()?.event.as_ref()?.members)
+        let pair = self.pairs.first()?;
+        pair.event
+            .as_ref()
+            .map(|e| e.members)
+            .or_else(|| pair.local.as_ref().map(|e| e.members))
     }
 }
 

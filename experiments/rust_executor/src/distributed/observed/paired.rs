@@ -10,6 +10,7 @@ pub struct Pair {
     pub amounts: [Span; 2],
     pub join: Span,
     pub event: Option<Action>,
+    pub local: Option<Local>,
     pub contents: Option<Witness>,
     pub container_path: Vec<u32>,
     pub modifier: Option<u32>,
@@ -33,6 +34,9 @@ impl std::fmt::Debug for Pair {
             .field("container_path", &self.container_path)
             .field("modifier", &self.modifier)
             .field("proposals", &self.proposals);
+        if self.local.is_some() {
+            view.field("local", &self.local);
+        }
         if self.event.is_some() {
             view.field("event", &self.event);
         }
@@ -57,6 +61,7 @@ impl Pair {
             amounts,
             join,
             event: None,
+            local: None,
             contents: None,
             container_path: vec![],
             modifier: None,
@@ -77,6 +82,9 @@ impl Pair {
             .map_or("null".into(), |n| format!(r#""{n:08}-n""#));
         let anchors = Grounding::claims(&self.proposals, s);
         let mut extra = self.event.as_ref().map_or_else(String::new, |a| a.json(s));
+        if let Some(ref l) = self.local {
+            extra.push_str(&l.json(s));
+        }
         if let Some(r) = &self.recheck {
             let requests = r
                 .requests

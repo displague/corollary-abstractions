@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -1537,7 +1537,7 @@ fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
     let (r, p) = resources();
     for policy in [Policy::Joint, Policy::Structural] {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv"))
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv"))
             .unwrap()
             .with_policy(policy);
         let mut chat = Session::new(&r, &p);
@@ -3279,7 +3279,7 @@ fn two_items_preserve_original_edges_and_disambiguate_without_writing() {
     let (r, lex) = resources();
     let structural = Predicates::load(
         &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("target/release/ordinary-senses-v7.tsv"),
+            .join("target/release/ordinary-senses-v8.tsv"),
     )
     .unwrap()
     .with_policy(Policy::Structural);
@@ -3749,5 +3749,170 @@ fn category_reads_check_action_identity_and_stop_after_an_unverified_change() {
     ] {
         let mut s = Session::new(&r, &lex);
         assert!(s.reply(bad).unwrap().observations.is_none(), "{bad}");
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn local_claims_recheck_only_the_disputed_site_when_needed() {
+    use corollary_executor::v1::session::PairCheck;
+    let (r, lex) = resources();
+    let opening = "I tucked seven wool scarves into the top drawer and four silk scarves into the bottom drawer.";
+    let mut s = Session::new(&r, &lex);
+    let evidence = s.reply(opening).unwrap().observations.unwrap();
+    let local = evidence.pairs[0].local.as_ref().unwrap();
+    assert_eq!(local.disputed, [true; 2]);
+    assert_eq!(local.noun_forms, [4150962, 4151306]);
+    assert!(local.senses.contains(&1392430));
+    let first = s.reply("How many of the scarves are wool?").unwrap();
+    assert!(first.text.contains("7 wool scarves"));
+    assert!(
+        first.observations.unwrap().pairs[0]
+            .local
+            .as_ref()
+            .unwrap()
+            .role_checks
+            .is_empty()
+    );
+    let next = s.reply("What about the silk ones?").unwrap();
+    assert!(next.text.contains("4 silk scarves"));
+    let placed = s
+        .reply("How many scarves did I tuck into the top drawer?")
+        .unwrap();
+    assert!(
+        placed.text.contains("7 wool scarves into the top drawer"),
+        "{}",
+        placed.text
+    );
+    let confirmed = placed.observations.unwrap();
+    assert_eq!(
+        confirmed.pairs[0].local.as_ref().unwrap().role_checks.len(),
+        2
+    );
+    let later = s.reply("And into the bottom drawer?").unwrap();
+    assert!(later.text.contains("4 silk scarves into the bottom drawer"));
+    let alternate = lex.with_pair_check(PairCheck::NoReview);
+    let mut control = Session::new(&r, &alternate);
+    control.reply(opening).unwrap();
+    assert_eq!(
+        control
+            .reply("How many of the scarves are wool?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+    assert_ne!(
+        control
+            .reply("How many scarves did I tuck into the top drawer?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn location_switch_changes_the_action_answer_only() {
+    let (r, lex) = resources();
+    for (a, b, n) in [("hallway", "office", 8), ("office", "hallway", 3)] {
+        let mut s = Session::new(&r, &lex);
+        let opening =
+            format!("We hung 3 landscape prints in the {a} and 8 portrait prints in the {b}.");
+        s.reply(&opening).unwrap();
+        let property = s.reply("How many prints are landscape?").unwrap();
+        assert!(property.text.contains("3 landscape prints"));
+        let place = s
+            .reply("How many prints did we hang in the office?")
+            .unwrap();
+        assert!(place.text.contains(&format!("that's {n} ")));
+        assert!(place.text.contains("in the office"));
+        assert!(place.json().contains(r#""writes":0"#));
+        let other = s.reply("And in the hallway?").unwrap();
+        assert!(other.text.contains(&format!("that's {} ", 11 - n)));
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn an_event_location_does_not_establish_current_inventory() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    s.reply("I destroyed 7 wool scarves in the kitchen and 4 silk scarves in the office.")
+        .unwrap();
+    for q in [
+        "How many scarves are there in the kitchen?",
+        "How many wool scarves are in the kitchen?",
+        "How many scarves did we destroy in the kitchen?",
+        "How many scarves did I pack in the office?",
+    ] {
+        assert_eq!(s.reply(q).unwrap().kind, Kind::Defer, "{q}");
+    }
+    let action = s
+        .reply("How many scarves did I destroy in the kitchen?")
+        .unwrap();
+    assert!(
+        action.text.contains("7 wool scarves in the kitchen"),
+        "{}",
+        action.text
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_group_choice_does_not_confirm_an_uncertain_site() {
+    let (r, lex) = resources();
+    for opening in [
+        "I packed 7 wool scarves in the office and 4 silk scarves at the office.",
+        "I packed 7 wool scarves at the office and 4 silk scarves in the office.",
+        "I packed 7 wool scarves and 4 silk scarves at the office.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(opening).unwrap();
+        let ask = "How many scarves did I pack at the office?";
+        assert_eq!(s.reply(ask).unwrap().kind, Kind::Clarify, "{opening}");
+        let chosen = s.reply("Silk scarves.").unwrap();
+        assert!(chosen.text.contains("4 silk scarves") && !chosen.text.contains("office"));
+        assert_eq!(chosen.selected_by.unwrap().turn, 2);
+        assert_eq!(s.reply(ask).unwrap().kind, Kind::Clarify);
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn whole_frame_control_and_actual_interruption() {
+    use corollary_executor::v1::session::PairCheck;
+    let (r, lex) = resources();
+    let opening = "I packed 7 wool scarves and 4 silk scarves in the office.";
+    let q = "How many scarves are wool?";
+    let mut s = Session::new(&r, &lex);
+    s.reply(opening).unwrap();
+    assert!(s.reply(q).unwrap().text.contains("7 wool scarves"));
+    s.reply("I took them all home.").unwrap();
+    assert_ne!(s.reply(q).unwrap().kind, Kind::Answer);
+    let control = lex.with_pair_check(PairCheck::WholeFrame);
+    let mut all = Session::new(&r, &control);
+    all.reply(opening).unwrap();
+    assert_ne!(all.reply(q).unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn no_local_count_from_unasserted_or_qualified_actions() {
+    let (r, lex) = resources();
+    for opening in [
+        "Suppose I tucked seven wool scarves and four silk scarves in the drawer.",
+        "I did not pack 7 wool scarves and 4 silk scarves.",
+        "I might pack 7 wool scarves and 4 silk scarves.",
+        "I packed 7 wool scarves or 4 silk scarves.",
+        "I packed 7 wool scarves and 4 silk scarves?",
+        "I packed 7 wool scarves and 4 silk scarves each.",
+        "They thought I packed 7 wool scarves and 4 silk scarves.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        let before = s.reply(opening).unwrap();
+        assert!(before.observations.is_none(), "{opening}");
+        let q = s.reply("How many scarves are wool?").unwrap();
+        assert_ne!(q.kind, Kind::Answer, "{opening}");
+        assert!(q.json().contains(r#""writes":0"#));
     }
 }

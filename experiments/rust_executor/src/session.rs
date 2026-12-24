@@ -6,8 +6,8 @@ use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
     Antecedent, Attachment as EventAttachment, Contents, CountPair, CountedArguments, Distribution,
-    GroupAction, GroupMember, GroupQuery, HeadCheck, HeadProposal, Location, ObjectChoice,
-    Observations, ObservedCount, PartialPlan, Question, RoleRecheck, Site,
+    GroupAction, GroupMember, GroupQuery, HeadCheck, HeadProposal, LocalClaims, Location,
+    ObjectChoice, Observations, ObservedCount, PartialPlan, Question, RoleRecheck, Site,
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};

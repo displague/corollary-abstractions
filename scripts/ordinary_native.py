@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v7.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v8.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "d71e4ab01080f6daddeca8d6264a33b040c3e8486b4ae481f37f2670b66abd00"
-LEXICON_SIZE = 3_562_558
+LEXICON_PIN = "0415ceb90d8731906d06207a71e143cc0d6d98e86b81966a431f927b25b8e08f"
+LEXICON_SIZE = 4_050_208
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -81,10 +81,10 @@ def _project_lexicon():
         # Export independent channels for the native relation reader.
         # None of these adds a noun to the ordinary nominal lexicon.
         food = json.loads(archive.read("noun.food.json"))
-        foods = {w.lower() for entry in food.values() for w in entry["members"] if w.isalpha()}
-        rows.update(("%" + w.lower(), sense) for sense, entry in food.items()
-                    for w in entry["members"] if w.isalpha())
-        synsets = set()
+        foods = {(w.lower(), s) for s, e in food.items() for w in e["members"] if w.isalpha()}
+        rows.update(("%" + w, s) for w, s in foods)
+        foods = {w for w, _ in foods}
+        synsets = {}
         for name in (*lex.DOMAINS, "adj.all", "adv.all", "noun.communication", "noun.artifact", "noun.substance"):
             for sense, entry in json.loads(archive.read(name + ".json")).items():
                 if name == "noun.artifact":
@@ -96,14 +96,12 @@ def _project_lexicon():
                 if name not in lex.DOMAINS:
                     rows.update((("~" if name == "noun.substance" else "") + w.lower(), sense) for w in entry["members"] if w.isalpha())
                     continue
-                synsets.add(sense)
+                synsets[sense] = name
                 rows.update(("@" + sense, parent) for parent in entry.get("hypernym", ()))
-                for member in entry["members"]:
-                    words = member.lower().split()
-                    if len(words) == 1 or (name == "verb.stative" and len(words) == 2):
-                        if all(word.isalpha() for word in words):
-                            base, *tail = words
-                            rows.update((" ".join([w, *tail]), sense) for w in (base, *lex._regular(base)))
+                if name == "verb.stative":
+                    for words in (m.lower().split() for m in entry["members"]):
+                        if len(words) == 2 and all(w.isalpha() for w in words):
+                            rows.update((w + " " + words[1], sense) for w in (words[0], *lex._regular(words[0])))
         for name in archive.namelist():
             if not (name.startswith("entries-") and name.endswith(".json")):
                 continue
@@ -112,15 +110,19 @@ def _project_lexicon():
                     continue
                 base = lemma.lower()
                 for pos, entry in entries.items():
-                    if pos.partition("-")[0] == "n" and base in foods:
-                        rows.update(("^" + base, s["synset"]) for s in entry["sense"] if s["synset"] not in food)
+                    if pos.partition("-")[0] == "n":
+                        if base in foods:
+                            rows.update(("^" + base, s["synset"]) for s in entry["sense"] if s["synset"] not in food)
+                        rows.update((f"<{w.lower()}={base}", s["synset"]) for s in entry["sense"]
+                                    for w in entry.get("form", ()) if w.isalpha() and w.lower() != base)
                     if pos.partition("-")[0] != "v":
                         continue
                     forms = (base, *lex._regular(base), *entry.get("form", ()))
                     for sense in entry["sense"]:
                         code = sense["synset"]
-                        if code not in synsets:
-                            raise ValueError("Unknown WordNet verb synset")
+                        if (synsets[code] in {"verb.contact", "verb.motion", "verb.possession", "verb.creation", "verb.change"}
+                                and {"vtai", "vtai-pp"}.intersection(sense.get("subcat", ()))):
+                            rows.update((f">{w.lower()}={base}", code) for w in (base, forms[2], *entry.get("form", ())) if w.isalpha())
                         rows.update((word.lower(), code) for word in forms if word.isalpha())
                         if {"vtai-with", "vtai-pp"}.issubset(sense.get("subcat", ())):
                             rows.update(("!" + w.lower(), code) for w in forms if w.isalpha())
@@ -130,14 +132,10 @@ def _project_lexicon():
     if LEXICON.is_file() and _digest(LEXICON) == LEXICON_PIN:
         return
     LEXICON.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=LEXICON.parent, delete=False) as output:
-        temporary = Path(output.name)
-        try:
-            output.write(projection)
-            output.close()
-            os.replace(temporary, LEXICON)
-        finally:
-            temporary.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(dir=LEXICON.parent) as folder:
+        temporary = Path(folder) / LEXICON.name
+        temporary.write_bytes(projection)
+        os.replace(temporary, LEXICON)
 
 
 def _receipt():

@@ -117,6 +117,47 @@ impl GroupQuery {
                 ),
             ));
         }
+        if let Some(local) = o.pairs.first()?.local.as_ref()
+            && (self.filter.is_some() || self.site.is_some())
+        {
+            if let Some(i) = o.selected {
+                let m = local.members[i];
+                let unit = m.unit.text(turns)?;
+                let where_ = self
+                    .site
+                    .and_then(|s| s.text(turns))
+                    .map_or(String::new(), |s| format!(" {s}"));
+                return Some(Reply::new(
+                    Kind::Answer,
+                    format!(
+                        "For the action you reported, that's {} {unit}{where_}. I used turn {}.",
+                        m.value,
+                        m.amount.turn + 1
+                    ),
+                ));
+            }
+            if let Some(site) = self.site
+                && self.filter.is_none()
+                && !local.unresolved.is_empty()
+                && local
+                    .evidence
+                    .sites
+                    .iter()
+                    .flatten()
+                    .any(|&s| same(site, s, turns))
+            {
+                return Some(Reply::new(
+                    Kind::Clarify,
+                    format!(
+                        "I can't verify a count for that location. Which reported group should I count, the {first} or the {second}?"
+                    ),
+                ));
+            }
+            return Some(Reply::new(
+                Kind::Defer,
+                "I couldn't verify that description against this event.",
+            ));
+        }
         if self.filter.is_some() && o.selected.is_none() {
             return Some(Reply::new(
                 Kind::Defer,
@@ -240,9 +281,114 @@ impl Observations {
         self.project(q, reader)
     }
 
+    // Naming a group after a clarification chooses its reported
+    // count. It never confirms the site's disputed attachment.
+    pub(super) fn choose_report(&mut self, words: &[Token], r: &Reader<'_>) -> Option<Span> {
+        let prior = self.group_query.as_ref()?;
+        let loc = self.pairs.first()?.local.as_ref()?;
+        let site = prior.site?;
+        if prior.suspended
+            || prior.filter.is_some()
+            || self.selected.is_some()
+            || loc.unresolved.is_empty()
+            || !loc
+                .evidence
+                .sites
+                .iter()
+                .flatten()
+                .any(|&s| same(site, s, r.turns))
+            || !terms::plain(r.turns.last()?)
+            || !continuous(words, r.turns)
+        {
+            return None;
+        }
+        let mut q = GroupQuery::new(self, words, r)?;
+        let [prop, noun] = words else { return None };
+        if !same(noun.span, q.heads[0], r.turns)
+            || !q.restrictions.iter().any(|&s| same(s, prop.span, r.turns))
+        {
+            return None;
+        }
+        q.filter = Some(prop.span);
+        self.project(q, r)?;
+        Some(prop.span)
+    }
+
+    /// A fragment replaces the previously queried argument. A place
+    /// cannot silently carry forward a property and vice versa.
+    pub(super) fn fragment(&mut self, words: &[Token], r: &Reader<'_>) -> Option<Span> {
+        self.pairs.first()?.local.as_ref()?;
+        if !continuous(words, r.turns) {
+            return None;
+        }
+        let previous = self.group_query.as_ref()?;
+        let mut q = GroupQuery::new(self, words, r)?;
+        let cues = &r.r.cues;
+        let uses = &cues.nominal_uses;
+        let mut tail = words;
+        if let [cc, rest @ ..] = tail
+            && let Some(&[_, _, at, _, _]) = cues.counted_pair.get(&cc.key)
+        {
+            q.grammar.push((cc.span, at));
+            tail = rest;
+        }
+        if let Some(site) = r.case_phrase(tail, &mut q.grammar) {
+            previous.site?;
+            q.site = Some(site);
+        } else {
+            previous.filter?;
+            if let [wh, prep, rest @ ..] = tail
+                && let Some(&[a, b, c]) =
+                    uses.nominal_topic.get(&(wh.key.clone(), prep.key.clone()))
+            {
+                q.grammar
+                    .extend([(wh.span, a), (prep.span, b), (rest.last()?.span, c)]);
+                tail = rest;
+            }
+            if let [det, rest @ ..] = tail
+                && let Some(&line) = cues.definite.get(&det.key)
+            {
+                q.grammar.push((det.span, line));
+                tail = rest;
+            }
+            let [property, noun] = tail else { return None };
+            if !q
+                .restrictions
+                .iter()
+                .any(|&s| same(s, property.span, r.turns))
+            {
+                return None;
+            }
+            if !same(noun.span, q.heads[0], r.turns) {
+                q.grammar.push((noun.span, *uses.stand_in.get(&noun.key)?));
+            }
+            q.filter = Some(property.span);
+        }
+        let at = q.filter.or(q.site)?;
+        self.project(q, r)?;
+        Some(at)
+    }
+
     fn project(&mut self, query: GroupQuery, reader: &Reader<'_>) -> Option<()> {
         let turns = reader.turns;
         let members = self.members()?;
+        if let Some(local) = self.pairs.first_mut()?.local.as_mut()
+            && !query.suspended
+            && query.competing_subset.is_none()
+            && (query.filter.is_some() || query.site.is_some())
+        {
+            let review = local.decide(&query, reader)?;
+            self.selected = review.selected;
+            self.surviving = review.surviving;
+            self.excluded = review.excluded;
+            self.checked = review.checked;
+            self.revisions = review.revisions;
+            self.requested = Some(query.question);
+            self.selector = query.site;
+            self.sum = None;
+            self.group_query = Some(query);
+            return Some(());
+        }
         let supported = |i: usize| {
             query
                 .filter
@@ -328,7 +474,8 @@ impl Observations {
                 && q.competing_subset.is_none()
                 && q.filter.is_none()
                 && q.overlap.is_none()
-        }) && (self.selector.is_none() || self.disputed().is_none())
+        }) && !(self.selector.is_some() && self.pairs.first().is_some_and(|p| p.local.is_some()))
+            && (self.selector.is_none() || self.disputed().is_none())
     }
 
     pub(super) fn intersection(&self, n: &Token, reader: &Reader<'_>) -> Option<Reply> {
@@ -479,6 +626,57 @@ impl GroupQuery {
         {
             tail = &tail[..tail.len() - 1];
         }
+        if let Some(local) = o.pairs.first()?.local.as_ref() {
+            if tail
+                .first()
+                .is_some_and(|t| r.role(t, Role::PastAux).is_some())
+            {
+                let (rest, matched) = local.action(tail, r, &mut self.grammar)?;
+                self.suspended = !matched;
+                tail = rest;
+                if !tail.is_empty() {
+                    self.site = Some(r.case_phrase(tail, &mut self.grammar)?);
+                }
+                return Some(());
+            }
+            // Property projection over the original groups is possible.
+            // A present existential, including an overt place, instead
+            // requires independent evidence of present inventory.
+            if !tail.is_empty() {
+                if let [copula, rest @ ..] = tail
+                    && let Some(line) = r.role(copula, Role::CopularPlural)
+                {
+                    let rest = match rest {
+                        [ex, place @ ..]
+                            if cues
+                                .counted_subjects
+                                .contains_key(&(ex.key.clone(), copula.key.clone())) =>
+                        {
+                            place
+                        }
+                        _ => rest,
+                    };
+                    if r.case_phrase(rest, &mut vec![]).is_some() {
+                        self.grammar.push((copula.span, line));
+                        self.suspended = true;
+                        return Some(());
+                    }
+                }
+                let [copula, property] = tail else {
+                    return None;
+                };
+                let line = r.role(copula, Role::CopularPlural)?;
+                if self.filter.is_some()
+                    || !self.restrictions.iter().any(|&s| same(s, property.span, t))
+                {
+                    return None;
+                }
+                self.grammar.push((copula.span, line));
+                self.filter = Some(property.span);
+            }
+            self.filter?;
+            return Some(());
+        }
         if let Some(event) = action
             && explicit
             && !tail.is_empty()
@@ -565,7 +763,10 @@ impl GroupQuery {
                 end: description.last()?.span.end,
                 ..prep.span
             });
-        } else if !explicit && let Some(prev) = &o.group_query {
+        } else if !explicit
+            && o.pairs.first()?.local.is_none()
+            && let Some(prev) = &o.group_query
+        {
             self.site = prev.site;
             self.short_site = prev.short_site;
         }

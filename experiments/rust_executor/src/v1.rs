@@ -126,7 +126,12 @@ pub mod language {
     pub use crate::language::*;
 }
 
-/// Bounded conversation from raw user turns to a cited conditional result.
+/// Verify only the independently grounded claims required by a projection.
+pub mod claims {
+    pub use crate::local_claims::*;
+}
+
+/// One bounded conversation over user turns.
 pub mod session {
     pub use crate::distributed::BindingLink;
     pub use crate::grounding::{BindingSpans, Grounding};

@@ -11,7 +11,7 @@ fn main() -> Result<(), String> {
     let text = fs::read_to_string(PIN.source).map_err(|e| e.to_string())?;
     let r = Resources::from_pinned_conllu(PIN, &text).map_err(|e| format!("{e:?}"))?;
     let projection =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("target/release/ordinary-senses-v7.tsv");
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("target/release/ordinary-senses-v8.tsv");
     let policies = [
         Policy::Before,
         Policy::RateOnly,
@@ -31,6 +31,8 @@ fn main() -> Result<(), String> {
         PairCheck::Advisory,
         PairCheck::NoReview,
         PairCheck::ExactUnit,
+        PairCheck::BeforeClaims,
+        PairCheck::WholeFrame,
     ] {
         lexicons.push(Predicates::load(&projection)?.with_pair_check(mode));
         labels.push(format!("{mode:?}"));

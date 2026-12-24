@@ -101,6 +101,7 @@ pub(crate) const CONTRAST: &[&str] = &[
 ];
 
 mod cargo_roles;
+mod forms;
 
 /// Paired-report ablations for independent library replay. No dispatch
 /// on message content and no conversational setting.
@@ -111,9 +112,14 @@ pub enum PairCheck {
     NoReview,
     /// Keep the verified observations but only allow the old exact query.
     ExactUnit,
+    /// Require a verified site for every reported spatial modifier.
+    WholeFrame,
+    /// Hold the new local graph out of the existing operation.
+    BeforeClaims,
 }
 
 pub struct Predicates {
+    pub(crate) forms: forms::Forms,
     pub(crate) pair_check: PairCheck,
     pub(crate) roles: cargo_roles::CargoRoles,
     pub(crate) policy: Policy,
@@ -126,8 +132,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 3_562_558;
-        const PIN: u64 = 0x8af2e64561b9787a;
+        const BYTES: u64 = 4_050_208;
+        const PIN: u64 = 0x639a130796e15cde;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -139,6 +145,7 @@ impl Predicates {
         if fingerprint(raw.as_bytes()) != PIN {
             return Err("lexical projection changed");
         }
+        let mut forms = forms::Forms::default();
         let mut roles = cargo_roles::CargoRoles::default();
         let mut numbers = crate::cardinals::Lexicon::default();
         let mut nominal = BTreeMap::new();
@@ -147,7 +154,7 @@ impl Predicates {
         let mut parents = BTreeMap::new();
         for row in raw.lines() {
             let (word, id) = row.split_once('\t').ok_or("bad row")?;
-            if roles.observe(word, id)? {
+            if forms.observe(word, id)? || roles.observe(word, id)? {
                 continue;
             }
             if let Some(pair) = word.strip_prefix('=') {
@@ -241,6 +248,7 @@ impl Predicates {
         numbers.index_aliases(&raw);
         Ok(Self {
             roles,
+            forms,
             policy: Policy::Joint,
             pair_check: PairCheck::Required,
             numbers,

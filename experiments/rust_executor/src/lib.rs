@@ -18,6 +18,7 @@ mod grounding;
 mod joint;
 mod language;
 mod lesson_reasoning;
+mod local_claims;
 mod object_arc;
 mod predicates;
 mod relation_inputs;

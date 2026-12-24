@@ -7,6 +7,11 @@ pub(crate) struct NominalUses {
     pub third_plural: BTreeMap<String, usize>,
     pub stand_in: BTreeMap<String, usize>,
     pub location_nouns: BTreeMap<String, usize>,
+    pub past: BTreeMap<String, BTreeMap<String, usize>>,
+    pub named_case: BTreeMap<String, [usize; 2]>,
+    pub endings: BTreeMap<String, BTreeMap<String, usize>>,
+    pub nominal_topic: BTreeMap<(String, String), [usize; 3]>,
+    pub subject_object: Option<[usize; 3]>,
     pub active: BTreeMap<String, usize>,
     pub cardinal: BTreeMap<String, usize>,
     pub attributes: BTreeMap<String, [usize; 2]>,
@@ -17,9 +22,36 @@ pub(crate) struct NominalUses {
 }
 impl NominalUses {
     pub(super) fn observe(&mut self, rows: &[(usize, Vec<&str>)]) {
+        // Corpus-attested interrogative heads governing a case-marked nominal.
+        if let [(at, wh), (prep, p), ..] = rows
+            && wh[7] == "root"
+            && wh[5].contains("PronType=Int")
+            && p[3] == "ADP"
+            && p[7] == "case"
+            && let Some((head, _)) = rows.iter().find(|(_, n)| {
+                n[0] == p[6] && n[6] == wh[0] && n[3] == "NOUN" && matches!(n[7], "obl" | "nmod")
+            })
+        {
+            self.nominal_topic
+                .entry((wh[1].to_lowercase(), p[1].to_lowercase()))
+                .or_insert([*at, *prep, *head]);
+        }
         for (line, w) in rows {
             if w[5].contains("Typo=Yes") || w[5].contains("Polarity=Neg") {
                 continue;
+            }
+            if w[3] == "ADP"
+                && w[7] == "case"
+                && w[9]
+                    .split('|')
+                    .any(|f| matches!(f, "Supersense=p.Locus" | "Supersense=p.Goal"))
+                && let Some((head, _)) = rows
+                    .iter()
+                    .find(|(at, t)| *at == line + 1 && t[0] == w[6] && t[3] == "PROPN")
+            {
+                self.named_case
+                    .entry(w[1].to_lowercase())
+                    .or_insert([*line, *head]);
             }
             if w[5].contains("PronType=Dem") && matches!(w[3], "DET" | "PRON") {
                 self.demonstratives
@@ -55,6 +87,40 @@ impl NominalUses {
             }
             if w[3] == "VERB" && matches!(w[4], "VBD" | "VBP") && w[5].contains("VerbForm=Fin") {
                 self.active.entry(w[1].to_lowercase()).or_insert(*line);
+                if w[4] == "VBD" {
+                    let (form, root) = (w[1].to_lowercase(), w[2].to_lowercase());
+                    self.past
+                        .entry(root.clone())
+                        .or_default()
+                        .entry(form.clone())
+                        .or_insert(*line);
+                    if let Some(ending) = form.strip_prefix(&root)
+                        && !ending.is_empty()
+                    {
+                        self.endings
+                            .entry(ending.to_owned())
+                            .or_default()
+                            .entry(root)
+                            .or_insert(*line);
+                    }
+                    if self.subject_object.is_none()
+                        && let Some((s, _)) = rows.iter().find(|(at, t)| {
+                            at < line
+                                && t[6] == w[0]
+                                && t[7] == "nsubj"
+                                && t[3] == "PRON"
+                                && t[5].contains("Person=1")
+                        })
+                        && let Some((o, _)) = rows.iter().find(|(at, t)| {
+                            at > line && t[6] == w[0] && t[7] == "obj" && t[3] == "NOUN"
+                        })
+                        && !rows
+                            .iter()
+                            .any(|(_, t)| t[6] == w[0] && matches!(t[7], "aux" | "compound:prt"))
+                    {
+                        self.subject_object = Some([*s, *line, *o]);
+                    }
+                }
             }
             if w[3] == "NUM" && w[5].split('|').any(|x| x == "NumType=Card") {
                 self.cardinal.entry(w[1].to_lowercase()).or_insert(*line);

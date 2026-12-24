@@ -237,7 +237,7 @@ fn rebuild_bindings() {
         fs::read_to_string(root.join("../../data_sources/archives/ewt/en_ewt-ud-train.conllu"))
             .unwrap();
     let r = Resources::from_pinned_conllu(crate::grammar::EWT_TRAIN_PIN, &raw).unwrap();
-    let lex = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
+    let lex = Predicates::load(&root.join("target/release/ordinary-senses-v8.tsv")).unwrap();
     let read = |s: &str| {
         s.lines()
             .filter(|s| !s.trim().is_empty())

@@ -6,6 +6,8 @@ use crate::terms::Witnesses;
 mod actions;
 pub use actions::{Action, Member};
 mod groups;
+mod local;
+pub use local::Local;
 mod learned;
 pub use groups::GroupQuery;
 mod paired;
@@ -731,7 +733,12 @@ impl Observations {
                 Kind::Observe,
                 "I'll keep the counts separate. The location may apply to just the second group.",
             )
-        } else if self.pairs.iter().any(|p| p.event.is_some()) && self.requested.is_none() {
+        } else if self
+            .pairs
+            .iter()
+            .any(|p| p.event.is_some() || p.local.is_some())
+            && self.requested.is_none()
+        {
             Reply::new(
                 Kind::Observe,
                 "I'll keep those two groups with the action you described.",
@@ -814,12 +821,11 @@ impl Observations {
             return None;
         }
         if previous.is_none()
-            && !(words
-                .get(1)
-                .is_some_and(|v| r.cues.nominal_uses.active.contains_key(&v.key))
-                && words
-                    .iter()
-                    .any(|w| r.cues.counted_pair.contains_key(&w.key)))
+            && !(words.get(1).is_some_and(|v| {
+                r.cues.nominal_uses.active.contains_key(&v.key) || lex.forms.past(v, r).is_some()
+            }) && words
+                .iter()
+                .any(|w| r.cues.counted_pair.contains_key(&w.key)))
             && !words.iter().any(|t| {
                 r.cues.locus(&t.key).is_some()
                     || (r.cues.singular_verbs.contains_key(&t.key)
@@ -853,7 +859,9 @@ impl Observations {
         }
         let mut current = previous.unwrap_or_default();
         let mut unit_selected = None;
-        if let Some(site) = current.resolve_group_site(&words, &reader) {
+        if let Some(chosen) = current.choose_report(&words, &reader) {
+            unit_selected = Some(chosen);
+        } else if let Some(site) = current.resolve_group_site(&words, &reader) {
             unit_selected = Some(site);
             if current.group_query.is_none() {
                 let mut reply = Reply::new(
@@ -885,12 +893,18 @@ impl Observations {
             current
                 .links
                 .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
-            if current.pairs.iter().any(|p| p.event.is_some()) {
+            if current
+                .pairs
+                .iter()
+                .any(|p| p.event.is_some() || p.local.is_some())
+            {
                 return None;
             }
             if current.counts.is_empty()
                 && end == words.len()
-                && let Some(pair) = reader.object_pair(&words)
+                && let Some(pair) = reader
+                    .object_pair(&words)
+                    .or_else(|| reader.local_pair(&words))
             {
                 current.pairs.push(pair);
             } else {
@@ -953,8 +967,12 @@ impl Observations {
             // available to the next turn if this is only a site fragment.
             current.query_place(&words, &reader)?;
         } else if current.selected.is_some() && raw.ends_with('?') {
-            current.group_query = None;
-            unit_selected = Some(current.follow_unit(&words, &reader)?);
+            if current.pairs.first().is_some_and(|p| p.local.is_some()) {
+                unit_selected = Some(current.fragment(&words, &reader)?);
+            } else {
+                current.group_query = None;
+                unit_selected = Some(current.follow_unit(&words, &reader)?);
+            }
         } else if current.selected.is_none()
             && current.sum.is_none()
             && current.surviving.len() > 1
