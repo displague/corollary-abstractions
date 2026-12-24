@@ -5,7 +5,7 @@ pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
-    Attachment as EventAttachment, Contents, CountedArguments, Distribution, HeadCheck,
+    Attachment as EventAttachment, Contents, CountPair, CountedArguments, Distribution, HeadCheck,
     HeadProposal, Location, ObjectChoice, Observations, ObservedCount, PartialPlan, Question, Site,
 };
 pub use crate::joint::{Attachment, Policy};
@@ -765,8 +765,9 @@ impl<'a> Session<'a> {
             || reply.unbound.is_some())
             && reply.partial.is_none()
             && let Some(plan) = PartialPlan::at(turn, raw, self.resources, self.lexicon)
-            && !plan.locations.is_empty()
-            && (!plan.amounts.is_empty() || !plan.questions.is_empty())
+            && ((!plan.locations.is_empty()
+                && (!plan.amounts.is_empty() || !plan.questions.is_empty()))
+                || !plan.anchors.is_empty())
         {
             reply.partial = Some(plan);
         }
@@ -792,6 +793,7 @@ impl<'a> Session<'a> {
                     .filter(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()))
                     .collect(),
                 counts: std::mem::take(&mut counts.counts),
+                pairs: std::mem::take(&mut counts.pairs),
                 preference: counts.preference,
                 ..Observations::default()
             };

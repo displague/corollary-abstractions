@@ -234,7 +234,7 @@ impl Observations {
         if same(s, c.place, turns) || same(s, c.full(), turns) {
             return true;
         }
-        if c.restriction.is_some() || reader.head != Head::Joint {
+        if c.restriction.is_some() || (reader.head != Head::Joint && self.pair(c).is_none()) {
             return false;
         }
         let interior = |at: Span, name: Span| -> Option<bool> {
@@ -249,7 +249,7 @@ impl Observations {
                     .eq(name.text(turns)?.split_whitespace().map(str::to_lowercase)),
             )
         };
-        if self.link(c).is_some_and(|l| l.contents.is_some()) {
+        if self.in_container(c) {
             interior(s, c.place) == Some(true)
         } else if self.links.iter().any(|l| {
             l.contents.is_some()

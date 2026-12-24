@@ -4,7 +4,9 @@ use super::*;
 use crate::adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialist};
 use crate::terms::Witnesses;
 mod learned;
+mod paired;
 pub use learned::Link;
+pub use paired::Pair;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ObservedCount {
@@ -24,6 +26,7 @@ pub struct ObservedCount {
 #[derive(Clone, Default, PartialEq, Eq)]
 pub struct Observations {
     pub links: Vec<Link>,
+    pub pairs: Vec<Pair>,
     pub counts: Vec<ObservedCount>,
     pub requested: Option<Span>,
     pub selector: Option<Span>,
@@ -53,6 +56,9 @@ impl std::fmt::Debug for Observations {
         view.field("preference", &self.preference);
         if !self.links.is_empty() {
             view.field("links", &self.links);
+        }
+        if !self.pairs.is_empty() {
+            view.field("pairs", &self.pairs);
         }
         view.finish()
     }
@@ -279,7 +285,12 @@ impl Reader<'_> {
         })
     }
 
-    fn observations(&self, words: &[Token], links: &mut Vec<Link>) -> Option<Vec<ObservedCount>> {
+    fn observations(
+        &self,
+        words: &[Token],
+        links: &mut Vec<Link>,
+        pairs: &mut Vec<Pair>,
+    ) -> Option<Vec<ObservedCount>> {
         let mut counts = vec![];
         let mut start = 0;
         for i in 1..=words.len() {
@@ -296,17 +307,22 @@ impl Reader<'_> {
                 continue;
             }
             let clause = &words[start..i];
-            let mut cc = clause
-                .iter()
-                .enumerate()
-                .filter(|(_, t)| self.r.cues.shared_counts.contains_key(&t.key));
+            let mut cc = clause.iter().enumerate().filter(|(_, t)| {
+                self.r.cues.shared_counts.contains_key(&t.key)
+                    || self.r.cues.counted_pair.contains_key(&t.key)
+            });
             if let Some((at, join)) = cc.next() {
                 if cc.next().is_some() {
                     return None;
                 }
-                let first = self.read_count(&clause[..at], None, links)?;
-                let second = self.read_count(&clause[at + 1..], Some((&first, join)), links)?;
-                counts.extend([first, second]);
+                if let Some((both, proof)) = self.paired(clause, at) {
+                    counts.extend(both);
+                    pairs.push(proof);
+                } else {
+                    let first = self.read_count(&clause[..at], None, links)?;
+                    let second = self.read_count(&clause[at + 1..], Some((&first, join)), links)?;
+                    counts.extend([first, second]);
+                }
             } else {
                 counts.push(self.read_count(clause, None, links)?)
             }
@@ -352,6 +368,9 @@ impl Observations {
             tail = q.get(end..)?;
             Some(name)
         };
+        if self.requested.is_none() {
+            return self.clarify_unit(tail, reader);
+        }
         let requested = self.requested?;
         self.links
             .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
@@ -372,7 +391,7 @@ impl Observations {
         self.selector = if location.is_empty() {
             None
         } else {
-            Some(reader.requested_site(location)?)
+            Some(self.query_place(location, reader)?)
         };
         let action = match verb {
             [cop] if reader.role(cop, Role::CopularPlural).is_some() => None,
@@ -465,7 +484,9 @@ impl Observations {
         for &id in eligible {
             let c = self.counts.get(id)?;
             alternatives.push(Hypothesis {
-                reader: if self.link(c).is_some() {
+                reader: if self.link(c).is_some()
+                    || self.pair(c).is_some_and(|p| !p.proposals.is_empty())
+                {
                     Specialist::Learned
                 } else {
                     Specialist::Structure
@@ -480,8 +501,11 @@ impl Observations {
             });
         }
         let supports = |i: usize| {
-            self.selector
-                .is_none_or(|s| self.matches_site(&self.counts[i], s, reader))
+            self.requested
+                .is_none_or(|s| same(self.counts[i].unit, s, turns))
+                && self
+                    .selector
+                    .is_none_or(|s| self.matches_site(&self.counts[i], s, reader))
         };
         let review = adjudication::bounded_with_evidence(
             &[Binding { alternatives }],
@@ -560,7 +584,7 @@ impl Observations {
             )
         } else if let Some(i) = self.selected {
             let c = &self.counts[i];
-            let container = self.link(c).is_some_and(|l| l.contents.is_some());
+            let container = self.in_container(c);
             let condition = if container {
                 "If that describes the current contents"
             } else if c.placement.is_some() {
@@ -579,7 +603,13 @@ impl Observations {
             Reply::new(Kind::Answer, text)
         } else if let [a, b] = self.surviving.as_slice() {
             let (a, b) = (&self.counts[*a], &self.counts[*b]);
-            let text = if same(a.full(), b.full(), turns) {
+            let text = if self.unit_choice() {
+                format!(
+                    "Which would you like me to count, {} or {}?",
+                    a.unit.text(turns)?,
+                    b.unit.text(turns)?
+                )
+            } else if same(a.full(), b.full(), turns) {
                 format!(
                     "I have two reports for the count {}. Which number should I use, {} or {}?",
                     a.full().text(turns)?,
@@ -631,7 +661,7 @@ impl Observations {
         // uniquely identifies an offered value at the disputed site.
         if let Some(old) = previous
             .as_ref()
-            .filter(|o| o.selected.is_none() && o.sum.is_none())
+            .filter(|o| o.selected.is_none() && o.sum.is_none() && !o.unit_choice())
             && let [i, j] = old.surviving[..]
             && let [t] = words.as_slice()
             && t.digit
@@ -667,8 +697,7 @@ impl Observations {
         if previous.is_none()
             && !words.iter().any(|t| {
                 r.cues.locus(&t.key).is_some()
-                    || (head == Head::Joint
-                        && r.cues.singular_verbs.contains_key(&t.key)
+                    || (r.cues.singular_verbs.contains_key(&t.key)
                         && lex.sense(t, &[crate::predicates::CONTENTS]).is_some())
             })
         {
@@ -692,6 +721,7 @@ impl Observations {
             return None;
         }
         let mut current = previous.unwrap_or_default();
+        let mut unit_selected = None;
         if words.iter().any(|t| t.digit) {
             let end = match plan.questions.as_slice() {
                 [] if !raw.ends_with('?') => words.len(),
@@ -712,15 +742,18 @@ impl Observations {
             current
                 .links
                 .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
-            current
-                .counts
-                .extend(reader.observations(&words[..end], &mut current.links)?);
+            current.counts.extend(reader.observations(
+                &words[..end],
+                &mut current.links,
+                &mut current.pairs,
+            )?);
             if current.counts.len() > 4 {
                 return None;
             }
             current = Self {
                 counts: current.counts,
                 links: current.links,
+                pairs: current.pairs,
                 ..Default::default()
             };
             if end < words.len() {
@@ -736,12 +769,23 @@ impl Observations {
             && current.surviving.len() > 1
             && terms::plain(raw)
         {
-            current.selector = Some(reader.requested_site(&words)?);
-            current.select(&current.surviving.clone(), &reader)?;
+            if current.unit_choice() {
+                let unit = extent(&words, turns)?;
+                current.requested = Some(unit);
+                current.select(&current.surviving.clone(), &reader)?;
+                current.selected?;
+                unit_selected = Some(unit);
+            } else {
+                current.selector = Some(current.query_place(&words, &reader)?);
+                current.select(&current.surviving.clone(), &reader)?;
+            }
         } else {
             return None;
         }
         let mut reply = current.reply(turns)?;
+        if unit_selected.is_some() {
+            reply.selected_by = unit_selected;
+        }
         reply.partial = Some(plan);
         reply.numerals = numerals;
         Some(reply)
@@ -757,6 +801,18 @@ impl Observations {
             format!(r#"{{"predicate":{},"actor":{},"sense":{sense},"amount":{},"value":{},"unit":{},"place":{},"restriction":{},"inherited":{},"grammar":[{lines}],"noun_lines":{:?}}}"#,
                 s(c.predicate),opt(c.actor),s(c.amount),c.value,s(c.unit),s(c.place),opt(c.restriction),opt(c.inherited),c.noun.lines)
         }).collect::<Vec<_>>().join(",");
+        let pairs = if self.pairs.is_empty() {
+            String::new()
+        } else {
+            format!(
+                r#","pairs":[{}]"#,
+                self.pairs
+                    .iter()
+                    .map(|p| p.json(s))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        };
         let links = if self.links.is_empty() {
             String::new()
         } else {
@@ -770,7 +826,7 @@ impl Observations {
             )
         };
         format!(
-            r#","observations":{{"counts":[{records}]{links},"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
+            r#","observations":{{"counts":[{records}]{links}{pairs},"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
             opt(self.requested),
             opt(self.selector),
             self.surviving,

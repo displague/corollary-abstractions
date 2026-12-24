@@ -206,6 +206,53 @@ impl Grounding {
         Some(Self::score(ts, &xs, question, &WEIGHTS))
     }
 
+    // Vote on the entire local edge within one seed. A missing site
+    // does not erase a noun. Endpoint votes cannot be mixed across fits.
+    pub(crate) fn supports(&self, amount: Span, item: Span) -> bool {
+        self.labels
+            .iter()
+            .filter(|labels| {
+                let mut nouns = self
+                    .tokens
+                    .iter()
+                    .zip(labels.iter())
+                    .filter_map(|(t, &k)| (k == 2).then_some(*t));
+                let Some(first) = nouns.next() else {
+                    return false;
+                };
+                let last = nouns.last().unwrap_or(first);
+                first.start == item.start
+                    && last.end == item.end
+                    && self.tokens.iter().zip(labels.iter()).all(|(t, &k)| {
+                        (k == 1) == (*t == amount)
+                            && (k == 2) == (t.start >= item.start && t.end <= item.end)
+                    })
+            })
+            .count()
+            >= 2
+    }
+
+    pub(crate) fn claims(anchors: &[(Span, Self)], s: fn(Span) -> String) -> String {
+        anchors
+            .iter()
+            .map(|(at, g)| {
+                let tokens = g
+                    .tokens
+                    .iter()
+                    .copied()
+                    .map(s)
+                    .collect::<Vec<_>>()
+                    .join(",");
+                format!(
+                    r#"{{"anchor":{},"tokens":[{tokens}],"seeds":[17,43,89],"labels":{:?}}}"#,
+                    s(*at),
+                    g.labels
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",")
+    }
+
     /// Conditional readings of the raw turn, including unverified and
     /// contradictory hypotheses. No normalization or session mutation.
     pub fn anchored(raw: &str, r: &Resources, lex: &Predicates) -> Vec<(Span, Self)> {

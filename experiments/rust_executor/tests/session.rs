@@ -3271,3 +3271,154 @@ fn a_site_and_a_number_do_not_establish_present_contents() {
             .contains("6 books")
     );
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn two_items_preserve_original_edges_and_disambiguate_without_writing() {
+    use corollary_executor::v1::session::Policy;
+    let (r, lex) = resources();
+    let structural = Predicates::load(
+        &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target/release/ordinary-senses-v7.tsv"),
+    )
+    .unwrap()
+    .with_policy(Policy::Structural);
+    for lex in [&lex, &structural] {
+        for (report, choice, index, answer, other) in [
+            (
+                "The cedar box holds four pins and two clips.",
+                "clips",
+                1,
+                "2 clips",
+                "4 pins",
+            ),
+            (
+                "The cedar box holds two clips and four pins.",
+                "pins",
+                1,
+                "4 pins",
+                "2 clips",
+            ),
+            (
+                "The cedar box holds four pins and four clips.",
+                "pins",
+                0,
+                "4 pins",
+                "4 clips",
+            ),
+        ] {
+            let mut s = Session::new(&r, lex);
+            let initial = s.reply(report).unwrap();
+            let proof = initial.observations.unwrap();
+            let pair = &proof.pairs[0];
+            assert_eq!(
+                pair.amounts,
+                [proof.counts[0].amount, proof.counts[1].amount]
+            );
+            assert_eq!(pair.join.text(&[report]), Some("and"));
+            assert_eq!(pair.container_path.last(), Some(&3099154));
+            assert_eq!(pair.proposals.is_empty(), std::ptr::eq(lex, &structural));
+            for (c, (span, g)) in proof.counts.iter().zip(&pair.proposals) {
+                assert_eq!(c.amount, *span);
+                let frame = g.accepted.unwrap();
+                assert_eq!(frame.item, Some(c.unit));
+                assert_eq!(frame.predicate, Some(c.predicate));
+                assert_eq!(frame.site.unwrap().text(&[report]), Some("cedar box"));
+                assert_eq!(g.tokens.len(), 9);
+            }
+            let ask = s.reply("How many are in the cedar box?").unwrap();
+            assert_eq!(ask.kind, Kind::Clarify);
+            assert!(ask.text.contains("pins") && ask.text.contains("clips"));
+            assert_eq!(ask.observations.unwrap().surviving, [0, 1]);
+            let hit = s.reply(choice).unwrap();
+            assert!(hit.text.contains(answer) && hit.text.contains("turn 1"));
+            assert!(hit.json().contains(r#""writes":0"#));
+            assert_eq!(
+                hit.selected_by.unwrap().text(&[report, "", choice]),
+                Some(choice)
+            );
+            let o = hit.observations.unwrap();
+            assert!(o.revisions > 0);
+            assert_eq!(o.selected, Some(index));
+            assert_eq!(o.excluded, [1 - index]);
+            assert_eq!(o.counts, proof.counts);
+            let q = format!(
+                "How many {} are in the cedar box?",
+                other.split_once(' ').unwrap().1
+            );
+            assert!(s.reply(&q).unwrap().text.contains(other));
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn paired_arguments_require_scope_and_safe_followups() {
+    let (r, lex) = resources();
+    for report in [
+        "The box contains 5 pins or 8 clips.",
+        "The box might contain 5 pins and 8 clips.",
+        "The box does not contain 5 pins and 8 clips.",
+        "The box contains 5 pins and 8 clips per pack.",
+        "The box contains 5 pins and 8 pins.",
+        "The box contains 5 pins and 8 blue pins.",
+        "The box contains 5 pins and 8 clips?",
+        "5 pins and 8 clips in the box.",
+        "The box contains 5 pins and -8 clips.",
+        "The box contains 5 pins and 8 clips if full.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        let opening = s.reply(report).unwrap();
+        assert!(opening.observations.is_none(), "{report}");
+        assert_ne!(
+            s.reply("How many pins are in the box?").unwrap().kind,
+            Kind::Answer
+        );
+    }
+    for q in [
+        "How many pins and clips are in the box altogether?",
+        "How many pins are on the box?",
+        "How many red pins are in the box?",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply("The box contains 5 pins and 8 clips.").unwrap();
+        assert_ne!(s.reply(q).unwrap().kind, Kind::Answer);
+    }
+    let mut s = Session::new(&r, &lex);
+    let report = s
+        .reply("The box might contain 5 pins and 8 clips.")
+        .unwrap();
+    assert_eq!(report.partial.unwrap().anchors.len(), 2);
+    let mut s = Session::new(&r, &lex);
+    s.reply("The box contains 5 pins and 8 clips.").unwrap();
+    s.reply("The bag contains 6 pins and 9 clips.").unwrap();
+    let choice = s.reply("How many pins are there?").unwrap();
+    assert_eq!(choice.observations.unwrap().surviving, [0, 2]);
+    assert!(s.reply("in the bag").unwrap().text.contains("6 pins"));
+    assert!(
+        s.reply("How many clips are in the box?")
+            .unwrap()
+            .text
+            .contains("8 clips")
+    );
+    let mut s = Session::new(&r, &lex);
+    s.reply("4 books and 5 cups are on the table.").unwrap();
+    assert!(
+        s.reply("How many cups are on the table?")
+            .unwrap()
+            .text
+            .contains("5 cups")
+    );
+    assert_eq!(s.reply("6+5").unwrap().text, "11");
+    assert!(
+        s.reply("How many books are on the table?")
+            .unwrap()
+            .text
+            .contains("4 books")
+    );
+    s.reply("I moved some of them.").unwrap();
+    assert_ne!(
+        s.reply("How many books are on the table?").unwrap().kind,
+        Kind::Answer
+    );
+}

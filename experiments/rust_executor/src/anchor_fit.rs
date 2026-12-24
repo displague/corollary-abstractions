@@ -49,8 +49,29 @@ fn check(rows: &[Row], r: &Resources, lex: &Predicates) {
     // Each trit gives neither, exact local pair only, or full tuple.
     let mut totals = [[0usize; 3]; 7];
     let mut codes = vec![];
+    let mut denied = [0usize; 7]; // rows, original, varied, three seeds, majority
     for row in rows {
+        if row.gold.is_none() {
+            denied[0] += 1;
+            for (i, w) in [&ORIGINAL, &WEIGHTS].into_iter().enumerate() {
+                denied[i + 1] += usize::from(
+                    Grounding::score(&row.ts, &row.x, row.query, w)
+                        .accepted
+                        .is_some(),
+                );
+            }
+            let proposals = Grounding::arguments(&row.ts, r, lex);
+            for i in 0..3 {
+                denied[i + 3] +=
+                    usize::from(proposals.iter().any(|(_, g)| g.readings[i].is_some()));
+            }
+            denied[6] += usize::from(proposals.iter().any(|(_, g)| g.accepted.is_some()));
+            continue;
+        }
         let gold = row.gold.unwrap();
+        if gold.number.is_none() {
+            continue;
+        }
         let at = row.y.iter().position(|&k| k == 1).unwrap();
         let mut code = String::new();
         let mut add = |i: usize, pair: bool, full: bool| {
@@ -90,6 +111,7 @@ fn check(rows: &[Row], r: &Resources, lex: &Predicates) {
         codes.push(code);
     }
     println!("anchor-test {totals:?} {codes:?}");
+    println!("anchor-denials {denied:?}");
 }
 
 #[test]

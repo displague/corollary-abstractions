@@ -2,6 +2,7 @@
 //! licensed assertion. All spans below address the unedited message.
 use super::*;
 use crate::adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialist};
+use crate::grounding::Grounding;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HeadProposal {
@@ -20,6 +21,7 @@ pub struct Question {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PartialPlan {
     pub amounts: Vec<Nominal>,
+    pub anchors: Vec<(Span, Grounding)>,
     pub possessors: Vec<(Span, [usize; 2])>,
     pub locations: Vec<(Span, [usize; 2])>,
     pub questions: Vec<Question>,
@@ -51,7 +53,16 @@ impl PartialPlan {
                 t.word = false;
             }
         }
-        Some(Self::extract(&words, raw, r, lex.policy == Policy::Joint))
+        let mut plan = Self::extract(&words, raw, r, lex.policy == Policy::Joint);
+        if lex.policy == Policy::Joint
+            && words.iter().filter(|w| w.digit).count() >= 2
+            && words
+                .iter()
+                .any(|w| r.cues.counted_pair.contains_key(&w.key))
+        {
+            plan.anchors = Grounding::arguments(&tokenize(turn, raw), r, lex);
+        }
+        Some(plan)
     }
 
     pub(super) fn extract(words: &[Token], raw: &str, r: &Resources, neural: bool) -> Self {
@@ -125,6 +136,11 @@ impl PartialPlan {
             })
             .collect::<Vec<_>>()
             .join(",");
+        let anchors = if self.anchors.is_empty() {
+            String::new()
+        } else {
+            format!(r#","anchors":[{}]"#, Grounding::claims(&self.anchors, s))
+        };
         let review = self.review.as_ref().map_or_else(
             || "null".into(),
             |r| {
@@ -139,7 +155,7 @@ impl PartialPlan {
             },
         );
         format!(
-            r#","partial":{{"amounts":[{amounts}],"possessors":[{}],"locations":[{}],"questions":[{questions}],"caution":[{caution}],"review":{review}}}"#,
+            r#","partial":{{"amounts":[{amounts}]{anchors},"possessors":[{}],"locations":[{}],"questions":[{questions}],"caution":[{caution}],"review":{review}}}"#,
             addresses(&self.possessors),
             addresses(&self.locations)
         )
