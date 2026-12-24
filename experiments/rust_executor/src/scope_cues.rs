@@ -46,6 +46,9 @@ pub struct Cues {
     complements: BTreeMap<String, Counts>,
     coordinate: BTreeMap<String, Counts>,
     prices: BTreeMap<String, Counts>,
+    places: BTreeMap<String, Counts>,
+    wholes: BTreeMap<String, Counts>,
+    manners: BTreeMap<String, Counts>,
     pub(crate) degrees: BTreeMap<String, usize>,
     pub(crate) question_modifiers: BTreeMap<String, usize>,
     pub(crate) genitives: BTreeMap<String, usize>,
@@ -163,6 +166,17 @@ impl Cues {
                 self.question_modifiers
                     .entry(head[1].to_lowercase())
                     .or_insert(*line);
+            }
+            if r[3] == "ADP" && r[7] == "case" {
+                for attr in r[9].split('|') {
+                    let map = match attr {
+                        "Supersense=p.Locus" | "Supersense=p.Goal" => &mut self.places,
+                        "Supersense=p.Whole" => &mut self.wholes,
+                        "Supersense=p.Characteristic" => &mut self.manners,
+                        _ => continue,
+                    };
+                    map.entry(word()).or_default().add(sentence, *line, true);
+                }
             }
             // A quantified currency oblique with an earlier direct
             // object. Keep one vote per sentence and the source line.
@@ -429,6 +443,15 @@ impl Cues {
             return None;
         }
         counts.witnessed_usage()
+    }
+    pub(crate) fn partitive(&self, word: &str) -> Option<usize> {
+        self.wholes.get(word)?.witnessed_usage()
+    }
+    pub(crate) fn location(&self, word: &str) -> Option<usize> {
+        self.places.get(word)?.witnessed_usage()
+    }
+    pub(crate) fn characteristic(&self, word: &str) -> Option<usize> {
+        self.manners.get(word)?.witnessed_usage()
     }
     pub(crate) fn price(&self, word: &str) -> Option<usize> {
         Self::majority(&self.prices, word)

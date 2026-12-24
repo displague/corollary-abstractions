@@ -11,6 +11,7 @@ mod conditional;
 mod conversion;
 #[cfg(test)]
 mod conversion_check;
+mod distributed;
 mod grammar;
 mod joint;
 mod language;

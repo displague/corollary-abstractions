@@ -108,7 +108,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let corpus = std::fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &corpus).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
         let raw = "One note says each kayaking class has 10 students; another says each has 12. I have no reason to trust either note over the other.";
         let proposed = Competing::propose(&tokenize(0, raw), &r, &lex).unwrap();
         assert_eq!(proposed.alternatives, vec![[0, 1]]);

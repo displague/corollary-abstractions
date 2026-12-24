@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -1537,7 +1537,7 @@ fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
     let (r, p) = resources();
     for policy in [Policy::Joint, Policy::Structural] {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv"))
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv"))
             .unwrap()
             .with_policy(policy);
         let mut chat = Session::new(&r, &p);
@@ -1924,4 +1924,158 @@ fn a_distributed_count_cannot_swap_roles_or_be_skipped() {
     assert_eq!(grant.amounts.len(), 3);
     assert!(grant.layouts.contains(&[1, 2, -1]));
     assert!(!grant.layouts.contains(&[1, 2, 0]));
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn placed_items_retain_sources_and_recheck_only_the_changed_rate() {
+    let (r, p) = resources();
+    let mut client = Session::new(&r, &p);
+    let input = [
+        "the bakery packed 9 trays with 6 tarts on every tray how many tarts did it pack",
+        "sorry it packed 7 tarts on each tray instead how many tarts was that",
+        "How many tarts altogether?",
+    ];
+    for (i, message) in input.iter().enumerate() {
+        let reply = client.reply(message).unwrap();
+        assert_eq!(reply.kind, Kind::Answer, "{message}");
+        let d = reply.placement.unwrap();
+        assert_eq!(d.groups.0.text(&input), Some("9"));
+        assert_eq!(d.actor.text(&input), Some("bakery"));
+        assert_eq!(d.requested.unwrap().text(&input), Some("tarts"));
+        assert_eq!(d.predicate.synset, 1485079);
+        assert_eq!(d.items.amount.turn, i.min(1));
+        assert!(d.scores.unwrap().iter().filter(|&&v| v > 0).count() >= 2);
+        if i > 0 {
+            let (cue, old, v) = d.replacement.unwrap();
+            assert_eq!(cue.text(&input), Some("instead"));
+            assert_eq!(old.text(&input), Some("6"));
+            assert_eq!(v.span.turn, 0);
+        }
+        let app = d.application.unwrap();
+        assert_eq!(app.value, if i == 0 { 54 } else { 63 });
+        assert!(app.checked > 1 && app.revisions > 0);
+    }
+    client.reply("reset").unwrap();
+    assert_ne!(client.reply(input[1]).unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn distributed_quantity_needs_the_right_actor_action_and_units() {
+    let (r, p) = resources();
+    let first = "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?";
+    for wrong in [
+        "If I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?",
+        "I packed 9 trays with 6 glippets on each shelf. How many glippets did I pack?",
+        "I packed 9 trays with 6 glippets on each tray. How many glippets did you pack?",
+        "I packed 9 trays with 6 glippets on each tray. How many glippets did I load?",
+        "I packed 9 trays with 6 glippets on each tray. How many labels did I pack?",
+        "I packed 9 trays with 6 glippets on each 3 trays. How many glippets did I pack?",
+        "I packed 9 trays without 6 glippets on each tray. How many glippets did I pack?",
+        "I packed 9 trays with 6 glippets on each tray and 2 extras. How many glippets?",
+        "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack per tray?",
+        "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack? How many trays?",
+        "I posed 9 questions with 6 answers each. How many answers did I pose?",
+        "I put 6 eggs in each of 9 baskets. How many eggs did I lay?",
+        "I put 9 boxes with 6 holes each. How many holes did I put?",
+        "I pack 9 trays with 6 tarts on every tray. How many tarts did I pack?",
+    ] {
+        assert_ne!(
+            Session::new(&r, &p).reply(wrong).unwrap().kind,
+            Kind::Answer,
+            "{wrong}"
+        );
+    }
+    for change in [
+        "We packed 7 glippets on each tray instead. How many glippets?",
+        "I packed 7 glippets on each shelf instead. How many glippets?",
+        "I packed 7 labels on each tray instead. How many labels?",
+        "I loaded 7 glippets on each tray instead. How many glippets?",
+        "I packed 7 glippets on each tray. How many glippets?",
+        "Alternatively I packed 7 glippets on each tray. How many glippets?",
+        "I did not pack 7 glippets on each tray instead. How many glippets?",
+    ] {
+        let mut client = Session::new(&r, &p);
+        assert_eq!(client.reply(first).unwrap().kind, Kind::Answer);
+        assert_ne!(client.reply(change).unwrap().kind, Kind::Answer, "{change}");
+        assert_ne!(
+            client.reply("How many glippets?").unwrap().kind,
+            Kind::Answer
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn grammatical_scope_is_independent_of_quantity_order_and_spelling() {
+    let (r, p) = resources();
+    for (line, value) in [
+        ("I placed 7 pins in each of 12 boxes. How many pins?", 84),
+        ("I packed 12 boxes with 7 pins each. How many pins?", 84),
+        (
+            "We placed 3 pins in each of the 8 boxes. How many pins did we place?",
+            24,
+        ),
+        (
+            "I packed six trays with nine cakes on each tray. How many cakes did I pack?",
+            54,
+        ),
+        (
+            "I loaded 7 carts with 5 sacks apiece. How many sacks altogether?",
+            35,
+        ),
+    ] {
+        let reply = Session::new(&r, &p).reply(line).unwrap();
+        assert_eq!(reply.kind, Kind::Answer, "{line}");
+        assert_eq!(reply.placement.unwrap().application.unwrap().value, value);
+    }
+    let mut c = Session::new(&r, &p);
+    assert_eq!(
+        c.reply("I put four apples into each of six baskets.")
+            .unwrap()
+            .kind,
+        Kind::Observe
+    );
+    assert_eq!(
+        c.reply("How many apples did I put?")
+            .unwrap()
+            .placement
+            .unwrap()
+            .application
+            .unwrap()
+            .value,
+        24
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn equal_products_do_not_resolve_which_batch_changes() {
+    let (r, p) = resources();
+    for n in [6, 9] {
+        let mut c = Session::new(&r, &p);
+        assert_eq!(
+            c.reply("I packed 9 trays with 6 tarts on each tray.")
+                .unwrap()
+                .kind,
+            Kind::Observe
+        );
+        c.reply("Can you remember that?").unwrap();
+        let ask = c
+            .reply("I packed 6 trays with 9 tarts on each tray. How many tarts altogether?")
+            .unwrap();
+        assert_eq!(ask.kind, Kind::Clarify);
+        let branches = ask.batches.unwrap();
+        assert_eq!([branches[0].groups.1, branches[1].groups.1], [9, 6]);
+        let result = c.reply(&format!("{n} trays")).unwrap();
+        assert_eq!(result.selected_by.unwrap().turn, 3);
+        let d = result.placement.unwrap();
+        assert_eq!(d.groups.1, n);
+        assert_eq!(d.application.unwrap().value, 54);
+        let next = c
+            .reply("I packed 5 tarts on every tray instead. How many tarts?")
+            .unwrap();
+        assert_eq!(next.placement.unwrap().application.unwrap().value, 5 * n);
+    }
 }

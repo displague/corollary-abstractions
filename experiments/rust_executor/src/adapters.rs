@@ -54,6 +54,20 @@ impl Opening {
         if amounts.len() < 2 {
             return None;
         }
+        // The old specialist has no representation of who performed a
+        // placement or which objects were moved. Do not bypass a failed
+        // action check by handing it the very same distributive product.
+        use crate::predicates::{DISTRIBUTIVE, FILLING, INDIVIDUAL, PLACEMENT};
+        if indices[0]
+            .checked_sub(1)
+            .is_some_and(|i| lex.sense(&tokens[i], &[FILLING, PLACEMENT]).is_some())
+            && tokens.iter().any(|t| {
+                lex.lexical(&t.key, DISTRIBUTIVE).is_some()
+                    || lex.lexical(&t.key, INDIVIDUAL).is_some()
+            })
+        {
+            return None;
+        }
         // A question mark alone says nothing about what the user wants
         // counted. Preserve requests without terminal punctuation.
         let mut questions = tokens.windows(3).enumerate().filter(|(_, w)| {

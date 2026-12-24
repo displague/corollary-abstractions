@@ -88,7 +88,7 @@ impl Upos {
         })
     }
 
-    fn closed_class(self) -> bool {
+    pub(crate) fn closed_class(self) -> bool {
         matches!(
             self,
             Self::Adp | Self::Aux | Self::Cconj | Self::Det | Self::Part | Self::Pron | Self::Sconj

@@ -36,6 +36,16 @@ const CONTAIN: &[u32] = &[2635616, 2706727, 2707070];
 const PRODUCE: &[u32] = &[1624592, 1632192, 1756303, 1756692, 2332196, 2344167];
 // Causative completion ("make full"), distinct from consuming a quantity.
 const COMPLETE: &[u32] = &[453467];
+// OEWN 2025. Packing, loading, putting, filling or storing objects.
+// A possible placement sense is never sufficient to attach an amount.
+pub(crate) const FILLING: &[u32] = &[1485079, 1492646, 453467];
+pub(crate) const PLACEMENT: &[u32] = &[1496967, 2287351];
+// Substitution and explicit contrast. Regret alone does not amend a rate.
+pub(crate) const SUBSTITUTE: &[&str] = &["00099264-r", "06440207-n"];
+// Cardinal distribution over individuals (OEWN 2025 adverb).
+pub(crate) const INDIVIDUAL: &[&str] = &["00241635-r"];
+pub(crate) const REGRET: &[&str] = &["01153978-a"];
+pub(crate) const TOTAL: &[&str] = &["00064168-r"];
 // Quantify individual members, distinct from the collective senses.
 pub(crate) const DISTRIBUTIVE: &[&str] = &["02277394-s", "02277553-s", "02277945-s"];
 pub(crate) const VALUE: &[&str] = &["02511965-s"];
@@ -96,8 +106,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 2_827_320;
-        const PIN: u64 = 0x91f5aefc043b3765;
+        const BYTES: u64 = 2_926_777;
+        const PIN: u64 = 0xc8fc942f9ef11c66;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -134,6 +144,10 @@ impl Predicates {
                     VALUE,
                     QUANTITY,
                     DISTRIBUTIVE,
+                    SUBSTITUTE,
+                    INDIVIDUAL,
+                    REGRET,
+                    TOTAL,
                 ]
                 .into_iter()
                 .flatten()
@@ -170,6 +184,8 @@ impl Predicates {
                     REQUIRE,
                     PRODUCE,
                     COMPLETE,
+                    PLACEMENT,
+                    FILLING,
                     EQUAL,
                     DENOTE,
                     TRADE,

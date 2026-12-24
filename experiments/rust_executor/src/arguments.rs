@@ -2,11 +2,17 @@
 //! from the external training split.
 use std::collections::BTreeMap;
 #[derive(Default)]
-pub(crate) struct Usage(BTreeMap<String, BTreeMap<Role, usize>>);
+pub(crate) struct Usage(
+    BTreeMap<String, BTreeMap<Role, usize>>,
+    // A verb can have several roots. Keep the attested inflections and
+    // their first source addresses rather than folding known ambiguity.
+    BTreeMap<String, BTreeMap<(String, bool), usize>>,
+);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Role {
+pub(crate) enum Role {
     Cardinal,
     Speaker,
+    Group,
     Listener,
     Referent,
     PossessiveFirst,
@@ -15,6 +21,10 @@ enum Role {
     Passive,
     Modal,
     PassiveVerb,
+    Demonstrative,
+    Copula,
+    PastAux,
+    PresentAux,
     Infinitive,
     InfinitiveMarker,
     Present,
@@ -26,6 +36,13 @@ impl Usage {
         if has("Typo=Yes") || has("Polarity=Neg") {
             return;
         }
+        if f[3] == "VERB" && matches!(f[4], "VBD" | "VBN" | "VBP" | "VBZ") {
+            self.1
+                .entry(f[1].to_lowercase())
+                .or_default()
+                .entry((f[2].to_lowercase(), matches!(f[4], "VBD" | "VBN")))
+                .or_insert(line);
+        }
         let mut add = |role| {
             self.0
                 .entry(f[1].to_lowercase())
@@ -33,12 +50,25 @@ impl Usage {
                 .entry(role)
                 .or_insert(line);
         };
+        if f[3] == "AUX" && f[7] == "aux" && f[2] == "do" && has("VerbForm=Fin") {
+            if has("Tense=Past") {
+                add(Role::PastAux)
+            }
+            if has("Tense=Pres") {
+                add(Role::PresentAux)
+            }
+        }
         match (f[3], f[7]) {
             ("PART", "mark") if f[4] == "TO" => add(Role::InfinitiveMarker),
             ("NUM", "nummod") if has("NumType=Card") => add(Role::Cardinal),
+            ("PRON", "nsubj") if has("PronType=Dem") => add(Role::Demonstrative),
+            ("AUX", "cop") if has("VerbForm=Fin") => add(Role::Copula),
             ("PRON", "nsubj") if has("Case=Nom") => {
                 if has("Person=1") && has("Number=Sing") {
                     add(Role::Speaker);
+                }
+                if has("Person=1") && has("Number=Plur") {
+                    add(Role::Group);
                 }
                 if has("Person=2") {
                     add(Role::Listener);
@@ -70,7 +100,10 @@ impl Usage {
             _ => {}
         }
     }
-    fn line(&self, word: &str, role: Role) -> Option<usize> {
+    pub(crate) fn verb(&self, form: &str, root: &str, past: bool) -> Option<usize> {
+        self.1.get(form)?.get(&(root.to_owned(), past)).copied()
+    }
+    pub(crate) fn line(&self, word: &str, role: Role) -> Option<usize> {
         self.0.get(word)?.get(&role).copied()
     }
 }
@@ -1166,7 +1199,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = std::fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v4.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
         let turns = [
             "I am making 48 bags. It requires 3 buttons for every 6 bags. How many buttons do I need?",
         ];

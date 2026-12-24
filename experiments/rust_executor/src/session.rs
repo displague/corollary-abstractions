@@ -4,6 +4,7 @@ pub use crate::arguments::{Estimate, ObjectArc, Quantity, Unbound};
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
+pub use crate::distributed::Distribution;
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
 pub use crate::singular::Singular;
@@ -286,6 +287,8 @@ pub struct Reply {
     pub numerals: Vec<(Span, u64, u32)>,
     pub terms: Option<Terms>,
     pub distribution: Option<Singular>,
+    pub placement: Option<Distribution>,
+    pub batches: Option<Box<[Distribution; 2]>>,
     pub competing_reports: Option<Competing>,
     pub estimate: Option<Estimate>,
     pub unbound: Option<Unbound>,
@@ -304,6 +307,8 @@ impl Reply {
             numerals: vec![],
             terms: None,
             distribution: None,
+            placement: None,
+            batches: None,
             competing_reports: None,
             estimate: None,
             unbound: None,
@@ -473,6 +478,15 @@ impl Reply {
             branches.join(","),
             numerals
                 + &self
+                    .placement
+                    .as_ref()
+                    .map_or_else(String::new, |d| format!(r#","placement":{}"#, d.json(span)))
+                + &self.batches.as_ref().map_or_else(String::new, |b| format!(
+                    r#","batches":[{},{}]"#,
+                    b[0].json(span),
+                    b[1].json(span)
+                ))
+                + &self
                     .unbound
                     .as_ref()
                     .map_or_else(String::new, |s| s.json(span))
@@ -552,6 +566,7 @@ pub struct Session<'a> {
     scenario: Option<(usize, usize)>,
     pending: Option<Dispute>,
     waiting: Option<Offer>,
+    events: crate::distributed::Events,
     context: crate::arguments::Context,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
@@ -569,6 +584,7 @@ impl<'a> Session<'a> {
             scenario: None,
             pending: None,
             waiting: None,
+            events: Default::default(),
             context: Default::default(),
             selections: Vec::new(),
             choices: Vec::new(),
@@ -634,6 +650,21 @@ impl<'a> Session<'a> {
             reply.competing_reports = Some(reports);
         }
         if reply.kind == Kind::Defer
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && let Some(result) = self.events.step(
+                &self.turns.iter().map(String::as_str).collect::<Vec<_>>(),
+                self.resources,
+                self.lexicon,
+                2,
+            )
+        {
+            reply = result;
+        } else {
+            self.events.interrupt();
+        }
+        if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
         {
@@ -667,6 +698,7 @@ impl<'a> Session<'a> {
             });
         }
         self.context.fingerprint(&mut state);
+        self.events.fingerprint(&mut state);
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
         }
