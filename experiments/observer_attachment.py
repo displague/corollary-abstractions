@@ -176,6 +176,21 @@ class AttachmentScorer(nn.Module):
         return self.net(torch.cat([scalars, e], dim=-1)).squeeze(-1)
 
 
+def _anonymize_ewt_tokens(rows) -> list[str]:
+    """Map EWT tokens the same way as inference: PROPN -> SLOT_*, NUM/digits -> NUM."""
+    tokens = []
+    slot_idx = 0
+    for form, upos, _, _ in rows:
+        if upos == "PROPN":
+            tokens.append(people_fit.SLOTS[slot_idx % len(people_fit.SLOTS)])
+            slot_idx += 1
+        elif upos == "NUM" or form.isdigit():
+            tokens.append(NUM)
+        else:
+            tokens.append(form)
+    return tokens
+
+
 def build_ewt_examples(split: str, max_sentences: int | None = None):
     """Extract (scalars, ctx_ids, label) pairs from pinned EWT dependencies."""
     rng = random.Random(17 if split == "train" else 29)
@@ -184,9 +199,10 @@ def build_ewt_examples(split: str, max_sentences: int | None = None):
     for rows in _conllu_sentences(split):
         if max_sentences is not None and sent_count >= max_sentences:
             break
-        tokens = [r[0] for r in rows]
-        if len(tokens) > 96 or any(not t.isascii() for t in tokens):
+        raw_tokens = [r[0] for r in rows]
+        if len(raw_tokens) > 96 or any(not t.isascii() for t in raw_tokens):
             continue
+        tokens = _anonymize_ewt_tokens(rows)
         ent_pos = {i for i, (_, upos, _, _) in enumerate(rows) if upos == "PROPN"}
         if not ent_pos:
             continue
@@ -368,9 +384,10 @@ def calibrate_ewt_dev_margin(model: AttachmentScorer, target_precision: float = 
     model.eval()
     with torch.inference_mode():
         for rows in _conllu_sentences("dev"):
-            tokens = [r[0] for r in rows]
-            if len(tokens) > 96 or any(not t.isascii() for t in tokens):
+            raw_tokens = [r[0] for r in rows]
+            if len(raw_tokens) > 96 or any(not t.isascii() for t in raw_tokens):
                 continue
+            tokens = _anonymize_ewt_tokens(rows)
             ent_pos = sorted(i for i, (_, upos, _, _) in enumerate(rows) if upos == "PROPN")
             if len(ent_pos) < 2:
                 continue

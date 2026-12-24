@@ -35,6 +35,13 @@ class ObserverAttachmentTests(unittest.TestCase):
         self.assertGreater(s_obs[10], s_rec[10])  # comps
         self.assertGreater(s_obs[14], s_rec[14])  # intervening_ent
 
+    def test_every_inference_feature_nonzero_in_training(self):
+        xs, xc, _ = self.mod.build_ewt_examples("train", max_sentences=1500)
+        for col in range(self.mod.SCALAR_DIM):
+            self.assertGreater(int((xs[:, col] != 0).sum().item()), 0, f"scalar feature {col} is all zero in train")
+        self.assertGreater(int((xc == self.mod._hash_idx("SHAPE:SLOT")).sum().item()), 0)
+        self.assertGreater(int((xc == self.mod._hash_idx("SHAPE:NUM")).sum().item()), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
