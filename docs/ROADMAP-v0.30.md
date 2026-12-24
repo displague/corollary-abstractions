@@ -497,6 +497,8 @@ gains 5 of 117 and lets a wrong answer through, so it is not installed.
 
 [Matching a question to held amounts by elimination](adr/0219-questions-by-elimination.md)
 is installed: 40 of 117 on opened sets (was 30), and 3 of 35 from a new
-author (was 1), none wrong. Older readers fail as choosers too. Next,
-keep amounts when a later turn is not understood: that lost 17 of
-the 32 unanswered numbers.
+author (was 1), none wrong. Older readers fail as choosers too.
+
+[Keeping amounts through unread questions](adr/0220-remember-through-questions.md)
+gains 0 of 152, so it is not installed. The limit is reading free
+questions, not memory. It exposed 3 wrong answers, now fixed.

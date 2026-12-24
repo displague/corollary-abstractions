@@ -20,6 +20,7 @@ use crate::{
 use std::collections::{BTreeMap, BTreeSet};
 
 mod elimination;
+mod recall;
 
 const MAX_CLAIMS: usize = 8;
 
@@ -69,6 +70,9 @@ pub struct Tally {
     pub checked: usize,
     /// Words of the question that ruled claims in or out.
     pub decided: Vec<(Span, Vec<usize>)>,
+    /// An unanswered question mentioned an event nobody reported. Only
+    /// reported events can be asked about from then on.
+    pub doubt: bool,
 }
 
 struct Reader<'a> {
@@ -1435,6 +1439,12 @@ impl Tally {
                 q.total = Some(h.span);
             }
         }
+        if self.doubt
+            && (q.total.is_some()
+                || !matches!(&q.ask, Ask::Event(_, v, _) if reader.lex.possession(v).is_none()))
+        {
+            return None;
+        }
         let q = &q;
         let current = matches!(q.ask, Ask::State)
             || matches!(&q.ask, Ask::Event(_, v, _) if reader.lex.possession(v).is_some());
@@ -1815,7 +1825,10 @@ impl Tally {
                 Some(Some(reply)) => Some(reply),
                 // Not a known form. Let each word rule claims out.
                 _ if let Some(reply) = tally.choose(&reader, &words, turns) => Some(reply),
-                Some(None) => None,
+                Some(None) => {
+                    tally.doubt |= reader.unsettles(&words, &tally.claims);
+                    None
+                }
                 // An unread question may report another change.
                 None if words.iter().enumerate().any(|(i, t)| {
                     // "The three days" refers back.
@@ -1830,7 +1843,10 @@ impl Tally {
                 {
                     return (None, None);
                 }
-                None => None,
+                None => {
+                    tally.doubt |= reader.unsettles(&words, &tally.claims);
+                    None
+                }
             },
             None => Some(Reply::new(
                 Kind::Observe,

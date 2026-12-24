@@ -6638,3 +6638,9 @@ cannot read the question.
 answers some of those by elimination. A new author's set shows a larger
 loss: 17 of 32 unanswered numbers had been read and then dropped by a
 later turn that was not understood.
+
+**Measured, 2026-12-24.** [ADR 0220](adr/0220-remember-through-questions.md)
+kept amounts through unread questions: 0 more right of 152, and only 2
+if every unread question is ignored. Not installed. The questions
+themselves are what cannot be read. Three wrong answers it found, after
+"how many did I eat?", are fixed.

@@ -41,7 +41,7 @@ impl Reader<'_> {
         self.lex.lexical(&ts[at + 1].key, MANY).map(|_| at)
     }
 
-    fn referent(&self, t: &Token) -> bool {
+    pub(super) fn referent(&self, t: &Token) -> bool {
         self.r.cues.nominal_uses.demonstratives.contains_key(&t.key)
             || matches!(t.key.as_str(), "it" | "they" | "them")
     }
@@ -496,6 +496,18 @@ impl Tally {
             .filter(|i| read.decisions.iter().all(|d| d.kept.contains(i)))
             .collect();
         let first = *kept.first()?;
+        if self.doubt
+            && (read.total
+                || read.current
+                || read.past
+                || !read.decisions.iter().any(|d| {
+                    words
+                        .iter()
+                        .any(|t| t.span == d.span && reader.class(t) == Some(Upos::Verb))
+                }))
+        {
+            return None;
+        }
         // An event after a state may have changed it.
         let changed = self
             .claims

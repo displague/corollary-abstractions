@@ -1,0 +1,274 @@
+--- a/experiments/rust_executor/src/tally.rs
++++ b/experiments/rust_executor/src/tally.rs
+@@ -20,6 +20,9 @@
+ use std::collections::{BTreeMap, BTreeSet};
+ 
+ mod elimination;
++mod recall;
++
++fn level() -> u8 { std::env::var("KEEP_LEVEL").ok().and_then(|x| x.parse().ok()).unwrap_or(0) }
+ 
+ const MAX_CLAIMS: usize = 8;
+ 
+@@ -69,6 +72,8 @@
+     pub checked: usize,
+     /// Words of the question that ruled claims in or out.
+     pub decided: Vec<(Span, Vec<usize>)>,
++    /// A question mentioned an event that nobody reported.
++    pub doubt: bool,
+ }
+ 
+ struct Reader<'a> {
+@@ -1435,6 +1440,12 @@
+                 q.total = Some(h.span);
+             }
+         }
++        // Only the reported event itself is beyond doubt.
++        if self.doubt
++            && !matches!(&q.ask, Ask::Event(_, v, _) if reader.lex.possession(v).is_none() && q.total.is_none())
++        {
++            return None;
++        }
+         let q = &q;
+         let current = matches!(q.ask, Ask::State)
+             || matches!(&q.ask, Ask::Event(_, v, _) if reader.lex.possession(v).is_some());
+@@ -1740,7 +1751,17 @@
+ 
+     /// Read a turn. Returns the claims that remain usable and a reply when
+     /// this reader can give one. The caller decides whether to use it.
+-    pub(crate) fn step(
++    pub(crate) fn step(previous: Option<Self>, turns: &[&str], r: &Resources, lex: &Predicates) -> (Option<Self>, Option<Reply>) {
++        let had = previous.as_ref().map_or(0, |t| t.claims.len());
++        let out = Self::step0(previous, turns, r, lex);
++        if std::env::var("TRACE").is_ok() {
++            let now = out.0.as_ref().map(|t| t.claims.iter().map(|c| c.value.to_string()).collect::<Vec<_>>());
++            eprintln!("T {} had {had} now {now:?}", turns.len() - 1);
++        }
++        out
++    }
++
++    fn step0(
+         previous: Option<Self>,
+         turns: &[&str],
+         r: &Resources,
+@@ -1791,6 +1812,9 @@
+                     r.cues.degrees.contains_key(&w[0].key)
+                         && lex.lexical(&w[1].key, QUANTITY).is_some()
+                 })
++            })
++            || matches!(level(), 1..=3) && sentences.last().is_some_and(|s| {
++                reader.unmarked(s, previous.as_ref().map_or(&[], |t| &t.claims[..]))
+             });
+         let question = if asks { sentences.pop() } else { None };
+         let mut state = previous;
+@@ -1815,6 +1839,30 @@
+                 Some(Some(reply)) => Some(reply),
+                 // Not a known form. Let each word rule claims out.
+                 _ if let Some(reply) = tally.choose(&reader, &words, turns) => Some(reply),
++                known if level() == 4 => {
++                    let effect = reader.effect(&words, &tally.claims);
++                    if known.is_none() && words.iter().enumerate().any(|(i, t)| {
++                        t.digit
++                            && !i
++                                .checked_sub(1)
++                                .is_some_and(|k| r.cues.definite.contains_key(&words[k].key))
++                            || matches!(reader.class(t), Some(Upos::Sconj))
++                            || lex.forms.past(t, r).is_some()
++                            || reader.class(t) == Some(Upos::Verb) && !reader.role(t, Role::Infinitive)
++                    }) {
++                        return (None, None);
++                    }
++                    tally.doubt |= effect != recall::Effect::None;
++                    None
++                }
++                _ if level() > 0 => match (reader.effect(&words, &tally.claims), level()) {
++                    (_, 3) | (recall::Effect::None, _) => None,
++                    (recall::Effect::Doubt, 2) => {
++                        tally.doubt = true;
++                        None
++                    }
++                    _ => return (None, None),
++                },
+                 Some(None) => None,
+                 // An unread question may report another change.
+                 None if words.iter().enumerate().any(|(i, t)| {
+--- a/experiments/rust_executor/src/tally/elimination.rs
++++ b/experiments/rust_executor/src/tally/elimination.rs
+@@ -41,7 +41,7 @@
+         self.lex.lexical(&ts[at + 1].key, MANY).map(|_| at)
+     }
+ 
+-    fn referent(&self, t: &Token) -> bool {
++    pub(super) fn referent(&self, t: &Token) -> bool {
+         self.r.cues.nominal_uses.demonstratives.contains_key(&t.key)
+             || matches!(t.key.as_str(), "it" | "they" | "them")
+     }
+@@ -496,6 +496,18 @@
+             .filter(|i| read.decisions.iter().all(|d| d.kept.contains(i)))
+             .collect();
+         let first = *kept.first()?;
++        if self.doubt
++            && (read.total
++                || read.current
++                || read.past
++                || !read.decisions.iter().any(|d| {
++                    words
++                        .iter()
++                        .any(|t| t.span == d.span && reader.class(t) == Some(Upos::Verb))
++                }))
++        {
++            return None;
++        }
+         // An event after a state may have changed it.
+         let changed = self
+             .claims
+--- a/experiments/rust_executor/src/tally/recall.rs
++++ b/experiments/rust_executor/src/tally/recall.rs
+@@ -0,0 +1,147 @@
++//! What an unread question does to the held claims. Most questions leave
++//! them alone. One that may report a change does not.
++use super::*;
++
++/// Words that open a question about something ("what", "which").
++const OPENS: &[&str] = &["what", "whats", "which", "who", "whos", "how", "hows"];
++/// Another amount may exist beside the held ones.
++const FURTHER: &[&str] = &[
++    "more", "less", "fewer", "another", "other", "others", "else", "extra", "still", "instead",
++];
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(super) enum Effect {
++    None,
++    /// An event that nobody reported may have happened.
++    Doubt,
++    Suspend,
++}
++
++impl Reader<'_> {
++    /// The words after "and", "so", "ok" and similar openings.
++    fn opened<'t>(&self, mut ts: &'t [Token]) -> &'t [Token] {
++        while let [t, rest @ ..] = ts
++            && !rest.is_empty()
++            && !OPENS.contains(&t.key.as_str())
++            && (self.and(t)
++                || matches!(
++                    self.class(t),
++                    Some(Upos::Cconj | Upos::Intj | Upos::Adv)
++                ))
++        {
++            ts = rest;
++        }
++        ts
++    }
++
++    /// A question whose mark was left out: "what did I buy", "did I say",
++    /// or "and the lemons" about something held.
++    pub(super) fn unmarked(&self, ts: &[Token], claims: &[Claim]) -> bool {
++        let words = self.opened(ts);
++        let [first, next, ..] = words else {
++            return false;
++        };
++        let finite = |t: &Token| {
++            self.lex.copula(t).is_some() || self.class(t) == Some(Upos::Aux) || self.contracted(t)
++        };
++        let nominative = |t: &Token| self.class(t) == Some(Upos::Pron) && !self.possessive(t);
++        match first.key.as_str() {
++            // "Whats on the desk", "what about the lemons".
++            "whats" | "whos" | "hows" => return true,
++            "what" | "how" if next.key == "about" => return true,
++            // "Which was nice" goes with the sentence before it.
++            "what" | "how" | "who" if finite(next) => {
++                // "What was in the bowl is gone" is a statement.
++                return words
++                    .iter()
++                    .filter(|t| self.lex.copula(t).is_some())
++                    .count()
++                    < 2;
++            }
++            // "What colour was it", "which shelf did I".
++            "what" | "which" if self.nominal(next) => {
++                return words.windows(2).skip(2).take(2).any(|w| {
++                    self.class(&w[0]) == Some(Upos::Aux) && nominative(&w[1])
++                });
++            }
++            _ => {}
++        }
++        if finite(first) && nominative(next) {
++            return true;
++        }
++        let definite = self.r.cues.definite.contains_key(&first.key);
++        self.and(&ts[0])
++            && definite
++            && ts.len() <= 7
++            && !ts.iter().any(|t| {
++                t.digit || self.verbal(t) || self.class(t).is_none() || nominative(t)
++            })
++            && ts.iter().skip(1).any(|t| {
++                claims.iter().any(|c| {
++                    self.same_item(&c.head_key, t)
++                        || c.modifiers.iter().any(|m| m.key == t.key)
++                        || c.details.iter().any(|d| d.token.key == t.key)
++                })
++            })
++    }
++
++    fn verb_roots(&self, t: &Token) -> Vec<String> {
++        let mut out = vec![t.key.clone()];
++        out.extend(self.lex.forms.root(&t.key).map(String::from));
++        out.extend(self.lex.forms.past(t, self.r).map(|(r, _, _)| r.to_owned()));
++        out.extend(t.key.strip_suffix('s').map(String::from));
++        out
++    }
++
++    /// Asking, counting, being, having, or an event already reported.
++    fn familiar(&self, v: &Token, claims: &[Claim]) -> bool {
++        let own = self.verb_roots(v);
++        self.lex.copula(v).is_some()
++            || self.lex.possession(v).is_some()
++            || self.lex.speech(v).is_some()
++            || self.lex.sense(v, &[ADDING, COUNTING, OPINION]).is_some()
++            || claims.iter().filter_map(|c| c.verb.as_ref()).any(|c| {
++                self.verb_roots(c).iter().any(|r| own.contains(r))
++            })
++    }
++
++    /// Does an unread question leave the claims as they were?
++    pub(super) fn effect(&self, ts: &[Token], claims: &[Claim]) -> Effect {
++        let opening = ts.len() - self.opened(ts).len();
++        let mut out = Effect::None;
++        // "How many fewer on Sunday" compares amounts already held.
++        let compared = |i: usize| {
++            i > 1
++                && self.r.cues.degrees.contains_key(&ts[i - 2].key)
++                && self.lex.lexical(&ts[i - 1].key, QUANTITY).is_some()
++                && (ts[i].key != "more" || ts.iter().any(|t| t.key == "than"))
++        };
++        let mut read = false;
++        for (i, t) in ts.iter().enumerate() {
++            if i == opening && OPENS.contains(&t.key.as_str()) {
++                continue;
++            }
++            // "The three days" refers back.
++            let back = i > 0 && self.r.cues.definite.contains_key(&ts[i - 1].key);
++            if t.digit && !back
++                || matches!(self.class(t), Some(Upos::Sconj)) && !self.referent(t)
++                || self.lex.possible_revision(t)
++                || FURTHER.contains(&t.key.as_str()) && !compared(i)
++            {
++                return Effect::Suspend;
++            }
++            let event = self.class(t) == Some(Upos::Verb)
++                || self.class(t) != Some(Upos::Aux) && self.lex.forms.past(t, self.r).is_some();
++            // "Did I do" repeats the reported event.
++            read |= event || t.key == "do" && ts[..i].iter().any(|t| self.role(t, Role::PastAux));
++            if event && !self.familiar(t, claims) {
++                out = Effect::Doubt;
++            }
++        }
++        // "Did they fall off": the tagger took the verb for a noun.
++        if !read && ts.iter().any(|t| self.role(t, Role::PastAux)) {
++            out = Effect::Doubt;
++        }
++        out
++    }
++}

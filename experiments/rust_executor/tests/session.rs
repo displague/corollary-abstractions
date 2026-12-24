@@ -4313,3 +4313,47 @@ fn questions_choose_a_held_amount_by_elimination() {
         assert_ne!(s.reply(question).unwrap().kind, Kind::Answer, "{question}");
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_question_about_an_unreported_event_puts_later_states_in_doubt() {
+    let (r, lex) = resources();
+    let have = "I have 9 lemons and 4 limes.";
+    let shelf = "There are 9 lemons on the shelf and 4 lemons in the fridge.";
+    for (report, hint, question) in [
+        (
+            have,
+            "How many lemons did I eat?",
+            "How many lemons do I have?",
+        ),
+        (have, "How many lemons did Bo steal?", "And the lemons?"),
+        (shelf, "How many did we use up?", "What do they add up to?"),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        assert_ne!(s.reply(hint).unwrap().kind, Kind::Answer, "{hint}");
+        assert_ne!(s.reply(question).unwrap().kind, Kind::Answer, "{question}");
+    }
+    // What was bought stays bought, and a comparison changes nothing.
+    for (report, hint, question, value) in [
+        (
+            "I bought 9 lemons and 4 limes.",
+            "How many lemons did I eat?",
+            "How many lemons did I buy?",
+            "9",
+        ),
+        (
+            "I swam 14 laps on Friday and 9 on Sunday.",
+            "How many fewer did I do on Sunday?",
+            "And the two days together?",
+            "23",
+        ),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        assert_ne!(s.reply(hint).unwrap().kind, Kind::Answer, "{hint}");
+        let a = s.reply(question).unwrap();
+        assert_eq!(a.kind, Kind::Answer, "{question}");
+        assert!(a.text.contains(value), "{}", a.text);
+    }
+}
