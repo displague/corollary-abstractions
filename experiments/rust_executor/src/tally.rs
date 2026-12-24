@@ -33,6 +33,8 @@ pub struct Claim {
     pub value: u64,
     pub head: Span,
     pub inherited: bool,
+    /// Listed in the same sentence as the claim before it.
+    joined: bool,
     /// How many of the three installed readers link the head to the amount.
     pub votes: usize,
     pub source: Span,
@@ -322,6 +324,13 @@ impl Reader<'_> {
             chunks.push(&sentence[start..]);
         }
         let amounts = |c: &[Token]| c.iter().filter(|t| t.digit).count();
+        // "Sorry, typo, 52 lemons." An unread aside before a later report.
+        if !tally.claims.is_empty()
+            && amounts(chunks[0]) == 0
+            && self.class(&chunks[0][0]) != Some(Upos::Adp)
+        {
+            return None;
+        }
         for (i, c) in chunks.iter().enumerate() {
             let adjunct = self.class(&c[0]) == Some(Upos::Adp);
             if amounts(c) == 0 && (i > 0 || !adjunct && self.mentions_group(c)) {
@@ -377,6 +386,12 @@ impl Reader<'_> {
                         heading.as_ref(),
                     )
                 }?;
+                // "Oops, it has 52" may correct or update any earlier claim.
+                if !tally.claims.is_empty()
+                    && matches!(&claim.subject[..], [t] if self.refers_back(t))
+                {
+                    return None;
+                }
                 let at = claim.amount;
                 let votes = proposals
                     .iter()
@@ -623,6 +638,7 @@ impl Reader<'_> {
             head: head.0,
             head_key: head.1,
             inherited,
+            joined,
             votes: 0,
             source,
             modifiers,
@@ -632,6 +648,23 @@ impl Reader<'_> {
             held,
             details,
         })
+    }
+
+    fn existential(&self, t: &Token) -> bool {
+        self.r
+            .cues
+            .counted_subjects
+            .keys()
+            .any(|(subject, _)| *subject == t.key)
+    }
+
+    fn refers_back(&self, t: &Token) -> bool {
+        self.class(t) == Some(Upos::Pron)
+            && !self.possessive(t)
+            && ![Role::Speaker, Role::Group, Role::Listener]
+                .into_iter()
+                .any(|role| self.role(t, role))
+            && !self.existential(t)
     }
 
     fn subject(&self, ts: &[Token]) -> Vec<Token> {
@@ -942,7 +975,8 @@ impl Reader<'_> {
             || a.details
                 .iter()
                 .any(|x| x.case.is_some() && b.details.iter().any(|y| y.case == x.case));
-        let [x, y] = [a, b].map(|c| keys(c.subject.iter().collect()));
+        let [x, y] =
+            [a, b].map(|c| keys(c.subject.iter().filter(|t| !self.existential(t)).collect()));
         let [m, n] = [a, b].map(|c| keys(c.modifiers.iter().collect()));
         alike && differ(&places[0], &places[1])
             || differ(&x, &y)
@@ -1094,6 +1128,15 @@ impl Tally {
         self.checked = review.evaluations;
         let i = review.accepted?;
         if fits.iter().filter(|x| **x).count() != 1 {
+            return None;
+        }
+        // A later sentence about the item must describe another group.
+        let c = &self.claims[i];
+        if self.claims[i + 1..]
+            .iter()
+            .skip_while(|d| d.joined)
+            .any(|d| d.head_key == c.head_key && !reader.separate(c, d))
+        {
             return None;
         }
         self.selected = vec![i];

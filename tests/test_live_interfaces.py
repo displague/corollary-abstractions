@@ -26,6 +26,13 @@ HISTORIES = {
         ("How many lemons did I steal yesterday?", None),
         ("How many lemons are there altogether?", "comes to 13 lemons"),
     ],
+    "one claim per amount": [
+        ("We've got 9 lemons in the shed door and another 4 on the desk.", None),
+        ("How many are on the desk?", "that's 4 lemons"),
+        ("How many lemons is that altogether?", "comes to 13 lemons"),
+        ("Oops, it has 7 lemons.", None),
+        ("How many are on the desk?", None),
+    ],
     "calculation": [("17 * (4 + 3) - 20", "99")],
 }
 

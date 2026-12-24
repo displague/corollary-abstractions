@@ -6616,3 +6616,9 @@ fresh conversations 32 of 33 reports were refused. The installed
 readers named the item exactly for 13 of 15 amounts that state one,
 but gave every amount all of the places in the message. "Twenty-four"
 is also split into two amounts. "In all" has no accepted evidence.
+
+**Partial, 2026-12-24.** [ADR 0216](adr/0216-claims-per-amount.md)
+gives each amount its own item and place and reads "twenty-four".
+On 30 new conversations 20 of 42 statements were kept and 4 of 37
+numbers answered, none wrong. An omitted "I", lists sharing a place,
+other question forms and categories are still refused.

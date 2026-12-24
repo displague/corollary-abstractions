@@ -483,4 +483,9 @@ Start with [totals](adr/0215-checked-totals.md).
 **Partial.** Totals across sentences and turns are live on qualified
 builds, and an unread question no longer erases earlier reports.
 Zero of 47 fresh numbers. 32 of 33 fresh reports are refused before
-the question arrives. Next, give each amount its own place.
+the question arrives.
+
+[One claim per amount](adr/0216-claims-per-amount.md) keeps 20 of 42
+statements from a new author and answers 4 of 37 numbers, none wrong.
+Next, omitted subjects, shared lists and more question forms, then
+older readers as proposers for what is still refused.

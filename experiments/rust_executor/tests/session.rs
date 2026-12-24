@@ -4065,6 +4065,18 @@ fn each_amount_keeps_its_own_item_place_and_action() {
     assert!(ask(&later, "How many are in the kitchen?").is_some());
     let changed = [shed, "Bo ate some of them."];
     assert!(ask(&changed, "How many are in the shed?").is_none());
+    for update in [
+        "Oops, it has 7 lemons.",
+        "Now it has 7 lemons.",
+        "Sorry, typo, I meant 7 lemons.",
+        "There are 7 lemons in the red box.",
+    ] {
+        let lines = ["The red box has 9 lemons.", update];
+        assert!(
+            ask(&lines, "How many lemons does the red box have?").is_none(),
+            "{update}"
+        );
+    }
 
     for (line, q) in [
         (shed, "How many are in the kitchen?"),
