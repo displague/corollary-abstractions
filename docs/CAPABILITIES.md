@@ -253,3 +253,15 @@ actual counts and overlap. Rust callers can use
 across turns. A placement can now expose optional
 `CountedArguments`. Capacity, shared objects, shortened edits
 and changes of owner remain unreliable.
+
+[Action complements](adr/0206-complement-evidence.md) add
+a conditional reading on the qualified ordinary route.
+“I packed four lunch bags with three sandwiches apiece.
+How many sandwiches did I pack?” now gives 12 if they were
+the contents. Name the bags to withhold the action count or
+the sandwiches to confirm it. Use the full offered name.
+A box with holes or an unknown item still requires a choice.
+No broad handling of food, ownership or transfers. Rebuild
+and qualify the new v7 projection. Rust callers should clone
+`EventAttachment` when needed and inspect `PossibleContents`
+and its optional selection before using the number.

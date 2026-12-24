@@ -415,3 +415,11 @@ itself uncertain. Check a second source of evidence before
 asking the speaker. Test what survives the next transfer,
 correction, owner change and hypothetical. Keep all three
 interfaces in the measurement.
+
+**Partial.** [Conditional contents](adr/0206-complement-evidence.md)
+restore the sandwich answer and allow the speaker to resolve
+either reading. Zero of 45 new numerical questions and six
+required clarifications. Test shared partial representations
+of both premise and request before another lexical extension.
+Keep the evidence of who owns the container, where an object
+is located and whether an action was asserted.

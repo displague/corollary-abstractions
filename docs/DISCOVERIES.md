@@ -3930,3 +3930,13 @@ location and the distributive marker, a cheap control got all
 question even the full noun groups and the question were
 available. What remained unresolved was the relationship
 between packing the bags and packing their contents.
+
+[Conditional contents](adr/0206-complement-evidence.md)
+revealed that even a correct first answer can destroy
+later successes. Removing a blocking question also removed
+the opportunity to identify the intended object. Keeping
+the invitation explicit and optional restored three answers.
+A separate diagnostic found zero of six when only the request
+was simplified, one with a simpler premise, six with both.
+Qualifiers and ownership were lost in some rewrites. The
+missing work is in both sides of the binding.

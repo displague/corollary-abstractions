@@ -556,3 +556,41 @@ were 1.838 / 25.625 for Chat Completions and 2.177 / 25.312
 for Responses. Boot 8.195 s. On the 38 fresh turns, 1.430 /
 25.517 and 1.395 / 23.887, boot 8.860 s. Median fresh
 cold process 709 ms direct and 970 ms for the prompt.
+
+[Action complements](adr/0206-complement-evidence.md) at
+`940cee6` then `0a901ab`. Rust 94 / 33,250 then 94 / 33,369.
+Python 1,406 / 338,700 (+13 lines). Runtime 205 / 65,439,
+research 577 / 87,139, tests 461 / 97,242, other 163 /
+88,880. Exclusive archive zero. Static prompt 152 / 29,030,
+HTTP 63 / 40,824, evaluation 402 / 66,451. Census 3.57 and
+3.97 s. The added Python exports raw frame and taxonomy
+channels in the existing offline ZIP and JSON reader.
+The native session makes all role decisions. Retire this
+builder once native import can reproduce the v7 pin and
+v6 subset and pass clean qualification and rollback. No
+net Python reduction or retirement. All three historical
+profiles retained and transports still Python. 518 of 920
+turns served by Rust at the prompt, 292 numbers, no new
+blind answers. No restoration of the three prior legacy hits.
+
+| Check | First freeze | Repair |
+|---|---:|---:|
+| Incremental release-mode build | 10.69 s | 10.87 s |
+| Ordinary qualification | 1.41 s | 1.37 s |
+| 228 standard Rust tests | 4.98 s | 4.87 s |
+| Pinned session tests | 57 in 2.98 s | 58 in 3.02 s |
+| Additional corpus tests | 11 in 1.31 s | 11 in 1.31 s |
+| 388 native-enabled Python tests in 42 modules | 166.56 s | 163.51 s |
+| Warm replay of 1,456 turns including startup | 40.93 s | 41.13 s |
+
+All six qualifications passed for each. Pinned test times
+exclude compilation. Parallel workloads, no release evidence
+substitution. On the repair comparison, three processes each
+alternated against `bd3d345`, 12 repeats on 560 unchanged
+turns per process. Median bridge time 115.87 → 122.21 ms.
+Setup 774.01 → 807.11 ms. Peak working bytes 69,210,112 →
+73,261,056. On 32 contents answers HTTP p50 / p95 round trips
+in ms were 1.83 / 25.04 for Chat Completions and 1.98 / 19.86
+for Responses. Boot 8.74 s. Median cold prompt process 955 ms
+on contents, 2,771 ms on the entirely deferred eighteenth.
+No speed advantage established.

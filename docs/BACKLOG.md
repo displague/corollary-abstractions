@@ -6538,3 +6538,17 @@ The native adapters still require Python and a local qualification.
   the clarifying answer on real ambiguity and its effect on
   the next turn. Test transfers separately from inventory
   totals. Require fresh live histories and honest costs.
+
+- **PARTIAL — [action complements](adr/0206-complement-evidence.md).**
+  27 blocking questions became conditional replies with an
+  optional choice. Retain the three restored follow-ups,
+  ambiguous senses and physical properties as permanent
+  controls. Test shorter answers without losing the invitation.
+- **OPEN — partial plans across premise and question.**
+  Measure raw candidate recall before the whole-turn filter.
+  Vary possessive determiners, location complements, nested
+  units, passives and perfect aspect independently. Keep the
+  two owner/location possibilities even at equal totals.
+  Compare cheap structure with learned ordering on the same
+  proposals. Do not erase qualifiers or use a rewrite as a
+  premise. Repeat all live paths with fresh conversations.

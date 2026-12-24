@@ -94,6 +94,16 @@ the following edit still works. Compare a cheap structural
 control and a request-only control before crediting a model.
 Carry the lost 18 buttons, 42 passengers and 308 beads forward.
 
+[Conditional contents](adr/0206-complement-evidence.md)
+handled the opened sandwich case but neither new panel.
+Shift from narrow lexical extensions to partial plans
+shared across the premise and request. Ground the quantities,
+owner, location, action and requested referent independently.
+Measure candidate survival before whole-turn rejection.
+Require an explanation for every omitted or disputed modifier.
+Recombine only with source evidence and test the next turn.
+Do not install the diagnostic rewrites.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

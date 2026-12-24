@@ -8455,3 +8455,16 @@ the joint request reader on all six isolated probes. The
 prompt withholds nine incorrect SVAMP products and loses
 one correct one, plus buttons and ferry passengers outside
 the public set. Preserve these failures in the next comparison.
+
+### Can knowing a noun's meaning avoid an interruption?
+
+[First freeze](live_session/contents_live.json) and
+[repaired session](live_session/contents_repair.json) retain
+the results and the separate interventions. The latter gives
+27 additional numerical replies on 920 turns, with the same
+518 delivered by Rust. These gains are conditional and on
+opened cases. Neither fresh panel produced a number or a
+needed clarification. A request-only control would answer
+13 times on the earlier characteristic controls, including
+unsupported actions. The repeated-target control still ties
+the isolated joint request head. See [ADR 0206](../docs/adr/0206-complement-evidence.md).
