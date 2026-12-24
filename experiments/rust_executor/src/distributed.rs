@@ -16,14 +16,17 @@ use crate::{
 
 mod complement;
 mod counted;
+mod links;
 pub use complement::{Contents, ObjectChoice};
 pub use counted::CountedArguments;
+pub use links::{HeadCheck, HeadProposal, Location, PartialPlan, Question, Site};
 
 // A quantity associated with a container need not describe an
 // object of the action. Keep that distinction through follow-ups.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Attachment {
     Direct,
+    Spatial(Site),
     Located(Span),
     Characteristic,
     PossibleContents(Contents),
@@ -79,6 +82,18 @@ fn same(a: Span, b: Span, turns: &[&str]) -> bool {
             .map(str::to_lowercase)
             .eq(y.split_whitespace().map(str::to_lowercase))
     })
+}
+
+fn continuous(tokens: &[Token], turns: &[&str]) -> bool {
+    let (Some(start), Some(end)) = (tokens.first(), tokens.last()) else {
+        return false;
+    };
+    Span {
+        end: end.span.end,
+        ..start.span
+    }
+    .text(turns)
+    .is_some_and(|s| s.chars().all(|c| c.is_alphanumeric() || c.is_whitespace()))
 }
 
 fn extent(tokens: &[Token], turns: &[&str]) -> Option<Span> {
@@ -153,7 +168,14 @@ impl Reader<'_> {
 
     // Consume the complement of the question head. Both auxiliary
     // attachment and actor agreement are required for an action question.
-    fn question(&self, q: &[Token], d: &mut Distribution) -> Option<()> {
+    fn question(
+        &self,
+        q: &[Token],
+        d: &mut Distribution,
+        plan: &mut PartialPlan,
+        budget: usize,
+    ) -> Option<()> {
+        d.clear_reference();
         let [degree, modifier, ..] = q else {
             return None;
         };
@@ -164,17 +186,15 @@ impl Reader<'_> {
             .push((modifier.span, *cues.question_modifiers.get(&modifier.key)?));
         d.senses
             .push((modifier.span, self.lex.lexical(&modifier.key, QUANTITY)?));
-        let width = if d.units[1] == d.items.first { 1 } else { 2 };
-        let words = q.get(2..2 + width)?;
-        let requested = extent(words, self.turns)?;
-        if !same(d.units[1], requested, self.turns) {
+        let [query] = plan.questions.as_slice() else {
             return None;
-        }
+        };
+        let (requested, end, scores, review) =
+            query.resolve(q, d.units[1], self.turns, budget.min(1))?;
+        plan.review = Some(review);
+        let words = q.get(2..end)?;
         d.requested = Some(requested);
-        if self.head != Head::Structural {
-            let keys = q.iter().map(|t| t.key.as_str()).collect::<Vec<_>>();
-            d.scores = Some(cues.reader.scores(&keys, 1 + width));
-        }
+        d.scores = scores;
         let mut nominal = Default::default();
         if terms::nominal(words, self.r, self.lex, &mut nominal).is_none() {
             let scores = d.scores?;
@@ -191,7 +211,7 @@ impl Reader<'_> {
             terms::modifier_supported(words, self.r, self.lex, &mut nominal)?;
         }
         d.items.support = nominal;
-        let rest = &q[2 + width..];
+        let rest = &q[end..];
         let mut tail = rest;
         if let Some((word, before)) = rest.split_last()
             && let Some(id) = self.lex.lexical(&word.key, TOTAL)
@@ -199,8 +219,25 @@ impl Reader<'_> {
             tail = before;
             d.senses.push((word.span, id));
         }
+        let tail = self.restrict(tail, d, plan)?;
         match tail {
             [] => {}
+            [aux, verb]
+                if self.role(aux, Role::PassivePlural).is_some()
+                    && self.role(verb, Role::Participle).is_some()
+                    && same(verb.span, d.predicate.span, self.turns) =>
+            {
+                d.qualify_event(aux.span)?;
+                d.grammar
+                    .push((aux.span, self.role(aux, Role::PassivePlural)?));
+                d.grammar
+                    .push((verb.span, self.role(verb, Role::Participle)?));
+                let action = self.lex.sense(verb, &[FILLING, PLACEMENT])?;
+                if action.synset != d.predicate.synset {
+                    return None;
+                }
+                d.question_action = Some(action);
+            }
             [cop, ex]
                 if cues
                     .counted_subjects
@@ -249,16 +286,27 @@ impl Reader<'_> {
                 d.question_action = Some(action);
             }
             [aux, subject @ .., verb] => {
+                let perfect = self.role(aux, Role::PerfectAux);
                 let (line, past) = self
                     .role(aux, Role::PastAux)
+                    .or(perfect)
                     .map(|n| (n, true))
                     .or_else(|| self.role(aux, Role::PresentAux).map(|n| (n, false)))?;
                 d.grammar.push((aux.span, line));
                 let inflected = d.predicate.span.text(self.turns)?.to_lowercase();
-                d.grammar.push((
-                    d.predicate.span,
-                    self.r.cues.arguments.verb(&inflected, &verb.key, past)?,
-                ));
+                if perfect.is_some() {
+                    d.qualify_event(aux.span)?;
+                    if inflected != verb.key {
+                        return None;
+                    }
+                    d.grammar
+                        .push((verb.span, self.role(verb, Role::Participle)?));
+                } else {
+                    d.grammar.push((
+                        d.predicate.span,
+                        self.r.cues.arguments.verb(&inflected, &verb.key, past)?,
+                    ));
+                }
                 self.actor(subject, Some(d.actor?), &mut d.grammar)?;
                 let action = self.lex.sense(verb, &[FILLING, PLACEMENT])?;
                 if action.synset != d.predicate.synset {
@@ -324,7 +372,12 @@ impl Reader<'_> {
         Some(())
     }
 
-    fn propose(&self, words: &[Token], old: Option<Distribution>) -> Option<Distribution> {
+    fn propose(
+        &self,
+        words: &[Token],
+        old: Option<Distribution>,
+        plan: &PartialPlan,
+    ) -> Option<Distribution> {
         let mut proof = vec![];
         let mut senses = vec![];
         let mut body = words;
@@ -363,10 +416,17 @@ impl Reader<'_> {
         // Identify the two count phrases by their case edges before
         // attributing a predicate or selecting an actor. The short and
         // extended readings remain proposals until Rate::check.
+        // A count whose nominal was not proposed must not disappear.
         let mut counts = body
             .iter()
             .enumerate()
             .filter_map(|(i, t)| t.digit.then_some(i));
+        if body
+            .iter()
+            .any(|t| t.digit && !plan.amounts.iter().any(|n| n.amount == t.span))
+        {
+            return None;
+        }
         let first = counts.next()?;
         let second = counts.next();
         if counts.next().is_some()
@@ -402,6 +462,15 @@ impl Reader<'_> {
                 (Some(first), i, if m + 1 == body.len() { m } else { m - 1 })
             }
             None => (None, first, m - 1),
+        };
+        // A quantified patient can be the grammatical subject.
+        // Require both a finite passive auxiliary and an independently
+        // observed participle. Never invent an agent from the question.
+        let passive = first == 0 && partitive;
+        let item_end = if passive {
+            item_end.checked_sub(2)?
+        } else {
+            item_end
         };
         let (items, item_span) = self.nominal(body, out, item_end, raw)?;
         let item_head = &body[item_end - 1];
@@ -449,8 +518,17 @@ impl Reader<'_> {
                 let anchor = body.get(m + 1)?;
                 proof.push((anchor.span, self.r.cues.partitive(&anchor.key)?));
                 let mut i = m + 2;
-                if let Some(&line) = self.r.cues.definite.get(&body.get(i)?.key) {
-                    proof.push((body[i].span, line));
+                let t = body.get(i)?;
+                if let Some(&line) = self.r.cues.definite.get(&t.key) {
+                    proof.push((t.span, line));
+                    i += 1;
+                } else if let Some(lines) = plan.owner(t) {
+                    proof.extend([(t.span, lines[0]), (groups.2, lines[1])]);
+                    attachment = Attachment::Spatial(Site {
+                        owner: Some(t.span),
+                        aspect: None,
+                        reference: None,
+                    });
                     i += 1;
                 }
                 if Some(i) != set {
@@ -510,16 +588,22 @@ impl Reader<'_> {
         if per_group == 0 {
             return None;
         }
-        let predicate_at = first.checked_sub(1)?;
-        let verb = &body[predicate_at];
-        let (actor, action) = if let [ex, v] = &body[..first]
+        let (actor, action) = if passive {
+            let aux = &body[item_end];
+            let verb = &body[item_end + 1];
+            proof.extend([
+                (aux.span, self.role(aux, Role::PassivePlural)?),
+                (verb.span, self.role(verb, Role::Participle)?),
+            ]);
+            (None, self.lex.sense(verb, &[FILLING, PLACEMENT])?)
+        } else if let [ex, v] = &body[..first]
             && let Some(&[expl, finite, num, subj]) = self
                 .r
                 .cues
                 .counted_subjects
                 .get(&(ex.key.clone(), v.key.clone()))
         {
-            if attachment != Attachment::Direct {
+            if !matches!(attachment, Attachment::Direct | Attachment::Spatial(_)) {
                 return None;
             }
             proof.extend([
@@ -530,17 +614,35 @@ impl Reader<'_> {
             ]);
             (None, self.lex.copula(v)?)
         } else {
+            let predicate_at = first.checked_sub(1)?;
+            let verb = &body[predicate_at];
             let action = self.lex.sense(verb, &[FILLING, PLACEMENT])?;
-            if attachment != Attachment::Direct && !FILLING.contains(&action.synset) {
+            if !matches!(attachment, Attachment::Direct | Attachment::Spatial(_))
+                && !FILLING.contains(&action.synset)
+            {
                 return None;
             }
-            let actor = self.actor(
-                &body[..predicate_at],
-                old.as_ref().and_then(|d| d.actor),
-                &mut proof,
-            )?;
+            let mut subject = &body[..predicate_at];
+            if let Some((aux, before)) = subject.split_last()
+                && let Some(line) = self.role(aux, Role::PerfectAux)
+            {
+                if !continuous(body, self.turns) {
+                    return None;
+                }
+                proof.extend([
+                    (aux.span, line),
+                    (verb.span, self.role(verb, Role::Participle)?),
+                ]);
+                subject = before;
+            }
+            let actor = self.actor(subject, old.as_ref().and_then(|d| d.actor), &mut proof)?;
             (Some(actor), action)
         };
+        if (passive || matches!(attachment, Attachment::Spatial(_)))
+            && !continuous(body, self.turns)
+        {
+            return None;
+        }
         let mut d = if let Some(mut prior) = old {
             if prior.actor.is_some() != actor.is_some()
                 || prior.predicate.synset != action.synset
@@ -553,7 +655,17 @@ impl Reader<'_> {
             // An explicit correction can supply a new direct object and
             // location. Only the number of groups is borrowed.
             prior.location = relation;
-            prior.attachment = attachment;
+            prior.attachment = if let Some(owner) = prior.owner() {
+                // The old group is the sole borrowed premise, including
+                // its original possessor. An edit cannot change the owner.
+                Attachment::Spatial(Site {
+                    owner: Some(owner),
+                    aspect: None,
+                    reference: None,
+                })
+            } else {
+                attachment
+            };
             prior.group = group;
             prior.predicate = action;
             prior.per_group = per_group;
@@ -653,6 +765,16 @@ impl Events {
                 return None;
             }
             let words = tokenize(turn, raw);
+            if let Some(current) = &self.current
+                && current.different_owner(other, turns)
+            {
+                if extent(&words, turns).is_some_and(|t| {
+                    same(t, current.groups.2, turns) || same(t, current.units[1], turns)
+                }) {
+                    return self.ask_owner(current.clone(), other.clone(), turns);
+                }
+                return self.owner_choice(turns, &words, budget);
+            }
             // Naming an object common to both readings cannot select
             // a batch. Nor does it justify discarding those readings.
             if let Some(t) = extent(&words, turns)
@@ -756,6 +878,25 @@ impl Events {
                 Distribution::read(turns, Some(old.clone()), r, lex, budget, head)
             };
             if let Some(reply) = self.current.as_ref().and_then(matches) {
+                let candidate = reply.placement.as_ref()?;
+                if candidate.batch_choice.is_none()
+                    && candidate.owner().is_some()
+                    && let Some(i) = self
+                        .others
+                        .iter()
+                        .position(|d| candidate.different_owner(d, turns))
+                    && let Some(rival) = matches(&self.others[i])
+                {
+                    let second = rival.placement?;
+                    if candidate.replacement != self.current.as_ref()?.replacement
+                        || candidate.requested.is_none()
+                        || second.requested.is_none()
+                    {
+                        return None;
+                    }
+                    self.others.remove(i);
+                    return self.ask_owner(candidate.clone(), second, turns);
+                }
                 self.current = reply.placement.clone();
                 self.paused = false;
                 return Some(reply);
@@ -770,10 +911,24 @@ impl Events {
                     return None;
                 }
                 drop(matching);
-                self.others[i] = self.current.replace(reply.placement.clone()?)?;
+                let mut old = self.current.replace(reply.placement.clone()?)?;
+                if old.different_owner(self.current.as_ref()?, turns) {
+                    old.batch_choice = None;
+                }
+                self.others[i] = old;
                 self.paused = false;
                 return Some(reply);
             }
+        }
+        // A fully recognized question about a different owner cannot
+        // overwrite the batch or erase the user's preceding statement.
+        if active
+            && self.others.is_empty()
+            && let Some(d) = &self.current
+            && let Some(reply) = d.missing_owner(turns, r, lex, budget)
+        {
+            self.paused = false;
+            return Some(reply);
         }
         let mut fresh = Distribution::read(turns, None, r, lex, budget, head)?;
         let mut second = fresh.placement.take()?;
@@ -808,6 +963,34 @@ impl Events {
                 return Some(fresh);
             }
         }
+        // A fresh report may repeat the older of two coexisting
+        // batches. Look up its full scope before treating it as new.
+        if active
+            && second.owner().is_some()
+            && !prior.same_scope(&second, turns)
+            && let Some(i) = self
+                .others
+                .iter()
+                .position(|d| same_item(d) && d.same_scope(&second, turns))
+        {
+            previous = Some(i);
+            prior = self.others[i].clone();
+        }
+        if active
+            && prior.different_owner(&second, turns)
+            && second.requested.is_none()
+            && !self.others.iter().any(same_item)
+        {
+            prior.batch_choice = None;
+            if let Some(i) = previous {
+                self.others[i] = self.current.clone()?;
+            }
+            self.others.push(prior);
+            self.current = Some(second.clone());
+            self.paused = false;
+            fresh.placement = Some(second);
+            return Some(fresh);
+        }
         if !prior.same_scope(&second, turns) {
             return None;
         }
@@ -816,6 +999,12 @@ impl Events {
             // of the object, even when the two totals coincide.
             let compatible = match (&prior.attachment, &second.attachment) {
                 (Attachment::Located(a), Attachment::Located(b)) => same(*a, *b, turns),
+                // same_scope checked the possessor. A later query and
+                // the address of a repeated assertion do not change it.
+                (
+                    Attachment::Spatial(_) | Attachment::Direct,
+                    Attachment::Spatial(_) | Attachment::Direct,
+                ) => true,
                 (Attachment::PossibleContents(a), Attachment::PossibleContents(b)) => {
                     a.selection.is_none() && b.selection.is_none() && same(a.case, b.case, turns)
                 }
@@ -834,6 +1023,15 @@ impl Events {
             fresh.placement = Some(second);
             return Some(fresh);
         }
+        // Never prune a competing owner to accommodate a third rate.
+        if self
+            .current
+            .iter()
+            .chain(&self.others)
+            .any(|d| d.different_owner(&second, turns))
+        {
+            return None;
+        }
         let query = second.requested?;
         let tokens = tokenize(turn, raw);
         let start = tokens
@@ -847,7 +1045,12 @@ impl Events {
             turns,
             head,
         }
-        .question(&tokens[start..], &mut prior)?;
+        .question(
+            &tokens[start..],
+            &mut prior,
+            &mut PartialPlan::extract(&tokens[start..], raw, r, head != Head::Structural),
+            budget,
+        )?;
         prior.answer(turns, budget)?;
         // The conditional answers may agree but their next revisions need
         // not. Do not promote either before asking which source applies.
@@ -920,6 +1123,7 @@ impl Distribution {
         };
         host(self) == host(other)
             && compatible(self.actor, other.actor)
+            && compatible(self.owner(), other.owner())
             && compatible(self.location, other.location)
             && same(self.groups.2, other.groups.2, turns)
             && same(self.predicate.span, other.predicate.span, turns)
@@ -992,7 +1196,39 @@ impl Distribution {
             |s| s == self.units[0],
             |s| same(s, requested, turns),
         )?;
-        let text = if self.arguments.is_some() {
+        let text = if let Attachment::Spatial(Site {
+            reference: Some(place),
+            ..
+        }) = &self.attachment
+        {
+            let location = Span {
+                end: place.name.end,
+                ..place.marker
+            };
+            format!(
+                "If you mean the same event and “{}” still describes those {} {}, that comes to {} {}. I used {} per group.",
+                location.text(turns)?,
+                qty,
+                unit.text(turns)?,
+                answer.value,
+                self.units[1].text(turns)?,
+                self.per_group
+            )
+        } else if matches!(
+            &self.attachment,
+            Attachment::Spatial(Site {
+                aspect: Some(_),
+                ..
+            })
+        ) {
+            format!(
+                "If you mean the event you described and the count still applies, that comes to {} {} across {} {}.",
+                answer.value,
+                self.units[1].text(turns)?,
+                qty,
+                unit.text(turns)?
+            )
+        } else if self.arguments.is_some() {
             format!(
                 "If those are actual counts and nothing is counted twice, that comes to {} {}. I used {} per group across {} {}.",
                 answer.value,
@@ -1090,21 +1326,17 @@ impl Distribution {
                 t.word = false;
             }
         }
-        // Locate the question with independent EWT edges, before any
-        // punctuation split. Require a unique candidate and full coverage.
-        let mut queries = words.windows(2).enumerate().filter(|(_, w)| {
-            r.cues.degrees.contains_key(&w[0].key)
-                && r.cues.question_modifiers.contains_key(&w[1].key)
-        });
-        let at = queries.next().map_or(words.len(), |(i, _)| i);
-        if queries.next().is_some() {
-            return None;
-        }
+        let mut plan = PartialPlan::extract(&words, raw, r, head != Head::Structural);
+        let at = match plan.questions.as_slice() {
+            [] => words.len(),
+            [q] => words.iter().position(|w| w.span == q.degree)?,
+            _ => return None,
+        };
         let (facts, request) = words.split_at(at);
         let mut d = if facts.is_empty() {
             old?
         } else {
-            reader.propose(facts, old)?
+            reader.propose(facts, old, &plan)?
         };
         d.grammar.extend(proof);
         d.numbers.extend(numbers);
@@ -1121,9 +1353,15 @@ impl Distribution {
                 "I'll keep that distribution for your next question.",
             )
         } else {
-            reader.question(request, &mut d)?;
+            reader.question(request, &mut d, &mut plan, budget)?;
+            if matches!(d.attachment, Attachment::Spatial(_)) && !continuous(request, turns) {
+                return None;
+            }
             d.answer(turns, budget)?
         };
+        if matches!(d.attachment, Attachment::Spatial(_)) {
+            reply.partial = Some(plan);
+        }
         reply.placement = Some(d);
         Some(reply)
     }
@@ -1149,6 +1387,7 @@ impl Distribution {
             .join(",");
         let attachment = match self.attachment {
             Attachment::Direct => r#"{"role":"direct"}"#.to_owned(),
+            Attachment::Spatial(ref site) => site.json(s),
             Attachment::PossibleContents(ref evidence) => evidence.json(s),
             Attachment::Characteristic => r#"{"role":"characteristic"}"#.to_owned(),
             Attachment::Located(at) => format!(r#"{{"role":"located","by":{}}}"#, s(at)),

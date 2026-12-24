@@ -1,0 +1,87 @@
+[
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I put 4 clips in each of your 3 boxes.",
+    "How many clips are in the boxes?",
+    "boxes",
+    "my boxes",
+    "I put 5 clips in each box instead. How many clips?",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I put 4 clips in each of your 3 boxes.",
+    "How many clips are in the boxes?",
+    "boxes",
+    "your boxes",
+    "I put 5 clips in each box instead. How many clips?",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 4 clips in each of your 3 boxes.",
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are in the boxes?",
+    "boxes",
+    "my boxes",
+    "I put 5 clips in each box instead. How many clips?",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 4 clips in each of your 3 boxes.",
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are in the boxes?",
+    "boxes",
+    "your boxes",
+    "I put 5 clips in each box instead. How many clips?",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I put 4 clips in each of your 3 boxes.",
+    "I put 4 clips in each of your 3 boxes.",
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are in your boxes?",
+    "How many clips are in my boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I put 3 clips in each of your 9 boxes.",
+    "How many clips are in the boxes?",
+    "your boxes",
+    "How many clips are in my boxes?",
+    "How many clips are in your boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I put 4 clips in each of your 3 boxes.",
+    "How many clips are in the boxes?",
+    "forget it",
+    "my boxes"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are on my boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips did you put in my boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "How many clips are put in my boxes?"
+  ],
+  [
+    "I put 3 clips in each of my 4 boxes.",
+    "I took all the clips away.",
+    "How many clips are in my boxes?"
+  ]
+]

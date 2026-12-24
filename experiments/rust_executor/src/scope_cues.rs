@@ -51,6 +51,11 @@ pub struct Cues {
     coordinate: BTreeMap<String, Counts>,
     prices: BTreeMap<String, Counts>,
     places: BTreeMap<String, Counts>,
+    goals: BTreeMap<String, Counts>,
+    loci: BTreeMap<String, Counts>,
+    // Possessive modifier and the nominal it modifies. Grammatical
+    // person is evidence for a reference, never for an action.
+    pub(crate) personal: BTreeMap<String, [usize; 2]>,
     adjectival: BTreeMap<String, Counts>,
     wholes: BTreeMap<String, Counts>,
     manners: BTreeMap<String, Counts>,
@@ -208,8 +213,29 @@ impl Cues {
                     .or_default()
                     .add(sentence, *line, true);
             }
+            if r[7] == "nmod:poss"
+                && r[3] == "PRON"
+                && r[5].contains("Poss=Yes")
+                && (r[5].contains("Person=1") || r[5].contains("Person=2"))
+                && !r[5].contains("Typo=Yes")
+                && let Some((noun, _)) = rows.iter().find(|(_, h)| h[0] == r[6] && h[3] == "NOUN")
+                && line < noun
+            {
+                self.personal.entry(word()).or_insert([*line, *noun]);
+            }
             if r[3] == "ADP" && r[7] == "case" {
                 for attr in r[9].split('|') {
+                    if matches!(attr, "Supersense=p.Locus" | "Supersense=p.Goal") {
+                        let channel = if attr == "Supersense=p.Locus" {
+                            &mut self.loci
+                        } else {
+                            &mut self.goals
+                        };
+                        channel
+                            .entry(word())
+                            .or_default()
+                            .add(sentence, *line, true);
+                    }
                     let map = match attr {
                         "Supersense=p.Locus" | "Supersense=p.Goal" => &mut self.places,
                         "Supersense=p.Whole" => &mut self.wholes,
@@ -503,6 +529,12 @@ impl Cues {
     }
     pub(crate) fn location(&self, word: &str) -> Option<[usize; 2]> {
         Self::pair(&self.places, word)
+    }
+    pub(crate) fn locus(&self, word: &str) -> Option<[usize; 2]> {
+        Self::pair(&self.loci, word)
+    }
+    pub(crate) fn goal(&self, word: &str) -> Option<[usize; 2]> {
+        Self::pair(&self.goals, word)
     }
     pub(crate) fn adjective(&self, word: &str) -> Option<[usize; 2]> {
         Self::pair(&self.adjectival, word)

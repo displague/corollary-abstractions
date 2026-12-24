@@ -5,7 +5,8 @@ pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
-    Attachment as EventAttachment, Contents, CountedArguments, Distribution, ObjectChoice,
+    Attachment as EventAttachment, Contents, CountedArguments, Distribution, HeadCheck,
+    HeadProposal, Location, ObjectChoice, PartialPlan, Question, Site,
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
@@ -290,6 +291,8 @@ pub struct Reply {
     pub terms: Option<Terms>,
     pub distribution: Option<Singular>,
     pub placement: Option<Distribution>,
+    /// Anchored alternatives only. No write authority.
+    pub partial: Option<PartialPlan>,
     pub batches: Option<Box<[Distribution; 2]>>,
     pub competing_reports: Option<Competing>,
     pub estimate: Option<Estimate>,
@@ -310,6 +313,7 @@ impl Reply {
             terms: None,
             distribution: None,
             placement: None,
+            partial: None,
             batches: None,
             competing_reports: None,
             estimate: None,
@@ -479,6 +483,10 @@ impl Reply {
             self.selected_by.map_or("null".into(), span),
             branches.join(","),
             numerals
+                + &self
+                    .partial
+                    .as_ref()
+                    .map_or_else(String::new, |p| p.json(span))
                 + &self
                     .placement
                     .as_ref()
@@ -693,6 +701,18 @@ impl<'a> Session<'a> {
                 }
             }
             self.focus = Some((reply.readings[0].scene.clone(), reply.selected_by));
+        }
+        // Keep unresolved quantity and location evidence inspectable even
+        // when the event could not be executed. No change to session state.
+        if (reply.kind == Kind::Defer
+            || reply.competing_reports.is_some()
+            || reply.unbound.is_some())
+            && reply.partial.is_none()
+            && let Some(plan) = PartialPlan::at(turn, raw, self.resources, self.lexicon)
+            && !plan.locations.is_empty()
+            && (!plan.amounts.is_empty() || !plan.questions.is_empty())
+        {
+            reply.partial = Some(plan);
         }
         // Observable replay checksum only, never used to choose or accept a plan.
         let mut state = format!(

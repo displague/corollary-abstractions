@@ -2739,3 +2739,134 @@ fn optional_selection_after_a_conditional_answer_preserves_its_sources() {
         assert_ne!(bare.kind, Kind::Answer);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_possessor_is_neither_the_actor_nor_an_authorized_fact() {
+    use corollary_executor::v1::session::{EventAttachment, PartialPlan};
+    let (r, p) = resources();
+    let first = "I put two clips into each of my five boxes.";
+    let q = "How many clips are in my boxes?";
+    let turns = [first, first, q];
+    let mut session = Session::new(&r, &p);
+    for t in &turns[..2] {
+        let observed = session.reply(t).unwrap();
+        assert_eq!(observed.kind, Kind::Observe);
+        let plan = observed.partial.unwrap();
+        assert_eq!(plan.amounts.len(), 2);
+        assert_eq!(plan.possessors.len(), 1);
+        assert_eq!(plan.locations.len(), 1);
+    }
+    let answer = session.reply(q).unwrap();
+    assert!(answer.text.starts_with("If "));
+    let d = answer.placement.unwrap();
+    assert_eq!(d.application.unwrap().value, 10);
+    let EventAttachment::Spatial(site) = d.attachment else {
+        panic!()
+    };
+    let owner = site.owner.unwrap();
+    let reference = site.reference.unwrap();
+    assert_eq!(owner.text(&turns), Some("my"));
+    assert_eq!(owner.turn, 1);
+    assert_eq!(reference.owner.unwrap().turn, 2);
+    assert_eq!(reference.name.text(&turns), Some("boxes"));
+    assert_eq!(d.actor.unwrap().text(&turns), Some("I"));
+    let partial = answer.partial.unwrap();
+    let check = partial.review.unwrap();
+    assert_eq!(check.requests, 1);
+    assert_eq!(check.order.len(), partial.questions[0].heads.len());
+    assert_eq!(check.excluded.len() + 1, check.order.len());
+    // Reconsideration must replay exactly the surviving branch.
+    assert_eq!(check.order.len() + 1, check.checked);
+    assert_eq!(check.unit.text(&turns), Some("clips"));
+    let question = "How many clips are on my boxes?";
+    assert_ne!(session.reply(question).unwrap().kind, Kind::Answer);
+    let mut s = Session::new(&r, &p);
+    s.reply("Four coins were placed in each of my 3 tins.")
+        .unwrap();
+    let count = s.reply("How many coins are in my tins?").unwrap();
+    let d = count.placement.unwrap();
+    assert_eq!(d.actor, None);
+    assert_eq!(d.application.unwrap().value, 12);
+    assert_ne!(
+        s.reply("How many coins did I place in the tins?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+    let mut s = Session::new(&r, &p);
+    s.reply("I put 2 clips into each of your 5 boxes.").unwrap();
+    assert_ne!(s.reply(q).unwrap().kind, Kind::Answer);
+    assert_eq!(
+        s.reply("How many clips are in your boxes?")
+            .unwrap()
+            .placement
+            .unwrap()
+            .application
+            .unwrap()
+            .value,
+        10
+    );
+    for raw in [
+        "I did not put 2 clips in each of my 5 boxes. How many clips are in my boxes?",
+        "I might put 2 clips in each of my 5 boxes. How many clips are in my boxes?",
+        "I put 2 clips in each of my 5 boxes. How many clips are in my blue boxes?",
+        "I put 2 clips in each of my 5 boxes. How many clips are in your boxes?",
+        "I put 2 clips in each of 5 boxes. How many clips are in my boxes?",
+        "I put 2 bags of clips in each of my 5 boxes. How many clips are in my boxes?",
+        "I put 2 clips in each of my 5 boxes. How many clips are in my. boxes?",
+    ] {
+        let reply = Session::new(&r, &p).reply(raw).unwrap();
+        assert_ne!(reply.kind, Kind::Answer, "{raw}");
+        let open = PartialPlan::analyze(raw, &r, &p).unwrap();
+        assert_eq!(open.amounts.len(), 2);
+        assert!(
+            open.questions[0]
+                .heads
+                .iter()
+                .any(|w| w.word.text(&[raw]) == Some("clips"))
+        );
+    }
+    let raw = "Zoë did not put 2 clips in each of my 5 boxes. How many clips are in my boxes?";
+    let a = PartialPlan::analyze(raw, &r, &p).unwrap();
+    assert!(a.caution.iter().any(|(s, _)| s.text(&[raw]) == Some("not")));
+    assert_eq!(a.amounts[0].first.text(&[raw]), Some("clips"));
+    assert_eq!(a.possessors[0].0.text(&[raw]), Some("my"));
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn resolve_equal_totals_by_owner_and_revisit_only_the_selected_group() {
+    let (r, p) = resources();
+    for (selection, expected, other) in [
+        ("my boxes", 20, "your boxes"),
+        ("your boxes", 15, "my boxes"),
+    ] {
+        let mut s = Session::new(&r, &p);
+        for msg in [
+            "I put 3 clips in each of my 4 boxes.",
+            "I put 4 clips in each of your 3 boxes.",
+            "I put 4 clips in each of your 3 boxes.",
+            "I put 3 clips in each of my 4 boxes.",
+        ] {
+            assert_eq!(s.reply(msg).unwrap().kind, Kind::Observe);
+        }
+        let ask = s.reply("How many clips are in the boxes?").unwrap();
+        assert_eq!(ask.kind, Kind::Clarify);
+        let pair = ask.batches.unwrap();
+        assert_ne!(pair[0].groups.0.turn, pair[1].groups.0.turn);
+        assert!(pair.iter().all(|d| d.application.is_none()));
+        assert_eq!(s.reply("boxes").unwrap().kind, Kind::Clarify);
+        let chosen = s.reply(selection).unwrap();
+        assert_eq!(chosen.selected_by.unwrap().turn, 6);
+        assert_eq!(chosen.placement.unwrap().application.unwrap().value, 12);
+        let edit = s
+            .reply("I put 5 clips in each box instead. How many clips?")
+            .unwrap();
+        assert_eq!(edit.placement.unwrap().application.unwrap().value, expected);
+        for (who, n) in [(other, 12), (selection, expected)] {
+            let answer = s.reply(&format!("How many clips are in {who}?")).unwrap();
+            assert_eq!(answer.placement.unwrap().application.unwrap().value, n);
+        }
+    }
+}

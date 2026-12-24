@@ -21,6 +21,10 @@ pub(crate) enum Role {
     Passive,
     Modal,
     PassiveVerb,
+    PerfectAux,
+    Participle,
+    PassivePlural,
+    CopularPlural,
     Demonstrative,
     Copula,
     PastAux,
@@ -56,6 +60,31 @@ impl Usage {
             }
             if has("Tense=Pres") {
                 add(Role::PresentAux)
+            }
+        }
+        if f[3] == "VERB" && f[4] == "VBN" && has("VerbForm=Part") {
+            add(Role::Participle);
+        }
+        if f[3] == "AUX"
+            && f[2] == "be"
+            && has("VerbForm=Fin")
+            && has("Tense=Past")
+            && has("Number=Plur")
+            && f[7] == "aux:pass"
+        {
+            add(Role::PassivePlural);
+        }
+        if f[3] == "AUX" && has("VerbForm=Fin") && has("Tense=Pres") {
+            if f[7] == "aux" && f[2] == "have" && f[4] == "VBP" {
+                add(Role::PerfectAux);
+            }
+            if f[2] == "be" && has("Number=Plur") {
+                if f[7] == "aux:pass" {
+                    add(Role::PassivePlural);
+                }
+                if f[7] == "cop" {
+                    add(Role::CopularPlural);
+                }
             }
         }
         match (f[3], f[7]) {
