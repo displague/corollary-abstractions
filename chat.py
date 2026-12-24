@@ -35,8 +35,13 @@ def ordinary(native):
                 other.reply(text)
             else:
                 if "expression" in reply["evidence"]:
-                    other.calculation_interrupt()
-                    other.remember_turn(text.strip(), reply["text"])
+                    # The historical reader is a frozen experiment. Bridge
+                    # turn lifetime and recall without running it on the math.
+                    other.identity.reply("")
+                    other.rates.interrupt()
+                    other.scale.interrupt()
+                    other.problems.interrupt()
+                    other.recent = (other.recent + [(text.strip(), reply["text"])])[-4:]
                 other.basis = ""
             print(reply["text"])
 

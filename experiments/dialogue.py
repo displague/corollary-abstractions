@@ -474,20 +474,14 @@ class Chat:
         self.problems.interrupt()
         return Answer(*result)
 
-    def calculation_interrupt(self):
-        """Expire one-turn confirmations and edits across calculation backends."""
-        self.identity.reply("")
-        self.rates.interrupt()
-        self.scale.interrupt()
-        self.problems.interrupt()
-
-    def remember_turn(self, raw, spoken):
-        self.recent = (self.recent + [(raw, spoken)])[-4:]
-
     def _route(self, raw, key):
         value = self.expression(raw) if self.expression is not None else None
         if value is not None:
-            self.calculation_interrupt()
+            # An intervening calculation expires a one-turn confirmation or edit.
+            self.identity.reply("")
+            self.rates.interrupt()
+            self.scale.interrupt()
+            self.problems.interrupt()
             rule = ("I evaluated parentheses first, then NOT, then AND, then OR."
                     if value in ("True", "False") else
                     "I evaluated parentheses and unary signs first, then products and exact "
@@ -618,7 +612,7 @@ class Chat:
         self.basis = answer.basis
         # A model's tentative interpretation cannot become its own evidence.
         spoken = "" if self.references.last else answer.text.removeprefix("Local · ")
-        self.remember_turn(raw, spoken)
+        self.recent = (self.recent + [(raw, spoken)])[-4:]
         # Diagnostics are display-only. Never feed lexical candidates to later readers.
         trace = self._participant_trace(raw)
         return answer.text + ("\n" + preview if preview else "") + ("\n" + trace if trace else "")
