@@ -1,0 +1,84 @@
+[
+  [
+    "2 teams each have 3 players. How many players are there?",
+    "They all share the same players.",
+    "How many players are there?"
+  ],
+  [
+    "2 buses each hold 40 passengers. How many passengers are there?",
+    "How many passengers are actually on each bus?"
+  ],
+  [
+    "3 boxes in the kitchen each contain 4 apples. How many apples are there?",
+    "Instead 3 boxes each contain 5 apples in the kitchen. How many apples are there?",
+    "How many apples?"
+  ],
+  [
+    "3 boxes each contain 4 apples in the kitchen. How many apples?",
+    "Instead 3 boxes in the kitchen each contain 5 apples. How many apples?"
+  ],
+  [
+    "4 bags in the garage each hold 6 books. How many books?",
+    "Instead 4 bags in the garage each hold 8 books. How many books?",
+    "How many books?"
+  ],
+  [
+    "Each of the 5 boxes has 3 small pictures on the wall. How many small pictures?",
+    "How many pictures?"
+  ],
+  [
+    "Each of 7 trucks on the road carries 8 wooden crates. How many wooden crates?"
+  ],
+  [
+    "Each of 7 trucks carries 8 wooden crates on the road. How many wooden crates?"
+  ],
+  [
+    "Each of 4 boxes contains 3 apples in the shed. How many apples?",
+    "Each of 4 boxes contains 3 apples in the shed. How many apples?"
+  ],
+  [
+    "Each of 3 boxes contains 8 cards inside the cabinet. How many cards?"
+  ],
+  [
+    "Each of 3 boxes contains 8 cards inside the cabinet. How many cabinets?"
+  ],
+  [
+    "Each of 3 boxes contains 8 cards inside the cabinet. How many cards do the boxes contain?"
+  ],
+  [
+    "Each of the 3 boxes contains 8 cards. How many cards?",
+    "Each of 4 boxes contains 6 cards. How many cards?",
+    "four boxes",
+    "Each of 4 boxes contains 7 cards instead. How many cards?"
+  ],
+  [
+    "Each of the 3 boxes contains 8 cards. How many cards?",
+    "Each of 4 boxes contains 6 cards. How many cards?",
+    "three boxes",
+    "Each of 3 boxes contains 7 cards instead. How many cards?"
+  ],
+  [
+    "Each of 6 bins has 7 tags. How many tags?",
+    "Each of 4 trays holds 3 coins. How many coins?",
+    "Each of 6 bins has 5 tags instead. How many tags?",
+    "How many coins?",
+    "How many tags?"
+  ],
+  [
+    "Three students each need four pencils. How many pencils are there?"
+  ],
+  [
+    "Each of 3 bowls can contain 5 pears. How many pears?"
+  ],
+  [
+    "Three cases each contain five games. How many cases are there?"
+  ],
+  [
+    "2 buses each hold 40 passengers. How many drivers?"
+  ],
+  [
+    "Each of 3 boxes holds 5 apples. How many apples?",
+    "Each of 7 boxes holds 9 apples instead. How many apples?",
+    "How many apples?"
+  ]
+]

@@ -1074,18 +1074,24 @@ impl Context {
     }
 }
 
+impl ObjectArc {
+    pub(crate) fn json(&self, s: fn(Span) -> String) -> String {
+        let witness = |w: Witness| format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset);
+        format!(
+            r#"{{"predicate":{},"object":{},"scores_q12":{}}}"#,
+            witness(self.predicate),
+            s(self.object),
+            self.logits
+                .map_or_else(|| "null".into(), |x| format!("{x:?}"))
+        )
+    }
+}
+
 impl Estimate {
     pub(crate) fn json(&self, s: fn(Span) -> String) -> String {
         let opt = |v: Option<Span>| v.map(s).unwrap_or_else(|| "null".to_owned());
         let witness = |w: Witness| format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset);
-        let arc = |a: &ObjectArc| {
-            format!(
-                r#"{{"predicate":{},"object":{},"scores_q12":{}}}"#,
-                witness(a.predicate),
-                s(a.object),
-                a.logits.map_or_else(|| "null".into(), |x| format!("{x:?}"))
-            )
-        };
+        let arc = |a: &ObjectArc| a.json(s);
         let amount = |a: &Quantity| {
             format!(
                 r#"{{"subject":{},"amount":{},"value":{},"unit":{},"arc":{},"lines":{:?},"assumption":{}}}"#,

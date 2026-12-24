@@ -266,6 +266,12 @@ impl Predicates {
             .copied()
             .find(|k| class.contains(k))
     }
+    // Count incidences under an explicit universal. Do not infer
+    // possession from needs, requirements, capacity or production.
+    pub(crate) fn inventory(&self, verb: &Token) -> Option<Witness> {
+        self.sense(verb, &[CONTAIN])
+            .or_else(|| self.possession(verb))
+    }
     pub(crate) fn distributes(&self, verb: &Token) -> Option<Witness> {
         self.sense(verb, &[CONTAIN, REQUIRE, PRODUCE])
             .filter(|w| w.parent.is_none())

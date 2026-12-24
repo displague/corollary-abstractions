@@ -4,7 +4,7 @@ pub use crate::arguments::{Estimate, ObjectArc, Quantity, Unbound};
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
-pub use crate::distributed::{Attachment as EventAttachment, Distribution};
+pub use crate::distributed::{Attachment as EventAttachment, CountedArguments, Distribution};
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
 pub use crate::singular::Singular;
@@ -649,7 +649,13 @@ impl<'a> Session<'a> {
             };
             reply.competing_reports = Some(reports);
         }
-        if reply.kind == Kind::Defer
+        // Keeping a raw report is compatible with binding its arguments.
+        // A generic acknowledgement must not erase a supported event or
+        // interrupt a choice. Protect qualified and hypothetical reports.
+        let retained = reply.kind == Kind::Observe
+            && self.reports.last() == Some(&turn)
+            && reply.cue_line.is_none();
+        if (reply.kind == Kind::Defer || retained)
             && self.pending.is_none()
             && self.waiting.is_none()
             && self.scenario.is_none()

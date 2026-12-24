@@ -14,6 +14,9 @@ use crate::{
     terms::{self, Application, Nominal, Rate},
 };
 
+mod counted;
+pub use counted::CountedArguments;
+
 // A quantity associated with a container need not describe an
 // object of the action. Keep that distinction through follow-ups.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -27,6 +30,7 @@ pub enum Attachment {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Distribution {
+    pub arguments: Option<CountedArguments>,
     pub attachment: Attachment,
     /// Spatial relation independent of which object the action took.
     pub location: Option<Span>,
@@ -200,7 +204,9 @@ impl Reader<'_> {
                     .contains_key(&(ex.key.clone(), cop.key.clone())) =>
             {
                 let [a, b, _, _] = cues.counted_subjects[&(ex.key.clone(), cop.key.clone())];
-                if d.actor.is_none() && !same(d.predicate.span, cop.span, self.turns) {
+                if d.arguments.is_some() {
+                    d.grammar.push((cop.span, self.r.present(cop)?));
+                } else if d.actor.is_none() && !same(d.predicate.span, cop.span, self.turns) {
                     return None;
                 }
                 d.grammar.extend([(ex.span, a), (cop.span, b)]);
@@ -209,6 +215,35 @@ impl Reader<'_> {
                 d.grammar.push((cop.span, self.role(cop, Role::Copula)?));
                 d.grammar
                     .push((pron.span, self.role(pron, Role::Demonstrative)?));
+            }
+            [aux, subject @ .., verb] if d.arguments.is_some() => {
+                let subject = match subject {
+                    [det, rest @ ..] if cues.definite.contains_key(&det.key) => {
+                        d.grammar.push((det.span, cues.definite[&det.key]));
+                        rest
+                    }
+                    _ => subject,
+                };
+                let groups = extent(subject, self.turns)?;
+                if !same(groups, d.groups.2, self.turns) {
+                    return None;
+                }
+                let form = d.predicate.span.text(self.turns)?.to_lowercase();
+                let line = cues.arguments.verb(&form, &verb.key, false).or_else(|| {
+                    if form != verb.key {
+                        return None;
+                    }
+                    Some(cues.frames.transitive(&form, false)?[3])
+                })?;
+                let action = self.lex.inventory(verb)?;
+                if action.synset != d.predicate.synset {
+                    return None;
+                }
+                d.grammar.extend([
+                    (aux.span, self.role(aux, Role::PresentAux)?),
+                    (verb.span, line),
+                ]);
+                d.question_action = Some(action);
             }
             [aux, subject @ .., verb] => {
                 let (line, past) = self
@@ -314,6 +349,13 @@ impl Reader<'_> {
                     &body[..body.len() - 1]
                 };
             }
+        }
+        if let Some(mut d) = self.inventory(body, change, old.as_ref()) {
+            d.senses.extend(senses);
+            return Some(d);
+        }
+        if old.as_ref().is_some_and(|d| d.arguments.is_some()) {
+            return None;
         }
         // Identify the two count phrases by their case edges before
         // attributing a predicate or selecting an actor. The short and
@@ -517,6 +559,7 @@ impl Reader<'_> {
             prior
         } else {
             Distribution {
+                arguments: None,
                 attachment,
                 location: relation,
                 batch_choice: None,
@@ -746,23 +789,7 @@ impl Events {
                 return Some(fresh);
             }
         }
-        let same_actor = match (prior.actor, second.actor) {
-            (None, None) => true,
-            (Some(a), Some(b)) => same(a, b, turns),
-            _ => false,
-        };
-        // Counts on a bag and in a bag can coexist. Neither one
-        // refutes the other or covers an unqualified total.
-        let same_relation = match (prior.location, second.location) {
-            (None, None) => true,
-            (Some(a), Some(b)) => same(a, b, turns),
-            _ => false,
-        };
-        if !same_actor
-            || !same_relation
-            || !same(prior.groups.2, second.groups.2, turns)
-            || !same(prior.predicate.span, second.predicate.span, turns)
-        {
+        if !prior.same_scope(&second, turns) {
             return None;
         }
         if prior.groups.1 == second.groups.1 && prior.per_group == second.per_group {
@@ -841,6 +868,40 @@ impl Events {
 }
 
 impl Distribution {
+    /// Analyze a single independent message with the session's readers.
+    /// Applications are conditional. For history and competing reports
+    /// use Session::reply. No facts or state are supplied or committed.
+    pub fn from_turn(raw: &str, resources: &Resources, predicates: &Predicates) -> Option<Self> {
+        if raw.chars().count() > 600 || raw.chars().any(char::is_control) {
+            return None;
+        }
+        let head = match predicates.policy {
+            Policy::Joint => Head::Joint,
+            Policy::Structural => Head::Structural,
+            _ => return None,
+        };
+        Self::read(&[raw], None, resources, predicates, 2, head)?.placement
+    }
+
+    fn same_scope(&self, other: &Self, turns: &[&str]) -> bool {
+        let compatible = |a, b| match (a, b) {
+            (None, None) => true,
+            (Some(x), Some(y)) => same(x, y, turns),
+            _ => false,
+        };
+        // Counts on a bag and in a bag can coexist. Neither
+        // reading covers the other or an unqualified total.
+        let host = |d: &Self| {
+            d.arguments
+                .as_ref()
+                .map(|a| a.adjunct_host == Some(a.subject))
+        };
+        host(self) == host(other)
+            && compatible(self.actor, other.actor)
+            && compatible(self.location, other.location)
+            && same(self.groups.2, other.groups.2, turns)
+            && same(self.predicate.span, other.predicate.span, turns)
+    }
     fn needs_object(&self) -> bool {
         self.question_action.is_some() && self.attachment == Attachment::Characteristic
     }
@@ -881,6 +942,9 @@ impl Distribution {
             boundary: self.group.amount,
         };
         let requested = self.requested?;
+        if let Some(links) = self.arguments.as_mut() {
+            links.requests = links.verify(turns, self.items.amount, requested, budget.min(1))?;
+        }
         let answer = rate.check(
             budget,
             amount,
@@ -888,7 +952,16 @@ impl Distribution {
             |s| s == self.units[0],
             |s| same(s, requested, turns),
         )?;
-        let text = if let Attachment::Located(location) = self.attachment
+        let text = if self.arguments.is_some() {
+            format!(
+                "If those are actual counts and nothing is counted twice, that comes to {} {}. I used {} per group across {} {}.",
+                answer.value,
+                self.units[1].text(turns)?,
+                self.per_group,
+                qty,
+                unit.text(turns)?
+            )
+        } else if let Attachment::Located(location) = self.attachment
             && self.question_action.is_some()
         {
             format!(
@@ -1026,7 +1099,7 @@ impl Distribution {
             concat!(
                 r#"{{"actor":{},"units":[{},{}],"predicate":{},"action":{},"groups":[{},{},{}],"group":{},"items":{},"per_group":{},"#,
                 r#""requested":{},"question_action":{},"scores":{},"grammar":[{}],"lexical":[{}],"numbers":[{}],"#,
-                r#""attachment":{},"location":{},"batch_choice":{},"replacement":{},"application":{}}}"#
+                r#""attachment":{},"location":{},"batch_choice":{},"replacement":{},"application":{}{}}}"#
             ),
             self.actor.map_or("null".into(), s),
             s(self.units[0]),
@@ -1055,7 +1128,10 @@ impl Distribution {
                     s(amount),
                     verb(action)
                 )),
-            terms::application_json(&self.application, s)
+            terms::application_json(&self.application, s),
+            self.arguments
+                .as_ref()
+                .map_or_else(String::new, |a| a.json(s))
         )
     }
 }

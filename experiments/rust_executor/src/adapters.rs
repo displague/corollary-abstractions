@@ -58,6 +58,19 @@ impl Opening {
         // placement or which objects were moved. Do not bypass a failed
         // action check by handing it the very same distributive product.
         use crate::predicates::{DISTRIBUTIVE, FILLING, INDIVIDUAL, PLACEMENT};
+        // An unresolved group subject may be reported, hypothetical,
+        // or scoped to a different object. The product-only reader
+        // cannot distinguish those readings.
+        if tokens[indices[0] + 1..indices[1]]
+            .iter()
+            .any(|t| lex.inventory(t).is_some())
+            && tokens.iter().any(|t| {
+                lex.lexical(&t.key, DISTRIBUTIVE).is_some()
+                    || lex.lexical(&t.key, INDIVIDUAL).is_some()
+            })
+        {
+            return None;
+        }
         // An explicit locative partitive carries scope that the
         // legacy product cannot check (modality, role and request).
         if tokens.windows(3).any(|triple| {

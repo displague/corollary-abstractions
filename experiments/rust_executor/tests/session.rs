@@ -2385,3 +2385,168 @@ fn preserve_locative_scope_and_ground_a_spoken_batch_choice() {
         20
     );
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn subject_and_object_orders_give_the_same_application() {
+    use corollary_executor::v1::session::Distribution;
+    let (r, p) = resources();
+    for (turn, word) in [
+        (
+            "Each of the three display cabinets holds eight ceramic bowls. How many ceramic bowls are there?",
+            "ceramic bowls",
+        ),
+        (
+            "Three boxes each hold eight books. How many books?",
+            "books",
+        ),
+        ("3 boxes contain 8 books apiece. How many books?", "books"),
+        (
+            "There are eight books in each of three boxes. How many books?",
+            "books",
+        ),
+    ] {
+        let direct = Distribution::from_turn(turn, &r, &p).unwrap();
+        let live = Session::new(&r, &p).reply(turn).unwrap().placement.unwrap();
+        assert_eq!(live, direct);
+        assert_eq!(direct.application.as_ref().unwrap().value, 24);
+        assert_eq!(direct.units[1].text(&[turn]), Some(word));
+        assert!(direct.actor.is_none());
+        if let Some(a) = direct.arguments {
+            assert_eq!(a.subject, direct.groups.2);
+            assert_eq!(a.requests, 1);
+            assert!(
+                a.alternatives
+                    .iter()
+                    .any(|x| x.object == a.object_head && x.logits.is_some())
+            );
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn count_constraints_cannot_authorize_a_different_question_or_an_actual_event() {
+    use corollary_executor::v1::adapters::Client;
+    let (r, p) = resources();
+    for t in [
+        "Three vans carry four boxes altogether. How many boxes?",
+        "Three vans each carry four boxes, except one. How many boxes?",
+        "Three children each need four cookies. How many cookies do they have?",
+        "Each of 3 boxes can hold 4 apples. How many apples are there?",
+        "Each of 3 boxes has 4 apples. How many apples were there?",
+        "I heard that each of 3 boxes has 4 books. How many books?",
+        "Three students each read four shared books. How many different books did they read?",
+        "Three vans each carry four boxes. How many boxes did I carry?",
+        "Three vans each carry four boxes. How many vans are there?",
+        "Three vans each carry four boxes. How many boxes do the trucks carry?",
+        "Each of 3 boxes has 4 apples. How many apples per box?",
+        "Each of 3 boxes hold 4 apples. How many apples?",
+        "Each of 3 boxes has 4 apples and 6 berries. How many apples?",
+        "Each of 3 boxes has 4 apples. How many apples do the boxes need?",
+    ] {
+        let mut client = Client::new(&r, &p);
+        let result = client.turn(t).unwrap();
+        assert_ne!(result.reply().kind, Kind::Answer, "{t}");
+    }
+    // A candidate for a different legacy skill isn't an answer.
+    // Specifically exclude bypass of the failed distributive checks.
+    for t in [
+        "I heard that each of 3 boxes has 4 books. How many books?",
+        "Each of 3 boxes has 4 apples. How many apples per box?",
+        "Three vans each carry four boxes. How many boxes did I carry?",
+    ] {
+        let mut client = Client::new(&r, &p);
+        assert!(client.turn(t).unwrap().opening().is_none(), "{t}");
+    }
+    for t in [
+        "2 teams each have 3 players. How many players are there?",
+        "2 buses each hold 40 passengers. How many passengers are there?",
+    ] {
+        let answer = Session::new(&r, &p).reply(t).unwrap();
+        assert!(answer.text.contains("actual counts") && answer.text.contains("counted twice"));
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn distinguish_the_location_host_and_the_bound_noun() {
+    let (r, p) = resources();
+    for (first, correct, wrong) in [
+        (
+            "3 boxes in the kitchen each contain 4 apples.",
+            "Instead 3 boxes in the kitchen each contain 5 apples. How many apples?",
+            "Instead 3 boxes each contain 5 apples in the kitchen. How many apples?",
+        ),
+        (
+            "3 boxes each contain 4 apples in the kitchen.",
+            "Instead 3 boxes each contain 5 apples in the kitchen. How many apples?",
+            "Instead 3 boxes in the kitchen each contain 5 apples. How many apples?",
+        ),
+    ] {
+        for edit in [wrong, correct] {
+            let mut c = Session::new(&r, &p);
+            let facts = c.reply(first).unwrap().placement.unwrap();
+            let links = facts.arguments.unwrap();
+            assert_eq!(links.requests, 0);
+            assert!(
+                links
+                    .alternatives
+                    .iter()
+                    .any(|a| a.object.text(&[first]) == Some("kitchen"))
+            );
+            assert_eq!(links.object_head.text(&[first]), Some("apples"));
+            let reply = c.reply(edit).unwrap();
+            if edit == correct {
+                let d = reply.placement.unwrap();
+                assert_eq!(d.replacement.unwrap().1, facts.items.amount);
+                assert_eq!(d.application.unwrap().value, 15);
+            } else {
+                assert_ne!(reply.kind, Kind::Answer);
+                assert_ne!(c.reply("How many apples?").unwrap().kind, Kind::Answer);
+            }
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_generic_observation_does_not_preempt_a_competing_count() {
+    let (r, p) = resources();
+    for (n, per) in [(3, 4), (4, 3)] {
+        let mut c = Session::new(&r, &p);
+        let first = c.reply("Each of 3 boxes has 4 books.").unwrap();
+        assert!(first.placement.unwrap().arguments.is_some());
+        let q = c
+            .reply("Each of 4 boxes has 3 books. How many books?")
+            .unwrap();
+        assert_eq!(q.kind, Kind::Clarify);
+        assert!(q.batches.unwrap().iter().all(|d| d.application.is_none()));
+        let d = c.reply(&format!("{n} boxes")).unwrap().placement.unwrap();
+        assert_eq!(d.per_group, per);
+        assert_eq!(d.application.unwrap().value, 12);
+        let edit = c
+            .reply(&format!(
+                "Each of {n} boxes has 7 books instead. How many books?"
+            ))
+            .unwrap()
+            .placement
+            .unwrap();
+        assert_eq!(edit.batch_choice.unwrap().turn, 2);
+        assert_eq!(edit.application.unwrap().value, 7 * n);
+        assert_eq!(
+            c.reply("How many books?")
+                .unwrap()
+                .placement
+                .unwrap()
+                .application
+                .unwrap()
+                .value,
+            7 * n
+        );
+        assert_ne!(
+            c.reply("How many books do I have?").unwrap().kind,
+            Kind::Answer
+        );
+    }
+}
