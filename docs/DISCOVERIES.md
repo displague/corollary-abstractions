@@ -3964,3 +3964,11 @@ cross-author accuracy and raising false proposals. Open answers
 improved, fresh conversations did not. [Shared evaluation](adr/0210-ordinary-expressions.md)
 recovered 500 previously deferred formal answers over HTTP without
 changing any of 1,750 public prompt replies.
+
+
+[Two coordinated groups](adr/0211-anchored-arguments.md) can
+share a learned predicate and site without losing their own noun
+spans. Eight fresh openings produced two complete proposals,
+yet no dialogue reached an answer. A tagged sentence can measure
+attachment. It cannot measure whether the next question's
+referent is identifiable or the report safe to use.

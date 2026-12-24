@@ -8502,3 +8502,12 @@ No complete whole-turn reading on 24 fresh openings. The live
 [0210](../docs/adr/0210-ordinary-expressions.md) formal gain
 is delivery of an established symbolic capability. Public
 language scores did not improve. No LLM comparison win.
+
+
+[0211](../docs/adr/0211-anchored-arguments.md) — 47/48 local
+links, 42/48 full readings. Fixed two-word control gets 41 local.
+New proposals on 2/15 previously denied. On open checks the
+numeric score rose 1 → 24/30 and clarifications 0 → 7/7.
+Structural ties combined there. Blind 0/44 and 0/4 on both.
+The public 1,750 replies and grades held, with additional evidence
+on language deferrals. No demonstrated conversational transfer.

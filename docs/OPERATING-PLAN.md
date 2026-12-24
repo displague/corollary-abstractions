@@ -134,6 +134,14 @@ failed check, compare the same proposals under equal budgets,
 and verify the next turn. Keep the complete-tuple panels and
 public transport regression as controls.
 
+[Anchored arguments](adr/0211-anchored-arguments.md) recover
+separate objects in qualified chat. The new blind panel still
+yielded no answer. Next localize rejection between viable
+source-addressed proposals and the question. Test fronted and
+ambiguous location scope and reference to a previously grounded
+item. Measure independent structural success before making a
+learned check mandatory for other operations.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

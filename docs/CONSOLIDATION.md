@@ -696,3 +696,37 @@ passed. 388 native-enabled Python checks across 42 modules passed
 in 144.62 s after restoring the frozen source. Costs overlap.
 The 31.11 s public regression measures a useful product gate
 independently of the full release gate. No tag or gate credit.
+
+
+[Conditioning on each cardinal](adr/0211-anchored-arguments.md)
+at `e74cb3b`. Git blob census 0.50 s. Rust 105 / 38,724 physical
+lines (+1,158 including 358 generated weights). Every Python blob
+and path matches `0676092`. Runtime 205 / 65,448, research
+577 / 87,252, tests 461 / 97,242, other 163 / 88,880, exclusive
+archive zero. Total 1,406 / 338,822. Static CLI 152 / 29,039,
+HTTP 63 / 40,825 and evaluation 402 / 66,451 unchanged. No Python
+reduction or retirement. Rust training, inference, paired readings
+and clarification use the same core. Python still hosts chat,
+fallback, transport and independent grading.
+
+The 2,376 warm turns took 70.94 s. All 519 previous Rust answers
+and all prompt texts and routes held. 77 deferrals gained partial
+evidence, preserving state. Native 1,477. The ten overlapping cold
+panels cover 194 histories and 647 turns, 248 native prompt and
+399 fallback. Rust and both real HTTP paths agree on all 3,023
+turns including state and evidence. No writes. On the 24 open
+control answers, p50/p95 1.80/15.57 ms Chat Completions and
+2.06/21.53 ms Responses. Median cold process 699 ms direct, 940 ms
+prompt. The 560-turn bridge comparison used three processes per
+build and twelve repeats per process. Median startup 624.49 →
+638.10 ms, batch 120.98 → 125.51 ms, peak working bytes 73,555,968
+→ 73,879,552. Output evidence differs. No measured speed win.
+
+Public regression 35.02 s. Same per-row replies and grades across
+1,750 prompts, 500 formal right in Rust on all four surfaces.
+Zero Rust language answers, fallback 7 correct and 24 incorrect.
+Language evidence digests changed. The 2,054 prompt records and
+318-vote correction digest held. Build 11.72 s. Six qualifications
+13.70 s. 232 standard Rust tests, 72 pinned session in 3.78 s,
+14 pinned library in 1.93 s and 388 native-enabled Python across
+42 modules in 155.48 s passed. Costs overlap. No full gate or tag.

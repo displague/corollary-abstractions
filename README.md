@@ -41,6 +41,22 @@ reasoning on Chat Completions or Responses. HTTP reports a refusal
 where an initial CLI deferral can use an older skill. See the
 [route and support matrix](docs/CAPABILITIES.md#development-since-v0290).
 
+A second example on the qualified build shows how
+[clarification works](docs/adr/0211-anchored-arguments.md).
+
+```text
+reset
+The box contains 4 pins and 2 clips.
+How many are in the box?
+Clips
+How many pins are in the box?
+```
+
+Corollary asks which kind you mean, answers two clips, then
+recalls four pins. This is a development example. The new
+reader still missed every numerical question across 24 fresh
+conversations with more varied wording.
+
 Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask
 how far you could travel in three days. The answer depends on

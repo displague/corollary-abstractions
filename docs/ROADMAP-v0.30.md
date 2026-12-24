@@ -448,3 +448,11 @@ argument links, preserving independent and unresolved evidence.
 Require a new blind comparison including short single nouns,
 coordination, corrections and relative modifiers. Retain prior
 checkpoints, standalone expression parity and public language scores.
+
+
+**Partial.** [Anchored arguments](adr/0211-anchored-arguments.md)
+are live on qualified builds. 47/48 independent local edges,
+23 new open answers and seven needed clarifications. No fresh
+dialogue answers or clarifications. Trace the first failed check
+for shared locations and restricted noun phrases. Keep both
+attachments until independent evidence distinguishes them.

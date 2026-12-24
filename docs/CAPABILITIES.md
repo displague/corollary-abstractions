@@ -294,3 +294,14 @@ adds source-checked present counts and container questions.
 15 new natural hits and three clarifications on open checks.
 0/30 and 0/3 fresh. No reliable multi-object or general reference
 capability. Both fits retained. Only the varied one is active.
+
+
+[Two quantified items](adr/0211-anchored-arguments.md) in a
+shared container or with a shared copular location can reach
+qualified chat, both ordinary HTTP paths and the library. A short
+unit choice can resolve a real ambiguity and retain the other
+quantity. `v1::session::Grounding::anchored` exposes unverified
+alternatives separately. No automatic totals. 23 new development
+answers and 7 clarifications, tied by structure. 0/44 fresh
+numbers and 0/4 clarifications. No default activation of any
+historical experimental composition. No prior contender retired.

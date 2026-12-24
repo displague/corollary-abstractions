@@ -6580,11 +6580,17 @@ The native adapters still require Python and a local qualification.
   Do not reward agreement on unsupported answers or fallback.
 
 
-* [0209](adr/0209-learned-bindings.md) — represent two objects
+* **PARTIAL** [0209](adr/0209-learned-bindings.md) — represent two objects
   under one predicate with separate quantities. Keep uncertainty
   local, align the requested head before deciding which missing
   links matter and show the surviving alternatives. Measure on new
   raw dialogues, with original and varied seeds as fixed controls.
+  [0211](adr/0211-anchored-arguments.md) added live shared predicates,
+  anchors and unit choices. Both earlier panels preserved. Unresolved
+  scope still blocks the new blind conversations. Measure the first
+  failed premise, including fronted locations, nominal restrictions,
+  alternative attachment and omission on the next turn. Retain the
+  exact structural arm. Check if neural vetoes lose warranted answers.
 * [0210](adr/0210-ordinary-expressions.md) — keep public HTTP
   parity. Shadow historical language proposals with independent
   referent, scope and operation checks before considering promotion.
