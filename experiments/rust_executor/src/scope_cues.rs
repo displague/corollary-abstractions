@@ -34,6 +34,8 @@ pub struct Cues {
     present: BTreeMap<String, usize>,
     pub(crate) first_aux: BTreeMap<String, usize>,
     pub(crate) existential: BTreeMap<(String, String), [usize; 2]>,
+    // Overt cardinal on a common-noun pivot in an existential clause.
+    pub(crate) counted_subjects: BTreeMap<(String, String), [usize; 4]>,
     pub(crate) singular_verbs: BTreeMap<String, usize>,
     pub(crate) degree_or_participle: BTreeMap<String, usize>,
     pub(crate) gerunds: BTreeMap<String, usize>,
@@ -47,6 +49,7 @@ pub struct Cues {
     coordinate: BTreeMap<String, Counts>,
     prices: BTreeMap<String, Counts>,
     places: BTreeMap<String, Counts>,
+    adjectival: BTreeMap<String, Counts>,
     wholes: BTreeMap<String, Counts>,
     manners: BTreeMap<String, Counts>,
     pub(crate) degrees: BTreeMap<String, usize>,
@@ -112,6 +115,30 @@ impl Cues {
             }
             if r[7] == "expl"
                 && r[4] == "EX"
+                && let Some((vp, v)) = rows.iter().find(|(_, v)| v[0] == r[6])
+                && v[2] == "be"
+                && v[5].contains("VerbForm=Fin")
+                && v[5].contains("Number=Plur")
+                && !v[5].contains("=Neg")
+                && let Some((np, n)) = rows
+                    .iter()
+                    .find(|(_, n)| n[6] == v[0] && n[7] == "nsubj" && n[3] == "NOUN")
+                && let Some((num, _)) = rows.iter().find(|(_, t)| {
+                    t[6] == n[0]
+                        && t[7] == "nummod"
+                        && t[3] == "NUM"
+                        && t[5].contains("NumType=Card")
+                })
+                && line < vp
+                && vp < num
+                && num < np
+            {
+                self.counted_subjects
+                    .entry((word(), v[1].to_lowercase()))
+                    .or_insert([*line, *vp, *num, *np]);
+            }
+            if r[7] == "expl"
+                && r[4] == "EX"
                 && let Some((predicate, v)) = rows.iter().find(|(_, v)| v[0] == r[6])
                 && v[5].contains("Tense=Pres")
                 && v[5].contains("Number=Plur")
@@ -166,6 +193,16 @@ impl Cues {
                 self.question_modifiers
                     .entry(head[1].to_lowercase())
                     .or_insert(*line);
+            }
+            if r[3] == "ADJ"
+                && r[7] == "amod"
+                && r[5].contains("Degree=Pos")
+                && find(r[6]).is_some_and(|n| n[3] == "NOUN")
+            {
+                self.adjectival
+                    .entry(word())
+                    .or_default()
+                    .add(sentence, *line, true);
             }
             if r[3] == "ADP" && r[7] == "case" {
                 for attr in r[9].split('|') {
@@ -447,8 +484,17 @@ impl Cues {
     pub(crate) fn partitive(&self, word: &str) -> Option<usize> {
         self.wholes.get(word)?.witnessed_usage()
     }
-    pub(crate) fn location(&self, word: &str) -> Option<usize> {
-        self.places.get(word)?.witnessed_usage()
+    // Require distinct sentences for sparse lexical roles in a
+    // separately marked quantity. Preserve both source addresses.
+    fn pair(map: &BTreeMap<String, Counts>, word: &str) -> Option<[usize; 2]> {
+        let mut v = map.get(word)?.examples.values();
+        Some([*v.next()?, *v.next()?])
+    }
+    pub(crate) fn location(&self, word: &str) -> Option<[usize; 2]> {
+        Self::pair(&self.places, word)
+    }
+    pub(crate) fn adjective(&self, word: &str) -> Option<[usize; 2]> {
+        Self::pair(&self.adjectival, word)
     }
     pub(crate) fn characteristic(&self, word: &str) -> Option<usize> {
         self.manners.get(word)?.witnessed_usage()

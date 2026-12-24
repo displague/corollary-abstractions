@@ -115,6 +115,18 @@ pub struct Application {
     pub revisions: usize,
 }
 
+// Two full modifiers can distinguish categories of the same head.
+// An unmodified head does not by itself identify a second category.
+fn distinct_units(a: &[Token], b: &[Token]) -> bool {
+    match (a, b) {
+        ([am, ah], [bm, bh]) => am.key != bm.key || ah.key != bh.key,
+        _ => {
+            a.last().map(|t| &t.key) != b.last().map(|t| &t.key)
+                && a.first().map(|t| &t.key) != b.first().map(|t| &t.key)
+        }
+    }
+}
+
 impl Terms {
     pub(crate) fn propose(
         ts: &[Token],
@@ -189,8 +201,7 @@ impl Terms {
             if let (Some(a), Some(b)) = (
                 nominal(source, r, lex, &mut proposal.input.support),
                 nominal(target, r, lex, &mut proposal.output.support),
-            ) && source.last()?.key != target.last()?.key
-                && source.first()?.key != target.first()?.key
+            ) && distinct_units(source, target)
             {
                 proposal.units = Some([a, b]);
             }
@@ -436,12 +447,16 @@ pub(super) fn modifier_supported(
             return None;
         }
         let tags = r.usage(modifier).tags.map(|x| x.tags());
+        if tags.is_some_and(|ts| ts.contains_key(&Upos::Adv)) {
+            // An alternate adverb reading does not disprove a directly
+            // observed adjective link. Closed-class conflicts still veto.
+            evidence.lines.extend(r.cues.adjective(&modifier.key)?);
+        }
         if tags.is_some_and(|ts| {
             ts.keys().any(|tag| {
                 matches!(
                     tag,
-                    Upos::Adv
-                        | Upos::Aux
+                    Upos::Aux
                         | Upos::Det
                         | Upos::Pron
                         | Upos::Part
@@ -453,7 +468,7 @@ pub(super) fn modifier_supported(
         }) {
             return None;
         }
-        evidence.modifier = lex.noun(&modifier.key);
+        evidence.modifier = lex.modifier_noun(&modifier.key);
         if let Some(w) = tags.and_then(|t| t.get(&Upos::Adj).or_else(|| t.get(&Upos::Noun))) {
             evidence.lines.push(w.first_line);
         } else if evidence.modifier.is_none() || tags.is_some_and(|t| t.contains_key(&Upos::Verb)) {
@@ -524,7 +539,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let corpus = std::fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &corpus).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
         let turns = ["9 ride tickets for every 4 blue stamps.", "12 blue stamps."];
         let proposal = Terms::propose(&tokenize(0, turns[0]), turns[0], &r, &lex).unwrap();
         for budget in [0, 1, 2] {

@@ -1,0 +1,36 @@
+[
+  [
+    "I placed 7 enamel badges in each of 4 bags.",
+    "I placed 5 enamel badges on each of 4 bags. How many enamel badges?",
+    "7 enamel badges"
+  ],
+  [
+    "I placed 7 enamel badges in each of 4 bags.",
+    "I placed 5 enamel badges in each of 4 bags. How many enamel badges?",
+    "four bags",
+    "five enamel badges",
+    "How many enamel badges?"
+  ],
+  [
+    "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?",
+    "I packed 7 glippets on each tray instead. How many glippets did I pack?"
+  ],
+  [
+    "I placed 7 enamel badges in each of 4 bags.",
+    "I placed 7 enamel badges on each of 4 bags. How many enamel badges?",
+    "How many enamel badges?"
+  ],
+  [
+    "There are 7 apples in each of 4 bags.",
+    "There are 5 apples in each of 6 bags. How many apples?",
+    "four bags",
+    "How many apples?"
+  ],
+  [
+    "There are 7 apples in each of 4 bags.",
+    "There are 5 apples in each of 6 bags. How many apples?",
+    "five bags",
+    "six bags",
+    "How many apples?"
+  ]
+]

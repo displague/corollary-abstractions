@@ -11,7 +11,7 @@ fn main() -> Result<(), String> {
     let resources = Resources::from_pinned_conllu(PIN, &text).map_err(|e| format!("{e:?}"))?;
     let projection = std::env::current_exe()
         .map_err(|e| e.to_string())?
-        .with_file_name("ordinary-senses-v5.tsv");
+        .with_file_name("ordinary-senses-v6.tsv");
     let predicates = Predicates::load(&projection)?;
     let mut session = Session::new(&resources, &predicates);
     for line in io::stdin().lines() {

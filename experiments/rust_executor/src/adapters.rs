@@ -58,6 +58,16 @@ impl Opening {
         // placement or which objects were moved. Do not bypass a failed
         // action check by handing it the very same distributive product.
         use crate::predicates::{DISTRIBUTIVE, FILLING, INDIVIDUAL, PLACEMENT};
+        // An explicit locative partitive carries scope that the
+        // legacy product cannot check (modality, role and request).
+        if tokens.windows(3).any(|triple| {
+            r.cues.location(&triple[0].key).is_some()
+                && r.cues.universal.contains_key(&triple[1].key)
+                && lex.lexical(&triple[1].key, DISTRIBUTIVE).is_some()
+                && r.cues.partitive(&triple[2].key).is_some()
+        }) {
+            return None;
+        }
         if indices[0]
             .checked_sub(1)
             .is_some_and(|i| lex.sense(&tokens[i], &[FILLING, PLACEMENT]).is_some())

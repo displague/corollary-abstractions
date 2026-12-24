@@ -1,0 +1,82 @@
+[
+  [
+    "I placed 7 brass pins in each of 12 boxes. How many steel pins?"
+  ],
+  [
+    "I placed 7 pins in each of 12 boxes. How many brass pins?"
+  ],
+  [
+    "I placed 7 brass pins in each of 12 boxes. How many brass?"
+  ],
+  [
+    "I placed 7 pins in each of 12 lunch bags. How many pins did you place?"
+  ],
+  [
+    "I placed 7 brass pins in each of 12 cardboard boxes. How many brass pins?",
+    "I placed 6 steel pins in each cardboard box instead. How many steel pins?"
+  ],
+  [
+    "I placed 7 brass pins in each of 12 cardboard boxes. How many brass pins?",
+    "I placed 6 brass pins in each wooden box instead. How many brass pins?"
+  ],
+  [
+    "There are 5 cups on each of 6 trays. How many cups did I put?"
+  ],
+  [
+    "There are 5 cups on each of 6 trays. How many cups did you put?"
+  ],
+  [
+    "There are no cups on each of 6 trays. How many cups?"
+  ],
+  [
+    "There are 5 cups on none of the 6 trays. How many cups?"
+  ],
+  [
+    "There might be 5 cups on each of the 6 trays. How many cups?"
+  ],
+  [
+    "If there are 5 cups on each of the 6 trays, how many cups did I pack?"
+  ],
+  [
+    "There are 5 cups on each of the 6 trays and 3 on a shelf. How many cups?"
+  ],
+  [
+    "There are 5 cups on each of the 6 trays. How many cups are there per tray?"
+  ],
+  [
+    "There are 5 cups on each of the 6 trays. How many cups are there?",
+    "I moved the cups elsewhere.",
+    "How many cups are there?"
+  ],
+  [
+    "There are 5 cups on each of the 6 trays. How many cups?",
+    "There are 7 cups on each shelf instead. How many cups?"
+  ],
+  [
+    "4 red pins for every 2 red pins.",
+    "8 red pins."
+  ],
+  [
+    "I packed 7 boxes with 2 windows each. How many windows did I pack?"
+  ],
+  [
+    "I packed 7 boxes with 2 holes on each box. How many holes did I pack?"
+  ],
+  [
+    "I packed 9 trays with 6 tarts on each tray.",
+    "I packed 9 trays with 7 tarts on each tray. How many tarts?"
+  ],
+  [
+    "I placed 7 pins in each of 12 boxes. How many pins?",
+    "I put 6 pins in each box instead. How many pins?"
+  ],
+  [
+    "I placed 7 pins in each of 12 missing boxes. How many pins?"
+  ],
+  [
+    "There are 4 apples in each of 6 bags. How many apples were there?"
+  ],
+  [
+    "There were 4 apples in each of 6 bags. How many apples are there?"
+  ]
+]

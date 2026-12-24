@@ -28,8 +28,12 @@ pub enum Attachment {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Distribution {
     pub attachment: Attachment,
+    /// Spatial relation independent of which object the action took.
+    pub location: Option<Span>,
     pub batch_choice: Option<Span>,
-    pub actor: Span,
+    /// Absent for an existential count. Never inferred from the question.
+    pub actor: Option<Span>,
+    pub units: [Span; 2],
     pub predicate: Witness,
     pub groups: (Span, u64, Span),
     pub group: Nominal,
@@ -63,9 +67,40 @@ struct Reader<'a> {
 }
 
 fn same(a: Span, b: Span, turns: &[&str]) -> bool {
-    a.text(turns)
-        .zip(b.text(turns))
-        .is_some_and(|(x, y)| x.to_lowercase() == y.to_lowercase())
+    a.text(turns).zip(b.text(turns)).is_some_and(|(x, y)| {
+        x.split_whitespace()
+            .map(str::to_lowercase)
+            .eq(y.split_whitespace().map(str::to_lowercase))
+    })
+}
+
+fn extent(tokens: &[Token], turns: &[&str]) -> Option<Span> {
+    if !(1..=2).contains(&tokens.len()) || tokens.iter().any(|t| !t.word) {
+        return None;
+    }
+    let span = Span {
+        end: tokens.last()?.span.end,
+        ..tokens.first()?.span
+    };
+    let words = span.text(turns)?;
+    (words
+        .chars()
+        .all(|c| c.is_alphabetic() || c.is_whitespace())
+        && words.split_whitespace().count() == tokens.len())
+    .then_some(span)
+}
+
+// A bare category and a qualified subset do not give independent
+// scopes for a later question about the category as a whole.
+fn overlaps(a: &Distribution, b: &Distribution, turns: &[&str]) -> bool {
+    let head = |d: &Distribution| {
+        d.units[1]
+            .text(turns)?
+            .split_whitespace()
+            .last()
+            .map(str::to_lowercase)
+    };
+    (a.units[1] == a.items.first) != (b.units[1] == b.items.first) && head(a) == head(b)
 }
 
 impl Reader<'_> {
@@ -112,7 +147,7 @@ impl Reader<'_> {
     // Consume the complement of the question head. Both auxiliary
     // attachment and actor agreement are required for an action question.
     fn question(&self, q: &[Token], d: &mut Distribution) -> Option<()> {
-        let [degree, modifier, head, rest @ ..] = q else {
+        let [degree, modifier, ..] = q else {
             return None;
         };
         let cues = &self.r.cues;
@@ -122,16 +157,19 @@ impl Reader<'_> {
             .push((modifier.span, *cues.question_modifiers.get(&modifier.key)?));
         d.senses
             .push((modifier.span, self.lex.lexical(&modifier.key, QUANTITY)?));
-        if !same(d.items.first, head.span, self.turns) {
+        let width = if d.units[1] == d.items.first { 1 } else { 2 };
+        let words = q.get(2..2 + width)?;
+        let requested = extent(words, self.turns)?;
+        if !same(d.units[1], requested, self.turns) {
             return None;
         }
-        d.requested = Some(head.span);
+        d.requested = Some(requested);
         if self.head != Head::Structural {
             let keys = q.iter().map(|t| t.key.as_str()).collect::<Vec<_>>();
-            d.scores = Some(cues.reader.scores(&keys, 2));
+            d.scores = Some(cues.reader.scores(&keys, 1 + width));
         }
         let mut nominal = Default::default();
-        if terms::nominal(&q[2..3], self.r, self.lex, &mut nominal).is_none() {
+        if terms::nominal(words, self.r, self.lex, &mut nominal).is_none() {
             let scores = d.scores?;
             if !match self.head {
                 Head::Structural => false,
@@ -143,8 +181,10 @@ impl Reader<'_> {
             } {
                 return None;
             }
+            terms::modifier_supported(words, self.r, self.lex, &mut nominal)?;
         }
         d.items.support = nominal;
+        let rest = &q[2 + width..];
         let mut tail = rest;
         if let Some((word, before)) = rest.split_last()
             && let Some(id) = self.lex.lexical(&word.key, TOTAL)
@@ -154,6 +194,17 @@ impl Reader<'_> {
         }
         match tail {
             [] => {}
+            [cop, ex]
+                if cues
+                    .counted_subjects
+                    .contains_key(&(ex.key.clone(), cop.key.clone())) =>
+            {
+                let [a, b, _, _] = cues.counted_subjects[&(ex.key.clone(), cop.key.clone())];
+                if d.actor.is_none() && !same(d.predicate.span, cop.span, self.turns) {
+                    return None;
+                }
+                d.grammar.extend([(ex.span, a), (cop.span, b)]);
+            }
             [cop, pron] => {
                 d.grammar.push((cop.span, self.role(cop, Role::Copula)?));
                 d.grammar
@@ -170,7 +221,7 @@ impl Reader<'_> {
                     d.predicate.span,
                     self.r.cues.arguments.verb(&inflected, &verb.key, past)?,
                 ));
-                self.actor(subject, Some(d.actor), &mut d.grammar)?;
+                self.actor(subject, Some(d.actor?), &mut d.grammar)?;
                 let action = self.lex.sense(verb, &[FILLING, PLACEMENT])?;
                 if action.synset != d.predicate.synset {
                     return None;
@@ -179,6 +230,59 @@ impl Reader<'_> {
             }
             _ => return None,
         }
+        Some(())
+    }
+
+    // End is the first token governed by another constituent. The
+    // optional edge score is evidence about an internal attachment.
+    fn nominal(&self, body: &[Token], at: usize, end: usize, raw: &str) -> Option<(Nominal, Span)> {
+        let words = body.get(at + 1..end)?;
+        if !(1..=2).contains(&words.len())
+            || words
+                .iter()
+                .any(|t| !t.word || self.r.usage(t).caution_line.is_some())
+        {
+            return None;
+        }
+        let mut n = Nominal::new(body, at, raw, self.r)?;
+        let unit = if words.len() == 2 {
+            terms::modifier_supported(words, self.r, self.lex, &mut n.support)?;
+            n.pair?
+        } else {
+            n.first
+        };
+        Some((n, unit))
+    }
+
+    fn plural(&self, body: &[Token], at: usize, end: usize, group: &mut Nominal) -> Option<()> {
+        let words = body.get(at + 1..end)?;
+        let token = words.last()?;
+        let mut support = Default::default();
+        if terms::nominal(words, self.r, self.lex, &mut support).is_some() {
+            group.support = support;
+            return Some(());
+        }
+        // The independent distributive narrows this to a count.
+        // Reject conflicts instead of choosing among plural roots.
+        if !self.r.units(token, &[]).attested_plural_lemmas.is_empty() || token.key.len() > 96 {
+            return None;
+        }
+        let mut valid = token.key.char_indices().skip(2).filter_map(|(end, _)| {
+            let key = &token.key[..end];
+            let id = self.lex.noun(key)?;
+            let lookup = self.r.units(token, &[key]);
+            let i = lookup.selected?;
+            Some((id, lookup.proposals[i].independent_examples.clone()))
+        });
+        let (id, addresses) = valid.next()?;
+        if valid.next().is_some() {
+            return None;
+        }
+        group.support.head = Some(id);
+        group
+            .support
+            .lines
+            .extend(addresses.iter().map(|x| x.address.line));
         Some(())
     }
 
@@ -211,182 +315,149 @@ impl Reader<'_> {
                 };
             }
         }
-        let first = body.iter().position(|t| t.digit)?;
-        let predicate_at = first.checked_sub(1)?;
-        let action = self.lex.sense(&body[predicate_at], &[FILLING, PLACEMENT])?;
-        let base = old.as_ref();
-        if base.is_some() != change.is_some()
-            || base.is_some_and(|d| {
-                d.predicate.synset != action.synset
-                    || !same(d.predicate.span, action.span, self.turns)
-            })
+        // Identify the two count phrases by their case edges before
+        // attributing a predicate or selecting an actor. The short and
+        // extended readings remain proposals until Rate::check.
+        let mut counts = body
+            .iter()
+            .enumerate()
+            .filter_map(|(i, t)| t.digit.then_some(i));
+        let first = counts.next()?;
+        let second = counts.next();
+        if counts.next().is_some()
+            || second.is_none() != old.is_some()
+            || old.is_some() != change.is_some()
         {
             return None;
         }
-        let actor = self.actor(&body[..predicate_at], base.map(|d| d.actor), &mut proof)?;
-        let raw = self.turns[action.span.turn];
+        let raw = self.turns[body[first].span.turn];
         let mut markers = body.iter().enumerate().filter_map(|(i, w)| {
-            let code = if i + 1 == body.len() {
-                self.lex.lexical(&w.key, crate::predicates::INDIVIDUAL)?
+            let class = if i + 1 == body.len() {
+                crate::predicates::INDIVIDUAL
             } else {
-                self.lex.lexical(&w.key, DISTRIBUTIVE)?
+                DISTRIBUTIVE
             };
-            Some((i, code))
+            Some((i, self.lex.lexical(&w.key, class)?))
         });
         let (m, code) = markers.next()?;
-        if markers.next().is_some() {
+        if markers.next().is_some() || m <= first {
             return None;
         }
         senses.push((body[m].span, code));
-        let take = |i: usize| -> Option<Nominal> {
-            let mut group = Nominal::new(body, i, raw, self.r)?;
-            let token = body.get(i + 1)?;
-            if terms::nominal(
-                std::slice::from_ref(token),
-                self.r,
-                self.lex,
-                &mut group.support,
-            )
-            .is_none()
-            {
-                // The set already has an independent distributive marker.
-                // Test each dictionary proposal against the full plural
-                // contract on its own. Never override an attested conflict.
-                if !self.r.units(token, &[]).attested_plural_lemmas.is_empty()
-                    || token.key.len() > 96
-                {
-                    return None;
-                }
-                let mut valid = token.key.char_indices().skip(2).filter_map(|(end, _)| {
-                    let key = &token.key[..end];
-                    let id = self.lex.noun(key)?;
-                    let lookup = self.r.units(token, &[key]);
-                    let i = lookup.selected?;
-                    Some((id, lookup.proposals[i].independent_examples.clone()))
-                });
-                let (id, addresses) = valid.next()?;
-                if valid.next().is_some() {
-                    return None;
-                }
-                group.support.head = Some(id);
-                group
-                    .support
-                    .lines
-                    .extend(addresses.iter().map(|x| x.address.line));
-            }
-            Some(group)
-        };
-        // A count can be the marked set itself (partitive), the
-        // antecedent of a distributive adverb or the plural antecedent
-        // of a marked noun. Check the case edges independently and
-        // preserve the original mention in each orientation.
         let mut attachment = Attachment::Direct;
-        let mut set = None;
-        let mut output = None;
-        let mut marked = None;
-        let mut cursor = first;
-        while cursor < body.len() {
-            let word = &body[cursor];
-            if word.digit {
-                let unit = body.get(cursor + 1)?;
-                if !unit.word {
-                    return None;
-                }
-                if cursor == first {
-                    output = Some(cursor);
-                } else if set.is_none() {
-                    if let Some(line) = self.r.cues.characteristic(&body[cursor - 1].key) {
-                        // Only filling events can take their contents here.
-                        if !FILLING.contains(&action.synset) || cursor != first + 3 {
-                            return None;
-                        }
-                        proof.push((body[cursor - 1].span, line));
-                        attachment = Attachment::Characteristic;
-                        set = output.replace(cursor);
-                    } else {
-                        return None;
-                    }
-                } else {
-                    return None;
-                }
-                cursor += 2;
-            } else if cursor == m && cursor + 1 == body.len() && set.is_some() {
-                marked = Some(take(set?)?);
-                cursor += 1;
-            } else if cursor + 1 == m {
-                proof.push((word.span, self.r.cues.location(&word.key)?));
-                proof.push((body[m].span, *self.r.cues.universal.get(&body[m].key)?));
-                let anchor = body.get(m + 1)?;
-                if let Some(line) = self.r.cues.partitive(&anchor.key) {
-                    if set.is_some() || base.is_some() {
-                        return None;
-                    }
-                    proof.push((anchor.span, line));
-                    let mut i = m + 2;
-                    if let Some(n) = self.r.cues.definite.get(&body.get(i)?.key) {
-                        proof.push((body[i].span, *n));
-                        i += 1;
-                    }
-                    if !body.get(i)?.digit {
-                        return None;
-                    }
-                    set = Some(i);
-                    marked = Some(take(i)?);
-                    cursor = i + 2;
-                } else {
-                    let mut noun = Nominal::new(body, m, raw, self.r)?;
-                    let input;
-                    let candidate = if let Some(i) = set {
-                        attachment = Attachment::Located(word.span);
-                        &body[i + 1]
-                    } else {
-                        let old = base?;
-                        input = tokenize(old.groups.2.turn, self.turns[old.groups.2.turn]);
-                        input.iter().find(|t| t.span == old.groups.2)?
-                    };
-                    let lookup = self.r.units(candidate, &[&anchor.key]);
-                    let source = &lookup.proposals[lookup.selected?];
-                    noun.support.lines.extend(
-                        source
-                            .exact
-                            .iter()
-                            .take(2)
-                            .map(|x| x.line)
-                            .chain(source.independent_examples.iter().map(|x| x.address.line)),
-                    );
-                    noun.support.head = self.lex.noun(&anchor.key);
-                    marked = Some(noun);
-                    cursor = m + 2;
-                }
-            } else if self.r.cues.characteristic(&word.key).is_some()
-                && body.get(cursor + 1)?.digit
-                && cursor == first + 2
-            {
-                cursor += 1;
-            } else {
-                return None;
+        // A partitive contains its own number. In the other order
+        // the first count is the set and the second its contents.
+        let partitive = second.is_some_and(|i| m < i);
+        let (set, out, item_end) = match second {
+            Some(i) if partitive => (Some(i), first, m - 1),
+            Some(i) => {
+                let connector = &body[i - 1];
+                proof.push((connector.span, self.r.cues.characteristic(&connector.key)?));
+                attachment = Attachment::Characteristic;
+                (Some(first), i, if m + 1 == body.len() { m } else { m - 1 })
             }
+            None => (None, first, m - 1),
+        };
+        let (items, item_span) = self.nominal(body, out, item_end, raw)?;
+        let item_head = &body[item_end - 1];
+        if self
+            .r
+            .usage(item_head)
+            .tags
+            .is_some_and(|e| e.tags().keys().all(|t| t.closed_class()))
+        {
+            return None;
         }
-        let group = marked?;
-        let out = output?;
-        let groups = match (set, base) {
-            (Some(i), None) => (body[i].span, body[i].key.parse().ok()?, body[i + 1].span),
-            (None, Some(prior)) => prior.groups,
-            _ => return None,
+        let (groups, source) = if let Some(i) = set {
+            let end = if partitive {
+                body.len()
+            } else {
+                out.checked_sub(1)?
+            };
+            let (nominal, span) = self.nominal(body, i, end, raw)?;
+            (
+                (body[i].span, body[i].key.parse().ok()?, span),
+                Some((nominal, end)),
+            )
+        } else {
+            (old.as_ref()?.groups, None)
         };
         if groups.1 == 0 {
             return None;
         }
-        let items = Nominal::new(body, out, raw, self.r)?;
-        let unit = &body[out + 1];
-        if same(unit.span, group.first, self.turns)
-            || same(unit.span, groups.2, self.turns)
-            || self.r.usage(unit).caution_line.is_some()
-            || self
-                .r
-                .usage(unit)
-                .tags
-                .is_some_and(|e| e.tags().keys().all(|t| t.closed_class()))
+        let mut relation = None;
+        let (group, group_span) = if m + 1 == body.len() {
+            let (mut noun, end) = source?;
+            self.plural(body, first, end, &mut noun)?;
+            (noun, groups.2)
+        } else {
+            let location = &body[m - 1];
+            relation = Some(location.span);
+            proof.extend(
+                self.r
+                    .cues
+                    .location(&location.key)?
+                    .map(|line| (location.span, line)),
+            );
+            proof.push((body[m].span, *self.r.cues.universal.get(&body[m].key)?));
+            if partitive {
+                let anchor = body.get(m + 1)?;
+                proof.push((anchor.span, self.r.cues.partitive(&anchor.key)?));
+                let mut i = m + 2;
+                if let Some(&line) = self.r.cues.definite.get(&body.get(i)?.key) {
+                    proof.push((body[i].span, line));
+                    i += 1;
+                }
+                if Some(i) != set {
+                    return None;
+                }
+                let (mut noun, end) = source?;
+                self.plural(body, i, end, &mut noun)?;
+                (noun, groups.2)
+            } else {
+                if set.is_some() {
+                    attachment = Attachment::Located(location.span);
+                }
+                let (mut noun, span) = self.nominal(body, m, body.len(), raw)?;
+                // Match head inflection separately from modifier identity.
+                let previous = tokenize(groups.2.turn, self.turns[groups.2.turn]);
+                let plural = previous.iter().find(|t| t.span.end == groups.2.end)?;
+                let head = body.last()?;
+                let before = |s: Span| -> Option<Vec<String>> {
+                    let mut words = s
+                        .text(self.turns)?
+                        .split_whitespace()
+                        .map(str::to_lowercase)
+                        .collect::<Vec<_>>();
+                    words.pop()?;
+                    Some(words)
+                };
+                if before(groups.2)? != before(span)? {
+                    return None;
+                }
+                let lookup = self.r.units(plural, &[&head.key]);
+                let witness = &lookup.proposals[lookup.selected?];
+                noun.support.lines.extend(
+                    witness
+                        .exact
+                        .iter()
+                        .take(2)
+                        .map(|x| x.line)
+                        .chain(witness.independent_examples.iter().map(|x| x.address.line)),
+                );
+                noun.support.head = self.lex.noun(&head.key);
+                (noun, span)
+            }
+        };
+        if same(item_span, group_span, self.turns)
+            || same(item_span, groups.2, self.turns)
+            || groups
+                .2
+                .text(self.turns)?
+                .split_whitespace()
+                .last()?
+                .to_lowercase()
+                == item_head.key
         {
             return None;
         }
@@ -394,21 +465,62 @@ impl Reader<'_> {
         if per_group == 0 {
             return None;
         }
+        let predicate_at = first.checked_sub(1)?;
+        let verb = &body[predicate_at];
+        let (actor, action) = if let [ex, v] = &body[..first]
+            && let Some(&[expl, finite, num, subj]) = self
+                .r
+                .cues
+                .counted_subjects
+                .get(&(ex.key.clone(), v.key.clone()))
+        {
+            if attachment != Attachment::Direct {
+                return None;
+            }
+            proof.extend([
+                (ex.span, expl),
+                (v.span, finite),
+                (items.amount, num),
+                (item_span, subj),
+            ]);
+            (None, self.lex.copula(v)?)
+        } else {
+            let action = self.lex.sense(verb, &[FILLING, PLACEMENT])?;
+            if attachment != Attachment::Direct && !FILLING.contains(&action.synset) {
+                return None;
+            }
+            let actor = self.actor(
+                &body[..predicate_at],
+                old.as_ref().and_then(|d| d.actor),
+                &mut proof,
+            )?;
+            (Some(actor), action)
+        };
         let mut d = if let Some(mut prior) = old {
-            if !same(prior.items.first, unit.span, self.turns) {
+            if prior.actor.is_some() != actor.is_some()
+                || prior.predicate.synset != action.synset
+                || !same(prior.predicate.span, action.span, self.turns)
+                || !same(prior.units[1], item_span, self.turns)
+            {
                 return None;
             }
             prior.replacement = Some((change?, prior.items.amount, prior.predicate));
+            // An explicit correction can supply a new direct object and
+            // location. Only the number of groups is borrowed.
+            prior.location = relation;
             prior.attachment = attachment;
             prior.group = group;
             prior.predicate = action;
             prior.per_group = per_group;
             prior.items = items;
+            prior.units = [group_span, item_span];
             prior
         } else {
             Distribution {
                 attachment,
+                location: relation,
                 batch_choice: None,
+                units: [group_span, item_span],
                 actor,
                 predicate: action,
                 groups,
@@ -438,6 +550,7 @@ pub(crate) struct Events {
     current: Option<Distribution>,
     paused: bool,
     alternative: Option<Distribution>,
+    others: Vec<Distribution>,
 }
 
 impl Events {
@@ -461,33 +574,88 @@ impl Events {
         let turn = turns.len().checked_sub(1)?;
         let raw = turns[turn];
         let active = !self.paused;
+        if !active {
+            self.others.clear();
+        }
         self.interrupt();
+        let head = match lex.policy {
+            Policy::Joint => Head::Joint,
+            Policy::Structural => Head::Structural,
+            _ => return None,
+        };
         if let Some(other) = &self.alternative {
-            if !active || !terms::plain(raw) || unsupported_literal(raw) {
+            if !active {
+                // A bare reply cannot reopen a suspended dispute. An
+                // independent full statement can start a different topic.
+                let fresh = Distribution::read(turns, None, r, lex, budget, head)?;
+                let subject = fresh.placement.as_ref()?;
+                if same(subject.units[1], other.units[1], turns) || overlaps(subject, other, turns)
+                {
+                    return None;
+                }
+                self.current = fresh.placement.clone();
+                self.alternative = None;
+                self.paused = false;
+                return Some(fresh);
+            }
+            if !terms::plain(raw) || unsupported_literal(raw) {
                 return None;
             }
             let words = tokenize(turn, raw);
             // Naming an object common to both readings cannot select
             // a batch. Nor does it justify discarding those readings.
-            if let [t] = words.as_slice()
+            if let Some(t) = extent(&words, turns)
                 && let Some(current) = &self.current
-                && (same(t.span, current.items.first, turns)
-                    || same(t.span, current.groups.2, turns))
+                && (same(t, current.units[1], turns) || same(t, current.groups.2, turns))
             {
                 return self.ask_batch(current.clone(), other.clone(), turns);
             }
-            let [n, unit] = words.as_slice() else {
+            let [n, units @ ..] = words.as_slice() else {
                 return None;
             };
-            let count = n.key.parse::<u64>().ok()?;
-            let mut matching = [self.current.as_ref()?, other]
-                .into_iter()
-                .filter(|p| p.groups.1 == count && same(unit.span, p.groups.2, turns));
-            let mut selected = matching.next()?.clone();
+            let unit = extent(units, turns)?;
+            let mut numeral = None;
+            let count = if n.digit {
+                n.key.parse::<u64>().ok()?
+            } else {
+                let (value, code) = lex.numbers.lookup(&n.key)?;
+                let line = r.cues.arguments.line(&n.key, Role::Cardinal)?;
+                numeral = Some((value, code, line));
+                value
+            };
+            let by_rate = self.current.as_ref()?.groups.1 == other.groups.1;
+            let mut matching = [self.current.as_ref()?, other].into_iter().filter(|p| {
+                if by_rate {
+                    p.per_group == count && same(unit, p.units[1], turns)
+                } else {
+                    p.groups.1 == count && same(unit, p.groups.2, turns)
+                }
+            });
+            let Some(mut selected) = matching.next().cloned() else {
+                drop(matching);
+                // A number with the right dimension but neither value
+                // leaves both readings live. It doesn't create a third fact.
+                let label = if by_rate {
+                    other.units[1]
+                } else {
+                    other.groups.2
+                };
+                // A shared group count cannot separate different rates.
+                let common =
+                    by_rate && count == other.groups.1 && same(unit, other.groups.2, turns);
+                if common || (count > 0 && same(unit, label, turns)) {
+                    return self.ask_batch(self.current.clone()?, other.clone(), turns);
+                }
+                return None;
+            };
             if matching.next().is_some() {
                 return None;
             }
             drop(matching);
+            if let Some((value, code, line)) = numeral {
+                selected.grammar.push((n.span, line));
+                selected.numbers.push((n.span, value, code));
+            }
             selected.batch_choice = Some(n.span);
             let mut answer = selected.answer(turns, budget)?;
             answer.selected_by = Some(n.span);
@@ -501,11 +669,10 @@ impl Events {
             && let Some(proposal) = self.current.as_ref().filter(|d| d.needs_object())
             && terms::plain(raw)
             && !unsupported_literal(raw)
-            && let [choice] = tokenize(turn, raw).as_slice()
+            && let Some(choice) = extent(&tokenize(turn, raw), turns)
         {
-            let choice = choice.span;
             let group = same(choice, proposal.groups.2, turns);
-            if group || same(choice, proposal.items.first, turns) {
+            if group || same(choice, proposal.units[1], turns) {
                 let mut selected = proposal.clone();
                 selected.attachment = if group {
                     Attachment::Group(choice)
@@ -520,47 +687,109 @@ impl Events {
                 return Some(reply);
             }
         }
-        let head = match lex.policy {
-            Policy::Joint => Head::Joint,
-            Policy::Structural => Head::Structural,
-            _ => return None,
-        };
-        if active
-            && let Some(reply) =
-                Distribution::read(turns, self.current.clone(), r, lex, budget, head)
-        {
-            self.current = reply.placement.clone();
-            self.paused = false;
-            return Some(reply);
+        // Resolve follow-ups only against an active source. Different
+        // complete item names discriminate without picking the last turn.
+        if active {
+            let matches = |old: &Distribution| {
+                Distribution::read(turns, Some(old.clone()), r, lex, budget, head)
+            };
+            if let Some(reply) = self.current.as_ref().and_then(matches) {
+                self.current = reply.placement.clone();
+                self.paused = false;
+                return Some(reply);
+            }
+            let mut matching = self
+                .others
+                .iter()
+                .enumerate()
+                .filter_map(|(i, old)| Some((i, matches(old)?)));
+            if let Some((i, reply)) = matching.next() {
+                if matching.next().is_some() {
+                    return None;
+                }
+                drop(matching);
+                self.others[i] = self.current.replace(reply.placement.clone()?)?;
+                self.paused = false;
+                return Some(reply);
+            }
         }
-        let mut prior = self.current.clone()?;
-        let mut second = Distribution::read(turns, None, r, lex, budget, head)?.placement?;
-        // After interruption only a complete restatement can reopen
-        // an unresolved object choice. Carry no old binding into it.
-        if (!active && prior.needs_object() && second.needs_object())
-            || (matches!(prior.attachment, Attachment::Group(_))
-                && !same(prior.items.first, second.items.first, turns)
-                && !same(prior.groups.2, second.groups.2, turns))
-        {
-            let mut reply = second.answer(turns, budget)?;
+        let mut fresh = Distribution::read(turns, None, r, lex, budget, head)?;
+        let mut second = fresh.placement.take()?;
+        let same_item = |d: &Distribution| same(d.units[1], second.units[1], turns);
+        let Some(mut prior) = self.current.clone() else {
             self.current = Some(second.clone());
             self.paused = false;
-            reply.placement = Some(second);
-            return Some(reply);
+            fresh.placement = Some(second);
+            return Some(fresh);
+        };
+        if overlaps(&prior, &second, turns)
+            || self.others.iter().any(|d| overlaps(d, &second, turns))
+        {
+            return None;
         }
-        if prior.groups.1 == second.groups.1
-            || !same(prior.actor, second.actor, turns)
+        let mut previous = None;
+        if !same_item(&prior) {
+            if let Some(i) = self.others.iter().position(same_item) {
+                previous = Some(i);
+                prior = self.others[i].clone();
+            } else {
+                // Once an unparsed turn could have changed any archived
+                // premise, don't let a fresh subject revive those premises.
+                if active {
+                    self.others.push(prior);
+                } else {
+                    self.others.clear();
+                }
+                self.current = Some(second.clone());
+                self.paused = false;
+                fresh.placement = Some(second);
+                return Some(fresh);
+            }
+        }
+        let same_actor = match (prior.actor, second.actor) {
+            (None, None) => true,
+            (Some(a), Some(b)) => same(a, b, turns),
+            _ => false,
+        };
+        // Counts on a bag and in a bag can coexist. Neither one
+        // refutes the other or covers an unqualified total.
+        let same_relation = match (prior.location, second.location) {
+            (None, None) => true,
+            (Some(a), Some(b)) => same(a, b, turns),
+            _ => false,
+        };
+        if !same_actor
+            || !same_relation
             || !same(prior.groups.2, second.groups.2, turns)
-            || !same(prior.items.first, second.items.first, turns)
             || !same(prior.predicate.span, second.predicate.span, turns)
         {
             return None;
+        }
+        if prior.groups.1 == second.groups.1 && prior.per_group == second.per_group {
+            // A repeated premise cannot overwrite an earlier choice
+            // of the object, even when the two totals coincide.
+            let compatible = match (prior.attachment, second.attachment) {
+                (Attachment::Located(a), Attachment::Located(b)) => same(a, b, turns),
+                (a, b) => a == b,
+            };
+            if !compatible {
+                return None;
+            }
+            if !active {
+                self.others.clear();
+            } else if let Some(i) = previous {
+                self.others[i] = self.current.clone()?;
+            }
+            self.current = Some(second.clone());
+            self.paused = false;
+            fresh.placement = Some(second);
+            return Some(fresh);
         }
         let query = second.requested?;
         let tokens = tokenize(turn, raw);
         let start = tokens
             .iter()
-            .position(|t| t.span == query)?
+            .position(|t| t.span.start == query.start)?
             .checked_sub(2)?;
         prior.question_action = None;
         Reader {
@@ -575,6 +804,9 @@ impl Events {
         // not. Do not promote either before asking which source applies.
         prior.application = None;
         second.application = None;
+        if let Some(i) = previous {
+            self.others[i] = self.current.clone()?;
+        }
         self.ask_batch(prior, second, turns)
     }
 
@@ -587,10 +819,18 @@ impl Events {
         let label = prior.groups.2.text(turns)?;
         let mut reply = Reply::new(
             Kind::Clarify,
-            format!(
-                "Which batch do you mean, {} {label} or {} {label}?",
-                prior.groups.1, second.groups.1
-            ),
+            if prior.groups.1 == second.groups.1 {
+                let unit = prior.units[1].text(turns)?;
+                format!(
+                    "Which count per group should I use, {} {unit} or {} {unit}?",
+                    prior.per_group, second.per_group
+                )
+            } else {
+                format!(
+                    "Which batch do you mean, {} {label} or {} {label}?",
+                    prior.groups.1, second.groups.1
+                )
+            },
         );
         reply.batches = Some(Box::new([prior.clone(), second.clone()]));
         self.current = Some(prior);
@@ -616,7 +856,7 @@ impl Distribution {
                 format!(
                     "You identified the {}. I can't tell how many {} were involved in the action.",
                     unit.text(turns)?,
-                    self.items.first.text(turns)?
+                    self.units[1].text(turns)?
                 ),
             );
             reply.selected_by = Some(choice);
@@ -630,12 +870,12 @@ impl Distribution {
                     "When you say “{}”, do you mean the {} or the {}?",
                     self.predicate.span.text(turns)?,
                     unit.text(turns)?,
-                    self.items.first.text(turns)?
+                    self.units[1].text(turns)?
                 ),
             ));
         }
         let rate = Rate {
-            units: [self.group.first, self.items.first],
+            units: self.units,
             mentions: [&self.group, &self.items],
             factors: [qty, self.per_group, 1],
             boundary: self.group.amount,
@@ -645,7 +885,7 @@ impl Distribution {
             budget,
             amount,
             unit,
-            |s| s == self.group.first,
+            |s| s == self.units[0],
             |s| same(s, requested, turns),
         )?;
         let text = if let Attachment::Located(location) = self.attachment
@@ -654,11 +894,11 @@ impl Distribution {
             format!(
                 "If the {} {} {} each {} were the contents, that's {} {} across {} {}.",
                 self.per_group,
-                self.items.first.text(turns)?,
+                self.units[1].text(turns)?,
                 location.text(turns)?,
-                self.group.first.text(turns)?,
+                self.units[0].text(turns)?,
                 answer.value,
-                self.items.first.text(turns)?,
+                self.units[1].text(turns)?,
                 qty,
                 unit.text(turns)?
             )
@@ -666,7 +906,7 @@ impl Distribution {
             format!(
                 "That comes to {} {}. I used {} {} with {} each.",
                 answer.value,
-                self.items.first.text(turns)?,
+                self.units[1].text(turns)?,
                 qty,
                 unit.text(turns)?,
                 self.per_group
@@ -784,12 +1024,15 @@ impl Distribution {
         let verb = |w: Witness| format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset);
         format!(
             concat!(
-                r#"{{"actor":{},"action":{},"groups":[{},{},{}],"group":{},"items":{},"per_group":{},"#,
+                r#"{{"actor":{},"units":[{},{}],"predicate":{},"action":{},"groups":[{},{},{}],"group":{},"items":{},"per_group":{},"#,
                 r#""requested":{},"question_action":{},"scores":{},"grammar":[{}],"lexical":[{}],"numbers":[{}],"#,
-                r#""attachment":{},"batch_choice":{},"replacement":{},"application":{}}}"#
+                r#""attachment":{},"location":{},"batch_choice":{},"replacement":{},"application":{}}}"#
             ),
-            s(self.actor),
+            self.actor.map_or("null".into(), s),
+            s(self.units[0]),
+            s(self.units[1]),
             verb(self.predicate),
+            self.actor.map_or("null".into(), |_| verb(self.predicate)),
             s(self.groups.0),
             self.groups.1,
             s(self.groups.2),
@@ -803,6 +1046,7 @@ impl Distribution {
             lexical,
             numbers,
             attachment,
+            self.location.map_or("null".into(), s),
             self.batch_choice.map_or("null".into(), s),
             self.replacement
                 .map_or("null".into(), |(cue, amount, action)| format!(
@@ -827,7 +1071,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
         // One raw message per line, blank line between histories.
         let sample = "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?\nI packed 7 glippets on each tray instead. How many glippets?";
         let eval = |raw: &str, head, budget| {
@@ -869,6 +1113,108 @@ mod tests {
                     println!("probe {head:?} {b} {:?}", eval(&raw, head, b));
                 }
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod nominal_controls {
+    use super::*;
+    use crate::session::Session;
+
+    // Conditional diagnostic. Hold the delivered question, prior
+    // selection and both support checks fixed. Could one proposal per
+    // mention have preserved the very same two source spans?
+    fn picks(n: &Nominal) -> [Span; 7] {
+        let first = n.first;
+        let Some(pair) = n.pair else {
+            return [first; 7];
+        };
+        let [base, x, y, z] = n.edge.unwrap_or_default();
+        let choose = |v| if v >= 5000 { pair } else { first };
+        [
+            first,
+            pair,
+            choose(base),
+            choose(x),
+            choose(y),
+            choose(z),
+            if [x, y, z].iter().filter(|&&v| v >= 5000).count() >= 2 {
+                pair
+            } else {
+                first
+            },
+        ]
+    }
+
+    #[test]
+    #[ignore = "requires pinned EWT and ordinary OEWN data"]
+    fn preserve_both_sources() {
+        use std::{fs, path::Path};
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let pin = crate::grammar::EWT_TRAIN_PIN;
+        let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
+        let r = Resources::from_pinned_conllu(pin, &data).unwrap();
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+        let file = std::env::var_os("COROLLARY_NOMINAL_PROBE");
+        let raw = file
+            .as_ref()
+            .map(|path| fs::read_to_string(path).unwrap())
+            .unwrap_or_else(|| {
+                "I placed 7 enamel badges in each of 12 lunch bags. How many enamel badges?".into()
+            });
+        let mut session = Session::new(&r, &p);
+        let mut turns = vec![];
+        let mut counts = [0usize; 10];
+        let mut n = 0;
+        for (i, line) in raw.lines().enumerate() {
+            if line.is_empty() {
+                turns.clear();
+                session = Session::new(&r, &p);
+                continue;
+            }
+            turns.push(line);
+            let reply = session.reply(line).unwrap();
+            if reply.kind != Kind::Answer {
+                continue;
+            }
+            let Some(mut d) = reply.placement else {
+                continue;
+            };
+            n += 1;
+            let mut accepted = [false; 10];
+            let a = picks(&d.group);
+            let b = picks(&d.items);
+            for j in 0..7 {
+                accepted[j] = [a[j], b[j]] == d.units;
+            }
+            let original = d.application.take().unwrap();
+            for budget in 0..=2 {
+                let mut proposed = d.clone();
+                accepted[7 + budget] = proposed.answer(&turns, budget).is_some()
+                    && proposed
+                        .application
+                        .as_ref()
+                        .is_some_and(|a| a.value == original.value);
+                proposed = d.clone();
+                proposed.group.edge = None;
+                proposed.items.edge = None;
+                let without = proposed.answer(&turns, budget).is_some()
+                    && proposed
+                        .application
+                        .as_ref()
+                        .is_some_and(|a| a.value == original.value);
+                assert_eq!(accepted[7 + budget], without);
+            }
+            assert!(accepted[9]);
+            for (count, hit) in counts.iter_mut().zip(accepted) {
+                *count += usize::from(hit);
+            }
+            println!("unit-row {i} {:?}", accepted.map(u8::from));
+        }
+        println!("unit-summary {n} {counts:?}");
+        if file.is_none() {
+            assert_eq!(counts, [0, 1, 0, 0, 0, 0, 0, 0, 0, 1]);
         }
     }
 }

@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -1537,7 +1537,7 @@ fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
     let (r, p) = resources();
     for policy in [Policy::Joint, Policy::Structural] {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv"))
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv"))
             .unwrap()
             .with_policy(policy);
         let mut chat = Session::new(&r, &p);
@@ -1941,7 +1941,7 @@ fn placed_items_retain_sources_and_recheck_only_the_changed_rate() {
         assert_eq!(reply.kind, Kind::Answer, "{message}");
         let d = reply.placement.unwrap();
         assert_eq!(d.groups.0.text(&input), Some("9"));
-        assert_eq!(d.actor.text(&input), Some("bakery"));
+        assert_eq!(d.actor.unwrap().text(&input), Some("bakery"));
         assert_eq!(d.requested.unwrap().text(&input), Some("tarts"));
         assert_eq!(d.predicate.synset, 1485079);
         assert_eq!(d.items.amount.turn, i.min(1));
@@ -2198,4 +2198,190 @@ fn object_choices_keep_counts_and_dependencies_without_granting_action_authority
         );
         assert_eq!(d.application.as_ref().unwrap().value, 24);
     }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn both_nominal_boundaries_and_their_underlying_evidence_survive() {
+    let (r, p) = resources();
+    let mut c = Session::new(&r, &p);
+    let raw = [
+        "I placed 7 brass pins in each of 12 cardboard boxes. How many brass pins did I place?",
+        "I placed 5 brass pins in each cardboard box instead. How many brass pins?",
+        "How many brass pins are there?",
+    ];
+    for (i, msg) in raw.iter().enumerate() {
+        let d = c.reply(msg).unwrap().placement.unwrap();
+        let app = d.application.unwrap();
+        assert_eq!(d.units[1].text(&raw), Some("brass pins"));
+        assert_eq!(d.groups.2.text(&raw), Some("cardboard boxes"));
+        assert_eq!(d.group.pair, Some(d.units[0]));
+        assert_eq!(d.items.pair, Some(d.units[1]));
+        assert_eq!(d.requested.unwrap().turn, i);
+        assert_eq!(d.groups.0.turn, 0);
+        assert_eq!(d.items.amount.turn, i.min(1));
+        assert!(d.items.edge.is_some() && d.group.edge.is_some());
+        assert_eq!(app.value, if i == 0 { 84 } else { 60 });
+        assert_eq!(app.revisions, 2);
+    }
+    for wrong in [
+        "I placed 7 brass pins in each of 12 boxes. How many steel pins?",
+        "I placed 7 brass pins in each of 12 boxes. How many brass?",
+        "I placed 7 pins in each of 12 boxes. How many brass pins?",
+        "I placed 7 pins in each of 12 missing boxes. How many pins?",
+        "I placed 7 pins in each of 12 cardboard. Boxes. How many pins?",
+        "I placed 7 pins in each of 12 cardboard boxes. How many pins did you place?",
+    ] {
+        assert_ne!(
+            Session::new(&r, &p).reply(wrong).unwrap().kind,
+            Kind::Answer,
+            "{wrong}"
+        );
+    }
+    for edit in [
+        "I placed 5 brass pins in each wooden box instead. How many brass pins?",
+        "I placed 5 steel pins in each cardboard box instead. How many steel pins?",
+    ] {
+        let mut c = Session::new(&r, &p);
+        c.reply(raw[0]).unwrap();
+        assert_ne!(c.reply(edit).unwrap().kind, Kind::Answer);
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn counted_subjects_have_no_actor_and_cannot_justify_action_or_tense_changes() {
+    use corollary_executor::v1::adapters::{Client, Prompt};
+    let (r, p) = resources();
+    let first = "There are 9 cups on each of the 3 trays. How many cups is that?";
+    let mut c = Session::new(&r, &p);
+    let d = c.reply(first).unwrap().placement.unwrap();
+    assert!(d.actor.is_none());
+    assert_eq!(d.application.unwrap().value, 27);
+    let d = c
+        .reply("Correction, there are 8 cups on each tray. How many cups?")
+        .unwrap()
+        .placement
+        .unwrap();
+    assert!(d.actor.is_none());
+    assert_eq!(d.replacement.unwrap().1.turn, 0);
+    assert_eq!(d.application.unwrap().value, 24);
+    assert_ne!(
+        c.reply("How many cups did I put?").unwrap().kind,
+        Kind::Answer
+    );
+    for wrong in [
+        "There are 5 cups on each of 6 trays. How many cups did you put?",
+        "There are 5 cups on each of 6 trays. How many cups were there?",
+        "There were 5 cups on each of 6 trays. How many cups are there?",
+        "There might be 5 cups on each of 6 trays. How many cups?",
+        "If there are 5 cups on each of 6 trays, how many cups did I pack?",
+        "There are 5 cups on each of 6 trays. How many cups are there per tray?",
+    ] {
+        let mut client = Client::new(&r, &p);
+        let result = client.turn(wrong).unwrap();
+        assert_ne!(result.reply().kind, Kind::Answer, "{wrong}");
+        if result.prompt() == Prompt::Legacy {
+            assert!(result.opening().is_none(), "{wrong}");
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn equal_group_counts_require_a_different_discriminator() {
+    let (r, p) = resources();
+    for (selection, want) in [("6 lemon tarts", 42), ("8 lemon tarts", 56)] {
+        let mut c = Session::new(&r, &p);
+        c.reply("I packed 7 trays with 6 lemon tarts on each tray.")
+            .unwrap();
+        let q = c
+            .reply("I packed 7 trays with 8 lemon tarts on each tray. How many lemon tarts?")
+            .unwrap();
+        assert_eq!(q.kind, Kind::Clarify);
+        assert!(q.text.contains("6 lemon tarts or 8 lemon tarts"));
+        let options = q.batches.unwrap();
+        assert!(options.iter().all(|d| d.application.is_none()));
+        assert_eq!(c.reply("9 lemon tarts").unwrap().batches.unwrap(), options);
+        assert_eq!(c.reply("7 trays").unwrap().batches.unwrap(), options);
+        let a = c.reply(selection).unwrap().placement.unwrap();
+        assert_eq!(a.batch_choice.unwrap().turn, 4);
+        assert_eq!(a.application.unwrap().value, want);
+        assert_eq!(
+            c.reply("How many lemon tarts?")
+                .unwrap()
+                .placement
+                .unwrap()
+                .application
+                .unwrap()
+                .value,
+            want
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn full_item_identity_supports_returning_to_a_different_event_and_rate() {
+    let (r, p) = resources();
+    let mut c = Session::new(&r, &p);
+    c.reply("I put 3 red pins in each of 4 bags.").unwrap();
+    c.reply("I put 5 blue pins in each of 6 boxes.").unwrap();
+    for (q, n, turn) in [
+        ("How many red pins?", 12, 0),
+        ("How many blue pins?", 30, 1),
+        ("How many red pins?", 12, 0),
+    ] {
+        let result = c.reply(q).unwrap().placement.unwrap();
+        assert_eq!(result.application.unwrap().value, n);
+        assert_eq!(result.groups.0.turn, turn);
+    }
+    c.reply("I removed the pins.").unwrap();
+    assert_ne!(c.reply("How many blue pins?").unwrap().kind, Kind::Answer);
+    c.reply("reset").unwrap();
+    c.reply("I put 3 pins in each of 4 bags.").unwrap();
+    c.reply("I put 5 blue pins in each of 6 boxes.").unwrap();
+    assert_ne!(c.reply("How many pins?").unwrap().kind, Kind::Answer);
+    c.reply("reset").unwrap();
+    c.reply("4 red pins for every 2 blue pins.").unwrap();
+    assert_ne!(c.reply("8 green pins.").unwrap().kind, Kind::Answer);
+    let result = c.reply("8 blue pins.").unwrap();
+    assert_eq!(result.terms.unwrap().application.unwrap().value, 16);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn preserve_locative_scope_and_ground_a_spoken_batch_choice() {
+    let (r, p) = resources();
+    let first = "I placed 7 enamel badges in each of 4 bags.";
+    let mut c = Session::new(&r, &p);
+    let d = c.reply(first).unwrap().placement.unwrap();
+    assert_eq!(d.location.unwrap().text(&[first]), Some("in"));
+    let conflict = c
+        .reply("I placed 5 enamel badges on each of 4 bags. How many enamel badges?")
+        .unwrap();
+    assert!(conflict.batches.is_none());
+    assert_ne!(conflict.kind, Kind::Answer);
+    assert_ne!(c.reply("7 enamel badges").unwrap().kind, Kind::Answer);
+    let mut c = Session::new(&r, &p);
+    c.reply(first).unwrap();
+    let q = c
+        .reply("I placed 5 enamel badges in each of 4 bags. How many enamel badges?")
+        .unwrap();
+    assert!(q.batches.is_some());
+    let d = c.reply("five enamel badges").unwrap().placement.unwrap();
+    let number = d.batch_choice.unwrap();
+    assert_eq!(number.turn, 2);
+    assert!(d.numbers.iter().any(|&(s, n, _)| s == number && n == 5));
+    assert_eq!(d.application.unwrap().value, 20);
+    assert_eq!(
+        c.reply("How many enamel badges?")
+            .unwrap()
+            .placement
+            .unwrap()
+            .application
+            .unwrap()
+            .value,
+        20
+    );
 }

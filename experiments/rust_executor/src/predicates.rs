@@ -106,8 +106,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 2_926_777;
-        const PIN: u64 = 0xc8fc942f9ef11c66;
+        const BYTES: u64 = 2_985_436;
+        const PIN: u64 = 0x1e6e843ebee7635e;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -251,6 +251,11 @@ impl Predicates {
         })
     }
 
+    /// A material reading is a possible modifier. It does not license
+    /// the head noun (e.g. a chemical group vs a hiking group).
+    pub(crate) fn modifier_noun(&self, key: &str) -> Option<u32> {
+        self.noun(key).or_else(|| self.noun(&format!("~{key}")))
+    }
     pub(crate) fn noun(&self, key: &str) -> Option<u32> {
         self.nouns.get(key).copied()
     }

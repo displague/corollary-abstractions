@@ -1199,7 +1199,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = std::fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v5.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
         let turns = [
             "I am making 48 bags. It requires 3 buttons for every 6 bags. How many buttons do I need?",
         ];

@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v5.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v6.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "50293b896a852dc66f36a2b572f86442d42c89924b5511b6368d6b8d53c62c13"
-LEXICON_SIZE = 2_926_777
+LEXICON_PIN = "1916f1917243d77ccda167c82704ffdd58c293ea14c30b4b3c3d31b7ae878192"
+LEXICON_SIZE = 2_985_436
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -79,13 +79,13 @@ def _project_lexicon():
     rows = set()
     with ZipFile(io.BytesIO(data)) as archive:
         synsets = set()
-        for name in (*lex.DOMAINS, "adj.all", "adv.all", "noun.communication", "noun.artifact"):
+        for name in (*lex.DOMAINS, "adj.all", "adv.all", "noun.communication", "noun.artifact", "noun.substance"):
             for sense, entry in json.loads(archive.read(name + ".json")).items():
                 if name == "adj.all":
                     head = entry["members"][0].lower()
                     rows.update((f"={head}={w}", sense) for w in entry["members"] if w.isdecimal())
                 if name not in lex.DOMAINS:
-                    rows.update((w.lower(), sense) for w in entry["members"] if w.isalpha())
+                    rows.update((("~" if name == "noun.substance" else "") + w.lower(), sense) for w in entry["members"] if w.isalpha())
                     continue
                 synsets.add(sense)
                 rows.update(("@" + sense, parent) for parent in entry.get("hypernym", ()))
