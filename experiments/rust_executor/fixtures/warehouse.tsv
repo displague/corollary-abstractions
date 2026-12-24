@@ -1,0 +1,84 @@
+fact	Inside the {loading bay} <stand> #six# [empty pallets].
+fact	The {sample cabinet} <holds> #14# [fabric swatches].
+fact	On the {sorting bench} <lie> #five# [return labels].
+fact	The {tool cage} <contains> #8# [spare wrenches].
+fact	There <are> #eleven# [shipping tubes] in the {stockroom}.
+fact	In the {blue bin}, #three# [valve caps] <remain>.
+fact	A total of #16# [delivery bags] <sit> in the {dispatch area}.
+fact	The {top shelf} <stores> #seven# [archive boxes].
+fact	By the {service entrance} <wait> #4# [hand trucks].
+fact	#nine# [plastic crates] <fill> the {rear alcove}.
+fact	The {parcel locker} still <holds> #2# [padded envelopes].
+fact	Across the {receiving desk} <are> spread #12# [claim forms].
+fact	#three# [folding ramps] <rest> beside the {cargo lift}.
+fact	At the {security booth} <hang> #six# [visitor badges].
+fact	The {staff fridge} <contains> #10# [water bottles].
+fact	#five# [spare helmets] <hang> in the {equipment room}.
+fact	In the {battery drawer} <are> #twenty# [button cells].
+fact	The {front counter} <displays> #7# [route maps].
+fact	At the {repair station}, #four# [oil cans] <sit> within reach.
+fact	The {cleaning closet} <houses> #13# [mop heads].
+fact	The {break room} <has> #8# [stackable stools].
+fact	There <is> #one# [red thermos] on the {window ledge}.
+fact	#seventeen# [file folders] <occupy> the {bottom drawer}.
+fact	The {train compartment} <contains> #6# [overnight bags].
+fact	Beside the {ticket kiosk} <stand> #two# [rolling suitcases].
+fact	In the {luggage rack} <sit> #nine# [canvas duffels].
+fact	The {bike shed} <shelters> #15# [rental bicycles].
+fact	#four# [road atlases] <lie> on the {dashboard}.
+fact	The {storage trunk} <holds> #five# [rain ponchos].
+fact	Aboard the {shuttle bus} <are> #18# [folded blankets].
+fact	#7# [travel pillows] <rest> on the {back seat}.
+fact	The {coat rack} <supports> #eleven# [reflective vests].
+fact	On the {inspection table} <sit> #3# [calibration weights].
+fact	There <remain> #nineteen# [rubber washers] in the {parts tray}.
+fact	The {utility cart} <carries> #12# [tool pouches].
+fact	In the {red toolbox} <lie> #four# [spare drill bits].
+fact	#eight# [packing slips] <wait> in the {outgoing tray}.
+fact	The {bus shelter} <has> #2# [wooden benches].
+ask	How many [empty pallets] <stand> in the {loading bay}?
+ask	How many [steel clips] <are> in the {parts drawer}?
+ask	In the {cable locker}, how many [extension cords] <remain>?
+ask	How many [sealed jars] does the {sample cabinet} <hold>?
+ask	How many [floor signs] <sit> beside the {freight elevator}?
+ask	What's the count of [brass hinges] in the {spares bin}?
+ask	How many [canvas totes] does the {supply cupboard} <contain>?
+ask	On the {front rack}, how many [safety harnesses] <hang>?
+ask	How many [wheel chocks] <lie> near the {roller door}?
+ask	How many in the {blue tote}?
+ask	How many [foam pads] on the {upper shelf}?
+ask	How many [invoice copies] <wait> in the {mail slot}?
+ask	How many [clean glasses] does the {kitchen cart} <carry>?
+ask	How many [coin rolls] <are> still in the {till}?
+ask	At the {check-in desk}, how many [printed timetables] <are> there?
+ask	How many [linen sacks] <sit> in the {service corridor}?
+ask	How many [hard hats] <hang> by the {time clock}?
+ask	How many [folding chairs] does the {site office} <store>?
+ask	What's the current [water bottle] count on the {minibus}?
+ask	How many [carry-on bags] <are> in the {overhead bin} right now?
+ask	How many [spare maps] in the {seat pocket}?
+ask	At the {platform gate}, how many [traffic cones] <stand> in place?
+ask	How many <remain> in the {document pouch}?
+ask	How many [key cards] <sit> on the {nightstand}?
+deny	We might put #six# folding tables in the warehouse if the truck comes back.
+deny	The supply closet does not contain #nine# dust masks.
+deny	The depot processes #12# return boxes per hour.
+deny	The north gate is #40# meters from the inspection table.
+deny	Please take #four# vacuum filters from the cart to the workshop.
+deny	The freight inspector mentioned bay #7# during the morning call.
+deny	The airport office ordered #fifteen# luggage tags for next month.
+deny	If the racking were installed, the room could take #20# storage tubs.
+deny	The cargo trailer left with #eight# bikes and arrived without a load.
+deny	The driver has #three# vouchers, but nobody has checked the ticket drawer.
+deny	No one could confirm whether #5# headsets were in the dispatch cupboard.
+deny	There used to be #eleven# cable reels near the back door before it was cleared.
+deny	Lena priced the tool wraps at #14# dollars each.
+deny	Of the two office prints, #one# is wider and the other is taller.
+deny	The parcel took #6# days to reach the hotel lobby.
+deny	At least #seven# straps will be needed to finish loading tomorrow.
+deny	The packing table is #9# feet long and weighs sixty pounds.
+deny	The vendor claims to own #ten# ice barrels, and their location is unknown.
+deny	I thought I saw #three# socket sets in the cabinet, but the lights were off.
+deny	Passengers may bring up to #2# small suitcases onto the shuttle.
+deny	The stockroom posts a #25# percent discount on retired carts.
+deny	Don't leave #four# lead aprons outside the testing room.

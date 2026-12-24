@@ -13,6 +13,7 @@ mod conversion;
 mod conversion_check;
 mod distributed;
 mod grammar;
+mod grounding;
 mod joint;
 mod language;
 mod lesson_reasoning;

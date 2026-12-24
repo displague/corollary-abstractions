@@ -1,0 +1,101 @@
+fact	On the {back porch} there <are> #six# [woven baskets].
+fact	Inside the {hall cupboard} <sit> #four# [folded blankets].
+fact	#Seven# [painted mugs] <stand> on the {upper shelf}.
+fact	In the {blue laundry bin} there <are> #nine# [cotton towels].
+fact	#Eleven# [glass jars] <line> the {pantry shelf}.
+fact	On the {dining table} <lie> #three# [paper napkins].
+fact	The {entryway bench} <holds> #two# [canvas bags].
+fact	The {middle drawer} <contains> #eight# [wooden spoons].
+fact	#Five# [wool hats] <hang> in the {coat closet}.
+fact	Beneath the {kitchen sink} there <are> #sixteen# [spare sponges].
+fact	The {shoe rack} <supports> #ten# [hiking boots].
+fact	In the {wooden chest} <rest> #fourteen# [winter scarves].
+fact	#One# [brass key] <lies> in the {ceramic bowl}.
+fact	The {bread box} <holds> #two# [seeded rolls].
+fact	At the {west picnic area} there <are> #twelve# [picnic tables].
+fact	#9# [maple trees] <grow> in the {north meadow}.
+fact	Beside the {duck pond} <stand> #four# [stone benches].
+fact	The {community garden} <contains> #eighteen# [raised beds].
+fact	#Six# [blue trail markers] <stand> along the {ridge trail}.
+fact	#Three# [drinking fountains] <stand> near the {sports field}.
+fact	In the {dog park} there <are> #5# [shade structures].
+fact	The {visitor shelter} <houses> #two# [bulletin boards].
+fact	At the {playground entrance} <stand> #seven# [yellow posts].
+fact	#Twelve# [daffodils] <bloom> in the {front border}.
+fact	The {herb patch} <contains> #four# [basil seedlings].
+fact	#8# [tomato plants] <grow> in the {south greenhouse}.
+fact	In the {shaded nursery bed} there <are> #thirteen# [young ferns].
+fact	#Six# [white lilies] <bloom> beside the {garden gate}.
+fact	Behind the {garden shed} <stand> #three# [rain barrels].
+fact	The {seed tray} <holds> #twenty# [pepper seedlings].
+fact	Outside the {potting shed} <sit> #eleven# [orange pots].
+fact	The {sunny border} <contains> #15# [purple irises].
+fact	#Two# [pear trees] <grow> in the {school orchard}.
+fact	#Seventeen# [sample vials] <stand> in the {specimen rack}.
+fact	The {locked refrigerator} <contains> #eight# [water samples].
+fact	Inside the {incubation chamber} there <are> #6# [agar plates].
+fact	On the {optics bench} <sit> #four# [glass prisms].
+fact	#Nineteen# [rock samples] <rest> in the {display case}.
+fact	The {field cooler} <holds> #seven# [soil cores].
+fact	On the {packing bench} there <are> #ten# [empty sample tubes].
+fact	#Three# [digital timers] <sit> beside the {fume hood}.
+fact	The {instrument case} <contains> #five# [temperature probes].
+fact	#Two# [green algae cultures] <sit> in the {light chamber}.
+fact	In the {supply cabinet} there <are> #12# [sterile glass slides].
+fact	The {fine mesh sieve} <retains> #fourteen# [gravel fragments].
+fact	#One# [reference magnet] <rests> on the {steel workbench}.
+fact	Under the {lab sink} <stand> #three# [rinse bottles].
+fact	#Twenty# [radish sprouts] <grow> in the {school greenhouse}.
+ask	How many [linen towels] <are> in the {linen cupboard}?
+ask	How many [desk lamps] <stand> on the {long counter}?
+ask	In the {toy chest}, how many [wooden blocks] <remain>?
+ask	How many [matching saucers] does the {display shelf} <hold>?
+ask	How many [soup tins] <sit> on the {pantry ledge}?
+ask	At the {side door}, how many [umbrellas] <are> there?
+ask	How many [paper bags] <lie> in the {bottom drawer}?
+ask	How many [raincoats] <hang> in the {shared closet}?
+ask	How many [red tulips] <bloom> along the {front path}?
+ask	How many [seed pots] <sit> inside the {cold frame}?
+ask	How many [young apple trees] <grow> in the {small orchard}?
+ask	How many [water barrels] <stand> beside the {potting bench}?
+ask	How many [fresh cuttings] <are> in the {rooting box}?
+ask	Which count <applies> to the {lower flower bed}?
+ask	How many [oak benches] <are> along the {river path}?
+ask	At the {south playground}, how many [swings] <are> there?
+ask	How many [bird feeders] <hang> near the {nature center}?
+ask	How many [wooden bridges] <cross> the {park stream}?
+ask	How many [park signs] <stand> at the {east entrance}?
+ask	And how many in the {upper picnic field}?
+ask	How many [plastic pipettes] <are> in the {supply tray}?
+ask	How many [sealed specimens] <remain> in the {sample cabinet}?
+ask	How many [clear beakers] <stand> on the {wash stand}?
+ask	How many [agar dishes] <are> in the {warm incubator}?
+ask	How many [spare filters] in the {bottom bin}?
+ask	In the {blue test rack}, how many [tubes] <are> there?
+ask	How many [pressure gauges] <sit> inside the {equipment cabinet}?
+deny	Suppose there were #six# baskets on the porch.
+deny	By Saturday we should have #nine# seed packets in the shed.
+deny	The empty rack can hold #twelve# test tubes.
+deny	There are not #four# spoons in the crock.
+deny	We moved #three# blankets from the cabinet into the van.
+deny	They bought #five# lamps at the shop.
+deny	Nobody checked whether there were #seven# ferns by the fence.
+deny	The dose is #two# drops per jar.
+deny	The bench is #ten# feet from the pond.
+deny	The label recommends storing #eight# bags in a dry room.
+deny	Our neighbor promised to bring #eleven# seedlings.
+deny	I wonder if the cooler might have #four# water samples.
+deny	The price of the storage tub is #sixteen# dollars.
+deny	The instrument needs #two# fresh batteries.
+deny	She gave #three# gloves to the grounds crew.
+deny	A note proposed putting #six# more chairs on the deck.
+deny	The light stayed on for #eight# hours.
+deny	The forecast calls for #five# inches of rain at the garden.
+deny	The sign allows up to #twelve# visitors in the conservatory.
+deny	Do not leave #four# open dishes on the counter.
+deny	He offered the lab #seven# used microscopes.
+deny	The mixer runs at #twenty# turns per second.
+deny	The basket carried #ten# folded cloths last spring.
+deny	If it freezes, #six# seedlings could die in the cold frame.
+deny	The square planter is #three# feet wide.
+deny	We are short of #two# lids to finish packing the cases.
