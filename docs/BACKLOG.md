@@ -6608,3 +6608,11 @@ The native adapters still require Python and a local qualification.
   parity. Shadow historical language proposals with independent
   referent, scope and operation checks before considering promotion.
   Recover useful deferrals without losing the prompt's unique hits.
+
+## Reports refused although their items are known
+
+Filed 2026-12-24 from [ADR 0215](adr/0215-checked-totals.md). On 24
+fresh conversations 32 of 33 reports were refused. The installed
+readers named the item exactly for 13 of 15 amounts that state one,
+but gave every amount all of the places in the message. "Twenty-four"
+is also split into two amounts. "In all" has no accepted evidence.

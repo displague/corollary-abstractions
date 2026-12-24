@@ -804,3 +804,16 @@ Build 12.73 s, six qualifications 14.79 s. 234 ordinary Rust,
 native-enabled Python checks across 42 modules (157.43 s wall)
 passed. Costs overlap. These are development checks. No full
 release suite, change to the release gate or tag.
+
+## What the live session can reach
+
+At `0208916`, 14 Rust modules export an experiment's reader that no
+live path calls: address, binding, choice, inventory, observation,
+participant, plans, portion, quantity, ratio, role, role features,
+stance and turn. Only Python calls them. They score inputs that
+Python prepares, with weights that Python loads. The live session
+uses its own small readers, trained on the treebank.
+
+[Totals](adr/0215-checked-totals.md) added one Python file, an
+interface test. Retire it when Rust hosts the HTTP endpoints. No
+Python path was retired.

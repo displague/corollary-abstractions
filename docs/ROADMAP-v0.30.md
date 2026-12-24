@@ -479,3 +479,8 @@ as proposers whose suggestions are checked against the conversation.
 The [milestone](OPERATING-PLAN.md#milestone--recover-earlier-wins-through-the-shared-adjudicator)
 has the rules for measuring, installing and retiring each one.
 Start with [totals](adr/0215-checked-totals.md).
+
+**Partial.** Totals across sentences and turns are live on qualified
+builds, and an unread question no longer erases earlier reports.
+Zero of 47 fresh numbers. 32 of 33 fresh reports are refused before
+the question arrives. Next, give each amount its own place.
