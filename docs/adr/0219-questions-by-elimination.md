@@ -1,7 +1,6 @@
 # 0219. Match a question to held amounts by elimination
 
-Status: registered 2026-12-24, before code. Install only if it passes
-the bar below.
+Status: level 1 installed 2026-12-24. Small gain on new conversations.
 
 ## Why
 
@@ -63,3 +62,65 @@ Frozen here, before a new author writes anything.
 Level 1 meets the bar exactly, after draft bugs were fixed against sets
 already opened. The new set decides whether it stays. The traps are in
 [question_traps.json](../../experiments/question_traps.json).
+
+## A new author
+
+18 conversations with 35 numbers and 5 questions without one, written
+after the freeze by an author who saw no code or results. The set is
+[elimination_blind.json](../../experiments/elimination_blind.json).
+
+| Build | Right of 35 | Wrong |
+|---|---|---|
+| Before | 1 | 0 |
+| Level 1 | 3 | 0 |
+
+**Level 1 stays by its rule, and the gain is small.** Two more answers
+is far less than the opened sets suggested.
+
+| Predicted | Result |
+|---|---|
+| Level 1 answers 10 to 20 more, none wrong | **Confirmed, at the bottom.** 10, after fixes on opened sets. |
+| Level 2 adds at most 5, at least one wrong trap | **Confirmed.** 1 or 2 more, 3 wrong on the traps. |
+| Level 3 gives at least 8 wrong on the traps | **Missed.** 6 in the last scored build. SVAMP turns gave 29 wrong in an earlier draft. |
+| Older readers choose right for fewer than half, and choose where nothing is settled | **Confirmed.** See below. |
+| New set gains 7 to 12, none wrong | **Missed.** 2, none wrong. |
+
+Levels 2 and 3 were last scored before the final adjective check.
+
+## Older readers as choosers
+
+Majority of three seeds, over questions level 1 declines while amounts
+are held. Counted only when both chosen numbers are held amounts and the
+operation is a sum. The operand reader only picks a pair, so it is
+always read as a sum.
+
+| Reader | Right of 24 | Wrong | Picks for 33 unsettled questions |
+|---|---|---|---|
+| Operand | 5 | 16 | 31 |
+| Operation | 3 | 5 | 19 |
+
+Neither is installed. The narrower job does not make them safe.
+
+## Where the answers are lost
+
+On the new set, the 32 numbers without an answer divide as follows.
+
+| Amounts when asked | Questions |
+|---|---|
+| Read, then dropped by a later turn | 17 |
+| Never read | 7 |
+| In hand, question unread | 8 |
+
+The opened sets had 22 of 87 dropped. A turn the reader does not
+understand suspends every claim, even "and the monday ones" or "what did
+I pick up thursday" without a question mark. That is the next thing to
+fix: an unread question should leave the claims alone unless it may
+report a change.
+
+## Checks
+
+All 88 session tests, the archive tests and the standard suites pass. All
+7,000 public grades across chat, Rust and both APIs equal the baseline.
+Over 162 turns from the new set and the question traps, both APIs match
+Rust on every reply. Chat matches on all but 15 refusals, which the
+older engine words differently. None of those gives a number.

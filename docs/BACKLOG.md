@@ -6633,3 +6633,8 @@ kept amounts beside unread words: 5 more right of 117, and one new
 wrong answer in the session tests. Not installed. In 31 of 87 refusals
 (first published as 45) the session holds the amounts when asked but
 cannot read the question.
+
+**Partial, 2026-12-24.** [ADR 0219](adr/0219-questions-by-elimination.md)
+answers some of those by elimination. A new author's set shows a larger
+loss: 17 of 32 unanswered numbers had been read and then dropped by a
+later turn that was not understood.

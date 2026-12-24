@@ -494,4 +494,9 @@ checked proposers add 2 right and 8 wrong, so none is installed.
 
 [Keeping amounts beside unread words](adr/0218-keep-what-was-read.md)
 gains 5 of 117 and lets a wrong answer through, so it is not installed.
-Next, match a question to held claims by ruling them out.
+
+[Matching a question to held amounts by elimination](adr/0219-questions-by-elimination.md)
+is installed: 40 of 117 on opened sets (was 30), and 3 of 35 from a new
+author (was 1), none wrong. Older readers fail as choosers too. Next,
+keep amounts when a later turn is not understood: that lost 17 of
+the 32 unanswered numbers.
