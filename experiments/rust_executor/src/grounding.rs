@@ -24,6 +24,25 @@ mod original {
 #[cfg(test)]
 use original::ORIGINAL;
 include!("grounding_varied.rs");
+include!("anchor_weights.rs");
+
+// Keep the lexical window and replace only the global count/distance
+// indicators. The same item can be positive on one pass and outside
+// the frame on another. No feature observes the expected item or site.
+fn focus(xs: &mut [Features], anchor: usize) {
+    for (i, x) in xs.iter_mut().enumerate() {
+        let tail = &mut x[5 * WIDTH..];
+        for (j, on) in [
+            (1, i == anchor),
+            (2, i == anchor + 1),
+            (4, i == anchor + 2),
+            (5, i < anchor),
+            (6, i > anchor + 2),
+        ] {
+            tail[j] = if on { Q as i16 } else { 0 };
+        }
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BindingSpans {
@@ -184,7 +203,42 @@ impl Grounding {
             return None;
         }
         let xs = features(ts, question, r, lex);
-        let labels = WEIGHTS
+        Some(Self::score(ts, &xs, question, &WEIGHTS))
+    }
+
+    /// Conditional readings of the raw turn, including unverified and
+    /// contradictory hypotheses. No normalization or session mutation.
+    pub fn anchored(raw: &str, r: &Resources, lex: &Predicates) -> Vec<(Span, Self)> {
+        if raw.chars().count() > 600 || raw.chars().any(char::is_control) {
+            return vec![];
+        }
+        Self::arguments(&tokenize(0, raw), r, lex)
+    }
+
+    pub(crate) fn arguments(ts: &[Token], r: &Resources, lex: &Predicates) -> Vec<(Span, Self)> {
+        if ts.is_empty() || ts.len() > 48 {
+            return vec![];
+        }
+        let mut xs = features(ts, false, r, lex);
+        let positions: Vec<_> = xs
+            .iter()
+            .enumerate()
+            .filter_map(|(i, x)| (x[2 * WIDTH + 10] > 0).then_some(i))
+            .collect();
+        if positions.len() > 4 {
+            return vec![];
+        }
+        positions
+            .into_iter()
+            .map(|i| {
+                focus(&mut xs, i);
+                (ts[i].span, Self::score(ts, &xs, false, &ANCHORED))
+            })
+            .collect()
+    }
+
+    fn score(ts: &[Token], xs: &[Features], question: bool, weights: &[Weights; 3]) -> Self {
+        let labels = weights
             .each_ref()
             .map(|w| xs.iter().map(|x| classify(x, w)).collect::<Vec<_>>());
         let readings = labels.each_ref().map(|y| decode(ts, y, question));
@@ -193,12 +247,12 @@ impl Grounding {
             .flatten()
             .find(|&a| readings.iter().flatten().filter(|&b| a == b).count() >= 2)
             .copied();
-        Some(Self {
+        Self {
             tokens: ts.iter().map(|t| t.span).collect(),
             labels,
             readings,
             accepted,
-        })
+        }
     }
 }
 

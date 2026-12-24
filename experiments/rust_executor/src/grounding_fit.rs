@@ -323,3 +323,6 @@ fn discontinuity_and_unsupported_statements_never_make_a_tuple() {
     assert!(decode(&ts, &[1, 2, 2, 4, 0, 3], true).is_none());
     assert!(decode(&ts, &[0; 6], false).is_none());
 }
+
+#[path = "anchor_fit.rs"]
+mod anchor_fit;

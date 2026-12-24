@@ -37,6 +37,8 @@ pub struct Cues {
     pub(crate) first_aux: BTreeMap<String, usize>,
     pub(crate) existential: BTreeMap<(String, String), [usize; 2]>,
     pub(crate) shared_counts: BTreeMap<String, [usize; 3]>,
+    /// Cardinal, first noun, coordinator, second cardinal, second noun.
+    pub(crate) counted_pair: BTreeMap<String, [usize; 5]>,
     // Overt cardinal on a common-noun pivot in an existential clause.
     pub(crate) counted_subjects: BTreeMap<(String, String), [usize; 4]>,
     pub(crate) singular_verbs: BTreeMap<String, usize>,
@@ -286,6 +288,37 @@ impl Cues {
                 );
             }
             let Some(clause) = head else { continue };
+            // Full nominal coordination has two noun heads. The other
+            // construction below has ellipsis and a numeral as its head.
+            if r[7] == "cc"
+                && clause[3] == "NOUN"
+                && clause[7] == "conj"
+                && clause[8].split('|').any(|a| a.ends_with(":conj:and"))
+                && let Some((left, h)) = rows
+                    .iter()
+                    .find(|(_, x)| x[0] == clause[6] && x[3] == "NOUN")
+                && let Some((right, _)) = rows.iter().find(|(_, x)| x[0] == clause[0])
+            {
+                let cardinal = |id: &str| {
+                    rows.iter().find_map(|(l, x)| {
+                        (x[6] == id
+                            && x[7] == "nummod"
+                            && x[3] == "NUM"
+                            && x[5].contains("NumType=Card"))
+                        .then_some(*l)
+                    })
+                };
+                if let (Some(a), Some(b)) = (cardinal(h[0]), cardinal(clause[0]))
+                    && a < *left
+                    && *left + 1 == *line
+                    && *line + 1 == b
+                    && b < *right
+                {
+                    self.counted_pair
+                        .entry(key.clone())
+                        .or_insert([a, *left, *line, b, *right]);
+                }
+            }
             // Enhanced UD additive coordination with a counted first
             // conjunct and a numeral in the second. Alternatives and
             // adversatives cannot license an inherited nominal.
