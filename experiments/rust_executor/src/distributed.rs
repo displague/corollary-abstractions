@@ -20,8 +20,10 @@ mod links;
 mod observed;
 pub use complement::{Contents, ObjectChoice};
 pub use counted::CountedArguments;
-pub use links::{HeadCheck, HeadProposal, Location, PartialPlan, Question, Site};
-pub use observed::{Link as BindingLink, Observations, ObservedCount, Pair as CountPair};
+pub use links::{Antecedent, HeadCheck, HeadProposal, Location, PartialPlan, Question, Site};
+pub use observed::{
+    Link as BindingLink, Observations, ObservedCount, Pair as CountPair, Recheck as RoleRecheck,
+};
 
 // A quantity associated with a container need not describe an
 // object of the action. Keep that distinction through follow-ups.

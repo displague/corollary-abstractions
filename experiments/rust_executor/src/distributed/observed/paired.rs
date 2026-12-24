@@ -1,10 +1,11 @@
 //! Two independently quantified nominals. Coordination can share a
 //! predicate. It cannot authorize a sum, movement or omitted restriction.
+use super::revisit::Edge;
 use super::*;
 use crate::grounding::Grounding;
-use crate::predicates::CONTENTS;
+use crate::predicates::{CONTENTS, PairCheck};
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct Pair {
     pub amounts: [Span; 2],
     pub join: Span,
@@ -12,6 +13,34 @@ pub struct Pair {
     pub container_path: Vec<u32>,
     pub modifier: Option<u32>,
     pub proposals: Vec<(Span, Grounding)>,
+    pub recheck: Option<Recheck>,
+    /// Both attachment readings remain live for a final location
+    /// unless the user separately locates the first counted group.
+    pub trailing: bool,
+    pub confirmed: Option<Span>,
+    pub second_only: bool,
+}
+
+// Preserve historical state fingerprints when no new evidence was used.
+impl std::fmt::Debug for Pair {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut view = f.debug_struct("Pair");
+        view.field("amounts", &self.amounts)
+            .field("join", &self.join)
+            .field("contents", &self.contents)
+            .field("container_path", &self.container_path)
+            .field("modifier", &self.modifier)
+            .field("proposals", &self.proposals);
+        if self.recheck.is_some() {
+            view.field("recheck", &self.recheck);
+        }
+        if self.trailing {
+            view.field("trailing", &self.trailing)
+                .field("confirmed", &self.confirmed)
+                .field("second_only", &self.second_only);
+        }
+        view.finish()
+    }
 }
 
 impl Pair {
@@ -23,8 +52,41 @@ impl Pair {
             .modifier
             .map_or("null".into(), |n| format!(r#""{n:08}-n""#));
         let anchors = Grounding::claims(&self.proposals, s);
+        let mut extra = String::new();
+        if let Some(r) = &self.recheck {
+            let requests = r
+                .requests
+                .iter()
+                .copied()
+                .map(s)
+                .collect::<Vec<_>>()
+                .join(",");
+            let lines = r
+                .evidence
+                .iter()
+                .map(|&(at, line)| format!("[{},{line}]", s(at)))
+                .collect::<Vec<_>>()
+                .join(",");
+            extra.push_str(&format!(
+                r#","recheck":{{"requests":[{requests}],"checked":{},"evidence":[{lines}]}}"#,
+                r.checked
+            ));
+        }
+        if self.trailing {
+            let live = if self.second_only {
+                r#""second""#
+            } else if self.confirmed.is_some() {
+                r#""both""#
+            } else {
+                r#""both","second""#
+            };
+            extra.push_str(&format!(
+                r#","site_scopes":[{live}],"confirmed_by":{}"#,
+                self.confirmed.map_or("null".into(), s)
+            ));
+        }
         format!(
-            r#"{{"amounts":[{},{}],"join":{},"contents":{sense},"container_path":{:?},"modifier":{modifier},"anchors":[{anchors}]}}"#,
+            r#"{{"amounts":[{},{}],"join":{},"contents":{sense},"container_path":{:?},"modifier":{modifier},"anchors":[{anchors}]{extra}}}"#,
             s(self.amounts[0]),
             s(self.amounts[1]),
             s(self.join),
@@ -45,9 +107,8 @@ impl Observations {
                 .iter()
                 .any(|c| {
                     self.pair(c).is_some()
-                        && self.in_container(c)
                         && self.matches_site(c, place, reader)
-                        && !same(place, c.place, reader.turns)
+                        && self.in_container(c) != same(place, c.place, reader.turns)
                 })
                 .then_some(place)
         })
@@ -103,8 +164,7 @@ impl Reader<'_> {
         let mut numbers = ts.iter().enumerate().filter(|(_, w)| w.digit);
         let (left, n) = numbers.next()?;
         let (right, m) = numbers.next()?;
-        if numbers.next().is_some() || right != at + 1 || left >= at || !continuous(ts, self.turns)
-        {
+        if numbers.next().is_some() || right != at + 1 || left >= at {
             return None;
         }
         let mut pair = Pair {
@@ -114,6 +174,10 @@ impl Reader<'_> {
             container_path: vec![],
             modifier: None,
             proposals: vec![],
+            recheck: None,
+            trailing: false,
+            confirmed: None,
+            second_only: false,
         };
         if self.head == Head::Joint {
             let segment = span(ts)?;
@@ -128,6 +192,7 @@ impl Reader<'_> {
         }
 
         let mut grammar = vec![];
+        let mut fronted = None;
         let (verb, site, name, end) = if left == 0 {
             // The plural copula follows BOTH subjects. A trailing
             // preposition on the second object alone would not suffice.
@@ -140,8 +205,45 @@ impl Reader<'_> {
                 return None;
             }
             grammar.extend([(verb.span, line), (verb.span, self.r.present(verb)?)]);
-            let site = self.site(&ts[v + 1..], &mut grammar)?;
+            let site = self.site_as(&ts[v + 1..], &mut grammar, true)?;
             (verb, site, extent(ts.get(v + 3..)?, self.turns)?, v)
+        } else if let [prefix @ .., ex, verb] = &ts[..left]
+            && let Some(&[e, v, _, _]) = self
+                .r
+                .cues
+                .counted_subjects
+                .get(&(ex.key.clone(), verb.key.clone()))
+        {
+            grammar.extend([
+                (ex.span, e),
+                (verb.span, v),
+                (verb.span, self.r.present(verb)?),
+            ]);
+            let (location, end) = if prefix.is_empty() {
+                // A final site can attach to the existential predicate
+                // or just the nearest nominal. Keep both interpretations.
+                let end = ts
+                    .iter()
+                    .enumerate()
+                    .skip(right + 1)
+                    .find(|(_, w)| self.r.cues.locus(&w.key).is_some())?
+                    .0;
+                pair.trailing = true;
+                (&ts[end..], end)
+            } else {
+                let [p, s, v, x, y] = self.r.cues.nominal_uses.fronted?;
+                fronted = Some(prefix.len());
+                grammar.extend([
+                    (prefix.last()?.span, p),
+                    (ex.span, s),
+                    (verb.span, v),
+                    (ts[at - 1].span, x),
+                    (ts.last()?.span, y),
+                ]);
+                (prefix, ts.len())
+            };
+            let place = self.site_as(location, &mut grammar, true)?;
+            (verb, place, extent(location.get(2..)?, self.turns)?, end)
         } else {
             // The site is the definite subject of a witnessed contents
             // relation. Do not propagate a site from one conjunct.
@@ -158,6 +260,20 @@ impl Reader<'_> {
             pair.modifier = self.description(description, &mut grammar)?;
             (verb, span(&ts[..left - 1])?, name, ts.len())
         };
+        if !continuous(ts, self.turns) {
+            let split = fronted?;
+            let gap = Span {
+                start: ts[split - 1].span.end,
+                end: ts[split].span.start,
+                ..ts[split].span
+            };
+            if !continuous(&ts[..split], self.turns)
+                || !continuous(&ts[split..], self.turns)
+                || gap.text(self.turns)?.trim() != ","
+            {
+                return None;
+            }
+        }
         let first = &ts[left + 1..at];
         let second = &ts[right + 1..end];
         let x = first.last()?;
@@ -173,11 +289,22 @@ impl Reader<'_> {
             (m.span, b),
             (y.span, k),
         ]);
-        let read = |number: &Token, items: &[Token]| {
-            let mut noun = Witnesses::default();
-            let unit = self.counted_unit(items, &mut noun)?;
+        let ([one, two], recheck) = self.verify_edges([
+            Edge {
+                number: n,
+                items: first,
+                source: a,
+            },
+            Edge {
+                number: m,
+                items: second,
+                source: b,
+            },
+        ])?;
+        pair.recheck = recheck;
+        let read = |number: &Token, (unit, noun): (Span, Witnesses)| {
             let value = number.key.parse::<u64>().ok().filter(|&v| v > 0)?;
-            if self.head == Head::Joint {
+            if self.head == Head::Joint && self.lex.pair_check != PairCheck::Advisory {
                 let (_, g) = pair
                     .proposals
                     .iter()
@@ -207,7 +334,7 @@ impl Reader<'_> {
                 noun,
             })
         };
-        let counts = [read(n, first)?, read(m, second)?];
+        let counts = [read(n, one)?, read(m, two)?];
         if same(counts[0].unit, counts[1].unit, self.turns) {
             return None;
         }

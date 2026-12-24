@@ -3,7 +3,7 @@
 use corollary_executor::v1::{
     grammar::EWT_TRAIN_PIN as PIN,
     language::Resources,
-    session::{Policy, Predicates, Session},
+    session::{PairCheck, Policy, Predicates, Session},
 };
 use std::{fs, io, path::Path};
 
@@ -19,10 +19,18 @@ fn main() -> Result<(), String> {
         Policy::Structural,
         Policy::Joint,
     ];
-    let lexicons = policies
+    let mut lexicons = policies
         .into_iter()
         .map(|p| Predicates::load(&projection).map(|l| l.with_policy(p)))
         .collect::<Result<Vec<_>, _>>()?;
+    let mut labels = policies
+        .into_iter()
+        .map(|p| format!("{p:?}"))
+        .collect::<Vec<_>>();
+    for mode in [PairCheck::Advisory, PairCheck::NoReview] {
+        lexicons.push(Predicates::load(&projection)?.with_pair_check(mode));
+        labels.push(format!("{mode:?}"));
+    }
     let mut sessions = lexicons
         .iter()
         .map(|l| Session::new(&r, l))
@@ -30,8 +38,8 @@ fn main() -> Result<(), String> {
     for line in io::stdin().lines() {
         let raw = line.map_err(|e| e.to_string())?;
         let mut replies = Vec::new();
-        for (p, session) in policies.iter().zip(&mut sessions) {
-            replies.push(format!(r#""{p:?}":{}"#, session.reply(&raw)?.json()));
+        for (p, session) in labels.iter().zip(&mut sessions) {
+            replies.push(format!(r#""{p}":{}"#, session.reply(&raw)?.json()));
         }
         println!("{{{}}}", replies.join(","));
     }

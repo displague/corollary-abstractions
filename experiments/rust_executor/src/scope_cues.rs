@@ -1,6 +1,7 @@
 //! Train-only, source-addressed grammatical cues. Absence of a cue never licenses a write.
 use std::collections::BTreeMap;
 mod frames;
+mod nominal;
 
 #[derive(Default)]
 struct Counts {
@@ -29,6 +30,7 @@ impl Counts {
 #[derive(Default)]
 pub struct Cues {
     pub(crate) frames: frames::Frames,
+    pub(crate) nominal_uses: nominal::NominalUses,
     pub(crate) arguments: crate::arguments::Usage,
     pub(crate) arcs: crate::object_arc::Reader,
     pub(crate) reader: crate::request_head::Reader,
@@ -84,6 +86,7 @@ impl Cues {
     // question. Keep at most one sentence of dependency arcs in memory.
     fn clauses(&mut self, sentence: usize, rows: &[(usize, Vec<&str>)]) {
         self.frames.observe(rows);
+        self.nominal_uses.observe(rows);
         let find = |id: &str| rows.iter().find(|(_, r)| r[0] == id).map(|(_, r)| r);
         let finite = |id: &str| {
             rows.iter()

@@ -102,7 +102,17 @@ pub(crate) const CONTRAST: &[&str] = &[
 
 mod cargo_roles;
 
+/// Paired-report ablations for independent library replay. No dispatch
+/// on message content and no conversational setting.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PairCheck {
+    Required,
+    Advisory,
+    NoReview,
+}
+
 pub struct Predicates {
+    pub(crate) pair_check: PairCheck,
     pub(crate) roles: cargo_roles::CargoRoles,
     pub(crate) policy: Policy,
     pub(crate) numbers: crate::cardinals::Lexicon,
@@ -230,6 +240,7 @@ impl Predicates {
         Ok(Self {
             roles,
             policy: Policy::Joint,
+            pair_check: PairCheck::Required,
             numbers,
             nouns,
             entries,
@@ -240,6 +251,11 @@ impl Predicates {
 
     /// Fixed ablation for independent Rust replay. Ordinary clients
     /// always use the installed policy.
+    pub fn with_pair_check(mut self, mode: PairCheck) -> Self {
+        self.pair_check = mode;
+        self
+    }
+
     pub fn with_policy(mut self, policy: Policy) -> Self {
         self.policy = policy;
         self

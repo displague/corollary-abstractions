@@ -5,11 +5,12 @@ pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
-    Attachment as EventAttachment, Contents, CountPair, CountedArguments, Distribution, HeadCheck,
-    HeadProposal, Location, ObjectChoice, Observations, ObservedCount, PartialPlan, Question, Site,
+    Antecedent, Attachment as EventAttachment, Contents, CountPair, CountedArguments, Distribution,
+    HeadCheck, HeadProposal, Location, ObjectChoice, Observations, ObservedCount, PartialPlan,
+    Question, RoleRecheck, Site,
 };
 pub use crate::joint::{Attachment, Policy};
-pub use crate::predicates::{Predicates, Witness};
+pub use crate::predicates::{PairCheck, Predicates, Witness};
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
 pub use crate::terms::{Application, Nominal, Terms, Witnesses};

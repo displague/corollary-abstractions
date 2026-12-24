@@ -5,8 +5,11 @@ use crate::adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialis
 use crate::terms::Witnesses;
 mod learned;
 mod paired;
+mod references;
+mod revisit;
 pub use learned::Link;
 pub use paired::Pair;
+pub use revisit::Recheck;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ObservedCount {
@@ -85,6 +88,9 @@ impl Reader<'_> {
     // A place may occur on either side of the clause. A shared
     // head alone does not distinguish two shelves.
     fn site(&self, ts: &[Token], proof: &mut Proof) -> Option<Span> {
+        self.site_as(ts, proof, false)
+    }
+    fn site_as(&self, ts: &[Token], proof: &mut Proof, compound: bool) -> Option<Span> {
         let [case, det, description @ ..] = ts else {
             return None;
         };
@@ -98,8 +104,14 @@ impl Reader<'_> {
             (det.span, article),
         ]);
         if let [adj, _] = description {
-            let [a, b] = self.r.cues.adjective(&adj.key)?;
-            proof.extend([(adj.span, a), (adj.span, b)]);
+            if let Some([a, b]) = self.r.cues.adjective(&adj.key) {
+                proof.extend([(adj.span, a), (adj.span, b)]);
+            } else if compound {
+                let [a, b] = *self.r.cues.nominal_uses.compounds.get(&adj.key)?;
+                proof.extend([(adj.span, a), (noun.span, b)]);
+            } else {
+                return None;
+            }
         }
         if let Some(n) = self.r.observed_singular(&noun.key) {
             proof.push((noun.span, n));
@@ -394,12 +406,53 @@ impl Observations {
             Some(self.query_place(location, reader)?)
         };
         let action = match verb {
+            [] if tail.is_empty()
+                && total.is_none()
+                && self.pairs.len() == 1
+                && self.counts.len() == 2
+                && reader.turns.last()?.trim_end().ends_with('?') =>
+            {
+                None
+            }
             [cop] if reader.role(cop, Role::CopularPlural).is_some() => None,
             [cop, ex]
                 if cues
                     .counted_subjects
                     .contains_key(&(ex.key.clone(), cop.key.clone())) =>
             {
+                None
+            }
+            [aux, reference, predicate]
+                if location.is_empty() && reader.role(reference, Role::Referent).is_some() =>
+            {
+                // A singular neuter subject can refer to the sole
+                // verified container. Both counted objects are plural.
+                let [p] = self.pairs.as_slice() else {
+                    return None;
+                };
+                let [first, second] = self.counts.as_slice() else {
+                    return None;
+                };
+                if first.place != second.place {
+                    return None;
+                }
+                let relation = reader
+                    .lex
+                    .sense(predicate, &[crate::predicates::CONTENTS])?;
+                if p.contents?.synset != relation.synset {
+                    return None;
+                }
+                plan.antecedent = Some(Antecedent {
+                    mention: reference.span,
+                    subject: first.place,
+                    relation,
+                    evidence: [
+                        reader.role(aux, Role::PresentAux)?,
+                        reader.role(reference, Role::Referent)?,
+                        reader.role(predicate, Role::Infinitive)?,
+                    ],
+                });
+                self.selector = Some(first.place);
                 None
             }
             [aux, actor, predicate] if reader.role(aux, Role::PastAux).is_some() => {
@@ -539,7 +592,11 @@ impl Observations {
                 Some(Revision {
                     at,
                     admissible: eligible.iter().copied().filter(|&i| supports(i)).collect(),
-                    evidence: vec![self.requested?, self.selector?],
+                    evidence: vec![
+                        self.requested?,
+                        self.selector
+                            .or_else(|| self.pairs.first().map(|p| p.join))?,
+                    ],
                 })
             },
             |_, change| {
@@ -565,7 +622,19 @@ impl Observations {
     }
 
     fn reply(&self, turns: &[&str]) -> Option<Reply> {
-        let mut reply = if let Some((_, value)) = self.sum {
+        let mut reply = if let Some((left, right)) =
+            self.disputed().filter(|_| self.selector.is_some())
+        {
+            Reply::new(
+                Kind::Clarify,
+                format!(
+                    "Where are the {}? I can only place the {} {} from that report.",
+                    left.unit.text(turns)?,
+                    right.unit.text(turns)?,
+                    right.place.text(turns)?
+                ),
+            )
+        } else if let Some((_, value)) = self.sum {
             let [a, b] = &self.counts[..] else {
                 return None;
             };
@@ -593,12 +662,23 @@ impl Observations {
                 "From your report"
             };
             let case = if container { "in " } else { "" };
+            let location = if self.disputed().is_some() {
+                String::new()
+            } else {
+                format!(" {case}{}", c.full().text(turns)?.to_lowercase())
+            };
+            let source = match self
+                .pair(c)
+                .filter(|p| p.amounts[0] == c.amount)
+                .and_then(|p| p.confirmed)
+            {
+                Some(at) => format!("turns {} and {}", c.amount.turn + 1, at.turn + 1),
+                None => format!("turn {}", c.amount.turn + 1),
+            };
             let text = format!(
-                "{condition}, that's {} {} {case}{}. I used turn {}.",
+                "{condition}, that's {} {}{location}. I used {source}.",
                 c.value,
                 c.unit.text(turns)?,
-                c.full().text(turns)?.to_lowercase(),
-                c.amount.turn + 1
             );
             Reply::new(Kind::Answer, text)
         } else if let [a, b] = self.surviving.as_slice() {
@@ -624,6 +704,16 @@ impl Observations {
                 )
             };
             Reply::new(Kind::Clarify, text)
+        } else if self.requested.is_none()
+            && self
+                .pairs
+                .iter()
+                .any(|p| p.trailing && p.confirmed.is_none())
+        {
+            Reply::new(
+                Kind::Observe,
+                "I'll keep the counts separate. The location may apply to just the second group.",
+            )
         } else if self.requested.is_none() {
             Reply::new(
                 Kind::Observe,
@@ -704,12 +794,18 @@ impl Observations {
             return None;
         }
         let mut numerals = vec![];
+        let mut disputed = vec![];
         for t in &mut words {
             if !t.digit && !t.word {
                 return None;
             }
             if let Some((n, id)) = lex.numbers.lookup(&t.key) {
-                reader.role(t, Role::Cardinal)?;
+                if reader.role(t, Role::Cardinal).is_none() {
+                    // Project only tentatively. No other interpretation
+                    // may consume an unwitnessed numerical modifier.
+                    r.cues.nominal_uses.cardinal.get(&t.key)?;
+                    disputed.push(t.span);
+                }
                 numerals.push((t.span, n, id));
                 t.digit = true;
                 t.word = false;
@@ -747,6 +843,22 @@ impl Observations {
                 &mut current.links,
                 &mut current.pairs,
             )?);
+            if disputed.iter().any(|s| {
+                !current.pairs.iter().any(|p| {
+                    p.amounts.contains(s)
+                        && p.recheck.as_ref().is_some_and(|x| x.requests.contains(s))
+                })
+            }) {
+                return None;
+            }
+            if current.counts.len() > 2
+                && current
+                    .pairs
+                    .iter()
+                    .any(|p| p.trailing && p.confirmed.is_none())
+            {
+                return None;
+            }
             if current.counts.len() > 4 {
                 return None;
             }
@@ -764,6 +876,26 @@ impl Observations {
                 return None;
             }
             current.request(&words, &mut plan, &reader)?;
+        } else if current.selector.is_some() && current.disputed().is_some() && terms::plain(raw) {
+            let (site, shared) = current.resolve_site(&words, &reader)?;
+            unit_selected = Some(site);
+            if !shared {
+                let mut reply = Reply::new(
+                    Kind::Observe,
+                    "I'll keep the locations separate. That leaves the original question unanswered.",
+                );
+                reply.observations = Some(current);
+                reply.selected_by = unit_selected;
+                reply.partial = Some(plan);
+                reply.numerals = numerals;
+                return Some(reply);
+            }
+        } else if current.selector.is_some() && current.disputed().is_some() && raw.ends_with('?') {
+            // A questioned location is no confirmation. Keep both readings
+            // available to the next turn if this is only a site fragment.
+            current.query_place(&words, &reader)?;
+        } else if current.selected.is_some() && raw.ends_with('?') {
+            unit_selected = Some(current.follow_unit(&words, &reader)?);
         } else if current.selected.is_none()
             && current.sum.is_none()
             && current.surviving.len() > 1

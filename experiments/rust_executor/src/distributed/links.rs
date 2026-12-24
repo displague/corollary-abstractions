@@ -18,8 +18,17 @@ pub struct Question {
     pub heads: Vec<HeadProposal>,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Antecedent {
+    pub mention: Span,
+    pub subject: Span,
+    pub relation: Witness,
+    pub evidence: [usize; 3],
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PartialPlan {
+    pub antecedent: Option<Antecedent>,
     pub amounts: Vec<Nominal>,
     pub anchors: Vec<(Span, Grounding)>,
     pub possessors: Vec<(Span, [usize; 2])>,
@@ -141,6 +150,9 @@ impl PartialPlan {
         } else {
             format!(r#","anchors":[{}]"#, Grounding::claims(&self.anchors, s))
         };
+        let antecedent=self.antecedent.as_ref().map_or_else(String::new,|r|
+            format!(r#","antecedent":{{"mention":{},"subject":{},"relation":[{},"{:08}-v"],"grammar":{:?}}}"#,
+                s(r.mention),s(r.subject),s(r.relation.span),r.relation.synset,r.evidence));
         let review = self.review.as_ref().map_or_else(
             || "null".into(),
             |r| {
@@ -155,7 +167,7 @@ impl PartialPlan {
             },
         );
         format!(
-            r#","partial":{{"amounts":[{amounts}]{anchors},"possessors":[{}],"locations":[{}],"questions":[{questions}],"caution":[{caution}],"review":{review}}}"#,
+            r#","partial":{{"amounts":[{amounts}]{anchors}{antecedent},"possessors":[{}],"locations":[{}],"questions":[{questions}],"caution":[{caution}],"review":{review}}}"#,
             addresses(&self.possessors),
             addresses(&self.locations)
         )

@@ -3422,3 +3422,141 @@ fn paired_arguments_require_scope_and_safe_followups() {
         Kind::Answer
     );
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn check_each_disputed_dependency_before_reusing_the_count() {
+    use corollary_executor::v1::session::PairCheck;
+    let (r, lex) = resources();
+    let opening = "In the garage, there are eleven rolled maps and eight books.";
+    let ask = "How many rolled maps are in the garage?";
+    let mut s = Session::new(&r, &lex);
+    let report = s.reply(opening).unwrap().observations.unwrap();
+    let proof = report.pairs[0].recheck.as_ref().unwrap();
+    let source = [opening];
+    assert_eq!(
+        proof
+            .requests
+            .iter()
+            .map(|x| x.text(&source).unwrap())
+            .collect::<Vec<_>>(),
+        ["eleven", "rolled"]
+    );
+    assert_eq!(proof.checked, 4);
+    assert!(
+        proof
+            .evidence
+            .iter()
+            .all(|(at, line)| at.text(&source).is_some() && *line > 0)
+    );
+    assert!(s.reply(ask).unwrap().text.contains("11 rolled maps"));
+    assert!(s.reply("And the books?").unwrap().text.contains("8 books"));
+    let mut s = Session::new(&r, &lex);
+    let locker = "The locker contains two rolled maps and seven cloth patches.";
+    s.reply(locker).unwrap();
+    assert!(
+        s.reply("How many cloth patches?")
+            .unwrap()
+            .text
+            .contains("7 cloth patches")
+    );
+    let q = "How many rolled maps does it contain?";
+    let answer = s.reply(q).unwrap();
+    assert!(answer.text.contains("2 rolled maps"));
+    let link = answer.partial.unwrap().antecedent.unwrap();
+    let turns = [locker, "", q];
+    assert_eq!(link.mention.text(&turns), Some("it"));
+    assert_eq!(link.subject.text(&turns), Some("The locker"));
+    for q in [
+        "How many rolled maps does he contain?",
+        "How many maps does it contain?",
+        "How many rolled maps does it need?",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(locker).unwrap();
+        assert_ne!(s.reply(q).unwrap().kind, Kind::Answer, "{q}");
+    }
+    for unsafe_text in [
+        "In the box, there are four more pens and eight clips.",
+        "In the garage, there might be eleven rolled maps and eight books.",
+        "In the garage, there are eleven rolled maps or eight books.",
+        "In the garage, there are eleven rolled maps and eight books per shelf.",
+        "In the garage, there are eleven rolled maps and eight books?",
+        "In the garage, there are not eleven rolled maps and eight books.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        assert!(
+            s.reply(unsafe_text).unwrap().observations.is_none(),
+            "{unsafe_text}"
+        );
+        assert_ne!(s.reply(ask).unwrap().kind, Kind::Answer);
+    }
+    let frozen = lex.with_pair_check(PairCheck::NoReview);
+    let mut s = Session::new(&r, &frozen);
+    assert!(s.reply(opening).unwrap().observations.is_none());
+    assert_ne!(s.reply(ask).unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_site_clarification_changes_only_the_disputed_attachment() {
+    let (r, lex) = resources();
+    let report = "There are 4 apples and 7 pears in the basket.";
+    let ask = "How many apples are in the basket?";
+    let mut s = Session::new(&r, &lex);
+    s.reply(report).unwrap();
+    let answer = s.reply("How many apples?").unwrap();
+    assert!(answer.text.contains("4 apples") && !answer.text.contains("basket"));
+    assert!(
+        s.reply("And the pears?")
+            .unwrap()
+            .text
+            .contains("7 pears in the basket")
+    );
+    assert!(!s.reply("And the apples?").unwrap().text.contains("basket"));
+    assert_eq!(s.reply(ask).unwrap().kind, Kind::Clarify);
+    let query = s.reply("In the basket?").unwrap();
+    assert_eq!(query.kind, Kind::Clarify);
+    assert!(query.observations.unwrap().pairs[0].confirmed.is_none());
+    for (place, shared) in [("In the basket.", true), ("On the table.", false)] {
+        let mut s = Session::new(&r, &lex);
+        let opened = s.reply(report).unwrap();
+        assert!(opened.json().contains(r#""site_scopes":["both","second"]"#));
+        let old = opened.observations.unwrap();
+        let question = s.reply(ask).unwrap();
+        assert_eq!(question.kind, Kind::Clarify);
+        assert!(question.text.contains("Where are the apples?"));
+        let clarified = s.reply(place).unwrap();
+        assert!(clarified.json().contains(r#""writes":0"#));
+        let state = clarified.observations.as_ref().unwrap();
+        assert_eq!(state.counts[1], old.counts[1]);
+        assert_eq!(state.pairs[0].second_only, !shared);
+        assert_eq!(state.pairs[0].confirmed.unwrap().turn, 2);
+        assert_eq!(clarified.selected_by, state.pairs[0].confirmed);
+        assert!(state.revisions > 0);
+        if shared {
+            assert_eq!(clarified.kind, Kind::Answer);
+            assert!(
+                clarified
+                    .text
+                    .contains("4 apples in the basket. I used turns 1 and 3")
+            );
+            assert!(clarified.json().contains(r#""site_scopes":["both"]"#));
+        } else {
+            assert_eq!(clarified.kind, Kind::Observe);
+            assert!(clarified.json().contains(r#""site_scopes":["second"]"#));
+            assert!(!clarified.text.contains('4'));
+            assert!(
+                s.reply("How many apples are on the table?")
+                    .unwrap()
+                    .text
+                    .contains("4 apples on the table. I used turns 1 and 3")
+            );
+        }
+        let other = s.reply("How many pears are in the basket?").unwrap();
+        assert!(other.text.contains("7 pears in the basket. I used turn 1."));
+        if !shared {
+            assert_ne!(s.reply(ask).unwrap().kind, Kind::Answer);
+        }
+    }
+}
