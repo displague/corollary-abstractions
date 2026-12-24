@@ -6,7 +6,7 @@ use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
     Attachment as EventAttachment, Contents, CountedArguments, Distribution, HeadCheck,
-    HeadProposal, Location, ObjectChoice, PartialPlan, Question, Site,
+    HeadProposal, Location, ObjectChoice, Observations, ObservedCount, PartialPlan, Question, Site,
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
@@ -293,6 +293,7 @@ pub struct Reply {
     pub placement: Option<Distribution>,
     /// Anchored alternatives only. No write authority.
     pub partial: Option<PartialPlan>,
+    pub observations: Option<Observations>,
     pub batches: Option<Box<[Distribution; 2]>>,
     pub competing_reports: Option<Competing>,
     pub estimate: Option<Estimate>,
@@ -314,6 +315,7 @@ impl Reply {
             distribution: None,
             placement: None,
             partial: None,
+            observations: None,
             batches: None,
             competing_reports: None,
             estimate: None,
@@ -484,6 +486,10 @@ impl Reply {
             branches.join(","),
             numerals
                 + &self
+                    .observations
+                    .as_ref()
+                    .map_or_else(String::new, |o| o.json(span))
+                + &self
                     .partial
                     .as_ref()
                     .map_or_else(String::new, |p| p.json(span))
@@ -577,6 +583,7 @@ pub struct Session<'a> {
     pending: Option<Dispute>,
     waiting: Option<Offer>,
     events: crate::distributed::Events,
+    observations: Option<Observations>,
     context: crate::arguments::Context,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
@@ -595,6 +602,7 @@ impl<'a> Session<'a> {
             pending: None,
             waiting: None,
             events: Default::default(),
+            observations: None,
             context: Default::default(),
             selections: Vec::new(),
             choices: Vec::new(),
@@ -680,6 +688,25 @@ impl<'a> Session<'a> {
         } else {
             self.events.interrupt();
         }
+        // A direct count needs no rate. Suspend its use across an
+        // unverified intervening change. Raw turns remain available.
+        let counts = self.observations.take();
+        if (reply.kind == Kind::Defer
+            || (retained && reply.placement.is_none() && reply.kind == Kind::Observe))
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && (counts.is_some() || raw.chars().any(char::is_alphabetic))
+            && let Some(result) = Observations::step(
+                counts,
+                &self.turns.iter().map(String::as_str).collect::<Vec<_>>(),
+                self.resources,
+                self.lexicon,
+            )
+        {
+            self.observations = result.observations.clone();
+            reply = result;
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -727,6 +754,9 @@ impl<'a> Session<'a> {
         }
         self.context.fingerprint(&mut state);
         self.events.fingerprint(&mut state);
+        if let Some(counts) = &self.observations {
+            state.push_str(&format!("{counts:?}"));
+        }
         if !self.choices.is_empty() {
             state.push_str(&format!("{:?}", self.choices))
         }

@@ -2870,3 +2870,209 @@ fn resolve_equal_totals_by_owner_and_revisit_only_the_selected_group() {
         }
     }
 }
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn located_counts_preserve_the_two_live_readings_and_next_turn() {
+    let (r, lex) = resources();
+    for (i, where_) in ["in the drawer", "in the cupboard"].iter().enumerate() {
+        let mut s = Session::new(&r, &lex);
+        let a = s
+            .reply("There are 4 washers in the drawer and 11 in the cupboard.")
+            .unwrap();
+        assert_eq!(a.kind, Kind::Observe, "{a:?}");
+        let o = a.observations.unwrap();
+        assert_eq!(o.counts.len(), 2);
+        assert_eq!(o.counts[0].unit, o.counts[1].unit);
+        assert_eq!(o.counts[1].inherited, Some(o.counts[0].amount));
+        let b = s.reply("How many washers are there?").unwrap();
+        assert_eq!(b.kind, Kind::Clarify, "{b:?}");
+        assert_eq!(b.observations.unwrap().surviving, [0, 1]);
+        let c = s.reply(where_).unwrap();
+        assert_eq!(c.kind, Kind::Answer);
+        let review = c.observations.unwrap();
+        assert_eq!(review.selected, Some(i));
+        assert_eq!(review.excluded, [1 - i]);
+        assert_eq!((review.revisions, review.checked), (1, 3));
+        assert!(c.text.contains(&[4, 11][i].to_string()));
+        let d = s.reply("How many washers are there altogether?").unwrap();
+        assert_eq!(d.kind, Kind::Answer, "{d:?}");
+        assert_eq!(d.observations.unwrap().sum.unwrap().1, 15);
+        assert!(d.text.contains("separate"));
+        let e = s.reply("How many washers are in the drawer?").unwrap();
+        assert_eq!(e.observations.unwrap().selected, Some(0));
+        s.reply("reset").unwrap();
+        assert_ne!(
+            s.reply("How many washers are in the drawer?").unwrap().kind,
+            Kind::Answer
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn observed_counts_keep_scope_and_citations() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    let words = "I put 4 lemons in the bowl by the door and 9 in the fridge.";
+    s.reply(words).unwrap();
+    let hit = s.reply("How many lemons are in the bowl?").unwrap();
+    let o = hit.observations.unwrap();
+    assert_eq!(
+        o.counts[o.selected.unwrap()]
+            .restriction
+            .unwrap()
+            .text(&[words]),
+        Some("by the door")
+    );
+    let other = s.reply("And how many did I put in the fridge?").unwrap();
+    assert_eq!(other.observations.unwrap().selected, Some(1));
+    assert_ne!(
+        s.reply("How many lemons are on the fridge?").unwrap().kind,
+        Kind::Answer
+    );
+    for (first, second) in [(6, 6), (2, 11)] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(&format!("There are {first} lemons in the bowl."))
+            .unwrap();
+        s.reply(&format!("There are {second} lemons in the fridge."))
+            .unwrap();
+        for (i, q) in [
+            (1, "How many lemons are in the fridge?"),
+            (0, "How many lemons are in the bowl?"),
+        ] {
+            let hit = s.reply(q).unwrap();
+            let o = hit.observations.unwrap();
+            assert_eq!(o.selected, Some(i));
+            assert_eq!(o.counts[i].amount.turn, i);
+            assert_eq!(o.counts[i].value, [first, second][i]);
+        }
+    }
+}
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn counts_are_never_implicit_edits_transfers_or_rates() {
+    let (r, lex) = resources();
+    const QUESTION: &str = "How many lemons are in the bowl?";
+    for line in [
+        "There are not 4 lemons in the bowl.",
+        "There are 4 lemons in the bowl or 9 in the fridge.",
+        "There are 4 lemons per bag in the bowl.",
+        "If there are 4 lemons in the bowl.",
+        "I removed 4 lemons from the bowl.",
+        "There are 4 lemons in the red bowl.",
+        "There are -4 lemons in the bowl.",
+        "There are 4.5 lemons in the bowl.",
+        "There are 4 lemons in the bowl?",
+        "There are 4 lemons in each bowl.",
+        "There are 4 lemons in the bowl and 7 in the fridge if needed.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        let a = s.reply(line).unwrap();
+        assert!(
+            a.observations.is_none() || line.contains("red bowl"),
+            "{a:?}"
+        );
+        assert_ne!(s.reply(QUESTION).unwrap().kind, Kind::Answer, "{line}");
+    }
+    for next in [
+        "I took some out of the bowl.",
+        "I gave them away.",
+        "If I added 7 lemons to the bowl.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply("There are 4 lemons in the bowl.").unwrap();
+        s.reply(next).unwrap();
+        assert_ne!(s.reply(QUESTION).unwrap().kind, Kind::Answer);
+    }
+    let mut s = Session::new(&r, &lex);
+    s.reply("There are 4 lemons in the bowl.").unwrap();
+    s.reply("There are 6 lemons in the bowl.").unwrap();
+    let b = s.reply(QUESTION).unwrap();
+    assert_eq!(b.kind, Kind::Clarify, "{b:?}");
+    assert_eq!(b.observations.unwrap().surviving, [0, 1]);
+    assert_ne!(
+        s.reply("How many lemons are there altogether?")
+            .unwrap()
+            .kind,
+        Kind::Answer
+    );
+}
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn count_disputes_require_qualified_local_evidence() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    let first = "There are 6 books on the shelf in the hall.";
+    s.reply(first).unwrap();
+    s.reply("There are 4 books on the shelf in the office.")
+        .unwrap();
+    let conflict = s.reply("How many books are on the shelf?").unwrap();
+    assert_eq!(conflict.kind, Kind::Clarify, "{conflict:?}");
+    assert!(conflict.text.contains("office") && conflict.text.contains("hall"));
+    let chosen = s.reply("on the shelf in the hall").unwrap();
+    assert_eq!(chosen.observations.unwrap().selected, Some(0));
+    assert!(
+        s.reply("How many books are on the shelf in the office?")
+            .unwrap()
+            .text
+            .contains("4 books")
+    );
+    for answer in ["9", "4", "17"] {
+        let mut s = Session::new(&r, &lex);
+        s.reply("There are 9 books on the shelf.").unwrap();
+        s.reply("There are 4 books on the shelf.").unwrap();
+        let q = "How many books are on the shelf?";
+        assert_eq!(s.reply(q).unwrap().kind, Kind::Clarify);
+        let choice = s.reply(answer).unwrap();
+        if answer == "17" {
+            assert_ne!(choice.kind, Kind::Answer);
+            continue;
+        }
+        for result in [choice, s.reply(q).unwrap()] {
+            assert_eq!(result.kind, Kind::Answer);
+            assert_eq!(result.selected_by.unwrap().turn, 3);
+            assert!(result.text.contains(&format!("{answer} books")));
+        }
+    }
+    let mut s = Session::new(&r, &lex);
+    s.reply(first).unwrap();
+    s.reply(first).unwrap();
+    let hit = s.reply("How many books are on the shelf?").unwrap();
+    assert_eq!(hit.kind, Kind::Answer);
+    assert_eq!(hit.observations.unwrap().surviving, [0, 1]);
+}
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn scoped_counts_compare_neural_and_structural_on_reversed_places() {
+    use corollary_executor::v1::session::Policy;
+    let (r, mut lex) = resources();
+    for policy in [Policy::Structural, Policy::Joint] {
+        lex = lex.with_policy(policy);
+        let mut hits = [0; 3];
+        for (a, b) in [("drawer", "cupboard"), ("cupboard", "drawer")] {
+            for (site, expected) in [(a, 6), (b, 8)] {
+                let mut s = Session::new(&r, &lex);
+                let raw = format!(
+                    "There are 6 glippets in the {a} and 8 in the {b}. How many glippets are in the {site}?"
+                );
+                let reply = s.reply(&raw).unwrap();
+                assert_eq!(reply.kind, Kind::Answer, "{raw} {reply:?}");
+                let obs = reply.observations.unwrap();
+                for (i, j) in [0, 1, obs.selected.unwrap()].into_iter().enumerate() {
+                    hits[i] += usize::from(obs.counts[j].value == expected);
+                }
+                assert_eq!(
+                    reply.partial.unwrap().questions[0].heads[0]
+                        .scores
+                        .is_some(),
+                    policy == Policy::Joint
+                );
+            }
+        }
+        assert_eq!(hits, [2, 2, 4]);
+    }
+}

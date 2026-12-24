@@ -36,6 +36,7 @@ pub struct Cues {
     present: BTreeMap<String, usize>,
     pub(crate) first_aux: BTreeMap<String, usize>,
     pub(crate) existential: BTreeMap<(String, String), [usize; 2]>,
+    pub(crate) shared_counts: BTreeMap<String, [usize; 3]>,
     // Overt cardinal on a common-noun pivot in an existential clause.
     pub(crate) counted_subjects: BTreeMap<(String, String), [usize; 4]>,
     pub(crate) singular_verbs: BTreeMap<String, usize>,
@@ -285,6 +286,28 @@ impl Cues {
                 );
             }
             let Some(clause) = head else { continue };
+            // Enhanced UD additive coordination with a counted first
+            // conjunct and a numeral in the second. Alternatives and
+            // adversatives cannot license an inherited nominal.
+            if r[7] == "cc"
+                && clause[3] == "NUM"
+                && clause[7] == "conj"
+                && find(clause[6]).is_some_and(|x| x[3] == "NOUN")
+                && rows
+                    .iter()
+                    .any(|(_, x)| x[6] == clause[0] && x[7] == "nmod")
+                && clause[8].split('|').any(|a| a.ends_with(":conj:and"))
+                && let Some((n, _)) = rows
+                    .iter()
+                    .find(|(_, t)| t[6] == clause[6] && t[7] == "nummod")
+                && let Some((m, _)) = rows.iter().find(|(_, t)| t[0] == clause[0])
+                && n < line
+                && line < m
+            {
+                self.shared_counts
+                    .entry(key.clone())
+                    .or_insert([*n, *line, *m]);
+            }
             if !positive || !finite(clause[0]) || !finite(clause[6]) {
                 continue;
             }
