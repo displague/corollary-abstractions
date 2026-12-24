@@ -3910,3 +3910,14 @@ Both changes together recovered 28, then the edit still missed
 42. An inverse arithmetic check can't detect that the item was
 a property of a box. Retain the item count independently of
 the disputed action and cite what resolved each ambiguity.
+
+On [counted groups](adr/0204-counted-groups.md), adding a
+dictionary entry for a material caused two evidence changes
+without changing a single displayed answer. The new chemical
+sense had become evidence for “hiking group”. Restricting
+material support to modifiers preserved “cardboard boxes” and
+the earlier state fingerprints. Correct-looking text alone
+would have missed the regression. On the fresh dialogues,
+converting number words to digits recovered nothing. Changing
+the construction recovered both opened examples with the
+original nouns and number words.

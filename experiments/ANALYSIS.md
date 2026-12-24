@@ -8427,3 +8427,18 @@ misses 29/29 numbers and the only necessary clarification.
 Two correct prompt numbers came from older Python code.
 [Later open replay](live_session/distributed_live.json)
 keeps attribution separate from counting.
+
+### Do noun boundaries explain the missing answers?
+
+[ADR 0204](../docs/adr/0204-counted-groups.md) and
+[the paired replay](live_session/counted_live.json) show 7 → 76
+native numerical replies on 159 open turns, including seven
+conditional replies on the candidate. No recovery on 31 fresh
+numbers or two ambiguities. On 32 selected placement answers the
+learned edge majority alone retains both spans 18 times, cheap
+17. Keep both candidates and remove the scores, and verification
+reproduces the same 0/19/32 outcomes at budgets 0/1/2. A separate
+repeated-target control ties the joint request head on all five
+probes. No established neural advantage. In an opened comparison
+after grading, changing number spelling alone failed. Changing
+the predicate and argument order recovered 24 bowls and 18 tickets.

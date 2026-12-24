@@ -72,6 +72,17 @@ without naming an actor. Never infer who packed something from
 the count alone. Test a correction with a missing verb against a
 different owner or group and require an independent new set.
 
+[Counted groups](adr/0204-counted-groups.md) kept the missing
+spans and recovered some open counts. Another fresh set produced
+no supported replies. Next keep the grammar shared across
+predicate frames. Require the reader to link quantities to
+their arguments independently of their order in the sentence.
+Compare the actual live session to a simple nearest-count
+control and the same proposals without learned scores. Check
+when the links vanish, what the evidence can exclude and whether
+a follow-up about a different owner changes only that owner's
+answer. Preserve the single chat path and the independent keys.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

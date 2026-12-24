@@ -229,3 +229,16 @@ No historical profile is retired. Elliptical corrections,
 multiword heads, implicit actors and unrestricted topic changes
 remain unsupported in this reader. Its independent set had no
 native numerical hits.
+
+[Counted groups](adr/0204-counted-groups.md) extend that reader
+to certain two-word units, explicit actorless counts, a choice
+between different amounts per group and returns to a fully
+named count. For example, try “I placed 7 brass pins in each
+of 12 cardboard boxes. How many brass pins did I place?”
+and then “I placed 5 brass pins in each cardboard box instead.
+How many brass pins?” Expect 84 then 60 with the qualified
+reader. A change of verb or an abbreviated edit can still
+fail. The fresh set yielded no answers or clarifications.
+Rebuild and requalify after updating. The v6 lexicon reserves
+material entries for modifiers. Rust callers now handle an
+optional actor.

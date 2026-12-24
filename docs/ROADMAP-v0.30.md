@@ -395,3 +395,13 @@ multiword units and existential quantities. Compare a learned
 noun group and quantity proposal with cheap alternatives before
 the action test. Keep sentence scope, prior choices, correction
 sources and ordinary prompt delivery visible in that comparison.
+
+**Partial.** [Counted groups](adr/0204-counted-groups.md)
+retain a second noun, distinguish item categories and keep the
+quantity separate from the actor. All 31 fresh numerical targets
+and two ambiguities missed. Move the next comparison upstream
+to grammatical relations across sentence frames. Test whether
+the same plan survives changing which noun comes first. Separate
+the predicate change from number spelling, keep multiple
+possible subjects, and measure follow-up losses in ordinary chat
+and both real HTTP paths.

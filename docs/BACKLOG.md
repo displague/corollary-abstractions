@@ -6508,3 +6508,19 @@ The native adapters still require Python and a local qualification.
   and their properties, both batch orders and the same repeated
   number under a changed owner. Challenge a correction to one
   amount against a new fact. Do not add wording exceptions.
+
+- **PARTIAL — [noun groups](adr/0204-counted-groups.md).**
+  84 → 60 for brass pins, a choice of rates when both groups
+  have seven trays, no action inferred from an actorless count.
+  Repeated target control still matches the joint head. No fresh
+  answer. Do not treat the selected-answer ablation as an
+  independent score. Keep the chemical group and hiking group
+  collision as a lexical regression check.
+- **OPEN — preserve the arguments across predicate frames.**
+  All eight item-first probes worked. All eight group-first
+  probes failed. Compare a shared, source-addressed dependency
+  analysis with cheap order and proximity. Protect owners,
+  hypothetical quantities, corrections and exceptions. Test
+  whether a grouping has a quantity of its own without requiring
+  the first numeral to be the item count. Include different
+  predicates and held-out constructions. Keep the one chat path.

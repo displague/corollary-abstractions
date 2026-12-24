@@ -489,3 +489,37 @@ placement answers, median / p95 round trips 1.560 / 21.304 ms
 for Chat Completions, 1.443 / 20.480 ms for Responses. Boot
 7.602 s. All 33 fresh HTTP turns deferred. Their fast timings
 say nothing about the cost of a successful answer.
+
+[Counted groups](adr/0204-counted-groups.md) at `9808ddd`.
+Rust 90 / 31,807 (+608 including tests). Python unchanged
+1,406 / 338,687. Runtime 205 / 65,426, research 577 / 87,139,
+tests 461 / 97,242, tooling 163 / 88,880, exclusive archive
+zero. Static prompt 152 / 29,017, HTTP 63 / 40,811, evaluation
+402 / 66,451. Inventory 3.510 s. No net Python reduction or
+retirement. Keep the Python projection builder until a native
+one reproduces the v6 bytes and both qualification checks.
+The three historical profiles remain. The prompt fallback still
+delivers 244/583 turns across 14 panels, including all 46 fresh.
+
+Build 10.16 s, ordinary qualification 1.37 s, standard Rust
+224 in 4.95 s on warm artifacts, 49 additional session tests
+in 2.73 s and nine more pinned corpus checks in 1.27 s.
+All six qualifications. The focused Python run passed 388
+tests across 42 modules with native checks enabled in 163.211 s.
+The pilot is excluded. A concurrent link failed on an in-use
+DLL and a validation diagnostic control failed when the scripts
+snapshot changed during testing. The changed snapshot induces
+cold fallback in the instrumented test. Rebuilt after the pilot
+exited and reran the whole focused group on the frozen sources.
+No gate substitution, full discovery or release reviews.
+
+All 13 semantic hashes on 1,456 warm turns retained in 41.138 s
+including startup. Alternating prior and candidate processes,
+three each and 12 repeats each on the same 560 turns. Median
+bridge pass 100.565 → 102.102 ms. Setup 733.288 → 720.452 ms.
+Peak working bytes 67,534,848 → 68,374,528. Same replies.
+Concurrent workloads. No speed advantage established. For the
+34 answer turns of `counted`, median / p95 round trip 1.813 /
+24.438 ms for Chat Completions and 1.656 / 24.032 ms for
+Responses, boot 8.405 s. Fresh deferrals cost 1.538 / 23.544
+and 1.380 / 22.484 ms respectively, boot 8.683 s.
