@@ -52,3 +52,17 @@ the latter will recover most or all apparent neural gains.
 Measure the old prompt separately for false fallback answers
 on actor and scope mutations. Treat a correct magnitude for the
 wrong action as unsupported.
+
+## Adversarial review before freezing
+
+A shared OEWN sense allowed “lay” to stand for “put” in the egg
+question. A characteristic was mistaken for a direct object
+when moving boxes that have holes. A present activity answered
+a past question. A second batch could erase an earlier batch
+after an interruption. Require independent verb form evidence
+and restrict characteristic attachment to container-filling
+events. Keep the earlier batch when the scope of the next
+one is unclear. Test the intervening turn and two live counts,
+a distinguishing answer and the corrected result. Predict no
+numerical answer until the source has been resolved. Include
+both role orders, changed counts and equal-total counterfactuals.
