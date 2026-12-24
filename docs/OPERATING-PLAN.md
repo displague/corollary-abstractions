@@ -59,6 +59,19 @@ correction and exact application into the shared session.
 Preserve that earlier success without multiplying two reports
 or an unrelated count. Test punctuation and case changes
 without supplying the grammatical boundary.
+
+[Distributed events](adr/0203-distributed-events.md) now recover
+54 and 63 and distinguish two batches even at equal totals.
+The new reader missed all 29 fresh numbers and the batch dispute.
+The repeated noun control tied the three frozen heads. The next
+integrated test should build several possible noun groups and
+quantity links *before* requiring a verb, an owner or an action.
+Compare learned grammatical edges against adjacency and repeated
+heads on identical proposals. An existential can support a count
+without naming an actor. Never infer who packed something from
+the count alone. Test a correction with a missing verb against a
+different owner or group and require an independent new set.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

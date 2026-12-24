@@ -216,3 +216,16 @@ Track losses on unrelated turns alongside stale answers. Preserve
 repeated descriptions and compare known opposites before fitting
 another owner reader. Require the correct links to survive the intent
 decision, question and final evidence check.
+
+## Distributed counts and action attribution
+
+[Qualified ordinary chat](adr/0203-distributed-events.md) and
+`corollary/ordinary` use the Rust session for a bounded subset
+of explicit placement, distribution, corrections and references.
+Direct objects, located contents and other characteristics have
+different support. A batch choice and an object choice can
+survive together. Older prompt-only capabilities remain live.
+No historical profile is retired. Elliptical corrections,
+multiword heads, implicit actors and unrestricted topic changes
+remain unsupported in this reader. Its independent set had no
+native numerical hits.

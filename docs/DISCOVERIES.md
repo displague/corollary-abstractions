@@ -3901,3 +3901,12 @@ reports. The learned request heads also allow three correct
 numbers on older scripts and a spurious divisor from another
 kind of tray. The correct unit after a number and the intended
 role of that number are separate questions.
+
+On [distributed counts](adr/0203-distributed-events.md) every
+apparent neural gain over categorical noun evidence was also
+available to the repeated-word control. Dropping a modifier or
+aligning the action in isolation failed to recover 28 apples.
+Both changes together recovered 28, then the edit still missed
+42. An inverse arithmetic check can't detect that the item was
+a property of a box. Retain the item count independently of
+the disputed action and cite what resolved each ambiguity.

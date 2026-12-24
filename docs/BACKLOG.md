@@ -6498,3 +6498,13 @@ The native adapters still require Python and a local qualification.
   and next-turn state. Recover the three withheld script values
   only with independent support. Retire the temporary Python
   guard with the native problem and edit operation.
+
+- **PARTIAL — [distributed objects](adr/0203-distributed-events.md).**
+  Recover the bakery question and correction. A repeated request
+  noun ties all frozen seeds on these inputs. Capture noun groups,
+  direct objects, location and distribution as distinct hypotheses.
+  Compare the same links before and after role verification and
+  count losses at each step. Keep “put” versus “lay”, the boxes
+  and their properties, both batch orders and the same repeated
+  number under a changed owner. Challenge a correction to one
+  amount against a new fact. Do not add wording exceptions.

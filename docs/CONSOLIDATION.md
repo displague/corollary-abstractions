@@ -457,3 +457,35 @@ and neural separately gave 77.691 → 79.451 ms. Concurrent
 activity, no speed claim. Fresh Chat Completions and Responses
 medians 1.353 and 1.096 ms, p95 24.642 and 15.601 ms.
 Server boot 7.040 s. All 26 fresh responses were deferrals.
+
+[Distributed events](adr/0203-distributed-events.md) at
+`757914b`. Rust 90 / 31,199 (+1,267 including tests since
+`1a4232b`). Python unchanged 1,406 / 338,687. Runtime 205 /
+65,426, research 577 / 87,139, tests 461 / 97,242, tooling
+163 / 88,880. Exclusive archive zero. Static prompt 152 /
+29,017, HTTP 63 / 40,811, evaluation 402 / 66,451. Recount
+3.035 s. No net Python reduction or retirement. The lexical
+builder now projects adverbs too. Keep it until a Rust build
+reproduces the projection and both verification receipts.
+The fallback still handles 178/378 prompt turns on nine panels.
+All historical profiles remain available.
+
+Build 9.78 s, ordinary qualification 1.315 s. Standard Rust 224
+in 5.025 s with warm artifacts, 44 further session cases in
+2.61 s and eight pinned corpus checks in 1.30 s. All six
+qualifications and 388 focused Python tests across 42 modules
+in 149.275 s for the tests. The intermediate `8f52894` Python
+run had six skips with optional native tests disabled. Those
+were enabled on both the initial freeze and final cut.
+The warm 1,456 turns took 32.752 s including startup.
+Neither release discovery nor isolated release reviews ran.
+
+Alternating prior and final in three processes each, median of
+12 repeats per process on 560 turns, then median across processes.
+Native bridge pass 79.611 → 80.396 ms, setup 602.518 → 606.010 ms,
+peak working bytes 65,945,600 → 67,567,616. Same reply digest,
+concurrent activity. No speed gain established. Among 39 actual
+placement answers, median / p95 round trips 1.560 / 21.304 ms
+for Chat Completions, 1.443 / 20.480 ms for Responses. Boot
+7.602 s. All 33 fresh HTTP turns deferred. Their fast timings
+say nothing about the cost of a successful answer.

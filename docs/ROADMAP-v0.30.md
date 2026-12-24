@@ -387,3 +387,11 @@ withhold four wrong and one unsolicited calculation. Preserve
 both correction controls. Lose 54 tarts on fresh wording
 and miss all 20 numerical targets. Bring single-clause rates
 and their corrections into the native session before selection.
+
+**Partial.** [Distributed events](adr/0203-distributed-events.md)
+recover 54 → 63 on the opened bakery dialogue and 30 versus
+45 after batch selection. Still 0/29 fresh numbers, including
+multiword units and existential quantities. Compare a learned
+noun group and quantity proposal with cheap alternatives before
+the action test. Keep sentence scope, prior choices, correction
+sources and ordinary prompt delivery visible in that comparison.

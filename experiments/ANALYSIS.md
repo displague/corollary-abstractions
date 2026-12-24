@@ -8413,3 +8413,17 @@ Both live HTTP paths matched Rust on 210/210 turns. Only
 clarification on two disputes. Lost 54 tarts, blocked 304.
 [Replay](live_session/opening_live.json) and
 [per-item outcomes](live_session/opening_public.json).
+
+### Which group did the speaker mean?
+
+[ADR 0203](../docs/adr/0203-distributed-events.md) recovered
+the opened bakery correction. Selection between two equal
+products changes the later answer from 30 to 45. This is a
+next-turn test of the selected source. A structural reader
+produces 21 placement numbers, each frozen head and the joint
+reader 39 after the object check, and the repeated target
+control the very same 39. The [blind comparison](live_session/distributed_events.json)
+misses 29/29 numbers and the only necessary clarification.
+Two correct prompt numbers came from older Python code.
+[Later open replay](live_session/distributed_live.json)
+keeps attribution separate from counting.
