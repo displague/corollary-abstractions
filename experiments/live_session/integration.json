@@ -1,0 +1,89 @@
+[
+  [
+    "The box contains 5 lemons. The bag holds 8 lemons.",
+    "How many lemons are there?",
+    "In the box",
+    "How many lemons does the bag contain?"
+  ],
+  [
+    "The bag holds 8 lemons. The box contains 5 lemons.",
+    "How many lemons are there?",
+    "In the bag",
+    "How many lemons does the box contain?"
+  ],
+  [
+    "The box contains 8 lemons. The bag holds 5 lemons.",
+    "How many lemons are in the box?",
+    "How many lemons are in the bag?"
+  ],
+  [
+    "The box contains 5 lemons. The bag holds 5 lemons.",
+    "How many lemons are in the bag?",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The red box contains 5 lemons.",
+    "The blue box contains 8 lemons.",
+    "How many lemons are in the red box?",
+    "How many lemons are in the blue box?"
+  ],
+  [
+    "6 books are on the top shelf.",
+    "How many books on the top shelf?",
+    "How many books are on the shelf?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "How many lemons are on the box?"
+  ],
+  [
+    "I put 5 lemons in the box.",
+    "How many lemons does the box contain?"
+  ],
+  [
+    "The box does not contain 5 lemons.",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box can hold 5 lemons.",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons per tray.",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "How many red lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "The box contains 8 lemons.",
+    "How many lemons are in the box?",
+    "8",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "4+3",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "I took some lemons out.",
+    "How many lemons are in the box?"
+  ],
+  [
+    "The box contains 5 lemons.",
+    "Actually, the box has 8 lemons.",
+    "How many lemons are in the box?"
+  ],
+  [
+    "There are 11 pears in the crate.",
+    "How many pears does the crate contain?"
+  ],
+  [
+    "5 lemons are on the box.",
+    "How many lemons does the box contain?"
+  ]
+]

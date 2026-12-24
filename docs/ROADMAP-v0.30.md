@@ -438,3 +438,13 @@ Prioritize learned joint attachment over adding more complete
 sentence forms. Measure how often all required edges survive,
 including conflict, uncertainty and correction, on histories
 that neither the trainer nor the implementer supplied.
+
+
+**Live on qualified builds.** [Standalone arithmetic and logic](adr/0210-ordinary-expressions.md)
+now reach all four surfaces. [Joint span training](adr/0209-learned-bindings.md)
+helped on controls but all 24 fresh openings lacked a complete
+whole-turn proposal. Move from one tuple per clause to typed
+argument links, preserving independent and unresolved evidence.
+Require a new blind comparison including short single nouns,
+coordination, corrections and relative modifiers. Retain prior
+checkpoints, standalone expression parity and public language scores.

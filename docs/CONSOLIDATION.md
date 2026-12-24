@@ -654,3 +654,45 @@ replies took p50/p95 1.64/26.88 ms on Chat Completions and
 1.86/21.25 ms on Responses. Median cold process 713 ms direct,
 1,022 ms prompt. Roll back to `bcd430c` with its v7 resources
 and requalify. No model change or release gate credit.
+
+
+[Joint bindings](adr/0209-learned-bindings.md) and
+[exact expressions](adr/0210-ordinary-expressions.md) at `55d14c3`.
+Git blob and import census 2.94 s. Rust 102 files / 37,566
+lines (+2,057 including two three-seed weight arrays and tests).
+Python 1,406 / 338,822 (+122). Runtime 205 / 65,448, research
+577 / 87,252, tests 461 / 97,242, other 163 / 88,880, exclusive
+archive zero. Static CLI 152 / 29,039, HTTP 63 / 40,825, evaluation
+402 / 66,451. No Python removal. Nine additional runtime lines
+bridge the frozen prompt's recall and interruption and guard its
+qualification. Retire them with the Python fallback after replacing
+its state and retaining its unique replies. The other 113 extend
+the independent live verifier over the current Python hosts. Move
+transport execution into Rust when those hosts can be replaced,
+retaining a separately implemented grader. No module retired.
+
+2,376 warm turns in 76.41 s. Prompt native coverage 1,452 → 1,477.
+Kept all 516 earlier Rust answers. Three new answer events include
+a calculation, its explanation and one previously missed drum
+quantity. Two acknowledgments changed on `simple`. Of 24 prompt
+text changes on `retained`, 19 changed refusal wording only,
+four are acknowledgments and one is the recovered answer.
+The eight additional panels cover 489 turns in 146 histories.
+Native prompt 183, other 306. Both HTTP routes agree with Rust
+including deferrals across all 2,865 turns. Cold panel timing
+comes from the first cut. Repeated the entire 489 after restoring
+the seal with identical prompt text, Rust replies and HTTP results
+including state and evidence. The 16 open control answers took
+p50/p95 1.28/25.68 ms on Chat Completions and 1.66/18.14 on
+Responses. Median process 641 ms direct and 831 ms prompt.
+The paired 560-turn bridge replay with three processes and twelve
+repeats each had median startup 642.53 → 637.86 ms, batch
+107.69 → 124.73 ms and peak working bytes 73,560,064 → 73,703,424.
+Output differs. No speed win.
+
+Build 11.55 s. Six native qualifications passed. 232 standard
+Rust, 70 pinned session (3.74 s) and 13 pinned data (1.99 s)
+passed. 388 native-enabled Python checks across 42 modules passed
+in 144.62 s after restoring the frozen source. Costs overlap.
+The 31.11 s public regression measures a useful product gate
+independently of the full release gate. No tag or gate credit.

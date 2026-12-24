@@ -124,6 +124,16 @@ one and compare the same candidates with and without learning.
 Require a fresh, construction-held-out comparison through
 the live interfaces. Keep generalization as the criterion.
 
+[Joint quantity training](adr/0209-learned-bindings.md)
+recovered simple contents and [standalone operations](adr/0210-ordinary-expressions.md)
+now work across the live interfaces. The blind conversational
+failure starts before selection. Prioritize several independent
+source-addressed argument links in one utterance. Ask which
+of them the question needs. Preserve alternatives through a
+failed check, compare the same proposals under equal budgets,
+and verify the next turn. Keep the complete-tuple panels and
+public transport regression as controls.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

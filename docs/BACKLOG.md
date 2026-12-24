@@ -6578,3 +6578,14 @@ The native adapters still require Python and a local qualification.
   nouns, place as subject, nominal modifiers, number scope and
   the subsequent question with all earlier controls retained.
   Do not reward agreement on unsupported answers or fallback.
+
+
+* [0209](adr/0209-learned-bindings.md) — represent two objects
+  under one predicate with separate quantities. Keep uncertainty
+  local, align the requested head before deciding which missing
+  links matter and show the surviving alternatives. Measure on new
+  raw dialogues, with original and varied seeds as fixed controls.
+* [0210](adr/0210-ordinary-expressions.md) — keep public HTTP
+  parity. Shadow historical language proposals with independent
+  referent, scope and operation checks before considering promotion.
+  Recover useful deferrals without losing the prompt's unique hits.

@@ -283,3 +283,14 @@ ask which site or conflicting value, and cite the original
 event. The opened location controls reached 18/28. The new
 panel had no numerical success. No general inventory, custody
 updates or reliable recovery through unrelated interruptions.
+
+
+[Whole expressions](adr/0210-ordinary-expressions.md) are live
+under the shared qualified Rust session. 500/500 public formal
+on both HTTP paths, the prompt and native delivery. Language
+coverage there is still zero in Rust. The prompt's 7 hits and
+24 errors are fallback. [Learned binding](adr/0209-learned-bindings.md)
+adds source-checked present counts and container questions.
+15 new natural hits and three clarifications on open checks.
+0/30 and 0/3 fresh. No reliable multi-object or general reference
+capability. Both fits retained. Only the varied one is active.

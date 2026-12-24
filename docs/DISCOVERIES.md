@@ -3955,3 +3955,12 @@ Both produced 29 possible amounts and 30 places on opening
 turns. The 16 open histories yielded 18 correct numbers.
 The 20 unseen histories yielded zero. Isolating sentences
 from the new openings still gave 0/29 accepted observations.
+
+
+[Joint quantity bindings](adr/0209-learned-bindings.md) show
+a phrase-length shortcut. Training with shorter noun phrases
+raised unseen tuple recovery from 20 to 22 of 45 while reducing
+cross-author accuracy and raising false proposals. Open answers
+improved, fresh conversations did not. [Shared evaluation](adr/0210-ordinary-expressions.md)
+recovered 500 previously deferred formal answers over HTTP without
+changing any of 1,750 public prompt replies.

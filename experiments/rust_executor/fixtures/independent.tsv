@@ -1,0 +1,60 @@
+fact	At the {repair shop}, #six# [floor lamps] <stand> beside the door.
+fact	#4# [green folders] <rest> on the {front counter}.
+fact	Inside the {coat closet} <hang> #nine# [winter jackets].
+fact	The {storage shed} <contains> #twelve# [paint tins].
+fact	#two# [folding chairs] <remain> on the {roof deck}.
+fact	On the {picnic table}, #seven# [paper cups] <sit> in a line.
+fact	Beside the {bus shelter}, #3# [commuters] <wait> quietly.
+fact	This morning #eleven# [seed packets] <lay> in the {toolbox}.
+fact	On the {kitchen wall} <hang> #five# [framed postcards].
+fact	#8# [tennis balls] <lie> beneath the {porch steps}.
+fact	The {display case} <holds> #thirteen# [silver bracelets].
+fact	Near the {garden gate}, #four# [sparrows] <gather> every morning.
+fact	#1# [bicycle] <stands> next to the {laundry door}.
+fact	Beyond the {loading dock} <wait> #sixteen# [delivery vans].
+fact	#20# [cereal boxes] <fill> the {top shelf}.
+ask	How many [umbrellas] <fit> in the {umbrella stand}?
+ask	Inside the {maple cabinet}, how many [dinner plates] <remain>?
+ask	How many [volunteers] <work> at the {food pantry}?
+ask	How many [tulips] <bloom> beside the {back fence}?
+ask	In the {glass bowl}, how many [lemons] <sit> at the bottom?
+ask	How many [paintbrushes] <hang> above the {workbench}?
+ask	How many [strollers] <stand> near the {ticket booth}?
+ask	How many [bakery trays] in the {walk-in cooler}?
+ask	How many [flip flops] <lie> by the {pool entrance}?
+ask	Under the {cash register}, how many [coin rolls] <remain>?
+ask	How many [backpacks] <rest> against the {gym wall}?
+ask	How many [spare batteries] in the {desk drawer}?
+ask	At the {south entrance}, how many [couriers] <wait>?
+ask	How many [ceramic tiles] <cover> the {shower floor}?
+ask	How many [snow shovels] <stand> beside the {garage door}?
+fact	On {Nina's dresser}, #three# [hair clips] <lie> in a row.
+fact	#5# [coffee mugs] <sit> in {Pavel's cupboard}.
+fact	In {Tom's locker} <hang> #two# [team jerseys].
+fact	{Tess's basket} <contains> #eleven# [apples].
+fact	#9# [comic books] <rest> on {Omar's shelf}.
+fact	The {cupboard} that Marta painted last spring <holds> #six# [soup bowls].
+fact	#7# [ceiling tiles] that the custodian replaced on Tuesday <cover> the {entryway}.
+fact	The {mailbox} that leans toward the road <contains> #two# [envelopes].
+fact	By the {piano} that Elena tunes every summer, #four# [music stands] <stand> in a row.
+fact	#15# [hand towels] that Dad folded on Sunday <sit> in the {linen cabinet}.
+fact	Two [serving spoons] <lie> near the sink and #five# near the {stove}.
+fact	Eight [dog leashes] <hang> in the hallway and #three# in the {mudroom}.
+fact	One [helmet] <rests> on the windowsill and #four# on the {gear rack}.
+fact	Outside the library <wait> six [students] and outside the {field house} #ten#.
+fact	Seven [jars] <sit> on the counter and #twelve# on the {pantry shelf}.
+deny	The crew did not leave #five# buckets in the stairwell.
+deny	I might put #four# peaches in the cooler if I buy any.
+deny	We deliver #8# parcels per hour on this route.
+deny	The sign with a #7# on it is the faded one.
+deny	There are fewer than #ten# tulips left in the planter.
+deny	Suppose we had #six# kayaks in the boathouse.
+deny	Does anyone know whether #three# flashlights are still in the hall closet?
+deny	A delivery of #12# potted ferns would fill the gap on the balcony.
+deny	Please put #two# trays in the oven when it is warm enough.
+deny	#nine# is my guess for the number of clips in this tin.
+deny	That empty rack can carry #14# wine bottles.
+deny	The label says to change the filter every #six# months.
+deny	We were supposed to have #16# gloves in the equipment box.
+deny	I doubt there are #4# dry towels left in the bathroom.
+deny	The shelter wants at least #eleven# blankets in the supply closet.

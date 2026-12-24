@@ -8493,3 +8493,12 @@ each got 2/4 on a place reversal with an unfamiliar spelling.
 Both the structural and joint readers got 4/4. No evidence
 of a neural advantage. All 516 earlier Rust answers across
 the two overlapping warm groups retained. No public change.
+
+
+[0209](../docs/adr/0209-learned-bindings.md) — the new 1,845
+parameter readers recovered 22/45 complete tuples by majority,
+including 1/15 unfamiliar constructions, versus 19/45 nearest.
+No complete whole-turn reading on 24 fresh openings. The live
+[0210](../docs/adr/0210-ordinary-expressions.md) formal gain
+is delivery of an established symbolic capability. Public
+language scores did not improve. No LLM comparison win.
