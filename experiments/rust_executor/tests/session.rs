@@ -2079,3 +2079,62 @@ fn equal_products_do_not_resolve_which_batch_changes() {
         assert_eq!(next.placement.unwrap().application.unwrap().value, 5 * n);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_number_per_container_does_not_identify_the_object_of_a_verb() {
+    use corollary_executor::v1::session::EventAttachment;
+    let (r, p) = resources();
+    let question = "I packed 9 boxes with 6 holes each. How many holes did I pack?";
+    for choice in ["boxes", "trays", "6 holes", "not holes", "holes?"] {
+        let mut c = Session::new(&r, &p);
+        let q = c.reply(question).unwrap();
+        assert_eq!(q.kind, Kind::Clarify);
+        let d = q.placement.unwrap();
+        assert_eq!(d.attachment, EventAttachment::Characteristic);
+        assert!(d.application.is_none());
+        assert_ne!(c.reply(choice).unwrap().kind, Kind::Answer);
+        assert_ne!(
+            c.reply("How many holes did I pack?").unwrap().kind,
+            Kind::Answer
+        );
+    }
+    let mut c = Session::new(&r, &p);
+    let q = c
+        .reply("I packed 8 boxes with 3 glippets each. How many glippets did I pack?")
+        .unwrap();
+    assert_eq!(q.kind, Kind::Clarify);
+    let a = c.reply("Glippets.").unwrap();
+    assert_eq!(a.kind, Kind::Answer);
+    let d = a.placement.unwrap();
+    assert_eq!(
+        d.attachment,
+        EventAttachment::Confirmed(a.selected_by.unwrap())
+    );
+    assert_eq!(d.application.unwrap().value, 24);
+    let next = c
+        .reply("I packed 5 glippets in every box instead. How many glippets?")
+        .unwrap();
+    let n = next.placement.unwrap();
+    assert_eq!(n.attachment, EventAttachment::Direct);
+    assert_eq!(n.application.unwrap().value, 40);
+    let mut c = Session::new(&r, &p);
+    let count = c
+        .reply("I packed 9 boxes with 6 holes each. How many holes?")
+        .unwrap();
+    assert_eq!(count.kind, Kind::Answer);
+    assert_eq!(count.placement.unwrap().application.unwrap().value, 54);
+    assert_eq!(
+        c.reply("How many holes did I pack?").unwrap().kind,
+        Kind::Clarify
+    );
+    let mut c = Session::new(&r, &p);
+    let located = c
+        .reply("I packed 9 trays with 6 tarts on each tray. How many tarts did I pack?")
+        .unwrap();
+    assert!(located.text.starts_with("If the 6 tarts on each tray"));
+    assert!(matches!(
+        located.placement.unwrap().attachment,
+        EventAttachment::Located(_)
+    ));
+}

@@ -1,0 +1,33 @@
+[
+  [
+    "I packed 9 boxes with 6 holes each. How many holes did I pack?",
+    "boxes",
+    "How many holes did I pack?"
+  ],
+  [
+    "I packed 9 boxes with 6 holes each. How many holes?",
+    "How many holes did I pack?",
+    "unrelated",
+    "holes"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "glippets",
+    "I packed 5 glippets in every box instead. How many glippets?"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "boxes",
+    "How many glippets did I pack?"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "maybe glippets",
+    "glippets"
+  ],
+  [
+    "I packed 8 boxes with 3 glippets each. How many glippets did I pack?",
+    "glippets",
+    "How many glippets did I pack?"
+  ]
+]

@@ -14,8 +14,19 @@ use crate::{
     terms::{self, Application, Nominal, Rate},
 };
 
+// A quantity associated with a container need not describe an
+// object of the action. Keep that distinction through follow-ups.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Attachment {
+    Direct,
+    Located(Span),
+    Characteristic,
+    Confirmed(Span),
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Distribution {
+    pub attachment: Attachment,
     pub actor: Span,
     pub predicate: Witness,
     pub groups: (Span, u64, Span),
@@ -267,6 +278,7 @@ impl Reader<'_> {
         // antecedent of a distributive adverb or the plural antecedent
         // of a marked noun. Check the case edges independently and
         // preserve the original mention in each orientation.
+        let mut attachment = Attachment::Direct;
         let mut set = None;
         let mut output = None;
         let mut marked = None;
@@ -287,6 +299,7 @@ impl Reader<'_> {
                             return None;
                         }
                         proof.push((body[cursor - 1].span, line));
+                        attachment = Attachment::Characteristic;
                         set = output.replace(cursor);
                     } else {
                         return None;
@@ -322,6 +335,7 @@ impl Reader<'_> {
                     let mut noun = Nominal::new(body, m, raw, self.r)?;
                     let input;
                     let candidate = if let Some(i) = set {
+                        attachment = Attachment::Located(word.span);
                         &body[i + 1]
                     } else {
                         let old = base?;
@@ -383,6 +397,7 @@ impl Reader<'_> {
                 return None;
             }
             prior.replacement = Some((change?, prior.items.amount, prior.predicate));
+            prior.attachment = attachment;
             prior.group = group;
             prior.predicate = action;
             prior.per_group = per_group;
@@ -390,6 +405,7 @@ impl Reader<'_> {
             prior
         } else {
             Distribution {
+                attachment,
                 actor,
                 predicate: action,
                 groups,
@@ -468,6 +484,37 @@ impl Events {
             self.paused = false;
             return Some(answer);
         }
+        if active
+            && let Some(proposal) = self.current.as_ref().filter(|d| d.needs_object())
+            && terms::plain(raw)
+            && !unsupported_literal(raw)
+            && let [choice] = tokenize(turn, raw).as_slice()
+        {
+            let choice = choice.span;
+            if same(choice, proposal.groups.2, turns) {
+                let mut reply = Reply::new(
+                    Kind::Observe,
+                    format!(
+                        "That identifies the {}. I can't infer how many {} were involved in the action.",
+                        proposal.groups.2.text(turns)?,
+                        proposal.items.first.text(turns)?
+                    ),
+                );
+                reply.selected_by = Some(choice);
+                reply.placement = self.current.take();
+                return Some(reply);
+            }
+            if same(choice, proposal.items.first, turns) {
+                let mut selected = proposal.clone();
+                selected.attachment = Attachment::Confirmed(choice);
+                let mut reply = selected.answer(turns, budget)?;
+                reply.selected_by = Some(choice);
+                self.current = Some(selected.clone());
+                self.paused = false;
+                reply.placement = Some(selected);
+                return Some(reply);
+            }
+        }
         let head = match lex.policy {
             Policy::Joint => Head::Joint,
             Policy::Structural => Head::Structural,
@@ -527,8 +574,24 @@ impl Events {
 }
 
 impl Distribution {
+    fn needs_object(&self) -> bool {
+        self.question_action.is_some() && self.attachment == Attachment::Characteristic
+    }
+
     fn answer(&mut self, turns: &[&str], budget: usize) -> Option<Reply> {
         let (amount, qty, unit) = self.groups;
+        if self.needs_object() {
+            self.application = None;
+            return Some(Reply::new(
+                Kind::Clarify,
+                format!(
+                    "When you say “{}”, do you mean the {} or the {}?",
+                    self.predicate.span.text(turns)?,
+                    unit.text(turns)?,
+                    self.items.first.text(turns)?
+                ),
+            ));
+        }
         let rate = Rate {
             units: [self.group.first, self.items.first],
             mentions: [&self.group, &self.items],
@@ -543,14 +606,30 @@ impl Distribution {
             |s| s == self.group.first,
             |s| same(s, requested, turns),
         )?;
-        let text = format!(
-            "That comes to {} {}. I used {} {} with {} each.",
-            answer.value,
-            self.items.first.text(turns)?,
-            qty,
-            unit.text(turns)?,
-            self.per_group
-        );
+        let text = if let Attachment::Located(location) = self.attachment
+            && self.question_action.is_some()
+        {
+            format!(
+                "If the {} {} {} each {} were the contents, that's {} {} across {} {}.",
+                self.per_group,
+                self.items.first.text(turns)?,
+                location.text(turns)?,
+                self.group.first.text(turns)?,
+                answer.value,
+                self.items.first.text(turns)?,
+                qty,
+                unit.text(turns)?
+            )
+        } else {
+            format!(
+                "That comes to {} {}. I used {} {} with {} each.",
+                answer.value,
+                self.items.first.text(turns)?,
+                qty,
+                unit.text(turns)?,
+                self.per_group
+            )
+        };
         self.application = Some(answer);
         Some(Reply::new(Kind::Answer, text))
     }
@@ -653,12 +732,18 @@ impl Distribution {
             .map(|&(p, n, id)| format!(r#"[{},{n},"{id:08}-s"]"#, s(p)))
             .collect::<Vec<_>>()
             .join(",");
+        let attachment = match self.attachment {
+            Attachment::Direct => r#"{"role":"direct"}"#.to_owned(),
+            Attachment::Characteristic => r#"{"role":"characteristic"}"#.to_owned(),
+            Attachment::Located(at) => format!(r#"{{"role":"located","by":{}}}"#, s(at)),
+            Attachment::Confirmed(at) => format!(r#"{{"role":"confirmed","by":{}}}"#, s(at)),
+        };
         let verb = |w: Witness| format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset);
         format!(
             concat!(
                 r#"{{"actor":{},"action":{},"groups":[{},{},{}],"group":{},"items":{},"per_group":{},"#,
                 r#""requested":{},"question_action":{},"scores":{},"grammar":[{}],"lexical":[{}],"numbers":[{}],"#,
-                r#""replacement":{},"application":{}}}"#
+                r#""attachment":{},"replacement":{},"application":{}}}"#
             ),
             s(self.actor),
             verb(self.predicate),
@@ -674,6 +759,7 @@ impl Distribution {
             grammar,
             lexical,
             numbers,
+            attachment,
             self.replacement
                 .map_or("null".into(), |(cue, amount, action)| format!(
                     "[{},{},{}]",

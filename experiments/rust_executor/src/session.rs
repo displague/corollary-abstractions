@@ -4,7 +4,7 @@ pub use crate::arguments::{Estimate, ObjectArc, Quantity, Unbound};
 pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
-pub use crate::distributed::Distribution;
+pub use crate::distributed::{Attachment as EventAttachment, Distribution};
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};
 pub use crate::singular::Singular;
