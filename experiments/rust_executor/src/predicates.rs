@@ -95,7 +95,10 @@ pub(crate) const CONTRAST: &[&str] = &[
     "02077592-s",
 ];
 
+mod cargo_roles;
+
 pub struct Predicates {
+    pub(crate) roles: cargo_roles::CargoRoles,
     pub(crate) policy: Policy,
     pub(crate) numbers: crate::cardinals::Lexicon,
     nominal: BTreeMap<String, Vec<&'static str>>,
@@ -106,8 +109,8 @@ pub struct Predicates {
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
     pub fn load(path: &Path) -> Result<Self, &'static str> {
-        const BYTES: u64 = 2_985_436;
-        const PIN: u64 = 0x1e6e843ebee7635e;
+        const BYTES: u64 = 3_562_558;
+        const PIN: u64 = 0x8af2e64561b9787a;
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()
@@ -119,6 +122,7 @@ impl Predicates {
         if fingerprint(raw.as_bytes()) != PIN {
             return Err("lexical projection changed");
         }
+        let mut roles = cargo_roles::CargoRoles::default();
         let mut numbers = crate::cardinals::Lexicon::default();
         let mut nominal = BTreeMap::new();
         let mut nouns = BTreeMap::new();
@@ -126,6 +130,9 @@ impl Predicates {
         let mut parents = BTreeMap::new();
         for row in raw.lines() {
             let (word, id) = row.split_once('\t').ok_or("bad row")?;
+            if roles.observe(word, id)? {
+                continue;
+            }
             if let Some(pair) = word.strip_prefix('=') {
                 numbers.register(pair, id)?;
                 continue;
@@ -215,6 +222,7 @@ impl Predicates {
         }
         numbers.index_aliases(&raw);
         Ok(Self {
+            roles,
             policy: Policy::Joint,
             numbers,
             nouns,

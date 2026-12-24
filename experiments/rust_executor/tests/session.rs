@@ -20,7 +20,7 @@ fn resources() -> (Resources, Predicates) {
             .unwrap();
     (
         Resources::from_pinned_conllu(PIN, &text).unwrap(),
-        Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap(),
+        Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap(),
     )
 }
 
@@ -406,7 +406,7 @@ fn possessive_evidence_is_load_bearing_but_a_sham_edit_is_not() {
     use corollary_executor::v1::grammar::{CorpusPin, fingerprint};
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let original = fs::read_to_string(root.join("../..").join(PIN.source)).unwrap();
-    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+    let lexicon = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
     // Only this test constructs alternative corpora. No edits to the archive.
     // Keep forms, tags, heads and sentence boundaries, mask one relation.
     for (relation, retained) in [("nmod:poss", false), ("case", false), ("punct", true)] {
@@ -1537,7 +1537,7 @@ fn amounts_stay_with_the_activity_and_their_hypothetical_owner() {
     let (r, p) = resources();
     for policy in [Policy::Joint, Policy::Structural] {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv"))
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv"))
             .unwrap()
             .with_policy(policy);
         let mut chat = Session::new(&r, &p);
@@ -2547,6 +2547,131 @@ fn a_generic_observation_does_not_preempt_a_competing_count() {
         assert_ne!(
             c.reply("How many books do I have?").unwrap().kind,
             Kind::Answer
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn compatible_consumables_leave_the_attachment_conditional() {
+    use corollary_executor::v1::session::EventAttachment;
+    let (r, p) = resources();
+    let start =
+        "I packed four lunch bags with three sandwiches apiece. How many sandwiches did I pack?";
+    let mut session = Session::new(&r, &p);
+    let first = session.reply(start).unwrap();
+    assert_eq!(first.kind, Kind::Answer);
+    assert!(
+        first
+            .text
+            .starts_with("If the sandwiches were the contents, that comes to 12 sandwiches.")
+    );
+    assert!(first.selected_by.is_none());
+    assert!(first.json().contains(r#""writes":0"#));
+    let d = first.placement.unwrap();
+    let EventAttachment::PossibleContents(proof) = d.attachment else {
+        panic!("missing competing roles")
+    };
+    assert_eq!(proof.case.text(&[start]).as_deref(), Some("with"));
+    assert_ne!(proof.characteristic, proof.theme);
+    assert_eq!(proof.container_path.last(), Some(&3099154));
+    assert!(proof.item_senses.contains(&7711710));
+    assert!(!proof.modifier_senses.is_empty());
+    for lines in [proof.item_plural, proof.group_plural] {
+        assert!(lines.len() >= 2)
+    }
+    for turn in ["How many sandwiches?", "How many sandwiches did I pack?"] {
+        let next = session.reply(turn).unwrap();
+        assert_eq!(next.kind, Kind::Answer);
+        assert!(next.text.starts_with("If "));
+        assert!(next.selected_by.is_none());
+    }
+    let changed = session
+        .reply("I packed 7 sandwiches in every lunch bag instead. How many sandwiches?")
+        .unwrap();
+    let d = changed.placement.unwrap();
+    assert_eq!(d.attachment, EventAttachment::Direct);
+    assert_eq!(d.application.unwrap().value, 28);
+    assert!(d.replacement.is_some());
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn only_a_pending_question_can_turn_a_name_into_an_object_choice() {
+    let (r, p) = resources();
+    for word in ["sandwiches", "boxes"] {
+        let mut c = Session::new(&r, &p);
+        let offered = c
+            .reply("I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?")
+            .unwrap();
+        assert_eq!(offered.kind, Kind::Answer);
+        assert!(offered.text.starts_with("If "));
+        let next = c.reply(word).unwrap();
+        assert_ne!(next.kind, Kind::Answer);
+        assert!(next.selected_by.is_none());
+        let later = c.reply("How many sandwiches did I pack?").unwrap();
+        assert_ne!(later.kind, Kind::Answer);
+    }
+    let mut c = Session::new(&r, &p);
+    assert_eq!(
+        c.reply("I packed 4 boxes with 3 cookies each. How many cookies did I pack?")
+            .unwrap()
+            .kind,
+        Kind::Clarify
+    );
+    let chosen = c.reply("cookies").unwrap();
+    assert!(chosen.selected_by.is_some());
+    assert_eq!(chosen.placement.unwrap().application.unwrap().value, 12);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn cooccurrence_does_not_license_a_second_object() {
+    let (r, p) = resources();
+    for raw in [
+        "I packed 4 boxes with 3 handles each. How many handles did I pack?",
+        "I packed 4 boxes with 3 holes each. How many holes did I pack?",
+        "I packed 4 cars with 3 sandwiches each. How many sandwiches did I pack?",
+        "I packed 4 empty bags with 3 sandwiches each. How many sandwiches did I pack?",
+        "I packed 4 toy boxes with 3 sandwiches each. How many sandwiches did I pack?",
+        "I packed 4 boxes with 3 plastic sandwiches each. How many plastic sandwiches did I pack?",
+        "I packed 4 boxes with 3 sandwiches each. How many sandwiches did you pack?",
+        "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I eat?",
+        "I filled 9 bags with 5 sandwiches each. How many sandwiches did I fill?",
+        "I heard that I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+        "If I packed 4 boxes with 3 sandwiches each, how many sandwiches did I pack?",
+    ] {
+        let reply = Session::new(&r, &p).reply(raw).unwrap();
+        assert_ne!(reply.kind, Kind::Answer, "{raw}");
+        assert!(reply.placement.is_none_or(|d| d.application.is_none()));
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn content_evidence_cannot_select_a_batch_even_at_equal_totals() {
+    let (r, p) = resources();
+    for (selection, expected) in [("3 boxes", 15), ("4 boxes", 20)] {
+        let mut c = Session::new(&r, &p);
+        assert_eq!(
+            c.reply("I packed 3 boxes with 4 sandwiches each. How many sandwiches did I pack?")
+                .unwrap()
+                .kind,
+            Kind::Answer
+        );
+        let q = c
+            .reply("I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?")
+            .unwrap();
+        assert_eq!(q.kind, Kind::Clarify);
+        let selected = c.reply(selection).unwrap();
+        assert!(selected.text.starts_with("If "));
+        assert_eq!(selected.placement.unwrap().application.unwrap().value, 12);
+        let changed = c
+            .reply("I packed 5 sandwiches in every box instead. How many sandwiches?")
+            .unwrap();
+        assert_eq!(
+            changed.placement.unwrap().application.unwrap().value,
+            expected
         );
     }
 }

@@ -1,0 +1,85 @@
+[
+  [
+    "I packed 4 boxes with 3 holes each. How many holes did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 handles each. How many handles did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 windows each. How many windows did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 pockets each. How many pockets did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 glippets each. How many glippets did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 cookies each. How many cookies did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 apples each. How many apples did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 cakes each. How many cakes did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 red sandwiches each. How many red sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 missing sandwiches each. How many missing sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 cars with 3 sandwiches each. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 shelves with 3 sandwiches each. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did you pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I sell?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many muffins did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches per box?"
+  ],
+  [
+    "If I packed 4 boxes with 3 sandwiches each, how many sandwiches did I pack?"
+  ],
+  [
+    "I might have packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each, except the last box. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+    "boxes",
+    "sandwiches",
+    "How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+    "I packed 3 bags with 4 sandwiches each. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+    "I packed 6 sandwiches in every bag instead. How many sandwiches?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+    "You packed 5 sandwiches in every box instead. How many sandwiches?"
+  ],
+  [
+    "I heard that I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?"
+  ],
+  [
+    "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?",
+    "If I packed 5 sandwiches in each box, how many would I have?",
+    "How many sandwiches?"
+  ]
+]

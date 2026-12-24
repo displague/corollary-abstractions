@@ -54,6 +54,7 @@ pub struct Cues {
     adjectival: BTreeMap<String, Counts>,
     wholes: BTreeMap<String, Counts>,
     manners: BTreeMap<String, Counts>,
+    verbal_themes: BTreeMap<String, Counts>,
     pub(crate) degrees: BTreeMap<String, usize>,
     pub(crate) question_modifiers: BTreeMap<String, usize>,
     pub(crate) genitives: BTreeMap<String, usize>,
@@ -213,6 +214,13 @@ impl Cues {
                         "Supersense=p.Locus" | "Supersense=p.Goal" => &mut self.places,
                         "Supersense=p.Whole" => &mut self.wholes,
                         "Supersense=p.Characteristic" => &mut self.manners,
+                        "Supersense=p.Theme"
+                            if find(r[6])
+                                .and_then(|n| find(n[6]))
+                                .is_some_and(|v| v[3] == "VERB") =>
+                        {
+                            &mut self.verbal_themes
+                        }
                         _ => continue,
                     };
                     map.entry(word()).or_default().add(sentence, *line, true);
@@ -498,6 +506,13 @@ impl Cues {
     }
     pub(crate) fn adjective(&self, word: &str) -> Option<[usize; 2]> {
         Self::pair(&self.adjectival, word)
+    }
+    #[cfg(test)]
+    pub(crate) fn withhold_themes(&mut self) {
+        self.verbal_themes.clear();
+    }
+    pub(crate) fn theme(&self, word: &str) -> Option<usize> {
+        self.verbal_themes.get(word)?.witnessed_usage()
     }
     pub(crate) fn characteristic(&self, word: &str) -> Option<usize> {
         self.manners.get(word)?.witnessed_usage()

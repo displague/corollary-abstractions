@@ -25,10 +25,10 @@ BINARY = CRATE / "target" / "release" / {
     "win32": "corollary_executor.dll",
     "darwin": "libcorollary_executor.dylib",
 }.get(sys.platform, "libcorollary_executor.so")
-LEXICON = BINARY.parent / "ordinary-senses-v6.tsv"
+LEXICON = BINARY.parent / "ordinary-senses-v7.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
-LEXICON_PIN = "1916f1917243d77ccda167c82704ffdd58c293ea14c30b4b3c3d31b7ae878192"
-LEXICON_SIZE = 2_985_436
+LEXICON_PIN = "d71e4ab01080f6daddeca8d6264a33b040c3e8486b4ae481f37f2670b66abd00"
+LEXICON_SIZE = 3_562_558
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -78,9 +78,18 @@ def _project_lexicon():
         raise ValueError("Changed Open English WordNet archive")
     rows = set()
     with ZipFile(io.BytesIO(data)) as archive:
+        # Export independent channels for the native relation reader.
+        # None of these adds a noun to the ordinary nominal lexicon.
+        food = json.loads(archive.read("noun.food.json"))
+        foods = {w.lower() for entry in food.values() for w in entry["members"] if w.isalpha()}
+        rows.update(("%" + w.lower(), sense) for sense, entry in food.items()
+                    for w in entry["members"] if w.isalpha())
         synsets = set()
         for name in (*lex.DOMAINS, "adj.all", "adv.all", "noun.communication", "noun.artifact", "noun.substance"):
             for sense, entry in json.loads(archive.read(name + ".json")).items():
+                if name == "noun.artifact":
+                    rows.update(("&" + w.lower(), sense) for w in entry["members"] if w.isalpha())
+                    rows.update(("+" + sense, parent) for parent in entry.get("hypernym", ()))
                 if name == "adj.all":
                     head = entry["members"][0].lower()
                     rows.update((f"={head}={w}", sense) for w in entry["members"] if w.isdecimal())
@@ -103,6 +112,8 @@ def _project_lexicon():
                     continue
                 base = lemma.lower()
                 for pos, entry in entries.items():
+                    if pos.partition("-")[0] == "n" and base in foods:
+                        rows.update(("^" + base, s["synset"]) for s in entry["sense"] if s["synset"] not in food)
                     if pos.partition("-")[0] != "v":
                         continue
                     forms = (base, *lex._regular(base), *entry.get("form", ()))
@@ -111,6 +122,8 @@ def _project_lexicon():
                         if code not in synsets:
                             raise ValueError("Unknown WordNet verb synset")
                         rows.update((word.lower(), code) for word in forms if word.isalpha())
+                        if {"vtai-with", "vtai-pp"}.issubset(sense.get("subcat", ())):
+                            rows.update(("!" + w.lower(), code) for w in forms if w.isalpha())
     projection = "".join(f"{word}\t{sense}\n" for word, sense in sorted(rows)).encode("utf-8")
     if len(projection) != LEXICON_SIZE or sha256(projection).hexdigest() != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")

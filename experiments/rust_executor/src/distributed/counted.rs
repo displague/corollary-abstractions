@@ -418,7 +418,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let text = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &text).unwrap();
-        let p = || Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+        let p = || Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
         let (lex, grammar) = (p(), p().with_policy(Policy::Structural));
         let make = || (Session::new(&r, &lex), Session::new(&r, &grammar));
         let (mut joint, mut basic) = make();

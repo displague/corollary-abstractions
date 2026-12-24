@@ -14,16 +14,19 @@ use crate::{
     terms::{self, Application, Nominal, Rate},
 };
 
+mod complement;
 mod counted;
+pub use complement::Contents;
 pub use counted::CountedArguments;
 
 // A quantity associated with a container need not describe an
 // object of the action. Keep that distinction through follow-ups.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Attachment {
     Direct,
     Located(Span),
     Characteristic,
+    PossibleContents(Contents),
     Confirmed(Span),
     Group(Span),
 }
@@ -582,6 +585,11 @@ impl Reader<'_> {
         };
         d.grammar.extend(proof);
         d.senses.extend(senses);
+        if d.attachment == Attachment::Characteristic
+            && let Some(evidence) = self.compatible_contents(body, &d, out)
+        {
+            d.attachment = Attachment::PossibleContents(evidence);
+        }
         Some(d)
     }
 }
@@ -795,8 +803,11 @@ impl Events {
         if prior.groups.1 == second.groups.1 && prior.per_group == second.per_group {
             // A repeated premise cannot overwrite an earlier choice
             // of the object, even when the two totals coincide.
-            let compatible = match (prior.attachment, second.attachment) {
-                (Attachment::Located(a), Attachment::Located(b)) => same(a, b, turns),
+            let compatible = match (&prior.attachment, &second.attachment) {
+                (Attachment::Located(a), Attachment::Located(b)) => same(*a, *b, turns),
+                (Attachment::PossibleContents(a), Attachment::PossibleContents(b)) => {
+                    same(a.case, b.case, turns)
+                }
                 (a, b) => a == b,
             };
             if !compatible {
@@ -961,6 +972,16 @@ impl Distribution {
                 qty,
                 unit.text(turns)?
             )
+        } else if matches!(self.attachment, Attachment::PossibleContents(_)) {
+            format!(
+                "If the {} were the contents, that comes to {} {}. I used {} per group across {} {}.",
+                self.units[1].text(turns)?,
+                answer.value,
+                self.units[1].text(turns)?,
+                self.per_group,
+                qty,
+                unit.text(turns)?
+            )
         } else if let Attachment::Located(location) = self.attachment
             && self.question_action.is_some()
         {
@@ -1089,6 +1110,7 @@ impl Distribution {
             .join(",");
         let attachment = match self.attachment {
             Attachment::Direct => r#"{"role":"direct"}"#.to_owned(),
+            Attachment::PossibleContents(ref evidence) => evidence.json(s),
             Attachment::Characteristic => r#"{"role":"characteristic"}"#.to_owned(),
             Attachment::Located(at) => format!(r#"{{"role":"located","by":{}}}"#, s(at)),
             Attachment::Group(at) => format!(r#"{{"role":"group","by":{}}}"#, s(at)),
@@ -1147,7 +1169,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
         // One raw message per line, blank line between histories.
         let sample = "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?\nI packed 7 glippets on each tray instead. How many glippets?";
         let eval = |raw: &str, head, budget| {
@@ -1231,7 +1253,7 @@ mod nominal_controls {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let data = fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &data).unwrap();
-        let p = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+        let p = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
         let file = std::env::var_os("COROLLARY_NOMINAL_PROBE");
         let raw = file
             .as_ref()

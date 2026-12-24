@@ -401,7 +401,7 @@ mod tests {
         let pin = crate::grammar::EWT_TRAIN_PIN;
         let corpus = std::fs::read_to_string(root.join("../..").join(pin.source)).unwrap();
         let r = Resources::from_pinned_conllu(pin, &corpus).unwrap();
-        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v6.tsv")).unwrap();
+        let lex = Predicates::load(&root.join("target/release/ordinary-senses-v7.tsv")).unwrap();
         let turns = ["Each hiking group needs 6 route maps.", "9 hiking groups"];
         let proposal = Singular::propose(&tokenize(0, turns[0]), turns[0], &r, &lex).unwrap();
         for budget in [0, 1, 2] {
