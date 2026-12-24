@@ -265,3 +265,13 @@ No broad handling of food, ownership or transfers. Rebuild
 and qualify the new v7 projection. Rust callers should clone
 `EventAttachment` when needed and inspect `PossibleContents`
 and its optional selection before using the number.
+
+[Partial bindings](adr/0207-partial-bindings.md) are live for
+qualified ordinary sessions. `v1::session::PartialPlan` also
+runs independently. Preserve possessors and location evidence
+across equal-total disputes. Both sides of the owner control
+survive correction. 23/23 numbers and 10/10 clarifications there,
+11/41 numbers on the wider open controls. Both independent
+panels deferred completely. A single-location reading is not
+a general inventory or transfer model. The prompt and both
+HTTP routes still differ on deferrals. No contender retired.

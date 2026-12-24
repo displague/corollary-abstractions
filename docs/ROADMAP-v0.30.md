@@ -423,3 +423,11 @@ required clarifications. Test shared partial representations
 of both premise and request before another lexical extension.
 Keep the evidence of who owns the container, where an object
 is located and whether an action was asserted.
+
+**Partial.** [Quantity and location anchors](adr/0207-partial-bindings.md)
+retain distinct owners and three more earlier numerical answers.
+Both independent sets still gave zero. Make direct observation
+independent of the eventual operation. Recall a single count by
+location, contrast with a second place, then aggregate only if
+the two sets are independent. Test the same raw inputs against
+both the distribution and direct-count interpretations.

@@ -594,3 +594,34 @@ in ms were 1.83 / 25.04 for Chat Completions and 1.98 / 19.86
 for Responses. Boot 8.74 s. Median cold prompt process 955 ms
 on contents, 2,771 ms on the entirely deferred eighteenth.
 No speed advantage established.
+
+[Partial bindings](adr/0207-partial-bindings.md) at `38b853d`.
+Rust 95 files / 34,528 physical lines (+1,159 including tests).
+Python unchanged at 1,406 / 338,700. Runtime 205 / 65,439,
+research 577 / 87,139, tests 461 / 97,242, other 163 / 88,880,
+exclusive archive zero. Static CLI 152 / 29,030, HTTP 63 /
+40,824, evaluation 402 / 66,451. Census 3.56 s. No retirement
+or net Python reduction. Ordinary prompt 524/920 native,
+both ordinary HTTP endpoints 920/920 native including deferrals.
+Three historical profiles still present. Python hosts both
+transports. Public, scripted and corrected-request evidence
+unchanged. No new checkpoint.
+
+On this machine the incremental optimized build took 11.06 s.
+Six qualifications together took 13.32 s. Passed 229 standard
+Rust tests, 60 pinned sessions (3.25 s) and 12 extra data tests
+(1.37 s). A first Python pass lacked native test environment
+variables, 385 tests with six skips. Repeated all 42 modules
+with both build switches and both test DLL paths set. 388
+passed in 145.61 s. The warm 2,376-turn comparison took 81.79 s
+including boot. These are focused, concurrent checks only.
+
+Three processes per build, 12 repeats of 560 turns per process.
+Median bridge batch 113.51 → 129.73 ms. Setup 768.56 → 801.72
+ms. Median peak working bytes 73,592,832 → 73,564,160. Output
+now includes additional evidence. No cost advantage established.
+The open location panel's 11 numerical replies took p50 / p95
+12.35 / 25.44 ms on Chat Completions and 15.62 / 27.66 ms
+on Responses. Median cold process 634 ms direct, 1,703 ms
+at the prompt. Preserve the v7 qualification and rollback to
+`711f363`. No release gate credit.

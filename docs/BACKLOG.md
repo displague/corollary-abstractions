@@ -6552,3 +6552,16 @@ The native adapters still require Python and a local qualification.
   Compare cheap structure with learned ordering on the same
   proposals. Do not erase qualifiers or use a rewrite as a
   premise. Repeat all live paths with fresh conversations.
+
+- **PARTIAL — [shared partial plans](adr/0207-partial-bindings.md).**
+  Owner, location and question links survive independently,
+  with alternative heads and successful spatial checks inspectable.
+  A deferral can still lose the failed check and its stop reason.
+  Retain the proposals and reasons for each discarded or pending
+  binding, including nested locations and third-person possessors.
+- **OPEN — counts before operations.** Recover locations, owners,
+  quantities and units before demanding a rate. Test disjoint
+  inventories, ellipsis, explicit corrections, removals and rival
+  reports from natural dialogue. Measure early candidate recall
+  on both new panels and repeat with new unseen material. Carry
+  the button, ferry and bead losses and equal-total controls.

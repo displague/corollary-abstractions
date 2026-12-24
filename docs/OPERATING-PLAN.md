@@ -104,6 +104,15 @@ Require an explanation for every omitted or disputed modifier.
 Recombine only with source evidence and test the next turn.
 Do not install the diagnostic rewrites.
 
+[Partial bindings](adr/0207-partial-bindings.md) preserve
+ownership through the clarification and edit. The new independent
+panels produced no answer. Store observations independently of
+the requested operation. Bind quantities to entities, locations
+and sources, preserve any missing link and then test recall,
+comparison and aggregation alongside distribution. Require
+the live reader to distinguish different places from different
+reports about one place. Keep both blind failures in view.
+
 Keep unit ellipsis, packaged and loose
 counts, changes of custody, conflicting sources with equal totals,
 the cookie and van failures, negative scope tests and both actual

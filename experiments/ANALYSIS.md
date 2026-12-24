@@ -8468,3 +8468,17 @@ needed clarification. A request-only control would answer
 13 times on the earlier characteristic controls, including
 unsupported actions. The repeated-target control still ties
 the isolated joint request head. See [ADR 0206](../docs/adr/0206-complement-evidence.md).
+
+### Does preserving the location help?
+
+[Live comparison](live_session/partial_live.json) at `38b853d`
+recovered three of the first six cases on eighteenth, with
+295 versus 292 numbers in the 920 earlier turns. On the open
+owner comparison, it followed the clarification to the right
+group in both orders. The new general panel yielded 0/41 and
+the separately commissioned equal-distribution probe 0/24.
+The first 238 eligible head decisions on the earlier panels
+all matched the complete-prefix control. The median neural
+priority ranked the eventual head first 194 times against 193
+in source order. No final selection or check-count advantage.
+See [0207](../docs/adr/0207-partial-bindings.md).

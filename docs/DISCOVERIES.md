@@ -3940,3 +3940,11 @@ A separate diagnostic found zero of six when only the request
 was simplified, one with a simpler premise, six with both.
 Qualifiers and ownership were lost in some rewrites. The
 missing work is in both sides of the binding.
+
+[Two groups with the same total](adr/0207-partial-bindings.md)
+can both give 12 now, yet an edit of five per group produces
+20 in one case and 15 in the other. Preserve identity beyond
+arithmetic. Conversely even 55 raw quantity candidates in
+the new distribution probe yielded no answer. The current
+evidence for a word's role does not establish the scope of a
+whole clause.
