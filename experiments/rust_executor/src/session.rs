@@ -5,7 +5,7 @@ pub use crate::attribution::Claim;
 use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
-    Attachment as EventAttachment, Contents, CountedArguments, Distribution,
+    Attachment as EventAttachment, Contents, CountedArguments, Distribution, ObjectChoice,
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{Predicates, Witness};

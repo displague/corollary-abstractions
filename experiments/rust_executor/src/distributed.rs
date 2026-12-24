@@ -16,7 +16,7 @@ use crate::{
 
 mod complement;
 mod counted;
-pub use complement::Contents;
+pub use complement::{Contents, ObjectChoice};
 pub use counted::CountedArguments;
 
 // A quantity associated with a container need not describe an
@@ -717,7 +717,10 @@ impl Events {
             return Some(answer);
         }
         if active
-            && let Some(proposal) = self.current.as_ref().filter(|d| d.needs_object())
+            && let Some(proposal) = self
+                .current
+                .as_ref()
+                .filter(|d| d.needs_object() || (d.application.is_some() && d.offers_choice()))
             && terms::plain(raw)
             && !unsupported_literal(raw)
             && let Some(choice) = extent(&tokenize(turn, raw), turns)
@@ -725,11 +728,19 @@ impl Events {
             let group = same(choice, proposal.groups.2, turns);
             if group || same(choice, proposal.units[1], turns) {
                 let mut selected = proposal.clone();
-                selected.attachment = if group {
-                    Attachment::Group(choice)
+                if let Attachment::PossibleContents(ref mut support) = selected.attachment {
+                    support.selection = Some(if group {
+                        ObjectChoice::Container(choice)
+                    } else {
+                        ObjectChoice::Item(choice)
+                    });
                 } else {
-                    Attachment::Confirmed(choice)
-                };
+                    selected.attachment = if group {
+                        Attachment::Group(choice)
+                    } else {
+                        Attachment::Confirmed(choice)
+                    };
+                }
                 let mut reply = selected.answer(turns, budget)?;
                 reply.selected_by = Some(choice);
                 self.current = Some(selected.clone());
@@ -806,7 +817,7 @@ impl Events {
             let compatible = match (&prior.attachment, &second.attachment) {
                 (Attachment::Located(a), Attachment::Located(b)) => same(*a, *b, turns),
                 (Attachment::PossibleContents(a), Attachment::PossibleContents(b)) => {
-                    same(a.case, b.case, turns)
+                    a.selection.is_none() && b.selection.is_none() && same(a.case, b.case, turns)
                 }
                 (a, b) => a == b,
             };
@@ -913,14 +924,32 @@ impl Distribution {
             && same(self.groups.2, other.groups.2, turns)
             && same(self.predicate.span, other.predicate.span, turns)
     }
+    fn provisional(&self) -> bool {
+        matches!(&self.attachment,Attachment::PossibleContents(c) if c.selection.is_none())
+    }
+
+    // A bare noun can answer an explicit invitation on the last
+    // active action turn only. A plain count issues no such offer.
+    fn offers_choice(&self) -> bool {
+        self.question_action.is_some() && self.provisional()
+    }
+
     fn needs_object(&self) -> bool {
         self.question_action.is_some() && self.attachment == Attachment::Characteristic
     }
 
     fn answer(&mut self, turns: &[&str], budget: usize) -> Option<Reply> {
         let (amount, qty, unit) = self.groups;
+        let container = match &self.attachment {
+            Attachment::Group(at) => Some(*at),
+            Attachment::PossibleContents(Contents {
+                selection: Some(ObjectChoice::Container(at)),
+                ..
+            }) => Some(*at),
+            _ => None,
+        };
         if self.question_action.is_some()
-            && let Attachment::Group(choice) = self.attachment
+            && let Some(choice) = container
         {
             self.application = None;
             let mut reply = Reply::new(
@@ -972,9 +1001,19 @@ impl Distribution {
                 qty,
                 unit.text(turns)?
             )
-        } else if matches!(self.attachment, Attachment::PossibleContents(_)) {
+        } else if self.provisional() {
+            let offer = if self.offers_choice() {
+                format!(
+                    " To confirm what “{}” refers to, reply “{}” or “{}”.",
+                    self.predicate.span.text(turns)?,
+                    unit.text(turns)?,
+                    self.units[1].text(turns)?
+                )
+            } else {
+                String::new()
+            };
             format!(
-                "If the {} were the contents, that comes to {} {}. I used {} per group across {} {}.",
+                "If the {} were the contents, that comes to {} {}. I used {} per group across {} {}.{offer}",
                 self.units[1].text(turns)?,
                 answer.value,
                 self.units[1].text(turns)?,

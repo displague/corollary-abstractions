@@ -2602,10 +2602,11 @@ fn only_a_pending_question_can_turn_a_name_into_an_object_choice() {
     for word in ["sandwiches", "boxes"] {
         let mut c = Session::new(&r, &p);
         let offered = c
-            .reply("I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?")
+            .reply("I packed 4 boxes with 3 sandwiches each. How many sandwiches?")
             .unwrap();
         assert_eq!(offered.kind, Kind::Answer);
         assert!(offered.text.starts_with("If "));
+        assert!(!offered.text.contains("reply “"));
         let next = c.reply(word).unwrap();
         assert_ne!(next.kind, Kind::Answer);
         assert!(next.selected_by.is_none());
@@ -2673,5 +2674,68 @@ fn content_evidence_cannot_select_a_batch_even_at_equal_totals() {
             changed.placement.unwrap().application.unwrap().value,
             expected
         );
+    }
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn optional_selection_after_a_conditional_answer_preserves_its_sources() {
+    use corollary_executor::v1::session::{EventAttachment, ObjectChoice};
+    let (r, p) = resources();
+    let start = "I packed 4 boxes with 3 sandwiches each. How many sandwiches did I pack?";
+    for name in ["boxes", "sandwiches"] {
+        let mut c = Session::new(&r, &p);
+        let offered = c.reply(start).unwrap();
+        assert!(offered.text.contains("reply “boxes” or “sandwiches”"));
+        let EventAttachment::PossibleContents(original) = offered.placement.unwrap().attachment
+        else {
+            panic!()
+        };
+        assert!(original.selection.is_none());
+        let answer = c.reply(name).unwrap();
+        let by = answer.selected_by.unwrap();
+        let EventAttachment::PossibleContents(mut selected) = answer.placement.unwrap().attachment
+        else {
+            panic!()
+        };
+        let expected = if name == "boxes" {
+            ObjectChoice::Container(by)
+        } else {
+            ObjectChoice::Item(by)
+        };
+        assert_eq!(selected.selection.take(), Some(expected));
+        assert_eq!(original, selected);
+        let action = c.reply("How many sandwiches did I pack?").unwrap();
+        if name == "boxes" {
+            assert_eq!(answer.kind, Kind::Observe);
+            assert_eq!(action.kind, Kind::Observe);
+        } else {
+            assert_eq!(answer.kind, Kind::Answer);
+            assert_eq!(action.kind, Kind::Answer);
+            assert!(!action.text.contains("reply “"));
+        }
+        assert_eq!(
+            c.reply("How many sandwiches?")
+                .unwrap()
+                .placement
+                .unwrap()
+                .application
+                .unwrap()
+                .value,
+            12
+        );
+    }
+    for other in [
+        "How many sandwiches?",
+        "never mind",
+        "not the boxes",
+        "sandwiches?",
+    ] {
+        let mut c = Session::new(&r, &p);
+        c.reply(start).unwrap();
+        assert!(c.reply(other).unwrap().selected_by.is_none());
+        let bare = c.reply("sandwiches").unwrap();
+        assert!(bare.selected_by.is_none());
+        assert_ne!(bare.kind, Kind::Answer);
     }
 }

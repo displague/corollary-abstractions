@@ -3,10 +3,17 @@
 //! of an actual event follows from knowing its argument types.
 use super::*;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ObjectChoice {
+    Container(Span),
+    Item(Span),
+}
+
 /// Sentence spans are in the parent Distribution. Corpus lines are
 /// one-based EWT train. Noun senses are OEWN offsets in the -n domain.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Contents {
+    pub selection: Option<ObjectChoice>,
     pub case: Span,
     pub characteristic: usize,
     pub theme: usize,
@@ -76,6 +83,7 @@ impl Reader<'_> {
         let (container, group_plural) = self.root(group)?;
         let (content, item_plural) = self.root(item)?;
         Some(Contents {
+            selection: None,
             case: case.span,
             characteristic: self.r.cues.characteristic(&case.key)?,
             theme: self.r.cues.theme(&case.key)?,
@@ -90,11 +98,19 @@ impl Reader<'_> {
 
 impl Contents {
     pub(super) fn json(&self, s: fn(Span) -> String) -> String {
+        let selection = match self.selection {
+            None => "null".to_owned(),
+            Some(ObjectChoice::Container(at)) => {
+                format!(r#"{{"role":"container","by":{}}}"#, s(at))
+            }
+            Some(ObjectChoice::Item(at)) => format!(r#"{{"role":"item","by":{}}}"#, s(at)),
+        };
         format!(
             concat!(
-                r#"{{"role":"possible_contents","alternatives":["characteristic","theme"],"by":{},"frames":["{}","vtai-pp"],"#,
+                r#"{{"selection":{},"role":"possible_contents","alternatives":["characteristic","theme"],"by":{},"frames":["{}","vtai-pp"],"#,
                 r#""characteristic_line":{},"theme_line":{},"container_path_n":{:?},"food_senses_n":{:?},"modifier_senses_n":{:?},"group_plural":{:?},"item_plural":{:?}}}"#
             ),
+            selection,
             s(self.case),
             FRAME,
             self.characteristic,
