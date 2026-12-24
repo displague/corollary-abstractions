@@ -6630,5 +6630,6 @@ left no claims for 25 of 33 refused questions.
 
 **Measured, 2026-12-24.** [ADR 0218](adr/0218-keep-what-was-read.md)
 kept amounts beside unread words: 5 more right of 117, and one new
-wrong answer in the session tests. Not installed. In 45 of 87 refusals
-the session already holds the amounts but cannot read the question.
+wrong answer in the session tests. Not installed. In 31 of 87 refusals
+(first published as 45) the session holds the amounts when asked but
+cannot read the question.

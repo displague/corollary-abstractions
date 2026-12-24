@@ -6,7 +6,8 @@ the bar below.
 ## Why
 
 [0218](0218-keep-what-was-read.md) found that for 45 of 87 unanswered
-numbers the session already holds the amounts it needs. The question
+numbers the session already holds the amounts it needs. (Corrected
+below: it is 31.) The question
 reader wants a known sentence form and refuses the rest.
 
 ## Design
@@ -49,3 +50,16 @@ Install a level only with at least 10 more right on the opened sets and
 no new wrong answer on those sets, both trap files, SVAMP split into
 turns or the session tests. Keep it only if a new author's set has no
 wrong answer and more right ones than the current build gives.
+
+## Measured on opened sets
+
+Frozen here, before a new author writes anything.
+
+| Level | Right of 117 | Wrong | Traps wrong | SVAMP turns | Session tests |
+|---|---|---|---|---|---|
+| Installed before | 30 | 0 | 0 | 0 right, 0 wrong | pass |
+| 1 | 40 | 0 | 0 | 3 right, 0 wrong | pass |
+
+Level 1 meets the bar exactly, after draft bugs were fixed against sets
+already opened. The new set decides whether it stays. The traps are in
+[question_traps.json](../../experiments/question_traps.json).

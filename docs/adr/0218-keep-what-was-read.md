@@ -72,7 +72,12 @@ session holds:
 | Only other amounts | 10 |
 | None | 32 |
 
-In 45 of them the report was read well enough and the question was not.
+**Correction, 2026-12-24.** This table counts amounts the session had
+held earlier, even if a later unread turn had dropped them. When each
+question is asked, 31 have the needed amounts in hand, 3 have only other
+amounts, 22 have lost them and 31 never had any.
+
+In those cases the report was read well enough and the question was not.
 Examples are "how many hats did I set out?", "how many lemons did I get?" and
 "what do they add up to?". These counts say where to look, not that
 every one can be answered safely: some are comparisons, and a held

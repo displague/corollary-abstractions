@@ -6,7 +6,11 @@ use crate::{
     language::{Resources, Transcript},
     relation_inputs::{Span, Token},
 };
-use std::{collections::BTreeMap, fs, path::Path};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::Path,
+};
 
 // Positive custody, acquisition, containment, production, equivalence
 // and denotation relations in Open English WordNet 2025.
@@ -67,6 +71,13 @@ pub(crate) const HEDGE: &[&str] = &[
 ];
 /// Leave something behind, on purpose or not.
 pub(crate) const LEAVING: &[u32] = &[615374];
+/// Combine numbers ("add up", "sum up").
+pub(crate) const ADDING: &[u32] = &[642490, 951320];
+/// "Combined" and "overall".
+pub(crate) const UNITED: &[&str] = &["01332782-a", "01587354-s"];
+/// Determine the number of.
+pub(crate) const COUNTING: &[u32] = &[950103];
+pub(crate) const MANY: &[&str] = &["01555990-a"];
 /// Hold an opinion or a guess ("reckon").
 pub(crate) const OPINION: &[u32] = &[633399, 713964];
 pub(crate) const AGAIN: &[&str] = &["00040777-r"];
@@ -156,6 +167,7 @@ pub struct Predicates {
     nouns: BTreeMap<String, u32>,
     entries: BTreeMap<String, Vec<u32>>,
     parents: BTreeMap<u32, Vec<u32>>,
+    adjectives: BTreeSet<String>,
 }
 impl Predicates {
     /// Projected by the local qualification command, never supplied by a dialogue.
@@ -180,6 +192,7 @@ impl Predicates {
         let mut nouns = BTreeMap::new();
         let mut entries = BTreeMap::new();
         let mut parents = BTreeMap::new();
+        let mut adjectives = BTreeSet::new();
         for row in raw.lines() {
             let (word, id) = row.split_once('\t').ok_or("bad row")?;
             if forms.observe(word, id)? || roles.observe(word, id)? {
@@ -195,6 +208,9 @@ impl Predicates {
                     .or_insert(id.parse().map_err(|_| "bad nominal")?);
             }
             if !id.ends_with("-v") {
+                if id.ends_with("-s") || id.ends_with("-a") {
+                    adjectives.insert(word.to_owned());
+                }
                 if let Some(&code) = [
                     ACCOUNT,
                     CONTAINER,
@@ -215,6 +231,7 @@ impl Predicates {
                     PLUS,
                     HEDGE,
                     INTERIOR,
+                    UNITED,
                 ]
                 .into_iter()
                 .flatten()
@@ -272,6 +289,8 @@ impl Predicates {
                     BARTER,
                     LEAVING,
                     OPINION,
+                    ADDING,
+                    COUNTING,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))
@@ -292,6 +311,7 @@ impl Predicates {
             nouns,
             entries,
             parents,
+            adjectives,
             nominal,
         })
     }
@@ -335,6 +355,11 @@ impl Predicates {
     }
     pub(crate) fn noun(&self, key: &str) -> Option<u32> {
         self.nouns.get(key).copied()
+    }
+    /// Can the word describe a quality ("spare"), or only name a kind
+    /// ("party")?
+    pub(crate) fn adjective(&self, key: &str) -> bool {
+        self.adjectives.contains(key)
     }
     pub(crate) fn lexical(&self, key: &str, class: &[&str]) -> Option<&'static str> {
         self.nominal

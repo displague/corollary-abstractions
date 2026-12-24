@@ -4236,3 +4236,80 @@ fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
         assert_eq!(ask(lines), None, "{lines:?}");
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn questions_choose_a_held_amount_by_elimination() {
+    let (r, lex) = resources();
+    let shelf = "There are 9 lemons on the shelf and 4 lemons in the fridge.";
+    let days = "I picked 9 pears on Monday and 4 pears on Friday.";
+    let both = "I bought 9 lemons and 4 limes.";
+    let two = "Mia bought 9 lemons. I bought 4 lemons.";
+    let boxes = "The red box has 9 pens, the blue box has 4 pens.";
+    for (report, question, value) in [
+        (shelf, "And the fridge ones?", 4),
+        (shelf, "What do they add up to?", 13),
+        (days, "How many pears over both days?", 13),
+        (days, "How many of the pears did I pick on Monday?", 9),
+        (both, "How many limes did I say I bought?", 4),
+        (
+            "I set out 9 party hats and 4 plates.",
+            "How many hats did I set out?",
+            9,
+        ),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        let a = s.reply(question).unwrap();
+        assert_eq!(a.kind, Kind::Answer, "{question}");
+        assert!(
+            a.text.contains(&format!("that's {value} "))
+                || a.text.contains(&format!("comes to {value} ")),
+            "{}",
+            a.text
+        );
+        let t = a.tally.as_ref().unwrap();
+        assert!(!t.decided.is_empty(), "{question}");
+        assert!(
+            t.selected
+                .iter()
+                .all(|i| t.decided.iter().all(|(_, k)| k.contains(i)))
+        );
+        assert!(a.json().contains(r#""writes":0"#));
+    }
+    for (report, question) in [
+        (shelf, "How many lemons fell off the shelf?"),
+        (shelf, "How many lemons under the shelf?"),
+        (shelf, "How many lemons if you leave out the fridge?"),
+        (
+            shelf,
+            "How many more lemons are on the shelf than in the fridge?",
+        ),
+        (days, "How many pears did I eat on Friday?"),
+        (days, "How many pears since Monday?"),
+        (days, "How many days was I picking pears?"),
+        (both, "How many limes did my sister get?"),
+        (both, "How much were the limes?"),
+        (both, "What number of lemons did I sell?"),
+        (two, "How many lemons did Mia buy me?"),
+        (two, "How many lemons did he get?"),
+        (boxes, "How many red pens have I got?"),
+        (boxes, "How many blue pens are in the red box?"),
+        (
+            "Mia gave 9 lemons to Bo and 4 to Ann.",
+            "How many lemons did Bo give?",
+        ),
+        (
+            "Bo has 8 extra pieces of gum.",
+            "How many pieces of gum does Bo have?",
+        ),
+        (
+            "I destroyed 7 wool scarves in the kitchen and 4 silk scarves in the office.",
+            "How many scarves are there in the kitchen?",
+        ),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        assert_ne!(s.reply(question).unwrap().kind, Kind::Answer, "{question}");
+    }
+}

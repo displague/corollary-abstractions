@@ -10,14 +10,16 @@ use crate::{
     grounding::Grounding,
     language::Resources,
     predicates::{
-        ADDITIVE, AGAIN, CONTENTS, DISTRIBUTIVE, EXACT, HEDGE, INDIVIDUAL, INSTANCE, INTERIOR,
-        LEAVING, NUMBER_OF, OPINION, PLACEMENT, PLUS, Predicates, QUANTITY, SEQUEL, SUM, TOTAL,
-        WHOLE_AMOUNT,
+        ADDING, ADDITIVE, AGAIN, CONTENTS, COUNTING, DISTRIBUTIVE, EXACT, HEDGE, INDIVIDUAL,
+        INSTANCE, INTERIOR, LEAVING, MANY, NUMBER_OF, OPINION, PLACEMENT, PLUS, Predicates,
+        QUANTITY, SEQUEL, SUM, TOTAL, UNITED, WHOLE_AMOUNT,
     },
     relation_inputs::{Span, Token, tokenize},
     session::{Kind, Reply},
 };
 use std::collections::{BTreeMap, BTreeSet};
+
+mod elimination;
 
 const MAX_CLAIMS: usize = 8;
 
@@ -65,6 +67,8 @@ pub struct Tally {
     pub selected: Vec<usize>,
     pub excluded: Vec<usize>,
     pub checked: usize,
+    /// Words of the question that ruled claims in or out.
+    pub decided: Vec<(Span, Vec<usize>)>,
 }
 
 struct Reader<'a> {
@@ -74,6 +78,8 @@ struct Reader<'a> {
     raw: Vec<char>,
     /// Verb forms used to describe a noun ("the drying rack").
     describing: BTreeMap<Span, Upos>,
+    /// Particles after each reported verb ("set out", "went in").
+    particles: BTreeMap<Span, Vec<String>>,
 }
 
 enum Ask {
@@ -1282,6 +1288,19 @@ impl Reader<'_> {
             }
     }
 
+    /// One noun, singular or plural.
+    fn alike(&self, a: &str, b: &str) -> bool {
+        let b = self.roots(b);
+        self.roots(a).iter().any(|r| b.contains(r))
+    }
+
+    /// The word at this span is the claim's item.
+    fn names_item(&self, span: Span, turns: &[&str], c: &Claim) -> bool {
+        tokenize(span.turn, turns[span.turn])
+            .iter()
+            .any(|t| t.span == span && self.same_item(&c.head_key, t))
+    }
+
     fn roots(&self, word: &str) -> Vec<String> {
         let mut out: Vec<String> = self
             .lex
@@ -1353,6 +1372,7 @@ impl Tally {
     ) -> Option<Self> {
         self.selected.clear();
         self.excluded.clear();
+        self.decided.clear();
         for s in sentences {
             if s.iter().any(|t| t.digit) {
                 reader.report(s, &mut self, text, speaking)?;
@@ -1377,6 +1397,7 @@ impl Tally {
     fn ask(&mut self, reader: &Reader<'_>, mut q: Question, turns: &[&str]) -> Option<Reply> {
         self.selected.clear();
         self.excluded.clear();
+        self.decided.clear();
         let named = |q: &Question, c: &Claim| {
             q.head
                 .as_ref()
@@ -1591,6 +1612,39 @@ impl Tally {
                         .is_none_or(|h| reader.same_item(&self.claims[i].head_key, h))
             })
             .collect();
+        if !about
+            .iter()
+            .all(|&i| reader.fits(&self.claims[i], q, false))
+        {
+            return None;
+        }
+        let open = matches!(q.ask, Ask::Open);
+        let label = q.head.as_ref().filter(|_| by_kind).map(|h| h.span);
+        self.sum_as(reader, about, by_kind, open, label, turns)
+    }
+
+    fn sum(
+        &mut self,
+        reader: &Reader<'_>,
+        about: Vec<usize>,
+        by_kind: bool,
+        turns: &[&str],
+    ) -> Option<Reply> {
+        if self.unread {
+            return None;
+        }
+        self.sum_as(reader, about, by_kind, true, None, turns)
+    }
+
+    fn sum_as(
+        &mut self,
+        reader: &Reader<'_>,
+        about: Vec<usize>,
+        by_kind: bool,
+        open: bool,
+        label: Option<Span>,
+        turns: &[&str],
+    ) -> Option<Reply> {
         let first = &self.claims[*about.first()?];
         let mut value = 0u64;
         for (k, &i) in about.iter().enumerate() {
@@ -1599,7 +1653,7 @@ impl Tally {
                 || (reader.state(c)
                     && reader.state(first)
                     && reader.placed(c) == reader.placed(first));
-            let who = !matches!(q.ask, Ask::Open)
+            let who = !open
                 || reader.state(c)
                 || c.subject
                     .iter()
@@ -1611,14 +1665,17 @@ impl Tally {
                     || c.verb
                         .as_ref()
                         .is_some_and(|v| reader.lex.copula(v).is_some()));
-            if lapsed || !alike || !who || !reader.fits(c, q, false) {
+            if lapsed || !alike || !who {
                 return None;
             }
+            // "1 lemon and 4 lemons" name one item.
+            let same =
+                |a: &str, b: &str| reader.roots(a).iter().any(|r| reader.roots(b).contains(r));
             // "7 hens and 3 ducks" are listed as different birds.
             let distinct = |j: usize| {
                 let d = &self.claims[j];
-                by_kind
-                    && c.head_key != d.head_key
+                (by_kind || label.is_none())
+                    && !same(&c.head_key, &d.head_key)
                     && !reader.kind(&c.head_key, &d.head_key)
                     && !reader.kind(&d.head_key, &c.head_key)
                     && self.claims[j + 1..=i].iter().all(|c| c.joined)
@@ -1651,11 +1708,21 @@ impl Tally {
             Kind::Answer,
             format!(
                 "If those groups are separate, that comes to {value} {}. I added {} from turn{} {}.",
-                q.head
-                    .as_ref()
-                    .filter(|_| by_kind)
-                    .map_or(first.head, |h| h.span)
-                    .text(turns)?,
+                match label {
+                    Some(h) => h.text(turns)?.to_string(),
+                    None => {
+                        let mut heads: Vec<String> = vec![];
+                        for &i in &about {
+                            let h = self.claims[i].head.text(turns)?.to_string();
+                            if !about.iter().any(|&j| {
+                                j < i && self.claims[j].head_key == self.claims[i].head_key
+                            }) {
+                                heads.push(h);
+                            }
+                        }
+                        list(heads)?
+                    }
+                },
                 list(
                     about
                         .iter()
@@ -1687,6 +1754,7 @@ impl Tally {
             turn,
             raw: text.chars().collect(),
             describing: BTreeMap::new(),
+            particles: BTreeMap::new(),
         };
         let marked = text.trim_end().ends_with('?');
         let Some(words) = reader.tokens(turn, text) else {
@@ -1700,6 +1768,22 @@ impl Tally {
             sentences.last_mut().unwrap().push(t.clone());
         }
         reader.describe(&words);
+        reader.particles = (0..=turn)
+            .flat_map(|n| {
+                let ts = tokenize(n, turns[n]);
+                (0..ts.len().saturating_sub(1))
+                    .map(|i| {
+                        let after = ts[i + 1..]
+                            .iter()
+                            .take_while(|t| t.word)
+                            .map(|t| t.key.clone())
+                            .take(6)
+                            .collect();
+                        (ts[i].span, after)
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect();
         let reader = reader;
         let asks = marked
             || sentences.last().is_some_and(|s| {
@@ -1724,8 +1808,14 @@ impl Tally {
             return (None, None);
         };
         let reply = match question {
-            Some(words) => match reader.question(&words) {
-                Some(q) => tally.ask(&reader, q, turns),
+            Some(words) => match reader
+                .question(&words)
+                .map(|q| tally.ask(&reader, q, turns))
+            {
+                Some(Some(reply)) => Some(reply),
+                // Not a known form. Let each word rule claims out.
+                _ if let Some(reply) = tally.choose(&reader, &words, turns) => Some(reply),
+                Some(None) => None,
                 // An unread question may report another change.
                 None if words.iter().enumerate().any(|(i, t)| {
                     // "The three days" refers back.
@@ -1776,8 +1866,16 @@ impl Tally {
             .collect::<Vec<_>>()
             .join(",");
         format!(
-            r#","tally":{{"claims":[{rows}],"unread":{},"selected":{:?},"excluded":{:?},"checked":{}}}"#,
-            self.unread, self.selected, self.excluded, self.checked
+            r#","tally":{{"claims":[{rows}],"unread":{},"selected":{:?},"excluded":{:?},"checked":{},"decided":[{}]}}"#,
+            self.unread,
+            self.selected,
+            self.excluded,
+            self.checked,
+            self.decided
+                .iter()
+                .map(|(w, k)| format!(r#"{{"word":{},"keeps":{k:?}}}"#, s(*w)))
+                .collect::<Vec<_>>()
+                .join(",")
         )
     }
 }
