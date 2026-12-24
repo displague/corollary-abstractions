@@ -22,7 +22,8 @@ pub use complement::{Contents, ObjectChoice};
 pub use counted::CountedArguments;
 pub use links::{Antecedent, HeadCheck, HeadProposal, Location, PartialPlan, Question, Site};
 pub use observed::{
-    Link as BindingLink, Observations, ObservedCount, Pair as CountPair, Recheck as RoleRecheck,
+    Action as GroupAction, GroupQuery, Link as BindingLink, Member as GroupMember, Observations,
+    ObservedCount, Pair as CountPair, Recheck as RoleRecheck,
 };
 
 // A quantity associated with a container need not describe an

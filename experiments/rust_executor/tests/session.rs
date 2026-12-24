@@ -3560,3 +3560,194 @@ fn a_site_clarification_changes_only_the_disputed_attachment() {
         }
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn unions_require_overlap_and_keep_the_report_after_a_failed_read() {
+    use corollary_executor::v1::session::PairCheck;
+    let (r, lex) = resources();
+    const OPEN: &str = "The box contains 5 red pins and 7 brass pins.";
+    const ASK: &str = "How many pins are in the box?";
+    for (n, want) in [("0", 12), ("zero", 12), ("two", 10), ("5", 7)] {
+        let mut s = Session::new(&r, &lex);
+        let before = s.reply(OPEN).unwrap().observations.unwrap();
+        let ask = s.reply(ASK).unwrap();
+        assert_eq!(ask.kind, Kind::Clarify);
+        let q = ask.observations.unwrap().group_query.unwrap();
+        assert_eq!((q.bounds.lower, q.bounds.upper), (7, 12));
+        assert!(q.overlap.is_none());
+        let total = s.reply(n).unwrap();
+        assert!(
+            total
+                .text
+                .contains(&format!("{want} pins. I used turns 1 and 3")),
+            "{n}: {}",
+            total.text
+        );
+        assert!(total.json().contains(r#""writes":0"#));
+        let o = total.observations.unwrap();
+        assert_eq!(o.counts, before.counts);
+        assert!(o.preference.is_none());
+        let subset = s.reply("How many pins are red?").unwrap();
+        assert!(subset.text.contains("5 red pins"));
+        assert_eq!(subset.observations.unwrap().excluded, [1]);
+        let again = s.reply(ASK).unwrap();
+        assert_eq!(again.text, total.text);
+    }
+    let mut s = Session::new(&r, &lex);
+    s.reply(OPEN).unwrap();
+    s.reply(ASK).unwrap();
+    let impossible = s.reply("8").unwrap();
+    assert_eq!(impossible.kind, Kind::Clarify);
+    assert!(
+        impossible.observations.unwrap().pairs[0]
+            .intersection
+            .is_none()
+    );
+    assert!(
+        s.reply("3")
+            .unwrap()
+            .text
+            .contains("9 pins. I used turns 1 and 4")
+    );
+    let missing = s.reply("How many pins are purple?").unwrap();
+    assert_eq!(missing.kind, Kind::Defer);
+    assert!(missing.observations.unwrap().selected.is_none());
+    assert!(
+        s.reply("How many are red?")
+            .unwrap()
+            .text
+            .contains("5 red pins")
+    );
+    let uncertain = s.reply("How many of them are brass?").unwrap();
+    assert_eq!(uncertain.kind, Kind::Clarify);
+    assert!(
+        uncertain
+            .observations
+            .unwrap()
+            .group_query
+            .unwrap()
+            .competing_subset
+            .is_some()
+    );
+    assert!(
+        s.reply("How many brass pins?")
+            .unwrap()
+            .text
+            .contains("7 brass pins")
+    );
+    let control = lex.with_pair_check(PairCheck::ExactUnit);
+    let mut s = Session::new(&r, &control);
+    s.reply(OPEN).unwrap();
+    assert_eq!(s.reply(ASK).unwrap().kind, Kind::Defer);
+    assert_ne!(s.reply("How many are red?").unwrap().kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn object_filters_do_not_require_a_set_total_or_shared_location() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    let report = "There are eleven red folders and two blue folders on the top shelf.";
+    s.reply(report).unwrap();
+    let broad = s
+        .reply("How many folders are on that shelf in all?")
+        .unwrap();
+    assert_eq!(broad.kind, Kind::Clarify);
+    assert!(broad.text.contains("Where are the red folders?"));
+    let o = broad.observations.unwrap();
+    assert_eq!(o.surviving, [0, 1]);
+    assert!(o.selected.is_none() && o.pairs[0].confirmed.is_none());
+    let q = s.reply("How many are blue?").unwrap();
+    assert!(q.text.contains("2 blue folders"));
+    assert!(q.observations.unwrap().pairs[0].confirmed.is_none());
+    let mut s = Session::new(&r, &lex);
+    s.reply(report).unwrap();
+    s.reply("How many folders are on the top shelf?").unwrap();
+    assert_eq!(s.reply("On the top shelf.").unwrap().kind, Kind::Clarify);
+    assert!(
+        s.reply("0")
+            .unwrap()
+            .text
+            .contains("13 folders. I used turns 1, 3 and 4")
+    );
+    let mut s = Session::new(&r, &lex);
+    s.reply("In the hallway cupboard, there are 7 green towels and 4 grey towels.")
+        .unwrap();
+    let broad = s.reply("How many towels are in the cupboard?").unwrap();
+    assert!(broad.text.contains("hallway cupboard") && broad.kind == Kind::Clarify);
+    let hit = s.reply("And how many are grey?").unwrap();
+    assert!(hit.text.contains("4 grey towels") && hit.text.contains("hallway cupboard"));
+    let mut s = Session::new(&r, &lex);
+    let seats = s
+        .reply("Dana says there are 10 seats open. Eli says there are 6 seats open.")
+        .unwrap();
+    assert_eq!(seats.kind, Kind::Observe);
+    assert!(seats.competing_reports.is_some());
+    assert!(
+        !s.reply("How many open seats did Eli report?")
+            .unwrap()
+            .text
+            .contains("rate")
+    );
+}
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn category_reads_check_action_identity_and_stop_after_an_unverified_change() {
+    let (r, lex) = resources();
+    let purchase = "I bought 5 paper cups and 9 metal cups.";
+    for question in [
+        "How many cups did we buy?",
+        "How many cups did I pack?",
+        "How many cups do I buy?",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        let opening = s.reply(purchase).unwrap();
+        let pair = opening.observations.unwrap().pairs.remove(0);
+        assert_eq!(pair.event.unwrap().subject.text(&[purchase]), Some("I"));
+        assert_eq!(s.reply(question).unwrap().kind, Kind::Defer);
+        assert!(
+            s.reply("How many paper cups did I buy?")
+                .unwrap()
+                .text
+                .contains("5 paper cups")
+        );
+    }
+    for interruption in [
+        "I gave the cups away.",
+        "I moved some of them.",
+        "If I gave away 2 cups, how many are left?",
+        "I sold four. How many are left?",
+        "reset",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(purchase).unwrap();
+        assert_eq!(
+            s.reply("How many cups did I buy?").unwrap().kind,
+            Kind::Clarify
+        );
+        assert!(
+            s.reply("How many of them are metal?")
+                .unwrap()
+                .text
+                .contains("9 metal cups")
+        );
+        s.reply(interruption).unwrap();
+        assert_ne!(
+            s.reply("How many are paper?").unwrap().kind,
+            Kind::Answer,
+            "{interruption}"
+        );
+    }
+    for bad in [
+        "I did not buy 5 paper cups and 9 metal cups.",
+        "I might buy 5 paper cups and 9 metal cups.",
+        "I bought 5 paper cups or 9 metal cups.",
+        "I bought 5 paper cups and 9 metal cups?",
+        "I bought 5 paper cups and 9 metal cups each.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        assert!(s.reply(bad).unwrap().observations.is_none(), "{bad}");
+    }
+}

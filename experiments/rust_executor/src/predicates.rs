@@ -109,6 +109,8 @@ pub enum PairCheck {
     Required,
     Advisory,
     NoReview,
+    /// Keep the verified observations but only allow the old exact query.
+    ExactUnit,
 }
 
 pub struct Predicates {

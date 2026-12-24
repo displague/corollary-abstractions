@@ -27,7 +27,11 @@ fn main() -> Result<(), String> {
         .into_iter()
         .map(|p| format!("{p:?}"))
         .collect::<Vec<_>>();
-    for mode in [PairCheck::Advisory, PairCheck::NoReview] {
+    for mode in [
+        PairCheck::Advisory,
+        PairCheck::NoReview,
+        PairCheck::ExactUnit,
+    ] {
         lexicons.push(Predicates::load(&projection)?.with_pair_check(mode));
         labels.push(format!("{mode:?}"));
     }

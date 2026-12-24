@@ -3,7 +3,11 @@
 use super::*;
 use crate::adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialist};
 use crate::terms::Witnesses;
+mod actions;
+pub use actions::{Action, Member};
+mod groups;
 mod learned;
+pub use groups::GroupQuery;
 mod paired;
 mod references;
 mod revisit;
@@ -28,6 +32,7 @@ pub struct ObservedCount {
 
 #[derive(Clone, Default, PartialEq, Eq)]
 pub struct Observations {
+    pub group_query: Option<GroupQuery>,
     pub links: Vec<Link>,
     pub pairs: Vec<Pair>,
     pub counts: Vec<ObservedCount>,
@@ -47,6 +52,9 @@ pub struct Observations {
 impl std::fmt::Debug for Observations {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let mut view = f.debug_struct("Observations");
+        if let Some(q) = &self.group_query {
+            view.field("group_query", q);
+        }
         view.field("counts", &self.counts);
         view.field("requested", &self.requested);
         view.field("selector", &self.selector);
@@ -107,8 +115,17 @@ impl Reader<'_> {
             if let Some([a, b]) = self.r.cues.adjective(&adj.key) {
                 proof.extend([(adj.span, a), (adj.span, b)]);
             } else if compound {
-                let [a, b] = *self.r.cues.nominal_uses.compounds.get(&adj.key)?;
-                proof.extend([(adj.span, a), (noun.span, b)]);
+                let uses = &self.r.cues.nominal_uses;
+                if let Some(&[a, b]) = uses.compounds.get(&adj.key) {
+                    proof.extend([(adj.span, a), (noun.span, b)]);
+                } else {
+                    // Keep the full address. A noun used as a location
+                    // can restrict a place without establishing containment.
+                    let line = *uses.location_nouns.get(&adj.key)?;
+                    self.lex.noun(&adj.key)?;
+                    let [a, b] = uses.compound_location?;
+                    proof.extend([(adj.span, line), (adj.span, a), (noun.span, b)]);
+                }
             } else {
                 return None;
             }
@@ -622,9 +639,9 @@ impl Observations {
     }
 
     fn reply(&self, turns: &[&str]) -> Option<Reply> {
-        let mut reply = if let Some((left, right)) =
-            self.disputed().filter(|_| self.selector.is_some())
-        {
+        let mut reply = if let Some(ref q) = self.group_query {
+            q.reply(self, turns)?
+        } else if let Some((left, right)) = self.disputed().filter(|_| self.selector.is_some()) {
             Reply::new(
                 Kind::Clarify,
                 format!(
@@ -714,6 +731,11 @@ impl Observations {
                 Kind::Observe,
                 "I'll keep the counts separate. The location may apply to just the second group.",
             )
+        } else if self.pairs.iter().any(|p| p.event.is_some()) && self.requested.is_none() {
+            Reply::new(
+                Kind::Observe,
+                "I'll keep those two groups with the action you described.",
+            )
         } else if self.requested.is_none() {
             Reply::new(
                 Kind::Observe,
@@ -747,12 +769,19 @@ impl Observations {
             head,
         };
         let mut words = tokenize(turn, raw);
+        if let Some(old) = previous.as_ref()
+            && old.awaiting_overlap()
+            && let [n] = words.as_slice()
+            && terms::plain(raw)
+            && let Some(result) = old.intersection(n, &reader)
+        {
+            return Some(result);
+        }
         // A single number can answer a pending choice only if it
         // uniquely identifies an offered value at the disputed site.
-        if let Some(old) = previous
-            .as_ref()
-            .filter(|o| o.selected.is_none() && o.sum.is_none() && !o.unit_choice())
-            && let [i, j] = old.surviving[..]
+        if let Some(old) = previous.as_ref().filter(|o| {
+            o.group_query.is_none() && o.selected.is_none() && o.sum.is_none() && !o.unit_choice()
+        }) && let [i, j] = old.surviving[..]
             && let [t] = words.as_slice()
             && t.digit
             && raw.trim() == t.key
@@ -785,6 +814,12 @@ impl Observations {
             return None;
         }
         if previous.is_none()
+            && !(words
+                .get(1)
+                .is_some_and(|v| r.cues.nominal_uses.active.contains_key(&v.key))
+                && words
+                    .iter()
+                    .any(|w| r.cues.counted_pair.contains_key(&w.key)))
             && !words.iter().any(|t| {
                 r.cues.locus(&t.key).is_some()
                     || (r.cues.singular_verbs.contains_key(&t.key)
@@ -818,7 +853,19 @@ impl Observations {
         }
         let mut current = previous.unwrap_or_default();
         let mut unit_selected = None;
-        if words.iter().any(|t| t.digit) {
+        if let Some(site) = current.resolve_group_site(&words, &reader) {
+            unit_selected = Some(site);
+            if current.group_query.is_none() {
+                let mut reply = Reply::new(
+                    Kind::Observe,
+                    "I'll keep the locations separate. That leaves the original question unanswered.",
+                );
+                reply.selected_by = Some(site);
+                reply.observations = Some(current);
+                reply.partial = Some(plan);
+                return Some(reply);
+            }
+        } else if words.iter().any(|t| t.digit) {
             let end = match plan.questions.as_slice() {
                 [] if !raw.ends_with('?') => words.len(),
                 [q] => {
@@ -838,11 +885,21 @@ impl Observations {
             current
                 .links
                 .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
-            current.counts.extend(reader.observations(
-                &words[..end],
-                &mut current.links,
-                &mut current.pairs,
-            )?);
+            if current.pairs.iter().any(|p| p.event.is_some()) {
+                return None;
+            }
+            if current.counts.is_empty()
+                && end == words.len()
+                && let Some(pair) = reader.object_pair(&words)
+            {
+                current.pairs.push(pair);
+            } else {
+                current.counts.extend(reader.observations(
+                    &words[..end],
+                    &mut current.links,
+                    &mut current.pairs,
+                )?);
+            }
             if disputed.iter().any(|s| {
                 !current.pairs.iter().any(|p| {
                     p.amounts.contains(s)
@@ -869,15 +926,16 @@ impl Observations {
                 ..Default::default()
             };
             if end < words.len() {
-                current.request(&words[end..], &mut plan, &reader)?;
+                current.ask(&words[end..], &mut plan, &reader)?;
             }
         } else if !plan.questions.is_empty() {
             if !continuous(&words, turns) {
                 return None;
             }
-            current.request(&words, &mut plan, &reader)?;
+            current.ask(&words, &mut plan, &reader)?;
         } else if current.selector.is_some() && current.disputed().is_some() && terms::plain(raw) {
             let (site, shared) = current.resolve_site(&words, &reader)?;
+            current.group_query = None;
             unit_selected = Some(site);
             if !shared {
                 let mut reply = Reply::new(
@@ -895,6 +953,7 @@ impl Observations {
             // available to the next turn if this is only a site fragment.
             current.query_place(&words, &reader)?;
         } else if current.selected.is_some() && raw.ends_with('?') {
+            current.group_query = None;
             unit_selected = Some(current.follow_unit(&words, &reader)?);
         } else if current.selected.is_none()
             && current.sum.is_none()
@@ -958,7 +1017,10 @@ impl Observations {
             )
         };
         format!(
-            r#","observations":{{"counts":[{records}]{links}{pairs},"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
+            r#","observations":{{"counts":[{records}]{links}{pairs}{},"requested":{},"selector":{},"surviving":{:?},"excluded":{:?},"checked":{},"revisions":{},"preference":{},"sum":{},"selected":{}}}"#,
+            self.group_query
+                .as_ref()
+                .map_or_else(String::new, |q| q.json(s)),
             opt(self.requested),
             opt(self.selector),
             self.surviving,

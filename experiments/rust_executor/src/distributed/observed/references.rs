@@ -4,7 +4,13 @@ use super::*;
 
 impl Observations {
     pub(super) fn disputed(&self) -> Option<(&ObservedCount, &ObservedCount)> {
-        let c = self.counts.get(self.selected?)?;
+        let pending = self
+            .group_query
+            .as_ref()
+            .filter(|q| q.filter.is_none() && q.site.is_some());
+        let c = self
+            .counts
+            .get(self.selected.or_else(|| pending.map(|_| 0))?)?;
         let p = self.pair(c)?;
         if !p.trailing || p.confirmed.is_some() || p.amounts[0] != c.amount {
             return None;
@@ -70,7 +76,7 @@ impl Observations {
         let pair = self.pairs.iter_mut().find(|p| p.amounts[0] == left)?;
         pair.confirmed = Some(supplied);
         pair.second_only = !shared;
-        let first = self.counts.get_mut(self.selected?)?;
+        let first = self.counts.iter_mut().find(|c| c.amount == left)?;
         first.grammar.extend(proof);
         if !shared {
             // A user can locate the first group separately. Never

@@ -3,10 +3,16 @@
 use std::collections::BTreeMap;
 #[derive(Default)]
 pub(crate) struct NominalUses {
+    pub demonstratives: BTreeMap<String, usize>,
+    pub third_plural: BTreeMap<String, usize>,
+    pub stand_in: BTreeMap<String, usize>,
+    pub location_nouns: BTreeMap<String, usize>,
+    pub active: BTreeMap<String, usize>,
     pub cardinal: BTreeMap<String, usize>,
     pub attributes: BTreeMap<String, [usize; 2]>,
     pub compounds: BTreeMap<String, [usize; 2]>,
     pub counted_attribute: Option<[usize; 3]>,
+    pub compound_location: Option<[usize; 2]>,
     pub fronted: Option<[usize; 5]>,
 }
 impl NominalUses {
@@ -14,6 +20,41 @@ impl NominalUses {
         for (line, w) in rows {
             if w[5].contains("Typo=Yes") || w[5].contains("Polarity=Neg") {
                 continue;
+            }
+            if w[5].contains("PronType=Dem") && matches!(w[3], "DET" | "PRON") {
+                self.demonstratives
+                    .entry(w[1].to_lowercase())
+                    .or_insert(*line);
+            }
+            if w[3] == "PRON"
+                && w[5].contains("Person=3")
+                && w[5].contains("Number=Plur")
+                && w[5].contains("Case=Acc")
+                && !w[5].contains("Reflex=Yes")
+            {
+                self.third_plural
+                    .entry(w[1].to_lowercase())
+                    .or_insert(*line);
+            }
+            // Substitute nominal ('one' as the plural head after an
+            // attributive adjective), not a cardinal quantity.
+            if w[3] == "NOUN"
+                && w[2] == "one"
+                && w[5].contains("Number=Plur")
+                && rows.iter().any(|(_, a)| a[6] == w[0] && a[7] == "amod")
+            {
+                self.stand_in.entry(w[1].to_lowercase()).or_insert(*line);
+            }
+            if w[3] == "NOUN"
+                && w[5].contains("Number=Sing")
+                && w[9].split('|').any(|x| x == "Supersense=n.LOCATION")
+            {
+                self.location_nouns
+                    .entry(w[1].to_lowercase())
+                    .or_insert(*line);
+            }
+            if w[3] == "VERB" && matches!(w[4], "VBD" | "VBP") && w[5].contains("VerbForm=Fin") {
+                self.active.entry(w[1].to_lowercase()).or_insert(*line);
             }
             if w[3] == "NUM" && w[5].split('|').any(|x| x == "NumType=Card") {
                 self.cardinal.entry(w[1].to_lowercase()).or_insert(*line);
@@ -25,6 +66,13 @@ impl NominalUses {
                     .iter()
                     .find(|(l, t)| *l == line + 1 && t[0] == w[6] && t[3] == "NOUN")
             {
+                if self.compound_location.is_none()
+                    && rows.iter().any(|(l, t)| {
+                        l == h && t[9].split('|').any(|x| x == "Supersense=n.LOCATION")
+                    })
+                {
+                    self.compound_location = Some([*line, *h]);
+                }
                 self.compounds
                     .entry(w[1].to_lowercase())
                     .or_insert([*line, *h]);

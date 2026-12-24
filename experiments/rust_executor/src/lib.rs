@@ -5,6 +5,7 @@ mod adjudication;
 mod agenda;
 mod arguments;
 mod attribution;
+mod cardinality;
 mod cardinals;
 mod competing;
 mod conditional;

@@ -9,6 +9,7 @@ use crate::predicates::{CONTENTS, PairCheck};
 pub struct Pair {
     pub amounts: [Span; 2],
     pub join: Span,
+    pub event: Option<Action>,
     pub contents: Option<Witness>,
     pub container_path: Vec<u32>,
     pub modifier: Option<u32>,
@@ -19,6 +20,7 @@ pub struct Pair {
     pub trailing: bool,
     pub confirmed: Option<Span>,
     pub second_only: bool,
+    pub intersection: Option<(Span, u64)>,
 }
 
 // Preserve historical state fingerprints when no new evidence was used.
@@ -31,8 +33,14 @@ impl std::fmt::Debug for Pair {
             .field("container_path", &self.container_path)
             .field("modifier", &self.modifier)
             .field("proposals", &self.proposals);
+        if self.event.is_some() {
+            view.field("event", &self.event);
+        }
         if self.recheck.is_some() {
             view.field("recheck", &self.recheck);
+        }
+        if self.intersection.is_some() {
+            view.field("intersection", &self.intersection);
         }
         if self.trailing {
             view.field("trailing", &self.trailing)
@@ -44,6 +52,22 @@ impl std::fmt::Debug for Pair {
 }
 
 impl Pair {
+    pub(super) fn new(amounts: [Span; 2], join: Span) -> Self {
+        Self {
+            amounts,
+            join,
+            event: None,
+            contents: None,
+            container_path: vec![],
+            modifier: None,
+            proposals: vec![],
+            recheck: None,
+            trailing: false,
+            confirmed: None,
+            second_only: false,
+            intersection: None,
+        }
+    }
     pub(super) fn json(&self, s: fn(Span) -> String) -> String {
         let sense = self.contents.map_or("null".into(), |w| {
             format!(r#"[{},"{:08}-v"]"#, s(w.span), w.synset)
@@ -52,7 +76,7 @@ impl Pair {
             .modifier
             .map_or("null".into(), |n| format!(r#""{n:08}-n""#));
         let anchors = Grounding::claims(&self.proposals, s);
-        let mut extra = String::new();
+        let mut extra = self.event.as_ref().map_or_else(String::new, |a| a.json(s));
         if let Some(r) = &self.recheck {
             let requests = r
                 .requests
@@ -71,6 +95,9 @@ impl Pair {
                 r#","recheck":{{"requests":[{requests}],"checked":{},"evidence":[{lines}]}}"#,
                 r.checked
             ));
+        }
+        if let Some((source, value)) = self.intersection {
+            extra.push_str(&format!(r#","intersection":[{},{value}]"#, s(source)));
         }
         if self.trailing {
             let live = if self.second_only {
@@ -167,18 +194,7 @@ impl Reader<'_> {
         if numbers.next().is_some() || right != at + 1 || left >= at {
             return None;
         }
-        let mut pair = Pair {
-            amounts: [n.span, m.span],
-            join: join.span,
-            contents: None,
-            container_path: vec![],
-            modifier: None,
-            proposals: vec![],
-            recheck: None,
-            trailing: false,
-            confirmed: None,
-            second_only: false,
-        };
+        let mut pair = Pair::new([n.span, m.span], join.span);
         if self.head == Head::Joint {
             let segment = span(ts)?;
             let raw = tokenize(segment.turn, self.turns[segment.turn])

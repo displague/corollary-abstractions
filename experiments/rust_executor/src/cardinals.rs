@@ -5,12 +5,26 @@ use crate::relation_inputs::{Span, Token, tokenize};
 use std::collections::BTreeMap;
 
 #[derive(Default)]
-pub(crate) struct Lexicon(BTreeMap<String, (u64, u32)>, BTreeMap<String, (u64, u32)>);
+pub(crate) struct Lexicon(
+    BTreeMap<String, (u64, u32)>,
+    BTreeMap<String, (u64, u32)>,
+    BTreeMap<String, u32>,
+);
 
 impl Lexicon {
     pub(crate) fn register(&mut self, pair: &str, code: &str) -> Result<(), &'static str> {
         let (name, digits) = pair.split_once('=').ok_or("bad cardinal pair")?;
         let n = digits.parse::<u64>().map_err(|_| "invalid cardinal")?;
+        if n == 0 {
+            let code = code
+                .strip_suffix("-s")
+                .ok_or("bad cardinal domain")?
+                .parse()
+                .map_err(|_| "bad cardinal")?;
+            if self.2.insert(name.to_owned(), code).is_some() {
+                return Err("ambiguous empty cardinal");
+            }
+        }
         if (1..100).contains(&n) {
             let sense = code
                 .strip_suffix("-s")
@@ -26,6 +40,12 @@ impl Lexicon {
 
     pub(crate) fn lookup(&self, text: &str) -> Option<(u64, u32)> {
         self.0.get(&text.to_ascii_lowercase()).copied()
+    }
+
+    /// Set intersections can be empty. Rates and counts still require
+    /// positive cardinal arguments through the existing lookup.
+    pub(crate) fn intersection(&self, text: &str) -> Option<(u64, u32)> {
+        self.lookup(text).or_else(|| Some((0, *self.2.get(text)?)))
     }
 
     /// Build a separate alias index from the loaded projection. The caller

@@ -6,6 +6,10 @@
 pub mod adjudication {
     pub use crate::adjudication::*;
 }
+/// Attainable bounds and exact unions for two reported sets.
+pub mod cardinality {
+    pub use crate::cardinality::{Union, bounds, with_overlap};
+}
 /// Positive exact ratios and authority-checked single-slot transitions.
 pub mod conditional {
     pub use crate::conditional::*;

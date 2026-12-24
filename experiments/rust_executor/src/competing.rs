@@ -346,6 +346,14 @@ impl Competing {
         })
     }
 
+    /// A mere difference between attributed counts cannot establish
+    /// a rate. Require distributive evidence for the candidate pair.
+    pub(crate) fn rates(&self) -> bool {
+        self.alternatives.iter().all(|&[i, j]| {
+            self.reports[i].determinant.is_some() && self.reports[j].determinant.is_some()
+        })
+    }
+
     pub fn alternatives(&self) -> &[[usize; 2]] {
         &self.alternatives
     }

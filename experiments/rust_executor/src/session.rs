@@ -6,8 +6,8 @@ use crate::attribution::{self, Choice, Grounder};
 pub use crate::competing::Competing;
 pub use crate::distributed::{
     Antecedent, Attachment as EventAttachment, Contents, CountPair, CountedArguments, Distribution,
-    HeadCheck, HeadProposal, Location, ObjectChoice, Observations, ObservedCount, PartialPlan,
-    Question, RoleRecheck, Site,
+    GroupAction, GroupMember, GroupQuery, HeadCheck, HeadProposal, Location, ObjectChoice,
+    Observations, ObservedCount, PartialPlan, Question, RoleRecheck, Site,
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
@@ -684,7 +684,7 @@ impl<'a> Session<'a> {
             && let Some(reports) =
                 Competing::propose(&tokenize(turn, raw), self.resources, self.lexicon)
         {
-            reply = if reports.alternatives().is_empty() {
+            reply = if reports.alternatives().is_empty() || !reports.rates() {
                 Reply::new(
                     Kind::Observe,
                     "I'll treat those as separate reports. I can't combine their amounts safely.",
