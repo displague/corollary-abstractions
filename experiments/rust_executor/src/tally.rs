@@ -11,7 +11,7 @@ use crate::{
     language::Resources,
     predicates::{
         ADDITIVE, AGAIN, CONTENTS, DISTRIBUTIVE, EXACT, HEDGE, INDIVIDUAL, INSTANCE, INTERIOR,
-        LEAVING, NUMBER_OF, PLACEMENT, PLUS, Predicates, QUANTITY, SEQUEL, SUM, TOTAL,
+        LEAVING, NUMBER_OF, OPINION, PLACEMENT, PLUS, Predicates, QUANTITY, SEQUEL, SUM, TOTAL,
         WHOLE_AMOUNT,
     },
     relation_inputs::{Span, Token, tokenize},
@@ -251,6 +251,7 @@ impl Reader<'_> {
                 .map(|(&k, _)| k);
         }
         if self.lex.forms.past(t, self.r).is_some()
+            || self.lex.sense(t, &[OPINION]).is_some()
             || self.lex.forms.only_verb(&t.key) && self.lex.noun(&t.key).is_none()
         {
             Some(Upos::Verb)

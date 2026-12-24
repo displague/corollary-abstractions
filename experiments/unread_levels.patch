@@ -1,0 +1,221 @@
+--- a/experiments/rust_executor/src/tally.rs
++++ b/experiments/rust_executor/src/tally.rs
+@@ -62,12 +62,15 @@
+     pub claims: Vec<Claim>,
+     /// Some clause may state an amount that was not read.
+     pub unread: bool,
++    /// Content words of clauses that were set aside unread.
++    aside: Vec<Token>,
+     pub selected: Vec<usize>,
+     pub excluded: Vec<usize>,
+     pub checked: usize,
+ }
+ 
+ struct Reader<'a> {
++    level: u8,
+     r: &'a Resources,
+     lex: &'a Predicates,
+     turn: usize,
+@@ -351,7 +354,8 @@
+         text: &str,
+         mut speaking: bool,
+     ) -> Option<()> {
+-        if !self.plain(sentence) {
++        let plain = self.plain(sentence);
++        if !plain && self.level == 0 {
+             return None;
+         }
+         // Mark every coordination or punctuation boundary once.
+@@ -382,14 +386,14 @@
+             && amounts(chunks[0]) == 0
+             && self.class(&chunks[0][0]) != Some(Upos::Adp)
+         {
+-            return None;
++            self.set_aside(chunks[0], tally)?;
+         }
+         for (i, c) in chunks.iter().enumerate() {
+             let adjunct = self.class(&c[0]) == Some(Upos::Adp);
+             if amounts(c) == 0 && (i > 0 || !adjunct && self.mentions_group(c)) {
+                 tally.unread = true;
+             }
+-            if amounts(c) > 1 {
++            if amounts(c) > 1 && self.level == 0 {
+                 return None;
+             }
+         }
+@@ -416,6 +420,7 @@
+             .then(|| last.clone())
+         });
+         let mut read = 0;
++        let mut broken = false;
+         let stated = || chunks.iter().filter(|c| amounts(c) == 1);
+         let listed = stated().count() > 1 && stated().all(|c| !c.iter().any(|t| self.verbal(t)));
+         speaking &= tally
+@@ -425,6 +430,12 @@
+         for (i, c) in chunks.iter().enumerate() {
+             if amounts(c) == 0 {
+                 speaking &= self.speaks(c);
++                if self.level > 0 && (!plain || broken) {
++                    self.set_aside(c, tally)?;
++                }
++            } else if !plain || amounts(c) > 1 {
++                self.set_aside(c, tally)?;
++                broken = true;
+             } else {
+                 // A leading case phrase belongs to the clause it opens.
+                 let lead = if i == 1
+@@ -439,15 +450,20 @@
+                 let continues =
+                     read == 0 && i == 0 && last.is_some_and(|p| self.continues(p, &sentence[0], c));
+                 let shape = Shape {
+-                    joined: read > 0,
++                    joined: read > 0 && !broken,
+                     listed,
+                     speaking,
+                     continues,
+                     last,
+                 };
+                 let prior = last
++                    .filter(|_| !broken)
+                     .filter(|p| read > 0 || continues || heading.is_none() && self.parallel(p, c));
+-                let claim = self.claim(lead, c, prior, shape, heading.as_ref())?;
++                let Some(claim) = self.claim(lead, c, prior, shape, heading.as_ref()) else {
++                    self.set_aside(c, tally)?;
++                    broken = true;
++                    continue;
++                };
+                 // "Oops, it has 52" may correct or update any earlier claim.
+                 if !tally.claims.is_empty()
+                     && matches!(&claim.subject[..], [t] if self.refers_back(t))
+@@ -466,6 +482,81 @@
+         (tally.claims.len() <= MAX_CLAIMS).then_some(())
+     }
+ 
++    /// Keep the claims beside an unread clause, or suspend them all when
++    /// the clause may change one of them.
++    fn set_aside(&self, c: &[Token], tally: &mut Tally) -> Option<()> {
++        if self.level == 3 {
++            return Some(());
++        }
++        if self.level == 0 {
++            return None;
++        }
++        let amount = c.iter().position(|t| t.digit);
++        let content = |t: &&Token| matches!(self.class(t), Some(Upos::Noun | Upos::Propn));
++        let shares = tally.claims.iter().any(|k| {
++            c.iter().filter(content).any(|t| {
++                self.same_item(&k.head_key, t)
++                    || self.kind(&k.head_key, &t.key)
++                    || self.kind(&t.key, &k.head_key)
++                    || k.modifiers
++                        .iter()
++                        .chain(&k.subject)
++                        .chain(k.details.iter().map(|w| &w.token))
++                        .any(|m| m.key == t.key)
++            })
++        });
++        let refers = c.iter().any(|t| {
++            self.refers_back(t)
++                || self.r.cues.nominal_uses.demonstratives.contains_key(&t.key)
++                || self.lex.revokes(t)
++        });
++        let risky = refers
++            || if let Some(at) = amount {
++                // The amount must bring its own item.
++                !c[at + 1..].iter().take(3).any(|t| content(&t))
++                    || c.iter().any(|t| self.r.negative(t).is_some())
++            } else {
++                let verb = c.iter().rposition(|t| self.class(t) == Some(Upos::Verb));
++                self.level == 1
++                    || shares
++                    || self.mentions_group(c)
++                    || c.iter().any(|t| self.lex.lexical(&t.key, QUANTITY).is_some())
++                    || verb.is_some_and(|v| !c[v + 1..].iter().any(|t| content(&t)))
++                    || !c.iter().any(|t| content(&t))
++                        && c.iter().any(|t| self.class(t) == Some(Upos::Aux))
++            };
++        if risky && !tally.claims.is_empty() {
++            return None;
++        }
++        tally.unread = true;
++        tally.aside.extend(c.iter().filter(|t| t.word && self.class(t) != Some(Upos::Det)).cloned());
++        Some(())
++    }
++
++    /// Could an unread clause bear on this question?
++    fn touched(&self, tally: &Tally, q: &Question) -> bool {
++        if tally.aside.is_empty() {
++            return false;
++        }
++        let who = match &q.ask {
++            Ask::Event(s, _, _) => &s[..],
++            _ => &[],
++        };
++        q.head.is_none()
++            || tally.aside.iter().any(|a| {
++                q.head.as_ref().is_some_and(|h| {
++                    self.same_item(&a.key, h)
++                        || self.kind(&a.key, &h.key)
++                        || self.kind(&h.key, &a.key)
++                }) || q
++                    .modifiers
++                    .iter()
++                    .chain(q.details.iter().map(|w| &w.token))
++                    .chain(who.iter().filter(|t| !self.speaker(t)))
++                    .any(|t| t.key == a.key)
++            })
++    }
++
+     fn speaker(&self, t: &Token) -> bool {
+         self.role(t, Role::Speaker) || self.role(t, Role::Group)
+     }
+@@ -1366,16 +1457,19 @@
+             {
+                 self.unread |= reader.mentions_group(s);
+             } else {
+-                return None;
++                reader.set_aside(s, &mut self)?;
+             }
+             speaking &= reader.speaks(s);
+         }
+-        (!self.claims.is_empty()).then_some(self)
++        (!self.claims.is_empty() || !self.aside.is_empty()).then_some(self)
+     }
+ 
+     fn ask(&mut self, reader: &Reader<'_>, mut q: Question, turns: &[&str]) -> Option<Reply> {
+         self.selected.clear();
+         self.excluded.clear();
++        if self.claims.is_empty() || reader.touched(self, &q) {
++            return None;
++        }
+         let named = |q: &Question, c: &Claim| {
+             q.head
+                 .as_ref()
+@@ -1680,7 +1774,9 @@
+     ) -> (Option<Self>, Option<Reply>) {
+         let turn = turns.len() - 1;
+         let text = turns[turn];
++        let level = std::env::var("UNREAD_LEVEL").map_or(0, |v| v.parse().unwrap());
+         let mut reader = Reader {
++            level,
+             r,
+             lex,
+             turn,
+@@ -1711,7 +1807,7 @@
+         let mut state = previous;
+         if !sentences.is_empty() && !sentences[0].is_empty() {
+             // "Bo came over." / "Baked 9 cakes." Whose cakes?
+-            let speaking = state.is_some()
++            let speaking = state.as_ref().is_some_and(|s| !s.claims.is_empty())
+                 || turn == 0
+                 || turns[turn - 1].trim_end().ends_with('?')
+                 || reader.speaks(&tokenize(turn - 1, turns[turn - 1]));
+@@ -1726,7 +1822,7 @@
+             Some(words) => match reader.question(&words) {
+                 Some(q) => tally.ask(&reader, q, turns),
+                 // An unread question may report another change.
+-                None if words.iter().enumerate().any(|(i, t)| {
++                None if level < 3 && words.iter().enumerate().any(|(i, t)| {
+                     // "The three days" refers back.
+                     t.digit
+                         && !i

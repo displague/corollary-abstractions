@@ -33,3 +33,66 @@ reported claim in the same clause as an amount.
 
 Install a level only if it gains at least 8 right answers and adds no
 wrong one on the sets, the traps and SVAMP.
+
+## Results
+
+Numbers are over the three opened sets. They hold 117, not the 114
+registered above, which was an adding mistake. There are also 40
+keyed traps with 43 questions, 18 of which have no settled number.
+
+| Level | Right of 117 | Wrong | Traps wrongly answered | Session tests failed |
+|---|---|---|---|---|
+| 0, installed | 30 | 0 | 1 | 0 |
+| 1 | 35 | 0 | 1 | 3 |
+| 2 | 35 | 0 | 6 | 3 |
+| 3, careless | 39 | 0 | 20 | 4 |
+
+Level 3 also gives 2 wrong answers on the older opened sets.
+
+| Predicted | Result |
+|---|---|
+| Level 1 gains 5 to 12 right, at most one wrong | **Confirmed, at the bottom.** 5, none wrong. |
+| Level 2 gains at most 4 more, at most 2 more wrong | **Missed.** No more right, 5 more wrong on the traps. |
+| Level 3 gives at least 8 wrong on the traps | **Confirmed.** 20. |
+| Session tests and 24 earlier answers hold at 1 and 2 | **Missed.** The answers hold. Three tests fail, one with a wrong answer: 9 lemons after "I sold 4 at the market". |
+| SVAMP shows wrong answers at level 2 or 3 first | **Confirmed.** 6 at level 3, none below. |
+
+**No level is installed.** The rule asked for at least 8 more right
+answers and no new wrong one.
+
+**0217 named the wrong bottleneck.** Ignoring every unread word gains
+only 9 answers. Its count of 25 refusals without claims was true of one
+set, not of all three. For the 87 numbers it does not answer, the installed
+session holds:
+
+| Amounts held | Questions |
+|---|---|
+| The answer itself, as one amount | 24 |
+| Amounts that add to the answer | 21 |
+| Only other amounts | 10 |
+| None | 32 |
+
+In 45 of them the report was read well enough and the question was not.
+Examples are "how many hats did I set out?", "the study ones alone?" and
+"what do they add up to?". These counts say where to look, not that
+every one can be answered safely: some are comparisons, and a held
+amount may match by chance.
+
+**One wrong answer was already installed.** "I reckon there are 9" was
+taken as a fact because the treebank lacks "reckon" and it was read as
+a noun. Verbs of opinion now suspend the claims, and a test pins it.
+
+## Next
+
+Match the question to the held claims by elimination. Every claim is a
+candidate, and each question word rules some out. Answer when one claim
+or one stated group is left and no word contradicts it. Report the word
+that decided. Test the older focus and operand readers on that narrower
+choice, where they pick among claims and cannot supply a number.
+
+The traps are in [unread_traps.json](../../experiments/unread_traps.json).
+They were written by the author of the levels, so they can show a level
+unsafe but not safe.
+
+The levels are kept as [a patch](../../experiments/unread_levels.patch)
+against `d4cae4e`, switched by `UNREAD_LEVEL`. It is not in the build.

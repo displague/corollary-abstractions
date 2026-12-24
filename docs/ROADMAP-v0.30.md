@@ -490,5 +490,8 @@ statements from a new author and answers 4 of 37 numbers, none wrong.
 
 [More report and question forms](adr/0217-everyday-report-forms.md)
 reach only 4 of 33 with another author. Older assemblies tested as
-checked proposers add 2 right and 8 wrong, so none is installed. Next,
-keep readable claims when another part of the message is unread.
+checked proposers add 2 right and 8 wrong, so none is installed.
+
+[Keeping amounts beside unread words](adr/0218-keep-what-was-read.md)
+gains 5 of 117 and lets a wrong answer through, so it is not installed.
+Next, match a question to held claims by ruling them out.

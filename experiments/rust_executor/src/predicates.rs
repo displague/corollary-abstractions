@@ -67,6 +67,8 @@ pub(crate) const HEDGE: &[&str] = &[
 ];
 /// Leave something behind, on purpose or not.
 pub(crate) const LEAVING: &[u32] = &[615374];
+/// Hold an opinion or a guess ("reckon").
+pub(crate) const OPINION: &[u32] = &[633399, 713964];
 pub(crate) const AGAIN: &[&str] = &["00040777-r"];
 /// "Then", a later event in a sequence.
 pub(crate) const SEQUEL: &[&str] = &["00118799-r"];
@@ -269,6 +271,7 @@ impl Predicates {
                     PURCHASE,
                     BARTER,
                     LEAVING,
+                    OPINION,
                 ]
                 .iter()
                 .any(|s| s.contains(&id))

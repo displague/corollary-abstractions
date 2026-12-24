@@ -58,7 +58,9 @@ only on 38 refusals, which it hands to the older engine.
 from 12 to 26 of 84 and unseen ones from 2 to 4 of 33. Each new author
 brings other wording. Stop adding forms one at a time.
 
-**Refused reports are the bottleneck.** On the fresh set the session
+**Refused reports looked like the bottleneck.** Corrected in
+[0218](0218-keep-what-was-read.md): over all three sets, unread
+questions block more. On the fresh set the session
 held no claims at all for 25 of the 33 questions it refused. One
 unread word in a message discards every amount in the conversation.
 

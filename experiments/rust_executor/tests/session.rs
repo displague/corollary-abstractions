@@ -4198,6 +4198,11 @@ fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
             "How many lemons did I buy?",
         ],
         &["9 kids left on the bus.", "How many kids are on the bus?"],
+        // A verb the treebank lacks still hedges.
+        &[
+            "I reckon there are 9 lemons in the bowl.",
+            "How many lemons are in the bowl?",
+        ],
         // Hens are birds, so the birds are not only the other birds.
         &[
             "We keep 3 dogs, 2 birds and 4 hens.",

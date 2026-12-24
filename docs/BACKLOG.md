@@ -6626,4 +6626,9 @@ other question forms and categories are still refused.
 **Partial, 2026-12-24.** [ADR 0217](adr/0217-everyday-report-forms.md)
 adds those forms. A new author's set gives 4 of 33 numbers, none wrong,
 against 2 before. One unread word still discards every amount, which
-left no claims for 25 of 33 refused questions. Fix that next.
+left no claims for 25 of 33 refused questions.
+
+**Measured, 2026-12-24.** [ADR 0218](adr/0218-keep-what-was-read.md)
+kept amounts beside unread words: 5 more right of 117, and one new
+wrong answer in the session tests. Not installed. In 45 of 87 refusals
+the session already holds the amounts but cannot read the question.
