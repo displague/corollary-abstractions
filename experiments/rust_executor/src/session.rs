@@ -326,7 +326,7 @@ impl Reply {
             expression: None,
         }
     }
-    fn defer() -> Self {
+    pub(crate) fn defer() -> Self {
         Self::new(
             Kind::Defer,
             "I couldn't establish a supported reading from this conversation.",

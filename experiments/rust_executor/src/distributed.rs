@@ -218,11 +218,12 @@ impl Reader<'_> {
         d.items.support = nominal;
         let rest = &q[end..];
         let mut tail = rest;
-        if let Some((word, before)) = rest.split_last()
-            && let Some(id) = self.lex.lexical(&word.key, TOTAL)
-        {
-            tail = before;
-            d.senses.push((word.span, id));
+        if let Some(cue) = self.total_cue(rest) {
+            tail = &rest[..rest.len() - cue.words];
+            if let Some(id) = rest.last().and_then(|w| self.lex.lexical(&w.key, TOTAL)) {
+                d.senses.push((cue.span, id));
+            }
+            d.grammar.extend(cue.evidence);
         }
         let tail = self.restrict(tail, d, plan)?;
         match tail {

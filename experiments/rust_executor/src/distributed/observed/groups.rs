@@ -621,10 +621,9 @@ impl GroupQuery {
             self.grammar.push((pro.span, line));
             tail = rest;
         }
-        if let [.., total] = tail
-            && r.lex.lexical(&total.key, TOTAL).is_some()
-        {
-            tail = &tail[..tail.len() - 1];
+        if let Some(cue) = r.total_cue(tail) {
+            self.grammar.extend(cue.evidence);
+            tail = &tail[..tail.len() - cue.words];
         }
         if let Some(local) = o.pairs.first()?.local.as_ref() {
             if tail
@@ -774,7 +773,7 @@ impl GroupQuery {
     }
 }
 
-fn read_only(words: &[Token], plan: &PartialPlan, r: &Reader<'_>) -> bool {
+pub(super) fn read_only(words: &[Token], plan: &PartialPlan, r: &Reader<'_>) -> bool {
     let [q] = plan.questions.as_slice() else {
         return false;
     };
@@ -807,17 +806,33 @@ fn read_only(words: &[Token], plan: &PartialPlan, r: &Reader<'_>) -> bool {
     {
         return true;
     }
+    let clause = |w: &Token| {
+        r.r.usage(w).tags.is_some_and(|row| {
+            row.tags()
+                .keys()
+                .any(|tag| matches!(tag, Upos::Verb | Upos::Aux | Upos::Sconj | Upos::Cconj))
+        })
+    };
+    // A trailing phrase cannot hide a second event. Accept only a
+    // question about the speaker's own action.
+    if let Some(at) = rest
+        .iter()
+        .take(3)
+        .position(|w| r.role(w, Role::PastAux).is_some())
+        && let [_, subject, root, after @ ..] = &rest[at..]
+        && (r.role(subject, Role::Speaker).is_some() || r.role(subject, Role::Group).is_some())
+        && r.role(root, Role::Infinitive).is_some()
+        && !after.iter().any(clause)
+    {
+        return true;
+    }
     let mut verbs = 0;
     for w in rest {
         if r.role(w, Role::CopularPlural).is_some() {
             verbs += 1;
             continue;
         }
-        if r.r.usage(w).tags.is_some_and(|row| {
-            row.tags()
-                .keys()
-                .any(|tag| matches!(tag, Upos::Verb | Upos::Aux | Upos::Sconj | Upos::Cconj))
-        }) {
+        if clause(w) {
             return false;
         }
     }

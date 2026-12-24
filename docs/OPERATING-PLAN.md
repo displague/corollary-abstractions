@@ -177,7 +177,7 @@ Direct evidence should survive that same edit.
 
 ## Milestone — recover earlier wins through the shared adjudicator
 
-Agreed 2026-12-24. Hundreds of Python experiments produced readers
+Added 2026-12-24. Hundreds of Python experiments produced readers
 that win on particular questions. Ordinary chat and both HTTP APIs
 use almost none of them. Close that gap one capability at a time.
 

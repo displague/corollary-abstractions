@@ -13,6 +13,7 @@ pub use groups::GroupQuery;
 mod paired;
 mod references;
 mod revisit;
+mod totals;
 pub use learned::Link;
 pub use paired::Pair;
 pub use revisit::Recheck;
@@ -407,12 +408,10 @@ impl Observations {
             .retain(|l| l.proposals.accepted.is_some_and(|p| p.number.is_some()));
         let selector = reader.read_selector(q, requested, tail);
         self.sum = None;
-        let total = tail
-            .last()
-            .filter(|t| reader.lex.lexical(&t.key, TOTAL).is_some())
-            .map(|t| t.span);
-        if total.is_some() {
-            tail = &tail[..tail.len() - 1];
+        let cue = reader.total_cue(tail);
+        let total = cue.as_ref().map(|c| c.span);
+        if let Some(cue) = &cue {
+            tail = &tail[..tail.len() - cue.words];
         }
         let at = tail
             .iter()
@@ -502,43 +501,7 @@ impl Observations {
             eligible.push(i)
         }
         if let Some(mark) = total {
-            // Addition is conditional on disjoint occurrences. Require
-            // a common assertion with additive coordination. A repeated
-            // report, two turns or two labels alone cannot establish it.
-            let [a, b] = &self.counts[..] else {
-                return None;
-            };
-            if self.selector.is_some()
-                || eligible.len() != 2
-                || b.inherited != Some(a.amount)
-                || same(a.place, b.place, turns)
-                || a.restriction.is_some()
-                || b.restriction.is_some()
-                || a.place
-                    .text(turns)?
-                    .split_whitespace()
-                    .skip(1)
-                    .map(str::to_lowercase)
-                    .eq(b
-                        .place
-                        .text(turns)?
-                        .split_whitespace()
-                        .skip(1)
-                        .map(str::to_lowercase))
-            {
-                return None;
-            }
-            let value = a.value.checked_add(b.value)?;
-            if value.checked_sub(a.value) != Some(b.value) {
-                return None;
-            }
-            self.sum = Some((mark, value));
-            self.selected = None;
-            self.excluded.clear();
-            self.surviving = eligible;
-            self.revisions = 0;
-            self.checked = 2;
-            return Some(());
+            return self.add(mark, eligible, requested, turns);
         }
         if let Some((_, keep, discard)) = self.preference
             && eligible.contains(&keep)
@@ -654,22 +617,7 @@ impl Observations {
                 ),
             )
         } else if let Some((_, value)) = self.sum {
-            let [a, b] = &self.counts[..] else {
-                return None;
-            };
-            Reply::new(
-                Kind::Answer,
-                format!(
-                    "If the groups {} and {} are separate, that comes to {} {}. I used turn {} and added {} and {}.",
-                    a.place.text(turns)?,
-                    b.place.text(turns)?,
-                    value,
-                    a.unit.text(turns)?,
-                    a.amount.turn + 1,
-                    a.value,
-                    b.value
-                ),
-            )
+            self.sum_reply(value, turns)?
         } else if let Some(i) = self.selected {
             let c = &self.counts[i];
             let container = self.in_container(c);
@@ -946,7 +894,13 @@ impl Observations {
             if !continuous(&words, turns) {
                 return None;
             }
-            current.ask(&words, &mut plan, &reader)?;
+            let kept = current.clone();
+            if current.ask(&words, &mut plan, &reader).is_none() {
+                let mut reply = Reply::defer();
+                reply.observations = Some(kept.after_failed_question(&words, &plan, &reader)?);
+                reply.partial = Some(plan);
+                return Some(reply);
+            }
         } else if current.selector.is_some() && current.disputed().is_some() && terms::plain(raw) {
             let (site, shared) = current.resolve_site(&words, &reader)?;
             current.group_query = None;

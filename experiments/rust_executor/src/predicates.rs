@@ -51,6 +51,8 @@ pub(crate) const SUBSTITUTE: &[&str] = &["00099264-r", "06440207-n"];
 pub(crate) const INDIVIDUAL: &[&str] = &["00241635-r"];
 pub(crate) const REGRET: &[&str] = &["01153978-a"];
 pub(crate) const TOTAL: &[&str] = &["00064168-r"];
+// Constituting the full quantity (OEWN adjective).
+pub(crate) const WHOLE_AMOUNT: &[&str] = &["00517305-s"];
 // Quantify individual members, distinct from the collective senses.
 pub(crate) const DISTRIBUTIVE: &[&str] = &["02277394-s", "02277553-s", "02277945-s"];
 pub(crate) const VALUE: &[&str] = &["02511965-s"];
@@ -179,6 +181,7 @@ impl Predicates {
                     INDIVIDUAL,
                     REGRET,
                     TOTAL,
+                    WHOLE_AMOUNT,
                     INTERIOR,
                 ]
                 .into_iter()

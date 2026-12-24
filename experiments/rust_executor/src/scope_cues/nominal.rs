@@ -10,6 +10,9 @@ pub(crate) struct NominalUses {
     pub past: BTreeMap<String, BTreeMap<String, usize>>,
     pub named_case: BTreeMap<String, [usize; 2]>,
     pub endings: BTreeMap<String, BTreeMap<String, usize>>,
+    /// "2 in total": a lone case phrase describing a cardinal. Necessary
+    /// evidence only, since "at least" has the same shape.
+    pub total_case: BTreeMap<(String, String), [usize; 2]>,
     pub nominal_topic: BTreeMap<(String, String), [usize; 3]>,
     pub subject_object: Option<[usize; 3]>,
     pub active: BTreeMap<String, usize>,
@@ -52,6 +55,23 @@ impl NominalUses {
                 self.named_case
                     .entry(w[1].to_lowercase())
                     .or_insert([*line, *head]);
+            }
+            if w[3] == "ADP"
+                && w[7] == "case"
+                && let Some((at, word)) = rows.iter().find(|(at, t)| {
+                    *at == line + 1 && t[0] == w[6] && matches!(t[7], "obl" | "nmod")
+                })
+                && !rows
+                    .iter()
+                    .any(|(l, t)| l != line && t[6] == word[0] && t[7] != "punct")
+                && word[3] == "ADJ"
+                && rows
+                    .iter()
+                    .any(|(_, n)| n[0] == word[6] && n[5].contains("NumType=Card"))
+            {
+                self.total_case
+                    .entry((w[1].to_lowercase(), word[1].to_lowercase()))
+                    .or_insert([*line, *at]);
             }
             if w[5].contains("PronType=Dem") && matches!(w[3], "DET" | "PRON") {
                 self.demonstratives

@@ -3916,3 +3916,107 @@ fn no_local_count_from_unasserted_or_qualified_actions() {
         assert!(q.json().contains(r#""writes":0"#));
     }
 }
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn totals_need_separate_groups_in_every_report() {
+    let (r, lex) = resources();
+    let last = |turns: &[&str]| {
+        let mut s = Session::new(&r, &lex);
+        turns.iter().map(|t| s.reply(t).unwrap()).last().unwrap()
+    };
+    const ASK: &str = "How many lemons are there in total?";
+    for (turns, sum, parts) in [
+        (
+            vec!["I put 4 lemons in the bowl and 9 in the fridge."],
+            13,
+            2,
+        ),
+        (
+            vec!["There are 9 lemons in the fridge. There are 4 lemons in the bowl."],
+            13,
+            2,
+        ),
+        (
+            vec![
+                "There are 4 lemons in the bowl.",
+                "There are 9 lemons in the fridge.",
+            ],
+            13,
+            2,
+        ),
+        (
+            vec![
+                "There are 4 lemons in the bowl.",
+                "There are 9 lemons in the fridge.",
+                "There are 2 lemons in the car.",
+            ],
+            15,
+            3,
+        ),
+    ] {
+        let turns = [turns, vec![ASK]].concat();
+        let a = last(&turns);
+        assert_eq!(a.kind, Kind::Answer, "{turns:?}");
+        assert!(a.text.starts_with("If the groups"), "{}", a.text);
+        assert!(a.json().contains(r#""writes":0"#));
+        let o = a.observations.unwrap();
+        assert_eq!(o.sum.unwrap().1, sum);
+        assert_eq!(o.surviving.len(), parts);
+    }
+    for turns in [
+        // One place twice, one inside another, and a possible repeat.
+        vec!["There are 4 lemons in the bowl. There are 6 lemons in the bowl."],
+        vec!["There are 4 lemons in the bowl in the fridge. There are 9 lemons in the fridge."],
+        vec!["There are 4 lemons on the shelf. There are 9 lemons on the top shelf."],
+        // Different kinds of report, a different item, and a later change.
+        vec!["I put 4 lemons in the bowl. There are 9 lemons in the fridge."],
+        vec!["There are 4 lemons in the bowl. There are 9 pears in the fridge."],
+        vec![
+            "There are 4 lemons in the bowl. There are 9 lemons in the fridge.",
+            "I ate 2 lemons.",
+        ],
+        vec![
+            "There are 4 lemons in the bowl. There are 9 lemons in the fridge.",
+            "How many lemons are there after I ate some?",
+        ],
+    ] {
+        let turns = [turns, vec![ASK]].concat();
+        assert_ne!(last(&turns).kind, Kind::Answer, "{turns:?}");
+    }
+    let mixed = "I put 4 lemons in the bowl. We put 9 lemons in the fridge.";
+    let a = last(&[mixed, "How many lemons did I put in total?"]);
+    assert_ne!(a.kind, Kind::Answer);
+    // A minimum has the same grammar as a total, not the same meaning.
+    let both = "There are 4 lemons in the bowl. There are 9 lemons in the fridge.";
+    let a = last(&[both, "How many lemons are there at least?"]);
+    assert_ne!(a.kind, Kind::Answer);
+}
+
+#[test]
+#[ignore = "requires the pinned EWT and OEWN resources"]
+fn an_unread_question_keeps_the_reports_for_the_next_one() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    s.reply("I put 4 lemons in the bowl. I put 9 lemons in the fridge.")
+        .unwrap();
+    let missed = s.reply("How many lemons did I steal yesterday?").unwrap();
+    assert_eq!(missed.kind, Kind::Defer);
+    let o = missed.observations.unwrap();
+    assert_eq!(o.counts.len(), 2);
+    assert!(o.selected.is_none() && o.sum.is_none() && o.surviving.is_empty());
+    for (q, n) in [
+        ("How many lemons did I put in the bowl?", 4),
+        ("How many lemons did I put in total?", 13),
+        ("And how many did I put in the fridge?", 9),
+    ] {
+        let a = s.reply(q).unwrap();
+        assert_eq!(a.kind, Kind::Answer, "{q}");
+        let o = a.observations.unwrap();
+        let value = o
+            .sum
+            .map(|x| x.1)
+            .or_else(|| o.selected.map(|i| o.counts[i].value));
+        assert_eq!(value, Some(n), "{q}");
+    }
+}
