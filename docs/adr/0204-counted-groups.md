@@ -288,3 +288,80 @@ control, including cases where a second owner or an exception
 breaks the product. Count lost proposals before the exact
 operation. Require a fresh set, live routes and correct follow-ups
 before attributing generalization to the reader.
+
+### Main checkout and the next grammar decision
+
+Rebuilt `2365039` from the primary checkout and qualified all six
+routes. The 51 earlier histories reproduced 201/201 turns with
+77 numerical answers. A further 28 selected histories reproduced
+all 88 turns including the prompt output and subsequent HTTP
+evidence. The prompt served 68 of these through Rust. Direct
+counts were 39 answers, 14 clarifications, ten observations and
+25 deferrals. Selection by zero-based history index
+
+- counted 0, 3, 5, 6, 10, 11, 15, 16, 18
+- countercounts 9, 10, 11, 13, 19
+- distinct_counts 1, 3, 9, 12, 19
+- locations 0, 1, 2, 5
+- fifteenth 0, 1, 2, 3, 7
+
+The 2,054 open prompt records matched byte for byte. A separate
+run of the system `python chat.py` reproduced the badge choice,
+the 84 → 60 correction and the failed and successful versions
+of the raffle-ticket question.
+
+**Is the right object already available?** Before scoring the
+opened controls we predicted that the frozen
+[object reader](0200-argument-links.md) would give majority
+support to at least four of the eight missing object links
+and also produce spurious links on existential sentences.
+
+To reproduce this diagnostic in Rust, import the unchanged
+[object module](../../experiments/rust_executor/src/object_arc.rs)
+into a local client in the same crate with `#[path]`. Initialize
+`Reader::default()` and call `observe` on the ten tab fields
+of every EWT training row with integer ID. For each of the
+16 order controls, lowercase the first sentence up to the first
+period. Split on whitespace. Call `scores` on all 1,192 ordered
+pairs of distinct indices across the 16 premises. Require a
+strictly positive logit for a vote. Only then compare with the
+eight links from “holds” to bowls or books and from “has” to
+tickets. The existential controls have no direct objects.
+This deliberately broad pool differs from the candidates in
+the earlier dev study.
+
+| Proposer | All links | Intended links | Links in existential controls |
+|---|---:|---:|---:|
+| Every adjacent left to right pair | 128 | 0 | 72 |
+| Nearest preceding verb or auxiliary to final word | 16 | 8 | 8 |
+| Seed 17 | 115 | 8 | 62 |
+| Seed 43 | 91 | 8 | 52 |
+| Seed 89 | 98 | 8 | 62 |
+| Majority | 94 | 8 | 54 |
+| Unanimous | 85 | 8 | 50 |
+
+Each intended object was available to all three heads. So
+were many unsupported links. The cheap control uses a strict
+majority of VERB or AUX on the lowercased form in EWT train.
+A post-hoc filter requiring this on the proposed governor and
+a strict NOUN or PROPN majority on the dependent retained
+40 pairs. Model majority kept 16 with eight hits. Requiring
+VERB alone instead cost four hits. “Has” occurs 357 times as
+an auxiliary and 162 as a main verb.
+
+A different filter required at least one EWT train governor
+with the same form and both an nsubj and a NOUN or PROPN obj
+child. There were 111 such object edges for “has”, four for
+“holds” and none for “are”. Keeping the noun check above
+left 20 pairs. The majority retained precisely the eight
+intended ones. **A cheap control tied it** by choosing the
+final noun and nearest preceding governor passing the same
+test. This panel cannot establish a neural advantage.
+Neither filter was installed in chat.
+
+Test the actual contribution on final-word distractors, changed
+subjects, predicates with more than one sense, nonasserted clauses
+and cases where the object precedes its verb. Keep contrary links
+through the shared check. This diagnosis concerns one dependency.
+It does not supply the scope of “each”, identify the group, or
+license a product.
