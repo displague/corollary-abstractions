@@ -93,8 +93,8 @@ answer. After selecting a subset, a partitive pronoun can
 refer to the subset or the whole group. Ask which. A full
 noun question can disambiguate. Some short replies remain
 unsupported. The [action reader](../../experiments/rust_executor/src/distributed/observed/actions.rs)
-also admits a limited transitive construction with digit
-counts, a witnessed verb and an explicit speaker. It checks
+also admits a limited transitive construction with normalized
+cardinals, a witnessed verb and an explicit speaker. It checks
 subject identity, tense, sense and inflection when the action
 is repeated. Buying something does not establish possession
 later. The restrictions on word order and argument shape are
@@ -191,3 +191,41 @@ for disputed links, retain incompatible readings and test what
 changes when locations, predicates or sources are exchanged.
 Evaluate whole histories with the same held-out authorship.
 No credit for recognizing an opening and losing its correction.
+
+
+## Post-hoc check on the frozen build
+
+A [matched comparison](../../experiments/live_session/binding_sites.json)
+after opening the blind set separates four changes. Cross bought
+or packed, digits or words, wool and silk scarves or paper and
+metal cups, and no sites or two sites in either order. Keep the
+two property questions and quantities fixed within each item
+pair. This is a diagnostic. The fixed first and second positions
+alone would solve all 48 questions.
+
+Read `anchors` under `partial` or `observations.pairs[0]`.
+Score each seed separately. Gather source tokens in order at
+labels 1, 2, 3 and 4. Compare the first two to the quantity
+and full modified noun phrase. Also compare the other two to
+the single site noun (empty if absent) and the finite verb.
+This is a label check. Decoding a complete frame separately
+requires a site. The [measurements](../../experiments/live_session/binding_sites_results.json)
+record both checks per history and seed. Use the same live
+runner. Each history asks for seven and then four.
+
+* Each seed got all 48 quantity and item pairs. With no sites
+  all 16 also had the expected verb and no spurious place.
+  With two sites each seed attached both places to every
+  quantity, 0/32 correct location links, even after reversal.
+* Only buying cups without locations produced answers, both
+  as words and digits. Four answers in 48, all correct, none
+  with sites. The ordinary prompt used Rust on six of 72 turns.
+  Both ordinary HTTP routes matched Rust on all 72. No writes.
+  Cold replay 63.85 s. Converting words to digits again would
+  miss the problem. Even perfect local proposals can be lost
+  in the absence of a competing site.
+
+Vary property order and quantities independently in the next
+comparison. Check for the right reason to accept an event,
+including negation, tense and who performed it. No blanket
+acceptance of an isolated noun or a seed majority.
