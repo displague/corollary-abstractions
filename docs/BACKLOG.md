@@ -6649,3 +6649,9 @@ themselves are what cannot be read. Three wrong answers it found, after
 all 586 experiment files. The session replaces four and none can be
 retired yet. py2many does not help. Search by meaning is the one untried
 family that could match a free question to one the session can answer.
+
+**Measured, 2026-12-29.** [ADR 0222](adr/0222-questions-by-meaning.md)
+tried it. It does no better than always taking the latest amount, and
+cannot tell "how many did I eat" from "how many do I have". Not
+installed or ported. 48 of 109 unanswered numbers are lost when the
+report is read, before any question.

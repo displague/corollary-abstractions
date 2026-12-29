@@ -1,6 +1,6 @@
 # 0222. Choose a held question by meaning
 
-Status: registered 2026-12-29, before any code.
+Status: measured 2026-12-29. Not installed, and not worth porting.
 
 ## Why
 
@@ -52,3 +52,75 @@ Go to a new author only with at least 10 more right on the four opened
 sets, more than shared words adds, and no new wrong answer there, on any
 trap file or on SVAMP split into turns. Port to Rust only if the new set
 has no wrong answer and more right ones than the current build gives.
+
+## Measured
+
+Full conversations, where a pick also keeps the amounts for later turns.
+The opened sets have 152 numbers, of which the current build gets 43
+right and none wrong. The trial is
+[question_meaning.py](../../experiments/question_meaning.py). The session
+change is kept as [question_meaning.patch](../../experiments/question_meaning.patch).
+
+| Chooser at level 2 | Opened right | Opened wrong | Traps wrong |
+|---|---|---|---|
+| Meaning, no minimum | 58 | 4 | 54 |
+| Shared words, no minimum | 57 | 5 | 54 |
+| Always the latest entry | 58 | 4 | 55 |
+| Only if one entry is left | 56 | 2 | 32 |
+| Meaning, minimum 0.5 | 53 | 1 | 28 |
+| Meaning, minimum 0.86, lead 0.15 | 46 | 0 | 2 |
+
+Level 1 with no minimum gets 47 right, 4 wrong and 20 wrong on the traps.
+Level 3 gets 65 right, 27 wrong and 92 wrong on the traps. In a single
+pass, no minimum at any level allowed even one right answer without a
+wrong one somewhere.
+
+**The bar is missed. No new author was asked and SVAMP was not run.**
+
+| Predicted | Result |
+|---|---|
+| Picks the right entry for 50 to 70% of listed answers | **Confirmed.** 20 of 32. But shared words also gets 20. |
+| At least 15 traps wrong with no minimum and no checks | **Confirmed.** 92. |
+| Level 1 adds 5 to 12 with none wrong | **Missed.** 0. |
+| Level 2 ends with fewer right than level 1 | **Missed.** Both add 0 at that standard. With no minimum it gets 58 against 47. |
+| Shared words adds fewer at the same standard | **Missed.** Both add 0. |
+| A new author's set gains 1 to 4 | **Not tested.** |
+
+## What it shows
+
+**The encoder adds nothing here.** The 15 extra right answers come from
+Rust's list and its checks. Taking the latest entry does as well.
+
+**Closeness in meaning is the wrong test.** "How many lemons arent on the
+shelf" scores 0.96 against the lemons on the shelf. "How many lemons did I
+eat" scores 0.83 against "I have how many lemons". Correct matches such as
+"what did i pick up thursday" score 0.42. The hard part is noticing that
+the question asks for something nobody said, not finding the nearest
+amount.
+
+A larger encoder of this kind has the same objection. Something that
+judges whether the report settles the question would be a different test.
+
+## Where the 109 unanswered numbers are lost
+
+| | Numbers |
+|---|---|
+| Nothing was read from the report | 38 |
+| Some amounts were read, not the needed ones | 10 |
+| The needed amounts were read, then dropped, or a total or difference was not offered | 37 |
+| The answer was on the list | 24 |
+
+This is generous: any sum of up to four held amounts, or a difference of
+two, counts as having them. So at least 48 are lost before any question.
+
+## Limits
+
+- The first draft's checks missed "arent", "will" and "in all". They were
+  repaired after the first sweep, on these same sets. That favours the
+  encoder, and it still fails.
+- A few trap replies counted wrong are harmless, such as 9 for "whats
+  on the shelf". They do not change the result.
+- Entry wording was tried three ways, with the same first choices right.
+- Run with Python 3.14, Torch 2.10 and Transformers 5.13, not the 5.2 of
+  0081. The encoder files are the same, checked by digest.
+- No installed code changed, so the session tests were not needed.

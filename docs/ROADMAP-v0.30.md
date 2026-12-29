@@ -505,3 +505,6 @@ questions, not memory. It exposed 3 wrong answers, now fixed.
 
 [Every experiment file is now sorted](adr/0221-experiment-audit.md).
 Four of 586 are replaced by the session. py2many is not a faster path.
+
+[Matching questions by meaning](adr/0222-questions-by-meaning.md) with a
+small encoder does no better than taking the latest amount. Not ported.

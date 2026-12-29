@@ -1,0 +1,303 @@
+--- a/experiments/rust_executor/src/tally/offers.rs
++++ b/experiments/rust_executor/src/tally/offers.rs
+@@ -0,0 +1,217 @@
++//! Trial only (ADR 0222). List what the held claims could answer when a
++//! question was not read, and take an outside choice among the entries.
++use super::*;
++use std::{collections::HashMap, sync::OnceLock};
++
++const FURTHER: &[&str] = &[
++    "more", "less", "fewer", "another", "other", "others", "else", "extra", "still", "instead",
++    "besides", "except", "without", "but", "only", "same", "each", "per",
++];
++const OPENS: &[&str] = &["what", "whats", "which", "who", "whos", "how", "hows"];
++
++pub(super) fn on() -> bool {
++    std::env::var("OFFERS").is_ok()
++}
++
++fn picks() -> &'static HashMap<String, usize> {
++    static P: OnceLock<HashMap<String, usize>> = OnceLock::new();
++    P.get_or_init(|| {
++        let text = std::env::var("PICKS").ok().and_then(|p| std::fs::read_to_string(p).ok());
++        text.unwrap_or_default()
++            .lines()
++            .filter_map(|l| l.rsplit_once('\t').and_then(|(k, v)| Some((k.to_owned(), v.parse().ok()?))))
++            .collect()
++    })
++}
++
++fn quote(s: &str) -> String {
++    let mut o = String::from("\"");
++    for c in s.chars() {
++        match c {
++            '"' | '\\' => { o.push('\\'); o.push(c) }
++            '\u{1f}' => o.push_str("\\u001f"),
++            c if (c as u32) < 32 => o.push(' '),
++            c => o.push(c),
++        }
++    }
++    o + "\""
++}
++
++impl Reader<'_> {
++    /// A question whose mark was left out. From ADR 0220.
++    pub(super) fn unmarked(&self, ts: &[Token], claims: &[Claim]) -> bool {
++        let mut words = ts;
++        while let [t, rest @ ..] = words
++            && !rest.is_empty()
++            && !OPENS.contains(&t.key.as_str())
++            && (self.and(t) || matches!(self.class(t), Some(Upos::Cconj | Upos::Intj | Upos::Adv)))
++        {
++            words = rest;
++        }
++        let [first, next, ..] = words else { return false };
++        let finite = |t: &Token| {
++            self.lex.copula(t).is_some() || self.class(t) == Some(Upos::Aux) || self.contracted(t)
++        };
++        let nominative = |t: &Token| self.class(t) == Some(Upos::Pron) && !self.possessive(t);
++        match first.key.as_str() {
++            "whats" | "whos" | "hows" => return true,
++            "what" | "how" if next.key == "about" => return true,
++            "what" | "how" | "who" if finite(next) => {
++                return words.iter().filter(|t| self.lex.copula(t).is_some()).count() < 2;
++            }
++            "what" | "which" if self.nominal(next) => {
++                return words
++                    .windows(2)
++                    .skip(2)
++                    .take(2)
++                    .any(|w| self.class(&w[0]) == Some(Upos::Aux) && nominative(&w[1]));
++            }
++            _ => {}
++        }
++        if finite(first) && nominative(next) {
++            return true;
++        }
++        self.and(&ts[0])
++            && self.r.cues.definite.contains_key(&first.key)
++            && ts.len() <= 7
++            && !ts.iter().any(|t| {
++                t.digit || self.verbal(t) || self.class(t).is_none() || nominative(t)
++            })
++            && ts.iter().skip(1).any(|t| {
++                claims.iter().any(|c| {
++                    self.same_item(&c.head_key, t)
++                        || c.modifiers.iter().any(|m| m.key == t.key)
++                        || c.details.iter().any(|d| d.token.key == t.key)
++                })
++            })
++    }
++
++    /// What about the question should stop a choice.
++    fn flags(&self, ts: &[Token], claims: &[Claim]) -> Vec<&'static str> {
++        let mut out = vec![];
++        let past = ts.iter().any(|t| {
++            self.role(t, Role::PastAux)
++                || self.lex.copula(t).is_some() && matches!(self.tense(t), Some(Ask::Past))
++        }) || ts.iter().any(|t| self.lex.forms.past(t, self.r).is_some());
++        for (i, t) in ts.iter().enumerate() {
++            let back = i > 0 && self.r.cues.definite.contains_key(&ts[i - 1].key);
++            if self.r.negative(t).is_some() { out.push("negative") }
++            if t.key == "than" { out.push("compared") }
++            if matches!(self.class(t), Some(Upos::Sconj)) && !self.referent(t) && i > 0 { out.push("condition") }
++            if t.digit && !back { out.push("number") }
++            if self.lex.revokes(t) || self.lex.possible_revision(t) || FURTHER.contains(&t.key.as_str()) { out.push("further") }
++            if self.lex.lexical(&t.key, DISTRIBUTIVE).is_some() && t.key != "both" { out.push("each") }
++            // "How much" asks for a price or a weight.
++            let named = |t: &Token| claims.iter().any(|c| c.subject.iter().any(|s| s.key == t.key)
++                || c.details.iter().any(|d| d.token.key == t.key));
++            if self.possessive(t) && !self.role(t, Role::PossessiveFirst) && !named(t)
++                || self.class(t) == Some(Upos::Propn) && !named(t)
++                    && !claims.iter().any(|c| self.same_item(&c.head_key, t) || c.modifiers.iter().any(|m| m.key == t.key))
++                || matches!(t.key.as_str(), "he" | "she" | "his" | "her" | "him" | "you" | "your" | "someone" | "anyone" | "everyone")
++            { out.push("person") }
++            let verb = self.class(t) == Some(Upos::Verb)
++                || self.class(t) != Some(Upos::Aux) && self.lex.forms.past(t, self.r).is_some();
++            if verb && !self.familiar(t, claims) { out.push("event") }
++            if !past && (self.lex.possession(t).is_some() || self.lex.copula(t).is_some()) { out.push("current") }
++            if self.lex.copula(t).is_some() && past { out.push("was") }
++        }
++        out.dedup();
++        out
++    }
++
++    /// Claims a word describes, by kind of description.
++    fn describes(&self, t: &Token, c: &Claim) -> Option<u8> {
++        if self.same_item(&c.head_key, t) || self.nominal(t) && self.kind(&c.head_key, &t.key) {
++            return Some(0);
++        }
++        if c.modifiers.iter().any(|m| m.key == t.key)
++            || c.details.iter().any(|d| d.token.key == t.key && self.nominal(t))
++        {
++            return Some(1);
++        }
++        if c.subject.iter().any(|s| s.key == t.key || self.speaker(s) && self.speaker(t)) {
++            return Some(2);
++        }
++        let own = self.verb_roots(t);
++        c.verb.as_ref().is_some_and(|v| {
++            self.lex.copula(v).is_none() && self.lex.possession(v).is_none()
++                && self.verb_roots(v).iter().any(|r| own.contains(r))
++        }).then_some(3)
++    }
++}
++
++impl Tally {
++    pub(super) fn offer(&self, reader: &Reader<'_>, words: &[Token], turns: &[&str]) -> Option<Reply> {
++        let n = self.claims.len();
++        let key = turns.join("\u{1f}");
++        // Every set of claims that share a description, and each claim.
++        let mut sets: Vec<Vec<usize>> = (0..n).map(|i| vec![i]).collect();
++        let mut add = |f: &dyn Fn(&Claim) -> bool| {
++            let v: Vec<usize> = (0..n).filter(|&i| f(&self.claims[i])).collect();
++            if v.len() > 1 && !sets.contains(&v) { sets.push(v) }
++        };
++        add(&|_| true);
++        for a in &self.claims {
++            add(&|c| c.head_key == a.head_key);
++            add(&|c| c.subject.iter().map(|t| &t.key).eq(a.subject.iter().map(|t| &t.key)));
++            for d in &a.details { add(&|c| c.details.iter().any(|x| x.token.key == d.token.key)) }
++            for m in &a.modifiers { add(&|c| c.modifiers.iter().any(|x| x.key == m.key)) }
++            for b in &self.claims { add(&|c| c.head_key == a.head_key || c.head_key == b.head_key) }
++        }
++        // For each kind of description, the claims some word supports.
++        let support: Vec<Vec<Vec<usize>>> = (0..4u8)
++            .map(|k| words.iter().map(|t| (0..n).filter(|&i| reader.describes(t, &self.claims[i]) == Some(k)).collect::<Vec<_>>())
++                .filter(|v| !v.is_empty()).collect())
++            .collect();
++        let mut rows = vec![];
++        let mut replies = vec![];
++        for set in sets {
++            let mut copy = self.clone();
++            copy.decided.clear();
++            let reply = if let [i] = set[..] {
++                copy.selected = vec![i];
++                copy.excluded = (0..n).filter(|&k| k != i).collect();
++                copy.checked = n;
++                copy.part(i, turns)
++            } else {
++                copy.sum(reader, set.clone(), false, turns)
++            };
++            let Some(mut reply) = reply else { continue };
++            let ruled = if let [i] = set[..] {
++                support.iter().flatten().any(|v| !v.contains(&i))
++            } else {
++                let all: Vec<usize> = (0..n).filter(|i| support.iter().filter(|k| !k.is_empty())
++                    .all(|k| k.iter().any(|v| v.contains(i)))).collect();
++                all != set
++            };
++            let state = set.iter().all(|&i| reader.state(&self.claims[i]));
++            let overlap = if let [i] = set[..] {
++                self.claims[i + 1..].iter().skip_while(|d| d.joined)
++                    .any(|d| d.head_key == self.claims[i].head_key && !reader.separate(&self.claims[i], d))
++            } else { false };
++            let parts: Vec<String> = set.iter().map(|&i| {
++                let c = &self.claims[i];
++                let t = |s: Span| quote(s.text(turns).unwrap_or(""));
++                let l = |v: Vec<Span>| v.into_iter().map(t).collect::<Vec<_>>().join(",");
++                format!(r#"{{"value":{},"item":{},"source":{},"amount":{},"at":{},"inherited":{},"modifiers":[{}],"subject":[{}],"verb":{},"details":[{}]}}"#,
++                    c.value, t(c.head), t(c.source), t(c.amount), c.amount.start as i64 - c.source.start as i64, c.inherited,
++                    l(c.modifiers.iter().map(|m| m.span).collect()), l(c.subject.iter().map(|m| m.span).collect()),
++                    c.verb.as_ref().map_or("null".into(), |v| t(v.span)),
++                    c.details.iter().map(|w| quote(&format!("{} {}", w.case.as_deref().unwrap_or(""), w.token.key))).collect::<Vec<_>>().join(","))
++            }).collect();
++            rows.push(format!(r#"{{"ids":{set:?},"ruled":{ruled},"state":{state},"overlap":{overlap},"parts":[{}]}}"#, parts.join(",")));
++            reply.tally = Some(copy);
++            replies.push(reply);
++        }
++        let changed = self.claims.iter().skip_while(|c| !reader.state(c)).any(|c| !reader.state(c));
++        if let Some(&i) = picks().get(&key) {
++            return replies.into_iter().nth(i);
++        }
++        let ask = words.first()?.span.start..words.last()?.span.end;
++        let ask: String = reader.raw[ask].iter().collect();
++        eprintln!(r#"OFFER {{"key":{},"question":{},"doubt":{},"unread":{},"changed":{changed},"flags":[{}],"entries":[{}]}}"#,
++            quote(&key), quote(&ask), self.doubt, self.unread,
++            reader.flags(words, &self.claims).iter().map(|f| quote(f)).collect::<Vec<_>>().join(","), rows.join(","));
++        None
++    }
++}
+--- a/experiments/rust_executor/src/tally/recall.rs
++++ b/experiments/rust_executor/src/tally/recall.rs
+@@ -8,7 +8,7 @@
+ ];
+ 
+ impl Reader<'_> {
+-    fn verb_roots(&self, t: &Token) -> Vec<String> {
++    pub(super) fn verb_roots(&self, t: &Token) -> Vec<String> {
+         let mut out = vec![t.key.clone()];
+         out.extend(self.lex.forms.root(&t.key).map(String::from));
+         out.extend(self.lex.forms.past(t, self.r).map(|(r, _, _)| r.to_owned()));
+@@ -17,7 +17,7 @@
+     }
+ 
+     /// Asking, counting, being, having, or an event already reported.
+-    fn familiar(&self, v: &Token, claims: &[Claim]) -> bool {
++    pub(super) fn familiar(&self, v: &Token, claims: &[Claim]) -> bool {
+         let own = self.verb_roots(v);
+         self.lex.copula(v).is_some()
+             || self.lex.possession(v).is_some()
+--- a/experiments/rust_executor/src/tally.rs
++++ b/experiments/rust_executor/src/tally.rs
+@@ -20,6 +20,7 @@
+ use std::collections::{BTreeMap, BTreeSet};
+ 
+ mod elimination;
++mod offers;
+ mod recall;
+ 
+ const MAX_CLAIMS: usize = 8;
+@@ -1756,6 +1757,23 @@
+         r: &Resources,
+         lex: &Predicates,
+     ) -> (Option<Self>, Option<Reply>) {
++        if offers::on() {
++            // An unmarked question is one only if something is picked.
++            let out = Self::read(previous.clone(), turns, r, lex, true);
++            if matches!(&out.1, Some(x) if x.kind == Kind::Answer) {
++                return out;
++            }
++        }
++        Self::read(previous, turns, r, lex, false)
++    }
++
++    fn read(
++        previous: Option<Self>,
++        turns: &[&str],
++        r: &Resources,
++        lex: &Predicates,
++        trial: bool,
++    ) -> (Option<Self>, Option<Reply>) {
+         let turn = turns.len() - 1;
+         let text = turns[turn];
+         let mut reader = Reader {
+@@ -1801,6 +1819,9 @@
+                     r.cues.degrees.contains_key(&w[0].key)
+                         && lex.lexical(&w[1].key, QUANTITY).is_some()
+                 })
++            })
++            || trial && sentences.last().is_some_and(|s| {
++                !s.is_empty() && reader.unmarked(s, previous.as_ref().map_or(&[], |t| &t.claims[..]))
+             });
+         let question = if asks { sentences.pop() } else { None };
+         let mut state = previous;
+@@ -1825,6 +1846,7 @@
+                 Some(Some(reply)) => Some(reply),
+                 // Not a known form. Let each word rule claims out.
+                 _ if let Some(reply) = tally.choose(&reader, &words, turns) => Some(reply),
++                _ if trial && let Some(reply) = tally.offer(&reader, &words, turns) => Some(reply),
+                 Some(None) => {
+                     tally.doubt |= reader.unsettles(&words, &tally.claims);
+                     None
+@@ -1854,7 +1876,9 @@
+             )),
+         };
+         let reply = reply.map(|mut r| {
+-            r.tally = Some(tally.clone());
++            if r.tally.is_none() {
++                r.tally = Some(tally.clone());
++            }
+             r
+         });
+         (state, reply)

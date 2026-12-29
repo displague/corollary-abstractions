@@ -77,7 +77,8 @@ to whom, so it can suggest a question but must not decide the answer.
 That fits the limit found in [0220](0220-remember-through-questions.md):
 the session holds the amounts but cannot read the question. It could
 list the questions it is able to answer, and the encoder pick the
-closest or none. This is untested.
+closest or none. [0222](0222-questions-by-meaning.md) has since tried
+this. It failed, so the ledger now lists the family as rejected.
 
 ## Checks
 

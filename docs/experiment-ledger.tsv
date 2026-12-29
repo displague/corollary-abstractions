@@ -110,8 +110,8 @@ depth_consumer_protocol	57	early tiny models	early	evaluation	-	tests,imported	v
 depth_interface	662	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
 diagnose_analogy	138	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
 dialogue	618	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
-dictionary_probes	33	search by meaning	untried	evaluation	-	evaluate,cited,imported	0081 0082
-dictionary_search	184	search by meaning	untried	component	-	evaluate,tests,cited,imported	0081 0082
+dictionary_probes	33	search by meaning	rejected	evaluation	-	evaluate,cited,imported	0081 0082 0222
+dictionary_search	184	search by meaning	rejected	component	-	evaluate,tests,cited,imported	0081 0082 0222
 direction_checks	109	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
 direction_training	85	who said it and whose it is	study	training	-	tests,cited,imported	0033-0079 0093
 direction_trial	242	who said it and whose it is	study	evaluation	-	tests,cited	0033-0079 0093
@@ -162,7 +162,7 @@ gap_controls	55	who said it and whose it is	study	evaluation	-	chat,evaluate,tes
 gap_history	113	who said it and whose it is	study	evaluation	-	chat,evaluate,cited,imported	0033-0079 0093
 gap_reader	66	who said it and whose it is	rejected	component	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 gap_trial	350	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
-gemma_search	195	search by meaning	untried	component	-	tests,cited	0081 0082
+gemma_search	195	search by meaning	rejected	component	-	tests,cited	0081 0082 0222
 grammar_controls	178	rates, plans and undo	study	evaluation	-	tests,cited,imported	v0.27 v0.28
 grounded_edit	58	shares, plans and people	offline	component	-	evaluate,tests,cited,imported	0143-0152 0217
 historical_agreement	255	unit and ownership evidence	offline	evaluation	-	evaluate,tests,imported	0166-0180
@@ -365,6 +365,7 @@ query_retention	21	shares, plans and people	offline	evaluation	-	cited	0143-0152
 query_score	234	shares, plans and people	offline	evaluation	-	evaluate,tests,cited,imported	0143-0152 0217
 question_contrasts	218	linked question readers	offline	evaluation	-	evaluate,tests,cited,imported	0097-0100 0106-0108
 question_families	272	linked question readers	offline	evaluation	-	evaluate,tests,cited,imported	0097-0100 0106-0108
+question_meaning	260	search by meaning	rejected	evaluation	-	cited	0081 0082 0222
 question_order	169	linked question readers	offline	evaluation	-	evaluate,tests,cited,imported	0097-0100 0106-0108
 question_worlds	164	operation and transfer readers	offline	training	-	evaluate,tests,cited,imported	0085-0091 0219
 rate_grammar	147	rates, plans and undo	live	component	lazy	chat,evaluate,tests,cited,imported	v0.27 v0.28

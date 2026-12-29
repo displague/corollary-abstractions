@@ -40,7 +40,7 @@ revision_scope revision_cues claim_case claim_source scale_assist""".split())
 #   tool      measurement and release tooling
 FAMILIES = [
     ("exact expressions", "session", "0087 0210", r"formal_expression|expression_(engine|parity|compare)"),
-    ("search by meaning", "untried", "0081 0082", r"dictionary_.*|gemma_search"),
+    ("search by meaning", "rejected", "0081 0082 0222", r"dictionary_.*|gemma_search|question_meaning"),
     ("unit and ownership evidence", "offline", "0166-0180", r"action_.*|attachment_evaluation|claim_(checks|measurement|study)|edge_checks|expression_(checks|grading|measurement|study)|mention_ewt|mixed_.*|report_pair_.*|route_.*|intermediate_replay|event_proposals|inquiry_proposals|role_suggestions|native_measurement|historical_agreement|lesson_(decisions|evidence|grades|replay|representation|worker|writes)|contender_replay"),
     ("chat and API harness", "tool", "0080 0083 0151 0190", r"public_.*|live_session_check|system_.*|whole_chat.*|check_.*|routing_order|long_reference|history_reference|reproduce_.*"),
     ("test and release timing", "tool", "0156-0179", r"write_(batch|module_shadow|order_shadow|path_probe)|writer_profile|validation_.*|release_shadow.*|restore_probe|reuse_probe|fixture_.*|discovery_intervals|suite_cost|shape_.*|native_(shape|write).*|native_shapes|analogy_(cost|shadow)|nearest_authored|profile_wlp"),
