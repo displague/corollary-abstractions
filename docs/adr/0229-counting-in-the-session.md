@@ -44,3 +44,20 @@ kinds become a second local file, made from the same pinned archive.
 
 Prediction 2 holds, prediction 3 holds, and at most one answer in ten is
 wrong on the new author's set.
+
+## First result: not installed
+
+Frozen at `95db5a3`. Predictions 1, 2, 4 and 5 held: 34 of 42 opened
+numbers right and none wrong, no gate losses, SVAMP 7 right and none wrong,
+and 192 right with 5 wrong on the public questions.
+
+**Prediction 3 failed.** A new author's 40 conversations
+(`experiments/counting_b.json`) got 13 of 37 numbers right, or 35%, and 6
+answers were wrong. The rule asked for 40% and at most one wrong answer in
+ten. Three of the six are about what belongs: a bookshelf is no furniture in
+the dictionary, a paper airplane is an aircraft, a hot dog is a sandwich.
+Three were read wrongly: "5 bottles of water" left out of the drinks, wine
+glasses left out of the drinking vessels, and "3 houseplants: a fern, ..."
+counted twice.
+
+The public score, 192, said nothing about this.
