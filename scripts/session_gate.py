@@ -22,6 +22,8 @@ SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "rol
         "elimination_traps", "recall_traps", "unread_traps")
 SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
            "natural_f", "natural_g")
+# Two people receive something and a third only looks on (ADR 0226).
+OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
 RATES = ("rates_a", "rates_b", "rates_c")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
@@ -40,6 +42,14 @@ def score(exe):
         data = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         for group, rows in data.items():
             asked += [(f"{name}/{group}/{i}", r["turns"], r["want"]) for i, r in enumerate(rows)]
+    for name, keys in OBSERVERS.items():
+        rows, keys = (json.loads((ROOT/f"experiments/{f}.json").read_text(encoding="utf-8")) for f in (name, keys))
+        for i, (r, k) in enumerate(zip(rows, keys, strict=True)):
+            amounts = re.findall(r"\d+", r["text"])
+            for who in k["names"]:
+                want = amounts[k["owners"].index(who)] if who in k["owners"] and len(amounts) > 1 else "no share"
+                asked.append((f"{name}/{'owner' if want != 'no share' else 'observer'}/{i}/{who}",
+                              [r["text"], f"How many {r['source']} does {who.capitalize()} have?"], [None, want]))
     text = "".join("reset\n" + "\n".join(turns) + "\n" for _, turns, _ in asked)
     done = subprocess.run([str(exe)], input=text, capture_output=True, encoding="utf-8", cwd=ROOT)
     lines, at, out = [json.loads(x) for x in done.stdout.splitlines()], 0, {}
@@ -75,7 +85,7 @@ def main():
     a = p.parse_args()
     subprocess.run([sys.executable, ROOT/"scripts/export_laws.py", "--check"], check=True)
     got = score(a.exe)
-    for name in SETS + SCALING + RATES:
+    for name in (*SETS, *SCALING, *RATES, *OBSERVERS):
         mine = [v for k, v in got.items() if k.startswith(name)]
         print(f"{name:20}" + "  ".join(f"{v} {mine.count(v):3}" for v in ("right", "wrong", "none")))
     if a.record:

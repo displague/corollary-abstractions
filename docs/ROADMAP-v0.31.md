@@ -17,7 +17,11 @@ behind plain chat. In this order:
    edits and everyday names for shapes. On four new authors' sets Python
    gets 77 right and 22 wrong, and Rust 64 and 7. Remove the Python reader
    when Rust gets as many right on a new set.
-2. **Rates, trips and their undo.** Nine files.
+2. **Rates, trips and their undo: moved.** Both APIs and chat now read them
+   in the shared session ([0227](adr/0227-rates-in-the-session.md)). On 259
+   numbers from three authors, Rust gets 178 right and none wrong; Python
+   got 12 right and 19 wrong. Before removing the nine Python files: read a
+   bare "Go back" and "a 300 page book", then compare on a new set.
 3. **Who said it, taught names, finding an earlier statement.** 26 files.
 4. **Word-problem readers.** Eight files, 7 right and 24 wrong on 1,000
    public problems. Remove them rather than port them, if the maintainer
@@ -55,3 +59,26 @@ new author, with almost no wrong ones. No single cause explains the rest
 - A change to one room is applied to the room next door.
 
 Both are in the gate, so a fix will show.
+
+## 6. Learned parts, and where we said we were going
+
+The stated goal is one fast conversational system: a small learned reader,
+outside vocabulary and knowledge, explicit relationships, and exact
+execution. The shared session has the last three. Its newer readers are
+grammars written by hand, which is a drift from "a small learned reader".
+
+- More treebanks do not fix this. Retraining the word tables on three
+  instead of one helped only text like the added text, and lost an answer
+  ([0228](adr/0228-more-treebanks.md)).
+- **Next learned step:** choose the operation and its amounts from the
+  person's sentence, trained on independently written examples and never on
+  benchmark answers. The gate has 1340 questions for judging it. It must beat
+  the hand-written readers on a new author.
+- Memory that survives between chats, with who said it and where, is still
+  not started. Item 2 is its first piece.
+
+## 7. Standing benchmarks
+
+[`session_benchmarks.py`](../scripts/session_benchmarks.py) scores AIME,
+SVAMP and three BIG-Bench Hard tasks. Run it with every release. Results are
+in [the analysis](../experiments/ANALYSIS.md).

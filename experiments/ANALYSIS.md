@@ -8545,3 +8545,26 @@ with none wrong.
 47 of 120 opened, none wrong. Four new authors, frozen each time: 11/2,
 15/2, 19/2, 19/1 right/wrong of 28, 28, 34 and 34. The live Python reader
 gets 17/3, 16/5, 24/6 and 20/8 on the same questions.
+
+[Rates in Rust](../docs/adr/0227-rates-in-the-session.md): 52 right and 4
+wrong of 93 from a new author, then 56 and 0 of 97 from another after
+repair. The Python chat gets 12 right and 19 wrong of all 259.
+
+[More treebanks](../docs/adr/0228-more-treebanks.md): roles on flight
+questions rose from 84.9% to 95.7%, and fell by half a point on web and news
+text. The session lost one answer and gained none. Not installed.
+
+### Benchmarks, December 29, 2026
+
+Right / wrong / no answer. [Counts](session_benchmarks.json).
+
+| Task | Questions | Session, both APIs | Plain chat | Qwen2.5-1.5B |
+| --- | ---: | ---: | ---: | ---: |
+| AIME 2025 and 2026 | 60 | 0 / 0 / 60 | 0 / 3 / 57 | 0 / 50 / 10 |
+| SVAMP | 1,000 | 5 / 0 / 995 | 21 / 81 / 898 | 341 / 482 / 177 |
+| Object counting | 250 | 0 / 0 / 250 | 0 / 0 / 250 | 17 / 39 / 194 |
+| Multistep arithmetic and Boolean | 500 | 500 / 0 / 0 | 500 / 0 / 0 | 143 of 500 right |
+
+The Qwen AIME run is new, limited to 2,048 tokens an answer. Its other
+numbers are the archived ones. On a sample of 270 questions, both APIs gave
+exactly the session's result.

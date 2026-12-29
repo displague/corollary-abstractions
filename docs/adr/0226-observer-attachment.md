@@ -1,4 +1,4 @@
-# Draft: Learn person-to-role and person-to-action attachment before accepting a share
+# 0226. Learn who receives a share, and who only looks on
 
 ## Plan (before scoring)
 
@@ -250,3 +250,15 @@ Every seed on both rules failed `right >= baseline`, `observer <= 4`,
 scorer (trained on proper-noun mentions only), not learned attachment
 in general; do not advance this scorer to Chat, Rust, or a blind-writer
 stage.
+
+## What was kept, 2026-12-29
+
+This came in as pull request 2. The scorer and its test are removed,
+because a rejected part that the session never loads should not stay in
+the tree. Both are in commit `ccabd7a`.
+
+The two message sets are now in the session gate. For all 112 messages
+it asks how many each person has, 336 questions in all. The shared Rust
+session never gives an observer a share. It names 4 of the 192 real
+shares, all correctly, and says nothing about the rest. The gate fails if
+that safety is ever lost.

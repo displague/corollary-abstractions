@@ -11,6 +11,12 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 29, 2026 UTC: More text taught the kind of text, not the language
+
+Adding [two more treebanks](adr/0228-more-treebanks.md) made the word tables
+11 points better on flight questions and slightly worse on web and news
+text. In conversation it lost an answer.
+
 ## December 29, 2026 UTC: Knowing what a word does is not enough
 
 Reading each word's role from its sentence got 5.5 points more words right

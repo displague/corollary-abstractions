@@ -54,7 +54,13 @@ constructors. No comparison here grants deployment authority.
 | Amounts you reported, parts and clearly separate totals | Rust | Rust |
 | "If mass doubles, what happens to density?" and "why?" | Rust, then Python | Rust |
 | Take back or edit a scaling change | Python | Declined |
-| Rates, trips, undo, taught words, who said what | Python | Declined |
+| Taught words, who said what | Python | Declined |
+
+## Added after v0.30.0
+
+| Ask | Chat | Both APIs |
+|---|---|---|
+| "I wash 14 windows an hour. How many in 3 hours?", then a new pace, days off, "go back" and "why?" | Rust, then Python | Rust |
 
 ### Each surface in detail
 
