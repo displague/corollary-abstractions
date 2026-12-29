@@ -1,0 +1,54 @@
+# 0230. A learned judge of what belongs to a kind
+
+December 29, 2026.
+
+Tell the session "12 roses, 7 tulips and 5 daisies" and ask how many flowers.
+v0.30.0 says 17, and does not say that it left the tulips out. The pinned
+dictionary has no link from tulip to flower, at any distance. [Counting
+failed](0229-counting-in-the-session.md) for the same reason with kittens,
+comedies and hammocks.
+
+## The change
+
+1. **Learn the missing links.** One small table gives each noun a row of
+   numbers as a thing, and each kind a row as a kind. Their product says how
+   likely "a tulip is a flower" is. It learns from links the dictionary
+   states and from everyday lists by ten authors who were told only to write
+   categories with things that do and do not belong. A dictionary pair is left
+   out, as neither true nor false, when there is no link but the thing's own
+   definition mentions
+   the kind. The word meanings come from MiniLM (Apache 2.0). It is used once
+   to build the table and never at run time.
+2. **Say what was left out.** A total of a kind names each thing it did not
+   count. When the judge cannot tell, the reply gives both numbers and asks.
+
+The dictionary's own "yes" always stands. The judge can only add.
+
+## How it was chosen
+
+Five generations of four settings each. A generation keeps the three best on
+kinds *and* things that training never saw. This is the selection step that
+Dynamic Diversity used for its shared core: judge parents on worlds they were
+not trained in. The two thresholds come from the four opened counting sets.
+
+The first build learned from the dictionary alone. It ranked development
+pairs well but found almost none of the missing links with confidence. The
+everyday lists were added then, before the hidden list was opened.
+
+## Registered before the hidden list was opened
+
+A new author, who saw none of this, wrote 24 everyday kinds with four things
+that belong and four that do not, some of them close. The list is unopened as
+this is written.
+
+- Dictionary alone: 45 to 65% of the true links found.
+- Dictionary with the judge: at least 15 points more.
+- False links called true: at most 4% (4 of 96).
+
+Pairs that also occur in the ten authors' lists are counted separately, and
+the last two must hold without them.
+
+Install the judge if the last two hold. If not, install only the second
+change, which needs no judge: name what was left out.
+
+In the session gate, no lost right answer and no new wrong one.
