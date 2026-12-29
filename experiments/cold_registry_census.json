@@ -132,7 +132,7 @@
     "note": "a vocabulary, never a kind list: LINE_GRAMMAR enumerates serving routes, and a serving route is not a receipt kind"
   },
   "counts": {
-    "program_tree_files_scanned": 200,
+    "program_tree_files_scanned": 201,
     "receipt_marked_sites": 47,
     "kinds": 24,
     "excluded_sites": 12,
@@ -5189,8 +5189,12 @@
         "sha256_lf": "466203059a492edcaea35f333d5788831c36a4c05a5658e48647d74ed4ccabb1"
       },
       {
+        "path": "scripts/session_benchmarks.py",
+        "sha256_lf": "9e57df99dffc542995e471d91ab143b8a24612121dda298bc269b953f90cf69f"
+      },
+      {
         "path": "scripts/session_gate.py",
-        "sha256_lf": "e57ba1bab3e20ee6780ad4b564c389a9b1153d2e36e30e8f3fa28a91da425840"
+        "sha256_lf": "72a3b0bb125623ea50a5b61ba0ee3874e318381014e236833abb8a6102161f61"
       },
       {
         "path": "scripts/session_keys.py",
@@ -5315,15 +5319,15 @@
       "the site-side recall probe",
       "the route resolution rule"
     ],
-    "previous_seal": "a4f38d5520dc148f4f4fa0c8f2b0db591f5c1ff63eae679009b2e920ca035974",
+    "previous_seal": "dd73aaf8817bef2279d202c1de57ed84c27d624b68e157ec99ca58358051f4fe",
     "new_seal": "dd73aaf8817bef2279d202c1de57ed84c27d624b68e157ec99ca58358051f4fe",
     "diff_shape": {
       "kinds_added": [],
       "kinds_removed": [],
       "counts_moved": {
         "program_tree_files_scanned": [
-          196,
-          200
+          200,
+          201
         ]
       },
       "declared_recheck_procedure_moved": []
