@@ -104,7 +104,8 @@ mid-conversation and corrected requests were not started.
 ## Assets
 
 No new checkpoint, and none is attached again. The live session loads no
-trained weights. It uses word tables built from two pinned public archives,
+checkpoint file. Its few small networks are committed as Rust source and
+compiled in. It also uses word tables built from two pinned public archives,
 which are not redistributed here, and a law table generated from the corpus.
 
 `data/` is unchanged since v0.29.0. 55 Python files under `experiments/`
