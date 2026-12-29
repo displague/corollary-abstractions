@@ -32,6 +32,13 @@ coordinates, and honor any closure banner when consulting older plans.
   (`docs/DESIGN-epistemic-ladder.md`); `verified_by` links statements to
   machine-checked Lean proofs (`prover/`).
 
+- **Capability lands in the runtime.** New intelligence is built in the
+  shared Rust session (`experiments/rust_executor`) and is measured and
+  gated through it, on the path that chat and both APIs use. A Python
+  file under `experiments/` may be a short probe. It is ported, or
+  deleted with its result recorded, in the same change that decides it.
+  Do not add an experiment family that the runtime cannot call.
+
 ## The working method (any phase, any agent)
 
 These generalize past the current scope of work; they are how this
