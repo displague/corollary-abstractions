@@ -26,6 +26,8 @@ pub struct Counting {
     doubt: bool,
     /// Somebody else owns part of it.
     shared: bool,
+    /// Something on it was lost, gained or corrected.
+    changed: bool,
     asked: bool,
     lost: bool,
     evidence: Vec<(u64, String, bool)>,
@@ -44,7 +46,7 @@ enum Change {
     More,
 }
 
-const LESS: &str = " break broke broken smash smashed drop dropped lose lost sell sold give gave given eat ate \
+const LESS: &str = " destroy destroyed break broke broken smash smashed drop dropped lose lost sell sold give gave given eat ate \
     eaten use used lend lent throw threw thrown die died donate donated return returned burn burnt burned kill killed \
     remove removed toss tossed bin binned trash trashed finish finished drank drink spilled recycled escaped fled left \
     went gone stole stolen tore ripped vanished missing ditched swapped traded shipped discarded scrapped retired \
@@ -56,8 +58,8 @@ const VAGUE: &str = " some few several many couple various loads lots plenty han
 const DOUBTFUL: &str = " want wants wanted wish wishes wishing hope hoping need needs maybe might perhaps probably about \
     around almost nearly roughly approximately least most desperate saving would could should planning plan expecting \
     imagine suppose except unless each per apiece every pretend used-to don't didn't doesn't haven't hasn't isn't aren't \
-    wasn't weren't won't never or not than times reckon think guess believe assume equal equally picked took taken moved flew \
-    migrated made grew grown ";
+    wasn't weren't won't never or not than times reckon think guess believe assume equal equally shopping recipe wishlist ingredients unless - ";
+const UNSURE: &str = " picked took taken moved flew migrated made grew grown put got ";
 const WRONG: &str = " wrong mistake miscounted incorrect sorry actually correction oops ";
 const PERIOD: &str =
     " second minute hour day week month year seconds minutes hours days weeks months years ";
@@ -69,10 +71,10 @@ const STOP: &str = " in on at that which who from this these those there here so
     how what when where if given count what's sitting left still altogether total all do does did went go see saw seen \
     can will just only while because after before during between around ";
 /// Words a question may hold without changing which things it asks about.
-const PLAIN: &str = " do did does i we you they he she have has had i've we've got get own owns see saw seen there are \
+const PLAIN: &str = " am do did does i we you they he she have has had i've we've got get own owns see saw seen there are \
     is was were be that this it here in total all altogether together now left still alive my our the of on at a an to buy \
     bought count counted counting pack packed keep kept put find found remain remaining currently right then so please \
-    just me us for up exactly overall today and need only morning feed any number how many what's what \
+    just me us for up exactly overall today and need only combined physically morning feed any number how many what's what \
     is come came go going went tell can been being list mentioned listed sat sitting i'm i'd her his their your ";
 
 /// After "a machine", these start what it does.
@@ -163,6 +165,7 @@ fn amount(ws: &[String]) -> Option<(Option<u64>, usize, bool)> {
     let of = |n: usize| if at(n) == "of" { n + 1 } else { n };
     match (at(0), at(1), at(2)) {
         ("half", "a", "dozen") => return Some((Some(6), 3, false)),
+        ("a", "dozen", "more") => return Some((Some(12), 3, false)),
         ("a", "dozen", _) => return Some((Some(12), 2, false)),
         ("a", "pair", "of") => return Some((Some(2), 3, false)),
         ("a", "single", _) => return Some((Some(1), 2, false)),
@@ -207,7 +210,11 @@ fn name<'a>(ws: &'a [String], kinds: &Kinds) -> &'a [String] {
     }
     // "one rosemary bush yesterday": give back words after the last noun.
     let mut end = n;
-    while end > 1 && !kinds.known(&ws[end - 1]) && kinds.known(&ws[end - 2]) {
+    while end > 1
+        && (!kinds.known(&ws[end - 1])
+            || ws[end - 1].ends_with("ing") && !kinds.known(&joined(&ws[end - 2..end])))
+        && kinds.known(&ws[end - 2])
+    {
         end -= 1;
     }
     &ws[..end]
@@ -258,6 +265,18 @@ fn fit(item: &Item, kind: &str, kinds: &Kinds) -> Fit {
     {
         return Fit::Unsure;
     }
+    // Bottles of water are drinks to most people. The dictionary has no such link.
+    if !item.of.is_empty()
+        && kinds.within(kind, "liquid")
+        && kinds.within(&joined(&item.of), "liquid")
+    {
+        return Fit::Unsure;
+    }
+    // A paper airplane, a toy car.
+    const SHAM: &str = " paper toy model plastic stuffed rubber fake pretend inflatable cardboard ";
+    if item.words.len() > 1 && among(SHAM, &item.words[0]) && kinds.within(&thing, kind) {
+        return Fit::Unsure;
+    }
     let plant = |w: &String| {
         ["plant", "bush", "bulb", "tree", "seedling"]
             .iter()
@@ -268,7 +287,12 @@ fn fit(item: &Item, kind: &str, kinds: &Kinds) -> Fit {
         && plant(item.words.last().unwrap())
         && kinds.within(&joined(&item.words[..item.words.len() - 1]), kind);
     if !kinds.within(&thing, kind) && !grown {
-        return Fit::Out;
+        // The dictionary's wine glass is no drinking vessel, but its glass is.
+        let near = item.words.len() > 1 && kinds.within(item.words.last().unwrap(), kind);
+        return if near { Fit::Unsure } else { Fit::Out };
+    }
+    if same(kind, "sandwich") && !same(&thing, "sandwich") {
+        return Fit::Unsure;
     }
     // A tomato is both, and people disagree.
     if ["fruit", "vegetable"].iter().any(|k| same(kind, k))
@@ -288,11 +312,7 @@ struct Question {
 }
 
 /// The question's own words, cut out of the message.
-fn question(
-    ws: &[String],
-    asked: bool,
-    kinds: &Kinds,
-) -> Option<(std::ops::Range<usize>, Question)> {
+fn question(ws: &[String], asked: bool) -> Option<(std::ops::Range<usize>, Question)> {
     let at = |i: usize| ws.get(i).map_or("", String::as_str);
     let start = |i: usize| i == 0 || !word(at(i - 1)) && whole(at(i - 1)).is_none();
     let mut found = None;
@@ -301,6 +321,7 @@ fn question(
             ("how", "many") => 2,
             ("count", "the" | "my" | "all" | "up") if start(i) => 2,
             ("number", "of") => 2,
+            ("what's" | "is", "the") if ws.get(i + 3).is_some_and(|w| w == "count") => 2,
             ("and" | "any", w)
                 if asked && start(i) && word(w) && ws.last().is_some_and(|w| w == "?") =>
             {
@@ -333,7 +354,7 @@ fn question(
     let whole_to = after.iter().position(|w| marks(w)).unwrap_or(after.len());
     if after[..whole_to]
         .iter()
-        .any(|w| among(" excluding without except apart excepting ", w))
+        .any(|w| among(" excluding without except apart excepting leaving ", w))
     {
         return None;
     }
@@ -343,6 +364,9 @@ fn question(
         // "How many of these are vegetables?" names the kind last.
         i = (i..end).find(|&k| among(" are were is was ", &ws[k]))? + 1;
         list = true;
+    }
+    if among(" are were ", at(i)) {
+        i += 1;
     }
     while among(" the my our all of different whole these those ", at(i)) {
         i += 1;
@@ -356,7 +380,7 @@ fn question(
     }
     let mut said = joined(&ws[i..n]);
     let mut wanted = vec![said.clone()];
-    if among(" and or ", at(n)) && n + 1 < end && !among(STOP, at(n + 1)) {
+    if among(" and or plus ", at(n)) && n + 1 < end && !among(STOP, at(n + 1)) {
         let mut m = n + 1;
         while m < end && !among(STOP, &ws[m]) && !among(PLAIN, &ws[m]) {
             m += 1;
@@ -380,7 +404,7 @@ fn question(
         }
     }
     // "how many mugs broke" and "how many birds sing" ask something else.
-    let bad = |k: &String| k.is_empty() || !everything(k) && !kinds.known(k) && k.contains(' ');
+    let bad = |k: &String| k.is_empty();
     if wanted.iter().any(bad)
         || among(" more fewer less other times total ", at(i))
         || wanted.iter().any(|k| among(PERIOD, k))
@@ -406,6 +430,7 @@ fn question(
 
 impl Counting {
     fn add(&mut self, item: Item, change: Change, fix: bool, kinds: &Kinds) {
+        self.changed |= fix || change != Change::None;
         let name = joined(&item.words);
         let mut hits: Vec<usize> = (0..self.items.len())
             .filter(|&i| same(&joined(&self.items[i].words), &name))
@@ -415,7 +440,7 @@ impl Counting {
             hits = (0..self.items.len())
                 .filter(|&i| {
                     let it = &self.items[i];
-                    fit(it, &name, kinds) != Fit::Out
+                    change != Change::More && fit(it, &name, kinds) != Fit::Out
                         || it
                             .words
                             .iter()
@@ -480,8 +505,24 @@ impl Counting {
                 )
         };
         let event = |w: &String| among(LESS, w) || among(MORE, w);
-        if ws.iter().any(person) && !ws.iter().any(event) {
+        let theirs = (0..ws.len()).any(|i| {
+            person(&ws[i])
+                && (ws[i].ends_with("'s")
+                    || i > 0 && among(" my our his her their the ", &ws[i - 1]))
+        });
+        if theirs && !ws.iter().any(event) {
             self.shared = true;
+        }
+        let have = |i: usize| i > 0 && among(" i've we've i we ", &ws[i - 1]) && ws[i] == "got";
+        if !fresh && !ws.iter().any(|w| among(LESS, w) || among(MORE, w)) {
+            self.doubt |= (0..ws.len()).any(|i| among(UNSURE, &ws[i]) && !have(i));
+        }
+        // "I destroyed 7 scarves" does not say what there is now.
+        let first = (0..ws.len())
+            .find(|&i| amount(&ws[i..]).is_some())
+            .unwrap_or(0);
+        if fresh && self.items.is_empty() && ws[..first].iter().any(|w| among(LESS, w)) {
+            self.doubt = true;
         }
         let mut verb = Change::None;
         let mut placed = false;
@@ -501,8 +542,10 @@ impl Counting {
                     self.lost = true;
                     let mine = w == "gave" && among(" me us ", near(i + 1));
                     verb = if mine { Change::More } else { Change::Less };
-                } else if among(MORE, w) {
+                } else if among(MORE, w) || w == "got" && self.lost {
                     verb = Change::More;
+                } else if among(UNSURE, w) && !have(i) && !(fresh && w == "got") {
+                    self.doubt = true;
                 }
             }
             if w == "all" && verb == Change::Less {
@@ -545,14 +588,18 @@ impl Counting {
                 i += 1;
                 continue;
             };
-            let thing = name(&ws[i + used..], kinds);
+            let part = near(i + used) == "of";
+            let used = used
+                + usize::from(part)
+                + usize::from(part && among(" my our those these ", near(i + used + 1)));
+            let thing = name(&ws[(i + used).min(ws.len())..], kinds);
             let thing = self.trim(thing);
             let mut next = i + used + thing.len();
             let back = if i > 0 { ws[i - 1].as_str() } else { "" };
             if thing.is_empty() {
                 // "Year 5" and "quick one" count nothing. "Lost 5" does.
                 let label = among(
-                    " year room grade number page class chapter unit quick ",
+                    " year room grade number page class chapter unit quick just as only ",
                     back,
                 );
                 self.doubt |= !label && !(fresh && self.items.is_empty());
@@ -571,8 +618,22 @@ impl Counting {
                 i += used;
                 continue;
             }
-            if same(thing.last().unwrap(), "one") {
-                self.doubt = true;
+            // "3 houseplants: a fern, a cactus": the list says it again.
+            if near(next) == ":" && (next..ws.len()).any(|k| amount(&ws[k..]).is_some()) {
+                i = next;
+                bare = next + 1;
+                continue;
+            }
+            let mut words = thing.to_vec();
+            if same(words.last().unwrap(), "one") {
+                // "30 animal stickers, 12 space ones".
+                let head = self.items.last().and_then(|i| i.words.last()).cloned();
+                match head {
+                    Some(w) if words.len() > 1 && words[0] != "new" => {
+                        *words.last_mut().unwrap() = w
+                    }
+                    _ => self.doubt = true,
+                }
             }
             let mut of = vec![];
             if near(next) == "of" {
@@ -588,17 +649,33 @@ impl Counting {
                     .any(|k| known(thing, kinds).is_some_and(|t| kinds.within(&t, k)));
             let mut item = Item {
                 count,
-                words: thing.to_vec(),
+                words,
                 of,
                 place,
             };
             if hedged || two {
                 item.count = None;
             }
+            // Pliers and jeans come as one thing. Socks do not.
+            const SINGLE: [&str; 6] = [
+                "trousers",
+                "pliers",
+                "scissors",
+                "spectacles",
+                "tongs",
+                "shears",
+            ];
+            let single = |ws: &[String]| {
+                known(ws, kinds).is_some_and(|t| SINGLE.iter().any(|k| kinds.within(&t, k)))
+            };
+            if used == 3 && near(i + 1) == "pair" && single(&item.words) {
+                item.count = Some(1);
+            }
             if pair {
-                // Pairs of socks are a number of pairs, not of socks.
                 item.words = std::mem::take(&mut item.of);
-                item.count = None;
+                if !single(&item.words) {
+                    item.count = None;
+                }
             }
             self.lost |= placed_after(&ws[next.min(ws.len())..]);
             let change = if verb == Change::None
@@ -627,7 +704,12 @@ impl Counting {
         raw: &str,
         kinds: &Kinds,
     ) -> (Option<Self>, Option<Said>) {
-        let ws = read(raw);
+        let text = ["every one of", "every single one of"]
+            .iter()
+            .fold(raw.to_lowercase(), |t, p| t.replace(p, "all"))
+            .replace("given that", "there")
+            .replace("of the ", "of ");
+        let ws = read(&text);
         let rate = ws
             .windows(2)
             .any(|w| among(" a an per each every ", &w[0]) && among(PERIOD, &w[1]))
@@ -638,7 +720,7 @@ impl Counting {
         }
         let old = prior.is_some();
         let mut s = prior.unwrap_or_default();
-        let found = question(&ws, s.asked, kinds);
+        let found = question(&ws, s.asked);
         let asks = raw.contains('?') || found.is_some();
         let cut = found.as_ref().map_or(0..0, |(r, _)| r.clone());
         let before = s.clone();
@@ -651,7 +733,7 @@ impl Counting {
         // "If I had more": a supposed change.
         s.doubt |= rest
             .windows(2)
-            .any(|w| w[0] == "if" && among(" i we you he she they ", &w[1]));
+            .any(|w| w[0] == "if" && !among(" there there's theres ", &w[1]));
         let named = |w: &String| {
             !among(STOP, w)
                 && s.items.iter().any(|i| {
@@ -747,8 +829,36 @@ impl Counting {
         if !self.lost && q.tail.iter().any(|w| among(" left remain remaining ", w)) {
             return None;
         }
+        // "Did I pack" and "did I buy" are different questions.
+        let said = |w: &str| self.places.iter().flatten().any(|x| x == w);
+        let deed = |w: &String| match w.as_str() {
+            "buy" => !said("bought") && !said("buy") || !q.tail.iter().any(|w| w == "did"),
+            "bought" | "pack" | "packed" | "find" | "found" | "put" => {
+                !said(w) && !said(&format!("{w}ed")) && !(w == "find" && said("found"))
+            }
+            _ => false,
+        };
+        if q.tail.iter().any(deed) {
+            return None;
+        }
+        // Two places: no telling which thing was where.
+        let spot = |p: &[String]| -> Option<String> {
+            (among(" in on at inside under ", &p[0]) && among(" the my our a ", &p[1]))
+                .then(|| p[2].clone())
+        };
+        let mut spots: Vec<_> = self
+            .places
+            .iter()
+            .flat_map(|p| p.windows(3).filter_map(spot))
+            .collect();
+        spots.sort();
+        spots.dedup();
+        if spots.len() > 1 && q.tail.windows(3).any(|p| spot(p).is_some()) {
+            return None;
+        }
         // Only a place the list named may narrow the question.
         let mut limited = false;
+        let one = self.places.len() == 1;
         for (i, w) in q.tail.iter().enumerate() {
             if among(PLAIN, w) {
                 continue;
@@ -758,6 +868,10 @@ impl Counting {
                 .rev()
                 .find(|w| !among(" the my our a ", w))
                 .is_some_and(|w| among(" in on at from inside ", w));
+            // "How many pets do we have living here?" beside its own list.
+            if one && w.ends_with("ing") && !among(LESS, w) {
+                continue;
+            }
             if !placed || !self.places.iter().any(|p| p.iter().any(|x| same(x, w))) {
                 return None;
             }
@@ -768,6 +882,14 @@ impl Counting {
             return None;
         }
         let mut parts = vec![];
+        let unknown = |k: &String| {
+            !everything(k)
+                && !kinds.known(k)
+                && !self.items.iter().any(|i| same(&joined(&i.words), k))
+        };
+        if q.kinds.iter().any(unknown) {
+            return None;
+        }
         for item in &self.items {
             let fits: Vec<_> = q.kinds.iter().map(|k| fit(item, k, kinds)).collect();
             let mut name = joined(&item.words);
@@ -796,8 +918,32 @@ impl Counting {
             }
         }
         let each = |k: &String| self.items.iter().any(|i| fit(i, k, kinds) == Fit::In);
-        if !q.kinds.iter().all(each) {
+        if !q.kinds.iter().all(|k| each(k)) {
             return None;
+        }
+        let plain = |i: &Item| {
+            q.kinds
+                .iter()
+                .any(|k| (0..i.words.len()).any(|n| same(&joined(&i.words[n..]), k)))
+        };
+        let (named, other): (Vec<_>, Vec<_>) = self
+            .items
+            .iter()
+            .filter(|i| q.kinds.iter().any(|k| fit(i, k, kinds) == Fit::In))
+            .partition(|i| plain(i));
+        // One or two things by name belong to the reader that also checks
+        // who, where and when each amount was said.
+        if other.is_empty() && self.items.len() < 3 && !self.changed {
+            return None;
+        }
+        // "2 birds and 4 hens": the person tells them apart.
+        let exact = |i: &&Item| q.kinds.iter().any(|k| same(&joined(&i.words), k));
+        if let Some(one) = other.first().filter(|_| named.iter().any(exact)) {
+            return Some(Said::Clarify(format!(
+                "Should I count {} as {}?",
+                joined(&one.words),
+                q.said
+            )));
         }
         // "In total" expects several, and only one was recognised.
         let sum = q

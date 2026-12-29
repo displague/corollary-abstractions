@@ -24,7 +24,7 @@ SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
            "natural_f", "natural_g")
 # Two people receive something and a third only looks on (ADR 0226).
 OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
-RATES = ("rates_a", "rates_b", "rates_c", "counting_a")
+RATES = ("rates_a", "rates_b", "rates_c", "counting_a", "counting_b")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
 

@@ -61,3 +61,21 @@ glasses left out of the drinking vessels, and "3 houseplants: a fern, ..."
 counted twice.
 
 The public score, 192, said nothing about this.
+
+Nine older Rust session tests also failed on that build. The gate had shown
+no loss, because no gate question covers them: "did I pack" is not "did I
+buy", a shopping list is not what a person owns, and the office is not the
+kitchen. They were right and the reader changed.
+
+## Second test, registered before it is written
+
+The changes are general: headings, "5 of the marbles", "12 space ones",
+pairs, bottles of a drink, toy versions of things, and leaving short plain
+lists to the stricter totals reader. All 92 session tests pass. The opened
+sets now give 56 of 79 numbers right and 2 wrong.
+
+Two new authors write 40 conversations each, and the results are pooled.
+The rule is the same: at least 40% of the numbers right, and at most one
+answer in ten wrong. Expected: about half right, and a wrong answer or two
+from the dictionary's idea of a kind. If it fails again, counting by the
+dictionary alone is not good enough, and this reader is not installed.
