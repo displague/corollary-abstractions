@@ -1445,7 +1445,8 @@ impl Rates {
                     .unwrap_or(t.words.len())
         {
             let w = singular(t.at(i + 1));
-            if !t.used[i + 1]
+            if w.chars().any(char::is_alphabetic)
+                && !t.used[i + 1]
                 && period(&w).is_none()
                 && w != plan.unit()
                 && !matches!(w.as_str(), "total" | "all" | "")
