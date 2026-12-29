@@ -12,7 +12,9 @@ mod conditional;
 mod conversion;
 #[cfg(test)]
 mod conversion_check;
+mod counting;
 mod distributed;
+mod encoder;
 mod grammar;
 mod grounding;
 mod joint;
@@ -23,6 +25,7 @@ mod local_claims;
 mod object_arc;
 mod predicates;
 mod rates;
+mod reader;
 mod relation_inputs;
 mod reports;
 mod request_head;

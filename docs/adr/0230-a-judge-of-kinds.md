@@ -73,3 +73,17 @@ called true, by the dictionary. Both conditions hold, so the judge is installed.
 "12 roses, 7 tulips and 5 daisies" now totals 24. With 4 snorks among the
 animals, the reply gives both numbers and asks. The session gate lost nothing
 and gained no wrong answer. Seven new rows keep this behaviour.
+
+## Later the same day
+
+Twenty more authors wrote lists, ten of phrase kinds ("things with wheels")
+and ten of everyday ones. The judge now stores what the thirty authors said
+exactly, and other names for a kind. Their majority comes first, then the
+dictionary, then the learned score. A pair they dispute is asked about.
+
+On `kinds_blind.json` this finds 92 of 96 true links and calls no false link
+true. That list was already open, so this is a development score and not a new
+hidden test.
+
+"People" is kept apart: women and teachers are both people and may be the same
+ones, so only the dictionary decides there.

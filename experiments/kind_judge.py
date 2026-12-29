@@ -1,11 +1,13 @@
 """Build the table that says whether a tulip is a flower (ADR 0230).
 
     python experiments/kind_judge.py build    needs WordNet, MiniLM and a GPU
-    python experiments/kind_judge.py folds    leave two of the ten authors out
+    python experiments/kind_judge.py folds    leave six of the thirty authors out
     python experiments/kind_judge.py score FILE   [{"kind", "yes", "no"}]
 
-It learns from links the dictionary states and from ten authors' everyday
-lists. A dictionary pair whose definition mentions the kind, without a link,
+It learns from links the dictionary states and from thirty authors' everyday
+lists. What they said
+about a pair is kept as said and outranks the score: they dispute a tomato as
+a vegetable. A dictionary pair whose definition mentions the kind, without a link,
 is neither true nor false. The session
 reads the table from `experiments/kind_judge.bin`; nothing here runs in chat.
 """
@@ -22,6 +24,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/"experiments/kind_judge.bin"
 LISTS = ROOT/"experiments/kind_judge_lists.json"
+NAMES = ROOT/"experiments/kind_judge_names.json"
 DEV = ROOT/"experiments/kind_judge_dev.json"
 WORDNET = ROOT/"data_sources/archives/english-wordnet-2025-json.zip"
 MINILM = Path.home()/".cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots"
@@ -126,13 +129,13 @@ class Lessons:
             self.above[w] = {m.lower() for s in ss for a in up(s) for m in senses[a][3]}
             near[w] = set(re.findall("[a-z]+", " ".join(senses[s][0] for s in ss)))
         self.lists = lists
-        told = {x for q in lists for x in (q["kind"], *q["yes"], *q["no"])}
+        told = {x for q in lists for x in (q["kind"], *q["yes"], *q["no"], *q.get("argue", ()))}
         for w in sorted(told-words.keys()):
             self.above[w], near[w] = set(), set()
         self.words = [*words, *sorted(told-words.keys())]
         count = Counter(k for w in words for k in self.above[w] if k in words)
         self.kinds = sorted(k for k, c in count.items() if c >= 6 and k not in BROAD and " " not in k)
-        self.kinds = sorted({*self.kinds, *(q["kind"] for q in lists if " " not in q["kind"])})
+        self.kinds = sorted({*self.kinds, *(q["kind"] for q in lists)})
         self.place = {k: i for i, k in enumerate(self.kinds)}
         self.unseen_kinds = set(R.sample(self.kinds, int(len(self.kinds)*held)))
         self.unseen_things = {w for w in self.words if R.random() < held}
@@ -154,7 +157,12 @@ class Lessons:
         self.weight = [max(1, count[k])**-.5 for _, k in self.train]
         # What the authors said, true and false.
         self.said = [(w, q["kind"], y) for q in lists if q["kind"] in self.place
-                     for y in ("yes", "no") for w in q[y]]
+                     for y in ("yes", "no", "argue") for w in q.get(y, ())]
+        votes = Counter(self.said)
+        self.told = {}
+        for w, k in {(w, k) for w, k, _ in votes}:
+            yes, no, argue = (votes[w, k, y] for y in ("yes", "no", "argue"))
+            self.told[w, k] = "yes" if yes > no+argue else "no" if no > yes+argue else "argue"
 
 
 def fit(x, L, rank, drop, hard, steps, seed, rate):
@@ -172,7 +180,7 @@ def fit(x, L, rank, drop, hard, steps, seed, rate):
     weight = torch.tensor(L.weight)
     if L.said:
         near, at = (torch.tensor([i[x[n]] for x in L.said]).cuda() for n, i in ((0, index), (1, L.place)))
-        good = torch.tensor([float(x[2] == "yes") for x in L.said]).cuda()
+        good = torch.tensor([{"yes": 1., "no": 0., "argue": .5}[x[2]] for x in L.said]).cuda()
     o = torch.optim.AdamW([*P.parameters(), *Q.parameters(), *B.parameters()], lr=rate, weight_decay=.05)
     plan = torch.optim.lr_scheduler.OneCycleLR(o, rate, total_steps=steps)
     for _ in range(steps):
@@ -229,16 +237,48 @@ class Judge:
         self.things, self.a = table()
         self.kinds, self.b = table()
         self.breadth = np.frombuffer(take(4*len(self.kinds)), "<f4")
+        rows = lambda: [x.split("\t") for x in take(struct.unpack("<I", take(4))[0]).decode().split("\n")]
+        self.told = {(w, k): y for k, w, y in rows()}
+        self.names = dict(rows())
+
+    def spelled(self, kind):
+        ways = spellings(kind)
+        return [*ways, *(self.names[k] for k in ways if k in self.names)]
+
+    def said(self, thing, kind):
+        """y, n or a (argued) when the authors named this very pair."""
+        return next((self.told[t, k] for t in spellings(thing) for k in self.spelled(kind) if (t, k) in self.told), None)
+
+    def belongs(self, thing, kind, linked):
+        """What people said, then the dictionary's links, then the learned score."""
+        said, score = self.said(thing, kind), self.score(thing, kind)
+        if said:
+            return {"y": "yes", "n": "no", "a": "unsure"}[said]
+        if linked:
+            return "yes"
+        return "unsure" if score is None else "yes" if score >= self.yes else "no" if score <= self.no else "unsure"
 
     def score(self, thing, kind):
         found = [float(self.a[self.things[w]] @ self.b[self.kinds[k]])*self.step+float(self.breadth[self.kinds[k]])
-                 for w in spellings(thing) if w in self.things for k in spellings(kind) if k in self.kinds]
+                 for w in spellings(thing) if w in self.things for k in self.spelled(kind) if k in self.kinds]
         return max(found, default=None)
+
+
+def other_names(kinds):
+    """"writing tools" for "writing implements", when only one kind has that name."""
+    found, known = {}, {x for k in kinds for x in (k, k+"s")}
+    for kind, names in json.loads(NAMES.read_text(encoding="utf-8")).items():
+        kind = next((k for k in spellings(kind)[::-1] if k in kinds), None)
+        for name in names if kind else ():
+            if not known.intersection(spellings(name)):
+                found.setdefault(name, set()).add(kind)
+    return sorted((name, *kind) for name, kind in found.items() if len(kind) == 1)
 
 
 def save(L, P, Q, B):
     import numpy as np
-    one = [i for i, w in enumerate(L.words) if " " not in w]
+    told = {w for w, *_ in L.said}
+    one = [i for i, w in enumerate(L.words) if " " not in w or w in told]
     things, order = zip(*sorted((L.words[i], i) for i in one))
     small, large = np.abs(P[list(order)]).max(), np.abs(Q).max()
     a, b = np.round(P[list(order)]/small*127).astype(np.int8), np.round(Q/large*127).astype(np.int8)
@@ -246,14 +286,16 @@ def save(L, P, Q, B):
     for names, rows in ((things, a), (L.kinds, b)):
         text = "\n".join(names).encode()
         out += struct.pack("<II", len(names), len(text)) + text + rows.tobytes()
-    OUT.write_bytes(out+B.astype("<f4").tobytes())
+    text = "\n".join(sorted(f"{k}\t{w}\t{y[0]}" for (w, k), y in L.told.items())).encode()
+    names = "\n".join("\t".join(x) for x in other_names(L.place)).encode()
+    OUT.write_bytes(out+B.astype("<f4").tobytes()+struct.pack("<I", len(text))+text+struct.pack("<I", len(names))+names)
 
 
 def report(rows, dictionary_says, judge):
     """Right and wrong for the dictionary alone and with the judge."""
     out = {}
     for name, says in (("dictionary", dictionary_says),
-                       ("with the judge", lambda t, k: dictionary_says(t, k) or (judge.score(t, k) or -99) >= judge.yes)):
+                       ("with the judge", lambda t, k: judge.belongs(t, k, dictionary_says(t, k)) == "yes")):
         out[name] = {"found": sum(says(t, r["kind"]) for r in rows for t in r["yes"]), "true": sum(len(r["yes"]) for r in rows),
                      "wrong": sum(says(t, r["kind"]) for r in rows for t in r["no"]), "false": sum(len(r["no"]) for r in rows)}
     return out
@@ -266,6 +308,11 @@ def main():
     if sys.argv[1] in ("build", "folds"):
         import torch
         encode, lists = MiniLM(), json.loads(LISTS.read_text(encoding="utf-8"))
+        known = {k for q in lists if q["by"] < 10 for k in [q["kind"]]} | words.keys()
+        for q in lists:  # "pets" and "pet" are one kind
+            q["kind"] = next((k for k in spellings(q["kind"])[1:] if k in known), q["kind"])
+            for y in ("yes", "no", "argue"):
+                q[y] = [next((w for w in spellings(t)[1:] if w in words), t) for t in q.get(y, ())]
 
         def learn(lists, held):
             L = Lessons(senses, words, held, lists)
@@ -275,11 +322,11 @@ def main():
         if sys.argv[1] == "folds":
             seen = []
             for f in range(5):
-                L, table = learn([q for q in lists if q["by"]//2 != f], 0)
+                L, table = learn([q for q in lists if q["by"]//2 % 5 != f], 0)
                 save(L, *table)
-                judge, known = Judge(), {k for q in lists if q["by"]//2 != f for k in [q["kind"]]}
+                judge, known = Judge(), {k for q in lists if q["by"]//2 % 5 != f for k in [q["kind"]]}
                 seen += [(judge.score(w, q["kind"]), y == "yes", says(w, q["kind"]), q["kind"] in known)
-                         for q in lists if q["by"]//2 == f for y in ("yes", "no") for w in q[y]]
+                         for q in lists if q["by"]//2 % 5 == f for y in ("yes", "no") for w in q[y]]
             OUT.unlink()
             print("no score", sum(s is None for s, *_ in seen), "of", len(seen))
             for c in (-4, -3, -2, -1.5, -1, -.5, 0, .5, 1, 1.5, 2, 3):

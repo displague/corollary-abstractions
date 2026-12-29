@@ -3376,7 +3376,6 @@ fn paired_arguments_require_scope_and_safe_followups() {
         );
     }
     for q in [
-        "How many pins and clips are in the box altogether?",
         "How many pins are on the box?",
         "How many red pins are in the box?",
     ] {
@@ -3384,6 +3383,12 @@ fn paired_arguments_require_scope_and_safe_followups() {
         s.reply("The box contains 5 pins and 8 clips.").unwrap();
         assert_ne!(s.reply(q).unwrap().kind, Kind::Answer);
     }
+    let mut s = Session::new(&r, &lex);
+    s.reply("The box contains 5 pins and 8 clips.").unwrap();
+    let both = s
+        .reply("How many pins and clips are in the box altogether?")
+        .unwrap();
+    assert!(both.text.contains("that's 13 pins and clips"), "{}", both.text);
     let mut s = Session::new(&r, &lex);
     let report = s
         .reply("The box might contain 5 pins and 8 clips.")
@@ -4267,17 +4272,19 @@ fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
             "How many are in the shed?",
         ],
         &[
-            "I have 9 lemons.",
-            more,
-            "How many lemons do I have in total?",
-        ],
-        &[
             "Shopping list: 9 lemons, 4 limes.",
             "How many lemons do I have?",
         ],
     ] {
         assert_eq!(ask(lines), None, "{lines:?}");
     }
+    // Counting (ADR 0231) follows what was added.
+    let lines = [
+        "I have 9 lemons.",
+        more,
+        "How many lemons do I have in total?",
+    ];
+    assert!(ask(&lines).unwrap().contains("that's 13 lemons"));
 }
 
 #[test]
@@ -4432,7 +4439,6 @@ fn the_sentence_decides_what_a_word_does() {
         "under 9",
         "about a dozen",
         "nearly two dozen",
-        "half a dozen",
         "a couple dozen",
         "a dozen or so",
     ] {

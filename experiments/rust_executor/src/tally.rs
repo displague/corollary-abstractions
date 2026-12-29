@@ -1432,14 +1432,17 @@ impl Reader<'_> {
             .any(|m| kinds.iter().any(|k| self.lex.roles.kind(m, k)))
     }
 
-    /// The dictionary's yes stands. The judge fills in what it leaves out.
+    /// What people said, then the dictionary, then the learned judge.
     fn belongs(&self, member: &str, kind: &str) -> Belongs {
-        if self.kind(member, kind) {
-            return Belongs::Yes;
+        // Women and teachers are both people, and may be the same ones.
+        if self.roots(kind).iter().any(|k| k == "person" || k == "people") {
+            return if self.kind(member, kind) { Belongs::Yes } else { Belongs::Unsure };
         }
-        self.lex
-            .judge
-            .belongs(&self.roots(member), &self.roots(kind))
+        self.lex.judge.belongs(
+            &self.roots(member),
+            &self.roots(kind),
+            self.kind(member, kind),
+        )
     }
 
     /// Do two descriptions name different groups? They must differ in the

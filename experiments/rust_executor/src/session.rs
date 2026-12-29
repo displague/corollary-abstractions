@@ -11,6 +11,7 @@ pub use crate::distributed::{
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
+pub use crate::counting::Counting;
 pub use crate::rates::Rates;
 use crate::rates::Said;
 pub use crate::scaling::Scaling;
@@ -308,6 +309,7 @@ pub struct Reply {
     pub expression: Option<Standalone>,
     pub scaling: Option<Scaling>,
     pub rates: Option<Rates>,
+    pub counting: Option<Counting>,
 }
 
 impl Reply {
@@ -334,6 +336,7 @@ impl Reply {
             expression: None,
             scaling: None,
             rates: None,
+            counting: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -514,6 +517,10 @@ impl Reply {
                     r#","rates":{}"#,
                     x.evidence_json()
                 ))
+                + &self.counting.as_ref().map_or_else(String::new, |x| format!(
+                    r#","counting":{}"#,
+                    x.evidence_json()
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -627,6 +634,7 @@ pub struct Session<'a> {
     expression: Option<Standalone>,
     scaling: Option<Scaling>,
     rates: Option<Rates>,
+    counting: Option<Counting>,
 }
 
 impl<'a> Session<'a> {
@@ -651,6 +659,7 @@ impl<'a> Session<'a> {
             expression: None,
             scaling: None,
             rates: None,
+            counting: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -835,6 +844,31 @@ impl<'a> Session<'a> {
                 reply.rates = self.rates.clone();
             }
         }
+        // A list of things, what happened to them, and a question naming some.
+        let (counting, said) =
+            Counting::step(self.counting.take(), raw, self.lexicon);
+        self.counting = counting;
+        if (reply.kind == Kind::Defer
+            || reply.kind == Kind::Observe
+                && matches!(said, Some(crate::counting::Said::Answer(_))))
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && let Some(said) = said
+        {
+            use crate::counting::Said;
+            let (kind, text) = match said {
+                Said::Answer(x) => (Kind::Answer, x),
+                Said::Clarify(x) => (Kind::Clarify, x),
+                Said::Noted(x) => (Kind::Observe, x),
+            };
+            let observations = reply.observations.take();
+            reply = Reply::new(kind, text);
+            reply.observations = observations;
+            if kind == Kind::Answer {
+                reply.counting = self.counting.clone();
+            }
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -921,6 +955,9 @@ impl<'a> Session<'a> {
             state.push_str(&format!("{x:?}"));
         }
         if let Some(x) = &self.rates {
+            state.push_str(&format!("{x:?}"));
+        }
+        if let Some(x) = &self.counting {
             state.push_str(&format!("{x:?}"));
         }
         self.context.fingerprint(&mut state);

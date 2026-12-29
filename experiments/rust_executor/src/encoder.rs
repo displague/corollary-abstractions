@@ -1,8 +1,9 @@
-//! A small text encoder with two trained ends (ADR 0231).
+//! A small text encoder that marks the amounts, things and question in a
+//! message (ADR 0231).
 //!
-//! One end marks the amounts, things and question in a message. The other
-//! says whether a thing is of a kind. The core is MiniLM (Apache 2.0),
-//! tuned by `experiments/counting_reader.py`. It proposes; exact code counts.
+//! The core is MiniLM (Apache 2.0), tuned with its ends by
+//! `experiments/counting_reader.py`. It only points at words. `reader.rs`
+//! works out every number and `counting.rs` does the counting.
 use std::{collections::HashMap, fs, path::Path};
 
 const WIDE: usize = 384;
@@ -10,6 +11,9 @@ const HEADS: usize = 12;
 const EACH: usize = WIDE / HEADS;
 /// The widest pointer the reader may use between two words.
 const REACH: usize = 16;
+pub(crate) const FILE: &str = "counting-reader-v1.bin";
+const BYTES: usize = 23_109_777;
+const PIN: u64 = 0x126e5a22880d819f;
 /// Numbers that describe how a word is written.
 pub(crate) const SHAPES: usize = 10;
 
@@ -73,7 +77,6 @@ struct Ends {
     question: Linear,
     no_question: Linear,
     distance: Matrix,
-    kind: Linear,
 }
 
 /// What the reader saw in a message. All are chances from 0 to 1.
@@ -213,6 +216,9 @@ impl<'a> Bytes<'a> {
 impl Encoder {
     pub(crate) fn load(path: &Path) -> Option<Self> {
         let raw = fs::read(path).ok()?;
+        if raw.len() != BYTES || crate::grammar::fingerprint(&raw) != PIN {
+            return None;
+        }
         let b = &mut Bytes(&raw);
         if b.take(4)? != b"CRE1" {
             return None;
@@ -253,7 +259,6 @@ impl Encoder {
             question: b.linear()?,
             no_question: b.linear()?,
             distance: b.matrix()?,
-            kind: b.linear()?,
         };
         b.0.is_empty().then_some(Self { vocab, words, places, types, start, layers, shape, ends })
     }
@@ -262,8 +267,23 @@ impl Encoder {
         self.vocab.get(name).copied().unwrap_or(0)
     }
 
-    /// The longest known pieces of a word.
+    /// "don't" is three words to the core.
     fn pieces(&self, word: &str) -> Vec<u32> {
+        let mut parts: Vec<String> = vec![];
+        let mut open = false;
+        for c in word.chars() {
+            let letter = c.is_alphanumeric() || c == '_';
+            match parts.last_mut() {
+                Some(last) if open && letter => last.push(c),
+                _ => parts.push(c.to_string()),
+            }
+            open = letter;
+        }
+        parts.iter().flat_map(|p| self.longest(p)).take(60).collect()
+    }
+
+    /// The longest known pieces, left to right.
+    fn longest(&self, word: &str) -> Vec<u32> {
         let chars: Vec<char> = word.chars().collect();
         let (mut out, mut i) = (vec![], 0);
         while i < chars.len() {
@@ -281,11 +301,11 @@ impl Encoder {
         out
     }
 
-    fn run(&self, ids: &[u32], types: &[usize], shapes: &[(usize, [f32; SHAPES])]) -> Vec<f32> {
+    fn run(&self, ids: &[u32], shapes: &[(usize, [f32; SHAPES])]) -> Vec<f32> {
         let mut h = Vec::with_capacity(ids.len() * WIDE);
-        for (i, (&id, &kind)) in ids.iter().zip(types).enumerate() {
+        for (i, &id) in ids.iter().enumerate() {
             let id = id as usize;
-            let (scale, place, kind) = (self.words.scales[id], self.places.row(i), self.types.row(kind));
+            let (scale, place, kind) = (self.words.scales[id], self.places.row(i), self.types.row(0));
             h.extend(
                 self.words.cells[id * WIDE..(id + 1) * WIDE].iter().zip(place.iter().zip(kind)).map(|(&w, (p, k))| f32::from(w) * scale + p + k),
             );
@@ -312,7 +332,7 @@ impl Encoder {
         if words.is_empty() || ids.len() > 256 {
             return None;
         }
-        let all = self.run(&ids, &vec![0; ids.len()], &at);
+        let all = self.run(&ids, &at);
         let top = &all[..WIDE];
         let h: Vec<f32> = at.iter().flat_map(|(i, _)| all[i * WIDE..(i + 1) * WIDE].iter().copied()).collect();
         let (n, e) = (words.len(), &self.ends);
@@ -349,17 +369,5 @@ impl Encoder {
             question: shared(from),
             question_end: shared(question.iter().skip(1).step_by(2).copied().collect()),
         })
-    }
-
-    /// How likely the thing is not of the kind, is of it, or is arguable.
-    pub(crate) fn kind(&self, thing: &[String], kind: &[String]) -> [f32; 3] {
-        let ids = |ws: &[String]| ws.iter().flat_map(|w| self.pieces(w)).take(60).collect::<Vec<_>>();
-        let (a, b, sep) = (ids(thing), ids(kind), self.mark("[SEP]"));
-        let first = a.len() + 2;
-        let all = [&[self.mark("[CLS]")][..], &a, &[sep], &b, &[sep]].concat();
-        let types: Vec<usize> = (0..all.len()).map(|i| usize::from(i >= first)).collect();
-        let mut out = self.ends.kind.on(&self.run(&all, &types, &[])[..WIDE]);
-        share(&mut out);
-        [out[0], out[1], out[2]]
     }
 }

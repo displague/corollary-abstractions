@@ -4,6 +4,9 @@
 //! Each noun has one row of small numbers as a thing and, when it names a
 //! kind, another as a kind. Their product, plus how broad the kind is, says
 //! how likely the link is. The table is built by `experiments/kind_judge.py`.
+//!
+//! What thirty authors said about a pair is stored as said and outranks both.
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Belongs {
@@ -27,6 +30,10 @@ pub(crate) struct Judge {
     step: f32,
     yes: f32,
     no: f32,
+    /// "kind<TAB>thing" and y, n or a, as people said it.
+    told: HashMap<&'static str, u8>,
+    /// "writing tools" for "writing implements".
+    names: HashMap<&'static str, &'static str>,
 }
 
 const DATA: &[u8] = include_bytes!("../../kind_judge.bin");
@@ -57,6 +64,14 @@ impl Judge {
         };
         let (things, kinds) = (table(), table());
         let breadth = take(kinds.names.len() * 4).chunks(4).map(float).collect();
+        let mut lines = || {
+            let size = int(take(4));
+            std::str::from_utf8(take(size)).unwrap().split('\n')
+        };
+        let told = lines()
+            .filter_map(|l| Some((l.get(..l.len().checked_sub(2)?)?, *l.as_bytes().last()?)))
+            .collect();
+        let names = lines().filter_map(|l| l.split_once('\t')).collect();
         assert_eq!(at, DATA.len());
         Self {
             rank,
@@ -66,6 +81,8 @@ impl Judge {
             step,
             yes,
             no,
+            told,
+            names,
         }
     }
 
@@ -78,6 +95,8 @@ impl Judge {
     pub(crate) fn score(&self, thing: &[String], kind: &[String]) -> Option<f32> {
         let kinds: Vec<_> = kind
             .iter()
+            .flat_map(|k| [Some(k.as_str()), self.names.get(k.as_str()).copied()])
+            .flatten()
             .filter_map(|k| self.row(&self.kinds, k))
             .collect();
         thing
@@ -96,8 +115,36 @@ impl Judge {
             .reduce(f32::max)
     }
 
-    pub(crate) fn belongs(&self, thing: &[String], kind: &[String]) -> Belongs {
+    /// Is this a kind people named?
+    pub(crate) fn knows(&self, kind: &[String]) -> bool {
+        kind.iter().any(|k| {
+            self.names.contains_key(k.as_str()) || self.row(&self.kinds, k).is_some()
+        })
+    }
+
+    /// What people said about this very pair.
+    pub(crate) fn said(&self, thing: &[String], kind: &[String]) -> Option<Belongs> {
+        let kinds = kind
+            .iter()
+            .flat_map(|k| [Some(k.as_str()), self.names.get(k.as_str()).copied()])
+            .flatten();
+        let found = kinds
+            .flat_map(|k| thing.iter().map(move |t| format!("{k}\t{t}")))
+            .find_map(|pair| self.told.get(pair.as_str()))?;
+        Some(match found {
+            b'y' => Belongs::Yes,
+            b'n' => Belongs::No,
+            _ => Belongs::Unsure,
+        })
+    }
+
+    /// What people said, then a link the dictionary states, then the score.
+    pub(crate) fn belongs(&self, thing: &[String], kind: &[String], linked: bool) -> Belongs {
+        if let Some(said) = self.said(thing, kind) {
+            return said;
+        }
         match self.score(thing, kind) {
+            _ if linked => Belongs::Yes,
             Some(s) if s >= self.yes => Belongs::Yes,
             Some(s) if s <= self.no => Belongs::No,
             _ => Belongs::Unsure,

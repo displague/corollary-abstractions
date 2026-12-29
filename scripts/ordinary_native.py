@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 import threading
@@ -29,6 +30,9 @@ LEXICON = BINARY.parent / "ordinary-senses-v9.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
 LEXICON_PIN = "d28806f0eee97bf90a1705b2fe86966e5db4e92941b7182a256b359899dded05"
 LEXICON_SIZE = 4_521_500
+# The trained reader of amounts and things. Built by experiments/counting_reader.py.
+READER = ROOT / "data_sources" / "archives" / "counting-reader" / "counting-reader-v1.bin"
+READER_PIN = "b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123"
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -148,11 +152,31 @@ def _project_lexicon():
         os.replace(temporary, LEXICON)
 
 
+def _place_reader():
+    """Put the pinned reader beside the library. Rust reads it from there.
+
+    A checkout without the file still talks. It leaves mixed lists unread.
+    """
+    if not READER.is_file():
+        return
+    if _digest(READER) != READER_PIN:
+        raise ValueError("Changed counting reader")
+    place = BINARY.parent / READER.name
+    if not place.is_file() or _digest(place) != READER_PIN:
+        with tempfile.TemporaryDirectory(dir=place.parent) as folder:
+            temporary = Path(folder) / place.name
+            shutil.copyfile(READER, temporary)
+            os.replace(temporary, place)
+
+
 def _receipt():
     if ARCHIVE.stat().st_size != ARCHIVE_SIZE or _digest(ARCHIVE) != ARCHIVE_PIN:
         raise ValueError("Changed EWT training archive")
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
+    reader = BINARY.parent / READER.name
+    if reader.is_file() and _digest(reader) != READER_PIN:
+        raise ValueError("Changed counting reader")
     sources = [
         Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "dialogue.py",
         ROOT / "experiments" / "quantity_chat.py",
@@ -176,6 +200,7 @@ def _receipt():
         "archive": ARCHIVE_PIN,
         "wordnet": WORDNET_PIN,
         "lexicon": LEXICON_PIN,
+        "reader": READER_PIN if reader.is_file() else None,
     }
     return (json.dumps(fields, sort_keys=True) + "\n").encode("ascii")
 
@@ -337,6 +362,7 @@ def _qualify():
     from experiments.expression_engine import publish_qualification
 
     _project_lexicon()
+    _place_reader()
     receipt = _receipt()
     native = _Native()
     bad = _Transcript()

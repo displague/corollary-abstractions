@@ -162,6 +162,7 @@ pub struct Predicates {
     pub(crate) pair_check: PairCheck,
     pub(crate) roles: cargo_roles::CargoRoles,
     pub(crate) judge: crate::kind_judge::Judge,
+    pub(crate) reader: crate::reader::Reader,
     pub(crate) policy: Policy,
     pub(crate) numbers: crate::cardinals::Lexicon,
     nominal: BTreeMap<String, Vec<&'static str>>,
@@ -306,6 +307,7 @@ impl Predicates {
         Ok(Self {
             roles,
             judge: crate::kind_judge::Judge::load(),
+            reader: crate::reader::Reader::beside(path),
             forms,
             policy: Policy::Joint,
             pair_check: PairCheck::Required,
@@ -322,6 +324,8 @@ impl Predicates {
     /// always use the installed policy.
     pub fn with_pair_check(mut self, mode: PairCheck) -> Self {
         self.pair_check = mode;
+        // This measures one check alone, so the counting reader stays out.
+        self.reader = crate::reader::Reader::beside(std::path::Path::new(""));
         self
     }
 
