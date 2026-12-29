@@ -1,5 +1,10 @@
 # 0176. Parallel staging, with evidence for every case
 
+> **Retired December 29, 2026.** [ADR 0232](0232-checks-that-resume.md) runs
+> the whole suite in parallel, these 103 tests included. The adapter and its
+> two test files were removed. The last commit that holds them is `ec0ed87`.
+> The measured result stays in `experiments/results/parallel_shadow.json`.
+
 The [guarded validation trial](0170-guarded-validation.md)
 measured 680.137 seconds for 103 WRITE tests on `591f721`.
 Could two workers reduce elapsed time without hiding a refusal
@@ -39,8 +44,8 @@ diagnostic, missing step and descendant cleanup controls.
 
 ## Evidence on the final adapter
 
-The [coordinator and replay instructions](../../experiments/parallel_shadow/README.md)
-and [offline comparison](../../experiments/parallel_shadow/compare_parallel.py)
+The coordinator and replay instructions
+and offline comparison
 preserve the real fixture, matcher and validator calls in both
 children. Use clean clones and trusted tools on Windows.
 Each child has its own Git directory and temporary directory.

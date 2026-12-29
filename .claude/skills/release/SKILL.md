@@ -51,14 +51,22 @@ touching tests green during a slice is not “the suite is green.”
 Re-run on the tip, or the notes must refuse that sentence and the
 tag waits. v0.11's gate 7 is the precedent.
 
-**Plan the suite from the measured cost, not from folklore.** Full
-`unittest discover -s tests` on the v0.11.0 tip was **1,123 tests,
-OK (skipped=3), 23,744s (6h35m)** — not “30+ minutes.” The cost
-is concentrated: `test_write_stage.AcceptedCandidateTests.test_matcher_delta_is_measured_and_recorded`
-alone ran 6+ minutes. A healthy run will look hung if you expect
-half an hour. Two-tier is the honest gate: a named fast set per
-slice, the full discover per tag, with the wall-clock written
-down.
+**Run the suite in three passes** ([ADR 0232](../../../docs/adr/0232-checks-that-resume.md)):
+
+```
+.venv/Scripts/python.exe tests/check.py test_x           # while working: the parts you touched
+.venv/Scripts/python.exe tests/check.py --clone          # before merging: only what your changes reach
+.venv/Scripts/python.exe tests/check.py --clone --fresh  # once per tag, on the frozen commit
+```
+
+A pass is kept only while every file that part opened is unchanged. After a
+miss, fix it and run the second line again: finished parts are not repeated.
+Commit first, because `--clone` tests HEAD. The fresh run took 15.4 minutes on
+December 29, 2026, where one process used to take about 2.5 hours. Never tag
+on reused passes alone, and write the measured time in the notes.
+
+Changes under `scripts/` or `tests/` need the registry sealed again and a new
+cold reading, last, after the code is frozen.
 
 ## 2. The document lifecycle (roadmap -> release notes -> next roadmap)
 
