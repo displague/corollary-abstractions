@@ -20,7 +20,7 @@ RECORD = ROOT/"experiments/session_gate.json"
 SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "roles_blind", "omitted_blind",
         "question_traps", "recall_traps", "unread_traps")
 SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
-           "natural_f")
+           "natural_f", "natural_g")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 
 
