@@ -8565,6 +8565,21 @@ Right / wrong / no answer. [Counts](session_benchmarks.json).
 | Object counting | 250 | 0 / 0 / 250 | 0 / 0 / 250 | 17 / 39 / 194 |
 | Multistep arithmetic and Boolean | 500 | 500 / 0 / 0 | 500 / 0 / 0 | 143 of 500 right |
 
+The same tasks on v0.29.0, replayed. Its research setup was never what chat
+or an API used.
+
+| Task | v0.29.0 plain chat | v0.29.0 research setup |
+| --- | ---: | ---: |
+| AIME 2025 and 2026 | not run | 0 / 1 / 59 |
+| SVAMP | 17 / 81 / 902 | 155 / 368 / 477 |
+| Object counting | 0 / 0 / 250 | 173 / 16 / 61 |
+| Multistep arithmetic and Boolean | 500 / 0 / 0 | 500 / 0 / 0 |
+
+[Counting](../docs/adr/0229-counting-in-the-session.md): the networks behind
+the 173 answer none of a new author's 40 conversations. A hand-written
+reader gets 192 right and 5 wrong on the public task, but 22 of 73 with 9
+wrong on two new authors. Neither is installed.
+
 The Qwen AIME run is new, limited to 2,048 tokens an answer. Its other
 numbers are the archived ones. On a sample of 270 questions, both APIs gave
 exactly the session's result.

@@ -60,5 +60,54 @@
    "none": 10,
    "new_tokens": 2048
   }
+ },
+ "v0.29.0 plain chat": {
+  "SVAMP": {
+   "right": 17,
+   "wrong": 81,
+   "none": 902
+  },
+  "object_counting": {
+   "right": 0,
+   "wrong": 0,
+   "none": 250
+  },
+  "multistep_arithmetic_two": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  },
+  "boolean_expressions": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  }
+ },
+ "v0.29.0 research setup": {
+  "AIME": {
+   "right": 0,
+   "wrong": 1,
+   "none": 59
+  },
+  "SVAMP": {
+   "right": 155,
+   "wrong": 368,
+   "none": 477
+  },
+  "object_counting": {
+   "right": 173,
+   "wrong": 16,
+   "none": 61
+  },
+  "multistep_arithmetic_two": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  },
+  "boolean_expressions": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  }
  }
 }
