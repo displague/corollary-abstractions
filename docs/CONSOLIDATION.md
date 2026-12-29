@@ -1,6 +1,7 @@
 # What has moved into Rust?
 
 [Capability matrix](CAPABILITIES.md#development-since-v0290) ·
+[Every experiment file](adr/0221-experiment-audit.md) ·
 [Operating plan](OPERATING-PLAN.md) · [Decision API](adr/0181-shared-kernel.md)
 
 ## Baseline and first combined cycle

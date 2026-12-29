@@ -6644,3 +6644,8 @@ kept amounts through unread questions: 0 more right of 152, and only 2
 if every unread question is ignored. Not installed. The questions
 themselves are what cannot be read. Three wrong answers it found, after
 "how many did I eat?", are fixed.
+
+**Audited, 2026-12-29.** [ADR 0221](adr/0221-experiment-audit.md) sorts
+all 586 experiment files. The session replaces four and none can be
+retired yet. py2many does not help. Search by meaning is the one untried
+family that could match a free question to one the session can answer.

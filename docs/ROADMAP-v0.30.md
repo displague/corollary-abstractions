@@ -502,3 +502,6 @@ author (was 1), none wrong. Older readers fail as choosers too.
 [Keeping amounts through unread questions](adr/0220-remember-through-questions.md)
 gains 0 of 152, so it is not installed. The limit is reading free
 questions, not memory. It exposed 3 wrong answers, now fixed.
+
+[Every experiment file is now sorted](adr/0221-experiment-audit.md).
+Four of 586 are replaced by the session. py2many is not a faster path.
