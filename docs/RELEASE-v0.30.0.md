@@ -72,6 +72,29 @@ numbers right.
 - **New rule:** a skill counts only when the shared session runs it and the
   gate checks it.
 
+### Public questions, against v0.29.0
+
+- **Before:** ordinary chat got 17 of 1,250 language questions. A separate
+  research setup, all our own readers, got 328.
+- **Now:** ordinary chat gets 20 with the same 81 wrong. **The 328 are
+  still not in chat or the APIs.** This release moved none of them.
+
+| Right / wrong / no answer | SVAMP, 1,000 | Counting, 250 | Typed, 500 |
+| --- | ---: | ---: | ---: |
+| v0.29.0 ordinary chat | 17 / 81 / 902 | 0 / 0 / 250 | 500 right |
+| v0.29.0 research setup | 155 / 368 / 477 | 173 / 16 / 61 | 500 right |
+| **v0.30.0 ordinary chat** | 20 / 81 / 899 | 0 / 0 / 250 | 500 right |
+| **v0.30.0 shared session, both APIs** | 3 / 0 / 997 | 0 / 0 / 250 | 500 right |
+| Qwen2.5-1.5B, baseline only | 341 / 482 / 177 | 17 / 39 / 194 | 143 right |
+
+No answer here comes from Qwen. Our research setup beats it on counting,
+173 to 17, and on typed questions, 500 to 143. It loses on SVAMP. Moving
+the counting reader into the shared session is
+[next](ROADMAP-v0.31.md). On AIME 2025 and 2026, 60 questions, the session
+answers none.
+
+- **Demonstrate:** `python -B -S evaluate.py --saved` prints the v0.29 rows.
+
 ## Negative results
 
 - Older Python readers do not help as advisers: none passed the test for

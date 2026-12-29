@@ -10,7 +10,14 @@ checks it. No new experiment starts outside it.
 
 ## 1. Move the skills only chat has
 
-Seven families, 59 files, still run only in Python
+**First, recover what v0.29 could already do.** Its research setup got 328
+of 1,250 public language questions. Chat got 17 and the APIs none. Start with
+counting ("how many vegetables do I have?"): 173 right and 16 wrong of 250.
+Its network already runs in Rust. The word categories and the session do
+not use it yet. SVAMP comes second, because that reader is wrong more than
+twice as often as it is right.
+
+Then seven families, 59 files, that still run only in Python
 behind plain chat. In this order:
 
 1. **Scaling, finish.** Rust refuses "no wait, make that triple", follow-up
