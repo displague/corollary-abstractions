@@ -6653,5 +6653,10 @@ family that could match a free question to one the session can answer.
 **Measured, 2026-12-29.** [ADR 0222](adr/0222-questions-by-meaning.md)
 tried it. It does no better than always taking the latest amount, and
 cannot tell "how many did I eat" from "how many do I have". Not
-installed or ported. 48 of 109 unanswered numbers are lost when the
+installed or ported. 47 of 109 unanswered numbers are lost when the
 report is read, before any question.
+
+**Diagnosed, 2026-12-29.** [ADR 0223](adr/0223-why-reports-are-lost.md)
+sorts those 47 by cause. The most general is that each word gets its
+most common role whatever the sentence, so "I own 3 bikes" is not read.
+Even with every report readable, the authors' questions get 13 of 47.

@@ -508,3 +508,7 @@ Four of 586 are replaced by the session. py2many is not a faster path.
 
 [Matching questions by meaning](adr/0222-questions-by-meaning.md) with a
 small encoder does no better than taking the latest amount. Not ported.
+
+[Lost reports are sorted by cause](adr/0223-why-reports-are-lost.md).
+Next: decide each word's role from its sentence, which both the report
+and question readers need.

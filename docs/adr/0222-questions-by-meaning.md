@@ -106,12 +106,14 @@ judges whether the report settles the question would be a different test.
 | | Numbers |
 |---|---|
 | Nothing was read from the report | 38 |
-| Some amounts were read, not the needed ones | 10 |
-| The needed amounts were read, then dropped, or a total or difference was not offered | 37 |
+| Some amounts were read, not the needed ones | 9 |
+| The needed amounts were read, then dropped, or a total or difference was not offered | 38 |
 | The answer was on the list | 24 |
 
 This is generous: any sum of up to four held amounts, or a difference of
-two, counts as having them. So at least 48 are lost before any question.
+two, counts as having them. So at least 47 are lost before any question.
+(Corrected from 48. [0223](0223-why-reports-are-lost.md) sorts them by
+cause.)
 
 ## Limits
 

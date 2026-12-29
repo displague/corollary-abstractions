@@ -392,6 +392,7 @@ relations	187	taught concepts and relations	live	component	plain	chat,evaluate,t
 release_shadow	221	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179
 release_shadow_replay	235	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179
 report_aliasing	98	who said it and whose it is	study	evaluation	-	tests,cited	0033-0079 0093
+report_blockers	159	report reading diagnosis	tool	evaluation	-	cited	0223
 report_pair_checks	144	unit and ownership evidence	offline	evaluation	-	evaluate,tests,cited,imported	0166-0180
 report_pair_measurement	38	unit and ownership evidence	offline	evaluation	-	evaluate,imported	0166-0180
 report_pair_study	230	unit and ownership evidence	offline	evaluation	-	evaluate,tests,cited,imported	0166-0180
@@ -579,6 +580,7 @@ withdrawal_check	79	rates, plans and undo	study	evaluation	-	tests,cited	v0.27 v
 word_blind	260	operation and transfer readers	offline	evaluation	-	evaluate,cited,imported	0085-0091 0219
 word_problem_coverage	140	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
 word_problem_pairs	85	word-problem readers	live	component	plain	chat,evaluate,tests,imported	0085 0089 0219
+word_roles	56	report reading diagnosis	tool	evaluation	-	cited	0223
 write_batch	248	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179
 write_check	53	who said it and whose it is	rejected	component	-	chat,evaluate,tests,imported	0033-0079 0093
 write_module_shadow	174	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179
