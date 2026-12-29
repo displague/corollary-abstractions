@@ -6388,23 +6388,6 @@ corpus builds still dominate. No gate change. [Local approvals](adr/0188-qualifi
 now share three writers. Requalify the installed native library
 after rebuilding.
 
-### Ordinary session and HTTP (next milestone)
-
-[Word order and exact digits](adr/0189-ordered-evidence.md) now
-survive extraction in the shared library. Use those observations
-in one raw-turn session for ordinary chat and both HTTP endpoints.
-Keep the historical profiles. Prove selection and next-turn state
-on real clients under the [operating plan](OPERATING-PLAN.md).
-Include an actual unresolved conflict and its clarification.
-
-
-[First live result](adr/0190-live-session.md) reached Rust on all 162
-turns. All 80 fresh turns deferred. The verifier found no fallback
-victory. Protect the legacy capabilities while addressing adjective
-labels, intervening words, transaction rates and short follow-ups.
-The native adapters still require Python and a local qualification.
-
-
 ## Active live conversation work
 
 - **PARTIAL — reach both live paths with the same native decision.**
@@ -6611,59 +6594,16 @@ The native adapters still require Python and a local qualification.
 
 ## Reports refused although their items are known
 
-Filed 2026-12-24 from [ADR 0215](adr/0215-checked-totals.md). On 24
-fresh conversations 32 of 33 reports were refused. The installed
-readers named the item exactly for 13 of 15 amounts that state one,
-but gave every amount all of the places in the message. "Twenty-four"
-is also split into two amounts. "In all" has no accepted evidence.
+What was tried and shipped is in the [v0.30.0 notes](RELEASE-v0.30.0.md).
+Still open:
 
-**Partial, 2026-12-24.** [ADR 0216](adr/0216-claims-per-amount.md)
-gives each amount its own item and place and reads "twenty-four".
-On 30 new conversations 20 of 42 statements were kept and 4 of 37
-numbers answered, none wrong. An omitted "I", lists sharing a place,
-other question forms and categories are still refused.
-
-**Partial, 2026-12-24.** [ADR 0217](adr/0217-everyday-report-forms.md)
-adds those forms. A new author's set gives 4 of 33 numbers, none wrong,
-against 2 before. One unread word still discards every amount, which
-left no claims for 25 of 33 refused questions.
-
-**Measured, 2026-12-24.** [ADR 0218](adr/0218-keep-what-was-read.md)
-kept amounts beside unread words: 5 more right of 117, and one new
-wrong answer in the session tests. Not installed. In 31 of 87 refusals
-(first published as 45) the session holds the amounts when asked but
-cannot read the question.
-
-**Partial, 2026-12-24.** [ADR 0219](adr/0219-questions-by-elimination.md)
-answers some of those by elimination. A new author's set shows a larger
-loss: 17 of 32 unanswered numbers had been read and then dropped by a
-later turn that was not understood.
-
-**Measured, 2026-12-24.** [ADR 0220](adr/0220-remember-through-questions.md)
-kept amounts through unread questions: 0 more right of 152, and only 2
-if every unread question is ignored. Not installed. The questions
-themselves are what cannot be read. Three wrong answers it found, after
-"how many did I eat?", are fixed.
-
-**Audited, 2026-12-29.** [ADR 0221](adr/0221-experiment-audit.md) sorts
-all 586 experiment files. The session replaces four and none can be
-retired yet. py2many does not help. Search by meaning is the one untried
-family that could match a free question to one the session can answer.
-
-**Measured, 2026-12-29.** [ADR 0222](adr/0222-questions-by-meaning.md)
-tried it. It does no better than always taking the latest amount, and
-cannot tell "how many did I eat" from "how many do I have". Not
-installed or ported. 47 of 109 unanswered numbers are lost when the
-report is read, before any question.
-
-**Diagnosed, 2026-12-29.** [ADR 0223](adr/0223-why-reports-are-lost.md)
-sorts those 47 by cause. The most general is that each word gets its
-most common role whatever the sentence, so "I own 3 bikes" is not read.
-Even with every report readable, the authors' questions get 13 of 47.
-
-**Shipped in v0.30.0.** [ADR 0224](adr/0224-word-roles-in-the-session.md)
-reads each word's role from its sentence. It adds one right answer of 152,
-and number words one more.
+- 47 of 109 unanswered numbers are lost when the report is read, for
+  several separate reasons ([0223](adr/0223-why-reports-are-lost.md)).
+- One unread word discards every amount in a message. Keeping the rest
+  gained five answers and one wrong one, so it is not installed
+  ([0218](adr/0218-keep-what-was-read.md)).
+- Even with every report readable, the authors' questions get 13 of 47.
+- A conversation still ends at twelve messages.
 
 ### Parked at v0.30.0
 
