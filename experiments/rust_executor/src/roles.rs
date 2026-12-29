@@ -253,43 +253,4 @@ mod tests {
         );
         assert!(share(context) >= share(common) + 0.04);
     }
-
-    /// ADR 0228. Roles counted from one treebank or three, on text neither saw.
-    #[test]
-    #[ignore = "needs the added treebanks in data_sources/archives/ud"]
-    fn more_treebanks() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data_sources/archives/");
-        let open = |f: &str| fs::read_to_string(format!("{root}{f}")).unwrap();
-        let ewt = open("ewt/en_ewt-ud-train.conllu");
-        let all = [
-            &ewt[..],
-            &open("ud/en_atis-ud-train.conllu"),
-            &open("ud/en_eslspok-ud-train.conllu"),
-        ]
-        .join("\n");
-        for (name, text) in [("EWT alone", &ewt), ("all three", &all)] {
-            let roles = Roles::train(text);
-            for file in [
-                "ewt/en_ewt-ud-dev.conllu",
-                "ud/en_atis-ud-dev.conllu",
-                "ud/en_eslspok-ud-dev.conllu",
-                "ud/en_pud-ud-test.conllu",
-            ] {
-                let (mut n, mut hits) = (0, 0);
-                for s in sentences(&open(file)) {
-                    let words: Vec<_> = s.iter().map(|w| w.0.clone()).collect();
-                    for ((_, key), (best, _)) in s.iter().zip(roles.best(&words)) {
-                        if !matches!(key, Upos::Punct | Upos::Sym | Upos::X | Upos::Num) {
-                            n += 1;
-                            hits += usize::from(best == *key);
-                        }
-                    }
-                }
-                println!(
-                    "{name} {file} {hits}/{n} {:.2}%",
-                    100. * hits as f64 / n as f64
-                );
-            }
-        }
-    }
 }

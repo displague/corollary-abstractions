@@ -456,46 +456,4 @@ mod tests {
         println!("dev four score passes {:?}", start.elapsed());
         assert_eq!(rebuilt, WEIGHTS);
     }
-
-    /// ADR 0228. The same three seeds, fitted on one treebank or three.
-    #[test]
-    #[ignore = "needs the added treebanks in data_sources/archives/ud"]
-    fn more_treebanks() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data_sources/archives/");
-        let open = |f: &str| std::fs::read_to_string(format!("{root}{f}")).unwrap();
-        let ewt = open("ewt/en_ewt-ud-train.conllu");
-        let all = [
-            &ewt[..],
-            &open("ud/en_atis-ud-train.conllu"),
-            &open("ud/en_eslspok-ud-train.conllu"),
-        ]
-        .join("\n");
-        for (name, text) in [("EWT alone", &ewt), ("all three", &all)] {
-            let reader = crate::scope_cues::Cues::train(text).arcs;
-            let data = examples(&reader, text);
-            let fitted = [17, 43, 89].map(|seed| fit(&data, seed));
-            for file in [
-                "ewt/en_ewt-ud-dev.conllu",
-                "ud/en_atis-ud-dev.conllu",
-                "ud/en_eslspok-ud-dev.conllu",
-                "ud/en_pud-ud-test.conllu",
-            ] {
-                let held = examples(&reader, &open(file));
-                for (seed, w) in [17, 43, 89].iter().zip(&fitted) {
-                    evaluate(&held, &format!("{name} {file} seed {seed}"), |ex| {
-                        predict(w, &ex.x) > 0
-                    });
-                }
-                evaluate(&held, &format!("{name} {file} unanimous"), |ex| {
-                    fitted.iter().all(|w| predict(w, &ex.x) > 0)
-                });
-            }
-            if let Some(out) =
-                std::env::var_os("COROLLARY_ARCS_OUT").filter(|_| name == "all three")
-            {
-                let text = format!("const WEIGHTS: [[i16; SIZE]; 3] = {fitted:?};\n");
-                std::fs::write(out, text).unwrap();
-            }
-        }
-    }
 }
