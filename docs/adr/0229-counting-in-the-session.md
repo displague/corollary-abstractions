@@ -1,38 +1,46 @@
 # 0229. Counting a category, in the Rust session
 
-Status: registered 2026-12-29, before code.
+Status: registered 2026-12-29. The first plan was dropped before code.
 
 ## Why
 
 v0.29's research setup answered 173 of 250 public counting questions, with
-16 wrong. Ordinary chat and both APIs answer none, then and now. This is
-the largest skill we had and never delivered.
+16 wrong. Ordinary chat and both APIs answer none, then and now.
 
-It is also the kind of part we said we wanted: three small networks that
-mark the amounts, the things and the category asked for. They were trained
-only on generated sentences with invented nouns, so they know no facts.
-What is a vegetable comes from Open English WordNet.
+## The first plan, dropped
 
-## What will be built
+The plan was to connect that setup's three small networks, which already
+run in Rust. Two of three agreeing gets 183 right and 2 wrong on the public
+questions. But a new author's 40 conversations (`experiments/counting_a.json`)
+get **no answer at all**, and neither do our own 28 older sentences. The
+public questions all say "I have a flute, a piano, ... How many musical
+instruments do I have?" The networks learned that pattern. Connecting them
+would raise a score and help nobody.
 
-`counting.rs` runs the three networks, already ported to Rust and never
-connected. It answers only if all three agree on every word, every noun is
-in the dictionary, and every other reader declined. The answer names what
-was counted and what was left out, so a wrong category can be seen.
+The shared session today gets 3 of that author's numbers right, none wrong.
 
-The dictionary's nouns and their broader kinds become a second local file,
-made from the same pinned archive.
+## The plan now
+
+`counting.rs` keeps one list per chat: amounts and the things they count,
+in any message. A question names a kind. Open English WordNet decides which
+things belong. The answer names what was counted and what was left out.
+Things lost, given away, bought or corrected change the list. A change it
+cannot place, or a vague amount of the kind asked about, stops the answer.
+
+The reading is written by hand. The dictionary's nouns and their broader
+kinds become a second local file, made from the same pinned archive.
 
 ## Predictions
 
-1. On the 250 public questions, the session gets the same 173 right and 16
-   wrong, within two.
-2. The session gate loses nothing and gains no wrong answer.
-3. On a new author's messages, at least 40% of the counts are right and at
-   most one in ten answers is wrong.
-4. Counts spread over several messages mostly fail. The networks read one
-   message.
+1. On the opened set, at least 24 of the 40 numbers are right, none wrong.
+2. The session gate loses nothing and gains no wrong answer. SVAMP gains
+   no wrong answer.
+3. On a new author's messages after the freeze, at least 40% of the numbers
+   are right.
+4. That author finds a wrong answer, most likely a wrong category.
+5. The public test, never used while building, gets at least 100 right.
 
 ## Rule for installing
 
-Install if predictions 2 and 3 hold. SVAMP must gain no wrong answer.
+Prediction 2 holds, prediction 3 holds, and at most one answer in ten is
+wrong on the new author's set.
