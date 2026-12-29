@@ -1,0 +1,64 @@
+{
+ "session": {
+  "AIME": {
+   "right": 0,
+   "wrong": 0,
+   "none": 60
+  },
+  "SVAMP": {
+   "right": 5,
+   "wrong": 0,
+   "none": 995
+  },
+  "object_counting": {
+   "right": 0,
+   "wrong": 0,
+   "none": 250
+  },
+  "multistep_arithmetic_two": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  },
+  "boolean_expressions": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  }
+ },
+ "plain chat": {
+  "AIME": {
+   "right": 0,
+   "wrong": 3,
+   "none": 57
+  },
+  "SVAMP": {
+   "right": 21,
+   "wrong": 81,
+   "none": 898
+  },
+  "object_counting": {
+   "right": 0,
+   "wrong": 0,
+   "none": 250
+  },
+  "multistep_arithmetic_two": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  },
+  "boolean_expressions": {
+   "right": 250,
+   "wrong": 0,
+   "none": 0
+  }
+ },
+ "qwen2.5-1.5b": {
+  "AIME": {
+   "right": 0,
+   "wrong": 50,
+   "none": 10,
+   "new_tokens": 2048
+  }
+ }
+}

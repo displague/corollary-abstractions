@@ -51,11 +51,17 @@ wrong answer found that way is repaired, and another new author checks it.
 **Installed.** Two new authors wrote 40 conversations each. Each was given
 only the brief, never the reader or its results.
 
-| Set | Numbers | Python, right | Rust, right | Rust, wrong |
-| --- | ---: | ---: | ---: | ---: |
-| `rates_a`, opened while building | 69 | 0 | 58 | 0 |
-| `rates_b`, new author, frozen reader | 93 | 0 | 52 | 4 |
-| `rates_c`, new author, after repair | 97 | not run | 56 | 0 |
+| Set | Numbers | Python, right | Python, wrong | Rust, right | Rust, wrong |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `rates_a`, opened while building | 69 | 3 | 4 | 58 | 0 |
+| `rates_b`, new author, frozen reader | 93 | 6 | 6 | 52 | 4 |
+| `rates_c`, new author, after repair | 97 | 3 | 9 | 56 | 0 |
+
+**Correction.** This record first said Python answered none of them. The
+scorer did not know the wording "I get 120 glasses from 15 × 8", so it
+missed 12 right answers and 19 wrong ones. Those come from the older
+word-problem reader, not from the rates reader. The Rust numbers did not
+change: its replies never use that wording.
 
 - **1 held.** 59 of 69 at the freeze. Repairs later cost one.
 - **2 held.** No unclear message got a number in any of the three sets.

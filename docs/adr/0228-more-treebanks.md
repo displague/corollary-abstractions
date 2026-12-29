@@ -78,7 +78,7 @@ More text makes the tables better at the kind of text that was added and
 slightly worse at everything else. These tables are not what stops the
 session from answering. A reader for the missing kind of sentence is, as
 [0227](0227-rates-in-the-session.md) shows: it took one set of questions
-from none right to more than half.
+from 3 right of 69 to 58.
 
 The two measuring tests are in commit `8ce39e3`. They were removed after
 this record because nothing in the session uses them.

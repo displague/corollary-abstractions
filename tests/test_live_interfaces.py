@@ -33,6 +33,13 @@ HISTORIES = {
         ("Oops, it has 7 lemons.", None),
         ("How many are on the desk?", None),
     ],
+    "a rate, a change and undo": [
+        ("I can wash 14 windows an hour.", None),
+        ("How many in 3 hours?", "that's 42 windows"),
+        ("What if I do 20 an hour?", "that's 60 windows"),
+        ("Go back to the first speed.", "that's 42 windows"),
+        ("My brother is a bit faster, maybe.", None),
+    ],
     "calculation": [("17 * (4 + 3) - 20", "99")],
 }
 
