@@ -11,6 +11,8 @@ pub use crate::distributed::{
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
+pub use crate::rates::Rates;
+use crate::rates::Said;
 pub use crate::scaling::Scaling;
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
@@ -305,6 +307,7 @@ pub struct Reply {
     pub unbound: Option<Unbound>,
     pub expression: Option<Standalone>,
     pub scaling: Option<Scaling>,
+    pub rates: Option<Rates>,
 }
 
 impl Reply {
@@ -330,6 +333,7 @@ impl Reply {
             unbound: None,
             expression: None,
             scaling: None,
+            rates: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -506,6 +510,10 @@ impl Reply {
                     r#","scaling":{}"#,
                     x.evidence_json()
                 ))
+                + &self.rates.as_ref().map_or_else(String::new, |x| format!(
+                    r#","rates":{}"#,
+                    x.evidence_json()
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -618,6 +626,7 @@ pub struct Session<'a> {
     focus: Option<(Scene, Option<Span>)>,
     expression: Option<Standalone>,
     scaling: Option<Scaling>,
+    rates: Option<Rates>,
 }
 
 impl<'a> Session<'a> {
@@ -641,6 +650,7 @@ impl<'a> Session<'a> {
             focus: None,
             expression: None,
             scaling: None,
+            rates: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -701,6 +711,15 @@ impl<'a> Session<'a> {
             let mut reply = Reply::new(Kind::Answer, text);
             self.scaling = Some(proof.clone());
             reply.scaling = Some(proof);
+            return Ok(self.finish(reply));
+        }
+        // "Why?" after a rate explains it before anything else is read.
+        if crate::standalone::asks_why(&command)
+            && let Some(plan) = &self.rates
+            && let Some(why) = plan.explanation()
+        {
+            let mut reply = Reply::new(Kind::Answer, why.to_owned());
+            reply.rates = Some(plan.clone());
             return Ok(self.finish(reply));
         }
         let prior = self.focus.take();
@@ -789,6 +808,29 @@ impl<'a> Session<'a> {
             reply = result;
             reply.observations = observations;
         }
+        // Every message is read, so that a change made before a question
+        // counts. Reply only where the established readers declined.
+        let (rates, said) = Rates::step(self.rates.take(), raw);
+        self.rates = rates;
+        if matches!(reply.kind, Kind::Defer | Kind::Observe)
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && let Some(said) = said
+        {
+            let (kind, text) = match said {
+                Said::Answer(x) => (Kind::Answer, x),
+                Said::Clarify(x) => (Kind::Clarify, x),
+                Said::Noted(x) => (Kind::Observe, x),
+            };
+            if kind != Kind::Observe || reply.kind == Kind::Defer {
+                let (observations, tally) = (reply.observations.take(), reply.tally.take());
+                reply = Reply::new(kind, text);
+                reply.observations = observations;
+                reply.tally = tally;
+                reply.rates = self.rates.clone();
+            }
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -872,6 +914,9 @@ impl<'a> Session<'a> {
             state.push_str(&format!("{x:?}"));
         }
         if let Some(x) = &self.scaling {
+            state.push_str(&format!("{x:?}"));
+        }
+        if let Some(x) = &self.rates {
             state.push_str(&format!("{x:?}"));
         }
         self.context.fingerprint(&mut state);

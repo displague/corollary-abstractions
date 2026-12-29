@@ -21,6 +21,7 @@ mod lesson_reasoning;
 mod local_claims;
 mod object_arc;
 mod predicates;
+mod rates;
 mod relation_inputs;
 mod reports;
 mod request_head;
