@@ -5,9 +5,10 @@
     python tests/check.py test_tally       some modules, here
 
 A pass is reused only while every repository file that part opened is
-unchanged. A part that starts another program, loads a library or lists
-a directory reads more than this can see, so it depends on the whole tree.
-Adding or deleting any tracked file drops every reuse. Failures run first.
+unchanged. A part that starts another program or loads a library from here
+reads more than this can see, so it depends on the whole tree. Adding or
+deleting any tracked file drops every reuse, because a test can list a folder
+or ask whether a file exists. Failures run first.
 
 Two things make this fast. Slow modules run as separate parts. And
 `match_signatures.shape_resort`, a pure function that takes 50 s over the
@@ -39,7 +40,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SPLIT_SECONDS = 45
 WHOLE = {"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn",
          "_winapi.CreateProcess", "os.startfile", "ctypes.dlopen"}
-LISTS = {"os.listdir", "os.scandir"}
 # Every test here pays for its own copy of the corpus, so each runs alone.
 BY_TEST = {"test_write_stage"}
 
@@ -142,9 +142,10 @@ def worker(names, memo, out):
             name = note(args[0])
             if name:
                 seen.add(name)
-        elif event in LISTS:
-            if note(args[0] if args and args[0] is not None else "."):
-                whole.add("lists a directory")
+        elif event == "ctypes.dlopen":
+            # Libraries outside this folder are not part of the change.
+            if args and args[0] and (note(args[0]) or not os.path.isabs(os.fspath(args[0]))):
+                whole.add(event)
         elif event in WHOLE:
             whole.add(event)
 
@@ -320,6 +321,10 @@ def main():
             (logs / f"{unit}.crash.log").write_text(done.stdout + done.stderr, encoding="utf-8")
             print(f"CRASHED {unit}, exit {done.returncode}. It runs again alone at the end.", flush=True)
             return
+        loose = [n for n in got["files"] if n not in files and not n.startswith((".git/", "data_sources/archives/"))
+                 and "__pycache__" not in n and (root / n).is_file()]
+        if loose:  # neither committed nor a pinned archive
+            got["whole"] = [*got["whole"], f"opens {loose[0]}"]
         got |= {"ok": ok, "exit": done.returncode, "seconds": round(time.perf_counter() - start, 1), "tree": whole_key,
                 "names": names_key, "python": sys.version,
                 "files": {name: files[name] for name in got["files"] if name in files}}
