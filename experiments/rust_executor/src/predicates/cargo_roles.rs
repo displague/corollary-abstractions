@@ -121,10 +121,6 @@ impl CargoRoles {
             .any(|m| m.get(lemma).is_some_and(|s| s.contains(&sense)))
     }
 
-    pub(crate) fn classified(&self, lemma: &str) -> bool {
-        self.kinds.contains_key(lemma) || self.artifacts.contains_key(lemma)
-    }
-
     /// Is some sense of the member strictly below some sense of the kind?
     pub(crate) fn kind(&self, member: &str, kind: &str) -> bool {
         let senses = |lemma: &str| -> BTreeSet<u32> {

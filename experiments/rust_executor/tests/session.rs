@@ -4135,6 +4135,53 @@ fn each_amount_keeps_its_own_item_place_and_action() {
 
 #[test]
 #[ignore = "requires the pinned EWT archive"]
+fn a_total_of_a_kind_says_what_it_did_not_count() {
+    let (r, lex) = resources();
+    let ask = |lines: &[&str]| {
+        let mut s = Session::new(&r, &lex);
+        let mut last = None;
+        for line in lines {
+            last = Some(s.reply(line).unwrap());
+        }
+        last.filter(|a| a.kind == Kind::Answer).map(|a| a.text)
+    };
+    for (told, question, wanted, unwanted) in [
+        // The dictionary has no link from tulip to flower.
+        (
+            "I have 12 roses, 7 tulips and 5 daisies.",
+            "How many flowers do I have?",
+            &["24 flowers", "7 tulips"][..],
+            "left out",
+        ),
+        (
+            "I have 4 oaks, 3 maples and 2 chairs.",
+            "How many trees do I have?",
+            &["7 trees", "I left out 2 chairs."],
+            "not sure",
+        ),
+        // Nobody knows what a snork is, so the reply gives both numbers.
+        (
+            "We keep 3 dogs, 2 cats and 4 snorks.",
+            "How many animals do we have?",
+            &["5 animals", "not sure about the 4 snorks", "it's 9"],
+            "left out",
+        ),
+        // A question about one listed thing is not about a kind.
+        (
+            "I have 6 pens and 4 pencils.",
+            "How many pens do I have?",
+            &["6 pens"],
+            "pencils",
+        ),
+    ] {
+        let text = ask(&[told, question]).unwrap_or_else(|| panic!("{told}"));
+        assert!(wanted.iter().all(|w| text.contains(w)), "{told} {text}");
+        assert!(!text.contains(unwanted), "{told} {text}");
+    }
+}
+
+#[test]
+#[ignore = "requires the pinned EWT archive"]
 fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
     let (r, lex) = resources();
     let ask = |lines: &[&str]| {
@@ -4211,10 +4258,6 @@ fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
         &[
             "There are 9 women and 4 teachers in the room.",
             "How many people in total?",
-        ],
-        &[
-            "We keep 3 dogs and 4 snorks.",
-            "How many animals do we have?",
         ],
         &[bought, "Any plums?"],
         &[bought, "Limes left?"],

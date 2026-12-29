@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT/"experiments/rust_executor/target/release"/("ordinary.exe" if sys.platform == "win32" else "ordinary")
 RECORD = ROOT/"experiments/session_gate.json"
 SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "roles_blind", "omitted_blind",
-        "elimination_traps", "recall_traps", "unread_traps")
+        "elimination_traps", "recall_traps", "unread_traps", "kind_traps")
 SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
            "natural_f", "natural_g")
 # Two people receive something and a third only looks on (ADR 0226).

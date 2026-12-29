@@ -16,6 +16,7 @@ mod distributed;
 mod grammar;
 mod grounding;
 mod joint;
+mod kind_judge;
 mod language;
 mod lesson_reasoning;
 mod local_claims;

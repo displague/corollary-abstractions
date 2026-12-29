@@ -52,3 +52,24 @@ Install the judge if the last two hold. If not, install only the second
 change, which needs no judge: name what was left out.
 
 In the session gate, no lost right answer and no new wrong one.
+
+## Results
+
+The hidden list, opened once (`experiments/kinds_blind.json`):
+
+| | True links found | False links called true |
+|---|---|---|
+| Dictionary alone | 66 of 96 | 3 of 96 |
+| Dictionary with the judge | 87 of 96 | 3 of 96 |
+
+The judge added 21 true links and no false one. My first prediction missed:
+the dictionary alone found 69%, not 45 to 65%.
+
+Most of these pairs also occur in the ten authors' lists, because authors pick
+the same everyday words. On the 51 pairs that do not, the dictionary found 11
+of 19 and the judge 14 of 19, a gain of 16 points. One of 32 false links was
+called true, by the dictionary. Both conditions hold, so the judge is installed.
+
+"12 roses, 7 tulips and 5 daisies" now totals 24. With 4 snorks among the
+animals, the reply gives both numbers and asks. The session gate lost nothing
+and gained no wrong answer. Seven new rows keep this behaviour.

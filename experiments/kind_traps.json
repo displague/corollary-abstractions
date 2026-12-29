@@ -1,0 +1,9 @@
+{"kinds": [
+ ["tulips are flowers", ["I have 12 roses, 7 tulips and 5 daisies.", "How many flowers do I have?"], [null, 24], "x"],
+ ["chairs are not", ["I have 4 oaks, 3 maples and 2 chairs.", "How many trees do I have?"], [null, 7], "x"],
+ ["carrots are no fruit", ["I have 5 apples and 3 carrots.", "How many fruits do I have?"], [null, 5], "x"],
+ ["one member", ["I have 2 dogs.", "How many animals do I have?"], [null, 2], "x"],
+ ["a listed thing", ["I have 6 pens and 4 pencils.", "How many pens do I have?"], [null, 6], "x"],
+ ["pencils and erasers", ["I bought 3 envelopes, 4 erasers and 2 lamps.", "How many pieces of stationery did I buy?"], [null, 7], "x"],
+ ["a spider is no insect", ["We saw 4 beetles, 2 spiders and 3 ants.", "How many insects did we see?"], [null, 7], "x"]
+]}

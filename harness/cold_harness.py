@@ -47,6 +47,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import hashlib
 import json
@@ -1704,8 +1705,6 @@ def run_scramble(
     started = time.time()
     outcomes = []
     overran = False
-    path = bundle_root / "scramble"
-
     # What the invocation step can and cannot discriminate here, measured
     # before the arm runs rather than explained after it.
     rows = [row for row in receipts["rows"] if "checker_receipt" in row]
@@ -1717,26 +1716,36 @@ def run_scramble(
         for row in rows
     }
 
-    for index in range(bundles):
+    # Each bundle has its own folder and its own answer file, so they run side
+    # by side. Outcomes stay in bundle order. No bundle starts past the budget.
+    def one(index: int) -> dict | None:
+        if time.time() - started > B6_BUDGET_SECONDS:
+            return None
+        path = bundle_root / f"scramble-{index:03d}"
         scrambled, meta = scramble(receipts, scramble_rule["seed"] + index)
         build_bundle(path, scrambled, rule, census)
-        out = evidence / "scramble_last.json"
-        result = runner.recheck(path, real_argv, out)
-        report = result["report"]
-        outcomes.append(
-            {
-                "bundle": index,
-                "seed": meta["seed"],
-                "identity_redraws": meta["identity_redraws"],
-                "outcome": report.get("outcome"),
-                "rows_ok": report.get("rows_ok"),
-                "checker_invocations": report.get("checker_invocations"),
-                "elapsed_seconds": report.get("elapsed_seconds"),
-            }
-        )
-        if time.time() - started > B6_BUDGET_SECONDS:
-            overran = True
-            break
+        out = path / "scramble_answer.json"
+        report = runner.recheck(path, real_argv, out)["report"]
+        row = {
+            "bundle": index,
+            "seed": meta["seed"],
+            "identity_redraws": meta["identity_redraws"],
+            "outcome": report.get("outcome"),
+            "rows_ok": report.get("rows_ok"),
+            "checker_invocations": report.get("checker_invocations"),
+            "elapsed_seconds": report.get("elapsed_seconds"),
+        }
+        if index == bundles - 1 and out.is_file():
+            shutil.copyfile(out, evidence / "scramble_last.json")
+        shutil.rmtree(path, ignore_errors=True)
+        return row
+
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+        for row in pool.map(one, range(bundles)):
+            if row is None:
+                overran = True
+            else:
+                outcomes.append(row)
 
     elapsed = time.time() - started
     passed = sum(1 for row in outcomes if row["outcome"] == "PASS")

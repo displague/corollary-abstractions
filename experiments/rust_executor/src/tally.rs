@@ -3,6 +3,7 @@
 //! or verb from the claim before it, never a description. Questions must
 //! be used up word by word, and every word must fit the same claim.
 //! Consulted only where the established readers decline.
+use crate::kind_judge::Belongs;
 use crate::{
     adjudication::{self, Binding, Branch, Hypothesis, Revision, Specialist},
     arguments::Role,
@@ -1374,7 +1375,7 @@ impl Reader<'_> {
                 || c.of
                     .as_ref()
                     .is_some_and(|of| q.clipped && self.same_item(&of.key, h))
-                || q.total.is_some() && self.kind(&c.head_key, &h.key)
+                || q.total.is_some() && self.belongs(&c.head_key, &h.key) == Belongs::Yes
         })
     }
 
@@ -1423,18 +1424,22 @@ impl Reader<'_> {
         out
     }
 
-    fn classified(&self, word: &str) -> bool {
-        self.roots(word)
-            .iter()
-            .any(|w| self.lex.roles.classified(w))
-    }
-
     /// Hens are birds. People are never compared.
     fn kind(&self, member: &str, kind: &str) -> bool {
         let kinds = self.roots(kind);
         self.roots(member)
             .iter()
             .any(|m| kinds.iter().any(|k| self.lex.roles.kind(m, k)))
+    }
+
+    /// The dictionary's yes stands. The judge fills in what it leaves out.
+    fn belongs(&self, member: &str, kind: &str) -> Belongs {
+        if self.kind(member, kind) {
+            return Belongs::Yes;
+        }
+        self.lex
+            .judge
+            .belongs(&self.roots(member), &self.roots(kind))
     }
 
     /// Do two descriptions name different groups? They must differ in the
@@ -1467,6 +1472,13 @@ impl Reader<'_> {
             || differ(&x, &y)
             || places[0] == places[1] && x == y && differ(&m, &n)
     }
+}
+
+/// What a total of a kind does not count.
+#[derive(Default)]
+struct Rest {
+    unsure: Vec<usize>,
+    left: Vec<usize>,
 }
 
 impl Tally {
@@ -1527,7 +1539,7 @@ impl Tally {
             let members = self
                 .claims
                 .iter()
-                .filter(|c| reader.kind(&c.head_key, &h.key))
+                .filter(|c| reader.belongs(&c.head_key, &h.key) == Belongs::Yes)
                 .count();
             let exact = self.claims.iter().any(|c| named(&q, c));
             // Priya's cookies are not my brownies, though brownies are cookies.
@@ -1539,7 +1551,7 @@ impl Tally {
             {
                 return None;
             }
-            if members > 1 && !exact && q.total.is_none() {
+            if members > 0 && !exact && q.total.is_none() {
                 q.total = Some(h.span);
             }
         }
@@ -1708,24 +1720,34 @@ impl Tally {
         if self.unread || !q.details.is_empty() {
             return None;
         }
-        let of_kind = |c: &Claim| {
+        let named = |c: &Claim| {
             q.head
                 .as_ref()
-                .is_some_and(|h| reader.kind(&c.head_key, &h.key))
+                .is_none_or(|h| reader.same_item(&c.head_key, h))
         };
-        let by_kind = self.claims.iter().any(of_kind);
-        // An unknown item may or may not belong to the category.
-        if by_kind && !self.claims.iter().all(|c| reader.classified(&c.head_key)) {
-            return None;
+        let place = |c: &Claim| match &q.head {
+            Some(h) => reader.belongs(&c.head_key, &h.key),
+            None => Belongs::No,
+        };
+        // A question that names a reported item is about that item. Only the
+        // dictionary can make it a kind.
+        let by_kind = if self.claims.iter().any(named) {
+            let h = q.head.as_ref();
+            h.is_some_and(|h| self.claims.iter().any(|c| reader.kind(&c.head_key, &h.key)))
+        } else {
+            self.claims.iter().any(|c| place(c) == Belongs::Yes)
+        };
+        let mut about = vec![];
+        let mut rest = Rest::default();
+        for (i, c) in self.claims.iter().enumerate() {
+            match place(c) {
+                _ if named(c) => about.push(i),
+                Belongs::Yes if by_kind => about.push(i),
+                _ if !by_kind || !reader.fits_rest(c, q, false) => {}
+                Belongs::Unsure => rest.unsure.push(i),
+                _ => rest.left.push(i),
+            }
         }
-        let about: Vec<usize> = (0..self.claims.len())
-            .filter(|&i| {
-                of_kind(&self.claims[i])
-                    || q.head
-                        .as_ref()
-                        .is_none_or(|h| reader.same_item(&self.claims[i].head_key, h))
-            })
-            .collect();
         if !about
             .iter()
             .all(|&i| reader.fits(&self.claims[i], q, false))
@@ -1734,7 +1756,7 @@ impl Tally {
         }
         let open = matches!(q.ask, Ask::Open);
         let label = q.head.as_ref().filter(|_| by_kind).map(|h| h.span);
-        self.sum_as(reader, about, by_kind, open, label, turns)
+        self.sum_as(reader, about, by_kind, open, label, &rest, turns)
     }
 
     fn sum(
@@ -1747,7 +1769,7 @@ impl Tally {
         if self.unread {
             return None;
         }
-        self.sum_as(reader, about, by_kind, true, None, turns)
+        self.sum_as(reader, about, by_kind, true, None, &Rest::default(), turns)
     }
 
     fn sum_as(
@@ -1757,6 +1779,7 @@ impl Tally {
         by_kind: bool,
         open: bool,
         label: Option<Span>,
+        rest: &Rest,
         turns: &[&str],
     ) -> Option<Reply> {
         let first = &self.claims[*about.first()?];
@@ -1802,7 +1825,7 @@ impl Tally {
             }
             value = value.checked_add(c.value)?;
         }
-        if about.len() < 2 {
+        if about.len() < 2 && !(by_kind && label.is_some()) {
             return None;
         }
         let list = |v: Vec<String>| {
@@ -1813,39 +1836,73 @@ impl Tally {
                 format!("{} and {last}", rest.join(", "))
             })
         };
+        let listed = |v: &[usize]| {
+            list(
+                v.iter()
+                    .map(|&i| {
+                        let c = &self.claims[i];
+                        Some(format!("{} {}", c.value, c.head.text(turns)?))
+                    })
+                    .collect::<Option<_>>()?,
+            )
+        };
+        let mut notes = String::new();
+        if !rest.unsure.is_empty() {
+            let more = rest
+                .unsure
+                .iter()
+                .try_fold(value, |n, &i| n.checked_add(self.claims[i].value))?;
+            notes += &format!(
+                " I'm not sure about the {}. With them it's {more}. Should they count?",
+                listed(&rest.unsure)?
+            );
+        }
+        if !rest.left.is_empty() {
+            notes += &format!(" I left out {}.", listed(&rest.left)?);
+        }
         let mut used: Vec<_> = about
             .iter()
             .map(|&i| self.claims[i].amount.turn + 1)
             .collect();
         used.dedup();
+        let turn = format!(
+            "turn{} {}",
+            if used.len() > 1 { "s" } else { "" },
+            list(used.iter().map(ToString::to_string).collect())?
+        );
         let reply = Reply::new(
             Kind::Answer,
-            format!(
-                "If those groups are separate, that comes to {value} {}. I added {} from turn{} {}.",
-                match label {
-                    Some(h) => h.text(turns)?.to_string(),
-                    None => {
-                        let mut heads: Vec<String> = vec![];
-                        for &i in &about {
-                            let h = self.claims[i].head.text(turns)?.to_string();
-                            if !about.iter().any(|&j| {
-                                j < i && self.claims[j].head_key == self.claims[i].head_key
-                            }) {
-                                heads.push(h);
-                            }
+            match label {
+                // Name what was counted. The person may not agree.
+                Some(h) if about.len() == 1 => format!(
+                    "From your report, that's {value} {}. I counted {} from {turn}.{notes}",
+                    h.text(turns)?,
+                    listed(&about)?
+                ),
+                Some(h) => format!(
+                    "If those groups are separate, that comes to {value} {}. I added {} from {turn}.{notes}",
+                    h.text(turns)?,
+                    listed(&about)?
+                ),
+                None => {
+                    let mut heads: Vec<String> = vec![];
+                    for &i in &about {
+                        let c = &self.claims[i];
+                        if !about
+                            .iter()
+                            .any(|&j| j < i && self.claims[j].head_key == c.head_key)
+                        {
+                            heads.push(c.head.text(turns)?.to_string());
                         }
-                        list(heads)?
                     }
-                },
-                list(
-                    about
-                        .iter()
-                        .map(|&i| self.claims[i].value.to_string())
-                        .collect()
-                )?,
-                if used.len() > 1 { "s" } else { "" },
-                list(used.iter().map(ToString::to_string).collect())?
-            ),
+                    let amounts = about.iter().map(|&i| self.claims[i].value.to_string());
+                    format!(
+                        "If those groups are separate, that comes to {value} {}. I added {} from {turn}.",
+                        list(heads)?,
+                        list(amounts.collect())?
+                    )
+                }
+            },
         );
         self.checked = about.len();
         self.selected = about;

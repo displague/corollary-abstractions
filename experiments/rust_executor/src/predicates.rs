@@ -161,6 +161,7 @@ pub struct Predicates {
     pub(crate) forms: forms::Forms,
     pub(crate) pair_check: PairCheck,
     pub(crate) roles: cargo_roles::CargoRoles,
+    pub(crate) judge: crate::kind_judge::Judge,
     pub(crate) policy: Policy,
     pub(crate) numbers: crate::cardinals::Lexicon,
     nominal: BTreeMap<String, Vec<&'static str>>,
@@ -304,6 +305,7 @@ impl Predicates {
         numbers.index_aliases(&raw);
         Ok(Self {
             roles,
+            judge: crate::kind_judge::Judge::load(),
             forms,
             policy: Policy::Joint,
             pair_check: PairCheck::Required,
