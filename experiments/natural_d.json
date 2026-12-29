@@ -1,0 +1,309 @@
+[
+ {
+  "question": "If I pack three times as much mass into a box with the same volume, how does the density change?",
+  "output": "density",
+  "changes": {
+   "mass": "3"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "My jog tomorrow covers the same route, but I want to finish in 80% of the time. What does that do to my speed?",
+  "output": "speed",
+  "changes": {
+   "time": "4/5"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "We're topping up the beaker so the volume goes up 50%, no extra solute added; what happens to the molarity?",
+  "output": "molarity",
+  "changes": {
+   "volume": "3/2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "What becomes of the force if the mass is halved and the acceleration is quadrupled?",
+  "output": "force",
+  "changes": {
+   "mass": "1/2",
+   "acceleration": "4"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Say the resistance drops by 25% while I keep the current exactly where it is, where does the voltage end up?",
+  "output": "voltage",
+  "changes": {
+   "resistance": "3/4"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Ordering a pizza with double the radius, how much more area am I getting?",
+  "output": "circle area",
+  "changes": {
+   "radius": "2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "How does the circumference of my round garden bed change if I shrink its radius to 40% of what it is now?",
+  "output": "circumference",
+  "changes": {
+   "radius": "2/5"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Curious: blow up a balloon until its radius is triple, assuming it stays a sphere, what's the effect on its volume?",
+  "output": "sphere volume",
+  "changes": {
+   "radius": "3"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Surface area of a ball, radius cut down by half, what happens to it?",
+  "output": "sphere surface area",
+  "changes": {
+   "radius": "1/2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "The new patio will be 20% longer and 10% narrower than the old plan, so how does its area compare?",
+  "output": "rectangle area",
+  "changes": {
+   "length": "6/5",
+   "width": "9/10"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "For a triangular sail, what happens to the area if the base stays put and the height goes up by two thirds?",
+  "output": "triangle area",
+  "changes": {
+   "height": "5/3"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Two asteroids drift until they're five times farther apart, masses unchanged. What happens to the gravity between them?",
+  "output": "gravitational force",
+  "changes": {
+   "distance": "5"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Could you tell me how the electric force shifts when both charges double and the separation also doubles?",
+  "output": "electric force",
+  "changes": {
+   "first charge": "2",
+   "second charge": "2",
+   "distance": "2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "A truck is going 30% faster than before with the same load, so by what factor has its kinetic energy grown?",
+  "output": "kinetic energy",
+  "changes": {
+   "speed": "13/10"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "I diluted my dye to a quarter of its original molarity and used a cuvette with twice the path length, what will the absorbance do?",
+  "output": "absorbance",
+  "changes": {
+   "molarity": "1/4",
+   "path length": "2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Volume down by 60%, mass the same: what's the density now relative to before?",
+  "output": "density",
+  "changes": {
+   "volume": "2/5"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "hey quick one, if i drive twice the distance in three times the time how's my average speed change?",
+  "output": "speed",
+  "changes": {
+   "distance": "2",
+   "time": "3"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Suppose the first planet's mass is tripled and the second's is reduced to a third while the distance is halved; what happens to the gravitational pull?",
+  "output": "gravitational force",
+  "changes": {
+   "first mass": "3",
+   "second mass": "1/3",
+   "distance": "1/2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "With moles up by 150% and the volume of solution doubled, where does that leave the molarity?",
+  "output": "molarity",
+  "changes": {
+   "moles": "5/2",
+   "volume": "2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "What happens to kinetic energy when the mass is cut by 10% and the speed is doubled?",
+  "output": "kinetic energy",
+  "changes": {
+   "mass": "9/10",
+   "speed": "2"
+  },
+  "kind": "plain"
+ },
+ {
+  "question": "Double the radius of the circle, no wait, make that triple it, so what happens to the area?",
+  "output": "circle area",
+  "changes": {
+   "radius": "3"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "I was going to halve both the length and width of the rug, but I've decided to leave the width alone, so what's the area change now?",
+  "output": "rectangle area",
+  "changes": {
+   "length": "1/2"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "Either way the mass doubles; I thought about tripling the volume but settled on quadrupling it, so what happens to density?",
+  "output": "density",
+  "changes": {
+   "mass": "2",
+   "volume": "4"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "Forget what I said about raising the current by 50%, instead just drop the resistance to half. How does the voltage change?",
+  "output": "voltage",
+  "changes": {
+   "resistance": "1/2"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "Between going 25% faster and going 50% faster I've picked the second, same mass, so what does my kinetic energy do?",
+  "output": "kinetic energy",
+  "changes": {
+   "speed": "3/2"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "Cut the distance to a third, and actually scratch the bit about doubling the first charge, leave the charges as they are; what's the new electric force?",
+  "output": "electric force",
+  "changes": {
+   "distance": "1/3"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "Make the path length 4 times longer, sorry, I meant 4 times shorter, what happens to absorbance?",
+  "output": "absorbance",
+  "changes": {
+   "path length": "1/4"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "I'd planned to add 20% more moles but that's cancelled; only the volume goes up, by 25%, so what's the molarity?",
+  "output": "molarity",
+  "changes": {
+   "volume": "5/4"
+  },
+  "kind": "scope"
+ },
+ {
+  "question": "If I make the box a fair bit bigger but keep the mass, how much does the density drop?",
+  "output": "density",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "What happens to the force if the mass either doubles or triples, I haven't decided which?",
+  "output": "force",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "The distance doubles and the time changes too, though I don't know by how much, so what's the speed?",
+  "output": "speed",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "Keep the radius exactly the same but also double it, what's the sphere's volume then?",
+  "output": "sphere volume",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "If 30% of my classmates think the triangle's too small, what happens to its area?",
+  "output": "triangle area",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "What does painting the ball red do to its surface area if I don't know whether the coat adds any thickness worth counting?",
+  "output": "sphere surface area",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "Will the voltage change if the current events in the news double?",
+  "output": "voltage",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "If I turn the volume up to max on my speaker, does the density of the thing change?",
+  "output": "density",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "How much faster am I if my typing speed improves and the distance to work is halved?",
+  "output": "speed",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "The charges are somewhat smaller and the gap is roughly bigger, so what's the electric force now?",
+  "output": "electric force",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "Our mass of paperwork has tripled this quarter, is there any force in the argument for doubling staff?",
+  "output": "force",
+  "changes": {},
+  "kind": "unclear"
+ },
+ {
+  "question": "If the absorbance readings were off 10% of the time, what happens to absorbance when I change labs?",
+  "output": "absorbance",
+  "changes": {},
+  "kind": "unclear"
+ }
+]

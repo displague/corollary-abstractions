@@ -4,7 +4,7 @@
 //! `scripts/export_laws.py`). A change is used only if it is exact and belongs
 //! to one quantity. The formula, not word order, decides which quantity is
 //! the input and which is the result. Whatever is left over is a refusal.
-use crate::relation_inputs::Span;
+use crate::{grammar::Upos, relation_inputs::Span, roles::Roles};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::LazyLock;
 
@@ -129,6 +129,8 @@ enum Item {
     /// "Without changing the mass": the next quantity.
     Hold,
     Both,
+    /// The clause asks something: "what", "does", "will".
+    Ask,
     And,
     Break,
 }
@@ -344,7 +346,14 @@ fn words(text: &str) -> Vec<String> {
     out
 }
 
-fn items(ws: &[String]) -> Option<Vec<Item>> {
+fn items(ws: &[String], roles: Option<&Roles>) -> Option<Vec<Item>> {
+    // "Current events" names no current.
+    let read = roles.map_or_else(Vec::new, |r| r.best(ws));
+    let described = |i: usize| {
+        let noun = |r| matches!(r, Upos::Noun | Upos::Propn);
+        matches!(read.get(i), Some((Upos::Adj, _)))
+            && read.get(i + 1).is_some_and(|(r, _)| noun(*r))
+    };
     let shapes: BTreeSet<_> = ws.iter().filter_map(|w| shape(w)).collect();
     let at = |i: usize| ws.get(i).map_or("", String::as_str);
     let longest = LIBRARY.names.keys().map(Vec::len).max()?;
@@ -381,6 +390,7 @@ fn items(ws: &[String]) -> Option<Vec<Item>> {
             }
             if after == "%" || after == "percent" {
                 let n = Ratio::new(n.0, n.1.checked_mul(100)?)?;
+                let left = left || before != "by" && at(i + used + 1) == "of";
                 out.push(if left { Item::Factor(n) } else { Item::Part(n) });
                 i += used + 1;
                 continue;
@@ -402,6 +412,13 @@ fn items(ws: &[String]) -> Option<Vec<Item>> {
             if !matches!(at(i), "one" | "two") {
                 return None;
             }
+        }
+        // "No extra salt" leaves the salt alone. Any other "no" is a doubt.
+        if at(i) == "no" && at(i + 1) != "change" {
+            direction(at(i + 1))?;
+            out.push(Item::Same);
+            i += 2;
+            continue;
         }
         // "Each other", "stronger or weaker" and "stays put".
         if at(i) == "each" && at(i + 1) == "other" {
@@ -449,12 +466,8 @@ fn items(ws: &[String]) -> Option<Vec<Item>> {
             if let Some(name) = of_shape
                 .flatten()
                 .or_else(|| LIBRARY.names.get(&phrase[..]).copied())
+                .filter(|_| n > 1 || !described(i))
             {
-                // "Its current width" is not an electric current.
-                if name == "current" && LIBRARY.names.contains_key(&[at(i + n)][..]) {
-                    i += n;
-                    continue 'next;
-                }
                 // "A third farther apart" also says which way.
                 out.extend(direction(at(i)).filter(|_| n > 1));
                 out.push(Item::Quantity(name));
@@ -475,6 +488,29 @@ fn items(ws: &[String]) -> Option<Vec<Item>> {
             "fixed" | "constant" | "steady" | "unchanged" | "alone"
         ) {
             out.push(Item::Fixed);
+        } else if matches!(word, "keep" | "keeping" | "kept" | "hold" | "holding") {
+            out.push(Item::Hold);
+        } else if matches!(
+            word,
+            "what"
+                | "what's"
+                | "how"
+                | "how's"
+                | "which"
+                | "where"
+                | "does"
+                | "do"
+                | "did"
+                | "will"
+                | "would"
+                | "can"
+                | "could"
+                | "should"
+                | "is"
+                | "are"
+                | "has"
+        ) {
+            out.push(Item::Ask);
         } else if word == "both" {
             out.push(Item::Both);
         } else if matches!(word, "and" | "while" | "but" | "plus") {
@@ -545,7 +581,7 @@ fn pairs(clause: Vec<Item>) -> Vec<Vec<Item>> {
 }
 
 impl Scaling {
-    pub(crate) fn resolve(turn: usize, raw: &str) -> Option<Self> {
+    pub(crate) fn resolve(turn: usize, raw: &str, roles: Option<&Roles>) -> Option<Self> {
         if !raw.contains('?') {
             return None;
         }
@@ -553,7 +589,7 @@ impl Scaling {
         let mut fixed = BTreeSet::new();
         let mut idle = BTreeSet::new();
         let mut vague = vec![];
-        for clause in clauses(&items(&words(raw))?) {
+        for clause in clauses(&items(&words(raw), roles)?) {
             let mut free: Vec<Option<&str>> = clause
                 .iter()
                 .map(|i| match i {
@@ -591,6 +627,11 @@ impl Scaling {
                 let sized = clause.iter().any(|i| matches!(i, Item::Up | Item::Down));
                 if sized || !names.is_empty() && clause.iter().any(bare) {
                     vague.push(names.clone());
+                }
+                // The result is what the question asks for, not something
+                // reported on the way: "my typing speed improves".
+                if !names.is_empty() && !clause.contains(&Item::Ask) {
+                    return None;
                 }
                 idle.extend(names);
                 continue;
@@ -753,7 +794,7 @@ mod tests {
     use super::*;
 
     fn read(q: &str) -> Option<String> {
-        Scaling::resolve(0, q).map(|s| s.factor.to_string())
+        Scaling::resolve(0, q, None).map(|s| s.factor.to_string())
     }
 
     #[test]
@@ -797,6 +838,7 @@ mod tests {
     fn anything_unsettled_or_left_over_is_refused() {
         for q in [
             "If mass doubles, what happens to the weather?",
+            "How much faster am I if my typing speed improves and the distance is halved?",
             "If mass or volume doubles, what happens to density?",
             "If mass doubles and volume grows, what happens to density?",
             "If mass doubles, ignore that, what happens to density?",

@@ -694,7 +694,7 @@ impl<'a> Session<'a> {
         let law = if crate::standalone::asks_why(&command) {
             previous.map(|x| (x.explanation(), x))
         } else {
-            Scaling::resolve(turn, raw).map(|x| (x.text(), x))
+            Scaling::resolve(turn, raw, Some(&self.resources.roles)).map(|x| (x.text(), x))
         };
         if let Some((text, proof)) = law {
             self.interrupt_for_calculation();
