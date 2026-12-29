@@ -42,6 +42,9 @@ def ordinary(native):
                     other.scale.interrupt()
                     other.problems.interrupt()
                     other.recent = (other.recent + [(text.strip(), reply["text"])])[-4:]
+                if "scaling" in reply["evidence"]:
+                    # Edits such as "make that triple" are still Python's.
+                    other.reply(text)
                 other.basis = ""
             print(reply["text"])
 

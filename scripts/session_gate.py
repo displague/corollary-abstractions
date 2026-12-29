@@ -17,8 +17,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT/"experiments/rust_executor/target/release"/("ordinary.exe" if sys.platform == "win32" else "ordinary")
 RECORD = ROOT/"experiments/session_gate.json"
-SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "roles_blind",
+SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "roles_blind", "omitted_blind",
         "question_traps", "recall_traps", "unread_traps")
+SCALING = ("natural_a", "natural_b", "natural_c")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 
 
@@ -28,6 +29,9 @@ def score(exe):
         data = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         for group, rows in data.items():
             asked += [(f"{name}/{group}/{r[0]}", r[1], r[2]) for r in rows]
+    for name in SCALING:
+        rows = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
+        asked += [(f"{name}/{r['kind']}/{i}", [r["question"]], [r]) for i, r in enumerate(rows)]
     text = "".join("reset\n" + "\n".join(turns) + "\n" for _, turns, _ in asked)
     done = subprocess.run([str(exe)], input=text, capture_output=True, encoding="utf-8", cwd=ROOT)
     lines, at, out = [json.loads(x) for x in done.stdout.splitlines()], 0, {}
@@ -38,7 +42,12 @@ def score(exe):
             if want is None:
                 continue
             verdict = "none"
-            if reply["kind"] == "answer":
+            if isinstance(want, dict):
+                law = reply["evidence"].get("scaling")
+                if reply["kind"] == "answer":
+                    same = law and (law["output"], law["changes"]) == (want["output"], want["changes"])
+                    verdict = "right" if same else "wrong"
+            elif reply["kind"] == "answer":
                 found = AMOUNT.search(reply["text"])
                 verdict = "right" if found and found[1] == str(want) else "wrong"
             out[f"{key}/{n}"] = verdict
@@ -51,8 +60,9 @@ def main():
     p.add_argument("--exe", default=EXE)
     p.add_argument("--record", action="store_true")
     a = p.parse_args()
+    subprocess.run([sys.executable, ROOT/"scripts/export_laws.py", "--check"], check=True)
     got = score(a.exe)
-    for name in SETS:
+    for name in SETS + SCALING:
         mine = [v for k, v in got.items() if k.startswith(name)]
         print(f"{name:20}" + "  ".join(f"{v} {mine.count(v):3}" for v in ("right", "wrong", "none")))
     if a.record:

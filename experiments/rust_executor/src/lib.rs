@@ -25,6 +25,7 @@ mod relation_inputs;
 mod reports;
 mod request_head;
 mod retrieval;
+mod scaling;
 mod scope_cues;
 mod session;
 mod session_wire;

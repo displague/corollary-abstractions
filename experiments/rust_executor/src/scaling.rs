@@ -1,0 +1,813 @@
+//! "If mass doubles and volume triples, what happens to density?"
+//!
+//! The laws come from the formula corpus (`laws.tsv`, exported and checked by
+//! `scripts/export_laws.py`). A change is used only if it is exact and belongs
+//! to one quantity. The formula, not word order, decides which quantity is
+//! the input and which is the result. Whatever is left over is a refusal.
+use crate::relation_inputs::Span;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::LazyLock;
+
+struct Law {
+    output: &'static str,
+    powers: BTreeMap<&'static str, i32>,
+    formula: &'static str,
+    id: &'static str,
+    conditions: &'static str,
+}
+
+struct Library {
+    laws: Vec<Law>,
+    /// Every name of a quantity, as words.
+    names: BTreeMap<Vec<&'static str>, &'static str>,
+}
+
+static LIBRARY: LazyLock<Library> = LazyLock::new(|| {
+    let mut laws = vec![];
+    let mut names = BTreeMap::new();
+    for line in include_str!("laws.tsv").lines() {
+        let f: Vec<_> = line.split('\t').collect();
+        match f[..] {
+            ["law", output, inputs, formula, id, conditions] => {
+                let powers: BTreeMap<_, _> = inputs
+                    .split(',')
+                    .map(|p| {
+                        let (name, power) = p.split_once(':').expect("checked export");
+                        (name, power.parse().expect("checked export"))
+                    })
+                    .collect();
+                for name in powers.keys().copied().chain([output]) {
+                    names.insert(name.split(' ').collect(), name);
+                }
+                laws.push(Law {
+                    output,
+                    powers,
+                    formula,
+                    id,
+                    conditions,
+                });
+            }
+            // "Longer" is a length only where nothing else is named.
+            ["name", name, _] if hint(name).is_some() => {}
+            ["name", name, means] => {
+                names.insert(name.split(' ').collect(), means);
+            }
+            _ => unreachable!("checked export"),
+        }
+    }
+    Library { laws, names }
+});
+
+/// An exact positive ratio in lowest terms.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Ratio(u64, u64);
+
+impl Ratio {
+    fn new(n: u64, d: u64) -> Option<Self> {
+        let (mut a, mut b) = (n, d);
+        while b > 0 {
+            (a, b) = (b, a % b);
+        }
+        (n > 0 && d > 0).then(|| Self(n / a, d / a))
+    }
+    fn times(self, o: Self) -> Option<Self> {
+        let (a, b) = (Self::new(self.0, o.1)?, Self::new(o.0, self.1)?);
+        Self::new(a.0.checked_mul(b.0)?, a.1.checked_mul(b.1)?)
+    }
+    fn power(self, p: i32) -> Option<Self> {
+        let base = if p < 0 { Self(self.1, self.0) } else { self };
+        (0..p.unsigned_abs()).try_fold(Self(1, 1), |r, _| r.times(base))
+    }
+    /// "20% more" and "a quarter less".
+    fn shifted(self, up: bool) -> Option<Self> {
+        let n = if up {
+            self.1.checked_add(self.0)?
+        } else {
+            self.1.checked_sub(self.0)?
+        };
+        Self::new(n, self.1)
+    }
+}
+
+impl std::fmt::Display for Ratio {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if self.1 == 1 {
+            write!(f, "{}", self.0)
+        } else {
+            write!(f, "{}/{}", self.0, self.1)
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Scaling {
+    source: Span,
+    law: usize,
+    changes: BTreeMap<&'static str, Ratio>,
+    factor: Ratio,
+}
+
+/// What a stretch of words contributes.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Item {
+    Quantity(&'static str),
+    /// Used only where no quantity is named: "25% wider".
+    Hint(&'static str),
+    /// An exact factor: "double", "twice", "3 times", "two thirds of".
+    Factor(Ratio),
+    /// "20%" or "a quarter", waiting for a direction.
+    Part(Ratio),
+    Up,
+    Down,
+    /// "Take up" and "write down" say nothing by themselves.
+    Upward,
+    Downward,
+    /// "The same time": the next quantity, if any.
+    Same,
+    /// "Held steady": the previous quantity, if any.
+    Fixed,
+    /// "Without changing the mass": the next quantity.
+    Hold,
+    Both,
+    And,
+    Break,
+}
+
+fn number(word: &str) -> Option<Ratio> {
+    const SMALL: [&str; 10] = [
+        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    ];
+    if let Some(i) = SMALL.iter().position(|w| *w == word) {
+        return Ratio::new(i as u64 + 1, 1);
+    }
+    if word.len() > 9 {
+        return None;
+    }
+    if let Some((n, d)) = word.split_once('/') {
+        return Ratio::new(n.parse().ok()?, d.parse().ok()?);
+    }
+    let (whole, part) = word.split_once('.').unwrap_or((word, ""));
+    if !word.starts_with(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    Ratio::new(
+        format!("{whole}{part}").parse().ok()?,
+        10u64.pow(part.len() as u32),
+    )
+}
+
+fn denominator(word: &str) -> Option<u64> {
+    Some(match word.strip_suffix('s').unwrap_or(word) {
+        "half" => 2,
+        "third" => 3,
+        "quarter" | "fourth" => 4,
+        "fifth" => 5,
+        "sixth" => 6,
+        "eighth" => 8,
+        "tenth" => 10,
+        _ => return None,
+    })
+}
+
+fn factor_word(word: &str) -> Option<Ratio> {
+    let whole = |n| Ratio::new(n, 1);
+    match word {
+        "double" | "doubles" | "doubled" | "doubling" | "twice" | "twofold" => whole(2),
+        "triple" | "triples" | "tripled" | "tripling" | "thrice" | "threefold" => whole(3),
+        "quadruple" | "quadruples" | "quadrupled" | "quadrupling" | "fourfold" => whole(4),
+        "halve" | "halves" | "halved" | "halving" => Ratio::new(1, 2),
+        _ => None,
+    }
+}
+
+/// Words that name a direction, by stem. "Longer" also hints at a length.
+fn direction(word: &str) -> Option<Item> {
+    const UP: &[&str] = &[
+        "more", "increas", "rais", "rise", "rising", "rose", "grow", "grew", "gain", "higher",
+        "larger", "bigger", "greater", "stronger", "extra", "add", "expand", "boost", "longer",
+        "wider", "taller", "farther", "further", "faster", "heavier", "denser", "lengthen",
+        "widen",
+    ];
+    const DOWN: &[&str] = &[
+        "less", "decreas", "reduc", "drop", "shrink", "shrank", "shrunk", "fell", "fall", "lower",
+        "smaller", "weaker", "fewer", "cut", "los", "lost", "shorter", "shorten", "narrower",
+        "slower", "slow", "lighter", "shav", "trim",
+    ];
+    match word {
+        "up" => return Some(Item::Upward),
+        "down" => return Some(Item::Downward),
+        _ => {}
+    }
+    let any = |list: &[&str]| list.iter().any(|s| word.starts_with(s));
+    match (any(UP), any(DOWN)) {
+        (true, false) => Some(Item::Up),
+        (false, true) => Some(Item::Down),
+        _ => None,
+    }
+}
+
+fn hint(word: &str) -> Option<&'static str> {
+    Some(match word {
+        "wide" | "wider" | "narrower" => "width",
+        "long" | "longer" | "shorter" => "length",
+        "tall" | "taller" => "height",
+        "far" | "farther" | "further" => "distance",
+        "faster" | "slower" | "slows" | "slowed" => "speed",
+        "heavy" | "heavier" | "lighter" => "mass",
+        _ => return None,
+    })
+}
+
+/// A retraction, an alternative, a doubt or a vague size. The changes that
+/// apply are then not simply the ones that were stated.
+fn unsettled(word: &str) -> bool {
+    matches!(
+        word,
+        "or" | "either"
+            | "neither"
+            | "whether"
+            | "unless"
+            | "except"
+            | "instead"
+            | "rather"
+            | "ignore"
+            | "ignoring"
+            | "disregard"
+            | "scratch"
+            | "forget"
+            | "forgot"
+            | "skip"
+            | "undo"
+            | "cancel"
+            | "sorry"
+            | "actually"
+            | "oops"
+            | "wait"
+            | "correction"
+            | "meant"
+            | "only"
+            | "former"
+            | "latter"
+            | "other"
+            | "not"
+            | "never"
+            | "cannot"
+            | "can't"
+            | "don't"
+            | "didn't"
+            | "doesn't"
+            | "isn't"
+            | "won't"
+            | "wasn't"
+            | "couldn't"
+            | "haven't"
+            | "maybe"
+            | "perhaps"
+            | "might"
+            | "may"
+            | "probably"
+            | "roughly"
+            | "about"
+            | "around"
+            | "nearly"
+            | "almost"
+            | "approximately"
+            | "few"
+            | "bit"
+            | "little"
+            | "somewhat"
+            | "slightly"
+            | "several"
+            | "unknown"
+            | "unsure"
+            | "says"
+            | "said"
+            | "suggested"
+            | "decided"
+            | "settled"
+            | "disagree"
+            | "depending"
+            | "different"
+            | "again"
+            | "square"
+            | "squared"
+            | "root"
+            | "each"
+            | "per"
+    )
+}
+
+fn shape(word: &str) -> Option<&'static str> {
+    Some(match word.trim_end_matches("'s") {
+        "circle" | "circular" => "circle",
+        "sphere" | "spherical" => "sphere",
+        "triangle" | "triangular" => "triangle",
+        "rectangle" | "rectangular" => "rectangle",
+        "cube" => "cube",
+        _ => return None,
+    })
+}
+
+fn words(text: &str) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    let mut joined = false;
+    let chars: Vec<char> = text.to_lowercase().replace('’', "'").chars().collect();
+    for (i, &c) in chars.iter().enumerate() {
+        let digit = |k: Option<usize>| {
+            k.and_then(|k| chars.get(k))
+                .is_some_and(char::is_ascii_digit)
+        };
+        let inner = matches!(c, '.' | '/') && digit(i.checked_sub(1)) && digit(Some(i + 1));
+        let quote = c == '\''
+            && i > 0
+            && chars[i - 1].is_alphabetic()
+            && chars.get(i + 1).is_some_and(|c| c.is_alphabetic());
+        if c.is_alphanumeric() || inner || quote {
+            // Keep "20" apart from "kg".
+            let same = joined
+                && out.last().and_then(|w| w.chars().last()).is_some_and(|p| {
+                    p.is_ascii_digit() == c.is_ascii_digit() || inner || matches!(p, '.' | '/')
+                });
+            if same {
+                out.last_mut().unwrap().push(c);
+            } else {
+                out.push(c.into());
+            }
+            joined = true;
+        } else {
+            joined = false;
+            if !c.is_whitespace() && c != '-' {
+                out.push(c.into());
+            }
+        }
+    }
+    out
+}
+
+fn items(ws: &[String]) -> Option<Vec<Item>> {
+    let shapes: BTreeSet<_> = ws.iter().filter_map(|w| shape(w)).collect();
+    let at = |i: usize| ws.get(i).map_or("", String::as_str);
+    let longest = LIBRARY.names.keys().map(Vec::len).max()?;
+    let mut out = vec![];
+    let mut i = 0;
+    'next: while i < ws.len() {
+        // An amount comes first, since "half" and "times" are also words.
+        let article = matches!(at(i), "a" | "one");
+        let (amount, used, fraction) =
+            if at(i) == "one" && at(i + 1) == "and" && at(i + 2) == "a" && at(i + 3) == "half" {
+                (Ratio::new(3, 2), 4, false)
+            } else if article && denominator(at(i + 1)).is_some() {
+                (Ratio::new(1, denominator(at(i + 1))?), 2, true)
+            } else if let (Some(n), Some(d)) = (number(at(i)), denominator(at(i + 1))) {
+                (Ratio::new(n.0, n.1.checked_mul(d)?), 2, true)
+            } else if at(i) == "half" {
+                (Ratio::new(1, 2), 1, true)
+            } else {
+                (number(at(i)), 1, at(i).contains('/'))
+            };
+        if let Some(n) = amount {
+            let after = at(i + used);
+            let before = i.checked_sub(1).map_or("", at);
+            // "Down to 40%" and "two thirds of" give what is left.
+            let left = before == "to" || before == "just" && i > 1 && at(i - 2) == "to";
+            if after == "times" {
+                // "Three times more" is read both ways.
+                if matches!(direction(at(i + used + 1)), Some(Item::Up | Item::Down)) {
+                    return None;
+                }
+                out.push(Item::Factor(n));
+                i += used + 1;
+                continue;
+            }
+            if after == "%" || after == "percent" {
+                let n = Ratio::new(n.0, n.1.checked_mul(100)?)?;
+                out.push(if left { Item::Factor(n) } else { Item::Part(n) });
+                i += used + 1;
+                continue;
+            }
+            if fraction {
+                let whole = left
+                    || before != "by"
+                        && matches!(after, "of" | "as" | "the" | "its" | "my" | "our");
+                out.push(if whole {
+                    Item::Factor(n)
+                } else {
+                    Item::Part(n)
+                });
+                i += used;
+                continue;
+            }
+            // Any other number is a size we were not asked to scale. "Two
+            // charges" is how the law itself is described.
+            if !matches!(at(i), "one" | "two") {
+                return None;
+            }
+        }
+        // "Each other", "stronger or weaker" and "stays put".
+        if at(i) == "each" && at(i + 1) == "other" {
+            i += 2;
+            continue;
+        }
+        if at(i) == "or"
+            && i > 0
+            && let (Some(a), Some(b)) = (direction(at(i - 1)), direction(at(i + 1)))
+            && a != b
+        {
+            i += 1;
+            continue;
+        }
+        if at(i).starts_with("stay") && at(i + 1) == "put" {
+            out.push(Item::Fixed);
+            i += 2;
+            continue;
+        }
+        if at(i) == "no" && at(i + 1) == "change" || at(i) == "without" && at(i + 1) == "changing" {
+            out.push(Item::Hold);
+            i += 2;
+            continue;
+        }
+        for n in (1..=longest.min(ws.len() - i)).rev() {
+            let phrase: Vec<&str> = ws[i..i + n]
+                .iter()
+                .map(|w| w.trim_end_matches("'s"))
+                .collect();
+            // "The area" of the only shape in sight.
+            let of_shape = (n <= 2).then(|| {
+                let bare = phrase.join(" ");
+                let bare = bare.strip_suffix('s').unwrap_or(&bare).to_owned();
+                let full: Vec<_> = LIBRARY
+                    .laws
+                    .iter()
+                    .map(|l| l.output)
+                    .filter(|o| {
+                        o.split_once(' ')
+                            .is_some_and(|(s, rest)| shapes.contains(s) && rest == bare)
+                    })
+                    .collect();
+                (full.len() == 1).then(|| full[0])
+            });
+            if let Some(name) = of_shape
+                .flatten()
+                .or_else(|| LIBRARY.names.get(&phrase[..]).copied())
+            {
+                // "Its current width" is not an electric current.
+                if name == "current" && LIBRARY.names.contains_key(&[at(i + n)][..]) {
+                    i += n;
+                    continue 'next;
+                }
+                // "A third farther apart" also says which way.
+                out.extend(direction(at(i)).filter(|_| n > 1));
+                out.push(Item::Quantity(name));
+                i += n;
+                continue 'next;
+            }
+        }
+        let word = at(i);
+        if unsettled(word) {
+            return None;
+        }
+        if let Some(r) = factor_word(word) {
+            out.push(Item::Factor(r));
+        } else if matches!(word, "same" | "identical") {
+            out.push(Item::Same);
+        } else if matches!(
+            word,
+            "fixed" | "constant" | "steady" | "unchanged" | "alone"
+        ) {
+            out.push(Item::Fixed);
+        } else if word == "both" {
+            out.push(Item::Both);
+        } else if matches!(word, "and" | "while" | "but" | "plus") {
+            out.push(Item::And);
+        } else if matches!(word, "if" | "when" | "as" | "with" | "for")
+            || word.chars().all(|c| !c.is_alphanumeric())
+        {
+            // "Twice as wide" stays together.
+            if word != "as" || !matches!(out.last(), Some(Item::Factor(_))) {
+                out.push(Item::Break);
+            }
+        } else {
+            out.extend(direction(word));
+            out.extend(hint(word).map(Item::Hint));
+        }
+        i += 1;
+    }
+    Some(out)
+}
+
+/// Clauses with at most one change each. "Both A and B" stays whole.
+fn clauses(items: &[Item]) -> Vec<Vec<Item>> {
+    let mut out = vec![vec![]];
+    let mut whole = false;
+    for item in items {
+        match item {
+            Item::Both => {
+                whole = true;
+                out.last_mut().unwrap().push(*item);
+            }
+            Item::And if whole => whole = false,
+            Item::And | Item::Break => {
+                out.push(vec![]);
+                whole = false;
+            }
+            _ => out.last_mut().unwrap().push(*item),
+        }
+    }
+    out.retain(|c| !c.is_empty());
+    out.into_iter().flat_map(pairs).collect()
+}
+
+/// "Twice the distance in 50% more time" pairs each amount with the quantity
+/// after it. "Distance doubles, time triples" pairs it with the one before.
+fn pairs(clause: Vec<Item>) -> Vec<Vec<Item>> {
+    let amount = |i: &Item| matches!(i, Item::Factor(_) | Item::Part(_));
+    let quantity = |i: &Item| matches!(i, Item::Quantity(_));
+    let count = clause.iter().filter(|i| amount(i)).count();
+    let opens = clause.iter().position(|i| amount(i) || quantity(i));
+    let Some(opens) = opens.filter(|_| count > 1 && !clause.contains(&Item::Both)) else {
+        return vec![clause];
+    };
+    let first = amount(&clause[opens]);
+    let mut out: Vec<Vec<Item>> = vec![vec![]];
+    for item in clause {
+        let part = out.last().unwrap();
+        let starts = if first {
+            amount(&item)
+        } else {
+            quantity(&item)
+        };
+        if starts && part.iter().any(amount) && part.iter().any(quantity) {
+            out.push(vec![]);
+        }
+        out.last_mut().unwrap().push(item);
+    }
+    out
+}
+
+impl Scaling {
+    pub(crate) fn resolve(turn: usize, raw: &str) -> Option<Self> {
+        if !raw.contains('?') {
+            return None;
+        }
+        let mut changes: BTreeMap<&str, Ratio> = BTreeMap::new();
+        let mut fixed = BTreeSet::new();
+        let mut idle = BTreeSet::new();
+        let mut vague = vec![];
+        for clause in clauses(&items(&words(raw))?) {
+            let mut free: Vec<Option<&str>> = clause
+                .iter()
+                .map(|i| match i {
+                    Item::Quantity(q) => Some(*q),
+                    _ => None,
+                })
+                .collect();
+            for (i, item) in clause.iter().enumerate() {
+                let next = (i..free.len()).find(|&k| free[k].is_some());
+                let prior = (0..i).rev().find(|&k| free[k].is_some());
+                let held = match item {
+                    Item::Same => next.or(prior),
+                    Item::Fixed => prior.or(next),
+                    Item::Hold => next,
+                    _ => continue,
+                };
+                if let Some(q) = held.and_then(|k| free[k].take()) {
+                    fixed.insert(q);
+                }
+            }
+            let mut names: BTreeSet<&str> = free.into_iter().flatten().collect();
+            let moves: BTreeSet<bool> = clause
+                .iter()
+                .filter_map(|i| match i {
+                    Item::Up | Item::Upward => Some(true),
+                    Item::Down | Item::Downward => Some(false),
+                    _ => None,
+                })
+                .collect();
+            let mut amounts = clause
+                .iter()
+                .filter(|i| matches!(i, Item::Factor(_) | Item::Part(_)));
+            let Some(amount) = amounts.next() else {
+                let bare = |i: &Item| matches!(i, Item::Upward | Item::Downward);
+                let sized = clause.iter().any(|i| matches!(i, Item::Up | Item::Down));
+                if sized || !names.is_empty() && clause.iter().any(bare) {
+                    vague.push(names.clone());
+                }
+                idle.extend(names);
+                continue;
+            };
+            if amounts.next().is_some() {
+                return None;
+            }
+            let factor = match amount {
+                Item::Factor(r) => *r,
+                Item::Part(r) if moves.len() == 1 => r.shifted(moves.contains(&true))?,
+                _ => return None,
+            };
+            if names.is_empty() {
+                names = clause
+                    .iter()
+                    .filter_map(|i| match i {
+                        Item::Hint(q) => Some(*q),
+                        _ => None,
+                    })
+                    .collect();
+            }
+            // "How does doubling the mass change the density?"
+            if let [a, b] = names.iter().copied().collect::<Vec<_>>()[..]
+                && !clause.contains(&Item::Both)
+            {
+                let gives = |out: &str, input: &str| {
+                    LIBRARY
+                        .laws
+                        .iter()
+                        .any(|l| l.output == out && l.powers.contains_key(input))
+                };
+                let result = match (gives(a, b), gives(b, a)) {
+                    (true, false) => a,
+                    (false, true) => b,
+                    _ => return None,
+                };
+                names.remove(result);
+                idle.insert(result);
+            }
+            if names.is_empty() || names.len() > 1 && !clause.contains(&Item::Both) {
+                return None;
+            }
+            for q in names {
+                if changes.insert(q, factor).is_some() {
+                    return None;
+                }
+            }
+        }
+        if changes.is_empty() || changes.keys().any(|q| fixed.contains(q)) {
+            return None;
+        }
+        idle.retain(|q| !changes.contains_key(q) && !fixed.contains(q));
+        // Every quantity must be changed, fixed, or the one result.
+        let result = idle.pop_first()?;
+        if !idle.is_empty() {
+            return None;
+        }
+        let law = LIBRARY.laws.iter().position(|l| {
+            l.output == result
+                && changes
+                    .keys()
+                    .chain(&fixed)
+                    .all(|q| l.powers.contains_key(q))
+        })?;
+        // "A larger volume" is a change of unknown size.
+        if vague.iter().any(|names| !names.contains(result)) {
+            return None;
+        }
+        let factor = changes.iter().try_fold(Ratio(1, 1), |all, (q, r)| {
+            all.times(r.power(LIBRARY.laws[law].powers[q])?)
+        })?;
+        Some(Self {
+            source: Span {
+                turn,
+                start: 0,
+                end: raw.chars().count(),
+            },
+            law,
+            changes,
+            factor,
+        })
+    }
+
+    pub(crate) fn text(&self) -> String {
+        let law = &LIBRARY.laws[self.law];
+        let changed: Vec<_> = self
+            .changes
+            .iter()
+            .map(|(q, r)| format!("{q} × {r}"))
+            .collect();
+        let fixed: Vec<_> = law
+            .powers
+            .keys()
+            .filter(|q| !self.changes.contains_key(*q))
+            .copied()
+            .collect();
+        let fixed = if fixed.is_empty() {
+            String::new()
+        } else {
+            format!(" and {} fixed", fixed.join(", "))
+        };
+        let effect = match self.factor {
+            Ratio(1, 1) => "stays the same".into(),
+            Ratio(2, 1) => "doubles".into(),
+            Ratio(3, 1) => "triples".into(),
+            Ratio(4, 1) => "quadruples".into(),
+            Ratio(1, 2) => "halves".into(),
+            r if r.0 < r.1 => format!("falls to {r} of its original value"),
+            r => format!("becomes {r} times its original value"),
+        };
+        format!(
+            "With {}{fixed}, {} {effect}.",
+            changed.join(", "),
+            law.output
+        )
+    }
+
+    pub(crate) fn explanation(&self) -> String {
+        let law = &LIBRARY.laws[self.law];
+        let terms: Vec<_> = self
+            .changes
+            .iter()
+            .map(|(q, r)| match law.powers[q] {
+                1 => format!("{r}"),
+                p => format!("({r})^{p}"),
+            })
+            .collect();
+        format!(
+            "{} [{}]. {} = {} for the output. This assumes: {}.",
+            law.formula,
+            law.id,
+            terms.join(" × "),
+            self.factor,
+            law.conditions
+        )
+    }
+
+    pub fn evidence_json(&self) -> String {
+        let law = &LIBRARY.laws[self.law];
+        let changes: Vec<_> = self
+            .changes
+            .iter()
+            .map(|(q, r)| format!(r#""{q}":"{r}""#))
+            .collect();
+        format!(
+            r#"{{"law":"{}","output":"{}","changes":{{{}}},"factor":"{}","source":[{},{},{}]}}"#,
+            law.id,
+            law.output,
+            changes.join(","),
+            self.factor,
+            self.source.turn,
+            self.source.start,
+            self.source.end
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn read(q: &str) -> Option<String> {
+        Scaling::resolve(0, q).map(|s| s.factor.to_string())
+    }
+
+    #[test]
+    fn exact_changes_follow_the_formula() {
+        for (q, factor) in [
+            (
+                "If mass doubles and volume triples, what happens to density?",
+                "2/3",
+            ),
+            (
+                "What happens to density if volume triples and mass doubles?",
+                "2/3",
+            ),
+            ("How does doubling the mass affect the density?", "2"),
+            (
+                "The radius of a circle grows by half. How much bigger is its area?",
+                "9/4",
+            ),
+            (
+                "If the distance between two charges halves, what happens to the electric force?",
+                "4",
+            ),
+            (
+                "A cart has 25% more mass and 20% less speed. What happens to its kinetic energy?",
+                "4/5",
+            ),
+            (
+                "If I double both the mass and the volume, what happens to the density?",
+                "1",
+            ),
+            (
+                "With the current held steady, the resistance drops to 40%. What is the new voltage?",
+                "2/5",
+            ),
+        ] {
+            assert_eq!(read(q).as_deref(), Some(factor), "{q}");
+        }
+    }
+
+    #[test]
+    fn anything_unsettled_or_left_over_is_refused() {
+        for q in [
+            "If mass doubles, what happens to the weather?",
+            "If mass or volume doubles, what happens to density?",
+            "If mass doubles and volume grows, what happens to density?",
+            "If mass doubles, ignore that, what happens to density?",
+            "If mass doubles and mass triples, what happens to density?",
+            "If the mass is fixed and the mass doubles, what happens to density?",
+            "If mass triples and the number of samples doubles, what happens to density?",
+            "Mass doubles. Density is nice.",
+            "If the speed is three times more, what happens to kinetic energy?",
+            "If I have 5 kg of mass and double it, what happens to density?",
+        ] {
+            assert_eq!(read(q), None, "{q}");
+        }
+    }
+}

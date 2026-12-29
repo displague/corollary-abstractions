@@ -1,0 +1,134 @@
+law	density	mass:1,volume:-1	rho = m/V	physics.materials.mass_density	Homogeneous material or local limit
+law	speed	distance:1,time:-1	v = d/t	physics.kinematics.average_speed	Nonzero elapsed time
+law	molarity	moles:1,volume:-1	c = n/V	chemistry.solutions.molarity_definition	Homogeneous solution; Volume measured for the solution, not the solvent; Nonzero volume; Stated temperature, since volume is temperature dependent
+law	force	mass:1,acceleration:1	F = m*a	physics.mechanics.newton_second_law	Inertial reference frame; Speeds far below c; Constant mass
+law	voltage	current:1,resistance:1	V = I*R	physics.circuits.ohms_law	Ohmic (linear) material; Constant temperature
+law	circle area	radius:2	A = pi*r^2	geometry.area_formulas.circle_area_formula	Radius must be positive; Euclidean geometry applies
+law	sphere surface area	radius:2	A = 4*pi*r^2	geometry.surface_area_formulas.sphere_surface_area	Radius must be positive; Euclidean geometry applies
+law	sphere volume	radius:3	V = (4/3)*pi*r^3	geometry.volume_formulas.sphere_volume_formula	Radius must be positive; Euclidean geometry applies
+law	rectangle area	length:1,width:1	A = l * w	geometry.area_formulas.rectangle_area_formula	Length and width must be positive; Rectangle has four right angles
+law	triangle area	base:1,height:1	A = (1/2) * b * h	geometry.area_formulas.triangle_area_formula	Base and height must be positive; Height must be perpendicular to base
+law	gravitational force	first mass:1,second mass:1,distance:-2	F = G*m1*m2/r^2	physics.gravitation.newton_universal_gravitation	Point masses or spherical symmetry; Weak-field regime
+law	electric force	first charge:1,second charge:1,distance:-2	F = k*q1*q2/r^2	physics.electromagnetism.coulombs_law	Point charges at rest; Vacuum or linear medium
+law	kinetic energy	mass:1,speed:2	KE = (1/2)*m*v^2	physics.mechanics.kinetic_energy	Non-relativistic speeds
+law	circumference	radius:1	C = 2*pi*r	geometry.circle_formulas.circle_circumference_formula	Radius must be positive; Euclidean geometry applies
+law	square area	side:2	A = s^2	geometry.area_formulas.square_area_formula	All sides must be equal; All angles are right angles
+law	cube volume	side:3	V = s^3	geometry.volume_formulas.cube_volume_formula	All edges must be equal; All angles are right angles
+law	cube surface area	side:2	A = 6*s^2	geometry.surface_area_formulas.cube_surface_area	All edges must be equal; All faces are squares
+law	prism volume	length:1,width:1,height:1	V = l * w * h	geometry.volume_formulas.rectangular_prism_volume	All dimensions must be positive; Prism has rectangular faces
+law	absorbance	absorptivity:1,path length:1,molarity:1	A = eps*l*c	chemistry.spectroscopy.beer_lambert_law	Monochromatic, collimated incident light; Dilute, homogeneous, non-scattering sample; No photochemistry or saturation of the transition
+law	circle curvature	radius:-1	K = 1 / R	diffgeo.curves.circle_curvature	Circle of strictly positive radius in the Euclidean plane; Unsigned curvature; the signed version depends on a choice of normal; Curvature measured with respect to arc length, not an arbitrary parameter
+name	absorption	absorbance
+name	amount in moles	moles
+name	amount of solute	moles
+name	amount of substance	moles
+name	amount of time	time
+name	apart	distance
+name	area of a circle	circle area
+name	area of a rectangle	rectangle area
+name	area of a square	square area
+name	area of a triangle	triangle area
+name	area of circle	circle area
+name	area of rectangle	rectangle area
+name	area of square	square area
+name	area of the circle	circle area
+name	area of the rectangle	rectangle area
+name	area of the square	square area
+name	area of the triangle	triangle area
+name	area of triangle	triangle area
+name	as far	distance
+name	as far apart	distance
+name	attraction	gravitational force
+name	average speed	speed
+name	circle circumference	circumference
+name	circumference of a circle	circumference
+name	circumference of circle	circumference
+name	circumference of the circle	circumference
+name	concentration	molarity
+name	coulomb force	electric force
+name	cube area	cube surface area
+name	curvature	circle curvature
+name	curvature of a circle	circle curvature
+name	curvature of circle	circle curvature
+name	curvature of the circle	circle curvature
+name	distance apart	distance
+name	distance between the charges	distance
+name	distance between the masses	distance
+name	distance between them	distance
+name	distance traveled	distance
+name	distance travelled	distance
+name	duration	time
+name	edge length	side
+name	elapsed time	time
+name	electric current	current
+name	electric potential difference	voltage
+name	electrical resistance	resistance
+name	electrostatic force	electric force
+name	far apart	distance
+name	farther apart	distance
+name	force of gravity	gravitational force
+name	gravitational attraction	gravitational force
+name	gravitational pull	gravitational force
+name	gravity	gravitational force
+name	gravity force	gravitational force
+name	how concentrated	molarity
+name	how dense	density
+name	how fast	speed
+name	how much denser	density
+name	how much faster	speed
+name	how much slower	speed
+name	ke	kinetic energy
+name	length of the path	path length
+name	length of the trip	distance
+name	length of time	time
+name	light path	path length
+name	long	length
+name	mass density	density
+name	mass of the first object	first mass
+name	mass of the second object	second mass
+name	mass one	first mass
+name	mass two	second mass
+name	molar absorptivity	absorptivity
+name	molar concentration	molarity
+name	mole count	moles
+name	moles of solute	moles
+name	net force	force
+name	number of moles	moles
+name	number of moles of solute	moles
+name	optical path length	path length
+name	potential difference	voltage
+name	pull of gravity	gravitational force
+name	rectangular prism volume	prism volume
+name	separation	distance
+name	separation distance	distance
+name	side length	side
+name	solute amount	moles
+name	solute concentration	molarity
+name	solution volume	volume
+name	space between	distance
+name	speed of the cart	speed
+name	speed of the object	speed
+name	sphere area	sphere surface area
+name	surface area of a cube	cube surface area
+name	surface area of a sphere	sphere surface area
+name	surface area of cube	cube surface area
+name	surface area of sphere	sphere surface area
+name	surface area of the cube	cube surface area
+name	surface area of the sphere	sphere surface area
+name	tall	height
+name	travel distance	distance
+name	travel time	time
+name	trip distance	distance
+name	trip time	time
+name	volume of a cube	cube volume
+name	volume of a rectangular prism	prism volume
+name	volume of a sphere	sphere volume
+name	volume of cube	cube volume
+name	volume of rectangular prism	prism volume
+name	volume of solution	volume
+name	volume of sphere	sphere volume
+name	volume of the cube	cube volume
+name	volume of the rectangular prism	prism volume
+name	volume of the solution	volume
+name	volume of the sphere	sphere volume
+name	wide	width

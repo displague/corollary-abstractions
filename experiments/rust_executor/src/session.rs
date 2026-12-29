@@ -11,6 +11,7 @@ pub use crate::distributed::{
 };
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
+pub use crate::scaling::Scaling;
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
 pub use crate::tally::Tally;
@@ -303,6 +304,7 @@ pub struct Reply {
     pub estimate: Option<Estimate>,
     pub unbound: Option<Unbound>,
     pub expression: Option<Standalone>,
+    pub scaling: Option<Scaling>,
 }
 
 impl Reply {
@@ -327,6 +329,7 @@ impl Reply {
             estimate: None,
             unbound: None,
             expression: None,
+            scaling: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -499,6 +502,10 @@ impl Reply {
                         r#","expression":{}"#,
                         x.evidence_json()
                     ))
+                + &self.scaling.as_ref().map_or_else(String::new, |x| format!(
+                    r#","scaling":{}"#,
+                    x.evidence_json()
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -610,6 +617,7 @@ pub struct Session<'a> {
     attachments: Vec<(Scene, InputReference)>,
     focus: Option<(Scene, Option<Span>)>,
     expression: Option<Standalone>,
+    scaling: Option<Scaling>,
 }
 
 impl<'a> Session<'a> {
@@ -632,6 +640,7 @@ impl<'a> Session<'a> {
             attachments: Vec::new(),
             focus: None,
             expression: None,
+            scaling: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -678,6 +687,20 @@ impl<'a> Session<'a> {
             let mut reply = Reply::new(Kind::Answer, text);
             self.expression = Some(proof.clone());
             reply.expression = Some(proof);
+            return Ok(self.finish(reply));
+        }
+        // A hypothetical change to a formula says nothing about the reports.
+        let previous = self.scaling.take();
+        let law = if crate::standalone::asks_why(&command) {
+            previous.map(|x| (x.explanation(), x))
+        } else {
+            Scaling::resolve(turn, raw).map(|x| (x.text(), x))
+        };
+        if let Some((text, proof)) = law {
+            self.interrupt_for_calculation();
+            let mut reply = Reply::new(Kind::Answer, text);
+            self.scaling = Some(proof.clone());
+            reply.scaling = Some(proof);
             return Ok(self.finish(reply));
         }
         let prior = self.focus.take();
@@ -846,6 +869,9 @@ impl<'a> Session<'a> {
             });
         }
         if let Some(x) = &self.expression {
+            state.push_str(&format!("{x:?}"));
+        }
+        if let Some(x) = &self.scaling {
             state.push_str(&format!("{x:?}"));
         }
         self.context.fingerprint(&mut state);

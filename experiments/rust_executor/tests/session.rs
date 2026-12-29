@@ -4419,3 +4419,22 @@ fn a_lone_describing_word_leaves_the_item_out() {
         );
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_scaling_question_uses_the_law_and_leaves_reports_alone() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    s.reply("I have 9 lemons and 4 limes.").unwrap();
+    let a = s
+        .reply("If mass doubles and volume triples, what happens to density?")
+        .unwrap();
+    assert_eq!(a.kind, Kind::Answer);
+    assert!(a.text.contains("2/3"), "{}", a.text);
+    let why = s.reply("Why?").unwrap();
+    assert!(why.text.contains("rho = m/V"), "{}", why.text);
+    let a = s.reply("How many lemons do I have?").unwrap();
+    assert!(a.kind == Kind::Answer && a.text.contains('9'), "{}", a.text);
+    let a = s.reply("If mass or volume doubles, what happens to density?");
+    assert_ne!(a.unwrap().kind, Kind::Answer);
+}
