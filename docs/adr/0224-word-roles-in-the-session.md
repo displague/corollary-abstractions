@@ -34,3 +34,29 @@ threshold. Thresholds 0.5, 0.8, 0.9, 0.95 and 0.99 are compared.
 Install the lowest threshold that adds no wrong answer on the opened
 sets or the traps, loses no answer that was right, passes every session
 test, and gains at least one number. A new author then checks it.
+
+## Results, 2026-12-29
+
+Installed at 0.5, the lowest threshold.
+
+- **1 held.** On 21,550 held-out words, context gets 90.2% right and the
+  common role 84.7%.
+- **2 missed for roles alone.** They add one right answer of 152. With
+  number words ("a dozen") the gain is two: 43 to 45, none wrong.
+- **3 missed.** No threshold added a wrong answer on the opened sets.
+- **4 and 5 held.** No session test failed. Counting the table takes
+  0.14 seconds.
+
+A new author then wrote 34 numbers and 8 questions that must be refused.
+The frozen build gave 1 right and **1 wrong**: "a dozen shirts and two
+extra" was answered 12, not 14. A describing word left alone after an
+amount now means the item was left out. A second author's 32 numbers gave
+3 right and none wrong, the same as the build before any of this.
+
+An older fault was also fixed: "about 9 eggs" was answered as 9.
+
+**The gain is real and small.** Roles are right more often, but a report
+usually has a second blocker, as [0223](0223-why-reports-are-lost.md) said.
+
+`scripts/session_gate.py` now replays every opened set through the built
+session. It fails on any lost answer or new wrong one.

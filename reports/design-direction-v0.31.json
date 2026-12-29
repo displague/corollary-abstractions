@@ -1,0 +1,157 @@
+{
+ "schema": "design_direction_receipt.v1",
+ "cycle": "v0.31",
+ "status": "complete",
+ "brief_on_file": "reports/design-direction-v0.31-brief.txt",
+ "brief_sha256_canonical_lf": "baac63b72a600d9b24b1058fa70015a9c0084cdc80821ae951a1c1d4167f901c",
+ "enforced_isolation_mode": {
+  "channel": "Claude Code 2.1.330 headless, three independent empty non-Git working directories, one fresh session per series resumed for its later rounds.",
+  "flags": [
+   "--strict-mcp-config",
+   "--safe-mode",
+   "--permission-mode dontAsk",
+   "--disable-slash-commands",
+   "--tools \"\"",
+   "--disallowedTools covering file, shell, network, agent, notebook, skill and tool discovery"
+  ],
+  "limits": "Host tools existed but were disabled at the model interface. Inference and authentication require network access. Each round reported one turn and no permission denials."
+ },
+ "exclusion_cards": [
+  {
+   "card": 1,
+   "lines": [
+    "EXCLUDED TERRITORY from an earlier inquiry. No repeat of any problem boundary, mechanism or success shape below. A change of algorithm, wording or medium does not count. Disclose and replace any drift.",
+    "Partial understanding | ask a person for a missing fact | an unread first message still ends in an exact answer",
+    "Unfamiliar wording | a pretrained model proposes readings and exact checks veto | wider coverage with rare errors",
+    "Harmless ambiguity | compare the results of all plausible readings | answer when they agree",
+    "Irrelevant material | decide that an unread sentence cannot matter | answer despite chatter",
+    "Inconsistent accounts | test whether all stated facts can hold | point to the statements in conflict"
+   ],
+   "sha256_canonical_lf_no_trailing_newline": "715f4d30148b65d0c7456ac69aa59a70e196bce483741abefa0de23b61565ed2"
+  },
+  {
+   "card": 2,
+   "lines": [
+    "EXCLUDED TERRITORY from a second inquiry, under the same terms.",
+    "Personal habits of speech | reuse a voluntary rephrasing | later sentences by the same writer are read",
+    "Policies | a stated rule governs future events | later results follow it",
+    "Withdrawal | revise anything an explanation mentions | dependents update",
+    "Desired outcomes | search for the fewest permitted changes | a plan rather than an answer",
+    "Two narrators | swap speaker identities | one shared account"
+   ],
+   "sha256_canonical_lf_no_trailing_newline": "0db4a7e3ef8637d54c1ecfad44315393b73f3c0bee5c01e27f4ad41143416147"
+  }
+ ],
+ "notes": [
+  "SHA-256 covers UTF-8, canonical LF, without trailing newline.",
+  "Series two opened after series one round one ended, and series three after series two round one ended. Series three first failed on a carriage return in its session id, before any prompt was sent. It was started again unchanged.",
+  "The later prompts, proposals and responses are private."
+ ],
+ "series": [
+  {
+   "number": 1,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "b85021e5-7b3e-45d4-90ba-7ed5d54f053f",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "baac63b72a600d9b24b1058fa70015a9c0084cdc80821ae951a1c1d4167f901c",
+     "start_utc": "2026-12-29T16:15:59.728842+00:00",
+     "end_utc": "2026-12-29T16:16:29.732177+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "f739392ccf3d9549d2467e8bbbd917a039168635dd3d9cbf13be0bd34c9ec056",
+     "start_utc": "2026-12-29T16:16:43.464782+00:00",
+     "end_utc": "2026-12-29T16:17:12.712632+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "76a87136752d51c60f0f33cc1f4318d1b2ef4799ab8a890ed479ac8e0e0ef9ee",
+     "start_utc": "2026-12-29T16:17:35.298630+00:00",
+     "end_utc": "2026-12-29T16:18:05.037338+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "e7de2621-b635-49dc-9470-98ba562e0c2f",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "05a930ba0f384497053300ccab57b91d81a597f27a4cc46bb2f826861ba6ddf5",
+     "start_utc": "2026-12-29T16:16:43.470691+00:00",
+     "end_utc": "2026-12-29T16:17:13.664362+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "6477b361368da28ae0aaeae449905c9808f196947f8fa7d2ff18a58c26062fc9",
+     "start_utc": "2026-12-29T16:17:35.316419+00:00",
+     "end_utc": "2026-12-29T16:18:03.636932+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "4f55c38766d3c03b04e5f6c0a9cfc4b8a5c1b42fe459f471e0a036d76eb376da",
+     "start_utc": "2026-12-29T16:19:57.365653+00:00",
+     "end_utc": "2026-12-29T16:20:23.199159+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "8ce76379-3a69-47ec-9d22-c67aa4edde3d",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "a2e96263b8e669a7c85a9340e71352129400bf740d52a5b9735b3866fd0d6043",
+     "start_utc": "2026-12-29T16:19:57.391796+00:00",
+     "end_utc": "2026-12-29T16:20:36.421105+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "d42a702f35f1f38236206a0f2348c4c1a1f535ba1db169c0f5ee5e134311fe75",
+     "start_utc": "2026-12-29T16:20:57.408297+00:00",
+     "end_utc": "2026-12-29T16:21:26.808346+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "2ef56b2bae083189eff5f7ebc6cd9ef66a7ce299719dbf1f34f1958880a07d57",
+     "start_utc": "2026-12-29T16:22:06.018299+00:00",
+     "end_utc": "2026-12-29T16:22:36.749156+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  }
+ ]
+}

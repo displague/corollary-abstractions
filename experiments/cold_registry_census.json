@@ -132,7 +132,7 @@
     "note": "a vocabulary, never a kind list: LINE_GRAMMAR enumerates serving routes, and a serving route is not a receipt kind"
   },
   "counts": {
-    "program_tree_files_scanned": 196,
+    "program_tree_files_scanned": 200,
     "receipt_marked_sites": 47,
     "kinds": 24,
     "excluded_sites": 12,
@@ -1572,21 +1572,21 @@
           "route_id": "serve_chat._evaluate_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_evaluate_receipt",
-          "line": 1649,
+          "line": 1667,
           "route_source": "writer_is_the_route"
         },
         {
           "route_id": "serve_chat._evaluate_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_evaluate_receipt",
-          "line": 1653,
+          "line": 1671,
           "route_source": "writer_is_the_route"
         },
         {
           "route_id": "serve_chat._evaluate_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_evaluate_receipt",
-          "line": 1654,
+          "line": 1672,
           "route_source": "writer_is_the_route"
         }
       ],
@@ -1594,8 +1594,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1649,
-            1649
+            1667,
+            1667
           ],
           "rule": "RM-B",
           "symbol": "_evaluate_receipt",
@@ -1607,8 +1607,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1653,
-            1653
+            1671,
+            1671
           ],
           "rule": "RM-B",
           "symbol": "_evaluate_receipt",
@@ -1619,8 +1619,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1654,
-            1658
+            1672,
+            1676
           ],
           "rule": "RM-B",
           "symbol": "_evaluate_receipt",
@@ -1680,21 +1680,21 @@
           "route_id": "serve_chat._resolution_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_resolution_receipt",
-          "line": 1592,
+          "line": 1610,
           "route_source": "writer_is_the_route"
         },
         {
           "route_id": "serve_chat._resolution_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_resolution_receipt",
-          "line": 1598,
+          "line": 1616,
           "route_source": "writer_is_the_route"
         },
         {
           "route_id": "serve_chat._resolution_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_resolution_receipt",
-          "line": 1600,
+          "line": 1618,
           "route_source": "writer_is_the_route"
         }
       ],
@@ -1702,8 +1702,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1592,
-            1592
+            1610,
+            1610
           ],
           "rule": "RM-B",
           "symbol": "_resolution_receipt",
@@ -1712,8 +1712,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1598,
-            1598
+            1616,
+            1616
           ],
           "rule": "RM-B",
           "symbol": "_resolution_receipt",
@@ -1722,8 +1722,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1600,
-            1603
+            1618,
+            1621
           ],
           "rule": "RM-B",
           "symbol": "_resolution_receipt",
@@ -1782,7 +1782,7 @@
           "route_id": "serve_chat._story_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "_story_receipt",
-          "line": 1668,
+          "line": 1686,
           "route_source": "writer_is_the_route"
         }
       ],
@@ -1790,8 +1790,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1668,
-            1671
+            1686,
+            1689
           ],
           "rule": "RM-B",
           "symbol": "_story_receipt",
@@ -1841,28 +1841,28 @@
           "route_id": "belief",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "kernel_receipt",
-          "line": 1712,
+          "line": 1730,
           "route_source": "dominating_guard"
         },
         {
           "route_id": "supposition",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "kernel_receipt",
-          "line": 1712,
+          "line": 1730,
           "route_source": "dominating_guard"
         },
         {
           "route_id": "write_gate",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "kernel_receipt",
-          "line": 1714,
+          "line": 1732,
           "route_source": "dominating_guard"
         },
         {
           "route_id": "serve_chat.kernel_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "kernel_receipt",
-          "line": 1718,
+          "line": 1736,
           "route_source": "writer_is_the_route"
         }
       ],
@@ -1870,8 +1870,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1712,
-            1712
+            1730,
+            1730
           ],
           "rule": "RM-B",
           "symbol": "kernel_receipt",
@@ -1882,8 +1882,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1714,
-            1714
+            1732,
+            1732
           ],
           "rule": "RM-B",
           "symbol": "kernel_receipt",
@@ -1894,8 +1894,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1718,
-            1718
+            1736,
+            1736
           ],
           "rule": "RM-B",
           "symbol": "kernel_receipt",
@@ -1957,14 +1957,14 @@
           "route_id": "serve_chat.protocol_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "protocol_receipt",
-          "line": 1292,
+          "line": 1310,
           "route_source": "writer_is_the_route"
         },
         {
           "route_id": "serve_chat.protocol_receipt",
           "writer_file": "scripts/serve_chat.py",
           "writer_symbol": "protocol_receipt",
-          "line": 1293,
+          "line": 1311,
           "route_source": "writer_is_the_route"
         }
       ],
@@ -1972,8 +1972,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1292,
-            1292
+            1310,
+            1310
           ],
           "rule": "RM-B",
           "symbol": "protocol_receipt",
@@ -1982,8 +1982,8 @@
         {
           "path": "scripts/serve_chat.py",
           "line_range": [
-            1293,
-            1300
+            1311,
+            1318
           ],
           "rule": "RM-B",
           "symbol": "protocol_receipt",
@@ -2145,12 +2145,12 @@
       "kind_id_candidate": "serve_chat:_ownership_receipt",
       "path": "scripts/serve_chat.py",
       "line_range": [
-        1629,
-        1629
+        1647,
+        1647
       ],
       "enclosing_line_range": [
-        1629,
-        1629
+        1647,
+        1647
       ],
       "reason": "committed voiding control or empty shape: every emitted mapping for this candidate is the empty display, so there is no content any procedure could re-check"
     },
@@ -2159,12 +2159,12 @@
       "kind_id_candidate": "serve_chat:render_conversation_turn",
       "path": "scripts/serve_chat.py",
       "line_range": [
-        1824,
-        1824
+        1842,
+        1842
       ],
       "enclosing_line_range": [
-        1818,
-        1825
+        1836,
+        1843
       ],
       "reason": "committed voiding control or empty shape: every emitted mapping for this candidate is the empty display, so there is no content any procedure could re-check"
     },
@@ -2233,12 +2233,12 @@
       "kind_id_candidate": "serve_chat:render_protocol_turn",
       "path": "scripts/serve_chat.py",
       "line_range": [
-        1328,
-        1328
+        1346,
+        1346
       ],
       "enclosing_line_range": [
-        1320,
-        1332
+        1338,
+        1350
       ],
       "member_expression": "IfExp",
       "reason": "the receipt-named key's value is not a mapping-producing expression: the site names or measures a receipt rather than constructing one"
@@ -2248,12 +2248,12 @@
       "kind_id_candidate": "serve_chat:render_kernel_turn",
       "path": "scripts/serve_chat.py",
       "line_range": [
-        1775,
-        1777
+        1793,
+        1795
       ],
       "enclosing_line_range": [
-        1768,
-        1779
+        1786,
+        1797
       ],
       "member_expression": "IfExp",
       "reason": "the receipt-named key's value is not a mapping-producing expression: the site names or measures a receipt rather than constructing one"
@@ -4248,8 +4248,8 @@
       {
         "path": "scripts/serve_chat.py",
         "line_range": [
-          753,
-          763
+          771,
+          781
         ],
         "symbol": "foreign_voice_row",
         "matched_keys": [
@@ -4496,7 +4496,7 @@
     "fired": false,
     "b1_unmapped_emitting_routes": 0
   },
-  "census_seal": "a4f38d5520dc148f4f4fa0c8f2b0db591f5c1ff63eae679009b2e920ca035974",
+  "census_seal": "dd73aaf8817bef2279d202c1de57ed84c27d624b68e157ec99ca58358051f4fe",
   "provenance": {
     "writer": "scripts/cold_registry_census.py",
     "writer_sha256_lf": "b6567cd10e7879070d9a8f0eb9c59278aca0869f5e27900be81773dc67bae6eb",
@@ -4675,7 +4675,7 @@
       },
       {
         "path": "scripts/erratum_probe.py",
-        "sha256_lf": "6f50215ffddc5fc47a8243da53d487b04a052ad307a0d16c9fa8b747d181fb4a"
+        "sha256_lf": "f67566f3df11c676fbcc9669edfc634d6f1fbcde379bdf75c7772379ac826938"
       },
       {
         "path": "scripts/evaluate.py",
@@ -4684,6 +4684,14 @@
       {
         "path": "scripts/exact_literals_served_diff.py",
         "sha256_lf": "f2e7f04de669077cd860cc18563c247646ea63ad783b15c62743affa0fd3ab38"
+      },
+      {
+        "path": "scripts/experiment_ledger.py",
+        "sha256_lf": "f7a6e7bd80985c5f79a67cef6cb88f501ab3244885de4154af1db74e467a0fe2"
+      },
+      {
+        "path": "scripts/export_laws.py",
+        "sha256_lf": "c98526f8e9efb6d4fefed7268c1a970bc56f95f4ba5326ac392f3f80a9cbae5a"
       },
       {
         "path": "scripts/external_verifier.py",
@@ -4799,7 +4807,7 @@
       },
       {
         "path": "scripts/match_signatures.py",
-        "sha256_lf": "77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869"
+        "sha256_lf": "f0aee75dc1f3c9b2e1aa2c66ddefaf252cde8979382fed5f208f7302f6ded885"
       },
       {
         "path": "scripts/measure_admission_pilot.py",
@@ -4936,6 +4944,10 @@
       {
         "path": "scripts/oracle_controller_demo.py",
         "sha256_lf": "36c08247b0f3cf9b9be88424af4df3cb052be7750a399f466e7d56a2aa7093e4"
+      },
+      {
+        "path": "scripts/ordinary_native.py",
+        "sha256_lf": "411520365d31173dcf3f36232dc7081cf856cc162ae2f47b9c4450b9f15df44b"
       },
       {
         "path": "scripts/ownership.py",
@@ -5175,7 +5187,11 @@
       },
       {
         "path": "scripts/serve_chat.py",
-        "sha256_lf": "f888accbc56579040a1601ca1b0630d266548f75091849e1214295696a8a52dc"
+        "sha256_lf": "466203059a492edcaea35f333d5788831c36a4c05a5658e48647d74ed4ccabb1"
+      },
+      {
+        "path": "scripts/session_gate.py",
+        "sha256_lf": "1e26af6778d0b3d47ff2dff9e49422c0a63b653e463339007e99ed23ca6547a1"
       },
       {
         "path": "scripts/session_keys.py",
@@ -5300,38 +5316,15 @@
       "the site-side recall probe",
       "the route resolution rule"
     ],
-    "previous_seal": "edb44684eced4dc2f370c493ab9d178748abeb51b2f1836644972e8d2ec297ce",
-    "new_seal": "a4f38d5520dc148f4f4fa0c8f2b0db591f5c1ff63eae679009b2e920ca035974",
+    "previous_seal": "a4f38d5520dc148f4f4fa0c8f2b0db591f5c1ff63eae679009b2e920ca035974",
+    "new_seal": "dd73aaf8817bef2279d202c1de57ed84c27d624b68e157ec99ca58358051f4fe",
     "diff_shape": {
-      "kinds_added": [
-        "corollary.house-rules-receipts/1",
-        "run_house_rules_gates:_receipts_document"
-      ],
+      "kinds_added": [],
       "kinds_removed": [],
       "counts_moved": {
-        "declared_program_replay": [
-          13,
-          15
-        ],
-        "excluded_sites": [
-          11,
-          12
-        ],
-        "kinds": [
-          22,
-          24
-        ],
-        "kinds_with_committed_instances": [
-          14,
-          16
-        ],
         "program_tree_files_scanned": [
-          194,
-          196
-        ],
-        "receipt_marked_sites": [
-          43,
-          47
+          196,
+          200
         ]
       },
       "declared_recheck_procedure_moved": []
