@@ -15,8 +15,16 @@ of 1,250 public language questions. Chat got 17 and the APIs none. Start with
 counting ("how many vegetables do I have?"): 173 right and 16 wrong of 250.
 But those networks learned the test's one sentence pattern: on 40
 conversations by a new author they answer none. So do not connect them.
-Build a reader for ordinary lists on the same dictionary categories, and
-judge it on new authors first and the public test second. SVAMP comes next, because that reader is wrong more than
+A first reader for ordinary lists, written by hand, also failed: on two
+new authors it got 22 of 73 right, with 9 wrong of 31 answers. So
+learn it: a small reader trained on varied lists, and a small judge of what
+belongs to a kind. Judge both on new authors first and the public test
+second.
+
+Before that, fix the installed totals reader. It answers 17 flowers for
+"12 roses, 7 tulips and 5 daisies" and does not say what it left out.
+
+SVAMP comes next, because that reader is wrong more than
 twice as often as it is right.
 
 Then seven families, 59 files, that still run only in Python
