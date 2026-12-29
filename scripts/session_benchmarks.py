@@ -115,6 +115,15 @@ def chat(rows):
     return out
 
 
+def release(rows, session):
+    """A whole-session setup from the v0.29 comparison, all of it our own."""
+    out = []
+    for q, _ in rows:
+        session.reply("reset")
+        out.append(session.reply(" ".join(q.split())))
+    return out
+
+
 def qwen(rows, cap):
     from experiments import long_reference as reference
     here = str(ROOT/"experiments")
@@ -136,6 +145,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fetch", action="store_true")
     p.add_argument("--chat", action="store_true")
+    p.add_argument("--setup", choices=("default", "people", "composed"),
+                   help="replay a v0.29 setup; needs its weights and approved libraries")
     p.add_argument("--qwen", metavar="TASK", choices=TASKS)
     p.add_argument("--cap", type=int, default=2048)
     p.add_argument("--exe", default=EXE)
@@ -145,20 +156,24 @@ def main():
         fetch()
         return
     kept = json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}
-    who = "qwen2.5-1.5b" if a.qwen else "plain chat" if a.chat else "session"
+    who = "qwen2.5-1.5b" if a.qwen else "plain chat" if a.chat else f"v0.29 {a.setup}" if a.setup else "session"
+    if a.setup:
+        sys.path.insert(0, str(ROOT/"experiments"))
+        from system_worker import assembly
+        old, _ = assembly(a.setup)
     for task in [a.qwen] if a.qwen else TASKS:
         rows = cases(task)
         start = perf_counter()
         if a.qwen:
             values, system = qwen(rows, a.cap)
         else:
-            replies = chat(rows) if a.chat else session(rows, a.exe)
+            replies = chat(rows) if a.chat else release(rows, old) if a.setup else session(rows, a.exe)
             values = [r and stated(r) for r in replies]
         seconds = perf_counter()-start
         count = Counter("none" if v in (None, "", "unknown") else "right" if v == k else "wrong"
                         for v, (_, k) in zip(values, rows))
         row = {k: count[k] for k in ("right", "wrong", "none")}
-        print(f"{who:13}{task:26}{row}  {seconds:.1f}s", flush=True)
+        print(f"{who:15}{task:26}{row}  {seconds:.1f}s", flush=True)
         kept.setdefault(who, {})[task] = row | ({"new_tokens": a.cap} if a.qwen else {})
     if a.record:
         RECORD.write_text(json.dumps(kept, indent=1)+"\n", encoding="utf-8", newline="\n")
