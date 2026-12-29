@@ -61,7 +61,7 @@ Frozen here, before a new author writes anything.
 
 Level 1 meets the bar exactly, after draft bugs were fixed against sets
 already opened. The new set decides whether it stays. The traps are in
-[question_traps.json](../../experiments/question_traps.json).
+[elimination_traps.json](../../experiments/elimination_traps.json).
 
 ## A new author
 

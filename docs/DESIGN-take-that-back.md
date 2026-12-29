@@ -12,10 +12,11 @@ Nine, and the limes should not have moved.
 
 ## What moves
 
-Today a conversation can only grow. A person can add facts and, in some
-older Python skills, undo the very last change. They cannot take back
-something said earlier. After this, every answer follows from the
-statements still standing, or the assistant refuses and changes nothing.
+The shared session can correct some amounts with "instead". Two older
+Python skills can drop a named change to a formula, or restore a pace or a
+duration. Nothing can withdraw an earlier reported fact and rework what
+depended on it. After this, answers about reported amounts follow from the
+statements still standing, or the assistant refuses.
 
 ## Where it stands
 
@@ -23,9 +24,10 @@ statements still standing, or the assistant refuses and changes nothing.
   ([session.rs](../experiments/rust_executor/src/session.rs)). A fresh
   session can therefore replay any subset. That gives an exact answer key.
 - Amounts keep the message and position they came from.
-- "Undo" exists in three Python skills: rates, trips and scaling. Neither
-  API can reach them.
-- No code today withdraws a fact that is not the last one.
+- Undo for rates, trips and scaling exists only in Python. Neither API can
+  reach it.
+- Each message takes a number, including questions and refused requests.
+  A withdrawal therefore cannot leave the transcript itself unchanged.
 
 ## The record
 
@@ -39,28 +41,37 @@ The replay is trusted. Finding which statement a person means is not.
 
 ## First slice
 
-Withdraw a statement by number, for reported amounts only, in chat and
-both APIs. Reading "Bea never gave me those" comes after that works.
+Withdraw one message by its number, for reported amounts only, in chat and
+both APIs. It needs none of the Python undo code. Reading "Bea never gave
+me those" comes after that works.
+
+After a withdrawal, chat must not hand a turn to the older Python readers.
+They keep their own memory and could answer from the withdrawn fact.
 
 ## Gate, fixed now
 
 1. Cases and keys are committed before the code. None is edited later.
 2. 200 cases, 50 each with 3, 4, 5 and 6 statements. The target is never
-   the last one, and the right result always differs from undo-last.
-3. All three routes match a fresh session given the text without the
-   target: 600 of 600, explanations included.
-4. Ten cases are worked by hand: 30 of 30.
-5. Every surviving statement keeps its reading, or the request is refused.
-6. 20 cases where a later statement refers back to the target ("the
+   the last one. Each has a number worked out from the text that changes
+   when the target goes, and that differs from undoing the last statement.
+3. On all three routes that number is right: 600 of 600. A refusal, or both
+   sides declining, is a failure.
+4. The reply also matches a fresh session given the text without the
+   target, apart from message numbers. Citations keep the original numbers.
+5. Ten more cases are worked by hand by someone else: 30 of 30.
+6. 20 more cases where a later statement refers back to the target ("the
    rest"), and 20 where a later event becomes impossible: 120 of 120
    refused.
-7. 20 unclear requests: 60 of 60 refused.
-8. A refusal leaves everything unchanged.
-9. The check runs with the [session gate](../scripts/session_gate.py) from
-   the first day. One failure turns the feature off on every route.
+7. 20 more unclear requests: 60 of 60 refused.
+8. After a refusal, every later answer is the same as if it was not asked.
+9. A new check drives all three routes. It must pass before the command is
+   enabled, and a later failure blocks release until it is disabled. The
+   [session gate](../scripts/session_gate.py) covers one route today.
 
-**Blind control:** undo-last, given the same 200 cases. If it matches even
-one, the gate does not show earlier withdrawal and the claim is void.
+**Blind control:** delete the amounts recorded from the target and keep
+everything else as it was read, with no replay. If it passes 3 and 6, the
+cases do not test dependence and the claim is void. Undo-last fails by
+construction, so it is only a check on the cases.
 
 A construction failure (fewer than 200 valid cases) is reported as that,
 not as a result.
@@ -68,7 +79,10 @@ not as a result.
 ## Stop and non-claims
 
 Stop if any route cannot keep the original statements and their readings.
-Port the existing undo first. If that fills the cycle, claim nothing new.
+
+This covers one withdrawal at a time, of reported amounts. It does not
+cover scaling, trips, rates, taught names, clarifying answers or restoring
+a withdrawn statement.
 
 This does not claim better reading of a first message, that people can say
 which fact they mean, or that anyone wants it. Those are untested.
@@ -87,7 +101,8 @@ Three isolated inquiries produced fifteen directions
   be checked exactly without new people, and it moves an ability out of
   Python.
 - **Name the gap** (ask about the sentence it could not read) is parked.
-  Only 7 of 47 lost numbers were lost to one unread clause alone.
+  7 of 47 lost numbers were lost only because a clear amount sat beside
+  an unread clause.
   It needs real people to show that being asked helps.
 - **Store before linking** (record every number before reading it) is
   declined. The outside adviser set its own stop: 24 of 47 losses must

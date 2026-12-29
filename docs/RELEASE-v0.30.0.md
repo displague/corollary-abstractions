@@ -1,0 +1,134 @@
+# v0.30.0: One session answers
+
+[Previous release](RELEASE-v0.29.0.md) · [Closed plan](ROADMAP-v0.30.md) ·
+[Triage](TRIAGE-v0.30.md) · [Next plan](ROADMAP-v0.31.md) ·
+[Discoveries](DISCOVERIES.md) ·
+[Blog: The answer was in another room](blog/the-answer-was-in-another-room.md)
+
+## One Rust session behind chat and both APIs
+
+**Before.** Hundreds of experiments could each do something. Ordinary chat
+used a few of them. The two OpenAI-style APIs used almost none.
+
+**Now.** One Rust session handles ordinary turns in `python chat.py`,
+`/v1/chat/completions` and `/v1/responses`. It keeps what you reported,
+answers from it, says which words it used, and declines when it can't.
+
+**Demonstrate.** After [setup](#reproduce), run `python chat.py`:
+
+```text
+I have 9 lemons and 4 limes.
+How many lemons do I have?          -> 9
+If mass doubles and volume triples, what happens to density?   -> 2/3
+Why?                                -> rho = m/V, and what it assumes
+How many limes do I have?           -> 4
+(12-5)*3                            -> 21
+```
+
+**It still reads very little of what new people write.** On the two newest
+sets of reports by an author who had not seen the project, it got 4 of 66
+numbers right.
+
+## What changed
+
+### Reported amounts
+
+- **Before:** it lost earlier amounts after a question it could not read,
+  and refused most plain reports.
+- **Now:** 45 of 152 numbers in the opened sets are right and none wrong.
+  Each amount keeps its own item, holder and place. A total is given only
+  when the groups are clearly separate.
+- **Demonstrate:** `python scripts/session_gate.py`. Decisions:
+  [0215](adr/0215-checked-totals.md) to
+  [0220](adr/0220-remember-through-questions.md) and
+  [0224](adr/0224-word-roles-in-the-session.md).
+
+### "If this doubles, what happens to that?"
+
+- **Before:** only plain chat could answer, in Python.
+- **Now:** both APIs can too, from 20 laws.
+  Four new authors each scored a frozen build:
+
+| New author | Questions | Rust right / wrong | Python right / wrong |
+|---|---:|---:|---:|
+| 1 | 28 | 11 / 2 | 17 / 3 |
+| 2 | 28 | 15 / 2 | 16 / 5 |
+| 3 | 34 | 19 / 2 | 24 / 6 |
+| 4, the version installed | 34 | 19 / 1 | 20 / 8 |
+
+- Rust answers fewer and is wrong less often. Python stays behind it in
+  plain chat for retractions and follow-up edits, so **plain chat can still
+  give Python's wrong answers. The APIs cannot.**
+- **Demonstrate:** ask the question above through either API.
+  [Decision](adr/0225-scaling-laws-in-the-session.md).
+
+### The experiments, counted
+
+- **Before:** nobody knew how many experiments chat really used.
+- **Now:** all 586 files are sorted. Seven families still run only in
+  Python. This release moved one of them, partly.
+- **Demonstrate:** `python scripts/experiment_ledger.py --check`.
+  [Audit](adr/0221-experiment-audit.md).
+- **New rule:** a skill counts only when the shared session runs it and the
+  gate checks it.
+
+## Negative results
+
+- Older Python readers do not help as advisers: none passed the test for
+  parts and totals ([0217](adr/0217-everyday-report-forms.md)).
+- Matching a question to an amount by meaning did no better than taking
+  the latest amount ([0222](adr/0222-questions-by-meaning.md)).
+- Translating Python to Rust automatically is not a faster path
+  ([0221](adr/0221-experiment-audit.md)).
+- **Correction.** The scaling work was registered against a Python score of
+  38 right and 17 wrong. That came from an old file. The reader chat uses
+  today gets 81 right and none wrong on those questions.
+
+## Plan items
+
+The [triage](TRIAGE-v0.30.md) covers each one. The shared session shipped.
+Owners, public word sources and faster checks are partial. Teaching a word
+mid-conversation and corrected requests were not started.
+
+## Limits
+
+- "New authors" are separate models given only a short brief. No person has
+  tested this.
+- Known wrong answers: a speaker's "volume", and the length of the room
+  next door.
+- A conversation holds twelve messages of up to 600 characters.
+- The Rust session must be built and qualified on each machine. Without it
+  chat uses Python and the APIs do not offer `corollary/ordinary`.
+- A release still takes hours to check, not 5 to 15 minutes.
+
+## Assets
+
+No new checkpoint, and none is attached again. The live session loads no
+trained weights. It uses word tables built from two pinned public archives,
+which are not redistributed here, and a law table generated from the corpus.
+
+`data/` is unchanged since v0.29.0. 55 Python files under `experiments/`
+did change, and research models fitted this cycle are not published. No
+claim above depends on one. Their decision records do, and those are
+reproducible only from the committed code and seeds. The
+[v0.29.0 checkpoints](CHECKPOINTS-v0.29.0.md) remain the archive for that
+release's comparison.
+
+## Checks
+
+@@CHECKS@@
+
+## Reproduce
+
+```bash
+git clone https://github.com/displague/corollary-abstractions
+cd corollary-abstractions && git checkout v0.30.0
+# fetch the two archives: docs/adr/0190-live-session.md#replay-and-rollback
+cargo build --release --manifest-path experiments/rust_executor/Cargo.toml
+python scripts/ordinary_native.py --qualify
+python scripts/session_gate.py
+python chat.py
+```
+
+For the APIs, run `python scripts/serve_chat.py` and choose the model
+`corollary/ordinary`.

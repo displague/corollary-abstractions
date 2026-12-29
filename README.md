@@ -7,6 +7,12 @@ are available in that session, open the [capability inventory](docs/CAPABILITIES
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
+**New in [v0.30](docs/RELEASE-v0.30.0.md).** One Rust session now answers
+in chat and both OpenAI-style APIs. Try “I have 9 lemons and 4 limes”,
+then “How many lemons do I have?”, or “If mass doubles and volume
+triples, what happens to density?” It declines most free-form reports.
+See [what is next](docs/ROADMAP-v0.31.md).
+
 The [v0.29 comparison](docs/RELEASE-v0.29.0.md) follows 22
 configurations through the same 2,032 histories. On 1,250
 language questions, ordinary chat got 17 right, the combined
@@ -39,7 +45,7 @@ skill or after 12 turns. Run `python scripts/serve_chat.py` and
 select `corollary/ordinary` when advertised for the same native
 reasoning on Chat Completions or Responses. HTTP reports a refusal
 where an initial CLI deferral can use an older skill. See the
-[route and support matrix](docs/CAPABILITIES.md#development-since-v0290).
+[route and support matrix](docs/CAPABILITIES.md#added-in-v0300).
 
 A second example on the qualified build shows how
 [clarification works](docs/adr/0211-anchored-arguments.md).

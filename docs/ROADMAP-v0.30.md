@@ -1,3 +1,9 @@
+> **Closed at [v0.30.0](RELEASE-v0.30.0.md).** The shared Rust session
+> shipped. The [triage](TRIAGE-v0.30.md) says where each item went. The
+> lesson test (§2) continues as [v0.31 §3](ROADMAP-v0.31.md) and the open
+> owner work (§1) as v0.31 §4. Passage lookup (§3) and corrected requests
+> (§4) are parked in the [backlog](BACKLOG.md).
+
 # Roadmap v0.30 — Did my lesson change the answer?
 
 [Release](RELEASE-v0.29.0.md) · [Audit](TRIAGE-v0.29.md) ·
@@ -512,3 +518,8 @@ small encoder does no better than taking the latest amount. Not ported.
 [Lost reports are sorted by cause](adr/0223-why-reports-are-lost.md).
 Next: decide each word's role from its sentence, which both the report
 and question readers need.
+
+[Word roles from the sentence](adr/0224-word-roles-in-the-session.md) are
+in the live session: 45 of 152 opened numbers, none wrong.
+[Scaling questions](adr/0225-scaling-laws-in-the-session.md) now work in
+both APIs.

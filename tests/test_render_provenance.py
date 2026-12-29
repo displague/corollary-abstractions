@@ -1,4 +1,7 @@
-"""Predict two source changes in CR-P0 and just the matcher in H-P1's input.
+"""Reproduce CR-P0 exactly and predict just the matcher in H-P1's input.
+
+CR-P0 was sealed again for v0.30.0, after both writers had changed, so no
+digest may differ from it any more.
 
 Keep the historical censuses sealed. A fresh build must reproduce every byte
 after LF normalization and substitution of the individually verified writer
@@ -28,9 +31,7 @@ import cold_registry_census  # noqa: E402
 import prereg_pins  # noqa: E402
 
 MATCHER = "scripts/match_signatures.py"
-ERRATUM = "scripts/erratum_probe.py"
 OLD_MATCHER = "77b7a07ac5248a85b1e787887703f2dcdbb9f08eb99bab652b78c61429474869"
-OLD_ERRATUM = "6f50215ffddc5fc47a8243da53d487b04a052ad307a0d16c9fa8b747d181fb4a"
 DISCLOSURE = "experiments/big_op_disclosure_prereg.json"
 SUCCESSOR = "experiments/single_pass_relations_prereg.json"
 
@@ -85,13 +86,11 @@ class RenderProvenance(unittest.TestCase):
         actual = build_symbol_census.build_census(REPO)
         self._compare(actual, expected)
 
-    def test_cold_registry_only_two_writer_digests_move(self):
+    def test_cold_registry_reproduces_with_no_digest_moved(self):
         expected = self._sealed(
             "experiments/cold_registry_census.json",
-            "d702a5c33f768c07ddb0ec043dd774c302aaab101246a3372dfb32835f6296b9",
+            "90b814eb071addc081505696c82825cde41de0987cccb6257f814becec39b68c",
         )
-        self._advance_matcher(expected)
-        self._advance(expected, ERRATUM, OLD_ERRATUM, "experiments/erratum_probe.json")
         with patch.object(
             cold_registry_census,
             "capture_external_deps",

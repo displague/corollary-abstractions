@@ -4428,7 +4428,7 @@
         "scripts/supposition.py": "6a64bf0541082533a0c76b729cbe368fcb12eecba9333ba8fec0780d484638cd"
       },
       "checker_toolchain_digest": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-      "capability_sheet_digest": "79a0f6dc69c7861cde148203335196c7abe92f1152ae36a980a6316cb9bcfe13"
+      "capability_sheet_digest": "2f59548ebcd874b29d2060b45e40ec63e5988203331f007d9a9dca42f8a0463d"
     },
     "status": "captured"
   },
@@ -4451,8 +4451,8 @@
       "role": "runs every python-based recheck procedure",
       "pin_hash": null,
       "pin_is_over": null,
-      "resolved_path": "~/Documents/corollary-abstractions/.venv/Scripts/python.exe",
-      "version": "3.13.12",
+      "resolved_path": "C:/Python314/python.exe",
+      "version": "3.14.3",
       "selection_provenance": "machine_state",
       "selection_note": "no digest of the interpreter is pinned anywhere in this repository; §6 pre-tags it program_configured and §8 states the consequence — every python-based recheck's SURVIVES downgrades to UNTESTED"
     },
@@ -4462,8 +4462,7 @@
       "pin_hash": null,
       "pin_is_over": null,
       "selection_provenance": "machine_state",
-      "version": "2.3.0",
-      "resolved_path": "~/Documents/corollary-abstractions/.venv/Lib/site-packages/mypy/__init__.cp313-win_amd64.pyd"
+      "import_error": "ModuleNotFoundError: No module named 'mypy'"
     },
     {
       "name": "jsonschema",
@@ -4472,7 +4471,7 @@
       "pin_is_over": null,
       "selection_provenance": "machine_state",
       "version": "4.26.0",
-      "resolved_path": "~/Documents/corollary-abstractions/.venv/Lib/site-packages/jsonschema/__init__.py"
+      "resolved_path": "~/AppData/Roaming/Python/Python314/site-packages/jsonschema/__init__.py"
     }
   ],
   "pin_divergence": [
@@ -5191,7 +5190,7 @@
       },
       {
         "path": "scripts/session_gate.py",
-        "sha256_lf": "1e26af6778d0b3d47ff2dff9e49422c0a63b653e463339007e99ed23ca6547a1"
+        "sha256_lf": "e57ba1bab3e20ee6780ad4b564c389a9b1153d2e36e30e8f3fa28a91da425840"
       },
       {
         "path": "scripts/session_keys.py",

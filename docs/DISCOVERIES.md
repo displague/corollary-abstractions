@@ -11,6 +11,21 @@ Statuses: **exact** (typed twin or reciprocal equivalence in the corpus),
 matches, slot roles differ), **specialization** (general→specific with
 bindings), **near-miss** (informative failure, kept deliberately).
 
+## December 29, 2026 UTC: Knowing what a word does is not enough
+
+Reading each word's role from its sentence got 5.5 points more words right
+on [held-out text](adr/0224-word-roles-in-the-session.md) and one more
+answer of 152. Most reports had something else in the way as well. A better
+part does not show until the other parts are there.
+
+## December 29, 2026 UTC: A dictionary's filing order can tell a mass from a mass of evidence
+
+[Scaling questions](adr/0225-scaling-laws-in-the-session.md) went wrong on
+"sales volume" and "the mass of evidence". The dictionary numbers its nouns
+in blocks: ideas, messages, feelings, possessions. Checking which block the
+owner falls in refused both, with no list of phrases. It cannot help with a
+speaker's volume, because a speaker is a thing.
+
 ## December 23, 2026 UTC — Descriptions can be anonymous, opposites need meaning
 
 In [matched conversations](adr/0163-matched-cues.md) the two

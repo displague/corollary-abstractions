@@ -153,5 +153,25 @@
     }
    ]
   }
- ]
+ ],
+ "adversarial_review": {
+  "status": "findings_resolved",
+  "model": "claude-sonnet-5-6",
+  "context": "Read-only repository access. The reviewer was told what to check and wrote none of the design.",
+  "findings": {
+   "blocking": 3,
+   "should_fix": 4,
+   "minor": 1
+  },
+  "resolved": [
+   "A false claim that nothing withdraws an earlier change.",
+   "A control that could not pass by construction.",
+   "Exact replies and unchanged state conflicted with message numbering.",
+   "Refusals now count as failures and each case has a worked number.",
+   "The gate no longer claims a check that does not exist.",
+   "The older chat fallback and missing non-claims are stated.",
+   "The first slice no longer depends on the Python moves.",
+   "The parked alternative is quoted precisely."
+  ]
+ }
 }

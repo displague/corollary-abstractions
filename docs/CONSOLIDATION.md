@@ -1,6 +1,6 @@
 # What has moved into Rust?
 
-[Capability matrix](CAPABILITIES.md#development-since-v0290) ·
+[Capability matrix](CAPABILITIES.md#added-in-v0300) ·
 [Every experiment file](adr/0221-experiment-audit.md) ·
 [Operating plan](OPERATING-PLAN.md) · [Decision API](adr/0181-shared-kernel.md)
 
@@ -147,7 +147,7 @@ Python tests passed in 39.403 s. These include changed test
 modules since v0.29, native bridges with real-build switches,
 role rebuild, inquiry and cumulative replay checks. Ordinary
 chat gave byte-identical answers on the opened examples. No
-change to [routes](CAPABILITIES.md#development-since-v0290),
+change to [routes](CAPABILITIES.md#added-in-v0300),
 default coverage or historical eligibility. No release-gate credit.
 
 

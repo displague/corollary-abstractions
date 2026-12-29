@@ -8535,3 +8535,13 @@ The cheap first and last digit controls each got eight right
 and 26 wrong there. Three seeds identified the scarf bindings
 while confusing the locations. No training or benchmark gain.
 [Results](live_session/groups_live.json).
+
+[Word roles from the sentence](../docs/adr/0224-word-roles-in-the-session.md)
+raise words read right from 84.7% to 90.2% on held-out text, and answers
+from 43 to 45 of 152. Two new authors: 1 of 34 with 1 wrong, then 3 of 32
+with none wrong.
+
+[Scaling laws in Rust](../docs/adr/0225-scaling-laws-in-the-session.md):
+47 of 120 opened, none wrong. Four new authors, frozen each time: 11/2,
+15/2, 19/2, 19/1 right/wrong of 28, 28, 34 and 34. The live Python reader
+gets 17/3, 16/5, 24/6 and 20/8 on the same questions.

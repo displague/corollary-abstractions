@@ -6660,3 +6660,28 @@ report is read, before any question.
 sorts those 47 by cause. The most general is that each word gets its
 most common role whatever the sentence, so "I own 3 bikes" is not read.
 Even with every report readable, the authors' questions get 13 of 47.
+
+**Shipped in v0.30.0.** [ADR 0224](adr/0224-word-roles-in-the-session.md)
+reads each word's role from its sentence. It adds one right answer of 152,
+and number words one more.
+
+### Parked at v0.30.0
+
+- **Corrected requests** ([design](DESIGN-corrected-requests.md)): three
+  releases without a start. Reopen when something in the live session acts
+  on a request.
+- **Passage lookup** for an outside fact: reopen when a live question needs
+  a fact no loaded source has.
+- **Name the gap** (ask about the one sentence it could not read): reopen
+  when a person can try it.
+- **Record every number before reading it:** reopen if at least 24 of the
+  47 audited losses turn out to leave no record.
+- Personal phrasings, standing agreements, whether an account balances,
+  accounts kept by two people, plans, "always or only this time",
+  explaining a difference, counting by voice, ignoring chatter, predictable
+  limits: outside ideas with no user asking yet.
+
+### Second meanings of a quantity word (open)
+
+"The volume on the speaker" and another room's length are answered wrongly
+([0225](adr/0225-scaling-laws-in-the-session.md)). Both are in the gate.

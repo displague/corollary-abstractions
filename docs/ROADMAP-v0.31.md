@@ -1,0 +1,57 @@
+# Roadmap v0.31: take that back
+
+[Release](RELEASE-v0.30.0.md) · [Triage](TRIAGE-v0.30.md) ·
+[Design](DESIGN-take-that-back.md) ·
+[Review receipt](../reports/design-direction-v0.31.json)
+
+**Rule for the whole cycle.** A skill counts once chat and both APIs run it
+through the one Rust session and [the gate](../scripts/session_gate.py)
+checks it. No new experiment starts outside it.
+
+## 1. Move the skills only chat has
+
+Seven families, 59 files, still run only in Python
+behind plain chat. In this order:
+
+1. **Scaling, finish.** Rust refuses "no wait, make that triple", follow-up
+   edits and everyday names for shapes. On four new authors' sets Python
+   gets 77 right and 22 wrong, and Rust 64 and 7. Remove the Python reader
+   when Rust gets as many right on a new set.
+2. **Rates, trips and their undo.** Nine files.
+3. **Who said it, taught names, finding an earlier statement.** 26 files.
+4. **Word-problem readers.** Eight files, 7 right and 24 wrong on 1,000
+   public problems. Remove them rather than port them, if the maintainer
+   agrees.
+5. **The chat shell and references.** Eight files, last.
+
+Each step registers a prediction, scores the *running* Python first, and
+freezes before a new author.
+
+## 2. Take that back
+
+**Design only.** [Withdraw an earlier fact](DESIGN-take-that-back.md) and
+keep everything else. The gate and its 200 cases are fixed before code. The
+blind control deletes the fact without reworking the rest. The first slice
+does not wait for §1.
+
+## 3. Did my lesson change the answer?
+
+[Design only](DESIGN-did-the-lesson-matter.md), carried from v0.30. Needs
+§2, because a lesson has to be replaceable.
+
+## 4. Read more of what new people write
+
+The session gets 45 of 152 opened numbers and 1 to 4 of about 33 from each
+new author, with almost no wrong ones. No single cause explains the rest
+([0223](adr/0223-why-reports-are-lost.md)). Next: a part or change
+("ate 3 of them") and a clear amount beside an unread clause.
+
+- Two boxes: answer when the owner does not matter, ask when it does.
+- The cookie conversation, whole, in chat.
+
+## 5. Known faults in the live session
+
+- "I turned the volume on the speaker up to double" changes its density.
+- A change to one room is applied to the room next door.
+
+Both are in the gate, so a fix will show.

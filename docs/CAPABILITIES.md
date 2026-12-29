@@ -6,7 +6,7 @@ Run `python evaluate.py` to measure every listed configuration on
 this machine after [installing the research inputs](#replay).
 
 The audit starts from `7ad9884` and covers release families 0.1
-through [0.29](EVIDENCE-v0.29.0.md) plus current development. A release describes what
+through [0.30](RELEASE-v0.30.0.md). A release describes what
 was demonstrated at the time. The **route** column says how to
 reach it today. The inventory groups capabilities by behavior.
 The [reader inventory](READER-STATUS.md) lists individual sets of
@@ -47,7 +47,16 @@ also forced that profile and disabled expressions. Its result
 describes that historical run. The new runner calls the actual
 constructors. No comparison here grants deployment authority.
 
-## Development since v0.29.0
+## Added in v0.30.0
+
+| Ask | Chat | Both APIs |
+|---|---|---|
+| Amounts you reported, parts and clearly separate totals | Rust | Rust |
+| "If mass doubles, what happens to density?" and "why?" | Rust, then Python | Rust |
+| Take back or edit a scaling change | Python | Declined |
+| Rates, trips, undo, taught words, who said what | Python | Declined |
+
+### Each surface in detail
 
 | Surface | Supported now | Still withheld or separate |
 |---|---|---|
