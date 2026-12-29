@@ -347,15 +347,18 @@ fn words(text: &str) -> Vec<String> {
 }
 
 fn items(ws: &[String], roles: Option<&Roles>) -> Option<Vec<Item>> {
+    let at = |i: usize| ws.get(i).map_or("", String::as_str);
     // "Current events" names no current.
     let read = roles.map_or_else(Vec::new, |r| r.best(ws));
     let described = |i: usize| {
         let noun = |r| matches!(r, Upos::Noun | Upos::Propn);
         matches!(read.get(i), Some((Upos::Adj, _)))
             && read.get(i + 1).is_some_and(|(r, _)| noun(*r))
+            // "Mass doubles" is a change, whatever the treebank calls it.
+            && factor_word(at(i + 1)).is_none()
+            && direction(at(i + 1)).is_none()
     };
     let shapes: BTreeSet<_> = ws.iter().filter_map(|w| shape(w)).collect();
-    let at = |i: usize| ws.get(i).map_or("", String::as_str);
     let longest = LIBRARY.names.keys().map(Vec::len).max()?;
     let mut out = vec![];
     let mut i = 0;
