@@ -166,8 +166,11 @@ def worker(names, memo, out):
     for name in seen:
         match = re.fullmatch(r"(.*?)__pycache__/([^/]+)\.cpython-\d+\.pyc(\.\d+)?", name)
         files.add(match[1] + match[2] + ".py" if match else name)
+    # A class or module skipped as a whole never starts its tests.
+    group = any(str(test).startswith(("setUpClass", "setUpModule")) for test, _ in result.skipped)
+    asked = suite.countTestCases()
     Path(out).write_text(json.dumps({
-        "ran": result.testsRun, "asked": suite.countTestCases(), "module_total": total,
+        "ran": result.testsRun, "asked": asked, "never_started": asked - result.testsRun if group else 0, "module_total": total,
         "skipped": len(result.skipped),
         "failures": len(result.failures) + len(result.unexpectedSuccesses),
         "errors": len(result.errors), "seconds": round(time.perf_counter() - started, 1),
@@ -296,9 +299,9 @@ def main():
                               encoding="utf-8", errors="replace")
         running.discard(unit)
         got = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {
-            "ran": 0, "asked": 0, "module_total": 0, "skipped": 0, "failures": 0, "errors": 1,
+            "ran": 0, "asked": 0, "module_total": 0, "skipped": 0, "never_started": 0, "failures": 0, "errors": 1,
             "files": [], "whole": ["crashed"], "crashed": True}
-        ok = done.returncode == 0 and got["ran"] == got["asked"]
+        ok = done.returncode == 0 and got["ran"] + got["never_started"] == got["asked"]
         if got.get("crashed") and unit not in crashed and not stop.is_set():
             crashed[unit] = done.returncode
             (logs / f"{unit}.crash.log").write_text(done.stdout + done.stderr, encoding="utf-8")
@@ -331,10 +334,10 @@ def main():
     lost = []
     for module in {u.split(".")[0] for u in everything}:
         mine = [r for u, r in everything.items() if u.split(".")[0] == module]
-        if module in modules and all(r["ok"] for r in mine) and sum(r["ran"] for r in mine) != mine[0]["module_total"]:
+        if module in modules and all(r["ok"] for r in mine) and sum(r["asked"] for r in mine) != mine[0]["module_total"]:
             lost.append(module)
     dirty = args.clone and git("status", "--porcelain", root=root).strip()
-    total = {k: sum(r[k] for r in everything.values()) for k in ("ran", "skipped", "failures", "errors")}
+    total = {k: sum(r[k] for r in everything.values()) for k in ("ran", "never_started", "skipped", "failures", "errors")}
     failed = sorted(u for u, r in everything.items() if not r["ok"])
     ok = not failed and not lost and not dirty and len(everything) == len(units)
     summary = {"ok": ok, "head": head, "parts": len(units), "reused": len(reused), **total,
