@@ -62,17 +62,17 @@ static LIBRARY: LazyLock<Library> = LazyLock::new(|| {
 
 /// An exact positive ratio in lowest terms.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Ratio(u64, u64);
+pub(crate) struct Ratio(pub(crate) u64, pub(crate) u64);
 
 impl Ratio {
-    fn new(n: u64, d: u64) -> Option<Self> {
+    pub(crate) fn new(n: u64, d: u64) -> Option<Self> {
         let (mut a, mut b) = (n, d);
         while b > 0 {
             (a, b) = (b, a % b);
         }
         (n > 0 && d > 0).then(|| Self(n / a, d / a))
     }
-    fn times(self, o: Self) -> Option<Self> {
+    pub(crate) fn times(self, o: Self) -> Option<Self> {
         let (a, b) = (Self::new(self.0, o.1)?, Self::new(o.0, self.1)?);
         Self::new(a.0.checked_mul(b.0)?, a.1.checked_mul(b.1)?)
     }
@@ -81,7 +81,7 @@ impl Ratio {
         (0..p.unsigned_abs()).try_fold(Self(1, 1), |r, _| r.times(base))
     }
     /// "20% more" and "a quarter less".
-    fn shifted(self, up: bool) -> Option<Self> {
+    pub(crate) fn shifted(self, up: bool) -> Option<Self> {
         let n = if up {
             self.1.checked_add(self.0)?
         } else {
@@ -139,7 +139,7 @@ enum Item {
     Break,
 }
 
-fn number(word: &str) -> Option<Ratio> {
+pub(crate) fn number(word: &str) -> Option<Ratio> {
     const SMALL: [&str; 10] = [
         "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
     ];
@@ -162,7 +162,7 @@ fn number(word: &str) -> Option<Ratio> {
     )
 }
 
-fn denominator(word: &str) -> Option<u64> {
+pub(crate) fn denominator(word: &str) -> Option<u64> {
     Some(match word.strip_suffix('s').unwrap_or(word) {
         "half" => 2,
         "third" => 3,
@@ -326,7 +326,7 @@ fn shape(word: &str) -> Option<&'static str> {
     })
 }
 
-fn words(text: &str) -> Vec<String> {
+pub(crate) fn words(text: &str) -> Vec<String> {
     let mut out: Vec<String> = vec![];
     let mut joined = false;
     let chars: Vec<char> = text.to_lowercase().replace('’', "'").chars().collect();

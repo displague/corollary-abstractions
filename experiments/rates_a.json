@@ -1,0 +1,484 @@
+{
+ "plain": [
+  {
+   "turns": [
+    "I knit about 14 rows of this scarf every evening.",
+    "How many rows will I have after 9 evenings?"
+   ],
+   "want": [
+    null,
+    "126"
+   ]
+  },
+  {
+   "turns": [
+    "The hose puts 12 liters a minute into my rain barrel. The barrel holds 210 liters.",
+    "how long to fill it from empty?"
+   ],
+   "want": [
+    null,
+    "35/2"
+   ]
+  },
+  {
+   "turns": [
+    "If I stash away $45 each week, what's in the jar after 16 weeks?",
+    "and how many weeks until I hit $1,000?"
+   ],
+   "want": [
+    "720",
+    "200/9"
+   ]
+  },
+  {
+   "turns": [
+    "my typing speed is 62 words per minute",
+    "got an essay that's 1550 words. minutes needed?",
+    "what could I bang out in a quarter of an hour at that pace"
+   ],
+   "want": [
+    null,
+    "25",
+    "930"
+   ]
+  },
+  {
+   "turns": [
+    "We bake 3 dozen bagels an hour at the shop.",
+    "How many bagels is that over a 7 hour shift?"
+   ],
+   "want": [
+    null,
+    "252"
+   ]
+  },
+  {
+   "turns": [
+    "Packing boxes at the warehouse, I get through 8 every 10 minutes.",
+    "How many boxes in 45 minutes?",
+    "And the time for 100 boxes, in minutes?"
+   ],
+   "want": [
+    null,
+    "36",
+    "125"
+   ]
+  },
+  {
+   "turns": [
+    "The leaky tap drips away 250 ml per hour, annoyingly.",
+    "How much water is gone after 18 hours, in ml?",
+    "How many hours till it's wasted 6000 ml?"
+   ],
+   "want": [
+    null,
+    "4500",
+    "24"
+   ]
+  },
+  {
+   "turns": [
+    "Planting tulip bulbs: I manage 5 every 4 minutes.",
+    "I've got 90 to get in the ground, how many minutes is that?"
+   ],
+   "want": [
+    null,
+    "72"
+   ]
+  }
+ ],
+ "change": [
+  {
+   "turns": [
+    "I water the greenhouse with 30 liters a day.",
+    "Total for 12 days?",
+    "It's heating up, so make it 40 liters a day. Same 12 days, what now?"
+   ],
+   "want": [
+    null,
+    "360",
+    "480"
+   ]
+  },
+  {
+   "turns": [
+    "Folding 25 origami cranes a day for 8 days, how many is that?",
+    "what if I only keep it up for half as long?"
+   ],
+   "want": [
+    "200",
+    "100"
+   ]
+  },
+  {
+   "turns": [
+    "I save 60 euros a month.",
+    "How many months to get to 900 euros?",
+    "I got a raise! I'll double what I put in. How many months now?"
+   ],
+   "want": [
+    null,
+    "15",
+    "15/2"
+   ]
+  },
+  {
+   "turns": [
+    "Our 3D printer makes 4 keychains per hour, and we're running it 6 hours.",
+    "How many keychains?",
+    "Actually run it 11 hours.",
+    "so the count is?",
+    "and if the printer slows to 3 an hour?"
+   ],
+   "want": [
+    null,
+    "24",
+    null,
+    "44",
+    "33"
+   ]
+  },
+  {
+   "turns": [
+    "I shell peas at roughly 90 grams a minute, for 20 minutes. How many grams do I end up with?",
+    "My cousin's hand is faster than mine so ignore that, but I've sped up by a third myself. New total for me?"
+   ],
+   "want": [
+    "1800",
+    "2400"
+   ]
+  },
+  {
+   "turns": [
+    "Laying bricks: 35 per hour. The wall needs 420.",
+    "How many hours?",
+    "The design changed and now it takes 560 bricks.",
+    "Hours?"
+   ],
+   "want": [
+    null,
+    "12",
+    null,
+    "16"
+   ]
+  },
+  {
+   "turns": [
+    "I crochet 6 granny squares a week and I'll go for 10 weeks.",
+    "Total squares?",
+    "Tack on 5 more weeks.",
+    "What's the total now, and just the number please"
+   ],
+   "want": [
+    null,
+    "60",
+    null,
+    "90"
+   ]
+  },
+  {
+   "turns": [
+    "The pump drains the pool at 150 gallons per minute.",
+    "How long for 9000 gallons?",
+    "Second pump is broken and this one's clogged, it's only doing a third of that rate. How long now?"
+   ],
+   "want": [
+    null,
+    "60",
+    "180"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "turns": [
+    "I'm going to do 40 push-ups a day but skip every third day.",
+    "How many after 10 days?"
+   ],
+   "want": [
+    null,
+    "280"
+   ]
+  },
+  {
+   "turns": [
+    "Sourdough plan: 2 loaves a day, with every 7th day off.",
+    "how many loaves in 30 days?",
+    "Scrap the days off, I'll bake daily. Now how many in 30 days?"
+   ],
+   "want": [
+    null,
+    "52",
+    "60"
+   ]
+  },
+  {
+   "turns": [
+    "I put £10 in the piggy bank each day except every fifth day, when I put nothing.",
+    "On which day will I reach £120?"
+   ],
+   "want": [
+    null,
+    "14"
+   ]
+  },
+  {
+   "turns": [
+    "Sanding chair spindles, 9 a day for two weeks, but I won't work days 6, 7, 13 and 14.",
+    "How many spindles get done?"
+   ],
+   "want": [
+    null,
+    "90"
+   ]
+  },
+  {
+   "turns": [
+    "I transcribe 1200 words daily and rest every fourth day.",
+    "What's my word count after 12 days?",
+    "And after 15?"
+   ],
+   "want": [
+    null,
+    "10800",
+    "14400"
+   ]
+  },
+  {
+   "turns": [
+    "Painting fence panels, 7 per day, every third day off.",
+    "How many days until 49 panels are done?",
+    "If I paint straight through with no days off instead?"
+   ],
+   "want": [
+    null,
+    "10",
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "I practice scales 25 minutes a day, Monday to Friday only, nothing on weekends.",
+    "Starting on a Monday, how many minutes over 3 full weeks?"
+   ],
+   "want": [
+    null,
+    "375"
+   ]
+  },
+  {
+   "turns": [
+    "At 18 jars of jam an hour for 5 hours, but with a half hour lunch break inside that, how many jars?",
+    "Forget the break, I'll eat while I stir. Total now?"
+   ],
+   "want": [
+    "81",
+    "90"
+   ]
+  }
+ ],
+ "undo": [
+  {
+   "turns": [
+    "I fold 50 flyers every 5 minutes. How many in 30 minutes?",
+    "Make that 40 minutes.",
+    "and the total?",
+    "nah, go back to what I had before. total?"
+   ],
+   "want": [
+    "300",
+    null,
+    "400",
+    "300"
+   ]
+  },
+  {
+   "turns": [
+    "Saving 20 bucks a week for 12 weeks.",
+    "Actually 35 a week, and 20 weeks. What's the total?",
+    "Put the weekly amount back to what it was but keep the 20 weeks."
+   ],
+   "want": [
+    null,
+    "700",
+    "400"
+   ]
+  },
+  {
+   "turns": [
+    "Each day I drink 8 glasses of water. How many in 15 days?",
+    "Bump it to 10 glasses and 21 days, how many?",
+    "Keep the 10 glasses but return to the original number of days."
+   ],
+   "want": [
+    "120",
+    "210",
+    "150"
+   ]
+  },
+  {
+   "turns": [
+    "The kiln fires 24 mugs per batch and I do 3 batches a week. How many mugs in 4 weeks?",
+    "What if it's 5 batches a week?",
+    "Undo that. What about over 6 weeks?"
+   ],
+   "want": [
+    "288",
+    "480",
+    "432"
+   ]
+  },
+  {
+   "turns": [
+    "I mow 300 square meters an hour and have 1500 to do. How many hours?",
+    "With the new mower it's 500 an hour. Now?",
+    "The new mower died, back to the old speed. Hours?"
+   ],
+   "want": [
+    "5",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "Stuffing envelopes at 15 a minute for 8 minutes.",
+    "How many is that?",
+    "Double the speed.",
+    "Halve the time too. Total?",
+    "Take back just the speed change. What's the total?"
+   ],
+   "want": [
+    null,
+    "120",
+    null,
+    "120",
+    "60"
+   ]
+  },
+  {
+   "turns": [
+    "I read seed catalogs aloud to my plants, kidding. I actually pot 12 seedlings an hour for 6 hours. Total?",
+    "Change it to 9 hours.",
+    "Scratch that last change.",
+    "How many seedlings?"
+   ],
+   "want": [
+    "72",
+    null,
+    null,
+    "72"
+   ]
+  },
+  {
+   "turns": [
+    "Our hens lay 9 eggs a day. How long to collect 108?",
+    "Two new hens, so it's 12 a day now, and I want 144 eggs. Days?",
+    "Go back to 108 eggs but keep the new laying rate."
+   ],
+   "want": [
+    "12",
+    "12",
+    "9"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "turns": [
+    "I knit 3 cm of sleeve an hour.",
+    "How long will the sleeve take me?",
+    "Oh, it needs to be 54 cm. So how many hours?"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "I jog 5 km each morning.",
+    "How far does my sister get in a week?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "I type 70 words a minute.",
+    "How many pages will I finish in an hour?",
+    "ok then how many words in an hour?"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "4200"
+   ]
+  },
+  {
+   "turns": [
+    "The tank fills at 20 liters per minute.",
+    "No wait, I think it's 25. Or was it 20? Not sure.",
+    "How much is in after 10 minutes?",
+    "Checked the label, it's 25. After 10 minutes?"
+   ],
+   "want": [
+    null,
+    null,
+    "ASK",
+    "250"
+   ]
+  },
+  {
+   "turns": [
+    "I bake 24 cookies an hour.",
+    "How many will I have after 3 days?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Sam packs 30 crates an hour and I pack 22.",
+    "How many crates in 4 hours?",
+    "I meant just mine."
+   ],
+   "want": [
+    null,
+    "ASK",
+    "88"
+   ]
+  },
+  {
+   "turns": [
+    "I've been putting money aside, $15 every Friday.",
+    "What will I have by summer?",
+    "Let's say 26 Fridays.",
+    "And in euros?"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "390",
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "My candle burns down 8 mm per hour.",
+    "It's been lit for a while. How much is gone?",
+    "It was 2 and a half hours."
+   ],
+   "want": [
+    null,
+    "ASK",
+    "20"
+   ]
+  }
+ ]
+}
