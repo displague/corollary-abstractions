@@ -88,9 +88,13 @@ numbers right.
 | Qwen2.5-1.5B, baseline only | 341 / 482 / 177 | 17 / 39 / 194 | 143 right |
 
 No answer here comes from Qwen. Our research setup beats it on counting,
-173 to 17, and on typed questions, 500 to 143. It loses on SVAMP. Moving
-the counting reader into the shared session is
-[next](ROADMAP-v0.31.md). On AIME 2025 and 2026, 60 questions, the session
+173 to 17, and on typed questions, 500 to 143. It loses on SVAMP.
+
+The 173 is weaker than it looks. The public counting questions all follow
+one sentence pattern. On 40 conversations a new author wrote after this
+build was frozen, the same networks answer **none**, and the shared session
+gets 3 right and none wrong. So the plan is a counting reader for how people
+write, in the shared session, [next](ROADMAP-v0.31.md). On AIME 2025 and 2026, 60 questions, the session
 answers none.
 
 - **Demonstrate:** `python -B -S evaluate.py --saved` prints the v0.29 rows.

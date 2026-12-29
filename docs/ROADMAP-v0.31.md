@@ -13,8 +13,10 @@ checks it. No new experiment starts outside it.
 **First, recover what v0.29 could already do.** Its research setup got 328
 of 1,250 public language questions. Chat got 17 and the APIs none. Start with
 counting ("how many vegetables do I have?"): 173 right and 16 wrong of 250.
-Its network already runs in Rust. The word categories and the session do
-not use it yet. SVAMP comes second, because that reader is wrong more than
+But those networks learned the test's one sentence pattern: on 40
+conversations by a new author they answer none. So do not connect them.
+Build a reader for ordinary lists on the same dictionary categories, and
+judge it on new authors first and the public test second. SVAMP comes next, because that reader is wrong more than
 twice as often as it is right.
 
 Then seven families, 59 files, that still run only in Python
