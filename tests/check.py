@@ -242,6 +242,19 @@ def private_clone():
     return place
 
 
+def save(path, record, tries=3):
+    """Windows refuses the swap while another program reads the file. The next save has it all."""
+    temporary = path.with_suffix(f".{os.getpid()}")
+    temporary.write_text(json.dumps(record), encoding="utf-8")
+    for left in reversed(range(tries)):
+        try:
+            os.replace(temporary, path)
+            return True
+        except PermissionError:
+            time.sleep(0.1 if left else 0)
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("modules", nargs="*")
@@ -319,15 +332,14 @@ def main():
                 print(f"FAILED {unit} ({got['seconds']} s): {log}", flush=True)
                 if sum(not r["ok"] for r in rows.values()) >= 5 and not args.keep_going:
                     stop.set()
-            temporary = record_path.with_suffix(f".{os.getpid()}")
-            temporary.write_text(json.dumps(record), encoding="utf-8")
-            os.replace(temporary, record_path)
+            save(record_path, record)
 
     running, crashed, gate = set(), {}, threading.Lock()
     with futures.ThreadPoolExecutor(args.workers) as pool:
         list(pool.map(run, range(len(left)), left))
     for number, unit in enumerate(list(crashed)):
         run(len(left) + number, unit)
+    save(record_path, record, tries=50)
 
     everything = {**{u: record[u] for u in reused}, **rows}
     # Splitting must lose nothing: the parts of a module add up to the module.
