@@ -13,6 +13,7 @@ pub struct Resources {
     grammar: Grammar,
     units: Lexicon,
     pub(crate) cues: Cues,
+    pub(crate) roles: crate::roles::Roles,
     pub(crate) edges: Option<crate::unit_edges::EdgeReader>,
 }
 
@@ -42,6 +43,7 @@ impl Resources {
             grammar,
             units,
             cues: Cues::train(text),
+            roles: crate::roles::Roles::train(text),
             edges,
         })
     }

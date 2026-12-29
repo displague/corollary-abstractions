@@ -1,0 +1,71 @@
+"""Gate the shared Rust session on every opened conversation set and trap.
+
+    python scripts/session_gate.py            check against the record
+    python scripts/session_gate.py --record   write the record after a decision
+    python scripts/session_gate.py --exe X    score another build
+
+It fails if a recorded right answer is lost, or a wrong answer appears that
+the record does not already admit.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+EXE = ROOT/"experiments/rust_executor/target/release"/("ordinary.exe" if sys.platform == "win32" else "ordinary")
+RECORD = ROOT/"experiments/session_gate.json"
+SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind",
+        "question_traps", "recall_traps", "unread_traps")
+AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
+
+
+def score(exe):
+    asked = []
+    for name in SETS:
+        data = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
+        for group, rows in data.items():
+            asked += [(f"{name}/{group}/{r[0]}", r[1], r[2]) for r in rows]
+    text = "".join("reset\n" + "\n".join(turns) + "\n" for _, turns, _ in asked)
+    done = subprocess.run([str(exe)], input=text, capture_output=True, encoding="utf-8", cwd=ROOT)
+    lines, at, out = [json.loads(x) for x in done.stdout.splitlines()], 0, {}
+    if len(lines) != sum(1 + len(turns) for _, turns, _ in asked):
+        raise SystemExit("The session stopped early: " + done.stderr[-400:])
+    for key, turns, wants in asked:
+        for n, (want, reply) in enumerate(zip(wants, lines[at+1:at+1+len(turns)])):
+            if want is None:
+                continue
+            verdict = "none"
+            if reply["kind"] == "answer":
+                found = AMOUNT.search(reply["text"])
+                verdict = "right" if found and found[1] == str(want) else "wrong"
+            out[f"{key}/{n}"] = verdict
+        at += 1 + len(turns)
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--exe", default=EXE)
+    p.add_argument("--record", action="store_true")
+    a = p.parse_args()
+    got = score(a.exe)
+    for name in SETS:
+        mine = [v for k, v in got.items() if k.startswith(name)]
+        print(f"{name:20}" + "  ".join(f"{v} {mine.count(v):3}" for v in ("right", "wrong", "none")))
+    if a.record:
+        kept = {v: sorted(k for k in got if got[k] == v) for v in ("right", "wrong")}
+        RECORD.write_text(json.dumps(kept, indent=1) + "\n", encoding="utf-8", newline="\n")
+        return 0
+    want = json.loads(RECORD.read_text(encoding="utf-8"))
+    lost = [k for k in want["right"] if got.get(k) != "right"]
+    wrong = [k for k, v in got.items() if v == "wrong" and k not in want["wrong"]]
+    gained = [k for k, v in got.items() if v == "right" and k not in want["right"]]
+    print("gained", gained, "\nlost", lost, "\nnew wrong", wrong)
+    return bool(lost or wrong)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

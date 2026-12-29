@@ -27,6 +27,9 @@ pub(crate) struct NominalUses {
     pub counted_attribute: Option<[usize; 3]>,
     pub compound_location: Option<[usize; 2]>,
     pub fronted: Option<[usize; 5]>,
+    /// "Set out": uses as part of a verb, and uses that qualify a number
+    /// ("about 9").
+    pub particles: BTreeMap<String, [usize; 2]>,
 }
 impl NominalUses {
     /// A rate or a comparison. Neither describes the counted group.
@@ -35,7 +38,25 @@ impl NominalUses {
             .get(word)
             .is_some_and(|&[all, bare, than, senses]| bare * 2 > all || than * 2 > senses)
     }
+    /// "I set out 9", as opposed to "I bought about 9" or "under 9".
+    pub(crate) fn particle(&self, word: &str) -> bool {
+        self.particles
+            .get(word)
+            .is_some_and(|p| p[0] > 0 && p[1] == 0)
+    }
     pub(super) fn observe(&mut self, rows: &[(usize, Vec<&str>)]) {
+        for (i, (_, w)) in rows.iter().enumerate() {
+            let number = rows
+                .get(i + 1)
+                .is_some_and(|(_, n)| n[3] == "NUM" && n[0] == w[6] && w[7] == "advmod");
+            let uses = [w[7] == "compound:prt", number];
+            if uses != [false; 2] {
+                let row = self.particles.entry(w[1].to_lowercase()).or_default();
+                row.iter_mut()
+                    .zip(uses)
+                    .for_each(|(n, u)| *n += usize::from(u));
+            }
+        }
         // Corpus-attested interrogative heads governing a case-marked nominal.
         if let [(at, wh), (prep, p), ..] = rows
             && wh[7] == "root"
@@ -73,10 +94,7 @@ impl NominalUses {
                     })
                     && !rows.iter().any(|(_, c)| {
                         c[6] == w[6]
-                            && matches!(
-                                c[7],
-                                "det" | "nummod" | "amod" | "compound" | "nmod:poss"
-                            )
+                            && matches!(c[7], "det" | "nummod" | "amod" | "compound" | "nmod:poss")
                     });
                 let use_ = self.cases.entry(w[1].to_lowercase()).or_default();
                 use_[0] += 1;

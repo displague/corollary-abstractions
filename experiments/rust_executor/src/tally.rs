@@ -75,6 +75,9 @@ pub struct Tally {
     pub doubt: bool,
 }
 
+/// More likely than not, over the whole sentence.
+const CLEAR: f64 = 0.5;
+
 struct Reader<'a> {
     r: &'a Resources,
     lex: &'a Predicates,
@@ -82,6 +85,8 @@ struct Reader<'a> {
     raw: Vec<char>,
     /// Verb forms used to describe a noun ("the drying rack").
     describing: BTreeMap<Span, Upos>,
+    /// Roles that the sentence makes clear, where the usual one differs.
+    roles: BTreeMap<Span, Upos>,
     /// Particles after each reported verb ("set out", "went in").
     particles: BTreeMap<Span, Vec<String>>,
 }
@@ -172,6 +177,33 @@ impl Reader<'_> {
                     t.span.end = next.span.end;
                 }
             }
+            // "A dozen" and "two dozen" are exact. "Half a dozen" is not read.
+            if t.word
+                && let Some((each, _)) = self.lex.numbers.alias(&t.key).filter(|n| n.0 > 1)
+                && let Some(first) = out.last()
+                && self.gap(first, &t).trim().is_empty()
+                && !out.iter().rev().nth(1).is_some_and(|p| {
+                    self.gap(p, first).trim().is_empty()
+                        && self.class(p) != Some(Upos::Adp)
+                        && !self.verbal(p)
+                        && !self.and(p)
+                })
+            {
+                let many = if first.digit {
+                    first.key.parse::<u64>().ok()?
+                } else if self.r.indefinite(first).is_some() || self.r.article(first) {
+                    1
+                } else {
+                    0
+                };
+                if many > 0 {
+                    t.key = many.checked_mul(each)?.to_string();
+                    t.span.start = first.span.start;
+                    t.digit = true;
+                    t.word = false;
+                    out.pop();
+                }
+            }
             out.push(t);
         }
         Some(out)
@@ -239,7 +271,71 @@ impl Reader<'_> {
             || self.r.cues.possessive(&t.key)
     }
 
-    /// The most frequent use in the treebank, then the dictionary.
+    /// Read each sentence as a whole. A role it makes clear replaces the
+    /// word's usual one. Words the treebank lacks keep the dictionary's.
+    fn weigh(&mut self, ts: &[Token]) {
+        // "Hats" as a name is still a noun, "do" acts either way, and the
+        // treebank has both labels for the "out" of "set out".
+        let kind = |role| match role {
+            Upos::Propn => Upos::Noun,
+            Upos::Aux => Upos::Verb,
+            Upos::Adv => Upos::Adp,
+            other => other,
+        };
+        let alike = |usual: Option<Upos>, role| usual.map(kind) == Some(kind(role));
+        let mut found = vec![];
+        let mut start = 0;
+        while start < ts.len() {
+            let mut words: Vec<String> = vec![];
+            let mut at = vec![];
+            let mut i = start;
+            while i < ts.len() {
+                let t = &ts[i];
+                if self.contracted(t) {
+                    // The treebank splits "don't" as "do" and "n't".
+                    match words
+                        .last_mut()
+                        .filter(|w| t.key == "t" && w.ends_with('n'))
+                    {
+                        Some(w) => {
+                            w.pop();
+                            words.push("n't".into())
+                        }
+                        None => words.push(format!("'{}", t.key)),
+                    }
+                } else {
+                    at.push((words.len(), t));
+                    words.push(if t.digit { "0".into() } else { t.key.clone() });
+                }
+                let gap = ts
+                    .get(i + 1)
+                    .map_or(self.raw[t.span.end..].iter().collect(), |n| self.gap(t, n));
+                let marks = gap.chars().filter(|c| ",.;:!?-".contains(*c));
+                words.extend(marks.map(String::from));
+                i += 1;
+                if gap.contains(['.', '!', '?', ';']) {
+                    break;
+                }
+            }
+            let best = self.r.roles.best(&words);
+            for (k, t) in at {
+                let (role, sure) = best[k];
+                let had = self
+                    .r
+                    .usage(t)
+                    .tags
+                    .is_some_and(|e| e.tags().contains_key(&role));
+                if t.word && had && sure >= CLEAR && !alike(self.class(t), role) {
+                    found.push((t.span, role));
+                }
+            }
+            start = i;
+        }
+        self.roles.extend(found);
+    }
+
+    /// The role this sentence makes clear, then the most frequent use in the
+    /// treebank, then the dictionary.
     fn class(&self, t: &Token) -> Option<Upos> {
         if self.contracted(t) {
             if let Some(&class) = self.describing.get(&t.span) {
@@ -251,6 +347,9 @@ impl Reader<'_> {
         }
         if let Some(&class) = self.describing.get(&t.span) {
             return Some(class);
+        }
+        if let Some(&role) = self.roles.get(&t.span) {
+            return Some(role);
         }
         let evidence = self.r.usage(t);
         if let Some(e) = evidence.tags {
@@ -590,7 +689,7 @@ impl Reader<'_> {
             && !gapped
             && !self.verbal(t)
             && self.r.indefinite(t).is_none()
-            && !(matches!(self.class(t), Some(Upos::Adp | Upos::Part))
+            && !(self.r.cues.nominal_uses.particle(&t.key)
                 && before.len() > 1
                 && self.class(&before[before.len() - 2]) == Some(Upos::Verb))
         {
@@ -1764,6 +1863,7 @@ impl Tally {
             turn,
             raw: text.chars().collect(),
             describing: BTreeMap::new(),
+            roles: BTreeMap::new(),
             particles: BTreeMap::new(),
         };
         let marked = text.trim_end().ends_with('?');
@@ -1777,6 +1877,7 @@ impl Tally {
             }
             sentences.last_mut().unwrap().push(t.clone());
         }
+        reader.weigh(&words);
         reader.describe(&words);
         reader.particles = (0..=turn)
             .flat_map(|n| {

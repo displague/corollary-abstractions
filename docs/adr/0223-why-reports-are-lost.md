@@ -40,7 +40,8 @@ The session gives each word its most common role in the training text and
 ignores the sentence. So "I have 3 bikes" is read and "I own 3 bikes" is
 not, because "own" is usually an adjective.
 
-[word_roles.py](../../experiments/word_roles.py) compares that rule with a
+A Python probe, since replaced by [roles.rs](../../experiments/rust_executor/src/roles.rs)
+([0224](0224-word-roles-in-the-session.md)), compared that rule with a
 small table of role sequences, counted from the same file. On 1,200
 held-out sentences, leaving out punctuation and numbers:
 

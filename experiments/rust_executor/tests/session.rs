@@ -4357,3 +4357,45 @@ fn a_question_about_an_unreported_event_puts_later_states_in_doubt() {
         assert!(a.text.contains(value), "{}", a.text);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn the_sentence_decides_what_a_word_does() {
+    let (r, lex) = resources();
+    for (report, question, value) in [
+        ("I own 3 lemons.", "How many lemons do I own?", "3"),
+        (
+            "I set out a dozen lemons.",
+            "How many lemons did I set out?",
+            "12",
+        ),
+        (
+            "I bought two dozen lemons.",
+            "How many lemons did I buy?",
+            "24",
+        ),
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        let a = s.reply(question).unwrap();
+        assert_eq!(a.kind, Kind::Answer, "{question}");
+        assert!(a.text.contains(value), "{}", a.text);
+    }
+    // An approximate amount is never the amount.
+    for amount in [
+        "about 9",
+        "around 9",
+        "over 9",
+        "under 9",
+        "about a dozen",
+        "nearly two dozen",
+        "half a dozen",
+        "a couple dozen",
+        "a dozen or so",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(&format!("I bought {amount} lemons.")).unwrap();
+        let a = s.reply("How many lemons did I buy?").unwrap();
+        assert_ne!(a.kind, Kind::Answer, "{amount}: {}", a.text);
+    }
+}

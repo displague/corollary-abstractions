@@ -65,7 +65,28 @@ pub enum Upos {
 }
 
 impl Upos {
-    fn parse(tag: &str) -> Option<Self> {
+    /// Every role, in declaration order.
+    pub(crate) const ALL: [Self; 17] = [
+        Self::Adj,
+        Self::Adp,
+        Self::Adv,
+        Self::Aux,
+        Self::Cconj,
+        Self::Det,
+        Self::Intj,
+        Self::Noun,
+        Self::Num,
+        Self::Part,
+        Self::Pron,
+        Self::Propn,
+        Self::Punct,
+        Self::Sconj,
+        Self::Sym,
+        Self::Verb,
+        Self::X,
+    ];
+
+    pub(crate) fn parse(tag: &str) -> Option<Self> {
         Some(match tag {
             "ADJ" => Self::Adj,
             "ADP" => Self::Adp,

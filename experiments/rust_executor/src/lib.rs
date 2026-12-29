@@ -49,6 +49,7 @@ pub mod quantity;
 pub mod ratio;
 pub mod role;
 pub mod role_features;
+mod roles;
 pub mod stance;
 pub mod turn;
 
