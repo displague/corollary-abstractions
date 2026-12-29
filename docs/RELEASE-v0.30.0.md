@@ -119,6 +119,10 @@ mid-conversation and corrected requests were not started.
 
 ## Limits
 
+- **A total can leave something out.** "I have 12 roses, 7 tulips and 5
+  daisies. How many flowers do I have?" gets 17. The dictionary does not call
+  a tulip a flower, and the reply does not say it was left out. Found the day
+  of this release. The fix is first in the next plan.
 - "New authors" are separate models given only a short brief. No person has
   tested this.
 - Known wrong answers: a speaker's "volume", and the length of the room
