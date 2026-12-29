@@ -32,7 +32,7 @@ kinds become a second local file, made from the same pinned archive.
 
 ## Predictions
 
-1. On the opened set, at least 24 of the 40 numbers are right, none wrong.
+1. On the opened set, at least 24 of the 42 numbers are right, none wrong.
 2. The session gate loses nothing and gains no wrong answer. SVAMP gains
    no wrong answer.
 3. On a new author's messages after the freeze, at least 40% of the numbers
