@@ -1,0 +1,422 @@
+{
+ "fresh": [
+  [
+   "bake_sale",
+   [
+    "I baked 24 cupcakes and 36 cookies for the school bake sale.",
+    "How many baked goods is that altogether?"
+   ],
+   [
+    null,
+    60
+   ],
+   "digit total"
+  ],
+  [
+   "plant_shelf",
+   [
+    "so i've got seven succulents on the windowsill and four ferns in the bathroom",
+    "my sister has like a dozen orchids, not my problem lol",
+    "how many plants are mine?"
+   ],
+   [
+    null,
+    null,
+    11
+   ],
+   "words; other person's amount excluded"
+  ],
+  [
+   "gym_log",
+   [
+    "Monday I did 40 pushups. Wednesday I did 55. Friday only 30, shoulder was cranky.",
+    "What did I do on Wednesday?",
+    "And all three days combined?"
+   ],
+   [
+    null,
+    55,
+    125
+   ],
+   "pick one, then total"
+  ],
+  [
+   "wedding_rsvp",
+   [
+    "We invited 140 people and 112 have said yes so far.",
+    "The caterer also wants a headcount for the band, there are five of them.",
+    "If we feed everyone who said yes plus the band, how many meals?"
+   ],
+   [
+    null,
+    null,
+    117
+   ],
+   "sum with irrelevant invited count"
+  ],
+  [
+   "crayons",
+   [
+    "my kid had a box of 64 crayons and snapped nine of them",
+    "how many are still unbroken"
+   ],
+   [
+    null,
+    55
+   ],
+   "subtraction"
+  ],
+  [
+   "marathon_guess",
+   [
+    "I've been running a lot, probably somewhere around 200 miles this autumn.",
+    "Exactly how many miles have I run?",
+    "ok, and my longest single run was exactly 18 miles. how long was that one?"
+   ],
+   [
+    null,
+    "ASK",
+    18
+   ],
+   "estimate only"
+  ],
+  [
+   "coin_jar",
+   [
+    "quarters in teh jar: 83. dimes: 41. nickles: 17",
+    "how mnay dimes",
+    "how many coins all together"
+   ],
+   [
+    null,
+    41,
+    141
+   ],
+   "typos, pick and total"
+  ],
+  [
+   "library",
+   [
+    "I checked out eight books from the library on Saturday.",
+    "I returned three of them this morning, the cat slept on a fourth.",
+    "How many do I still have out?"
+   ],
+   [
+    null,
+    null,
+    5
+   ],
+   "cat remark does not change count"
+  ],
+  [
+   "chickens",
+   [
+    "We keep hens. There were twelve, and then a fox got some of them last night.",
+    "How many hens do we have now?",
+    "How many were there before the fox showed up?"
+   ],
+   [
+    null,
+    "ASK",
+    12
+   ],
+   "unspecified loss"
+  ],
+  [
+   "office_chairs",
+   [
+    "Room A has 18 chairs, room B has 25, and the lobby has 6.",
+    "I hate the lobby carpet, by the way.",
+    "How many chairs are in rooms A and B together?"
+   ],
+   [
+    null,
+    null,
+    43
+   ],
+   "select subset"
+  ],
+  [
+   "vinyl",
+   [
+    "My record collection stood at 212 albums in January.",
+    "I bought fifteen more since then and sold twenty.",
+    "What's the count now?"
+   ],
+   [
+    null,
+    null,
+    207
+   ],
+   "net change"
+  ],
+  [
+   "garden_beds",
+   [
+    "Planted three rows of carrots with 14 seeds in each row.",
+    "How many carrot seeds went in?"
+   ],
+   [
+    null,
+    42
+   ],
+   "multiplication"
+  ],
+  [
+   "flight_miles",
+   [
+    "I have 48,000 frequent flyer points and my partner has 61,500.",
+    "A flight costs 30,000 points.",
+    "If I book it using only my own points, how many will I have left?"
+   ],
+   [
+    null,
+    null,
+    18000
+   ],
+   "other's balance ignored"
+  ],
+  [
+   "puzzle",
+   [
+    "Got a 1000 piece puzzle. I've placed a few hundred so far i think",
+    "how many pieces are left to place?",
+    "ok then how many pieces is the whole thing?"
+   ],
+   [
+    null,
+    "ASK",
+    1000
+   ],
+   "vague progress"
+  ],
+  [
+   "stickers",
+   [
+    "I had thirty stickers. Gave six to Priya and eleven to Tom.",
+    "How many did Tom get?",
+    "How many have I got left?"
+   ],
+   [
+    null,
+    11,
+    13
+   ],
+   "pick and remainder"
+  ],
+  [
+   "meds",
+   [
+    "The pharmacy gave me 90 tablets.",
+    "I take two a day and I've been on them for exactly 10 days, no misses.",
+    "How many tablets should be left in the bottle?"
+   ],
+   [
+    null,
+    null,
+    70
+   ],
+   "rate times days"
+  ],
+  [
+   "parking",
+   [
+    "The garage on 5th has 320 spaces, the one on Elm has 150.",
+    "Which doesn't matter much, I always bike.",
+    "How many spaces do the two garages have in total?"
+   ],
+   [
+    null,
+    null,
+    470
+   ],
+   "not the user's things"
+  ],
+  [
+   "fish_tank",
+   [
+    "had 9 neon tetras and 4 guppies",
+    "the guppies had babies!! no idea how many yet",
+    "how many fish do i have now?",
+    "and how many neon tetras?"
+   ],
+   [
+    null,
+    null,
+    "ASK",
+    9
+   ],
+   "one category unknown, other certain"
+  ],
+  [
+   "shirts",
+   [
+    "Ordered a dozen shirts for the team and two extra just in case.",
+    "How many shirts did I order?"
+   ],
+   [
+    null,
+    14
+   ],
+   "dozen"
+  ],
+  [
+   "savings",
+   [
+    "Rent is $1450, groceries ran me $380, and the electric bill was $95.",
+    "What did I spend on groceries?",
+    "And the total for all three?"
+   ],
+   [
+    null,
+    380,
+    1925
+   ],
+   "money"
+  ],
+  [
+   "concert",
+   [
+    "Bought five tickets for the show.",
+    "One friend bailed and I refunded some of the tickets, can't remember how many I sent back.",
+    "How many tickets do I have?",
+    "How many did I buy originally?"
+   ],
+   [
+    null,
+    null,
+    "ASK",
+    5
+   ],
+   "unspecified change"
+  ],
+  [
+   "steps",
+   [
+    "Yesterday my watch said 8,412 steps. Today it says 11,003.",
+    "My dad swears he does 20,000 a day, sure.",
+    "How many more steps did I do today than yesterday?"
+   ],
+   [
+    null,
+    null,
+    2591
+   ],
+   "difference"
+  ],
+  [
+   "lego",
+   [
+    "My nephew owns 4 lego sets. I own 17.",
+    "How many lego sets does my nephew have?"
+   ],
+   [
+    null,
+    4
+   ],
+   "other person's amount asked"
+  ],
+  [
+   "freezer",
+   [
+    "Freezer inventory: six tubs of soup, two lasagnas, and some bags of peas.",
+    "How many tubs of soup are there?",
+    "How many bags of peas?"
+   ],
+   [
+    null,
+    6,
+    "ASK"
+   ],
+   "some is vague"
+  ],
+  [
+   "knitting",
+   [
+    "I've finished three scarves and five hats for the shelter.",
+    "The goal is twenty items.",
+    "How many more do I need to make?"
+   ],
+   [
+    null,
+    null,
+    12
+   ],
+   "remaining to goal"
+  ],
+  [
+   "emails",
+   [
+    "Woke up to 57 unread emails.",
+    "Deleted a bunch of spam before coffee.",
+    "how many unread are left?",
+    "how many were there when I woke up?"
+   ],
+   [
+    null,
+    null,
+    "ASK",
+    57
+   ],
+   "unspecified deletion"
+  ],
+  [
+   "road_trip",
+   [
+    "First leg was two hundred and thirty km, second leg ninety km.",
+    "the diner halfway had amazing pie",
+    "How far did we drive in total, in km?"
+   ],
+   [
+    null,
+    null,
+    320
+   ],
+   "spelled-out numbers"
+  ],
+  [
+   "classroom",
+   [
+    "I've got 28 students, and Mr. Ortiz next door has 31.",
+    "Three of mine are out sick today.",
+    "How many of my students are here?"
+   ],
+   [
+    null,
+    null,
+    25
+   ],
+   "other teacher excluded"
+  ],
+  [
+   "wine_rack",
+   [
+    "There's maybe a couple dozen bottles in the cellar, never counted.",
+    "Upstairs rack holds exactly 8, all full.",
+    "How many bottles are in the cellar?",
+    "How many upstairs?"
+   ],
+   [
+    null,
+    null,
+    "ASK",
+    8
+   ],
+   "approximate vs exact"
+  ],
+  [
+   "yard_sale",
+   [
+    "sold 3 lamps at $12 each and one desk for 45 bucks",
+    "neighbor made 200 apparently",
+    "how much did i make, in dollars?"
+   ],
+   [
+    null,
+    null,
+    81
+   ],
+   "price times quantity"
+  ]
+ ]
+}

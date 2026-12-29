@@ -4399,3 +4399,23 @@ fn the_sentence_decides_what_a_word_does() {
         assert_ne!(a.kind, Kind::Answer, "{amount}: {}", a.text);
     }
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn a_lone_describing_word_leaves_the_item_out() {
+    let (r, lex) = resources();
+    // The extra ones are lemons too, so 12 alone would be wrong.
+    for report in [
+        "I ordered 12 lemons for Bo and two extra.",
+        "I ordered 12 lemons plus 2 spare.",
+    ] {
+        let mut s = Session::new(&r, &lex);
+        s.reply(report).unwrap();
+        let a = s.reply("How many lemons did I order?").unwrap();
+        assert!(
+            a.kind != Kind::Answer || a.text.contains("14"),
+            "{}",
+            a.text
+        );
+    }
+}

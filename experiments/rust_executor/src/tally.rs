@@ -707,9 +707,13 @@ impl Reader<'_> {
         let noun = after[..run]
             .iter()
             .rposition(|t| stand_in(t) || matches!(self.class(t), Some(Upos::Noun | Upos::Propn)));
+        let omits = |t: &Token| {
+            self.lex.adjective(&t.key) && (heading.is_some() || joined && prior.is_some())
+        };
         let (head, inherited, modifiers, mut rest) = match noun {
             Some(i) if i > 2 => return None,
-            Some(i) if !stand_in(&after[i]) => (
+            // "12 shirts and 2 extra", "27 green marbles, 15 clear".
+            Some(i) if !stand_in(&after[i]) && !(i == 0 && run == 1 && omits(&after[0])) => (
                 (after[i].span, after[i].key.clone()),
                 false,
                 after[..i].to_vec(),
@@ -723,6 +727,7 @@ impl Reader<'_> {
                         .or(shape.last.filter(|_| more))
                         .map(|p| (p.head, p.head_key.clone()))
                 })?;
+                let found = found.filter(|&i| stand_in(&after[i]));
                 let n = found.unwrap_or(run);
                 let skip = found.map_or(run, |i| i + 1);
                 (named, true, after[..n].to_vec(), &after[skip..])
