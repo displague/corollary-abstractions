@@ -1,0 +1,504 @@
+{
+ "plain": [
+  {
+   "turns": [
+    "I get through about 6 rows of my scarf each evening.",
+    "So where would I be after 9 evenings?",
+    "The pattern calls for 132 rows. How many evenings is that?"
+   ],
+   "want": [
+    null,
+    "54",
+    "22"
+   ]
+  },
+  {
+   "turns": [
+    "The hose puts 15 litres a minute into the fish tank",
+    "tank holds 240 litres, how many minutes till it's full?",
+    "and how much water is in there 7 minutes after starting from empty?"
+   ],
+   "want": [
+    null,
+    "16",
+    "105"
+   ]
+  },
+  {
+   "turns": [
+    "Putting away $35 every week for a new bike.",
+    "What's in the jar after 12 weeks?",
+    "Bike costs $875. How many weeks am I looking at?"
+   ],
+   "want": [
+    null,
+    "420",
+    "25"
+   ]
+  },
+  {
+   "turns": [
+    "my typing speed is 48 words a minute, how many words is 25 minutes of that?",
+    "what about a 3000 word essay, how many minutes?"
+   ],
+   "want": [
+    "1200",
+    "125/2"
+   ]
+  },
+  {
+   "turns": [
+    "For the bake sale I can turn out 4 dozen cookies an hour.",
+    "How many individual cookies in three and a half hours?",
+    "They asked for 30 dozen. Hours needed?"
+   ],
+   "want": [
+    null,
+    "168",
+    "15/2"
+   ]
+  },
+  {
+   "turns": [
+    "Me and the packing table: 18 boxes every 20 minutes, like clockwork.",
+    "How many boxes over a 2 hour stretch?",
+    "How many minutes to do 45?"
+   ],
+   "want": [
+    null,
+    "108",
+    "50"
+   ]
+  },
+  {
+   "turns": [
+    "The drip line on my tomatoes lets out 3/4 of a gallon per hour.",
+    "If I leave it running 10 hours, how many gallons is that?",
+    "I want them to get 6 gallons. How long do I leave it on, in hours?"
+   ],
+   "want": [
+    null,
+    "15/2",
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "I can paint 5 fence panels a day",
+    "There are 60 panels. Days to finish?",
+    "How many would be done after 2 weeks of painting every day, if the fence were long enough?"
+   ],
+   "want": [
+    null,
+    "12",
+    "70"
+   ]
+  }
+ ],
+ "change": [
+  {
+   "turns": [
+    "I wash 14 windows an hour and I've booked 4 hours. How many windows?",
+    "Got a better squeegee, now it's 16 an hour. New count?",
+    "And if I only stay half as long?"
+   ],
+   "want": [
+    "56",
+    "64",
+    "32"
+   ]
+  },
+  {
+   "turns": [
+    "Saving 20 euros a day for 30 days.",
+    "Total?",
+    "What if I double what I put in each day?",
+    "Now stretch it to 45 days. How much?"
+   ],
+   "want": [
+    null,
+    "600",
+    "1200",
+    "1800"
+   ]
+  },
+  {
+   "turns": [
+    "pump moves 90 litres a minute and the cellar has 1350 litres in it. minutes to clear?",
+    "it's clogging, only doing half that now. how long for the same water?"
+   ],
+   "want": [
+    "15",
+    "30"
+   ]
+  },
+  {
+   "turns": [
+    "Three granny squares a night is my pace.",
+    "How many after 10 nights?",
+    "Actually I'm on a roll, make it 5 a night.",
+    "Add 4 more nights on top. Now how many squares?"
+   ],
+   "want": [
+    null,
+    "30",
+    "50",
+    "70"
+   ]
+  },
+  {
+   "turns": [
+    "I shuck 25 oysters every 10 minutes.",
+    "How many in an hour?",
+    "My wrist warmed up and it's 30 every 10 minutes now, so what's the hour total?"
+   ],
+   "want": [
+    null,
+    "150",
+    "180"
+   ]
+  },
+  {
+   "turns": [
+    "Transcribing old letters, 5 pages an hour, 6 hours set aside. Pages?",
+    "I can only spare a third of that time. And now?",
+    "But say I got three times as fast, with that shorter session?"
+   ],
+   "want": [
+    "30",
+    "10",
+    "30"
+   ]
+  },
+  {
+   "turns": [
+    "Our oven gives 12 loaves an hour.",
+    "What do we get from a 5 hour bake?",
+    "One shelf broke so it's 3 fewer loaves each hour. Same 5 hours?",
+    "At this reduced rate, how many hours for 96 loaves?"
+   ],
+   "want": [
+    null,
+    "60",
+    "45",
+    "32/3"
+   ]
+  },
+  {
+   "turns": [
+    "I lay 40 bricks an hour and the wall needs 600. How many hours?",
+    "With a helper we manage 50 an hour, so how long now?",
+    "The client wants it bigger: 750 bricks. Hours?"
+   ],
+   "want": [
+    "15",
+    "12",
+    "15"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "turns": [
+    "I fold 30 flyers a day but take every third day off.",
+    "How many are folded after 9 days?",
+    "And after 14 days?"
+   ],
+   "want": [
+    null,
+    "180",
+    "300"
+   ]
+  },
+  {
+   "turns": [
+    "Knitting 8 rows a day, except every fifth day I don't touch it at all.",
+    "Rows after 20 days?",
+    "Starting fresh from day 1, on which day do I hit 80 rows?"
+   ],
+   "want": [
+    null,
+    "128",
+    "12"
+   ]
+  },
+  {
+   "turns": [
+    "I drop $12 in the tin every day except Sundays.",
+    "How much after 4 weeks?",
+    "And 10 weeks?"
+   ],
+   "want": [
+    null,
+    "288",
+    "720"
+   ]
+  },
+  {
+   "turns": [
+    "Packing 50 boxes a day, with every fourth day off.",
+    "What's my count after 12 days?",
+    "Boss scrapped the day off, I'm in all 12. Count now?"
+   ],
+   "want": [
+    null,
+    "450",
+    "600"
+   ]
+  },
+  {
+   "turns": [
+    "The seedlings get 6 litres a day, but every third day I skip watering.",
+    "How many days until I've used 48 litres?",
+    "If I stop skipping, how many days for the same 48?"
+   ],
+   "want": [
+    null,
+    "11",
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "I write 1500 words a day, weekdays only, weekends completely off.",
+    "Word count after 3 weeks?",
+    "Now suppose I work Saturdays too and only rest Sunday. Same 3 weeks?"
+   ],
+   "want": [
+    null,
+    "22500",
+    "27000"
+   ]
+  },
+  {
+   "turns": [
+    "24 muffins a day, no baking on every third day. How many muffins in 30 days?",
+    "Forget the days off, I'll bake daily. Now?"
+   ],
+   "want": [
+    "480",
+    "720"
+   ]
+  },
+  {
+   "turns": [
+    "I sand 4 chairs a day and rest every seventh day.",
+    "How many chairs in 21 days?",
+    "There are 40 chairs in the hall. Which day do I finish on?"
+   ],
+   "want": [
+    null,
+    "72",
+    "11"
+   ]
+  }
+ ],
+ "undo": [
+  {
+   "turns": [
+    "I pick 7 kg of apples an hour, working 6 hours. Total kilos?",
+    "Say it's 9 kg an hour instead.",
+    "so how many kilos?",
+    "nah, undo that. total?"
+   ],
+   "want": [
+    "42",
+    null,
+    "54",
+    "42"
+   ]
+  },
+  {
+   "turns": [
+    "Stuffing 100 envelopes an hour for 3 hours, how many is that?",
+    "make it 5 hours",
+    "and I've doubled my speed. total now?",
+    "Go back to the original hours but keep the faster speed."
+   ],
+   "want": [
+    "300",
+    "500",
+    "1000",
+    "600"
+   ]
+  },
+  {
+   "turns": [
+    "I save 50 a week. What do I have after 20 weeks?",
+    "What if it were 65 a week?",
+    "And over 30 weeks?",
+    "Keep the 30 weeks but go back to 50 a week."
+   ],
+   "want": [
+    "1000",
+    "1300",
+    "1950",
+    "1500"
+   ]
+  },
+  {
+   "turns": [
+    "The tanker fills at 12 gallons a minute. Minutes to reach 300 gallons?",
+    "If the valve's only half open, so half the flow?",
+    "Scratch that, valve's fine. How long?"
+   ],
+   "want": [
+    "25",
+    "50",
+    "25"
+   ]
+  },
+  {
+   "turns": [
+    "My machine does 30 stitches a minute and I sew for 15 minutes. Stitches?",
+    "Cut the time in half.",
+    "Also bump it to 40 a minute. How many stitches?",
+    "Take back that last change. And now?"
+   ],
+   "want": [
+    "450",
+    "225",
+    "300",
+    "225"
+   ]
+  },
+  {
+   "turns": [
+    "We pinch 45 dumplings an hour. How many in 2 hours?",
+    "How about 4 hours?",
+    "And if we get to 60 an hour?",
+    "Put the speed back how it was.",
+    "Put the hours back too. How many?"
+   ],
+   "want": [
+    "90",
+    "180",
+    "240",
+    "180",
+    "90"
+   ]
+  },
+  {
+   "turns": [
+    "Peeling 9 potatoes a minute for 8 minutes gives how many?",
+    "double the minutes",
+    "now 11 a minute, how many?",
+    "keep the 11 but undo the doubling"
+   ],
+   "want": [
+    "72",
+    "144",
+    "176",
+    "88"
+   ]
+  },
+  {
+   "turns": [
+    "I label 16 boxes an hour on an 8 hour shift. How many boxes?",
+    "Make it 20 an hour.",
+    "Shift got cut to 5 hours, how many now?",
+    "Actually the shift wasn't cut after all. Count?"
+   ],
+   "want": [
+    "128",
+    "160",
+    "100",
+    "160"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "turns": [
+    "I knit 5 rows a night.",
+    "How many rows will I end up with?",
+    "Over 12 nights, I mean."
+   ],
+   "want": [
+    null,
+    "ASK",
+    "60"
+   ]
+  },
+  {
+   "turns": [
+    "My brother types 70 words a minute. What does he get done in 10 minutes?",
+    "And how much would my sister type in that time?"
+   ],
+   "want": [
+    "700",
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "I fill 22 boxes an hour.",
+    "How many pallets is that after 3 hours?",
+    "ok just boxes then, after 3 hours"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "66"
+   ]
+  },
+  {
+   "turns": [
+    "I can make 6 pies an hour.",
+    "How many pies in 2 days?",
+    "I'll be at it 7 hours on each of those days. So how many?"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "84"
+   ]
+  },
+  {
+   "turns": [
+    "I put by $15 a week. Or was it $25? I honestly can't remember which.",
+    "What will I have after 8 weeks?",
+    "Checked my bank app, it's 25. So after 8 weeks?"
+   ],
+   "want": [
+    null,
+    "ASK",
+    "200"
+   ]
+  },
+  {
+   "turns": [
+    "The plants drink 2 litres a day from my rain barrel.",
+    "How long until the barrel runs dry?",
+    "It's got 90 litres in it right now."
+   ],
+   "want": [
+    null,
+    "ASK",
+    "45"
+   ]
+  },
+  {
+   "turns": [
+    "Office printer does 40 pages a minute.",
+    "How many pages if I leave it going for a while?",
+    "Let's say an hour and a half."
+   ],
+   "want": [
+    null,
+    "ASK",
+    "3600"
+   ]
+  },
+  {
+   "turns": [
+    "I mow 3 lawns a day. How many days for 15 lawns?",
+    "And how many hours of mowing is that?"
+   ],
+   "want": [
+    "5",
+    "ASK"
+   ]
+  }
+ ]
+}

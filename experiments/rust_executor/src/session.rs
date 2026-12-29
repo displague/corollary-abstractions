@@ -812,7 +812,11 @@ impl<'a> Session<'a> {
         // counts. Reply only where the established readers declined.
         let (rates, said) = Rates::step(self.rates.take(), raw);
         self.rates = rates;
-        if matches!(reply.kind, Kind::Defer | Kind::Observe)
+        // "I wash 14 windows an hour" reports no 14 windows.
+        let counted = reply.kind == Kind::Answer
+            && reply.tally.is_some()
+            && matches!(said, Some(Said::Answer(_)));
+        if (counted || matches!(reply.kind, Kind::Defer | Kind::Observe))
             && self.pending.is_none()
             && self.waiting.is_none()
             && self.scenario.is_none()

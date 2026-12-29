@@ -458,7 +458,6 @@ const PEOPLE: &[&str] = &[
     "niece",
     "grandma",
     "grandpa",
-    "boss",
     "someone",
     "everyone",
 ];
@@ -590,11 +589,15 @@ fn part(t: &Text, from: usize, to: usize, unit: Option<&str>) -> Option<Part> {
     let mut found = vec![];
     for (k, w) in words.iter().enumerate() {
         let next = words.get(k + 1).map_or("", String::as_str);
+        let prior = k.checked_sub(1).map_or("", |k| words[k].as_str());
         let p = match w.as_str() {
             "rate" | "pace" | "speed" | "fast" | "quickly" | "daily" | "weekly" | "hourly"
             | "monthly" | "amount" => Part::Rate,
             "duration" | "length" | "long" | "time" => Part::Span,
             "target" | "goal" => Part::Goal,
+            _ if period(w).is_some() && matches!(prior, "each" | "every" | "per" | "a" | "an") => {
+                Part::Rate
+            }
             _ if period(w).is_some() && next != "off" => Part::Span,
             _ if unit.is_some_and(|u| singular(w) == u) => Part::Rate,
             _ => continue,
@@ -712,7 +715,7 @@ impl News {
         ];
         const DROP: &[&str] = &[
             "no", "scrap", "drop", "without", "forget", "scratch", "cancel", "remove", "ditch",
-            "lose",
+            "lose", "stop", "scrapped", "dropped",
         ];
         let n = t.words.len();
         for i in 0..n {
@@ -792,14 +795,19 @@ impl News {
             .find(|&i| {
                 DROP.contains(&t.at(i))
                     && (i + 1..(i + 5).min(n)).any(|j| {
-                        matches!(t.at(j), "break" | "breaks")
+                        matches!(t.at(j), "break" | "breaks" | "skipping" | "resting")
                             || matches!(t.at(j), "rest" | "off")
                                 && (t.at(j) == "off" || t.at(j + 1).starts_with("day"))
                     })
             })
             .map(|i| {
                 let j = (i + 1..n)
-                    .find(|&j| matches!(t.at(j), "break" | "breaks" | "rest" | "off"))
+                    .find(|&j| {
+                        matches!(
+                            t.at(j),
+                            "break" | "breaks" | "rest" | "off" | "skipping" | "resting"
+                        )
+                    })
                     .unwrap_or(i);
                 (i, j + 1)
             });
@@ -826,9 +834,16 @@ impl News {
                 && matches!(t.at(i), "a" | "an")
                 && let Some(p) = period(t.at(i + 1))
             {
-                self.spans.push((Span(Ratio(1, 1), p), false));
-                t.mark(i, i + 2);
-                i += 2;
+                // "An hour and a half".
+                let half = t.at(i + 2) == "and" && t.at(i + 3) == "a" && t.at(i + 4) == "half";
+                let (n, used) = if half {
+                    (Ratio(3, 2), 5)
+                } else {
+                    (Ratio(1, 1), 2)
+                };
+                self.spans.push((Span(n, p), false));
+                t.mark(i, i + used);
+                i += used;
                 continue;
             }
             let Some((value, used)) = t.amount(i).filter(|_| !t.used[i]) else {
@@ -846,6 +861,10 @@ impl News {
             let (from, end) = t.clause(i);
             let more = matches!(t.at(k), "more" | "extra" | "additional") && money.is_none();
             if more {
+                // "Add 4 more nights."
+                if let Some(j) = (from..i).find(|&j| matches!(t.at(j), "add" | "adding" | "tack")) {
+                    t.mark(j, j + 1);
+                }
                 t.mark(k, k + 1);
                 k += 1;
             }
@@ -998,7 +1017,9 @@ impl News {
                 let has =
                     |list: &[&str]| t.words[start..i].iter().any(|w| list.contains(&w.as_str()));
                 let f = Ratio(1, d);
-                if by {
+                if d == 2 && before == "in" && has(&["cut", "cuts", "chop", "slash", "split"]) {
+                    f
+                } else if by {
                     let up = has(&[
                         "sped",
                         "faster",
@@ -1029,14 +1050,22 @@ impl News {
             let end = (i + 1..end)
                 .find(|&k| matches!(t.at(k), "and" | "but"))
                 .unwrap_or(end);
-            let mut place = part(t, i + used, end, plan.and_then(|p| p.rate.unit.as_deref()));
+            let from = if t.at(i.wrapping_sub(1)) == "in" {
+                start
+            } else {
+                i + used
+            };
+            let mut place = part(t, from, end, plan.and_then(|p| p.rate.unit.as_deref()));
             if place.is_none() {
                 let near = |list: &[&str]| {
                     t.words[start..end]
                         .iter()
                         .any(|w| list.contains(&w.as_str()))
                 };
-                if near(&["sped", "slowed", "faster", "slower"]) || t.phrase("what i").is_some() {
+                if near(&[
+                    "sped", "slowed", "faster", "slower", "doing", "does", "flow", "output",
+                ]) || t.phrase("what i").is_some()
+                {
                     place = Some(Part::Rate);
                 }
             }
@@ -1258,10 +1287,12 @@ fn asked(t: &Text, plan: Option<&Plan>, last: Option<Ask>) -> Option<Option<Ask>
     let words = &t.words[start..question];
     if let Some(p) = words.iter().find_map(|w| timed(w))
         && (words.len() <= 2
+            || period(&words[0]).is_some() && words[1] == "to"
             || words
                 .iter()
                 .any(|w| matches!(w.as_str(), "needed" | "required")))
-        && !(start..question).any(|k| t.amount(k).is_some())
+        && (words[..].get(1).is_some_and(|w| w == "to")
+            || !(start..question).any(|k| t.amount(k).is_some()))
     {
         return Some(Some(Ask::Time(Some(p))));
     }
@@ -1521,7 +1552,20 @@ impl Rates {
             },
             (Some(p), None) => p,
             (Some(p), Some(r)) => {
-                if fits(&r.unit, &p.rate) {
+                if prior.is_some_and(|p| p.doubt) {
+                    // What went unread could have changed any other part.
+                    history.clear();
+                    Plan {
+                        rate: Rate {
+                            unit: r.unit.clone().or(p.rate.unit),
+                            ..r.clone()
+                        },
+                        span: None,
+                        goal: None,
+                        rest: Rest::None,
+                        loose,
+                    }
+                } else if fits(&r.unit, &p.rate) {
                     let mut p = p;
                     p.rate = Rate {
                         unit: p.rate.unit.clone().or(r.unit.clone()),
