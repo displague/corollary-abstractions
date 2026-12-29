@@ -4,9 +4,11 @@
 //! `scripts/export_laws.py`). A change is used only if it is exact and belongs
 //! to one quantity. The formula, not word order, decides which quantity is
 //! the input and which is the result. Whatever is left over is a refusal.
-use crate::{language::Resources, relation_inputs::Span};
+use crate::{language::Resources, predicates::Predicates, relation_inputs::Span};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::LazyLock;
+
+type Lexical<'a> = (&'a Resources, &'a Predicates);
 
 struct Law {
     output: &'static str,
@@ -360,7 +362,7 @@ fn words(text: &str) -> Vec<String> {
     out
 }
 
-fn items(ws: &[String], resources: Option<&Resources>) -> Option<Vec<Item>> {
+fn items(ws: &[String], lexical: Option<Lexical>) -> Option<Vec<Item>> {
     let at = |i: usize| ws.get(i).map_or("", String::as_str);
     // "Current events" names no current and "base salary" no base. "Mass
     // stays" and "voltage change" are still about the quantity.
@@ -370,7 +372,29 @@ fn items(ws: &[String], resources: Option<&Resources>) -> Option<Vec<Item>> {
             && number(next).or(factor_word(next)).is_none()
             && denominator(next).is_none()
             && direction(next).is_none()
-            && resources.is_some_and(|r| r.only_noun(next))
+            && lexical.is_some_and(|(r, _)| r.only_noun(next))
+    };
+    // "Sales volume" and "the mass of evidence" measure nothing physical.
+    let figurative = |start: usize, end: usize| {
+        let Some((r, lexicon)) = lexical else {
+            return false;
+        };
+        let before = start.checked_sub(1).map(at).filter(|w| r.only_noun(w));
+        let owner = (at(end) == "of").then(|| {
+            let article = matches!(
+                at(end + 1),
+                "the" | "a" | "an" | "my" | "our" | "your" | "his" | "her" | "their" | "this"
+            );
+            at(end + 1 + usize::from(article))
+        });
+        before.into_iter().chain(owner).any(|w| {
+            let w = w.trim_end_matches("'s");
+            shape(w).is_none()
+                && [Some(w), w.strip_suffix('s')]
+                    .into_iter()
+                    .flatten()
+                    .any(|w| lexicon.immaterial(w))
+        })
     };
     let shapes: BTreeSet<_> = ws.iter().filter_map(|w| shape(w)).collect();
     let longest = LIBRARY.names.keys().map(Vec::len).max()?;
@@ -492,7 +516,7 @@ fn items(ws: &[String], resources: Option<&Resources>) -> Option<Vec<Item>> {
             if let Some(name) = of_shape
                 .flatten()
                 .or_else(|| LIBRARY.names.get(&phrase[..]).copied())
-                .filter(|_| !described(i + n - 1))
+                .filter(|_| !described(i + n - 1) && !figurative(i, i + n))
             {
                 // "A third farther apart" also says which way.
                 out.extend(direction(at(i)).filter(|_| n > 1));
@@ -607,7 +631,7 @@ fn pairs(clause: Vec<Item>) -> Vec<Vec<Item>> {
 }
 
 impl Scaling {
-    pub(crate) fn resolve(turn: usize, raw: &str, resources: Option<&Resources>) -> Option<Self> {
+    pub(crate) fn resolve(turn: usize, raw: &str, lexical: Option<Lexical>) -> Option<Self> {
         if !raw.contains('?') {
             return None;
         }
@@ -615,7 +639,7 @@ impl Scaling {
         let mut fixed = BTreeSet::new();
         let mut idle = BTreeSet::new();
         let mut vague = vec![];
-        for clause in clauses(&items(&words(raw), resources)?) {
+        for clause in clauses(&items(&words(raw), lexical)?) {
             let mut free: Vec<Option<&str>> = clause
                 .iter()
                 .map(|i| match i {

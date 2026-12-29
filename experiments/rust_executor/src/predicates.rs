@@ -358,6 +358,14 @@ impl Predicates {
     }
     /// Can the word describe a quality ("spare"), or only name a kind
     /// ("party")?
+    /// The first sense is an idea, a message, a feeling or a possession.
+    /// The dictionary numbers its nouns by these kinds. Later additions
+    /// have numbers outside every range and are left alone.
+    pub(crate) fn immaterial(&self, key: &str) -> bool {
+        self.noun(key).is_some_and(
+            |id| matches!(id, 5_619_057..7_298_069 | 7_495_066..7_571_428 | 13_261_412..13_444_578),
+        )
+    }
     pub(crate) fn adjective(&self, key: &str) -> bool {
         self.adjectives.contains(key)
     }

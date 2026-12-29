@@ -1,0 +1,7 @@
+Advise an independent research team. Your information is limited to this message. Work without tools.
+
+A person should be able to talk to a small local assistant about whatever they are counting, sharing, measuring or changing, in their own words, and get exact answers it can explain. It should stay silent rather than guess, be responsive on a laptop, and behave the same however people reach it. Choosing among possible readings can be learned. Once the facts and relationships are established, ordinary code should compute the consequences.
+
+The team ran hundreds of small studies over months. Most of what they learned never reached the assistant people actually talk to, because each study had its own code. They have now decided that a finding only counts once it works in the live assistant and a standing check protects it. The assistant almost never gives a wrong number, but on conversations by a new writer it understands very few of them. Each repair helps the examples that prompted it and moves the next writer's score by almost nothing.
+
+Propose five genuinely different directions for changing what this assistant could understand or let someone do. Take one real risk. For each give a short name, one new claim, why it cannot be made today, a construction check fixed in advance that could defeat it, and its cheapest honest failure. Stay under 100 words each. Leave out adding more examples or rules by hand, scoring more matches, and learning an exact operation. Do not supply a software implementation.
