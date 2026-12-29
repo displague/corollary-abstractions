@@ -158,6 +158,7 @@ pub enum PairCheck {
 }
 
 pub struct Predicates {
+    pub(crate) kinds: crate::kinds::Kinds,
     pub(crate) forms: forms::Forms,
     pub(crate) pair_check: PairCheck,
     pub(crate) roles: cargo_roles::CargoRoles,
@@ -303,6 +304,7 @@ impl Predicates {
         }
         numbers.index_aliases(&raw);
         Ok(Self {
+            kinds: crate::kinds::Kinds::load(&path.with_file_name("ordinary-nouns-v1.tsv"))?,
             roles,
             forms,
             policy: Policy::Joint,

@@ -29,6 +29,8 @@ LEXICON = BINARY.parent / "ordinary-senses-v9.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
 LEXICON_PIN = "d28806f0eee97bf90a1705b2fe86966e5db4e92941b7182a256b359899dded05"
 LEXICON_SIZE = 4_521_500
+NOUNS = BINARY.parent / "ordinary-nouns-v1.tsv"
+NOUNS_PIN = "6e4599d3e802089ac1710c0e8e196359856fdf31bcaed169189df55d5081121d"
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -139,13 +141,27 @@ def _project_lexicon():
     projection = "".join(f"{word}\t{sense}\n" for word, sense in sorted(rows)).encode("utf-8")
     if len(projection) != LEXICON_SIZE or sha256(projection).hexdigest() != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
-    if LEXICON.is_file() and _digest(LEXICON) == LEXICON_PIN:
+    _install(LEXICON, projection, LEXICON_PIN)
+    # Every noun with its broader kinds, for "how many of these are fruit?"
+    from experiments import noun_facts
+
+    index = noun_facts.load()
+    rows = {(word, sense) for word, senses in index._forms.items() for sense in senses}
+    rows.update(("+" + sense, parent) for sense, parents in index._parents.items() for parent in parents)
+    nouns = "".join(sorted(f"{word}\t{sense}\n" for word, sense in rows)).encode("utf-8")
+    if sha256(nouns).hexdigest() != NOUNS_PIN:
+        raise ValueError("Changed WordNet noun projection")
+    _install(NOUNS, nouns, NOUNS_PIN)
+
+
+def _install(path, data, pin):
+    if path.is_file() and _digest(path) == pin:
         return
-    LEXICON.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=LEXICON.parent) as folder:
-        temporary = Path(folder) / LEXICON.name
-        temporary.write_bytes(projection)
-        os.replace(temporary, LEXICON)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        temporary = Path(folder) / path.name
+        temporary.write_bytes(data)
+        os.replace(temporary, path)
 
 
 def _receipt():
@@ -153,6 +169,8 @@ def _receipt():
         raise ValueError("Changed EWT training archive")
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
+    if _digest(NOUNS) != NOUNS_PIN:
+        raise ValueError("Changed WordNet noun projection")
     sources = [
         Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "dialogue.py",
         ROOT / "experiments" / "quantity_chat.py",
@@ -160,6 +178,7 @@ def _receipt():
         CRATE / "Cargo.toml",
         CRATE / "Cargo.lock",
         ROOT / "experiments" / "participant_lexicon.py",
+        ROOT / "experiments" / "noun_facts.py",
         ROOT / "experiments" / "unit_edge_weights.txt",
         ROOT / "data_sources" / "manifest.json",
     ]
@@ -176,6 +195,7 @@ def _receipt():
         "archive": ARCHIVE_PIN,
         "wordnet": WORDNET_PIN,
         "lexicon": LEXICON_PIN,
+        "nouns": NOUNS_PIN,
     }
     return (json.dumps(fields, sort_keys=True) + "\n").encode("ascii")
 

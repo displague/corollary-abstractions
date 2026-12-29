@@ -12,10 +12,12 @@ mod conditional;
 mod conversion;
 #[cfg(test)]
 mod conversion_check;
+mod counting;
 mod distributed;
 mod grammar;
 mod grounding;
 mod joint;
+mod kinds;
 mod language;
 mod lesson_reasoning;
 mod local_claims;

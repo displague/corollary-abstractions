@@ -24,7 +24,7 @@ SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
            "natural_f", "natural_g")
 # Two people receive something and a third only looks on (ADR 0226).
 OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
-RATES = ("rates_a", "rates_b", "rates_c")
+RATES = ("rates_a", "rates_b", "rates_c", "counting_a")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
 
@@ -65,7 +65,7 @@ def score(exe):
                 if reply["kind"] == "answer":
                     same = law and (law["output"], law["changes"]) == (want["output"], want["changes"])
                     verdict = "right" if same else "wrong"
-            elif key.startswith("rates_"):
+            elif key.startswith(("rates_", "counting_")):
                 if reply["kind"] == "answer":
                     found = STATED.search(reply["text"])
                     same = found and want != "ASK" and sum(map(Fraction, found[1].split())) == Fraction(want)

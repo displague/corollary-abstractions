@@ -4438,3 +4438,76 @@ fn a_scaling_question_uses_the_law_and_leaves_reports_alone() {
     let a = s.reply("If mass or volume doubles, what happens to density?");
     assert_ne!(a.unwrap().kind, Kind::Answer);
 }
+
+/// The last answer's number, or None when the session did not answer.
+fn counted(turns: &[&str]) -> Option<u64> {
+    let (reader, lexicon) = resources();
+    let mut chat = Session::new(&reader, &lexicon);
+    let mut last = None;
+    for turn in turns {
+        let reply = chat.reply(turn).unwrap();
+        last = (reply.kind == Kind::Answer).then(|| {
+            let (_, rest) = reply.text.split_once("that's ").unwrap();
+            rest.split(' ').next().unwrap().parse().unwrap()
+        });
+    }
+    last
+}
+
+#[test]
+fn kinds_on_a_list_are_counted_and_changed() {
+    let shed = "The shed has 3 hammers, 2 kittens, a saw and 5 lemons.";
+    for (turns, want) in [
+        (vec![shed, "How many tools are there?"], Some(4)),
+        (
+            vec![shed, "I lost two hammers.", "How many tools are left?"],
+            Some(2),
+        ),
+        (
+            vec![shed, "I bought another saw.", "How many tools do I have?"],
+            Some(5),
+        ),
+        (
+            vec![
+                shed,
+                "Correction: there are 4 hammers.",
+                "How many tools are there?",
+            ],
+            Some(5),
+        ),
+        // Anything unread, vague or shared stops the count.
+        (
+            vec![
+                shed,
+                "The hammers went missing.",
+                "How many tools are there?",
+            ],
+            None,
+        ),
+        (vec![shed, "How many tools does Ada have?"], None),
+        (vec![shed, "How many tools are left?"], None),
+        (
+            vec![
+                "I have some hammers, a saw and 2 kittens.",
+                "How many tools do I have?",
+            ],
+            None,
+        ),
+        (
+            vec![
+                "I sharpen 5 hammers and 3 saws a day.",
+                "How many tools do I have?",
+            ],
+            None,
+        ),
+        (
+            vec![
+                "I have 3 tomatoes, 2 carrots and a saw.",
+                "How many vegetables do I have?",
+            ],
+            None,
+        ),
+    ] {
+        assert_eq!(counted(&turns), want, "{turns:?}");
+    }
+}
