@@ -108,7 +108,7 @@
     "inputs": [
       {
         "path": "cold/census_run2.json",
-        "sha256_lf": "9f63a1d81a76cb5c447ace4bcf7d7cdf91d18722dc189d24a7ade02f23295c86"
+        "sha256_lf": "69cf0d40d6596d8988d1e5211f2d5d41e380676aa85075cc6599f78bd774f39c"
       }
     ],
     "emitted_at_generation": true

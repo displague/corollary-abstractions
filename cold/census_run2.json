@@ -9,9 +9,9 @@
         "conformance_ce3_supplement:decide_both_directions"
       ]
     },
-    "started_utc_epoch": 1798565266,
-    "elapsed_seconds": 5607.2,
-    "bundle_root": "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l",
+    "started_utc_epoch": 1798570937,
+    "elapsed_seconds": 5415.6,
+    "bundle_root": "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu",
     "platform": "win32"
   },
   "scope": {
@@ -39,7 +39,7 @@
     "working_tree": {
       "digest_before_rename": {
         "files": 3790,
-        "digest": "ab9d83f0511c3c809fb6118fa62e23ae81bd12e929f3513e3cff38a5e0637ec6",
+        "digest": "081077d96c5efd8996de612048ea9b22ae08ef5248469cac85931eb9449c904b",
         "excluded_top_level": [
           ".git",
           ".venv",
@@ -55,7 +55,7 @@
       },
       "digest_after_restore": {
         "files": 3790,
-        "digest": "ab9d83f0511c3c809fb6118fa62e23ae81bd12e929f3513e3cff38a5e0637ec6",
+        "digest": "081077d96c5efd8996de612048ea9b22ae08ef5248469cac85931eb9449c904b",
         "excluded_top_level": [
           ".git",
           ".venv",
@@ -146,9 +146,9 @@
     },
     "B6": {
       "clause": "chance measured: 200 scrambled bundles; if 0 of 200 pass, publish the 1.5% rule-of-three upper bound as the chance rate",
-      "bundles": 199,
+      "bundles": 200,
       "passed": 0,
-      "rule_of_three_upper_bound": 0.0151,
+      "rule_of_three_upper_bound": 0.015,
       "upper_bound_is_not_a_measured_rate": "an upper bound on a chance rate, never a measured rate, and never quoted as though 0 were the finding",
       "green": true
     },
@@ -701,18 +701,18 @@
           "-I",
           "<repo>\\harness\\probe_recheck.py",
           "--bundle",
-          "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\good",
+          "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\good",
           "--checker-argv",
           "[\"~\\\\.elan\\\\toolchains\\\\leanprover--lean4---v4.32.2\\\\bin\\\\lean.exe\"]",
           "--out",
           "<repo>\\cold\\evidence_run2\\recheck_good.json"
         ],
         "exit_code": 0,
-        "stdout_head": "PASS rows 25/25 invocations 50 elapsed 26.897s",
+        "stdout_head": "PASS rows 25/25 invocations 50 elapsed 19.329s",
         "rows_ok": 25,
         "rows_evaluated": 25,
         "checker_invocations": 50,
-        "elapsed_seconds": 26.897,
+        "elapsed_seconds": 19.329,
         "evidence_file": "cold/evidence/recheck_good.json"
       }
     },
@@ -2324,7 +2324,7 @@
           "discarded": false,
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 26.262s",
+          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 19.432s",
           "failed_checks": [
             {
               "row_index": 0,
@@ -2356,7 +2356,7 @@
           "discarded": false,
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 27.183s",
+          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 18.944s",
           "failed_checks": [
             {
               "row_index": 0,
@@ -2384,7 +2384,7 @@
           "discarded": false,
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 23/25 invocations 50 elapsed 27.089s",
+          "stdout_head": "FAIL rows 23/25 invocations 50 elapsed 19.09s",
           "failed_checks": [
             {
               "row_index": 0,
@@ -2421,15 +2421,15 @@
     "omission": {
       "design": "§7 B4 — FAIL LOUD naming the missing dependency; a silent pass voids THE HARNESS, not the kind",
       "removed_dependency": "lean.exe",
-      "resolved_to": "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\emptied_deps\\lean.exe",
+      "resolved_to": "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\emptied_deps\\lean.exe",
       "exit_code": 2,
-      "stdout_head": "FAIL-LOUD: missing dependency lean.exe (resolved to ~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\emptied_deps\\lean.exe); the procedure cannot run",
+      "stdout_head": "FAIL-LOUD: missing dependency lean.exe (resolved to ~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\emptied_deps\\lean.exe); the procedure cannot run",
       "report": {
         "outcome": "MISSING_DEPENDENCY",
         "missing_dependency": {
           "name": "lean.exe",
           "role": "the pinned external checker this procedure invokes by path",
-          "resolved_to": "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\emptied_deps\\lean.exe",
+          "resolved_to": "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\emptied_deps\\lean.exe",
           "error": "the listed dependency is not present at the path the procedure resolves it to"
         }
       },
@@ -2458,7 +2458,7 @@
             "-I",
             "<repo>\\harness\\probe_recheck.py",
             "--bundle",
-            "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\good",
+            "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\good",
             "--checker-argv",
             "[\"~\\\\.elan\\\\toolchains\\\\leanprover--lean4---v4.32.2\\\\bin\\\\lean.exe\"]",
             "--out",
@@ -2466,7 +2466,7 @@
           ],
           "outcome": "PASS",
           "exit_code": 0,
-          "stdout_head": "PASS rows 25/25 invocations 50 elapsed 27.612s",
+          "stdout_head": "PASS rows 25/25 invocations 50 elapsed 20.167s",
           "evidence_file": "cold/evidence/sham_real_checker_good_bundle.json"
         },
         "real_checker_known_bad_bundle": {
@@ -2476,7 +2476,7 @@
             "-I",
             "<repo>\\harness\\probe_recheck.py",
             "--bundle",
-            "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\known_bad",
+            "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\known_bad",
             "--checker-argv",
             "[\"~\\\\.elan\\\\toolchains\\\\leanprover--lean4---v4.32.2\\\\bin\\\\lean.exe\"]",
             "--out",
@@ -2484,7 +2484,7 @@
           ],
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 27.097s",
+          "stdout_head": "FAIL rows 24/25 invocations 50 elapsed 20.046s",
           "evidence_file": "cold/evidence/sham_real_checker_known_bad_bundle.json"
         },
         "sham_checker_good_bundle": {
@@ -2494,7 +2494,7 @@
             "-I",
             "<repo>\\harness\\probe_recheck.py",
             "--bundle",
-            "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\good",
+            "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\good",
             "--checker-argv",
             "[\"~\\\\AppData\\\\Roaming\\\\uv\\\\python\\\\cpython-3.13-windows-x86_64-none\\\\python.exe\", \"-S\", \"-I\", \"<repo>\\\\harness\\\\sham_lean.py\"]",
             "--out",
@@ -2502,7 +2502,7 @@
           ],
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 0/25 invocations 50 elapsed 1.414s",
+          "stdout_head": "FAIL rows 0/25 invocations 50 elapsed 1.153s",
           "evidence_file": "cold/evidence/sham_sham_checker_good_bundle.json"
         },
         "sham_checker_known_bad_bundle": {
@@ -2512,7 +2512,7 @@
             "-I",
             "<repo>\\harness\\probe_recheck.py",
             "--bundle",
-            "~\\AppData\\Local\\Temp\\cold-receipt-tzhe140l\\known_bad",
+            "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\known_bad",
             "--checker-argv",
             "[\"~\\\\AppData\\\\Roaming\\\\uv\\\\python\\\\cpython-3.13-windows-x86_64-none\\\\python.exe\", \"-S\", \"-I\", \"<repo>\\\\harness\\\\sham_lean.py\"]",
             "--out",
@@ -2520,7 +2520,7 @@
           ],
           "outcome": "FAIL",
           "exit_code": 1,
-          "stdout_head": "FAIL rows 0/25 invocations 50 elapsed 1.47s",
+          "stdout_head": "FAIL rows 0/25 invocations 50 elapsed 1.115s",
           "evidence_file": "cold/evidence/sham_sham_checker_known_bad_bundle.json"
         }
       },
@@ -2564,14 +2564,14 @@
         "why_not_applicable": null
       },
       "bundles_requested": 200,
-      "bundles_run": 199,
+      "bundles_run": 200,
       "bundles_passed": 0,
-      "checker_invocations": 9950,
-      "elapsed_seconds": 5415.3,
+      "checker_invocations": 10000,
+      "elapsed_seconds": 5267.6,
       "budget": {
         "design_estimate_minutes": "59 at the mean, 63 at the observed max",
         "overrun_threshold_minutes": 90,
-        "overran": true,
+        "overran": false,
         "published_before_any_chance_rate_is_read": true
       },
       "what_the_invocation_step_can_discriminate": {
@@ -2591,7 +2591,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.932
+          "elapsed_seconds": 19.624
         },
         {
           "bundle": 1,
@@ -2600,7 +2600,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.383
+          "elapsed_seconds": 19.174
         },
         {
           "bundle": 2,
@@ -2609,7 +2609,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 23.398
+          "elapsed_seconds": 19.418
         },
         {
           "bundle": 3,
@@ -2618,7 +2618,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.126
+          "elapsed_seconds": 19.422
         },
         {
           "bundle": 4,
@@ -2627,7 +2627,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.994
+          "elapsed_seconds": 19.678
         },
         {
           "bundle": 5,
@@ -2636,7 +2636,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.449
+          "elapsed_seconds": 20.003
         },
         {
           "bundle": 6,
@@ -2645,7 +2645,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.882
+          "elapsed_seconds": 28.603
         },
         {
           "bundle": 7,
@@ -2654,7 +2654,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.658
+          "elapsed_seconds": 31.519
         },
         {
           "bundle": 8,
@@ -2663,7 +2663,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.028
+          "elapsed_seconds": 29.839
         },
         {
           "bundle": 9,
@@ -2672,7 +2672,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.936
+          "elapsed_seconds": 19.491
         },
         {
           "bundle": 10,
@@ -2681,7 +2681,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.104
+          "elapsed_seconds": 19.293
         },
         {
           "bundle": 11,
@@ -2690,7 +2690,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.173
+          "elapsed_seconds": 19.705
         },
         {
           "bundle": 12,
@@ -2699,7 +2699,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.088
+          "elapsed_seconds": 20.183
         },
         {
           "bundle": 13,
@@ -2708,7 +2708,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 19.283
+          "elapsed_seconds": 19.305
         },
         {
           "bundle": 14,
@@ -2717,7 +2717,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.082
+          "elapsed_seconds": 19.197
         },
         {
           "bundle": 15,
@@ -2726,7 +2726,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.791
+          "elapsed_seconds": 19.825
         },
         {
           "bundle": 16,
@@ -2735,7 +2735,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.692
+          "elapsed_seconds": 19.21
         },
         {
           "bundle": 17,
@@ -2744,7 +2744,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.411
+          "elapsed_seconds": 28.465
         },
         {
           "bundle": 18,
@@ -2753,7 +2753,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.563
+          "elapsed_seconds": 35.497
         },
         {
           "bundle": 19,
@@ -2762,7 +2762,7 @@
           "outcome": "FAIL",
           "rows_ok": 4,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.666
+          "elapsed_seconds": 39.089
         },
         {
           "bundle": 20,
@@ -2771,7 +2771,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.63
+          "elapsed_seconds": 36.204
         },
         {
           "bundle": 21,
@@ -2780,7 +2780,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.922
+          "elapsed_seconds": 34.336
         },
         {
           "bundle": 22,
@@ -2789,7 +2789,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.434
+          "elapsed_seconds": 32.706
         },
         {
           "bundle": 23,
@@ -2798,7 +2798,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.167
+          "elapsed_seconds": 32.255
         },
         {
           "bundle": 24,
@@ -2807,7 +2807,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.849
+          "elapsed_seconds": 34.012
         },
         {
           "bundle": 25,
@@ -2816,7 +2816,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.343
+          "elapsed_seconds": 33.068
         },
         {
           "bundle": 26,
@@ -2825,7 +2825,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.316
+          "elapsed_seconds": 33.738
         },
         {
           "bundle": 27,
@@ -2834,7 +2834,7 @@
           "outcome": "FAIL",
           "rows_ok": 4,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.196
+          "elapsed_seconds": 30.549
         },
         {
           "bundle": 28,
@@ -2843,7 +2843,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.957
+          "elapsed_seconds": 33.317
         },
         {
           "bundle": 29,
@@ -2852,7 +2852,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.146
+          "elapsed_seconds": 31.983
         },
         {
           "bundle": 30,
@@ -2861,7 +2861,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.696
+          "elapsed_seconds": 31.32
         },
         {
           "bundle": 31,
@@ -2870,7 +2870,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.633
+          "elapsed_seconds": 33.201
         },
         {
           "bundle": 32,
@@ -2879,7 +2879,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 32.031
+          "elapsed_seconds": 28.236
         },
         {
           "bundle": 33,
@@ -2888,7 +2888,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.886
+          "elapsed_seconds": 29.672
         },
         {
           "bundle": 34,
@@ -2897,7 +2897,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 25.983
+          "elapsed_seconds": 31.305
         },
         {
           "bundle": 35,
@@ -2906,7 +2906,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.984
+          "elapsed_seconds": 23.649
         },
         {
           "bundle": 36,
@@ -2915,7 +2915,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.026
+          "elapsed_seconds": 28.587
         },
         {
           "bundle": 37,
@@ -2924,7 +2924,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.27
+          "elapsed_seconds": 29.262
         },
         {
           "bundle": 38,
@@ -2933,7 +2933,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.541
+          "elapsed_seconds": 27.807
         },
         {
           "bundle": 39,
@@ -2942,7 +2942,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.144
+          "elapsed_seconds": 27.477
         },
         {
           "bundle": 40,
@@ -2951,7 +2951,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.218
+          "elapsed_seconds": 32.124
         },
         {
           "bundle": 41,
@@ -2960,7 +2960,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.029
+          "elapsed_seconds": 29.931
         },
         {
           "bundle": 42,
@@ -2969,7 +2969,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.682
+          "elapsed_seconds": 29.66
         },
         {
           "bundle": 43,
@@ -2978,7 +2978,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.202
+          "elapsed_seconds": 28.483
         },
         {
           "bundle": 44,
@@ -2987,7 +2987,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 35.37
+          "elapsed_seconds": 20.211
         },
         {
           "bundle": 45,
@@ -2996,7 +2996,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.242
+          "elapsed_seconds": 18.785
         },
         {
           "bundle": 46,
@@ -3005,7 +3005,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.367
+          "elapsed_seconds": 18.978
         },
         {
           "bundle": 47,
@@ -3014,7 +3014,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.141
+          "elapsed_seconds": 22.807
         },
         {
           "bundle": 48,
@@ -3023,7 +3023,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.152
+          "elapsed_seconds": 24.233
         },
         {
           "bundle": 49,
@@ -3032,7 +3032,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 33.4
+          "elapsed_seconds": 24.778
         },
         {
           "bundle": 50,
@@ -3041,7 +3041,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.04
+          "elapsed_seconds": 24.425
         },
         {
           "bundle": 51,
@@ -3050,7 +3050,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.006
+          "elapsed_seconds": 25.569
         },
         {
           "bundle": 52,
@@ -3059,7 +3059,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.439
+          "elapsed_seconds": 20.297
         },
         {
           "bundle": 53,
@@ -3068,7 +3068,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.819
+          "elapsed_seconds": 21.673
         },
         {
           "bundle": 54,
@@ -3077,7 +3077,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.079
+          "elapsed_seconds": 22.208
         },
         {
           "bundle": 55,
@@ -3086,7 +3086,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.192
+          "elapsed_seconds": 19.968
         },
         {
           "bundle": 56,
@@ -3095,7 +3095,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.312
+          "elapsed_seconds": 21.162
         },
         {
           "bundle": 57,
@@ -3104,7 +3104,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.485
+          "elapsed_seconds": 23.076
         },
         {
           "bundle": 58,
@@ -3113,7 +3113,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 34.441
+          "elapsed_seconds": 19.879
         },
         {
           "bundle": 59,
@@ -3122,7 +3122,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.777
+          "elapsed_seconds": 19.828
         },
         {
           "bundle": 60,
@@ -3131,7 +3131,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.672
+          "elapsed_seconds": 18.909
         },
         {
           "bundle": 61,
@@ -3140,7 +3140,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 33.376
+          "elapsed_seconds": 18.567
         },
         {
           "bundle": 62,
@@ -3149,7 +3149,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.919
+          "elapsed_seconds": 18.496
         },
         {
           "bundle": 63,
@@ -3158,7 +3158,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.939
+          "elapsed_seconds": 18.523
         },
         {
           "bundle": 64,
@@ -3167,7 +3167,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.084
+          "elapsed_seconds": 18.676
         },
         {
           "bundle": 65,
@@ -3176,7 +3176,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.821
+          "elapsed_seconds": 18.562
         },
         {
           "bundle": 66,
@@ -3185,7 +3185,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.304
+          "elapsed_seconds": 19.277
         },
         {
           "bundle": 67,
@@ -3194,7 +3194,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.3
+          "elapsed_seconds": 18.522
         },
         {
           "bundle": 68,
@@ -3203,7 +3203,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.287
+          "elapsed_seconds": 18.557
         },
         {
           "bundle": 69,
@@ -3212,7 +3212,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.483
+          "elapsed_seconds": 18.617
         },
         {
           "bundle": 70,
@@ -3221,7 +3221,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.377
+          "elapsed_seconds": 18.73
         },
         {
           "bundle": 71,
@@ -3230,7 +3230,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.096
+          "elapsed_seconds": 18.674
         },
         {
           "bundle": 72,
@@ -3239,7 +3239,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.668
+          "elapsed_seconds": 18.642
         },
         {
           "bundle": 73,
@@ -3248,7 +3248,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.55
+          "elapsed_seconds": 18.53
         },
         {
           "bundle": 74,
@@ -3257,7 +3257,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.8
+          "elapsed_seconds": 18.771
         },
         {
           "bundle": 75,
@@ -3266,7 +3266,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 20.512
+          "elapsed_seconds": 18.431
         },
         {
           "bundle": 76,
@@ -3275,7 +3275,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 19.555
+          "elapsed_seconds": 18.448
         },
         {
           "bundle": 77,
@@ -3284,7 +3284,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 19.558
+          "elapsed_seconds": 18.412
         },
         {
           "bundle": 78,
@@ -3293,7 +3293,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.248
+          "elapsed_seconds": 18.386
         },
         {
           "bundle": 79,
@@ -3302,7 +3302,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.749
+          "elapsed_seconds": 18.393
         },
         {
           "bundle": 80,
@@ -3311,7 +3311,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.199
+          "elapsed_seconds": 18.403
         },
         {
           "bundle": 81,
@@ -3320,7 +3320,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.3
+          "elapsed_seconds": 18.451
         },
         {
           "bundle": 82,
@@ -3329,7 +3329,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 37.043
+          "elapsed_seconds": 18.495
         },
         {
           "bundle": 83,
@@ -3338,7 +3338,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.571
+          "elapsed_seconds": 18.49
         },
         {
           "bundle": 84,
@@ -3347,7 +3347,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.758
+          "elapsed_seconds": 18.476
         },
         {
           "bundle": 85,
@@ -3356,7 +3356,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 19.508
+          "elapsed_seconds": 18.461
         },
         {
           "bundle": 86,
@@ -3365,7 +3365,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 19.278
+          "elapsed_seconds": 18.446
         },
         {
           "bundle": 87,
@@ -3374,7 +3374,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.705
+          "elapsed_seconds": 18.572
         },
         {
           "bundle": 88,
@@ -3383,7 +3383,7 @@
           "outcome": "FAIL",
           "rows_ok": 7,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.378
+          "elapsed_seconds": 18.491
         },
         {
           "bundle": 89,
@@ -3392,7 +3392,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.085
+          "elapsed_seconds": 18.55
         },
         {
           "bundle": 90,
@@ -3401,7 +3401,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.475
+          "elapsed_seconds": 18.479
         },
         {
           "bundle": 91,
@@ -3410,7 +3410,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.269
+          "elapsed_seconds": 18.502
         },
         {
           "bundle": 92,
@@ -3419,7 +3419,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.76
+          "elapsed_seconds": 18.424
         },
         {
           "bundle": 93,
@@ -3428,7 +3428,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.15
+          "elapsed_seconds": 18.52
         },
         {
           "bundle": 94,
@@ -3437,7 +3437,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.034
+          "elapsed_seconds": 18.413
         },
         {
           "bundle": 95,
@@ -3446,7 +3446,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.508
+          "elapsed_seconds": 18.483
         },
         {
           "bundle": 96,
@@ -3455,7 +3455,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.162
+          "elapsed_seconds": 18.472
         },
         {
           "bundle": 97,
@@ -3464,7 +3464,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.255
+          "elapsed_seconds": 18.48
         },
         {
           "bundle": 98,
@@ -3473,7 +3473,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.476
+          "elapsed_seconds": 18.469
         },
         {
           "bundle": 99,
@@ -3482,7 +3482,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.629
+          "elapsed_seconds": 18.485
         },
         {
           "bundle": 100,
@@ -3491,7 +3491,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.487
+          "elapsed_seconds": 18.457
         },
         {
           "bundle": 101,
@@ -3500,7 +3500,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.396
+          "elapsed_seconds": 18.423
         },
         {
           "bundle": 102,
@@ -3509,7 +3509,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.154
+          "elapsed_seconds": 20.581
         },
         {
           "bundle": 103,
@@ -3518,7 +3518,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 25.91
+          "elapsed_seconds": 25.264
         },
         {
           "bundle": 104,
@@ -3527,7 +3527,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.446
+          "elapsed_seconds": 31.783
         },
         {
           "bundle": 105,
@@ -3536,7 +3536,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.881
+          "elapsed_seconds": 29.373
         },
         {
           "bundle": 106,
@@ -3545,7 +3545,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.487
+          "elapsed_seconds": 30.491
         },
         {
           "bundle": 107,
@@ -3554,7 +3554,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.44
+          "elapsed_seconds": 27.483
         },
         {
           "bundle": 108,
@@ -3563,7 +3563,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.171
+          "elapsed_seconds": 29.179
         },
         {
           "bundle": 109,
@@ -3572,7 +3572,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.374
+          "elapsed_seconds": 29.798
         },
         {
           "bundle": 110,
@@ -3581,7 +3581,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.581
+          "elapsed_seconds": 29.075
         },
         {
           "bundle": 111,
@@ -3590,7 +3590,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.955
+          "elapsed_seconds": 29.413
         },
         {
           "bundle": 112,
@@ -3599,7 +3599,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.025
+          "elapsed_seconds": 29.502
         },
         {
           "bundle": 113,
@@ -3608,7 +3608,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.108
+          "elapsed_seconds": 29.657
         },
         {
           "bundle": 114,
@@ -3617,7 +3617,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.771
+          "elapsed_seconds": 29.84
         },
         {
           "bundle": 115,
@@ -3626,7 +3626,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.166
+          "elapsed_seconds": 29.865
         },
         {
           "bundle": 116,
@@ -3635,7 +3635,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.42
+          "elapsed_seconds": 28.202
         },
         {
           "bundle": 117,
@@ -3644,7 +3644,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.415
+          "elapsed_seconds": 29.348
         },
         {
           "bundle": 118,
@@ -3653,7 +3653,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.692
+          "elapsed_seconds": 28.822
         },
         {
           "bundle": 119,
@@ -3662,7 +3662,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.173
+          "elapsed_seconds": 30.671
         },
         {
           "bundle": 120,
@@ -3671,7 +3671,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.185
+          "elapsed_seconds": 30.1
         },
         {
           "bundle": 121,
@@ -3680,7 +3680,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.672
+          "elapsed_seconds": 29.719
         },
         {
           "bundle": 122,
@@ -3689,7 +3689,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.478
+          "elapsed_seconds": 28.818
         },
         {
           "bundle": 123,
@@ -3698,7 +3698,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.467
+          "elapsed_seconds": 30.021
         },
         {
           "bundle": 124,
@@ -3707,7 +3707,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.358
+          "elapsed_seconds": 27.493
         },
         {
           "bundle": 125,
@@ -3716,7 +3716,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.437
+          "elapsed_seconds": 27.605
         },
         {
           "bundle": 126,
@@ -3725,7 +3725,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.591
+          "elapsed_seconds": 28.551
         },
         {
           "bundle": 127,
@@ -3734,7 +3734,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.073
+          "elapsed_seconds": 28.576
         },
         {
           "bundle": 128,
@@ -3743,7 +3743,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.693
+          "elapsed_seconds": 27.096
         },
         {
           "bundle": 129,
@@ -3752,7 +3752,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.699
+          "elapsed_seconds": 26.262
         },
         {
           "bundle": 130,
@@ -3761,7 +3761,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.655
+          "elapsed_seconds": 26.457
         },
         {
           "bundle": 131,
@@ -3770,7 +3770,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.989
+          "elapsed_seconds": 26.446
         },
         {
           "bundle": 132,
@@ -3779,7 +3779,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.767
+          "elapsed_seconds": 27.561
         },
         {
           "bundle": 133,
@@ -3788,7 +3788,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.444
+          "elapsed_seconds": 30.372
         },
         {
           "bundle": 134,
@@ -3797,7 +3797,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.48
+          "elapsed_seconds": 31.007
         },
         {
           "bundle": 135,
@@ -3806,7 +3806,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.44
+          "elapsed_seconds": 30.001
         },
         {
           "bundle": 136,
@@ -3815,7 +3815,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.583
+          "elapsed_seconds": 28.417
         },
         {
           "bundle": 137,
@@ -3824,7 +3824,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.257
+          "elapsed_seconds": 25.6
         },
         {
           "bundle": 138,
@@ -3833,7 +3833,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.672
+          "elapsed_seconds": 25.439
         },
         {
           "bundle": 139,
@@ -3842,7 +3842,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.784
+          "elapsed_seconds": 25.892
         },
         {
           "bundle": 140,
@@ -3851,7 +3851,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.023
+          "elapsed_seconds": 25.835
         },
         {
           "bundle": 141,
@@ -3860,7 +3860,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.233
+          "elapsed_seconds": 26.801
         },
         {
           "bundle": 142,
@@ -3869,7 +3869,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.322
+          "elapsed_seconds": 28.161
         },
         {
           "bundle": 143,
@@ -3878,7 +3878,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.506
+          "elapsed_seconds": 28.097
         },
         {
           "bundle": 144,
@@ -3887,7 +3887,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.164
+          "elapsed_seconds": 27.92
         },
         {
           "bundle": 145,
@@ -3896,7 +3896,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.676
+          "elapsed_seconds": 27.367
         },
         {
           "bundle": 146,
@@ -3905,7 +3905,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.082
+          "elapsed_seconds": 26.104
         },
         {
           "bundle": 147,
@@ -3914,7 +3914,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.169
+          "elapsed_seconds": 28.506
         },
         {
           "bundle": 148,
@@ -3923,7 +3923,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.823
+          "elapsed_seconds": 29.446
         },
         {
           "bundle": 149,
@@ -3932,7 +3932,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.951
+          "elapsed_seconds": 27.541
         },
         {
           "bundle": 150,
@@ -3941,7 +3941,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.166
+          "elapsed_seconds": 29.464
         },
         {
           "bundle": 151,
@@ -3950,7 +3950,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.248
+          "elapsed_seconds": 28.949
         },
         {
           "bundle": 152,
@@ -3959,7 +3959,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.454
+          "elapsed_seconds": 28.181
         },
         {
           "bundle": 153,
@@ -3968,7 +3968,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.225
+          "elapsed_seconds": 27.368
         },
         {
           "bundle": 154,
@@ -3977,7 +3977,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.457
+          "elapsed_seconds": 30.257
         },
         {
           "bundle": 155,
@@ -3986,7 +3986,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.541
+          "elapsed_seconds": 28.217
         },
         {
           "bundle": 156,
@@ -3995,7 +3995,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.003
+          "elapsed_seconds": 29.713
         },
         {
           "bundle": 157,
@@ -4004,7 +4004,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.75
+          "elapsed_seconds": 28.064
         },
         {
           "bundle": 158,
@@ -4013,7 +4013,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.737
+          "elapsed_seconds": 28.962
         },
         {
           "bundle": 159,
@@ -4022,7 +4022,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.138
+          "elapsed_seconds": 30.204
         },
         {
           "bundle": 160,
@@ -4031,7 +4031,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.497
+          "elapsed_seconds": 22.653
         },
         {
           "bundle": 161,
@@ -4040,7 +4040,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.941
+          "elapsed_seconds": 28.12
         },
         {
           "bundle": 162,
@@ -4049,7 +4049,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 25.978
+          "elapsed_seconds": 29.379
         },
         {
           "bundle": 163,
@@ -4058,7 +4058,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 26.958
+          "elapsed_seconds": 31.23
         },
         {
           "bundle": 164,
@@ -4067,7 +4067,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.709
+          "elapsed_seconds": 35.153
         },
         {
           "bundle": 165,
@@ -4076,7 +4076,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.372
+          "elapsed_seconds": 30.03
         },
         {
           "bundle": 166,
@@ -4085,7 +4085,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.22
+          "elapsed_seconds": 33.828
         },
         {
           "bundle": 167,
@@ -4094,7 +4094,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 31.229
+          "elapsed_seconds": 32.633
         },
         {
           "bundle": 168,
@@ -4103,7 +4103,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.852
+          "elapsed_seconds": 32.203
         },
         {
           "bundle": 169,
@@ -4112,7 +4112,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.746
+          "elapsed_seconds": 30.684
         },
         {
           "bundle": 170,
@@ -4121,7 +4121,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.246
+          "elapsed_seconds": 32.028
         },
         {
           "bundle": 171,
@@ -4130,7 +4130,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 28.234
+          "elapsed_seconds": 32.431
         },
         {
           "bundle": 172,
@@ -4139,7 +4139,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.853
+          "elapsed_seconds": 33.131
         },
         {
           "bundle": 173,
@@ -4148,7 +4148,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.09
+          "elapsed_seconds": 32.551
         },
         {
           "bundle": 174,
@@ -4157,7 +4157,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.531
+          "elapsed_seconds": 31.457
         },
         {
           "bundle": 175,
@@ -4166,7 +4166,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.391
+          "elapsed_seconds": 24.899
         },
         {
           "bundle": 176,
@@ -4175,7 +4175,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.482
+          "elapsed_seconds": 30.174
         },
         {
           "bundle": 177,
@@ -4184,7 +4184,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.275
+          "elapsed_seconds": 32.052
         },
         {
           "bundle": 178,
@@ -4193,7 +4193,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 27.159
+          "elapsed_seconds": 33.415
         },
         {
           "bundle": 179,
@@ -4202,7 +4202,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.76
+          "elapsed_seconds": 32.625
         },
         {
           "bundle": 180,
@@ -4211,7 +4211,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.128
+          "elapsed_seconds": 33.55
         },
         {
           "bundle": 181,
@@ -4220,7 +4220,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.147
+          "elapsed_seconds": 31.787
         },
         {
           "bundle": 182,
@@ -4229,7 +4229,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 30.79
+          "elapsed_seconds": 36.229
         },
         {
           "bundle": 183,
@@ -4238,7 +4238,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 29.074
+          "elapsed_seconds": 34.497
         },
         {
           "bundle": 184,
@@ -4247,7 +4247,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.469
+          "elapsed_seconds": 34.259
         },
         {
           "bundle": 185,
@@ -4256,7 +4256,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.428
+          "elapsed_seconds": 32.714
         },
         {
           "bundle": 186,
@@ -4265,7 +4265,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.433
+          "elapsed_seconds": 31.919
         },
         {
           "bundle": 187,
@@ -4274,7 +4274,7 @@
           "outcome": "FAIL",
           "rows_ok": 3,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.361
+          "elapsed_seconds": 32.103
         },
         {
           "bundle": 188,
@@ -4283,7 +4283,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.717
+          "elapsed_seconds": 29.882
         },
         {
           "bundle": 189,
@@ -4292,7 +4292,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.34
+          "elapsed_seconds": 31.445
         },
         {
           "bundle": 190,
@@ -4301,7 +4301,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.782
+          "elapsed_seconds": 30.396
         },
         {
           "bundle": 191,
@@ -4310,7 +4310,7 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.92
+          "elapsed_seconds": 29.813
         },
         {
           "bundle": 192,
@@ -4319,7 +4319,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.736
+          "elapsed_seconds": 28.794
         },
         {
           "bundle": 193,
@@ -4328,7 +4328,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 22.143
+          "elapsed_seconds": 27.987
         },
         {
           "bundle": 194,
@@ -4337,7 +4337,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.838
+          "elapsed_seconds": 28.26
         },
         {
           "bundle": 195,
@@ -4346,7 +4346,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.55
+          "elapsed_seconds": 28.099
         },
         {
           "bundle": 196,
@@ -4355,7 +4355,7 @@
           "outcome": "FAIL",
           "rows_ok": 2,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.548
+          "elapsed_seconds": 29.747
         },
         {
           "bundle": 197,
@@ -4364,7 +4364,7 @@
           "outcome": "FAIL",
           "rows_ok": 0,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.669
+          "elapsed_seconds": 33.627
         },
         {
           "bundle": 198,
@@ -4373,14 +4373,23 @@
           "outcome": "FAIL",
           "rows_ok": 1,
           "checker_invocations": 50,
-          "elapsed_seconds": 21.263
+          "elapsed_seconds": 33.632
+        },
+        {
+          "bundle": 199,
+          "seed": 1858455427,
+          "identity_redraws": 0,
+          "outcome": "FAIL",
+          "rows_ok": 1,
+          "checker_invocations": 50,
+          "elapsed_seconds": 32.068
         }
       ],
       "gate": {
         "clause": "chance measured: 200 scrambled bundles; if 0 of 200 pass, publish the 1.5% rule-of-three upper bound as the chance rate",
-        "bundles": 199,
+        "bundles": 200,
         "passed": 0,
-        "rule_of_three_upper_bound": 0.0151,
+        "rule_of_three_upper_bound": 0.015,
         "upper_bound_is_not_a_measured_rate": "an upper bound on a chance rate, never a measured rate, and never quoted as though 0 were the finding",
         "green": true
       }
