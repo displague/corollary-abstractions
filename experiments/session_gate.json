@@ -47,7 +47,6 @@
   "natural_a/plain/5/0",
   "natural_a/plain/6/0",
   "natural_a/plain/7/0",
-  "natural_a/plain/8/0",
   "natural_a/scope/23/0",
   "natural_b/plain/1/0",
   "natural_b/plain/10/0",
@@ -84,6 +83,7 @@
   "natural_d/plain/0/0",
   "natural_d/plain/1/0",
   "natural_d/plain/10/0",
+  "natural_d/plain/12/0",
   "natural_d/plain/13/0",
   "natural_d/plain/14/0",
   "natural_d/plain/15/0",
@@ -94,6 +94,22 @@
   "natural_d/plain/4/0",
   "natural_d/plain/6/0",
   "natural_d/plain/7/0",
+  "natural_e/plain/1/0",
+  "natural_e/plain/10/0",
+  "natural_e/plain/12/0",
+  "natural_e/plain/13/0",
+  "natural_e/plain/14/0",
+  "natural_e/plain/15/0",
+  "natural_e/plain/16/0",
+  "natural_e/plain/18/0",
+  "natural_e/plain/19/0",
+  "natural_e/plain/2/0",
+  "natural_e/plain/20/0",
+  "natural_e/plain/21/0",
+  "natural_e/plain/3/0",
+  "natural_e/plain/5/0",
+  "natural_e/plain/7/0",
+  "natural_e/plain/8/0",
   "omitted_blind/fresh/s04/1",
   "omitted_blind/fresh/s05/1",
   "omitted_blind/fresh/t04/1",
@@ -127,5 +143,7 @@
   "unread_traps/traps/tom has/1",
   "unread_traps/traps/tom has/2"
  ],
- "wrong": []
+ "wrong": [
+  "natural_e/unclear/36/0"
+ ]
 }

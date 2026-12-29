@@ -62,6 +62,15 @@ impl Resources {
         }
     }
 
+    /// Nearly always a noun in the treebank and never a verb.
+    pub(crate) fn only_noun(&self, key: &str) -> bool {
+        use crate::grammar::Upos;
+        self.grammar.evidence(key).is_some_and(|e| {
+            let nouns = e.tags().get(&Upos::Noun).map_or(0, |t| t.occurrences);
+            nouns * 10 >= e.occurrences() * 8 && !e.tags().contains_key(&Upos::Verb)
+        })
+    }
+
     pub(crate) fn observed_singular(&self, key: &str) -> Option<usize> {
         self.units.noun_singulars.contains(key).then_some(())?;
         Some(

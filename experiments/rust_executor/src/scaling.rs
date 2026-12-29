@@ -4,7 +4,7 @@
 //! `scripts/export_laws.py`). A change is used only if it is exact and belongs
 //! to one quantity. The formula, not word order, decides which quantity is
 //! the input and which is the result. Whatever is left over is a refusal.
-use crate::{grammar::Upos, relation_inputs::Span, roles::Roles};
+use crate::{language::Resources, relation_inputs::Span};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::LazyLock;
 
@@ -129,6 +129,8 @@ enum Item {
     /// "Without changing the mass": the next quantity.
     Hold,
     Both,
+    /// "The charges": two inputs of one law.
+    Pair,
     /// The clause asks something: "what", "does", "will".
     Ask,
     And,
@@ -173,11 +175,15 @@ fn denominator(word: &str) -> Option<u64> {
 
 fn factor_word(word: &str) -> Option<Ratio> {
     let whole = |n| Ratio::new(n, 1);
+    if let Some(n) = word.strip_suffix("fold").and_then(number) {
+        return Some(n);
+    }
     match word {
-        "double" | "doubles" | "doubled" | "doubling" | "twice" | "twofold" => whole(2),
-        "triple" | "triples" | "tripled" | "tripling" | "thrice" | "threefold" => whole(3),
-        "quadruple" | "quadruples" | "quadrupled" | "quadrupling" | "fourfold" => whole(4),
+        "double" | "doubles" | "doubled" | "doubling" | "twice" => whole(2),
+        "triple" | "triples" | "tripled" | "tripling" | "thrice" => whole(3),
+        "quadruple" | "quadruples" | "quadrupled" | "quadrupling" => whole(4),
         "halve" | "halves" | "halved" | "halving" => Ratio::new(1, 2),
+        "quartered" | "quartering" => Ratio::new(1, 4),
         _ => None,
     }
 }
@@ -204,6 +210,14 @@ fn direction(word: &str) -> Option<Item> {
     match (any(UP), any(DOWN)) {
         (true, false) => Some(Item::Up),
         (false, true) => Some(Item::Down),
+        _ => None,
+    }
+}
+
+fn pair(word: &str) -> Option<[&'static str; 2]> {
+    match word {
+        "masses" => Some(["first mass", "second mass"]),
+        "charges" => Some(["first charge", "second charge"]),
         _ => None,
     }
 }
@@ -346,17 +360,17 @@ fn words(text: &str) -> Vec<String> {
     out
 }
 
-fn items(ws: &[String], roles: Option<&Roles>) -> Option<Vec<Item>> {
+fn items(ws: &[String], resources: Option<&Resources>) -> Option<Vec<Item>> {
     let at = |i: usize| ws.get(i).map_or("", String::as_str);
-    // "Current events" names no current.
-    let read = roles.map_or_else(Vec::new, |r| r.best(ws));
+    // "Current events" names no current and "base salary" no base. "Mass
+    // stays" and "voltage change" are still about the quantity.
     let described = |i: usize| {
-        let noun = |r| matches!(r, Upos::Noun | Upos::Propn);
-        matches!(read.get(i), Some((Upos::Adj, _)))
-            && read.get(i + 1).is_some_and(|(r, _)| noun(*r))
-            // "Mass doubles" is a change, whatever the treebank calls it.
-            && factor_word(at(i + 1)).is_none()
-            && direction(at(i + 1)).is_none()
+        let next = at(i + 1);
+        !matches!(next, "factor" | "ratio")
+            && number(next).or(factor_word(next)).is_none()
+            && denominator(next).is_none()
+            && direction(next).is_none()
+            && resources.is_some_and(|r| r.only_noun(next))
     };
     let shapes: BTreeSet<_> = ws.iter().filter_map(|w| shape(w)).collect();
     let longest = LIBRARY.names.keys().map(Vec::len).max()?;
@@ -446,6 +460,15 @@ fn items(ws: &[String], roles: Option<&Roles>) -> Option<Vec<Item>> {
             i += 2;
             continue;
         }
+        if let Some([a, b]) = pair(at(i)) {
+            out.extend([Item::Pair, Item::Quantity(a), Item::Quantity(b)]);
+            i += 1;
+            continue;
+        }
+        if at(i) == "both" && (pair(at(i + 1)).is_some() || pair(at(i + 2)).is_some()) {
+            i += 1;
+            continue;
+        }
         for n in (1..=longest.min(ws.len() - i)).rev() {
             let phrase: Vec<&str> = ws[i..i + n]
                 .iter()
@@ -469,7 +492,7 @@ fn items(ws: &[String], roles: Option<&Roles>) -> Option<Vec<Item>> {
             if let Some(name) = of_shape
                 .flatten()
                 .or_else(|| LIBRARY.names.get(&phrase[..]).copied())
-                .filter(|_| n > 1 || !described(i))
+                .filter(|_| !described(i + n - 1))
             {
                 // "A third farther apart" also says which way.
                 out.extend(direction(at(i)).filter(|_| n > 1));
@@ -584,7 +607,7 @@ fn pairs(clause: Vec<Item>) -> Vec<Vec<Item>> {
 }
 
 impl Scaling {
-    pub(crate) fn resolve(turn: usize, raw: &str, roles: Option<&Roles>) -> Option<Self> {
+    pub(crate) fn resolve(turn: usize, raw: &str, resources: Option<&Resources>) -> Option<Self> {
         if !raw.contains('?') {
             return None;
         }
@@ -592,7 +615,7 @@ impl Scaling {
         let mut fixed = BTreeSet::new();
         let mut idle = BTreeSet::new();
         let mut vague = vec![];
-        for clause in clauses(&items(&words(raw), roles)?) {
+        for clause in clauses(&items(&words(raw), resources)?) {
             let mut free: Vec<Option<&str>> = clause
                 .iter()
                 .map(|i| match i {
@@ -614,6 +637,19 @@ impl Scaling {
                 }
             }
             let mut names: BTreeSet<&str> = free.into_iter().flatten().collect();
+            // "The distance between two charges" and "the force between two
+            // charges" only name the parties.
+            let mut joint = clause.contains(&Item::Both);
+            if clause.contains(&Item::Pair) {
+                let amount = |i: &Item| matches!(i, Item::Factor(_) | Item::Part(_));
+                if names.contains("distance") || !clause.iter().any(amount) {
+                    for q in ["masses", "charges"].into_iter().filter_map(pair).flatten() {
+                        names.remove(q);
+                    }
+                } else {
+                    joint = true;
+                }
+            }
             let moves: BTreeSet<bool> = clause
                 .iter()
                 .filter_map(|i| match i {
@@ -658,7 +694,7 @@ impl Scaling {
             }
             // "How does doubling the mass change the density?"
             if let [a, b] = names.iter().copied().collect::<Vec<_>>()[..]
-                && !clause.contains(&Item::Both)
+                && !joint
             {
                 let gives = |out: &str, input: &str| {
                     LIBRARY
@@ -674,7 +710,7 @@ impl Scaling {
                 names.remove(result);
                 idle.insert(result);
             }
-            if names.is_empty() || names.len() > 1 && !clause.contains(&Item::Both) {
+            if names.is_empty() || names.len() > 1 && !joint {
                 return None;
             }
             for q in names {
