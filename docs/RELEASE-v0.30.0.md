@@ -148,7 +148,20 @@ release's comparison.
 
 ## Checks
 
-@@CHECKS@@
+The tested code is `4e916f9`. After it, only these notes, the roadmap and the
+cold-reading records changed.
+
+- **Python:** 449 modules, 5,422 tests, 54 skipped, in 2 h 41 min. One test
+  failed because it compares the cold-reading records with the new seal. It
+  passes with the records committed here, and the tests that read these files
+  were run again on the final text.
+- **Rust:** 348 tests pass, including the ones that are off by default.
+- **Session gate:** nothing lost and no new wrong answer.
+- **Live:** chat, `/v1/chat/completions` and `/v1/responses` give the same
+  answers.
+- **Release commands:** all seven exit with 0.
+- **Cold reading:** of 24 kinds, 1 survives, 14 need the program and 9 are
+  untested. None of 200 scrambled bundles passed.
 
 ## Reproduce
 
