@@ -1,0 +1,390 @@
+{
+ "one": [
+  {
+   "turns": [
+    "My fruit bowl has 3 apples, 2 bananas and 4 clementines in it, so how many pieces of fruit is that?"
+   ],
+   "want": [
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "how many pets do we have if there's two cats, a dog and five goldfish?"
+   ],
+   "want": [
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "Packed for the trip: six shirts. Also 2 sweaters and one raincoat. How many items of clothing did I pack?"
+   ],
+   "want": [
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "ok so the garage has 1 sedan, 1 pickup and 3 motorcycles... how many vehicles is that"
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "For the potluck Dana is bringing nothing, but I made 12 cupcakes, 24 cookies and 8 brownies. Total number of baked treats?"
+   ],
+   "want": [
+    "44"
+   ]
+  },
+  {
+   "turns": [
+    "Count the musical instruments for me please: the school closet holds 7 violins, 2 cellos, 4 flutes and a single trumpet."
+   ],
+   "want": [
+    "14"
+   ]
+  },
+  {
+   "turns": [
+    "i've got a hammer, two screwdrivers, three wrenches and a handsaw on the bench. how many tools?"
+   ],
+   "want": [
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "Our new patio set came with four chairs, a pair of stools and one bench. How many seats... well, pieces of seating furniture, is that?"
+   ],
+   "want": [
+    "7"
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "turns": [
+    "In my backpack there are 3 pens, a sandwich, 2 pencils, my keys and 4 notebooks. How many writing implements?"
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "The farm stand sold 14 tomatoes, 6 jars of honey, 9 zucchini and 3 bouquets today. How many vegetables or fruits went, counting tomatoes and zucchini as produce? Just those two."
+   ],
+   "want": [
+    "23"
+   ]
+  },
+  {
+   "turns": [
+    "At the shelter right now: 11 dogs, 7 cats, 3 rabbits, and 5 volunteers. How many animals are waiting for adoption, not counting the people?"
+   ],
+   "want": [
+    "21"
+   ]
+  },
+  {
+   "turns": [
+    "how many drinks did i buy? got 2 lattes, a muffin, 3 bottles of water and a newspaper"
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "Under the tree: five books wrapped up, two board games, three pairs of socks and a scarf. How many books are there?"
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "We planted 4 rose bushes, 2 maple trees, 10 tulip bulbs and 3 apple trees last spring. How many trees did we plant?"
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "My desk is a mess, there's two monitors, one mug, a stapler, three coffee-stained receipts and a lamp. Number of screens from those monitors?"
+   ],
+   "want": [
+    "2"
+   ]
+  },
+  {
+   "turns": [
+    "Grandpa's tackle box has 12 hooks, 4 lures, a pocketknife, 2 spools of line and 6 sinkers. How many hooks and sinkers altogether?"
+   ],
+   "want": [
+    "18"
+   ]
+  }
+ ],
+ "later": [
+  {
+   "turns": [
+    "Just unpacked the kitchen box: 8 forks, 6 spoons, 5 knives and 3 plates.",
+    "How many pieces of cutlery was that?"
+   ],
+   "want": [
+    null,
+    "19"
+   ]
+  },
+  {
+   "turns": [
+    "this weekend I watched two comedies, one documentary and three horror films",
+    "how many movies total?",
+    "and how many of them weren't horror?"
+   ],
+   "want": [
+    null,
+    "6",
+    "3"
+   ]
+  },
+  {
+   "turns": [
+    "The aquarium trip was great. We saw 3 sharks, 2 sea turtles, 6 jellyfish tanks and 4 penguins.",
+    "How many birds did we see out of those?"
+   ],
+   "want": [
+    null,
+    "4"
+   ]
+  },
+  {
+   "turns": [
+    "Inventory for the bake sale table: 2 tablecloths, 15 muffins, 1 cash box, 20 cookies.",
+    "Remind me, how many things there are edible?"
+   ],
+   "want": [
+    null,
+    "35"
+   ]
+  },
+  {
+   "turns": [
+    "My nephew's toy bin contains nine toy cars, two dolls, a kite and five rubber ducks.",
+    "How many ducks?",
+    "How many toys is it in total?"
+   ],
+   "want": [
+    null,
+    "5",
+    "17"
+   ]
+  },
+  {
+   "turns": [
+    "For the camping trip I've loaded 1 tent, 3 sleeping bags, 2 lanterns and 4 camp chairs into the van.",
+    "what's the number of chairs again"
+   ],
+   "want": [
+    null,
+    "4"
+   ]
+  },
+  {
+   "turns": [
+    "Our book club read four novels, two memoirs and a poetry collection this year.",
+    "The library also lent us 3 DVDs.",
+    "So how many books did we read?"
+   ],
+   "want": [
+    null,
+    null,
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "There are 5 sopranos, 4 altos, 3 tenors and 2 basses signed up for choir.",
+    "How many singers have signed up?",
+    "How about just the sopranos and altos?"
+   ],
+   "want": [
+    null,
+    "14",
+    "9"
+   ]
+  }
+ ],
+ "change": [
+  {
+   "turns": [
+    "I had 10 houseplants.",
+    "Three of them died over the holidays. How many do I have now?"
+   ],
+   "want": [
+    null,
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "We own six wine glasses and four tumblers.",
+    "Oops, just broke two of the wine glasses. How many drinking glasses are left?"
+   ],
+   "want": [
+    null,
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "the coop has 8 hens and 1 rooster",
+    "we picked up 4 more hens saturday",
+    "how many chickens now?"
+   ],
+   "want": [
+    null,
+    null,
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "My shelf holds 20 comics and 5 paperbacks.",
+    "I gave 7 of the comics to my cousin.",
+    "How many comics are still on the shelf?"
+   ],
+   "want": [
+    null,
+    null,
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "There were 3 red balloons and 5 blue ones for the party.",
+    "Correction, it was 6 blue, not 5. How many balloons is that?"
+   ],
+   "want": [
+    null,
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "In the freezer: 4 pizzas, 2 tubs of ice cream, 6 burritos.",
+    "We ate one pizza and three burritos last night. How many pizzas and burritos remain?"
+   ],
+   "want": [
+    null,
+    "6"
+   ]
+  },
+  {
+   "turns": [
+    "I started the season with 12 golf balls and 2 putters.",
+    "Lost five balls in the pond, then bought a sleeve of exactly three. How many golf balls do I have?"
+   ],
+   "want": [
+    null,
+    "10"
+   ]
+  },
+  {
+   "turns": [
+    "Our office has 9 laptops and 3 printers.",
+    "Two laptops went back to the vendor and one printer got replaced with a new printer.",
+    "how many printers do we have?"
+   ],
+   "want": [
+    null,
+    null,
+    "3"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "turns": [
+    "I've got some apples and 3 oranges in the fridge. How many pieces of fruit?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "There are a few chairs on the porch and two inside.",
+    "How many chairs do I have?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "I own 2 bikes and I'd love to get a kayak and a canoe someday.",
+    "How many boats do I own?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "In the lunchbox: a tomato, two carrots and a cucumber.",
+    "How many vegetables is that?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "My roommate has 5 guitars. I just have a ukulele.",
+    "How many of the instruments are mine to sell, counting the guitars they said I could maybe borrow?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "We have a dog, a cat, and a pet rock named Gerald. How many pets?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Picked up 4 sandwiches and 2 hot dogs for the crew.",
+    "How many sandwiches did I get?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "The toolbox had 6 wrenches, and my brother borrowed some of them.",
+    "How many wrenches are in there now?"
+   ],
+   "want": [
+    null,
+    "ASK"
+   ]
+  }
+ ]
+}

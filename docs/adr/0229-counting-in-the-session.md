@@ -79,3 +79,34 @@ The rule is the same: at least 40% of the numbers right, and at most one
 answer in ten wrong. Expected: about half right, and a wrong answer or two
 from the dictionary's idea of a kind. If it fails again, counting by the
 dictionary alone is not good enough, and this reader is not installed.
+
+## Second result: failed, not installed
+
+Frozen at `aacb7f2`. Two new authors (`experiments/counting_c.json` and
+`counting_d.json`) wrote 73 numbers. The session got 22 right, or 30%, and 9
+wrong of 31 answers. The rule asked for 40% and one in ten. The guess of
+"about half right" was also wrong.
+
+By the rule registered above, this reader stays on its branch. What failed:
+
+- **Meaning.** The dictionary's kitten is no mammal, a comedy is no movie, a
+  tulip is no flower, and a hammock is no seat. It also lacks groups people
+  make up: things to color with, light sources, siblings.
+- **Reading.** Hand-written rules met new wordings in most conversations:
+  "I'd love to get a ukulele", "one printer got replaced with a new printer",
+  "a rooster last week".
+
+Each round of rules fixed the opened sets (13 to 23 right on the second
+author) and did not carry over. A third round would do the same.
+
+One of the nine wrong answers is from the installed totals reader, not this
+one. "12 roses, 7 tulips and 5 daisies" gives 17 flowers, and the reply does
+not say that tulips were left out. It is in v0.30.0 too.
+
+## Next
+
+Fix that totals answer first. For counting, learn both parts: a small
+reader trained on varied lists, and a small judge of "is this one of those"
+trained on more than one dictionary. Test on new authors, never on the
+public questions alone. The four opened sets are now training or
+development data.
