@@ -45,3 +45,33 @@ It answers only where every established reader declines.
 Install if a new author's numbers are at least 30% right, wrong answers
 are at most one in ten of the answers given, and prediction 3 holds. A
 wrong answer found that way is repaired, and another new author checks it.
+
+## Results, 2026-12-29
+
+**Installed.** Two new authors wrote 40 conversations each. Each was given
+only the brief, never the reader or its results.
+
+| Set | Numbers | Python, right | Rust, right | Rust, wrong |
+| --- | ---: | ---: | ---: | ---: |
+| `rates_a`, opened while building | 69 | 0 | 58 | 0 |
+| `rates_b`, new author, frozen reader | 93 | 0 | 52 | 4 |
+| `rates_c`, new author, after repair | 97 | not run | 56 | 0 |
+
+- **1 held.** 59 of 69 at the freeze. Repairs later cost one.
+- **2 held.** No unclear message got a number in any of the three sets.
+- **3 held.** The older sets lost nothing and gained no wrong answer.
+- **4 held.** 56% and 58%, against 30% predicted.
+- **5 held.** The first new author found four wrong answers. One was an
+  older fault: "I wash 14 windows an hour" was counted as 14 windows. In
+  another, a change nobody read was forgotten when a new rate arrived.
+
+After the third set, "goes in?" stopped being read as a unit. All three
+sets are now in the session gate. SVAMP rose from 3 right to 5, none
+wrong.
+
+## What it does not read
+
+It declines about four in ten. The usual reasons are a rate made of two
+rates ("24 mugs per batch, 3 batches a week"), days off given by name, a
+break inside a session, a bare new value ("bump it to 75"), and a second
+person. The other person comparisons in the Python version are not moved.
