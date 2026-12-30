@@ -1,0 +1,6 @@
+name = "boollaws"
+version = "0.1.0"
+defaultTargets = ["BooleanLaws"]
+
+[[lean_lib]]
+name = "BooleanLaws"

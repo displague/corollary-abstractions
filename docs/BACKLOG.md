@@ -9,8 +9,9 @@ or commit history. Each item names the evidence that motivated it.
   both been opened. Register the guess before opening the next.
 - **OPEN — questions the story does not answer.** The [story reader](adr/0234-several-readings-one-answer.md)
   adds up what a bystander saw, or answers "under the shelf" by subtraction.
-  Make practice from existing stories by changing who, what or where the
-  question asks about, and retrain. The gate's `story_traps` and `links_*`
+  Practice that changes who, what or where the question asks about was tried and
+  [not installed](adr/0235-does-the-story-answer-this.md): 12 of 120 answered
+  where the installed reader answers 17. The gate's `story_traps` and `links_*`
   sets measure it. Do not train on them.
 - **OPEN — corrections that are only implied.** "He ended up taking five hours"
   and "a fifth night" change nothing yet.

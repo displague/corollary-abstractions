@@ -386,6 +386,12 @@ def _qualify():
         raise ValueError("Native lesson control did not produce the expected answer")
     if not result["evidence"].get("readings"):
         raise ValueError("Native lesson control omitted evidence")
+    # Rust checks each reader file too, and says nothing if it does not match.
+    for (source, _), told, count in zip(TRAINED, (
+            "I have three pears, a piano and two apples. How many fruits do I have?",
+            "I have 3 boxes with 12 eggs each. How many eggs do I have?"), (5, 36), strict=True):
+        if (BINARY.parent / source.name).is_file() and not re.search(rf"\b{count}\b", native.replay([told])["text"]):
+            raise ValueError(f"{source.name} is in place but the session does not use it")
     incomplete = native.replay(turns[-1:])
     if incomplete["kind"] == "answer" and re.search(r"\b36\b", incomplete["text"]):
         raise ValueError("Native answer used absent context")

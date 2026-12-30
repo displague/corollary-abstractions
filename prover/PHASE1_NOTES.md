@@ -14,7 +14,8 @@ Deliverables:
 | `prover/sample_triples.json` | 38,316 B | 155 `{theorem, tactic, stateBefore, stateAfter}` objects |
 | `prover/PHASE1_NOTES.md` | this file | |
 
-Working area (plain dir, **not** a git worktree, untracked):
+The Lean sources are now kept in [`lean/boollaws`](lean/boollaws/BooleanLaws.lean).
+Original working area (plain dir, **not** a git worktree, untracked):
 `C:\Users\displ\Documents\corollary-abstractions\.worktrees\prover-phase1\boollaws`
 
 ---
