@@ -22,13 +22,17 @@ miss, that a planted failure is caught, and that a new file ends reuse.
 
 ## Measured
 
-One fresh run of all 552 parts, with 7 workers, while a model trained on the
-same computer: 923 seconds (15.4 minutes). 5,422 tests ran and 54 were
-skipped. Three failed because the cold reading had not been sealed again
-after its program changed.
+One fresh run of all 663 parts, with 7 workers: 662 seconds (11 minutes).
+5,416 tests ran, none failed, and 53 were skipped. An earlier run took 923
+seconds while a model trained on the same computer.
 
-That run came before reuse was made finer. At that point 417 of the 552 parts
-still depended on every file. The new share is not measured yet.
+After one failure, a rerun of the same commit reused 662 parts and took 17
+seconds. A change to the code reaches more. 435 of 682 recorded parts start a
+program or load a library, so they run again after any change.
+
+The private copy first had no Rust build. The live chat and API tests skipped
+themselves there and nobody was told. The copy now builds and qualifies the
+session, about 25 seconds, before it tests.
 
 The cold reading was a separate cost of about 57 minutes. It now scrambles
 its 200 bundles in eight threads and takes 15.5 minutes. I expected about 8.
@@ -41,8 +45,8 @@ release check. This does, so the runner and its tests are gone.
 
 ## Limits
 
-Each step is just over the goal, and the cold reading comes first, so a
-release that needs both takes about 31 minutes. Reuse trusts that a part opens the same
+The full run meets the goal. A release that also needs the cold reading takes
+about 27 minutes, which does not. Reuse trusts that a part opens the same
 files when they have not changed. A part that depends on the clock, the
 network or an outside program can pass from memory when it would fail now.
 The fresh run before a tag is there for that.

@@ -61,7 +61,7 @@ tag waits. v0.11's gate 7 is the precedent.
 
 A pass is kept only while every file that part opened is unchanged. After a
 miss, fix it and run the second line again: finished parts are not repeated.
-Commit first, because `--clone` tests HEAD. The fresh run took 15.4 minutes on
+Commit first, because `--clone` tests HEAD. The fresh run took 11 minutes on
 December 29, 2026, where one process used to take about 2.5 hours. Never tag
 on reused passes alone, and write the measured time in the notes.
 

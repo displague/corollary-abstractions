@@ -5,6 +5,17 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.30 construction and carryover
 
+- **OPEN — find a fair public test of word problems.** SVAMP was read with its
+  answers while the [counting reader](adr/0231-a-learned-reader-of-amounts.md)
+  was tuned. It can guide work now but not judge it. Choose a set nobody here
+  has opened, and register the guess first.
+- **OPEN — retire plain chat's word-problem readers.** They give 81 of the 81
+  wrong SVAMP answers in chat. The shared session gives none. Compare the 16
+  right answers they add before removing them.
+- **OPEN — bring a release under 15 minutes.** The [checker](adr/0232-checks-that-resume.md)
+  takes 11 and the cold reading 15.5. Most parts run again after any change
+  because they start a program. Record what those programs read.
+
 - **OPEN — establish what teaching changed.** Follow [the design](DESIGN-did-the-lesson-matter.md).
   Seal two independent sets of meanings, reversals, fillers and direct
   assignments. Establish the symbolic controls and the information
