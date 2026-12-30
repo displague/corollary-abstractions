@@ -34,3 +34,13 @@ Elsewhere:
 
 It is installed if 2, 3, 4 and 6 hold. Before it is, the installed reader is also
 tried at other bars, as in 0235. If one of those does as well, it is not installed.
+
+## Frozen
+
+Three versions were compared with one network each, then the best with three:
+eight turning pairs and four pairs from 0235 beside each batch. At a bar of 0.86
+it has 937 right and 163 wrong on the opened stories and the authors left out,
+where the installed recipe at 0.9 has 909 and 174. The final three networks use
+every practice author, so they cannot be scored on those. SHA-256 of
+`story-reader-v3.bin`:
+`70110cb51cd448f7ecab2483e4409004de856fc450415f0fb018ac93a6c4f0da`.
