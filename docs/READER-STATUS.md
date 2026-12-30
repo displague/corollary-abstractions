@@ -12,8 +12,9 @@ as a reference only.
 
 | Path | What runs | What the measurements allow us to say |
 |---|---|---|
-| Plain chat | Conversation state, exact expressions, rates and the installed word-problem readers | [517/1,750 public answers](RELEASE-v0.28.0.md), of which 500 are formal expressions. |
-| Plain chat with qualified Rust | The same features and decisions with optional native expression and quantity execution | [All 1,750 outputs and 16 scripts matched](adr/0089-native-quantity.md), including known failures. Median warm reply about 0.62 ms. |
+| Plain chat today, and both APIs | One Rust session: reports, rates, scaling, lists and word problems. A few Python skills remain behind plain chat | [ADR 0234](adr/0234-several-readings-one-answer.md) has the newest scores. |
+| Plain chat, v0.28.0 | Conversation state, exact expressions, rates and the word-problem networks since removed | [517/1,750 public answers](RELEASE-v0.28.0.md), of which 500 are formal expressions. |
+| Plain chat with qualified Rust, v0.28.0 | The same features and decisions with optional native expression and quantity execution | [All 1,750 outputs and 16 scripts matched](adr/0089-native-quantity.md), including known failures. Median warm reply about 0.62 ms. |
 | `python chat.py --participants --compare` | The optional participant reader, vocabulary lookup and explanation | [Native inference](adr/0093-native-people.md) cut total time across 2,544 replies from 13.42 to 11.43 seconds. Some replies never used the reader. |
 | Experiments through the same Chat interface | Competing owner, inventory and stance readers supplied by the evaluator | [A better answer after a denial](adr/0105-endorsement.md) and substantial losses elsewhere. No default promotion. |
 | Separate studies | Supplied premises, controlled questions, raw word problems and transfer | They test components. There is no automatic selection of whichever reader scores highest for a task. |

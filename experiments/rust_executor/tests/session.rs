@@ -24,6 +24,14 @@ fn resources() -> (Resources, Predicates) {
     )
 }
 
+/// For tests of one older reader and what it refuses. Another reader may still
+/// answer the same words in the real session: `story_traps.json` in the
+/// session gate keeps those sentences with their true answers (ADR 0234).
+fn older_readers() -> (Resources, Predicates) {
+    let (resources, predicates) = resources();
+    (resources, predicates.without_stories())
+}
+
 fn introduce(session: &mut Session<'_>, rate: &str, amounts: &str, owners: &str) {
     for line in [rate, amounts, owners] {
         let reply = session.reply(line).unwrap();
@@ -1773,7 +1781,7 @@ fn an_unfilled_input_is_not_a_license_to_multiply() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn the_requested_process_and_both_units_constrain_the_quantity() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let whole = "I make felt birds. I use 15 buttons for every 5 birds. How many buttons do I need to make 40 birds?";
     let mut chat = Session::new(&r, &p);
     let ok = chat.reply(whole).unwrap().estimate.unwrap();
@@ -1844,90 +1852,6 @@ fn the_purpose_can_complete_a_shortened_head_on_the_following_turn() {
 
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
-fn opening_a_legacy_problem_requires_the_requested_unit_and_every_amount() {
-    use corollary_executor::v1::adapters::{Client, Prompt};
-    let (r, p) = resources();
-    for (raw, values, result) in [
-        (
-            "I am assembling 30 boxes. Each box needs 3 labels. How many labels do I need",
-            vec![30, 3],
-            "labels",
-        ),
-        (
-            "I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?",
-            vec![65, 3, 12],
-            "eggs",
-        ),
-        (
-            "Small lanterns take 2 batteries apiece. How many batteries for the 4 small lanterns?",
-            vec![2, 4],
-            "batteries",
-        ),
-    ] {
-        let mut client = Client::new(&r, &p);
-        let d = client.turn(raw).unwrap();
-        assert_eq!(d.prompt(), Prompt::Legacy);
-        let grant = d.opening().expect(raw);
-        assert_eq!(grant.request.text(&[raw]), Some(result));
-        assert_eq!(
-            grant.amounts.iter().map(|t| t.1).collect::<Vec<_>>(),
-            values
-        );
-        let amount = grant.amounts[grant.target].0;
-        assert!(
-            raw.chars()
-                .skip(amount.end)
-                .collect::<String>()
-                .trim_start()
-                .starts_with(result)
-        );
-        assert!(!d.http_extension().contains("opening"));
-        assert!(
-            client
-                .turn("Actually 60 boxes.")
-                .unwrap()
-                .opening()
-                .is_none()
-        );
-        assert!(client.turn("reset").unwrap().opening().is_none());
-    }
-    for raw in [
-        "I used 2 buttons and 5 leaves.",
-        "Is it true that I used 2 buttons for 5 birds?",
-        "I used 2 buttons for 5 birds. How many eggs do I need?",
-        "I used 2 buttons for 5 birds. How many buttons and how many birds?",
-        "I used 2 buttons and 5 buttons. How many buttons?",
-        "I used 2 buttons for 5 birds. She asked how many buttons I used.",
-        "Two wooden planters need 18 screws. Five metal shelves need 20 brackets.",
-    ] {
-        let d = Client::new(&r, &p).turn(raw).unwrap();
-        assert!(d.opening().is_none(), "{raw}");
-    }
-}
-
-#[test]
-#[ignore = "requires pinned EWT and ordinary OEWN data"]
-fn a_distributed_count_cannot_swap_roles_or_be_skipped() {
-    use corollary_executor::v1::adapters::Client;
-    let (r, p) = resources();
-    let mut client = Client::new(&r, &p);
-    let offer=client.turn("I'm baking 65 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?").unwrap();
-    let grant = offer.opening().unwrap();
-    assert_eq!(grant.layouts, vec![[0, 1, 2]]);
-    assert!(!grant.layouts.contains(&[1, 2, 0]));
-    assert!(!grant.layouts.contains(&[0, 1, -1]));
-    assert_eq!(grant.target, 1);
-    let independent = client
-        .turn("I have 2 lamps. I ordered 30 boxes with 3 labels each. How many labels did I order?")
-        .unwrap();
-    let grant = independent.opening().unwrap();
-    assert_eq!(grant.amounts.len(), 3);
-    assert!(grant.layouts.contains(&[1, 2, -1]));
-    assert!(!grant.layouts.contains(&[1, 2, 0]));
-}
-
-#[test]
-#[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn placed_items_retain_sources_and_recheck_only_the_changed_rate() {
     let (r, p) = resources();
     let mut client = Session::new(&r, &p);
@@ -1963,7 +1887,7 @@ fn placed_items_retain_sources_and_recheck_only_the_changed_rate() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn distributed_quantity_needs_the_right_actor_action_and_units() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let first = "I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?";
     for wrong in [
         "If I packed 9 trays with 6 glippets on each tray. How many glippets did I pack?",
@@ -2203,7 +2127,7 @@ fn object_choices_keep_counts_and_dependencies_without_granting_action_authority
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn both_nominal_boundaries_and_their_underlying_evidence_survive() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let mut c = Session::new(&r, &p);
     let raw = [
         "I placed 7 brass pins in each of 12 cardboard boxes. How many brass pins did I place?",
@@ -2252,7 +2176,7 @@ fn both_nominal_boundaries_and_their_underlying_evidence_survive() {
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn counted_subjects_have_no_actor_and_cannot_justify_action_or_tense_changes() {
     use corollary_executor::v1::adapters::{Client, Prompt};
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let first = "There are 9 cups on each of the 3 trays. How many cups is that?";
     let mut c = Session::new(&r, &p);
     let d = c.reply(first).unwrap().placement.unwrap();
@@ -2281,9 +2205,6 @@ fn counted_subjects_have_no_actor_and_cannot_justify_action_or_tense_changes() {
         let mut client = Client::new(&r, &p);
         let result = client.turn(wrong).unwrap();
         assert_ne!(result.reply().kind, Kind::Answer, "{wrong}");
-        if result.prompt() == Prompt::Legacy {
-            assert!(result.opening().is_none(), "{wrong}");
-        }
     }
 }
 
@@ -2352,7 +2273,7 @@ fn full_item_identity_supports_returning_to_a_different_event_and_rate() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn preserve_locative_scope_and_ground_a_spoken_batch_choice() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let first = "I placed 7 enamel badges in each of 4 bags.";
     let mut c = Session::new(&r, &p);
     let d = c.reply(first).unwrap().placement.unwrap();
@@ -2428,7 +2349,7 @@ fn subject_and_object_orders_give_the_same_application() {
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn count_constraints_cannot_authorize_a_different_question_or_an_actual_event() {
     use corollary_executor::v1::adapters::Client;
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     for t in [
         "Three vans carry four boxes altogether. How many boxes?",
         "Three vans each carry four boxes, except one. How many boxes?",
@@ -2449,15 +2370,13 @@ fn count_constraints_cannot_authorize_a_different_question_or_an_actual_event() 
         let result = client.turn(t).unwrap();
         assert_ne!(result.reply().kind, Kind::Answer, "{t}");
     }
-    // A candidate for a different legacy skill isn't an answer.
-    // Specifically exclude bypass of the failed distributive checks.
     for t in [
         "I heard that each of 3 boxes has 4 books. How many books?",
         "Each of 3 boxes has 4 apples. How many apples per box?",
         "Three vans each carry four boxes. How many boxes did I carry?",
     ] {
         let mut client = Client::new(&r, &p);
-        assert!(client.turn(t).unwrap().opening().is_none(), "{t}");
+        assert_ne!(client.turn(t).unwrap().reply().kind, Kind::Answer, "{t}");
     }
     for t in [
         "2 teams each have 3 players. How many players are there?",
@@ -2471,7 +2390,7 @@ fn count_constraints_cannot_authorize_a_different_question_or_an_actual_event() 
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn distinguish_the_location_host_and_the_bound_noun() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     for (first, correct, wrong) in [
         (
             "3 boxes in the kitchen each contain 4 apples.",
@@ -2628,7 +2547,7 @@ fn only_a_pending_question_can_turn_a_name_into_an_object_choice() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn cooccurrence_does_not_license_a_second_object() {
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     for raw in [
         "I packed 4 boxes with 3 handles each. How many handles did I pack?",
         "I packed 4 boxes with 3 holes each. How many holes did I pack?",
@@ -2744,7 +2663,7 @@ fn optional_selection_after_a_conditional_answer_preserves_its_sources() {
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn a_possessor_is_neither_the_actor_nor_an_authorized_fact() {
     use corollary_executor::v1::session::{EventAttachment, PartialPlan};
-    let (r, p) = resources();
+    let (r, p) = older_readers();
     let first = "I put two clips into each of my five boxes.";
     let q = "How many clips are in my boxes?";
     let turns = [first, first, q];
@@ -2953,7 +2872,7 @@ fn observed_counts_keep_scope_and_citations() {
 #[test]
 #[ignore = "requires the pinned EWT and OEWN resources"]
 fn counts_are_never_implicit_edits_transfers_or_rates() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     const QUESTION: &str = "How many lemons are in the bowl?";
     for line in [
         "There are not 4 lemons in the bowl.",
@@ -3354,7 +3273,7 @@ fn two_items_preserve_original_edges_and_disambiguate_without_writing() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn paired_arguments_require_scope_and_safe_followups() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     for report in [
         "The box contains 5 pins or 8 clips.",
         "The box might contain 5 pins and 8 clips.",
@@ -3432,7 +3351,7 @@ fn paired_arguments_require_scope_and_safe_followups() {
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn check_each_disputed_dependency_before_reusing_the_count() {
     use corollary_executor::v1::session::PairCheck;
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let opening = "In the garage, there are eleven rolled maps and eight books.";
     let ask = "How many rolled maps are in the garage?";
     let mut s = Session::new(&r, &lex);
@@ -3700,7 +3619,7 @@ fn object_filters_do_not_require_a_set_total_or_shared_location() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn category_reads_check_action_identity_and_stop_after_an_unverified_change() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let purchase = "I bought 5 paper cups and 9 metal cups.";
     for question in [
         "How many cups did we buy?",
@@ -3903,7 +3822,7 @@ fn whole_frame_control_and_actual_interruption() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn no_local_count_from_unasserted_or_qualified_actions() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     for opening in [
         "Suppose I tucked seven wool scarves and four silk scarves in the drawer.",
         "I did not pack 7 wool scarves and 4 silk scarves.",
@@ -3925,7 +3844,7 @@ fn no_local_count_from_unasserted_or_qualified_actions() {
 #[test]
 #[ignore = "requires the pinned EWT and OEWN resources"]
 fn totals_need_separate_groups_in_every_report() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let last = |turns: &[&str]| {
         let mut s = Session::new(&r, &lex);
         turns.iter().map(|t| s.reply(t).unwrap()).last().unwrap()
@@ -4029,7 +3948,7 @@ fn an_unread_question_keeps_the_reports_for_the_next_one() {
 #[test]
 #[ignore = "requires the pinned EWT and OEWN resources"]
 fn each_amount_keeps_its_own_item_place_and_action() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let ask = |lines: &[&str], q: &str| {
         let mut s = Session::new(&r, &lex);
         for line in lines {
@@ -4188,7 +4107,7 @@ fn a_total_of_a_kind_says_what_it_did_not_count() {
 #[test]
 #[ignore = "requires the pinned EWT archive"]
 fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let ask = |lines: &[&str]| {
         let mut s = Session::new(&r, &lex);
         let mut last = None;
@@ -4290,7 +4209,7 @@ fn clipped_reports_and_questions_are_read_only_when_every_word_is_used() {
 #[test]
 #[ignore = "requires pinned EWT and ordinary OEWN data"]
 fn questions_choose_a_held_amount_by_elimination() {
-    let (r, lex) = resources();
+    let (r, lex) = older_readers();
     let shelf = "There are 9 lemons on the shelf and 4 lemons in the fridge.";
     let days = "I picked 9 pears on Monday and 4 pears on Friday.";
     let both = "I bought 9 lemons and 4 limes.";

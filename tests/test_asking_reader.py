@@ -70,8 +70,6 @@ class AskingTests(unittest.TestCase):
         self.assertFalse(session.candidate.history or session.candidate.unanswered or session.candidate.previous)
         self.assertIsNone(session.problems.problem)
         self.assertIsNot(session.problems.original, prior)
-        self.assertIs(session.problems.native, prior.native)
-        self.assertIs(session.problems.models, prior.models)
 
     def test_pending_edit_gets_first_refusal_and_may_replace_the_active_problem(self):
         decide = Mock(return_value=False)

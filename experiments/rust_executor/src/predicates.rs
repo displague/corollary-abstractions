@@ -322,14 +322,20 @@ impl Predicates {
         })
     }
 
+    /// The session as it was before stories were read, to check one older
+    /// reader by itself.
+    pub fn without_stories(mut self) -> Self {
+        self.stories = crate::stories::Stories::beside(std::path::Path::new(""));
+        self
+    }
+
     /// Fixed ablation for independent Rust replay. Ordinary clients
     /// always use the installed policy.
     pub fn with_pair_check(mut self, mode: PairCheck) -> Self {
         self.pair_check = mode;
         // This measures one check alone, so the trained readers stay out.
         self.reader = crate::reader::Reader::beside(std::path::Path::new(""));
-        self.stories = crate::stories::Stories::beside(std::path::Path::new(""));
-        self
+        self.without_stories()
     }
 
     pub fn with_policy(mut self, policy: Policy) -> Self {

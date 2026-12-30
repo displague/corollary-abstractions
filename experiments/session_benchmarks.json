@@ -2,13 +2,13 @@
  "session": {
   "AIME": {
    "right": 0,
-   "wrong": 0,
-   "none": 60
+   "wrong": 1,
+   "none": 59
   },
   "SVAMP": {
-   "right": 7,
-   "wrong": 0,
-   "none": 993
+   "right": 211,
+   "wrong": 64,
+   "none": 725
   },
   "object_counting": {
    "right": 74,
@@ -24,18 +24,23 @@
    "right": 250,
    "wrong": 0,
    "none": 0
+  },
+  "ASDiv-A": {
+   "right": 709,
+   "wrong": 29,
+   "none": 479
   }
  },
  "plain chat": {
   "AIME": {
    "right": 0,
-   "wrong": 3,
-   "none": 57
+   "wrong": 1,
+   "none": 59
   },
   "SVAMP": {
-   "right": 23,
-   "wrong": 81,
-   "none": 896
+   "right": 211,
+   "wrong": 64,
+   "none": 725
   },
   "object_counting": {
    "right": 74,
@@ -51,6 +56,11 @@
    "right": 250,
    "wrong": 0,
    "none": 0
+  },
+  "ASDiv-A": {
+   "right": 709,
+   "wrong": 29,
+   "none": 479
   }
  },
  "qwen2.5-1.5b": {

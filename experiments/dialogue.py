@@ -26,7 +26,6 @@ import local_server
 from natural_chat import Conversation, UNDO, describe_change, plan
 from natural_language import ALIASES, EXTRA, _amounts, _normalize
 from quantity_memory import Comparison, QuantityMemory
-from quantity_chat import Session as WordProblems
 from reference_chat import References
 from source_chat import Session as SourceSession, rate_registry
 from rate_scenario import Scenario
@@ -63,6 +62,25 @@ CHANGE = re.compile(
 EDIT = re.compile(r"\b(?:actually|scratch|undo|drop|ignore|meant|instead|only|original|"
                   r"back|leave|keep|retract|forget|restore|cancel|same|alone|make that)\b")
 SELF = "I can use what you type here and my reference library. I can't see you or track your activity."
+
+
+class Retired:
+    """The shared Rust session answers word problems now (ADR 0234).
+
+    Older studies put their own reader in this place. Their saved results can
+    still be checked. To run the retired networks, check out v0.30.0.
+    """
+    status, problem, share, models, native, links = "retired", None, None, None, None, ()
+    source = output = ""
+
+    def interrupt(self):
+        pass
+
+    def _models(self):
+        return None
+
+    def reply(self, raw, **context):
+        return None
 
 
 @dataclass(frozen=True)
@@ -162,14 +180,7 @@ class Chat:
         self.identity = Identity()
         self.comparison = None
         self.rates = QuantityMemory()
-        prior = getattr(self, "problems", None)
-        self.problems = WordProblems(self.weights.parent)
-        if self.profile == "reuse" and prior is not None and prior.status == "loaded":
-            # Reuse only the frozen readers within this chat. Never retain inputs or outputs.
-            self.problems.models = prior.models
-            self.problems.native = prior.native
-            self.problems.links = prior.links
-            self.problems.status = prior.status
+        self.problems = Retired()
         self.references = References(self.weights.parent)
         self.source = SourceSession(self.book, self.rate_binding) if self.book else None
         self.concepts = (concept_store.Store(self.concept_binding, self.relation_binding,
@@ -284,7 +295,6 @@ class Chat:
         return (f"{lessons}I use exact arithmetic for supported rates and {len(self.scale.library)} scaling formulas. "
                 f"{tiny} The scaling reader only connects changes to inputs. "
                 f"Plan edit preview in compare mode ({self.edit_status}). "
-                f"Word problem readers ({self.problems.status}) can misinterpret the quantities. "
                 f"Offline comparison can suggest an earlier passage ({self.references.status}). "
                 f"Local conversation is {'enabled' if self.local else 'off'}. "
                 f"Local formula assistance is {'enabled' if self.scale.assist else 'off'}. "

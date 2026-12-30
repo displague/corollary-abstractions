@@ -110,7 +110,7 @@ demo_answer	139	early tiny models	early	evaluation	-	cited	v0.1-v0.9
 depth_consumer_protocol	57	early tiny models	early	evaluation	-	tests,imported	v0.1-v0.9
 depth_interface	662	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
 diagnose_analogy	138	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
-dialogue	619	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
+dialogue	629	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
 dictionary_probes	33	search by meaning	rejected	evaluation	-	evaluate,cited,imported	0081 0082 0222
 dictionary_search	184	search by meaning	rejected	component	-	evaluate,tests,cited,imported	0081 0082 0222
 direction_checks	109	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
@@ -234,8 +234,6 @@ links_score	105	shares, plans and people	offline	evaluation	-	tests,cited,import
 links_validation	35	shares, plans and people	offline	evaluation	-	tests,cited	0143-0152 0217
 live_session_check	275	chat and API harness	tool	evaluation	-	tests,cited	0080 0083 0151 0190
 local_dialogue	178	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
-local_imagination	161	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
-local_quantities	108	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
 local_server	156	chat shell and references	study	evaluation	-	chat,evaluate,tests,cited,imported	v0.26-v0.28
 long_reference	205	chat and API harness	tool	evaluation	-	evaluate,tests,cited,imported	0080 0083 0151 0190
 measurement_reader	46	who said it and whose it is	rejected	component	-	tests,imported	0033-0079 0093
@@ -268,7 +266,7 @@ observation_fit	213	observations and inquiry	offline	training	-	evaluate,cited,i
 observation_native	232	observations and inquiry	offline	component	-	evaluate,tests,cited,imported	0137 0138 0141
 observation_replay	79	observations and inquiry	offline	evaluation	-	cited	0137 0138 0141
 observation_score	141	observations and inquiry	offline	evaluation	-	evaluate,tests,cited,imported	0137 0138 0141
-operand_reader	208	word-problem readers	rejected	component	-	chat,evaluate,tests,cited,imported	0085 0089 0219
+operand_reader	208	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
 operation_cost	117	operation and transfer readers	offline	evaluation	-	cited	0085-0091 0219
 operation_data	112	operation and transfer readers	offline	training	-	evaluate,tests,imported	0085-0091 0219
 operation_exchange	144	operation and transfer readers	offline	evaluation	-	tests,cited	0085-0091 0219
@@ -277,7 +275,7 @@ operation_exchange_support	77	operation and transfer readers	offline	component	-
 operation_identity	88	operation and transfer readers	offline	component	-	tests,cited,imported	0085-0091 0219
 operation_native	103	operation and transfer readers	offline	component	-	cited	0085-0091 0219
 operation_probes	152	operation and transfer readers	offline	evaluation	-	evaluate,tests,cited,imported	0085-0091 0219
-operation_program	140	word-problem readers	live	component	plain	chat,http,evaluate,tests,cited,imported	0085 0089 0219
+operation_program	140	word-problem readers	live	component	plain	chat,http,evaluate,tests,cited,imported	0085 0089 0219 0234
 operation_reader	168	operation and transfer readers	offline	component	-	evaluate,tests,imported	0085-0091 0219
 operation_text	145	operation and transfer readers	offline	evaluation	-	cited	0085-0091 0219
 operation_trial	293	operation and transfer readers	offline	evaluation	-	evaluate,tests,cited,imported	0085-0091 0219
@@ -334,7 +332,7 @@ program_cases	85	operations across turns	offline	evaluation	-	evaluate,tests,cit
 program_native	162	operations across turns	offline	component	-	evaluate,tests,cited,imported	0139 0140 0142
 program_pool	330	operations across turns	offline	evaluation	-	evaluate,cited,imported	0139 0140 0142
 program_replay	78	operations across turns	offline	evaluation	-	evaluate,tests,imported	0139 0140 0142
-public_chat	296	chat and API harness	tool	evaluation	-	chat,evaluate,tests,cited,imported	0080 0083 0151 0190
+public_chat	296	chat and API harness	tool	evaluation	-	evaluate,tests,cited,imported	0080 0083 0151 0190
 public_reach	68	chat and API harness	tool	evaluation	-	tests,cited	0080 0083 0151 0190
 qagen	151	early tiny models	early	training	-	imported	v0.1-v0.9
 qualifier_checks	172	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
@@ -343,20 +341,16 @@ qualifier_lengths	73	who said it and whose it is	study	evaluation	-	tests,cited,
 qualifier_order	58	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
 qualifier_reader	130	who said it and whose it is	rejected	component	-	tests,cited,imported	0033-0079 0093
 qualifier_trial	223	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
-quantity_cached	51	word-problem readers	study	evaluation	-	imported	0085 0089 0219
-quantity_chat	214	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
-quantity_cost	153	word-problem readers	study	evaluation	-	cited	0085 0089 0219
-quantity_examples	165	word-problem readers	study	training	-	chat,evaluate,tests,imported	0085 0089 0219
-quantity_followup	69	word-problem readers	study	evaluation	-	cited	0085 0089 0219
-quantity_links	184	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
-quantity_literals	78	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
+quantity_chat	141	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
+quantity_examples	165	word-problem readers	offline	training	-	evaluate,tests,imported	0085 0089 0219 0234
+quantity_links	184	word-problem readers	offline	component	-	evaluate,cited,imported	0085 0089 0219 0234
+quantity_literals	78	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219 0234
 quantity_memory	472	rates, plans and undo	live	component	plain	chat,evaluate,tests,imported	v0.27 v0.28
-quantity_native	156	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
-quantity_parity	81	word-problem readers	study	evaluation	-	chat,evaluate,imported	0085 0089 0219
+quantity_native	156	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
+quantity_parity	81	word-problem readers	offline	evaluation	-	evaluate,imported	0085 0089 0219 0234
 quantity_positions	205	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
-quantity_reader	153	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
+quantity_reader	153	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
 quantity_target	122	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
-quantity_trial	117	word-problem readers	study	evaluation	-	cited,imported	0085 0089 0219
 quantity_vocabulary	106	who said it and whose it is	study	evaluation	-	tests,cited	0033-0079 0093
 quantize	131	early tiny models	early	component	-	-	v0.1-v0.9
 query_capture	51	shares, plans and people	offline	evaluation	-	evaluate,cited,imported	0143-0152 0217
@@ -453,7 +447,6 @@ scope_checks	86	who said it and whose it is	study	evaluation	-	tests,imported	00
 scope_examples	143	who said it and whose it is	study	training	-	tests,cited,imported	0033-0079 0093
 scope_reader	163	who said it and whose it is	live	component	option	chat,evaluate,tests,cited,imported	0033-0079 0093
 scope_trial	187	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
-score_quantity_dialogues	112	word-problem readers	study	evaluation	-	tests,imported	0085 0089 0219
 separate_controls	90	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
 separate_history	202	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 separate_trial	172	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
@@ -514,7 +507,7 @@ train_participants	153	who said it and whose it is	study	training	-	tests,cited,
 train_people	185	who said it and whose it is	study	training	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 train_pgen	285	early tiny models	early	training	-	-	v0.1-v0.9
 train_qualifiers	85	who said it and whose it is	study	training	-	tests,cited,imported	0033-0079 0093
-train_quantity_reader	161	word-problem readers	study	training	-	chat,evaluate,cited,imported	0085 0089 0219
+train_quantity_reader	161	word-problem readers	offline	training	-	evaluate,cited,imported	0085 0089 0219 0234
 train_quantity_target	199	who said it and whose it is	study	training	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 train_rate_grammar	152	rates, plans and undo	study	training	-	tests,cited,imported	v0.27 v0.28
 train_reference	86	finding an earlier statement	study	training	-	cited	0029
@@ -582,8 +575,8 @@ whole_chat_cases	181	chat and API harness	tool	evaluation	-	evaluate,tests,cited
 withdraw_assist	114	rates, plans and undo	rejected	component	-	tests,cited,imported	v0.27 v0.28
 withdrawal_check	79	rates, plans and undo	study	evaluation	-	tests,cited	v0.27 v0.28
 word_blind	260	operation and transfer readers	offline	evaluation	-	evaluate,cited,imported	0085-0091 0219
-word_problem_coverage	140	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219
-word_problem_pairs	85	word-problem readers	live	component	plain	chat,evaluate,tests,imported	0085 0089 0219
+word_problem_coverage	140	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219 0234
+word_problem_pairs	85	word-problem readers	live	component	plain	chat,evaluate,tests,imported	0085 0089 0219 0234
 write_batch	248	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179
 write_check	53	who said it and whose it is	rejected	component	-	chat,evaluate,tests,imported	0033-0079 0093
 write_module_shadow	174	test and release timing	tool	evaluation	-	tests,cited,imported	0156-0179

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT/"experiments/rust_executor/target/release"/("ordinary.exe" if sys.platform == "win32" else "ordinary")
 RECORD = ROOT/"experiments/session_gate.json"
 SETS = ("totals_blind", "claims_blind", "forms_blind", "elimination_blind", "roles_blind", "omitted_blind",
-        "elimination_traps", "recall_traps", "unread_traps", "kind_traps")
+        "elimination_traps", "recall_traps", "unread_traps", "kind_traps", "story_traps")
 SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
            "natural_f", "natural_g")
 # Two people receive something and a third only looks on (ADR 0226).
@@ -27,6 +27,8 @@ OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
 RATES = ("rates_a", "rates_b", "rates_c")
 # Mixed lists and what belongs (ADR 0231).
 COUNTING = tuple(f"counting_{x}" for x in "abcdef")
+# Whole word problems by two authors, and corrections by a third (ADR 0234).
+STORIES = ("story_blind",)
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)", re.I)
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)", re.I)
 
@@ -40,7 +42,7 @@ def score(exe):
     for name in SCALING:
         rows = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         asked += [(f"{name}/{r['kind']}/{i}", [r["question"]], [r]) for i, r in enumerate(rows)]
-    for name in (*RATES, *COUNTING):
+    for name in (*RATES, *COUNTING, *STORIES):
         data = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         for group, rows in data.items():
             asked += [(f"{name}/{group}/{i}", [" ".join(t.split()) for t in r["turns"]], r["want"]) for i, r in enumerate(rows)]
@@ -67,7 +69,7 @@ def score(exe):
                 if reply["kind"] == "answer":
                     same = law and (law["output"], law["changes"]) == (want["output"], want["changes"])
                     verdict = "right" if same else "wrong"
-            elif key.startswith("rates_"):
+            elif key.startswith(("rates_", *STORIES)):
                 if reply["kind"] == "answer":
                     found = STATED.search(reply["text"])
                     same = found and want != "ASK" and sum(map(Fraction, found[1].split())) == Fraction(want)
@@ -87,7 +89,7 @@ def main():
     a = p.parse_args()
     subprocess.run([sys.executable, ROOT/"scripts/export_laws.py", "--check"], check=True)
     got = score(a.exe)
-    for name in (*SETS, *SCALING, *RATES, *COUNTING, *OBSERVERS):
+    for name in (*SETS, *SCALING, *RATES, *COUNTING, *STORIES, *OBSERVERS):
         mine = [v for k, v in got.items() if k.startswith(name)]
         print(f"{name:20}" + "  ".join(f"{v} {mine.count(v):3}" for v in ("right", "wrong", "none")))
     if a.record:

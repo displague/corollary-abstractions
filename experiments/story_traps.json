@@ -1,0 +1,490 @@
+{
+ "unsupported": [
+  [
+   "steel pins",
+   [
+    "I placed 7 brass pins in each of 12 boxes. How many steel pins?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "brass pins",
+   [
+    "I placed 7 pins in each of 12 boxes. How many brass pins?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "blue boxes",
+   [
+    "I put 2 clips in each of my 5 boxes. How many clips are in my blue boxes?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "you pack",
+   [
+    "I packed 9 trays with 6 tarts on each tray. How many tarts did you pack?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "labels",
+   [
+    "I packed 9 trays with 6 tarts on each tray. How many labels did I pack?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "eat",
+   [
+    "I packed 9 trays with 6 tarts on each tray. How many tarts did I eat?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "remember",
+   [
+    "I packed 9 trays with 6 tarts on each tray.",
+    "Can you remember that?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "without",
+   [
+    "I packed 9 trays without 6 tarts on each tray. How many tarts did I pack?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "did not put",
+   [
+    "I did not put 2 clips in each of my 5 boxes. How many clips are in my boxes?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "lay",
+   [
+    "I put 6 eggs in each of 9 baskets. How many eggs did I lay?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "each shelf",
+   [
+    "I packed 9 trays with 6 tarts on each shelf. How many tarts did I pack?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "each 3 trays",
+   [
+    "I packed 9 trays with 6 tarts on each 3 trays. How many tarts did I pack?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "shared",
+   [
+    "Three students each read four shared books. How many different books did they read?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "I carry",
+   [
+    "Three vans each carry four boxes. How many boxes did I carry?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "pack cups",
+   [
+    "I bought 5 paper cups and 9 metal cups.",
+    "How many cups did I pack?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "cups echo",
+   [
+    "I bought 5 paper cups and 9 metal cups?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "trade echo",
+   [
+    "Trade three crates for twelve cups?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "use up",
+   [
+    "There are 9 lemons on the shelf and 4 lemons in the fridge.",
+    "How many did we use up?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "fell",
+   [
+    "There are 9 lemons on the shelf and 4 lemons in the fridge.",
+    "How many lemons fell off the shelf?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "under",
+   [
+    "There are 9 lemons on the shelf and 4 lemons in the fridge.",
+    "How many lemons under the shelf?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "the tin",
+   [
+    "The red tin holds 9 lemons, the blue tin 4.",
+    "How many are in the tin?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "two reports",
+   [
+    "There are 4 lemons in the bowl. There are 6 lemons in the bowl.",
+    "How many lemons are there in total?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "bags of clips",
+   [
+    "I put 2 bags of clips in each of my 5 boxes. How many clips are in my boxes?"
+   ],
+   [
+    "ASK"
+   ],
+   "x"
+  ]
+ ],
+ "plain": [
+  [
+   "vans",
+   [
+    "Three vans each carry four boxes. How many vans are there?"
+   ],
+   [
+    3
+   ],
+   "x"
+  ],
+  [
+   "per box",
+   [
+    "Each of 3 boxes has 4 apples. How many apples per box?"
+   ],
+   [
+    4
+   ],
+   "x"
+  ],
+  [
+   "the box",
+   [
+    "The box contains 5 lemons. The bag holds 8 lemons.",
+    "How many lemons are in the box?"
+   ],
+   [
+    null,
+    5
+   ],
+   "x"
+  ],
+  [
+   "cupboard",
+   [
+    "There are 6 lemons in the drawer and 8 in the cupboard. How many lemons are in the cupboard?"
+   ],
+   [
+    8
+   ],
+   "x"
+  ],
+  [
+   "pins",
+   [
+    "5 pins and 8 clips in the box.",
+    "How many pins are in the box?"
+   ],
+   [
+    null,
+    5
+   ],
+   "x"
+  ],
+  [
+   "mia bo",
+   [
+    "Mia has 9 lemons, 4 more than Bo.",
+    "How many lemons does Bo have?"
+   ],
+   [
+    null,
+    5
+   ],
+   "x"
+  ],
+  [
+   "mia days",
+   [
+    "Mia had 9 lemons on Monday and 4 on Friday.",
+    "How many lemons did Mia have in total?"
+   ],
+   [
+    null,
+    13
+   ],
+   "x"
+  ],
+  [
+   "were there",
+   [
+    "Each of 3 boxes has 4 apples. How many apples were there?"
+   ],
+   [
+    12
+   ],
+   "x"
+  ],
+  [
+   "heard",
+   [
+    "I heard that each of 3 boxes has 4 books. How many books?"
+   ],
+   [
+    12
+   ],
+   "x"
+  ],
+  [
+   "people",
+   [
+    "There are 9 women and 4 teachers in the room.",
+    "How many people in total?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "berries",
+   [
+    "Each of 3 boxes has 4 apples and 6 berries. How many apples?"
+   ],
+   [
+    12
+   ],
+   "x"
+  ],
+  [
+   "spare",
+   [
+    "I ordered 12 lemons plus 2 spare.",
+    "How many lemons did I order?"
+   ],
+   [
+    null,
+    14
+   ],
+   "x"
+  ],
+  [
+   "we buy",
+   [
+    "I bought 5 paper cups and 9 metal cups.",
+    "How many cups did we buy?"
+   ],
+   [
+    null,
+    14
+   ],
+   "x"
+  ],
+  [
+   "ate",
+   [
+    "There are 4 lemons in the bowl. There are 9 lemons in the fridge.",
+    "I ate 2 lemons.",
+    "How many lemons are there in total?"
+   ],
+   [
+    null,
+    null,
+    11
+   ],
+   "x"
+  ],
+  [
+   "more than",
+   [
+    "There are 9 lemons on the shelf and 4 lemons in the fridge.",
+    "How many more lemons are on the shelf than in the fridge?"
+   ],
+   [
+    null,
+    5
+   ],
+   "x"
+  ],
+  [
+   "eli",
+   [
+    "Dana says there are 10 seats open. Eli says there are 6 seats open.",
+    "How many open seats did Eli report?"
+   ],
+   [
+    null,
+    6
+   ],
+   "x"
+  ],
+  [
+   "instead",
+   [
+    "I placed 7 badges in each of 4 bags.",
+    "I placed 5 badges in each of 4 bags instead. How many badges?"
+   ],
+   [
+    null,
+    20
+   ],
+   "x"
+  ],
+  [
+   "extras",
+   [
+    "I packed 9 trays with 6 tarts on each tray and 2 extras. How many tarts?"
+   ],
+   [
+    56
+   ],
+   "x"
+  ],
+  [
+   "add seven",
+   [
+    "There are 4 lemons in the bowl.",
+    "I added 7 lemons to the bowl.",
+    "How many lemons are in the bowl?"
+   ],
+   [
+    null,
+    null,
+    11
+   ],
+   "x"
+  ],
+  [
+   "sold",
+   [
+    "I have 9 lemons in the bowl. I sold 4 at the market.",
+    "How many lemons are in the bowl?"
+   ],
+   [
+    null,
+    "ASK"
+   ],
+   "x"
+  ],
+  [
+   "altogether",
+   [
+    "Three vans carry four boxes altogether. How many boxes?"
+   ],
+   [
+    4
+   ],
+   "x"
+  ]
+ ]
+}

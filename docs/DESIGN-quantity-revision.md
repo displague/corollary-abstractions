@@ -157,7 +157,8 @@ and the final state to match. Final state alone allows recovery.
 
 ## Reproduce the readers
 
-Use PyTorch and PyArrow with the pinned GSM8K training archive. The
+The two `--check` scripts below were removed after v0.30.0; check out that
+version to run them. Use PyTorch and PyArrow with the pinned GSM8K training archive. The
 training commands create new checkpoints and refuse to overwrite them.
 Skip training when the evaluated files are installed. Retraining on
 different hardware can change hashes. The checks include the exact

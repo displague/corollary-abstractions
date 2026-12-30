@@ -85,26 +85,16 @@ class WholeChatTests(unittest.TestCase):
         size = dict(b, bytes=b["bytes"] + 1)
         self.assertFalse(trial.compare(a, size)["accepted"])
 
-    def test_reset_keeps_only_loaded_weights_and_each_chat_owns_its_selection(self):
+    def test_each_chat_keeps_its_own_selection_after_a_reset(self):
         with patch.object(profiles, "selected", return_value="reuse"):
             chat = Chat()
         with patch.object(profiles, "selected", return_value="standard"):
             other = Chat()
             chat.reply("Call me Mia.")
-            old = chat.problems
-            old.models, old.links, old.status = [object()], [object()], "loaded"
-            old.share, old.problem, old.source, old.output = (12, "cookies"), object(), "cookies", "eggs"
             chat.reply("reset")
             self.assertTrue(trial.cleared(chat))
-            self.assertIsNot(chat.problems, old)
-            self.assertIs(chat.problems.models, old.models)
-            self.assertIs(chat.problems.links, old.links)
-            self.assertIsNone(other.problems.models)
             self.assertEqual(chat.profile, "reuse")
             self.assertEqual(other.profile, "standard")
-            chat.problems.status = "unavailable"
-            chat.reply("reset")
-            self.assertIsNone(chat.problems.models)
         with self.assertRaises(ValueError):
             Chat(profile="unregistered")
 

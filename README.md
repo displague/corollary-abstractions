@@ -100,9 +100,8 @@ Try the runner example offline without a download.
 Say “I can run 20 miles per day.” Then ask
 how far you could travel in three days. The answer depends on
 maintaining that pace. Use `reset` before trying a different case.
-Plain chat keeps successfully loaded word-problem weights ready
-across `reset` and clears the conversation. A new process reloads
-the files. See the [whole-chat comparison and rollback](docs/adr/0083-whole-chat.md).
+`reset` clears the conversation. See the
+[whole-chat comparison](docs/adr/0083-whole-chat.md).
 
 For an exact calculation, enter `(12-5)*3`, then ask `Why?`.
 Try `True and not (False or False)` in the same session. These
@@ -110,11 +109,12 @@ bounded expressions work offline. The [optional Rust build](experiments/rust_exe
 uses the same syntax. [Object counting and transfer experiments](docs/adr/0087-expressions-and-transfer.md)
 still miss ordinary follow-ups and remain outside default chat.
 
-With the published quantity checkpoints, an [optional native reader](experiments/rust_executor/README.md#frozen-quantity-readers)
-also speeds up word problems. In two warm local runs it preserved
-every public answer and cut median reply time from about 8 ms
-to 0.62 ms. The [comparison](docs/adr/0089-native-quantity.md)
-counts unanswered questions too.
+Try a word problem, then change it: "I have 3 boxes with 12 eggs each. How many
+eggs do I have?", then "Actually it was 5 boxes". The same Rust session answers
+in chat and both APIs. It [works out every calculation the words
+allow](docs/adr/0234-several-readings-one-answer.md) and compares the answers.
+It was right on 709 of 1,217 public problems and wrong on 29, but it can still
+answer a question the story does not settle.
 
 **What runs together?** The [reader guide](docs/READER-STATUS.md)
 shows which components run here, which can use Rust, and which
@@ -223,31 +223,12 @@ root with a local model loaded in Unsloth, LM Studio or Ollama, tried in that or
 python chat.py --local --compare
 ```
 
-You can chat, ask a question, then follow up in the same session.
-Try asking how much of an ingredient goes into someone's share.
+You can chat, ask a question, then follow up in the same session. Open
+conversation uses a separate language model, and its replies are marked
+**Local**. It can lose track of earlier details. It no longer reads word
+problems or imagines a share of a batch: the Rust session does all arithmetic.
 
-> I'm baking 64 cookies. It calls for 3 eggs for every dozen cookies. How many eggs do I need?
->
-> Do you like cookies?
->
-> Assume you do.
->
-> How many cookies would you like from the batch?
->
-> Assume you want 12 cookies.
->
-> How many eggs will be needed for your cookies?
-
-The batch needs **16 eggs**. The imagined share needs **3 eggs**.
-Ask “Why?” to see the calculation. A choice can vary between runs.
-`--compare` shows when the [tiny readers](docs/DESIGN-quantity-revision.md)
-agree or a local interpretation supplied the calculation. Leave it off
-for a quieter chat. Open conversation uses a separate language model.
-It can lose track of earlier details.
-
-`--local` can send text, recent exchanges, session facts and the working
-example to that local model. **Local** marks generated prose and **Local reading**
-marks a local interpretation used for arithmetic. Both can be wrong.
+`--local` can send text, recent exchanges and session facts to that local model.
 Type `local off` or start with `python chat.py` for offline use.
 
 **Use your own rates offline.** With the [source reader weights](docs/DESIGN-source-rates.md)

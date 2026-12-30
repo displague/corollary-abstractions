@@ -11,6 +11,7 @@ A reply is right if its stated answer equals the key. A refusal is "none".
 """
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -49,7 +50,30 @@ def fetch():
             path.write_bytes(raw)
 
 
+def asdiv():
+    """One-step story problems, from the files `fetch_sources.py` pins. Opened on 2026-12-30."""
+    import csv
+    pins = {f["id"]: f["sha256"] for f in json.loads((ROOT/"data_sources/manifest.json").read_text(encoding="utf-8"))["sources"]
+            if f["id"].startswith("roles-asdiv-a-")}
+    out = []
+    for part in ("train", "dev"):
+        path = ROOT/f"data_sources/archives/role-source/cv_asdiv-a/{part}.csv"
+        if not path.exists():
+            raise SystemExit(f"Fetch roles-asdiv-a-{part} with scripts/fetch_sources.py")
+        if sha256(path.read_bytes()).hexdigest() != pins[f"roles-asdiv-a-{part}"]:
+            raise SystemExit(f"ASDiv-A {part} changed")
+        with open(path, encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                numbers, plain = row["Numbers"].split(), lambda n: n.removesuffix(".0")
+                q = re.sub(r"\bnumber(\d)\b", lambda m: plain(numbers[int(m[1])]), row["Question"])
+                # The file rounds a third to 0.333.
+                out.append((re.sub(r" (?=[.,?!;:'])", "", q), public.parse(plain(row["Answer"])).limit_denominator(100)))
+    return out
+
+
 def cases(task):
+    if task == "ASDiv-A":
+        return asdiv()
     if task != "AIME":
         return public.cases(task)
     out = []
@@ -67,7 +91,7 @@ def cases(task):
     return out
 
 
-TASKS = ("AIME", *public.PINS)
+TASKS = ("AIME", "ASDiv-A", *public.PINS)
 
 
 def stated(text):
@@ -87,11 +111,19 @@ def session(rows, exe=EXE):
     # The session refuses a message over 600 characters.
     long = [i for i, q in enumerate(flat) if len(q) > 600]
     flat = ["?" if i in long else q for i, q in enumerate(flat)]
-    done = subprocess.run([str(exe)], input="".join(f"reset\n{q}\n" for q in flat),
-                          capture_output=True, encoding="utf-8", cwd=ROOT)
-    lines = [json.loads(x) for x in done.stdout.splitlines()][1::2]
-    if len(lines) != len(rows):
-        raise SystemExit("The session stopped early: " + done.stderr[-300:])
+
+    def run(part):
+        done = subprocess.run([str(exe)], input="".join(f"reset\n{q}\n" for q in part),
+                              capture_output=True, encoding="utf-8", cwd=ROOT)
+        got = [json.loads(x) for x in done.stdout.splitlines()][1::2]
+        if len(got) != len(part):
+            raise SystemExit("The session stopped early: " + done.stderr[-300:])
+        return got
+
+    # Every question starts from a reset, so four sessions can share them.
+    size = max(1, -(-len(flat) // 4))
+    with ThreadPoolExecutor(4) as pool:
+        lines = [x for part in pool.map(run, [flat[i:i+size] for i in range(0, len(flat), size)]) for x in part]
     return [x["text"] if x["kind"] == "answer" and i not in long else None
             for i, x in enumerate(lines)]
 
@@ -101,11 +133,8 @@ def chat(rows):
     from dialogue import Chat
     from scripts import ordinary_native
     native, other = ordinary_native.Session("cli"), Chat()
-    # Without its networks the fallback stays silent and looks free of errors.
-    readers = other.weights.parent/"quantity-identity"
-    needed = [other.weights, *(readers/f"{kind}-{seed}.pt" for kind in ("mixed", "links") for seed in (11, 23, 47))]
-    if missing := [p.name for p in needed if not p.is_file()]:
-        raise SystemExit(f"Plain chat needs {', '.join(missing)} under {other.weights.parent}")
+    if not other.weights.is_file():
+        raise SystemExit(f"Plain chat needs {other.weights}")
     out = []
     for q, _ in rows:
         for text in ("reset", " ".join(q.split())):
@@ -181,6 +210,8 @@ def main():
         print(f"{who:15}{task:26}{row}  {seconds:.1f}s", flush=True)
         kept.setdefault(who, {})[task] = row | ({"new_tokens": a.cap} if a.qwen else {})
     if a.record:
+        # Another run may have finished meanwhile.
+        kept = (json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}) | {who: kept[who]}
         RECORD.write_text(json.dumps(kept, indent=1)+"\n", encoding="utf-8", newline="\n")
 
 

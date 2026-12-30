@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 SOURCES = set("""
 expression_engine expression_parity formal_expression operation_program
 chat_identity chat_library chat_profiles claim_reader claims concept_reader concepts dialogue
-entity_state external_rates lesson_reader local_dialogue local_imagination local_quantities
+entity_state external_rates lesson_reader local_dialogue
 natural_chat natural_language natural_model natural_rules object_reader object_roles object_veto
 owned owner_reader participant_lexicon participant_native participant_reader public_chat quantity_chat quantity_links
 quantity_literals quantity_memory quantity_native quantity_reader rate_scenario reader_registry reference_chat

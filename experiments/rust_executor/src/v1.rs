@@ -140,5 +140,5 @@ pub mod session {
 
 /// Ordinary prompt selection and OpenAI-compatible response extension.
 pub mod adapters {
-    pub use crate::adapters::{Client, Delivery, Opening, Prompt};
+    pub use crate::adapters::{Client, Delivery, Prompt};
 }

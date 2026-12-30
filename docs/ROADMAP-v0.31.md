@@ -21,16 +21,21 @@ of 1,250 public language questions. Chat got 17 and the APIs none.
   Next: answer more of the lists it now leaves alone.
 - **"17 flowers": fixed.** Tulips count, and a total names what it left out
   ([0230](adr/0230-a-judge-of-kinds.md)).
-- **SVAMP is no longer a fair test for us.** It was read during development
-  of the counting reader. Choose a new public word-problem test, unopened,
-  before the next claim about word problems.
-- **The reader's file must ship.** `counting-reader-v1.bin` (23 MB) is not in
-  git. Attach it to the next release and add it to the data manifest.
+- **Word problems: shipped.** A trained reader judges the amounts, Rust works
+  out every calculation they allow and compares the answers
+  ([0234](adr/0234-several-readings-one-answer.md)). On ASDiv-A, unopened until
+  then, 716 of 1,217 right and 29 wrong; the Python networks got 97 and 130.
+  Two new authors gave 88 of 200, short of the 50% registered.
+- **ASDiv-A and SVAMP are both opened now.** They show regressions. The next
+  claim needs a new set.
+- **Two reader files must ship.** `counting-reader-v1.bin` (23 MB) and
+  `story-reader-v1.bin` (70 MB) are not in git. Attach both to the next
+  release and add them to the data manifest.
+- **Next: questions the story does not answer.** The session now gives 57
+  wrong answers in the gate, most of them to such questions. Train on stories
+  whose question was changed, not on more rules.
 
-SVAMP comes next, because that reader is wrong more than
-twice as often as it is right.
-
-Then seven families, 59 files, that still run only in Python
+Then six families that still run only in Python
 behind plain chat. In this order:
 
 1. **Scaling, finish.** Rust refuses "no wait, make that triple", follow-up
@@ -43,9 +48,8 @@ behind plain chat. In this order:
    got 12 right and 19 wrong. Before removing the nine Python files: read a
    bare "Go back" and "a 300 page book", then compare on a new set.
 3. **Who said it, taught names, finding an earlier statement.** 26 files.
-4. **Word-problem readers.** Eight files, 7 right and 24 wrong on 1,000
-   public problems. Remove them rather than port them, if the maintainer
-   agrees.
+4. **Word-problem readers: removed from chat**, because our own reader beats
+   them on every set. What is left serves older studies.
 5. **The chat shell and references.** Eight files, last.
 
 Each step registers a prediction, scores the *running* Python first, and
@@ -92,10 +96,9 @@ grammars written by hand, which is a drift from "a small learned reader".
   ([0228](adr/0228-more-treebanks.md)).
 - **First learned reader: installed** for amounts and lists
   ([0231](adr/0231-a-learned-reader-of-amounts.md)).
-- **Next learned step:** choose the operation and its amounts from the
-  person's sentence, trained on independently written examples and never on
-  benchmark answers. The session gate judges it. It must beat
-  the hand-written readers on a new author.
+- **Second learned reader: installed.** It chooses the operation and its
+  amounts ([0234](adr/0234-several-readings-one-answer.md)). The older readers
+  still go first: where both answered, they were right 39 times of 39.
 - Memory that survives between chats, with who said it and where, is still
   not started. Item 2 is its first piece.
 

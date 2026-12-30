@@ -7,7 +7,7 @@ It sometimes treats a share as a change to the recipe itself.
 ## What was already known
 
 The [eight-turn example](owner_replay/observer_retention.py) was
-already open. The [unit tests](../tests/test_quantity_chat.py)
+already open. The unit tests (in v0.30.0, `tests/test_quantity_chat.py`)
 provide mocked readings for the local conversation path. This
 [diagnostic](portion_loss.py) sends user turns to ordinary Chat
 with no injected reader, fitted changes, local model or network.

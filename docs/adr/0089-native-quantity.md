@@ -107,6 +107,8 @@ the other edits or guarantee that the two changes were correct.
 
 ### Reproduce
 
+> Closed by [0234](0234-several-readings-one-answer.md). To run these commands, check out v0.30.0.
+
 Use the [build and activation instructions](../../experiments/rust_executor/README.md#frozen-quantity-readers)
 and the existing public inputs. Run
 `python experiments/quantity_cost.py --out experiments/rust_executor/target/repeat.json`

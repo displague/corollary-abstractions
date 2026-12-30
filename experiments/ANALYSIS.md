@@ -8588,3 +8588,22 @@ exactly the session's result.
 installed after v0.30.0, gave the counting gain above. On two new authors it
 got 43 of 75 numbers right and 1 of 44 answers wrong. SVAMP was read during
 its development, so SVAMP is not a fair test of it.
+
+### Word problems in the session, December 30, 2026
+
+[Several readings, compared by their answers](../docs/adr/0234-several-readings-one-answer.md).
+Right / wrong. The first two rows are the frozen reader on sets nobody had
+opened. Ordinary chat and both APIs run the same session.
+
+| Task | Session | Python networks, now removed |
+| --- | ---: | ---: |
+| Two new authors, 200 answerable of 240 | 88 / 10 | 1 / 22 |
+| ASDiv-A, 1,217 | 716 / 29 | 97 / 130 |
+| ASDiv-A, final build | 709 / 29 | |
+| SVAMP, 1,000, final build | 211 / 64 | 23 / 81 |
+| AIME, 60, final build | 0 / 1 | 0 / 3 |
+
+Missed: 50% right was registered for the new authors, and corrections worked
+in 1 of 17 (10 of 17 after a repair made with the answers in view). v0.29's
+research setup got 155 / 368 on SVAMP, but no chat or API ever used it. Qwen,
+a baseline only, got 341 / 482.

@@ -1,0 +1,2328 @@
+{
+ "one": [
+  {
+   "turns": [
+    "our hive log says the north box gave 34 jars and the south box gave 27. how many jars altogether? the south one only has 8 frames."
+   ],
+   "want": [
+    "61"
+   ]
+  },
+  {
+   "turns": [
+    "How many more jars did the north hive give than the south one? North was 34, south was 27, and we've kept bees for 6 years now."
+   ],
+   "want": [
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "after 3 firings i had 250 glaze test tiles fired and 38 cracked, how many came out ok"
+   ],
+   "want": [
+    "212"
+   ]
+  },
+  {
+   "turns": [
+    "Quick one: the ferry left with 182 foot passengers, picked up 47 more at the island stop. The crossing took 35 minutes. How many people were aboard after that?"
+   ],
+   "want": [
+    "229"
+   ]
+  },
+  {
+   "turns": [
+    "my climbing log (session 23): last month my best was 14 metres, today i got to 21. how much higher is that?"
+   ],
+   "want": [
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "How much change should I get if I hand over £50 for a £32 bag of potting compost? It weighs 40 litres."
+   ],
+   "want": [
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "theres 96 seats in the village hall and weve sold 71 tickets for the panto. the show is at 7. seats still free?"
+   ],
+   "want": [
+    "25"
+   ]
+  },
+  {
+   "turns": [
+    "Grandad, who is 77, has a model railway. It had 58 wagons before his birthday and has 73 now. How many did he get?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "I paid £18 for a 100g skein of merino and £11 for 4mm needles, whats the damage all together"
+   ],
+   "want": [
+    "29"
+   ]
+  },
+  {
+   "turns": [
+    "The rescue shelter took in 23 dogs in spring and 31 in autumn, plus 40 cats over the year. How many dogs came in across those two seasons?"
+   ],
+   "want": [
+    "54"
+   ]
+  },
+  {
+   "turns": [
+    "after giving 16 seedlings to Priya i've got 29 left in 3 trays. how many did i start with?"
+   ],
+   "want": [
+    "45"
+   ]
+  },
+  {
+   "turns": [
+    "Our choir meets at 8 and needs 64 song folders. We already own 45. How many more do we have to order?"
+   ],
+   "want": [
+    "19"
+   ]
+  },
+  {
+   "turns": [
+    "hey so the aquarium had 120 neon tetras this morning, a customer bought 35, and the tank holds 200 litres. whats the fish count now"
+   ],
+   "want": [
+    "85"
+   ]
+  },
+  {
+   "turns": [
+    "What did the kayak cost before the discount? I paid $415 and they knocked $60 off."
+   ],
+   "want": [
+    "475"
+   ]
+  },
+  {
+   "turns": [
+    "Marlon's quilt took 5 weeks and has 144 squares and Ines's has 108. by how many squares is Marlon's bigger"
+   ],
+   "want": [
+    "36"
+   ]
+  },
+  {
+   "turns": [
+    "I ran 9 km on the towpath yesterday and 12 km today, at 6 in the morning both times. Total distance?"
+   ],
+   "want": [
+    "21"
+   ]
+  },
+  {
+   "turns": [
+    "The library sale table started with 310 paperbacks and ended the day with 84. How many went?"
+   ],
+   "want": [
+    "226"
+   ]
+  },
+  {
+   "turns": [
+    "can u add up my stall takings: £146 saturday, £93 sunday"
+   ],
+   "want": [
+    "239"
+   ]
+  },
+  {
+   "turns": [
+    "Tariq is 34 and his sourdough starter weighed 180g before feeding, 420g after. How much flour and water went in, by weight?"
+   ],
+   "want": [
+    "240"
+   ]
+  },
+  {
+   "turns": [
+    "rink booked for 90 minutes. there were 27 skaters at practice then 8 had to leave early. how many stayed til the end?"
+   ],
+   "want": [
+    "19"
+   ]
+  },
+  {
+   "turns": [
+    "Our telescope club had 52 members and 17 joined after the eclipse night, which 90 people attended. Whats membership now?"
+   ],
+   "want": [
+    "69"
+   ]
+  },
+  {
+   "turns": [
+    "wool budget is £75 for my 2nd jumper. ive spent £48 so far. whats left"
+   ],
+   "want": [
+    "27"
+   ]
+  },
+  {
+   "turns": [
+    "The canoe hire was $30 and the life jacket was $8. I gave the man $100 and he's asking if I want a map for later. What did the hire and jacket come to?"
+   ],
+   "want": [
+    "38"
+   ]
+  },
+  {
+   "turns": [
+    "In 2 hours of litter picking, Bea filled 13 bags and Otto filled 19. how many bags between them"
+   ],
+   "want": [
+    "32"
+   ]
+  },
+  {
+   "turns": [
+    "Page count check — my zine draft was 44 pages, the printed one is 36. How many pages did I cut?"
+   ],
+   "want": [
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "I want to know the gap between the two marrows: mine is 62 cm, my neighbour's is 79 cm, and she's been growing them 15 years."
+   ],
+   "want": [
+    "17"
+   ]
+  },
+  {
+   "turns": [
+    "pottery kiln (holds 30 pots) was at 640 degrees and has climbed 215 since, where is it now"
+   ],
+   "want": [
+    "855"
+   ]
+  },
+  {
+   "turns": [
+    "Someone returned 6 of the 45 costumes we lent the school for their 3 night run; how many are still out?"
+   ],
+   "want": [
+    "39"
+   ]
+  },
+  {
+   "turns": [
+    "The fishing boat costs £220 to book and I've put down a £65 deposit. Remaining balance please."
+   ],
+   "want": [
+    "155"
+   ]
+  },
+  {
+   "turns": [
+    "Lena had some stickers, then bought 25 more and now has 93. How many did she have at first?"
+   ],
+   "want": [
+    "68"
+   ]
+  },
+  {
+   "turns": [
+    "each 340g honey jar sells for £7 and i sold 23 of them. takings?"
+   ],
+   "want": [
+    "161"
+   ]
+  },
+  {
+   "turns": [
+    "We've got 144 cupcakes to box up, 6 to a box. How many boxes is that?"
+   ],
+   "want": [
+    "24"
+   ]
+  },
+  {
+   "turns": [
+    "The theatre, built in 1928, has 14 rows with 18 seats in each. How many people fit?"
+   ],
+   "want": [
+    "252"
+   ]
+  },
+  {
+   "turns": [
+    "split a £96 campsite bill between 8 of us, we're there 3 nights. whats each persons share"
+   ],
+   "want": [
+    "12"
+   ]
+  },
+  {
+   "turns": [
+    "my 12 year old van does 38 miles per gallon and ive got 9 gallons in. how far can i get"
+   ],
+   "want": [
+    "342"
+   ]
+  },
+  {
+   "turns": [
+    "How many laps is each relay swimmer doing if 4 of them share 60 laps equally?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "A bag of bird seed lasts me 12 days and costs £9. I bought 5 bags, how many days am I covered for?"
+   ],
+   "want": [
+    "60"
+   ]
+  },
+  {
+   "turns": [
+    "seed trays cost £2 and hold 24 plugs. i filled 7 trays. plugs??"
+   ],
+   "want": [
+    "168"
+   ]
+  },
+  {
+   "turns": [
+    "Dmitri is twice as old as his nephew, who is 13. How old is Dmitri?"
+   ],
+   "want": [
+    "26"
+   ]
+  },
+  {
+   "turns": [
+    "The tailor charged me $84 for hemming trousers at $14 a pair. How many pairs did she do?"
+   ],
+   "want": [
+    "6"
+   ]
+  },
+  {
+   "turns": [
+    "Our band split the £375 gig fee evenly among 5 players after a 2 hour set. What did each get?"
+   ],
+   "want": [
+    "75"
+   ]
+  },
+  {
+   "turns": [
+    "a dog at the shelter eats 3 scoops a day, we have 17 dogs, how many scoops daily"
+   ],
+   "want": [
+    "51"
+   ]
+  },
+  {
+   "turns": [
+    "bought at £6 each: if 9 identical paving slabs weigh 225 kg, whats one weigh"
+   ],
+   "want": [
+    "25"
+   ]
+  },
+  {
+   "turns": [
+    "Over 5 evenings Jo made 48 candles; Sam made a third as many. How many did Sam make?"
+   ],
+   "want": [
+    "16"
+   ]
+  },
+  {
+   "turns": [
+    "I'm 41 btw. Cycling at a steady 16 km an hour for 4 hours, what distance will i cover"
+   ],
+   "want": [
+    "64"
+   ]
+  },
+  {
+   "turns": [
+    "I've got 2.5 metres of ribbon per wreath to cut and 30 wreaths to do, total ribbon needed?"
+   ],
+   "want": [
+    "75"
+   ]
+  },
+  {
+   "turns": [
+    "Ferry tickets are £6 each. A group paid £78. The boat holds 250. How many tickets did they buy?"
+   ],
+   "want": [
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "triple the recipe please: it calls for 220 grams of oats"
+   ],
+   "want": [
+    "660"
+   ]
+  },
+  {
+   "turns": [
+    "Rent is £55 a year. Half of our 86 allotment plots have sheds. How many plots is that?"
+   ],
+   "want": [
+    "43"
+   ]
+  },
+  {
+   "turns": [
+    "The print shop does posters at 45p each. What would 200 of them cost in pence?"
+   ],
+   "want": [
+    "9000"
+   ]
+  },
+  {
+   "turns": [
+    "how many groups of 5 can i make from 85 kids for orienteering"
+   ],
+   "want": [
+    "17"
+   ]
+  },
+  {
+   "turns": [
+    "Every bookshelf in the reading room holds 32 books and there are 11 shelves, with 3 armchairs nearby. Capacity of books?"
+   ],
+   "want": [
+    "352"
+   ]
+  },
+  {
+   "turns": [
+    "a dozen eggs per carton, 15 cartons from the hens this week. egg total"
+   ],
+   "want": [
+    "180"
+   ]
+  },
+  {
+   "turns": [
+    "Shared 132 conkers between 11 children, how many apiece? The oldest is 10."
+   ],
+   "want": [
+    "12"
+   ]
+  },
+  {
+   "turns": [
+    "Glass beads come in tubes of 150 at £3. I need 900 for the lampshade. Tubes to buy?"
+   ],
+   "want": [
+    "6"
+   ]
+  },
+  {
+   "turns": [
+    "Tickets for the panto are £9 adult. We sold 40 of them and the raffle made £112. what did we raise in total"
+   ],
+   "want": [
+    "472"
+   ]
+  },
+  {
+   "turns": [
+    "Tickets for the panto are £9 adult and £5 child. We sold 40 adult and 25 child. How much more came from adults than children?"
+   ],
+   "want": [
+    "235"
+   ]
+  },
+  {
+   "turns": [
+    "Panto tickets: £9 adult, £5 child. 40 adults and 25 kids came. Total at the door?"
+   ],
+   "want": [
+    "485"
+   ]
+  },
+  {
+   "turns": [
+    "bought 3 bags of clay at £14 each, paid with £60. how much change"
+   ],
+   "want": [
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "Nadia had 200 beads, used 8 on each of 17 bracelets. How many are left in the tin?"
+   ],
+   "want": [
+    "64"
+   ]
+  },
+  {
+   "turns": [
+    "After a £25 booking fee, the hall hire is split between 6 families. The total including that fee is £205, and I want each family's share of the hall hire itself without the fee."
+   ],
+   "want": [
+    "30"
+   ]
+  },
+  {
+   "turns": [
+    "how much does each of us pay? the boat is £180, bait is £24, and there are 4 of us going at 5am"
+   ],
+   "want": [
+    "51"
+   ]
+  },
+  {
+   "turns": [
+    "We picked 75 apples and 45 pears and want to bag them all together, 8 pieces of fruit per bag. How many bags?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "The climbing gym, open till 10, charges £12 a visit or £55 for a month. I went 7 times in March. How much would the monthly pass have saved me?"
+   ],
+   "want": [
+    "29"
+   ]
+  },
+  {
+   "turns": [
+    "I've got 500 flyers. Kofi delivers 135 and Mina delivers 160. How many still sitting in my hallway?"
+   ],
+   "want": [
+    "205"
+   ]
+  },
+  {
+   "turns": [
+    "A baker up since 4 makes 6 trays of 16 rolls, then the café takes 40. Rolls remaining?"
+   ],
+   "want": [
+    "56"
+   ]
+  },
+  {
+   "turns": [
+    "My knitting is 18 rows a night. I've done 90 rows and the scarf needs 234. How many more nights?"
+   ],
+   "want": [
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "train was 45 mins late lol. anyway i walked 3 km to the station, rode 62 km, then walked another 2 km. total distance travelled?"
+   ],
+   "want": [
+    "67"
+   ]
+  },
+  {
+   "turns": [
+    "Each of the 5 crew gets 14 oysters, and we had 100 in the sack. How many are left over?"
+   ],
+   "want": [
+    "30"
+   ]
+  },
+  {
+   "turns": [
+    "My cousin has 3 times as many vinyl records as me. I have 28 and my aunt has 15. How many do my cousin and my aunt have between them?"
+   ],
+   "want": [
+    "99"
+   ]
+  },
+  {
+   "turns": [
+    "My cousin has 3 times as many vinyl records as me. I have 28 and my aunt has 15. How many more does my cousin have than my aunt?"
+   ],
+   "want": [
+    "69"
+   ]
+  },
+  {
+   "turns": [
+    "A rehearsal room is £22 an hour. We booked 3 hours and split it 4 ways, how much each?"
+   ],
+   "want": [
+    "33/2"
+   ]
+  },
+  {
+   "turns": [
+    "The goat sanctuary (22 goats) had 34 bales, used 19, then had a delivery of 50. Bales now?"
+   ],
+   "want": [
+    "65"
+   ]
+  },
+  {
+   "turns": [
+    "whats the cost of 4 paint tubes at $6 each plus a $13 brush set"
+   ],
+   "want": [
+    "37"
+   ]
+  },
+  {
+   "turns": [
+    "I swim 40 lengths on Mondays and 56 on Fridays. Each length is 25 m. How far is that in metres over both days?"
+   ],
+   "want": [
+    "2400"
+   ]
+  },
+  {
+   "turns": [
+    "Robbie collected 90 shells and gave half to his sister, then found 12 more. How many has Robbie got now?"
+   ],
+   "want": [
+    "57"
+   ]
+  },
+  {
+   "turns": [
+    "12 players, each needs 2 pairs of socks at £4 a pair. whats the bill"
+   ],
+   "want": [
+    "96"
+   ]
+  },
+  {
+   "turns": [
+    "There are 9 tables at the quiz with 6 people at each, and 7 people had to stand. How many turned up?"
+   ],
+   "want": [
+    "61"
+   ]
+  },
+  {
+   "turns": [
+    "Only a quarter of the 120 bulbs I planted came up, and then the squirrels dug out 14 of those. How many tulips should I still see?"
+   ],
+   "want": [
+    "16"
+   ]
+  },
+  {
+   "turns": [
+    "Change from a £20 note if I buy 2 pasties at £3.50 each? They're out of the £2 ones."
+   ],
+   "want": [
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "The observatory shop had 66 star charts. It sold 5 a day for 9 days. How many remain?"
+   ],
+   "want": [
+    "21"
+   ]
+  },
+  {
+   "turns": [
+    "Our allotment harvest was 84 courgettes. We kept 12 and shared the rest among 6 neighbours. How many did each neighbour get?"
+   ],
+   "want": [
+    "12"
+   ]
+  },
+  {
+   "turns": [
+    "Our allotment harvest was 84 courgettes, shared equally among 6 neighbours, and then Mrs. Adeyemi, one of those neighbours, cooked 5 of hers. How many does she have left? She's 71 btw."
+   ],
+   "want": [
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "van hire for the 7 seater: £48 per day for 3 days plus £31 fuel. total?"
+   ],
+   "want": [
+    "175"
+   ]
+  },
+  {
+   "turns": [
+    "Before the storm there were 260 shingles on the shed roof. 37 blew off and i nailed back 29 of them. how many on the roof now"
+   ],
+   "want": [
+    "252"
+   ]
+  },
+  {
+   "turns": [
+    "A sewing class made 7 tote bags each and there are 8 students; 11 bags got donated. How many did they keep?"
+   ],
+   "want": [
+    "45"
+   ]
+  },
+  {
+   "turns": [
+    "I earn £11 per dog walk. After 13 walks I bought a £59 pair of boots. What's left of that money?"
+   ],
+   "want": [
+    "84"
+   ]
+  },
+  {
+   "turns": [
+    "Two boxes of chalk have 36 and 52 sticks. Share them out between 4 climbers: how many each?"
+   ],
+   "want": [
+    "22"
+   ]
+  },
+  {
+   "turns": [
+    "I sold 15 mugs at £8 and 6 bowls at £13 on market day, stall fee was £20. ignoring the fee, what did the pottery bring in"
+   ],
+   "want": [
+    "198"
+   ]
+  },
+  {
+   "turns": [
+    "The museum run is 135 miles. We drive it twice, once out and once home, plus a 12 mile detour. Total miles?"
+   ],
+   "want": [
+    "282"
+   ]
+  },
+  {
+   "turns": [
+    "Stall sales: 14 jams at £4 and 9 chutneys at £5, and the pitch cost £30. What's the profit?"
+   ],
+   "want": [
+    "71"
+   ]
+  },
+  {
+   "turns": [
+    "I gave £100 for 3 adult wristbands at £18 and 4 kid wristbands at £7. what change do i get"
+   ],
+   "want": [
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "5 of us are splitting dinner: 3 pizzas at £12 and a £9 salad. How much is each share? We waited 40 minutes for it."
+   ],
+   "want": [
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "The rowing club bought 6 oars for $95 apiece, got a $50 discount, and split what's left between 4 sponsors. What does each sponsor pay?"
+   ],
+   "want": [
+    "130"
+   ]
+  },
+  {
+   "turns": [
+    "We had 8 crates of 24 bottles, sold 150 bottles and broke 7. How many bottles are left?"
+   ],
+   "want": [
+    "35"
+   ]
+  },
+  {
+   "turns": [
+    "Ada reads 30 pages a night for 6 nights and then 45 pages on Sunday. The book has 320 pages. Pages to go?"
+   ],
+   "want": [
+    "95"
+   ]
+  },
+  {
+   "turns": [
+    "A choir of 42 is joined by 18 guests. They stand in 4 rows of equal size after 8 go off to run the tea urn. How many per row?"
+   ],
+   "want": [
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "My mum saves £35 a month for 8 months, dad chips in £60, and then they buy a £275 bench. How much is left in the pot?"
+   ],
+   "want": [
+    "65"
+   ]
+  },
+  {
+   "turns": [
+    "Each of 7 volunteers planted 16 saplings on Saturday and 9 saplings on Sunday. Deer got 23. How many saplings survived?"
+   ],
+   "want": [
+    "152"
+   ]
+  },
+  {
+   "turns": [
+    "yarn shop: 5 balls at £6 each, 2 pattern books at £8 each, i paid with £50. change?"
+   ],
+   "want": [
+    "4"
+   ]
+  },
+  {
+   "turns": [
+    "I bought a few packets of seeds at £2 each. What did I spend?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "how much will the ferry cost for all 6 of us"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "We had 45 candles and sold some at the fair. How many are left?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Which do you reckon is nicer for a beginner, a 12 string or a 6 string guitar?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "just finished glazing 18 mugs and i'm knackered, thought you'd like to know"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Priya and Jo have 30 marbles and Jo has 4 more. Or is it 4 times more, i forget which way they told me. how many does Jo have?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "My van gets 40 miles to the gallon. How much fuel will I need to reach the coast?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Is £250 too much to pay for a second hand kiln?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "The beekeeping course is on the 14th and costs £60."
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "We picked a few baskets of 20 plums each. how many plums is that"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Tom is 5 years older than his sister. How old is Tom?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Entry is £8 and kids go half price, but I can't tell if the 3 in our 5 are kids or the adults. What's our total?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Please remind me that the raffle has 200 tickets printed."
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "how long till I finish the blanket if I've done 70 rows"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "I had some eggs, gave away 6, and want to know how many I've got now."
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Would 3 laps of the lake be a good warm up for someone my age (52)?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "The club has 90 members and the minibus takes 16. How many minibuses do we own?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Sales went from 40 pies to 60 pies. Is that a sensible amount of growth for a small bakery, do you think?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "The cake is cut into 12 slices and Sam ate a couple more than Lee. How many did Sam eat?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Add the 7 tins to the shelf of 15, or take them off it, whichever the note meant, and tell me the number on the shelf."
+   ],
+   "want": [
+    "ASK"
+   ]
+  }
+ ],
+ "two": [
+  {
+   "turns": [
+    "had 47 emails this morning and ive cleared 29. how many still sitting there? Its only 10am."
+   ],
+   "want": [
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "My nan is 83 and she knitted 14 hats in November and 9 in December. How many hats is that altogether?"
+   ],
+   "want": [
+    "23"
+   ]
+  },
+  {
+   "turns": [
+    "the quote for the fence was $1450 last spring, now its $1720. how much did it go up The fence is 18 m long."
+   ],
+   "want": [
+    "270"
+   ]
+  },
+  {
+   "turns": [
+    "How many more steps did Priya do than me? I did 6830, she did 11240, and we both walked for 2 hours."
+   ],
+   "want": [
+    "4410"
+   ]
+  },
+  {
+   "turns": [
+    "paid with a 50 for a $32.75 haircut, what change should i get back Took them 25 minutes."
+   ],
+   "want": [
+    "69/4"
+   ]
+  },
+  {
+   "turns": [
+    "Our allotment gave 38 courgettes this year. Last year it was 21, and we got 60 tomatoes this year too. How many more courgettes this year?"
+   ],
+   "want": [
+    "17"
+   ]
+  },
+  {
+   "turns": [
+    "i started the shift with a full van, dropped off 64 parcels and there are 27 left. how many did i start with?"
+   ],
+   "want": [
+    "91"
+   ]
+  },
+  {
+   "turns": [
+    "Theo had some pocket money, spent £6.40 on stickers and now has £3.85. What did he start with?"
+   ],
+   "want": [
+    "41/4"
+   ]
+  },
+  {
+   "turns": [
+    "gig was 19 quid a ticket and the hall holds 400. we sold 263. how many seats empty"
+   ],
+   "want": [
+    "137"
+   ]
+  },
+  {
+   "turns": [
+    "Before the sale the boots were 135 dollars, I got them for 89. What did I save?"
+   ],
+   "want": [
+    "46"
+   ]
+  },
+  {
+   "turns": [
+    "quick one: 212 guests said yes, then 17 cancelled. new headcount? Venue fits 250."
+   ],
+   "want": [
+    "195"
+   ]
+  },
+  {
+   "turns": [
+    "my odometer read 48213 when i left and 48590 when i got to mum's. how far was that drive Left at 7."
+   ],
+   "want": [
+    "377"
+   ]
+  },
+  {
+   "turns": [
+    "The bake stall made £142 on saturday and £97 on sunday. Whats the total for the weekend? We had 3 volunteers."
+   ],
+   "want": [
+    "239"
+   ]
+  },
+  {
+   "turns": [
+    "weighed 91.4 kg in september, 86.9 now. how much have i lost"
+   ],
+   "want": [
+    "9/2"
+   ]
+  },
+  {
+   "turns": [
+    "Jonas has 15 more vinyl records than me and I've got 72. How many does Jonas have?"
+   ],
+   "want": [
+    "87"
+   ]
+  },
+  {
+   "turns": [
+    "Jonas has 87 vinyl records and I've got 72, plus 30 CDs. How many records short of him am I?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "after topping up by $25 my transit card shows $31.60. what was on it before? A ride is $2.75."
+   ],
+   "want": [
+    "33/5"
+   ]
+  },
+  {
+   "turns": [
+    "the recipe wants 750 g flour and ive only got 520 in the cupboard (and 2 eggs). how much more do I need to buy"
+   ],
+   "want": [
+    "230"
+   ]
+  },
+  {
+   "turns": [
+    "Thermostat said 16 degrees when we got home, now says 21. how much warmer is it We were out 6 hours."
+   ],
+   "want": [
+    "5"
+   ]
+  },
+  {
+   "turns": [
+    "How much is left of the 2000 dollar reno budget after the 1365 we've spent? We're 3 weeks in."
+   ],
+   "want": [
+    "635"
+   ]
+  },
+  {
+   "turns": [
+    "we had 58 chairs out, borrowed another 24 from the church. how many chairs now Starts at 6."
+   ],
+   "want": [
+    "82"
+   ]
+  },
+  {
+   "turns": [
+    "Kid's reading log: page 57 last night, page 103 tonight, book is 240 pages. how many pages did she read tonight?"
+   ],
+   "want": [
+    "46"
+   ]
+  },
+  {
+   "turns": [
+    "Kid's reading log: page 57 last night, page 103 tonight, book is 240 pages. how many has she still got to go?"
+   ],
+   "want": [
+    "137"
+   ]
+  },
+  {
+   "turns": [
+    "im 34 and my brother is 8 years younger. how old is he"
+   ],
+   "want": [
+    "26"
+   ]
+  },
+  {
+   "turns": [
+    "Rent went from 1180 to 1265 a month and the deposit was 900. whats the increase?"
+   ],
+   "want": [
+    "85"
+   ]
+  },
+  {
+   "turns": [
+    "There were 45 sandwiches at the start of the meeting and 8 at the end. How many got eaten? 12 people were there."
+   ],
+   "want": [
+    "37"
+   ]
+  },
+  {
+   "turns": [
+    "my sister chipped in £35 and I put in £48 for dads present, what did we have between us"
+   ],
+   "want": [
+    "83"
+   ]
+  },
+  {
+   "turns": [
+    "Bus fare home is 3.20 and ive got 2.45 in coins. how short am I?"
+   ],
+   "want": [
+    "3/4"
+   ]
+  },
+  {
+   "turns": [
+    "Took 126 photos at the wedding, deleted the blurry ones and 94 remain. How many were blurry? The wedding had 80 guests."
+   ],
+   "want": [
+    "32"
+   ]
+  },
+  {
+   "turns": [
+    "the plumber charged 85 for parts and 160 for labour, what's the bill come to He was here 2 hours."
+   ],
+   "want": [
+    "245"
+   ]
+  },
+  {
+   "turns": [
+    "6 of us are splitting a $219 dinner bill evenly. what does each person pay We were there 3 hours."
+   ],
+   "want": [
+    "73/2"
+   ]
+  },
+  {
+   "turns": [
+    "If each raised bed takes 4 bags of compost and I'm building 7 beds, how many bags? Each bag is 40 litres."
+   ],
+   "want": [
+    "28"
+   ]
+  },
+  {
+   "turns": [
+    "got 96 cupcakes and boxes that hold a dozen each. how many boxes do i fill Baking took me 5 hours."
+   ],
+   "want": [
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "Petrol is $1.89 a litre and I put in 40 litres. Total?"
+   ],
+   "want": [
+    "378/5"
+   ]
+  },
+  {
+   "turns": [
+    "my cleaner charges 18 an hour, she did 3.5 hours today. what do i owe She comes every 2 weeks."
+   ],
+   "want": [
+    "63"
+   ]
+  },
+  {
+   "turns": [
+    "We drove 420 km on 28 litres. How many km per litre is that? The trip took 5 hours."
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "We drove 420 km in 5 hours on 28 litres. What was our average speed in km per hour?"
+   ],
+   "want": [
+    "84"
+   ]
+  },
+  {
+   "turns": [
+    "twice as many people came to quiz night as last month, when we had 37. how many this time We have 8 tables."
+   ],
+   "want": [
+    "74"
+   ]
+  },
+  {
+   "turns": [
+    "A pack of 24 batteries cost me £13.20. What's that per battery?"
+   ],
+   "want": [
+    "11/20"
+   ]
+  },
+  {
+   "turns": [
+    "how many 3 m lengths of ribbon can i cut from a 45 m roll Ribbon was $9."
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "Lena earns triple what she did as a student. She made 900 a month then. What's her monthly now?"
+   ],
+   "want": [
+    "2700"
+   ]
+  },
+  {
+   "turns": [
+    "half the 184 seedlings didnt make it, how many died I planted them 6 weeks ago."
+   ],
+   "want": [
+    "92"
+   ]
+  },
+  {
+   "turns": [
+    "there are 9 shelves in the stockroom with 35 tins on each, and 2 of us doing the count. how many tins in total"
+   ],
+   "want": [
+    "315"
+   ]
+  },
+  {
+   "turns": [
+    "My gym is 29.99 a month. What will I pay over 8 months? I've been going 2 times a week."
+   ],
+   "want": [
+    "5998/25"
+   ]
+  },
+  {
+   "turns": [
+    "Need to seat 132 people at tables of 12. how many tables? Dinner is at 7."
+   ],
+   "want": [
+    "11"
+   ]
+  },
+  {
+   "turns": [
+    "the dog eats 250g a day. how long in days will a 5000g bag last? he's 4 btw"
+   ],
+   "want": [
+    "20"
+   ]
+  },
+  {
+   "turns": [
+    "I want to save $1560 over 12 paychecks, how much from each one? Payday is the 15th."
+   ],
+   "want": [
+    "130"
+   ]
+  },
+  {
+   "turns": [
+    "Omar ran a third of the 21 km relay. how far was his bit?"
+   ],
+   "want": [
+    "7"
+   ]
+  },
+  {
+   "turns": [
+    "each lap of the park is 1.6 km and I did 5 before work, took me 48 minutes. total distance?"
+   ],
+   "want": [
+    "8"
+   ]
+  },
+  {
+   "turns": [
+    "the printer does 30 pages a minute, how many minutes for a 540 page manual It's 4 years old."
+   ],
+   "want": [
+    "18"
+   ]
+  },
+  {
+   "turns": [
+    "14 kids on the trip, museum entry is 6.50 per kid and 11 per adult. what's the cost for all the kids"
+   ],
+   "want": [
+    "91"
+   ]
+  },
+  {
+   "turns": [
+    "Split 75 stickers between 5 grandkids, the oldest is 11. how many each"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "tips came to $364 tonight and 4 of us share them equally. my cut?"
+   ],
+   "want": [
+    "91"
+   ]
+  },
+  {
+   "turns": [
+    "a quarter of my 2400 take home goes on the car. how much is that"
+   ],
+   "want": [
+    "600"
+   ]
+  },
+  {
+   "turns": [
+    "Flooring is €32 per square metre and the hallway is 9 square metres. price? The hallway door is 2 metres high."
+   ],
+   "want": [
+    "288"
+   ]
+  },
+  {
+   "turns": [
+    "bought 3 coffees at 4.20 each and paid with a 20. what's my change? Queued 10 minutes."
+   ],
+   "want": [
+    "37/5"
+   ]
+  },
+  {
+   "turns": [
+    "bought 3 coffees at 4.20 each and a muffin for 3.75, whats that come to"
+   ],
+   "want": [
+    "327/20"
+   ]
+  },
+  {
+   "turns": [
+    "Our club has 52 adults and 38 juniors. We're splitting into teams of 6, how many teams do we get?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "Club has 52 adults and 38 juniors, coach is 61. If 7 juniors leave, how many more adults than juniors will there be?"
+   ],
+   "want": [
+    "21"
+   ]
+  },
+  {
+   "turns": [
+    "I had 200 dollars, bought 2 concert tickets at 65 each. How much do I have left?"
+   ],
+   "want": [
+    "70"
+   ]
+  },
+  {
+   "turns": [
+    "Mum gave me £60 and I already had £25. Split it evenly over 5 days out, what can I spend each day? Im 19 now."
+   ],
+   "want": [
+    "17"
+   ]
+  },
+  {
+   "turns": [
+    "4 trays of 30 eggs arrived and 11 were cracked. how many good eggs"
+   ],
+   "want": [
+    "109"
+   ]
+  },
+  {
+   "turns": [
+    "The team ordered 8 pizzas with 8 slices... actually make it 10 slices each pizza. 25 people, how many slices per person?"
+   ],
+   "want": [
+    "16/5"
+   ]
+  },
+  {
+   "turns": [
+    "cab was 46 and snacks were 18, 4 of us splitting both. whats each share? we got home at 1am"
+   ],
+   "want": [
+    "16"
+   ]
+  },
+  {
+   "turns": [
+    "We've got 5 boxes of 48 tiles and the bathroom needs 215. How many spare will there be?"
+   ],
+   "want": [
+    "25"
+   ]
+  },
+  {
+   "turns": [
+    "My phone plan is 22 a month plus a one off 35 activation fee. What's the total for the first 6 months?"
+   ],
+   "want": [
+    "167"
+   ]
+  },
+  {
+   "turns": [
+    "sold 17 candles at 9 each at the market, stall fee was 40. what did I clear"
+   ],
+   "want": [
+    "113"
+   ]
+  },
+  {
+   "turns": [
+    "Ava read 135 pages and Ben read 90. Their goal together is 300, how many pages short are they?"
+   ],
+   "want": [
+    "75"
+   ]
+  },
+  {
+   "turns": [
+    "Total of 340 on the hotel, we paid a 100 deposit and the rest is split between 3 couples. How much per couple?"
+   ],
+   "want": [
+    "80"
+   ]
+  },
+  {
+   "turns": [
+    "Kofi walks 2.5 km to the station, and does it twice a day (there and back), 4 days this week. total km?"
+   ],
+   "want": [
+    "20"
+   ]
+  },
+  {
+   "turns": [
+    "I need 90 party bags. Already made 34 last night and 29 this morning. how many left to do? Party starts at 3."
+   ],
+   "want": [
+    "27"
+   ]
+  },
+  {
+   "turns": [
+    "the freelance job pays 45 an hour, i worked 12 hours and they've already paid 200. what are they still owing"
+   ],
+   "want": [
+    "340"
+   ]
+  },
+  {
+   "turns": [
+    "Grandad is 71. My cousin says her age is 6 less than half of his. how old is she?"
+   ],
+   "want": [
+    "59/2"
+   ]
+  },
+  {
+   "turns": [
+    "We picked 86 apples, gave 14 to the neighbours and bagged the rest 8 to a bag. how many bags?"
+   ],
+   "want": [
+    "9"
+   ]
+  },
+  {
+   "turns": [
+    "Each of my 3 kids gets 7.50 a week, how much have I handed out after 10 weeks?"
+   ],
+   "want": [
+    "225"
+   ]
+  },
+  {
+   "turns": [
+    "flight was 189 and bags 45 each for 2 bags. whole cost?"
+   ],
+   "want": [
+    "279"
+   ]
+  },
+  {
+   "turns": [
+    "I had a 100 note, got a 36 dollar book and a 19 dollar mug. change? The shop shuts at 6."
+   ],
+   "want": [
+    "45"
+   ]
+  },
+  {
+   "turns": [
+    "yarn: 12 balls in the stash, each 180 m. the blanket takes 1500 m. how many metres will be left over"
+   ],
+   "want": [
+    "660"
+   ]
+  },
+  {
+   "turns": [
+    "Last term the choir had 40 singers, this term 26 joined and 9 quit. What's the number now? Rehearsals are 2 hours."
+   ],
+   "want": [
+    "57"
+   ]
+  },
+  {
+   "turns": [
+    "my car does 16 km per litre and the tank has 35 litres. After a 410 km trip how many km of range is left"
+   ],
+   "want": [
+    "150"
+   ]
+  },
+  {
+   "turns": [
+    "5 friends rented a cabin for 3 nights at 140 a night. what does each owe It sleeps 8."
+   ],
+   "want": [
+    "84"
+   ]
+  },
+  {
+   "turns": [
+    "a crate has 24 bottles. we had 7 crates and drank 53 bottles, how many left"
+   ],
+   "want": [
+    "115"
+   ]
+  },
+  {
+   "turns": [
+    "3 shirts at 18 each and theres 12 off the whole basket. What do I pay?"
+   ],
+   "want": [
+    "42"
+   ]
+  },
+  {
+   "turns": [
+    "Marta saves 55 a week and already has 130 put by. how much after 9 weeks She's 26."
+   ],
+   "want": [
+    "625"
+   ]
+  },
+  {
+   "turns": [
+    "2 dozen roses into vases of 4, how many vases"
+   ],
+   "want": [
+    "6"
+   ]
+  },
+  {
+   "turns": [
+    "i owe jess 90. she owes me 25 for gas and 18 for lunch. net, what do i pay her"
+   ],
+   "want": [
+    "47"
+   ]
+  },
+  {
+   "turns": [
+    "Scout troop: 63 kids, tents sleep 4, we already have 9 tents up. how many kids still need a spot Camp is 40 km away."
+   ],
+   "want": [
+    "27"
+   ]
+  },
+  {
+   "turns": [
+    "Game night snacks cost 48 and drinks cost 27, shared by 5 people. per head?"
+   ],
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "the marathon club ran 312 km in March and 278 km in April, with 10 members. average per member over both months?"
+   ],
+   "want": [
+    "59"
+   ]
+  },
+  {
+   "turns": [
+    "Got 500 flyers. handed out 180 at the station and 145 at the market. how many left"
+   ],
+   "want": [
+    "175"
+   ]
+  },
+  {
+   "turns": [
+    "3 adult tickets at 14 plus one child ticket for 8, paid with 100. change?"
+   ],
+   "want": [
+    "50"
+   ]
+  },
+  {
+   "turns": [
+    "We had 250 bricks, used 6 rows of 32, then a mate dropped off 40 more. how many now The wall is 2 m tall."
+   ],
+   "want": [
+    "98"
+   ]
+  },
+  {
+   "turns": [
+    "4 shifts of 7 hours at 13.50 an hour, then take off 52 for the bus pass. what's left"
+   ],
+   "want": [
+    "326"
+   ]
+  },
+  {
+   "turns": [
+    "Bought 2 bags of soil at 6.25 and a trowel for 7.80, had a 3 off voucher. what did i pay"
+   ],
+   "want": [
+    "173/10"
+   ]
+  },
+  {
+   "turns": [
+    "The fundraiser raised 860 from raffle and 415 from cakes. Hall cost 150 and the rest goes to 3 charities equally. how much each?"
+   ],
+   "want": [
+    "375"
+   ]
+  },
+  {
+   "turns": [
+    "I've got 8 packs of 15 cards, gave 27 away and split the remainder into 3 piles. cards per pile?"
+   ],
+   "want": [
+    "31"
+   ]
+  },
+  {
+   "turns": [
+    "Nadia drove 65 km/h for 2 hours then another 140 km. how much of the 520 km trip is left? she left at 9"
+   ],
+   "want": [
+    "250"
+   ]
+  },
+  {
+   "turns": [
+    "Catering is 18 a head for 45 guests plus 120 for delivery, and the couple's parents are paying 500. what's left for the couple?"
+   ],
+   "want": [
+    "430"
+   ]
+  },
+  {
+   "turns": [
+    "Had 3 jars with 45 coins each, spent 60 of them, then found 12 down the sofa. how many coins now"
+   ],
+   "want": [
+    "87"
+   ]
+  },
+  {
+   "turns": [
+    "Buying 7 shirts at 12 and a jacket for 55, split with my brother so 2 of us pay. my half?"
+   ],
+   "want": [
+    "139/2"
+   ]
+  },
+  {
+   "turns": [
+    "how much do i owe if me and the lads split the bar tab 5 ways"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Sold a few cakes at 12 each. what did i make?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "had 80 dollars and spent some of it at the fair, whats left"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "my daughter is 9 and loves swimming, she did 14 lengths today!!"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "is 1200 a month too much to pay for a one bed?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Booked 3 nights at 95 a night for the anniversary, so excited."
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "how long will it take me to drive the 300 km to the coast"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "tickets are 15 with 5 off, 2 adults 3 kids, not sure if the 5 is per kid or off the whole order. total?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "ran 8 km monday and 5 km more than twice that or so i think, tuesday being twice the total. whats tuesday"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "We ate a couple of slices out of the cake, how many are left?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "should i spend 400 on the new hoover or 250 on the old model"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "got several boxes with 24 mugs each. total mugs?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "whats my change from the 20 i gave the taxi driver"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Please remind me to send Raj the 45 quid on friday"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Sam has 30 stamps and Alex has more. how many do they have altogether"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "would you say 3 hours of screen time is a lot for a 7 year old"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "The meeting moved to room 12 and there'll be 18 of us"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "Some of the 60 volunteers didnt turn up, so how many did?"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "split 90 between me and my two flatmates but Lou only pays half a share or half the bill, what does Lou pay"
+   ],
+   "want": [
+    "ASK"
+   ]
+  },
+  {
+   "turns": [
+    "how many weeks until i can afford the 600 bike if i put a bit away each week"
+   ],
+   "want": [
+    "ASK"
+   ]
+  }
+ ],
+ "changed": [
+  {
+   "turns": [
+    "I bought 4 bags of compost at $7 each and a trowel for $12. What did I spend altogether?",
+    "oh wait, the compost was actually $9 a bag"
+   ],
+   "want": [
+    "40",
+    "48"
+   ]
+  },
+  {
+   "turns": [
+    "We had three dozen eggs and used seventeen for the bake sale. How many are left?",
+    "sorry, it was twenty-two we used"
+   ],
+   "want": [
+    "19",
+    "14"
+   ]
+  },
+  {
+   "turns": [
+    "my phone plan is 35 a month, and there was a one-time activation fee of 20. what's the total for the first year, 12 months?",
+    "what if I only keep it for 8 months"
+   ],
+   "want": [
+    "440",
+    "300"
+   ]
+  },
+  {
+   "turns": [
+    "Splitting a $96 dinner bill between four of us, how much each?",
+    "actually two more people showed up and chipped in, so make it six"
+   ],
+   "want": [
+    "24",
+    "16"
+   ]
+  },
+  {
+   "turns": [
+    "I'm reading a 412 page novel and I've got through 158 pages. If I read 25 a night, how many nights to finish? roughly is fine",
+    "hmm, realistically I'll manage more like 18 a night"
+   ],
+   "want": [
+    "254/25",
+    "127/9"
+   ]
+  },
+  {
+   "turns": [
+    "A crate holds 24 bottles. The cafe ordered 15 crates and 9 bottles broke in transit. How many good bottles arrived?",
+    "the driver says it was only 4 that broke"
+   ],
+   "want": [
+    "351",
+    "356"
+   ]
+  },
+  {
+   "turns": [
+    "I run 5 km three times a week. How far is that over six weeks?",
+    "what if I bumped each run up to 7"
+   ],
+   "want": [
+    "90",
+    "126"
+   ]
+  },
+  {
+   "turns": [
+    "Got paid 640 this week. Rent share is 275 and groceries came to eighty-five. What's left over?",
+    "my roommate reminded me the rent share went up to 310"
+   ],
+   "want": [
+    "280",
+    "245"
+   ]
+  },
+  {
+   "turns": [
+    "How much paint do I need if each of 4 walls takes 2.5 litres and the ceiling takes 3?",
+    "the ceiling's gonna need 4 really"
+   ],
+   "want": [
+    "13",
+    "14"
+   ]
+  },
+  {
+   "turns": [
+    "Tickets are $18 for adults and $11 for kids. We're 2 adults and 3 kids, what's the damage?",
+    "one of the kids is sick so only two of them are coming"
+   ],
+   "want": [
+    "69",
+    "58"
+   ]
+  },
+  {
+   "turns": [
+    "I've saved $1,250 toward a $3,000 trip. I can put away $175 a month. How many months to go?",
+    "the trip got cheaper! it's 2600 now"
+   ],
+   "want": [
+    "10",
+    "54/7"
+   ]
+  },
+  {
+   "turns": [
+    "Baking cookies: the recipe makes thirty and I want to give 6 to each neighbour. How many neighbours can I cover?",
+    "let's do 5 apiece instead"
+   ],
+   "want": [
+    "5",
+    "6"
+   ]
+  },
+  {
+   "turns": [
+    "A taxi charges a $4 base fare plus $2 per mile. What does a nine mile ride cost?",
+    "my mistake, it's fourteen miles"
+   ],
+   "want": [
+    "22",
+    "32"
+   ]
+  },
+  {
+   "turns": [
+    "I drove 280 miles and used 8 gallons of gas. What mileage did I get?",
+    "I checked the trip meter, it was 296 miles"
+   ],
+   "want": [
+    "35",
+    "37"
+   ]
+  },
+  {
+   "turns": [
+    "Our class of 28 is going on a trip and each van seats 8, with 5 adults coming along too. How many seats do we need in total?",
+    "two students just dropped out"
+   ],
+   "want": [
+    "33",
+    "31"
+   ]
+  },
+  {
+   "turns": [
+    "Printing 250 flyers at 8 cents each plus a $15 design fee, total in dollars?",
+    "what would it be for four hundred of them"
+   ],
+   "want": [
+    "35",
+    "47"
+   ]
+  },
+  {
+   "turns": [
+    "I have 2 jars with 140 marbles each and I'm giving away 65. How many will I still have?",
+    "turns out there's a third jar, same as the others"
+   ],
+   "want": [
+    "215",
+    "355"
+   ]
+  },
+  {
+   "turns": [
+    "The gym is $45 a month with a $60 joining fee. What will I pay over half a year, so 6 months?",
+    "they're waiving part of it, joining fee is just 25 now"
+   ],
+   "want": [
+    "330",
+    "295"
+   ]
+  },
+  {
+   "turns": [
+    "We ordered 3 pizzas cut into 8 slices and there are 6 people. How many slices does each person get?",
+    "make that five pizzas"
+   ],
+   "want": [
+    "4",
+    "20/3"
+   ]
+  },
+  {
+   "turns": [
+    "A plumber quoted 70 per hour for 3 hours plus 120 in parts. Total?",
+    "he ended up taking five hours"
+   ],
+   "want": [
+    "330",
+    "470"
+   ]
+  },
+  {
+   "turns": [
+    "I sold 34 candles at $14 apiece at the market, and the stall cost me $50. What's my profit before materials?",
+    "recounted, it was 41 candles"
+   ],
+   "want": [
+    "426",
+    "524"
+   ]
+  },
+  {
+   "turns": [
+    "My water bottle holds 750 ml. If I fill it four times a day, how many ml is that in a week of 7 days?",
+    "I got a new bottle that's a full litre"
+   ],
+   "want": [
+    "21000",
+    "28000"
+   ]
+  },
+  {
+   "turns": [
+    "Fence panels are 6 feet wide. My yard side is 84 feet. Each panel is $39. What'll it cost?",
+    "found them on sale for thirty-three"
+   ],
+   "want": [
+    "546",
+    "462"
+   ]
+  },
+  {
+   "turns": [
+    "I started with 500 points, lost 120 in round one and gained 75 in round two. Where am I?",
+    "no, round one was minus 150"
+   ],
+   "want": [
+    "455",
+    "425"
+   ]
+  },
+  {
+   "turns": [
+    "A hotel is $129 a night for 4 nights, and there's a $40 resort fee. What's the bill?",
+    "thinking of staying a fifth night actually"
+   ],
+   "want": [
+    "556",
+    "685"
+   ]
+  },
+  {
+   "turns": [
+    "Two friends and I are splitting a $210 cabin and a $54 grocery run equally, three ways. My share?",
+    "the groceries were really 63"
+   ],
+   "want": [
+    "88",
+    "91"
+   ]
+  },
+  {
+   "turns": [
+    "There are 180 chairs to set up in rows of 15. How many rows?",
+    "the organiser wants 12 to a row now"
+   ],
+   "want": [
+    "12",
+    "15"
+   ]
+  },
+  {
+   "turns": [
+    "I earn $17 an hour and worked 22 hours, then got $40 in tips. How much altogether?",
+    "payslip says nineteen and a half hours, not what I told you"
+   ],
+   "want": [
+    "414",
+    "743/2"
+   ]
+  },
+  {
+   "turns": [
+    "Vet visit was $65 and the two medicines were $28 and $19. How much in total?",
+    "the second medicine was actually 24, not sure why I said otherwise"
+   ],
+   "want": [
+    "112",
+    "117"
+   ]
+  },
+  {
+   "turns": [
+    "Each raised bed needs 5 bags of soil. I'm building 3 beds and already have 4 bags in the shed. How many more to buy?",
+    "I looked again and there's only two in the shed"
+   ],
+   "want": [
+    "11",
+    "13"
+   ]
+  },
+  {
+   "turns": [
+    "A marathon relay of 42 km is split among 6 runners. How far does each run?",
+    "we lost a runner, only 5 now"
+   ],
+   "want": [
+    "7",
+    "42/5"
+   ]
+  },
+  {
+   "turns": [
+    "The fabric is $12 a metre and I need 3.5 metres, plus $6 for thread. Total?",
+    "btw my sister is turning 30 on Friday"
+   ],
+   "want": [
+    "48",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "I had $80, spent $23 on a book and $15 on lunch. What do I have left?",
+    "it was actually 18, not what I said"
+   ],
+   "want": [
+    "42",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "Two boxes of tiles at 45 tiles each, and I need 72 for the backsplash. How many extra?",
+    "also I need to buy grout at $9"
+   ],
+   "want": [
+    "18",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "Movie night: 5 people, $13 tickets, and one $22 popcorn tub to share. Total cost?",
+    "the film starts at 7:45 by the way"
+   ],
+   "want": [
+    "87",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "I mow 4 lawns a week at $30 each and spend $12 on fuel. Weekly take-home?",
+    "can you make one of those numbers 10 instead"
+   ],
+   "want": [
+    "108",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "Our bus has 52 seats. 19 people got on at the first stop and 19 more at the second. Empty seats?",
+    "hang on, one of those stops was only 11"
+   ],
+   "want": [
+    "14",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "A garden hose fills 9 litres a minute and my pool holds 1800 litres. How many minutes to fill?",
+    "my neighbour's pool holds 3000, lucky them"
+   ],
+   "want": [
+    "200",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "I knit 2 rows every 5 minutes. A scarf is 160 rows. How long will it take in minutes?",
+    "should I do it in blue or green, what do you think?"
+   ],
+   "want": [
+    "400",
+    null
+   ]
+  },
+  {
+   "turns": [
+    "Our club collected 150 cans on Monday and sixty more on Tuesday. If we bag them 30 to a bag, how many bags is that?",
+    "I miscounted Tuesday, it was ninety"
+   ],
+   "want": [
+    "7",
+    "8"
+   ]
+  }
+ ]
+}

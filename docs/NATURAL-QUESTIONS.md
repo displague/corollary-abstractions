@@ -16,7 +16,7 @@ v0.26.0 checkout predates this interface.
 | “Why?” “How did you work that out?” | The basis for the preceding reply, including assumptions, conversions or a formula reference when available. |
 | “What are you running?” “Can you see me?” | The actual reader configuration and the limits of the session. No sensors or device access. |
 | Open conversation with `local on` | An existing local Ollama installation with `qwen3:4b-instruct`. This is a separate general language model. Its generated prose is marked **Local**. |
-| “How much flour for my batch?” followed by an imagined choice and a question about the assistant's portion | A word problem needs actual amounts. The tiny readers can propose a product or ratio. Local mode can also interpret the quantities and a hypothetical choice. The program does the arithmetic. |
+| “I have 3 boxes with 12 eggs each. How many eggs?” then “Actually it was 5 boxes” | The Rust session. A trained reader judges how the amounts combine and Rust works out [each calculation they allow](adr/0234-several-readings-one-answer.md). |
 
 ### Teach a term during chat
 
@@ -166,24 +166,13 @@ Use `local off` to stop general generation.
 `reset` forgets the session on the client and keeps the chosen settings.
 `quit` exits. The chat writes no transcript.
 
-### A whole and an imagined share
+### A word problem and its correction
 
-Run `python chat.py --local --compare`. Give a total and a rate, for
-example “I'm baking 64 cookies. It calls for 3 eggs for every dozen
-cookies. How many eggs do I need?” The intended reading is
-`64 × 3 ÷ 12 = 16 eggs`. Invite Corollary to choose a portion. Try
-“Assume you want 12 cookies” and “How many eggs will be needed for
-your cookies?” The result for the portion is `12 × 3 ÷ 12 = 3 eggs`.
-“What were we talking about?” still shows the full calculation.
-
-The word problem reader recognizes digits and the external word
-`dozen`. The local language model can select roles and units for a
-three-quantity problem, choose an offered portion and interpret a
-reassignment. **Local reading** indicates where it supplied a different
-interpretation or the tiny readers abstained. A calculation can be
-exact for the wrong interpretation. Check the displayed expression.
-Generated small talk may lose a reference or be filtered out altogether.
-`reset` clears both the problem and the choice.
+Say “I have 3 boxes with 12 eggs each. How many eggs do I have?” The reply
+shows its working, `3 × 12`. Then “Actually it was 5 boxes” gives `5 × 12`.
+If two calculations are close, the session names both answers and asks. It can
+still be sure and wrong, so check the working. The earlier version could
+imagine a share with a local language model; that was removed after v0.30.0.
 
 ### Where the experiments fit
 

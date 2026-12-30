@@ -87,7 +87,8 @@ model. Correct edits rose from 4, 6 and 8 to 9, 11 and 12 of 24.
 The latter proposals also fired on 19 of 24 unrelated turns.
 
 The archive includes the [OpenAI GSM8K MIT notice](https://github.com/openai/grade-school-math/blob/master/LICENSE).
-For these three checks, fetch the pinned training data separately.
+For these three checks, check out v0.30.0 or earlier and fetch the pinned
+training data separately. The last two scripts were removed later.
 
 ```powershell
 python scripts/fetch_sources.py --fetch hf-openai-gsm8k

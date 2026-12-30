@@ -5,13 +5,18 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.30 construction and carryover
 
-- **OPEN — find a fair public test of word problems.** SVAMP was read with its
-  answers while the [counting reader](adr/0231-a-learned-reader-of-amounts.md)
-  was tuned. It can guide work now but not judge it. Choose a set nobody here
-  has opened, and register the guess first.
-- **OPEN — retire plain chat's word-problem readers.** They give 81 of the 81
-  wrong SVAMP answers in chat. The shared session gives none. Compare the 16
-  right answers they add before removing them.
+- **OPEN — find another fair test of word problems.** SVAMP and ASDiv-A have
+  both been opened. Register the guess before opening the next.
+- **OPEN — questions the story does not answer.** The [story reader](adr/0234-several-readings-one-answer.md)
+  adds up what a bystander saw, or answers "under the shelf" by subtraction.
+  Make practice from existing stories by changing who, what or where the
+  question asks about, and retrain. The gate's `story_traps` and `links_*`
+  sets measure it. Do not train on them.
+- **OPEN — corrections that are only implied.** "He ended up taking five hours"
+  and "a fifth night" change nothing yet.
+- **OPEN — "Why?" after a rate answer.** "For the full quantity of 64 cookies, I
+  get 16 eggs" is followed by "I couldn't establish a supported reading". The
+  other readers explain themselves.
 - **OPEN — bring a release under 15 minutes.** The [checker](adr/0232-checks-that-resume.md)
   takes 11 and the cold reading 15.5. Most parts run again after any change
   because they start a program. Record what those programs read.

@@ -17,19 +17,6 @@ with patch.object(sys, "path", [str(ROOT), *sys.path]):
 
 
 class OptionalReaderTests(unittest.TestCase):
-    def test_reuse_keeps_approved_backend_and_discards_the_problem(self):
-        with patch.object(sys, "path", [str(ROOT), *sys.path]):
-            from dialogue import Chat
-            chat = Chat(profile="reuse")
-            old = chat.problems
-            old.models, old.native, old.status = [object()], object(), "loaded"
-            old.problem, old.source = object(), "boxes"
-            chat._clear()
-            self.assertIs(chat.problems.native, old.native)
-            self.assertIs(chat.problems.models, old.models)
-            self.assertIsNone(chat.problems.problem)
-            self.assertFalse(chat.problems.source)
-
     def test_retained_costs_cover_routed_calls_and_individual_votes(self):
         def evidence(name):
             return json.loads((ROOT / "results" / (name+".json")).read_bytes())

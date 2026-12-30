@@ -123,6 +123,15 @@ class LocalConversationTests(TestCase):
             self.prepare(message=dict(self.msg, content=content))
             self.assertEqual(self.ask(), content)
 
+    def test_rephrase_only_a_complete_rejected_answer(self):
+        with patch.object(dialogue, "request", side_effect=["I enjoy dancing.", "I'd dance."]) as ask:
+            self.assertEqual(dialogue.respond("Imagine it", [], ""), "I'd dance.")
+            self.assertEqual(ask.call_count, 2)
+            self.assertNotIn("I enjoy dancing.", str(ask.call_args))
+        with patch.object(dialogue, "request", return_value=None) as ask:
+            self.assertIsNone(dialogue.respond("Imagine it", [], ""))
+            ask.assert_called_once()
+
     def test_protocol_failures_never_echo_raw_response(self):
         for change in ({"done": 1}, {"done_reason": "length"}, {"model": "other"},
                        {"error": "private"}, {"message": "private"}):

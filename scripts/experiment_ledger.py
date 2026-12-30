@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # module for a case those runs did not reach.
 PLAIN = set("""chat_identity chat_library chat_profiles claims concepts dialogue entity_state
 expression_engine expression_parity external_rates formal_expression local_dialogue
-local_imagination local_quantities natural_chat natural_language natural_model natural_rules
-object_roles operation_program quantity_chat quantity_links quantity_literals quantity_memory
-quantity_native quantity_reader rate_scenario reader_registry reference_chat
+natural_chat natural_language natural_model natural_rules
+object_roles operation_program quantity_literals quantity_memory
+rate_scenario reader_registry reference_chat
 relation_types relations scale_chat scale_laws scale_reader source_chat word_problem_coverage
 word_problem_pairs""".split())
 OPTION = set("""claim_reader concept_reader lesson_reader object_reader object_veto owned
@@ -48,7 +48,7 @@ FAMILIES = [
     ("test and release timing", "tool", "0156-0179", r"write_(batch|module_shadow|order_shadow|path_probe)|writer_profile|validation_.*|release_shadow.*|restore_probe|reuse_probe|fixture_.*|discovery_intervals|suite_cost|shape_.*|native_(shape|write).*|native_shapes|analogy_(cost|shadow)|nearest_authored|profile_wlp"),
     ("report reading diagnosis", "tool", "0223", r"report_blockers"),
     ("early tiny models", "early", "v0.1-v0.9", r"train|train_(span|gen|pgen|analogy|corpus_analogy|tactic_policy)|run_.*|solvex2?|syngen|exprgen|langgen|qagen|realsyn|tokenizers|pretrain_maskskel|analogygen|corpus_analogy.*|demo_.*|diagnose_analogy|depth_.*|analyze_depth_consumers|tactic_curve|story_curve|quantize"),
-    ("word-problem readers", "live", "0085 0089 0219", r"quantity_(chat|reader|native|parity|links|literals|examples|trial|cost|cached|followup)|word_problem_.*|operand_reader|train_quantity_reader|score_quantity_dialogues|operation_program"),
+    ("word-problem readers", "offline", "0085 0089 0219 0234", r"quantity_(chat|reader|native|parity|links|literals|examples)|word_problem_.*|operand_reader|train_quantity_reader|operation_program"),
     ("operation and transfer readers", "offline", "0085-0091 0219", r"operation_.*|transfer_.*|train_transfer_roles|unit_.*|word_blind|requested_.*|train_requested|question_worlds|terminal_data|role_chat"),
     ("linked question readers", "offline", "0097-0100 0106-0108", r"question_.*|address_.*|train_addresses|role_(data|features|kernel|mawps|native|reader|score|session|sources_trial|trial|vectors|worlds)|fit_role.*|vector_.*"),
     ("inventory and category counts", "offline", "0088 0130-0134", r"inventory_.*|count.*|noun_.*|boundary_.*"),

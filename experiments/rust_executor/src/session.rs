@@ -896,20 +896,29 @@ impl<'a> Session<'a> {
             }
         }
         // Every calculation the amounts allow, compared by answer.
-        if matches!(reply.kind, Kind::Defer | Kind::Observe)
-            && self.pending.is_none()
+        let stories = &self.lexicon.stories;
+        let told = match reply.kind {
+            Kind::Defer | Kind::Observe => {
+                stories.step(&self.turns.iter().map(String::as_str).collect::<Vec<_>>())
+            }
+            Kind::Answer if reply.text.starts_with("From your ") => {
+                stories.instead(raw, &reply.text)
+            }
+            _ => None,
+        };
+        if self.pending.is_none()
             && self.waiting.is_none()
             && self.scenario.is_none()
-            && let Some((story, said)) = self
-                .lexicon
-                .stories
-                .step(&self.turns.iter().map(String::as_str).collect::<Vec<_>>())
+            && let Some((story, said)) = told
         {
             use crate::stories::Said;
             let (kind, text) = match said {
                 Said::Answer(x) => (Kind::Answer, x),
                 Said::Clarify(x) => (Kind::Clarify, x),
             };
+            if reply.kind == Kind::Answer {
+                self.counting = None; // Overruled, so "why?" is about the story.
+            }
             let observations = reply.observations.take();
             reply = Reply::new(kind, text);
             reply.observations = observations;
