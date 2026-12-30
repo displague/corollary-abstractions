@@ -476,7 +476,7 @@ def varied(e, pick, others):
     return {**{k: v for k, v in e.items() if k not in ("ids", "at", "shape")}, "words": ws}
 
 
-def fit(rows, steps=2400, seed=1, rate=6e-5, share=.45):
+def fit(rows, steps=8000, seed=1, rate=6e-5, share=.65):
     """`share` of each batch comes from the authors, who write as people chat."""
     Story, torch, f, cr = network()
     torch.manual_seed(seed)
@@ -531,9 +531,7 @@ def score(nets, rows):
     done = []
     for e, (can, need, how) in zip(rows, judge(nets, rows)):
         r = readings(0.0, need, how, e["values"])
-        # Repeating one amount works nothing out.
-        whole = r and isinstance(r[0][2], tuple)
-        done.append((can*chance(r)*bool(whole), can, r[0][1] if r else None, e))
+        done.append((can*chance(r), can, r[0][1] if r else None, e))
     return done
 
 

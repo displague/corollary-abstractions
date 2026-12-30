@@ -94,7 +94,7 @@ count_source_capture	116	inventory and category counts	offline	evaluation	-	eval
 count_source_reference	63	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
 count_source_score	231	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
 counted_classes	36	inventory and category counts	offline	evaluation	-	evaluate,tests,imported	0088 0130-0134
-counting_reader	231	counting in the session	session	training	-	-	0230 0231
+counting_reader	240	counting in the session	session	training	-	imported	0230 0231
 deferred_chat	102	deferred rates and revisions	rejected	component	-	evaluate,imported	0153-0163 0217
 deferred_context	76	deferred rates and revisions	rejected	evaluation	-	evaluate,imported	0153-0163 0217
 deferred_fit	187	deferred rates and revisions	rejected	training	-	evaluate,cited,imported	0153-0163 0217
@@ -110,7 +110,7 @@ demo_answer	139	early tiny models	early	evaluation	-	cited	v0.1-v0.9
 depth_consumer_protocol	57	early tiny models	early	evaluation	-	tests,imported	v0.1-v0.9
 depth_interface	662	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
 diagnose_analogy	138	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
-dialogue	618	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
+dialogue	619	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
 dictionary_probes	33	search by meaning	rejected	evaluation	-	evaluate,cited,imported	0081 0082 0222
 dictionary_search	184	search by meaning	rejected	component	-	evaluate,tests,cited,imported	0081 0082 0222
 direction_checks	109	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
@@ -233,9 +233,10 @@ links_repeat	32	shares, plans and people	offline	evaluation	-	cited,imported	014
 links_score	105	shares, plans and people	offline	evaluation	-	tests,cited,imported	0143-0152 0217
 links_validation	35	shares, plans and people	offline	evaluation	-	tests,cited	0143-0152 0217
 live_session_check	275	chat and API harness	tool	evaluation	-	tests,cited	0080 0083 0151 0190
-local_dialogue	179	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
+local_dialogue	178	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
 local_imagination	161	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
 local_quantities	108	chat shell and references	live	component	plain	chat,evaluate,tests,imported	v0.26-v0.28
+local_server	156	chat shell and references	study	evaluation	-	chat,evaluate,tests,cited,imported	v0.26-v0.28
 long_reference	205	chat and API harness	tool	evaluation	-	evaluate,tests,cited,imported	0080 0083 0151 0190
 measurement_reader	46	who said it and whose it is	rejected	component	-	tests,imported	0033-0079 0093
 mention_ewt	82	unit and ownership evidence	offline	evaluation	-	evaluate,tests,cited,imported	0166-0180
@@ -442,7 +443,7 @@ routing_order	71	chat and API harness	tool	evaluation	-	cited	0080 0083 0151 019
 run_all	39	early tiny models	early	training	-	-	v0.1-v0.9
 run_depth_consumers	383	early tiny models	early	training	-	tests,cited	v0.1-v0.9
 run_grid	44	early tiny models	early	training	-	cited	v0.1-v0.9
-scale_assist	151	scaling laws	live	component	lazy	chat,evaluate,tests,cited,imported	v0.27
+scale_assist	144	scaling laws	live	component	lazy	chat,evaluate,tests,cited,imported	v0.27
 scale_challenge	68	scaling laws	study	evaluation	-	chat,evaluate,tests,imported	v0.27
 scale_chat	331	scaling laws	live	component	plain	chat,evaluate,tests,cited,imported	v0.27
 scale_laws	238	scaling laws	live	component	plain	chat,evaluate,tests,cited,imported	v0.27
@@ -476,6 +477,7 @@ stance_reader	32	who said it and whose it is	rejected	component	-	chat,evaluate,
 stance_transfer	112	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
 stance_trial	285	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
 story_curve	896	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
+story_reader	566	word problems in the session	session	training	-	-	0234
 suite_cost	183	test and release timing	tool	evaluation	-	tests,cited	0156-0179
 syngen	159	early tiny models	early	training	-	-	v0.1-v0.9
 system_cases	296	chat and API harness	tool	evaluation	-	evaluate,tests,cited,imported	0080 0083 0151 0190

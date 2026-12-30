@@ -10,7 +10,7 @@ use crate::{
     reader::{self, small, ten, tokens},
 };
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     fmt::Write,
     path::{Path, PathBuf},
     sync::{Arc, Mutex, OnceLock},
@@ -19,9 +19,11 @@ use std::{
 const MOST: usize = 7;
 /// Calculations kept for each group of amounts.
 const KEEP: usize = 12;
-/// How sure an answer must be, and how sure two together must be to ask.
-const SURE: f64 = 0.8;
+/// How sure an answer must be. Below that, two answers must be this sure
+/// together, and the second a real rival, before asking about them.
+const SURE: f64 = 0.9;
 const EITHER: f64 = 0.85;
+const RIVAL: f64 = 0.15;
 
 fn gcd(a: i128, b: i128) -> i128 {
     if b == 0 { a.abs().max(1) } else { gcd(b, a % b) }
@@ -123,7 +125,7 @@ fn big(w: &str) -> Option<i128> {
     })
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 struct Amount {
     at: usize,
     value: Exact,
@@ -218,13 +220,43 @@ fn first(ws: &[String]) -> Option<(Exact, usize)> {
     Some((all[0].value, short))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 enum Plan {
     One(usize),
     Two(char, Arc<Plan>, Arc<Plan>),
 }
 
 impl Plan {
+    fn work(&self, amounts: &[Amount]) -> Option<Exact> {
+        match self {
+            Self::One(i) => Some(amounts.get(*i)?.value),
+            Self::Two(op, a, b) => {
+                let (a, b) = (a.work(amounts)?, b.work(amounts)?);
+                match op {
+                    '+' => a.add(b),
+                    '-' => a.sub(b),
+                    '*' => a.mul(b),
+                    _ => a.div(b),
+                }
+            }
+        }
+    }
+
+    /// Nothing but additions.
+    fn sums(&self) -> bool {
+        match self {
+            Self::One(_) => false,
+            Self::Two(op, a, b) => *op == '+' && [a, b].iter().all(|p| matches!(***p, Self::One(_)) || p.sums()),
+        }
+    }
+
+    fn uses(&self, at: usize) -> bool {
+        match self {
+            Self::One(i) => *i == at,
+            Self::Two(_, a, b) => a.uses(at) || b.uses(at),
+        }
+    }
+
     fn show(&self, amounts: &[Amount]) -> String {
         match self {
             Self::One(i) => amounts[*i].value.text(),
@@ -332,18 +364,28 @@ fn readings(need: &[f32], how: &[Vec<[f32; 6]>], amounts: &[Amount]) -> Vec<(f64
 }
 
 /// One calculation the message may be asking for.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Reading {
     pub(crate) value: String,
     pub(crate) working: String,
     /// Out of a thousand.
     chance: u32,
+    plan: Arc<Plan>,
+}
+
+impl Reading {
+    fn single(&self) -> bool {
+        self.working.is_empty()
+    }
 }
 
 /// What a message was found to ask, the likeliest first.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Story {
     readings: Vec<Reading>,
+    /// What was read, so that a later message can change one amount.
+    words: Vec<String>,
+    amounts: Vec<Amount>,
 }
 
 pub(crate) enum Said {
@@ -357,7 +399,9 @@ impl Story {
             return None;
         };
         if rest.is_empty() {
-            return Some(Said::Answer(format!("{}. I worked out {} = {}.", first.value, first.working, first.value)));
+            // One amount, exactly as it was given.
+            let how = if first.single() { "You gave that amount.".into() } else { format!("I worked out {}.", first.working) };
+            return Some(Said::Answer(format!("That's {}. {how}", first.value)));
         }
         Some(Said::Clarify(format!(
             "I can read that two ways: {} = {}, or {} = {}. Which one did you mean?",
@@ -380,14 +424,67 @@ impl Story {
             let hits: Vec<_> = (0..2).filter(|&i| said.last() == Some(&self.readings[i].value)).collect();
             *hits.first().filter(|_| hits.len() == 1 && ws.len() < 9)?
         };
-        Some(Self { readings: vec![self.readings[at].clone()] })
+        Some(Self { readings: vec![self.readings[at].clone()], ..self.clone() })
+    }
+
+    /// "Actually it was 6 eggs", "15, not 12", or "what about 30 cookies?"
+    /// changes one amount and works the accepted calculation out again. The
+    /// amount to change must be the only one that fits.
+    pub(crate) fn corrected(&self, raw: &str) -> Option<Self> {
+        let [one] = &self.readings[..] else {
+            return None;
+        };
+        let ws = tokens(raw);
+        let has = |list: &str| ws.iter().any(|w| reader::among(list, w));
+        let pair = |a: &str, b: &str| ws.windows(2).any(|w| w[0] == a && w[1] == b);
+        let cue = has("actually sorry meant instead correction not") || pair("make", "that") || pair("make", "it")
+            || ["what", "how"].iter().any(|w| pair(w, "about")) || pair("what", "if");
+        if one.single() || !cue || ws.len() > 14 || has("more another extra each every per") {
+            return None;
+        }
+        let said = amounts(&ws)?;
+        let only = |fits: &dyn Fn(usize) -> bool| {
+            let mut all = (0..self.amounts.len()).filter(|&i| fits(i));
+            all.next().filter(|_| all.next().is_none())
+        };
+        let (at, value) = match &said[..] {
+            [new] => {
+                let thing = |w: &str| w.strip_suffix('s').unwrap_or(w).to_owned();
+                let unit = thing(ws[new.at + 1..].iter().find(|w| w.chars().all(char::is_alphabetic) && amounts(std::slice::from_ref(w)).is_some_and(|a| a.is_empty()))?);
+                let next = |i: usize| self.amounts.get(i + 1).map_or(self.words.len(), |a| a.at);
+                let near = |i: usize| self.words[self.amounts[i].at + 1..next(i)].iter().take(3).any(|w| thing(w) == unit);
+                (only(&near)?, new.value)
+            }
+            [a, b] => {
+                // The old amount is after "not" or "instead of".
+                let old_first = ws[..a.at].iter().any(|w| w == "not") || ws[..a.at].windows(2).any(|w| w[0] == "instead" && w[1] == "of");
+                let (new, old) = if old_first { (b, a) } else { (a, b) };
+                if !has("not instead") {
+                    return None;
+                }
+                (only(&|i| self.amounts[i].value == old.value)?, new.value)
+            }
+            _ => return None,
+        };
+        if !one.plan.uses(at) || self.amounts[at].value == value {
+            return None;
+        }
+        let mut amounts = self.amounts.clone();
+        amounts[at].value = value;
+        let result = one.plan.work(&amounts).filter(|v| v.0 >= 0)?;
+        let new = Reading { value: result.text(), working: one.plan.show(&amounts), ..one.clone() };
+        Some(Self { readings: vec![new], words: self.words.clone(), amounts })
     }
 
     pub(crate) fn explanation(&self) -> Option<String> {
         let [one] = &self.readings[..] else {
             return None;
         };
-        Some(format!("I read the amounts as {}, which is {}.", one.working, one.value))
+        Some(if one.single() {
+            format!("I took {} from what you told me.", one.value)
+        } else {
+            format!("I read the amounts as {}, which is {}.", one.working, one.value)
+        })
     }
 
     pub(crate) fn settled(&self) -> Option<String> {
@@ -426,7 +523,7 @@ impl Stories {
     /// All readings of a text that has at least two amounts.
     fn read(&self, text: &str) -> Vec<Reading> {
         let ws = tokens(text);
-        let Some(found) = amounts(&ws).filter(|a| (2..=MOST).contains(&a.len()) && ws.len() <= 150) else {
+        let Some(found) = amounts(&ws).filter(|a| (2..=MOST).contains(&a.len()) && ws.len() <= 150 && !skips_days(&ws) && !takes_back(&ws)) else {
             return vec![];
         };
         let Some(judges) = self.judges.get_or_init(|| Judges::load(&self.path)) else {
@@ -447,13 +544,17 @@ impl Stories {
         let at: Vec<_> = found.iter().map(|a| a.at).collect();
         let out: Vec<_> = judges.read(&ws, &shapes, &at).map_or_else(Vec::new, |(can, need, how)| {
             let mut rows = readings(&need, &how, &found);
+            if rows.first().is_some_and(|(_, _, plan)| oversums(text, &ws, &found, plan)) {
+                return vec![];
+            }
             rows.truncate(4);
             rows.iter()
                 .map(|(p, v, plan)| Reading {
                     value: v.text(),
-                    // Repeating one amount works nothing out.
+                    // Empty when the question asks for one amount as given.
                     working: if matches!(**plan, Plan::Two(..)) { plan.show(&found) } else { String::new() },
                     chance: (1000.0 * p * f64::from(can)).round() as u32,
+                    plan: plan.clone(),
                 })
                 .collect()
         });
@@ -466,31 +567,136 @@ impl Stories {
     }
 
     /// The answer to a question, read alone and then with what was said just
-    /// before it.
+    /// before it. A message without an amount may still change what the others
+    /// mean, and only amounts are judged here, so it is never joined over.
     pub(crate) fn step(&self, turns: &[&str]) -> Option<(Story, Said)> {
         let (last, before) = turns.split_last()?;
         if !asks(last) {
             return None;
         }
         let from = before.iter().rposition(|t| asks(t)).map_or(0, |i| i + 1).max(before.len().saturating_sub(3));
-        let joined = (from < before.len()).then(|| turns[from..].join(" "));
+        let counted = |t: &&str| amounts(&tokens(t)).is_some_and(|a| !a.is_empty());
+        let joined = (from < before.len() && before[from..].iter().all(counted)).then(|| turns[from..].join(" "));
         [Some((*last).to_owned()), joined].into_iter().flatten().find_map(|text| {
             let rows = self.read(&text);
             let (top, next) = (rows.first()?, rows.get(1));
-            if top.working.is_empty() {
-                return None;
-            }
             let part = |r: &Reading| f64::from(r.chance) / 1000.0;
+            let words = tokens(&text);
+            let amounts = amounts(&words)?;
             let story = if part(top) >= SURE {
-                Story { readings: vec![top.clone()] }
+                Story { readings: vec![top.clone()], words, amounts }
             } else {
-                let next = next.filter(|n| !n.working.is_empty() && part(top) + part(n) >= EITHER)?;
-                Story { readings: vec![top.clone(), next.clone()] }
+                let next = next.filter(|n| !n.single() && !top.single() && part(top) + part(n) >= EITHER && part(n) >= RIVAL)?;
+                Story { readings: vec![top.clone(), next.clone()], words, amounts }
             };
             let said = story.said()?;
             Some((story, said))
         })
     }
+}
+
+/// "Every third day off" and "weekdays, 20 a day" hold a number that no
+/// amount here stands for, so every calculation would leave it out.
+fn skips_days(ws: &[String]) -> bool {
+    let nth = |w: &str| reader::among("other second third fourth fifth sixth seventh eighth ninth tenth", w);
+    let has = |list: &str| ws.iter().any(|w| reader::among(list, w));
+    ws.windows(2).any(|w| w[0] == "every" && nth(&w[1]))
+        || ws.windows(3).any(|w| w[0] == "every" && matches!(w[2].as_str(), "st" | "nd" | "rd" | "th"))
+        || has("weekend weekends weekday weekdays") && (has("daily") || ws.windows(2).any(|w| matches!(w[0].as_str(), "a" | "per" | "each" | "every") && w[1] == "day"))
+}
+
+/// "It's 4, not 6": one of the amounts was withdrawn.
+fn takes_back(ws: &[String]) -> bool {
+    ws.iter().enumerate().any(|(i, w)| w == "correction" || w == "not" && amounts(&ws[i + 1..ws.len().min(i + 2)]).is_some_and(|a| !a.is_empty()))
+}
+
+/// Words that open a sentence or are no one's name.
+const PLAIN: &str = "how what when where who which the a an i my our we he she they it if in on at after before then now so and but \
+    each every monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september \
+    october november december actually later also total french italian yes no one two three four five six seven eight nine ten there \
+    this that today yesterday tomorrow between from for his her their count can could would please is are does did do has have out of \
+    just only";
+
+fn names(text: &str) -> HashSet<String> {
+    text.split(|c: char| !c.is_alphabetic() && c != '\'' && c != '\u{2019}')
+        .map(|w| w.trim_end_matches("'s").trim_end_matches("\u{2019}s").trim_matches(['\'', '\u{2019}']))
+        .filter(|w| w.len() > 1 && w.starts_with(char::is_uppercase) && w[1..].chars().all(char::is_lowercase))
+        .map(str::to_lowercase)
+        .filter(|w| !reader::among(PLAIN, w))
+        .collect()
+}
+
+/// The last sentence that asks, and everything else.
+fn question(text: &str) -> (&str, String) {
+    let ends: Vec<_> = text.char_indices().filter(|&(i, c)| matches!(c, '.' | '!' | '?') && text[i + 1..].chars().next().is_none_or(char::is_whitespace)).map(|(i, _)| i + 1).collect();
+    let (mut from, mut all) = (0, vec![]);
+    for to in ends {
+        all.push(&text[from..to]);
+        from = to;
+    }
+    if !text[from..].trim().is_empty() {
+        all.push(&text[from..]);
+    }
+    let at = all.iter().rposition(|s| s.contains('?')).unwrap_or(all.len().saturating_sub(1));
+    let ask = all.get(at).copied().unwrap_or("");
+    (ask, all.iter().enumerate().filter(|(i, _)| *i != at).map(|(_, s)| *s).collect::<Vec<_>>().join(" "))
+}
+
+/// Mostly a plain sum the words do not support. Each case was measured on authors
+/// the networks never saw, and stopped no confident right answer (ADR 0234).
+fn oversums(text: &str, ws: &[String], amounts: &[Amount], plan: &Plan) -> bool {
+    let (ask, story) = question(text);
+    let (ask_ws, story_ws) = (tokens(ask), tokens(&story));
+    // "How much will my brother have?" when no brother was mentioned.
+    let stranger = |w: &[String]| {
+        reader::among("did does do has have will can is are", &w[0]) && reader::among("my your his her their", &w[1])
+            && !story.to_lowercase().contains(w[2].strip_suffix('s').unwrap_or(&w[2]))
+    };
+    if !story_ws.is_empty() && ask_ws.windows(3).any(stranger) {
+        return true;
+    }
+    if !plan.sums() {
+        return false;
+    }
+    // "7 crayons, 2 erasers and a ruler": one more thing, with no amount.
+    let end = |k: usize| ws.get(k).is_none_or(|w| matches!(w.as_str(), "," | "." | "?" | "!" | "and"));
+    let single = |i: usize| {
+        i > 0 && matches!(ws[i].as_str(), "a" | "an") && matches!(ws[i - 1].as_str(), "," | "and")
+            && !amounts.iter().any(|a| a.at == i) && !ws.get(i + 1).is_some_and(|w| reader::among("couple pair few lot bit", w)) && (end(i + 2) || end(i + 3))
+    };
+    if (0..ws.len()).any(single) {
+        return true;
+    }
+    let has = |ws: &[String], list: &str| ws.iter().any(|w| reader::among(list, w));
+    if has(&ask_ws, "total altogether all both together combined overall everyone they between") {
+        return false;
+    }
+    let passed = has(&story_ws, "more less fewer times twice half another extra add adds added give gives gave traded joined him her them")
+        || story_ws.windows(2).any(|w| matches!(w[0].as_str(), "pick" | "picks" | "picked") && w[1] == "up");
+    if !passed {
+        // "Pervel won 8 boxes and Kalno won 19. How many does Kalno have?"
+        let asked = names(ask);
+        if asked.len() == 1 && names(&story).difference(&asked).next().is_some() {
+            return true;
+        }
+        // "I bought 9 lemons and 4 limes. How many limes did my sister get?"
+        if ask_ws.windows(2).any(|w| w[0] == "how" && w[1] == "many")
+            && ask_ws.windows(3).any(|w| reader::among("did does do has have", &w[0]) && reader::among("my your his her the", &w[1]) && w[2].chars().all(char::is_alphabetic))
+        {
+            return true;
+        }
+    }
+    // "The red box has 9 pens, the blue box has 4. How many boxes?"
+    let stem = |w: &str| w.strip_suffix("es").or_else(|| w.strip_suffix('s')).unwrap_or(w).to_owned();
+    let Some(k) = ws.windows(2).rposition(|w| w[0] == "how" && w[1] == "many").map(|k| k + 2) else {
+        return false;
+    };
+    let k = k + usize::from(ws.get(k).is_some_and(|w| reader::among("more fewer other different", w)));
+    let Some(thing) = ws.get(k).filter(|w| w.chars().all(char::is_alphabetic)).map(|w| stem(w)) else {
+        return false;
+    };
+    let same = |i: usize| i != k && stem(&ws[i]) == thing;
+    (0..ws.len()).any(same) && !amounts.iter().any(|a| (a.at + 1..ws.len().min(a.at + 5)).any(same))
 }
 
 /// A question, or an order to work something out.
@@ -539,10 +745,59 @@ mod tests {
 
     #[test]
     fn a_choice_settles_two_readings() {
-        let one = |value: &str| Reading { value: value.into(), working: "w".into(), chance: 450 };
-        let story = Story { readings: vec![one("30"), one("12")] };
+        let one = |value: &str| Reading { value: value.into(), working: "w".into(), chance: 450, plan: Arc::new(Plan::One(0)) };
+        let story = Story { readings: vec![one("30"), one("12")], ..Story::default() };
         assert_eq!(story.choose("the second one").unwrap().readings[0].value, "12");
         assert_eq!(story.choose("I meant 30").unwrap().readings[0].value, "30");
         assert!(story.choose("I bought 7 more").is_none());
+    }
+
+    #[test]
+    fn a_correction_changes_one_amount() {
+        let words = tokens("A tray holds 12 rolls. I baked 4 trays and dropped 5 rolls. How many are left?");
+        let found = amounts(&words).unwrap();
+        let two = |op, a, b| Arc::new(Plan::Two(op, a, b));
+        let one = |i| Arc::new(Plan::One(i));
+        let plan = two('-', two('*', one(0), one(1)), one(2));
+        let first = Reading { value: "43".into(), working: plan.show(&found), chance: 950, plan };
+        let story = Story { readings: vec![first], words, amounts: found };
+        let now = |raw: &str| story.corrected(raw).map(|s| s.readings[0].value.clone());
+        assert_eq!(now("Actually it was 6 trays."), Some("67".into()));
+        assert_eq!(now("sorry, 3 not 5"), Some("45".into()));
+        assert_eq!(now("what if I baked two trays?"), Some("19".into()));
+        // "Rolls" fits two amounts, and the rest are not corrections.
+        assert_eq!(now("Actually it was 6 rolls."), None);
+        assert_eq!(now("I baked 6 trays."), None);
+        assert_eq!(now("Actually I baked 6 more trays."), None);
+        assert_eq!(now("Actually, I have 6 cats."), None);
+    }
+
+    #[test]
+    fn days_off_are_left_to_the_rate_reader() {
+        let skips = |t: &str| skips_days(&tokens(t));
+        assert!(skips("24 muffins a day, none every third day. How many in 30 days?"));
+        assert!(skips("I run 5 km every 2nd day. How far in 10 days?"));
+        assert!(skips("20 pages a day on weekdays. How many in 3 weeks?"));
+        assert!(!skips("I walk 3 km every day. How far in 6 days?"));
+        assert!(!skips("On the weekend I sold 5 pies and 3 cakes. How many in all?"));
+    }
+
+    #[test]
+    fn a_sum_needs_support() {
+        let over = |text: &str| {
+            let ws = tokens(text);
+            let found = amounts(&ws).unwrap();
+            let plan = (1..found.len()).fold(Plan::One(0), |p, i| Plan::Two('+', Arc::new(p), Arc::new(Plan::One(i))));
+            oversums(text, &ws, &found, &plan)
+        };
+        assert!(over("Pia won 8 boxes and Ravi won 19 boxes. How many boxes does Ravi have?"));
+        assert!(over("I bought 9 lemons and 4 limes. How many limes did my sister get?"));
+        assert!(over("The red box has 9 pens, the blue box has 4 pens. How many boxes do I have?"));
+        assert!(over("We took in seven puppies, four kittens, and a rabbit. How many animals?"));
+        assert!(!over("Pia had 8 boxes. Ravi gave her 19 boxes. How many boxes does Pia have?"));
+        assert!(!over("Pia won 8 boxes and Ravi won 19. How many boxes did they win?"));
+        assert!(!over("I sold 5 pies and 3 cakes. How much did I sell in total?"));
+        assert!(!over("There are 9 pens in the red box and 4 pens in the blue one. How many pens are there?"));
+        assert!(takes_back(&tokens("It's 4 chisels, not 6.")) && !takes_back(&tokens("I did not buy 6.")));
     }
 }

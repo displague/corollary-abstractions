@@ -746,7 +746,7 @@ impl<'a> Session<'a> {
             let (told, text) = if crate::standalone::asks_why(&command) {
                 (Some(story.clone()), story.explanation())
             } else {
-                let told = story.choose(raw);
+                let told = story.choose(raw).or_else(|| story.corrected(raw));
                 let text = told.as_ref().and_then(Story::settled);
                 (told, text)
             };

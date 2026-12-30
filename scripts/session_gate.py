@@ -27,8 +27,8 @@ OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
 RATES = ("rates_a", "rates_b", "rates_c")
 # Mixed lists and what belongs (ADR 0231).
 COUNTING = tuple(f"counting_{x}" for x in "abcdef")
-AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
-STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
+AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)", re.I)
+STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)", re.I)
 
 
 def score(exe):

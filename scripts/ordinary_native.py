@@ -33,6 +33,9 @@ LEXICON_SIZE = 4_521_500
 # The trained reader of amounts and things. Built by experiments/counting_reader.py.
 READER = ROOT / "data_sources" / "archives" / "counting-reader" / "counting-reader-v1.bin"
 READER_PIN = "b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123"
+# The trained judges of how a story's amounts combine. Built by experiments/story_reader.py.
+STORIES = ROOT / "data_sources" / "archives" / "story-reader" / "story-reader-v1.bin"
+STORIES_PIN = "f77b68bc349f9ee46dcb35de0a1aef61c3f703d613b3f8510f608c2349636738"
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -152,21 +155,25 @@ def _project_lexicon():
         os.replace(temporary, LEXICON)
 
 
-def _place_reader():
-    """Put the pinned reader beside the library. Rust reads it from there.
+TRAINED = ((READER, READER_PIN), (STORIES, STORIES_PIN))
 
-    A checkout without the file still talks. It leaves mixed lists unread.
+
+def _place_readers():
+    """Put the pinned readers beside the library. Rust reads them from there.
+
+    A checkout without them still talks. It leaves mixed lists and stories unread.
     """
-    if not READER.is_file():
-        return
-    if _digest(READER) != READER_PIN:
-        raise ValueError("Changed counting reader")
-    place = BINARY.parent / READER.name
-    if not place.is_file() or _digest(place) != READER_PIN:
-        with tempfile.TemporaryDirectory(dir=place.parent) as folder:
-            temporary = Path(folder) / place.name
-            shutil.copyfile(READER, temporary)
-            os.replace(temporary, place)
+    for source, pin in TRAINED:
+        if not source.is_file():
+            continue
+        if _digest(source) != pin:
+            raise ValueError(f"Changed {source.name}")
+        place = BINARY.parent / source.name
+        if not place.is_file() or _digest(place) != pin:
+            with tempfile.TemporaryDirectory(dir=place.parent) as folder:
+                temporary = Path(folder) / place.name
+                shutil.copyfile(source, temporary)
+                os.replace(temporary, place)
 
 
 def _receipt():
@@ -174,9 +181,12 @@ def _receipt():
         raise ValueError("Changed EWT training archive")
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
-    reader = BINARY.parent / READER.name
-    if reader.is_file() and _digest(reader) != READER_PIN:
-        raise ValueError("Changed counting reader")
+    trained = {}
+    for source, pin in TRAINED:
+        place = BINARY.parent / source.name
+        if place.is_file() and _digest(place) != pin:
+            raise ValueError(f"Changed {source.name}")
+        trained[source.name] = pin if place.is_file() else None
     sources = [
         Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "dialogue.py",
         ROOT / "experiments" / "quantity_chat.py",
@@ -200,7 +210,7 @@ def _receipt():
         "archive": ARCHIVE_PIN,
         "wordnet": WORDNET_PIN,
         "lexicon": LEXICON_PIN,
-        "reader": READER_PIN if reader.is_file() else None,
+        "trained": trained,
     }
     return (json.dumps(fields, sort_keys=True) + "\n").encode("ascii")
 
@@ -362,7 +372,7 @@ def _qualify():
     from experiments.expression_engine import publish_qualification
 
     _project_lexicon()
-    _place_reader()
+    _place_readers()
     receipt = _receipt()
     native = _Native()
     bad = _Transcript()
