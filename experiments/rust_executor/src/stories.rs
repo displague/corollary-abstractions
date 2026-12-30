@@ -21,7 +21,7 @@ const MOST: usize = 7;
 const KEEP: usize = 12;
 /// How sure an answer must be. Below that, two answers must be this sure
 /// together, and the second a real rival, before asking about them.
-const SURE: f64 = 0.86;
+const SURE: f64 = 0.9;
 const EITHER: f64 = 0.85;
 const RIVAL: f64 = 0.15;
 

@@ -100,6 +100,6 @@ because its answer could be argued. The final files had already repaired them.
 - A second loss is caution. With an idle number, or the facts in another order,
   nearly every miss is silence.
 
-The opened stories are in `experiments/one_fact.json`. The held-back ones have
-not been opened. SHA-256: `cf213747cb5a46d956eb9a93b32b660064d837f84acae3c65beb93493e43bbb1` and
+The opened stories are in `experiments/one_fact.json`. The held-back ones
+were opened in [0237](0237-stories-that-turn-on-a-word.md) and are there too. SHA-256: `cf213747cb5a46d956eb9a93b32b660064d837f84acae3c65beb93493e43bbb1` and
 `3cb2ce671feb7228768c0b20849f451393a7854c6cd408f9f317c417c37775aa`.
