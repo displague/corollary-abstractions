@@ -8,7 +8,8 @@ A pass is reused only while every repository file that part opened is
 unchanged. A part that starts another program or loads a library from here
 reads more than this can see, so it depends on the whole tree. Adding or
 deleting any tracked file drops every reuse, because a test can list a folder
-or ask whether a file exists. Failures run first.
+or ask whether a file exists. Failures run first. The private copy builds and
+qualifies the Rust session, so the live chat and API tests run there too.
 
 Two things make this fast. Slow modules run as separate parts. And
 `match_signatures.shape_resort`, a pure function that takes 50 s over the
@@ -234,13 +235,26 @@ def private_clone():
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(building)], check=True)
         subprocess.run(["git", "checkout", "-q", "--detach", head], cwd=building, check=True)
         main = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").strip()).parent
-        archives = main / "data_sources/archives"
-        if archives.is_dir():
-            shutil.copytree(archives, building / "data_sources/archives", dirs_exist_ok=True)
+        for home in dict.fromkeys((main, ROOT)):
+            if (home / "data_sources/archives").is_dir():
+                shutil.copytree(home / "data_sources/archives", building / "data_sources/archives", dirs_exist_ok=True)
         building.rename(place)
     if git("status", "--porcelain", root=place).strip():
         raise SystemExit(f"{place} was changed. Look at it, then remove it.")
+    # Without the Rust session the live chat and API tests skip themselves.
+    crate = place / "experiments/rust_executor/Cargo.toml"
+    if crate.is_file():
+        for command in (["cargo", "build", "--release", "--manifest-path", str(crate)],
+                        [sys.executable, str(place / "scripts/ordinary_native.py"), "--qualify"]):
+            done = subprocess.run(command, cwd=place, capture_output=True, encoding="utf-8", errors="replace")
+            if done.returncode:
+                raise SystemExit(f"The Rust session did not build here:\n{(done.stdout + done.stderr)[-3000:]}")
     return place
+
+
+def built(root):
+    """A test that skips without the Rust session never opens it, so its pass must not outlive this."""
+    return (root / "experiments/rust_executor/target/release").is_dir()
 
 
 def save(path, record, tries=3):
@@ -281,7 +295,7 @@ def main():
     record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
     files = tree(root)
     head = git("rev-parse", "HEAD", root=root).strip()
-    whole_key, names_key = digest([files, head]), digest(sorted(files))
+    whole_key, names_key = digest([files, head]), digest([sorted(files), built(root)])
     modules = args.modules or sorted(p.stem for p in (root / "tests").glob("test_*.py"))
     cost = {}
     for name, row in record.items():
