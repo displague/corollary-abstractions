@@ -13,6 +13,7 @@ mod conversion;
 #[cfg(test)]
 mod conversion_check;
 mod counting;
+mod stories;
 mod distributed;
 mod encoder;
 mod grammar;

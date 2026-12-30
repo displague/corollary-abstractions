@@ -88,11 +88,11 @@ pub(crate) fn tokens(text: &str) -> Vec<String> {
     out
 }
 
-fn small(w: &str) -> Option<u64> {
+pub(crate) fn small(w: &str) -> Option<u64> {
     ONES.iter().position(|n| *n == w).map(|n| n as u64)
 }
 
-fn ten(w: &str) -> Option<u64> {
+pub(crate) fn ten(w: &str) -> Option<u64> {
     TENS.iter().position(|n| *n == w).map(|n| n as u64 * 10 + 20)
 }
 
@@ -179,7 +179,7 @@ pub(crate) fn counts(w: &str) -> bool {
     number(w).is_some() || matches!(w, "a" | "an" | "another" | "dozen" | "couple" | "pair") || among(VAGUE, w)
 }
 
-fn shape(w: &str, first: bool) -> [f32; SHAPES] {
+pub(crate) fn shape(w: &str, first: bool) -> [f32; SHAPES] {
     let c = w.chars().next().unwrap_or(' ');
     [
         c.is_ascii_digit(),

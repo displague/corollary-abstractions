@@ -103,7 +103,12 @@ class Reader(nn.Module):
     def g(self, name):
         return self.core[name.replace(".", "/")]
 
-    def forward(self, x, at, seen, shapes, real):
+    def ends(self):
+        return (self.role, self.asks, self.start_from, self.end_from, self.start_to, self.end_to, self.no_item, self.question,
+                self.no_question)
+
+    def encode(self, x, at, seen, shapes, real):
+        """The message as a whole, and each of its words."""
         n, m, drop = *x.shape, lambda z: F.dropout(z, self.drop, self.training)
         norm = lambda h, k: F.layer_norm(h, (WIDE,), self.g(k+".weight"), self.g(k+".bias"), 1e-12)
         line = lambda h, k: F.linear(h, self.g(k+".weight"), self.g(k+".bias"))
@@ -117,7 +122,10 @@ class Reader(nn.Module):
             z = F.scaled_dot_product_attention(heads("query"), heads("key"), heads("value"), attn_mask=seen[:, None, None])
             h = norm(h+drop(line(z.transpose(1, 2).reshape(n, m, WIDE), q+"attention.output.dense")), q+"attention.output.LayerNorm")
             h = norm(h+drop(line(F.gelu(line(h, q+"intermediate.dense")), q+"output.dense")), q+"output.LayerNorm")
-        whole, h = h[:, 0], drop(h.gather(1, place))
+        return h[:, 0], drop(h.gather(1, place))
+
+    def forward(self, x, at, seen, shapes, real):
+        whole, h = self.encode(x, at, seen, shapes, real)
         r = torch.arange(h.shape[1], device=x.device)
         far = self.distance((r[None]-r[:, None]).clamp(-REACH, REACH)+REACH)
         point = lambda a, b, k: (a(h)@b(h).transpose(1, 2)/8+far[None, ..., k]).masked_fill(~real[:, None], -1e9)
@@ -212,8 +220,9 @@ def save(net, path):
         q = f"encoder.layer.{i}."
         out += b"".join(line(q+k) for k in ("attention.self.query", "attention.self.key", "attention.self.value", "attention.output.dense"))
         out += norm(q+"attention.output.LayerNorm")+line(q+"intermediate.dense")+line(q+"output.dense")+norm(q+"output.LayerNorm")
-    out += end(net.shape)+b"".join(end(x) for x in (net.role, net.asks, net.start_from, net.end_from, net.start_to, net.end_to,
-                                                     net.no_item, net.question, net.no_question))+small(net.distance.weight)
+    out += end(net.shape)+b"".join(end(x) for x in net.ends())
+    if hasattr(net, "distance"):
+        out += small(net.distance.weight)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(out)
     print(path.name, len(out), sha256(out).hexdigest())

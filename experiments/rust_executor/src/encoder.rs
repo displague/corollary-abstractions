@@ -1,8 +1,9 @@
 //! A small text encoder that marks the amounts, things and question in a
-//! message (ADR 0231).
+//! message (ADR 0231), or judges how a story's amounts combine (ADR 0234).
 //!
 //! The core is MiniLM (Apache 2.0), tuned with its ends by
-//! `experiments/counting_reader.py`. It only points at words. `reader.rs`
+//! `experiments/counting_reader.py` and `story_reader.py`. It only points at
+//! words and judges pairs. `reader.rs`
 //! works out every number and `counting.rs` does the counting.
 use std::{collections::HashMap, fs, path::Path};
 
@@ -14,6 +15,9 @@ const REACH: usize = 16;
 pub(crate) const FILE: &str = "counting-reader-v1.bin";
 const BYTES: usize = 23_109_777;
 const PIN: u64 = 0x126e5a22880d819f;
+pub(crate) const STORIES: &str = "story-reader-v1.bin";
+const STORY_BYTES: usize = 0;
+const STORY_PIN: u64 = 0;
 /// Numbers that describe how a word is written.
 pub(crate) const SHAPES: usize = 10;
 
@@ -55,7 +59,8 @@ struct Rows8 {
     scales: Vec<f32>,
 }
 
-pub(crate) struct Encoder {
+/// The part every reader shares: it turns a message into rows of numbers.
+struct Core {
     vocab: HashMap<String, u32>,
     words: Rows8,
     places: Matrix,
@@ -63,7 +68,24 @@ pub(crate) struct Encoder {
     start: Norm,
     layers: Vec<Layer>,
     shape: Linear,
+}
+
+/// Marks the amounts, things and question of a message (`reader.rs`).
+pub(crate) struct Encoder {
+    core: Core,
     ends: Ends,
+}
+
+/// Judges how the amounts of a story combine (`stories.rs`). It is several
+/// networks, trained apart, whose judgments are averaged.
+pub(crate) struct Judges(Vec<Judge>);
+
+struct Judge {
+    core: Core,
+    can: Linear,
+    need: Linear,
+    meet: Linear,
+    how: Linear,
 }
 
 struct Ends {
@@ -213,13 +235,122 @@ impl<'a> Bytes<'a> {
     }
 }
 
+/// The file's bytes, if they are the ones this program was tested with.
+fn pinned(path: &Path, bytes: usize, pin: u64) -> Option<Vec<u8>> {
+    let raw = fs::read(path).ok()?;
+    (raw.len() == bytes && crate::grammar::fingerprint(&raw) == pin).then_some(raw)
+}
+
+impl Judges {
+    pub(crate) fn load(path: &Path) -> Option<Self> {
+        let raw = pinned(path, STORY_BYTES, STORY_PIN)?;
+        let b = &mut Bytes(&raw);
+        let mut all = vec![];
+        while !b.0.is_empty() {
+            let core = Core::load(b)?;
+            all.push(Judge { core, can: b.linear()?, need: b.linear()?, meet: b.linear()?, how: b.linear()? });
+        }
+        Some(Self(all))
+    }
+
+    /// Can this be answered, is each amount needed, and how does each pair
+    /// combine: a+b, a-b, b-a, a*b, a/b, b/a. All are chances. `at` gives the
+    /// word each amount starts at.
+    pub(crate) fn read(&self, words: &[String], shapes: &[[f32; SHAPES]], at: &[usize]) -> Option<(f32, Vec<f32>, Vec<Vec<[f32; 6]>>)> {
+        let n = at.len();
+        let mut out = (0.0, vec![0.0; n], vec![vec![[0.0; 6]; n]; n]);
+        let part = 1.0 / self.0.len() as f32;
+        let likely = |x: f32| 1.0 / (1.0 + (-x).exp());
+        let read: Vec<_> = std::thread::scope(|s| {
+            let runs: Vec<_> = self.0.iter().map(|j| s.spawn(|| j.core.read(words, shapes))).collect();
+            runs.into_iter().map(|r| r.join().ok().flatten()).collect()
+        });
+        for (judge, read) in self.0.iter().zip(read) {
+            let (whole, h) = read?;
+            out.0 += part * likely(judge.can.on(&whole)[0]);
+            let row = |i: usize| &h[at[i] * WIDE..(at[i] + 1) * WIDE];
+            for i in 0..n {
+                out.1[i] += part * likely(judge.need.on(row(i))[0]);
+                for j in i + 1..n {
+                    let (a, b) = (row(i), row(j));
+                    let mut both = [a, b].concat();
+                    both.extend(a.iter().zip(b).map(|(a, b)| a * b));
+                    both.extend(&whole);
+                    let mut meet = judge.meet.on(&both);
+                    meet.iter_mut().for_each(|x| *x = x.tanh());
+                    let mut how = judge.how.on(&meet);
+                    share(&mut how);
+                    out.2[i][j].iter_mut().zip(how).for_each(|(o, p)| *o += part * p);
+                }
+            }
+        }
+        Some(out)
+    }
+}
+
 impl Encoder {
     pub(crate) fn load(path: &Path) -> Option<Self> {
-        let raw = fs::read(path).ok()?;
-        if raw.len() != BYTES || crate::grammar::fingerprint(&raw) != PIN {
-            return None;
-        }
+        let raw = pinned(path, BYTES, PIN)?;
         let b = &mut Bytes(&raw);
+        let core = Core::load(b)?;
+        let ends = Ends {
+            role: b.linear()?,
+            asks: b.linear()?,
+            start_from: b.linear()?,
+            end_from: b.linear()?,
+            start_to: b.linear()?,
+            end_to: b.linear()?,
+            no_item: b.linear()?,
+            question: b.linear()?,
+            no_question: b.linear()?,
+            distance: b.matrix()?,
+        };
+        b.0.is_empty().then_some(Self { core, ends })
+    }
+
+
+    /// None when the message is longer than the encoder reads.
+    pub(crate) fn read(&self, words: &[String], shapes: &[[f32; SHAPES]]) -> Option<Marks> {
+        let (whole, h) = self.core.read(words, shapes)?;
+        let (n, e) = (words.len(), &self.ends);
+        let point = |from: &Linear, to: &Linear, end: usize| -> Vec<Vec<f32>> {
+            let (from, to, wide) = (from.on(&h), to.on(&h), from.weight.rows);
+            (0..n)
+                .map(|i| {
+                    (0..n)
+                        .map(|j| {
+                            let far = (j + REACH).saturating_sub(i).min(2 * REACH);
+                            dot(&from[i * wide..(i + 1) * wide], &to[j * wide..(j + 1) * wide]) / 8.0 + e.distance.row(far)[end]
+                        })
+                        .collect()
+                })
+                .collect()
+        };
+        let shared = |mut v: Vec<f32>| {
+            share(&mut v);
+            v
+        };
+        let none = e.no_item.on(&h);
+        let starts = point(&e.start_from, &e.start_to, 0).into_iter().zip(none).map(|(mut v, no)| {
+            v.push(no);
+            shared(v)
+        });
+        let question = e.question.on(&h);
+        let mut from: Vec<f32> = question.iter().step_by(2).copied().collect();
+        from.extend(e.no_question.on(&whole));
+        Some(Marks {
+            roles: e.role.on(&h).chunks_exact(e.role.weight.rows).map(|r| shared(r.to_vec())).collect(),
+            starts: starts.collect(),
+            ends: point(&e.end_from, &e.end_to, 1).into_iter().map(shared).collect(),
+            asks: 1.0 / (1.0 + (-e.asks.on(&whole)[0]).exp()),
+            question: shared(from),
+            question_end: shared(question.iter().skip(1).step_by(2).copied().collect()),
+        })
+    }
+}
+
+impl Core {
+    fn load(b: &mut Bytes) -> Option<Self> {
         if b.take(4)? != b"CRE1" {
             return None;
         }
@@ -248,19 +379,7 @@ impl Encoder {
             })
             .collect::<Option<_>>()?;
         let shape = b.linear()?;
-        let ends = Ends {
-            role: b.linear()?,
-            asks: b.linear()?,
-            start_from: b.linear()?,
-            end_from: b.linear()?,
-            start_to: b.linear()?,
-            end_to: b.linear()?,
-            no_item: b.linear()?,
-            question: b.linear()?,
-            no_question: b.linear()?,
-            distance: b.matrix()?,
-        };
-        b.0.is_empty().then_some(Self { vocab, words, places, types, start, layers, shape, ends })
+        Some(Self { vocab, words, places, types, start, layers, shape })
     }
 
     fn mark(&self, name: &str) -> u32 {
@@ -321,8 +440,8 @@ impl Encoder {
         h
     }
 
-    /// None when the message is longer than the encoder reads.
-    pub(crate) fn read(&self, words: &[String], shapes: &[[f32; SHAPES]]) -> Option<Marks> {
+    /// The message as a whole and each of its words. None when it is too long.
+    fn read(&self, words: &[String], shapes: &[[f32; SHAPES]]) -> Option<(Vec<f32>, Vec<f32>)> {
         let (mut ids, mut at) = (vec![self.mark("[CLS]")], vec![]);
         for (word, shape) in words.iter().zip(shapes) {
             at.push((ids.len(), *shape));
@@ -333,41 +452,6 @@ impl Encoder {
             return None;
         }
         let all = self.run(&ids, &at);
-        let top = &all[..WIDE];
-        let h: Vec<f32> = at.iter().flat_map(|(i, _)| all[i * WIDE..(i + 1) * WIDE].iter().copied()).collect();
-        let (n, e) = (words.len(), &self.ends);
-        let point = |from: &Linear, to: &Linear, end: usize| -> Vec<Vec<f32>> {
-            let (from, to, wide) = (from.on(&h), to.on(&h), from.weight.rows);
-            (0..n)
-                .map(|i| {
-                    (0..n)
-                        .map(|j| {
-                            let far = (j + REACH).saturating_sub(i).min(2 * REACH);
-                            dot(&from[i * wide..(i + 1) * wide], &to[j * wide..(j + 1) * wide]) / 8.0 + e.distance.row(far)[end]
-                        })
-                        .collect()
-                })
-                .collect()
-        };
-        let shared = |mut v: Vec<f32>| {
-            share(&mut v);
-            v
-        };
-        let none = e.no_item.on(&h);
-        let starts = point(&e.start_from, &e.start_to, 0).into_iter().zip(none).map(|(mut v, no)| {
-            v.push(no);
-            shared(v)
-        });
-        let question = e.question.on(&h);
-        let mut from: Vec<f32> = question.iter().step_by(2).copied().collect();
-        from.extend(e.no_question.on(top));
-        Some(Marks {
-            roles: e.role.on(&h).chunks_exact(e.role.weight.rows).map(|r| shared(r.to_vec())).collect(),
-            starts: starts.collect(),
-            ends: point(&e.end_from, &e.end_to, 1).into_iter().map(shared).collect(),
-            asks: 1.0 / (1.0 + (-e.asks.on(top)[0]).exp()),
-            question: shared(from),
-            question_end: shared(question.iter().skip(1).step_by(2).copied().collect()),
-        })
+        Some((all[..WIDE].to_vec(), at.iter().flat_map(|(i, _)| all[i * WIDE..(i + 1) * WIDE].iter().copied()).collect()))
     }
 }

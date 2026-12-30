@@ -12,6 +12,7 @@ pub use crate::distributed::{
 pub use crate::joint::{Attachment, Policy};
 pub use crate::predicates::{PairCheck, Predicates, Witness};
 pub use crate::counting::Counting;
+pub use crate::stories::Story;
 pub use crate::rates::Rates;
 use crate::rates::Said;
 pub use crate::scaling::Scaling;
@@ -310,6 +311,7 @@ pub struct Reply {
     pub scaling: Option<Scaling>,
     pub rates: Option<Rates>,
     pub counting: Option<Counting>,
+    pub story: Option<Story>,
 }
 
 impl Reply {
@@ -337,6 +339,7 @@ impl Reply {
             scaling: None,
             rates: None,
             counting: None,
+            story: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -521,6 +524,10 @@ impl Reply {
                     r#","counting":{}"#,
                     x.evidence_json()
                 ))
+                + &self.story.as_ref().map_or_else(String::new, |x| format!(
+                    r#","story":{}"#,
+                    x.evidence_json()
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -635,6 +642,7 @@ pub struct Session<'a> {
     scaling: Option<Scaling>,
     rates: Option<Rates>,
     counting: Option<Counting>,
+    story: Option<Story>,
 }
 
 impl<'a> Session<'a> {
@@ -660,6 +668,7 @@ impl<'a> Session<'a> {
             scaling: None,
             rates: None,
             counting: None,
+            story: None,
         }
     }
     pub fn history(&self) -> &[String] {
@@ -730,6 +739,23 @@ impl<'a> Session<'a> {
             let mut reply = Reply::new(Kind::Answer, why.to_owned());
             reply.rates = Some(plan.clone());
             return Ok(self.finish(reply));
+        }
+        // Two readings of a story were offered, or one was given.
+        let story = self.story.take();
+        if let Some(story) = &story {
+            let (told, text) = if crate::standalone::asks_why(&command) {
+                (Some(story.clone()), story.explanation())
+            } else {
+                let told = story.choose(raw);
+                let text = told.as_ref().and_then(Story::settled);
+                (told, text)
+            };
+            if let Some(text) = text {
+                let mut reply = Reply::new(Kind::Answer, text);
+                self.story = told.clone();
+                reply.story = told;
+                return Ok(self.finish(reply));
+            }
         }
         let prior = self.focus.take();
         let mut reply = self.process(turn, raw);
@@ -869,6 +895,27 @@ impl<'a> Session<'a> {
                 reply.counting = self.counting.clone();
             }
         }
+        // Every calculation the amounts allow, compared by answer.
+        if matches!(reply.kind, Kind::Defer | Kind::Observe)
+            && self.pending.is_none()
+            && self.waiting.is_none()
+            && self.scenario.is_none()
+            && let Some((story, said)) = self
+                .lexicon
+                .stories
+                .step(&self.turns.iter().map(String::as_str).collect::<Vec<_>>())
+        {
+            use crate::stories::Said;
+            let (kind, text) = match said {
+                Said::Answer(x) => (Kind::Answer, x),
+                Said::Clarify(x) => (Kind::Clarify, x),
+            };
+            let observations = reply.observations.take();
+            reply = Reply::new(kind, text);
+            reply.observations = observations;
+            self.story = Some(story.clone());
+            reply.story = Some(story);
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -958,6 +1005,9 @@ impl<'a> Session<'a> {
             state.push_str(&format!("{x:?}"));
         }
         if let Some(x) = &self.counting {
+            state.push_str(&format!("{x:?}"));
+        }
+        if let Some(x) = &self.story {
             state.push_str(&format!("{x:?}"));
         }
         self.context.fingerprint(&mut state);
