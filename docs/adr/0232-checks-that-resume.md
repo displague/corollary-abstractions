@@ -30,8 +30,8 @@ after its program changed.
 That run came before reuse was made finer. At that point 417 of the 552 parts
 still depended on every file. The new share is not measured yet.
 
-The cold reading was a separate cost of about 57 minutes. It now works in
-eight threads. Its new time is not measured yet either.
+The cold reading was a separate cost of about 57 minutes. It now scrambles
+its 200 bundles in eight threads and takes 15.5 minutes. I expected about 8.
 
 ## Retired
 
@@ -41,7 +41,8 @@ release check. This does, so the runner and its tests are gone.
 
 ## Limits
 
-15.4 minutes is just over the goal. Reuse trusts that a part opens the same
+Each step is just over the goal, and the cold reading comes first, so a
+release that needs both takes about 31 minutes. Reuse trusts that a part opens the same
 files when they have not changed. A part that depends on the clock, the
 network or an outside program can pass from memory when it would fail now.
 The fresh run before a tag is there for that.

@@ -9,7 +9,7 @@ Two assertions therefore, not one.
 repository root : <repo>
 program tree    : renamed to scripts.renamed-away-by-cold-harness
 scripts/ exists : False
-cwd             : ~\AppData\Local\Temp\cold-receipt-g1dxb_qu\good (inside repo: False)
+cwd             : ~\AppData\Local\Temp\cold-receipt-ld3z4ke_\good (inside repo: False)
 
 interpreter
 -----------

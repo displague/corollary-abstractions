@@ -9,7 +9,7 @@
     "flags_isolated": true,
     "inside_repository": false
   },
-  "cwd": "~\\AppData\\Local\\Temp\\cold-receipt-g1dxb_qu\\good",
+  "cwd": "~\\AppData\\Local\\Temp\\cold-receipt-ld3z4ke_\\good",
   "cwd_inside_repository": false,
   "assertion_1_program_tree_unresolvable": {
     "statement": "an import of a known program module raises, with the traceback quoted",

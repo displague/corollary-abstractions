@@ -59,7 +59,7 @@
   "ordering": {
     "cr_p0_first_commit": "d93015000d057f06e301c4bb146ec3cf1047b7cd",
     "cr_p1_first_commit": "af4fb078537bdd5cc909a053fc8d945e824e06db",
-    "cr_p0_latest_commit": "a2e37418aa9b0e1d7eae1cb266c5cb6620092e47",
+    "cr_p0_latest_commit": "679512acdc1b1bc065e5af248465d94d66ff5210",
     "cr_p1_latest_commit": "af4fb078537bdd5cc909a053fc8d945e824e06db",
     "cr_p0_precedes_cr_p1": true,
     "how_checked": "git merge-base --is-ancestor over the commits that INTRODUCED each artifact; the latest commits are recorded beside them so a later amendment stays visible without falsifying an ordering that did hold"
@@ -108,7 +108,7 @@
     "inputs": [
       {
         "path": "cold/census_run2.json",
-        "sha256_lf": "69cf0d40d6596d8988d1e5211f2d5d41e380676aa85075cc6599f78bd774f39c"
+        "sha256_lf": "31d87ecf87aa51ec278e094443823306bbae31b57d98b492c14f79386acd1917"
       }
     ],
     "emitted_at_generation": true
