@@ -4480,6 +4480,7 @@
       "pin_a": "prover/**/lean-toolchain",
       "pin_b": "prover/**/lean-toolchain",
       "values": {
+        "prover/lean/boollaws/lean-toolchain": "leanprover/lean4:v4.32.2",
         "prover/lean/ingested/lean-toolchain": "leanprover/lean4:v4.32.2",
         "prover/lean/normalizer/lean-toolchain": "leanprover/lean4:v4.32.2",
         "prover/lean/proofcurve/lean-toolchain": "leanprover/lean4:v4.29.1",
@@ -4947,7 +4948,7 @@
       },
       {
         "path": "scripts/ordinary_native.py",
-        "sha256_lf": "0adbdb7423f1e5766fac4868a749037100edbac618396f380f642fc0c83079af"
+        "sha256_lf": "5fcaa3005456f6fa762eee316af44a0301be26f8c06ec265a7d624357b211794"
       },
       {
         "path": "scripts/ownership.py",
