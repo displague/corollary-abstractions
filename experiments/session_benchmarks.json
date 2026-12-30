@@ -6,14 +6,14 @@
    "none": 60
   },
   "SVAMP": {
-   "right": 5,
+   "right": 7,
    "wrong": 0,
-   "none": 995
+   "none": 993
   },
   "object_counting": {
-   "right": 0,
-   "wrong": 0,
-   "none": 250
+   "right": 74,
+   "wrong": 5,
+   "none": 171
   },
   "multistep_arithmetic_two": {
    "right": 250,
@@ -33,14 +33,14 @@
    "none": 57
   },
   "SVAMP": {
-   "right": 21,
+   "right": 23,
    "wrong": 81,
-   "none": 898
+   "none": 896
   },
   "object_counting": {
-   "right": 0,
-   "wrong": 0,
-   "none": 250
+   "right": 74,
+   "wrong": 5,
+   "none": 171
   },
   "multistep_arithmetic_two": {
    "right": 250,

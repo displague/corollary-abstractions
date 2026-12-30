@@ -64,3 +64,36 @@ conversations from the prompt that A to D used. The two are pooled.
   this may well fail.
 - Public counting: my guess is 40 to 100 of 250 right.
 - Session gate: no right answer lost and no new wrong one.
+
+## Results
+
+Two new authors, asked after the code was committed at `ff7d605`, opened once
+(`experiments/counting_e.json`, `counting_f.json`):
+
+| | Numbers right | Wrong answers | Asked when it should |
+|---|---|---|---|
+| Set E | 20 of 38 | 0 | 8 |
+| Set F | 23 of 37 | 1 | 7 |
+| Both | **43 of 75 (57%)** | **1 of 44 answers (2%)** | 15 |
+
+Both conditions hold, so the reader stays installed. My guess of 40% was too
+low. The one wrong answer counted socks and belts as clothing and left out a
+watch, where the author wanted a question. The hand-written reader got 29%
+and 31% on earlier authors' sets.
+
+Two sets by one model are a small test. Nearly half the numbers are still
+left unanswered.
+
+Public tasks, through the session both APIs use. Right / wrong / none:
+
+| Task | Before | Now | Plain chat now | v0.29.0 research | Qwen2.5-1.5B |
+|---|---|---|---|---|---|
+| Counting, 250 | 0 / 0 / 250 | 74 / 5 / 171 | 74 / 5 / 171 | 173 / 16 / 61 | 17 / 39 / 194 |
+| SVAMP, 1,000 (development) | 5 / 0 / 995 | 7 / 0 / 993 | 23 / 81 / 896 | 155 / 368 / 477 | 341 / 482 / 177 |
+
+Counting is within my guess of 40 to 100. AIME stays at none right.
+
+The first plain chat run showed no wrong answers on SVAMP. That was false.
+This checkout lacked the trained files of the old Python fallback, so it said
+nothing. With them it is wrong 81 times, as before. The benchmark now refuses
+to run without them.

@@ -101,6 +101,11 @@ def chat(rows):
     from dialogue import Chat
     from scripts import ordinary_native
     native, other = ordinary_native.Session("cli"), Chat()
+    # Without its networks the fallback stays silent and looks free of errors.
+    readers = other.weights.parent/"quantity-identity"
+    needed = [other.weights, *(readers/f"{kind}-{seed}.pt" for kind in ("mixed", "links") for seed in (11, 23, 47))]
+    if missing := [p.name for p in needed if not p.is_file()]:
+        raise SystemExit(f"Plain chat needs {', '.join(missing)} under {other.weights.parent}")
     out = []
     for q, _ in rows:
         for text in ("reset", " ".join(q.split())):

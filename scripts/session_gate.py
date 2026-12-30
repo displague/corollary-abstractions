@@ -25,6 +25,8 @@ SCALING = ("natural_a", "natural_b", "natural_c", "natural_d", "natural_e",
 # Two people receive something and a third only looks on (ADR 0226).
 OBSERVERS = {"links_blind": "links_keys", "links_repeat": "links_repeat_keys"}
 RATES = ("rates_a", "rates_b", "rates_c")
+# Mixed lists and what belongs (ADR 0231).
+COUNTING = tuple(f"counting_{x}" for x in "abcdef")
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)")
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
 
@@ -38,10 +40,10 @@ def score(exe):
     for name in SCALING:
         rows = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         asked += [(f"{name}/{r['kind']}/{i}", [r["question"]], [r]) for i, r in enumerate(rows)]
-    for name in RATES:
+    for name in (*RATES, *COUNTING):
         data = json.loads((ROOT/f"experiments/{name}.json").read_text(encoding="utf-8"))
         for group, rows in data.items():
-            asked += [(f"{name}/{group}/{i}", r["turns"], r["want"]) for i, r in enumerate(rows)]
+            asked += [(f"{name}/{group}/{i}", [" ".join(t.split()) for t in r["turns"]], r["want"]) for i, r in enumerate(rows)]
     for name, keys in OBSERVERS.items():
         rows, keys = (json.loads((ROOT/f"experiments/{f}.json").read_text(encoding="utf-8")) for f in (name, keys))
         for i, (r, k) in enumerate(zip(rows, keys, strict=True)):
@@ -85,7 +87,7 @@ def main():
     a = p.parse_args()
     subprocess.run([sys.executable, ROOT/"scripts/export_laws.py", "--check"], check=True)
     got = score(a.exe)
-    for name in (*SETS, *SCALING, *RATES, *OBSERVERS):
+    for name in (*SETS, *SCALING, *RATES, *COUNTING, *OBSERVERS):
         mine = [v for k, v in got.items() if k.startswith(name)]
         print(f"{name:20}" + "  ".join(f"{v} {mine.count(v):3}" for v in ("right", "wrong", "none")))
     if a.record:

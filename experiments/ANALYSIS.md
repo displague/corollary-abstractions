@@ -8561,8 +8561,8 @@ Right / wrong / no answer. [Counts](session_benchmarks.json).
 | Task | Questions | Session, both APIs | Plain chat | Qwen2.5-1.5B |
 | --- | ---: | ---: | ---: | ---: |
 | AIME 2025 and 2026 | 60 | 0 / 0 / 60 | 0 / 3 / 57 | 0 / 50 / 10 |
-| SVAMP | 1,000 | 5 / 0 / 995 | 21 / 81 / 898 | 341 / 482 / 177 |
-| Object counting | 250 | 0 / 0 / 250 | 0 / 0 / 250 | 17 / 39 / 194 |
+| SVAMP | 1,000 | 7 / 0 / 993 | 23 / 81 / 896 | 341 / 482 / 177 |
+| Object counting | 250 | 74 / 5 / 171 | 74 / 5 / 171 | 17 / 39 / 194 |
 | Multistep arithmetic and Boolean | 500 | 500 / 0 / 0 | 500 / 0 / 0 | 143 of 500 right |
 
 The same tasks on v0.29.0, replayed. Its research setup was never what chat
@@ -8583,3 +8583,8 @@ wrong on two new authors. Neither is installed.
 The Qwen AIME run is new, limited to 2,048 tokens an answer. Its other
 numbers are the archived ones. On a sample of 270 questions, both APIs gave
 exactly the session's result.
+
+[The learned reader of amounts](../docs/adr/0231-a-learned-reader-of-amounts.md),
+installed after v0.30.0, gave the counting gain above. On two new authors it
+got 43 of 75 numbers right and 1 of 44 answers wrong. SVAMP was read during
+its development, so SVAMP is not a fair test of it.

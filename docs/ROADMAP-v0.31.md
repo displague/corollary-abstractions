@@ -11,19 +11,21 @@ checks it. No new experiment starts outside it.
 ## 1. Move the skills only chat has
 
 **First, recover what v0.29 could already do.** Its research setup got 328
-of 1,250 public language questions. Chat got 17 and the APIs none. Start with
-counting ("how many vegetables do I have?"): 173 right and 16 wrong of 250.
-But those networks learned the test's one sentence pattern: on 40
-conversations by a new author they answer none. So do not connect them.
-A first reader for ordinary lists, written by hand,
-[also failed](adr/0229-counting-in-the-session.md): on two
-new authors it got 22 of 73 right, with 9 wrong of 31 answers. So
-learn it: a small reader trained on varied lists, and a small judge of what
-belongs to a kind. Judge both on new authors first and the public test
-second.
+of 1,250 public language questions. Chat got 17 and the APIs none.
 
-Before that, fix the installed totals reader. It answers 17 flowers for
-"12 roses, 7 tulips and 5 daisies" and does not say what it left out.
+- **Counting: shipped.** A learned reader marks the words, Rust adds, and a
+  judge says what belongs ([0231](adr/0231-a-learned-reader-of-amounts.md)).
+  On two new authors it got 43 of 75 numbers right, with 1 wrong of 44
+  answers. The public task went from 0 to 74 of 250, with 5 wrong. v0.29's
+  networks got 173 there, and none of a new author's 40 conversations.
+  Next: answer more of the lists it now leaves alone.
+- **"17 flowers": fixed.** Tulips count, and a total names what it left out
+  ([0230](adr/0230-a-judge-of-kinds.md)).
+- **SVAMP is no longer a fair test for us.** It was read during development
+  of the counting reader. Choose a new public word-problem test, unopened,
+  before the next claim about word problems.
+- **The reader's file must ship.** `counting-reader-v1.bin` (23 MB) is not in
+  git. Attach it to the next release and add it to the data manifest.
 
 SVAMP comes next, because that reader is wrong more than
 twice as often as it is right.
@@ -88,9 +90,11 @@ grammars written by hand, which is a drift from "a small learned reader".
 - More treebanks do not fix this. Retraining the word tables on three
   instead of one helped only text like the added text, and lost an answer
   ([0228](adr/0228-more-treebanks.md)).
+- **First learned reader: installed** for amounts and lists
+  ([0231](adr/0231-a-learned-reader-of-amounts.md)).
 - **Next learned step:** choose the operation and its amounts from the
   person's sentence, trained on independently written examples and never on
-  benchmark answers. The gate has 1340 questions for judging it. It must beat
+  benchmark answers. The session gate judges it. It must beat
   the hand-written readers on a new author.
 - Memory that survives between chats, with who said it and where, is still
   not started. Item 2 is its first piece.

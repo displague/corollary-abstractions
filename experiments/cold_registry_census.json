@@ -4451,8 +4451,8 @@
       "role": "runs every python-based recheck procedure",
       "pin_hash": null,
       "pin_is_over": null,
-      "resolved_path": "C:/Python314/python.exe",
-      "version": "3.14.3",
+      "resolved_path": "~/Documents/corollary-abstractions/.venv/Scripts/python.exe",
+      "version": "3.13.12",
       "selection_provenance": "machine_state",
       "selection_note": "no digest of the interpreter is pinned anywhere in this repository; §6 pre-tags it program_configured and §8 states the consequence — every python-based recheck's SURVIVES downgrades to UNTESTED"
     },
@@ -4462,7 +4462,8 @@
       "pin_hash": null,
       "pin_is_over": null,
       "selection_provenance": "machine_state",
-      "import_error": "ModuleNotFoundError: No module named 'mypy'"
+      "version": "2.3.0",
+      "resolved_path": "~/Documents/corollary-abstractions/.venv/Lib/site-packages/mypy/__init__.cp313-win_amd64.pyd"
     },
     {
       "name": "jsonschema",
@@ -4471,7 +4472,7 @@
       "pin_is_over": null,
       "selection_provenance": "machine_state",
       "version": "4.26.0",
-      "resolved_path": "~/AppData/Roaming/Python/Python314/site-packages/jsonschema/__init__.py"
+      "resolved_path": "~/Documents/corollary-abstractions/.venv/Lib/site-packages/jsonschema/__init__.py"
     }
   ],
   "pin_divergence": [
@@ -4686,7 +4687,7 @@
       },
       {
         "path": "scripts/experiment_ledger.py",
-        "sha256_lf": "f7a6e7bd80985c5f79a67cef6cb88f501ab3244885de4154af1db74e467a0fe2"
+        "sha256_lf": "c4766680d8edf139a44575ee4adcdd310ebd1901b3db514df850d06db6ba9386"
       },
       {
         "path": "scripts/export_laws.py",
@@ -4946,7 +4947,7 @@
       },
       {
         "path": "scripts/ordinary_native.py",
-        "sha256_lf": "411520365d31173dcf3f36232dc7081cf856cc162ae2f47b9c4450b9f15df44b"
+        "sha256_lf": "7d0ebf693739be68c1257f43cbb46867fe9323e0b69d5a37a1e8c487964a1ef3"
       },
       {
         "path": "scripts/ownership.py",
@@ -5190,11 +5191,11 @@
       },
       {
         "path": "scripts/session_benchmarks.py",
-        "sha256_lf": "1ccc5e1951422f4d71f86467445e3119650a37a1a72cc3743cf1689109e1f251"
+        "sha256_lf": "17378abd17e564cd5a6eb1cd50dcec85ff18558abcbe1e581435203e09208ad8"
       },
       {
         "path": "scripts/session_gate.py",
-        "sha256_lf": "72a3b0bb125623ea50a5b61ba0ee3874e318381014e236833abb8a6102161f61"
+        "sha256_lf": "4c3029980093d9eb3a1a2c47c5a5b316aad99a6ef08cddc86a5881adb1a5c226"
       },
       {
         "path": "scripts/session_keys.py",
@@ -5324,12 +5325,7 @@
     "diff_shape": {
       "kinds_added": [],
       "kinds_removed": [],
-      "counts_moved": {
-        "program_tree_files_scanned": [
-          200,
-          201
-        ]
-      },
+      "counts_moved": {},
       "declared_recheck_procedure_moved": []
     }
   }

@@ -94,6 +94,7 @@ count_source_capture	116	inventory and category counts	offline	evaluation	-	eval
 count_source_reference	63	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
 count_source_score	231	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
 counted_classes	36	inventory and category counts	offline	evaluation	-	evaluate,tests,imported	0088 0130-0134
+counting_reader	231	counting in the session	session	training	-	-	0230 0231
 deferred_chat	102	deferred rates and revisions	rejected	component	-	evaluate,imported	0153-0163 0217
 deferred_context	76	deferred rates and revisions	rejected	evaluation	-	evaluate,imported	0153-0163 0217
 deferred_fit	187	deferred rates and revisions	rejected	training	-	evaluate,cited,imported	0153-0163 0217
@@ -197,6 +198,7 @@ inventory_reader	204	inventory and category counts	offline	component	-	evaluate,
 inventory_reference	64	inventory and category counts	offline	evaluation	-	evaluate,cited,imported	0088 0130-0134
 inventory_score	207	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
 inventory_trial	90	inventory and category counts	offline	evaluation	-	evaluate,tests,cited,imported	0088 0130-0134
+kind_judge	355	counting in the session	session	training	-	imported	0230 0231
 label_addresses	178	who said it and whose it is	study	evaluation	-	tests	0033-0079 0093
 label_binding	150	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 label_checks	139	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
