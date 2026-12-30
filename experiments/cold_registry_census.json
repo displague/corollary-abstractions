@@ -4687,7 +4687,7 @@
       },
       {
         "path": "scripts/experiment_ledger.py",
-        "sha256_lf": "c4766680d8edf139a44575ee4adcdd310ebd1901b3db514df850d06db6ba9386"
+        "sha256_lf": "8ed02b4f5df23e1bb8652da46bb8ab1cd3506cbe136ecc2f01b42d73fd67fb3c"
       },
       {
         "path": "scripts/export_laws.py",
@@ -4947,7 +4947,7 @@
       },
       {
         "path": "scripts/ordinary_native.py",
-        "sha256_lf": "7d0ebf693739be68c1257f43cbb46867fe9323e0b69d5a37a1e8c487964a1ef3"
+        "sha256_lf": "0adbdb7423f1e5766fac4868a749037100edbac618396f380f642fc0c83079af"
       },
       {
         "path": "scripts/ownership.py",
@@ -5191,11 +5191,11 @@
       },
       {
         "path": "scripts/session_benchmarks.py",
-        "sha256_lf": "17378abd17e564cd5a6eb1cd50dcec85ff18558abcbe1e581435203e09208ad8"
+        "sha256_lf": "4872c09f47f7e6e5cd2f8f51dd8f2d104e524eb62eaa65f0e93afcf458dcef05"
       },
       {
         "path": "scripts/session_gate.py",
-        "sha256_lf": "4c3029980093d9eb3a1a2c47c5a5b316aad99a6ef08cddc86a5881adb1a5c226"
+        "sha256_lf": "9b920687466d0bce14c1e50fe6e353eac6524022a568094d938d38a66682c7c8"
       },
       {
         "path": "scripts/session_keys.py",
