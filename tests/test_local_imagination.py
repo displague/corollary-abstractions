@@ -5,13 +5,17 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from experiments import local_imagination as bridge
+from experiments import local_server
 
 
 class ImaginationTests(TestCase):
     def setUp(self):
-        http = patch.object(bridge.local.http.client, "HTTPConnection")
+        http = patch.object(local_server.http.client, "HTTPConnection")
         self.addCleanup(http.stop)
         self.connect = http.start()
+        found = patch.object(local_server, "find", return_value=local_server.Server("Ollama", 11434, local_server.OLLAMA))
+        found.start()
+        self.addCleanup(found.stop)
         self.connection = self.connect.return_value
         self.response = self.connection.getresponse.return_value
         self.response.status = 200

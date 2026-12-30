@@ -3,7 +3,8 @@
 The caller owns facts, calculations and history. Returned text is unverified.
 Predictions before testing: malformed, partial, numerical and tool responses
 will return None. One synthetic open turn should get a relevant reply within
-the socket timeout if Ollama has the model ready. This is a smoke check only.
+the socket timeout if a local model is ready. This is a smoke check only.
+`local_server` chooses the server.
 """
 
 from __future__ import annotations
@@ -12,6 +13,11 @@ import http.client
 import json
 import re
 import unicodedata
+
+try:
+    from . import local_server
+except ImportError:
+    import local_server
 
 
 MODEL = "qwen3:4b-instruct"
@@ -148,15 +154,8 @@ def prose(text):
 
 def request(body):
     """Request bounded text once. Never start a service, redirect or dispatch actions."""
-    conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=_TIMEOUT)
-    try:
-        conn.request("POST", "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-        reply = conn.getresponse()
-        if reply.status != 200:
-            return None
-        return message_content(reply.read(_LIMIT + 1))
-    finally:
-        conn.close()
+    raw = local_server.ask(body, timeout=_TIMEOUT, limit=_LIMIT)
+    return None if raw is None else message_content(raw)
 
 
 def respond(text: str, history: list[tuple[str, str]], context: str) -> str | None:

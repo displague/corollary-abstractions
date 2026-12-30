@@ -231,8 +231,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, help="load a legacy reader checkpoint")
     parser.add_argument("--legacy", action="store_true", help="use the original 14,405-parameter reader")
     parser.add_argument("--compare", action="store_true", help="show the rule and tiny readings")
-    parser.add_argument("--assist", action="store_true", help="try local Ollama on unread questions")
-    parser.add_argument("--local", action="store_true", help="allow open conversation via local Ollama")
+    parser.add_argument("--assist", action="store_true", help="try a local model on unread questions")
+    parser.add_argument("--local", action="store_true", help="allow open conversation via a local model")
     parser.add_argument("--facts", type=Path, help="load a local JSON source of constant rates")
     parser.add_argument("--concepts", action="store_true",
                         help="teach container names and rules about their contents offline")
@@ -316,7 +316,7 @@ def main():
         return
     print(session.reply("help") if legacy else session.welcome())
     if args.assist:
-        print("Unread questions and the last accepted plan may go to local Ollama for confirmation.")
+        print("Unread questions and the last accepted plan may go to a local model for confirmation.")
     while True:
         try:
             text = input("> ")

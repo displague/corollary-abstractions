@@ -13,6 +13,7 @@ if importlib.util.find_spec("torch") is None:
     raise unittest.SkipTest("scale_reader requires PyTorch")
 
 import scale_assist as assist  # noqa: E402
+import local_server  # noqa: E402
 from scale_laws import laws  # noqa: E402
 from scale_reader import Clarify, Reading  # noqa: E402
 
@@ -24,8 +25,11 @@ def proposal(*changes):
 
 class LocalAssistTests(unittest.TestCase):
     def setUp(self):
-        factory = patch("scale_assist.http.client.HTTPConnection")
+        factory = patch("local_server.http.client.HTTPConnection")
         self.http = factory.start()
+        found = patch.object(local_server, "find", return_value=local_server.Server("Ollama", 11434, local_server.OLLAMA))
+        found.start()
+        self.addCleanup(found.stop)
         self.addCleanup(factory.stop)
         self.conn = self.http.return_value
         self.response = self.conn.getresponse.return_value

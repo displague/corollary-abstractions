@@ -1,4 +1,4 @@
-"""Optional loopback-only Ollama proposal. The caller must check and confirm it.
+"""Optional proposal from a local model. The caller must check and confirm it.
 
 Predictions before the mock run: a supported ratio question can yield exact
 fractions, while abstention, invalid bindings, redirects and server errors
@@ -14,6 +14,7 @@ import re
 from collections import Counter
 from typing import TYPE_CHECKING
 
+import local_server
 from natural_language import EXTRA, _amounts, _normalize
 from scale_reader import Clarify, Reading, VERBS
 
@@ -83,12 +84,12 @@ def _payload(text, library, previous, amounts):
         },
     }
     data = {"allowed": names, "previous": context, "question": text, "multipliers": amounts}
-    return json.dumps({
+    return {
         "model": MODEL, "stream": False, "format": schema,
         "options": {"temperature": 0, "num_predict": 192},
         "messages": [{"role": "system", "content": _PROMPT},
                      {"role": "user", "content": json.dumps(data)}],
-    }).encode()
+    }
 
 
 def _unique(pairs):
@@ -130,18 +131,10 @@ def propose(text: str, library: dict[str, Law], previous: Reading | None = None)
             raise ValueError
         amounts = _multipliers(text)
         body = _payload(text, library, previous, amounts)
-        # Direct socket destination. No URL handler, redirects, proxy or retries.
-        conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=20)
-        try:
-            conn.request("POST", "/api/chat", body, {"Content-Type": "application/json"})
-            response = conn.getresponse()
-            if response.status != 200:
-                raise ValueError
-            raw = response.read(_LIMIT + 1)
-            if len(raw) > _LIMIT:
-                raise ValueError
-        finally:
-            conn.close()
+        # Loopback only. No redirects, proxy or retries.
+        raw = local_server.ask(body, timeout=20, limit=_LIMIT)
+        if raw is None or len(raw) > _LIMIT:
+            raise ValueError
         proposal = _parse(raw, library)
         if Counter(map(str, proposal.changes.values())) != Counter(amounts):
             raise ValueError

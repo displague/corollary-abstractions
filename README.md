@@ -217,7 +217,7 @@ search experiment](docs/adr/0081-dictionary-search.md) and
 [the first public chat benchmarks](docs/adr/0080-public-chat.md).
 
 For open conversation on current main, run this from the repository
-root with Ollama running and `qwen3:4b-instruct` installed locally.
+root with a local model loaded in Unsloth, LM Studio or Ollama, tried in that order.
 
 ```powershell
 python chat.py --local --compare
@@ -246,7 +246,7 @@ for a quieter chat. Open conversation uses a separate language model.
 It can lose track of earlier details.
 
 `--local` can send text, recent exchanges, session facts and the working
-example to local Ollama. **Local** marks generated prose and **Local reading**
+example to that local model. **Local** marks generated prose and **Local reading**
 marks a local interpretation used for arithmetic. Both can be wrong.
 Type `local off` or start with `python chat.py` for offline use.
 

@@ -5,12 +5,16 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from experiments import local_dialogue as dialogue
+from experiments import local_server
 
 
 class LocalConversationTests(TestCase):
     def setUp(self):
-        connect = patch.object(dialogue.http.client, "HTTPConnection")
+        connect = patch.object(local_server.http.client, "HTTPConnection")
         self.http = connect.start()
+        found = patch.object(local_server, "find", return_value=local_server.Server("Ollama", 11434, local_server.OLLAMA))
+        found.start()
+        self.addCleanup(found.stop)
         self.addCleanup(connect.stop)
         self.conn = self.http.return_value
         self.reply = self.conn.getresponse.return_value
