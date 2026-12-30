@@ -67,6 +67,8 @@ on reused passes alone, and write the measured time in the notes.
 
 Changes under `scripts/` or `tests/` need the registry sealed again and a new
 cold reading, last, after the code is frozen.
+Run the census once, move its pin in `tests/test_render_provenance.py`, commit,
+then read. Use the shared `.venv`: the registry records the Python it ran on.
 
 ## 2. The document lifecycle (roadmap -> release notes -> next roadmap)
 

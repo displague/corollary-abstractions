@@ -89,7 +89,7 @@ class RenderProvenance(unittest.TestCase):
     def test_cold_registry_reproduces_with_no_digest_moved(self):
         expected = self._sealed(
             "experiments/cold_registry_census.json",
-            "94b95a451ea2557ea03aa9ad4fd5e7a498f2e443c59f4de3a19eeff5ecdc2519",
+            "5c88623802e8d2f83e6503bca920674bac35cb0805e00f62153ac130ae850f67",
         )
         with patch.object(
             cold_registry_census,
