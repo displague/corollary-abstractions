@@ -177,11 +177,12 @@ nothing broke. They are not a test.
 
 ## What was removed
 
-Ordinary chat no longer loads the Python networks. Seven modules and four test
-files are gone. `quantity_chat.py` and the networks it loads stay for the
-studies of shares and plans that still build on them. Studies that need the
-networks inside chat now stop and say so; run them from v0.30.0. The hint the
-Rust session passed to the old networks is gone too.
+Ordinary chat no longer loads the Python networks. Seven modules, the session
+that ran them and five test files are gone. `dialogue.py` is pinned by saved
+studies, so it is unchanged and `quantity_chat.py` now fills its slot with a
+reader that never answers. The network code itself stays for studies that load
+it directly. Studies that need the networks inside chat stop and say so; run
+them from v0.30.0. The hint the Rust session passed to the networks is gone too.
 
 ## Still wrong
 

@@ -110,7 +110,7 @@ demo_answer	139	early tiny models	early	evaluation	-	cited	v0.1-v0.9
 depth_consumer_protocol	57	early tiny models	early	evaluation	-	tests,imported	v0.1-v0.9
 depth_interface	662	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
 diagnose_analogy	138	early tiny models	early	evaluation	-	tests,cited	v0.1-v0.9
-dialogue	629	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
+dialogue	618	chat shell and references	live	component	plain	chat,evaluate,tests,cited,imported	v0.26-v0.28
 dictionary_probes	33	search by meaning	rejected	evaluation	-	evaluate,cited,imported	0081 0082 0222
 dictionary_search	184	search by meaning	rejected	component	-	evaluate,tests,cited,imported	0081 0082 0222
 direction_checks	109	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,imported	0033-0079 0093
@@ -165,7 +165,7 @@ gap_reader	66	who said it and whose it is	rejected	component	-	chat,evaluate,tes
 gap_trial	350	who said it and whose it is	study	evaluation	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 gemma_search	195	search by meaning	rejected	component	-	tests,cited	0081 0082 0222
 grammar_controls	178	rates, plans and undo	study	evaluation	-	tests,cited,imported	v0.27 v0.28
-grounded_edit	58	shares, plans and people	offline	component	-	evaluate,tests,cited,imported	0143-0152 0217
+grounded_edit	58	shares, plans and people	offline	component	-	evaluate,cited,imported	0143-0152 0217
 historical_agreement	255	unit and ownership evidence	offline	evaluation	-	evaluate,tests,imported	0166-0180
 history_reference	77	chat and API harness	tool	evaluation	-	evaluate,tests,cited,imported	0080 0083 0151 0190
 identity_probe	57	finding an earlier statement	study	evaluation	-	tests,cited	0029
@@ -266,7 +266,7 @@ observation_fit	213	observations and inquiry	offline	training	-	evaluate,cited,i
 observation_native	232	observations and inquiry	offline	component	-	evaluate,tests,cited,imported	0137 0138 0141
 observation_replay	79	observations and inquiry	offline	evaluation	-	cited	0137 0138 0141
 observation_score	141	observations and inquiry	offline	evaluation	-	evaluate,tests,cited,imported	0137 0138 0141
-operand_reader	208	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
+operand_reader	208	word-problem readers	offline	component	-	tests,cited,imported	0085 0089 0219 0234
 operation_cost	117	operation and transfer readers	offline	evaluation	-	cited	0085-0091 0219
 operation_data	112	operation and transfer readers	offline	training	-	evaluate,tests,imported	0085-0091 0219
 operation_exchange	144	operation and transfer readers	offline	evaluation	-	tests,cited	0085-0091 0219
@@ -341,9 +341,9 @@ qualifier_lengths	73	who said it and whose it is	study	evaluation	-	tests,cited,
 qualifier_order	58	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
 qualifier_reader	130	who said it and whose it is	rejected	component	-	tests,cited,imported	0033-0079 0093
 qualifier_trial	223	who said it and whose it is	study	evaluation	-	tests,cited,imported	0033-0079 0093
-quantity_chat	141	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
+quantity_chat	30	word-problem readers	offline	component	-	chat,evaluate,cited,imported	0085 0089 0219 0234
 quantity_examples	165	word-problem readers	offline	training	-	evaluate,tests,imported	0085 0089 0219 0234
-quantity_links	184	word-problem readers	offline	component	-	evaluate,cited,imported	0085 0089 0219 0234
+quantity_links	184	word-problem readers	offline	component	-	cited	0085 0089 0219 0234
 quantity_literals	78	word-problem readers	live	component	plain	chat,evaluate,tests,cited,imported	0085 0089 0219 0234
 quantity_memory	472	rates, plans and undo	live	component	plain	chat,evaluate,tests,imported	v0.27 v0.28
 quantity_native	156	word-problem readers	offline	component	-	evaluate,tests,cited,imported	0085 0089 0219 0234
@@ -507,7 +507,7 @@ train_participants	153	who said it and whose it is	study	training	-	tests,cited,
 train_people	185	who said it and whose it is	study	training	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 train_pgen	285	early tiny models	early	training	-	-	v0.1-v0.9
 train_qualifiers	85	who said it and whose it is	study	training	-	tests,cited,imported	0033-0079 0093
-train_quantity_reader	161	word-problem readers	offline	training	-	evaluate,cited,imported	0085 0089 0219 0234
+train_quantity_reader	161	word-problem readers	offline	training	-	cited,imported	0085 0089 0219 0234
 train_quantity_target	199	who said it and whose it is	study	training	-	chat,evaluate,tests,cited,imported	0033-0079 0093
 train_rate_grammar	152	rates, plans and undo	study	training	-	tests,cited,imported	v0.27 v0.28
 train_reference	86	finding an earlier statement	study	training	-	cited	0029

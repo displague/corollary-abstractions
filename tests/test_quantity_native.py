@@ -12,7 +12,6 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1] / "experiments"
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from quantity_chat import Session
     from quantity_literals import parse
 
 
@@ -39,15 +38,6 @@ class OptionalReaderTests(unittest.TestCase):
         self.assertEqual(repeat["live_corrections"]["votes"], 318)
         self.assertEqual(repeat["live_corrections"]["turns"], 120)
         self.assertEqual(repeat["live_corrections"]["with_prior"], 16)
-
-    def test_missing_reader_does_not_require_native_or_torch(self):
-        with TemporaryDirectory() as tmp, patch.dict(sys.modules, {"quantity_reader": None,
-                                                                  "quantity_native": None}):
-            (Path(tmp) / "quantity-identity").mkdir()
-            session = Session(Path(tmp))
-            self.assertIsNone(session._models())
-            self.assertIsNone(session.native)
-            self.assertEqual(session.status, "unavailable")
 
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "requires PyTorch")
@@ -83,17 +73,6 @@ class QuantityNativeTests(unittest.TestCase):
                 changed = list(features)
                 changed[index] = bad
                 q.Turn.make(changed)
-
-    def test_missing_optional_bridge_keeps_python_reader(self):
-        home = Path(self.enterContext(TemporaryDirectory()))
-        (home / "quantity-identity").mkdir()
-        models = [Mock() for _ in range(3)]
-        with patch.dict(sys.modules, {"quantity_native": None}), \
-                patch.object(self.q.reader, "load", side_effect=models):
-            session = Session(home)
-            self.assertEqual(session._models(), models)
-            self.assertIsNone(session.native)
-            self.assertEqual(session.status, "loaded")
 
     def test_changed_weights_vocabulary_or_seed_order_rejected_before_loading(self):
         q = self.q
