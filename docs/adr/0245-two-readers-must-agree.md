@@ -55,3 +55,32 @@ The two writers' files, before anyone read them. SHA-256:
 read the same file with a largest difference of 0.000004 over 400 practice stories.
 On the 1,437 opened one-fact stories, through the built session, the installed
 program has 616 right and 145 wrong and this one 635 and 111.
+
+## Result: one of five conditions fails, so it is not installed by this rule
+
+Everything through the built session, once.
+
+| | Installed | Two readers | Needed | |
+|---|---|---|---|---|
+| 1. Two new writers, 480 messages | 210 right, 54 wrong | 213 right, 48 wrong | 200 right, 40 wrong | **missed** |
+| 2. ASDiv-A, 1,217 | 709 right, 29 wrong | 726 right, 15 wrong | 695 right, 24 wrong | met |
+| 3. SVAMP, 1,000 | 211 right, 64 wrong | 234 right, 39 wrong | 205 right, 55 wrong | met |
+| 4. Gate | 706 right, 57 wrong | 700 right, 32 wrong | 57 wrong, difference 649 | met, 668 |
+| 5. Median reply, both readers | 0.04 s | 0.21 s | 0.5 s | met |
+
+I expected 1 to hold and 2 to be close. Both were wrong.
+
+On the new writers 42 of the 48 mistakes are in two of the eight versions: a changed
+word (23) and a question that lost its answer (19). There the installed reader made
+45. In the other six versions mistakes fell from 9 to 6. The two readers make this
+mistake together: "all but $385" is still taken as $385. 0244 had already
+found that MPNet does not see the changed word, so a test in which most mistakes are
+of that kind could hardly fall by a quarter. That should have been noticed when the
+condition was written. It does not turn a miss into a pass.
+
+Nothing measured is worse in total. In the gate, one answer at a time, 17 right
+answers are lost, 11 are gained, 5 mistakes are new and 30 are gone. The first story
+in a session takes 0.8 s instead of 0.3 s, and the file adds 110 MB.
+
+Installing it anyway would be the owner's decision, against the rule above.
+All 1,917 one-fact messages are now opened and in `experiments/one_fact.json`.
