@@ -14,7 +14,8 @@ pub use crate::predicates::{PairCheck, Predicates, Witness};
 pub use crate::counting::Counting;
 pub use crate::stories::Story;
 pub use crate::rates::Rates;
-use crate::rates::Said;
+pub use crate::skills::Proposal;
+use crate::skills::{Heard, Skills};
 pub use crate::scaling::Scaling;
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
@@ -632,17 +633,13 @@ pub struct Session<'a> {
     waiting: Option<Offer>,
     events: crate::distributed::Events,
     observations: Option<Observations>,
-    tally: Option<crate::tally::Tally>,
     context: crate::arguments::Context,
     selections: Vec<Selection>,
     choices: Vec<Choice>,
     attachments: Vec<(Scene, InputReference)>,
     focus: Option<(Scene, Option<Span>)>,
-    expression: Option<Standalone>,
-    scaling: Option<Scaling>,
-    rates: Option<Rates>,
-    counting: Option<Counting>,
-    story: Option<Story>,
+    skills: Skills,
+    compare: bool,
 }
 
 impl<'a> Session<'a> {
@@ -658,18 +655,25 @@ impl<'a> Session<'a> {
             waiting: None,
             events: Default::default(),
             observations: None,
-            tally: None,
             context: Default::default(),
             selections: Vec::new(),
             choices: Vec::new(),
             attachments: Vec::new(),
             focus: None,
-            expression: None,
-            scaling: None,
-            rates: None,
-            counting: None,
-            story: None,
+            skills: Default::default(),
+            compare: false,
         }
+    }
+
+    /// Also ask the skills that would not be needed, so that `proposals` shows
+    /// where they agree. Replies stay the same.
+    pub fn comparing(self) -> Self {
+        Self { compare: true, ..self }
+    }
+
+    /// What each skill offered for the last message.
+    pub fn proposals(&self) -> &[Proposal] {
+        &self.skills.heard
     }
     pub fn history(&self) -> &[String] {
         &self.turns
@@ -691,7 +695,7 @@ impl<'a> Session<'a> {
             command.as_str(),
             "reset" | "clear" | "start over" | "forget everything"
         ) {
-            *self = Self::new(self.resources, self.lexicon);
+            *self = Self { compare: self.compare, ..Self::new(self.resources, self.lexicon) };
             return Ok(Reply::new(
                 Kind::Reset,
                 "I've cleared this chat, including your details and our examples.",
@@ -702,60 +706,26 @@ impl<'a> Session<'a> {
         }
         let turn = self.turns.len();
         self.turns.push(raw.to_owned());
-        // An explicit calculation is self-contained. Do not submit it to
+        self.skills.heard.clear();
+        let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+        let heard = Heard {
+            turn,
+            raw,
+            command: &command,
+            turns: &turns,
+            resources: self.resources,
+            lexicon: self.lexicon,
+            all: self.compare,
+        };
+        // An explicit calculation is self-contained, and a hypothetical change
+        // to a formula says nothing about the reports. Do not submit either to
         // the language readers as a new claim or an answer to a dispute.
-        let previous = self.expression.take();
-        let exact = if crate::standalone::asks_why(&command) {
-            previous.and_then(|x| Some((x.explanation(&self.turns)?, x)))
-        } else {
-            Standalone::resolve(turn, raw).map(|x| (x.text(), x))
-        };
-        if let Some((text, proof)) = exact {
+        if let Some(reply) = self.skills.alone(&heard) {
             self.interrupt_for_calculation();
-            let mut reply = Reply::new(Kind::Answer, text);
-            self.expression = Some(proof.clone());
-            reply.expression = Some(proof);
             return Ok(self.finish(reply));
         }
-        // A hypothetical change to a formula says nothing about the reports.
-        let previous = self.scaling.take();
-        let law = if crate::standalone::asks_why(&command) {
-            previous.map(|x| (x.explanation(), x))
-        } else {
-            Scaling::resolve(turn, raw, Some((self.resources, self.lexicon))).map(|x| (x.text(), x))
-        };
-        if let Some((text, proof)) = law {
-            self.interrupt_for_calculation();
-            let mut reply = Reply::new(Kind::Answer, text);
-            self.scaling = Some(proof.clone());
-            reply.scaling = Some(proof);
+        if let Some(reply) = self.skills.resume(&heard) {
             return Ok(self.finish(reply));
-        }
-        // "Why?" after a rate explains it before anything else is read.
-        if crate::standalone::asks_why(&command)
-            && let Some(plan) = &self.rates
-            && let Some(why) = plan.explanation()
-        {
-            let mut reply = Reply::new(Kind::Answer, why.to_owned());
-            reply.rates = Some(plan.clone());
-            return Ok(self.finish(reply));
-        }
-        // Two readings of a story were offered, or one was given.
-        let story = self.story.take();
-        if let Some(story) = &story {
-            let (told, text) = if crate::standalone::asks_why(&command) {
-                (Some(story.clone()), story.explanation())
-            } else {
-                let told = story.choose(raw).or_else(|| story.corrected(raw));
-                let text = told.as_ref().and_then(Story::settled);
-                (told, text)
-            };
-            if let Some(text) = text {
-                let mut reply = Reply::new(Kind::Answer, text);
-                self.story = told.clone();
-                reply.story = told;
-                return Ok(self.finish(reply));
-            }
         }
         let prior = self.focus.take();
         let mut reply = self.process(turn, raw);
@@ -823,108 +793,18 @@ impl<'a> Session<'a> {
             self.observations = result.observations.clone();
             reply = result;
         }
-        // Read every turn, so that a later question can use an earlier
-        // report. Reply only where all established readers declined.
-        let (tally, read) = crate::tally::Tally::step(
-            self.tally.take(),
-            &self.turns.iter().map(String::as_str).collect::<Vec<_>>(),
-            self.resources,
-            self.lexicon,
-        );
-        self.tally = tally;
-        if reply.kind == Kind::Defer
-            && self.pending.is_none()
-            && self.waiting.is_none()
-            && self.scenario.is_none()
-            && self.lexicon.policy == Policy::Joint
-            && let Some(result) = read
-        {
-            let observations = reply.observations.take();
-            reply = result;
-            reply.observations = observations;
-        }
-        // Every message is read, so that a change made before a question
-        // counts. Reply only where the established readers declined.
-        let (rates, said) = Rates::step(self.rates.take(), raw);
-        self.rates = rates;
-        // "I wash 14 windows an hour" reports no 14 windows.
-        let counted = reply.kind == Kind::Answer
-            && reply.tally.is_some()
-            && matches!(said, Some(Said::Answer(_)));
-        if (counted || matches!(reply.kind, Kind::Defer | Kind::Observe))
-            && self.pending.is_none()
-            && self.waiting.is_none()
-            && self.scenario.is_none()
-            && let Some(said) = said
-        {
-            let (kind, text) = match said {
-                Said::Answer(x) => (Kind::Answer, x),
-                Said::Clarify(x) => (Kind::Clarify, x),
-                Said::Noted(x) => (Kind::Observe, x),
-            };
-            if kind != Kind::Observe || reply.kind == Kind::Defer {
-                let (observations, tally) = (reply.observations.take(), reply.tally.take());
-                reply = Reply::new(kind, text);
-                reply.observations = observations;
-                reply.tally = tally;
-                reply.rates = self.rates.clone();
-            }
-        }
-        // A list of things, what happened to them, and a question naming some.
-        let (counting, said) =
-            Counting::step(self.counting.take(), raw, self.lexicon);
-        self.counting = counting;
-        if (reply.kind == Kind::Defer
-            || reply.kind == Kind::Observe
-                && matches!(said, Some(crate::counting::Said::Answer(_))))
-            && self.pending.is_none()
-            && self.waiting.is_none()
-            && self.scenario.is_none()
-            && let Some(said) = said
-        {
-            use crate::counting::Said;
-            let (kind, text) = match said {
-                Said::Answer(x) => (Kind::Answer, x),
-                Said::Clarify(x) => (Kind::Clarify, x),
-                Said::Noted(x) => (Kind::Observe, x),
-            };
-            let observations = reply.observations.take();
-            reply = Reply::new(kind, text);
-            reply.observations = observations;
-            if kind == Kind::Answer {
-                reply.counting = self.counting.clone();
-            }
-        }
-        // Every calculation the amounts allow, compared by answer.
-        let stories = &self.lexicon.stories;
-        let told = match reply.kind {
-            Kind::Defer | Kind::Observe => {
-                stories.step(&self.turns.iter().map(String::as_str).collect::<Vec<_>>())
-            }
-            Kind::Answer if reply.text.starts_with("From your ") => {
-                stories.instead(raw, &reply.text)
-            }
-            _ => None,
+        let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
+        let heard = Heard {
+            turn,
+            raw,
+            command: &command,
+            turns: &turns,
+            resources: self.resources,
+            lexicon: self.lexicon,
+            all: self.compare,
         };
-        if self.pending.is_none()
-            && self.waiting.is_none()
-            && self.scenario.is_none()
-            && let Some((story, said)) = told
-        {
-            use crate::stories::Said;
-            let (kind, text) = match said {
-                Said::Answer(x) => (Kind::Answer, x),
-                Said::Clarify(x) => (Kind::Clarify, x),
-            };
-            if reply.kind == Kind::Answer {
-                self.counting = None; // Overruled, so "why?" is about the story.
-            }
-            let observations = reply.observations.take();
-            reply = Reply::new(kind, text);
-            reply.observations = observations;
-            self.story = Some(story.clone());
-            reply.story = Some(story);
-        }
+        let free = self.pending.is_none() && self.waiting.is_none() && self.scenario.is_none();
+        reply = self.skills.after(&heard, reply, free);
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -1004,21 +884,7 @@ impl<'a> Session<'a> {
                 Offer::Singular(t) => format!("{t:?}"),
             });
         }
-        if let Some(x) = &self.expression {
-            state.push_str(&format!("{x:?}"));
-        }
-        if let Some(x) = &self.scaling {
-            state.push_str(&format!("{x:?}"));
-        }
-        if let Some(x) = &self.rates {
-            state.push_str(&format!("{x:?}"));
-        }
-        if let Some(x) = &self.counting {
-            state.push_str(&format!("{x:?}"));
-        }
-        if let Some(x) = &self.story {
-            state.push_str(&format!("{x:?}"));
-        }
+        self.skills.state(&mut state);
         self.context.fingerprint(&mut state);
         self.events.fingerprint(&mut state);
         if let Some(counts) = &self.observations {

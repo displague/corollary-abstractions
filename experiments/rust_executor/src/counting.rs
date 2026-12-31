@@ -781,6 +781,16 @@ impl Counting {
         (Some(list), said)
     }
 
+    /// How sure the reader was of its weakest choice, out of a thousand.
+    pub(crate) fn sure(&self) -> u32 {
+        1000 - self.unsure.min(1000)
+    }
+
+    /// The amounts behind the last total.
+    pub(crate) fn uses(&self) -> Vec<String> {
+        self.evidence.iter().filter(|e| e.2).map(|e| e.0.to_string()).collect()
+    }
+
     pub(crate) fn evidence_json(&self) -> String {
         let quoted = |s: &str| format!("\"{}\"", s.replace(['"', '\\'], ""));
         let rows: Vec<_> = self

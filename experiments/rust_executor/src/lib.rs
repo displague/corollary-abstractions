@@ -36,6 +36,7 @@ mod scope_cues;
 mod session;
 mod session_wire;
 mod singular;
+mod skills;
 mod source_scope;
 mod standalone;
 mod tally;

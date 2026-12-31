@@ -1685,6 +1685,14 @@ impl Rates {
         Some((history, changed))
     }
 
+    /// The amounts of the plan as it stands.
+    pub(crate) fn uses(&self) -> Vec<String> {
+        let show = |r: Ratio| if r.1 == 1 { r.0.to_string() } else { format!("{}/{}", r.0, r.1) };
+        let plan = self.history.last();
+        plan.map(|p| [Some(p.rate.value), p.span.map(|s| s.0), p.goal].into_iter().flatten().map(show).collect())
+            .unwrap_or_default()
+    }
+
     pub(crate) fn explanation(&self) -> Option<&str> {
         self.why.as_deref()
     }

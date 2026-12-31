@@ -504,6 +504,20 @@ impl Story {
         self.said().and_then(|s| if let Said::Answer(x) = s { Some(x) } else { None })
     }
 
+    /// How sure the judges are of the likeliest reading, out of a thousand.
+    pub(crate) fn sure(&self) -> u32 {
+        self.readings.first().map_or(0, |r| r.chance)
+    }
+
+    /// The amounts that reading needs.
+    pub(crate) fn uses(&self) -> Vec<String> {
+        let Some(first) = self.readings.first() else {
+            return vec![];
+        };
+        let needed = self.amounts.iter().enumerate().filter(|(i, _)| first.plan.uses(*i));
+        needed.map(|(_, a)| a.value.text()).collect()
+    }
+
     pub(crate) fn evidence_json(&self) -> String {
         let mut out = String::from("[");
         for (i, r) in self.readings.iter().enumerate() {
