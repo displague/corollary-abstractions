@@ -93,7 +93,7 @@ I wash 14 windows an hour. How many in 3 hours?               -> 42
 
 - **Before:** 2 h 41 min, and one miss meant starting again.
 - **Now:** 11 minutes in parallel parts, and a rerun repeats only what changed.
-  A change to certain scripts also needs the cold reading, about 16 more.
+  A change to certain scripts also needs the cold reading, about 12 more.
 - **Demonstrate:** `python tests/check.py --clone --fresh`.
   [Record](adr/0232-checks-that-resume.md).
 
@@ -152,7 +152,16 @@ Their trainers are `counting_reader.py`, `story_reader.py` and `story_second.py`
 
 ## Checks
 
-CHECKS_GO_HERE
+The tested code is `bba5540`. After it, only these notes changed.
+
+- **Python:** 5,394 tests in a clean copy, no failures, 53 skipped, in 11 min 26 s.
+- **Rust:** all tests pass, including the 92 whole conversations.
+- **Session gate:** 700 right and 32 wrong. Nothing lost and no new wrong answer
+  since the second reader was installed.
+- **Plain chat and the APIs** give the same scores on all six public tasks.
+- **Codex:** 13 messages typed into the real window, on Windows.
+- **Cold reading:** of 24 kinds, 1 survives, 14 need the program and 9 are untested,
+  as before. It took 12 minutes.
 
 ## Reproduce
 

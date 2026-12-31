@@ -13,7 +13,7 @@ or commit history. Each item names the evidence that motivated it.
   one-fact stories are opened.
 - **OPEN — changing the data manifest cancels the session's approval.** The next
   start says a qualified build is needed and does not say why. Qualify again.
-- **OPEN — line numbers alone force a new seal and a cold reading**, about 16 minutes.
+- **OPEN — line numbers alone force a new seal and a cold reading**, about 12 minutes.
 
 ### Parked at v0.31.0
 

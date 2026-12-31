@@ -37,7 +37,7 @@ research.
   badly chosen, and that was knowable when it was written.
 - **People have still not been tested.** Codex makes it easier for one to try.
 - **The release target of 5 to 15 minutes** is met by the full suite (11) and missed
-  when the cold reading is needed (about 27).
+  when the cold reading is needed (about 23 together).
 
 ## Guards
 
