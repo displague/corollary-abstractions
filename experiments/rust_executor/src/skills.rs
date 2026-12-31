@@ -402,6 +402,8 @@ impl Skills {
                 }
                 reply = p.reply(&mut reply);
                 self.after[at].given(&p);
+                // Only the last one is what the person reads.
+                self.heard.iter_mut().for_each(|p| p.given = false);
                 p.given = true;
             }
             self.heard.push(p);
