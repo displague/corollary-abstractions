@@ -45,8 +45,8 @@ mod tests {
     #[test]
     fn every_line_reads_and_no_job_or_file_is_named_twice() {
         let (jobs, files): (Vec<_>, Vec<_>) = all().map(|(j, m)| (j, m.file)).unzip();
-        assert_eq!(jobs, ["counting", "stories"]);
-        assert_ne!(files[0], files[1]);
+        assert_eq!(jobs, ["counting", "stories", "second"]);
+        assert!(files[0] != files[1] && files[1] != files[2] && files[0] != files[2]);
     }
 
     #[test]

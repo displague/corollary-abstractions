@@ -2,15 +2,14 @@
 //! message (ADR 0231), or judges how a story's amounts combine (ADR 0234).
 //!
 //! The core is MiniLM (Apache 2.0), tuned with its ends by
-//! `experiments/counting_reader.py` and `story_reader.py`. It only points at
-//! words and judges pairs. `reader.rs`
+//! `experiments/counting_reader.py` and `story_reader.py`, or for the second
+//! story reader MPNet (Apache 2.0), tuned by `story_second.py` (ADR 0245). It
+//! only points at words and judges pairs. `reader.rs`
 //! works out every number and `counting.rs` does the counting.
 use crate::models::Model;
 use std::{collections::HashMap, path::Path};
 
-const WIDE: usize = 384;
 const HEADS: usize = 12;
-const EACH: usize = WIDE / HEADS;
 /// The widest pointer the reader may use between two words.
 const REACH: usize = 16;
 /// Numbers that describe how a word is written.
@@ -47,6 +46,7 @@ struct Layer {
 struct Norm {
     scale: Vec<f32>,
     shift: Vec<f32>,
+    least: f32,
 }
 
 struct Rows8 {
@@ -54,12 +54,44 @@ struct Rows8 {
     scales: Vec<f32>,
 }
 
+/// What the two published cores do differently.
+enum Kind {
+    /// MiniLM adds the same row to every piece.
+    MiniLm(Matrix),
+    /// MPNet has a liking for each distance between two pieces, one per head.
+    MpNet(Matrix),
+}
+
+impl Kind {
+    fn marks(&self) -> (&'static str, &'static str) {
+        match self {
+            Self::MiniLm(_) => ("[CLS]", "[SEP]"),
+            Self::MpNet(_) => ("<s>", "</s>"),
+        }
+    }
+
+    /// What each pair of `n` pieces adds to a head's attention, head by head.
+    fn leanings(&self, n: usize) -> Vec<f32> {
+        let Self::MpNet(far) = self else {
+            return vec![];
+        };
+        (0..HEADS).flat_map(|head| (0..n).flat_map(move |i| (0..n).map(move |j| far.row(distance(i, j))[head]))).collect()
+    }
+}
+
+/// Which of 32 distances: near ones each have a row, far ones share.
+fn distance(from: usize, to: usize) -> usize {
+    let n = from.abs_diff(to);
+    let far = if n < 8 { n } else { (8 + ((n as f32 / 8.0).ln() / 16f32.ln() * 8.0) as usize).min(15) };
+    far + if to > from { 16 } else { 0 }
+}
+
 /// The part every reader shares: it turns a message into rows of numbers.
 struct Core {
     vocab: HashMap<String, u32>,
     words: Rows8,
     places: Matrix,
-    types: Matrix,
+    kind: Kind,
     start: Norm,
     layers: Vec<Layer>,
     shape: Linear,
@@ -108,6 +140,7 @@ pub(crate) struct Marks {
     pub(crate) question_end: Vec<f32>,
 }
 
+#[inline(always)]
 fn dot(a: &[f32], b: &[f32]) -> f32 {
     let mut sums = [0f32; 16];
     let (a16, b16) = (a.chunks_exact(16), b.chunks_exact(16));
@@ -122,18 +155,41 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
 
 impl Linear {
     fn on(&self, x: &[f32]) -> Vec<f32> {
-        x.chunks_exact(self.weight.cols)
-            .flat_map(|x| (0..self.weight.rows).map(|r| dot(self.weight.row(r), x) + self.bias[r]))
-            .collect()
+        let mut out = vec![0f32; x.len() / self.weight.cols * self.weight.rows];
+        #[cfg(target_arch = "x86_64")]
+        if is_x86_feature_detected!("avx2") {
+            // SAFETY: the processor was just asked whether it has these instructions.
+            unsafe { self.fill_wide(x, &mut out) };
+            return out;
+        }
+        self.fill(x, &mut out);
+        out
+    }
+
+    #[inline(always)]
+    fn fill(&self, x: &[f32], out: &mut [f32]) {
+        for (x, out) in x.chunks_exact(self.weight.cols).zip(out.chunks_exact_mut(self.weight.rows)) {
+            for (r, out) in out.iter_mut().enumerate() {
+                *out = dot(self.weight.row(r), x) + self.bias[r];
+            }
+        }
+    }
+
+    /// The same sums in the same order, eight at a time, so the same result.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    fn fill_wide(&self, x: &[f32], out: &mut [f32]) {
+        self.fill(x, out);
     }
 }
 
 impl Norm {
     fn on(&self, x: &mut [f32]) {
-        for x in x.chunks_exact_mut(WIDE) {
-            let mean = x.iter().sum::<f32>() / WIDE as f32;
-            let spread = x.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / WIDE as f32;
-            let by = 1.0 / (spread + 1e-12).sqrt();
+        let wide = self.scale.len();
+        for x in x.chunks_exact_mut(wide) {
+            let mean = x.iter().sum::<f32>() / wide as f32;
+            let spread = x.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / wide as f32;
+            let by = 1.0 / (spread + self.least).sqrt();
             for (i, v) in x.iter_mut().enumerate() {
                 *v = (*v - mean) * by * self.scale[i] + self.shift[i];
             }
@@ -161,22 +217,26 @@ fn erf(x: f32) -> f32 {
 }
 
 impl Layer {
-    fn on(&self, h: &mut [f32]) {
-        let n = h.len() / WIDE;
+    fn on(&self, h: &mut [f32], leanings: &[f32]) {
+        let size = self.last.scale.len();
+        let (n, each) = (h.len() / size, size / HEADS);
         let (q, k, v) = (self.query.on(h), self.key.on(h), self.value.on(h));
-        let at = |x: &[f32], i: usize, head: usize| i * WIDE + head * EACH..x.len().min(i * WIDE + (head + 1) * EACH);
+        let at = |i: usize, head: usize| i * size + head * each..i * size + (head + 1) * each;
         let mut mixed = vec![0f32; h.len()];
         let mut near = vec![0f32; n];
         for head in 0..HEADS {
             for i in 0..n {
-                let from = &q[at(&q, i, head)];
+                let from = &q[at(i, head)];
                 for (j, near) in near.iter_mut().enumerate() {
-                    *near = dot(from, &k[at(&k, j, head)]) / (EACH as f32).sqrt();
+                    *near = dot(from, &k[at(j, head)]) / (each as f32).sqrt();
+                }
+                if !leanings.is_empty() {
+                    let row = (head * n + i) * n;
+                    near.iter_mut().zip(&leanings[row..row + n]).for_each(|(near, more)| *near += more);
                 }
                 share(&mut near);
-                let out = i * WIDE + head * EACH;
                 for (j, weight) in near.iter().enumerate() {
-                    for (o, x) in mixed[out..out + EACH].iter_mut().zip(&v[at(&v, j, head)]) {
+                    for (o, x) in mixed[at(i, head)].iter_mut().zip(&v[at(j, head)]) {
                         *o += weight * x;
                     }
                 }
@@ -225,14 +285,14 @@ impl<'a> Bytes<'a> {
         let bias = self.floats(weight.rows)?;
         Some(Linear { weight, bias })
     }
-    fn norm(&mut self) -> Option<Norm> {
-        Some(Norm { scale: self.floats(WIDE)?, shift: self.floats(WIDE)? })
+    fn norm(&mut self, wide: usize, least: f32) -> Option<Norm> {
+        Some(Norm { scale: self.floats(wide)?, shift: self.floats(wide)?, least })
     }
 }
 
 impl Judges {
-    pub(crate) fn load(path: &Path) -> Option<Self> {
-        let raw = Model::of("stories").read(path)?;
+    pub(crate) fn load(job: &str, path: &Path) -> Option<Self> {
+        let raw = Model::of(job).read(path)?;
         let b = &mut Bytes(&raw);
         let mut all = vec![];
         while !b.0.is_empty() {
@@ -257,7 +317,7 @@ impl Judges {
         for (judge, read) in self.0.iter().zip(read) {
             let (whole, h) = read?;
             out.0 += part * likely(judge.can.on(&whole)[0]);
-            let row = |i: usize| &h[at[i] * WIDE..(at[i] + 1) * WIDE];
+            let row = |i: usize| &h[at[i] * whole.len()..(at[i] + 1) * whole.len()];
             for i in 0..n {
                 out.1[i] += part * likely(judge.need.on(row(i))[0]);
                 for j in i + 1..n {
@@ -340,19 +400,23 @@ impl Encoder {
 
 impl Core {
     fn load(b: &mut Bytes) -> Option<Self> {
-        if b.take(4)? != b"CRE1" {
-            return None;
-        }
+        let old = match b.take(4)? {
+            b"CRE1" => true,
+            b"CRE2" => false,
+            _ => return None,
+        };
+        let least = if old { 1e-12 } else { 1e-5 };
         let (count, size) = (b.int()?, b.int()?);
         let size = b.take(size)?;
         let vocab: HashMap<String, u32> =
             std::str::from_utf8(size).ok()?.split('\n').zip(0..).map(|(w, i)| (w.to_owned(), i)).collect();
         let layers = b.int()?;
-        let (rows, _, words) = b.small()?;
-        if rows != count {
+        let (rows, wide, words) = b.small()?;
+        if rows != count || wide % HEADS != 0 {
             return None;
         }
-        let (places, types, start) = (b.matrix()?, b.matrix()?, b.norm()?);
+        let (places, more, start) = (b.matrix()?, b.matrix()?, b.norm(wide, least)?);
+        let kind = if old { Kind::MiniLm(more) } else { Kind::MpNet(more) };
         let layers = (0..layers)
             .map(|_| {
                 Some(Layer {
@@ -360,15 +424,15 @@ impl Core {
                     key: b.linear()?,
                     value: b.linear()?,
                     mix: b.linear()?,
-                    mixed: b.norm()?,
+                    mixed: b.norm(wide, least)?,
                     wide: b.linear()?,
                     narrow: b.linear()?,
-                    last: b.norm()?,
+                    last: b.norm(wide, least)?,
                 })
             })
             .collect::<Option<_>>()?;
         let shape = b.linear()?;
-        Some(Self { vocab, words, places, types, start, layers, shape })
+        Some(Self { vocab, words, places, kind, start, layers, shape })
     }
 
     fn mark(&self, name: &str) -> u32 {
@@ -410,37 +474,63 @@ impl Core {
     }
 
     fn run(&self, ids: &[u32], shapes: &[(usize, [f32; SHAPES])]) -> Vec<f32> {
-        let mut h = Vec::with_capacity(ids.len() * WIDE);
+        let wide = self.places.cols;
+        let mut h = Vec::with_capacity(ids.len() * wide);
         for (i, &id) in ids.iter().enumerate() {
             let id = id as usize;
-            let (scale, place, kind) = (self.words.scales[id], self.places.row(i), self.types.row(0));
-            h.extend(
-                self.words.cells[id * WIDE..(id + 1) * WIDE].iter().zip(place.iter().zip(kind)).map(|(&w, (p, k))| f32::from(w) * scale + p + k),
-            );
+            let (scale, place) = (self.words.scales[id], self.places.row(i));
+            h.extend(self.words.cells[id * wide..(id + 1) * wide].iter().zip(place).map(|(&w, p)| f32::from(w) * scale + p));
+        }
+        if let Kind::MiniLm(same) = &self.kind {
+            h.chunks_exact_mut(wide).for_each(|h| h.iter_mut().zip(same.row(0)).for_each(|(h, k)| *h += k));
         }
         for (at, shape) in shapes {
             let more = self.shape.on(shape);
-            h[at * WIDE..(at + 1) * WIDE].iter_mut().zip(more).for_each(|(h, m)| *h += m);
+            h[at * wide..(at + 1) * wide].iter_mut().zip(more).for_each(|(h, m)| *h += m);
         }
         self.start.on(&mut h);
+        let leanings = self.kind.leanings(ids.len());
         for layer in &self.layers {
-            layer.on(&mut h);
+            layer.on(&mut h, &leanings);
         }
         h
     }
 
     /// The message as a whole and each of its words. None when it is too long.
     fn read(&self, words: &[String], shapes: &[[f32; SHAPES]]) -> Option<(Vec<f32>, Vec<f32>)> {
-        let (mut ids, mut at) = (vec![self.mark("[CLS]")], vec![]);
+        let (open, close) = self.kind.marks();
+        let (mut ids, mut at) = (vec![self.mark(open)], vec![]);
         for (word, shape) in words.iter().zip(shapes) {
             at.push((ids.len(), *shape));
             ids.extend(self.pieces(word));
         }
-        ids.push(self.mark("[SEP]"));
+        ids.push(self.mark(close));
         if words.is_empty() || ids.len() > 256 {
             return None;
         }
-        let all = self.run(&ids, &at);
-        Some((all[..WIDE].to_vec(), at.iter().flat_map(|(i, _)| all[i * WIDE..(i + 1) * WIDE].iter().copied()).collect()))
+        let (all, wide) = (self.run(&ids, &at), self.places.cols);
+        Some((all[..wide].to_vec(), at.iter().flat_map(|(i, _)| all[i * wide..(i + 1) * wide].iter().copied()).collect()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn distances_match_training() {
+        // From `buckets(40)` in `experiments/story_second.py`.
+        let row: Vec<_> = [0, 1, 7, 8, 11, 12, 16, 22, 23, 31, 32, 39].iter().map(|&j| distance(0, j)).collect();
+        assert_eq!(row, [0, 17, 23, 24, 24, 25, 26, 26, 27, 27, 28, 28]);
+        assert_eq!((distance(5, 5), distance(9, 1), distance(39, 0)), (0, 8, row[11] - 16));
+    }
+
+    #[test]
+    fn wider_instructions_change_nothing() {
+        let cells: Vec<f32> = (0..35 * 7).map(|i| ((i * 37 % 101) as f32 - 50.0) / 13.0).collect();
+        let line = Linear { weight: Matrix { rows: 7, cols: 35, cells: cells.clone() }, bias: vec![0.3; 7] };
+        let mut plain = vec![0.0; 7 * 7];
+        line.fill(&cells, &mut plain);
+        assert_eq!(line.on(&cells), plain);
     }
 }

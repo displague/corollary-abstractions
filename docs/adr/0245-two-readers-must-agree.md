@@ -47,3 +47,11 @@ I expect 1, 3 and 4 to hold, and 2 and 5 to be close.
 The two writers' files, before anyone read them. SHA-256:
 `1740d9629a7f0f48edbe2e4671bbabe9b6ec588e24856592d2bf30aaede4dd34` and
 `5fa43e5d690e22086e4c979ee7220a57c6c70fc2a862aeba0e75207ca8b63fe3`.
+
+## Frozen
+
+`story-second-v1.bin`, 110 MB, SHA-256
+`f5fb198b47978bead05a983402d2c603bb21684d72f6f0d263a450681223d553`. Python and Rust
+read the same file with a largest difference of 0.000004 over 400 practice stories.
+On the 1,437 opened one-fact stories, through the built session, the installed
+program has 616 right and 145 wrong and this one 635 and 111.

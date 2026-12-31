@@ -5,6 +5,9 @@
 //! here and worked out exactly, and they compete by their answers: different
 //! calculations with one answer support each other. A clear winner is given
 //! with its working. Two close ones become a question that names both.
+//!
+//! A second reader built on another core may stand beside the first (ADR 0245).
+//! Then an answer needs both, and what they disagree on is asked about.
 use crate::{
     encoder::Judges,
     models::Model,
@@ -23,6 +26,8 @@ const KEEP: usize = 12;
 /// How sure an answer must be. Below that, two answers must be this sure
 /// together, and the second a real rival, before asking about them.
 const SURE: f64 = 0.9;
+/// How sure each of two readers must be of the answer they share.
+const BOTH: f64 = 0.85;
 const EITHER: f64 = 0.85;
 const RIVAL: f64 = 0.15;
 
@@ -390,6 +395,10 @@ impl Reading {
     fn single(&self) -> bool {
         self.working.is_empty()
     }
+
+    fn part(&self) -> f64 {
+        f64::from(self.chance) / 1000.0
+    }
 }
 
 /// What a message was found to ask, the likeliest first.
@@ -535,27 +544,35 @@ impl Story {
     }
 }
 
+/// What one text may mean, and how sure its first reading must be.
+#[derive(Clone, Default)]
+struct Read {
+    rows: Vec<Reading>,
+    sure: f64,
+}
+
 /// The trained judges, loaded when a story first needs them, and what they
 /// last read. The interfaces replay a chat, so old messages come again.
 pub(crate) struct Stories {
     path: PathBuf,
     judges: OnceLock<Option<Judges>>,
-    recent: Mutex<HashMap<String, Vec<Reading>>>,
+    second: OnceLock<Option<Judges>>,
+    recent: Mutex<HashMap<String, Read>>,
 }
 
 impl Stories {
     pub(crate) fn beside(dictionary: &Path) -> Self {
-        Self { path: dictionary.with_file_name(Model::of("stories").file), judges: OnceLock::new(), recent: Mutex::default() }
+        Self { path: dictionary.with_file_name(Model::of("stories").file), judges: OnceLock::new(), second: OnceLock::new(), recent: Mutex::default() }
     }
 
     /// All readings of a text that has at least two amounts.
-    fn read(&self, text: &str) -> Vec<Reading> {
+    fn read(&self, text: &str) -> Read {
         let ws = tokens(text);
         let Some(found) = amounts(&ws).filter(|a| (2..=MOST).contains(&a.len()) && ws.len() <= 150 && !skips_days(&ws) && !takes_back(&ws)) else {
-            return vec![];
+            return Read::default();
         };
-        let Some(judges) = self.judges.get_or_init(|| Judges::load(&self.path)) else {
-            return vec![];
+        let Some(judges) = self.judges.get_or_init(|| Judges::load("stories", &self.path)) else {
+            return Read::default();
         };
         if let Some(known) = self.recent.lock().unwrap().get(text) {
             return known.clone();
@@ -570,7 +587,10 @@ impl Stories {
             })
             .collect();
         let at: Vec<_> = found.iter().map(|a| a.at).collect();
-        let out: Vec<_> = judges.read(&ws, &shapes, &at).map_or_else(Vec::new, |(can, need, how)| {
+        let see = |judges: &Judges| -> Vec<Reading> {
+            let Some((can, need, how)) = judges.read(&ws, &shapes, &at) else {
+                return vec![];
+            };
             let mut rows = readings(&need, &how, &found);
             if rows.first().is_some_and(|(_, _, plan)| strays(&ws, &found, plan) || oversums(text, &ws, &found, plan)) {
                 return vec![];
@@ -585,7 +605,15 @@ impl Stories {
                     plan: plan.clone(),
                 })
                 .collect()
-        });
+        };
+        let rows = see(judges);
+        // Below this the second reader could not bring an answer or a question.
+        let hope = rows.iter().map(Reading::part).sum::<f64>() >= 2.0 * EITHER - 1.0;
+        let second = || self.second.get_or_init(|| Judges::load("second", &self.path.with_file_name(Model::of("second").file)));
+        let out = match hope.then(second) {
+            Some(Some(second)) => together(&rows, &see(second)),
+            _ => Read { rows, sure: SURE },
+        };
         let mut recent = self.recent.lock().unwrap();
         if recent.len() >= 256 {
             recent.clear();
@@ -615,21 +643,42 @@ impl Stories {
         let counted = |t: &&str| amounts(&tokens(t)).is_some_and(|a| !a.is_empty());
         let joined = (from < before.len() && before[from..].iter().all(counted)).then(|| turns[from..].join(" "));
         [Some((*last).to_owned()), joined].into_iter().flatten().find_map(|text| {
-            let rows = self.read(&text);
+            let Read { rows, sure } = self.read(&text);
             let (top, next) = (rows.first()?, rows.get(1));
-            let part = |r: &Reading| f64::from(r.chance) / 1000.0;
             let words = tokens(&text);
             let amounts = amounts(&words)?;
-            let story = if part(top) >= SURE {
+            let story = if top.part() >= sure {
                 Story { readings: vec![top.clone()], words, amounts }
             } else {
-                let next = next.filter(|n| !n.single() && !top.single() && part(top) + part(n) >= EITHER && part(n) >= RIVAL)?;
+                let next = next.filter(|n| !n.single() && !top.single() && top.part() + n.part() >= EITHER && n.part() >= RIVAL)?;
                 Story { readings: vec![top.clone(), next.clone()], words, amounts }
             };
             let said = story.said()?;
             Some((story, said))
         })
     }
+}
+
+/// Two readers' views of one text. An answer they share is as sure as the less
+/// sure of them. Otherwise each answer has the mean of its two chances, and no
+/// chance is enough to give it alone.
+fn together(a: &[Reading], b: &[Reading]) -> Read {
+    if let (Some(x), Some(y)) = (a.first(), b.first())
+        && x.value == y.value
+        && x.part().min(y.part()) >= BOTH
+    {
+        return Read { rows: vec![Reading { chance: x.chance.min(y.chance), ..x.clone() }], sure: BOTH };
+    }
+    let mut rows: Vec<Reading> = a.to_vec();
+    for r in b {
+        match rows.iter_mut().find(|x| x.value == r.value) {
+            Some(x) => x.chance += r.chance,
+            None => rows.push(r.clone()),
+        }
+    }
+    rows.iter_mut().for_each(|r| r.chance /= 2);
+    rows.sort_by_key(|r| std::cmp::Reverse(r.chance));
+    Read { rows, sure: f64::INFINITY }
 }
 
 /// "Every third day off" and "weekdays, 20 a day" hold a number that no
@@ -968,6 +1017,20 @@ mod tests {
         assert!(rows[0].0 > 0.8);
         let rows = readings(&[0.99, 0.99, 0.02], &how, &found);
         assert_eq!(rows[0].1.text(), "40");
+    }
+
+    #[test]
+    fn two_readers_answer_together_or_ask() {
+        let one = |value: &str, chance| Reading { value: value.into(), working: "w".into(), chance, plan: Arc::new(Plan::One(0)) };
+        let seen = |a: &[Reading], b: &[Reading]| {
+            let read = together(a, b);
+            (read.rows[0].part() >= read.sure, read.rows.iter().map(|r| (r.value.clone(), r.chance)).collect::<Vec<_>>())
+        };
+        assert_eq!(seen(&[one("30", 990)], &[one("30", 860)]), (true, vec![("30".into(), 860)]));
+        assert!(!seen(&[one("30", 990)], &[one("30", 840)]).0);
+        let (answers, rows) = seen(&[one("30", 960), one("12", 20)], &[one("12", 900), one("30", 60)]);
+        assert_eq!((answers, rows), (false, vec![("30".into(), 510), ("12".into(), 460)]));
+        assert!(!seen(&[one("30", 1000)], &[]).0);
     }
 
     #[test]
