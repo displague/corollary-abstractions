@@ -16,6 +16,7 @@ pub use crate::stories::Story;
 pub use crate::rates::Rates;
 pub use crate::skills::Proposal;
 use crate::skills::{Heard, Skills};
+use crate::tally::aside;
 pub use crate::scaling::Scaling;
 pub use crate::singular::Singular;
 pub use crate::standalone::Standalone;
@@ -313,6 +314,8 @@ pub struct Reply {
     pub rates: Option<Rates>,
     pub counting: Option<Counting>,
     pub story: Option<Story>,
+    /// The messages used, and those left out because they were not read.
+    pub earlier: Option<(Vec<usize>, Vec<usize>)>,
 }
 
 impl Reply {
@@ -341,6 +344,7 @@ impl Reply {
             rates: None,
             counting: None,
             story: None,
+            earlier: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -529,6 +533,9 @@ impl Reply {
                     r#","story":{}"#,
                     x.evidence_json()
                 ))
+                + &self.earlier.as_ref().map_or_else(String::new, |(used, unread)| format!(
+                    r#","earlier":{{"used":{used:?},"unread":{unread:?}}}"#
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -613,6 +620,14 @@ struct Selection {
 
 // Tokenization strips scope delimiters. Until nested speech can be
 // attributed, do not project mentions across a possible quotation.
+fn shorten(text: &str) -> String {
+    let text = text.trim();
+    if text.chars().count() <= 90 {
+        return text.to_owned();
+    }
+    text.chars().take(87).collect::<String>().trim_end().to_owned() + "..."
+}
+
 fn quoted(raw: &str) -> bool {
     raw.contains([
         '"', '\'', '“', '”', '‘', '’', '«', '»', '„', '‹', '›', '「', '」', '『', '』', '＂', '＇',
@@ -640,6 +655,19 @@ pub struct Session<'a> {
     focus: Option<(Scene, Option<Span>)>,
     skills: Skills,
     compare: bool,
+    /// What came of each message.
+    came: Vec<Came>,
+    /// This session only looks at some of another one's messages.
+    again: bool,
+}
+
+#[derive(Clone, Debug)]
+struct Came {
+    kind: Kind,
+    /// The amounts a trained reader or a rate used for its answer.
+    uses: Vec<String>,
+    /// An explicit calculation or a formula, which says nothing of the reports.
+    alone: bool,
 }
 
 impl<'a> Session<'a> {
@@ -662,6 +690,8 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             compare: false,
+            came: Vec::new(),
+            again: false,
         }
     }
 
@@ -680,6 +710,76 @@ impl<'a> Session<'a> {
     }
 
     pub fn reply(&mut self, raw: &str) -> Result<Reply, &'static str> {
+        let reply = self.read(raw)?;
+        if reply.kind == Kind::Reset {
+            return Ok(reply);
+        }
+        let reply = if reply.kind == Kind::Defer { self.without_unread(raw).unwrap_or(reply) } else { reply };
+        let uses = [reply.story.as_ref().map(Story::uses), reply.rates.as_ref().map(Rates::uses)];
+        self.came.push(Came {
+            kind: reply.kind,
+            uses: uses.into_iter().flatten().flatten().collect(),
+            alone: reply.expression.is_some() || reply.scaling.is_some(),
+        });
+        Ok(reply)
+    }
+
+    /// Nothing answers this. Ask again without the messages that were not read
+    /// as reports, and say which those are: they may have changed the answer
+    /// (ADR 0247).
+    fn without_unread(&self, raw: &str) -> Option<Reply> {
+        if self.again || self.came.is_empty() || self.lexicon.policy != Policy::Joint || !aside::asks(raw) {
+            return None;
+        }
+        let (r, lex) = (self.resources, self.lexicon);
+        let keep: Vec<bool> = self
+            .came
+            .iter()
+            .zip(&self.turns)
+            // A calculation stays: it ends an "if" and an open choice.
+            .map(|(c, t)| {
+                c.kind == Kind::Observe || c.alone || c.kind != Kind::Answer && aside::share(raw, t, r, lex)
+            })
+            .collect();
+        let first = (0..keep.len()).find(|&i| keep[i] && !self.came[i].alone)?;
+        let kept: Vec<&str> = self.turns.iter().zip(&keep).filter(|(_, k)| **k).map(|(t, _)| t.as_str()).collect();
+        let left: Vec<usize> = (first..keep.len()).filter(|&i| !keep[i]).collect();
+        if left.is_empty() {
+            return None;
+        }
+        let mut other = Self { again: true, ..Self::new(r, lex) };
+        for t in &kept {
+            other.reply(t).ok()?;
+        }
+        let found = other.reply(raw).ok().filter(|x| {
+            x.kind == Kind::Answer && !x.temporary && x.selected_by.is_none()
+        })?;
+        let used: Vec<usize> = (0..keep.len()).filter(|&i| keep[i]).collect();
+        // It counted only the messages it was given.
+        let mut text = found.text;
+        for (at, &turn) in used.iter().enumerate().rev() {
+            text = text.replace(&format!("\" in turn {}.", at + 1), &format!("\" in turn {}.", turn + 1));
+        }
+        let unread: Vec<usize> = left
+            .into_iter()
+            .filter(|&i| {
+                let c = &self.came[i];
+                !(c.kind == Kind::Answer && aside::apart(&self.turns[i], &c.uses, &kept, r, lex))
+            })
+            .collect();
+        let quoted: Vec<_> = unread.iter().rev().take(2).rev().map(|&i| format!("\"{}\"", shorten(&self.turns[i]))).collect();
+        let mut reply = if unread.is_empty() {
+            Reply::new(Kind::Answer, text)
+        } else {
+            let these = if quoted.len() == 1 { "this changes" } else { "these change" };
+            Reply::new(Kind::Clarify, format!("{text} I couldn't tell whether {these} that: {}", quoted.join(" and ")))
+        };
+        reply.earlier = Some((used, unread));
+        reply.state = fingerprint(format!("{:?}{:?}", self.turns, reply.earlier).as_bytes());
+        Some(reply)
+    }
+
+    fn read(&mut self, raw: &str) -> Result<Reply, &'static str> {
         if raw.trim().is_empty() || raw.chars().count() > 600 || raw.chars().any(char::is_control) {
             return Err("Please send one short message at a time.");
         }

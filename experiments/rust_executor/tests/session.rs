@@ -4420,3 +4420,51 @@ fn the_same_rate_again_after_other_amounts_starts_a_new_plan() {
     let a = s.reply(ask).unwrap();
     assert!(a.kind == Kind::Answer && a.text.contains("30"), "{}", a.text);
 }
+
+#[test]
+#[ignore = "uses the installed readers"]
+fn an_amount_outlasts_what_was_not_read() {
+    let (r, l) = resources();
+    let last = |turns: &[&str]| {
+        let mut s = Session::new(&r, &l);
+        turns.iter().map(|t| s.reply(t).unwrap()).last().unwrap()
+    };
+    let told = "I have 9 lemons and 4 limes.";
+    let ask = "How many limes do I have?";
+    // Answered from amounts of their own.
+    for apart in [
+        "A baker makes 12 rolls and sells 5 of them. How many rolls are left?",
+        "I cycle 12 km a day. How far would I go in 5 days?",
+    ] {
+        let reply = last(&[told, apart, ask]);
+        assert_eq!(reply.kind, Kind::Answer, "{apart}");
+        assert!(reply.text.contains("4 limes"), "{}", reply.text);
+    }
+    // Not read. The amount stays, and the message is quoted.
+    for unread in ["My sister is flying in on Friday.", "Bea took everything", "Half got squashed"] {
+        let reply = last(&[told, unread, ask]);
+        assert_eq!(reply.kind, Kind::Clarify, "{unread}");
+        assert!(reply.text.contains("4 limes") && reply.text.contains(unread), "{}", reply.text);
+    }
+    assert_eq!(last(&[told, "Bea took everything", "reset", ask]).kind, Kind::Defer);
+}
+
+#[test]
+#[ignore = "uses the installed readers"]
+fn a_second_look_does_not_revive_an_if_or_a_choice() {
+    let (r, l) = resources();
+    for between in ["2+2", "My sister is flying in on Friday."] {
+        let mut chat = Session::new(&r, &l);
+        introduce(&mut chat, RATE, AMOUNTS, OWNERS);
+        chat.reply("If Alice has violet and Bob has amber.").unwrap();
+        chat.reply(between).unwrap();
+        let reply = chat.reply(BOB).unwrap();
+        // Calculating ends the "if". Without that, the reply says "If Bob has amber".
+        assert!(reply.temporary || reply.text.contains("36"), "{between}: {}", reply.text);
+        let mut chat = Session::new(&r, &l);
+        chat.reply("I packed 7 trays with 6 lemon tarts on each tray.").unwrap();
+        chat.reply("I packed 7 trays with 8 lemon tarts on each tray. How many lemon tarts?").unwrap();
+        chat.reply(between).unwrap();
+        assert_ne!(chat.reply("6 lemon tarts").unwrap().kind, Kind::Answer, "{between}");
+    }
+}

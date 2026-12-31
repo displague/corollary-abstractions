@@ -20,6 +20,7 @@ use crate::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
+pub(crate) mod aside;
 mod elimination;
 mod recall;
 
