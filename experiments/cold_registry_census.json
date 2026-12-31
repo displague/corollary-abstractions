@@ -4948,7 +4948,7 @@
       },
       {
         "path": "scripts/ordinary_native.py",
-        "sha256_lf": "5fcaa3005456f6fa762eee316af44a0301be26f8c06ec265a7d624357b211794"
+        "sha256_lf": "e70214ab344ebc86c2a40c92e0179cecf7027aabdcd563b08d3c4188d32680e1"
       },
       {
         "path": "scripts/ownership.py",
