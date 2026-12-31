@@ -207,8 +207,10 @@ impl Skill for Claims {
         "claims"
     }
     fn propose(&mut self, m: &Heard, _: &Reply) -> Option<Proposal> {
-        let (tally, read) = Tally::step(self.0.take(), m.turns, m.resources, m.lexicon);
-        self.0 = tally;
+        let before = self.0.take();
+        let (tally, read) = Tally::step(before.clone(), m.turns, m.resources, m.lexicon);
+        // Not read. What was reported stands if this has nothing to do with it.
+        self.0 = tally.or_else(|| before?.beside(m.turns, m.resources, m.lexicon));
         let reply = read.filter(|_| m.lexicon.policy == Policy::Joint)?;
         let uses = reply
             .tally
