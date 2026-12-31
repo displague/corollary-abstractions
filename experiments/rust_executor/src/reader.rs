@@ -229,7 +229,7 @@ pub(crate) struct Reader {
 impl Reader {
     pub(crate) fn beside(dictionary: &Path) -> Self {
         Self {
-            path: dictionary.with_file_name(crate::encoder::FILE),
+            path: dictionary.with_file_name(crate::models::Model::of("counting").file),
             encoder: OnceLock::new(),
             recent: Mutex::default(),
         }

@@ -5,19 +5,14 @@
 //! `experiments/counting_reader.py` and `story_reader.py`. It only points at
 //! words and judges pairs. `reader.rs`
 //! works out every number and `counting.rs` does the counting.
-use std::{collections::HashMap, fs, path::Path};
+use crate::models::Model;
+use std::{collections::HashMap, path::Path};
 
 const WIDE: usize = 384;
 const HEADS: usize = 12;
 const EACH: usize = WIDE / HEADS;
 /// The widest pointer the reader may use between two words.
 const REACH: usize = 16;
-pub(crate) const FILE: &str = "counting-reader-v1.bin";
-const BYTES: usize = 23_109_777;
-const PIN: u64 = 0x126e5a22880d819f;
-pub(crate) const STORIES: &str = "story-reader-v1.bin";
-const STORY_BYTES: usize = 69_907_545;
-const STORY_PIN: u64 = 0x27b8f966be0df16a;
 /// Numbers that describe how a word is written.
 pub(crate) const SHAPES: usize = 10;
 
@@ -235,15 +230,9 @@ impl<'a> Bytes<'a> {
     }
 }
 
-/// The file's bytes, if they are the ones this program was tested with.
-fn pinned(path: &Path, bytes: usize, pin: u64) -> Option<Vec<u8>> {
-    let raw = fs::read(path).ok()?;
-    (raw.len() == bytes && crate::grammar::fingerprint(&raw) == pin).then_some(raw)
-}
-
 impl Judges {
     pub(crate) fn load(path: &Path) -> Option<Self> {
-        let raw = pinned(path, STORY_BYTES, STORY_PIN)?;
+        let raw = Model::of("stories").read(path)?;
         let b = &mut Bytes(&raw);
         let mut all = vec![];
         while !b.0.is_empty() {
@@ -290,7 +279,7 @@ impl Judges {
 
 impl Encoder {
     pub(crate) fn load(path: &Path) -> Option<Self> {
-        let raw = pinned(path, BYTES, PIN)?;
+        let raw = Model::of("counting").read(path)?;
         let b = &mut Bytes(&raw);
         let core = Core::load(b)?;
         let ends = Ends {

@@ -6,7 +6,8 @@
 //! calculations with one answer support each other. A clear winner is given
 //! with its working. Two close ones become a question that names both.
 use crate::{
-    encoder::{Judges, STORIES},
+    encoder::Judges,
+    models::Model,
     reader::{self, small, ten, tokens},
 };
 use std::{
@@ -544,7 +545,7 @@ pub(crate) struct Stories {
 
 impl Stories {
     pub(crate) fn beside(dictionary: &Path) -> Self {
-        Self { path: dictionary.with_file_name(STORIES), judges: OnceLock::new(), recent: Mutex::default() }
+        Self { path: dictionary.with_file_name(Model::of("stories").file), judges: OnceLock::new(), recent: Mutex::default() }
     }
 
     /// All readings of a text that has at least two amounts.

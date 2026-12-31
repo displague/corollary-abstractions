@@ -30,12 +30,8 @@ LEXICON = BINARY.parent / "ordinary-senses-v9.tsv"
 WORDNET_PIN = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
 LEXICON_PIN = "d28806f0eee97bf90a1705b2fe86966e5db4e92941b7182a256b359899dded05"
 LEXICON_SIZE = 4_521_500
-# The trained reader of amounts and things. Built by experiments/counting_reader.py.
-READER = ROOT / "data_sources" / "archives" / "counting-reader" / "counting-reader-v1.bin"
-READER_PIN = "b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123"
-# The trained judges of how a story's amounts combine. Built by experiments/story_reader.py.
-STORIES = ROOT / "data_sources" / "archives" / "story-reader" / "story-reader-v1.bin"
-STORIES_PIN = "f77b68bc349f9ee46dcb35de0a1aef61c3f703d613b3f8510f608c2349636738"
+# The trained files, in the list that is also compiled into the library (ADR 0243).
+MODELS = ROOT / "experiments" / "rust_executor" / "src" / "models.tsv"
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4
@@ -155,7 +151,15 @@ def _project_lexicon():
         os.replace(temporary, LEXICON)
 
 
-TRAINED = ((READER, READER_PIN), (STORIES, STORIES_PIN))
+def _models():
+    """Each trained file with its pin, a message only it can answer, and the answer."""
+    rows = [line.split("\t") for line in MODELS.read_text(encoding="utf-8").splitlines()
+            if not line.startswith("#")]
+    return tuple((ROOT / "data_sources" / "archives" / folder / file, sha, told, count)
+                 for _, folder, file, _, _, sha, told, count in rows)
+
+
+TRAINED = _models()
 
 
 def _place_readers():
@@ -163,7 +167,7 @@ def _place_readers():
 
     A checkout without them still talks. It leaves mixed lists and stories unread.
     """
-    for source, pin in TRAINED:
+    for source, pin, *_ in TRAINED:
         if not source.is_file():
             continue
         if _digest(source) != pin:
@@ -182,7 +186,7 @@ def _receipt():
     if LEXICON.stat().st_size != LEXICON_SIZE or _digest(LEXICON) != LEXICON_PIN:
         raise ValueError("Changed WordNet lexical projection")
     trained = {}
-    for source, pin in TRAINED:
+    for source, pin, *_ in TRAINED:
         place = BINARY.parent / source.name
         if place.is_file() and _digest(place) != pin:
             raise ValueError(f"Changed {source.name}")
@@ -387,9 +391,7 @@ def _qualify():
     if not result["evidence"].get("readings"):
         raise ValueError("Native lesson control omitted evidence")
     # Rust checks each reader file too, and says nothing if it does not match.
-    for (source, _), told, count in zip(TRAINED, (
-            "I have three pears, a piano and two apples. How many fruits do I have?",
-            "I have 3 boxes with 12 eggs each. How many eggs do I have?"), (5, 36), strict=True):
+    for source, _, told, count in TRAINED:
         if (BINARY.parent / source.name).is_file() and not re.search(rf"\b{count}\b", native.replay([told])["text"]):
             raise ValueError(f"{source.name} is in place but the session does not use it")
     incomplete = native.replay(turns[-1:])

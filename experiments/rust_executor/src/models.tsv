@@ -1,0 +1,4 @@
+# The trained files the session loads. Rust and scripts/ordinary_native.py both read this list.
+# job	folder under data_sources/archives	file	bytes	fingerprint (FNV-1a, 64 bits)	sha256	a message only it can answer	the answer
+counting	counting-reader	counting-reader-v1.bin	23109777	126e5a22880d819f	b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123	I have three pears, a piano and two apples. How many fruits do I have?	5
+stories	story-reader	story-reader-v1.bin	69907545	27b8f966be0df16a	f77b68bc349f9ee46dcb35de0a1aef61c3f703d613b3f8510f608c2349636738	I have 3 boxes with 12 eggs each. How many eggs do I have?	36

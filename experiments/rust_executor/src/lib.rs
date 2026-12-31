@@ -35,6 +35,7 @@ mod scaling;
 mod scope_cues;
 mod session;
 mod session_wire;
+mod models;
 mod singular;
 mod skills;
 mod source_scope;
