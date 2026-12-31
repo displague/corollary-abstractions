@@ -35,3 +35,22 @@ After such a message no total is given, because an unread amount may belong to i
 3. The public benchmarks do not change. Each is a single message, so they cannot.
 
 I expect 2 to need repairs and 1 to be close on the 40%.
+
+## First result: not installed
+
+120 chats by writers A and B, opened once.
+
+| | v0.31.0 | First version |
+|---|---|---|
+| Nothing changed: right | 7 of 60 | 17 of 60 (28%) |
+| Nothing changed: wrong | 0 | 0 |
+| Changed or unclear: wrong | 2 | 2 |
+
+It is safe and more than twice as good, but **misses the 40%**. With nothing at all in
+between, 37 of the 60 are answered, so the rule kept 17 of the 37 it could have kept.
+It stopped sums with no question mark, "what's 6 times 45", "$15 an hour" and "it's
+pouring". Those chats are practice material from here on.
+
+The second version lets a question pass if it brings an amount of its own, and lets "it"
+pass where it is the weather. It is judged on two new writers, C and D, **by the same
+three rules**. Registered before their chats were opened.
