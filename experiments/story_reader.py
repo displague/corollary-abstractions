@@ -1,6 +1,6 @@
 """Train the encoder that says how the amounts in a story combine (ADR 0234).
 
-    python experiments/story_reader.py            about twelve minutes on a GPU
+    python experiments/story_reader.py            about three minutes on a GPU
 
 It tunes MiniLM to judge three things: can this be answered from what is
 written, is each amount needed, and how does each pair of needed amounts
@@ -8,9 +8,7 @@ combine. It never calculates. `stories.rs` builds every calculation those
 judgments allow, works each one out exactly and compares the answers.
 
 Practice: GSM8K's training split and MAWPS (both open, kept out of git) and
-`story_practice.json`, written for this by separate authors, and pairs that a
-story does and does not answer in `story_matched.json` (ADR 0235),
-and stories a word turns in `story_turns.json` (ADR 0237). ASDiv-A, SVAMP and
+`story_practice.json`, written for this by separate authors. ASDiv-A, SVAMP and
 GSM8K's test split are never read here except to remove MAWPS rows like them.
 """
 from __future__ import annotations
@@ -31,10 +29,8 @@ from counting_reader import NUMBERS, shape, tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PRACTICE = ROOT/"experiments/story_practice.json"
-MATCHED = ROOT/"experiments/story_matched.json"
-TURNS = ROOT/"experiments/story_turns.json"
 SOURCES = ROOT/"data_sources/archives"
-OUT = SOURCES/"story-reader/story-reader-v4.bin"
+OUT = SOURCES/"story-reader/story-reader-v1.bin"
 ONES = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
     "eighteen nineteen twenty".split())}
@@ -335,9 +331,7 @@ def written(rows):
     out = []
     for r in rows:
         try:
-            out.append({**(example(r["text"], [r["calc"]]) if r["calc"] else cannot(r["text"])), "src": r.get("src"), "why": r.get("why"),
-                        **({"pair": (r["src"], r["story"], r["pair"])} if "pair" in r else {}),
-                        **({"turn": (r["src"], r["group"])} if "group" in r else {})})
+            out.append({**(example(r["text"], [r["calc"]]) if r["calc"] else cannot(r["text"])), "src": r.get("src"), "why": r.get("why")})
         except No as e:
             print("skipped:", e, r["calc"], "|", r["text"][:110]) if "-v" in sys.argv else None
     return out
@@ -482,49 +476,23 @@ def varied(e, pick, others):
     return {**{k: v for k, v in e.items() if k not in ("ids", "at", "shape")}, "words": ws}
 
 
-def matched(rows):
-    """Two messages that differ by a few words, where the story answers only one."""
-    met = {}
-    for e in rows:
-        if "pair" in e:
-            met.setdefault(e["pair"], {})[e["ok"]] = e
-    return [(p[True], p[False]) for p in met.values() if len(p) == 2]
-
-
-def turning(rows):
-    """Stories told several ways with the same numbers, in groups by answer."""
-    met = {}
-    for e in rows:
-        if "turn" in e:
-            met.setdefault(e["turn"], {}).setdefault(e["answer"], []).append(e)
-    return [list(g.values()) for g in met.values() if len(g) > 1]
-
-
-def fit(rows, steps=8000, seed=1, rate=6e-5, share=.65, twins=0, gap=0., turns=0):
-    """`share` of each batch comes from the authors, who write as people chat.
-    `twins` matched pairs are then added, side by side (ADR 0235), and `turns`
-    pairs that a word or two sends to different calculations (ADR 0237)."""
+def fit(rows, steps=8000, seed=1, rate=6e-5, share=.65):
+    """`share` of each batch comes from the authors, who write as people chat."""
     Story, torch, f, cr = network()
     torch.manual_seed(seed)
     pick, net = random.Random(seed), Story().cuda().train()
-    both, bends = matched(rows), turning(rows)
-    ours, open_ = [e for e in rows if e.get("src") is not None and "pair" not in e and "turn" not in e], [e for e in rows if e.get("src") is None]
+    ours, open_ = [e for e in rows if e.get("src") is not None], [e for e in rows if e.get("src") is None]
     ends = [p for k, p in net.named_parameters() if not k.startswith("core.")]
     o = torch.optim.AdamW([{"params": list(net.core.parameters()), "lr": rate}, {"params": ends, "lr": rate*12}], weight_decay=.01)
     plan = torch.optim.lr_scheduler.OneCycleLR(o, [rate, rate*12], total_steps=steps, pct_start=.12)
     for _ in range(steps):
         k = round(32*share) if ours and open_ else 32*bool(ours)
-        group = pick.sample(ours, k)+pick.sample(open_, 32-k)+[e for p in pick.sample(both, twins) for e in p]
-        group += [pick.choice(told) for g in pick.sample(bends, turns) for told in pick.sample(g, 2)]
+        group = pick.sample(ours, k)+pick.sample(open_, 32-k)
         group = [x if "shape" in x else dressed(torch, [x])[0] for e in group for x in [varied(e, pick, rows)]]
         with torch.autocast("cuda", dtype=torch.bfloat16):
             can, need, how = net(*cr.batch(net, group), spots(torch, group))
         can, need, how = can.float(), need.float(), how.float()
         error = .5*f.binary_cross_entropy_with_logits(can, torch.tensor([float(e["ok"]) for e in group]).cuda())
-        if gap:
-            side = [i for i in range(32, 32+2*twins, 2) if group[i]["ok"] and not group[i+1]["ok"]]
-            if side:
-                error = error+gap*f.softplus(2-(can[side]-can[[i+1 for i in side]])).mean()
         at = [(i, a, float(a in e["used"])) for i, e in enumerate(group) if e["ok"] for a in range(len(e["where"]))]
         if at:
             i, a, y = zip(*at)
@@ -578,14 +546,14 @@ def main():
     """Three networks, trained apart, in one file."""
     import counting_reader as cr
     import torch
-    rows = written([r for p in (PRACTICE, MATCHED, TURNS) for r in json.loads(p.read_text(encoding="utf-8"))])
+    rows = written(json.loads(PRACTICE.read_text(encoding="utf-8")))
     (g, gb), (m, mb) = collect(gsm(), {}), collect(mawps(), {})
     random.Random(0).shuffle(gb)
     rows = dressed(torch, g+m*2+gb[:300]+mb+rows)
     print(len(rows), "problems")
     parts = []
     for seed in (1, 2, 3):
-        cr.save(fit(rows, seed=seed, twins=2, gap=.5, turns=3), OUT.with_name(f"part-{seed}.bin"))
+        cr.save(fit(rows, seed=seed), OUT.with_name(f"part-{seed}.bin"))
         parts.append(OUT.with_name(f"part-{seed}.bin"))
     out = b"".join(p.read_bytes() for p in parts)
     OUT.write_bytes(out)

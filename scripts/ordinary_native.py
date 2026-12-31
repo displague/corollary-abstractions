@@ -34,8 +34,8 @@ LEXICON_SIZE = 4_521_500
 READER = ROOT / "data_sources" / "archives" / "counting-reader" / "counting-reader-v1.bin"
 READER_PIN = "b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123"
 # The trained judges of how a story's amounts combine. Built by experiments/story_reader.py.
-STORIES = ROOT / "data_sources" / "archives" / "story-reader" / "story-reader-v4.bin"
-STORIES_PIN = "40defeebe53751b6bff59bd741060842dc5f553438f47fe4379eac6c4601c758"
+STORIES = ROOT / "data_sources" / "archives" / "story-reader" / "story-reader-v1.bin"
+STORIES_PIN = "f77b68bc349f9ee46dcb35de0a1aef61c3f703d613b3f8510f608c2349636738"
 MAX_TURNS = 12
 MAX_CHARS = 600
 TURN_BYTES = MAX_CHARS * 4

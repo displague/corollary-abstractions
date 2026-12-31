@@ -15,9 +15,9 @@ const REACH: usize = 16;
 pub(crate) const FILE: &str = "counting-reader-v1.bin";
 const BYTES: usize = 23_109_777;
 const PIN: u64 = 0x126e5a22880d819f;
-pub(crate) const STORIES: &str = "story-reader-v4.bin";
+pub(crate) const STORIES: &str = "story-reader-v1.bin";
 const STORY_BYTES: usize = 69_907_545;
-const STORY_PIN: u64 = 0x6aa01de136e596f9;
+const STORY_PIN: u64 = 0x27b8f966be0df16a;
 /// Numbers that describe how a word is written.
 pub(crate) const SHAPES: usize = 10;
 
