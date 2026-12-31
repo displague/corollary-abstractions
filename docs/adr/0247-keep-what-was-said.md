@@ -54,3 +54,41 @@ pouring". Those chats are practice material from here on.
 The second version lets a question pass if it brings an amount of its own, and lets "it"
 pass where it is the weather. It is judged on two new writers, C and D, **by the same
 three rules**. Registered before their chats were opened.
+
+## Second result: not installed
+
+120 chats by writers C and D.
+
+| | v0.31.0 | Second version |
+|---|---|---|
+| Practice chats (A, B), nothing changed: right | 7 of 60 | 28 of 60 |
+| **New chats (C, D), nothing changed: right** | 6 of 60 | **12 of 60 (20%)** |
+| New chats, nothing changed: wrong | 0 | 0 |
+| New chats, changed or unclear: wrong | 4 | 4 |
+
+The lists of words fitted the practice chats and little else. "Call me Marcus from now
+on" was stopped for its "now". There is no end to such lists, so there is no third one.
+Both versions are removed.
+
+## The third version: say what was not read
+
+The session need not decide whether a message changed an amount. It can keep the amount
+and be open about the message.
+
+> You told me 4 limes. I couldn't tell whether this changes that: "My sister is flying in
+> on Friday."
+
+- A message that another skill answered from the message's own amounts, and that names
+  nothing reported, was read. The amount stands and is given plainly.
+- Any other unread message is kept with the amount and quoted when it is asked for.
+- This is offered only where the session would otherwise have no reply, so it cannot
+  replace an answer.
+
+**It is installed only if**, on two more writers, E and F, opened once after the code is
+frozen:
+
+1. Where nothing changed, and v0.31.0 answers with nothing in between, at least 90% of the
+   replies give the right number, plainly or with the note.
+2. Where the amount changed or may have, there are no more plain wrong answers than in
+   v0.31.0, and no old amount is given without quoting what came after it.
+3. The gate loses no right answer and gains no wrong one, and the benchmarks do not change.
