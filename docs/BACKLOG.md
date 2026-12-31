@@ -3,6 +3,23 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
+## v0.31 carryover
+
+- **OPEN — a word problem or a rate forgets reported amounts.** "I have 9 lemons and
+  4 limes", a word problem, then "How many limes do I have?" gets no answer. After a
+  scaling question it still works. First in [v0.32](ROADMAP-v0.32.md).
+- **OPEN — the word that changes a story.** Four kinds of practice and
+  [a list of words](adr/0246-words-the-answer-leaves-out.md) failed. All 1,917
+  one-fact stories are opened.
+- **OPEN — changing the data manifest cancels the session's approval.** The next
+  start says a qualified build is needed and does not say why. Qualify again.
+- **OPEN — line numbers alone force a new seal and a cold reading**, about 16 minutes.
+
+### Parked at v0.31.0
+
+- **Did my lesson change the answer?** ([design](DESIGN-did-the-lesson-matter.md)):
+  two releases without a start. Reopen once a fact can be withdrawn and traced.
+
 ## v0.30 construction and carryover
 
 - **OPEN — find another fair test of word problems.** SVAMP and ASDiv-A have

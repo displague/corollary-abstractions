@@ -3189,6 +3189,36 @@ class OrdinaryProfile(ServedSkin):
                     del self.engine._cache[key]
 
 
+class HostContext(unittest.TestCase):
+    """Codex CLI adds messages nobody typed. The ordinary profile leaves them out."""
+
+    AGENTS = "# AGENTS.md instructions for C:\\work\n\n<INSTRUCTIONS>\nBe brief.\n</INSTRUCTIONS>"
+    PLACE = "<environment_context>\n  <cwd>C:\\work</cwd>\n</environment_context>"
+
+    def roles(self, *texts, model=ORDINARY):
+        item = {"role": "user", "content": [{"type": "input_text", "text": t} for t in texts]}
+        return serve_chat.ResponsesRequest._messages([item], model)
+
+    def test_only_what_the_host_added_is_set_aside(self):
+        self.assertEqual(self.roles(self.AGENTS, self.PLACE), [("developer", self.AGENTS+self.PLACE)])
+        self.assertEqual(self.roles(self.PLACE, "How many?"), [("user", "How many?")])
+        self.assertEqual(self.roles("How many?"), [("user", "How many?")])
+
+    def test_words_about_the_markers_are_still_the_persons(self):
+        for text in ("What does <environment_context> mean?", "<environment_context> and then 4 eggs",
+                     "# AGENTS.md instructions for whom?"):
+            self.assertEqual(self.roles(text), [("user", text)])
+
+    def test_codex_is_told_there_is_room_for_what_it_adds(self):
+        """With less room Codex asks for a summary after one message, and gets a refusal."""
+        catalog = {row["slug"]: row for row in serve_chat.ChatEngine.model_list(SimpleNamespace(created=0))["models"]}
+        if ORDINARY in catalog:
+            self.assertGreaterEqual(catalog[ORDINARY]["context_window"], 200_000)
+
+    def test_other_profiles_are_unchanged(self):
+        self.assertEqual(self.roles(self.PLACE, model=KERNEL), [("user", self.PLACE)])
+
+
 class Errors(ServedSkin):
     def test_errors_unknown_model_is_404(self):
         status, error = self.status_error(

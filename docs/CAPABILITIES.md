@@ -6,7 +6,7 @@ Run `python evaluate.py` to measure every listed configuration on
 this machine after [installing the research inputs](#replay).
 
 The audit starts from `7ad9884` and covers release families 0.1
-through [0.30](RELEASE-v0.30.0.md). A release describes what
+through [0.31](RELEASE-v0.31.0.md). A release describes what
 was demonstrated at the time. The **route** column says how to
 reach it today. The inventory groups capabilities by behavior.
 The [reader inventory](READER-STATUS.md) lists individual sets of
@@ -56,11 +56,14 @@ constructors. No comparison here grants deployment authority.
 | Take back or edit a scaling change | Python | Declined |
 | Taught words, who said what | Python | Declined |
 
-## Added after v0.30.0
+## Added in v0.31.0
 
 | Ask | Chat | Both APIs |
 |---|---|---|
 | "I wash 14 windows an hour. How many in 3 hours?", then a new pace, days off, "go back" and "why?" | Rust, then Python | Rust |
+| "I have three pears, a piano and two apples. How many fruits do I have?" | Rust | Rust |
+| "I have 3 boxes with 12 eggs each. How many eggs do I have?", then "Actually it was 4 boxes" and "why?" | Rust | Rust |
+| Any of these [from Codex](CODEX.md) | | Rust |
 
 ### Each surface in detail
 

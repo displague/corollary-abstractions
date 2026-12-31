@@ -7,11 +7,12 @@ are available in that session, open the [capability inventory](docs/CAPABILITIES
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
-**New in [v0.30](docs/RELEASE-v0.30.0.md).** One Rust session now answers
-in chat and both OpenAI-style APIs. Try “I have 9 lemons and 4 limes”,
-then “How many lemons do I have?”, or “If mass doubles and volume
-triples, what happens to density?” It declines most free-form reports.
-See [what is next](docs/ROADMAP-v0.31.md).
+**New in [v0.31](docs/RELEASE-v0.31.0.md).** It answers short word problems,
+in chat and both OpenAI-style APIs, and only when two trained readers agree.
+Try “I have 3 boxes with 12 eggs each. How many eggs do I have?”, then
+“Actually it was 4 boxes”. You can also [talk to it from Codex](docs/CODEX.md).
+It can still miss a word like “all but”.
+See [what is next](docs/ROADMAP-v0.32.md).
 
 The [v0.29 comparison](docs/RELEASE-v0.29.0.md) follows 22
 configurations through the same 2,032 histories. On 1,250
@@ -113,7 +114,7 @@ Try a word problem, then change it: "I have 3 boxes with 12 eggs each. How many
 eggs do I have?", then "Actually it was 5 boxes". The same Rust session answers
 in chat and both APIs. It [works out every calculation the words
 allow](docs/adr/0234-several-readings-one-answer.md) and compares the answers.
-It was right on 709 of 1,217 public problems and wrong on 29, but it can still
+It was right on 726 of 1,217 public problems and wrong on 15, but it can still
 answer a question the story does not settle.
 
 **What runs together?** The [reader guide](docs/READER-STATUS.md)

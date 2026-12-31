@@ -8607,3 +8607,21 @@ Missed: 50% right was registered for the new authors, and corrections worked
 in 1 of 17 (10 of 17 after a repair made with the answers in view). v0.29's
 research setup got 155 / 368 on SVAMP, but no chat or API ever used it. Qwen,
 a baseline only, got 341 / 482.
+
+### Two readers that must agree, December 31, 2026
+
+[A second reader on another network](../docs/adr/0245-two-readers-must-agree.md),
+installed by the owner after missing one of five registered conditions.
+Right / wrong, through the built session.
+
+| Task | One reader | Two readers |
+| --- | ---: | ---: |
+| Two new writers, 480 messages | 210 / 54 | 213 / 48 |
+| ASDiv-A, 1,217 | 709 / 29 | 726 / 15 |
+| SVAMP, 1,000 | 211 / 64 | 234 / 39 |
+| Session gate | 706 / 57 | 700 / 32 |
+| AIME, 60 | 0 / 1 | 0 / 0 |
+
+[A list of words the calculation leaves out](../docs/adr/0246-words-the-answer-leaves-out.md)
+stopped 22 mistakes and no right answer on the writers it came from, and 10 and 41 on
+everything else. Not built.

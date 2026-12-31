@@ -1,6 +1,7 @@
 # Take that back
 
-**Design only for v0.31.** Nothing here is built. It rests on
+**Design only. Planned for v0.31, not started, and kept for
+[v0.32](ROADMAP-v0.32.md).** Nothing here is built. It rests on
 [one shared session](adr/0190-live-session.md).
 
 > I have 9 lemons. Bea gave me 4. I bought 6 limes.
@@ -12,9 +13,9 @@ Nine, and the limes should not have moved.
 
 ## What moves
 
-The shared session can correct some amounts with "instead". Two older
-Python skills can drop a named change to a formula, or restore a pace or a
-duration. Nothing can withdraw an earlier reported fact and rework what
+The shared session can correct some amounts with "instead", and can go back
+to an earlier pace or duration. An older Python skill can drop a named change
+to a formula. Nothing can withdraw an earlier reported fact and rework what
 depended on it. After this, answers about reported amounts follow from the
 statements still standing, or the assistant refuses.
 
@@ -24,8 +25,9 @@ statements still standing, or the assistant refuses.
   ([session.rs](../experiments/rust_executor/src/session.rs)). A fresh
   session can therefore replay any subset. That gives an exact answer key.
 - Amounts keep the message and position they came from.
-- Undo for rates, trips and scaling exists only in Python. Neither API can
-  reach it.
+- Undo for rates and trips moved into the session after this was written
+  ([0227](adr/0227-rates-in-the-session.md)). It is separate from reported
+  amounts. Undo for scaling exists only in Python, and neither API can reach it.
 - Each message takes a number, including questions and refused requests.
   A withdrawal therefore cannot leave the transcript itself unchanged.
 

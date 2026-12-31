@@ -1,0 +1,18 @@
+{
+ "schema": "design_direction_receipt.v1",
+ "cycle": "v0.32",
+ "status": "incumbent_reaffirmed",
+ "date": "2026-12-31",
+ "design": "docs/DESIGN-take-that-back.md",
+ "original_receipt": "reports/design-direction-v0.31.json",
+ "outside_inquiries_run": 0,
+ "why": "The design was reviewed for v0.31 and never started, so nothing has been learned that could defeat it. No v0.31 result bears against it. A new inquiry would add a second unstarted design.",
+ "considered": [
+  "The changed word that both story readers miss: five attempts failed (ADR 0235, 0237, 0239, 0240, 0246). It is a carried problem without a design, not a rival direction.",
+  "A word problem or a rate makes the session forget reported amounts. The first slice needs every message and its reading kept, so this is a prerequisite for it."
+ ],
+ "corrected": [
+  "The design said undo for rates and trips exists only in Python. ADR 0227 moved it into the shared session."
+ ],
+ "gate_changed": false
+}

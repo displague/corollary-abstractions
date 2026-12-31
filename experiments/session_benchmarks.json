@@ -34,13 +34,13 @@
  "plain chat": {
   "AIME": {
    "right": 0,
-   "wrong": 1,
-   "none": 59
+   "wrong": 0,
+   "none": 60
   },
   "SVAMP": {
-   "right": 211,
-   "wrong": 64,
-   "none": 725
+   "right": 234,
+   "wrong": 39,
+   "none": 727
   },
   "object_counting": {
    "right": 74,
@@ -58,9 +58,9 @@
    "none": 0
   },
   "ASDiv-A": {
-   "right": 709,
-   "wrong": 29,
-   "none": 479
+   "right": 726,
+   "wrong": 15,
+   "none": 476
   }
  },
  "qwen2.5-1.5b": {

@@ -702,7 +702,7 @@ impl<'a> Session<'a> {
             ));
         }
         if self.turns.len() >= 12 {
-            return Err("The conversation limit is 12 turns. Use reset to start again.");
+            return Err("The conversation limit is 12 turns. Start a new chat, or type reset if you are in chat.py.");
         }
         let turn = self.turns.len();
         self.turns.push(raw.to_owned());

@@ -2076,6 +2076,36 @@ class ChatRequest:
         )
 
 
+#: What Codex CLI puts in user messages of its own, as (start, end). Captured
+#: from codex-cli 0.171.0. Nobody typed these, so they are not things the person
+#: said. Anything else, however long, is still the person's.
+HOST_CONTEXT = (
+    ("# AGENTS.md instructions for ", "</INSTRUCTIONS>"),
+    ("<environment_context>", "</environment_context>"),
+    ("<turn_aborted>", "</turn_aborted>"),
+)
+
+
+def without_host_context(role: str, content):
+    """A user message without the parts its host added.
+
+    If nothing is left it becomes a developer message, which §4 accepts, ignores
+    and lists in ``x_corollary.ignored``.
+    """
+    if not isinstance(content, list):
+        return role, content
+
+    def added(part) -> bool:
+        text = part.get("text") if isinstance(part, dict) else None
+        return isinstance(text, str) and any(
+            text.startswith(start) and text.rstrip().endswith(end)
+            for start, end in HOST_CONTEXT
+        )
+
+    said = [part for part in content if not added(part)]
+    return (role, said) if said or not content else ("developer", content)
+
+
 class ResponsesRequest:
     """Validated Responses text subset mapped onto :class:`ChatRequest`."""
 
@@ -2204,7 +2234,10 @@ class ResponsesRequest:
                     "invalid_input_item",
                     param="input",
                 )
-            messages.append((role, cls._content(item.get("content"), index)))
+            content = item.get("content")
+            if model == ORDINARY_MODEL and role == "user":
+                role, content = without_host_context(role, content)
+            messages.append((role, cls._content(content, index)))
         return messages
 
     @staticmethod
@@ -2998,7 +3031,7 @@ class ChatEngine:
                     "include_plugin_usage_instructions": False,
                     "include_apps_usage_instructions": False,
                     "support_verbosity": False,
-                    "truncation_policy": {"mode": "tokens", "limit": 192 if model == ORDINARY_MODEL else 10000},
+                    "truncation_policy": {"mode": "tokens", "limit": 10000},
                     # ¶AMD-3 reconciles this key with the Responses body on
                     # the protocol profile: false here, false there, because
                     # the profile emits at most one call. The two shipped
@@ -3007,7 +3040,11 @@ class ChatEngine:
                     # contradiction is out of this slice's scope and is
                     # deliberately not copied onto the new row.
                     "supports_parallel_tool_calls": False,
-                    "context_window": 192 if model == ORDINARY_MODEL else 32768,
+                    # Codex counts its own instructions against this and, when
+                    # they do not fit, asks for a summary of the conversation.
+                    # Those are set aside here, and the session enforces its
+                    # real limits (12 turns of 600 characters) itself.
+                    "context_window": 1_000_000 if model == ORDINARY_MODEL else 32768,
                     # Exactly the captured supported tool, on exactly the
                     # profile that answers it (DESIGN §12). The KEY SET stays
                     # identical across all three rows on purpose: Codex

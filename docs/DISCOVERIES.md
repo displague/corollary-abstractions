@@ -4010,3 +4010,22 @@ counts with the correct material but attached both drawers to
 each. Asking about wool requires less evidence than asking
 about a drawer. Test that distinction before demanding a
 complete assignment for every answer.
+
+## Two readers with the same practice miss the same word
+
+A [second story reader](adr/0245-two-readers-must-agree.md) built on another network
+halved the mistakes on one public set and cut them by 39% on another. On stories made
+to turn on one word it hardly helped: both readers overlook "all but" together. A
+second opinion removes only the mistakes that are not shared.
+
+[A list of such words](adr/0246-words-the-answer-leaves-out.md) stopped 22 mistakes
+and no right answer on the writers it was written from. On all other opened stories
+it stopped 10 mistakes and 41 right answers. A list looks perfect on the text it came
+from. Score it on other text before building it.
+
+## A client can fail on what it adds, not on what you typed
+
+Codex sends its own instructions as if the person had said them, and asks for a
+summary when a model's stated room is small. One question at a time worked and the
+second message in a real window did not. Try the whole conversation in the real
+program.

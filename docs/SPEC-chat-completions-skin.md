@@ -417,6 +417,19 @@ preserving ¶DEV-1.
 > MCP, or skill-budget warning. These are compatibility observations, not a
 > claim that the harness implements Codex's agent tools.
 
+> **¶AMD-4 — what Codex adds is not what the person said (2026-12-31).** On
+> `corollary/ordinary` only. Codex CLI sends the project's `AGENTS.md`, a
+> description of the machine and notes about stopped turns in *user* messages.
+> A text part that starts and ends with one of Codex's own markers
+> (`serve_chat.HOST_CONTEXT`) is set aside. If nothing else is in the message it
+> becomes a developer message, which §4 ignores and lists. Anything that does not
+> match from start to end is still the person's, whatever its length.
+>
+> This profile's `context_window` rises from 192 to 1,000,000. Codex counts its own
+> instructions against it, and asked for a summary of the conversation after one
+> message. The session still enforces its real limits: 12 turns of 600 characters.
+> Observed with Codex CLI 0.171.0 and 0.180.0. [How to use it](CODEX.md).
+
 ## 5. The registered line grammar is the request surface (kernel profile)
 
 The kernel profile routes exactly `route_line`'s chain

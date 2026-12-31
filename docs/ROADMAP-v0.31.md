@@ -1,3 +1,10 @@
+> **Closed at [v0.31.0](RELEASE-v0.31.0.md).** Counting, word problems, rates and the
+> second reader shipped. The [triage](TRIAGE-v0.31.md) says where each item went.
+> Taking a fact back (§2) was not started and is first in [v0.32](ROADMAP-v0.32.md).
+> Questions a story does not answer (§1) are v0.32 §2, reading more (§4, §5) is §3,
+> and the skills only chat has (§1) are §4. The lesson test (§3) is parked in the
+> [backlog](BACKLOG.md).
+
 # Roadmap v0.31: take that back
 
 [Release](RELEASE-v0.30.0.md) · [Triage](TRIAGE-v0.30.md) ·

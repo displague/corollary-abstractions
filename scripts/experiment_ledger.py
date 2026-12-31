@@ -41,7 +41,7 @@ revision_scope revision_cues claim_case claim_source scale_assist""".split())
 FAMILIES = [
     ("exact expressions", "session", "0087 0210", r"formal_expression|expression_(engine|parity|compare)"),
     ("counting in the session", "session", "0230 0231", r"kind_judge|counting_reader"),
-    ("word problems in the session", "session", "0234", r"story_reader"),
+    ("word problems in the session", "session", "0234", r"story_(reader|second)"),
     ("search by meaning", "rejected", "0081 0082 0222", r"dictionary_.*|gemma_search|question_meaning"),
     ("unit and ownership evidence", "offline", "0166-0180", r"action_.*|attachment_evaluation|claim_(checks|measurement|study)|edge_checks|expression_(checks|grading|measurement|study)|mention_ewt|mixed_.*|report_pair_.*|route_.*|intermediate_replay|event_proposals|inquiry_proposals|role_suggestions|native_measurement|historical_agreement|lesson_(decisions|evidence|grades|replay|representation|worker|writes)|contender_replay"),
     ("chat and API harness", "tool", "0080 0083 0151 0190", r"public_.*|live_session_check|system_.*|whole_chat.*|check_.*|routing_order|long_reference|history_reference|reproduce_.*"),
@@ -64,7 +64,7 @@ FAMILIES = [
     ("taught concepts and relations", "live", "0031 0032", r"concept.*|train_concepts|relation.*|train_relations|entity_state|object_.*|train_objects|definition_.*|intro_.*|train_introductions"),
     ("who said it and whose it is", "live", "0033-0079 0093", r"claim.*|train_claim.*|owne[dr].*|train_owners|scope_.*|train_scope|train_report_scope|report_.*|lesson_.*|train_lessons|unquoted_lessons|participant_.*|train_participants|limit_.*|train_limits|focus_.*|train_focus|edit_.*|train_edits|dis(pute|sent)_.*|stance_.*|train_stance.*|gap_.*|train_gap|name_adjacency|speaker_.*|person_.*|train_people|fallback_.*|bystander_positions|class_question_probe|separate_.*|write_(check|trial)|target_.*|train_quantity_target|quantity_(target|positions|vocabulary)|label_.*|train_labels|binding_(checks|trial)|train_bindings|measurement_reader|qualifier_.*|train_qualifiers|amount_.*|train_amount|linked_.*|direction_.*|alignment_trial|train_alignment|verb_alignment|unknown_report_frames"),
 ]
-TRAIN = re.compile(r"train.*|kind_judge|counting_reader|story_reader|.*_(fit|lessons|examples|stories|continuations|exchanges|data|worlds|training|sources)|fit_.*|run_(all|grid|depth_consumers)|.*gen|qagen|pretrain.*")
+TRAIN = re.compile(r"train.*|kind_judge|counting_reader|story_(reader|second)|.*_(fit|lessons|examples|stories|continuations|exchanges|data|worlds|training|sources)|fit_.*|run_(all|grid|depth_consumers)|.*gen|qagen|pretrain.*")
 MISNAMED = set("""compare_rate_grammar object_check withdrawal_check participant_projection
 dissent_gate person_chat quantity_vocabulary delayed_rules""".split())  # Evaluations.
 COMPONENT = re.compile(r".*_(reader|native|chat|model|roles|state|kernel|features|panel|panels|ledger|rules|laws|registry|identity|library|profiles|grammar|scenario|memory|types|literals|links|language|dialogue|worker|vocabulary|store|engine|program|request|policy|gate|check|veto|relation|rates|evidence|facts|projection|units|search|edit|imagination|quantities|lexicon|assist|support|cues|scope)|dialogue|claims|concepts|owned|relations|formal_expression|count_source|quantize|tokenizers")
