@@ -119,3 +119,8 @@ again, and nothing that rests on an "if" or a choice is given this way.
 The six older wrong answers are not repaired: "Sorry, I miscounted, it was 16" still
 gives the first number. All 360 chats are now in the Rust tests
 ([keep.tsv](../../experiments/rust_executor/tests/keep.tsv)).
+
+A trial in chat found one more fault that no writer met: an earlier question, "How many
+limes do I have?", was quoted as if it could have changed the lemons. Questions answered
+from the reports now stay in, like calculations. Repaired after E and F were opened; the
+360 chats give no fewer right answers and no more wrong ones.

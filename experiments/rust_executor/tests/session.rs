@@ -4447,6 +4447,18 @@ fn an_amount_outlasts_what_was_not_read() {
         assert!(reply.text.contains("4 limes") && reply.text.contains(unread), "{}", reply.text);
     }
     assert_eq!(last(&[told, "Bea took everything", "reset", ask]).kind, Kind::Defer);
+    // An earlier question changed nothing, so it is not quoted.
+    let (lemons, sister) = ("How many lemons do I have?", "My sister is flying in on Friday.");
+    for chat in [
+        vec![told, ask, sister, lemons],
+        vec![told, "A baker makes 12 rolls and sells 5 of them. How many rolls are left?", ask, sister, lemons],
+        vec![told, sister, ask, lemons],
+    ] {
+        let reply = last(&chat);
+        assert_eq!(reply.kind, Kind::Clarify, "{chat:?}");
+        assert!(reply.text.contains("9 lemons") && reply.text.contains(sister), "{}", reply.text);
+        assert!(!reply.text.contains("How many"), "{}", reply.text);
+    }
 }
 
 #[test]

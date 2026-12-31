@@ -666,8 +666,9 @@ struct Came {
     kind: Kind,
     /// The amounts a trained reader or a rate used for its answer.
     uses: Vec<String>,
-    /// An explicit calculation or a formula, which says nothing of the reports.
-    alone: bool,
+    /// A calculation, a formula, or a question answered from the reports. It
+    /// changes nothing that was reported.
+    harmless: bool,
 }
 
 impl<'a> Session<'a> {
@@ -719,7 +720,10 @@ impl<'a> Session<'a> {
         self.came.push(Came {
             kind: reply.kind,
             uses: uses.into_iter().flatten().flatten().collect(),
-            alone: reply.expression.is_some() || reply.scaling.is_some(),
+            harmless: reply.expression.is_some()
+                || reply.scaling.is_some()
+                || reply.earlier.is_some()
+                || reply.kind == Kind::Answer && (reply.tally.is_some() || reply.counting.is_some()),
         });
         Ok(reply)
     }
@@ -736,12 +740,12 @@ impl<'a> Session<'a> {
             .came
             .iter()
             .zip(&self.turns)
-            // A calculation stays: it ends an "if" and an open choice.
+            // A calculation stays, too: it ends an "if" and an open choice.
             .map(|(c, t)| {
-                c.kind == Kind::Observe || c.alone || c.kind != Kind::Answer && aside::share(raw, t, r, lex)
+                c.kind == Kind::Observe || c.harmless || c.kind != Kind::Answer && aside::share(raw, t, r, lex)
             })
             .collect();
-        let first = (0..keep.len()).find(|&i| keep[i] && !self.came[i].alone)?;
+        let first = keep.iter().position(|&k| k)?;
         let kept: Vec<&str> = self.turns.iter().zip(&keep).filter(|(_, k)| **k).map(|(t, _)| t.as_str()).collect();
         let left: Vec<usize> = (first..keep.len()).filter(|&i| !keep[i]).collect();
         if left.is_empty() {
