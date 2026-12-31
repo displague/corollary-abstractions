@@ -92,3 +92,30 @@ frozen:
 2. Where the amount changed or may have, there are no more plain wrong answers than in
    v0.31.0, and no old amount is given without quoting what came after it.
 3. The gate loses no right answer and gains no wrong one, and the benchmarks do not change.
+
+## Third result: installed
+
+The rule grew more general while it was built, before E and F were opened. The amounts
+were first kept beside the skill that reads them, which gave 62 of 80 on the practice
+chats: some of those questions are answered by another skill. Now, when nothing answers a
+question, the session asks it again without the messages that were not read. That serves
+every skill and gave 76 of 80. "Practice" is A to D.
+
+| Writers E and F, 120 chats | v0.31.0 | Installed |
+|---|---|---|
+| Nothing changed: right | 2 of 60 | **38 of 60** |
+| ...of the 40 answered with nothing in between | 2 | **38 (95%)** |
+| Nothing changed: wrong | 0 | 0 |
+| Changed or unclear: plain wrong | 6 | 6 |
+| Changed or unclear: old amount, with the note | 0 | 19 |
+
+Most replies carry the note: 32 of the 38. Three of the 60 changed chats got a note beside
+an amount that was still right.
+
+Two older tests caught a fault first. Leaving out "2+2" brought back an "if" and an open
+choice that the calculation had ended. Calculations now stay, only questions are asked
+again, and nothing that rests on an "if" or a choice is given this way.
+
+The six older wrong answers are not repaired: "Sorry, I miscounted, it was 16" still
+gives the first number. All 360 chats are now in the Rust tests
+([keep.tsv](../../experiments/rust_executor/tests/keep.tsv)).

@@ -5,9 +5,15 @@ or commit history. Each item names the evidence that motivated it.
 
 ## v0.31 carryover
 
-- **OPEN — a word problem or a rate forgets reported amounts.** "I have 9 lemons and
-  4 limes", a word problem, then "How many limes do I have?" gets no answer. After a
-  scaling question it still works. First in [v0.32](ROADMAP-v0.32.md).
+- **SHIPPED — a word problem or a rate forgot reported amounts**
+  ([0247](adr/0247-keep-what-was-said.md)).
+- **OPEN — a correction is not heard.** "I planted 18", "Sorry, I miscounted, it was
+  16", then "How many?" gives 18. Seen from three of six writers.
+- **OPEN — Codex and the APIs lack names, tastes, greetings and "who are you?".**
+  `chat.py` has them, in Python. Seen in the first real chat through Codex.
+- **OPEN — "times 30" and "divide it by 6" after a calculation** are not read anywhere.
+- **OPEN — the server's start-up list shows three lines OFF.** They belong to the older
+  `corollary/kernel` model and say nothing of `corollary/ordinary`.
 - **OPEN — the word that changes a story.** Four kinds of practice and
   [a list of words](adr/0246-words-the-answer-leaves-out.md) failed. All 1,917
   one-fact stories are opened.

@@ -1,0 +1,361 @@
+# writer, group, want, messages. Writers A-F, ADR 0247. Never tuned to: E and F judged the installed version.
+a	idle	9	I picked 9 lemons off the tree this morning.	random q, what's your name?	how many lemons did I pick?
+a	idle	14	my sister Dana has 14 houseplants in her flat	A train goes 120 miles in 2 hours. What's its speed?	ok back to Dana. how many houseplants does she have?
+a	idle	6	Just bought six rolls of wrapping paper.	It's absolutely pouring here, hope it clears up.	Do you like rain or is that a weird thing to ask	how many rolls did I buy again?
+a	idle	23	ok so I have 23 vinyl records	and Theo has 8 cassettes	If I earn $15 an hour and work 6 hours, what do I make?	how many records do I have?
+a	idle	12	Grabbed a dozen eggs at the farm stand, 12 of em	my favourite colour is teal btw	how many eggs did i grab
+a	idle	5	We've got 5 camping chairs in the garage.	Also my neighbour Phil got a new dog, very loud thing	How many camping chairs have we got?
+a	idle	31	Marcus collected 31 seashells at the beach	can you do fractions?	what's a good name for a goldfish	How many seashells did Marcus collect?
+a	idle	4	i ordred 4 pizzas for the party	A box holds 8 pencils. How many pencils are in 7 boxes?	how many pizzas did i order?
+a	idle	17	Priya bought 17 stamps.	She also bought 3 postcards.	My name is Jo, nice to meet you.	How many stamps did Priya buy?
+a	idle	2	there are two bikes of mine locked up at the station	whats 45 times 3	how many bikes do i have locked up there?
+a	idle	40	I've got 40 tulip bulbs to plant this weekend	I'd much rather be napping tbh	Did you watch any telly? silly question i know	How many tulip bulbs was it?
+a	idle	11	My grandad owns 11 fishing rods!	A car travels at 50 km/h for 3 hours. How far does it go?	how many fishing rods does grandad own
+a	idle	7	Picked up 7 cans of paint from the hardware shop	the guy at the till was so rude, honestly	how many cans of paint did I pick up?
+a	idle	18	got 18 cupcakes from the bakery for work	how fast can you type?	how many cupcakes did I get?
+a	idle	3	Lena has 3 guitars and 2 amps.	Sam earns 200 a week and saves a quarter of it. How much in 4 weeks?	How many guitars does Lena have?
+a	idle	26	I counted 26 books on my shelf	mornings are the worst dont you think	how many books did i count?
+a	idle	8	we bought 8 bags of mulch yesterday	Call me Ray by the way	also is it going to snow? probably you cant tell	how many bags of mulch did we buy?
+a	idle	15	Kofi picked 15 mangoes	If a pipe fills a tank in 6 hours, how much of it fills in 2 hours?	How many mangoes did Kofi pick?
+a	idle	50	I have fifty poker chips in a tin	do you prefer cats or dogs?	how many poker chips do I have in the tin
+a	idle	10	mum knitted 10 scarves over autumn	My boss is on holiday, bliss.	how many scarves did mum knit?
+a	idle	13	There are 13 jars of jam in my pantry.	A shirt costs $20 and is 25% off. What do I pay?	how many jars of jam are in my pantry?
+a	idle	6	my roomate has 6 pairs of sneakers	sorry, what are you exactly? a bot?	how many pairs of sneakers does my roommate have
+a	idle	21	I picked up 21 bottle caps for the art project	It was Nadia's birthday yesterday and she cried at the card, sweet	How many bottle caps did I pick up?
+a	idle	9	Olu has 9 chickens.	A runner does 10 km in 50 minutes, what's the pace per km?	thanks. how many chickens has Olu got?
+a	idle	34	bought 34 tiles for the bathroom	ugh my back hurts today	any tips for sleeping better?	how many tiles did i buy?
+a	idle	4	the twins have 4 kites	I like my coffee black, no sugar	how many kites do the twins have?
+a	idle	16	Just so you know I've got 16 candles in the drawer	12 apples shared among 4 kids, how many each?	how many candles are in the drawer?
+a	idle	5	Hugo bought 5 notebooks and a stapler	haha my cat just sneezed on me	How many notebooks did Hugo buy?
+a	idle	28	we have 28 folding tables at the church hall	the pastor's called Ann, lovely woman	what time zone are you in?	how many folding tables do we have?
+a	idle	19	i got 19 marbles from my nan	If I drive 60 mph, how long to go 150 miles?	how many marbles did i get from nan?
+a	touch	6	I have 9 muffins.	I ate 3 of them.	how many muffins do I have now?
+a	touch	17	Priya has 12 stickers.	her brother gave her 5 more	how many does Priya have now?
+a	touch	10	bought 20 balloons for the party	half of them popped in the car ugh	how many balloons have i got left?
+a	touch	0	There were 8 cookies in my tin.	the kids got in and ate every last one	how many cookies are in the tin now?
+a	touch	ASK	I picked 30 strawberries	the dog got into the bowl while I wasn't looking	how many strawberries do I have?
+a	touch	ASK	Marcus has 14 comic books	he lent some to a mate at school	how many comic books does Marcus have with him now?
+a	touch	15	we've got 15 chairs set out	Jen carried them all out to the patio and then brought every one of them back in	how many chairs are set out?
+a	touch	8	I had 12 beers in the fridge	my flatmate took a third of them	How many are left in the fridge?
+a	touch	ASK	packed 6 boxes of kitchen stuff for the move	one of the vans got broken into overnight	how many boxes do I still have?
+a	touch	4	Lena has 7 scarves	She gave three to charity.	how many scarves has Lena got now
+a	touch	ASK	got 25 quid in coins, well, 25 coins	dropped the jar on the pavement and a load rolled down the drain	how many coins do i have now?
+a	touch	22	Theo collected 11 conkers	then he went back out and doubled his pile	how many conkers does Theo have?
+a	touch	5	I have 5 pens and 9 pencils	lost all the pencils on the bus	how many pens do i have?
+a	touch	0	I have 5 pens and 9 pencils	lost all the pencils on the bus	how many pencils do I have now?
+a	touch	ASK	mum baked 24 scones for the fete	she sold most of them before lunch	how many scones does mum have left?
+a	touch	18	There's 24 cans of soup in the cupboard	we donated six to the food bank	how many cans are there now?
+a	touch	ASK	I bought 10 lightbulbs	the bag tipped over on the stairs... heard a lot of crunching	how many good bulbs do I have?
+a	touch	3	Kofi has 13 marbles	He gave away all but 3.	how many marbles does Kofi have now?
+a	touch	ASK	we have 40 sandbags stacked by the door	the neighbours came round and borrowed a few	how many are by the door now?
+a	touch	21	Nadia had 16 tomato plants	she planted 7 more and then 2 died	how many tomato plants does Nadia have now?
+a	touch	7	my son has 14 toy cars	he split them evenly with his cousin and the cousin took their half home	how many does my son have now?
+a	touch	ASK	I had 9 library books out	returned a couple, maybe three, cant remember	how many library books do I still have out?
+a	touch	ASK	Sam picked 45 apples	the crate was left in the sun and a bunch went mouldy	how many good apples does Sam have
+a	touch	12	got 9 candles for the cake	found 3 more in the drawer, added them to the pile	so how many candles now?
+a	touch	0	I bought 6 doughnuts this morning	gave the whole lot to the lads at the garage	how many doughnuts do I have left?
+a	touch	ASK	Ray owns 8 fishing lures	his tackle box went overboard on Sunday	how many lures does Ray have now?
+a	touch	11	we had 19 folding tables	8 of them went to the school, they're keeping them	how many tables have we got?
+a	touch	ASK	I counted 33 postcards in the shoebox	my sister's been rifling through it and sending them to people	how many are in the box now?
+a	touch	26	Olu had 30 eggs	dropped a carton, 4 smashed. the rest are fine	how many eggs does Olu have now?
+a	touch	ASK	there were 50 flyers on my desk	someone's clearly been helping themselves, the pile looks way smaller	how many flyers are on my desk now?
+b	idle	14	I've got 14 jars of plum jam cooling on the counter	also what's 6 times 45	how many jars of plum jam do I have?
+b	idle	30	we baked thirty cupcakes for the school fair	my daughter has been singing the same song all morning, send help	how many cupcakes did we bake?
+b	idle	8	there are 8 folding chairs in the garage	hi btw I'm Teresa, I run the flower stall on Fridays	what's a nice name for a bouquet of yellow roses	how many folding chairs are in the garage?
+b	idle	23	Marco has 23 marbles	if a bus goes 120 km in 2 hours what speed is that	how many marbles does Marco have?
+b	idle	6	packed six pairs of socks in the blue suitcase	it's absolutely pouring out there	what should I wear if it's 12 degrees	how many pairs of socks are in the blue suitcase?
+b	idle	40	i bought 40 tea lights	i love the smell of cinnamon honestly	how many tea lights did i buy
+b	idle	17	Gran knitted 17 squares for the blanket	I earn 15 an hour, what do I make in an 8 hour shift?	how many squares did Gran knit?
+b	idle	52	there's 52 bottles of lemonade in my cooler at the stall	a man just paid for two hotdogs at 4 each, what's his total	do you know any good jokes	how many lemonade bottles are in my cooler?
+b	idle	9	put 9 eggs in the fridge door	my brother's moving to Leeds next month	how many eggs did I put in the fridge door?
+b	idle	12	Aisha made 12 paper lanterns	can you tell me how long to boil a potato	ta. also work has been mad this week	how many paper lanterns did Aisha make?
+b	idle	3	I have three spare bike tubes in the shed	whats 250 minus 75	how many spare bike tubes have i got
+b	idle	75	we've got 75 raffle tickets printed	my favourite colour is teal if you're wondering	how many raffle tickets did we print?
+b	idle	21	theres 21 seedlings on the windowsill	a recipe wants 300g flour for 4 people, how much for 6?	how many seedlings on the windowsill
+b	idle	4	Priya owns 4 cats	what's the capital of Portugal	how many cats does Priya own?
+b	idle	18	I made 18 samosas for tonight	the in-laws are coming and I'm a bit nervous	any tips for keeping rice fluffy?	how many samosas did I make?
+b	idle	11	got 11 clothes pegs in the basket	typing 900 words took me 30 minutes, how fast is that per minute	how many pegs in the basket?
+b	idle	60	the box in the hall has 60 candles	do you ever get bored	how many candles are in the hall box?
+b	idle	7	Dev bought seven notebooks for school	I'm a nurse, just off a night shift	what's a quick breakfast	how many notebooks did Dev buy?
+b	idle	26	i've stacked 26 logs by the fireplace	what's 17 plus 38	how many logs by the fireplace?
+b	idle	15	we have 15 balloons blown up in the kitchen	my son turns five on saturday, he's obsessed with diggers	how many balloons are blown up?
+b	idle	5	there are five tins of paint under the stairs	a van does 30 miles per gallon, how far on 8 gallons?	how many tins of paint under the stairs?
+b	idle	34	Lena has 34 stickers	the wifi has been rubbish all day	how do I restart a router	how many stickers does Lena have?
+b	idle	10	I put 10 dumplings in the freezer	I really prefer spicy food to sweet	how many dumplings are in the freezer?
+b	idle	48	there's 48 cans of beans on the pantry shelf	if I save 20 a week how much in 10 weeks	how many cans of beans are on the shelf?
+b	idle	2	Uncle Ray has two fishing rods	he told me the funniest story about a heron yesterday	how many fishing rods does Uncle Ray have?
+b	idle	19	i sewed 19 face cloths for the craft table	whats a good price to charge for handmade soap	how many face cloths did i sew?
+b	idle	100	bought 100 zip ties	fixing the fence today, back's killing me	what's 9 x 9	how many zip ties did I buy?
+b	idle	13	Nia has 13 library books at home	can you remind me how to spell necessary	how many library books does Nia have at home?
+b	idle	36	I've got 36 tomatoes picked and in the crate	my neighbour grows courgettes the size of my arm	how many tomatoes are in the crate?
+b	idle	24	ordered 24 bread rolls for sunday	train leaves 3:15 and takes 50 minutes, when do I arrive	how many bread rolls did I order?
+b	touch	9	I've got 14 jars of honey on the table	just sold 5 of them	how many jars of honey are on the table?
+b	touch	ASK	there are 20 eggs in the basket	oh no the dog got into the basket	how many eggs are in the basket?
+b	touch	8	Sam has 12 toy cars	he gave two of them to his cousin and then two more	how many toy cars does Sam have?
+b	touch	0	i made 30 brownies for the stall	sold the lot by 11!	how many brownies have i got left
+b	touch	20	we have 40 bottles of water in the van	half are gone already	how many bottles of water are in the van?
+b	touch	ASK	packed 6 shirts in my holdall	ugh I left the holdall on the bus	my stop was the last one before the station	how many shirts do I have in the holdall?
+b	touch	27	theres 22 cookies in the tin	just baked 5 more and popped them in	how many cookies in the tin
+b	touch	ASK	Kofi has 15 football cards	he swapped some with a lad at school	how many football cards does Kofi have?
+b	touch	ASK	I put 16 glasses on the tray	the tray went flying when the cat jumped up	how many glasses are on the tray?
+b	touch	13	Mum planted 18 tulip bulbs in the front bed	the squirrels dug up five and ran off with them	how many bulbs are left in the front bed?
+b	touch	7	there are ten screws in the little pot	used three on the shelf bracket	my knees hate this floor	how many screws are in the pot?
+b	touch	ASK	got 25 balloons for the party	a few popped in the heat	how many balloons do I have now?
+b	touch	24	Rosa has 18 bangles to sell	her sister dropped off another half dozen for her	how many bangles does Rosa have?
+b	touch	ASK	i have 9 apples in the fruit bowl	the kids have been helping themselves all afternoon	how many apples are in the bowl
+b	touch	4	I bought 8 lightbulbs	broke one, put 3 in the hallway, the rest are still in the box	how many lightbulbs are still in the box?
+b	touch	32	stall's got 32 candles out	sold 3, then the customer brought all 3 back for a refund and I put them out again	how many candles are out on the stall?
+b	touch	ASK	there's 50 flyers in my backpack	gave a stack to Jin to hand round	how many flyers are in my backpack?
+b	touch	18	Ollie has 9 conkers	now he's got twice as many, don't ask	how many conkers does Ollie have?
+b	touch	0	we had 5 sausages in the fridge	husband ate every last one	how many sausages are in the fridge?
+b	touch	ASK	I counted 44 tent pegs into the bag	the bag had a hole in it and I've walked all over the field	how many tent pegs are in the bag?
+b	touch	11	there are 14 mugs on the shelf	moved two to the sink	and chipped one so it went in the bin, off the shelf obviously	how many mugs are on the shelf?
+b	touch	ASK	Meera has 21 beads left for the necklace	the baby grabbed the bead tray	how many beads does Meera have?
+b	touch	15	i've got 12 muffins boxed	oh I miscounted, it's actually 15	how many muffins are boxed?
+b	touch	ASK	there's 8 cushions on the porch	it's blowing a gale and some might have ended up in next door's garden	how many cushions are on the porch?
+b	touch	6	Tom has 10 fishing lures	he lost four of them in the reeds, never got them back	how many lures does Tom have?
+b	touch	46	there are 36 cans in the recycling crate	chucked in another ten after the party	how many cans in the crate?
+b	touch	ASK	I've got 7 parcels to drop off	did the post office run, not sure they all got taken, the queue was mad	how many parcels do I still have to drop off?
+b	touch	3	bought a dozen bagels this morning	we've had nine between us	how many bagels are left?
+b	touch	ASK	Grandad keeps 16 golf balls in his bucket	the bucket tipped over down the slope	how many golf balls are in Grandad's bucket?
+b	touch	17	I had 17 pencils in the craft box	lent Bea four but she's just handed all four back and they're in the box again	how many pencils are in the craft box?
+c	idle	9	I bought nine juice boxes for Saturday's game.	What's 14 times 6?	Also the weather looks grim for the weekend.	How many juice boxes do I have?
+c	idle	24	There are 24 orange cones in the back of my van.	My name is Priya, by the way.	Do you ever get tired of questions?	So how many cones are in the van?
+c	idle	12	I put twelve eggs in the fridge this morning.	A train leaves at 7:40 and takes 95 minutes. When does it arrive?	How many eggs did I put in the fridge?
+c	idle	6	We have six folding chairs stacked in the garage.	How much does a flight to Denver usually cost?	Actually never mind, I'll look later.	Chairs in the garage: how many?
+c	idle	18	I made 18 muffins for the bake sale	Coach Daniels was really rude at the meeting today.	If I pay $12 an hour for 3 hours of babysitting, what's that?	how many muffins did I make?
+c	idle	15	Fifteen practice jerseys are folded on the dining table.	I'm a huge fan of Thai food.	Recommend me a quick dinner?	How many jerseys are on the table?
+c	idle	4	I have 4 tickets to the spring play.	Traffic on Route 9 was a nightmare!	What is 250 divided by 5?	Remind me how many tickets I have?
+c	idle	30	I bought thirty water balloons for the team party.	My sister is flying in from Lisbon on Friday.	How long is that flight, roughly?	And how many water balloons did I buy?
+c	idle	7	There are seven library books on the hall shelf.	Honestly, what a lovely sunny morning.	Can you tell jokes?	Tell me how many library books are on the shelf.
+c	idle	11	I put 11 frozen lasagnas in the chest freezer.	Our plumber charges 80 dollars a visit plus 40 an hour; two hours would be what?	How many lasagnas are in the freezer?
+c	idle	22	I've got twenty-two soccer balls in the shed.	Call me Marcus from now on.	I prefer short answers.	Soccer balls in the shed?
+c	idle	5	I bought five bags of potting soil.	The neighbors are having their roof done, so it's loud here.	What's a good time to leave for the airport for a 6pm flight?	How many bags of soil did I buy?
+c	idle	40	I made 40 name tags for the tournament.	Do you know any good podcasts?	My daughter's recital went wonderfully.	How many name tags did I make?
+c	idle	3	We have three first aid kits in the equipment bin.	A shirt is $18 and there's 25% off. What do I pay?	How many first aid kits are in the bin?
+c	idle	16	Sixteen candles are in the kitchen drawer, I just counted.	It's been raining nonstop since Tuesday.	Should I take the bus or drive downtown?	Anyway, how many candles are in the drawer?
+c	idle	8	I have eight gift cards from the fundraiser.	What's 9 plus 17 plus 4?	Thanks. You're handy to have around.	How many gift cards do I have?
+c	idle	48	I bought 48 granola bars at the warehouse store.	Is it cheaper to get the annual pool pass if single visits are $7?	My budget is tight this month.	How many granola bars did I buy?
+c	idle	2	I put two sleeping bags in the attic.	I hate mornings, for the record.	Do you have a favorite season?	How many sleeping bags did I put up there?
+c	idle	14	There are fourteen trophies on the display shelf at the club.	Referee Nina was very fair today, I thought.	If I drive 120 miles at 60 mph, how long is that?	How many trophies are on that shelf?
+c	idle	10	I baked ten loaves of banana bread.	my partner just got a raise!	What should we do to celebrate?	so how many loaves did I bake?
+c	idle	27	I've got 27 pennies in the jar on my desk.	Gas is $3.50 a gallon; what do 12 gallons cost?	How many pennies are in the jar?
+c	idle	13	Thirteen signed permission slips are in my folder.	I'm thinking of visiting Kyoto next autumn.	What's the weather like there then?	How many signed slips are in my folder?
+c	idle	20	I have 20 tomato seedlings on the windowsill.	My knee has been bugging me since practice.	Can you remember my name is Joanne?	How many seedlings do I have?
+c	idle	6	I bought six cans of white paint for the hallway.	How much is a 15% tip on $64?	The delivery guy was so cheerful today.	How many cans of paint did I buy?
+c	idle	32	I put thirty-two folding programs in the box by the door.	What time zone is Phoenix in?	I always get that wrong.	How many programs are in the box?
+c	idle	9	There are 9 hockey sticks in the hall closet.	I love old jazz records.	Who's your favorite, if you have one?	How many hockey sticks are in the closet?
+c	idle	17	We've got 17 rolls of paper towels in the basement.	If each of 4 kids eats 3 slices, how many slices is that?	How many rolls of paper towels are down there?
+c	idle	12	I made a dozen friendship bracelets with the girls.	The wind nearly took my umbrella.	Any idea what a taxi from the station costs?	How many bracelets did I make?
+c	idle	25	I have twenty-five raffle prizes in my trunk.	Please call me Dee.	I work Tuesdays and Thursdays, mostly.	How many raffle prizes are in my trunk?
+c	idle	5	I put 5 spare mouthguards in the coach's bag.	A recipe needs 2 cups per batch; how much for 7 batches?	Such a long day.	How many spare mouthguards are in the bag?
+c	touch	7	I bought 10 juice pouches for practice.	The kids drank 3 of them at warmup.	How many juice pouches do I have now?
+c	touch	20	There are 14 softballs in the bucket.	Coach Ray dropped off six more for us.	So how many softballs are in the bucket?
+c	touch	6	I made twelve cupcakes for Leo's class.	We ate half of them last night, oops.	How many cupcakes are left?
+c	touch	ASK	I have 8 tent pegs in the camping bag.	The bag had a hole in it and some fell out on the drive.	How many tent pegs do I have?
+c	touch	ASK	I put 24 cookies on the counter to cool.	Came back and the dog was licking his lips next to the tray.	How many cookies are on the counter?
+c	touch	5	I have nine clean pinnies in the laundry basket.	Did I tell you Tom took 4 of them?	How many pinnies are in the basket?
+c	touch	ASK	We have 30 bottles of water in the cooler.	The parents helped themselves during halftime.	How many bottles are left in the cooler?
+c	touch	15	I bought 18 eggs on Monday.	I used three in the pancakes.	It's so cold today.	How many eggs do I have left?
+c	touch	0	I've got 7 movie vouchers in my wallet.	I gave the rest of them, all of them, to the neighbors.	How many vouchers do I have?
+c	touch	ASK	There are 16 cones by the field gate.	A few of them went missing after Sunday's scrimmage.	how many cones are there now?
+c	touch	19	I put 25 chairs out in the church hall.	Then we took six back to storage.	What time does the hardware store close?	How many chairs are out in the hall?
+c	touch	ASK	I made forty meatballs for the potluck.	Some rolled onto the floor when I tripped.	How many meatballs do I have for the potluck?
+c	touch	14	I have 11 batteries in the junk drawer.	Picked up a pack of 3 and tossed them in there too.	Battery count in the drawer?
+c	touch	ASK	I bought 12 peaches at the market.	I think my son might have taken a couple to school, not sure.	How many peaches do I have?
+c	touch	4	There are 8 swim goggles in the team crate.	Half of them had broken straps so I threw those out.	How many goggles are in the crate?
+c	touch	ASK	I put twenty balloons up on the porch.	It got really windy and I heard a couple of pops.	How many balloons are up on the porch?
+c	touch	9	I have 9 baseball caps to hand out.	Did I mention Kim still hasn't paid for the uniforms?	No caps have gone out yet though.	How many caps do I have?
+c	touch	ASK	There are six cans of soda in the mini fridge.	My brother stayed over and raided the fridge.	How many sodas are in there?
+c	touch	3	I bought 5 rolls of athletic tape.	Used up two of them on ankles tonight.	My name's Sam, btw.	How many rolls of tape do I have?
+c	touch	ASK	I have 15 goldfish in the backyard pond.	A heron was standing in the pond this morning, looking pleased.	How many goldfish do I have?
+c	touch	33	I've got 36 bibs in the equipment bag.	Three got left behind at the away field and they're gone for good.	How many bibs do I have now?
+c	touch	ASK	I put 10 library books in the car to return.	Did I return some of them yesterday? I honestly can't remember.	How many are in the car?
+c	touch	22	We have 17 flyers left on the table.	I printed another five and added them to the pile.	Is the printer supposed to smell like that?	How many flyers are on the table?
+c	touch	ASK	I made a batch of 28 brownies.	My kids' friends came over after school and they were starving.	How many brownies are left?
+c	touch	2	There were 12 ice packs in the freezer, I put them there myself.	Ten went out with the players and never came back.	How many ice packs are in the freezer?
+c	touch	ASK	I have 50 stickers for the team.	My toddler found the sheet and decorated the cat.	How many stickers do I still have?
+c	touch	11	I bought 8 candles for the cake table.	Grandma brought 3 more and set them with the others.	How many candles are there?
+c	touch	ASK	I've got 6 whistles hanging by the door.	Lent some of them to the new volunteers.	What's 12 times 12?	How many whistles are by the door?
+c	touch	13	I put 26 mini muffins in the tin.	We polished off half at breakfast.	How many mini muffins are in the tin?
+c	touch	ASK	There are 4 bags of ice in the garage cooler.	The cooler lid was left open all afternoon in this heat.	How many bags of ice do I have?
+d	idle	9	I planted 9 tomato seedlings in the back bed this morning.	My neighbour Ola says rain is due tonight, fingers crossed.	Can you tell me what 14 times 6 is? My grandson is asking.	How many tomato seedlings did I plant?
+d	idle	24	ive got 24 marbles in my tin	what's the capital of Peru? its for a quiz	So how many marbles do I have?
+d	idle	12	Our shop received twelve jars of local honey.	If a jar sells for £6.50 with 10% off, what's the price?	Thanks. I do love the smell of beeswax.	How many jars of honey did the shop receive?
+d	idle	57	Hi there, I've collected 57 stamps so far.	I'm Priyanka, by the way, second year geography student.	My train to campus is 23 km each way, ugh.	How many stamps have I got?
+d	idle	6	Nana here. I knitted six little hats for the hospital.	What's a good temperature for baking scones?	The recipe wants 225g flour, how much is that in ounces roughly?	How many hats did I knit, love?
+d	idle	15	Bought 15 bags of compost at the garden centre.	The drive there was 8 miles and took ages, roadworks.	How many bags of compost did I buy?
+d	idle	3	Kofi owns three bicycles.	Sorry, I mean that's me, I'm Kofi, I talk like that sometimes lol	Do you reckon pineapple belongs on pizza?	I hate it personally.	How many bicycles do I own?
+d	idle	40	There are 40 candles on the shelf by the till.	My wage is 11.40 an hour, what do I earn in 7 hours?	How many candles are on the shelf?
+d	idle	11	My sketchbook count: I own 11 sketchbooks.	Who painted the Night Watch again?	Ta. It's been a gloomy sort of day here in Leeds.	How many sketchbooks do I own?
+d	idle	8	we made 8 pots of plum jam	homework q: a train goes 120 miles in 2 hours, speed?	how many pots of jam did we make
+d	idle	32	I have 32 succulents on my windowsills.	My sister has 50 but she's showing off.	How many succulents do I have?
+d	idle	5	Grandad Ron speaking. I've got five fishing rods in the shed.	Had a lovely cup of tea and watched the snooker.	What year did man first walk on the moon?	How many fishing rods have I got?
+d	idle	18	I baked 18 cupcakes for the school fair	A recipe for 12 needs 2 eggs, how many eggs for 30?	how many cupcakes did I bake?
+d	idle	72	Stock check done: we have 72 notebooks in the shop.	Is 20% off then another 10% off the same as 30% off?	Right, makes sense.	How many notebooks do we have?
+d	idle	14	Mira here, I collected 14 seashells at Whitby.	The bus home was 45 minutes and I dozed off.	How many seashells did I collect?
+d	idle	2	I own two ukuleles.	I really dislike the sound of the kazoo though.	How many ukuleles do I own?
+d	idle	27	I bought 27 tulip bulbs for autumn planting	How deep should daffodils go, generally speaking?	My knees are not what they were.	How many tulip bulbs did I buy?
+d	idle	10	There are ten chess sets in our club cupboard.	Each member pays 3 pounds a week and we have 16 members, weekly total?	How many chess sets are in the cupboard?
+d	idle	46	Me and my model trains! I've got 46 wagons.	Did you know my cousin Dai lives 200 miles away?	Haven't seen him since June.	how many wagons have i got
+d	idle	7	I made seven birdhouses over the half term.	What's 7 squared? Not about the birdhouses, it's maths revision.	How many birdhouses did I make?
+d	idle	120	The shop has 120 greeting cards in stock.	Good morning by the way, lovely and crisp out.	Can you suggest a name for a window display?	How many greeting cards are in stock?
+d	idle	4	i own 4 pairs of gardening gloves	my favourite flower is the sweet pea, whats yours?	how many pairs of gardening gloves do i own
+d	idle	19	Abuela Rosa: I sewed 19 patches for the quilt.	My granddaughter's school is 2 km away, she walks.	How many patches did I sew?
+d	idle	33	Ive got 33 comics in my collection	solve 3x + 5 = 20 pls	ok cool x is 5	how many comics do i have?
+d	idle	16	We bought 16 folding chairs for the allotment society.	The treasurer, Mr. Banerjee, says hello.	What does photosynthesis produce?	How many folding chairs did we buy?
+d	idle	21	I've collected 21 bottle caps!	If I get £5 pocket money a week, how long to save £35?	How many bottle caps have I collected?
+d	idle	13	There are 13 hens in my coop.	The feed costs went up to 14 pounds a sack, daylight robbery.	How many hens are in the coop?
+d	idle	60	I made 60 samosas for Saturday's stall.	How should I price them if ingredients cost £18 in total?	How many samosas did I make?
+d	idle	1	I own one telescope, a birthday present.	How far is Mars from the Sun?	Astronomy homework is due Friday, just my luck.	How many telescopes do I own?
+d	idle	25	Yusuf here, I have 25 chilli plants.	Do you like spicy food? I adore it.	My mate reckons 3 spoons of sugar in coffee is normal.	So how many chilli plants have I got?
+d	touch	7	I have 10 library books at home.	Took three of them back on Tuesday.	How many library books do I have?
+d	touch	17	i collected 12 conkers	found 5 more by the church	how many conkers have i collected?
+d	touch	30	The shop has 35 mugs on display.	Sold 5 this morning, nice start.	How many mugs are on display?
+d	touch	ASK	I baked 24 biscuits for the grandchildren.	They came round after school and you know what they're like.	How many biscuits do I have?
+d	touch	22	I've got 20 seed packets.	No wait, I counted wrong, it's 22.	How many seed packets have I got?
+d	touch	ASK	Tariq owns 8 model cars, and that's me.	I gave some to my little brother.	How many model cars do I have?
+d	touch	ASK	We made 40 paper lanterns for the fete.	It poured down overnight and they were still strung up outside.	How many lanterns do we have?
+d	touch	0	I had 6 cans of paint in the garage, well, I have 6.	Used the lot on the fence.	How many cans of paint do I have?
+d	touch	ASK	There are 15 goldfish in my pond.	A heron was stood on the edge for ages this morning.	How many goldfish are in the pond?
+d	touch	26	I own 13 vinyl records.	My uncle's clear-out doubled my collection today!	How many records do I own?
+d	touch	ASK	ive got 50 stickers	most of them went on my folder for decoration n i gave a few away	how many stickers do i have
+d	touch	9	I planted nine rose bushes.	Sadly two didn't survive the frost, dug them out.	Then I put in two new ones.	How many rose bushes are planted now?
+d	touch	ASK	Gran here, I've got 12 china thimbles.	The new kitten has been up on that shelf all afternoon.	I heard an awful clatter from the other room.	How many thimbles do I have?
+d	touch	45	We have 48 eggs in the shop fridge.	Dropped a tray, 3 smashed, the rest were fine.	How many eggs do we have?
+d	touch	ASK	I bought 6 doughnuts for the study group.	I left the box in the common room with my flatmates about.	How many doughnuts have I got?
+d	touch	ASK	I have 30 coins from my travels.	Hmm, actually that might be an old number, I've not counted since spring.	How many coins do I have?
+d	touch	100	The club owns 100 tennis balls.	Somebody said we lost a load, but I recounted just now and all 100 are there.	How many tennis balls does the club own?
+d	touch	5	I made 11 candles for Christmas presents.	Handed out 6 to the neighbours.	How many candles do I have left?
+d	touch	ASK	There are 20 crayons in my classroom tub.	The twins borrowed the tub for the afternoon.	How many crayons are in it?
+d	touch	ASK	I grew 14 pumpkins this year.	Something's been nibbling round the patch every night, the fence is flattened.	How many pumpkins do I have?
+d	touch	34	Stock: 29 scented soaps.	Delivery arrived with 5 more soaps, all unpacked.	how many soaps now?
+d	touch	ASK	I've got 9 balls of wool.	My daughter popped by and took a few for her project.	How many balls of wool do I have?
+d	touch	0	I owned 4 kites, still do as of breakfast.	Gave every single one to the scout group at lunch.	How many kites do I have?
+d	touch	ASK	We collected 63 tins for the food bank.	The box was left on the pavement and the collection van may have come early.	How many tins do we have?
+d	touch	8	I have 16 cuttings rooting in jars.	Half of them went mouldy so I binned exactly that half.	How many cuttings do I have?
+d	touch	ASK	My stamp album has 80 stamps.	We had a flood in the cellar last night and the album was down there.	How many stamps do I have?
+d	touch	18	I bought 18 pencils.	Lent 4 to Sam and got all 4 back before home time.	How many pencils have I got?
+d	touch	ASK	There are 25 scones on the bakery tray.	A coach party just came in, proper hungry lot.	How many scones are on the tray?
+d	touch	ASK	I own 3 hamsters.	Peanut was looking very round lately and there's squeaking in the nest this morning.	How many hamsters do I have?
+d	touch	41	My bead box has 36 glass beads.	Bought a pack of 10 and used 5 of the beads on a bracelet, which I gave away.	How many glass beads do I have?
+e	idle	36	I baked 36 cinnamon rolls before sunrise.	What's 14 times 6?	It's pouring out there, what a miserable morning.	How many cinnamon rolls do I have?
+e	idle	28	There are 28 lab notebooks stacked in my classroom cupboard.	My name is Priyanka, by the way.	I get paid $31 an hour. What is that for 8 hours?	So what's my lab notebook count?
+e	idle	17	I've got seventeen transfer slips tucked in my bus visor	The depot is 12 km from my house and I do it twice a day. How far is that?	Do you ever get bored?	how many transfer slips are in the visor?
+e	idle	42	Since retiring I've planted 42 tulip bulbs along the fence.	I spent thirty years on night shifts, you know.	A bag of compost is $7 and a trowel is $11. Total for both?	How many tulip bulbs have I planted?
+e	idle	9	i have 9 skateboard stickers on my laptop	my favourite band is playing friday!!	what's 250 minus 85	how many stickers are on my laptop?
+e	idle	24	This morning I made 24 sourdough loaves.	The new delivery lad seems really pleasant.	If flour costs $18 a sack, what would five sacks cost?	Can you recommend a good podcast?	Right, how many loaves did I make?
+e	idle	30	I put 30 permission slips in the blue folder.	Year nine were unbelievably chatty today.	What is 45 divided by 9?	How many permission slips are in the blue folder?
+e	idle	5	We have five spare fuses in the glovebox of my bus.	Route 14 takes 50 minutes each way. How long is a round trip?	I really can't stand jazz.	Tell me, how many spare fuses are there?
+e	idle	13	I've knitted 13 baby hats for the maternity ward.	The robins are back in the garden, lovely to see.	What's a fair price for 3 teas at $2.40 each?	How many baby hats have I knitted?
+e	idle	64	I own 64 trading cards from the dragon series.	ugh, maths homework: what is 7 squared?	My mum says I should sleep more.	how many of those dragon series cards do I own?
+e	idle	18	There are 18 baguettes cooling on my rack.	A customer paid with a $50 note for a $12.50 cake. What change do I give?	What's your name, anyway?	How many baguettes are on the rack?
+e	idle	120	I bought 120 gold star stickers for my pupils.	The staffroom kettle broke again, typical.	It's 9 miles to the museum trip and 9 back, so how many miles altogether?	How many gold star stickers did I buy?
+e	idle	4	I keep 4 umbrellas behind the driver's seat.	Call me Desmond.	My overtime rate is $27. What do 6 hours come to?	What's the number of umbrellas behind my seat?
+e	idle	57	My sewing box holds 57 buttons that I saved from old uniforms.	Those were long days on the wards.	Could you work out 19 plus 26 for me?	How many buttons are in my sewing box?
+e	idle	12	I've made twelve friendship bracelets	what do you think of pineapple on pizza?	A cinema ticket is $9 and I'm going with two mates, so three tickets is what?	How many bracelets have I made?
+e	idle	75	I froze 75 croissants last night.	Honestly I prefer rye to anything else.	How many minutes are in 4 hours?	The whole street is quiet today.	How many croissants did I freeze?
+e	idle	33	I've put 33 library books on the reading corner shelf.	Parents' evening is tonight and I'm dreading it.	What's 15% of 200?	How many library books are on that shelf?
+e	idle	6	I have 6 high-vis vests in my locker.	The traffic by the bridge was awful this afternoon.	If diesel is $1.60 a litre, what do 40 litres cost?	How many vests are in my locker?
+e	idle	21	There are 21 jars of marmalade in my pantry.	My neighbour Ottilie is such a kind woman.	What day usually comes after Tuesday?	How many jars of marmalade are in the pantry?
+e	idle	48	I've got 48 guitar picks in a tin.	I'm saving for an amp: $15 a week for 10 weeks is how much?	I love the colour green.	how many picks are in the tin?
+e	idle	90	I made 90 macarons for the Haverford wedding.	Do you know how to stay awake on early shifts?	The bride's father is a very cheerful man.	How many macarons did I make?
+e	idle	27	I bought 27 glue sticks on Saturday.	What is 8 times 12?	My favourite subject to teach is geography.	How many glue sticks did I buy?
+e	idle	11	I've stuck 11 postcards from passengers on my dashboard.	It's baking hot in this cab.	A return to the coast is $14.20. What would two returns be?	How many postcards are on my dashboard?
+e	idle	16	I have 16 crossword books on the sideboard.	I was a theatre nurse, mostly orthopaedics.	If I walk 3 km a day, how far is that in a week?	How many crossword books do I have?
+e	idle	39	I've put 39 seashells on my windowsill.	school was so boring today	can you tell me a joke?	How many seashells are on the windowsill?
+e	idle	14	There are 14 cake boxes folded and ready under my counter.	Rent on the shop is $900 a month. What is that per year?	I'm Rosalind, nice to chat.	How many cake boxes are ready under the counter?
+e	idle	55	I've got 55 exam papers in my satchel.	The sunset on the way home was gorgeous.	If a coach costs $320 split among 40 kids, what's each share?	How many exam papers are in my satchel?
+e	idle	8	I made 8 flapjacks to take on my shift.	My supervisor, Kwame, is a decent bloke.	What's 1000 minus 365?	How many flapjacks did I make?
+e	idle	23	I have 23 thimbles in my collection.	Frost on the lawn again this morning.	What would 4 bus fares at $1.75 come to?	So, how many thimbles are in my collection?
+e	idle	70	I've put 70 comics in the box under my bed.	my dog is called Biscuit	whats 36 times 3?	do you like drawing?	how many comics are in the box under my bed?
+e	touch	25	I baked 40 muffins this morning.	A school group just bought 15 of them.	How many muffins do I have now?
+e	touch	16	I have 32 whiteboard markers in my desk drawer.	I threw half of them out because they'd dried up.	How many markers are in the drawer now?
+e	touch	ASK	I've got 20 day passes in my cash pouch.	Sold a few to some tourists at the station.	How many day passes are left?
+e	touch	16	I planted 18 strawberry plants in the raised bed.	Sorry, I miscounted, it was 16.	How many strawberry plants did I plant?
+e	touch	ASK	I have 12 cans of soda in my room.	my brother was in there all afternoon and he's always thirsty	how many cans do I have?
+e	touch	62	There are 50 bread rolls in the basket.	I've just added another dozen from the oven.	What's 9 times 9?	How many rolls are in the basket?
+e	touch	20	I bought 25 rulers for the class.	Would I have enough if I lent 5 to the room next door?	I did lend them, just now.	How many rulers do I have here?
+e	touch	12	I put 10 lost gloves in the depot's found box.	Two more turned up on the back seat and I dropped them in too.	How many gloves are in the box?
+e	touch	ASK	I have 44 balls of yarn in the spare room.	I gave some to the church craft group.	The vicar was delighted.	How many balls of yarn do I have now?
+e	touch	15	I've got 15 game cartridges on my shelf.	I lent three to Jaylen.	he gave them all back yesterday	how many cartridges are on my shelf?
+e	touch	ASK	I made 60 cupcakes for the fete.	I dropped a whole tray on the floor.	How many cupcakes do I have?
+e	touch	20	There are 29 chairs set out in my classroom.	The caretaker took nine away for the assembly.	The assembly was dreadfully long.	How many chairs are in my classroom?
+e	touch	5	I have 8 bottles of water in the cab.	I drank two on the morning run and one after lunch.	How many bottles are left?
+e	touch	ASK	I baked 24 scones for the hospice tea.	My sister popped round while they were cooling, and you know how she is about scones.	How many scones have I got?
+e	touch	72	I have 36 marbles in a jar.	I doubled that at the swap meet, so twice as many now.	how many marbles do I have?
+e	touch	7	I put 48 bagels out on display.	We sold the lot except 7.	How many bagels are on display?
+e	touch	11	I bought 14 packs of chalk.	Did I mention that three of them were crushed? I binned those three.	How many packs of chalk do I have?
+e	touch	ASK	I've got 30 timetable leaflets in the rack on my bus.	It was a very busy day and passengers kept helping themselves.	How many leaflets are in the rack?
+e	touch	4	I have 17 library DVDs at home.	I returned the rest of my magazines and all but four of the DVDs today.	How many library DVDs do I have at home?
+e	touch	7	I own 6 hoodies.	got another one for my birthday	how many hoodies do I own now?
+e	touch	ASK	I've made 33 pretzels.	Actually that was yesterday's figure. Today's batch is different and I haven't counted it.	How many pretzels did I make today?
+e	touch	16	I have 26 reading journals to mark in my bag.	I marked ten on the train and left those in the staffroom.	How many journals are in my bag now?
+e	touch	ASK	I keep 40 coins in the change tray.	A passenger paid entirely in coins and I had to give some back out.	How many coins are in the tray?
+e	touch	20	I put 22 eggs in the fridge.	I used 6 for a custard.	Then my neighbour brought round 4 more and I put them in too.	How many eggs are in the fridge?
+e	touch	ASK	i have 19 nail polishes	my cousin borrowed a couple, or maybe it was more, i wasn't watching	how many do i have rn?
+e	touch	100	I bought 100 paper cases for the tarts.	What would be left if I used 30?	I haven't used any yet though.	How many paper cases do I have?
+e	touch	31	There are 13 globes in the geography store.	Make that 31, I read my own note backwards.	How many globes are in the store?
+e	touch	ASK	I have 45 stamps in my bureau drawer.	I posted all my Christmas cards, one stamp each, and there were plenty of cards.	How many stamps are left?
+e	touch	18	I've got 27 tokens for the arcade.	I spent a third of them on the racing game.	It was so fun!	how many tokens do I have left?
+e	touch	0	I made 52 ginger biscuits.	I boxed up all of them and gave every box to the shelter.	How many of the biscuits do I still have?
+f	idle	7	Packed 7 tent pegs in the blue bag.	Unrelated, what's 18 times 24?	also how far is it from Denver to Boulder, roughly	ok so how many tent pegs do I have?
+f	idle	3	I own three guitars. Two acoustics and one electric, three total.	My shift pays $16.50 an hour, what's 30 hours of that?	how many guitars do I own?
+f	idle	12	so my daughter collected twelve seashells at the beach, she was thrilled	Btw I'm Priya, I don't think I said hi properly.	Do you know why the sea is salty?	Anyway, how many seashells did she collect?
+f	idle	4	Bought 4 brake pads today.	shop next door has 20% off a $85 torque wrench, what would that come to	How many brake pads did I buy?
+f	idle	58	The library's local history shelf has 58 books on it.	I really can't stand fluorescent lighting, honestly.	Who wrote Middlemarch again?	And how many books are on that shelf?
+f	idle	24	made 24 cupcakes for the bake sale	a different recipe wants 2 cups flour for 12 muffins, how much for 30 muffins?	my oven runs hot btw, annoying	how many cupcakes did i make?
+f	idle	9	I've got nine drumsticks in my gig bag.	The venue is 42 miles away and I average 35 mph, how long's the drive?	how many drumsticks do I have
+f	idle	5	We have 5 sleeping bags.	What's a good joke about owls?	lol ok. I love owls more than any bird	what's the boiling point of water at sea level in F?	How many sleeping bags do we have?
+f	idle	16	Ordered and received 16 spark plugs for the shop.	If I earn 900 a week, what's that per year?	How many spark plugs did we receive?
+f	idle	31	My son owns 31 toy cars, we counted them last night.	He's also learning to ride a bike, super cute.	Any idea how many bones are in the human hand?	how many toy cars does he own?
+f	idle	6	i made six jars of plum jam	my cousin made 14 jars of salsa once, showoff	how do you tell if a jar seal is good?	so how many jars of jam did I make
+f	idle	8	Our quartet bought 8 music stands last week.	Do you prefer Bach or Handel? I'm a Handel person.	how many music stands did we buy?
+f	idle	2	Got 2 canoes. Both green.	Water temp says 14 C, what's that in Fahrenheit?	and a 3 km paddle at 4 km/h takes how long?	How many canoes have I got?
+f	idle	73	I collected 73 bottle caps this summer.	Nice weather today, finally.	What's 15% tip on 46.80?	how many bottle caps did i collect?
+f	idle	11	Our book club owns eleven copies of Emma.	Next month we're thinking of reading something with 320 pages, about 16 a day. How many days is that?	How many copies of Emma do we own?
+f	idle	10	There are 10 bicycle inner tubes hanging on my wall.	My neighbour has a parrot that swears. Cracks me up.	What gauge is normal for speaker wire?	How many inner tubes are on the wall?
+f	idle	3	I knitted 3 scarves for the kids.	Yarn is on sale, 2 skeins for $9. What would 8 skeins cost?	how many scarves did I knit
+f	idle	19	Heya. I have 19 guitar picks in a tin.	My name's Marlon, I play in a ska band on weekends.	We charge $250 a gig split 5 ways, what's each share?	How many picks do I have?
+f	idle	14	bought fourteen glow sticks for the campout	whats the difference between a frog and a toad	ok cool. also do raccoons hibernate?	how many glow sticks did I buy
+f	idle	22	The reading room has 22 chairs.	I find the Dewey system oddly soothing.	A patron asked me the capital of Australia and I blanked, what is it?	How many chairs are in the reading room?
+f	idle	6	I've got 6 socket wrenches.	Friend of mine has about 40, total hoarder.	How many socket wrenches have I got?
+f	idle	45	We made 45 paper lanterns for the festival.	It starts at 6:30 and runs 2 and a half hours, when does it end?	My feet are killing me just thinking about it.	How many lanterns did we make?
+f	idle	27	Mum owns 27 teapots. Twenty-seven!	I prefer coffee myself.	Where does Darjeeling come from?	how many teapots does she own
+f	idle	5	I caught and kept 5 trout this morning, they're in the cooler.	what's a good simple lemon butter sauce? for 4 people	How many trout did I catch and keep?
+f	idle	4	The band has 4 microphones.	Rehearsal room costs £18 an hour, we booked 3 hours. Total?	Split between six of us?	How many microphones does the band have?
+f	idle	112	So I've collected 112 stamps so far.	Stamp club meets on Tuesdays, lovely people, bit chatty.	How old is the oldest postage stamp, roughly?	How many stamps have I collected?
+f	idle	8	got 8 hi-vis vests for the crew	totally off topic but whats 7 squared plus 13	how many vests did I get?
+f	idle	2	My kids built 2 birdhouses with me over the weekend.	The wood was 12 dollars a plank and we priced out 5 planks for a bench, what's that?	Do bluebirds like boxes facing east?	how many birdhouses did we build?
+f	idle	36	I have 36 AA batteries in the camp kit.	the campsite is 128 miles off and my car does 32 mpg, how much fuel?	How many AA batteries do I have?
+f	idle	17	Printed seventeen flyers for story hour.	Good morning, by the way!	I hate the printer here with a passion.	What's a nice picture book about snails?	How many flyers did I print?
+f	touch	10	I have 12 tent stakes.	Bent two on rocky ground and threw them in the trash.	how many stakes do I have now?
+f	touch	5	I own 4 ukuleles.	My sister gave me another one for my birthday!	How many ukuleles do I own?
+f	touch	ASK	made 30 cookies for the class	the dog got up on the counter while I was on the phone	how many cookies do I have?
+f	touch	6	Bought 8 spark plugs.	Sorry, typo earlier, it was 6 not 8.	How many spark plugs did I buy?
+f	touch	ASK	We've got 25 paperbacks in the donation box.	Someone took some of them this afternoon.	How many are in the box now?
+f	touch	ASK	I collected 40 pinecones.	Most of them went into the fire last night.	how many pinecones do i have
+f	touch	2	There are 5 folding chairs in my van.	Lent three to Gus for his party, not back yet.	How many chairs are in the van?
+f	touch	18	I've got 15 drumsticks.	Snapped one at practice and binned it. Then bought a pack of four.	how many drumsticks now?
+f	touch	ASK	Our library owns 9 tablets for lending.	There was a burst pipe right above the tablet cabinet over the weekend.	How many tablets do we have?
+f	touch	0	I have seven lanterns.	Gave the lot to the scout troop.	How many lanterns do I have?
+f	touch	ASK	my son has 50 marbles	we had a big clear out and the baby cousins were playing with them all afternoon, ended up all over the yard	how many marbles does he have?
+f	touch	14	Picked up 20 zip ties... well, I counted them, I have 20.	Used 6 on the fender liner.	How many zip ties do I have left?
+f	touch	ASK	I baked 18 muffins.	Kids had a few before school.	How many muffins are left?
+f	touch	3	We own 3 amps.	One blew up last night, smoke and everything. It's gone to the tip.	Picked up a secondhand one this morning.	How many amps do we own?
+f	touch	ASK	I have 11 fishing lures in my box.	The box went overboard when the boat tipped, we managed to fish it out though	how many lures do I have
+f	touch	15	Got 24 cans of beans for the trip.	We ate 5 cans Friday and 4 more Saturday.	how many cans of beans do I have left?
+f	touch	ASK	I made 16 candles.	Actually hang on, I might be wrong about that number, didn't count carefully.	How many candles did I make?
+f	touch	44	Ordered in 32 oil filters, all on the shelf.	A delivery of 12 more oil filters just arrived and went on the same shelf.	How many oil filters on the shelf?
+f	touch	ASK	I own two bicycles.	Left one chained outside the station for a month and the council has been clearing bikes there.	How many bikes do I have?
+f	touch	7	The summer reading display has 14 books.	Half of them got checked out today.	How many books are on the display now?
+f	touch	ASK	I have 100 raffle tickets to sell.	Sold a bunch at the fete.	How many tickets do I have left?
+f	touch	6	we've got 6 camp mugs	My brother borrowed two last week. Oh and he brought both back yesterday.	how many mugs do we have
+f	touch	ASK	I have nine vinyl records by that band.	Stepped backwards onto the pile earlier and heard a crunch.	How many of those records do I have?
+f	touch	10	My daughter owns 13 stuffed animals.	She donated four to the shelter and got one new one from grandpa.	how many stuffed animals does she own now?
+f	touch	ASK	There's 8 tyres stacked behind the garage.	Came in today and the side gate had been forced open overnight.	How many tyres are back there?
+f	touch	ASK	I planted 21 tomato seedlings.	We had a hard frost last night and I forgot to cover them.	How many seedlings do I have?
+f	touch	59	I've collected 62 enamel pins.	Traded 5 of mine for 2 of Jo's at the meetup.	How many pins do I have now?
+f	touch	33	The choir has 30 song folders.	Oh wait, I miscounted. There's actually 33.	How many folders does the choir have?
+f	touch	8	I bought 10 glow plugs.	Two were defective so I sent them back for a refund, no replacements.	Installed none yet.	How many glow plugs do I have?
+f	touch	ASK	i have 4 kites	took em all to the beach, crazy windy, some strings snapped	how many kites do i have now

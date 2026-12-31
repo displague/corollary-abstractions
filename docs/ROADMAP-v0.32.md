@@ -12,9 +12,10 @@ the one Rust session and [the gate](../scripts/session_gate.py) checks it. Nothi
 
 Withdraw something you said, and keep everything else.
 
-1. **Prerequisite: stop forgetting.** "I have 9 lemons", then a word problem or a
-   rate, then "How many lemons do I have?" gets no answer today. Each message and its
-   reading must stay for the whole chat.
+1. **Prerequisite: stop forgetting. DONE**
+   ([0247](adr/0247-keep-what-was-said.md)). After a word problem, a name or small
+   talk, 38 of 40 questions about an earlier amount are answered, where v0.31.0
+   answered 2. The reply quotes any message that may have changed it.
 2. **First slice.** Withdraw one message by its number, for reported amounts, in chat
    and both APIs. The [gate and its 200 cases](DESIGN-take-that-back.md) are fixed
    before code. The blind control deletes the fact without reworking the rest. If

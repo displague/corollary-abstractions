@@ -4468,3 +4468,29 @@ fn a_second_look_does_not_revive_an_if_or_a_choice() {
         assert_ne!(chat.reply("6 lemon tarts").unwrap().kind, Kind::Answer, "{between}");
     }
 }
+
+#[test]
+#[ignore = "uses the installed readers"]
+fn unrelated_messages_leave_reported_amounts_alone() {
+    let (r, l) = resources();
+    let amount = |text: &str| {
+        let at = text.find("hat's ").map(|i| i + 6)?;
+        Some(text[at..].chars().take_while(char::is_ascii_digit).collect::<String>())
+    };
+    let (mut kept, mut wrong) = (0, vec![]);
+    for line in include_str!("keep.tsv").lines().skip(1) {
+        let row: Vec<&str> = line.split('\t').collect();
+        let mut s = Session::new(&r, &l);
+        let reply = row[3..].iter().map(|t| s.reply(t).unwrap()).last().unwrap();
+        let right = amount(&reply.text).as_deref() == Some(row[2]);
+        if row[1] == "idle" {
+            kept += usize::from(right);
+            assert!(reply.kind != Kind::Answer || right, "{line}: {}", reply.text);
+        } else if reply.kind == Kind::Answer && !right {
+            wrong.push(format!("{line}: {}", reply.text));
+        }
+    }
+    // Recorded when it was installed. Wrong ones were wrong before it, too.
+    assert!(kept >= 114, "{kept}");
+    assert!(wrong.len() <= 12, "{wrong:#?}");
+}

@@ -39,8 +39,13 @@ I wash 14 windows an hour. How many in 3 hours?
   and it says when it cannot read something.
 - **Twelve messages, 600 characters each.** After that, type `/new`. Typing `reset`
   works in `python chat.py`, not in Codex.
-- **A word problem or a rate starts afresh.** Amounts you reported before it are
-  forgotten.
+- **It says what it could not read.** Ask for an amount after a message it did not
+  follow, and it gives the amount and quotes that message.
+- **No names, tastes or greetings yet.** "My name is Sam" works in `python chat.py`
+  only.
+- **Three lines say OFF when the server starts.** WordNet, Lean and Torch are switched
+  off for the older `corollary/kernel` model, so that it answers the same everywhere.
+  `corollary/ordinary` does not use them.
 - Codex sends its own instructions, your `AGENTS.md` and a description of your
   machine with every message. The server sets those aside. Nothing leaves your
   computer through this server.
