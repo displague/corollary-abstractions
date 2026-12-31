@@ -4688,7 +4688,7 @@
       },
       {
         "path": "scripts/experiment_ledger.py",
-        "sha256_lf": "8ed02b4f5df23e1bb8652da46bb8ab1cd3506cbe136ecc2f01b42d73fd67fb3c"
+        "sha256_lf": "ce402d552fe3fd8c0c256f100870b4a3986b4a5cbb8089917f67b324c240a1d5"
       },
       {
         "path": "scripts/export_laws.py",
@@ -5188,7 +5188,7 @@
       },
       {
         "path": "scripts/serve_chat.py",
-        "sha256_lf": "466203059a492edcaea35f333d5788831c36a4c05a5658e48647d74ed4ccabb1"
+        "sha256_lf": "a84d6452ec015776c476a2268a9daadfc2689e733a49da57be0f28fd9bb4a2a3"
       },
       {
         "path": "scripts/session_benchmarks.py",
