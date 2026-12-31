@@ -1670,7 +1670,8 @@ impl Rates {
             };
             same.then_some(())?;
         }
-        let changed = old.as_ref() != Some(&plan);
+        // A plan started afresh is new, even when it says the same as before.
+        let changed = history.is_empty() || old.as_ref() != Some(&plan);
         if changed {
             // Completing a plan is not a change to take back.
             let only_filled =

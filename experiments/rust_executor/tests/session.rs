@@ -4406,3 +4406,15 @@ fn a_scaling_question_uses_the_law_and_leaves_reports_alone() {
     let a = s.reply("If mass or volume doubles, what happens to density?");
     assert_ne!(a.unwrap().kind, Kind::Answer);
 }
+
+#[test]
+#[ignore = "requires pinned EWT and ordinary OEWN data"]
+fn the_same_rate_again_after_other_amounts_starts_a_new_plan() {
+    let (r, lex) = resources();
+    let mut s = Session::new(&r, &lex);
+    let ask = "I read 10 pages an hour. How many in 3 hours?";
+    assert!(s.reply(ask).unwrap().text.contains("30"));
+    s.reply("The shelf has 3 boxes, 1 lamp and 2 clocks.").unwrap();
+    let a = s.reply(ask).unwrap();
+    assert!(a.kind == Kind::Answer && a.text.contains("30"), "{}", a.text);
+}
