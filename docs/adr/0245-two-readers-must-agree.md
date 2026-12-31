@@ -82,5 +82,14 @@ Nothing measured is worse in total. In the gate, one answer at a time, 17 right
 answers are lost, 11 are gained, 5 mistakes are new and 30 are gone. The first story
 in a session takes 0.8 s instead of 0.3 s, and the file adds 110 MB.
 
+The 92 session tests that need the data were run with both readers in place, and two
+fail. Both would have to be settled before installing:
+
+- "14 laps on Friday and 9 on Sunday. How many fewer did I do on Sunday?" is now
+  answered, correctly. The test expected silence, so the test is what is out of date.
+- After "For every 4 enamel badges handed in, the club awards 9 points", a bare "Why?"
+  is met with "4 × 9 or 9 ÷ 4?". That is a flaw. A disagreement should be asked
+  about only when the message asks for an amount.
+
 Installing it anyway would be the owner's decision, against the rule above.
 All 1,917 one-fact messages are now opened and in `experiments/one_fact.json`.
