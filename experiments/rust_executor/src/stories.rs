@@ -650,7 +650,7 @@ impl Stories {
             let story = if top.part() >= sure {
                 Story { readings: vec![top.clone()], words, amounts }
             } else {
-                let next = next.filter(|n| !n.single() && !top.single() && top.part() + n.part() >= EITHER && n.part() >= RIVAL)?;
+                let next = next.filter(|n| wants_amount(last) && !n.single() && !top.single() && top.part() + n.part() >= EITHER && n.part() >= RIVAL)?;
                 Story { readings: vec![top.clone(), next.clone()], words, amounts }
             };
             let said = story.said()?;
@@ -983,9 +983,26 @@ fn asks(text: &str) -> bool {
         || ws.iter().any(|w| matches!(w.as_str(), "find" | "calculate" | "determine"))
 }
 
+/// "Why?" after a story asks for no amount, so it is not offered two.
+fn wants_amount(text: &str) -> bool {
+    let ws = tokens(text);
+    amounts(&ws).is_some_and(|a| !a.is_empty())
+        || ws.iter().any(|w| reader::among("how what what's which many much total altogether together left sum remain remaining cost find calculate determine", w))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_request_for_an_amount_is_offered_two() {
+        for text in ["Why?", "Really?", "Can you explain?"] {
+            assert!(!wants_amount(text), "{text}");
+        }
+        for text in ["How many are left?", "What's the total?", "And altogether?", "Did Pia sell 4 of 9 pies?"] {
+            assert!(wants_amount(text), "{text}");
+        }
+    }
 
     fn values(text: &str) -> Vec<String> {
         amounts(&tokens(text)).unwrap().iter().map(|a| a.value.text()).collect()

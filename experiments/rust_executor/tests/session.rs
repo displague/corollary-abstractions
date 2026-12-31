@@ -4320,7 +4320,9 @@ fn a_question_about_an_unreported_event_puts_later_states_in_doubt() {
     ] {
         let mut s = Session::new(&r, &lex);
         s.reply(report).unwrap();
-        assert_ne!(s.reply(hint).unwrap().kind, Kind::Answer, "{hint}");
+        let between = s.reply(hint).unwrap();
+        // The comparison has an answer, 5. What nobody ate does not.
+        assert!(between.kind != Kind::Answer || hint.contains("fewer") && between.text.contains("That's 5"), "{hint}: {}", between.text);
         let a = s.reply(question).unwrap();
         assert_eq!(a.kind, Kind::Answer, "{question}");
         assert!(a.text.contains(value), "{}", a.text);

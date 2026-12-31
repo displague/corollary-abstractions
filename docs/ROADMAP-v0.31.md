@@ -28,10 +28,14 @@ of 1,250 public language questions. Chat got 17 and the APIs none.
   Two new authors gave 88 of 200, short of the 50% registered.
 - **ASDiv-A and SVAMP are both opened now.** They show regressions. The next
   claim needs a new set.
-- **Two reader files must ship.** `counting-reader-v1.bin` (23 MB) and
-  `story-reader-v1.bin` (70 MB) are not in git. Attach both to the next
-  release and add them to the data manifest.
-- **Next: questions the story does not answer.** The session now gives 57
+- **A second story reader is in** ([0245](adr/0245-two-readers-must-agree.md)). An
+  answer needs both. Wrong answers fell from 29 to 15 on ASDiv-A, 64 to 39 on
+  SVAMP and 57 to 32 in the gate. It missed one registered condition, and the
+  owner installed it.
+- **Three reader files must ship.** `counting-reader-v1.bin` (23 MB),
+  `story-reader-v1.bin` (70 MB) and `story-second-v1.bin` (110 MB) are not in git.
+  Attach all three to the next release and add them to the data manifest.
+- **Next: questions the story does not answer.** The session now gives 32
   wrong answers in the gate, most of them to such questions. Train on stories
   whose question was changed, not on more rules.
 

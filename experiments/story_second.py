@@ -3,7 +3,8 @@
     python experiments/story_second.py FOLDER        about eight minutes on a GPU
 
 FOLDER holds `model.safetensors` and `vocab.txt` of
-sentence-transformers/all-mpnet-base-v2 (Apache 2.0). Practice, ends and steps
+sentence-transformers/all-mpnet-base-v2 (Apache 2.0), kept in
+`data_sources/archives/all-mpnet-base-v2`. Practice, ends and steps
 are those of `story_reader.py`. Only the core differs: twelve layers of 768 and a
 learned preference for how far apart two pieces are. `encoder.rs` runs the result
 beside the first reader, and the session answers where the two agree.

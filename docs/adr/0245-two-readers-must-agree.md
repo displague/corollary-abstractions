@@ -93,3 +93,17 @@ fail. Both would have to be settled before installing:
 
 Installing it anyway would be the owner's decision, against the rule above.
 All 1,917 one-fact messages are now opened and in `experiments/one_fact.json`.
+
+## Decision, December 31, 2026: installed by the owner, against the rule
+
+The owner was shown the table above and the missed condition, and chose to install.
+The gain elsewhere is large and no total got worse. The rule was not met and is not
+rewritten.
+
+Before installing, a question naming two answers was limited to messages that ask
+for an amount, so "Why?" is quiet again, and the out-of-date session test now
+expects 5. Everything was scored again on that build: the same counts in the gate,
+on ASDiv-A and SVAMP, and on the 480 messages. All 92 session tests pass.
+
+Next: changed words and questions a story cannot answer. Both readers miss them
+together, so a third reader of this kind is not the way.
