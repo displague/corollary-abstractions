@@ -63,3 +63,36 @@ not foresee ASDiv-A before, so passing here is permission to test and no more.
 I expect the writer to become harder for the reader (its average k to fall by at
 least 0.5), 1 to be close, and 2 to fail. The reader is a small network that has
 now missed changed words through two kinds of practice.
+
+## Result, December 31, 2026: not installed
+
+Mistakes where each recipe has as many right as today's has at 0.9. Three
+networks each, all scored in one run.
+
+| Practice | MAWPS | GSM8K | Two authors | One fact | Total | Changed words, right of 147 |
+|---|---|---|---|---|---|---|
+| today's | 16 | 60 | 70 | 106 | 252 | 24 |
+| lighter (0239) | 12 | 27 | 59 | 74 | 172 | 38 |
+| lighter, and the unpaid writer | 13 | 37 | 59 | 64 | 173 | 38 |
+| lighter, and the loop's first round | 16 | 32 | 51 | 68 | 167 | 39 |
+| lighter, and both rounds | 10 | 37 | 48 | 58 | **153** | 38 |
+
+- **Condition 1 fails, narrowly.** 153 mistakes, and the most allowed was 148. The
+  loop did beat the unpaid writer, 153 to 173.
+- **Condition 2 fails outright.** 38 changed words right, and 57 were needed. No
+  kind of practice moves this number.
+- **The registered 227 and 164 do not reproduce.** This run gives 252 and 172, and
+  how the first pair was counted was not kept. Against 172 the same tenth fewer
+  would allow 154, and the loop would pass 1. Condition 2 decides it either way.
+- **The writer became only a little harder.** The reader was right 3.65 times in five
+  on the unpaid writer's checked stories, 3.48 after one round and 3.46 after two.
+  I expected a fall of at least 0.5.
+
+Of the three expectations, "close" and "fails" held and "harder" did not.
+
+The reader in use stays. The loop makes better general practice than a fixed list,
+in one run of each, and does not teach the reader to notice the word that changes
+the calculation. Four kinds of practice have now left that alone, so more practice
+for this small network is not the next thing to try. [0242](0242-when-skills-disagree.md)
+comes to the same place from the other side: what is missing is a second opinion
+from a different reader.
