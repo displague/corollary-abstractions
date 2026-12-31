@@ -41,3 +41,9 @@ that 0244 found with three networks and the bar moved for each set.
 If it fails, no other bar or seed will be tried on these tests.
 
 I expect 1, 3 and 4 to hold, and 2 and 5 to be close.
+
+## Sealed
+
+The two writers' files, before anyone read them. SHA-256:
+`1740d9629a7f0f48edbe2e4671bbabe9b6ec588e24856592d2bf30aaede4dd34` and
+`5fa43e5d690e22086e4c979ee7220a57c6c70fc2a862aeba0e75207ca8b63fe3`.
