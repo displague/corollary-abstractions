@@ -953,3 +953,11 @@ pub(crate) fn relating(a: &str, b: &str) -> Vec<String> {
     }
     out
 }
+
+/// The one law that holds all of these quantities.
+pub(crate) fn law_of(quantities: &[&str]) -> Option<&'static str> {
+    let names: Vec<&str> = quantities.iter().map(|q| LIBRARY.names.get(&vec![*q]).copied()).collect::<Option<_>>()?;
+    let mut laws = LIBRARY.laws.iter().filter(|l| names.len() > 1 && names.iter().all(|n| l.output == *n || l.powers.contains_key(n)));
+    let one = laws.next()?;
+    laws.next().is_none().then_some(one.id)
+}

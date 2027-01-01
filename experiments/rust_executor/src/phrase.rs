@@ -37,6 +37,8 @@ fn whole(key: &str) -> Option<(&'static str, &'static str)> {
 fn usual(key: &str) -> &str {
     match key {
         "u" => "you",
+        "wat" | "wot" | "waht" => "what",
+        "avg" => "average",
         "yrs" => "years",
         "ur" => "your",
         "favourite" | "fav" | "fave" => "favorite",

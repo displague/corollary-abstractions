@@ -88,6 +88,7 @@ const NAMES: &[(&str, &str)] = &[
     ("leibniz product", "Product Rule"),
     ("exponential growth", "Exponential Growth and Decay Law"),
     ("exponential decay", "Exponential Growth and Decay Law"),
+    ("half life decay", "First-Order Half-Life"),
     ("half life", "First-Order Half-Life"),
     ("molarity", "Molar Concentration"),
     ("concentration", "Molar Concentration"),
@@ -177,10 +178,95 @@ fn key(name: &str) -> BTreeSet<String> {
         .collect()
 }
 
+/// Words that name a part of many things. Alone they name nothing here.
+const WEAK: &[&str] = &["total", "simple", "average", "power", "second", "first", "sum", "product", "state", "general", "rate", "one", "degree", "step", "complete", "limit", "number", "edge", "part", "double", "square", "equal", "natural", "expected", "return", "large", "form", "exchange", "chain", "demand", "money", "population", "price", "region", "sample", "surface", "unit", "weight", "point", "relative", "mutual", "channel", "normal", "free", "interest", "consumption", "production", "function", "integrated", "point", "update", "growth", "decay"];
+
 /// Subjects where a part of a name says too little: "what is the setup?"
 const WHOLE: &[&str] = &["narrative", "morphology", "geospatial_topology", "temporal_logic", "programming", "machine_learning", "provability", "differential_topology", "algebraic_topology", "differential_geometry", "number_theory", "geometric_modeling"];
 
+/// Words that only ask, and the names of subjects.
+const ASKING: &[&str] = &[
+    "what", "how", "why", "when", "which", "who", "is", "are", "was", "were", "be", "do", "does", "did", "can", "could", "would", "should", "will", "shall", "may", "i", "you", "we", "me", "us", "one", "he", "they", "people", "someone", "somebody", "there", "here", "it", "its", "this", "that", "so", "and", "or", "but", "if", "then", "by", "at", "as", "up", "out", "down", "into", "about", "over", "between",
+    "please", "pls", "plz", "thanks", "thank", "thx", "ty", "hi", "hey", "hello", "ok", "okay", "um", "uh", "er", "hmm", "yo", "sorry", "wait", "quick", "quickly", "question", "again", "just", "now", "also", "actually", "really", "basically", "simply", "simple", "briefly", "exactly", "precisely", "maybe", "anyway", "btw", "lol", "haha", "like", "right", "well", "kindly", "ever", "even", "some", "any", "all", "more", "much", "bit", "little",
+    "tell", "explain", "define", "defined", "describe", "describes", "give", "gimme", "show", "remind", "reminder", "teach", "state", "stated", "states", "say", "says", "said", "mean", "means", "meant", "meaning", "write", "written", "work", "works", "working", "find", "finding", "calculate", "calculated", "calculating", "calculation", "compute", "computed", "computing", "get", "got", "figure", "determine", "determined", "derive", "derived", "express", "expressed", "measure", "measured", "go", "goes", "look", "looks", "help", "know", "need", "want", "remember", "forgot", "forget", "forgotten", "understand", "recall", "wondering", "wonder", "curious", "confused", "learn", "learning", "studying", "study", "studied", "revising", "revise", "use", "used", "using", "apply", "applied", "stand", "stands", "call", "called", "named", "known", "hold", "holds", "involve", "involves",
+    "physicists", "economists", "chemists", "mathematicians", "statisticians", "scientists", "teacher", "professor", "prof", "class", "lecture", "exam", "test", "tomorrow", "homework", "textbook", "book", "notes", "course", "school", "uni", "college", "lesson",
+    "formulas", "formulae", "equations", "laws", "theorems", "rules", "expression", "symbol", "symbols", "notation", "version", "form", "words", "terms", "english", "layman", "laymans", "plain", "example", "detail", "details", "gist", "overview", "summary", "standard", "usual", "basic", "general", "proper", "correct", "actual", "full", "good", "old", "whole", "whats", "hows",
+    "physic", "physics", "chemistry", "chem", "maths", "math", "stats", "statistics", "economics", "econ", "logic", "geometry", "trig", "trigonometry", "algebra", "calculus", "probability", "theory", "radioactivity", "radioactive", "propositional", "set", "sets", "graph", "graphs",
+];
+
+/// The entry that a question names, whatever it is asked with: "ohms law
+/// formula pls". Nothing else may be left over.
+fn named(words: &[Word]) -> Option<Vec<&'static Entry>> {
+    if words.len() > 20 {
+        return None;
+    }
+    let key = |w: &[&Word]| key(&w.iter().map(|w| w.key.as_str()).collect::<Vec<_>>().join(" "));
+    let asks = words.iter().any(|w| ASKING.contains(&w.key.as_str()) && !matches!(w.key.as_str(), "i" | "is" | "it" | "and" | "the") || SORT.contains(&w.key.as_str()) && w.key.len() > 3);
+    let typed = |k: &str| words.iter().any(|w| w.key.starts_with(k));
+    let rule = ["rule", "law", "theorem", "formula", "equation"].iter().any(|k| typed(k));
+    // First with the words that could belong to a name: "total probability".
+    let all: Vec<&Word> = words.iter().filter(|w| w.key != ",").collect();
+    let less: Vec<&Word> = all.iter().copied().filter(|w| !ASKING.contains(&w.key.as_str())).collect();
+    for some in [&all, &less] {
+        let want = key(some);
+        // "May the force be with you" and "I lost my concentration".
+        const EVERYDAY: &[&str] = &["force", "speed", "velocity", "gravity", "concentration", "distance", "density", "explosion", "elasticity", "tangent", "tan", "fisher", "beer", "distance", "contradiction", "explosion", "circumference", "absorption", "surprisal", "derivative", "factorial", "softmax", "handshake", "handshaking", "bisection", "quadratic", "voltage"];
+        let worked = ["calculat", "comput", "defin", "deriv"].iter().any(|k| typed(k));
+        if want.len() == 1 && !rule && !worked && want.iter().all(|w| EVERYDAY.contains(&w.as_str())) {
+            continue;
+        }
+        if want.is_empty() || want.iter().all(|w| WEAK.contains(&w.as_str())) && !rule {
+            continue;
+        }
+        if let Some((_, title)) = NAMES.iter().find(|(n, _)| self::key(n) == want) {
+            return asks.then(|| ENTRIES.iter().filter(|e| e.title == *title).collect());
+        }
+        // A name may itself hold such a word: "the law of cosines" does not,
+        // "average speed" does.
+        let found: Vec<_> = ENTRIES
+            .iter()
+            .filter(|e| !WHOLE.contains(&e.subject) || rule || want.len() > 1)
+            .filter(|e| e.key == want || e.key.iter().filter(|w| !ASKING.contains(&w.as_str())).eq(want.iter()) && e.key.iter().all(|k| words.iter().any(|w| stem(&w.key) == *k)))
+            .collect();
+        if !found.is_empty() {
+            return (asks || want.len() > 1).then(|| one_each(found));
+        }
+    }
+    None
+}
+
 pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
+    asked(raw, amounts).or_else(|| {
+        let said = sentences(&raw.replace(['-', '–'], " "));
+        // Somebody's own things, and sums, are not subjects.
+        let own = |w: &Word| matches!(w.key.as_str(), "my" | "your" | "his" | "her" | "their" | "our") || w.key.chars().any(|c| c.is_ascii_digit()) && w.key != "2";
+        if raw.chars().count() > 250 || said.iter().flat_map(|(w, _)| w).any(own) {
+            return None;
+        }
+        let words: Vec<Word> = said.into_iter().flat_map(|(w, _)| w).collect();
+        // "How do voltage, current and resistance relate?"
+        if words.iter().any(|w| w.key.starts_with("relat") || w.key.starts_with("connect") || w.key == "link" || w.key == "linked") {
+            let quantities: Vec<&str> = words.iter().map(|w| w.key.as_str()).filter(|k| !matches!(*k, "," | "relate" | "related" | "relates" | "relation" | "relationship" | "relationships" | "connected" | "connection" | "link" | "linked" | "together" | "other" | "each") && !ASKING.contains(k) && !SORT.contains(k)).collect();
+            let id = crate::scaling::law_of(&quantities)?;
+            return ENTRIES.iter().find(|e| e.id == id).map(|e| (true, e.say()));
+        }
+        let found = named(&words)?;
+        let formal = words.iter().any(|w| matches!(stem(&w.key).as_str(), "law" | "theorem" | "formula" | "equation" | "rule" | "identity" | "define" | "defined" | "explain"));
+        (!amounts || formal).then(|| choice(&found))
+    })
+}
+
+fn choice(found: &[&Entry]) -> (bool, String) {
+    match found {
+        [one] => (true, one.say()),
+        _ => {
+            let names: Vec<_> = found.iter().map(|e| e.title.as_str()).collect();
+            (false, format!("I have more than one entry on that: {}. Which one?", names.join("; ")))
+        }
+    }
+}
+
+fn asked(raw: &str, amounts: bool) -> Option<(bool, String)> {
     if raw.chars().count() > 250 {
         return None;
     }
@@ -223,13 +309,7 @@ pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
     }
     let text = topic.iter().map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
     let found = find(&text)?;
-    Some(match found[..] {
-        [one] => (true, one.say()),
-        _ => {
-            let names: Vec<_> = found.iter().map(|e| e.title.as_str()).collect();
-            (false, format!("I have more than one entry on that: {}. Which one?", names.join("; ")))
-        }
-    })
+    Some(choice(&found))
 }
 
 fn find(topic: &str) -> Option<Vec<&'static Entry>> {
@@ -237,8 +317,6 @@ fn find(topic: &str) -> Option<Vec<&'static Entry>> {
     if want.is_empty() {
         return None;
     }
-    // Words that name a part of many things. Alone they name nothing here.
-    const WEAK: &[&str] = &["total", "simple", "average", "power", "second", "first", "sum", "product", "state", "general", "rate", "one", "degree", "step", "complete", "limit", "number", "edge", "part", "double", "square", "equal", "natural", "expected", "return", "large", "form", "exchange", "chain", "demand", "money", "population", "price", "region", "sample", "surface", "unit", "weight", "point", "relative", "mutual", "channel", "normal", "free", "interest", "consumption", "production", "function", "integrated", "point", "update", "growth", "decay"];
     let weak = want.iter().all(|w| WEAK.contains(&w.as_str()));
     // "The product rule" is one. "The product" is somebody's own.
     if weak && !topic.split(' ').any(|w| matches!(w, "rule" | "law" | "theorem" | "formula" | "equation")) {
@@ -335,12 +413,23 @@ mod tests {
             ("How do you work out the volume of a sphere?", "Sphere Volume Formula"),
             ("what does the chain rule say?", "Chain Rule"),
             ("How are mass and density related?", "density"),
+            ("how do voltage current and resistance relate", "Ohm's Law"),
+            ("what is entropy in information theory", "Shannon Entropy"),
+            ("ohms law formula pls", "Ohm's Law"),
+            ("ideal gas law?", "Ideal Gas Law"),
+            ("newtons second law, the formula", "Newton's Second Law"),
+            ("in logic what is modus ponens", "Modus Ponens"),
+            ("What do De Morgan's laws state?", "De Morgan's Laws"),
+            ("area of a circle formula?", "Circle Area Formula"),
+            ("how is pH defined", "pH"),
+            ("pythagoras again, how does it go", "Pythagorean Theorem"),
+            ("how do economists calculate price elasticity of demand", "Price Elasticity of Demand"),
             ("what is entropy", "more than one"),
         ] {
             let said = hear(ask, false).map(|x| x.1).unwrap_or_default();
             assert!(said.contains(want), "{ask}: {said}");
         }
-        for ask in ["What is my average speed?", "What is love?", "What is the plan for tomorrow?", "What is photosynthesis?", "What's the total?", "What is the setup?", "How do I find my keys?", "What is the area of a rectangle 3 by 4?"] {
+        for ask in ["What is my average speed?", "What is love?", "What is the plan for tomorrow?", "What is photosynthesis?", "What's the total?", "What is the setup?", "I love ohms law", "May the force be with you", "the law is an ass", "what is the rule here?", "how do I get more power", "is there any interest", "that was a good product", "I need to work on speed at school", "How dense are you?", "What is the average?", "How do I find my keys?", "What is the area of a rectangle 3 by 4?"] {
             assert_eq!(hear(ask, false), None, "{ask}");
         }
         assert_eq!(hear("What is the average speed?", true), None);

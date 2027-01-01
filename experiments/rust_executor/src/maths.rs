@@ -315,7 +315,9 @@ impl Maths<'_> {
         let sign = |i: usize| w.get(i + 1).is_some_and(|w| matches!(w.key.as_str(), "%" | "percent" | "pct"));
         let at = |words: &[&str]| (0..w.len()).rev().find(|&i| words.contains(&w[i].key.as_str()));
         // The question is what comes after the last of these.
-        let ask = &w[at(&["what", "how"])?..];
+        // "Total?" alone asks, too.
+        let short = w.iter().rposition(|w| w.key != ",").filter(|&i| matches!(w[i].key.as_str(), "total" | "price" | "cost"));
+        let ask = &w[at(&["what", "how"]).or(short)?..];
         let asks = |k: &str| k.split('|').any(|k| ask.iter().any(|w| w.key == k));
         if ask.iter().any(|w| self.single(&w.key).is_some_and(|_| Ratio::parse(&w.key).is_some())) {
             return None;
@@ -600,7 +602,7 @@ impl Maths<'_> {
 
     fn convert(&self, w: &[Word]) -> Option<Answer> {
         let pats = [
-            "convert|change|turn * to|into|in *", "* in|to|into *", "* converted to|into *", "* is how many *", "* equals|equal how many *", "* in terms of *", "long|heavy|far|tall|big|high|hot|cold|fast|old is * in *", "is * in *",
+            "convert|change|turn * to|into|in *", "* in|to|into *", "* converted to|into *", "* is how many *", "* equals|equal how many *", "* in terms of *", "* expressed|measured|given|written in|as *", "long|heavy|far|tall|big|high|hot|cold|fast|old is * in *", "is * in *",
         ];
         let turned = ["many * in|make|per|are|is|equals|equal|does|do ?are|is ?there ?in ?up *", "many * are ?there in *", "many * * is|equal|equals|make|makes", "many * is|are ?in *"];
         for (pats, back) in [(&pats[..], false), (&turned[..], true)] {
