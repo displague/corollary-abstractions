@@ -252,19 +252,75 @@ pub(crate) fn wants_proof(raw: &str) -> bool {
 
 /// Every way to read the claim. They must agree before anything is said.
 pub(super) fn claims(raw: &str) -> Vec<Problem> {
-    let mut out: Vec<Problem> = vec![];
-    for way in 0..16 {
-        if let Some(p) = claim(raw, way)
-            && !out.contains(&p)
-        {
-            out.push(p);
+    for (text, asked) in wordings(raw) {
+        let mut out: Vec<Problem> = vec![];
+        for way in 0..16 {
+            if let Some(p) = claim(&text, way, asked)
+                && !out.contains(&p)
+            {
+                out.push(p);
+            }
         }
+        if !out.is_empty() {
+            return out;
+        }
+    }
+    vec![]
+}
+
+/// The message, then without "Check it, please.", then without "I think so."
+fn wordings(raw: &str) -> Vec<(String, bool)> {
+    const ASKS: &[&str] = &[
+        "check", "verify", "prove", "disprove", "confirm", "or", "please", "it", "that", "this", "for", "me", "can", "could", "you", "just", "want", "to", "be", "sure", "quick", "quickly", "true", "false", "is", "right", "correct", "the", "all", "cases",
+        "truth", "values", "every", "case", "possible", "proof", "give", "show", "a", "i", "need", "help", "with", "thanks", "thank", "yes", "no", "explain", "why", "not", "if", "whether", "so", "and", "tell", "would", "like", "know", "question", "homework", "one", "hi", "hello", "hey", "double", "carefully", "holds", "always", "here", "is", "my", "claim", "statement", "logic", "algebra",
+    ];
+    let c: Vec<char> = raw.replace(['’', '‘'], "'").chars().collect();
+    // 'if p then q' in single quotes is kept together.
+    let (mut text, mut open) = (String::new(), false);
+    for (i, &x) in c.iter().enumerate() {
+        let before = i.checked_sub(1).map_or(' ', |i| c[i]);
+        let after = c.get(i + 1).copied().unwrap_or(' ');
+        text.push(match x {
+            '\'' if !open && !before.is_alphanumeric() && (after.is_alphanumeric() || after == '(') => {
+                open = true;
+                '“'
+            }
+            '\'' if open && !after.is_alphanumeric() => {
+                open = false;
+                '”'
+            }
+            x => x,
+        });
+    }
+    if open {
+        text = raw.to_owned();
+    }
+    let mut parts: Vec<String> = vec![String::new()];
+    let c: Vec<char> = text.chars().collect();
+    for (i, &x) in c.iter().enumerate() {
+        parts.last_mut().expect("one").push(x);
+        if matches!(x, '.' | '?' | '!') && c.get(i + 1).is_none_or(|c| c.is_whitespace()) {
+            parts.push(String::new());
+        }
+    }
+    parts.retain(|p| p.chars().any(char::is_alphanumeric));
+    let words = |p: &str| p.to_lowercase().split(|c: char| !c.is_alphanumeric() && c != '\'').filter(|w| !w.is_empty()).map(str::to_owned).collect::<Vec<_>>();
+    let mut out = vec![(text.clone(), false)];
+    let claims: Vec<&String> = parts.iter().filter(|p| !words(p).iter().all(|w| ASKS.contains(&w.as_str()))).collect();
+    let join = |p: &[&String]| p.iter().map(|p| p.trim()).collect::<Vec<_>>().join(" ");
+    if !claims.is_empty() && claims.len() < parts.len() {
+        out.push((join(&claims), true));
+    }
+    // What someone thinks is dropped only beside a question.
+    let plain: Vec<&String> = claims.iter().copied().filter(|p| !matches!(words(p).first().map_or("", String::as_str), "i" | "i'm" | "my" | "we" | "it" | "not")).collect();
+    if plain.len() == 1 && plain.len() < claims.len() && plain[0].trim_end().ends_with('?') {
+        out.push((join(&plain), true));
     }
     out
 }
 
-fn claim(raw: &str, grouping: u8) -> Option<Problem> {
-    let mut t = lex(raw)?;
+fn claim(raw: &str, grouping: u8, asked_apart: bool) -> Option<Problem> {
+    let mut t = tail(lex(raw)?);
     // "If a divides b, prove that ..."
     while let Some(i) = (1..t.len()).find(|&i| matches!(w(t.get(i)), "prove" | "show" | "verify") && matches!(w(t.get(i - 1)), "," | "then")) {
         t.drain(i..i + 1 + usize::from(w(t.get(i + 1)) == "that"));
@@ -277,6 +333,7 @@ fn claim(raw: &str, grouping: u8) -> Option<Problem> {
     }
     let t = actions(aside(&t));
     let (mut ways, asked) = request(&t);
+    let asked = asked || asked_apart;
     let (mut exists, mut never) = (false, false);
     for way in &mut ways {
         if w(way.first()) == "no" && class(way, 1).is_some() || is(way, 0, "is|are no") && class(way, 2).is_some() {
@@ -337,6 +394,50 @@ fn claim(raw: &str, grouping: u8) -> Option<Problem> {
         }
     }
     None
+}
+
+/// "..., in classical logic" and "..., no matter what p is" add nothing.
+fn tail(mut t: Vec<Tok>) -> Vec<Tok> {
+    for p in [
+        "in classical|propositional|boolean logic", "no matter what", "whatever", "regardless of", "for every|all|any|each possible", "for every|all|any|each truth", "for every|all|any|each true", "for every|all|any|each choice|value|values|case|assignment|combination", "in all|every case|cases|situation|situations",
+        "by truth table", "using a truth table", "under all truth",
+    ] {
+        let Some(at) = (1..t.len()).find(|&i| is(&t, i, p)) else { continue };
+        let known = |x: &Tok| matches!(x, W(w) if w.len() == 1 || ["in", "classical", "propositional", "boolean", "logic", "no", "matter", "what", "whatever", "regardless", "of", "for", "every", "all", "any", "each", "possible", "truth", "true", "false", "choice", "choices", "value", "values", "case", "cases", "assignment", "assignments", "combination", "combinations", "is", "are", "the", "and", "or", "by", "table", "using", "under", "situation", "situations", "to"].contains(&w.as_str())) || matches!(x, S("/" | "and" | "or" | ","));
+        if t[at..].iter().all(known) {
+            t.truncate(at);
+        }
+    }
+    let mut out: Vec<Tok> = vec![];
+    let mut i = 0;
+    while i < t.len() {
+        // "From p and q, can we conclude r?"
+        let len = ["can|could|may|do we|i|you|one conclude|infer|deduce|say|derive that", "can|could|may|do we|i|you|one conclude|infer|deduce|say|derive", "does that|this|it mean|imply that", "does that|this|it mean|imply"].iter().find(|p| i > 0 && is(&t, i, p)).map(|p| p.split(' ').count());
+        if let Some(len) = len {
+            // "p implies q. p is true. Does that mean q is true?"
+            if matches!(w(out.last()), "." | "!") {
+                let said: Vec<Vec<Tok>> = out.split(|x| matches!(w(Some(x)), "." | "!")).filter(|s| !s.is_empty()).map(<[Tok]>::to_vec).collect();
+                out = vec![W("if".into())];
+                for (i, s) in said.into_iter().enumerate() {
+                    if i > 0 {
+                        out.push(W("and".into()));
+                    }
+                    let skip = usize::from(matches!(w(s.first()), "suppose" | "assume" | "say" | "given" | "and"));
+                    out.push(S("("));
+                    out.extend_from_slice(&s[skip..]);
+                    out.push(S(")"));
+                }
+            }
+            out.extend([S(","), W("then".into())]);
+            i += len;
+        } else if matches!(w(t.get(i)), "together" | "jointly") && matches!(w(t.get(i + 1)), "imply" | "implies") {
+            i += 1;
+        } else {
+            out.push(if i == 0 && w(t.first()) == "from" { W("if".into()) } else { t[i].clone() });
+            i += 1;
+        }
+    }
+    out
 }
 
 /// "Quick question:" says nothing about the claim.
@@ -936,7 +1037,7 @@ impl Reader {
             }
             let plural = w(t.get(end)) == "are";
             let head = &t[..end];
-            if !head.iter().any(|x| matches!(w(Some(x)), "is" | "are" | "true" | "false" | "implies" | "imply" | "iff" | "if" | "then" | "," | ".")) && head.len() > 1 {
+            if head.iter().all(|x| matches!(x, W(x) if x.len() == 1) || matches!(w(Some(x)), "and" | "or" | "not" | "(" | ")" | "both" | "either")) && head.len() > 1 {
                 if truth {
                     return self.claim(head, s);
                 }
@@ -987,10 +1088,15 @@ impl Reader {
             }
         }
         // "p or q, and not p" and "p or q is true and p is false"
-        let breaks = |i: usize| w(t.get(i - 1)) == "," || matches!(w(t.get(i - 1)), "true" | "false") || w(t.get(i)) == ".";
+        let breaks = |i: usize| w(t.get(i - 1)) == "," || matches!(w(t.get(i - 1)), "true" | "false" | "holds" | "hold") || w(t.get(i)) == ".";
         for i in top(&["and", "but", "."]) {
             if (breaks(i) || self.way & 1 != 0) && let Some((a, b)) = self.two(&t[..i], &t[i + 1..], s) {
                 return Some(both(a, b));
+            }
+        }
+        for i in top(&["xor"]) {
+            if let Some((a, b)) = self.two(&t[..i], &t[i + 1..], s) {
+                return Some(not(same(a, b)));
             }
         }
         for i in top(&["or"]) {
@@ -1033,7 +1139,7 @@ impl Reader {
                 }
             }
         }
-        for p in ["are|is logically equivalent", "are|is equivalent", "are|is =", "logically equivalent", "equivalent", "="] {
+        for p in ["have the same truth value", "have the same truth values", "are|is logically equivalent", "are|is equivalent", "are|is =", "logically equivalent", "equivalent", "="] {
             let len = p.split(' ').count();
             if t.len() > len && is(t, t.len() - len, p) {
                 for i in (1..t.len() - len).filter(|&i| d[i] == 0 && w(t.get(i)) == "and") {
@@ -1124,6 +1230,14 @@ impl Reader {
                     Some(divides(a, b))
                 })
                 .or_else(|| self.shared(t, &d, i, s));
+        }
+        for p in ["always have the same parity", "have the same parity"] {
+            let len = p.split(' ').count();
+            if t.len() > len && is(t, t.len() - len, p)
+                && let [a, b] = &self.subjects(&t[..t.len() - len], s)?[..]
+            {
+                return Some(Claim::Rest(Num::Sub(Box::new(a.clone()), Box::new(b.clone())), 2, 0));
+            }
         }
         // "n^2 mod 4 is 1"
         for i in (1..t.len()).filter(|&i| d[i] == 0 && w(t.get(i)) == "mod") {
@@ -1447,6 +1561,7 @@ impl Reader {
     fn numbers(&self, t: &[Tok], mut i: usize, s: &mut State) -> Option<(Vec<Num>, usize)> {
         let mut many = 1;
         let mut marked = false;
+        let mut every = false;
         while let word = w(t.get(i))
             && (ALL.contains(&word) || matches!(word, "a" | "an" | "the" | "two" | "three" | "four" | "distinct" | "different"))
         {
@@ -1455,6 +1570,7 @@ impl Reader {
                 "three" => many = 3,
                 "four" => many = 4,
                 "distinct" | "different" => return None,
+                "every" | "all" | "each" => every = true,
                 _ => {}
             }
             marked = true;
@@ -1510,7 +1626,8 @@ impl Reader {
                 pool.iter().find(|p| !s.names.iter().any(|n| n == *p) && !self.letters.contains(&p.chars().next().unwrap_or('_'))).map(|p| (*p).to_owned())
             })?;
             let v = Num::Var(s.letter(&name));
-            s.fresh += 1;
+            // "an integer n" can be spoken of again.
+            s.fresh += usize::from(named.is_none() || every);
             for word in &words {
                 s.given.extend(described(word, &v));
             }

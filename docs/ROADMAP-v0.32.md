@@ -6,7 +6,8 @@
 
 **Rules for the whole cycle.** A skill counts once chat and both APIs run it through
 the one Rust session and [the gate](../scripts/session_gate.py) checks it. Nothing in
-§2 to §4 starts before §1's first slice is built and decided.
+§2 to §4 starts before §1's first slice is built and decided, except what the user moves
+ahead (§4.3).
 
 ## 1. Take that back
 
@@ -47,8 +48,11 @@ defeat it first.
 1. Remove the nine Python rate files, after "Go back" and "a 300 page book" are read
    and a new writer's set is compared.
 2. Scaling: "no wait, make that triple" and follow-up edits.
-3. Who said it, taught names, finding an earlier statement. 26 files.
-4. The chat shell and references. Eight files, last.
+3. **Names, tastes, greetings, "times 30" and Lean proofs: see
+   [0250](adr/0250-a-second-try-at-names-and-proofs.md).** The user moved these ahead
+   of §1. Next: square roots, |x|, primes and 2^n in claims.
+4. Who said it, taught names, finding an earlier statement. 26 files.
+5. The chat shell and references. Eight files, last.
 
 ## 5. Standing checks
 

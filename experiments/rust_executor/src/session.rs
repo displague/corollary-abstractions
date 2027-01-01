@@ -679,6 +679,7 @@ pub struct Session<'a> {
 
 #[derive(Clone, Debug)]
 struct Came {
+    carried: bool,
     kind: Kind,
     /// The amounts a trained reader or a rate used for its answer.
     uses: Vec<String>,
@@ -749,6 +750,7 @@ impl<'a> Session<'a> {
         let uses = [reply.story.as_ref().map(Story::uses), reply.rates.as_ref().map(Rates::uses)];
         self.came.push(Came {
             kind,
+            carried: reply.carried.is_some(),
             uses: uses.into_iter().flatten().flatten().collect(),
             harmless: reply.expression.is_some()
                 || reply.scaling.is_some()
@@ -765,6 +767,11 @@ impl<'a> Session<'a> {
     /// as reports, and say which those are: they may have changed the answer
     /// (ADR 0247).
     fn without_unread(&self, raw: &str) -> Option<Reply> {
+        // "What's 9 x 9?" reached the reader of reports first: leave it out too.
+        self.without(raw, false).or_else(|| self.came.iter().any(|c| c.carried).then(|| self.without(raw, true))?)
+    }
+
+    fn without(&self, raw: &str, carried: bool) -> Option<Reply> {
         if self.again || self.came.is_empty() || self.lexicon.policy != Policy::Joint || !aside::asks(raw) {
             return None;
         }
@@ -775,7 +782,7 @@ impl<'a> Session<'a> {
             .zip(&self.turns)
             // A calculation stays, too: it ends an "if" and an open choice.
             .map(|(c, t)| {
-                c.kind == Kind::Observe || c.harmless || c.kind != Kind::Answer && aside::share(raw, t, r, lex)
+                !(carried && c.carried) && (c.kind == Kind::Observe || c.harmless) || c.kind != Kind::Answer && aside::share(raw, t, r, lex)
             })
             .collect();
         let first = keep.iter().position(|&k| k)?;
@@ -801,7 +808,7 @@ impl<'a> Session<'a> {
             .into_iter()
             .filter(|&i| {
                 let c = &self.came[i];
-                !(c.kind == Kind::Answer && aside::apart(&self.turns[i], &c.uses, &kept, r, lex))
+                !c.carried && !(c.kind == Kind::Answer && aside::apart(&self.turns[i], &c.uses, &kept, r, lex))
             })
             .collect();
         let quoted: Vec<_> = unread.iter().rev().take(2).rev().map(|&i| format!("\"{}\"", shorten(&self.turns[i]))).collect();

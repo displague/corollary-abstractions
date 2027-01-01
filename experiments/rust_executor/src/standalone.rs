@@ -18,16 +18,35 @@ pub struct Standalone {
     evaluations: usize,
 }
 
+/// The calculation inside "what's 12 * 4?"
+fn asked(raw: &str) -> Option<(usize, usize)> {
+    let low = raw.to_ascii_lowercase();
+    let start = low.find(|c: char| c.is_ascii_digit() || matches!(c, '(' | '-'))?;
+    let end = low.rfind(|c: char| c.is_ascii_digit() || c == ')')? + 1;
+    let idle = |t: &str, known: &[&str]| t.split(|c: char| !c.is_ascii_alphabetic() && c != '\'').all(|w| w.is_empty() || known.contains(&w));
+    let inside = low.get(start..end)?;
+    (idle(&low[..start], &["what", "what's", "whats", "is", "how", "much", "calculate", "compute", "work", "out", "evaluate", "solve", "ok", "okay", "so", "hi", "hey", "hello", "can", "could", "you", "please", "tell", "me", "do", "the", "first", "start", "with", "let's", "lets", "find", "quick", "give", "i", "need", "want", "to", "know", "for", "and", "now", "value", "of", "answer", "help", "would", "like", "begin", "by", "calculating", "computing", "us", "let", "product", "sum", "result", "does", "maths", "math", "check", "add", "up"])
+        && idle(&low[end..], &["please", "equal", "equals", "is", "what", "what's", "thanks", "for", "me", "first", "to", "start", "come", "make", "give", "thank", "you", "now"])
+        && low.contains(|c: char| c.is_ascii_alphabetic())
+        && inside.contains(['+', '*', '/', '-'])
+        && !inside.contains(|c: char| c.is_ascii_alphabetic()))
+    .then_some((start, end))
+}
+
 impl Standalone {
     pub(crate) fn resolve(turn: usize, raw: &str) -> Option<Self> {
         if raw.len() > expression::BYTES || !raw.is_ascii() {
             return None;
         }
-        let source = Span {
-            turn,
-            start: 0,
-            end: raw.len(), // ASCII bytes are also scalar offsets.
-        };
+        // ASCII bytes are also scalar offsets.
+        Self::span(turn, raw, 0, raw.len()).or_else(|| {
+            let (start, end) = asked(raw)?;
+            Self::span(turn, raw, start, end).filter(|x| matches!(x.value, ExactValue::Integer(_)))
+        })
+    }
+
+    fn span(turn: usize, raw: &str, start: usize, end: usize) -> Option<Self> {
+        let source = Span { turn, start, end };
         let review = adjudication::decide(
             &[Binding {
                 alternatives: vec![Hypothesis {
@@ -51,7 +70,7 @@ impl Standalone {
                 }
                 // The evaluator parses the original bytes to exhaustion and
                 // checks every operand and intermediate before accepting.
-                match expression::evaluate(raw.as_bytes()) {
+                match expression::evaluate(&raw.as_bytes()[at.start..at.end]) {
                     Some(Value::Int(n)) => Ok(ExactValue::Integer(n)),
                     Some(Value::Bool(b)) => Ok(ExactValue::Boolean(b)),
                     None => Err(0),
@@ -176,7 +195,10 @@ mod tests {
     #[test]
     fn refuses_partial_or_invalid_turns() {
         for raw in [
-            "What is 2 + 2?",
+            "What is true and false?",
+            "I ate 2 + 2",
+            "Is 2 + 2 more than 3?",
+            "What is 2 + 2 apples?",
             "false and 1/0",
             "1+2?=",
             "8 / 3",
@@ -185,6 +207,8 @@ mod tests {
         ] {
             assert!(Standalone::resolve(0, raw).is_none(), "{raw:?}");
         }
+        assert_eq!(Standalone::resolve(0, "What is 2 + 2?").unwrap().text(), "4");
+        assert_eq!(Standalone::resolve(0, "calculate (3 + 4) * 2 please").unwrap().text(), "14");
         assert!(asks_why("show me the math"));
         assert!(!asks_why("explain why 2 + 2"));
     }

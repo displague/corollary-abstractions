@@ -124,11 +124,26 @@ impl Carry {
     pub(crate) fn hear(&mut self, raw: &str, lex: &Predicates) -> Option<(Kind, String)> {
         let said = sentences(raw);
         // "Nice. Now divide it by 6."
-        let words: Vec<Word> = said.into_iter().flat_map(|(w, _)| w.into_iter().chain([Word { key: ",".into(), shown: ",".into() }])).collect();
+        let words: Vec<Word> = said.into_iter().flat_map(|(w, _)| w.into_iter().chain([Word { key: ",".into(), shown: ",".into() }])).flat_map(usual).collect();
         let (mut value, mut shown, mut first) = (self.last, String::new(), true);
-        let mut asked = false;
+        let (mut asked, mut start) = (false, true);
         let mut signs = vec![];
-        for (part, joined) in steps(&words) {
+        let parts = steps(&words);
+        for (i, &(part, joined)) in parts.iter().enumerate() {
+            // "what's the final number?" and "in a hurry, ..."
+            let idle = |w: &Word| !w.key.contains(|c: char| c.is_ascii_digit()) && !DO.contains(&w.key.as_str()) && !matches!(w.key.as_str(), "if" | "unless" | "when" | "not" | "never" | "half" | "that" | "it") && lex.numbers.lookup(&w.key).is_none();
+            let ends = any(&[&format!("?the|my ?last|final|new {THAT}")], part).is_some();
+            if parts.len() > 1 && (ends || i == 0 && part.iter().all(idle) && read(part, lex).is_none()) {
+                continue;
+            }
+            // "100 plus 50" starts again.
+            if i == 0 && let Some((a, sign, b)) = fresh(part, lex) {
+                let step = Step { sign: Some(sign), by: Some(b), turned: false, root: false };
+                let (to, how) = step.apply(a)?;
+                signs.push(sign);
+                (value, shown, first, asked, start) = (Some(to), how, false, true, false);
+                continue;
+            }
             let step = read(part, lex)?;
             if let Some(more) = step.sign {
                 // "plus 2 times 3" has two answers.
@@ -155,10 +170,23 @@ impl Carry {
         let Some(to) = value else {
             return Some((Kind::Clarify, "I don't have one result to carry on from. Which number should I start with?".into()));
         };
-        self.steps = Some(format!("I carried on from {}, the last result: {shown}.", self.last?.short()));
+        self.steps = Some(if start { format!("I carried on from {}, the last result: {shown}.", self.last?.short()) } else { format!("I worked it out step by step: {shown}.") });
         self.last = Some(to);
         Some((Kind::Answer, format!("{shown}.")))
     }
+}
+
+/// "x7" is two words, and "halving" is "halve".
+fn usual(mut w: Word) -> Vec<Word> {
+    if let Some(n) = w.key.strip_prefix(['x', '×']).filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit())) {
+        return ["x", n].map(|k| Word { key: k.into(), shown: k.into() }).into();
+    }
+    for (said, base) in [("halving", "halve"), ("doubling", "double"), ("tripling", "triple"), ("squaring", "square"), ("cubing", "cube"), ("adding", "add"), ("subtracting", "subtract"), ("multiplying", "multiply"), ("dividing", "divide"), ("taking", "take"), ("splitting", "split"), ("increasing", "increase"), ("decreasing", "decrease"), ("reducing", "reduce")] {
+        if w.key == said {
+            w.key = base.into();
+        }
+    }
+    vec![w]
 }
 
 /// The one number an answer states.
@@ -195,9 +223,10 @@ fn stated(text: &str) -> Option<Ratio> {
     }
 }
 
+const DO: &[&str] = &["times", "plus", "minus", "+", "-", "*", "/", "×", "÷", "−", "multiply", "divide", "add", "subtract", "double", "halve", "triple", "take", "square", "cube", "multiplied", "divided"];
+
 /// One operation at a time, and whether a word such as "then" came before it.
 fn steps(words: &[Word]) -> Vec<(&[Word], bool)> {
-    const DO: &[&str] = &["times", "plus", "minus", "+", "-", "*", "/", "×", "÷", "−", "multiply", "divide", "add", "subtract", "double", "halve", "triple", "take", "square", "cube", "multiplied", "divided"];
     let (mut out, mut from, mut joined) = (vec![], 0, true);
     let mut done = |from: usize, to: usize, joined: bool| {
         let part = bare(&words[from..to], OPEN, &[]);
@@ -209,13 +238,31 @@ fn steps(words: &[Word]) -> Vec<(&[Word], bool)> {
         if matches!(w.key.as_str(), "then" | ",") || w.key == "and" && words.get(i + 1).is_some_and(|w| DO.contains(&w.key.as_str()) || w.key == "then") {
             done(from, i, joined);
             (from, joined) = (i + 1, true);
-        } else if i > from && DO[..10].contains(&w.key.as_str()) && words[from..i].iter().any(|w| w.key.starts_with(|c: char| c.is_ascii_digit())) {
+        } else if i > from && DO[..10].contains(&w.key.as_str()) && words[from..i].iter().any(|w| w.key.starts_with(|c: char| c.is_ascii_digit()))
+            && bare(&words[from..i], OPEN, &[]).len() > 1
+        {
             done(from, i, joined);
             (from, joined) = (i, false);
         }
     }
     done(from, words.len(), joined);
     out
+}
+
+/// "144 divided by 12"
+fn fresh(words: &[Word], lex: &Predicates) -> Option<(Ratio, char, Ratio)> {
+    let words = bare(words, &["calculate", "compute", "work", "out", "find", "evaluate", "solve", "the", "value", "of", "start", "with", "first", "me", "tell", "begin", "by", "do", "hi", "hello"], &["please", "equal", "equals", "=", "first", "make", "come", "to", "do", "is", "what", "me", "for"]);
+    [
+        ('*', &["* times|x|*|×|multiplied *", "* multiplied by *", "multiply * by|and|with *", "product of * and *"] as &[&str]),
+        ('/', &["* divided by *", "* /|÷|over *", "divide * by *"]),
+        ('+', &["* plus|+ *", "add * and|to *", "sum of * and *", "* and * added"]),
+        ('-', &["* minus|-|− *"]),
+    ]
+    .iter()
+    .find_map(|(sign, p)| {
+        let f = any(p, words)?;
+        Some((amount(f[0], lex)?, *sign, amount(f[1], lex)?))
+    })
 }
 
 struct Step {
@@ -260,10 +307,12 @@ fn amount(words: &[Word], lex: &Predicates) -> Option<Ratio> {
         [w] => Ratio::parse(&w.key).or_else(|| lex.numbers.lookup(&w.key).map(|n| Ratio::whole(n.0.into()))).or(match w.key.as_str() {
             "half" => Ratio::new(1, 2),
             "dozen" => Some(Ratio::whole(12)),
+            "hundred" => Some(Ratio::whole(100)),
+            "thousand" => Some(Ratio::whole(1000)),
             _ => None,
         }),
         [m, w] if m.key == "-" || m.key == "negative" || m.key == "minus" => amount(std::slice::from_ref(w), lex).map(Ratio::neg),
-        [a, w] if a.key == "a" => amount(std::slice::from_ref(w), lex),
+        [a, w] if matches!(a.key.as_str(), "a" | "one") && matches!(w.key.as_str(), "hundred" | "thousand" | "dozen") || a.key == "a" => amount(std::slice::from_ref(w), lex),
         [a, s, b] if s.key == "/" => amount(std::slice::from_ref(a), lex)?.div(amount(std::slice::from_ref(b), lex)?),
         _ => None,
     }
@@ -279,8 +328,12 @@ fn read(words: &[Word], lex: &Predicates) -> Option<Step> {
         any(&p.iter().map(String::as_str).collect::<Vec<_>>(), w).map(|f| f.into_iter().map(<[Word]>::to_vec).collect())
     };
     let step = |sign, by| Some(Step { sign: Some(sign), by, turned: false, root: false });
-    let full = words;
-    for words in [full, bare(full, &[], CLOSE)] {
+    // "a quarter of that, please": one closing word at a time.
+    for end in (1..=words.len()).rev() {
+        if end < words.len() && words[end].key != "," && !CLOSE.contains(&words[end].key.as_str()) {
+            break;
+        }
+        let words = &words[..end];
         let all = |p: &[&str]| any(p, words).is_some();
         // No amount.
         if all(&["double ?THAT", "THAT doubled", "twice THAT", "doubled", "two times THAT"]) {

@@ -300,3 +300,38 @@ U|Is 10 apples more than 5?
 U|Do I have more limes than lemons?
 U|Is 7 prime?
 U|If Amy has x limes and gives 2 away, does she have x - 2?
+F|From p or q, can we conclude p?
+T|From p and q, can we conclude p?
+F|If p xor q is true and p is true, is q true?
+T|If p xor q is true and p is true, is q false?
+F|I think p implies q. Does q imply p?
+F|p or q is true. Is p true? Check it please.
+T|p and q are true. Is p true?
+F|Is it true that 'if p then q' means the same as 'if q then p'?
+T|'If p then q' is equivalent to 'if not q then not p', no matter what p and q are
+F|If p holds or q holds, must q hold?
+F|p implies q. q is true. Can I infer p?
+T|p implies q. p is true. Does that mean q is true?
+F|n is an integer and n^2 > 4. Does that mean n > 2?
+F|Is p or not q always true? Show all cases.
+F|an integer n is even. is every integer even?
+F|If an integer n is even, then is every integer even?
+T|If an integer n is even, is n+2 even?
+F|n and n+1 have the same parity
+T|n and n+2 always have the same parity
+F|If neither p nor q is true, is p true?
+F|If p and q is false, is p false?
+F|Suppose p or q holds and q holds. Is p false?
+F|If a < b then is b < a for every choice of a and b?
+T|Is a < b false if b < a?
+F|I don't think p implies p or q is false. Is p implies q true?
+F|Assume p. Assume q is false. Does p and q hold?
+F|p and q together imply not p
+F|It is not the case that p or not p. Right?
+T|Not both p and q are true if p is false
+F|If p then q, and if r then q. So p or r. Is p true?
+T|Suppose p implies q. Suppose q implies r. Can we conclude p implies r?
+F|Suppose p implies q. Suppose r implies q. Does it mean p implies r?
+F|p or q. not p. Does that mean not q?
+T|p or q. not p. Does that mean q?
+F|q. Can we conclude p?

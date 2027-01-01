@@ -4513,13 +4513,14 @@ fn unrelated_messages_leave_reported_amounts_alone() {
 fn a_person_is_remembered_and_a_result_is_carried_on() {
     let (r, l) = resources();
     for chat in [
-        &[("I'm Sam, by the way.", "Sam"), ("Actually, it's Samir, not Sam.", "Samir"), ("What's my name?", "Samir"), ("Forget my name.", "cleared"), ("What's my name?", "haven't told me")][..],
-        &[("My name is Priya and I like hiking and jazz.", "Priya"), ("I don't like olives.", "olives"), ("Do I like olives?", "No."), ("Do I like tennis?", "haven't told me"), ("What do I like?", "hiking and jazz")],
+        &[("I'm Sam, by the way.", "Sam"), ("Actually, it's Samir, not Sam.", "Samir"), ("What's my name?", "Samir"), ("Forget my name.", "cleared"), ("What's my name?", "don't know")][..],
+        &[("My name is Priya and I like hiking and jazz.", "Priya"), ("I don't like olives.", "olives"), ("Do I like olives?", "No."), ("Do I like tennis?", "don't know"), ("What do I like?", "hiking and jazz")],
         &[("My name is Sam. I have 5 limes.", "Sam"), ("How many limes do I have?", "5"), ("What's my name?", "Sam")],
         &[("42 * 30", "1260"), ("times 30", "37800"), ("divide it by 6", "6300"), ("why?", "37800 ÷ 6")],
-        &[("Sam has 5 apples. Ann has 3 more than Sam. How many does Ann have?", "8"), ("double that", "16"), ("What's my name?", "haven't told me")],
+        &[("Sam has 5 apples. Ann has 3 more than Sam. How many does Ann have?", "8"), ("double that", "16"), ("What's my name?", "don't know")],
         &[("times 30", "Which number")],
-        &[("I am tired.", ""), ("What's my name?", "haven't told me")],
+        &[("I bought 100 zip ties.", ""), ("what's 9 x 9", "81"), ("plus 1", "82"), ("How many zip ties did I buy?", "100")],
+        &[("I am tired.", ""), ("What's my name?", "don't know")],
         &[("Who are you?", "Corollary"), ("What can you do?", "amounts")],
     ] {
         let mut s = Session::new(&r, &l);

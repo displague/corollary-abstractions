@@ -30,22 +30,33 @@ Why?
 If mass doubles and volume triples, what happens to density?
 I wash 14 windows an hour. How many in 3 hours?
 (12-5)*3
+times 30
+divide it by 6
+My name is Sam and I like jazz.
+What's my name?
+Prove that the sum of two odd numbers is even
+Is it true that (a+b)^2 = a^2 + b^2?
 ```
 
 ## What to expect
 
-- **It is not a coding agent.** It answers amounts, rates, scaling, lists and
-  short word problems. It does not read files, run commands or use Codex's tools,
+- **It is not a coding agent.** It answers amounts, rates, scaling, lists,
+  short word problems and claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
   and it says when it cannot read something.
 - **Twelve messages, 600 characters each.** After that, type `/new`. Typing `reset`
   works in `python chat.py`, not in Codex.
 - **It says what it could not read.** Ask for an amount after a message it did not
   follow, and it gives the amount and quotes that message.
-- **No names, tastes or greetings yet.** "My name is Sam" works in `python chat.py`
-  only.
-- **Three lines say OFF when the server starts.** WordNet, Lean and Torch are switched
-  off for the older `corollary/kernel` model, so that it answers the same everywhere.
-  `corollary/ordinary` does not use them.
+- **It remembers you for one chat.** Your name, what you like, where you live and a few
+  more things you say about yourself. "Forget that" takes the last one back.
+- **Lean checks proofs**, if Lean 4.33.0 is installed through `elan`, or if
+  `COROLLARY_LEAN` names its program. The reply always says how it read your claim.
+  Without Lean it can still show that a claim is false. Square roots, |x|, primes and
+  powers such as 2^n are not read yet.
+- **The server lists what works when it starts.** Look at the lines under
+  `corollary/ordinary`. The OFF lines further down belong to the older
+  `corollary/kernel` model, which runs without WordNet, Lean and Torch so that it
+  answers the same everywhere.
 - Codex sends its own instructions, your `AGENTS.md` and a description of your
   machine with every message. The server sets those aside. Nothing leaves your
   computer through this server.

@@ -16,10 +16,10 @@ fn whole(key: &str) -> Option<(&'static str, &'static str)> {
         "i've" | "ive" => ("i", "have"),
         "i'd" => ("i", "would"),
         "i'll" => ("i", "will"),
-        "it's" => ("it", "is"),
+        "it's" | "its" => ("it", "is"),
         "that's" | "thats" => ("that", "is"),
         "what's" | "whats" | "wat's" => ("what", "is"),
-        "where's" | "wheres" => ("where", "is"),
+        "where's" | "wheres" | "where'd" => ("where", "is"),
         "who's" | "whos" => ("who", "is"),
         "how's" | "hows" => ("how", "is"),
         "name's" => ("name", "is"),
@@ -37,6 +37,7 @@ fn whole(key: &str) -> Option<(&'static str, &'static str)> {
 fn usual(key: &str) -> &str {
     match key {
         "u" => "you",
+        "yrs" => "years",
         "ur" => "your",
         "favourite" | "fav" | "fave" => "favorite",
         "favourites" | "favorites" | "faves" => "favorite",
@@ -50,6 +51,12 @@ fn usual(key: &str) -> &str {
 
 /// A sentence, and whether it asks. Commas are words of their own.
 pub(crate) fn sentences(raw: &str) -> Vec<(Vec<Word>, bool)> {
+    let mut raw = raw.to_owned();
+    for face in [":)", ":-)", ";)", ":(", ":-(", ":D", ":P", "<3", "xD"] {
+        if raw.ends_with(face) || raw.contains(&format!("{face} ")) {
+            raw = raw.replace(face, " ");
+        }
+    }
     let text: String = raw.chars().map(|c| if matches!(c, '’' | '‘') { '\'' } else { c }).collect();
     let chars: Vec<char> = text.chars().collect();
     let (mut out, mut words, mut word) = (vec![], vec![], String::new());
@@ -82,7 +89,7 @@ pub(crate) fn sentences(raw: &str) -> Vec<(Vec<Word>, bool)> {
                     last.1 = true;
                 }
             }
-            ',' => {
+            ',' | ':' if c == ',' || chars.get(i + 1).is_some_and(|c| c.is_whitespace()) => {
                 push(&mut word, &mut words);
                 words.push(Word { key: ",".into(), shown: ",".into() });
             }
