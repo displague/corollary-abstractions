@@ -1,6 +1,6 @@
 # Run it, and talk to it from Codex CLI
 
-One Rust program does both. Everything is on by default but the library (below). From the project folder:
+One Rust program does both. Everything is on by default. From the project folder:
 
 ```powershell
 .\corollary
@@ -25,6 +25,16 @@ cargo build --release --manifest-path experiments/rust_executor/Cargo.toml
 ```powershell
 python scripts/ordinary_native.py --qualify
 ```
+
+Then, once, make the files it talks with. This takes about a minute and a half:
+
+```powershell
+.\corollary setup
+```
+
+It reads Open English WordNet and the MiniLM model if they are already on this computer,
+and says what is missing if they are not. Without this step it still does everything
+but conversation, word meanings and the library.
 
 The [release](RELEASE-v0.31.0.md#reproduce) says where the trained files come from.
 
@@ -60,6 +70,13 @@ how many km is 5 miles?
 3x + 4 = 19
 Prove that the sum of two odd numbers is even
 Is it true that (a+b)^2 = a^2 + b^2?
+My sister Ann says my dog Rex is lazy, and the blue bike is hers.
+Who thinks Rex is lazy? And whose is the bike?
+What does "ephemeral" mean?
+Is a whale a fish?
+What links the force on a spring to how far it is stretched?
+Talk like C-3PO.
+Stop the role now. What did I tell you about Rex?
 ```
 
 ## What to expect
@@ -67,17 +84,22 @@ Is it true that (a+b)^2 = a^2 + b^2?
 - **It is not a coding agent.** It answers amounts, rates, scaling, lists,
   short word problems, everyday maths, and claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
   and it says when it cannot read something.
-- **Twelve messages, 600 characters each.** After that, type `/new`. In `.\corollary` both
+- **400 messages, 2000 characters each.** After that, type `/new`. In `.\corollary` both
   `/new` and `reset` work.
 - **It says what it could not read.** Ask for an amount after a message it did not
   follow, and it gives the amount and quotes that message.
 - **Names, tastes and greetings are on.** `COROLLARY_NAMES=off` turns them off. New
   writers' chats were read right half the time, and never wrongly ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
   What you say is kept for one chat. "Forget that" takes the last thing back.
-- **The library is off.** With `$env:COROLLARY_LIBRARY="on"` set before you start,
-  "what is Ohm's law?" is answered from the 262 authored entries in `data/`. New
-  writers' questions about subjects it holds were answered 4 times in 10, and about
-  another subject once in 37 ([0251](adr/0251-one-rust-program.md)).
+- **It holds a conversation, in a small way.** It remembers who, what, where and whose
+  from what you tell it, explains words, reasons over "all", "some" and "if", tells
+  jokes and riddles, and plays a part while staying honest about its answers. It knows
+  no people, places or news. In chats by new writers about a third of its replies were
+  good and about a quarter were wrong or beside the point
+  ([0252](adr/0252-a-real-conversation.md)). `COROLLARY_NAMES=off` turns it off.
+- **The library is on.** Name one of its formulas or laws, or describe it. New writers
+  got the right one 15 times in 20 when it holds the subject. `COROLLARY_LIBRARY=off`
+  turns it off.
 - **Lean checks proofs**, if Lean 4.37.1 is installed through `elan`, or if
   `COROLLARY_LEAN` names its program. The reply always says how it read your claim.
   Without Lean it can still show that a claim is false. Square roots, |x|, primes and
@@ -99,7 +121,7 @@ Is it true that (a+b)^2 = a^2 + b^2?
 |---|---|
 | "The word list and trained readers are not in place yet" | Build and qualify as above, then start again. |
 | Connection refused | The server is not running, or uses another port. `--port` changes it. |
-| "at most 600 characters" | Send a shorter message. |
+| "at most 2000 characters" | Send a shorter message. |
 
 Other programs that speak the OpenAI API work too: base address
 `http://127.0.0.1:8377/v1`, model `corollary/ordinary`, any key.

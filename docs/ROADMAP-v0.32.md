@@ -53,8 +53,10 @@ defeat it first.
    Moved ahead of §1 by request. Next: square roots, |x|, primes and 2^n.
    **Names, tastes and greetings: on by request** (0251). 38 of 76, none wrong, where 46
    were needed. Do not add more phrases.
-   **Everyday maths: DONE** ([0251](adr/0251-one-rust-program.md)). **The library: built,
-   switched off**, 15 of 37 where 23 were needed.
+   **Everyday maths: DONE** ([0251](adr/0251-one-rust-program.md)). **The library: DONE**,
+   by meaning, 15 of 20 ([0252](adr/0252-a-real-conversation.md)). **Conversation: on by
+   request**, and short of its bar: 34% good, 23% bad. Next: a source of people and places,
+   and the laws people ask for that `data/` lacks.
 4. Who said it, taught names, finding an earlier statement. 26 files.
 5. The chat shell and references. Eight files, last.
 

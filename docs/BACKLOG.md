@@ -12,11 +12,16 @@ or commit history. Each item names the evidence that motivated it.
 - **SHIPPED — one Rust program to chat and serve** ([0251](adr/0251-one-rust-program.md)).
 - **SHIPPED — everyday maths** (0251): percentages, powers, roots, averages, primes, units,
   one-step equations. New writers: 51 of 60 right, 1 wrong.
-- **PARTIAL — the library of formulas and laws in Codex and the APIs.** Off unless
-  `COROLLARY_LIBRARY=on`. 15 of 37 held subjects, 1 wrong. It hears a name in most
-  wordings, and not a typing slip, a name with more words round it ("kinetic energy of a
-  moving object"), or a description ("the energy something has because it's moving").
-  MiniLM, which is already loaded, could match descriptions.
+- **PARTIAL — conversation** ([0252](adr/0252-a-real-conversation.md)), on by request. New
+  writers' chats: 34% good and 23% bad, where 60% and 5% were needed. Seen and not yet
+  read: a bill split and then changed ("actually five"), times of day ("leaves at 3:15,
+  travels 90 minutes"), guessing games, "make it about snow this time", questions with two
+  parts, and replies in a role that has no lines of its own. Repeated wording is most of
+  what is weak. It knows no people, places or events: that needs another source.
+- **SHIPPED — the library by meaning** (0252), on. 15 of 20 held subjects, 2 about another.
+  A law it lacks is now said to be lacking. Many that people ask for are not in `data/`:
+  Boyle, Hess, Cauchy-Schwarz, Chebyshev, Jensen, Bernoulli, Kirchhoff, Nernst, the
+  binomial theorem, the law of cosines, modus tollens, photon energy, Archimedes.
 - **OPEN — setting it up still needs Python once**: `ordinary_native.py --qualify` makes
   the word list from WordNet and puts the trained readers in place.
 - **PARTIAL — names, tastes, greetings and "who are you?" in Codex and the APIs.** Built

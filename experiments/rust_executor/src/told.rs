@@ -238,6 +238,10 @@ impl Memory {
 
     /// Keep a statement. Gives who or what it is about, and what was kept.
     pub(crate) fn keep(&mut self, words: &[Word]) -> Option<(String, String, bool)> {
+        // "Yes, it lives in the sea" answers something, and "it" is unknown here.
+        if words.len() > 1 && matches!(words[0].key.as_str(), "yes" | "no" | "yeah" | "nope") && words[1..].iter().take(2).any(|w| w.key == "it") {
+            return None;
+        }
         let words = bare(words, &["and", "so", "well", "oh", "ok", "okay", "also", "but", "btw", "hey", "hi", "actually", "anyway", "yeah", "yes", "no", "guess", "lol", "fyi"], &["lol", "haha", "btw", "though", "tho", "too", "anyway"]);
         if !(3..=80).contains(&words.len()) || NO_NEWS.contains(&words[0].key.as_str()) || words[0].key == "mine's" || matches!(words[0].key.as_str(), "you" | "your") || words[0].key == "i" && words[1].key == "mean" {
             return None;
@@ -322,7 +326,20 @@ impl Memory {
     pub(crate) fn answer(&self, words: &[Word], asks: bool) -> Option<String> {
         let words = bare(words, &["and", "so", "well", "oh", "ok", "okay", "but", "hey", "hi", "then", "wait", "now", "also", "right"], &["again", "then", "now", "please", "btw", "though"]);
         let inner = any(&["do|can you ?still remember|recall|know|tell ?me *", "?can|could|would|will ?you ?please remind|tell me ?again *", "remember *", "quick question *", "who was it ?that *"], words).map(|f| f[0]);
-        let q = self.resolved(inner.unwrap_or(words));
+        // "Who did I say used to keep it?", "which of my girls is the nurse?"
+        let (rest, head) = (inner.unwrap_or(words), |w: &str| Word { key: w.into(), shown: w.into() });
+        let simpler = if let Some(f) = any(&["who|what|where|when did i say|tell|mention ?you ?that *"], rest).filter(|f| f[0].len() > 2) {
+            [&rest[..1], f[0]].concat()
+        } else if let Some(f) = any(&["which ?one of my|our|the|them|those|these * is *", "which ?one of them|those|these|us ?all is *"], rest) {
+            [&[head("who"), head("is")], f[f.len() - 1]].concat()
+        } else {
+            rest.to_vec()
+        };
+        let simpler = match simpler.windows(2).position(|w| w[0].key == "used" && w[1].key == "to") {
+            Some(i) => [&simpler[..i], &simpler[i + 2..]].concat(),
+            None => simpler,
+        };
+        let q = self.resolved(&simpler);
         let first = q.first()?.key.as_str();
         // "My sister lives where?"
         let wh = q.iter().find(|w| matches!(w.key.as_str(), "who" | "what" | "where" | "when" | "which" | "whose" | "how" | "why")).map(|w| w.key.as_str());

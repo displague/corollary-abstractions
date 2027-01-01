@@ -42,7 +42,7 @@ This example was used for development. After missing all 33 numbers
 on a new test, the [next reader](docs/adr/0192-quantity-references.md)
 answered 3/35 on another fresh set, including a complete owner
 switch. It still missed both disputes. Use `reset` to return to an older
-skill or after 12 turns. Run `.\corollary serve` for the
+skill or to begin again. Run `.\corollary serve` for the
 same native reasoning on Chat Completions or Responses, or `.\corollary`
 to chat in the terminal ([how to run it](docs/CODEX.md)). HTTP reports a refusal
 where an initial CLI deferral can use an older skill. See the

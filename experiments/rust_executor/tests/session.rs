@@ -4624,6 +4624,10 @@ fn a_conversation_is_carried_on() {
     }
     let (r, l) = resources();
     let chats: &[&[(&str, &str)]] = &[
+        // Asked for in a roundabout way.
+        &[("My aunt Ruth kept a boat; it is mine now.", ""), ("Could you tell me what the word 'fallow' means?", "Fallow:"), ("Who did I say used to keep the boat?", "aunt Ruth"), ("Could you remember that Ann likes tea?", "Ann"), ("What does Ann like?", "Ann likes tea"), ("I am not feeling good today.", "sorry"), ("Are you connected to the internet?", "No.")],
+        &[("Let's do some theatre. You're a grumpy lighthouse keeper.", "grumpy lighthouse keeper"), ("Stop the role play now please.", "Corollary again")],
+        &[("Can you give me Hess's law?", "nothing called Hess's law")],
         // Told, and asked about.
         &[("My friend Dana says cats are smarter than dogs.", "Dana"), ("Marco disagrees with her.", ""), ("Who disagrees with Dana?", "Marco"), ("What does Dana say about cats?", "smarter")],
         &[("The red key opens the garage and the blue key opens the shed.", ""), ("What does the red key open?", "The garage."), ("My neighbor borrowed the blue key.", ""), ("Who has the blue key?", "Your neighbor.")],

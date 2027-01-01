@@ -1,6 +1,6 @@
 # 0252. A real conversation
 
-Date: 2027-01-01. Status: first reading missed; second try registered.
+Date: 2027-01-01. Status: on by request. The library passed; chat missed its bar twice.
 
 **What is wrong.** In the user's first real chat it answered sums, and then said "I couldn't
 establish a supported reading from this conversation" to "Let's chat", "What are you, a
@@ -55,7 +55,7 @@ Frozen at `4f8050d`, opened once. Mean of the two judges, 144 replies each:
 | this | 38% | 33% | 30% |
 | main | 10% | 87% | 3% |
 
-The library gave the subject asked for in 14 of 40. Gate: two gained, nothing lost, nothing
+The library gave the subject asked for in 14 of the 25 it holds (40 were asked). Gate: two gained, nothing lost, nothing
 new wrong. Public benchmarks: the same. Message 100 took under 0.1 s.
 
 Main is seldom bad because it nearly always says that it could not read the message.
@@ -74,3 +74,32 @@ What was bad, and its cause:
 
 The causes above are mended, with P and Q now practice. Two new writers, R and T, and two
 new judges; the same sizes and the same bars.
+
+## Second reading: the library passed, chat missed
+
+Frozen at `26a9bf3`, opened once. Mean of two new judges, 144 replies each:
+
+| | good | weak | bad |
+|---|---|---|---|
+| bar | 60% or more | | 5% or less |
+| this | 34% | 42% | 23% |
+| main | 9% | 86% | 5% |
+
+The library: 15 of the 20 subjects it holds (bar 60%), 2 answers about another subject
+(bar 2). Passed. Which subjects it holds was looked up by title after the answers were
+seen. Gate: three gained, nothing lost, nothing new wrong. Benchmarks: the same.
+
+## Decision
+
+Both are on, because the user asked for the library and for conversation, and because
+amounts and proofs do not go through this path: nothing that was right became wrong. It
+does not pass for a good talker, and the page that says how to run it gives these numbers.
+
+After the reading these were mended, with R and T as practice and **no new blind test**:
+requests wrapped in other words ("could you tell me what the word X means", "remember
+that ..."), "not feeling good" taken as good news, a part named in a second sentence,
+"it" that names nothing, laws it does not hold, and stock replies about itself given to
+questions about something else. How much that helps new people is not known.
+
+Two readings found about the same share of good replies. More patterns will not close the
+gap; what is missing is knowledge of the world and replies that are composed.
