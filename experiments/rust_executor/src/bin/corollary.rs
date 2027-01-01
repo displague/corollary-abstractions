@@ -20,6 +20,7 @@ corollary serve        answer OpenAI-style requests on this computer
 
 In a chat: \"reset\" starts again, \"exit\" leaves.
 Settings: COROLLARY_NAMES=off turns names and greetings off.
+          COROLLARY_LIBRARY=on answers what a formula or law says.
           COROLLARY_LEAN names the Lean program to use.";
 
 fn load() -> Result<Service, String> {

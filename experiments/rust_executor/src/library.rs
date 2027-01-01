@@ -308,11 +308,12 @@ fn asked(raw: &str, amounts: bool) -> Option<(bool, String)> {
         return None;
     }
     let text = topic.iter().map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
-    let found = find(&text)?;
+    let ruled = one.iter().any(|w| matches!(w.key.as_str(), "law" | "laws" | "rule" | "rules" | "theorem"));
+    let found = find(&text, ruled)?;
     Some(choice(&found))
 }
 
-fn find(topic: &str) -> Option<Vec<&'static Entry>> {
+fn find(topic: &str, ruled: bool) -> Option<Vec<&'static Entry>> {
     let want = key(topic);
     if want.is_empty() {
         return None;
@@ -329,6 +330,10 @@ fn find(topic: &str) -> Option<Vec<&'static Entry>> {
     let exact: Vec<_> = ENTRIES.iter().filter(|e| e.key == want).collect();
     if !exact.is_empty() {
         return Some(one_each(exact));
+    }
+    // "The law of cosines" is not "Cosine is Even".
+    if ruled {
+        return None;
     }
     // "Entropy" is part of some names. One word more than that is too little.
     let part: Vec<_> = ENTRIES

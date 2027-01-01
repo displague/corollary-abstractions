@@ -4948,7 +4948,7 @@
       },
       {
         "path": "scripts/ordinary_native.py",
-        "sha256_lf": "e70214ab344ebc86c2a40c92e0179cecf7027aabdcd563b08d3c4188d32680e1"
+        "sha256_lf": "20b3afa2a16dbf482c76cbc6e49bd6ab121c35cd065b50fdee3a8fb368a24ded"
       },
       {
         "path": "scripts/ownership.py",
@@ -5188,7 +5188,7 @@
       },
       {
         "path": "scripts/serve_chat.py",
-        "sha256_lf": "5748a683941515599238e9251280b0728534d6ed50b0f4f3841dc792179b851a"
+        "sha256_lf": "fc847e662f8788d283d172e24f4d0e350a48cbedd651c4d98f8e7bd817f1ea9e"
       },
       {
         "path": "scripts/session_benchmarks.py",
@@ -5196,7 +5196,7 @@
       },
       {
         "path": "scripts/session_gate.py",
-        "sha256_lf": "9b920687466d0bce14c1e50fe6e353eac6524022a568094d938d38a66682c7c8"
+        "sha256_lf": "c764df25fec1faf08456ec7c1f12ba1f3cf3833bb475c2ab84bf0188d2693b53"
       },
       {
         "path": "scripts/session_keys.py",

@@ -1,6 +1,6 @@
 # Run it, and talk to it from Codex CLI
 
-One Rust program does both. Everything is on by default. From the project folder:
+One Rust program does both. Everything is on by default but the library (below). From the project folder:
 
 ```powershell
 .\corollary
@@ -58,7 +58,6 @@ divide it by 6
 what's 15% off $80?
 how many km is 5 miles?
 3x + 4 = 19
-What is density?
 Prove that the sum of two odd numbers is even
 Is it true that (a+b)^2 = a^2 + b^2?
 ```
@@ -66,8 +65,7 @@ Is it true that (a+b)^2 = a^2 + b^2?
 ## What to expect
 
 - **It is not a coding agent.** It answers amounts, rates, scaling, lists,
-  short word problems, everyday maths, what a formula or law in its library says, and
-  claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
+  short word problems, everyday maths, and claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
   and it says when it cannot read something.
 - **Twelve messages, 600 characters each.** After that, type `/new`. In `.\corollary` both
   `/new` and `reset` work.
@@ -76,6 +74,10 @@ Is it true that (a+b)^2 = a^2 + b^2?
 - **Names, tastes and greetings are on.** `COROLLARY_NAMES=off` turns them off. New
   writers' chats were read right half the time, and never wrongly ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
   What you say is kept for one chat. "Forget that" takes the last thing back.
+- **The library is off.** With `$env:COROLLARY_LIBRARY="on"` set before you start,
+  "what is Ohm's law?" is answered from the 262 authored entries in `data/`. New
+  writers' questions about subjects it holds were answered 4 times in 10, and about
+  another subject once in 37 ([0251](adr/0251-one-rust-program.md)).
 - **Lean checks proofs**, if Lean 4.37.1 is installed through `elan`, or if
   `COROLLARY_LEAN` names its program. The reply always says how it read your claim.
   Without Lean it can still show that a claim is false. Square roots, |x|, primes and

@@ -72,7 +72,7 @@ fn now() -> u64 {
 
 /// One line of chat, as the session takes it.
 pub fn said(raw: &str) -> Result<String, String> {
-    let text: String = raw.trim().chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
+    let text: String = raw.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
     if text.trim().is_empty() {
         return Err("a message needs some text".into());
     }
@@ -431,7 +431,16 @@ impl Service {
             ("names, tastes and greetings", &["My name is Sam.", "What's my name?"], "Sam"),
         ]
         .iter()
-        .map(|(what, turns, want)| ((*what).to_owned(), last(turns).0.contains(want)))
+        .map(|(what, turns, want)| {
+            let on = last(turns).0.contains(want);
+            let how = match *what {
+                w if on => w.to_owned(),
+                w if w.starts_with("the library") => format!("{w} (COROLLARY_LIBRARY=on turns it on)"),
+                w if w.starts_with("names") => format!("{w} (COROLLARY_NAMES=off is set)"),
+                w => w.to_owned(),
+            };
+            (how, on)
+        })
         .collect();
         let proof = last(&["Prove that p or not p"]).1;
         out.push(match proof.split(r#""lean":""#).nth(1).and_then(|p| p.split('"').next()) {

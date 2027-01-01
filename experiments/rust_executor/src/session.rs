@@ -673,6 +673,8 @@ pub struct Session<'a> {
     compare: bool,
     /// Names, tastes and small talk (ADRs 0250 and 0251).
     names: bool,
+    /// What a formula or law says (ADR 0251). Off unless asked for.
+    library: bool,
     /// What came of each message.
     came: Vec<Came>,
     /// This session only looks at some of another one's messages.
@@ -691,6 +693,11 @@ struct Came {
 }
 
 impl<'a> Session<'a> {
+    /// Answer from the library, whatever `COROLLARY_LIBRARY` says.
+    pub fn with_library(self, library: bool) -> Self {
+        Self { library, ..self }
+    }
+
     /// Remember names and tastes, whatever `COROLLARY_NAMES` says.
     #[must_use]
     pub fn with_names(self, names: bool) -> Self {
@@ -716,6 +723,7 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             compare: false,
+            library: std::env::var("COROLLARY_LIBRARY").is_ok_and(|x| x == "on"),
             names: std::env::var("COROLLARY_NAMES").map_or(true, |x| x != "off"),
             came: Vec::new(),
             again: false,
@@ -774,6 +782,9 @@ impl<'a> Session<'a> {
 
     /// A subject the library holds.
     fn looked_up(&self, raw: &str) -> Option<Reply> {
+        if !self.library {
+            return None;
+        }
         let before = &self.turns[..self.turns.len().saturating_sub(1)];
         let amounts = before.iter().any(|t| t.chars().any(|c| c.is_ascii_digit()));
         let (sure, text) = crate::library::hear(raw, amounts)?;
@@ -808,7 +819,7 @@ impl<'a> Session<'a> {
         if left.is_empty() {
             return None;
         }
-        let mut other = Self { again: true, names: self.names, ..Self::new(r, lex) };
+        let mut other = Self { again: true, names: self.names, library: self.library, ..Self::new(r, lex) };
         for t in &kept {
             other.reply(t).ok()?;
         }

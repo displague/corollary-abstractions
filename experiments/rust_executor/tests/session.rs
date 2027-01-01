@@ -4565,7 +4565,7 @@ fn claims_are_proved_refuted_or_left_open() {
 /// both APIs use.
 #[test]
 #[ignore = "needs the qualified word list"]
-fn everyday_maths_and_the_library_answer() {
+fn everyday_maths_answers_and_the_library_can_be_turned_on() {
     let (resources, predicates) = resources();
     let say = |turns: &[&str]| {
         let mut c = corollary_executor::v1::adapters::Client::new(&resources, &predicates);
@@ -4587,9 +4587,6 @@ fn everyday_maths_and_the_library_answer() {
         (&["which is bigger, 0.7 or 2/3"], "(0.7) is bigger"),
         (&["what's the square root of 50"], "about 7.071"),
         (&["what is 12 squared", "and the square root of that?"], "= 12."),
-        (&["How do you find the area of a triangle?"], "Triangle Area Formula"),
-        (&["How are force and mass related?"], "directly proportional"),
-        (&["what is entropy?"], "Which one?"),
         (&["is 15 odd or even"], "15 is odd."),
         (&["divide 3/4 by 1/2"], "= 1.5."),
         (&["what's 1000 divided by 8 minus 25"], "= 100."),
@@ -4598,7 +4595,20 @@ fn everyday_maths_and_the_library_answer() {
         let said = say(turns);
         assert!(said.contains(want), "{turns:?}: {said}");
     }
-    // A chat's own amounts are not a subject to look up.
-    let said = say(&["I ran 6 miles in 2 hours.", "What is the average speed?"]);
-    assert!(!said.contains("Average Speed:"), "{said}");
+    for (turns, want) in [
+        (&["How do you find the area of a triangle?"][..], "Triangle Area Formula"),
+        (&["How are force and mass related?"], "directly proportional"),
+        (&["what is entropy?"], "Which one?"),
+        (&["state the law of cosines"], ""),
+        // A chat's own amounts are not a subject to look up.
+        (&["I ran 6 miles in 2 hours.", "What is the average speed?"], ""),
+    ] {
+        for on in [false, true] {
+            let mut s = Session::new(&resources, &predicates).with_library(on);
+            let reply = turns.iter().map(|t| s.reply(t).unwrap()).last().unwrap();
+            let looked_up = reply.text.contains(" [") || reply.text.contains("Which one?");
+            assert_eq!(looked_up, on && !want.is_empty(), "{turns:?}: {}", reply.text);
+            assert!(!on || reply.text.contains(want), "{turns:?}: {}", reply.text);
+        }
+    }
 }

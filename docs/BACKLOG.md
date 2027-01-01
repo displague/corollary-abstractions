@@ -10,6 +10,13 @@ or commit history. Each item names the evidence that motivated it.
 - **OPEN — a correction is not heard.** "I planted 18", "Sorry, I miscounted, it was
   16", then "How many?" gives 18. Seen from three of six writers.
 - **SHIPPED — one Rust program to chat and serve** ([0251](adr/0251-one-rust-program.md)).
+- **SHIPPED — everyday maths** (0251): percentages, powers, roots, averages, primes, units,
+  one-step equations. New writers: 51 of 60 right, 1 wrong.
+- **PARTIAL — the library of formulas and laws in Codex and the APIs.** Off unless
+  `COROLLARY_LIBRARY=on`. 15 of 37 held subjects, 1 wrong. It hears a name in most
+  wordings, and not a typing slip, a name with more words round it ("kinetic energy of a
+  moving object"), or a description ("the energy something has because it's moving").
+  MiniLM, which is already loaded, could match descriptions.
 - **OPEN — setting it up still needs Python once**: `ordinary_native.py --qualify` makes
   the word list from WordNet and puts the trained readers in place.
 - **PARTIAL — names, tastes, greetings and "who are you?" in Codex and the APIs.** Built
