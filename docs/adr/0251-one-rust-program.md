@@ -37,3 +37,22 @@ They are opened once, after the code is frozen.
 
 The gate loses nothing and gains nothing wrong. The public benchmarks gain no wrong answers.
 On the same requests the Rust server and the Python server send the same replies.
+
+## The first reading
+
+On the frozen code `35d7b86`:
+
+| | Needed | Got | |
+|---|---|---|---|
+| Everyday maths, 60 | 36 right, at most 1 wrong | **51, 1 wrong** | passed |
+| Library, 32 held subjects asked | 20 right, at most 2 wrong | **9, none wrong** | **missed** |
+| The other 20 | none answered wrongly by the new skills | none | passed |
+
+The wrong one: "shirt is 40 and tax is 8%. total?" went to the list reader, which said 40.
+
+The library knew most subjects and did not hear the request: "ohms law formula pls", "wat is
+bayes theorem", "in logic what is modus ponens". **Second try, registered before the code:**
+take away the words that only ask, and what is left must be exactly the name of an entry.
+Two new writers, M and N, each ask 25 library questions and write 10 others. Same limits:
+60% of the held subjects, at most 2 answers about another subject, and no answer to the
+others. If it misses again, the library stays as it is and no third try is made here.
