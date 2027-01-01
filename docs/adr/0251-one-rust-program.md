@@ -1,0 +1,39 @@
+# 0251. One Rust program, and two everyday skills
+
+January 1, 2027. Registered before the code.
+
+## Why
+
+The reasoning is Rust. The terminal prompt and the web server around it are 4,200 lines of
+Python, and `chat.py` still hands some messages to older Python skills. Two people-facing
+questions follow: what do I run to get everything, and why is it Python? The answer should
+be one program.
+
+## What
+
+1. **`corollary`**, one program with no packages. `corollary` chats in the terminal.
+   `corollary serve` answers both OpenAI-style APIs. Both use the one session.
+2. **Names, tastes and greetings are on.** The user decided this after
+   [0250](0250-a-second-try-at-names-and-proofs.md), knowing it missed its limit.
+   `COROLLARY_NAMES=off` turns them off.
+3. **The library.** "What is density?", "how are speed and density related?". It answers from
+   the authored entries in `data/`, with the entry's name. Until now only Python chat could.
+4. **Everyday maths.** Percentages, powers, roots, fractions, averages, primes, factors,
+   units and one-step equations, each worked out exactly.
+
+`serve_chat.py` stays for `corollary/kernel` and the two other older models, which published
+results depend on.
+
+## Installed only if
+
+Two new writers, K and L, each write 30 maths questions, 20 library questions and 10 others.
+They are opened once, after the code is frozen.
+
+| | Right | Wrong |
+|---|---|---|
+| Everyday maths, 60 | at least 36 | at most 1 |
+| Library, 40, of those the library holds | at least 60% | at most 2 entries for another subject |
+| The other 20 | not scored | none answered wrongly by the new skills |
+
+The gate loses nothing and gains nothing wrong. The public benchmarks gain no wrong answers.
+On the same requests the Rust server and the Python server send the same replies.
