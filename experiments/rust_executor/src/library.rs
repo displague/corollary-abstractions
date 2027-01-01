@@ -7,7 +7,8 @@ use std::{collections::BTreeSet, sync::LazyLock};
 struct Entry {
     subject: &'static str,
     id: &'static str,
-    title: &'static str,
+    /// Without what is in brackets.
+    title: String,
     meaning: &'static str,
     formula: &'static str,
     conditions: &'static str,
@@ -23,16 +24,31 @@ static ENTRIES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
             let f: Vec<_> = l.split('\t').collect();
             let [subject, id, title, meaning, formula, conditions, symbols] = f[..] else { return None };
             let symbols = symbols.split("||").filter_map(|s| s.split_once('|')).collect();
-            let name = title.split(" (").next().unwrap_or(title);
-            Some(Entry { subject, id, title, meaning, formula, conditions, symbols, key: key(name) })
+            let title = plain(title);
+            Some(Entry { subject, id, key: key(&title), title, meaning, formula, conditions, symbols })
         })
         .collect()
 });
+
+fn plain(title: &str) -> String {
+    let mut deep = 0;
+    let kept: String = title
+        .chars()
+        .filter(|&c| {
+            deep += i32::from(c == '(');
+            let keep = deep == 0;
+            deep -= i32::from(c == ')');
+            keep
+        })
+        .collect();
+    kept.split_whitespace().collect::<Vec<_>>().join(" ")
+}
 
 /// Other names people use. The second is a title, without what is in brackets.
 const NAMES: &[(&str, &str)] = &[
     ("bayes", "Bayes Rule"),
     ("e mc2", "Mass-Energy Equivalence"),
+    ("e mc 2", "Mass-Energy Equivalence"),
     ("e mc", "Mass-Energy Equivalence"),
     ("mass energy", "Mass-Energy Equivalence"),
     ("einstein", "Mass-Energy Equivalence"),
@@ -137,7 +153,7 @@ const NAMES: &[(&str, &str)] = &[
 ];
 
 /// Words that say what sort of thing it is, not which.
-const SORT: &[&str] = &["formula", "equation", "law", "rule", "theorem", "the", "of", "a", "an", "for", "s", "definition", "identity", "principle", "concept", "statement", "in", "to", "on", "with", "from", "physics", "chemistry", "maths", "math", "mathematics", "statistics", "economics", "geometry", "probability", "logic", "called", "exactly", "famous", "stuff", "thing", "using", "find", "calculate", "value", "idea", "term", "meaning", "is", "and"];
+const SORT: &[&str] = &["formula", "equation", "law", "rule", "theorem", "the", "of", "a", "an", "for", "s", "definition", "identity", "principle", "concept", "statement", "in", "to", "on", "with", "from", "physics", "chemistry", "maths", "math", "mathematics", "statistics", "economics", "called", "exactly", "famous", "stuff", "thing", "using", "find", "calculate", "value", "idea", "term", "meaning", "is", "and"];
 
 fn stem(w: &str) -> String {
     let w = w.trim_end_matches("'s").trim_end_matches('\'').replace('ö', "o");
@@ -210,8 +226,8 @@ pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
     Some(match found[..] {
         [one] => (true, one.say()),
         _ => {
-            let names: Vec<_> = found.iter().map(|e| e.title.split(" (").next().unwrap_or(e.title)).collect();
-            (false, format!("I hold more than one entry on that: {}. Which one?", names.join("; ")))
+            let names: Vec<_> = found.iter().map(|e| e.title.as_str()).collect();
+            (false, format!("I have more than one entry on that: {}. Which one?", names.join("; ")))
         }
     })
 }
@@ -221,7 +237,14 @@ fn find(topic: &str) -> Option<Vec<&'static Entry>> {
     if want.is_empty() {
         return None;
     }
-    let titled = |t: &str| ENTRIES.iter().filter(|e| e.title.split(" (").next() == Some(t)).collect::<Vec<_>>();
+    // Words that name a part of many things. Alone they name nothing here.
+    const WEAK: &[&str] = &["total", "simple", "average", "power", "second", "first", "sum", "product", "state", "general", "rate", "one", "degree", "step", "complete", "limit", "number", "edge", "part", "double", "square", "equal", "natural", "expected", "return", "large", "form", "exchange", "chain", "demand", "money", "population", "price", "region", "sample", "surface", "unit", "weight", "point", "relative", "mutual", "channel", "normal", "free", "interest", "consumption", "production", "function", "integrated", "point", "update", "growth", "decay"];
+    let weak = want.iter().all(|w| WEAK.contains(&w.as_str()));
+    // "The product rule" is one. "The product" is somebody's own.
+    if weak && !topic.split(' ').any(|w| matches!(w, "rule" | "law" | "theorem" | "formula" | "equation")) {
+        return None;
+    }
+    let titled = |t: &str| ENTRIES.iter().filter(|e| e.title == t).collect::<Vec<_>>();
     if let Some((_, title)) = NAMES.iter().find(|(n, _)| key(n) == want) {
         return Some(titled(title)).filter(|v| !v.is_empty());
     }
@@ -232,7 +255,7 @@ fn find(topic: &str) -> Option<Vec<&'static Entry>> {
     // "Entropy" is part of some names. One word more than that is too little.
     let part: Vec<_> = ENTRIES
         .iter()
-        .filter(|e| !WHOLE.contains(&e.subject) && want.is_subset(&e.key) && (e.key.len() <= want.len() + 1 || want.len() > 1 && e.key.len() <= want.len() + 2))
+        .filter(|e| !weak && !WHOLE.contains(&e.subject) && want.is_subset(&e.key) && (e.key.len() <= want.len() + 1 || want.len() > 1 && e.key.len() <= want.len() + 2))
         .collect();
     (!part.is_empty() && part.len() <= 6).then(|| one_each(part))
 }
@@ -241,7 +264,7 @@ fn find(topic: &str) -> Option<Vec<&'static Entry>> {
 fn one_each(v: Vec<&'static Entry>) -> Vec<&'static Entry> {
     let mut out: Vec<&Entry> = vec![];
     for e in v {
-        if !out.iter().any(|o| o.title.split(" (").next() == e.title.split(" (").next()) {
+        if !out.iter().any(|o| o.title == e.title) {
             out.push(e);
         }
     }
@@ -250,8 +273,7 @@ fn one_each(v: Vec<&'static Entry>) -> Vec<&'static Entry> {
 
 impl Entry {
     fn say(&self) -> String {
-        let name = self.title.split(" (").next().unwrap_or(self.title);
-        let mut out = format!("{name}: {}.", self.meaning.trim_end_matches('.'));
+        let mut out = format!("{}: {}.", self.title, self.meaning.trim_end_matches('.'));
         if !self.formula.is_empty() {
             out.push_str(&format!(" As a formula: {}", self.formula));
             let parts: Vec<String> = self
@@ -295,7 +317,7 @@ mod tests {
     #[test]
     fn other_names_stand_for_entries_that_exist() {
         for (name, title) in NAMES {
-            assert!(ENTRIES.iter().any(|e| e.title.split(" (").next() == Some(title)), "{name}: {title}");
+            assert!(ENTRIES.iter().any(|e| e.title == *title), "{name}: {title}");
         }
         assert!(ENTRIES.len() > 200);
     }

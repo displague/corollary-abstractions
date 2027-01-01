@@ -51,7 +51,7 @@ defeat it first.
 3. **"Times 30" and Lean proofs: DONE.** New writers' claims: 70 of 100 settled, none
    wrong. Carried results: 40 of 44 ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
    Moved ahead of §1 by request. Next: square roots, |x|, primes and 2^n.
-   **Names, tastes and greetings: built, switched off.** 38 of 76, none wrong, where 46
+   **Names, tastes and greetings: on by request** (0251). 38 of 76, none wrong, where 46
    were needed. Do not add more phrases.
 4. Who said it, taught names, finding an earlier statement. 26 files.
 5. The chat shell and references. Eight files, last.

@@ -3640,7 +3640,7 @@ def ordinary_lines() -> list[str]:
         session = ordinary_native.Session()
         works = want in [session.reply(turn)["text"] for turn in turns][-1]
         if what.startswith("names") and not works:
-            what += " (to turn on, set COROLLARY_NAMES=on and start again)"
+            what += " (COROLLARY_NAMES=off is set)"
         lines.append(f"  {'ON ' if works else 'OFF'} {what}")
     proof = ordinary_native.Session().reply("Prove that p or not p")
     lean = (proof["evidence"].get("proof") or {}).get("lean")

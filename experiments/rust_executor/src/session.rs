@@ -878,6 +878,16 @@ impl<'a> Session<'a> {
             lexicon: self.lexicon,
             all: self.compare,
         };
+        // "Is 15 odd or even?" asks which. As a claim it is always true.
+        if crate::maths::which(raw) && let Some(a) = crate::maths::hear(raw, None, self.lexicon) {
+            self.skills.carry.set(a.value, &a.text);
+            self.skills.after(&heard, Reply::defer(), false);
+            self.interrupt_for_calculation();
+            // "x is 5" and "plus 1" come after a result, not after a count. The
+            // readers of lists have to hear that, too.
+            self.observations = None;
+            return Ok(self.finish(Reply { carried: Some(a.text.clone()), ..Reply::new(Kind::Answer, a.text) }));
+        }
         // An explicit calculation is self-contained, and a hypothetical change
         // to a formula says nothing about the reports. Do not submit either to
         // the language readers as a new claim or an answer to a dispute.
@@ -895,7 +905,11 @@ impl<'a> Session<'a> {
         }
         if let Some(a) = crate::maths::hear(raw, self.skills.carry.last(), self.lexicon) {
             self.skills.carry.set(a.value, &a.text);
+            self.skills.after(&heard, Reply::defer(), false);
             self.interrupt_for_calculation();
+            // "x is 5" and "plus 1" come after a result, not after a count. The
+            // readers of lists have to hear that, too.
+            self.observations = None;
             return Ok(self.finish(Reply { carried: Some(a.text.clone()), ..Reply::new(Kind::Answer, a.text) }));
         }
         if let Some(reply) = self.skills.resume(&heard) {

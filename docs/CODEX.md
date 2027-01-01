@@ -1,15 +1,38 @@
-# Talk to it from Codex CLI
+# Run it, and talk to it from Codex CLI
 
-Codex can use this project's local server as its model. Tried with Codex CLI
-0.171.0 and 0.180.0 on Windows. It needs the Rust session built and qualified:
-see [Reproduce](RELEASE-v0.31.0.md#reproduce).
-
-**1. Start the server** and leave it running. Wait for the line that names the
-address.
+One Rust program does both. Everything is on by default. From the project folder:
 
 ```powershell
-python scripts/serve_chat.py
+.\corollary
 ```
+
+chats in the terminal, and
+
+```powershell
+.\corollary serve
+```
+
+answers OpenAI-style programs on this computer, Codex among them. It lists what works,
+then says "Ready". Both give the same answers.
+
+**The first time**, or after the code changes, build it and put the word list and
+trained readers in place. This is the one step that needs Python:
+
+```powershell
+cargo build --release --manifest-path experiments/rust_executor/Cargo.toml
+```
+
+```powershell
+python scripts/ordinary_native.py --qualify
+```
+
+The [release](RELEASE-v0.31.0.md#reproduce) says where the trained files come from.
+
+## Codex
+
+Tried with Codex CLI 0.171.0 and 0.180.0 on Windows.
+
+**1. Start the server** with `.\corollary serve` and leave it running.
 
 **2. In another terminal**, start Codex in any folder.
 
@@ -32,6 +55,10 @@ I wash 14 windows an hour. How many in 3 hours?
 (12-5)*3
 times 30
 divide it by 6
+what's 15% off $80?
+how many km is 5 miles?
+3x + 4 = 19
+What is density?
 Prove that the sum of two odd numbers is even
 Is it true that (a+b)^2 = a^2 + b^2?
 ```
@@ -39,24 +66,25 @@ Is it true that (a+b)^2 = a^2 + b^2?
 ## What to expect
 
 - **It is not a coding agent.** It answers amounts, rates, scaling, lists,
-  short word problems and claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
+  short word problems, everyday maths, what a formula or law in its library says, and
+  claims in school algebra and logic. It does not read files, run commands or use Codex's tools,
   and it says when it cannot read something.
-- **Twelve messages, 600 characters each.** After that, type `/new`. Typing `reset`
-  works in `python chat.py`, not in Codex.
+- **Twelve messages, 600 characters each.** After that, type `/new`. In `.\corollary` both
+  `/new` and `reset` work.
 - **It says what it could not read.** Ask for an amount after a message it did not
   follow, and it gives the amount and quotes that message.
-- **Names, tastes and greetings are off until you turn them on.** Set
-  `COROLLARY_NAMES=on` before you start the server. New writers' chats were read right
-  half the time, and never wrongly ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
+- **Names, tastes and greetings are on.** `COROLLARY_NAMES=off` turns them off. New
+  writers' chats were read right half the time, and never wrongly ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
   What you say is kept for one chat. "Forget that" takes the last thing back.
-- **Lean checks proofs**, if Lean 4.33.0 is installed through `elan`, or if
+- **Lean checks proofs**, if Lean 4.37.1 is installed through `elan`, or if
   `COROLLARY_LEAN` names its program. The reply always says how it read your claim.
   Without Lean it can still show that a claim is false. Square roots, |x|, primes and
   powers such as 2^n are not read yet.
-- **The server lists what works when it starts.** Look at the lines under
-  `corollary/ordinary`. The OFF lines further down belong to the older
-  `corollary/kernel` model, which runs without WordNet, Lean and Torch so that it
-  answers the same everywhere.
+- **The server lists what works when it starts.** Each line was just tried.
+- **The older Python programs are still here.** `scripts/serve_chat.py` also serves
+  `corollary/kernel`, `corollary/conversation` and `corollary/protocol`, which published
+  results depend on. `chat.py` has a few older skills that Rust does not: teaching it a
+  term, who said what, and comparing formulas.
 - Codex sends its own instructions, your `AGENTS.md` and a description of your
   machine with every message. The server sets those aside. Nothing leaves your
   computer through this server.
@@ -67,7 +95,7 @@ Is it true that (a+b)^2 = a^2 + b^2?
 
 | You see | Do this |
 |---|---|
-| `corollary/ordinary` is not found or unavailable | Build and qualify the session, then restart the server. |
+| "The word list and trained readers are not in place yet" | Build and qualify as above, then start again. |
 | Connection refused | The server is not running, or uses another port. `--port` changes it. |
 | "at most 600 characters" | Send a shorter message. |
 

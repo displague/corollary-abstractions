@@ -9,8 +9,11 @@ or commit history. Each item names the evidence that motivated it.
   ([0247](adr/0247-keep-what-was-said.md)).
 - **OPEN — a correction is not heard.** "I planted 18", "Sorry, I miscounted, it was
   16", then "How many?" gives 18. Seen from three of six writers.
+- **SHIPPED — one Rust program to chat and serve** ([0251](adr/0251-one-rust-program.md)).
+- **OPEN — setting it up still needs Python once**: `ordinary_native.py --qualify` makes
+  the word list from WordNet and puts the trained readers in place.
 - **PARTIAL — names, tastes, greetings and "who are you?" in Codex and the APIs.** Built
-  in Rust, off unless `COROLLARY_NAMES=on`. New writers' chats: 38 of 76 right, none
+  in Rust, on since 0251. New writers' chats: 38 of 76 right, none
   wrong ([0250](adr/0250-a-second-try-at-names-and-proofs.md)). Longer phrase lists did
   not carry over to new writers, nor did picking a message by meaning.
 - **SHIPPED — "times 30" and "divide it by 6" after a calculation** (0250).

@@ -32,6 +32,8 @@ STORIES = ("story_blind",)
 AMOUNT = re.compile(r"(?:that.s|comes to|gives) (\d+)", re.I)
 STATED = re.compile(r"(?:that.s|comes to|gives|takes) (?:about )?(?:day )?(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)", re.I)
 
+ENDS = re.compile(r"(?:is|=) (\d+(?:\.\d+)?)\.$")
+
 
 def score(exe):
     asked = []
@@ -71,7 +73,7 @@ def score(exe):
                     verdict = "right" if same else "wrong"
             elif key.startswith(("rates_", *STORIES)):
                 if reply["kind"] == "answer":
-                    found = STATED.search(reply["text"])
+                    found = STATED.search(reply["text"]) or ENDS.search(reply["text"])
                     same = found and want != "ASK" and sum(map(Fraction, found[1].split())) == Fraction(want)
                     verdict = "right" if same else "wrong"
             elif reply["kind"] == "answer":

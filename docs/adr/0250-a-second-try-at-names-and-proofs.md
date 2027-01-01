@@ -1,5 +1,7 @@
 # 0250. A second try at names and proofs
 
+> Names were switched on by the user on January 1, 2027. See [0251](0251-one-rust-program.md).
+
 December 31, 2026. Registered before writers I and J were read.
 
 ## What the first try found

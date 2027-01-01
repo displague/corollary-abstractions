@@ -111,6 +111,11 @@ pub(crate) fn hear(raw: &str, last: Option<Ratio>, lex: &Predicates) -> Option<A
     m.equation(&all)
 }
 
+pub(crate) fn which(raw: &str) -> bool {
+    let raw = raw.to_lowercase();
+    ["odd or even", "even or odd", "prime or composite", "odd or an even", "even or an odd"].iter().any(|w| raw.contains(w))
+}
+
 fn comma() -> Word {
     word(",")
 }
@@ -398,7 +403,7 @@ impl Maths<'_> {
                 said(format!("{}, {n} is prime.", if asked_prime { "Yes" } else { "No" }), None)
             };
         }
-        if let Some(f) = any(&["* ?an even ?number ?or ?odd", "* ?an odd ?number ?or ?even"], w) {
+        if let Some(f) = any(&["* ?an odd or ?an even ?number", "* ?an even or ?an odd ?number", "* ?an even ?number ?or ?odd", "* ?an odd ?number ?or ?even"], w) {
             let (n, even) = (int(f[0])?, w.iter().position(|w| w.key == "even"));
             let odd = w.iter().position(|w| w.key == "odd");
             let is = if n % 2 == 0 { "even" } else { "odd" };
@@ -505,8 +510,8 @@ impl Maths<'_> {
             let (a, b) = sides(v[0], v[1]);
             return said(match d {
                 0 => format!("They are equal: {a} = {b}."),
-                d if (d > 0) == more => format!("{} is {}: {a} {} {b}.", v[0].short(), if more { "bigger" } else { "smaller" }, if d > 0 { ">" } else { "<" }),
-                d => format!("{} is {}: {a} {} {b}.", v[1].short(), if more { "bigger" } else { "smaller" }, if d > 0 { ">" } else { "<" }),
+                d if (d > 0) == more => format!("{} is {}: {a} {} {b}.", a, if more { "bigger" } else { "smaller" }, if d > 0 { ">" } else { "<" }),
+                d => format!("{} is {}: {a} {} {b}.", b, if more { "bigger" } else { "smaller" }, if d > 0 { ">" } else { "<" }),
             }, None);
         }
         None
@@ -540,6 +545,9 @@ impl Maths<'_> {
 
     /// "4, 8 and 12"
     fn many(&self, w: &[Word]) -> Option<Vec<Ratio>> {
+        // "My test scores 80, 90 and 100"
+        let from = w.iter().position(|w| Ratio::parse(&w.key).is_some()).unwrap_or(0);
+        let w = if from <= 4 && w[..from].iter().all(|w| matches!(w.key.as_str(), "my" | "our" | "a" | "-" | ":" | "," | "are" | "of") || self.thing(&w.key)) { &w[from..] } else { w };
         let w = bare(w, &["these", "this", "the", "numbers", "set", "following", "between", "of", "list"], &["numbers", "together", "all"]);
         let mut out: Vec<Ratio> = vec![];
         for p in w.split(|w| matches!(w.key.as_str(), "," | "and" | "or" | "&" | "vs" | "versus")).filter(|p| !p.is_empty()) {
@@ -619,7 +627,7 @@ impl Maths<'_> {
     }
 
     fn quantity(&self, w: &[Word]) -> Option<(Ratio, char, String)> {
-        let w = bare(w, &["about", "the", "of", "there"], &["is", "that", "make", "there", "are"]);
+        let w = bare(w, &["about", "the", "of", "there", "i", "am"], &["is", "that", "make", "there", "are"]);
         let (mut total, mut kind, mut text, mut from) = (None::<Ratio>, ' ', String::new(), 0);
         let mut i = from;
         while i < w.len() {
@@ -642,11 +650,55 @@ impl Maths<'_> {
             i += len;
             from = i;
         }
+        // "6 foot 2"
+        if let ([last], 'l', true) = (&w[from..], kind, text.ends_with(" feet") || text.ends_with(" foot"))
+            && let Some(n) = Ratio::parse(&last.key).filter(|n| n.parts().0 < 12)
+        {
+            return Some((total?.add(n.mul(Ratio::new(254, 10000)?)?)?, kind, format!("{text} {} inches", n.short())));
+        }
         (from == w.len()).then_some((total?, kind, text))
     }
 
     fn plain(&self, w: &[Word]) -> Option<Answer> {
+        let pair = |p: &[&str], sign: char, turned: bool| -> Option<Option<Answer>> {
+            let f = any(p, w)?;
+            // "1000 divided by 8 minus 25" is more than one step.
+            if f.iter().any(|f| f.iter().any(|w| matches!(w.key.as_str(), "plus" | "minus" | "+" | "-" | "−" | "times" | "x" | "*" | "×" | "divided" | "÷" | "over" | "multiplied" | "^"))) {
+                return None;
+            }
+            let (Some(a), Some(b)) = (self.n(f[0]), self.n(f[1])) else { return None };
+            let (a, b) = if turned { (b, a) } else { (a, b) };
+            let r = match sign {
+                '/' if b == Ratio::whole(0) => return Some(said("Nothing can be divided by 0.", None)),
+                '/' => a.div(b),
+                '*' => a.mul(b),
+                '+' => a.add(b),
+                // A difference is a distance.
+                _ => a.add(b.neg()).map(|d| if d.parts().0 < 0 { d.neg() } else { d }),
+            };
+            let (a, b) = if sign == '-' && a.add(b.neg()).is_some_and(|d| d.parts().0 < 0) { (b, a) } else { (a, b) };
+            let sign = match sign { '/' => '÷', '*' => '×', s => s };
+            Some(r.and_then(|r| said(format!("{} {sign} {} = {}.", a.short(), b.short(), show(r)), Some(r))))
+        };
+        const GET: &str = "?do ?you ?we ?i ?get ?when|if ?you ?we ?i";
+        for (p, sign) in [
+            (&["GET divide|split|share * by|between|among|amongst|into ?groups ?of *", "* divided|split|shared|/|over ?equally ?evenly by|between|among|amongst|into *"][..], '/'),
+            (&["GET multiply * by|and|with *", "product of * and *"], '*'),
+            (&["GET add * to|and *"], '+'),
+            (&["difference between * and *"], '-'),
+        ] {
+            let p: Vec<String> = p.iter().map(|p| p.replace("GET", GET)).collect();
+            if let Some(a) = pair(&p.iter().map(String::as_str).collect::<Vec<_>>(), sign, false) {
+                return a;
+            }
+        }
+        if let Some(a) = pair(&["subtract * from *"], '-', true) {
+            return a;
+        }
         let t = self.tokens(w, false)?;
+        if let [T::Root(2), T::Op('-'), T::N(_)] = t[..] {
+            return said("No real number has a negative square.", None);
+        }
         if let ([T::N(r)], true) = (&t[..], w.iter().any(|w| w.key == "factorial")) {
             return said(format!("That's {}.", r.text()), Some(*r));
         }
@@ -655,13 +707,23 @@ impl Maths<'_> {
             return None;
         }
         match self.value(&t)? {
-            Found::Exact(r) => said(format!("{} = {}.", spelled(&t), show(r)), Some(r)),
+            Found::Exact(r) => {
+                let (n, d) = r.parts();
+                // Fractions in, a fraction out.
+                let also = if d > 1 && t.contains(&T::Op('/')) && !r.text().contains('/') { format!(", or {n}/{d}") } else { String::new() };
+                said(format!("{} = {}{also}.", spelled(&t), show(r)), Some(r))
+            }
             Found::Near(x) => said(format!("{} is about {}.", spelled(&t), near(x)), None),
         }
     }
 
     /// Numbers, signs and nothing else. `x` is a letter only in an equation.
     fn tokens(&self, w: &[Word], equation: bool) -> Option<Vec<T>> {
+        // "3/4 divided by 1/2 ..." : which comes first is not plain.
+        let typed = |k: &[&str]| w.iter().any(|w| k.contains(&w.key.as_str()));
+        if typed(&["/"]) && typed(&["divided", "÷", "over"]) {
+            return None;
+        }
         let mut out: Vec<T> = vec![];
         let mut i = 0;
         let key = |i: usize| w.get(i).map_or("", |w| w.key.as_str());
@@ -695,7 +757,7 @@ impl Maths<'_> {
                     let n = key(j);
                     if !(i..j).any(|k| key(k) == "power") {
                         let n = n.trim_end_matches(|c: char| c.is_ascii_alphabetic());
-                        let n = n.parse().ok().or_else(|| part(key(j)).filter(|n| *n > 3))?;
+                        let n = n.parse().ok().or_else(|| part(key(j)).filter(|n| *n > 3 || key(j + 1) == "power"))?;
                         out.extend([op('^'), T::N(Ratio::whole(n))]);
                         i = j + 1 + usize::from(key(j + 1) == "power");
                         continue;
@@ -799,7 +861,7 @@ impl Maths<'_> {
         if matches!(k, "that" | "it" | "this") {
             return self.last;
         }
-        scale(k).map(Ratio::whole).or_else(|| Ratio::parse(k).filter(|_| k.starts_with(|c: char| c.is_ascii_digit()))).or_else(|| small(k).or_else(|| tens(k)).map(Ratio::whole)).or_else(|| (k == "dozen").then(|| Ratio::whole(12))).or_else(|| {
+        scale(k).map(Ratio::whole).or_else(|| Ratio::parse(k).filter(|_| k.starts_with(|c: char| c.is_ascii_digit()))).or_else(|| small(k).or_else(|| tens(k)).map(Ratio::whole)).or_else(|| {
             let n = self.lex.numbers.lookup(k)?;
             Some(Ratio::whole(n.0.into()))
         })
@@ -919,6 +981,7 @@ impl Maths<'_> {
 
 fn scale(k: &str) -> Option<i128> {
     Some(match k {
+        "dozen" | "dozens" => 12,
         "hundred" => 100,
         "thousand" | "k" => 1000,
         "million" => 1_000_000,
@@ -1054,8 +1117,7 @@ fn spelled(t: &[T]) -> String {
 
 fn sides(a: Ratio, b: Ratio) -> (String, String) {
     let f = |r: Ratio| r.parts().0 as f64 / r.parts().1 as f64;
-    let show = |r: Ratio| if r.parts().1 > 1 { format!("{} ({})", r.short(), near(f(r))) } else { r.text() };
-    let both = |r: Ratio| if r.short().contains('/') { show(r) } else { r.short() };
+    let both = |r: Ratio| if r.parts().1 > 1 { format!("{}/{} ({})", r.parts().0, r.parts().1, near(f(r))) } else { r.text() };
     (both(a), both(b))
 }
 
@@ -1117,6 +1179,9 @@ const UNITS: &[(&str, char, i128, i128)] = &[
     ("US fluid ounces|fluid ounce|fluid ounces|fl oz", 'v', 295_735_295_625, 10_000_000_000),
     ("tablespoons|tablespoon|tbsp", 'v', 1_478_676_478_125, 100_000_000_000),
     ("teaspoons|teaspoon|tsp", 'v', 492_892_159_375, 100_000_000_000),
+    ("months|month", 'y', 1, 1),
+    ("years|year|yrs|yr", 'y', 12, 1),
+    ("decades|decade", 'y', 120, 1),
     ("seconds|second|secs|sec|s", 't', 1, 1),
     ("minutes|minute|mins|min", 't', 60, 1),
     ("hours|hour|hrs|hr|h", 't', 3600, 1),

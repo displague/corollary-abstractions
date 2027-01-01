@@ -195,6 +195,7 @@ def _receipt():
         Path(__file__), ROOT / "chat.py", ROOT / "experiments" / "dialogue.py",
         CRATE / "Cargo.toml",
         CRATE / "Cargo.lock",
+        CRATE / "build.rs",
         ROOT / "experiments" / "participant_lexicon.py",
         ROOT / "experiments" / "unit_edge_weights.txt",
         ROOT / "data_sources" / "manifest.json",

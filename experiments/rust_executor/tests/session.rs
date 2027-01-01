@@ -457,7 +457,8 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
     let mut client = Client::new(&resources, &predicates);
     let mut direct = Session::new(&resources, &predicates);
     for (text, prompt, status) in [
-        ("Hello.", Prompt::Legacy, "refused"),
+        ("Blue ideas sleep.", Prompt::Legacy, "refused"),
+        ("Hello.", Prompt::Native, "waiting"),
         (RATE, Prompt::Native, "waiting"),
         ("What else?", Prompt::Native, "refused"),
         (AMOUNTS, Prompt::Native, "waiting"),
@@ -4558,4 +4559,46 @@ fn claims_are_proved_refuted_or_left_open() {
     });
     let right: usize = all.iter().map(|a| a.0).sum();
     assert!(right >= if all[0].1 { 430 } else { 150 }, "{right}");
+}
+
+/// Everyday maths and the library (ADR 0251), through the client that chat and
+/// both APIs use.
+#[test]
+#[ignore = "needs the qualified word list"]
+fn everyday_maths_and_the_library_answer() {
+    let (resources, predicates) = resources();
+    let say = |turns: &[&str]| {
+        let mut c = corollary_executor::v1::adapters::Client::new(&resources, &predicates);
+        turns.iter().map(|t| c.turn(t).unwrap().reply().text.clone()).last().unwrap()
+    };
+    for (turns, want) in [
+        (&["what's 20% of 50?", "add 5", "times 3"][..], "= 45."),
+        (&["A laptop costs $800 and is discounted 15%. What's the new price?"], "is 680."),
+        (&["If a $40 shirt is 25% off, how much is it?"], "is 30."),
+        (&["my bill is $60 and i want to leave a 20% tip. how much is the tip?"], "is 12."),
+        (&["I got 45 out of 60 on a test, what percent is that?"], "is 75%."),
+        (&["what is 10 more than 3 squared?"], "= 19."),
+        (&["12 is 20% of what number?"], "60"),
+        (&["4x - 3 = 2x + 9 solve for x"], "x = 6."),
+        (&["x^2 - 5x + 6 = 0"], "x = 2 or x = 3."),
+        (&["Tom is 5 feet 3 inches tall. how tall is he in inches?"], "= 63 inches."),
+        (&["100 f in c"], "about 37.778 °C."),
+        (&["is 91 prime?"], "7 × 13"),
+        (&["which is bigger, 0.7 or 2/3"], "(0.7) is bigger"),
+        (&["what's the square root of 50"], "about 7.071"),
+        (&["what is 12 squared", "and the square root of that?"], "= 12."),
+        (&["How do you find the area of a triangle?"], "Triangle Area Formula"),
+        (&["How are force and mass related?"], "directly proportional"),
+        (&["what is entropy?"], "Which one?"),
+        (&["is 15 odd or even"], "15 is odd."),
+        (&["divide 3/4 by 1/2"], "= 1.5."),
+        (&["what's 1000 divided by 8 minus 25"], "= 100."),
+        (&["6 foot 2 in inches"], "= 74 inches."),
+    ] {
+        let said = say(turns);
+        assert!(said.contains(want), "{turns:?}: {said}");
+    }
+    // A chat's own amounts are not a subject to look up.
+    let said = say(&["I ran 6 miles in 2 hours.", "What is the average speed?"]);
+    assert!(!said.contains("Average Speed:"), "{said}");
 }
