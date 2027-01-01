@@ -30,7 +30,7 @@ right and 14 beside the point. It has not met new questions. [Record](adr/0253-k
 ```text
 Who wrote Pride and Prejudice?           -> ... a book by Jane Austen. (Simple English Wikipedia, ...)
 When was it published?                   -> 1813
-How many bones are in the human body?    -> wrong: it quotes the skull's 28
+How many bones are in an adult human body? -> wrong: it quotes the skull's 28
 ```
 
 ## What changed
