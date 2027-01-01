@@ -3,3 +3,5 @@
 counting	counting-reader	counting-reader-v1.bin	23109777	126e5a22880d819f	b4e2de7a6d32b14099727edcd8fbbf5c9e7b73dbd18704bae9a907c390ce9123	I have three pears, a piano and two apples. How many fruits do I have?	5
 stories	story-reader	story-reader-v1.bin	69907545	27b8f966be0df16a	f77b68bc349f9ee46dcb35de0a1aef61c3f703d613b3f8510f608c2349636738	I have 3 boxes with 12 eggs each. How many eggs do I have?	36
 second	story-reader	story-second-v1.bin	110356923	d2e1997e7ba5ce1c	f5fb198b47978bead05a983402d2c603bb21684d72f6f0d263a450681223d553	Ms. Okafor has 26 pupils, and every one got 3 pencils from her. How many pencils did she give out?	78
+answers	answer-reader	answer-reader-v1.bin	23005243	c06cc7c7164aab7c	131b5d423ac15a7c78c9b8860192761e986a9ee73ef6ae798ea9bdb213c3662e	When was Pride and Prejudice published?	1813
+answers-second	answer-reader	answer-second-v1.bin	109765123	6f793876241db2d4	184c67a50fe0456bbbe04121cecd8ead8bbed1c0be27886fbe8db292cd8adfc8	When was Pride and Prejudice published?	1813
