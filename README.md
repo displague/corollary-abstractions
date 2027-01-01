@@ -8,7 +8,7 @@ are available, open the [capability inventory](docs/CAPABILITIES.md).
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
-**New in [v0.32](docs/RELEASE-v0.32.0.md).** One Rust program. It looks things up in Simple
+**New in [v0.32](docs/RELEASE-v0.32.0.md), repaired in [v0.32.1](docs/RELEASE-v0.32.1.md).** One Rust program. It looks things up in Simple
 English Wikipedia and names the article, does everyday maths, and says which equations of
 other subjects have the same form. Try “What is Ohm's law?”, then “What equations are the
 same as this?”. Of 80 new questions about the world it got 36 right and quoted something

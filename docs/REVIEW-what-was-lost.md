@@ -15,7 +15,8 @@ the Rust session. What follows marked "checked" was tried a second time by anoth
 | **All** | **35** | **30** | **42** | **14** | **5** | **2** |
 
 One row of the last line is both Python and data, and is counted as data. No trained weights are lost:
-the five are attached to v0.4.0, v0.5.0 and v0.6.0. v0.30's research models were never published.
+the fifteen files behind those five are attached to v0.4.0, v0.5.0 and v0.6.0, and by checksum
+no copy is here. The other 1,841 are in the main checkout. v0.30's research models were never published.
 
 `python chat.py` no longer prints the older program's follow-up answers, so "only in Python" mostly
 means: in a script nobody would find. `docs/CAPABILITIES.md` said otherwise for scaling edits and
