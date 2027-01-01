@@ -252,7 +252,7 @@ pub(crate) fn wants_proof(raw: &str) -> bool {
 
 /// Every way to read the claim. They must agree before anything is said.
 pub(super) fn claims(raw: &str) -> Vec<Problem> {
-    for (text, asked) in wordings(raw) {
+    for (text, asked) in wordings(&twice(raw)) {
         let mut out: Vec<Problem> = vec![];
         for way in 0..16 {
             if let Some(p) = claim(&text, way, asked)
@@ -266,6 +266,21 @@ pub(super) fn claims(raw: &str) -> Vec<Problem> {
         }
     }
     vec![]
+}
+
+/// "Is 2x+1>=0 the same as x>=-1/2?" joins two statements. "Is 2x the same as x+x?" joins two numbers.
+fn twice(raw: &str) -> String {
+    let low = raw.to_lowercase();
+    for join in [" is the same as ", " the same as ", " is equivalent to ", " equivalent to ", " exactly when ", " just when ", " means the same as "] {
+        if low.len() == raw.len() && let Some(i) = low.find(join) {
+            let (a, b) = (&raw[..i], &raw[i + join.len()..]);
+            if [a, b].iter().all(|t| t.contains(['<', '>', '=', '≤', '≥'])) {
+                let at = ["is it true that ", "check that ", "check ", "is "].iter().find(|s| low.starts_with(**s)).map_or(0, |s| s.len());
+                return format!("({}) iff ({})", &a[at..], b.trim_end_matches(['?', '.', ' ']));
+            }
+        }
+    }
+    raw.to_owned()
 }
 
 /// The message, then without "Check it, please.", then without "I think so."
