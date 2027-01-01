@@ -1,6 +1,6 @@
 # 0254. A reader that checks whether a sentence answers
 
-Status: registered 2027-01-01, before any training.
+Status: **missed by one answer on 2027-01-01, and not installed.** Registered the same day, before any training.
 [Design](../DESIGN-does-it-answer.md) · [Before it](0253-knowledge-of-the-world.md)
 
 ## Counted first: can the search find the answer?
@@ -67,3 +67,28 @@ before the next row is read, which more than halved the time of every trained re
 **Found on the way.** v0.32.0 looked for the article index only beside the program. A folder
 with older trained files in it never looked in the shared place, so knowledge of the world was
 silently off there. Each file is now looked for by itself.
+
+## The one test
+
+Two new writers' sets, opened once at `bbd0cbe`. Two judges marked both programs' replies, in
+mixed order and without knowing which was which.
+
+| | Old search | Readers | Needed |
+|---|---:|---:|---|
+| Right, of 80 | 42 and 41 | 42 and 41 | no fewer: met |
+| Beside the point, of 80 | 12 and 12 | 7 and 7 | half of 12, so 6: **missed** |
+| Unanswerable, answered, of 20 | 0 | 0 | at most 2: met |
+| Time | 0.4 s | 0.6 s | within a second: met |
+
+The gate lost nothing and no benchmark moved. Its one new wrong answer was mended before the
+freeze, and the gate was not run to its end again, since the readers stay out.
+
+**What it taught.** The judge's marks differ on 20 of the 80 questions. The readers are right on 8
+where the old search is not, and the old search is right on 8 where the readers are not: they
+mostly refuse there, as with the strings of a violin. On practice the readers were far ahead, 65
+to 42, so much of that lead was the practice. The false answers left are about something
+narrower: the first woman with *this* prize, the fastest animal in a dive.
+
+**Next, if tried again.** Both searches together, with practice sentences that are true of a
+narrower thing. It needs two new writers, since these sets are now opened. The code and its
+trainer stay on `feature/answer-reader`, and no release uses them.
