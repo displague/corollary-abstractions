@@ -31,7 +31,7 @@
   v0.33 §1 therefore says beforehand what happens on a miss: it is not installed.
 - **People have still not been tested**, but the owner has used it from Codex, and that
   conversation found faults that four sets of written chats had not.
-- **Releases in 5 to 15 minutes:** the full check took 11 min 41 s, the gate and tests 6 more.
+- **Releases in 5 to 15 minutes:** the full check took 12 minutes, the gate and tests 6 more. Missed again.
 
 ## Guards
 
