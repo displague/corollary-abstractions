@@ -57,8 +57,24 @@ static LIBRARY: LazyLock<Library> = LazyLock::new(|| {
             _ => unreachable!("checked export"),
         }
     }
+    names.insert(vec!["velocity"], "speed");
+    // The same law, solved for what it is also asked for. Not every factor: a
+    // speed does not settle a mass.
+    for (id, wanted, formula) in SOLVED {
+        let law = laws.iter().find(|l| l.id == *id).expect("a law of the export");
+        let sign = law.powers[wanted];
+        let powers = law.powers.iter().filter(|(q, _)| *q != wanted).map(|(q, p)| (*q, -p * sign)).chain([(law.output, sign)]).collect();
+        laws.push(Law { output: wanted, powers, formula, id, conditions: law.conditions });
+    }
     Library { laws, names }
 });
+
+const SOLVED: &[(&str, &str, &str)] = &[
+    ("physics.circuits.ohms_law", "current", "I = V/R"),
+    ("physics.mechanics.newton_second_law", "acceleration", "a = F/m"),
+    ("physics.kinematics.average_speed", "distance", "d = v*t"),
+    ("physics.kinematics.average_speed", "time", "t = d/v"),
+];
 
 /// An exact positive ratio in lowest terms.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -650,10 +666,12 @@ fn pairs(clause: Vec<Item>) -> Vec<Vec<Item>> {
 
 impl Scaling {
     pub(crate) fn resolve(turn: usize, raw: &str, lexical: Option<Lexical>) -> Option<Self> {
-        if !raw.contains('?') {
+        // Many leave the mark out: "if mass doubles what happens to density".
+        let ws = words(raw);
+        if !raw.contains('?') && !ws.iter().any(|w| matches!(w.as_str(), "what" | "what's" | "whats" | "how" | "how's")) {
             return None;
         }
-        let Said { changes, fixed, mut idle, vague, .. } = Self::said(&words(raw), lexical, false)?;
+        let Said { changes, fixed, mut idle, vague, .. } = Self::said(&ws, lexical, false)?;
         if changes.is_empty() {
             return None;
         }
@@ -698,7 +716,8 @@ impl Scaling {
     /// stays. "Instead", of something that did not change, starts again.
     pub(crate) fn edited(&self, turn: usize, raw: &str, lexical: Option<Lexical>) -> Option<Self> {
         let all = words(raw);
-        const TURN: &[&str] = &["actually", "instead", "sorry", "wait", "rather", "oops", "hmm", "ok", "okay", "just", "only", "correction", "make", "say", "suppose", "change", "if", "now", "about", "let's", "try"];
+        const TURN: &[&str] = &["actually", "instead", "sorry", "wait", "rather", "oops", "hmm", "ok", "okay", "just", "only", "correction", "make", "say", "suppose", "change", "if", "now", "about", "let's", "try", "meant", "no"];
+        let all = match &all[..] { [a, b, rest @ ..] if a == "scratch" && b == "that" => rest.to_vec(), _ => all };
         let cue = all.iter().any(|w| TURN.contains(&w.as_str()) || w == "?") || all.len() <= 7;
         if !cue {
             return None;
@@ -707,7 +726,7 @@ impl Scaling {
         let plain: Vec<String> = all
             .into_iter()
             .enumerate()
-            .filter(|(i, w)| !(matches!(w.as_str(), "actually" | "instead" | "sorry" | "wait" | "rather" | "oops" | "only" | "correction" | "about") || *i == 0 && w == "no"))
+            .filter(|(i, w)| !(matches!(w.as_str(), "actually" | "instead" | "sorry" | "wait" | "rather" | "oops" | "only" | "correction" | "about" | "meant" | "i") || *i == 0 && w == "no"))
             .map(|(_, w)| w)
             .collect();
         let Said { mut changes, mut fixed, idle, vague, unnamed } = Self::said(&plain, lexical, true)?;
@@ -751,7 +770,7 @@ impl Scaling {
         let [(w, _)] = &said[..] else { return None };
         const ASKS: &[&str] = &[
             "?and ?so ?ok ?but would|does|do|will|is|can|did|could ?that|this|it ?the ?same ?thing|change|changes ?also ?still work|hold|apply|go|true|happen|carry ?over ?the ?same ?way for|to|with *",
-            "?and ?so ?ok ?is ?it ?that the same ?thing ?true ?goes for|with *",
+            "?and ?so ?ok ?is ?it ?that ?the same ?thing ?change ?true ?goes for|with *",
         ];
         const LOOSE: &[&str] = &[
             "?and ?so ?ok ?then what|how about ?for *",
@@ -773,12 +792,22 @@ impl Scaling {
             [most @ .., last] => format!("{} or {last}", most.join(", ")),
         };
         let all: Vec<&str> = self.changes.keys().copied().collect();
-        let found = items(&words(&name), lexical)?;
+        let mut found = items(&words(&name), lexical)?;
+        // "The electric force between two charges" is about the force.
+        if found.contains(&Item::Pair) {
+            let parts: Vec<&str> = ["masses", "charges"].into_iter().filter_map(pair).flatten().collect();
+            found.retain(|i| !matches!(i, Item::Pair) && !matches!(i, Item::Quantity(q) if parts.contains(q)));
+        }
         let quantities: Vec<&str> = found.iter().filter_map(|i| if let Item::Quantity(q) = i { Some(*q) } else { None }).collect();
         if found.iter().any(|i| !matches!(i, Item::Quantity(_) | Item::Break)) {
             return None;
         }
-        let [other] = quantities[..] else {
+        // "Centripetal force" is not "force".
+        let strange = |w: &String| !matches!(w.as_str(), "the" | "a" | "an" | "of" | "between" | "two") && shape(w).is_none() && pair(w).is_none() && !LIBRARY.names.keys().flatten().any(|k| *k == w.trim_end_matches("'s"));
+        let quantities = if words(&name).iter().any(strange) { vec![] } else { quantities };
+        // "Would that work for Ohm's law?"
+        let law = crate::library::only(&name).and_then(|e| LIBRARY.laws.iter().find(|l| l.id == e.id)).map(|l| l.output).filter(|_| sure);
+        let [other] = (if let Some(q) = law.filter(|_| quantities.is_empty()) { vec![q] } else { quantities })[..] else {
             return sure.then(|| Carried::Not(format!("I can't say: I have no formula for {name} that I can scale.")));
         };
         if self.changes.contains_key(other) || other == LIBRARY.laws[self.law].output {
@@ -895,6 +924,7 @@ impl Scaling {
                     LIBRARY
                         .laws
                         .iter()
+                        .filter(|l| !SOLVED.iter().any(|s| s.2 == l.formula))
                         .any(|l| l.output == out && l.powers.contains_key(input))
                 };
                 let result = match (gives(a, b), gives(b, a)) {

@@ -4634,6 +4634,18 @@ fn the_world_is_looked_up_and_dates_are_worked_out() {
         &[("What day is it?", "Today is"), ("yesterday?", "Yesterday was"), ("next week?", "A week from today")],
         &[("What's new?", "no news yet"), ("quit", "Goodbye")],
         &[("What's 587*3?", "1761"), ("divided by 6?", "293.5"), ("and if we square that?", "86142.25"), ("if we take the square root of it?", "293.5")],
+        // What earlier releases could do in Python only (ADR 0255).
+        &[("What is the area formula?", "Which one?"), ("the circle one", "Circle Area Formula:"), ("what's it a special case of?", "nothing more general")],
+        &[("What is the area formula?", "Which one?"), ("uh the 3rd", "Square Area Formula:"), ("is this just a particular version of something bigger", "Rectangle Area Formula"), ("where'd you get that?", "It cites:")],
+        &[("What is the area formula?", "Which one?"), ("actually no, none of those", "none of them")],
+        &[("What are De Morgan's laws?", "De Morgan's Laws:"), ("is that proven or just assumed?", "Lean"), ("Where is Ohm from?", "")],
+        &[("whats coulombs law", "Coulomb's Law:"), ("so is that certain or a guess", "rests on measurements")],
+        &[("how fast is light", ""), ("says who?", "Wikipedia")],
+        &[("what is 5 * 7", "35"), ("where did you get that", "exact arithmetic")],
+        &[("If I double the mass and halve the volume, what happens to density?", "quadruples"), ("actually, make the volume a third", "6 times"), ("why?", "rho = m/V"), ("would that also work for force?", "has no volume in it"), ("what about the area of a circle?", "")],
+        &[("if the distance between two masses doubles what happens to gravity", "1/4"), ("sorry i meant it triples", "1/9"), ("and for the electric force between two charges?", "1/9")],
+        &[("I went twice as far in the same time, how does my speed change?", "doubles"), ("what if the time was 25% longer instead?", "8/5"), ("does that carry over to density?", "doesn't carry over"), ("does that go for centripetal force too", "I have no formula for centripetal force")],
+        &[("I double the voltage and keep resistance the same, what does current do", "doubles"), ("and if the resistance is also cut in half?", "quadruples")],
         &[("What is Ohm's law?", "V = I*R"), ("What equations are the same as this?", "Newton's Second Law"), ("what is the same as the area of a circle", "")],
     ];
     for chat in chats {

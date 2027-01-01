@@ -26,6 +26,7 @@ enum Made {
     Sum,
     Reports,
     Lean,
+    World,
 }
 
 /// Words that any of these questions may have.
@@ -37,10 +38,10 @@ fn fits(words: &[Word], more: &[&str]) -> bool {
     words.iter().all(|w| PLAIN.contains(&w.key.as_str()) || more.contains(&w.key.as_str()))
 }
 
-const PROVED: &[&str] = &["proved", "proven", "proof", "proofs", "provable", "true", "truth", "certain", "certainty", "assumption", "assumptions", "assumed", "axiom", "guess", "fact", "facts", "verified", "guaranteed", "definition", "conjecture", "hypothesis", "checked", "established", "theory", "unproven", "unproved", "confirmed", "settled", "belief"];
-const PROVED_TOO: &[&str] = &["prove", "mathematically", "formally", "rigorously", "strictly", "technically", "experimentally", "everywhere", "hundred", "percent", "%", "100", "sure", "hold", "holds", "case", "scientists", "mathematicians", "believe", "think", "generally", "fully", "properly", "actual", "educated", "mathematical", "formal", "lean", "computer", "machine", "no", "yes", "taken", "granted", "given", "assume", "assuming", "accepted", "logically", "universally", "completely", "solid"];
+const PROVED: &[&str] = &["proved", "proven", "proof", "proofs", "provable", "true", "truth", "certain", "certainty", "assumption", "assumptions", "assumed", "axiom", "guess", "fact", "facts", "verified", "guaranteed", "definition", "conjecture", "hypothesis", "checked", "established", "theory", "unproven", "unproved", "confirmed", "settled", "belief", "demonstrated", "shown"];
+const PROVED_TOO: &[&str] = &["prove", "mathematically", "formally", "rigorously", "strictly", "technically", "experimentally", "everywhere", "hundred", "percent", "%", "100", "sure", "hold", "holds", "case", "scientists", "mathematicians", "believe", "think", "generally", "fully", "properly", "actual", "educated", "mathematical", "formal", "lean", "computer", "machine", "no", "yes", "taken", "granted", "given", "assume", "assuming", "accepted", "logically", "universally", "completely", "solid", "yeah", "right", "correct"];
 const SPECIAL: &[&str] = &["special", "particular", "specific", "general", "broader", "bigger", "wider", "larger", "deeper", "generalize", "generalizes", "generalise", "generalises", "generalization", "generalisation", "generalizations", "generalisations", "generalized", "generalised", "instance", "specialization", "specialisation", "subset", "narrower", "simpler", "parent", "umbrella"];
-const SPECIAL_TOO: &[&str] = &["case", "cases", "instances", "version", "versions", "form", "forms", "principle", "idea", "come", "comes", "came", "from", "follow", "follows", "derive", "derived", "derives", "part", "under", "fall", "falls", "belong", "belongs", "example", "examples", "itself", "behind", "into", "fit", "fits", "laws", "theorems", "formulas", "equations", "theory", "family", "main", "most", "sit", "sits", "give", "gives", "its", "have", "picture", "up", "down", "rules", "relate", "related", "list", "show", "concept", "reduce", "reduces", "no", "simply", "maybe", "perhaps"];
+const SPECIAL_TOO: &[&str] = &["case", "cases", "instances", "version", "versions", "form", "forms", "principle", "idea", "come", "comes", "came", "from", "follow", "follows", "derive", "derived", "derives", "part", "under", "fall", "falls", "belong", "belongs", "example", "examples", "itself", "behind", "into", "fit", "fits", "laws", "theorems", "formulas", "equations", "theory", "family", "main", "most", "sit", "sits", "give", "gives", "its", "have", "picture", "up", "down", "rules", "relate", "related", "list", "show", "concept", "reduce", "reduces", "no", "simply", "maybe", "perhaps", "out"];
 const SOURCE: &[&str] = &["source", "sources", "cite", "cites", "cited", "citation", "citations", "reference", "references"];
 const SOURCE_TOO: &[&str] = &["from", "come", "comes", "came", "find", "found", "learn", "learned", "learnt", "read", "hear", "heard", "look", "looked", "pull", "pulled", "up", "says", "said", "told", "according", "your", "information", "info", "answer", "fact", "book", "textbook", "website", "wikipedia", "paper", "originally", "give", "show", "check", "verify", "i", "no", "idea", "why", "should", "trust", "believe", "making", "make", "made", "knowledge", "data", "dictionary", "internet", "web", "online", "quote", "taken", "take", "took", "getting", "number", "numbers", "link", "my", "own"];
 
@@ -70,7 +71,7 @@ impl Shelf {
         let source = has(SOURCE) || told || got || know || making || is("according");
         if special && let Some((e, _)) = self.about(&words, &[SPECIAL, SPECIAL_TOO], true) {
             self.keep(e);
-            return Some(special_case(e, is("cases")));
+            return Some(special_case(e, has(&["cases", "versions", "examples", "instances", "narrower"])));
         }
         if source && let Some((e, _)) = self.about(&words, &[SOURCE, SOURCE_TOO], has(SOURCE) || is("come") || is("comes")) {
             self.keep(e);
@@ -84,6 +85,7 @@ impl Shelf {
             let text = match self.made {
                 Some(Made::Sum) => "I worked it out myself, with exact arithmetic. I didn't look it up.",
                 Some(Made::Reports) => "I worked it out from what you told me in this chat. I didn't look it up.",
+                Some(Made::World) => "It's from Simple English Wikipedia, as it stood in November 2023. I can't check it.",
                 Some(Made::Lean) => "Lean told me. It's a program on this computer that checks proofs step by step.",
                 None => {
                     self.stays = false;
@@ -214,7 +216,9 @@ impl Shelf {
             return;
         }
         let law = reply.scaling.as_ref().and_then(|s| library::by_id(s.law_id()));
-        let made = if reply.proof.is_some() {
+        let made = if text.contains("(Simple English Wikipedia,") {
+            Some(Made::World)
+        } else if reply.proof.is_some() {
             Some(Made::Lean)
         } else if reply.tally.is_some() || reply.counting.is_some() || reply.rates.is_some() || reply.story.is_some() || reply.observations.is_some() {
             Some(Made::Reports)
