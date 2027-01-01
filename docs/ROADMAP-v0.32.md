@@ -1,3 +1,8 @@
+> **Closed at [v0.32.0](RELEASE-v0.32.0.md).** Remembering (§1.1) and the skills of §4.3
+> shipped. The [triage](TRIAGE-v0.32.md) says where each item went. Taking a fact back (§1.2)
+> was not started and is [v0.33](ROADMAP-v0.33.md) §2, the changed word (§2) joins v0.33 §1,
+> and the rest of §3 and §4 are v0.33 §3 and §4.
+
 # Roadmap v0.32: take that back
 
 [Release](RELEASE-v0.31.0.md) · [Triage](TRIAGE-v0.31.md) ·

@@ -3,23 +3,17 @@
 Actionable friction found while working, kept here so it isn't lost in chat
 or commit history. Each item names the evidence that motivated it.
 
-## v0.31 carryover
+## v0.32 carryover
 
-- **SHIPPED — a word problem or a rate forgot reported amounts**
-  ([0247](adr/0247-keep-what-was-said.md)).
 - **OPEN — a correction is not heard.** "I planted 18", "Sorry, I miscounted, it was
   16", then "How many?" gives 18. Seen from three of six writers.
-- **SHIPPED — one Rust program to chat and serve** ([0251](adr/0251-one-rust-program.md)).
-- **SHIPPED — everyday maths** (0251): percentages, powers, roots, averages, primes, units,
-  one-step equations. New writers: 51 of 60 right, 1 wrong.
 - **PARTIAL — conversation** ([0252](adr/0252-a-real-conversation.md)), on by request. New
   writers' chats: 34% good and 23% bad, where 60% and 5% were needed. Seen and not yet
   read: a bill split and then changed ("actually five"), times of day ("leaves at 3:15,
   travels 90 minutes"), guessing games, "make it about snow this time", questions with two
   parts, and replies in a role that has no lines of its own. Repeated wording is most of
   what is weak. It knows people and places since ADR 0253, and quotes beside the point a quarter of the time: a reader must check that a sentence answers.
-- **SHIPPED — the library by meaning** (0252), on. 15 of 20 held subjects, 2 about another.
-  A law it lacks is now said to be lacking. Many that people ask for are not in `data/`:
+- **OPEN — laws the library lacks.** Many that people ask for are not in `data/`:
   Boyle, Hess, Cauchy-Schwarz, Chebyshev, Jensen, Bernoulli, Kirchhoff, Nernst, the
   binomial theorem, the law of cosines, modus tollens, photon energy, Archimedes.
 - **OPEN — setting it up still needs Python once**: `ordinary_native.py --qualify` makes
@@ -28,8 +22,6 @@ or commit history. Each item names the evidence that motivated it.
   in Rust, on since 0251. New writers' chats: 38 of 76 right, none
   wrong ([0250](adr/0250-a-second-try-at-names-and-proofs.md)). Longer phrase lists did
   not carry over to new writers, nor did picking a message by meaning.
-- **SHIPPED — "times 30" and "divide it by 6" after a calculation** (0250).
-- **SHIPPED — the server's start-up list says what `corollary/ordinary` can do.**
 - **OPEN — claims with square roots, |x|, primes or 2^n** are not read. Seen from all
   four claim writers.
 - **OPEN — the word that changes a story.** Four kinds of practice and
@@ -38,6 +30,9 @@ or commit history. Each item names the evidence that motivated it.
 - **OPEN — changing the data manifest cancels the session's approval.** The next
   start says a qualified build is needed and does not say why. Qualify again.
 - **OPEN — line numbers alone force a new seal and a cold reading**, about 12 minutes.
+- **OPEN — "how many planets are there?", "how far is the moon?"** find the article and not
+  the sentence ([0253](adr/0253-knowledge-of-the-world.md)).
+- **OPEN — setup checks the encyclopedia by size, not by its hash.**
 
 ### Parked at v0.31.0
 

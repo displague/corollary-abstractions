@@ -145,9 +145,10 @@ impl Talk {
         let many = parts.len();
         self.turn_parts = many;
         for (i, (words, asks)) in parts.iter().enumerate() {
-            // "Never mind: what's the tallest mountain?" and "my oven takes 25 minutes, does that
-            // sound right": what is asked comes last.
-            let tail = words.iter().rposition(|w| w.key == ",").filter(|&i| i > 0 && words.len() > i + 3 && !matches!(words[0].key.as_str(), "if" | "when" | "suppose" | "say" | "what" | "who" | "which" | "how" | "why" | "where") && {
+            // "Never mind: what's the tallest mountain?": what is asked comes last. What goes
+            // before an amount's change is part of that question.
+            let changing = counts(raw) || words.iter().any(|w| CHANGES.contains(&w.key.as_str()));
+            let tail = words.iter().rposition(|w| w.key == ",").filter(|&i| !changing && i > 0 && words.len() > i + 3 && !matches!(words[0].key.as_str(), "if" | "when" | "suppose" | "say" | "what" | "who" | "which" | "how" | "why" | "where") && {
                 let (a, b) = (words[i + 1].key.as_str(), words[i + 2].key.as_str());
                 matches!(a, "what" | "who" | "where" | "why" | "how") && !matches!(b, "i" | "you" | "we" | "they" | "he" | "she" | "a") || matches!(a, "does" | "do" | "is" | "are" | "can" | "did" | "should") && matches!(b, "that" | "it" | "this" | "i" | "you" | "they" | "he" | "she" | "we" | "there")
             });

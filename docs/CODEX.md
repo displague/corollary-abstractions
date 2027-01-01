@@ -45,7 +45,7 @@ and says what is missing if they are not. What it makes lies in the same cache, 
 its own. `COROLLARY_STORE` names another folder. Without this step it still does
 everything but conversation, word meanings, the library and facts about the world.
 
-The [release](RELEASE-v0.31.0.md#reproduce) says where the trained files come from.
+The [release](RELEASE-v0.32.0.md#reproduce) says where the trained files come from.
 
 ## Codex
 

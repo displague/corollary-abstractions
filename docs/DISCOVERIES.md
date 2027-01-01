@@ -4029,3 +4029,15 @@ Codex sends its own instructions as if the person had said them, and asks for a
 summary when a model's stated room is small. One question at a time worked and the
 second message in a real window did not. Try the whole conversation in the real
 program.
+
+## Near a question is not an answer to it
+
+*2027-01-01. [ADR 0253](adr/0253-knowledge-of-the-world.md)*
+
+Asked how many bones a body has, a search by words and meaning quoted the skull's 28. Of 80 new
+questions, 21 got a true sentence that did not answer. A stricter limit removed 7 and cost one
+right answer. The other 14 score as high as right answers, so no limit on nearness can remove
+them. None of 20 unanswerable questions was answered: what can only quote does not invent.
+
+Three readings of chat by new writers gave 38%, 34% and 32% good replies, with every fault we
+could find repaired in between. The repairs fitted the writers they came from.
