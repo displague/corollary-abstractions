@@ -53,4 +53,30 @@ fn main() {
     }
     let to = Path::new(&env::var("OUT_DIR").expect("cargo")).join("library.tsv");
     fs::write(to, out).expect("write the library");
+    twins();
+}
+
+/// Which entries have one form, as `scripts/match_signatures.py` found them:
+/// the strictest reading first.
+fn twins() {
+    let path = "../../reports/signature_matches.json";
+    println!("cargo:rerun-if-changed={path}");
+    let found = Json::read(&fs::read_to_string(path).expect("the matcher's report")).expect("JSON");
+    let mut out = String::new();
+    for (level, name) in [("same", "typed_twin_groups"), ("sign", "family_twin_groups_beyond_typed"), ("shape", "shape_twin_groups")] {
+        for g in found.get(name).and_then(Json::list).expect("groups") {
+            let ids: Vec<&str> = g
+                .get("members")
+                .and_then(Json::list)
+                .unwrap_or(&[])
+                .iter()
+                .filter(|m| m.get("discipline").and_then(Json::text).is_some_and(|d| d != "lean_workbook" && !d.starts_with("ingested_")))
+                .filter_map(|m| m.get("statement_id")?.text())
+                .collect();
+            if ids.len() > 1 {
+                writeln!(out, "{level}\t{}\t{}", g.get("skeleton").and_then(Json::text).unwrap_or(""), ids.join("|")).expect("text");
+            }
+        }
+    }
+    fs::write(Path::new(&env::var("OUT_DIR").expect("cargo")).join("twins.tsv"), out).expect("write the twins");
 }

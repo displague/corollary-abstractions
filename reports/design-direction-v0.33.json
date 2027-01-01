@@ -1,0 +1,15 @@
+{
+ "schema": "design_direction_receipt.v1",
+ "cycle": "v0.33",
+ "status": "incumbent_reaffirmed",
+ "date": "2027-01-01",
+ "design": "docs/DESIGN-take-that-back.md",
+ "original_receipt": "reports/design-direction-v0.31.json",
+ "outside_inquiries_run": 0,
+ "why": "The reviewed design is unstarted and unrefuted, and its prerequisite shipped (ADR 0247). The owner chose another item to go first: the answer-checking reader, docs/DESIGN-does-it-answer.md. That design follows from ADR 0253 and has had no outside review.",
+ "considered": [
+  "An answer-checking reader: chosen first by the owner, 2027-01-01.",
+  "Composed replies: needed, since three rounds of patterns left good replies at a third. No design yet."
+ ],
+ "gate_changed": false
+}

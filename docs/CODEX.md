@@ -26,17 +26,26 @@ cargo build --release --manifest-path experiments/rust_executor/Cargo.toml
 python scripts/ordinary_native.py --qualify
 ```
 
-Then, once, make the files it talks with. This takes about a minute and a half:
+Then, once on this computer, get Simple English Wikipedia (157 MB). It stays in the
+Hugging Face cache and is read from there:
+
+```powershell
+hf download wikimedia/wikipedia 20231101.simple/train-00000-of-00001.parquet --repo-type dataset --revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa
+```
+
+And, also once, make the files it talks with. This takes about a minute and a half:
 
 ```powershell
 .\corollary setup
 ```
 
 It reads Open English WordNet and the MiniLM model if they are already on this computer,
-and says what is missing if they are not. Without this step it still does everything
-but conversation, word meanings and the library.
+and says what is missing if they are not. What it makes lies in the same cache, under
+`assets/corollary`, so every worktree and copy of the project uses it and none needs
+its own. `COROLLARY_STORE` names another folder. Without this step it still does
+everything but conversation, word meanings, the library and facts about the world.
 
-The [release](RELEASE-v0.31.0.md#reproduce) says where the trained files come from.
+The [release](RELEASE-v0.32.0.md#reproduce) says where the trained files come from.
 
 ## Codex
 
@@ -75,6 +84,11 @@ Who thinks Rex is lazy? And whose is the bike?
 What does "ephemeral" mean?
 Is a whale a fish?
 What links the force on a spring to how far it is stretched?
+Who wrote Pride and Prejudice?
+When was it published?
+What is Ohm's law?
+What equations are the same as this?
+What day is it?
 Talk like C-3PO.
 Stop the role now. What did I tell you about Rex?
 ```
@@ -93,10 +107,14 @@ Stop the role now. What did I tell you about Rex?
   What you say is kept for one chat. "Forget that" takes the last thing back.
 - **It holds a conversation, in a small way.** It remembers who, what, where and whose
   from what you tell it, explains words, reasons over "all", "some" and "if", tells
-  jokes and riddles, and plays a part while staying honest about its answers. It knows
-  no people, places or news. In chats by new writers about a third of its replies were
-  good and about a quarter were wrong or beside the point
-  ([0252](adr/0252-a-real-conversation.md)). `COROLLARY_NAMES=off` turns it off.
+  jokes and riddles, and plays a part while staying honest about its answers. In chats by
+  new writers about a third of its replies were good and about a quarter were wrong or
+  beside the point ([0252](adr/0252-a-real-conversation.md)). `COROLLARY_NAMES=off` turns it off.
+- **It knows the world up to November 2023**, from Simple English Wikipedia, and names the
+  article. Of 80 questions by new writers it got 36 right, quoted something beside the
+  point for 21, and said it did not know for the rest
+  ([0253](adr/0253-knowledge-of-the-world.md)). It has no news and does not search the web.
+  It knows the day from your computer's clock.
 - **The library is on.** Name one of its formulas or laws, or describe it. New writers
   got the right one 15 times in 20 when it holds the subject. `COROLLARY_LIBRARY=off`
   turns it off.

@@ -2,17 +2,18 @@
 
 ## Talk to Corollary
 
-Use `python chat.py` for conversation. To see which past results
-are available in that session, open the [capability inventory](docs/CAPABILITIES.md).
+After a [one-time setup](docs/CODEX.md), run `.\corollary` to chat, or `.\corollary serve`
+to use it from Codex and other OpenAI-style programs. To see which past results
+are available, open the [capability inventory](docs/CAPABILITIES.md).
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
-**New in [v0.31](docs/RELEASE-v0.31.0.md).** It answers short word problems,
-in chat and both OpenAI-style APIs, and only when two trained readers agree.
-Try “I have 3 boxes with 12 eggs each. How many eggs do I have?”, then
-“Actually it was 4 boxes”. You can also [talk to it from Codex](docs/CODEX.md).
-It can still miss a word like “all but”.
-See [what is next](docs/ROADMAP-v0.32.md).
+**New in [v0.32](docs/RELEASE-v0.32.0.md).** One Rust program. It looks things up in Simple
+English Wikipedia and names the article, does everyday maths, and says which equations of
+other subjects have the same form. Try “What is Ohm's law?”, then “What equations are the
+same as this?”. Of 80 new questions about the world it got 36 right and quoted something
+beside the point for 21. About a third of its chat replies were good.
+See [what is next](docs/ROADMAP-v0.33.md).
 
 The [v0.29 comparison](docs/RELEASE-v0.29.0.md) follows 22
 configurations through the same 2,032 histories. On 1,250

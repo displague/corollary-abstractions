@@ -11,7 +11,7 @@ const OPEN: &[&str] = &[
     "i", "need", "want", "to", "know", "answer", "for", "um", "hmm", "then", "also", "wait", "help", "with", "figure", "give", "do", "does", "let", "us", "be", "simplify", "whatis", "thanks", "great", "nice", "cool", "got", "it", "alright", "well", "maths", "math", "check", "by", "my", "homework", "like", "real", "about", "exactly", "pls", "plz", "say", "right", "curious", "if", "was", "wondering", "remind", "come", "on", "again", "total",
 ];
 const CLOSE: &[&str] = &[
-    "please", "pls", "plz", "thanks", "thank", "you", "equal", "equals", "=", "now", "then", "exactly", "again", "what", "is", "are", "in", "total", "come", "to", "for", "me", "make", "be", "as", "a", "decimal", "number", "roughly", "approximately", "btw", "lol", "anyway", "how", "much", "i", "forgot", "answer", "the", "do", "work", "out", "altogether", "give", "get", "we", "value", "of", "quick", "dollars", "bucks", "euros", "pounds", "exact", "again", "asap", "quickly", "s",
+    "please", "pls", "plz", "added", "up", "together", "thanks", "thank", "you", "equal", "equals", "=", "now", "then", "exactly", "again", "what", "is", "are", "in", "total", "come", "to", "for", "me", "make", "be", "as", "a", "decimal", "number", "roughly", "approximately", "btw", "lol", "anyway", "how", "much", "i", "forgot", "answer", "the", "do", "work", "out", "altogether", "give", "get", "we", "value", "of", "quick", "dollars", "bucks", "euros", "pounds", "exact", "again", "asap", "quickly", "s",
 ];
 
 enum Found {

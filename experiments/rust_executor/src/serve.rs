@@ -453,6 +453,7 @@ impl Service {
             ("word problems (trained readers)", &["I have 3 boxes with 12 eggs each. How many eggs do I have?"], "36"),
             ("the library of formulas and laws", &["What is density?"], "volume"),
             ("names, tastes and greetings", &["My name is Sam.", "What's my name?"], "Sam"),
+            ("facts about the world", &["Who wrote Pride and Prejudice?"], "Austen"),
             ("talk, roles, and what words mean", &["What does \"lucid\" mean?"], "ucid:"),
         ]
         .iter()
@@ -461,7 +462,7 @@ impl Service {
             let how = match *what {
                 w if on => w.to_owned(),
                 w if w.starts_with("the library") => format!("{w} (COROLLARY_LIBRARY=off is set)"),
-                w if w.starts_with("talk") => format!("{w} (run \"corollary setup\" once)"),
+                w if w.starts_with("talk") || w.starts_with("facts") => format!("{w} (run \"corollary setup\" once)"),
                 w if w.starts_with("names") => format!("{w} (COROLLARY_NAMES=off is set)"),
                 w => w.to_owned(),
             };

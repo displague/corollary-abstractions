@@ -39,6 +39,7 @@ fn usual(key: &str) -> &str {
     match key {
         "u" => "you",
         "wat" | "wot" | "waht" => "what",
+        "wich" | "whitch" => "which",
         "avg" => "average",
         "yrs" => "years",
         "ur" => "your",

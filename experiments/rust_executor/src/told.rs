@@ -524,6 +524,11 @@ impl Memory {
     }
 
     /// Something is known about them, and not this.
+    /// Is this about somebody I was told of?
+    pub(crate) fn knows(&self, q: &[Word]) -> bool {
+        q.iter().any(|w| self.all.iter().any(|t| t.words.iter().enumerate().any(|(i, x)| x.key.trim_end_matches("'s") == w.key.trim_end_matches("'s") && named(x, i == 0) && x.shown.starts_with(char::is_uppercase))))
+    }
+
     pub(crate) fn lacks(&self, words: &[Word]) -> Option<String> {
         let words = bare(words, &["and", "so", "well", "oh", "ok", "okay", "but", "then", "wait", "now", "also", "right"], &["again", "then", "now", "please"]);
         if words.iter().any(|w| matches!(w.key.as_str(), "you" | "your")) {
