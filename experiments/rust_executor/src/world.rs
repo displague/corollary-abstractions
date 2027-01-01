@@ -491,6 +491,13 @@ impl World {
         }
         likely.sort_by(|a, b| b.0.total_cmp(&a.0));
         likely.truncate(32);
+        // What a reader would have to choose from (ADR 0254).
+        if std::env::var("COROLLARY_WORLD_TRACE").is_ok_and(|v| v == "all") {
+            eprintln!("asked: {question}");
+            for l in &likely {
+                eprintln!("  found: {}: {}", self.titles[l.2 as usize], l.4);
+            }
+        }
         if likely.is_empty() && std::env::var_os("COROLLARY_WORLD_TRACE").is_some() {
             eprintln!("world: {question} | nothing meets it in {:?}", best.iter().map(|b| self.titles[b.1 as usize]).collect::<Vec<_>>());
         }
