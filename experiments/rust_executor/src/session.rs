@@ -677,6 +677,8 @@ pub struct Session<'a> {
     focus: Option<(Scene, Option<Span>)>,
     skills: Skills,
     letters: crate::letters::Letters,
+    /// What the last reply took from the library.
+    shelf: crate::shelf::Shelf,
     compare: bool,
     /// Names, tastes and small talk (ADRs 0250 and 0251).
     names: bool,
@@ -734,6 +736,7 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             letters: Default::default(),
+            shelf: Default::default(),
             compare: false,
             library: std::env::var("COROLLARY_LIBRARY").map_or(true, |x| x != "off"),
             talk: Talk::default(),
@@ -790,6 +793,7 @@ impl<'a> Session<'a> {
         if self.names && !self.again {
             (reply, apart) = self.talked(raw, reply, kind);
         }
+        self.shelf.said(&reply);
         let uses = [reply.story.as_ref().map(Story::uses), reply.rates.as_ref().map(Rates::uses)];
         self.came.push(Came {
             kind,
@@ -984,6 +988,10 @@ impl<'a> Session<'a> {
             lexicon: self.lexicon,
             all: self.compare,
         };
+        // "The circle one", "has that been proved?" and "where did you get that?"
+        if self.library && let Some(text) = self.shelf.hear(raw, self.talk.because()) {
+            return Ok(self.finish(Reply { carried: Some(text.clone()), ..Reply::new(Kind::Answer, text) }));
+        }
         // "Is 15 odd or even?" asks which. As a claim it is always true.
         if crate::maths::which(raw) && let Some(a) = crate::maths::hear(raw, None, self.lexicon) {
             self.skills.carry.set(a.value, &a.text);
@@ -1189,6 +1197,7 @@ impl<'a> Session<'a> {
             });
         }
         self.skills.state(&mut state);
+        self.shelf.state(&mut state);
         self.context.fingerprint(&mut state);
         self.events.fingerprint(&mut state);
         if let Some(counts) = &self.observations {

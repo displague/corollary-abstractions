@@ -106,7 +106,25 @@ pub struct Scaling {
     source: Span,
     law: usize,
     changes: BTreeMap<&'static str, Ratio>,
+    /// What was said to stay as it is.
+    fixed: BTreeSet<&'static str>,
     factor: Ratio,
+}
+
+/// What a message says of the quantities, before a law is chosen.
+struct Said {
+    changes: BTreeMap<&'static str, Ratio>,
+    fixed: BTreeSet<&'static str>,
+    idle: BTreeSet<&'static str>,
+    vague: Vec<BTreeSet<&'static str>>,
+    /// "What if it was tripled?" names nothing.
+    unnamed: Option<Ratio>,
+}
+
+/// What a follow-up about another formula comes to.
+pub(crate) enum Carried {
+    Works(Scaling, String),
+    Not(String),
 }
 
 /// What a stretch of words contributes.
@@ -635,11 +653,162 @@ impl Scaling {
         if !raw.contains('?') {
             return None;
         }
+        let Said { changes, fixed, mut idle, vague, .. } = Self::said(&words(raw), lexical, false)?;
+        if changes.is_empty() {
+            return None;
+        }
+        idle.retain(|q| !changes.contains_key(q) && !fixed.contains(q));
+        // Every quantity must be changed, fixed, or the one result.
+        let result = idle.pop_first()?;
+        if !idle.is_empty() {
+            return None;
+        }
+        let law = LIBRARY.laws.iter().position(|l| {
+            l.output == result
+                && changes
+                    .keys()
+                    .chain(&fixed)
+                    .all(|q| l.powers.contains_key(q))
+        })?;
+        // "A larger volume" is a change of unknown size.
+        if vague.iter().any(|names| !names.contains(result)) {
+            return None;
+        }
+        let source = Span {
+            turn,
+            start: 0,
+            end: raw.chars().count(),
+        };
+        Self::work(source, law, changes, fixed)
+    }
+
+    fn work(source: Span, law: usize, changes: BTreeMap<&'static str, Ratio>, fixed: BTreeSet<&'static str>) -> Option<Self> {
+        let factor = changes.iter().try_fold(Ratio(1, 1), |all, (q, r)| {
+            all.times(r.power(*LIBRARY.laws[law].powers.get(q)?)?)
+        })?;
+        Some(Self { source, law, changes, fixed, factor })
+    }
+
+    /// Where the law is kept in the library.
+    pub(crate) fn law_id(&self) -> &'static str {
+        LIBRARY.laws[self.law].id
+    }
+
+    /// "Actually, make the volume a third." One part is said anew, and the rest
+    /// stays. "Instead", of something that did not change, starts again.
+    pub(crate) fn edited(&self, turn: usize, raw: &str, lexical: Option<Lexical>) -> Option<Self> {
+        let all = words(raw);
+        const TURN: &[&str] = &["actually", "instead", "sorry", "wait", "rather", "oops", "hmm", "ok", "okay", "just", "only", "correction", "make", "say", "suppose", "change", "if", "now", "about", "let's", "try"];
+        let cue = all.iter().any(|w| TURN.contains(&w.as_str()) || w == "?") || all.len() <= 7;
+        if !cue {
+            return None;
+        }
+        let instead = all.iter().any(|w| matches!(w.as_str(), "instead" | "rather"));
+        let plain: Vec<String> = all
+            .into_iter()
+            .enumerate()
+            .filter(|(i, w)| !(matches!(w.as_str(), "actually" | "instead" | "sorry" | "wait" | "rather" | "oops" | "only" | "correction" | "about") || *i == 0 && w == "no"))
+            .map(|(_, w)| w)
+            .collect();
+        let Said { mut changes, mut fixed, idle, vague, unnamed } = Self::said(&plain, lexical, true)?;
+        let law = &LIBRARY.laws[self.law];
+        if let Some(r) = unnamed {
+            // "It" can only be the one thing that changed.
+            let (q, true) = (*self.changes.keys().next()?, self.changes.len() == 1 && changes.is_empty()) else { return None };
+            changes.insert(q, r);
+        }
+        // "25% longer" is a length, or how long it took.
+        if !law.powers.contains_key("length") && law.powers.contains_key("time") && let Some(r) = changes.remove("length") {
+            changes.insert("time", r);
+        }
+        let known = |q: &&str| law.powers.contains_key(*q);
+        if changes.is_empty() && fixed.is_empty() || !changes.keys().all(|q| known(q)) || !fixed.iter().all(|q| known(q)) {
+            return None;
+        }
+        if idle.iter().chain(vague.iter().flatten()).any(|q| *q != law.output && !changes.contains_key(q) && !fixed.contains(q)) {
+            return None;
+        }
+        let new = changes.keys().all(|q| !self.changes.contains_key(q) && !self.fixed.contains(q));
+        if !(instead && new) {
+            for (q, r) in &self.changes {
+                if !fixed.contains(q) {
+                    changes.entry(q).or_insert(*r);
+                }
+            }
+        }
+        fixed.extend(self.fixed.iter().filter(|q| !changes.contains_key(*q)));
+        if changes.is_empty() {
+            return None;
+        }
+        let source = Span { turn, start: 0, end: raw.chars().count() };
+        Self::work(source, self.law, changes, fixed)
+    }
+
+    /// "Would that also work for momentum?" The same changes, in the formula
+    /// that gives something else.
+    pub(crate) fn carried(&self, turn: usize, raw: &str, lexical: Option<Lexical>) -> Option<Carried> {
+        let said = crate::phrase::sentences(raw);
+        let [(w, _)] = &said[..] else { return None };
+        const ASKS: &[&str] = &[
+            "?and ?so ?ok ?but would|does|do|will|is|can|did|could ?that|this|it ?the ?same ?thing|change|changes ?also ?still work|hold|apply|go|true|happen|carry ?over ?the ?same ?way for|to|with *",
+            "?and ?so ?ok ?is ?it ?that the same ?thing ?true ?goes for|with *",
+        ];
+        const LOOSE: &[&str] = &[
+            "?and ?so ?ok ?then what|how about ?for *",
+            "?and ?so ?ok ?then what does|would|will that|this|it do|mean to|for *",
+            "?and ?so ?ok ?then what happens|happened to *",
+            "?and ?so ?ok ?then what would|will ?then happen to *",
+            "?and ?so ?ok ?then how does|would|will that|this|it affect|change *",
+            "and ?for *",
+        ];
+        let (topic, sure) = crate::phrase::any(ASKS, w).map(|f| (f[0], true)).or_else(|| crate::phrase::any(LOOSE, w).map(|f| (f[0], false)))?;
+        let topic = crate::phrase::bare(topic, &["the", "a", "an", "its", "my", "something", "like"], &["too", "also", "as", "well", "then", "though", "instead", "formula", "equation"]);
+        if topic.is_empty() || topic.len() > 6 {
+            return None;
+        }
+        let name = topic.iter().map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
+        let list = |v: &[&str]| match v {
+            [] => String::new(),
+            [one] => (*one).to_owned(),
+            [most @ .., last] => format!("{} or {last}", most.join(", ")),
+        };
+        let all: Vec<&str> = self.changes.keys().copied().collect();
+        let found = items(&words(&name), lexical)?;
+        let quantities: Vec<&str> = found.iter().filter_map(|i| if let Item::Quantity(q) = i { Some(*q) } else { None }).collect();
+        if found.iter().any(|i| !matches!(i, Item::Quantity(_) | Item::Break)) {
+            return None;
+        }
+        let [other] = quantities[..] else {
+            return sure.then(|| Carried::Not(format!("I can't say: I have no formula for {name} that I can scale.")));
+        };
+        if self.changes.contains_key(other) || other == LIBRARY.laws[self.law].output {
+            return None;
+        }
+        let shared = |l: &Law| all.iter().filter(|q| l.powers.contains_key(*q)).count();
+        let laws = LIBRARY.laws.iter().enumerate().filter(|(_, l)| l.output == other);
+        let Some((at, law)) = laws.max_by_key(|(_, l)| shared(l)) else {
+            return Some(Carried::Not(format!("That doesn't carry over: I have no formula that gives {other} from {}.", list(&all))));
+        };
+        let (here, gone): (Vec<&str>, Vec<&str>) = all.iter().partition(|q| law.powers.contains_key(*q));
+        if here.is_empty() {
+            return Some(Carried::Not(format!("No, that doesn't carry over. The formula for {other} is {}, and there is no {} in it. [{}]", law.formula, list(&all), law.id)));
+        }
+        let changes = self.changes.iter().filter(|(q, _)| here.contains(q)).map(|(q, r)| (*q, *r)).collect();
+        let fixed = self.fixed.iter().copied().filter(|q| law.powers.contains_key(q)).collect();
+        let next = Self::work(Span { turn, start: 0, end: raw.chars().count() }, at, changes, fixed)?;
+        let first = if gone.is_empty() { format!("There it goes by {}.", law.formula) } else { format!("Only in part: {} has no {} in it.", law.formula, list(&gone)) };
+        let text = format!("{first} {}", next.text());
+        Some(Carried::Works(next, text))
+    }
+
+    fn said(words: &[String], lexical: Option<Lexical>, again: bool) -> Option<Said> {
         let mut changes: BTreeMap<&str, Ratio> = BTreeMap::new();
         let mut fixed = BTreeSet::new();
         let mut idle = BTreeSet::new();
         let mut vague = vec![];
-        for clause in clauses(&items(&words(raw), lexical)?) {
+        let mut unnamed = None;
+        let percent = words.iter().any(|w| w == "%" || w == "percent");
+        for clause in clauses(&items(words, lexical)?) {
             let mut free: Vec<Option<&str>> = clause
                 .iter()
                 .map(|i| match i {
@@ -693,7 +862,7 @@ impl Scaling {
                 }
                 // The result is what the question asks for, not something
                 // reported on the way: "my typing speed improves".
-                if !names.is_empty() && !clause.contains(&Item::Ask) {
+                if !names.is_empty() && !clause.contains(&Item::Ask) && !again {
                     return None;
                 }
                 idle.extend(names);
@@ -705,6 +874,8 @@ impl Scaling {
             let factor = match amount {
                 Item::Factor(r) => *r,
                 Item::Part(r) if moves.len() == 1 => r.shifted(moves.contains(&true))?,
+                // "Make the volume a third."
+                Item::Part(r) if again && moves.is_empty() && !percent => *r,
                 _ => return None,
             };
             if names.is_empty() {
@@ -734,6 +905,10 @@ impl Scaling {
                 names.remove(result);
                 idle.insert(result);
             }
+            if again && names.is_empty() && unnamed.is_none() {
+                unnamed = Some(factor);
+                continue;
+            }
             if names.is_empty() || names.len() > 1 && !joint {
                 return None;
             }
@@ -743,39 +918,7 @@ impl Scaling {
                 }
             }
         }
-        if changes.is_empty() || changes.keys().any(|q| fixed.contains(q)) {
-            return None;
-        }
-        idle.retain(|q| !changes.contains_key(q) && !fixed.contains(q));
-        // Every quantity must be changed, fixed, or the one result.
-        let result = idle.pop_first()?;
-        if !idle.is_empty() {
-            return None;
-        }
-        let law = LIBRARY.laws.iter().position(|l| {
-            l.output == result
-                && changes
-                    .keys()
-                    .chain(&fixed)
-                    .all(|q| l.powers.contains_key(q))
-        })?;
-        // "A larger volume" is a change of unknown size.
-        if vague.iter().any(|names| !names.contains(result)) {
-            return None;
-        }
-        let factor = changes.iter().try_fold(Ratio(1, 1), |all, (q, r)| {
-            all.times(r.power(LIBRARY.laws[law].powers[q])?)
-        })?;
-        Some(Self {
-            source: Span {
-                turn,
-                start: 0,
-                end: raw.chars().count(),
-            },
-            law,
-            changes,
-            factor,
-        })
+        (!changes.keys().any(|q| fixed.contains(q))).then_some(Said { changes, fixed, idle, vague, unnamed })
     }
 
     pub(crate) fn text(&self) -> String {

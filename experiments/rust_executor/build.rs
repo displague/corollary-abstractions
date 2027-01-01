@@ -38,15 +38,26 @@ fn main() {
                 .iter()
                 .filter_map(|s| Some(format!("{}|{}", s.get("symbol")?.text()?, s.get("description")?.text()?)))
                 .collect();
+            let all = |path: &[&str], of: &[&str]| {
+                let list = at(path).and_then(Json::list).unwrap_or(&[]);
+                let text = |n: &Json| of.iter().try_fold(n, |n, k| n.get(k)).and_then(Json::text).unwrap_or("").to_owned();
+                list.iter().map(text).collect::<Vec<_>>().join("|").replace(['\t', '\n', '\r'], " ")
+            };
             writeln!(
                 out,
-                "{name}\t{}\t{}\t{}\t{}\t{}\t{}",
+                "{name}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                 text(&["statement_id"]),
                 text(&["title"]),
                 text(&["semantic_interpretation", "statement_meaning"]),
                 text(&["formal_statement", "canonical_ascii"]),
                 conditions.join("; ").replace(['\t', '\n', '\r'], " "),
                 symbols.join("||").replace(['\t', '\n', '\r'], " "),
+                text(&["epistemic_status"]),
+                all(&["verified_by"], &["system"]),
+                all(&["verified_by"], &["reference"]),
+                at(&["provenance"]).and_then(Json::list).and_then(|l| l.first()?.get("bibliographic_entry")?.text()).unwrap_or("").replace(['\t', '\n', '\r'], " "),
+                all(&["inferential_links", "special_case_of"], &[]),
+                all(&["inferential_links", "generalizes"], &[]),
             )
             .expect("text");
         }

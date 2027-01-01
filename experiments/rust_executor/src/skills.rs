@@ -12,7 +12,7 @@ use crate::{
     predicates::Predicates,
     rates::{self, Rates},
     joint::Policy,
-    scaling::Scaling,
+    scaling::{Carried, Scaling},
     session::{Kind, Reply},
     standalone::{Standalone, asks_why},
     stories::{self, Story},
@@ -185,10 +185,21 @@ impl Skill for Laws {
     }
     fn propose(&mut self, m: &Heard, _: &Reply) -> Option<Proposal> {
         let before = self.0.take();
+        let lexical = Some((m.resources, m.lexicon));
         let (text, proof) = if m.why() {
             before.map(|x| (x.explanation(), x))?
+        } else if let Some(x) = Scaling::resolve(m.turn, m.raw, lexical) {
+            (x.text(), x)
         } else {
-            Scaling::resolve(m.turn, m.raw, Some((m.resources, m.lexicon))).map(|x| (x.text(), x))?
+            let before = before?;
+            match before.edited(m.turn, m.raw, lexical).map(|x| Carried::Works(x.clone(), x.text())).or_else(|| before.carried(m.turn, m.raw, lexical))? {
+                Carried::Works(x, text) => (text, x),
+                Carried::Not(text) => {
+                    self.0 = Some(before);
+                    let whole = Box::new(Reply { carried: Some(text.clone()), ..Reply::new(Kind::Answer, text.clone()) });
+                    return Some(Proposal::new(self.name(), Kind::Answer, text, Proof::Whole(whole)));
+                }
+            }
         };
         Some(Proposal::new(self.name(), Kind::Answer, text, Proof::Law(proof)))
     }

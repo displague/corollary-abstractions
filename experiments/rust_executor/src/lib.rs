@@ -6,6 +6,7 @@ mod agenda;
 mod arguments;
 mod big;
 mod letters;
+mod shelf;
 mod attribution;
 mod cardinality;
 mod cardinals;
