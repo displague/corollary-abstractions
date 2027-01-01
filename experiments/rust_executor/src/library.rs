@@ -7,17 +7,25 @@ use crate::{
 };
 use std::{collections::BTreeSet, sync::{LazyLock, OnceLock}};
 
-struct Entry {
+pub(crate) struct Entry {
     subject: &'static str,
-    id: &'static str,
+    pub(crate) id: &'static str,
     /// Without what is in brackets.
-    title: String,
+    pub(crate) title: String,
     meaning: &'static str,
     formula: &'static str,
     conditions: &'static str,
     symbols: Vec<(&'static str, &'static str)>,
     /// The words that name it.
-    key: BTreeSet<String>,
+    pub(crate) key: BTreeSet<String>,
+    /// How its author says it is known: "derived", "empirical"...
+    pub(crate) status: &'static str,
+    /// What checked it, and by which name.
+    pub(crate) checks: Vec<(&'static str, &'static str)>,
+    /// The book or paper it was written from.
+    pub(crate) source: &'static str,
+    wider: Vec<&'static str>,
+    narrower: Vec<&'static str>,
 }
 
 static ENTRIES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
@@ -25,10 +33,12 @@ static ENTRIES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
         .lines()
         .filter_map(|l| {
             let f: Vec<_> = l.split('\t').collect();
-            let [subject, id, title, meaning, formula, conditions, symbols] = f[..] else { return None };
+            let [subject, id, title, meaning, formula, conditions, symbols, status, by, names, source, wider, narrower] = f[..] else { return None };
             let symbols = symbols.split("||").filter_map(|s| s.split_once('|')).collect();
             let title = plain(title);
-            Some(Entry { subject, id, key: key(&title), title, meaning, formula, conditions, symbols })
+            let list = |s: &'static str| s.split('|').filter(|x| !x.is_empty());
+            let checks = list(by).zip(list(names)).collect();
+            Some(Entry { subject, id, key: key(&title), title, meaning, formula, conditions, symbols, status, checks, source, wider: list(wider).collect(), narrower: list(narrower).collect() })
         })
         .collect()
 });
@@ -157,9 +167,9 @@ const NAMES: &[(&str, &str)] = &[
 ];
 
 /// Words that say what sort of thing it is, not which.
-const SORT: &[&str] = &["formula", "equation", "law", "rule", "theorem", "the", "of", "a", "an", "for", "s", "definition", "identity", "principle", "concept", "statement", "in", "to", "on", "with", "from", "physics", "chemistry", "maths", "math", "mathematics", "statistics", "economics", "called", "exactly", "famous", "stuff", "thing", "using", "find", "calculate", "value", "idea", "term", "meaning", "is", "and"];
+pub(crate) const SORT: &[&str] = &["formula", "equation", "law", "rule", "theorem", "the", "of", "a", "an", "for", "s", "definition", "identity", "principle", "concept", "statement", "in", "to", "on", "with", "from", "physics", "chemistry", "maths", "math", "mathematics", "statistics", "economics", "called", "exactly", "famous", "stuff", "thing", "using", "find", "calculate", "value", "idea", "term", "meaning", "is", "and"];
 
-fn stem(w: &str) -> String {
+pub(crate) fn stem(w: &str) -> String {
     let w = w.trim_end_matches("'s").trim_end_matches('\'').replace('ö', "o");
     let w = match w.as_str() {
         "godel" | "goedel" | "godels" => "godel",
@@ -188,7 +198,7 @@ const WEAK: &[&str] = &["total", "simple", "average", "power", "second", "first"
 const WHOLE: &[&str] = &["narrative", "morphology", "geospatial_topology", "temporal_logic", "programming", "machine_learning", "provability", "differential_topology", "algebraic_topology", "differential_geometry", "number_theory", "geometric_modeling"];
 
 /// Words that only ask, and the names of subjects.
-const ASKING: &[&str] = &[
+pub(crate) const ASKING: &[&str] = &[
     "what", "how", "why", "when", "which", "who", "is", "are", "was", "were", "be", "do", "does", "did", "can", "could", "would", "should", "will", "shall", "may", "i", "you", "we", "me", "us", "one", "he", "they", "people", "someone", "somebody", "there", "here", "it", "its", "this", "that", "so", "and", "or", "but", "if", "then", "by", "at", "as", "up", "out", "down", "into", "about", "over", "between",
     "please", "pls", "plz", "thanks", "thank", "thx", "ty", "hi", "hey", "hello", "ok", "okay", "um", "uh", "er", "hmm", "yo", "sorry", "wait", "quick", "quickly", "question", "again", "just", "now", "also", "actually", "really", "basically", "simply", "simple", "briefly", "exactly", "precisely", "maybe", "anyway", "btw", "lol", "haha", "like", "right", "well", "kindly", "ever", "even", "some", "any", "all", "more", "much", "bit", "little",
     "tell", "explain", "define", "defined", "describe", "describes", "give", "gimme", "show", "remind", "reminder", "teach", "state", "stated", "states", "say", "says", "said", "mean", "means", "meant", "meaning", "write", "written", "work", "works", "working", "find", "finding", "calculate", "calculated", "calculating", "calculation", "compute", "computed", "computing", "get", "got", "figure", "determine", "determined", "derive", "derived", "express", "expressed", "measure", "measured", "go", "goes", "look", "looks", "help", "know", "need", "want", "remember", "forgot", "forget", "forgotten", "understand", "recall", "wondering", "wonder", "curious", "confused", "learn", "learning", "studying", "study", "studied", "revising", "revise", "use", "used", "using", "apply", "applied", "stand", "stands", "call", "called", "named", "known", "hold", "holds", "involve", "involves",
@@ -377,12 +387,35 @@ fn one_off(a: &str, b: &str) -> bool {
     }
 }
 
-fn choice(found: &[&Entry]) -> (bool, String) {
+pub(crate) const OFFER: &str = "I have more than one entry on that: ";
+
+pub(crate) fn by_id(id: &str) -> Option<&'static Entry> {
+    ENTRIES.iter().find(|e| e.id == id)
+}
+
+pub(crate) fn by_title(title: &str) -> Option<&'static Entry> {
+    ENTRIES.iter().find(|e| e.title == title)
+}
+
+/// The entry shown in a reply: it ends with its address.
+pub(crate) fn shown(text: &str) -> Option<&'static Entry> {
+    text.split('[').skip(1).filter_map(|s| s.split(']').next()).find_map(by_id)
+}
+
+/// The one entry of this name.
+pub(crate) fn only(name: &str) -> Option<&'static Entry> {
+    match find(name, name.split(' ').any(|w| matches!(w, "law" | "laws" | "rule" | "theorem")))?[..] {
+        [one] => Some(one),
+        _ => None,
+    }
+}
+
+pub(crate) fn choice(found: &[&Entry]) -> (bool, String) {
     match found {
         [one] => (true, one.say()),
         _ => {
             let names: Vec<_> = found.iter().map(|e| e.title.as_str()).collect();
-            (false, format!("I have more than one entry on that: {}. Which one?", names.join("; ")))
+            (false, format!("{OFFER}{}. Which one?", names.join("; ")))
         }
     }
 }
@@ -476,7 +509,23 @@ fn one_each(v: Vec<&'static Entry>) -> Vec<&'static Entry> {
 }
 
 impl Entry {
-    fn say(&self) -> String {
+    pub(crate) fn wider(&self) -> Vec<&'static Entry> {
+        self.wider.iter().filter_map(|i| by_id(i)).collect()
+    }
+
+    pub(crate) fn narrower(&self) -> Vec<&'static Entry> {
+        self.narrower.iter().filter_map(|i| by_id(i)).collect()
+    }
+
+    pub(crate) fn conditions(&self) -> &str {
+        self.conditions.trim_end_matches('.')
+    }
+
+    pub(crate) fn brief(&self) -> String {
+        if self.formula.is_empty() { self.title.clone() } else { format!("{}, {}", self.title, self.formula) }
+    }
+
+    pub(crate) fn say(&self) -> String {
         let mut out = format!("{}: {}.", self.title, self.meaning.trim_end_matches('.'));
         if !self.formula.is_empty() {
             out.push_str(&format!(" As a formula: {}", self.formula));

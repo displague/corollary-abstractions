@@ -56,6 +56,8 @@ pub(crate) struct Talk {
     mixed: bool,
     /// Who or what "it" is when nobody told is meant.
     subject: Option<String>,
+    /// Who the last answer named. "He" is them, and "it" is the subject.
+    person: Option<String>,
     /// The turn that spoke of a play.
     staged: usize,
     /// What else was asked with a role.
@@ -237,6 +239,8 @@ impl Talk {
             None => words,
         };
         let asks = asks || words.first().is_some_and(|w| matches!(w.key.as_str(), "what" | "who" | "where" | "when" | "why" | "how" | "which" | "whose" | "explain" | "tell" | "describe" | "is" | "are" | "do" | "does" | "did" | "can" | "could" | "would" | "will" | "should" | "was" | "were" | "has" | "have"));
+        // "In what year did it start": the preposition comes first. "In which case" is no question.
+        let asks = asks || put_first(words);
         let say = |text: String| Some(Said { text, lost: false, source: false, told: false, letters: false, clear: false });
         let sure_of = |text: String| Some(Said { text, lost: false, source: false, told: false, letters: false, clear: true });
         if let Some(text) = self.play(words, a) {
@@ -465,6 +469,7 @@ impl Talk {
             }
             self.why = Some("That's how Open English WordNet, my dictionary, has it.");
             self.subject = self.topic.clone().or(self.subject.take());
+            self.person = None;
             let letters = text.contains(" letters.") || text.contains(" \"");
             return Some(Said { text, lost: false, source: true, told: false, letters, clear: true });
         }
@@ -615,7 +620,7 @@ impl Talk {
         }
         // "When was she born?" goes on about the last one.
         let about = self.subject.clone().filter(|s| !words.iter().any(|w| w.key == s.to_lowercase()));
-        let (mut text, mut on) = (vec![], false);
+        let (mut text, mut on, mut them) = (vec![], false, false);
         for (i, w) in words.iter().enumerate() {
             let next = words.get(i + 1).map(|n| n.key.as_str());
             let stands = match w.key.as_str() {
@@ -626,13 +631,16 @@ impl Talk {
                 "there" if i > 1 && !matches!(words[i - 1].key.as_str(), "is" | "are" | "was" | "were") => Some(""),
                 _ => None,
             };
-            match (stands, &about) {
+            let one = matches!(w.key.as_str(), "he" | "she" | "him" | "his" | "hers" | "her") && self.person.is_some();
+            them |= one;
+            match (stands, if one { &self.person } else { &about }) {
                 (Some(end), Some(s)) => {
                     on = true;
                     text.push(format!("{s}{end}"));
                 }
                 (Some(_), None) => return None,
-                _ => text.push(if w.shown.is_empty() { w.key.clone() } else { w.shown.clone() }),
+                // "What's" is two words.
+                _ => text.push(if w.shown.is_empty() || words.get(i + 1).is_some_and(|n| n.shown.is_empty()) { w.key.clone() } else { w.shown.clone() }),
             }
         }
         let asked = text.join(" ").replace(" ,", ",");
@@ -642,7 +650,7 @@ impl Talk {
             // Whatever "he" means next, it's not the one before this.
             self.subject = None;
         }
-        let found = found.or_else(|| w.answer(&asked, self.read.map(|r| r.0).filter(|_| on && self.topic.is_none())))
+        let found = found.or_else(|| w.answer(&asked, self.read.map(|r| r.0).filter(|_| on && !them && self.topic.is_none())))
             .or_else(|| w.about(&shown(any(&["where|when is|are|was ?the *"], words).filter(|f| f[0].len() <= 4 && !on)?[0])))?;
         let old = if words.iter().any(|w| matches!(w.key.as_str(), "now" | "current" | "currently" | "today" | "latest" | "president" | "minister" | "population")) { ", as of 2023" } else { "" };
         Some(self.quoted(found, old))
@@ -652,7 +660,13 @@ impl Talk {
     fn quoted(&mut self, found: world::Found, old: &str) -> Said {
         self.why = Some(FROM_WORLD);
         self.read = Some((found.article, found.next));
-        self.subject = Some(world::spoken(found.title).to_owned());
+        // Going on about somebody keeps them.
+        self.person = found.names.clone().or(self.person.take());
+        // "Where is it kept?" is about the painting, also after a word on the painter.
+        let title = world::spoken(found.title);
+        if self.subject.is_none() || !self.person.as_ref().is_some_and(|p| p.contains(title)) {
+            self.subject = Some(title.to_owned());
+        }
         self.topic = None;
         let it = ["It ", "He ", "She ", "They ", "His ", "Her ", "Its ", "Their "].iter().any(|p| found.text.starts_with(p));
         let found = world::Found { text: if it { format!("{}: {}", world::spoken(found.title), found.text) } else { found.text }, ..found };
@@ -1433,6 +1447,15 @@ impl Talk {
         let more = if others.is_empty() { String::new() } else { format!(" Or perhaps {}.", others.iter().map(|o| format!("\"{o}\"")).collect::<Vec<_>>().join(" or ")) };
         Some(format!("That sounds like \"{}\": {}.{more}", m.names[0], short(m.gloss)))
     }
+}
+
+/// "In what year did it start", "for how long was he king".
+fn put_first(words: &[Word]) -> bool {
+    let key = |i: usize| words.get(i).map_or("", |w| w.key.as_str());
+    matches!(key(0), "in" | "on" | "at" | "to" | "from" | "for" | "by" | "of" | "with" | "about" | "under" | "near" | "during")
+        && matches!(key(1), "what" | "which" | "whose" | "how" | "whom")
+        && !matches!(key(2), "case" | "event")
+        && words.iter().skip(2).any(|w| matches!(w.key.as_str(), "is" | "are" | "was" | "were" | "do" | "does" | "did" | "can" | "could" | "will" | "would" | "should" | "has" | "have" | "had"))
 }
 
 /// Words that no question is about.

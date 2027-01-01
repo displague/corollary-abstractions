@@ -12,9 +12,10 @@ bar is not installed.
 
 Chosen first by the owner.
 
-1. **Tried once, missed by one answer, not installed** ([ADR 0254](adr/0254-does-it-answer.md)).
-   **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
-   right sentence is among those found, then train, then test on new questions.
+1. **Done: the answer-checking reader, beside the rules** ([ADR 0256](adr/0256-both-searches.md)).
+   Alone it missed its bar by one answer ([ADR 0254](adr/0254-does-it-answer.md)). Together they are
+   right on 42 of 80 new questions where the rules were right on 35. A release must still carry
+   the two files, with their notices.
 2. The same reader on stories that do not settle their question (v0.32 §2).
 3. **Composed replies.** A suggestion, a sentence with a given word, a kind word. Three
    rounds of patterns left good replies at a third. No design yet, and no fourth round.
@@ -41,9 +42,9 @@ If the first slice is not decided in this cycle, both go to the backlog.
 ## 3b. What earlier releases could do
 
 A [review of every release](REVIEW-what-was-lost.md), asked for by the owner, lists twelve
-things once possible and not askable today. The small ones come first: answering "which one?",
-what a law is a special case of, whether it is proved, where an answer came from, editing a
-scaling answer, and carrying it to another formula. Wrong answers still open are listed there.
+things once possible and not askable today. **The six small ones are done**
+([ADR 0255](adr/0255-go-on-about-it.md)): 23 of a new writer's 60 follow-ups were good at first, and
+most of the rest ask for laws the library lacks (§1.5). Wrong answers still open are listed there.
 
 ## 4. Remove the Python that Rust has outgrown
 

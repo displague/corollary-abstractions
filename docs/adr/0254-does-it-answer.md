@@ -92,3 +92,5 @@ narrower: the first woman with *this* prize, the fastest animal in a dive.
 **Next, if tried again.** Both searches together, with practice sentences that are true of a
 narrower thing. It needs two new writers, since these sets are now opened. The code and its
 trainer stay on `feature/answer-reader`, and no release uses them.
+
+**Tried again and installed**: [ADR 0256](0256-both-searches.md).

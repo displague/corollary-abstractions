@@ -61,6 +61,11 @@ pub(crate) fn among(list: &str, word: &str) -> bool {
 
 /// Words, numbers and marks, in lower case.
 pub(crate) fn tokens(text: &str) -> Vec<String> {
+    cut(text).iter().map(|w| w.to_lowercase()).collect()
+}
+
+/// The same words as they were written.
+pub(crate) fn cut(text: &str) -> Vec<String> {
     let c: Vec<char> = text.replace('\u{2019}', "'").chars().collect();
     let letter = |i: usize| c.get(i).is_some_and(|c| c.is_alphanumeric() && !c.is_ascii_digit());
     let digit = |i: usize| c.get(i).is_some_and(char::is_ascii_digit);
@@ -83,7 +88,7 @@ pub(crate) fn tokens(text: &str) -> Vec<String> {
                 continue;
             }
         }
-        out.push(c[from..i].iter().collect::<String>().to_lowercase());
+        out.push(c[from..i].iter().collect::<String>());
     }
     out
 }
@@ -96,7 +101,7 @@ pub(crate) fn ten(w: &str) -> Option<u64> {
     TENS.iter().position(|n| *n == w).map(|n| n as u64 * 10 + 20)
 }
 
-fn number(w: &str) -> Option<u64> {
+pub(crate) fn number(w: &str) -> Option<u64> {
     let w = w.strip_suffix("'s").unwrap_or(w);
     if w.starts_with(|c: char| c.is_ascii_digit()) {
         let groups: Vec<_> = w.split(',').collect();
