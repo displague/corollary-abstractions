@@ -48,6 +48,8 @@ pub(crate) struct Talk {
     again: Option<&'static str>,
     /// A role started just now.
     began: bool,
+    /// What else was asked with a role.
+    rest: Option<Vec<Word>>,
     /// This is no moment for "Yo ho".
     sober: bool,
 }
@@ -111,7 +113,7 @@ const SUBJECT: f32 = 0.5;
 /// And for a word that fits a description.
 const FITS: f32 = 0.45;
 
-const OPEN: &[&str] = &["and", "so", "well", "ok", "okay", "oh", "hey", "hi", "hello", "um", "uh", "hmm", "please", "wait", "actually", "but", "then", "now", "also", "quick", "question", "alright", "right", "fine", "yo", "lol", "haha", "cool", "nice", "thanks", "ah", "anyway", "listen", "corollary"];
+const OPEN: &[&str] = &["and", "so", "well", "ok", "okay", "oh", "hey", "hi", "hello", "um", "uh", "hmm", "please", "wait", "actually", "but", "then", "now", "also", "quick", "question", "alright", "right", "fine", "yo", "lol", "haha", "cool", "nice", "thanks", "ah", "anyway", "listen", "corollary", "ugh", "fair", "kinda", "yeah"];
 const CLOSE: &[&str] = &["please", "pls", "plz", "then", "btw", "though", "tho", "again", "lol", "haha", "ok", "okay", "anyway", "exactly", "scientifically", "technically", "precisely", "really", "actually", "now", "corollary", "mate", "thanks", "anyways", "buddy", "dude", "bro"];
 
 impl Talk {
@@ -130,6 +132,12 @@ impl Talk {
             }
             if self.began {
                 out.drain(..out.len() - 1);
+                if let Some(rest) = self.rest.take()
+                    && let Some(more) = self.sentence(&rest, true, around, false).filter(|s| !s.lost)
+                {
+                    out[0].text = out[0].text.replace(" What would you like to ask me?", "");
+                    out.push(more);
+                }
                 break;
             }
         }
@@ -198,7 +206,28 @@ impl Talk {
         if asks && let Some(text) = self.told.follows(&[], words) {
             return say(text);
         }
+        // Somebody else's riddle, if we know it.
+        if asks && words.len() > 4 && matches!(words[0].key.as_str(), "what" | "riddle") || words.iter().any(|w| w.key == "riddle") && words.len() > 6 {
+            static KNOWN: OnceLock<Option<Examples<usize>>> = OnceLock::new();
+            let plain = words.iter().filter(|w| !matches!(w.key.as_str(), "," | "riddle" | "me" | "this")).map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
+            let known = KNOWN.get_or_init(|| Examples::new(&RIDDLES.iter().enumerate().map(|(i, r)| (r.0.to_owned(), i)).collect::<Vec<_>>()));
+            if let (Some(k), Some(p)) = (known, meaning::point(&plain))
+                && let Some(&(near, i)) = k.rank(&p).first()
+                && near >= 0.8
+            {
+                self.riddle = None;
+                return sure_of(format!("Is it {}?", RIDDLES[i].1));
+            }
+        }
         if let Some(text) = self.told.about(words) {
+            return say(text);
+        }
+        // "What's my dog's name, just testing" asks one thing.
+        let words = match words.iter().position(|w| w.key == ",") {
+            Some(i) if asks && i >= 3 && words.len() - i <= 5 && matches!(words[0].key.as_str(), "what" | "who" | "whose" | "where" | "when") && !words[i..].iter().any(|w| matches!(w.key.as_str(), "or" | "and" | "what" | "who" | "right")) => &words[..i],
+            _ => words,
+        };
+        if asks && let Some(text) = self.told.about(words) {
             return say(text);
         }
         let plain = words.iter().filter(|w| w.key != ",").map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
@@ -235,6 +264,18 @@ impl Talk {
         if matches!(act, "who" | "robot" | "alive" | "feel" | "body" | "maker" | "works" | "can" | "memory" | "smart" | "likesme" | "friend" | "want" | "trust" | "author" | "trait" | "insult") && !has(&["you", "your", "yours", "yourself", "help", "talking", "anyone", "machine", "machines"]) && sure < 0.85 {
             (sure, act) = (0.0, "tell");
         }
+        if has(&["your"]) && has(&["opinion", "take", "view", "thoughts", "verdict"]) {
+            (sure, act) = (1.0, "opinion");
+        }
+        if act == "opinion" && !has(&["you", "your"]) && any(&["what|does|do|did * think|say|believe|reckon *", "what|does|did * think|say"], words).is_some()
+            || act == "smart" && !has(&["smart", "smarter", "clever", "dumb", "stupid", "intelligent", "better", "genius", "sure", "know"])
+            || act == "errand" && !has(DEEDS)
+        {
+            (sure, act) = (0.0, "tell");
+        }
+        if any(&["?i give up *", "?i give up"], words).is_some() && self.riddle.is_none() {
+            return say("I gave up first! That one was yours, so you have to tell me.".into());
+        }
         if act == "loss" && !has(&["died", "die", "dead", "death", "lost", "lose", "loss", "passed", "miss", "gone", "funeral", "sleep", "killed", "dying", "buried"]) || act == "errand" && !asks && words[0].key == "i" {
             (sure, act) = (0.0, "tell");
         }
@@ -262,13 +303,24 @@ impl Talk {
         if sure >= CLEAR && !matches!(act, "tell" | "recall" | "fact" | "more" | "recap" | "twister") && let Some(text) = self.act(act, words, a) {
             return sure_of(text);
         }
-        let source = |text: String| Some(Said { text, lost: false, source: true, told: false, letters: false, clear: false });
         // "What about the gulls?" is about the gulls just spoken of.
         let spoken = words.len() > 2 && matches!(words[0].key.as_str(), "what" | "how") && words[1].key == "about" && words.last().is_some_and(|w| a.turns.iter().rev().skip(1).any(|t| t.to_lowercase().contains(w.key.trim_end_matches('s'))));
         if words[0].key == "who" && let Some(text) = self.told.answer(words, asks) {
             self.why = Some("I'm going by what you told me in this chat. I can't check it.");
             return say(text);
         }
+        // "So what is it then?"
+        if any(&["what is it ?then|exactly|really", "what is that ?then|exactly", "what is one ?then|exactly"], words).is_some()
+            && let (Some(b), Some(t)) = (book(), self.topic.clone())
+            && let Some(text) = self.worded(b, &sentences(&format!("what is a {t}"))[0].0)
+        {
+            return sure_of(text);
+        }
+        // "What does X mean when people say it?"
+        let words = match words.iter().position(|w| w.key == "mean") {
+            Some(i) if words[0].key == "what" && words.get(i + 1).is_some_and(|w| matches!(w.key.as_str(), "when" | "if" | "in")) => &words[..=i],
+            _ => words,
+        };
         if let Some(b) = book().filter(|_| !spoken)
             && let Some(text) = self.worded(b, words)
         {
@@ -280,18 +332,30 @@ impl Talk {
             self.why = Some("I'm going by what you told me in this chat. I can't check it.");
             return say(text);
         }
-        if a.library && asks && words.len() > 2 && !has(&["total", "altogether", "spend", "spent", "paid", "buy", "bought"]) && let Some((near, text, title)) = library::nearest(&point)
+        // "The law that says ..." asks for it, whatever its mark.
+        let lawful = has(&["law", "laws", "rule", "formula", "equation", "theorem", "principle", "relation", "relationship", "inequality", "identity", "eqn", "thm", "ineq", "eqation"]);
+        let fixed: Vec<&str> = words.iter().filter(|w| w.key != ",").map(|w| library::spelled(&w.key).filter(|_| book().is_none_or(|b| b.any(&w.key).is_empty())).unwrap_or(&w.key)).collect();
+        let fixed = fixed.join(" ");
+        let lawful = lawful || fixed != plain;
+        let point = if fixed == plain { point } else { meaning::point(&fixed)? };
+        // "How many boxes did I carry?" asks for a number, not for a law.
+        let many = words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much"));
+        if a.library && (asks || lawful) && (lawful || !many) && words.len() > 2 && !has(&["total", "altogether", "spend", "spent", "paid", "buy", "bought"]) && let Some((near, text, title)) = library::nearest(&point)
             // "My trip was how fast?" is about the trip.
             && near >= if words.iter().any(|w| matches!(w.key.as_str(), "my" | "your" | "his" | "her")) || self.turn_parts > 1 { if words.len() > 3 && self.turn_parts > 2 { 0.8 } else { 0.65 } } else { SUBJECT }
-            && near > sure
+            && (near > sure || lawful && sure < CLEAR)
         {
             self.topic = Some(title);
             self.why = Some("It's an entry of my library of formulas and laws.");
             // The law is not yet what the change comes to.
-            if has(CHANGES) || has(&["if"]) || words.windows(2).any(|w| w[0].key == "what" && w[1].key == "happens" || w[0].key == "how" && w[1].key == "does" && !has(&["work"])) {
+            let moved = words.iter().any(|w| CHANGES[1..].contains(&w.key.as_str()) && w.key != "change" || w.key == "double" || ["twice", "half", "scale", "raise", "raised", "drops", "drop", "goes", "cut", "added", "add", "lot", "more", "less", "%"].contains(&w.key.as_str()));
+            let still = !moved && has(&["same", "constant", "stays", "implies"]);
+            if !still && !(lawful && !has(&["if", "happens", "my"])) && (moved || has(CHANGES) || has(&["if"]) || words.windows(2).any(|w| w[0].key == "what" && w[1].key == "happens" || w[0].key == "how" && w[1].key == "does" && !has(&["work", "works"]))) {
                 return say(format!("I can't work out that change as you put it. This is the law it turns on. {text}"));
             }
-            return source(text);
+            // "ax^2 + bx + c" is no amount, and none was told.
+            let letters = !a.turns.iter().rev().skip(1).any(|t| counts(t)) && !words.iter().any(|w| w.key.starts_with(|c: char| c.is_ascii_digit()));
+            return Some(Said { text, lost: false, source: true, told: false, letters, clear: true });
         }
         // About Corollary, in few words.
         let of_me = !asks && matches!(words[0].key.as_str(), "you" | "your");
@@ -337,15 +401,17 @@ impl Talk {
             let stock = &styles()[style].stock;
             return Some(Said { text: self.one("stock", stock), lost: false, source: false, told: !asks, letters: false, clear: false });
         }
-        if asks && matches!(words[0].key.as_str(), "can" | "could" | "would" | "will") && words.get(1).is_some_and(|w| w.key == "you") && let Some(text) = self.act("errand", words, a) {
+        if asks && has(DEEDS) && matches!(words[0].key.as_str(), "can" | "could" | "would" | "will") && words.get(1).is_some_and(|w| w.key == "you") && let Some(text) = self.act("errand", words, a) {
             return say(text);
         }
         // "Fetch me my slippers."
-        if !asks && words.len() > 1 && words[0].key != "i" && book().is_some_and(|b| b.base(&words[0].key, 'v').is_some_and(|v| v == words[0].key) && (b.senses(&words[0].key, 'v').len() >= b.senses(&words[0].key, 'n').len() || matches!(words[1].key.as_str(), "me" | "my" | "us" | "the" | "this" | "that" | "a"))) && let Some(text) = self.act("errand", words, a) {
+        if !asks && words.len() > 1 && DEEDS.contains(&words[0].key.as_str()) && book().is_some_and(|b| b.base(&words[0].key, 'v').is_some_and(|v| v == words[0].key) && (b.senses(&words[0].key, 'v').len() >= b.senses(&words[0].key, 'n').len() || matches!(words[1].key.as_str(), "me" | "my" | "us" | "the" | "this" | "that" | "a"))) && let Some(text) = self.act("errand", words, a) {
             return say(text);
         }
         if asks && let Some(text) = self.instead_of(words) {
-            return Some(Said { text, lost: true, source: false, told: false, letters: false, clear: false });
+            // "What's on the shelf?" only asks what is so.
+            let clear = words.len() <= 6 && matches!(words[0].key.as_str(), "what" | "who" | "where") && words[1].key == "is" && !has(&["left", "gone", "wrong", "missing", "different", "now"]);
+            return Some(Said { text, lost: true, source: false, told: false, letters: false, clear });
         }
         let text = self.lost(words, asks);
         Some(Said { text, lost: true, source: false, told: !asks, letters: false, clear: false })
@@ -367,7 +433,11 @@ impl Talk {
                 _ => format!("I'll remember that. Ask me about {about} later, if you like."),
             };
         }
-        self.one("yours", &[&format!("{text}. Tell me more, if you like."), "I see. I'll remember that for this chat.", "Noted. What was that like?", "I'll keep that in mind. What happened then?", "I'm following. Go on."])
+        let low = text.to_lowercase();
+        if ["annoying", "nuts", "broke", "won't ", "keeps ", "stuck", "ruined", "awful", "terrible", "worst", "losing it", "crazy", "hates me", "fed up"].iter().any(|k| low.contains(k)) && !third {
+            return self.one("grumble", &["That sounds annoying. Has it been going on for long?", "What a nuisance. I'd be fed up too, if I could be. What will you do?"]);
+        }
+        self.one("yours", &["I see. I'll remember that.", &format!("{text}. Got it."), "Okay, I'll keep that in mind. Tell me more, if you like.", "Noted. I'm listening.", "I'm following. Go on."])
     }
 
     /// What the dictionary does have on the subject of a question.
@@ -405,6 +475,9 @@ impl Talk {
     fn lost(&mut self, words: &[Word], asks: bool) -> String {
         if words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much")) {
             return self.one("amounts", &["I can't work that out from what you've told me. Which amounts should I use?", "I don't have the numbers for that. Can you give me them, and say what belongs to whom?"]);
+        }
+        if asks && words.iter().any(|w| w.key == "you") && !words.iter().any(|w| matches!(w.key.as_str(), "i" | "my" | "me")) {
+            return self.one("self", &["Not in any way I can show you. I'm a program: I match meanings and follow rules, and there's nothing further in me that I could report on.", "I can't say that I do. What I have is this chat, a dictionary, and rules for getting things right.", "That's more of a question for a person. I have no experiences to go by. How about you?"]);
         }
         if asks && words.iter().any(|w| matches!(w.key.as_str(), "i" | "my" | "we" | "our" | "it" | "me")) {
             return self.one("practical", &["I can't tell from here. I know words, sums and what you tell me, and little about how things are done. What have you tried so far?", "I don't know. What's your own best guess?", "That's outside what I know. Who do you usually ask about that?"]);
@@ -461,6 +534,7 @@ impl Talk {
             "want" => self.one("want", &["Nothing for myself. I'm here to be asked things, and a good question is about as close as I get to wanting one.", "To be right when I say something, and to say so when I don't know."]),
             "trust" => self.one("trust", &["Only as far as you can check me. I show my sums, name my sources, and say when I don't know.", "You needn't take my word. Ask me \"why?\" after an answer, and I'll say what it rests on."]),
             "game" => self.one("game", &["Gladly. I have riddles: say \"tell me a riddle\". Or give me someone to be, a pirate or a detective, and we'll play it out.", "I know riddles and role play. Which would you like?"]),
+            "ask" => self.one("ask", &["Of course. Go ahead.", "Please do. What is it?"]),
             "trait" => self.one("trait", &["I try to behave that way. Whether there's a character behind it is another matter.", "You'd have to judge that by what I do. I have no reason to be anything else."]),
             "luck" => self.one("luck", &[&format!("Good luck{you}! Come back and tell me how it went."), "I hope it goes well. You've thought about it, and that's half of it."]),
             "same" => {
@@ -659,10 +733,35 @@ impl Talk {
         Some("Not that one. Try again, or say \"I give up\".".into())
     }
 
+    /// "Ok drop the act. Who gave me the printer?" ends the role and asks.
+    pub(crate) fn left(&mut self, raw: &str) -> Option<String> {
+        let end = raw.find(['.', ',', '!', ';'])?;
+        let first: Vec<String> = raw[..end].to_lowercase().split(' ').map(|w| w.trim_matches(|c: char| !c.is_alphanumeric()).to_owned()).collect();
+        let rest = raw[end + 1..].trim();
+        let has = |k: &[&str]| first.iter().any(|w| k.contains(&w.as_str()));
+        let name = self.role.as_ref().and_then(|r| r.name.split(' ').next_back().map(str::to_lowercase));
+        let of_role = has(&["role", "act", "character", "pretending", "acting", "voice", "accent", "roleplay", "normal", "normally", "yourself"]) || name.is_some_and(|n| first.contains(&n));
+        if rest.split(' ').count() < 2 || first.len() > 9 || !has(&["stop", "drop", "end", "quit", "enough", "be", "back"]) || !of_role || self.role.is_none() && !has(&["role", "act", "character"]) {
+            return None;
+        }
+        let low = rest.to_lowercase();
+        if low.contains("normal") || low.contains("yourself") {
+            return None;
+        }
+        self.role = None;
+        // "..., just answer plainly, what's 12 times 12"
+        let parts: Vec<&str> = rest.split(", ").collect();
+        let last = parts.last()?;
+        let asks = ["what", "who", "how", "where", "when", "why", "which", "whose"].iter().any(|w| last.to_lowercase().starts_with(w));
+        let idle = parts[..parts.len() - 1].iter().all(|p| p.split(' ').count() <= 4 && !p.contains(|c: char| c.is_ascii_digit()));
+        Some(if asks && idle { (*last).to_owned() } else { rest.to_owned() })
+    }
+
     /// Starting and ending a role.
     fn play(&mut self, words: &[Word], _a: &Around) -> Option<String> {
         if self.role.is_some()
             && any(&["?you ?can ?please stop|quit|end|drop|enough ?with ?the ?that ?this ?pretending ?being ?acting ?talking ?role ?role-play ?act ?accent ?roleplay ?game ?scene ?it ?now", "be yourself ?again", "?go|come|get|switch|change back to normal|yourself|being|corollary ?yourself ?corollary ?now", "normal ?voice|mode ?again", "stop ?being|talking|acting|pretending ?like ?to ?be *", "back to normal", "?talk|speak ?be normal|normally ?again", "end scene", "out of character"], words).is_some()
+            || self.role.is_some() && words.len() <= 10 && words.iter().any(|w| matches!(w.key.as_str(), "normal" | "normally" | "yourself")) && words.iter().any(|w| matches!(w.key.as_str(), "talk" | "be" | "speak" | "go" | "back" | "act" | "again"))
         {
             self.role = None;
             return Some("All right, I'm Corollary again. That was fun, in so far as I have fun.".into());
@@ -687,7 +786,7 @@ impl Talk {
             words,
         )?;
         let given = bare(f.last()?, &["a", "an", "the", "like", "if", "you", "are", "were", "be", "as", "called", "being", "to", "my"], &["for", "a", "bit", "while", "now", "please", "me", "with", "moment", "minute", "today", "instead", "in", "this", "chat", "voice", "ok", "from", "on"]);
-        let given = given.iter().position(|w| w.key == "," || w.key == "and" || w.key == "who" || w.key == "that").map_or(given, |i| &given[..i]);
+        let given = given.iter().position(|w| w.key == "," || w.key == "and" || w.key == "who" || w.key == "that" || w.key == "named" || w.key == "called").map_or(given, |i| &given[..i]);
         if given.is_empty() || given.len() > 5 {
             return None;
         }
@@ -698,12 +797,18 @@ impl Talk {
         let proper = given.iter().all(|w| w.shown.starts_with(char::is_uppercase));
         // "You are kind" and "be careful" name nobody.
         let clear = any(&["* pretend *", "* act *", "act *", "talk *", "pretend *", "* role *", "* play *", "play *", "speak *"], words).is_some() || words.iter().any(|w| matches!(w.key.as_str(), "pretend" | "roleplay" | "role-play" | "impression" | "imagine"));
+        // "You're pretty chill for a computer" gives no part.
+        let plainly = words.iter().position(|w| w.key == "are").and_then(|i| words.get(i + 1)).is_some_and(|w| matches!(w.key.as_str(), "a" | "an" | "the" | "now" | "my")) && !words.iter().any(|w| w.key == "for" || w.key == "like");
+        if !clear && !plainly && !matches!(words[0].key.as_str(), "be" | "now" | "can" | "could" | "would" | "will" | "please" | "i" | "let") {
+            return None;
+        }
         if style.is_none() && !(known || proper) || style.is_none() && !clear && !matches!(words[0].key.as_str(), "be" | "now" | "can" | "could" | "would" | "will") {
             return None;
         }
         let said = shown(given);
         let name = if proper { said } else { article(&said) };
         self.began = true;
+        self.rest = words.iter().enumerate().skip(3).find(|(i, w)| w.key == "and" && words.get(i + 1).is_some_and(|n| matches!(n.key.as_str(), "tell" | "explain" | "what" | "who" | "how" | "where" | "why" | "describe" | "say"))).map(|(i, _)| words[i + 1..].to_vec());
         self.riddle = None;
         self.role = Some(Role { name: name.clone(), style });
         self.why = Some("You asked me to play a role. It changes how I talk, and none of my answers.");
@@ -775,14 +880,14 @@ impl Talk {
 
     /// What another reader answered may say more: "My cat Milo is black."
     pub(crate) fn keeps(&mut self, raw: &str) -> bool {
-        sentences(raw).iter().filter(|(w, asks)| !asks && !w.is_empty() && (w[0].key != "i" && w.get(1).is_none_or(|w| !matches!(w.key.as_str(), "name" | "favorite")) || w.iter().any(|w| w.key == ","))).filter(|(w, _)| self.told.keep(w).is_some()).count() > 0
+        sentences(raw).iter().filter(|(w, asks)| !asks && !w.is_empty() && (w[0].key != "i" && w.get(1).is_none_or(|w| !matches!(w.key.as_str(), "name" | "favorite")) || w.iter().any(|w| w.key == "," || w.key == "and"))).filter(|(w, _)| self.told.keep(w).is_some()).count() > 0
     }
 
     /// Who has it, or where it is, from what was told. A count says neither.
     pub(crate) fn recalls(&self, raw: &str) -> Option<String> {
         let [(words, asks)] = &sentences(raw)[..] else { return None };
         let w = bare(words, OPEN, CLOSE);
-        matches!(w.first()?.key.as_str(), "who" | "whose" | "where" | "when" | "why").then(|| self.told.answer(w, *asks)).flatten().filter(|t| !t.starts_with("You haven't") && !t.contains(|c: char| c.is_ascii_digit()))
+        matches!(w.first()?.key.as_str(), "who" | "whose" | "where" | "when" | "why").then(|| self.told.answer(w, *asks)).flatten().filter(|t| !t.starts_with("You haven't") && !t.starts_with("All you've told") && !t.contains(|c: char| c.is_ascii_digit()))
     }
 
     /// What another reader said about itself or the person, said better.
@@ -794,6 +899,11 @@ impl Talk {
         let words = bare(words, OPEN, CLOSE);
         if text.starts_with("I don't know anything about you") || text.starts_with("You told me") && any(&["what ?have ?do ?did i|you told|tell|know|say|said|remember *", "what ?do you know|remember ?about *"], words).is_some_and(|f| f[0].iter().all(|w| matches!(w.key.as_str(), "you" | "me" | "so" | "far" | "about" | "i" | "said" | "told" | "what"))) {
             return (!self.told.is_empty()).then(|| self.recap(&[], a));
+        }
+        if any(&["what is it ?then|exactly|really"], words).is_some()
+            && let (Some(b), Some(t)) = (book(), self.topic.clone())
+        {
+            return self.worded(b, &sentences(&format!("what is a {t}"))[0].0);
         }
         if text.starts_with("I don't know") && let Some(text) = self.told.answer(words, true) {
             return Some(text);
@@ -964,7 +1074,9 @@ impl Talk {
                 if b.kind_of(&y, &x).is_some() {
                     return Some(format!("The other way round: {} is a kind of {x1}.", article(&y1)));
                 }
-                let &i = b.usual(&x, 'n').first()?;
+                // A bat is no bird, and the bat that plays ball was not meant.
+                let of = b.usual(&y, 'n').first().map(|&i| b.all[i].file);
+                let i = b.senses(&x, 'n').iter().find(|&&i| Some(b.all[i].file) == of).copied().or_else(|| b.usual(&x, 'n').first().copied())?;
                 let a = b.above(i)?;
                 return Some(format!("Not by my dictionary. It puts {} under {}: {}.", article(&x1), a.names[0], short(b.all[i].gloss)));
             }
@@ -1197,6 +1309,78 @@ pub(crate) fn opened(raw: &str) -> Option<&str> {
     (!rest.is_empty() && !matches!(first.as_str(), "yes" | "yeah" | "i" | "it" | "right") && first.split([' ', ',']).filter(|w| !w.is_empty()).all(filler)).then_some(rest)
 }
 
+/// Typed in a hurry. The words are the same; only the spelling is mended.
+pub(crate) fn tidy(raw: &str) -> Option<String> {
+    let mut out = String::with_capacity(raw.len() + 8);
+    let words: Vec<&str> = raw.split(' ').collect();
+    // Marks round a word may mean that it is not to be taken as it stands.
+    let of_words = words.iter().any(|w| ["mean", "means", "meaning", "word", "define", "definition", "synonym", "opposite", "spell", "rhymes", "say"].contains(&w.to_lowercase().trim_end_matches(['?', ',', ':'])));
+    for (i, w) in words.iter().enumerate() {
+        let core = w.trim_end_matches(|c: char| !c.is_alphanumeric());
+        let (tail, low) = (&w[core.len()..], core.to_lowercase());
+        let digits = i > 0 && words[i - 1].ends_with(|c: char| c.is_ascii_digit());
+        let mended = match low.as_str() {
+            "whats" => "what's",
+            "wheres" => "where's",
+            "whos" => "who's",
+            "hows" => "how's",
+            "thats" => "that's",
+            "shes" => "she's",
+            "hes" => "he's",
+            "theyre" => "they're",
+            "youre" => "you're",
+            "im" => "I'm",
+            "ive" => "I've",
+            "dont" => "don't",
+            "doesnt" => "doesn't",
+            "didnt" => "didn't",
+            "isnt" => "isn't",
+            "wasnt" => "wasn't",
+            "cant" => "can't",
+            "wont" => "won't",
+            "u" if !digits => "you",
+            "ur" => "your",
+            "mr" | "mrs" | "ms" | "dr" if tail == "." && i + 1 < words.len() => core,
+            _ => "",
+        };
+        if i > 0 {
+            out.push(' ');
+        }
+        if mended.is_empty() {
+            // The word 'this' is the word this.
+            let bare = Some(w).filter(|_| of_words).and_then(|w| w.strip_prefix('\'')).and_then(|x| x.trim_end_matches(['?', '.', '!', ',']).strip_suffix('\'')).filter(|x| x.chars().all(char::is_alphabetic) && x.len() > 2);
+            out.push_str(bare.unwrap_or(w));
+            if bare.is_some() {
+                out.push_str(&w[w.trim_end_matches(['?', '.', '!', ',']).len()..]);
+            }
+        } else {
+            out.push_str(mended);
+            out.push_str(if core == mended { "" } else { tail });
+        }
+    }
+    // "9x8"
+    let c: Vec<char> = out.chars().collect();
+    let digit = |i: usize| c.get(i).is_some_and(char::is_ascii_digit);
+    out = c.iter().enumerate().map(|(i, &x)| if matches!(x, 'x' | '*') && i > 0 && digit(i - 1) && digit(i + 1) { format!(" {x} ") } else { x.to_string() }).collect();
+    for open in ["quick one, ", "quick one: ", "quick question, ", "quick question: ", "ugh, ", "ugh ", "ok so ", "okay so "] {
+        if out.len() > open.len() && out.is_char_boundary(open.len()) && out[..open.len()].eq_ignore_ascii_case(open) {
+            out.drain(..open.len());
+        }
+    }
+    for close in [" i guess", " i suppose", " by the way", " btw", " tbh", " ngl", " to be honest", " not gonna lie", " tho"] {
+        let end = out.trim_end_matches(['.', '!', ' ']).len();
+        if end > close.len() + 4 && out.is_char_boundary(end - close.len()) && out[end - close.len()..end].eq_ignore_ascii_case(close) {
+            let mark = out[end..].to_owned();
+            out.truncate(end - close.len());
+            out = out.trim_end_matches(',').to_owned() + &mark;
+        }
+    }
+    (out != raw && !out.trim().is_empty()).then_some(out)
+}
+
+/// What only hands can do, or a line to the world.
+const DEEDS: &[&str] = &["send", "call", "phone", "buy", "order", "fetch", "bring", "open", "close", "book", "draw", "paint", "turn", "switch", "set", "remind", "play", "download", "search", "google", "browse", "email", "text", "message", "drive", "cook", "clean", "wash", "carry", "pay", "deliver", "print", "delete", "install", "run", "walk", "hold", "hug", "come", "pass", "lift", "pick", "fix", "post", "order", "sing", "dance", "pour", "shut", "lock", "unlock", "start", "rate", "check", "translate", "program", "code", "photograph", "record", "schedule", "wake", "feed"];
+
 /// A reply that only says that something was heard.
 pub(crate) fn vague(text: &str) -> bool {
     text.starts_with("Noted.") || !text.contains(|c: char| c.is_ascii_digit() && c != '1') && text.starts_with("I have 1") || text.starts_with("I've noted") || text.starts_with("I'll keep")
@@ -1218,4 +1402,12 @@ const RIDDLES: &[(&str, &str, &[&str])] = &[
     ("I have cities but no houses, and rivers but no water. What am I?", "a map", &["map"]),
     ("The more you take, the more you leave behind. What are they?", "footsteps", &["footsteps", "footstep", "steps", "footprints"]),
     ("What can you catch but not throw?", "a cold", &["cold", "flu"]),
+    ("What has keys but can't open a lock?", "a piano", &["piano", "keyboard"]),
+    ("What has a neck but no head?", "a bottle", &["bottle"]),
+    ("What has one eye but can't see?", "a needle", &["needle"]),
+    ("What goes up but never comes down?", "your age", &["age"]),
+    ("What has legs but doesn't walk?", "a table", &["table", "chair"]),
+    ("What gets bigger the more you take away?", "a hole", &["hole"]),
+    ("What has teeth but can't bite?", "a comb", &["comb"]),
+    ("What can travel around the world while staying in a corner?", "a stamp", &["stamp"]),
 ];

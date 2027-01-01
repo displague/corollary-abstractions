@@ -1,6 +1,6 @@
 # 0252. A real conversation
 
-Date: 2027-01-01. Status: registered before the code.
+Date: 2027-01-01. Status: first reading missed; second try registered.
 
 **What is wrong.** In the user's first real chat it answered sums, and then said "I couldn't
 establish a supported reading from this conversation" to "Let's chat", "What are you, a
@@ -44,3 +44,33 @@ questions. Two judges who know nothing of the program mark every reply: good, we
 
 If the chats miss, what fails is switched off or said plainly here. The writers' files are
 opened once, after the code is frozen in a commit.
+
+## First reading: missed
+
+Frozen at `4f8050d`, opened once. Mean of the two judges, 144 replies each:
+
+| | good | weak | bad |
+|---|---|---|---|
+| bar | 60% or more | | 5% or less |
+| this | 38% | 33% | 30% |
+| main | 10% | 87% | 3% |
+
+The library gave the subject asked for in 14 of 40. Gate: two gained, nothing lost, nothing
+new wrong. Public benchmarks: the same. Message 100 took under 0.1 s.
+
+Main is seldom bad because it nearly always says that it could not read the message.
+
+What was bad, and its cause:
+
+- "I can't do that from here" to "what's the answer" and "kinda tired": the nearest example
+  was taken where no deed was asked for. It now needs a word for a deed.
+- "You haven't told me that", and then what it was told.
+- "whats 9x8", "u", "Mr. Okafor", "quick one, what's 17 times 23": spelling and marks.
+- A role that did not end when something else was asked with it.
+- "Is a bat a bird?" answered with the club.
+- "The law that says ..." was kept as news, because it does not end in a question mark.
+
+## Second try, registered before it is opened
+
+The causes above are mended, with P and Q now practice. Two new writers, R and T, and two
+new judges; the same sizes and the same bars.

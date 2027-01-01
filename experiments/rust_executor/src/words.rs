@@ -220,7 +220,10 @@ impl Book {
     /// usual meanings are tried, so a cat is no woman.
     pub(crate) fn kind_of(&self, what: &str, kind: &str) -> Option<Vec<&'static str>> {
         let kinds: HashSet<usize> = self.usual(kind, 'n').iter().take(3).copied().collect();
-        self.usual(what, 'n').iter().take(2).find_map(|&i| {
+        let of = self.usual(kind, 'n').first().map(|&i| self.all[i].file);
+        let meant = self.usual(what, 'n');
+        let other = self.senses(what, 'n').iter().filter(|&&i| Some(self.all[i].file) == of);
+        meant.iter().take(2).chain(other).find_map(|&i| {
             let path = self.way(i, &kinds)?;
             Some(path.iter().map(|&i| self.all[i].names[0]).collect())
         })

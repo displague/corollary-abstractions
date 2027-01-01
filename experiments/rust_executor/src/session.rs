@@ -759,6 +759,10 @@ impl<'a> Session<'a> {
         // "If I have that many tomatoes" means the last result.
         let counted = self.skills.carry.last().filter(|_| self.names).and_then(|n| talk::that_many(raw, n));
         let raw = counted.as_deref().unwrap_or(raw);
+        let tidied = (self.names && !self.again && (1..=MAX_CHARS).contains(&raw.chars().count())).then(|| talk::tidy(raw)).flatten();
+        let raw = tidied.as_deref().unwrap_or(raw);
+        let left = (self.names && !self.again).then(|| self.talk.left(raw)).flatten();
+        let raw = left.as_deref().unwrap_or(raw);
         let raw = talk::addressed(raw, self.talk.role()).filter(|_| self.names && !self.again).unwrap_or(raw);
         let raw = talk::opened(raw).filter(|_| self.names && !self.again).unwrap_or(raw);
         let reply = self.read(raw)?;
@@ -814,8 +818,8 @@ impl<'a> Session<'a> {
         }
         // "I'm Jess, I teach": the rest is kept here.
         const REST: &str = " I couldn't read the rest of that.";
-        if let Some(first) = reply.text.strip_suffix(REST).map(str::to_owned) && !talk::counts(raw) && self.talk.keeps(raw) {
-            reply.text = first;
+        if let Some(first) = reply.text.strip_suffix(REST).map(str::to_owned) && self.talk.keeps(raw) {
+            reply.text = if raw.contains(|c: char| c.is_ascii_digit()) { reply.text } else { first };
         }
         if reply.personal && noted {
             self.talk.keeps(raw);

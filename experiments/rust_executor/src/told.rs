@@ -36,6 +36,8 @@ const PASS: &[&str] = &["give", "sell", "lend", "hand", "loan", "donate"];
 const GET: &[&str] = &["buy", "get", "take", "borrow", "inherit", "steal", "win", "find", "adopt", "receive", "keep"];
 const PLACE: &[&str] = &["in", "at", "on", "near", "by", "under", "behind", "inside", "beside", "above", "below", "between", "next", "outside", "over", "across", "from", "to", "into", "upstairs", "downstairs"];
 const MIND: &[&str] = &["think", "believe", "say", "claim", "reckon", "know", "suspect", "hope", "insist", "swear", "guess", "feel", "fear", "doubt", "want", "wish", "hate", "love", "like"];
+/// What somebody says is what they think, as far as anyone is told.
+const SPEAKS: &[&str] = &["think", "believe", "say", "claim", "reckon", "insist"];
 const DETERMINERS: &[&str] = &["the", "a", "an", "my", "his", "her", "their", "our", "your", "this", "that", "these", "those", "some", "every", "no", "of", "in", "to", "for", "very", "and"];
 
 fn lemma(w: &str) -> String {
@@ -237,10 +239,10 @@ impl Memory {
     /// Keep a statement. Gives who or what it is about, and what was kept.
     pub(crate) fn keep(&mut self, words: &[Word]) -> Option<(String, String, bool)> {
         let words = bare(words, &["and", "so", "well", "oh", "ok", "okay", "also", "but", "btw", "hey", "hi", "actually", "anyway", "yeah", "yes", "no", "guess", "lol", "fyi"], &["lol", "haha", "btw", "though", "tho", "too", "anyway"]);
-        if !(3..=40).contains(&words.len()) || NO_NEWS.contains(&words[0].key.as_str()) || words[0].key == "mine's" || matches!(words[0].key.as_str(), "you" | "your") || words[0].key == "i" && words[1].key == "mean" {
+        if !(3..=80).contains(&words.len()) || NO_NEWS.contains(&words[0].key.as_str()) || words[0].key == "mine's" || matches!(words[0].key.as_str(), "you" | "your") || words[0].key == "i" && words[1].key == "mean" {
             return None;
         }
-        if any(&["my ?first|last|full name is *"], words).is_some() {
+        if any(&["my ?first|last|full name is *", "i have ?got a|another|one ?quick|last question *", "i have ?got a|another|one ?quick|last question"], words).is_some() {
             return None;
         }
         // "The red key opens the garage and the blue key opens the shed."
@@ -290,6 +292,11 @@ impl Memory {
                 }
                 self.thing = Some(object);
             }
+        }
+        // "I've been thinking about my grandma's garden. Her name was Rosa."
+        if !someone && let Some(i) = (1..words.len()).find(|&i| PEOPLE.contains(&words[i].key.trim_end_matches("'s")) && matches!(words[i - 1].key.as_str(), "my" | "our" | "his" | "her")) {
+            let who = words[i].key.trim_end_matches("'s").to_owned();
+            self.person = Some(vec![words[i - 1].clone(), Word { key: who.clone(), shown: who }]);
         }
         let text = flip(&words);
         let mut marks: Vec<String> = words.iter().filter(|w| w.key != ",").flat_map(|w| lemmas(&w.key)).collect();
@@ -356,7 +363,7 @@ impl Memory {
             asked.retain(|(_, l)| !l.iter().any(|x| OWN.contains(&x.as_str())));
         }
         // "What would you say to Karen?" is not about what was told.
-        if asked.is_empty() || q.iter().any(|w| matches!(w.key.as_str(), "you" | "your" | "should")) {
+        if asked.is_empty() || q.iter().any(|w| matches!(w.key.as_str(), "you" | "your") || w.key == "should" && !q.iter().any(|w| matches!(w.key.as_str(), "say" | "said" | "think" | "thinks" | "tell" | "told" | "reckon" | "suggest"))) {
             return None;
         }
         if let Some(text) = self.name_of(&q) {
@@ -371,7 +378,7 @@ impl Memory {
         if asked.is_empty() {
             return None;
         }
-        let fits = |t: &Told, l: &[String]| l.iter().any(|x| t.marks.contains(x));
+        let fits = |t: &Told, l: &[String]| l.iter().any(|x| t.marks.contains(x) || SPEAKS.contains(&x.as_str()) && t.marks.iter().any(|m| SPEAKS.contains(&m.as_str())));
         // "My" and "your" make a question about somebody's own.
         let whole = |t: &&Told| asked.iter().all(|(_, l)| fits(t, l)) && (!hue || t.words.iter().any(|w| colour(&w.key))) && (!owns || t.marks.iter().any(|m| OWN.iter().chain(PASS).chain(GET).any(|o| o == m)) || t.words.iter().any(|w| matches!(w.key.as_str(), "mine" | "yours")));
         // "What animals did we have?" is answered by a cow.
@@ -492,7 +499,7 @@ impl Memory {
             let w = &t.words;
             let i = (0..w.len()).find(|&i| lemmas(&w[i].key).iter().any(|l| want.contains(l)))?;
             let i = if w.get(i + 1).is_some_and(|w| w.key == "name") { i + 1 } else { i };
-            let after = if w.get(i + 1).is_some_and(|w| w.key == "is") { i + 2 } else { i + 1 };
+            let after = if w.get(i + 1).is_some_and(|w| matches!(w.key.as_str(), "is" | "was")) { i + 2 } else { i + 1 };
             let after = if w.get(after).is_some_and(|w| matches!(w.key.as_str(), "called" | "named" | ",")) { after + 1 } else { after };
             let name = w.get(after).filter(|w| w.shown.starts_with(char::is_uppercase) && w.key != "i")?;
             Some(format!("{}. You told me that {}.", name.shown.trim_end_matches("'s"), t.text))
@@ -509,18 +516,30 @@ impl Memory {
         let own = words.iter().any(|w| matches!(w.key.as_str(), "my" | "our"));
         let q = self.resolved(words);
         let asked: Vec<(&Word, Vec<String>)> = q.iter().filter(|w| !SMALL.contains(&w.key.as_str())).map(|w| (w, lemmas(&w.key))).collect();
-        let fits = |t: &Told, l: &[String]| l.iter().any(|x| t.marks.contains(x));
+        let fits = |t: &Told, l: &[String]| l.iter().any(|x| t.marks.contains(x) || SPEAKS.contains(&x.as_str()) && t.marks.iter().any(|m| SPEAKS.contains(&m.as_str())));
         // "What does my car need?" is about the car.
         let mine = q.iter().position(|w| matches!(w.key.as_str(), "my" | "our")).and_then(|i| q.get(i + 1));
         let first = asked.iter().find(|(w, l)| mine.is_some_and(|m| m == *w) && self.all.iter().any(|t| fits(t, l)));
-        let who = first.or_else(|| asked.iter().find(|(w, l)| (named(w, false) || own && !OWN.contains(&l[0].as_str()) || PEOPLE.contains(&w.key.as_str())) && self.all.iter().any(|t| fits(t, l))))?;
-        let t = self.all.iter().rev().find(|t| fits(t, &who.1))?;
+        let first = first.filter(|(w, _)| named(w, false) || PEOPLE.contains(&w.key.as_str()) || book().is_some_and(|b| !b.senses(&w.key, 'n').is_empty() && b.base(&w.key, 'v').is_none_or(|v| v == w.key)));
+        let who = first.or_else(|| asked.iter().find(|(w, l)| (named(w, false) || own && !OWN.contains(&l[0].as_str()) && is_more(&w.key) || PEOPLE.contains(&w.key.as_str())) && self.all.iter().any(|t| fits(t, l))))?;
+        let mut about: Vec<(usize, usize, &str)> = self.all.iter().enumerate().filter(|(_, t)| fits(t, &who.1)).map(|(i, t)| (asked.iter().filter(|(_, l)| fits(t, l)).count(), i, t.text.as_str())).collect();
+        about.sort_by(|a, b| b.cmp(a));
+        about.truncate(2);
+        about.sort_by_key(|a| a.1);
+        let facts = about.iter().map(|a| a.2).collect::<Vec<_>>().join(", and that ");
+        if facts.is_empty() {
+            return None;
+        }
         if amount {
             return None;
         }
         let name = who.0.shown.trim_end_matches("'s");
-        Some(format!("You haven't told me that about {}. What I know is that {}.", if PEOPLE.contains(&who.0.key.as_str()) || own && !named(who.0, false) { format!("your {name}") } else { name.to_owned() }, t.text))
+        Some(format!("All you've told me about {} is that {facts}.", if PEOPLE.contains(&who.0.key.as_str()) || own && !named(who.0, false) { format!("your {name}") } else { name.to_owned() }))
     }
+}
+
+fn is_more(k: &str) -> bool {
+    book().is_none_or(|b| is_more_a_thing(b, k) && !b.senses(k, 'n').is_empty())
 }
 
 const WHEN: &[&str] = &["today", "yesterday", "tomorrow", "tonight", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "morning", "evening", "night", "week", "month", "year", "ago", "summer", "winter", "spring", "autumn", "noon", "weekend", "january", "february", "march", "april", "june", "july", "august", "september", "october", "november", "december", "after", "before", "every", "last", "next"];
