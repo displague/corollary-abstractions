@@ -17,7 +17,7 @@ or commit history. Each item names the evidence that motivated it.
   read: a bill split and then changed ("actually five"), times of day ("leaves at 3:15,
   travels 90 minutes"), guessing games, "make it about snow this time", questions with two
   parts, and replies in a role that has no lines of its own. Repeated wording is most of
-  what is weak. It knows no people, places or events: that needs another source.
+  what is weak. It knows people and places since ADR 0253, and quotes beside the point a quarter of the time: a reader must check that a sentence answers.
 - **SHIPPED — the library by meaning** (0252), on. 15 of 20 held subjects, 2 about another.
   A law it lacks is now said to be lacking. Many that people ask for are not in `data/`:
   Boyle, Hess, Cauchy-Schwarz, Chebyshev, Jensen, Bernoulli, Kirchhoff, Nernst, the

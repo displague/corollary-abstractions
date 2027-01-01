@@ -510,7 +510,7 @@ impl World {
             (if shares { 0.05 * more } else { 0.04 }) - (if itself { 0.12 } else { 0.0 })
                 // A year or a day has a line on everything. "This" and "but" lean on what is not quoted.
                 + (if title.contains(|c: char| c.is_ascii_digit()) && Self::dated(title) { 0.35 } else { 0.0 })
-                + (if ["This ", "That ", "These ", "Those ", "But ", "However", "Also", "Then ", "Another "].iter().any(|p| l.4.starts_with(p)) { 0.08 } else { 0.0 })
+                + (if ["This ", "That ", "These ", "Those ", "But ", "However", "Also", "Then ", "Another ", "The first ", "The following", "Following "].iter().any(|p| l.4.starts_with(p)) { 0.08 } else { 0.0 })
                 + 0.0006 * l.4.len().saturating_sub(120) as f32
                 + 0.25 * whole.iter().filter(|k| !text.contains(k.as_str())).count().min(2) as f32
         };
@@ -591,7 +591,7 @@ fn exact(asked: &[String], t: &str, named: &HashSet<String>) -> bool {
 }
 
 const COVER: f32 = 0.6;
-const NEAR: f32 = 0.5;
+const NEAR: f32 = 0.64;
 
 const DEEDS: &[&str] = &["born", "die", "begin", "end", "invent", "discover", "found", "marry", "marri", "liv", "sink"];
 
@@ -690,6 +690,10 @@ fn clean(s: &str) -> String {
             out.truncate(out.trim_end().len());
         } else {
             out.push_str(&format!("({kept})"));
+        }
+        // "The capital is(pronounced so)Ottawa" keeps its space.
+        if after.starts_with(char::is_alphanumeric) {
+            out.push(' ');
         }
         rest = after;
     }

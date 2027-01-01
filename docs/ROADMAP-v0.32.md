@@ -55,8 +55,10 @@ defeat it first.
    were needed. Do not add more phrases.
    **Everyday maths: DONE** ([0251](adr/0251-one-rust-program.md)). **The library: DONE**,
    by meaning, 15 of 20 ([0252](adr/0252-a-real-conversation.md)). **Conversation: on by
-   request**, and short of its bar: 34% good, 23% bad. Next: a source of people and places,
-   and the laws people ask for that `data/` lacks.
+   request**, and short of its bar: 34% good, 23% bad. **People and places: on**
+   ([0253](adr/0253-knowledge-of-the-world.md)), 36 of 80 right and 21 beside the point,
+   short of its bar. Chat is no better: 32% good, 26% bad. Next: a trained reader that
+   checks whether a sentence answers, composed replies, and the laws `data/` lacks.
 4. Who said it, taught names, finding an earlier statement. 26 files.
 5. The chat shell and references. Eight files, last.
 

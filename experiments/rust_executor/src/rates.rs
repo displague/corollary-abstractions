@@ -1307,6 +1307,10 @@ fn asked(t: &Text, plan: Option<&Plan>, last: Option<Ask>) -> Option<Option<Ask>
 
 impl Rates {
     pub(crate) fn step(prior: Option<Self>, raw: &str) -> (Option<Self>, Option<Said>) {
+        // "I am seventy one years old and I garden every day" is an age.
+        if prior.is_none() && ["years old", "year old", "yrs old"].iter().any(|k| raw.to_lowercase().contains(k)) && !raw.contains('?') {
+            return (None, None);
+        }
         let mut t = Text::new(raw);
         let plan = prior.as_ref().and_then(|p| p.history.last()).cloned();
         let spoiled = |prior: Option<Self>| {

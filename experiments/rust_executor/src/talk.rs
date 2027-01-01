@@ -145,7 +145,23 @@ impl Talk {
         let many = parts.len();
         self.turn_parts = many;
         for (i, (words, asks)) in parts.iter().enumerate() {
-            if let Some(s) = self.sentence(words, *asks, around, many > 1 && i + 1 < many) {
+            // "Never mind: what's the tallest mountain?" and "my oven takes 25 minutes, does that
+            // sound right": what is asked comes last.
+            let tail = words.iter().rposition(|w| w.key == ",").filter(|&i| i > 0 && words.len() > i + 3 && !matches!(words[0].key.as_str(), "if" | "when" | "suppose" | "say" | "what" | "who" | "which" | "how" | "why" | "where") && {
+                let (a, b) = (words[i + 1].key.as_str(), words[i + 2].key.as_str());
+                matches!(a, "what" | "who" | "where" | "why" | "how") && !matches!(b, "i" | "you" | "we" | "they" | "he" | "she" | "a") || matches!(a, "does" | "do" | "is" | "are" | "can" | "did" | "should") && matches!(b, "that" | "it" | "this" | "i" | "you" | "they" | "he" | "she" | "we" | "there")
+            });
+            let (words, asks) = match tail {
+                Some(at) => {
+                    if let Some(s) = self.sentence(&words[..at], false, around, true).filter(|s| !s.lost) {
+                        out.push(s);
+                    }
+                    (&words[at + 1..], true)
+                }
+                // "Longest river in Africa" is a question without its mark.
+                None => (&words[..], *asks || words[0].key == "am" || words.len() > 2 && words.len() < 9 && words[..2].iter().any(|w| w.key.len() > 5 && w.key.ends_with("est")) && !words.iter().any(|w| matches!(w.key.as_str(), "i" | "my" | "you" | "we" | "is" | "was" | "are"))),
+            };
+            if let Some(s) = self.sentence(words, asks, around, many > 1 && i + 1 < many) {
                 out.push(s);
             }
             if self.began {

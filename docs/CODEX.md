@@ -107,10 +107,14 @@ Stop the role now. What did I tell you about Rex?
   What you say is kept for one chat. "Forget that" takes the last thing back.
 - **It holds a conversation, in a small way.** It remembers who, what, where and whose
   from what you tell it, explains words, reasons over "all", "some" and "if", tells
-  jokes and riddles, and plays a part while staying honest about its answers. It knows
-  no people, places or news. In chats by new writers about a third of its replies were
-  good and about a quarter were wrong or beside the point
-  ([0252](adr/0252-a-real-conversation.md)). `COROLLARY_NAMES=off` turns it off.
+  jokes and riddles, and plays a part while staying honest about its answers. In chats by
+  new writers about a third of its replies were good and about a quarter were wrong or
+  beside the point ([0252](adr/0252-a-real-conversation.md)). `COROLLARY_NAMES=off` turns it off.
+- **It knows the world up to November 2023**, from Simple English Wikipedia, and names the
+  article. Of 80 questions by new writers it got 36 right, quoted something beside the
+  point for 21, and said it did not know for the rest
+  ([0253](adr/0253-knowledge-of-the-world.md)). It has no news and does not search the web.
+  It knows the day from your computer's clock.
 - **The library is on.** Name one of its formulas or laws, or describe it. New writers
   got the right one 15 times in 20 when it holds the subject. `COROLLARY_LIBRARY=off`
   turns it off.
