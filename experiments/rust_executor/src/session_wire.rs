@@ -130,6 +130,10 @@ fn replay(transcript: Transcript, deliver: bool) -> WireReply {
             return WireReply::new(INVALID, "Invalid turn");
         }
         match session.turn(raw) {
+            // Only "reset" may come after the last turn that fits.
+            Ok(turn) if i == MAX_TURNS && turn.reply().kind != crate::session::Kind::Reset => {
+                return WireReply::new(INVALID, "The conversation limit is 12 turns. Start a new chat, or type reset if you are in chat.py.");
+            }
             Ok(turn) if i + 1 == count => {
                 let json = if deliver {
                     turn.json()

@@ -5,6 +5,7 @@ use corollary_executor::v1::{
     language::Resources,
     serve::{MODEL, Service, said},
     session::{Kind, Predicates},
+    setup,
 };
 use std::{
     env, fs,
@@ -15,15 +16,17 @@ use std::{
 };
 
 const HELP: &str = "corollary              chat here
+corollary setup        get ready to talk: needed once
 corollary serve        answer OpenAI-style requests on this computer
     --port N           another port than 8377
 
 In a chat: \"reset\" starts again, \"exit\" leaves.
 Settings: COROLLARY_NAMES=off turns names and greetings off.
-          COROLLARY_LIBRARY=on answers what a formula or law says.
+          COROLLARY_LIBRARY=off turns the library of formulas and laws off.
           COROLLARY_LEAN names the Lean program to use.";
 
-fn load() -> Result<Service, String> {
+/// The project folder, and this program.
+fn places() -> Result<(PathBuf, PathBuf), String> {
     let exe = env::current_exe().map_err(|e| e.to_string())?;
     // The data lies beside the sources, wherever this is started from.
     let root: PathBuf = exe
@@ -32,6 +35,19 @@ fn load() -> Result<Service, String> {
         .find(|d| d.join(PIN.source).is_file())
         .ok_or(format!("I can't find {}. Run this from inside the project.", PIN.source))?
         .to_owned();
+    Ok((root, exe))
+}
+
+fn ready() -> Result<(), String> {
+    let (root, exe) = places()?;
+    let beside = exe.parent().ok_or("this program has no folder")?;
+    setup::run(&root, beside, &|t| println!("{t}"))?;
+    println!("Ready.");
+    Ok(())
+}
+
+fn load() -> Result<Service, String> {
+    let (root, exe) = places()?;
     let text = fs::read_to_string(root.join(PIN.source)).map_err(|e| e.to_string())?;
     let resources = Resources::from_pinned_conllu(PIN, &text).map_err(|e| format!("{e:?}"))?;
     let senses = exe.with_file_name("ordinary-senses-v9.tsv");
@@ -46,6 +62,7 @@ fn main() {
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let done = match args[..] {
         [] | ["chat"] => load().and_then(|s| chat(&s)),
+        ["setup"] => ready(),
         ["serve"] => load().and_then(|s| serve(s, 8377)),
         ["serve", "--port", n] => match n.parse() {
             Ok(n) => load().and_then(|s| serve(s, n)),

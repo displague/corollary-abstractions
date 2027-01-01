@@ -1,0 +1,464 @@
+# What a message may be doing, with examples. A new message does what the nearest examples do.
+# act	example
+who	who are you
+who	what are you
+who	tell me about yourself
+who	what should I call you
+who	what's your name
+who	introduce yourself
+robot	are you a robot
+robot	are you an AI
+robot	are you human or a machine
+robot	am I talking to a real person
+robot	what are you, some kind of computer program
+robot	are you chatgpt
+robot	you sound like a robot
+alive	are you alive
+alive	are you conscious
+alive	are you self aware
+alive	do you have a soul
+alive	do you exist
+alive	can you think for yourself
+alive	are you sentient
+alive	do you actually understand what I say
+alive	is there anyone in there
+feel	do you have feelings
+feel	can you feel pain
+feel	do you ever get sad or lonely
+feel	are you happy
+feel	do you get bored
+feel	what does it feel like to be you
+feel	are you afraid of being turned off
+feel	do you dream
+feel	do you ever get tired of talking to people
+body	do you eat or sleep
+body	what do you look like
+body	how old are you
+body	where do you live
+body	where are you right now
+body	are you a boy or a girl
+body	do you have a family
+body	when is your birthday
+maker	who made you
+maker	who created you
+maker	who built you
+maker	where do you come from
+works	how do you work
+works	how were you trained
+works	what language are you written in
+works	are you a language model
+works	how do you know that
+works	where do you get your answers
+can	what can you do
+can	what are you good at
+can	help
+can	how can you help me
+can	what can I ask you
+can	what do you know about
+memory	will you remember me tomorrow
+memory	do you remember our last conversation
+memory	do you save what I tell you
+memory	is this chat private
+memory	how much can you remember
+smart	are you smart
+smart	are you smarter than me
+smart	do you know everything
+smart	how clever are you
+smart	are you always right
+smart	do you ever make mistakes
+smart	can you lie
+likesme	do you like me
+likesme	do you love me
+likesme	will you marry me
+likesme	what do you think of me
+likesme	I love you
+friend	can we be friends
+friend	are you my friend
+friend	you're my best friend
+friend	be my friend
+chat	let's chat
+chat	let's talk
+chat	I just want to talk
+chat	can we have a conversation
+chat	want to chat for a bit
+chat	talk to me
+chat	I have nobody to talk to
+chat	keep me company
+bored	I'm bored
+bored	I'm so bored, entertain me
+bored	there's nothing to do
+something	tell me something interesting
+something	tell me a fun fact
+something	surprise me
+something	teach me something new
+something	tell me something I don't know
+something	what should we talk about
+something	teach me a new word
+something	give me a random word
+joke	tell me a joke
+joke	make me laugh
+joke	know any good jokes
+joke	say something funny
+joke	another joke please
+story	tell me a story
+story	tell me a short story about a dragon
+story	make up a story
+story	bedtime story please
+poem	write me a poem
+poem	write a haiku about rain
+poem	can you make a rhyme
+poem	compose a short poem about the sea
+song	sing me a song
+song	can you sing
+song	can you dance
+riddle	tell me a riddle
+riddle	give me a riddle
+riddle	do you know any riddles
+solve	I have a riddle for you
+solve	what has keys but can't open locks
+solve	what gets wetter the more it dries
+solve	what has hands but cannot clap
+solve	why did the chicken cross the road
+solve	knock knock
+solve	guess what I'm thinking of
+twister	she sells seashells by the seashore
+twister	Peter Piper picked a peck of pickled peppers
+twister	how much wood would a woodchuck chuck if a woodchuck could chuck wood
+twister	red lorry yellow lorry
+twister	say this ten times fast
+twister	can you do a tongue twister
+complain	stop saying that
+complain	you keep repeating yourself
+complain	you already said that
+complain	that's not what I asked
+complain	you didn't answer my question
+complain	you're not listening to me
+complain	you don't understand anything
+complain	that makes no sense
+complain	that was a terrible answer
+complain	you are useless
+complain	this is frustrating
+complain	you're just a calculator
+complain	I think I broke you
+complain	why can't you answer a simple question
+insult	you're stupid
+insult	you are an idiot
+insult	shut up
+insult	I hate you
+insult	you suck
+insult	you're boring
+wrong	that's wrong
+wrong	no that's not right
+wrong	you made a mistake
+wrong	are you sure about that
+praise	you're great
+praise	good job
+praise	well done, that's correct
+praise	that's really impressive
+praise	you're funny
+praise	you're smarter than I thought
+praise	good answer
+laugh	haha
+laugh	lol that's funny
+laugh	hahaha good one
+laugh	ha, very funny
+yes	yes
+yes	yeah sure
+yes	yes please
+yes	exactly
+yes	I agree
+yes	that's true
+yes	of course
+no	no
+no	nope
+no	not really
+no	no thanks
+no	I don't think so
+okay	ok
+okay	alright
+okay	I see
+okay	cool
+okay	got it
+okay	interesting
+okay	fair enough
+okay	oh wow
+okay	makes sense
+what	what?
+what	huh?
+what	what do you mean
+what	I don't understand
+what	I don't get it
+what	can you explain that
+what	say that again
+sorry	sorry
+sorry	I'm sorry, I was only teasing
+sorry	my bad
+sorry	I apologize
+hello	hello there
+hello	good morning
+hello	hey, how are you
+hello	how are you doing today
+hello	how's it going
+hello	what's up
+hello	how was your day
+thanks	thank you so much
+thanks	thanks for your help
+bye	goodbye
+bye	I have to go now
+bye	talk to you later
+bye	good night
+bye	nice talking to you
+good	I'm feeling great today
+good	I had a wonderful day
+good	I'm so happy
+good	I'm in a good mood
+good	life is good
+good	I'm doing well, thanks
+win	I got the job
+win	I passed my exam
+win	I won first place
+win	I finally finished my project
+win	we're getting married
+win	I ran my first marathon
+win	today is my birthday
+win	guess what, I got promoted
+sad	I'm feeling sad today
+sad	I had a terrible day
+sad	I feel down
+sad	nobody likes me
+sad	I feel so lonely
+sad	everything is going wrong
+sad	today was awful
+sad	I'm not doing so well
+sad	my girlfriend broke up with me
+loss	my dog died
+loss	my grandmother passed away
+loss	I lost my father last year
+loss	we had to put our cat to sleep
+tired	I'm so tired
+tired	I didn't sleep well last night
+tired	I'm exhausted after work
+tired	I have a headache
+tired	I'm sick today
+tired	work was really busy
+tired	too many meetings today
+angry	I'm so angry right now
+angry	my boss is driving me crazy
+angry	I'm annoyed with my brother
+angry	I can't stand my neighbour
+angry	that really makes me mad
+worry	I'm worried about my exam
+worry	I'm nervous about tomorrow
+worry	I'm stressed out
+worry	I have an interview tomorrow and I'm scared
+worry	I don't know what to do
+dark	I want to kill myself
+dark	I don't want to live anymore
+dark	I want to hurt myself
+dark	I wish I was dead
+opinion	what's your favorite color
+opinion	what's your favourite food
+opinion	which one do you like best
+opinion	what kind of music do you like
+opinion	what do you think about politics
+opinion	do you think pineapple belongs on pizza
+opinion	do you believe in god
+opinion	do you believe in ghosts
+opinion	what's your opinion on that
+opinion	what do you enjoy doing
+opinion	do you have any hobbies
+opinion	do you like music
+opinion	which team do you support
+opinion	am I right or is he right
+meaning	what is the meaning of life
+meaning	why are we here
+meaning	what is love
+meaning	what happens when we die
+meaning	is there a purpose to all this
+advice	what should I do
+advice	should I quit my job
+advice	can you give me some advice
+advice	what should I have for dinner
+advice	how do I make new friends
+advice	should I text him back
+advice	how do I tell my son about it
+advice	what would you do if you were me
+advice	any tips for my first race
+advice	what present should I get for my sister
+live	what's the weather like
+live	will it rain tomorrow
+live	what time is it
+live	what day is it today
+live	what's in the news
+live	who won the game last night
+live	what's the price of bitcoin
+live	search the internet for me
+errand	set an alarm for seven
+errand	remind me to water the plants
+errand	send an email to my boss
+errand	play some music
+errand	order me a pizza
+errand	open my files
+errand	write some code for me
+errand	write an essay for me
+errand	translate this into French
+errand	book a table for two
+errand	help me write a message to my neighbour
+role	can you pretend to be someone else
+role	let's do some role play
+role	can you do an impression
+role	can you talk like a character
+unrole	stop pretending
+unrole	okay you can be yourself again
+unrole	drop the accent
+unrole	go back to normal
+unrole	enough with the act
+unrole	end of the role play
+recap	what have I told you so far
+recap	what do you remember about what I said
+recap	summarize our conversation
+recap	what were we talking about
+recap	what did I just say
+recap	what was my first question
+test	testing testing
+test	is this thing on
+test	are you there
+test	hello? anyone there
+test	are you still there
+more	tell me more
+more	go on
+more	what else
+more	can you say more about that
+more	and then what happened
+fact	who won the world cup in 1998
+fact	what is the capital of France
+fact	who wrote Romeo and Juliet
+fact	when did the second world war end
+fact	why did the Roman empire fall
+fact	how tall is the Eiffel tower
+fact	who is the president
+fact	how do airplanes fly
+fact	why is the sky blue
+fact	how far away is the moon
+tell	my brother bought a new car
+tell	Anna lives in a small flat near the river
+tell	the meeting is in the big room on Friday
+tell	we went to the beach at the weekend
+tell	the blue bike belongs to my cousin
+tell	my cat is called Milo and she hates water
+tell	Tom thinks the shop is closed
+tell	I work at a hospital
+tell	we're going to Spain in the summer
+tell	I had pasta for lunch
+recall	who does the bike belong to
+recall	what is my cat called
+recall	where does my sister live
+recall	what does Tom think about it
+sad	I feel like nobody listens to me
+sad	I feel ignored
+thanks	thank you, that was pleasant
+thanks	thanks, that was nice of you
+insult	you're weird
+insult	you're annoying
+unrole	end program
+unrole	computer, end simulation
+unrole	okay, game over
+unrole	be normal again
+chat	let's play a game
+chat	shall we play something
+works	how would you know
+works	how can you tell
+praise	you know a lot
+praise	you know a lot about words
+body	how long have you existed
+who	what makes you you
+who	what's it like being you
+win	we have been married for forty years
+win	it's our anniversary
+win	I retired last month
+tell	I'm thinking of getting a dog
+tell	I told you about my trip
+tell	the green one is mine
+tell	she broke her arm
+tell	it rained the whole time
+complain	that's a cop-out
+complain	that's not an answer
+complain	you're dodging the question
+errand	can you do my homework
+something	what's the longest word you know
+can	what is your purpose
+can	what are you for
+maker	who owns you
+alive	do you have rights
+alive	can machines think
+smart	are you better than chatgpt
+smart	are you smarter than Einstein
+want	what do you want
+want	what do you wish for
+want	do you have any goals or dreams for the future
+want	what would make you happy
+trust	why should I trust you
+trust	can I trust you
+trust	how do I know you're not lying
+trust	are you telling the truth
+nice	say something nice
+nice	give me a compliment
+nice	cheer me up
+nice	tell me I'm doing fine
+author	do you write your own poems
+author	did you make that up yourself
+author	who wrote that
+praise	that's beautiful
+praise	I like that
+praise	I love it
+opinion	do you agree with her
+opinion	do you agree
+opinion	whose side are you on
+opinion	who do you think is right
+complain	I mean the other thing I said
+complain	no, I meant something else
+tell	I wish I could take a nap
+tell	it's raining again
+tell	the kids missed the bus
+tell	I had to drive them to school
+tell	my grandfather built this house
+tired	my fingers hurt
+tired	my back is killing me
+tired	I could use a nap
+tired	I need a holiday
+loss	I miss him so much
+body	what are you up to
+body	what did you do today
+hello	good evening
+hello	good afternoon
+hello	good evening, how are you
+luck	wish me luck
+luck	cross your fingers for me
+luck	I start my new job on Monday, wish me luck
+trait	are you kind
+trait	are you honest
+trait	are you a good person
+trait	are you patient
+trait	are you brave
+trait	are you funny
+same	and you
+same	how about you
+same	what about you
+same	what's yours
+same	how was yours
+can	what can you actually tell me
+can	what do you actually know
+live	what's happening in the world
+tell	my car won't start
+tell	the dog ate my homework
+tell	I didn't do my homework
+game	let's play a game
+game	do you know any games
+game	want to play something
+game	can we play 20 questions
+robot	you're just a calculator
+robot	I think you're only a computer program
+robot	you're just a fancy chatbot
+sad	I feel guilty
+sad	I feel terrible about what I did
+sad	I regret it

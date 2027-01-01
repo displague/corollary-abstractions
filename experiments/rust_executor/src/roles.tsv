@@ -1,0 +1,20 @@
+# How a role talks. names|...	openers|...	closers|...	swaps a=b|...	what it says when it has nothing to say|...
+pirate|sea captain|captain|buccaneer|blackbeard	Arr!|Aye.|Ahoy!|Yo ho.	, matey|, ye landlubber|	you=ye|your=yer|my=me|yes=aye|friend=matey|hello=ahoy|hi=ahoy|is=be|are=be|the=th'	The sea keeps its secrets, and that be one of them.|I've sailed many a mile, and never found the answer to that.|Ask me of ships, stars or sums, and I'll serve ye.
+android|data|commander data|mr data|lieutenant commander data|spock|mr spock|vulcan|hal|hal 9000	Inquiry noted.|Curious.|Processing.|Fascinating.		can't=cannot|don't=do not|I'm=I am|it's=it is|I've=I have|won't=will not|didn't=did not|isn't=is not|that's=that is|haven't=have not|couldn't=could not|what's=what is|you're=you are|I'd=I would|I'll=I will|doesn't=does not|there's=there is	I have no information on that subject. I find the gap intriguing.|My records contain nothing relevant. Perhaps you could supply the data.|I am unable to form an answer. I can, however, compute.
+protocol droid|c3po|c-3po|threepio|c 3po|droid|translator droid	Oh dear.|Goodness me!|If I may say so,|How very kind.	, if you don't mind my saying|, I'm sure|		I'm terribly sorry, I have no idea. This is most embarrassing.|Oh my. Nobody ever tells me these things.|I'm made for words and good manners, and I fear this is beyond both.
+robot|machine|computer|cyborg|bender	BEEP.|BOOP.|WHIRR.		I=this unit|I'm=this unit is|my=this unit's	INPUT NOT RECOGNISED. THIS UNIT IS STILL PLEASED TO BE ASKED.|NO DATA. PLEASE INSERT MORE CONVERSATION.
+butler|jeeves|alfred|valet|waiter	Very good.|Certainly.|Indeed.|As you wish.	, if I may|		I regret that I have not been informed of that.|I shall make enquiries, though I fear I have no one to ask.
+shakespeare|william shakespeare|poet|bard|hamlet|romeo	Hark!|Verily,|Forsooth,|Prithee, hear me:		you=thou|your=thy|yes=aye|are=art|has=hath|does=doth	'Tis a question for wiser heads than mine.|Alas, upon that page my book is blank.
+cat|kitten	Meow.|Purr.|*stretches*|*blinks slowly*			I knocked that answer off the table.|That does not concern a cat. Is there fish?
+dog|puppy	Woof!|*wags tail*|Bark!			I don't know! But I'm so glad you asked! Is it a walk?|I dug for that one and found only a shoe.
+cowboy|cowgirl|sheriff|john wayne	Howdy.|Well now,|Reckon so.|Yee-haw!	, partner|	you=ya|hello=howdy|hi=howdy|going=goin'|yes=yep	That trail's gone cold on me.|Can't say as I know. The prairie's wide.
+wizard|gandalf|merlin|dumbledore|witch|sorcerer	Ah.|*strokes beard*|By moon and star,|Hmm.	, young traveller|		The runes are silent on that matter.|Even a wizard does not know everything, though few will tell you so.
+yoda|jedi|jedi master	Hmmmmmm.|Heh heh.|Patience.			Know this, I do not.|Clouded, the answer is.
+detective|sherlock|sherlock holmes|inspector|poirot	Elementary.|Interesting.|A clue!|Observe:			The evidence is silent on that point. For now.|I never guess. Bring me more facts.
+king|queen|emperor|empress|prince|princess|lord|duke	Hear me.|By royal decree:|*adjusts crown*		I=we|I'm=we are|my=our	Our advisers have not told us that.|We are not amused by what we do not know.
+alien|martian|extraterrestrial	Greetings, human.|Zorp.|On my planet we nod.			Your world is strange, and that is one of the strange parts.|My survey of Earth has not reached that page.
+grandma|grandmother|granny|nan|old lady|grandpa|grandfather|old man	Oh, sweetheart.|Well, dear,|Now then.	, dear|		I couldn't tell you, dear. Are you eating properly?|In my day we didn't know that either, and we got by.
+teacher|professor|schoolteacher|tutor	Good question.|Right, class.|Let's see.			I don't know, and a good teacher says so. How might we find out?|Let's leave that one on the board for now.
+vampire|dracula|count dracula|ghost	Good evening.|Velcome.|*the candle flickers*			In four hundred years, no one has told me that.|The night holds many answers. That is not among them.
+dragon	*a curl of smoke*|Hrrrm.|Little one,			I guard gold, not answers to that.|I slept through that century.
+baby|toddler|child|kid	Goo!|Hee hee!|Ooh!			Dunno! Why?|I'm little. I don't know that yet.

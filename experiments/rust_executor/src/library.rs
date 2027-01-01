@@ -1,8 +1,11 @@
 //! "What is density?" and "How are speed and density related?", from the
 //! authored entries in `data/` (ADR 0251). It names the entry, and it never
 //! guesses at a subject that it does not hold.
-use crate::phrase::{Word, any, bare, sentences};
-use std::{collections::BTreeSet, sync::LazyLock};
+use crate::{
+    meaning::Examples,
+    phrase::{Word, any, bare, sentences},
+};
+use std::{collections::BTreeSet, sync::{LazyLock, OnceLock}};
 
 struct Entry {
     subject: &'static str,
@@ -256,6 +259,20 @@ pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
     })
 }
 
+/// The entry nearest in meaning, how near, and its title (ADR 0252).
+pub(crate) fn nearest(point: &[f32]) -> Option<(f32, String, String)> {
+    static PLACES: OnceLock<Option<Examples<usize>>> = OnceLock::new();
+    let places = PLACES.get_or_init(|| {
+        let asked = include_str!("asks.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('|'));
+        let asked = asked.map(|(t, how)| (how.to_owned(), ENTRIES.iter().position(|e| e.title == t).unwrap_or(usize::MAX)));
+        let all: Vec<(String, usize)> = ENTRIES.iter().enumerate().filter(|(_, e)| !WHOLE.contains(&e.subject)).flat_map(|(i, e)| [(e.title.clone(), i), (e.meaning.to_owned(), i)]).chain(asked).collect();
+        Examples::new(&all)
+    });
+    let &(near, i) = places.as_ref()?.rank(point).first()?;
+    let _ = ENTRIES.get(i)?;
+    Some((near, ENTRIES[i].say(), ENTRIES[i].title.clone()))
+}
+
 fn choice(found: &[&Entry]) -> (bool, String) {
     match found {
         [one] => (true, one.say()),
@@ -403,6 +420,9 @@ mod tests {
             assert!(ENTRIES.iter().any(|e| e.title == *title), "{name}: {title}");
         }
         assert!(ENTRIES.len() > 200);
+        for (title, how) in include_str!("asks.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('|')) {
+            assert!(title == "-" || ENTRIES.iter().any(|e| e.title == title), "{how}: {title}");
+        }
     }
 
     #[test]

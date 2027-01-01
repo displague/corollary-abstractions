@@ -113,7 +113,7 @@ impl Proposal {
     }
 }
 
-pub(crate) trait Skill {
+pub(crate) trait Skill: Send {
     fn name(&self) -> &'static str;
     /// Read the message. `so_far` is the reply that stands without this skill.
     fn propose(&mut self, m: &Heard, so_far: &Reply) -> Option<Proposal>;

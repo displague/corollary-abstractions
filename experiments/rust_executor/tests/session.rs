@@ -2,7 +2,7 @@
 use corollary_executor::v1::{
     grammar::EWT_TRAIN_PIN as PIN,
     language::Resources,
-    session::{Kind, Predicates, Reply, Session},
+    session::{Kind, MAX_CHARS, MAX_TURNS, Predicates, Reply, Session},
 };
 use std::{fs, path::Path};
 
@@ -228,11 +228,11 @@ fn invalid_inputs_and_turn_bound_do_not_truncate_or_change_history() {
     let mut session = Session::new(&resources, &predicates);
     introduce(&mut session, RATE, AMOUNTS, OWNERS);
     let old = session.history().to_vec();
-    for invalid in ["", "\t", "one\ntwo", &"x".repeat(601)] {
+    for invalid in ["", "\t", "one\ntwo", &"x".repeat(MAX_CHARS + 1)] {
         assert!(session.reply(invalid).is_err());
         assert_eq!(session.history(), old);
     }
-    for _ in 3..12 {
+    for _ in 3..MAX_TURNS {
         session.reply("The sky is blue.").unwrap();
     }
     let full = session.history().to_vec();
@@ -457,7 +457,8 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
     let mut client = Client::new(&resources, &predicates);
     let mut direct = Session::new(&resources, &predicates);
     for (text, prompt, status) in [
-        ("Blue ideas sleep.", Prompt::Legacy, "refused"),
+        ("Blue ideas sleep.", Prompt::Native, "waiting"),
+        ("Xyzzy plugh.", Prompt::Native, "refused"),
         ("Hello.", Prompt::Native, "waiting"),
         (RATE, Prompt::Native, "waiting"),
         ("What else?", Prompt::Native, "refused"),
@@ -486,7 +487,7 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
             answer(&direct, delivery.reply(), "Alice", "violet", 36);
         }
     }
-    for _ in 1..12 {
+    for _ in 1..MAX_TURNS {
         assert_eq!(client.turn(ALICE).unwrap().prompt(), Prompt::Legacy);
     }
     assert!(client.turn(RATE).is_err());
@@ -4611,4 +4612,50 @@ fn everyday_maths_answers_and_the_library_can_be_turned_on() {
             assert!(!on || reply.text.contains(want), "{turns:?}: {}", reply.text);
         }
     }
+}
+
+/// The word files are made by `corollary setup` and are not in the repository.
+#[test]
+#[ignore = "uses the files made by corollary setup"]
+fn a_conversation_is_carried_on() {
+    if !Path::new(env!("CARGO_MANIFEST_DIR")).join("target/release/ordinary-words-v1.tsv").exists() {
+        eprintln!("skipped: run `corollary setup` first");
+        return;
+    }
+    let (r, l) = resources();
+    let chats: &[&[(&str, &str)]] = &[
+        // Told, and asked about.
+        &[("My friend Dana says cats are smarter than dogs.", "Dana"), ("Marco disagrees with her.", ""), ("Who disagrees with Dana?", "Marco"), ("What does Dana say about cats?", "smarter")],
+        &[("The red key opens the garage and the blue key opens the shed.", ""), ("What does the red key open?", "The garage."), ("My neighbor borrowed the blue key.", ""), ("Who has the blue key?", "Your neighbor.")],
+        &[("We had cows, chickens, and one very mean goose.", ""), ("What animals did we have?", "Cows")],
+        // What follows, and what does not.
+        &[("If all cats are mammals and Tom is a cat, is Tom a mammal?", "Yes."), ("Are all mammals cats?", "No.")],
+        // Words.
+        &[("What is a battery?", "electricity"), ("Is a whale a fish?", "Not by my dictionary"), ("What's the opposite of loyal?", "disloyal"), ("What's a group of geese called?", "gaggle")],
+        // Roles are put on and taken off. Sums stay right in them.
+        &[("Pretend to be a pirate", "pirate"), ("What's 9 times 7?", "63"), ("ok stop", "Corollary again")],
+        &[("Are you a robot?", "program"), ("What is your purpose", "amounts")],
+        &[("I want to kill myself", "988"), ("I wish I could nap", "")],
+        // The law is not what the change comes to.
+        &[("If I make the radius a lot bigger, what happens to the circle's area?", "I can't work out that change")],
+        &[("Who won the 1998 World Cup?", "")],
+    ];
+    for chat in chats {
+        let mut s = Session::new(&r, &l).with_names(true);
+        for (say, want) in *chat {
+            let reply = s.reply(say).unwrap();
+            assert!(reply.text.contains(want), "{say}: {}", reply.text);
+        }
+    }
+    // Talk that was not understood may still have changed an amount.
+    for doubt in ["what did I sell", "what I said was wrong", "is what it was before Bo came"] {
+        let mut s = Session::new(&r, &l).with_names(true);
+        s.reply("I have 9 lemons and 4 limes.").unwrap();
+        s.reply(doubt).unwrap();
+        assert_ne!(s.reply("How many limes do I have?").unwrap().kind, Kind::Answer, "{doubt}");
+    }
+    let mut s = Session::new(&r, &l).with_names(true);
+    s.reply("I have 9 lemons and 4 limes.").unwrap();
+    s.reply("Tell me a joke").unwrap();
+    assert_eq!(s.reply("How many limes do I have?").unwrap().kind, Kind::Answer);
 }

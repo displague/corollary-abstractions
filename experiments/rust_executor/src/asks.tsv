@@ -1,0 +1,178 @@
+# How people ask for an entry of the library without its name. title|how. "-" is for what it does not hold.
+Quadratic Formula|how do you solve an equation with x squared in it
+Quadratic Formula|where does a parabola cross the x axis
+Derivative as the Limit of Difference Quotients|what is the slope of a curve at a single point
+Derivative as the Limit of Difference Quotients|how do you define the instantaneous rate of change
+Average Rate of Change|how much does a function change on average between two points
+Power Rule for Differentiation|how do I differentiate x to the power n
+Linearity of the Derivative|derivative of a sum of functions
+Product Rule|how do I differentiate two functions multiplied together
+Product Rule|derivative of one function times another
+Chain Rule|how do I differentiate a function inside another function
+Chain Rule|derivative of a composite or nested function
+Derivative of the Natural Exponential|which function is its own derivative
+Derivative of the Natural Exponential|derivative of e to the x
+Exponential Growth and Decay Law|how does a population grow without limits
+Exponential Growth and Decay Law|something that grows in proportion to its own size
+Exponential Growth and Decay Law|how does radioactive material die away over time
+Fundamental Theorem of Calculus, Evaluation Part|how are integrals and derivatives connected
+Fundamental Theorem of Calculus, Evaluation Part|how do I work out an integral from an antiderivative
+Tangent-Line Linearization|approximating a curve by a straight line near a point
+Power-Law Rate Law|how does concentration affect how fast a reaction goes
+Integrated First-Order Rate Law|how much of a reactant is left after some time
+First-Order Half-Life|how long until half of a substance is gone
+First-Order Half-Life|time for a drug or isotope to drop to half
+Arrhenius Equation|how does temperature affect how fast a reaction goes
+Arrhenius Equation|why do chemical reactions speed up when heated
+Beer-Lambert Law|how is light absorbed passing through a liquid
+Beer-Lambert Law|how does a solution's color relate to its concentration
+Gibbs Free Energy|will a chemical reaction happen by itself
+Gibbs Free Energy|energy available to do work at constant temperature and pressure
+Helmholtz Free Energy|energy available for work at constant volume
+Definition of pH|how do I measure how acidic something is
+Definition of pH|acid or alkaline scale
+Henderson-Hasselbalch Equation|how do I find the acidity of a buffer solution
+Molar Concentration|how much of a substance is dissolved in a liter
+Molar Concentration|how strong is a solution in moles
+Continuous Compounding|interest that is added all the time without a break
+Continuous-Time Present Value|what is future money worth today
+Continuous-Time Present Value|discounting a payment I get later
+Simple Interest Accumulation|interest that is not added to the balance
+Simple Interest Accumulation|interest only on the original amount
+Discrete Compound Interest|how does money grow in a savings account
+Discrete Compound Interest|interest on interest every year
+Price Elasticity of Demand|how much do sales fall when the price goes up
+Price Elasticity of Demand|how do buyers respond to a price change
+GDP Expenditure Identity|what adds up to the size of a country's economy
+GDP Expenditure Identity|total spending in an economy
+Equation of Exchange|how does the amount of money relate to prices
+Equation of Exchange|does printing more money cause inflation
+Cobb-Douglas Production Function|how do labor and capital make output
+CAPM Expected Return|what return should I expect for the risk of a stock
+Keynesian Consumption Function|how much of their income do people spend
+Fisher Equation|interest rates and inflation
+Fisher Equation|real interest after inflation
+Pythagorean Theorem|how do you find the long side of a right triangle
+Pythagorean Theorem|sides of a triangle with a square corner
+Rectangle Area Formula|how much floor does a rectangular room have
+Rectangle Perimeter Formula|how much fence goes around a rectangular garden
+Circle Circumference Formula|how far is it around a circle
+Circle Circumference Formula|length of the edge of a wheel
+Circle Area Formula|how big is a round pizza
+Circle Area Formula|space inside a circle
+Circle Area Formula|area of something round like a table or a plate
+Sphere Volume Formula|how much space is inside a ball
+Sphere Volume Formula|how much water fits in a round globe
+Rectangular Prism Volume Formula|how much fits in a box
+Cube Volume Formula|how much fits in a cube with equal sides
+Square Area Formula|area of a shape with four equal sides and square corners
+Cube Surface Area Formula|how much paper covers a cube
+Sphere Surface Area Formula|how much leather covers a ball
+Sphere Surface Area Formula|outside surface of a planet
+Triangle Area Formula|space inside a triangle from its base and height
+Euclidean Distance Formula|how far apart are two points on a map or graph
+Trapezoid Area Formula|area of a shape with two parallel sides of different length
+Handshake Lemma|how many handshakes if everyone counts their own
+Handshake Lemma|sum of the degrees of all vertices in a network
+Edge Count of the Complete Graph|how many handshakes if everyone at a party shakes hands with everyone
+Edge Count of the Complete Graph|number of games if every team plays every other team once
+A Tree on n Vertices Has n - 1 Edges|how many connections does a tree network need
+Edge Bound for Simple Planar Graphs|how many lines can a network have without any crossing
+Shannon Entropy|how do you measure how much information or uncertainty there is
+Shannon Entropy|how unpredictable is a message
+Surprisal|how surprising is an unlikely event
+Mutual Information|how much does one variable tell you about another
+Channel Capacity|how fast can data go through a noisy line
+Channel Capacity|most information you can send over a connection
+Kraft-McMillan Inequality|limit on code word lengths for a decodable code
+Kullback-Leibler Divergence|how different are two probability distributions
+De Morgan's Laws|not both is the same as at least one is false
+De Morgan's Laws|how do you negate an and or an or
+Double Negation Elimination|what do two negatives make in logic
+Modus Ponens|if p implies q and p is true what can I conclude
+Modus Ponens|concluding the second part once the first part holds
+Contraposition|if it rains the ground is wet so if the ground is dry it did not rain
+Contraposition|turning an if then statement around with nots
+Ex Falso Quodlibet|from a contradiction anything follows
+Reductio ad Absurdum|proving something by showing the opposite is impossible
+Hypothetical Syllogism|chaining two if then statements together
+Universal Instantiation|what is true of all is true of one
+Negation of a Universal|what is the opposite of everyone does it
+Negation of an Existential|nobody does it means everyone does not
+Gradient Descent Step|how do neural networks learn step by step
+Gradient Descent Step|walking downhill to find the minimum of a function
+Boltzmann Policy|turning scores into probabilities
+Every Integer Is Even or Odd|is every whole number even or odd
+The Sum of Two Odd Numbers Is Even|what do you get when you add two odd numbers
+Two Is the Only Even Prime|is there any even prime number
+The Square Root of Two Is Irrational|can the square root of two be written as a fraction
+Newton-Raphson Iteration Step|finding a root by following the tangent line
+Bisection Interval Halving|finding a root by cutting the interval in half again and again
+Trapezoidal Rule|estimating the area under a curve with slices
+Explicit Euler Method Step|solving a differential equation in small steps
+Linear Interpolation|guessing a value between two known values
+Floating-Point Rounding Bound|how wrong can computer decimals be from rounding
+Newton's Second Law|how hard do I have to push to speed something up
+Newton's Second Law|force mass and acceleration
+Ohm's Law|what links voltage current and resistance
+Ohm's Law|how much electricity flows through a wire
+Mass-Energy Equivalence|how much energy is in matter
+Mass-Energy Equivalence|einstein's most famous equation
+Kinetic Energy|energy of a moving object
+Kinetic Energy|why is a fast car so much more dangerous in a crash
+Hooke's Law|how hard does a stretched spring pull back
+Hooke's Law|how far does a spring stretch under a weight
+Newton's Law of Universal Gravitation|how do planets pull on each other
+Newton's Law of Universal Gravitation|why does the moon stay with the earth, the pull between two masses
+Coulomb's Law|how strongly do electric charges push or pull each other
+Ideal Gas Law|what happens to a gas when you squeeze it or heat it
+Ideal Gas Law|pressure volume and temperature of a gas
+Average Speed|how fast did I go over the whole trip
+Average Speed|distance divided by time
+Mass Density|how heavy is something for its size
+Mass Density|why do some things float and others sink
+Galilean Velocity Addition|how fast am I going if I walk inside a moving train
+Transitivity of Subset Inclusion|if every a is a b and every b is a c
+Inclusion-Exclusion for Two Sets|how do you count things in either group without counting twice
+Inclusion-Exclusion for Two Sets|people who like tea or coffee or both
+Z-Standardization Transformation|how many standard deviations from the average is a score
+Z-Standardization Transformation|comparing my score on two different tests
+Simple Linear Regression Stochastic Specification|fitting a straight line to data
+Bayes Rule|how do I update a belief when I get new evidence
+Bayes Rule|chance I am ill after a positive test
+Law of Total Probability|adding up the chances over all the cases
+Lindeberg-Levy Central Limit Theorem|why does the bell curve turn up everywhere
+Lindeberg-Levy Central Limit Theorem|averages of many samples follow a bell curve
+Law of Large Numbers|average of many tries gets close to the true mean
+Law of Large Numbers|why does the casino always win in the long run
+Probability Normalization|do all the chances have to add up to one
+Pythagorean Identity|sine squared plus cosine squared
+Definition of Tangent|how are sine cosine and tangent related
+Sine of an Angle Sum|sine of two angles added together
+Double-Angle Sine|sine of twice an angle
+Double-Angle Cosine|cosine of twice an angle
+-|how do things cool down
+-|energy can not be created or destroyed
+-|every action has an equal and opposite reaction
+-|things keep moving unless something stops them
+-|how spread out are some numbers, standard deviation
+-|what is the slope of a straight line
+-|momentum is mass times velocity
+-|how much does a cylinder hold
+-|volume of a cone or pyramid
+-|law of sines or cosines for any triangle
+-|how do light rays bend in water or reflect
+-|how high does water push things up, buoyancy
+-|how do I convert celsius to fahrenheit
+-|supply and demand
+-|the speed of light, sound or the distance to a star
+-|entropy always increases
+-|median and mode of a list
+-|permutations and combinations, ways to choose
+-|normal distribution formula
+-|wavelength and frequency of a wave
+-|power is work over time
+-|what is the area of a hexagon or an ellipse
+-|what is the capital, the president, the history of a country
+-|how does the body, an animal or a plant work
+-|how do I cook, clean or fix something
