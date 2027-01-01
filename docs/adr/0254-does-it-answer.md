@@ -10,18 +10,28 @@ the 80 opened questions of 0253, a sentence holding the wanted words is among th
 **47**. The program quotes a right one for 35 or 36.
 
 - A perfect reader gains at most about 11 right answers. Most of its worth is in refusing.
-- For the other 33 no reader helps. The search must find more first. "How long does sunlight
-  take to reach earth" and "can penguins fly" are among them.
+- For the other 33 no reader helps unless the search offers more.
+
+Much of that is our own doing. Before anything is ranked, rules stand in for a reader: a "how
+far" sentence must hold a length, and the rarest word must be there. Without those rules, and
+keeping every sentence that shares a fifth of the question:
+
+| Sentences kept | Holding the wanted words, of 80 |
+|---:|---:|
+| 32, with the rules | 47 |
+| 32, without | **57** |
+| 64 | 57 |
+| 128 | 58 |
+
+So the reader replaces the rules and reads 32 sentences. More would cost time and find nothing.
 
 The count is by words, so it is rough both ways: "Paris: the Louvre is a museum with ... the
 Mona Lisa" counts for "where is it kept", and "no" never counts.
 
 ## Order of work
 
-1. Widen the search until more of the opened questions have their sentence among those found.
-   These questions are practice, so this is a repair and not a result.
-2. Train the reader on SQuAD 2.0 (CC BY-SA 4.0), and the blind control beside it.
-3. Run it in the Rust session, freeze, and open two new writers' questions once.
+1. Train the reader on SQuAD 2.0 (CC BY-SA 4.0), and the blind control beside it.
+2. Run it in the Rust session without those rules, freeze, and open two new writers' questions once.
 
 ## Installed only if
 
