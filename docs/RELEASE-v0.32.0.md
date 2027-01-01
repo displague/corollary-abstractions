@@ -116,7 +116,7 @@ all-MiniLM-L6-v2 (Apache 2.0) are fetched by you and are not part of the release
 
 ## Checks
 
-- **Python:** 5,394 tests in a clean copy, no failures, 53 skipped, in under 12 minutes.
+- **Python:** 5,394 tests in a clean copy, no failures, 53 skipped, in 12 min 22 s with a build running beside it.
 - **Rust:** all tests pass, including 100 whole conversations.
 - **Session gate:** 704 right and 31 wrong. Three gained, nothing lost and no new wrong answer.
 - **Public tasks:** the same scores as v0.31 on all six.
