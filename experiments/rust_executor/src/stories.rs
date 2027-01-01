@@ -647,6 +647,10 @@ impl Stories {
             let (top, next) = (rows.first()?, rows.get(1));
             let words = tokens(&text);
             let amounts = amounts(&words)?;
+            // Two people who trade baskets end up with each other's, not with both.
+            if amounts.len() == 2 && top.working.contains('+') && words.iter().any(|w| reader::among("trade trades traded swap swaps swapped exchange exchanges exchanged", w)) {
+                return None;
+            }
             let story = if top.part() >= sure {
                 Story { readings: vec![top.clone()], words, amounts }
             } else {

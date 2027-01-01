@@ -954,7 +954,9 @@ impl News {
                 "time", "to", "that's", "long",
             ];
             let near = |list: &[&str]| (from..i).any(|j| list.contains(&t.at(j)));
-            if near(TO) && !near(&["target", "goal"]) {
+            // "What if I save $50 instead?" is a new pace. The $600 stays.
+            let pace = t.has(&["instead"]) && !near(NEED) && plan.is_some_and(|p| p.goal.is_some() && p.rate.value != value) && now.as_ref().is_some_and(|n| n.1.is_some());
+            if (near(TO) || pace) && !near(&["target", "goal"]) {
                 let (_, unit_now) = now?;
                 (unit.is_some() && unit == unit_now).then_some(())?;
                 let old = plan?;

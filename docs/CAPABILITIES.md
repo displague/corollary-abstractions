@@ -53,7 +53,7 @@ constructors. No comparison here grants deployment authority.
 |---|---|---|
 | Amounts you reported, parts and clearly separate totals | Rust | Rust |
 | "If mass doubles, what happens to density?" and "why?" | Rust, then Python | Rust |
-| Take back or edit a scaling change | Python | Declined |
+| Take back or edit a scaling change | Python, only with messages given as arguments | Declined |
 | Taught words, who said what | Python | Declined |
 
 ## Added in v0.31.0
