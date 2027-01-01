@@ -4,6 +4,9 @@
 //! propose a reply. It never replies by itself. The session decides which
 //! proposal to give, in one place, `admits`.
 use crate::{
+    carry::Carry,
+    proofs::{Proof as Checked, Proofs},
+    personal::Personal,
     counting::{self, Counting},
     language::Resources,
     predicates::Predicates,
@@ -42,6 +45,7 @@ impl Heard<'_> {
 pub(crate) enum Proof {
     Exact(Standalone),
     Law(Scaling),
+    Checked(Checked),
     Rate(Option<Rates>),
     Count(Option<Counting>),
     Story(Story),
@@ -82,6 +86,7 @@ impl Proposal {
         match self.proof.clone() {
             Proof::Exact(x) => reply.expression = Some(x),
             Proof::Law(x) => reply.scaling = Some(x),
+            Proof::Checked(x) => reply.proof = Some(x),
             Proof::Rate(x) => {
                 reply.tally = before.tally.take();
                 reply.rates = x;
@@ -194,6 +199,17 @@ impl Skill for Laws {
     }
     fn state(&self, out: &mut String) {
         remember(out, &self.0);
+    }
+}
+
+/// "Prove that the sum of two even numbers is even." Lean decides.
+impl Skill for Proofs {
+    fn name(&self) -> &'static str {
+        "proofs"
+    }
+    fn propose(&mut self, m: &Heard, _: &Reply) -> Option<Proposal> {
+        let (proof, kind, text) = self.hear(m.raw, m.command)?;
+        Some(Proposal::new(self.name(), kind, text, Proof::Checked(proof)))
     }
 }
 
@@ -342,6 +358,10 @@ pub(crate) struct Skills {
     /// These need nothing from the chat and are asked before it is read.
     pub(crate) alone: Vec<Box<dyn Skill>>,
     pub(crate) after: Vec<Box<dyn Skill>>,
+    /// What the person said about themselves. Asked before the reports are read.
+    pub(crate) personal: Personal,
+    /// The last result, carried on. Asked when nothing else answers.
+    pub(crate) carry: Carry,
     /// Every proposal made for the last message.
     pub(crate) heard: Vec<Proposal>,
 }
@@ -349,8 +369,10 @@ pub(crate) struct Skills {
 impl Default for Skills {
     fn default() -> Self {
         Self {
-            alone: vec![Box::<Exact>::default(), Box::<Laws>::default()],
+            alone: vec![Box::<Exact>::default(), Box::<Laws>::default(), Box::<Proofs>::default()],
             after: vec![Box::<Claims>::default(), Box::<Pace>::default(), Box::<Lists>::default(), Box::<Tales>::default()],
+            personal: Personal::default(),
+            carry: Carry::default(),
             heard: vec![],
         }
     }
@@ -361,6 +383,7 @@ impl Skills {
         for skill in self.alone.iter().chain(&self.after) {
             skill.state(out);
         }
+        self.personal.state(out);
     }
 
     /// The first follow-up to an earlier answer, before anything else is read.
@@ -455,6 +478,6 @@ mod tests {
     fn every_skill_has_its_own_name() {
         let skills = Skills::default();
         let names: Vec<_> = skills.alone.iter().chain(&skills.after).map(|s| s.name()).collect();
-        assert_eq!(names, ["exact", "laws", "claims", "rates", "counting", "stories"]);
+        assert_eq!(names, ["exact", "laws", "proofs", "claims", "rates", "counting", "stories"]);
     }
 }

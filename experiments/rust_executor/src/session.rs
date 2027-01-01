@@ -16,6 +16,7 @@ pub use crate::stories::Story;
 pub use crate::rates::Rates;
 pub use crate::skills::Proposal;
 use crate::skills::{Heard, Skills};
+use crate::standalone::asks_why;
 use crate::tally::aside;
 pub use crate::scaling::Scaling;
 pub use crate::singular::Singular;
@@ -316,6 +317,12 @@ pub struct Reply {
     pub story: Option<Story>,
     /// The messages used, and those left out because they were not read.
     pub earlier: Option<(Vec<usize>, Vec<usize>)>,
+    /// About the person or Corollary. It touches no report.
+    pub personal: bool,
+    /// A claim that was checked.
+    pub proof: Option<crate::proofs::Proof>,
+    /// How the last result was carried on.
+    pub carried: Option<String>,
 }
 
 impl Reply {
@@ -345,6 +352,9 @@ impl Reply {
             counting: None,
             story: None,
             earlier: None,
+            personal: false,
+            proof: None,
+            carried: None,
         }
     }
     pub(crate) fn defer() -> Self {
@@ -536,6 +546,12 @@ impl Reply {
                 + &self.earlier.as_ref().map_or_else(String::new, |(used, unread)| format!(
                     r#","earlier":{{"used":{used:?},"unread":{unread:?}}}"#
                 ))
+                + &self.proof.as_ref().map_or_else(String::new, |x| format!(r#","proof":{}"#, x.evidence_json()))
+                + if self.personal { r#","personal":true"# } else { "" }
+                + &self.carried.as_ref().map_or_else(String::new, |x| format!(
+                    r#","carried":{}"#,
+                    Reply::new(Kind::Answer, x.clone()).quoted_text()
+                ))
                 + &self
                     .observations
                     .as_ref()
@@ -716,12 +732,29 @@ impl<'a> Session<'a> {
             return Ok(reply);
         }
         let reply = if reply.kind == Kind::Defer { self.without_unread(raw).unwrap_or(reply) } else { reply };
+        self.skills.carry.said(raw, &reply, reply.personal);
+        let (mut reply, mut kind) = (reply.clone(), reply.kind);
+        if let Some(half) = self.skills.personal.half() {
+            if kind == Kind::Defer {
+                // The part that was not read may still matter to a report.
+                let text = format!("{half} I couldn't read the rest of that.");
+                reply = Reply { state: reply.state, ..Reply::new(Kind::Observe, text) };
+            } else if kind == Kind::Observe {
+                reply.text = format!("{} {half}", reply.text);
+            }
+        }
+        if reply.kind != kind {
+            kind = Kind::Defer;
+        }
         let uses = [reply.story.as_ref().map(Story::uses), reply.rates.as_ref().map(Rates::uses)];
         self.came.push(Came {
-            kind: reply.kind,
+            kind,
             uses: uses.into_iter().flatten().flatten().collect(),
             harmless: reply.expression.is_some()
                 || reply.scaling.is_some()
+                || reply.personal
+                || reply.proof.is_some()
+                || reply.carried.is_some()
                 || reply.earlier.is_some()
                 || reply.kind == Kind::Answer && (reply.tally.is_some() || reply.counting.is_some()),
         });
@@ -828,6 +861,14 @@ impl<'a> Session<'a> {
             self.interrupt_for_calculation();
             return Ok(self.finish(reply));
         }
+        if let Some((kind, text)) = self.skills.personal.hear(&heard) {
+            self.interrupt_for_calculation();
+            return Ok(self.finish(Reply { personal: true, ..Reply::new(kind, text) }));
+        }
+        if asks_why(&command) && let Some(steps) = self.skills.carry.why() {
+            let (text, carried) = (steps.to_owned(), Some(steps.to_owned()));
+            return Ok(self.finish(Reply { carried, ..Reply::new(Kind::Answer, text) }));
+        }
         if let Some(reply) = self.skills.resume(&heard) {
             return Ok(self.finish(reply));
         }
@@ -909,6 +950,13 @@ impl<'a> Session<'a> {
         };
         let free = self.pending.is_none() && self.waiting.is_none() && self.scenario.is_none();
         reply = self.skills.after(&heard, reply, free);
+        if free
+            && (reply.kind == Kind::Defer || reply.kind == Kind::Observe && self.skills.carry.meant(raw))
+            && let Some((kind, text)) = self.skills.carry.hear(raw, self.lexicon)
+        {
+            reply = Reply { carried: Some(text.clone()), ..Reply::new(kind, text) };
+            return Ok(self.finish(reply));
+        }
         if reply.kind == Kind::Defer
             && let Some(fragment) =
                 Unbound::propose(&tokenize(turn, raw), raw, self.resources, self.lexicon)
@@ -918,6 +966,9 @@ impl<'a> Session<'a> {
                 "Those quantities may refer to different units. I'll leave them separate.",
             );
             reply.unbound = Some(fragment);
+        }
+        if reply.kind == Kind::Defer && crate::proofs::wants_proof(raw) {
+            reply = Reply { personal: true, ..Reply::new(Kind::Clarify, crate::proofs::UNREAD) };
         }
         if reply.kind == Kind::Answer && !reply.temporary && !reply.readings.is_empty() {
             let r = &reply.readings[0];
