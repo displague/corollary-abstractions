@@ -37,6 +37,13 @@ If the first slice is not decided in this cycle, both go to the backlog.
 - "The volume on the speaker" and a change to the room next door are answered wrongly.
 - The next public test must be new. SVAMP and ASDiv-A are both opened.
 
+## 3b. What earlier releases could do
+
+A [review of every release](REVIEW-what-was-lost.md), asked for by the owner, lists twelve
+things once possible and not askable today. The small ones come first: answering "which one?",
+what a law is a special case of, whether it is proved, where an answer came from, editing a
+scaling answer, and carrying it to another formula. Wrong answers still open are listed there.
+
 ## 4. Remove the Python that Rust has outgrown
 
 1. The nine rate files, after "Go back" and "a 300 page book" are read.

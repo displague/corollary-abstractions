@@ -133,7 +133,7 @@ const COMMON: &[&str] = &[
 const NO_NEWS: &[&str] = &["thank", "thanks", "please", "prove", "show", "use", "tell", "give", "calculate", "compute", "explain", "describe", "define", "make", "let", "imagine", "pretend", "say", "write", "stop", "try", "answer", "listen", "look", "think", "guess", "remember", "forget", "consider", "suppose", "add", "multiply", "divide", "subtract", "convert", "find", "solve", "name", "list", "do", "be", "go", "talk", "play", "sing", "ask", "help", "shut", "come", "call", "if"];
 
 pub(crate) fn colour(w: &str) -> bool {
-    ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white", "grey", "gray", "silver", "gold", "golden", "beige", "turquoise", "ginger", "striped", "cream", "violet"].contains(&w)
+    ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white", "grey", "gray", "silver", "gold", "golden", "beige", "turquoise", "ginger", "striped", "cream", "violet", "copper", "bronze", "navy", "maroon", "teal", "indigo", "crimson", "scarlet", "blonde", "blond"].contains(&w)
 }
 
 fn named(w: &Word, first: bool) -> bool {
