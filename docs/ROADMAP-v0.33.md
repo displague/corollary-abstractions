@@ -12,9 +12,10 @@ bar is not installed.
 
 Chosen first by the owner.
 
-1. **Tried once, missed by one answer, not installed** ([ADR 0254](adr/0254-does-it-answer.md)).
-   **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
-   right sentence is among those found, then train, then test on new questions.
+1. **Done: the answer-checking reader, beside the rules** ([ADR 0256](adr/0256-both-searches.md)).
+   Alone it missed its bar by one answer ([ADR 0254](adr/0254-does-it-answer.md)). Together they are
+   right on 42 of 80 new questions where the rules were right on 35. A release must still carry
+   the two files, with their notices.
 2. The same reader on stories that do not settle their question (v0.32 §2).
 3. **Composed replies.** A suggestion, a sentence with a given word, a kind word. Three
    rounds of patterns left good replies at a third. No design yet, and no fourth round.

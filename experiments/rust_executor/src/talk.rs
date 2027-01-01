@@ -239,6 +239,8 @@ impl Talk {
             None => words,
         };
         let asks = asks || words.first().is_some_and(|w| matches!(w.key.as_str(), "what" | "who" | "where" | "when" | "why" | "how" | "which" | "whose" | "explain" | "tell" | "describe" | "is" | "are" | "do" | "does" | "did" | "can" | "could" | "would" | "will" | "should" | "was" | "were" | "has" | "have"));
+        // "In what year did it start": the preposition comes first. "In which case" is no question.
+        let asks = asks || put_first(words);
         let say = |text: String| Some(Said { text, lost: false, source: false, told: false, letters: false, clear: false });
         let sure_of = |text: String| Some(Said { text, lost: false, source: false, told: false, letters: false, clear: true });
         if let Some(text) = self.play(words, a) {
@@ -1445,6 +1447,15 @@ impl Talk {
         let more = if others.is_empty() { String::new() } else { format!(" Or perhaps {}.", others.iter().map(|o| format!("\"{o}\"")).collect::<Vec<_>>().join(" or ")) };
         Some(format!("That sounds like \"{}\": {}.{more}", m.names[0], short(m.gloss)))
     }
+}
+
+/// "In what year did it start", "for how long was he king".
+fn put_first(words: &[Word]) -> bool {
+    let key = |i: usize| words.get(i).map_or("", |w| w.key.as_str());
+    matches!(key(0), "in" | "on" | "at" | "to" | "from" | "for" | "by" | "of" | "with" | "about" | "under" | "near" | "during")
+        && matches!(key(1), "what" | "which" | "whose" | "how" | "whom")
+        && !matches!(key(2), "case" | "event")
+        && words.iter().skip(2).any(|w| matches!(w.key.as_str(), "is" | "are" | "was" | "were" | "do" | "does" | "did" | "can" | "could" | "will" | "would" | "should" | "has" | "have" | "had"))
 }
 
 /// Words that no question is about.

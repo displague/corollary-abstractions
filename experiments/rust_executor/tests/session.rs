@@ -4640,7 +4640,7 @@ fn the_world_is_looked_up_and_dates_are_worked_out() {
         &[("What is the area formula?", "Which one?"), ("actually no, none of those", "none of them")],
         &[("What are De Morgan's laws?", "De Morgan's Laws:"), ("is that proven or just assumed?", "Lean"), ("Where is Ohm from?", "")],
         &[("whats coulombs law", "Coulomb's Law:"), ("so is that certain or a guess", "rests on measurements")],
-        &[("how fast is light", ""), ("says who?", "Wikipedia")],
+        &[("who invented the telephone", "Bell"), ("says who?", "Wikipedia")], &[("in what year did the french revolution start", "1789"), ("in which case i was late", "")],
         &[("what is 5 * 7", "35"), ("where did you get that", "exact arithmetic")],
         &[("If I double the mass and halve the volume, what happens to density?", "quadruples"), ("actually, make the volume a third", "6 times"), ("why?", "rho = m/V"), ("would that also work for force?", "has no volume in it"), ("what about the area of a circle?", "")],
         &[("if the distance between two masses doubles what happens to gravity", "1/4"), ("sorry i meant it triples", "1/9"), ("and for the electric force between two charges?", "1/9")],

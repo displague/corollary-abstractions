@@ -1,6 +1,6 @@
 # ADR 0256: Ask both searches, and trust a sentence that both choose
 
-Status: registered 2027-01-01, before the two new sets were opened.
+Status: **installed 2027-01-01.** Registered the same day, before the new questions were opened.
 
 ## Why
 
@@ -46,3 +46,27 @@ So, written before the next questions exist: the program stays as it is. A new w
 enough questions to replace the 30, and a script takes the first 30 that share less than half of
 their content words with any used before. They are asked once and marked by two new judges. The bars
 are then counted on the 50 and the 30 together, 80 new questions.
+
+## Result
+
+| Of 80 new questions, by the two judges | Rules alone | Both searches |
+|---|---:|---:|
+| Right | 35 and 36 | **42 and 44** |
+| Beside the point | 8 and 8 | 7 and 6 |
+| Right less beside | 27 and 28 | 35 and 38 |
+| Answered, of 20 that nobody can answer | 0 | 0 |
+
+The 20 are those of y and z, and two of them repeat old ones. Every bar is met. The gate gained 3, lost
+0 and has no new wrong answer, and the benchmarks are unchanged. Once warm, an answer took 0.5 to 0.8
+seconds on a computer that was also doing other work. The first question that needs the larger
+reader takes about two seconds.
+
+**What it costs.** "How fast is light" was answered by the rules and is refused now. So is the
+main grain in risotto. On the 30 replacement questions the two programs did equally well.
+
+**What is left.** 30 of the 80 are still refused. Misspelled names ("the hobit") and questions that
+ask for a name by what it does ("Which instrument has 88 keys?") are common among them.
+
+**How to get it.** Two files, 23 and 110 MB, trained on SQuAD 2.0 (CC BY-SA 4.0). They are not in
+the repository or in any release yet. `corollary setup` links them where they are found. Without
+them the program searches by the rules alone, as in v0.32.1. `experiments/answer_reader.py` trains them.
