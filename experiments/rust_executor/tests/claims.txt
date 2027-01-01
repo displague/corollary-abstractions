@@ -335,3 +335,203 @@ F|Suppose p implies q. Suppose r implies q. Does it mean p implies r?
 F|p or q. not p. Does that mean not q?
 T|p or q. not p. Does that mean q?
 F|q. Can we conclude p?
+T|if p implies q and q implies r, does p imply r?
+F|is it true that if p implies q, then q implies p?
+T|Prove that p implies q is equivalent to not q implies not p.
+T|show that not (p and q) is the same as (not p) or (not q)
+F|is not (p or q) equivalent to (not p) or (not q)?
+T|Check this: from p implies q and p, can we conclude q?
+F|if p implies q and q is true, does that mean p is true?
+T|Prove that p or not p is always true.
+T|if p or q holds and p is false, must q be true?
+F|is it true that if p implies q and p is false then q is false?
+T|can you show that p and (q or r) is equivalent to (p and q) or (p and r)
+F|Is (p implies q) implies r the same as p implies (q implies r)?
+T|if p implies q and not q, prove not p
+F|is p implies q equivalent to p and q?
+T|Prove that not not p is equivalent to p, in classical logic.
+F|is it true that (a+b)^2 = a^2 + b^2 for all real numbers a and b?
+T|Prove that (a+b)^2 = a^2 + 2ab + b^2 for all real numbers a, b.
+T|show that (a-b)(a+b) = a^2 - b^2 for any real a and b
+F|is (a-b)^2 = a^2 - b^2 for all real a, b?
+T|check whether (x+1)^3 = x^3 + 3x^2 + 3x + 1 for every real x
+F|does 2(x+3) equal 2x+3 for all real x?
+T|Prove that a(b+c) = ab + ac for all integers a, b, c.
+T|is (a-b)^2 equal to (b-a)^2 for all real numbers?
+T|is it true that a^3 - b^3 = (a-b)(a^2+ab+b^2) for real a and b
+F|is it true that a^3 + b^3 = (a+b)^3 for all real a, b?
+T|show that (n+1)^2 - n^2 = 2n+1 for every integer n
+T|for real x and y, is (x+y)^2 - (x-y)^2 = 4xy?
+F|Is a - (b - c) = (a - b) - c for all real numbers a, b, c?
+T|prove (x+2)(x+3) = x^2 + 5x + 6 for all real x
+F|is (x+4)(x-4) = x^2 - 8 for every real number x?
+T|show that n^2 >= n for every integer n
+F|is x^2 >= x for every real number x?
+T|Prove that x^2 >= 0 for all real x.
+T|Prove that a^2 + b^2 >= 2ab for all real numbers a and b.
+T|is it true that 2^n > n for every natural number n?
+F|is 2^n > n^2 for every natural number n?
+F|if a > b for real numbers a and b, is a^2 > b^2 always?
+T|show that if a < b then a + c < b + c for real a, b, c
+T|for all positive real x, is x + 1/x >= 2?
+F|is it true that a*c > b*c whenever a > b, for any real c?
+T|Prove that the sum of two even numbers is even
+F|is the sum of two odd integers always odd?
+T|show that the product of two odd integers is odd
+T|Prove that n(n+1) is even for every integer n.
+T|is n^2 + n + 1 odd for every integer n?
+F|if an integer is divisible by 3, is it always divisible by 6?
+T|prove that if 4 divides an integer n then 2 divides n
+T|is the sum of any three consecutive integers divisible by 3?
+F|is the sum of any four consecutive integers divisible by 4?
+F|is n^2 + n + 41 prime for every natural number n?
+T|If P implies Q and Q implies R, does P imply R? Can you check that for me?
+T|Check this: (P and Q) implies P, for every true/false choice of P and Q.
+F|Does P or Q imply P? I think it does whenever Q is true. Can you prove it?
+T|Prove that not (P and Q) is the same as (not P) or (not Q).
+F|Is not (P or Q) equal to (not P) or (not Q)? Prove or disprove it please.
+T|Check if 'P implies Q' is equivalent to 'not P or Q'.
+T|Is 'if P then Q' the same as 'if not Q then not P'? Just want to be sure.
+F|Is 'if P then Q' the same as 'if Q then P'? Quick check please.
+T|Verify: P xor Q is equivalent to (P or Q) and not (P and Q).
+T|Is P and (Q or R) equal to (P and Q) or (P and R)? I think the distributive rule holds.
+T|Is P or (Q and R) equal to (P or Q) and (P or R)? Check it for all truth values.
+T|Prove that (P implies Q) and (P implies not Q) together imply not P.
+T|Does (P implies Q) and (Q implies P) mean that P and Q have the same truth value? Check.
+T|Is (P and not P) always false, no matter what P is?
+F|Is (P implies Q) implies (Q implies P) a tautology? Check all the cases.
+T|For all real numbers a and b, is (a+b)^2 = a^2 + 2ab + b^2? Prove it.
+F|For all real numbers a and b, is (a-b)^2 = a^2 - b^2? Check it.
+T|For all real numbers a and b, is (a+b)(a-b) = a^2 - b^2? Prove it please.
+T|For all real numbers a and b, is a^3 - b^3 = (a-b)(a^2 + ab + b^2)? Check.
+F|For all real numbers a and b, is (a+b)^3 = a^3 + b^3? Verify.
+T|Is (x+3)(x+4) = x^2 + 7x + 12 for all real x? Prove it.
+T|Is (x-2)(x+5) = x^2 + 3x - 10 for all real x? Check.
+T|Is (x+1)^2 - (x-1)^2 = 4x for all real x? Prove it.
+F|For all real numbers a and b, is 2(a+b) = 2a + b? Check that for me.
+T|For nonzero real numbers b and c, is (a/b) * (b/c) = a/c? Prove it.
+F|For all real numbers a, b, c, is a/(b+c) = a/b + a/c? Check it.
+F|For every real number a, is the square root of a^2 equal to a? Prove or disprove.
+T|For all real numbers a and b, is (ab)^2 = a^2 * b^2? Check it.
+T|Is x^2 - 5x + 6 = (x-2)(x-3) for all real x? Verify.
+T|For all real numbers a, b, c, is (a+b+c)^2 = a^2+b^2+c^2 + 2ab + 2bc + 2ca? Prove it.
+T|For all real numbers x, is x^2 >= 0? Prove it.
+T|For all real numbers x, is x^2 + 1 > 0? Check that.
+T|For positive real numbers a and b, is (a+b)/2 >= sqrt(ab)? Prove it.
+F|For all real numbers x, is x^2 >= x? Check it for me.
+T|For all real numbers a and b, is |a+b| <= |a| + |b|? Prove it.
+T|For all positive real numbers a, is a + 1/a >= 2? Check.
+F|For all real numbers x, is x^3 >= x? Verify please.
+F|For all real numbers a and b, if a < b then a^2 < b^2. True or false? Prove or disprove.
+T|For all natural numbers n, is n^2 >= n? Check it.
+T|For positive real numbers a and b with a < b, is 1/a > 1/b? Prove it.
+T|Is the sum of two even integers always even? Prove it.
+T|Is the product of two odd integers always odd? Check that.
+F|Is the sum of two odd integers always odd? Prove or disprove.
+T|For every natural number n, do n and n^2 always have the same parity? Check.
+T|Does 3 divide n(n+1)(n+2) for every natural number n? Prove it.
+F|Does 4 divide n^2 for every natural number n? Check it for me.
+T|For every natural number n, does 6 divide n^3 - n? Prove it.
+T|For integers a, b, c: if a divides b and b divides c, does a divide c? Check.
+F|Is every natural number ending in 5 divisible by 10? Prove or disprove.
+T|Is the sum of three consecutive natural numbers always divisible by 3? Check.
+T|prove that if p implies q and q implies r then p implies r
+F|is (p -> q) equivalent to (q -> p)?
+T|Check: not (A and B) is the same as (not A) or (not B)
+T|can u verify ¬(p ∨ q) ↔ (¬p ∧ ¬q)
+F|if it rains the ground gets wet. the ground is wet. so does it follow that it rained?
+T|Is p or not p always true
+F|decide whether (p ∨ q) → p is a tautology
+T|show (p ∧ q) → p
+T|true or false: p -> q is logically the same as not q -> not p
+F|i think not(p and q) equals not p and not q. am i right
+T|From A implies B, together with not B, can we conclude not A? please prove it
+F|does p xor q mean the same thing as p or q
+T|Verify that p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r).
+F|if A implies B and I know A is false, is B necessarily false?
+T|check ((p → q) ∧ p) → q holds no matter what
+T|prove (a+b)^2 = a^2 + 2ab + b^2
+F|is (x+y)^2 always equal to x^2 + y^2 for real x and y?
+T|Show that a^2 - b^2 = (a - b)(a + b)
+T|verify x^2 >= 0 for every real x
+F|is it true that x^2 >= x for all real numbers x
+T|can you check (x-1)(x^2+x+1) = x^3 - 1
+T|my homework says a^2 + b^2 >= 2ab for all real a, b. true?
+F|does (a-b)^2 = a^2 - b^2 hold for all a and b
+T|prove 2(x+3) - 6 = 2x
+T|x^2 - 5x + 6 = (x-2)(x-3), confirm pls
+F|Decide: for all real x, x^2 + 1 > 2x
+T|is x^2 + x + 1 positive for every real number x?
+F|(a+b)^3 = a^3 + b^3 for all a, b... right?
+T|Prove that (a+b)^2 - (a-b)^2 equals 4ab.
+F|is 3x - 7 > 2x for every real x
+F|check whether (x+2)(x-2) = x^2 + 4
+T|I claim x^4 + y^4 >= 2x^2y^2 whatever real x and y are. Verify.
+T|for all real a and b is ab <= (a^2+b^2)/2 ?
+F|is 2^2x the same as x^2? i mean does 2x = x^2 for all x
+F|show that (x+1)^2 = x^2 + 2x + 2
+T|prove the sum of two even integers is even
+F|is the sum of two odd numbers always odd?
+T|Show that the product of two odd integers is odd.
+T|check: n^2 + n is even for every whole number n
+T|is n^2 + n + 1 ever even? claim: it's odd for all integers n
+F|every integer divisible by 3 is divisible by 6, true?
+T|prove that if a number is divisible by 10 then its divisible by 5
+T|is n(n+1)(n+2) divisible by 6 for all integers n
+F|can you verify n^3 - n is a multiple of 4 for any whole number n
+T|Decide whether the square of an even number is divisible by 4.
+T|if n is odd is n^2 - 1 always divisible by 8?
+F|for any integer n, 2n + 1 is even. right or wrong
+T|an even number times any integer gives an even number, prove or disprove
+F|is n^2 + 1 divisible by 2 for every integer n?
+F|claim: the sum of any three consecutive integers is divisible by 6
+T|Prove that if p implies q and q implies r, then p implies r.
+T|Check whether (p AND q) implies p is a tautology.
+T|Decide if p OR NOT p is always true.
+T|Is it valid that p implies q is equivalent to NOT q implies NOT p?
+F|Show that (p OR q) implies (p AND q) for all truth values.
+F|Prove that NOT (p AND q) is equivalent to NOT p AND NOT q.
+T|Check: if p implies q is true and p is true, then q must be true.
+F|Is the statement (p -> q) equivalent to (q -> p)? Prove or disprove.
+T|Decide whether p XOR p is always false.
+T|Prove that p AND (q OR r) is equivalent to (p AND q) OR (p AND r).
+T|Is it true that p implies q is false only when p is true and q is false?
+T|Prove that (p -> q) AND (p -> NOT q) is equivalent to NOT p.
+F|Show that p OR q implies p for all p and q.
+T|Check whether ((p -> q) AND NOT q) -> NOT p is a tautology.
+F|Prove that p AND NOT p can be true for some p.
+T|Prove that (x+3)^2 = x^2 + 6x + 9 for all real x.
+T|Show that (a-b)(a+b) = a^2 - b^2 for all reals.
+F|Check whether 2(x+4) = 2x + 4 for every x.
+T|Is x^2 + 1 > 0 for every real x? Prove it.
+T|Prove that x^2 - 4x + 5 is always at least 1.
+F|Decide whether (x+y)^2 = x^2 + y^2 for all real x and y.
+T|Claim: for all real a, |a| is at least a.
+F|Prove that if x > 2 then 3x > 8.
+F|Prove that if x < 2 then x^2 < 4 for all reals.
+T|Show that a^3 - b^3 = (a-b)(a^2 + ab + b^2) for all reals.
+F|Check whether sqrt(x^2) = x for every real x.
+T|Prove that 4x - 7 = 3 has x = 2.5 as a solution.
+T|Is 2x^2 - 8 = 2(x-2)(x+2) true for all real x?
+T|For all positive reals a and b, (a+b)/2 is at least sqrt(ab). Prove it.
+F|Prove that (x-1)^2 = x^2 - 1 for all real x.
+F|Show that if a < b then a^2 < b^2 for all reals.
+F|Decide: is 1/x + 1/y = 1/(x+y) for all nonzero x and y with x+y nonzero?
+T|Prove that x^2 + y^2 is at least 2xy for all real x and y.
+F|Prove that the equation x^2 = -9 has a real solution.
+F|Check whether (x+2)(x+3) = x^2 + 6x + 6 for all real x.
+T|Prove that the sum of two even numbers is even.
+F|Prove that the sum of two odd numbers is odd.
+T|Check whether n^2 - n is even for every whole number n.
+F|Is 93 divisible by 7? Prove or disprove.
+F|Decide whether every odd number greater than 1 is prime.
+T|Prove that 3 divides n^3 - n for every integer n.
+F|Is 2^10 + 1 divisible by 3? Check it.
+F|Show that the product of two odd integers is even.
+F|Prove that n^2 + n is odd for every integer n.
+F|Prove that 12 is divisible by 5.
+T|Is 1001 divisible by 7, 11, and 13? Prove it.
+T|Prove that the square of any odd integer leaves remainder 1 when divided by 8.
+F|Decide if 4 divides 10.
+F|Prove that the sum of three consecutive integers is divisible by 2.
+F|Check whether 2n+1 is even for every whole number n.

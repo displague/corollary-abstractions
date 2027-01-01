@@ -41,3 +41,26 @@ loses nothing and gains nothing wrong, and the public benchmarks do not change.
 
 A writer's own label may be wrong. Each such case is listed here with the reason, not
 quietly changed.
+
+## Result
+
+Writers I and J were opened once, on commit `06485b9`.
+
+| | Needed | Got | |
+|---|---|---|---|
+| Claims | a verdict on 40, none wrong | **70 of 100, none wrong** | passed |
+| Carried results | 27 of 44, at most 2 wrong | **40, none wrong** | passed |
+| Names, tastes, self | 46 of 76, at most 3 wrong | **38, none wrong** | **missed** |
+
+The gate gained nothing wrong and lost nothing, with names on.
+
+**Claims and carried results are installed. Names are built in and switched off.**
+`COROLLARY_NAMES=on` turns them on. The Python that `chat.py` falls back to gets 15 of the
+same 76 right and 1 wrong.
+
+**More phrases are not the way on.** Fixes that took G and H from 43 to 73 of 76 took new
+writers to 38. People say where they live as "now im over in Ghent for my phd".
+
+**Picking the earlier message by meaning is not enough either.** With the installed MiniLM,
+the nearest earlier message held the answer in 49 of 72 used chats. The first message held
+it in 43. The idea was dropped and its code removed.

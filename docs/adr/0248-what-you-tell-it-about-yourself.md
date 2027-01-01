@@ -30,3 +30,9 @@ A message with both ("I'm Sam. I have 5 limes.") is still read by everyone else.
 
 I expect names and "times 30" to pass easily and questions about jobs and pets to be
 the weakest.
+
+## Result
+
+Names missed the limit with writers G and H, and again with I and J, so they are
+switched off. Carried results passed both times and are installed. See
+[0250](0250-a-second-try-at-names-and-proofs.md).

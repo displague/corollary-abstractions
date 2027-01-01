@@ -34,3 +34,9 @@ Without Lean, a claim with no counterexample gets no verdict.
    same process.
 
 I expect logic and identities to pass, and wording to cost more than proving.
+
+## Result
+
+The first try gave 1 wrong verdict in 100 and missed. The second gave 70 verdicts in
+100 with none wrong, and is installed. See
+[0250](0250-a-second-try-at-names-and-proofs.md).

@@ -671,6 +671,8 @@ pub struct Session<'a> {
     focus: Option<(Scene, Option<Span>)>,
     skills: Skills,
     compare: bool,
+    /// Names, tastes and small talk (ADR 0250). Off unless asked for.
+    names: bool,
     /// What came of each message.
     came: Vec<Came>,
     /// This session only looks at some of another one's messages.
@@ -689,6 +691,12 @@ struct Came {
 }
 
 impl<'a> Session<'a> {
+    /// Remember names and tastes, whatever `COROLLARY_NAMES` says.
+    #[must_use]
+    pub fn with_names(self, names: bool) -> Self {
+        Self { names, ..self }
+    }
+
     pub fn new(resources: &'a Resources, lexicon: &'a Predicates) -> Self {
         Self {
             resources,
@@ -708,6 +716,7 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             compare: false,
+            names: std::env::var("COROLLARY_NAMES").is_ok_and(|x| x == "on"),
             came: Vec::new(),
             again: false,
         }
@@ -791,7 +800,7 @@ impl<'a> Session<'a> {
         if left.is_empty() {
             return None;
         }
-        let mut other = Self { again: true, ..Self::new(r, lex) };
+        let mut other = Self { again: true, names: self.names, ..Self::new(r, lex) };
         for t in &kept {
             other.reply(t).ok()?;
         }
@@ -839,7 +848,7 @@ impl<'a> Session<'a> {
             command.as_str(),
             "reset" | "clear" | "start over" | "forget everything"
         ) {
-            *self = Self { compare: self.compare, ..Self::new(self.resources, self.lexicon) };
+            *self = Self { compare: self.compare, names: self.names, ..Self::new(self.resources, self.lexicon) };
             return Ok(Reply::new(
                 Kind::Reset,
                 "I've cleared this chat, including your details and our examples.",
@@ -868,7 +877,7 @@ impl<'a> Session<'a> {
             self.interrupt_for_calculation();
             return Ok(self.finish(reply));
         }
-        if let Some((kind, text)) = self.skills.personal.hear(&heard) {
+        if self.names && let Some((kind, text)) = self.skills.personal.hear(&heard) {
             self.interrupt_for_calculation();
             return Ok(self.finish(Reply { personal: true, ..Reply::new(kind, text) }));
         }

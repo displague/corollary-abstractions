@@ -457,8 +457,7 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
     let mut client = Client::new(&resources, &predicates);
     let mut direct = Session::new(&resources, &predicates);
     for (text, prompt, status) in [
-        ("Hello.", Prompt::Native, "waiting"),
-        ("Blue ideas sleep.", Prompt::Native, "refused"),
+        ("Hello.", Prompt::Legacy, "refused"),
         (RATE, Prompt::Native, "waiting"),
         ("What else?", Prompt::Native, "refused"),
         (AMOUNTS, Prompt::Native, "waiting"),
@@ -4490,10 +4489,11 @@ fn unrelated_messages_leave_reported_amounts_alone() {
         let at = text.find("hat's ").map(|i| i + 6)?;
         Some(text[at..].chars().take_while(char::is_ascii_digit).collect::<String>())
     };
+    for names in [false, true] {
     let (mut kept, mut wrong) = (0, vec![]);
     for line in include_str!("keep.tsv").lines().skip(1) {
         let row: Vec<&str> = line.split('\t').collect();
-        let mut s = Session::new(&r, &l);
+        let mut s = Session::new(&r, &l).with_names(names);
         let reply = row[3..].iter().map(|t| s.reply(t).unwrap()).last().unwrap();
         let right = amount(&reply.text).as_deref() == Some(row[2]);
         if row[1] == "idle" {
@@ -4506,6 +4506,7 @@ fn unrelated_messages_leave_reported_amounts_alone() {
     // Recorded when it was installed. Wrong ones were wrong before it, too.
     assert!(kept >= 114, "{kept}");
     assert!(wrong.len() <= 12, "{wrong:#?}");
+    }
 }
 
 #[test]
@@ -4523,7 +4524,7 @@ fn a_person_is_remembered_and_a_result_is_carried_on() {
         &[("I am tired.", ""), ("What's my name?", "don't know")],
         &[("Who are you?", "Corollary"), ("What can you do?", "amounts")],
     ] {
-        let mut s = Session::new(&r, &l);
+        let mut s = Session::new(&r, &l).with_names(true);
         for (say, want) in chat {
             let reply = s.reply(say).unwrap();
             assert!(reply.text.contains(want), "{say}: {}", reply.text);
@@ -4556,5 +4557,5 @@ fn claims_are_proved_refuted_or_left_open() {
         parts.into_iter().map(|p| p.join().unwrap()).collect()
     });
     let right: usize = all.iter().map(|a| a.0).sum();
-    assert!(right >= if all[0].1 { 240 } else { 80 }, "{right}");
+    assert!(right >= if all[0].1 { 460 } else { 150 }, "{right}");
 }

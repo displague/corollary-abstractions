@@ -3638,8 +3638,10 @@ def ordinary_lines() -> list[str]:
         ("names and tastes", ["My name is Sam.", "What's my name?"], "Sam"),
     ):
         session = ordinary_native.Session()
-        text = [session.reply(turn)["text"] for turn in turns][-1]
-        lines.append(f"  {'ON ' if want in text else 'OFF'} {what}")
+        works = want in [session.reply(turn)["text"] for turn in turns][-1]
+        if what.startswith("names") and not works:
+            what += " (to turn on, set COROLLARY_NAMES=on and start again)"
+        lines.append(f"  {'ON ' if works else 'OFF'} {what}")
     proof = ordinary_native.Session().reply("Prove that p or not p")
     lean = (proof["evidence"].get("proof") or {}).get("lean")
     lines.append(

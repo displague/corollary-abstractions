@@ -32,8 +32,6 @@ I wash 14 windows an hour. How many in 3 hours?
 (12-5)*3
 times 30
 divide it by 6
-My name is Sam and I like jazz.
-What's my name?
 Prove that the sum of two odd numbers is even
 Is it true that (a+b)^2 = a^2 + b^2?
 ```
@@ -47,8 +45,10 @@ Is it true that (a+b)^2 = a^2 + b^2?
   works in `python chat.py`, not in Codex.
 - **It says what it could not read.** Ask for an amount after a message it did not
   follow, and it gives the amount and quotes that message.
-- **It remembers you for one chat.** Your name, what you like, where you live and a few
-  more things you say about yourself. "Forget that" takes the last one back.
+- **Names, tastes and greetings are off until you turn them on.** Set
+  `COROLLARY_NAMES=on` before you start the server. New writers' chats were read right
+  half the time, and never wrongly ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
+  What you say is kept for one chat. "Forget that" takes the last thing back.
 - **Lean checks proofs**, if Lean 4.33.0 is installed through `elan`, or if
   `COROLLARY_LEAN` names its program. The reply always says how it read your claim.
   Without Lean it can still show that a claim is false. Square roots, |x|, primes and

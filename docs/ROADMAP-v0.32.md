@@ -48,9 +48,11 @@ defeat it first.
 1. Remove the nine Python rate files, after "Go back" and "a 300 page book" are read
    and a new writer's set is compared.
 2. Scaling: "no wait, make that triple" and follow-up edits.
-3. **Names, tastes, greetings, "times 30" and Lean proofs: see
-   [0250](adr/0250-a-second-try-at-names-and-proofs.md).** The user moved these ahead
-   of §1. Next: square roots, |x|, primes and 2^n in claims.
+3. **"Times 30" and Lean proofs: DONE.** New writers' claims: 70 of 100 settled, none
+   wrong. Carried results: 40 of 44 ([0250](adr/0250-a-second-try-at-names-and-proofs.md)).
+   Moved ahead of §1 by request. Next: square roots, |x|, primes and 2^n.
+   **Names, tastes and greetings: built, switched off.** 38 of 76, none wrong, where 46
+   were needed. Do not add more phrases.
 4. Who said it, taught names, finding an earlier statement. 26 files.
 5. The chat shell and references. Eight files, last.
 
