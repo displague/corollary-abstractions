@@ -56,6 +56,10 @@ fn hundredth(r: Ratio) -> Option<Ratio> {
 
 /// What a message about everyday maths is worth. `last` is what "that" means.
 pub(crate) fn hear(raw: &str, last: Option<Ratio>, lex: &Predicates) -> Option<Answer> {
+    small_hear(raw, last, lex).or_else(|| said(crate::big::hear(raw)?, None))
+}
+
+fn small_hear(raw: &str, last: Option<Ratio>, lex: &Predicates) -> Option<Answer> {
     if raw.chars().count() > 250 {
         return None;
     }

@@ -12,7 +12,8 @@ bar is not installed.
 
 Chosen first by the owner.
 
-1. **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
+1. **Tried once, missed by one answer, not installed** ([ADR 0254](adr/0254-does-it-answer.md)).
+   **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
    right sentence is among those found, then train, then test on new questions.
 2. The same reader on stories that do not settle their question (v0.32 §2).
 3. **Composed replies.** A suggestion, a sentence with a given word, a kind word. Three
@@ -36,6 +37,13 @@ If the first slice is not decided in this cycle, both go to the backlog.
 - Two boxes: answer when the owner does not matter, ask when it does.
 - "The volume on the speaker" and a change to the room next door are answered wrongly.
 - The next public test must be new. SVAMP and ASDiv-A are both opened.
+
+## 3b. What earlier releases could do
+
+A [review of every release](REVIEW-what-was-lost.md), asked for by the owner, lists twelve
+things once possible and not askable today. The small ones come first: answering "which one?",
+what a law is a special case of, whether it is proved, where an answer came from, editing a
+scaling answer, and carrying it to another formula. Wrong answers still open are listed there.
 
 ## 4. Remove the Python that Rust has outgrown
 

@@ -676,6 +676,7 @@ pub struct Session<'a> {
     attachments: Vec<(Scene, InputReference)>,
     focus: Option<(Scene, Option<Span>)>,
     skills: Skills,
+    letters: crate::letters::Letters,
     compare: bool,
     /// Names, tastes and small talk (ADRs 0250 and 0251).
     names: bool,
@@ -732,6 +733,7 @@ impl<'a> Session<'a> {
             attachments: Vec::new(),
             focus: None,
             skills: Default::default(),
+            letters: Default::default(),
             compare: false,
             library: std::env::var("COROLLARY_LIBRARY").map_or(true, |x| x != "off"),
             talk: Talk::default(),
@@ -964,8 +966,14 @@ impl<'a> Session<'a> {
             return Err("This chat is as long as I can follow. Start a new one, or type reset.");
         }
         let turn = self.turns.len();
+        let put = self.letters.hear(raw);
+        let raw = if let crate::letters::Put::Message(t) = &put { t.as_str() } else { raw };
         self.turns.push(raw.to_owned());
         self.skills.heard.clear();
+        if let crate::letters::Put::Said(text) = put {
+            self.interrupt_for_calculation();
+            return Ok(self.finish(Reply { personal: true, ..Reply::new(Kind::Answer, text) }));
+        }
         let turns = self.turns.iter().map(String::as_str).collect::<Vec<_>>();
         let heard = Heard {
             turn,
