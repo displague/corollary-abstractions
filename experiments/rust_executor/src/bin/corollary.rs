@@ -54,6 +54,9 @@ fn load() -> Result<Service, String> {
     if !senses.is_file() {
         return Err("The word list and trained readers are not in place yet. Run this once, from the project folder:\n  python scripts/ordinary_native.py --qualify".into());
     }
+    if ["ordinary-words-v1.tsv", "ordinary-meaning-v1.bin", "ordinary-glosses-v1.bin"].iter().any(|f| !exe.with_file_name(f).is_file()) {
+        eprintln!("I can do sums but hardly talk yet. Run this once, from the project folder:\n  .\\corollary setup");
+    }
     Ok(Service::new(resources, Predicates::load(&senses)?))
 }
 
