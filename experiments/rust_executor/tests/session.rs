@@ -4614,11 +4614,43 @@ fn everyday_maths_answers_and_the_library_can_be_turned_on() {
     }
 }
 
+/// The world, the clock, and what one form says about several subjects.
+#[test]
+#[ignore = "uses the files made by corollary setup"]
+fn the_world_is_looked_up_and_dates_are_worked_out() {
+    if !corollary_executor::v1::setup::done() {
+        eprintln!("skipped: run `corollary setup` first");
+        return;
+    }
+    let (r, l) = resources();
+    let chats: &[&[(&str, &str)]] = &[
+        &[("Who wrote Pride and Prejudice?", "Jane Austen"), ("When was it published?", "1813")],
+        &[("What is the capital of Italy?", "Rome"), ("How many strings does a guitar have?", "six strings")],
+        &[("who was marie curie", "physicist"), ("when was she born", "1867")],
+        // Nobody knows, or nobody wrote it down.
+        &[("Who is the mayor of Vellmoor?", "found nothing"), ("Who won the 2040 Olympic marathon?", "")],
+        // Amounts told here are not looked up there.
+        &[("Bought 9 lemons and 4 limes.", ""), ("Limes left?", "")],
+        &[("What day is it?", "Today is"), ("yesterday?", "Yesterday was"), ("next week?", "A week from today")],
+        &[("What's new?", "no news yet"), ("quit", "Goodbye")],
+        &[("What's 587*3?", "1761"), ("divided by 6?", "293.5"), ("and if we square that?", "86142.25"), ("if we take the square root of it?", "293.5")],
+        &[("What is Ohm's law?", "V = I*R"), ("What equations are the same as this?", "Newton's Second Law"), ("what is the same as the area of a circle", "")],
+    ];
+    for chat in chats {
+        let mut s = Session::new(&r, &l).with_names(true);
+        for (asked, part) in *chat {
+            let said = s.reply(asked).unwrap();
+            assert!(said.text.contains(part), "{asked} -> {}", said.text);
+            assert!(!asked.contains("2040") && !asked.contains("Limes") || !said.text.contains("Wikipedia, \""), "{asked} -> {}", said.text);
+        }
+    }
+}
+
 /// The word files are made by `corollary setup` and are not in the repository.
 #[test]
 #[ignore = "uses the files made by corollary setup"]
 fn a_conversation_is_carried_on() {
-    if !Path::new(env!("CARGO_MANIFEST_DIR")).join("target/release/ordinary-words-v1.tsv").exists() {
+    if !corollary_executor::v1::setup::done() {
         eprintln!("skipped: run `corollary setup` first");
         return;
     }

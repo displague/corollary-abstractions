@@ -680,6 +680,10 @@ impl Counting {
                 .map(|r| r.count.map_or_else(|| r.name.clone(), |n| format!("{n} {}", r.name)))
                 .collect::<Vec<_>>())
         };
+        // "What is a haiku?" counts nothing.
+        if total == 1 && yes.len() == 1 && self.rows.len() == 1 && !has(" many much total count number ") {
+            return None;
+        }
         let mut said = format!("From your list, that's {total} {what}");
         if yes.len() > 1 && total > 0 {
             said += &format!(": {}", listed(&yes));

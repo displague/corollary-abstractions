@@ -144,7 +144,8 @@ pub mod adapters {
 }
 /// Make the files that talk needs, once.
 pub mod setup {
-    pub use crate::setup::run;
+    pub use crate::setup::{done, run};
+    pub use crate::store::made;
 }
 /// Both OpenAI-style APIs on this computer.
 pub mod serve {

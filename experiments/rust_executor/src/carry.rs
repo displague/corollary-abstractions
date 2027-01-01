@@ -93,7 +93,7 @@ pub(crate) struct Carry {
 const OPEN: &[&str] = &[
     "and", "now", "then", "ok", "okay", "next", "please", "so", "also", "finally", "great", "cool", "thanks", "nice", "well",
     "alright", "actually", "hmm", "let", "us", "after", "can", "could", "you", "perfect", "lastly", "hey", "i", "want", "to",
-    "need", "would", "like", "just", "if", "what", "is", "about", "how", "much", "got", "it's", "but", "will",
+    "need", "would", "like", "just", "if", "what", "is", "about", "how", "much", "got", "we", "should", "do", "it's", "but", "will",
 ];
 const CLOSE: &[&str] = &["please", "now", "then", "again", "equal", "equals", "=", "make", "give", "me", "thanks", "be", "come", "to", "get", "too", "instead", "for", "do", "i", "what", "would", "is", "it", "that", "will", "if", "you"];
 const THAT: &str = "that|it|this|result|answer|total|number|sum|product|one|everything|whatever";
@@ -168,6 +168,9 @@ impl Carry {
             asked = true;
             let Some(from) = value else { continue };
             let Some((to, how)) = step.apply(from) else {
+                if step.root && from.n > 0 {
+                    return Some((Kind::Answer, format!("√{} is about {:.4}. It has no end, so I'll carry on from {}.", from.short(), (from.n as f64 / from.d as f64).sqrt(), from.short())));
+                }
                 return Some((Kind::Clarify, format!("I have {}, and I can't work that out exactly.", from.short())));
             };
             if !first {

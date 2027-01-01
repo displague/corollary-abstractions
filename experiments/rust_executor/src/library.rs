@@ -239,6 +239,11 @@ fn named(words: &[Word]) -> Option<Vec<&'static Entry>> {
 }
 
 pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
+    // "Who is Einstein?" asks for a person, and "what is the same as Ohm's
+    // law?" for others like it.
+    if sentences(raw).iter().any(|(w, _)| w.first().is_some_and(|w| w.key.starts_with("who")) || alike(w, "").is_some()) {
+        return None;
+    }
     asked(raw, amounts).or_else(|| {
         let said = sentences(&raw.replace(['-', '–'], " "));
         // Somebody's own things, and sums, are not subjects.
@@ -257,6 +262,72 @@ pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
         let formal = words.iter().any(|w| matches!(stem(&w.key).as_str(), "law" | "theorem" | "formula" | "equation" | "rule" | "identity" | "define" | "defined" | "explain"));
         (!amounts || formal).then(|| choice(&found))
     })
+}
+
+/// What a form lets you carry from one subject to the next.
+const COROLLARIES: &[(&str, &str)] = &[
+    ("?0 = *(?1, ?2)", "So in each of them, doubling one factor doubles the result, and dividing the result by one factor gives the other."),
+    ("?0 = *(?1, inv(?2))", "So in each of them, doubling what is on top doubles the result, and doubling what is below halves it."),
+    ("?0 = *(?1, ^(?2, 2))", "So in each of them, doubling the squared part makes the result four times as large."),
+    ("?0 = *(?1, EXP⟨*(?2, ?3)⟩)", "So in each of them, equal steps multiply the amount by the same factor, and there is one doubling time."),
+    ("?0 = *(?1, EXP⟨neg(*(?2, ?3))⟩)", "So in each of them, equal steps shrink the amount by the same factor, and there is a half-life."),
+    ("?0 = +(?1, *(?2, ?3))", "So each of them is a straight line: a starting value, and a steady change for each step."),
+    ("?0 = *(+(?1, neg(?2)), inv(?3))", "So each of them says how far something is from the middle, counted in usual distances."),
+    ("+(^(?0, 2), ^(?1, 2)) = ^(?2, 2)", "So each of them finds a length from two steps at right angles."),
+];
+
+/// Entries of the same form in other subjects (the matcher's own findings).
+/// `last` is the last reply, for "the same as this".
+pub(crate) fn alike(words: &[Word], last: &str) -> Option<String> {
+    let f = any(
+        &[
+            "what|which|are ?there ?any ?other ?else equations|equation|laws|law|formulas|formula|theorems|rules ?in ?other ?fields ?subjects ?disciplines is|are|look|looks|have|has|share|shares|work|works ?the ?a same|similar|alike|like|equivalent|analogous ?form ?shape ?structure ?pattern ?as ?to ?like *",
+            "what|which ?other ?else ?equations ?laws ?formulas ?things has|have|shares|share ?the ?a same|similar form|shape|structure|pattern|math|maths ?as|like|to *",
+            "what ?else ?in ?other ?fields is|looks|works ?the ?a same|similar|analogous|equivalent|like ?form ?shape ?structure ?as|to|like *",
+            "where else does|do * show|turn|appear|come ?up ?in ?other ?fields ?subjects ?disciplines",
+            "what|which equations|laws|formulas ?else are ?there like *",
+            "?show|find|give|tell|list ?me ?some ?the ?other twins|analogues|analogies|counterparts|parallels ?in ?other ?fields of|to|for|with *",
+            "compare * to|with|across ?the other subjects|fields|disciplines|equations|laws",
+        ],
+        words,
+    )?;
+    let topic = bare(&f[0], &["the", "a", "an"], &["in", "other", "fields", "subjects", "disciplines", "one", "equation", "formula", "?"]);
+    let this = topic.is_empty() || topic.len() <= 2 && topic.iter().all(|w| matches!(w.key.as_str(), "this" | "that" | "it" | "these" | "one" | "last" | "law"));
+    let found = if this {
+        ENTRIES.iter().filter(|e| last.contains(&format!("{}:", e.title)) || last.contains(&format!("{} (", e.title))).take(1).collect()
+    } else {
+        let text = topic.iter().map(|w| w.key.as_str()).collect::<Vec<_>>().join(" ");
+        find(&text, false).unwrap_or_default()
+    };
+    let Some(one) = found.first() else {
+        return this.then(|| "Which equation do you mean? Name one, such as Ohm's law, and I'll look for the same form in other subjects.".to_owned());
+    };
+    let groups: Vec<(&str, &str, Vec<&str>)> = include_str!(concat!(env!("OUT_DIR"), "/twins.tsv")).lines().filter_map(|l| {
+        let mut c = l.split('\t');
+        Some((c.next()?, c.next()?, c.next()?.split('|').collect()))
+    }).filter(|g: &(_, _, Vec<&str>)| g.2.contains(&one.id)).collect();
+    let show = |e: &Entry| format!("{} ({}), {}", e.title, e.subject.replace('_', " "), e.formula);
+    let mut told: Vec<&str> = vec![one.id];
+    let mut parts = vec![];
+    for (level, _, ids) in &groups {
+        let more: Vec<&Entry> = ENTRIES.iter().filter(|e| ids.contains(&e.id) && !told.contains(&e.id)).collect();
+        if more.is_empty() {
+            continue;
+        }
+        told.extend(more.iter().map(|e| e.id));
+        let how = match *level {
+            "same" => "has exactly the same form as",
+            "sign" => "differs only by a sign from",
+            _ => "has the same outline, with other roles for the letters, as",
+        };
+        let list = more.iter().take(5).map(|e| show(e)).collect::<Vec<_>>().join("; ");
+        parts.push(format!("{} {how} {list}.", if parts.is_empty() { show(one) + "," } else { "It".into() }));
+    }
+    if parts.is_empty() {
+        return Some(format!("I know none. {} has a form that nothing else in my library shares.", show(one)));
+    }
+    let more = groups.iter().find_map(|g| COROLLARIES.iter().find(|c| c.0 == g.1)).map_or_else(String::new, |c| format!(" {}", c.1));
+    Some(format!("{}{more}", parts.join(" ")))
 }
 
 /// The entry nearest in meaning, how near, and its title (ADR 0252).

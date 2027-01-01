@@ -19,7 +19,10 @@ pub(crate) fn lies(dictionary: &Path) {
 }
 
 pub(crate) fn beside() -> Option<&'static Path> {
-    BESIDE.get().map(PathBuf::as_path)
+    static FOLDER: OnceLock<Option<PathBuf>> = OnceLock::new();
+    let beside = BESIDE.get()?;
+    // One made place serves every build. Files beside the program come first.
+    FOLDER.get_or_init(|| if beside.join(FILE).is_file() { Some(beside.clone()) } else { crate::store::made() }).as_deref()
 }
 
 fn points() -> Option<&'static Points> {

@@ -5,13 +5,13 @@
 //! `acts.tsv`. Facts come from the word core, the library and what the person
 //! said. The rest is about Corollary itself, and is true.
 use crate::{
-    library,
+    clock, library, world,
     meaning::{self, Examples},
     phrase::{Word, any, bare, sentences, shown},
     told::{Memory, capital, flip},
     words::{Book, book, short},
 };
-use std::{collections::HashMap, sync::OnceLock};
+use std::{collections::{HashMap, HashSet}, sync::OnceLock};
 
 /// A reply, and how much of one it is.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -48,6 +48,14 @@ pub(crate) struct Talk {
     again: Option<&'static str>,
     /// A role started just now.
     began: bool,
+    /// The article last quoted, and how far.
+    read: Option<(u32, usize)>,
+    /// Words of a chat with amounts in it.
+    private: HashSet<String>,
+    /// This message tells amounts and asks.
+    mixed: bool,
+    /// Who or what "it" is when nobody told is meant.
+    subject: Option<String>,
     /// The turn that spoke of a play.
     staged: usize,
     /// What else was asked with a role.
@@ -123,6 +131,10 @@ const CLOSE: &[&str] = &["please", "pls", "plz", "then", "btw", "though", "tho",
 
 impl Talk {
     pub(crate) fn hear(&mut self, raw: &str, around: &Around) -> Option<Said> {
+        // Once amounts were told, questions with their words are about them.
+        let earlier = a_turns(around, raw);
+        self.private = if earlier.iter().any(|t| tells(t)) { earlier.iter().flat_map(|t| world::pieces(t)).map(|w| world::stem(&w)).collect() } else { HashSet::new() };
+        self.mixed = counts(raw) && sentences(raw).len() > 1;
         if !meaning::ready() || raw.chars().count() > 2000 {
             return None;
         }
@@ -231,6 +243,44 @@ impl Talk {
         if let Some(text) = self.riddled(words) {
             return say(text);
         }
+        if let Some(text) = clock::now().and_then(|n| clock::hear(words, n)) {
+            self.why = Some("It's from this computer's clock. Other dates are counted from there.");
+            return Some(Said { text, lost: false, source: true, told: false, letters: true, clear: true });
+        }
+        if a.library && let Some(text) = library::alike(words, &self.last) {
+            self.why = Some("The matcher compared the form of every entry in my library, letter names aside. This is from its list.");
+            return Some(Said { text, lost: false, source: true, told: false, letters: true, clear: true });
+        }
+        // "What's new?" asks for news, not for a word.
+        if any(&["?so ?hey ?hi what|whats is|are ?the ?new ?latest ?recent new|news|happening|developments|headlines|events ?with ?you ?today ?now ?lately ?in ?the ?world ?these ?days", "?is|are ?there ?any|anything ?the new|news|latest|developments ?with ?you ?today ?lately", "what has changed|happened ?today ?lately ?recently", "what is going on ?today ?in ?the ?world"], words).is_some() {
+            let day = clock::today().map_or_else(String::new, |d| format!("It's {d}. "));
+            let n = self.times.entry("new").or_default();
+            *n += 1;
+            return sure_of(if *n % 2 == 1 {
+                format!("{day}I get no news yet: what I know of the world stops in November 2023. What's new is what you tell me. What has happened on your side?")
+            } else {
+                format!("Nothing I can see from here. {day}I have no way to look up current events yet. Ask me about anything up to 2023, or tell me what's going on with you.")
+            });
+        }
+        if any(&["what is old ?with ?you ?then"], words).is_some() {
+            return sure_of("Most of what I know. My encyclopedia stops in 2023, and some of the laws in my library are older than printing.".into());
+        }
+        if any(&["?can|could ?you ?please ?do ?you ?what ?else tell|know|say ?do ?you ?know ?me ?more ?something about this|the program|app|chatbot|bot|software|assistant", "what is|does this program|app|chatbot|bot|software ?do", "what can this program|app|chatbot|bot|software do"], words).is_some() && let Some(text) = self.act("can", words, a) {
+            return sure_of(text);
+        }
+        if any(&["quit", "exit", "?ok ?okay quit|exit ?now"], words).is_some() {
+            return sure_of(self.act("bye", words, a)?);
+        }
+        // Somebody saying what they wanted is not telling a fact.
+        if words[0].key == "i" && words.len() > 4 && matches!(words[1].key.as_str(), "expect" | "expected" | "asked" | "wanted" | "meant") && words.iter().any(|w| matches!(w.key.as_str(), "response" | "answer" | "answered" | "reply" | "you"))
+            || words[0].key == "you" && words.len() > 3 && matches!(words[1].key.as_str(), "answered" | "replied" | "responded" | "misunderstood" | "ignored" | "missed")
+        {
+            return sure_of(self.one("wanted", &["I see what you were after, and I didn't give it to you. I can answer from what you tell me, my dictionary, my library and an encyclopedia from 2023. Live news is beyond me so far.", "Understood: I took your words too literally. Ask me once more, and I'll try to answer what you meant.", "That's fair criticism. I'd rather know it than not."]));
+        }
+        if let Some(f) = any(&["* you should|could|ought ?to|must ?really ?also ?be have|be|know|learn|use|do *", "you should|could|ought ?to|must|need ?to ?really ?also have|be|know|learn|use|do *"], words).filter(|f| !asks || f.len() > 1).filter(|_| !matches!(words[0].key.as_str(), "what" | "do" | "how" | "why")) {
+            let _ = f;
+            return sure_of(self.one("should", &["That would make me better, I agree. I can't change myself from in here, so it's one for the people who build me.", "A fair wish. I can't do that yet, and I won't pretend I can."]));
+        }
         if let Some(text) = unchanged(words).or_else(|| calendar(words)).or_else(|| foreign(words)) {
             return Some(Said { text, lost: false, source: false, told: false, letters: true, clear: true });
         }
@@ -327,7 +377,7 @@ impl Talk {
             (sure, act) = (0.0, "tell");
         }
         if has(&["internet", "online"]) && has(&["you"]) && asks && words.len() <= 12 {
-            return sure_of("No. I run on this computer, without the internet. I know my dictionary, my library of laws, and what you tell me.".into());
+            return sure_of("No. I run on this computer, without the internet. I know my dictionary, my library of laws, Simple English Wikipedia as it stood in 2023, and what you tell me.".into());
         }
         if has(&["guess", "questions"]) && has(&["play", "number", "animal", "thinking", "think"]) && !has(&["said", "told"]) {
             return say("I can't play guessing games yet: I'd lose track of the clues. I can tell you a riddle, or play a part. Which would you like?".into());
@@ -374,10 +424,29 @@ impl Talk {
             Some(i) if words[0].key == "what" && words.get(i + 1).is_some_and(|w| matches!(w.key.as_str(), "when" | "if" | "in")) => &words[..=i],
             _ => words,
         };
+        // "The law that says ..." asks for it, whatever its mark.
+        let lawful = has(LAWS) || has(&["relation", "relationship", "rule", "identity"]) || words.len() > 6 && any(&["* what is that|this ?relation|identity|law|theorem ?called"], words).is_some();
+        // "The speed of light" is a fact before it is a word.
+        // "How many people live there?" is not about the apples told before.
+        let counted = words.iter().position(|w| w.key == "many").and_then(|i| words.get(i + 1)).is_some_and(|n| !a.turns.iter().rev().skip(1).any(|t| t.to_lowercase().contains(n.key.trim_end_matches('s'))));
+        let told_amounts = !counted && a.turns.iter().rev().skip(1).any(|t| tells(t));
+        let more_of = any(&["?can|could ?you ?please tell|teach me ?something|anything|more|everything ?interesting about *", "about *", "?what|how about *", "do you know anything|something|much about *", "what do|can you know|tell ?me about *", "explain|describe *", "who is|was|are *", "i want to know|learn ?more about *"], words).is_some_and(|f| f.iter().all(|f| f.len() <= 5));
+        let fact = more_of && !spoken || any(&["what|whats is|are|was|were ?the * of|in|on|for *", "what|whats is|are|was|were ?the * of|in|on|for", "what|whats does|do|did * stand for", "?what|?whats the full form of *", "what|which * is|has|have|was *"], words).is_some() && !has(&["word", "words", "opposite", "difference", "plural", "synonym", "synonyms", "meaning", "antonym", "definition", "between", "rhymes", "kind", "kinds", "means"]) && !(words[1].key == "is" && words.len() < 5)
+            || any(&["what|whats is|are|was ?the *"], words).is_some() && words.iter().any(|w| w.key.len() > 5 && w.key.ends_with("est"));
+        if fact && !lawful && !a.noted && !told_amounts && let Some(said) = self.of_world(words) {
+            return Some(said);
+        }
         if let Some(b) = book().filter(|_| !spoken)
             && let Some(text) = self.worded(b, words)
         {
+            // "Is a tomato a fruit?" has two sides.
+            if text.starts_with("Not by my dictionary") && let Some(f) = any(&["is|are ?the|a|an * the|a|an *"], words) && let Some(found) = world::world().and_then(|w| w.about(&shown(f[f.len() - 2])))
+                && found.text.to_lowercase().contains(f[f.len() - 1].last()?.key.trim_end_matches('s'))
+            {
+                return sure_of(format!("It depends on whom you ask. {} (Simple English Wikipedia, \"{}\")", found.text, found.title));
+            }
             self.why = Some("That's how Open English WordNet, my dictionary, has it.");
+            self.subject = self.topic.clone().or(self.subject.take());
             let letters = text.contains(" letters.") || text.contains(" \"");
             return Some(Said { text, lost: false, source: true, told: false, letters, clear: true });
         }
@@ -385,8 +454,15 @@ impl Talk {
             self.why = Some("I'm going by what you told me in this chat. I can't check it.");
             return say(text);
         }
-        // "The law that says ..." asks for it, whatever its mark.
-        let lawful = has(LAWS) || has(&["relation", "relationship", "rule", "identity"]) || words.len() > 6 && any(&["* what is that|this ?relation|identity|law|theorem ?called"], words).is_some();
+        // The world, unless the library is clearly nearer.
+        let number = !matches!(words[0].key.as_str(), "what" | "which" | "who" | "when" | "where" | "is") && words.iter().any(|w| w.key.chars().all(|c| c.is_ascii_digit()) && w.key.len() < 4);
+        let about_change = has(&["double", "twice", "halve", "triple"]);
+        let near = if a.library { library::nearest(&point).map_or(0.0, |n| n.0) } else { 0.0 };
+        if (asks || words[0].key == "about") && !about_change && !number && near < 0.62 && !a.noted && !told_amounts | !has(&["many", "much"])
+            && let Some(said) = self.of_world(words)
+        {
+            return Some(said);
+        }
         let fixed: Vec<&str> = words.iter().filter(|w| w.key != ",").map(|w| library::spelled(&w.key).filter(|_| book().is_none_or(|b| b.any(&w.key).is_empty())).unwrap_or(&w.key)).collect();
         let fixed = fixed.join(" ");
         let lawful = lawful || fixed != plain;
@@ -405,6 +481,9 @@ impl Talk {
                 let stem = w[0].trim_end_matches("'s");
                 if stem == w[0] { stem.strip_suffix('s').unwrap_or(stem) } else { stem }
             })).map(|w| format!("{} {}", capital(w[0]), w[1]));
+            if other.is_some() && let Some(said) = self.of_world(words) {
+                return Some(said);
+            }
             if let Some(other) = other {
                 return say(format!("My library has nothing called {other}. The nearest it has is {title}. Ask me for that, if it helps."));
             }
@@ -422,6 +501,9 @@ impl Talk {
         }
         // It was asked for, and it isn't there.
         if a.library && lawful && sure < CLEAR && words.len() <= 10 && !has(&["my", "i", "you", "broke", "broken"]) | asks && words.iter().any(|w| LAWS.contains(&w.key.as_str())) && !counts(&shown(words)) {
+            if let Some(said) = self.of_world(words) {
+                return Some(said);
+            }
             return say("I don't find that one in my library of formulas and laws. If you tell me what it says, I'll remember it for this chat.".into());
         }
         // About Corollary, in few words.
@@ -485,6 +567,64 @@ impl Talk {
         Some(Said { text, lost: true, source: false, told: !asks, letters: false, clear: false })
     }
 
+    /// What Simple English Wikipedia says to a question about the world.
+    fn of_world(&mut self, words: &[Word]) -> Option<Said> {
+        let w = world::world()?;
+        let words = any(&["?can|could ?you ?please tell|teach me ?something|anything|more|everything ?interesting *", "?can ?could you tell me *", "is it true ?that *", "?i want ?to know *", "?i wonder|wondering *", "tell me *"], words).map_or(words, |f| if f[0].is_empty() { words } else { f[0] });
+        let own = ["i", "my", "me", "mine", "we", "our", "us", "you", "your", "yours", "myself", "yourself"];
+        if words.len() < 2 || words.len() > 24 || words.iter().any(|w| own.contains(&w.key.as_str())) || self.told.knows(words) {
+            return None;
+        }
+        let many = words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much" | "long" | "far" | "old" | "fast"));
+        let stands = words.iter().any(|w| matches!(w.key.as_str(), "there" | "it" | "they" | "he" | "she"));
+        let proper = words.iter().skip(1).any(|w| w.shown.starts_with(char::is_uppercase));
+        if self.mixed
+            || !self.private.is_empty()
+                && (words.iter().any(|w| !EMPTY.contains(&w.key.as_str()) && w.key.len() > 2 && self.private.contains(&world::stem(&w.key))) || words.len() < 3 || many && !proper && !(stands && self.read.is_some()))
+        {
+            return None;
+        }
+        // "When was she born?" goes on about the last one.
+        let about = self.subject.clone().filter(|s| !words.iter().any(|w| w.key == s.to_lowercase()));
+        let (mut text, mut on) = (vec![], false);
+        for (i, w) in words.iter().enumerate() {
+            let next = words.get(i + 1).map(|n| n.key.as_str());
+            let stands = match w.key.as_str() {
+                "he" | "she" | "him" | "they" | "them" => Some(""),
+                "it" if !matches!(next, Some("that" | "to" | "true" | "rain" | "raining")) => Some(""),
+                "his" | "hers" | "its" | "their" => Some("'s"),
+                "her" => Some(if next.is_none() { "" } else { "'s" }),
+                "there" if i > 1 && !matches!(words[i - 1].key.as_str(), "is" | "are" | "was" | "were") => Some(""),
+                _ => None,
+            };
+            match (stands, &about) {
+                (Some(end), Some(s)) => {
+                    on = true;
+                    text.push(format!("{s}{end}"));
+                }
+                (Some(_), None) => return None,
+                _ => text.push(if w.shown.is_empty() { w.key.clone() } else { w.shown.clone() }),
+            }
+        }
+        let asked = text.join(" ").replace(" ,", ",");
+        let whole = any(&["who|whos|what|whats is|are|was|were ?the|a|an *", "whos|whats ?the|a|an *", "?what|how about ?the|a|an *", "?something|anything|more|everything|all about ?the|a|an *", "?do|have ?you know|heard ?anything|something|much about|of ?the|a|an *", "what|whats does * stand for", "explain|describe ?the|a|an *"], words).map(|f| f[f.len() - 1]).filter(|f| !f.is_empty() && f.len() <= 5 && !(words[0].key.starts_with("who") && f.iter().any(|w| w.key == "of")) && about.is_none() | !f.iter().any(|w| matches!(w.key.as_str(), "it" | "he" | "she" | "they"))).map(shown);
+        let found = whole.and_then(|n| w.about(&n));
+        if !on && found.is_none() {
+            // Whatever "he" means next, it's not the one before this.
+            self.subject = None;
+        }
+        let found = found.or_else(|| w.answer(&asked, self.read.map(|r| r.0).filter(|_| on && self.topic.is_none())))
+            .or_else(|| w.about(&shown(any(&["where|when is|are|was ?the *"], words).filter(|f| f[0].len() <= 4 && !on)?[0])))?;
+        self.why = Some(FROM_WORLD);
+        self.read = Some((found.article, found.next));
+        self.subject = Some(world::spoken(found.title).to_owned());
+        self.topic = None;
+        let old = if words.iter().any(|w| matches!(w.key.as_str(), "now" | "current" | "currently" | "today" | "latest" | "president" | "minister" | "population")) { ", as of 2023" } else { "" };
+        let it = ["It ", "He ", "She ", "They ", "His ", "Her ", "Its ", "Their "].iter().any(|p| found.text.starts_with(p));
+        let found = world::Found { text: if it { format!("{}: {}", world::spoken(found.title), found.text) } else { found.text }, ..found };
+        Some(Said { text: format!("{} (Simple English Wikipedia, \"{}\"{old})", found.text, found.title), lost: false, source: true, told: false, letters: true, clear: true })
+    }
+
     /// Something told that needs no other answer.
     fn noted(&mut self, about: &str, text: &str, someone: bool) -> String {
         // "Here" and "earlier" are nobody.
@@ -517,7 +657,7 @@ impl Talk {
             return None;
         }
         // The last thing named is mostly what is asked about.
-        let things = (1..words.len()).filter(|&i| words[i].key.len() > 2 && !EMPTY.contains(&words[i].key.as_str())).filter_map(|i| {
+        let things = (if world::world().is_some() { words.len() } else { 1 }..words.len()).filter(|&i| words[i].key.len() > 2 && !EMPTY.contains(&words[i].key.as_str())).filter_map(|i| {
             let pair = words.get(i + 1).map(|n| format!("{} {}", words[i].key, n.key)).filter(|p| !b.senses(p, 'n').is_empty());
             let key = pair.unwrap_or_else(|| words[i].key.clone());
             let n = b.usual(&key, 'n');
@@ -543,7 +683,7 @@ impl Talk {
     }
 
     fn lost(&mut self, words: &[Word], asks: bool) -> String {
-        if words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much")) {
+        if words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much")) && (!self.private.is_empty() || world::world().is_none() || words.iter().any(|w| matches!(w.key.as_str(), "i" | "my" | "we" | "you"))) {
             return self.one("amounts", &["I can't work that out from what you've told me. Which amounts should I use?", "I don't have the numbers for that. Can you give me them, and say what belongs to whom?"]);
         }
         if let Some(name) = self.role.as_ref().map(|r| r.name.clone()).filter(|_| asks) {
@@ -562,11 +702,15 @@ impl Talk {
         if asks && words.iter().any(|w| matches!(w.key.as_str(), "i" | "my" | "we" | "our" | "it" | "me")) {
             return self.one("practical", &["I don't know. I know words, sums and what you tell me, and little about how things are done.", "That's outside what I know, I'm afraid."]);
         }
+        // "Capital of Italy?"
+        if asks && words.len() > 2 && !words[0].key.starts_with("wh") && words[0].key != "how" && let Some(said) = self.of_world(words) {
+            return said.text;
+        }
         if asks {
             return self.one(
                 "lost",
                 &[
-                    "I don't know that. I have a dictionary, a library of formulas, arithmetic, and what you tell me, but no encyclopedia and no internet.",
+                    if world::world().is_some() { "I don't know that. I looked in Simple English Wikipedia and found nothing that answers it." } else { "I don't know that. I have a dictionary, a library of formulas, arithmetic, and what you tell me, but no encyclopedia and no internet." },
                     "That one is beyond what I know. If you tell me the answer, I'll remember it for this chat.",
                     "I don't know. I'd rather say so than guess.",
                     "I can't answer that. I could tell you what one of its words means, if that helps.",
@@ -574,6 +718,10 @@ impl Talk {
             );
         }
         let said = flip(words);
+        // "Smallest bone in the body" asks, without saying so.
+        if words.len() > 2 && !words.iter().any(|w| w.key.starts_with(|c: char| c.is_ascii_digit())) && let Some(said) = self.of_world(words) {
+            return said.text;
+        }
         if words.len() <= 2 {
             return self.one("short", &["How do you mean?", "Go on.", "In what way?", "Is that good or bad?"]);
         }
@@ -682,7 +830,7 @@ impl Talk {
             "opinion" => return self.opinion(a),
             "meaning" => self.one("meaning", &["People have argued about that for thousands of years, and I won't settle it. I can tell you what my dictionary makes of the words, or you can tell me what you think.", "I don't know. It may be one of those questions that's better for being kept open. What's your answer?"]),
             "advice" => self.one("advice", &["I can't tell you what's right for you, but I can help you weigh it up. What speaks for it, and what against?", "I don't know enough of the world to advise you well. What would you tell a friend who asked you that?", "What matters most to you in this? Start there, and the rest often follows."]),
-            "live" => self.one("live", &["I can't see that. I have no internet, no clock and no window. Your phone will know.", "That needs live information, and I have none."]),
+            "live" => self.one("live", &["I can't see that. I have no internet and no window. Your phone will know.", "That needs live information, and I have none."]),
             "errand" => self.one("errand", &["I can't do that from here. I only talk, reason and calculate. I can help you think it through, though.", "That's outside my reach. I can't act on anything beyond this chat."]),
             "role" => "Yes. Tell me who to be: a pirate, a butler, an android, a wizard, a cat, or anyone else you can name.".into(),
             "unrole" => {
@@ -724,6 +872,14 @@ impl Talk {
     }
 
     fn more(&mut self) -> Option<String> {
+        if let (Some((article, next)), None) = (self.read, &self.topic) {
+            let Some(found) = world::world()?.told(article, next) else {
+                return Some("That's all the article says.".into());
+            };
+            self.read = Some((article, found.next));
+            self.why = Some(FROM_WORLD);
+            return Some(format!("{} (Simple English Wikipedia, \"{}\")", found.text, found.title));
+        }
         let topic = self.topic.clone()?;
         let b = book()?;
         let i = *b.any(&topic).first()?;
@@ -1309,6 +1465,11 @@ fn unchanged(words: &[Word]) -> Option<String> {
     (same(&rest[..end]) && apart).then(|| format!("Still {} {}. Nothing else you said changes those.", n.shown, what.join(" ")))
 }
 
+/// Does it hold an amount, in more than a question?
+fn tells(raw: &str) -> bool {
+    counts(raw) && sentences(raw).iter().any(|(_, asks)| !asks)
+}
+
 /// Does it hold an amount, or ask for one?
 pub(crate) fn counts(raw: &str) -> bool {
     const NUMBERS: &[&str] = &["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "dozen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "half", "twice", "double", "triple", "many", "much", "altogether", "each", "per", "apiece", "every"];
@@ -1357,9 +1518,18 @@ fn calendar(w: &[Word]) -> Option<String> {
     Some(format!("{} has {}.", MONTHS[i], ["31 days", "28 days, and 29 in a leap year", "31 days", "30 days", "31 days", "30 days", "31 days", "31 days", "30 days", "31 days", "30 days", "31 days"][i]))
 }
 
+/// What was said before this message.
+fn a_turns<'a>(a: &'a Around, raw: &str) -> Vec<&'a str> {
+    let n = a.turns.len() - usize::from(a.turns.last().is_some_and(|t| t == raw));
+    a.turns[..n].iter().map(String::as_str).collect()
+}
+
+const FROM_WORLD: &str = "It's from Simple English Wikipedia, as it stood in November 2023. I can't check it.";
+
 fn foreign(w: &[Word]) -> Option<String> {
     let other = w.iter().any(|w| ["french", "spanish", "german", "italian", "latin", "japanese", "chinese", "mandarin", "russian", "portuguese", "dutch", "arabic", "greek", "korean", "hindi", "swedish", "polish", "welsh", "irish", "language", "languages"].contains(&w.key.as_str()));
     let asks = w.iter().any(|w| w.key.starts_with("translat")) || any(&["* say * in *", "what is * in *", "* speak *"], w).is_some();
+    let asks = asks && !w.iter().any(|w| matches!(w.key.as_str(), "they" | "people" | "spoken" | "most")) && !any(&["what|which|how language|languages *", "what|which|how many language|languages *"], w).is_some();
     (other && asks).then(|| "English is my only language, so I can't translate. I can tell you what an English word means, or find you another word for it.".into())
 }
 

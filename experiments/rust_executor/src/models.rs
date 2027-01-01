@@ -19,11 +19,23 @@ impl Model {
         all().find(|(name, _)| *name == job).expect("a job on the list").1
     }
 
-    /// The bytes of this model beside `path`. None if it is missing or changed.
+    /// The bytes of this model at `path`, or in the shared place (ADR 0253). None if it is missing or changed.
     pub(crate) fn read(&self, path: &Path) -> Option<Vec<u8>> {
+        // No folder at all means: without it.
+        let named = path.parent().is_some_and(|p| !p.as_os_str().is_empty());
+        self.own(path).or_else(|| self.own(&crate::store::made().filter(|_| named)?.join(path.file_name()?)))
+    }
+
+    /// The same from this file only.
+    pub(crate) fn own(&self, path: &Path) -> Option<Vec<u8>> {
         let raw = fs::read(path).ok()?;
         (raw.len() == self.bytes && crate::grammar::fingerprint(&raw) == self.pin).then_some(raw)
     }
+}
+
+/// Each file, and its folder under `data_sources/archives`.
+pub(crate) fn files() -> Vec<(&'static str, Model)> {
+    LIST.lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split('\t').nth(1)).zip(all().map(|(_, m)| m)).collect()
 }
 
 fn all() -> impl Iterator<Item = (&'static str, Model)> {

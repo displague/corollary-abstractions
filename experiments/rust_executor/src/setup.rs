@@ -1,19 +1,23 @@
 //! Makes, once, the files the conversation needs from the pinned downloads:
 //! the word book from Open English WordNet (CC BY 4.0), and the published
 //! MiniLM (Apache 2.0) in our own format with a point for each meaning. They
-//! lie beside the program and are never distributed (ADR 0252).
-use crate::{encoder::Points, json::Json, meaning, unzip, words};
+//! lie in the shared cache, where every worktree finds them (ADR 0253), and are
+//! never distributed.
+use crate::{encoder::Points, json::Json, meaning, store, unzip, words, world};
 use std::{collections::HashMap, fs, path::{Path, PathBuf}};
 
+const GET: &str = "hf download wikimedia/wikipedia 20231101.simple/train-00000-of-00001.parquet --repo-type dataset --revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa";
 const WORDNET: usize = 9_986_555;
 
 /// What was made. Nothing is made twice.
-pub fn run(root: &Path, beside: &Path, say: &dyn Fn(&str)) -> Result<(), String> {
+pub fn run(root: &Path, say: &dyn Fn(&str)) -> Result<(), String> {
+    let beside = &store::made().ok_or("I can't find a home folder to keep files in.")?;
+    fs::create_dir_all(beside).map_err(|e| format!("{}: {e}", beside.display()))?;
     let book = beside.join(words::FILE);
     if !book.is_file() {
-        let archive = root.join("data_sources/archives/english-wordnet-2025-json.zip");
-        let Ok(raw) = fs::read(&archive) else {
-            return Err(format!("Words and their meanings are off: {} is not there.", archive.display()));
+        let archive = store::source(root, "english-wordnet-2025-json.zip");
+        let Some(raw) = archive.and_then(|a| fs::read(a).ok()) else {
+            return Err("Words and their meanings are off: data_sources/archives/english-wordnet-2025-json.zip is not there.".into());
         };
         if raw.len() != WORDNET {
             return Err("The WordNet archive is not the one this was built with.".into());
@@ -45,6 +49,24 @@ pub fn run(root: &Path, beside: &Path, say: &dyn Fn(&str)) -> Result<(), String>
         });
         put(&glosses, &parts.concat())?;
     }
+    // The trained readers: one file on the disk, however many folders name it.
+    for (folder, model) in crate::models::files() {
+        let to = beside.join(model.file);
+        if model.own(&to).is_none()
+            && let Some(from) = store::source(root, &format!("{folder}/{}", model.file)).filter(|f| model.own(f).is_some())
+        {
+            let _ = fs::remove_file(&to);
+            fs::hard_link(&from, &to).or_else(|_| fs::copy(&from, &to).map(|_| ())).map_err(|e| format!("{}: {e}", to.display()))?;
+        }
+    }
+    let index = beside.join(world::FILE);
+    if !index.is_file() {
+        if world::articles().is_none() {
+            return Err(format!("Knowledge of the world is off: Simple English Wikipedia is not in the Hugging Face cache. To get it (157 MB):\n  {GET}\nThen run this again."));
+        }
+        say("Making an index of Simple English Wikipedia...");
+        put(&index, &world::make().ok_or("I can't read the article file.")?)?;
+    }
     Ok(())
 }
 
@@ -58,18 +80,14 @@ fn put(path: &Path, raw: &[u8]) -> Result<(), String> {
 }
 
 fn published(root: &Path) -> Option<(PathBuf, PathBuf)> {
-    let home = std::env::var_os("HF_HOME").map(PathBuf::from).or_else(|| {
-        let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"))?;
-        Some(PathBuf::from(home).join(".cache/huggingface"))
-    });
-    let cached = home.into_iter().flat_map(|h| {
-        let all = fs::read_dir(h.join("hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots"));
-        all.into_iter().flatten().flatten().map(|d| d.path()).collect::<Vec<_>>()
-    });
-    std::iter::once(root.join("data_sources/archives/all-MiniLM-L6-v2"))
-        .chain(cached)
-        .map(|d| (d.join("model.safetensors"), d.join("vocab.txt")))
-        .find(|(m, v)| m.is_file() && v.is_file())
+    let (repository, pair) = ("models--sentence-transformers--all-MiniLM-L6-v2", ["model.safetensors", "vocab.txt"]);
+    let here = || Some((store::source(root, &format!("all-MiniLM-L6-v2/{}", pair[0]))?, store::source(root, &format!("all-MiniLM-L6-v2/{}", pair[1]))?));
+    store::cached(repository, None, pair[0]).zip(store::cached(repository, None, pair[1])).or_else(here)
+}
+
+/// Is everything in place that can be?
+pub fn done() -> bool {
+    store::made().is_some_and(|d| [words::FILE, meaning::FILE, words::POINTS, world::FILE].iter().all(|f| d.join(f).is_file()))
 }
 
 /// One line for each meaning and each word. Indexes count the meanings.
