@@ -8,6 +8,7 @@ which of its words do. `blind` trains the control, which sees two words of the q
 Nothing here runs in chat: `encoder.rs` runs the result.
 """
 import bisect
+from hashlib import sha256
 from pathlib import Path
 import random
 import re
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import counting_reader as cr  # noqa: E402
 
 OUT = cr.ROOT/"data_sources/archives/answer-reader/answer-reader-v1.bin"
+PIN = "f6da32ffb482ff463ad056477740d1bb284b96a45db3a08bee6a225ca6abf291"
 LONGEST = 110
 
 
@@ -71,25 +73,27 @@ def example(question, title, sentence, answer=None, blind=False):
     return {"words": words, "span": span, "shape": torch.tensor([[float(x) for x in r] for r in rows])}
 
 
-def practice(rows, blind=False):
+def practice(rows):
     """For each question: the sentence that answers, if any, and the others of its paragraph."""
     for r in rows:
         where, title, text = sentences(r["context"]), r["title"].replace("_", " "), r["context"]
-        starts, right = [a for a, _ in where], None
+        right, span = None, None
         if r["answers"]["text"]:
-            a = r["answers"]["answer_start"][0]
-            right = bisect.bisect_right(starts, a)-1
-        yes, no = [], []
-        for i, (a, b) in enumerate(where):
-            span = None
-            if i == right:
-                begin = r["answers"]["answer_start"][0]-a
-                span = begin, begin+len(r["answers"]["text"][0])
-            e = example(r["question"], title, text[a:b].strip(), span, blind)
-            if e and (i != right or e["span"]):
-                (yes if i == right else no).append(e)
-        if no or yes:
-            yield {"yes": yes, "no": no, "trick": right is None}
+            at = r["answers"]["answer_start"][0]
+            right = bisect.bisect_right([a for a, _ in where], at)-1
+            at -= where[right][0]
+            span = at, at+len(r["answers"]["text"][0])
+        every = [(r["question"], title, text[a:b].rstrip(), span if i == right else None) for i, (a, b) in enumerate(where)]
+        yield {"yes": every[right] if right is not None else None, "no": [e for i, e in enumerate(every) if i != right]}
+
+
+def made(pick, blind, find):
+    """An example that fits. People often leave the question mark out."""
+    while True:
+        question, *rest = find()
+        e = example(question.rstrip("? ") if pick.random() < .4 else question, *rest, blind)
+        if e:
+            return e
 
 
 def error_of(net, group):
@@ -104,35 +108,39 @@ def error_of(net, group):
     return total
 
 
-def fit(groups, steps=9000, seed=1, rate=6e-5, size=48):
-    """Half of each batch answers. Of the rest, half was written to look as if it did."""
+def fit(groups, blind=False, steps=9000, seed=1, rate=6e-5, size=48):
+    """Half of each batch answers. Half of the rest goes with a question made to look answered."""
     torch.manual_seed(seed)
     pick, net = random.Random(seed), Answers().cuda().train()
-    yes, trick = [g for g in groups if g["yes"]], [g for g in groups if g["trick"] and g["no"]]
+    yes, trick = [g for g in groups if g["yes"] and g["no"]], [g for g in groups if not g["yes"]]
     ends = [p for k, p in net.named_parameters() if not k.startswith("core.")]
     o = torch.optim.AdamW([{"params": list(net.core.parameters()), "lr": rate}, {"params": ends, "lr": rate*12}], weight_decay=.01)
     plan = torch.optim.lr_scheduler.OneCycleLR(o, [rate, rate*12], total_steps=steps, pct_start=.1)
-    for _ in range(steps):
-        group = []
-        for g in (pick.choice(yes) for _ in range(size//2)):
-            group += [g["yes"][0], *pick.sample(g["no"], min(1, len(g["no"])))]
-        group = group[:size*3//4]+[pick.choice(pick.choice(trick)["no"]) for _ in range(size//4)] if trick else group
+    for step in range(steps):
+        group = [made(pick, blind, lambda: pick.choice(yes)["yes"]) for _ in range(size//2)]
+        group += [made(pick, blind, lambda: pick.choice(pick.choice(yes)["no"])) for _ in range(size//4)]
+        group += [made(pick, blind, lambda: pick.choice(pick.choice(trick)["no"])) for _ in range(size//4)]
         error = error_of(net, group)
         o.zero_grad()
         error.backward()
         nn.utils.clip_grad_norm_(net.parameters(), 1.)
         o.step()
         plan.step()
+        if step % 500 == 499:
+            print(step+1, round(error.item(), 3), flush=True)
     return net.eval()
 
 
 def main():
     import pyarrow.parquet as pq
     blind = sys.argv[2:] == ["blind"]
-    rows = pq.read_table(Path(sys.argv[1])/"train-00000-of-00001.parquet").to_pylist()
-    groups = list(practice(rows, blind))
-    print(len(groups), "questions", sum(bool(g["yes"]) for g in groups), "answered")
-    cr.save(fit(groups), OUT.with_name("blind.bin") if blind else OUT)
+    path = Path(sys.argv[1])/"train-00000-of-00001.parquet"
+    if sha256(path.read_bytes()).hexdigest() != PIN:
+        raise SystemExit("A different SQuAD 2.0 is in that folder.")
+    rows = pq.read_table(path).to_pylist()
+    groups = list(practice(rows))
+    print(len(groups), "questions", sum(bool(g["yes"]) for g in groups), "answered", flush=True)
+    cr.save(fit(groups, blind), OUT.with_name("blind.bin") if blind else OUT)
 
 
 if __name__ == "__main__":
