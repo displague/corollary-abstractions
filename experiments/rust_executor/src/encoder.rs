@@ -115,6 +115,13 @@ struct Judge {
     how: Linear,
 }
 
+/// Says whether a sentence answers a question, and with which of its words (ADR 0254).
+pub(crate) struct Checker {
+    core: Core,
+    can: Linear,
+    place: Linear,
+}
+
 struct Ends {
     role: Linear,
     asks: Linear,
@@ -168,9 +175,12 @@ impl Linear {
 
     #[inline(always)]
     fn fill(&self, x: &[f32], out: &mut [f32]) {
-        for (x, out) in x.chunks_exact(self.weight.cols).zip(out.chunks_exact_mut(self.weight.rows)) {
-            for (r, out) in out.iter_mut().enumerate() {
-                *out = dot(self.weight.row(r), x) + self.bias[r];
+        // Each row meets every word before the next row: the table is too large to
+        // be read again for each word.
+        for r in 0..self.weight.rows {
+            let (row, more) = (self.weight.row(r), self.bias[r]);
+            for (x, out) in x.chunks_exact(self.weight.cols).zip(out.chunks_exact_mut(self.weight.rows)) {
+                out[r] = dot(row, x) + more;
             }
         }
     }
@@ -334,6 +344,43 @@ impl Judges {
             }
         }
         Some(out)
+    }
+}
+
+impl Checker {
+    pub(crate) fn load(job: &str, path: &Path) -> Option<Self> {
+        let raw = Model::of(job).read(path)?;
+        let b = &mut Bytes(&raw);
+        let all = Self { core: Core::load(b)?, can: b.linear()?, place: b.linear()? };
+        b.0.is_empty().then_some(all)
+    }
+
+    /// How far it leans to yes, and the first and last word of the answer in the sentence.
+    /// The shapes are those of `example` in `experiments/answer_reader.py`.
+    pub(crate) fn read(&self, question: &[String], title: &str, sentence: &str) -> Option<(f32, usize, usize)> {
+        let (title, written) = (crate::reader::tokens(title), crate::reader::cut(sentence));
+        let (q, t) = (question.len(), title.len());
+        let words: Vec<String> = question.iter().cloned().chain(["|".to_owned()]).chain(title).chain([":".to_owned()]).chain(written.iter().map(|w| w.to_lowercase())).collect();
+        if written.is_empty() || words.len() > 112 {
+            return None;
+        }
+        let begin = q + t + 2;
+        let shapes: Vec<[f32; SHAPES]> = words
+            .iter()
+            .enumerate()
+            .map(|(i, w)| {
+                let side = [i < q, i > q && i <= q + t, i >= begin];
+                let shared = side[0] && (words[q + 1..q + 1 + t].contains(w) || words[begin..].contains(w)) || (side[1] || side[2]) && words[..q].contains(w);
+                let c = w.chars().next().unwrap_or(' ');
+                let big = side[2] && written[i - begin].chars().next().is_some_and(char::is_uppercase);
+                [side[0], side[1], side[2], shared && c.is_alphanumeric(), c.is_ascii_digit(), crate::reader::number(w).is_some(), !c.is_alphanumeric(), big, false, false].map(|x| f32::from(u8::from(x)))
+            })
+            .collect();
+        let (whole, h) = self.core.read(&words, &shapes)?;
+        let place = self.place.on(&h[begin * whole.len()..]);
+        let top = |from: usize, end: usize| (from..written.len()).max_by(|a, b| place[2 * a + end].total_cmp(&place[2 * b + end])).unwrap_or(from);
+        let first = top(0, 0);
+        Some((self.can.on(&whole)[0], first, top(first, 1)))
     }
 }
 

@@ -2,7 +2,7 @@
 //! and GFDL) stays in the Hugging Face cache. A small index says which article
 //! has which title and opening words. A question finds articles, and the
 //! sentence nearest to it is quoted with the article's name. Nothing is made up.
-use crate::{meaning, parquet::{self, Piece}, store};
+use crate::{encoder::Checker, meaning, parquet::{self, Piece}, store};
 use std::{
     collections::{HashMap, HashSet},
     fs::File,
@@ -209,7 +209,7 @@ pub(crate) struct World {
 static WORLD: OnceLock<Option<World>> = OnceLock::new();
 
 pub(crate) fn world() -> Option<&'static World> {
-    WORLD.get_or_init(|| World::load(&std::fs::read(meaning::beside()?.join(FILE)).ok()?.leak()[..])).as_ref()
+    WORLD.get_or_init(|| World::load(&std::fs::read(meaning::place(FILE)?).ok()?.leak()[..])).as_ref()
 }
 
 /// What a sentence must have to answer.
@@ -230,6 +230,8 @@ pub(crate) struct Found {
     /// The sentence after the last one quoted.
     pub(crate) next: usize,
     pub(crate) sure: f32,
+    /// Who it says, when that was asked.
+    pub(crate) names: Option<String>,
 }
 
 impl World {
@@ -384,7 +386,7 @@ impl World {
             text = format!("{text} {s}");
             next += 1;
         }
-        Some(Found { title: self.titles[article as usize], text, article, next, sure: 1.0 })
+        Some(Found { title: self.titles[article as usize], text, article, next, sure: 1.0, names: None })
     }
 
     /// The sentence that answers, if one comes near enough.
@@ -407,6 +409,11 @@ impl World {
         }
         // Taste is nobody's article.
         if words.iter().any(|w| matches!(w.as_str(), "best" | "worst" | "favourite" | "favorite" | "should" | "better")) {
+            return None;
+        }
+        // "What was thrown out?" names no thing. It is about something said here.
+        let thing = |w: &String| crate::words::book().is_none_or(|b| b.base(w, 'n').is_some() || b.base(w, 'v').is_none());
+        if !words.iter().any(|w| !EMPTY.contains(&w.as_str()) && w != "out" && thing(w)) {
             return None;
         }
         let want = wanted(&words);
@@ -452,6 +459,9 @@ impl World {
         if let Some(a) = going_on.filter(|a| !best.iter().any(|b| b.1 == *a)) {
             best.push((1.0, a));
         }
+        // Yes or no, and why: these the reader has not practised.
+        let strict = want == Want::Why || words.first().is_some_and(|w| matches!(w.as_str(), "is" | "are" | "can" | "do" | "does" | "did" | "was" | "were" | "could" | "has" | "have"));
+        let checker = checker().filter(|_| !strict && second().is_some());
         let rarest = terms.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map(|t| t.0.clone())?;
         // Words first. Meaning is slower, and only for the likely ones.
         let asked_first = words.iter().any(|w| w == "first");
@@ -470,6 +480,15 @@ impl World {
                         continue;
                     }
                 }
+                let cover = |has: &HashSet<String>| terms.iter().map(|(w, x)| if has.contains(w) { *x } else if named.contains(w) { 0.85 * x } else { 0.0 }).sum::<f32>() / full;
+                let on = if going_on == Some(a) { 0.3 } else { 0.0 };
+                if checker.is_some() {
+                    let covered = cover(&has);
+                    if covered > 0.2 {
+                        likely.push((covered + 0.15 * s + on, covered, a, k, t));
+                    }
+                    continue;
+                }
                 if lived && !has.contains("popul") && !t.contains("people") {
                     continue;
                 }
@@ -480,10 +499,9 @@ impl World {
                 if matches!(want, Want::When | Want::Where) && words.iter().map(|w| stem(w)).any(|w| DEEDS.contains(&w.as_str()) && !has.contains(&w)) {
                     continue;
                 }
-                let covered: f32 = terms.iter().map(|(w, x)| if has.contains(w) { *x } else if named.contains(w) { 0.85 * x } else { 0.0 }).sum::<f32>() / full;
+                let covered = cover(&has);
                 let first = if k == 0 { 0.05 } else { 0.0 };
                 if meets(want, &t, &words) && exact(&words, &t, &named) && figures.iter().all(|f| has.contains(*f) || named.contains(*f)) && (has.contains(&rarest) || named.contains(&rarest)) {
-                    let on = if going_on == Some(a) { 0.3 } else { 0.0 };
                     let by = if want == Want::Who && (t.contains(" by ") || asked_first && t.contains(" the first ")) { 0.15 } else { 0.0 };
                     likely.push((covered + 0.15 * s + first + on + by, covered, a, k, t));
                 }
@@ -502,10 +520,7 @@ impl World {
             eprintln!("world: {question} | nothing meets it in {:?}", best.iter().map(|b| self.titles[b.1 as usize]).collect::<Vec<_>>());
         }
         let asked = meaning::point(question)?;
-        let scored: Vec<f32> = std::thread::scope(|s| {
-            let runs: Vec<_> = likely.chunks(4).map(|c| s.spawn(|| c.iter().map(|l| meaning::point(&format!("{}: {}", spoken(self.titles[l.2 as usize]), l.4)).map_or(0.0, |p| meaning::near(&p, &asked))).collect::<Vec<_>>())).collect();
-            runs.into_iter().flat_map(|r| r.join().unwrap_or_default()).collect()
-        });
+        let scored: Vec<f32> = each(likely.len(), |i| meaning::point(&format!("{}: {}", spoken(self.titles[likely[i].2 as usize]), likely[i].4)).map_or(0.0, |p| meaning::near(&p, &asked)));
         let asked_stems: HashSet<String> = words.iter().map(|w| stem(w)).collect();
         let off = |l: &(f32, f32, u32, usize, String)| {
             let title = self.titles[l.2 as usize];
@@ -521,6 +536,53 @@ impl World {
                 + 0.0006 * l.4.len().saturating_sub(120) as f32
                 + 0.25 * whole.iter().filter(|k| !text.contains(k.as_str())).count().min(2) as f32
         };
+        if let Some(c) = checker {
+            // Does it answer, and is it about the same thing? Either alone is too little.
+            let asked = crate::reader::tokens(question);
+            // The old rules, each of which the sentence may break at a price.
+            let misfit = |l: &(f32, f32, u32, usize, String)| {
+                let has: HashSet<String> = pieces(&l.4).iter().map(|w| stem(w)).collect();
+                let named: HashSet<String> = pieces(self.titles[l.2 as usize]).iter().map(|w| stem(w)).collect();
+                let here = |w: &String| has.contains(w) || named.contains(w);
+                let deed = matches!(want, Want::When | Want::Where) && words.iter().map(|w| stem(w)).any(|w| DEEDS.contains(&w.as_str()) && !has.contains(&w)) && !(l.3 == 0 && l.4.contains('–'));
+                [!meets(want, &l.4, &words), !exact(&words, &l.4, &named), !here(&rarest), deed, !figures.iter().all(|f| here(f))]
+            };
+            let ask = |c: &Checker, at: &[usize]| -> Vec<(f32, Option<String>, String)> {
+                each(at.len(), |k| {
+                    let (title, text) = (self.titles[likely[at[k]].2 as usize], &likely[at[k]].4);
+                    c.read(&asked, title, text).map_or((-9.0, None, String::new()), |(r, a, b)| (r, name(text, a, b), crate::reader::cut(text)[a..=b].join(" ")))
+                })
+            };
+            let read = ask(c, &(0..likely.len()).collect::<Vec<_>>());
+            const PRICE: [f32; 5] = [0.2, 0.3, 0.2, 0.2, 0.3];
+            let prices: Vec<f32> = likely.iter().map(|l| misfit(l).iter().zip(PRICE).map(|(&b, p)| if b { p } else { 0.0 }).sum()).collect();
+            let first = |i: usize| read[i].0 * LEANS + 0.5 * likely[i].0 + scored[i] - off(&likely[i]) - prices[i];
+            let mut order: Vec<usize> = (0..likely.len()).collect();
+            order.sort_by(|&a, &b| first(b).total_cmp(&first(a)));
+            order.truncate(AGAIN);
+            // The second is slower, and reads what the first thinks most of.
+            let again = ask(second()?, &order);
+            // One odd sentence is less to go on than three that say the same.
+            let held: Vec<HashSet<String>> = order.iter().map(|&i| pieces(&format!("{} {}", self.titles[likely[i].2 as usize], likely[i].4)).iter().map(|w| stem(w)).collect()).collect();
+            let agree = |k: usize| {
+                let part: Vec<String> = pieces(&again[k].2).iter().filter(|w| !EMPTY.contains(&w.as_str())).map(|w| stem(w)).filter(|w| !asked_stems.contains(w)).collect();
+                let same = |o: &usize| *o != k && again[*o].0 >= 2.0 && likely[order[*o]].4 != likely[order[k]].4 && part.iter().filter(|w| held[*o].contains(*w)).count() * 5 >= part.len() * 3;
+                if part.is_empty() || part.len() > 6 { 0 } else { (0..order.len()).filter(same).count().min(3) }
+            };
+            let sums: Vec<f32> = (0..order.len()).map(|k| first(order[k]) + again[k].0 * LEANS + agree(k) as f32 * AGREES).collect();
+            if std::env::var("COROLLARY_WORLD_TRACE").is_ok_and(|v| v == "all") {
+                for (k, &i) in order.iter().enumerate() {
+                    eprintln!("  read: {:.2} first {:.2} second {:.2} agree {} \"{}\" | {}: {}", sums[k], read[i].0, again[k].0, agree(k), again[k].2, self.titles[likely[i].2 as usize], likely[i].4);
+                }
+            }
+            let (best, sure) = sums.iter().copied().enumerate().max_by(|a, b| a.1.total_cmp(&b.1))?;
+            let (at, who) = (order[best], again[best].1.clone());
+            let (_, covered, a, k, t) = &likely[at];
+            if std::env::var_os("COROLLARY_WORLD_TRACE").is_some() {
+                eprintln!("reader: {question} | {sure:.2} reads {:.2} cover {covered:.2} near {:.2} | {}", read[at].0, scored[at], self.titles[*a as usize]);
+            }
+            return (sure >= SURE).then(|| Found { title: self.titles[*a as usize], text: t.clone(), article: *a, next: k + 1, sure, names: who.filter(|_| want == Want::Who) });
+        }
         let (at, sure) = likely.iter().zip(&scored).map(|(l, m)| 0.5 * l.0 + m - off(l)).enumerate().max_by(|a, b| a.1.total_cmp(&b.1))?;
         let (_, covered, a, k, t) = &likely[at];
         if std::env::var_os("COROLLARY_WORLD_TRACE").is_some() {
@@ -528,10 +590,9 @@ impl World {
         }
         {
             // Yes or no, and why: near is not enough.
-            let strict = want == Want::Why || words.first().is_some_and(|w| matches!(w.as_str(), "is" | "are" | "can" | "do" | "does" | "did" | "was" | "were" | "could" | "has" | "have"));
             let (cover, near) = if strict { (0.75, 0.6) } else { (COVER, NEAR) };
             *covered >= cover && scored[at] >= near
-        }.then(|| Found { title: self.titles[*a as usize], text: t.clone(), article: *a, next: k + 1, sure })
+        }.then(|| Found { title: self.titles[*a as usize], text: t.clone(), article: *a, next: k + 1, sure, names: None })
     }
 }
 
@@ -599,6 +660,58 @@ fn exact(asked: &[String], t: &str, named: &HashSet<String>) -> bool {
 
 const COVER: f32 = 0.6;
 const NEAR: f32 = 0.64;
+/// How much a reader's leaning counts beside nearness.
+const LEANS: f32 = 0.1;
+/// What each other sentence with the same answer adds, for three at most.
+const AGREES: f32 = 0.25;
+/// Chosen on 98 opened questions: 65 right and 6 wrong, where nearness alone had 42 and 21.
+const SURE: f32 = 2.0;
+/// How many sentences the second reader gets.
+const AGAIN: usize = 14;
+
+/// The words of an answer, if they are somebody's name.
+fn name(sentence: &str, first: usize, last: usize) -> Option<String> {
+    let words = crate::reader::cut(sentence);
+    let part = words.get(first..=last).filter(|p| p.len() <= 7 && p[0].starts_with(char::is_uppercase) && p.iter().all(|w| w == "." || w == "-" || w.chars().all(char::is_alphabetic)))?;
+    Some(part.join(" ").replace(" .", ".").replace(" - ", "-"))
+}
+
+/// The work for each number below `n`, shared out as the processors come free.
+fn each<T: Send>(n: usize, work: impl Fn(usize) -> T + Sync) -> Vec<T> {
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let hands = std::thread::available_parallelism().map_or(4, usize::from).min(n);
+    let mut out: Vec<(usize, T)> = std::thread::scope(|s| {
+        let take = || {
+            let mut done = vec![];
+            loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                if i >= n {
+                    return done;
+                }
+                done.push((i, work(i)));
+            }
+        };
+        let runs: Vec<_> = (0..hands).map(|_| s.spawn(take)).collect();
+        runs.into_iter().flat_map(|r| r.join().expect("no reader panics")).collect()
+    });
+    out.sort_by_key(|o| o.0);
+    out.into_iter().map(|o| o.1).collect()
+}
+
+/// The trained reader of ADR 0254. Without it, the rules below choose.
+fn checker() -> Option<&'static Checker> {
+    static READ: OnceLock<Option<Checker>> = OnceLock::new();
+    READ.get_or_init(|| loaded("answers")).as_ref()
+}
+
+fn second() -> Option<&'static Checker> {
+    static READ: OnceLock<Option<Checker>> = OnceLock::new();
+    READ.get_or_init(|| loaded("answers-second")).as_ref()
+}
+
+fn loaded(job: &str) -> Option<Checker> {
+    Checker::load(job, &meaning::place(crate::models::Model::of(job).file)?)
+}
 
 const DEEDS: &[&str] = &["born", "die", "begin", "end", "invent", "discover", "found", "marry", "marri", "liv", "sink"];
 

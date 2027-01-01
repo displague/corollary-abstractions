@@ -47,3 +47,23 @@ On 80 new questions and 20 that nobody can answer, with the old search run on th
 | Time | an answer within a second |
 
 If it misses, it is not installed.
+
+## What was built, before the two new sets were opened
+
+- **Two readers.** MiniLM reads 32 sentences, and MPNet reads the 14 best of them again. On
+  3,000 held-out SQuAD questions the first picks the right sentence 89% of the time. The blind
+  control, which sees two words of the question, has 56%.
+- **Agreement.** Another sentence with the same answer adds to its score, for three at most.
+- The old rules are a price now, and no longer a ban.
+- The weights are round numbers. Fitted ones did worse on the half they were not fitted to.
+
+On 98 opened questions this has 65 right and 6 wrong at the bar chosen. Nearness alone had 42
+and 21, and the two readers without agreement 51 and 7. The bar was chosen on these same
+questions, so they prove nothing.
+
+An answer takes about 0.7 seconds, and the first one 3. Each row of weights now meets every word
+before the next row is read, which more than halved the time of every trained reader.
+
+**Found on the way.** v0.32.0 looked for the article index only beside the program. A folder
+with older trained files in it never looked in the shared place, so knowledge of the world was
+silently off there. Each file is now looked for by itself.

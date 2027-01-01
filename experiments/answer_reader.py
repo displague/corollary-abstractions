@@ -1,10 +1,12 @@
 """Train the encoder that says whether a sentence answers a question (ADR 0254).
 
-    python experiments/answer_reader.py FOLDER [blind]
+    python experiments/answer_reader.py FOLDER [blind | MPNET]
 
 FOLDER holds `train-00000-of-00001.parquet` of rajpurkar/squad_v2 (CC BY-SA 4.0), kept out
 of git. It tunes MiniLM to judge one thing and mark another: does the sentence answer, and
 which of its words do. `blind` trains the control, which sees two words of the question.
+MPNET
+is the folder of all-mpnet-base-v2, as for `story_second.py`, and trains the larger reader.
 Nothing here runs in chat: `encoder.rs` runs the result.
 """
 import bisect
@@ -133,14 +135,20 @@ def fit(groups, blind=False, steps=9000, seed=1, rate=6e-5, size=48):
 
 def main():
     import pyarrow.parquet as pq
-    blind = sys.argv[2:] == ["blind"]
+    blind, large = sys.argv[2:] == ["blind"], sys.argv[2:] not in ([], ["blind"])
+    if large:
+        import story_second as ss
+        ss.use(sys.argv[2])
     path = Path(sys.argv[1])/"train-00000-of-00001.parquet"
     if sha256(path.read_bytes()).hexdigest() != PIN:
         raise SystemExit("A different SQuAD 2.0 is in that folder.")
     rows = pq.read_table(path).to_pylist()
     groups = list(practice(rows))
     print(len(groups), "questions", sum(bool(g["yes"]) for g in groups), "answered", flush=True)
-    cr.save(fit(groups, blind), OUT.with_name("blind.bin") if blind else OUT)
+    if large:
+        ss.save(fit(groups, rate=3e-5), OUT.with_name("answer-second-v1.bin"))
+    else:
+        cr.save(fit(groups, blind), OUT.with_name("blind.bin") if blind else OUT)
 
 
 if __name__ == "__main__":

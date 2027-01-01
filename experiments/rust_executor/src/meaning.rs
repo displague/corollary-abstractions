@@ -25,6 +25,13 @@ pub(crate) fn beside() -> Option<&'static Path> {
     FOLDER.get_or_init(|| if beside.join(FILE).is_file() { Some(beside.clone()) } else { crate::store::made() }).as_deref()
 }
 
+/// A file beside the program, or the one in the shared place. A build from before
+/// that place has some of them and not the newer ones.
+pub(crate) fn place(file: &str) -> Option<PathBuf> {
+    let here = beside().map(|b| b.join(file)).filter(|p| p.is_file());
+    here.or_else(|| crate::store::made().filter(|_| beside().is_some()).map(|m| m.join(file)))
+}
+
 fn points() -> Option<&'static Points> {
     POINTS.get_or_init(|| Points::load(&beside()?.join(FILE))).as_ref()
 }
