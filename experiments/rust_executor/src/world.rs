@@ -404,7 +404,9 @@ impl World {
             let show = |f: &Option<Found>| f.as_ref().map_or("none".into(), |f| format!("{} {:.3} {:.3} {:.3} {:.2?} {}: {}", f.passes, f.sure, f.cover, f.near, read(f), f.title, f.text));
             eprintln!("join: {question} || {} || {}", show(&new), show(&old));
         }
-        new.filter(|f| f.passes)
+        // Two ways of choosing that come to one sentence are surer than either.
+        let both = matches!((&new, &old), (Some(n), Some(o)) if n.text == o.text && n.article == o.article && o.passes && n.sure + o.sure >= BOTH);
+        new.filter(|f| f.passes || both)
     }
 
     /// The best sentence, by the trained readers or else by rules, and whether
@@ -735,6 +737,9 @@ fn second() -> Option<&'static Checker> {
 fn loaded(job: &str) -> Option<Checker> {
     Checker::load(job, &meaning::place(crate::models::Model::of(job).file)?)
 }
+
+/// How sure the readers and the rules must be together, where they agree.
+const BOTH: f32 = 3.1;
 
 const DEEDS: &[&str] = &["born", "die", "begin", "end", "invent", "discover", "found", "marry", "marri", "liv", "sink"];
 
