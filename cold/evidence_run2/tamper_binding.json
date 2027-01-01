@@ -3,7 +3,7 @@
   "rows_evaluated": 25,
   "rows_ok": 23,
   "checker_invocations": 50,
-  "elapsed_seconds": 17.778,
+  "elapsed_seconds": 19.279,
   "first_failures": [
     {
       "row_index": 0,
