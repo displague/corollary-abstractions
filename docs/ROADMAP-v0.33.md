@@ -12,7 +12,8 @@ bar is not installed.
 
 Chosen first by the owner.
 
-1. **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
+1. **Tried once, missed by one answer, not installed** ([ADR 0254](adr/0254-does-it-answer.md)).
+   **The answer-checking reader** ([design](DESIGN-does-it-answer.md)). Count how often the
    right sentence is among those found, then train, then test on new questions.
 2. The same reader on stories that do not settle their question (v0.32 §2).
 3. **Composed replies.** A suggestion, a sentence with a given word, a kind word. Three

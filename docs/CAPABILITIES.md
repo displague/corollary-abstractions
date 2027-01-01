@@ -56,6 +56,9 @@ constructors. No comparison here grants deployment authority.
 | Take back or edit a scaling change | Python, only with messages given as arguments | Declined |
 | Taught words, who said what | Python | Declined |
 
+"Python" here means a script of its own: `chat.py` no longer prints those replies. What else went
+the same way is in [the review of every release](REVIEW-what-was-lost.md).
+
 ## Added in v0.31.0
 
 | Ask | Chat | Both APIs |

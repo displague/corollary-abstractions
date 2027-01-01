@@ -168,9 +168,12 @@ impl Linear {
 
     #[inline(always)]
     fn fill(&self, x: &[f32], out: &mut [f32]) {
-        for (x, out) in x.chunks_exact(self.weight.cols).zip(out.chunks_exact_mut(self.weight.rows)) {
-            for (r, out) in out.iter_mut().enumerate() {
-                *out = dot(self.weight.row(r), x) + self.bias[r];
+        // Each row meets every word before the next row: the table is too large to
+        // be read again for each word.
+        for r in 0..self.weight.rows {
+            let (row, more) = (self.weight.row(r), self.bias[r]);
+            for (x, out) in x.chunks_exact(self.weight.cols).zip(out.chunks_exact_mut(self.weight.rows)) {
+                out[r] = dot(row, x) + more;
             }
         }
     }

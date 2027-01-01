@@ -42,7 +42,7 @@ The rest was judged low: laboratory demonstrations, internal tools, or things a 
 
 ## Wrong answers found on the way
 
-Fixed on `feature/answer-reader`:
+Fixed:
 
 - "What is 2^200?" was 400. Whole numbers of any length are now exact.
 - "Suppose x is 4." was refuted. The letter is kept, and "what is x plus 1?" is 5.
@@ -50,6 +50,8 @@ Fixed on `feature/answer-reader`:
 - "What if I save $50 instead?" took 50 as the amount wanted.
 - After a trade of baskets, both baskets were added together.
 - "What colour egg does Alice want?" gave the old colour, because copper was not known as one.
+- Knowledge of the world was off in v0.32.0 in any folder that held older trained files beside
+  the program, which is every folder that was built in before. Each file is now looked for by itself.
 
 Still open:
 

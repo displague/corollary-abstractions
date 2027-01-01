@@ -209,7 +209,7 @@ pub(crate) struct World {
 static WORLD: OnceLock<Option<World>> = OnceLock::new();
 
 pub(crate) fn world() -> Option<&'static World> {
-    WORLD.get_or_init(|| World::load(&std::fs::read(meaning::beside()?.join(FILE)).ok()?.leak()[..])).as_ref()
+    WORLD.get_or_init(|| World::load(&std::fs::read(meaning::place(FILE)?).ok()?.leak()[..])).as_ref()
 }
 
 /// What a sentence must have to answer.
