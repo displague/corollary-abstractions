@@ -74,7 +74,10 @@ impl Ratio {
             format!("{}/{} (about {:.3})", self.n, self.d, self.n as f64 / self.d as f64)
         }
     }
-    fn short(self) -> String {
+    pub(crate) fn parts(self) -> (i128, i128) {
+        (self.n, self.d)
+    }
+    pub(crate) fn short(self) -> String {
         let t = self.text();
         t.split(" (").next().unwrap_or_default().to_owned()
     }
@@ -109,6 +112,16 @@ impl Carry {
             // New amounts: "times 2" may now mean those.
             self.last = None;
         }
+    }
+
+    pub(crate) fn last(&self) -> Option<Ratio> {
+        self.last
+    }
+
+    /// Another skill worked this out.
+    pub(crate) fn set(&mut self, value: Option<Ratio>, text: &str) {
+        self.last = value;
+        self.steps = Some(text.to_owned());
     }
 
     pub(crate) fn why(&self) -> Option<&str> {

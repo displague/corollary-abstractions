@@ -10,7 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const VERSION: &str = "4.33.0";
+const VERSION: &str = "4.37.1";
 const LIMIT: Duration = Duration::from_secs(8);
 /// What ordinary mathematics in Lean rests on. Nothing else may be assumed.
 const AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];

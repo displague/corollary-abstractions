@@ -671,7 +671,7 @@ pub struct Session<'a> {
     focus: Option<(Scene, Option<Span>)>,
     skills: Skills,
     compare: bool,
-    /// Names, tastes and small talk (ADR 0250). Off unless asked for.
+    /// Names, tastes and small talk (ADRs 0250 and 0251).
     names: bool,
     /// What came of each message.
     came: Vec<Came>,
@@ -716,7 +716,7 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             compare: false,
-            names: std::env::var("COROLLARY_NAMES").is_ok_and(|x| x == "on"),
+            names: std::env::var("COROLLARY_NAMES").map_or(true, |x| x != "off"),
             came: Vec::new(),
             again: false,
         }
@@ -741,7 +741,7 @@ impl<'a> Session<'a> {
         if reply.kind == Kind::Reset {
             return Ok(reply);
         }
-        let reply = if reply.kind == Kind::Defer { self.without_unread(raw).unwrap_or(reply) } else { reply };
+        let reply = if reply.kind == Kind::Defer { self.looked_up(raw).or_else(|| self.without_unread(raw)).unwrap_or(reply) } else { reply };
         self.skills.carry.said(raw, &reply, reply.personal);
         let (mut reply, mut kind) = (reply.clone(), reply.kind);
         if let Some(half) = self.skills.personal.half() {
@@ -770,6 +770,14 @@ impl<'a> Session<'a> {
                 || reply.kind == Kind::Answer && (reply.tally.is_some() || reply.counting.is_some()),
         });
         Ok(reply)
+    }
+
+    /// A subject the library holds.
+    fn looked_up(&self, raw: &str) -> Option<Reply> {
+        let before = &self.turns[..self.turns.len().saturating_sub(1)];
+        let amounts = before.iter().any(|t| t.chars().any(|c| c.is_ascii_digit()));
+        let (sure, text) = crate::library::hear(raw, amounts)?;
+        Some(Reply { carried: Some(text.clone()), ..Reply::new(if sure { Kind::Answer } else { Kind::Clarify }, text) })
     }
 
     /// Nothing answers this. Ask again without the messages that were not read
@@ -884,6 +892,11 @@ impl<'a> Session<'a> {
         if asks_why(&command) && let Some(steps) = self.skills.carry.why() {
             let (text, carried) = (steps.to_owned(), Some(steps.to_owned()));
             return Ok(self.finish(Reply { carried, ..Reply::new(Kind::Answer, text) }));
+        }
+        if let Some(a) = crate::maths::hear(raw, self.skills.carry.last(), self.lexicon) {
+            self.skills.carry.set(a.value, &a.text);
+            self.interrupt_for_calculation();
+            return Ok(self.finish(Reply { carried: Some(a.text.clone()), ..Reply::new(Kind::Answer, a.text) }));
         }
         if let Some(reply) = self.skills.resume(&heard) {
             return Ok(self.finish(reply));

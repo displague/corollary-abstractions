@@ -916,3 +916,40 @@ mod tests {
         }
     }
 }
+
+/// What the laws say of two quantities: "how are speed and density related?"
+pub(crate) fn relating(a: &str, b: &str) -> Vec<String> {
+    let name = |q: &str| LIBRARY.names.get(&q.split(' ').collect::<Vec<_>>()).copied();
+    let (Some(a), Some(b)) = (name(a), name(b)) else { return vec![] };
+    if a == b {
+        return vec![];
+    }
+    let mut out = vec![];
+    for law in &LIBRARY.laws {
+        let has = |q: &str| law.output == q || law.powers.contains_key(q);
+        if !has(a) || !has(b) {
+            continue;
+        }
+        // The output on the left where there is one.
+        let (to, from) = if law.output == b { (b, a) } else { (a, b) };
+        let (Some(p), q) = (law.powers.get(from), law.powers.get(to)) else { continue };
+        let inverse = match q {
+            None => *p < 0,
+            // Two inputs: with the output fixed, like signs go opposite ways.
+            Some(q) => (*p < 0) == (*q < 0),
+        };
+        let size = match (q, p.abs()) {
+            (None, 2) => format!(" the square of {from}"),
+            (None, 3) => format!(" the cube of {from}"),
+            _ => format!(" {from}"),
+        };
+        let fixed = if q.is_some() { format!("with the {} fixed", law.output) } else { "with the rest fixed".into() };
+        let how = if q.is_none() || p.abs() == q.map_or(1, |q| q.abs()) {
+            format!("{to} is {} proportional to{size}, {fixed}", if inverse { "inversely" } else { "directly" })
+        } else {
+            format!("{to} {} as {from} grows, {fixed}", if inverse { "falls" } else { "grows" })
+        };
+        out.push(format!("{}{}. The formula is {}, and it assumes: {}. [{}]", how[..1].to_uppercase(), &how[1..], law.formula, law.conditions.to_lowercase(), law.id));
+    }
+    out
+}

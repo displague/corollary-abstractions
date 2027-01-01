@@ -142,3 +142,7 @@ pub mod session {
 pub mod adapters {
     pub use crate::adapters::{Client, Delivery, Prompt};
 }
+/// Both OpenAI-style APIs on this computer.
+pub mod serve {
+    pub use crate::serve::{MAX_CHARS, MODEL, Service, said};
+}
