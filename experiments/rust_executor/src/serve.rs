@@ -5,7 +5,7 @@ use crate::{
     adapters::Client,
     json::{Json, quoted},
     language::Resources,
-    session::Predicates,
+    session::{MAX_TURNS, Predicates},
 };
 use std::{
     collections::VecDeque,
@@ -22,8 +22,9 @@ const ABOUT: &str = "local Rust conversation reasoning with conditional answers,
 const MAX_BODY: usize = 10 * 1024 * 1024;
 const MAX_HEAD: u64 = 64 * 1024;
 /// What one message may hold. The session enforces the number of turns.
-pub const MAX_CHARS: usize = 600;
+pub const MAX_CHARS: usize = crate::session::MAX_CHARS;
 const KEPT: usize = 256;
+const KEPT_OPEN: usize = 64;
 
 /// What Codex CLI puts in user messages of its own. Nobody typed these.
 const HOST_CONTEXT: &[(&str, &str)] = &[
@@ -33,9 +34,11 @@ const HOST_CONTEXT: &[(&str, &str)] = &[
 ];
 
 pub struct Service {
-    resources: Resources,
-    lexicon: Predicates,
+    resources: &'static Resources,
+    lexicon: &'static Predicates,
     made: u64,
+    /// Chats that may go on, newest last, so that a long one is not replayed.
+    open: Mutex<VecDeque<Open>>,
     /// (response id, its whole chat), oldest first.
     past: Mutex<VecDeque<(String, Vec<Message>)>>,
     /// For ids. They only have to differ.
@@ -43,6 +46,13 @@ pub struct Service {
 }
 
 type Message = (String, String);
+
+struct Open {
+    /// Everything up to the last reply.
+    messages: Vec<Message>,
+    client: Client<'static>,
+    last: Option<Turn>,
+}
 
 struct Refused {
     status: u16,
@@ -61,6 +71,7 @@ struct Request {
     stream: bool,
 }
 
+#[derive(Clone)]
 struct Turn {
     text: String,
     extension: String,
@@ -84,11 +95,13 @@ pub fn said(raw: &str) -> Result<String, String> {
 
 impl Service {
     pub fn new(resources: Resources, lexicon: Predicates) -> Self {
-        Self { resources, lexicon, made: now(), past: Mutex::default(), count: Mutex::new(0) }
+        // It lasts as long as the program, and so do the chats that use it.
+        let (resources, lexicon) = (Box::leak(Box::new(resources)), Box::leak(Box::new(lexicon)));
+        Self { resources, lexicon, open: Mutex::default(), made: now(), past: Mutex::default(), count: Mutex::new(0) }
     }
 
-    pub fn client(&self) -> Client<'_> {
-        Client::new(&self.resources, &self.lexicon)
+    pub fn client(&self) -> Client<'static> {
+        Client::new(self.resources, self.lexicon)
     }
 
     /// Answer until the program ends.
@@ -235,9 +248,13 @@ impl Service {
     /// Replay the chat. An assistant turn that this session would not have
     /// said cannot be carried on from.
     fn serve(&self, request: &Request) -> Result<Turn, Refused> {
-        let mut client = self.client();
-        let mut last: Option<Turn> = None;
-        for (role, content) in &request.messages {
+        let known = {
+            let mut open = self.open.lock().unwrap_or_else(|e| e.into_inner());
+            let fits = |o: &Open| request.messages.len() > o.messages.len() && request.messages.starts_with(&o.messages);
+            (0..open.len()).filter(|&i| fits(&open[i])).max_by_key(|&i| open[i].messages.len()).and_then(|i| open.remove(i))
+        };
+        let (done, mut client, mut last) = known.map_or_else(|| (0, self.client(), None), |o| (o.messages.len(), o.client, o.last));
+        for (role, content) in &request.messages[done..] {
             if role == "user" {
                 let done = said(content).and_then(|t| client.turn(&t).map_err(str::to_owned));
                 match done {
@@ -250,6 +267,13 @@ impl Service {
                     return refused(409, "transcript_divergence", Some("messages"), "assistant transcript diverges from the replayed session: this server replays your user turns, so a claimed turn that it did not produce cannot be continued");
                 }
             }
+        }
+        {
+            let mut open = self.open.lock().unwrap_or_else(|e| e.into_inner());
+            if open.len() >= KEPT_OPEN {
+                open.pop_front();
+            }
+            open.push_back(Open { messages: request.messages.clone(), client, last: last.clone() });
         }
         let Some(mut turn) = last else { return refused(400, "missing_user_turn", Some("messages"), "no user turn") };
         let mut h = DefaultHasher::new();
@@ -413,7 +437,7 @@ impl Service {
 
     fn capabilities(&self) -> String {
         let works: Vec<_> = self.works().into_iter().map(|(what, on)| format!(r#"{{"what":{},"on":{on}}}"#, quoted(&what))).collect();
-        format!(r#"{{"schema":"corollary.capabilities/3","profiles":{{"{MODEL}":{{"description":"{ABOUT}","max_turns":12,"max_chars":{MAX_CHARS},"works":[{}]}}}}}}"#, works.join(","))
+        format!(r#"{{"schema":"corollary.capabilities/3","profiles":{{"{MODEL}":{{"description":"{ABOUT}","max_turns":{MAX_TURNS},"max_chars":{MAX_CHARS},"works":[{}]}}}}}}"#, works.join(","))
     }
 
     /// What works here. Each was just tried.
@@ -429,13 +453,15 @@ impl Service {
             ("word problems (trained readers)", &["I have 3 boxes with 12 eggs each. How many eggs do I have?"], "36"),
             ("the library of formulas and laws", &["What is density?"], "volume"),
             ("names, tastes and greetings", &["My name is Sam.", "What's my name?"], "Sam"),
+            ("talk, roles, and what words mean", &["What does \"lucid\" mean?"], "ucid:"),
         ]
         .iter()
         .map(|(what, turns, want)| {
             let on = last(turns).0.contains(want);
             let how = match *what {
                 w if on => w.to_owned(),
-                w if w.starts_with("the library") => format!("{w} (COROLLARY_LIBRARY=on turns it on)"),
+                w if w.starts_with("the library") => format!("{w} (COROLLARY_LIBRARY=off is set)"),
+                w if w.starts_with("talk") => format!("{w} (run \"corollary setup\" once)"),
                 w if w.starts_with("names") => format!("{w} (COROLLARY_NAMES=off is set)"),
                 w => w.to_owned(),
             };

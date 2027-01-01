@@ -513,6 +513,38 @@ impl Core {
     }
 }
 
+/// The published core alone: a sentence as one point of length 1.
+pub(crate) struct Points(Core);
+
+impl Points {
+    /// A file that `setup.rs` made here. Nothing is claimed about its bytes.
+    pub(crate) fn load(path: &Path) -> Option<Self> {
+        let raw = std::fs::read(path).ok()?;
+        let b = &mut Bytes(&raw);
+        let core = Core::load(b)?;
+        b.0.is_empty().then_some(Self(core))
+    }
+
+    pub(crate) fn of(&self, text: &str) -> Vec<f32> {
+        let core = &self.0;
+        let (open, close) = core.kind.marks();
+        let mut ids = vec![core.mark(open)];
+        let low = text.to_lowercase().replace(['\u{2019}', '\u{2018}'], "'");
+        for word in low.split_whitespace() {
+            ids.extend(core.pieces(word));
+        }
+        ids.truncate(127);
+        ids.push(core.mark(close));
+        let h = core.run(&ids, &[]);
+        let wide = core.places.cols;
+        let mut sum = vec![0f32; wide];
+        h.chunks_exact(wide).for_each(|r| sum.iter_mut().zip(r).for_each(|(s, x)| *s += x));
+        let size = sum.iter().map(|x| x * x).sum::<f32>().sqrt().max(1e-9);
+        sum.iter_mut().for_each(|x| *x /= size);
+        sum
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

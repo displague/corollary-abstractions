@@ -177,6 +177,7 @@ impl Predicates {
     pub fn load(path: &Path) -> Result<Self, &'static str> {
         const BYTES: u64 = 4_521_500;
         const PIN: u64 = 0x4fda5a3cf2fefc49;
+        crate::meaning::lies(path);
         if fs::metadata(path)
             .map_err(|_| "missing lexical projection")?
             .len()

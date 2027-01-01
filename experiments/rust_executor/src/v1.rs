@@ -142,6 +142,10 @@ pub mod session {
 pub mod adapters {
     pub use crate::adapters::{Client, Delivery, Prompt};
 }
+/// Make the files that talk needs, once.
+pub mod setup {
+    pub use crate::setup::run;
+}
 /// Both OpenAI-style APIs on this computer.
 pub mod serve {
     pub use crate::serve::{MAX_CHARS, MODEL, Service, said};

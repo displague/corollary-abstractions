@@ -20,6 +20,7 @@ fn whole(key: &str) -> Option<(&'static str, &'static str)> {
         "that's" | "thats" => ("that", "is"),
         "what's" | "whats" | "wat's" => ("what", "is"),
         "where's" | "wheres" | "where'd" => ("where", "is"),
+        "there's" | "theres" => ("there", "is"),
         "who's" | "whos" => ("who", "is"),
         "how's" | "hows" => ("how", "is"),
         "name's" => ("name", "is"),

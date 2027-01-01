@@ -1,8 +1,11 @@
 //! "What is density?" and "How are speed and density related?", from the
 //! authored entries in `data/` (ADR 0251). It names the entry, and it never
 //! guesses at a subject that it does not hold.
-use crate::phrase::{Word, any, bare, sentences};
-use std::{collections::BTreeSet, sync::LazyLock};
+use crate::{
+    meaning::Examples,
+    phrase::{Word, any, bare, sentences},
+};
+use std::{collections::BTreeSet, sync::{LazyLock, OnceLock}};
 
 struct Entry {
     subject: &'static str,
@@ -256,6 +259,53 @@ pub(crate) fn hear(raw: &str, amounts: bool) -> Option<(bool, String)> {
     })
 }
 
+/// The entry nearest in meaning, how near, and its title (ADR 0252).
+pub(crate) fn nearest(point: &[f32]) -> Option<(f32, String, String)> {
+    static PLACES: OnceLock<Option<Examples<usize>>> = OnceLock::new();
+    let places = PLACES.get_or_init(|| {
+        let asked = include_str!("asks.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('|'));
+        let asked = asked.map(|(t, how)| (how.to_owned(), ENTRIES.iter().position(|e| e.title == t).unwrap_or(usize::MAX)));
+        let all: Vec<(String, usize)> = ENTRIES.iter().enumerate().filter(|(_, e)| !WHOLE.contains(&e.subject)).flat_map(|(i, e)| [(e.title.clone(), i), (e.meaning.to_owned(), i)]).chain(asked).collect();
+        Examples::new(&all)
+    });
+    let &(near, i) = places.as_ref()?.rank(point).first()?;
+    let _ = ENTRIES.get(i)?;
+    Some((near, ENTRIES[i].say(), ENTRIES[i].title.clone()))
+}
+
+/// A word as the library spells it: a short form, or one letter out.
+pub(crate) fn spelled(word: &str) -> Option<&'static str> {
+    let word = word.trim_end_matches("'s");
+    static WORDS: LazyLock<BTreeSet<String>> = LazyLock::new(|| ENTRIES.iter().flat_map(|e| e.title.to_lowercase().split(|c: char| !c.is_alphabetic()).map(str::to_owned).collect::<Vec<_>>()).chain(["equation", "formula", "theorem", "inequality", "principle", "energy", "constant", "probability"].map(str::to_owned)).filter(|w| w.len() > 4).collect());
+    match word {
+        "eqn" | "eq" | "equn" => return Some("equation"),
+        "thm" => return Some("theorem"),
+        "ineq" => return Some("inequality"),
+        "prob" => return Some("probability"),
+        "temp" => return Some("temperature"),
+        _ => {}
+    }
+    if word.len() < 5 || WORDS.contains(word) || WORDS.contains(word.trim_end_matches('s')) {
+        return None;
+    }
+    WORDS.iter().find(|w| one_off(word, w)).map(String::as_str)
+}
+
+/// One letter added, lost, changed, or two changed round.
+fn one_off(a: &str, b: &str) -> bool {
+    let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
+    if a.len().abs_diff(b.len()) > 1 {
+        return false;
+    }
+    let from = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    let (a, b) = (&a[from..], &b[from..]);
+    match a.len().cmp(&b.len()) {
+        std::cmp::Ordering::Less => *a == b[1..],
+        std::cmp::Ordering::Greater => a[1..] == *b,
+        std::cmp::Ordering::Equal => a.is_empty() || a[1..] == b[1..] || a.len() > 1 && a[0] == b[1] && a[1] == b[0] && a[2..] == b[2..],
+    }
+}
+
 fn choice(found: &[&Entry]) -> (bool, String) {
     match found {
         [one] => (true, one.say()),
@@ -398,11 +448,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_slip_of_the_keys_is_read() {
+        for (said, meant) in [("kinetc", "kinetic"), ("eqation", "equation"), ("theroem", "theorem"), ("eqn", "equation")] {
+            assert_eq!(super::spelled(said), Some(meant));
+        }
+        assert_eq!(super::spelled("energy"), None);
+    }
+
+    #[test]
     fn other_names_stand_for_entries_that_exist() {
         for (name, title) in NAMES {
             assert!(ENTRIES.iter().any(|e| e.title == *title), "{name}: {title}");
         }
         assert!(ENTRIES.len() > 200);
+        for (title, how) in include_str!("asks.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('|')) {
+            assert!(title == "-" || ENTRIES.iter().any(|e| e.title == title), "{how}: {title}");
+        }
     }
 
     #[test]

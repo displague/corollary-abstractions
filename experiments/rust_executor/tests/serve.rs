@@ -64,7 +64,7 @@ fn both_apis_say_what_the_session_says() {
         let said = chat(body);
         assert!(said.starts_with(&format!("HTTP/1.1 {status}")) && said.contains(code), "{body}: {said}");
     }
-    let long = "a".repeat(601);
+    let long = "a".repeat(2001);
     assert!(chat(&format!(r#"{{"model":"corollary/ordinary","messages":[{{"role":"user","content":"{long}"}}]}}"#)).starts_with("HTTP/1.1 400"));
 
     // A web page elsewhere may not use it through a browser.

@@ -16,6 +16,7 @@ pub use crate::stories::Story;
 pub use crate::rates::Rates;
 pub use crate::skills::Proposal;
 use crate::skills::{Heard, Skills};
+use crate::talk::{self, Around, Talk};
 use crate::standalone::asks_why;
 use crate::tally::aside;
 pub use crate::scaling::Scaling;
@@ -651,6 +652,11 @@ fn quoted(raw: &str) -> bool {
     ])
 }
 
+/// What one chat may hold.
+pub const MAX_TURNS: usize = 400;
+/// What one message may hold.
+pub const MAX_CHARS: usize = 2000;
+
 /// State is entirely reconstructed from original user turns. A selection only
 /// constrains the reports it actually distinguished. No owner ledger is written.
 pub struct Session<'a> {
@@ -673,8 +679,10 @@ pub struct Session<'a> {
     compare: bool,
     /// Names, tastes and small talk (ADRs 0250 and 0251).
     names: bool,
-    /// What a formula or law says (ADR 0251). Off unless asked for.
+    /// What a formula or law says (ADRs 0251 and 0252).
     library: bool,
+    /// Talk about anything else, and what was told (ADR 0252).
+    talk: Talk,
     /// What came of each message.
     came: Vec<Came>,
     /// This session only looks at some of another one's messages.
@@ -690,6 +698,8 @@ struct Came {
     /// A calculation, a formula, or a question answered from the reports. It
     /// changes nothing that was reported.
     harmless: bool,
+    /// Plain talk. It is no report, and it has no part in one.
+    talk: bool,
 }
 
 impl<'a> Session<'a> {
@@ -723,7 +733,8 @@ impl<'a> Session<'a> {
             focus: None,
             skills: Default::default(),
             compare: false,
-            library: std::env::var("COROLLARY_LIBRARY").is_ok_and(|x| x == "on"),
+            library: std::env::var("COROLLARY_LIBRARY").map_or(true, |x| x != "off"),
+            talk: Talk::default(),
             names: std::env::var("COROLLARY_NAMES").map_or(true, |x| x != "off"),
             came: Vec::new(),
             again: false,
@@ -745,6 +756,15 @@ impl<'a> Session<'a> {
     }
 
     pub fn reply(&mut self, raw: &str) -> Result<Reply, &'static str> {
+        // "If I have that many tomatoes" means the last result.
+        let counted = self.skills.carry.last().filter(|_| self.names).and_then(|n| talk::that_many(raw, n));
+        let raw = counted.as_deref().unwrap_or(raw);
+        let tidied = (self.names && !self.again && (1..=MAX_CHARS).contains(&raw.chars().count())).then(|| talk::tidy(raw)).flatten();
+        let raw = tidied.as_deref().unwrap_or(raw);
+        let left = (self.names && !self.again).then(|| self.talk.left(raw)).flatten();
+        let raw = left.as_deref().unwrap_or(raw);
+        let raw = talk::addressed(raw, self.talk.role()).filter(|_| self.names && !self.again).unwrap_or(raw);
+        let raw = talk::opened(raw).filter(|_| self.names && !self.again).unwrap_or(raw);
         let reply = self.read(raw)?;
         if reply.kind == Kind::Reset {
             return Ok(reply);
@@ -764,10 +784,15 @@ impl<'a> Session<'a> {
         if reply.kind != kind {
             kind = Kind::Defer;
         }
+        let mut apart = false;
+        if self.names && !self.again {
+            (reply, apart) = self.talked(raw, reply, kind);
+        }
         let uses = [reply.story.as_ref().map(Story::uses), reply.rates.as_ref().map(Rates::uses)];
         self.came.push(Came {
             kind,
             carried: reply.carried.is_some(),
+            talk: apart,
             uses: uses.into_iter().flatten().flatten().collect(),
             harmless: reply.expression.is_some()
                 || reply.scaling.is_some()
@@ -778,6 +803,68 @@ impl<'a> Session<'a> {
                 || reply.kind == Kind::Answer && (reply.tally.is_some() || reply.counting.is_some()),
         });
         Ok(reply)
+    }
+
+    /// Talk, where nothing else had an answer. It says whether the message can
+    /// have changed any report.
+    fn talked(&mut self, raw: &str, mut reply: Reply, kind: Kind) -> (Reply, bool) {
+        let open = self.pending.is_none() && self.waiting.is_none();
+        let noted = reply.kind == Kind::Observe;
+        let mut apart = false;
+        if !reply.personal && (reply.tally.is_some() || reply.counting.is_some() || reply.observations.is_some())
+            && let Some(text) = self.talk.recalls(raw)
+        {
+            reply = Reply { kind: Kind::Observe, text, ..reply };
+        }
+        // "I'm Jess, I teach": the rest is kept here.
+        const REST: &str = " I couldn't read the rest of that.";
+        if let Some(first) = reply.text.strip_suffix(REST).map(str::to_owned) && self.talk.keeps(raw) {
+            reply.text = if raw.contains(|c: char| c.is_ascii_digit()) { reply.text } else { first };
+        }
+        if reply.personal && noted {
+            self.talk.keeps(raw);
+        }
+        if reply.personal {
+            let around = Around { name: self.skills.personal.called(), likes: self.skills.personal.liked(), turns: &self.turns, noted, library: self.library };
+            if let Some(text) = self.talk.instead(raw, &reply.text, &around) {
+                reply.text = text;
+            }
+        }
+        if (reply.kind == Kind::Defer || noted && kind != Kind::Defer && !reply.personal && talk::vague(&reply.text) && !talk::counts(raw) && self.skills.personal.half().is_none()) && (open || !noted) {
+            let around = Around {
+                name: self.skills.personal.called(),
+                likes: self.skills.personal.liked(),
+                turns: &self.turns,
+                noted,
+                library: self.library,
+            };
+            if let Some(said) = self.talk.hear(raw, &around) {
+                apart = said.clear && !said.told && !talk::counts(raw);
+                // Amounts belong to the readers that can count. Words about
+                // them are no reading of them.
+                let counts = talk::counts(raw) && !said.letters;
+                let kind = match (said.lost || counts, said.source) {
+                    (true, _) => reply.kind,
+                    (_, true) => Kind::Answer,
+                    _ => Kind::Observe,
+                };
+                if !(said.lost && noted) {
+                    reply = Reply { kind, text: said.text, ..reply };
+                }
+            }
+        } else if let Some(why) = self.talk.because().filter(|_| asks_why(&raw.trim().trim_end_matches(['?', '.', '!']).to_lowercase())) {
+            reply.text = why.to_owned();
+        }
+        if reply.kind != Kind::Defer && !apart {
+            self.talk.said(&reply.text);
+        }
+        let mut state = String::new();
+        self.talk.state(&mut state);
+        if !state.is_empty() {
+            reply.state = fingerprint(format!("{}{state}", reply.state).as_bytes());
+        }
+        reply.text = self.talk.dress(&reply.text);
+        (reply, apart)
     }
 
     /// A subject the library holds.
@@ -836,7 +923,7 @@ impl<'a> Session<'a> {
             .into_iter()
             .filter(|&i| {
                 let c = &self.came[i];
-                !c.carried && !(c.kind == Kind::Answer && aside::apart(&self.turns[i], &c.uses, &kept, r, lex))
+                !c.carried && !c.talk && !(c.kind == Kind::Answer && aside::apart(&self.turns[i], &c.uses, &kept, r, lex))
             })
             .collect();
         let quoted: Vec<_> = unread.iter().rev().take(2).rev().map(|&i| format!("\"{}\"", shorten(&self.turns[i]))).collect();
@@ -852,7 +939,7 @@ impl<'a> Session<'a> {
     }
 
     fn read(&mut self, raw: &str) -> Result<Reply, &'static str> {
-        if raw.trim().is_empty() || raw.chars().count() > 600 || raw.chars().any(char::is_control) {
+        if raw.trim().is_empty() || raw.chars().count() > MAX_CHARS || raw.chars().any(char::is_control) {
             return Err("Please send one short message at a time.");
         }
         // Same reset commands as the historical ordinary session.
@@ -867,14 +954,14 @@ impl<'a> Session<'a> {
             command.as_str(),
             "reset" | "clear" | "start over" | "forget everything"
         ) {
-            *self = Self { compare: self.compare, names: self.names, ..Self::new(self.resources, self.lexicon) };
+            *self = Self { compare: self.compare, names: self.names, library: self.library, ..Self::new(self.resources, self.lexicon) };
             return Ok(Reply::new(
                 Kind::Reset,
                 "I've cleared this chat, including your details and our examples.",
             ));
         }
-        if self.turns.len() >= 12 {
-            return Err("The conversation limit is 12 turns. Start a new chat, or type reset if you are in chat.py.");
+        if self.turns.len() >= MAX_TURNS {
+            return Err("This chat is as long as I can follow. Start a new one, or type reset.");
         }
         let turn = self.turns.len();
         self.turns.push(raw.to_owned());

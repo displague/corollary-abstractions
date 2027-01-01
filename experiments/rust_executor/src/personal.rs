@@ -232,6 +232,14 @@ impl Personal {
         tells(known.unwrap_or_else(|| if hates { "I don't know what you don't like yet.".into() } else { "I don't know what you like yet.".into() }))
     }
 
+    pub(crate) fn called(&self) -> Option<&str> {
+        self.name.as_deref()
+    }
+
+    pub(crate) fn liked(&self) -> Vec<&str> {
+        self.tastes.iter().filter(|t| t.likes).map(|t| t.thing.as_str()).collect()
+    }
+
     /// For the replay checksum.
     pub(crate) fn state(&self, out: &mut String) {
         if self.name.is_some() || !self.facts.is_empty() || !self.tastes.is_empty() {
