@@ -229,6 +229,8 @@ enum Verdict {
     Unknown,
     /// No counterexample, and no Lean to ask.
     Unchecked,
+    /// Lean ran out of time.
+    Late,
     /// Rust found a counterexample that Lean would not confirm.
     Disputed,
     /// Two readings with different answers.
@@ -251,14 +253,15 @@ impl Proof {
         let verdict = match against {
             Some(at) => match lean::accepts(&write::refutation(problem, &at)) {
                 // Lean and Rust disagree, so neither is believed.
-                Some(false) => Verdict::Disputed,
+                Ok(false) => Verdict::Disputed,
                 // Exact arithmetic settles it without Lean.
                 _ => Verdict::Fails(at),
             },
             None => match lean::accepts(&write::proof(problem)) {
-                Some(true) => Verdict::Proved,
-                Some(false) => Verdict::Unknown,
-                None => Verdict::Unchecked,
+                Ok(true) => Verdict::Proved,
+                Ok(false) => Verdict::Unknown,
+                Err(lean::Silent::Absent) => Verdict::Unchecked,
+                Err(lean::Silent::Late) => Verdict::Late,
             },
         };
         if problem.exists {
@@ -273,6 +276,7 @@ impl Proof {
             Verdict::Fails(at) => format!("No. {read} {}", problem.failing(at)),
             Verdict::Unknown => format!("I don't know. {read} I found no counterexample, and Lean couldn't finish a proof."),
             Verdict::Unchecked => format!("I can't say for sure. {read} I found no counterexample, but Lean isn't installed here to check a proof."),
+            Verdict::Late => format!("I don't know yet. {read} I found no counterexample, but Lean ran out of time. Ask me again."),
             Verdict::Unclear => read,
             Verdict::Disputed => format!("I don't know. {read} I found values that seem to break it, but Lean didn't confirm them."),
         };
@@ -319,6 +323,7 @@ impl Proof {
             Verdict::Fails(_) => "fails",
             Verdict::Unknown => "unknown",
             Verdict::Unchecked => "unchecked",
+            Verdict::Late => "late",
             Verdict::Unclear => "unclear",
             Verdict::Disputed => "disputed",
         };

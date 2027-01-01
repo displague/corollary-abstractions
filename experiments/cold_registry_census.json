@@ -5188,7 +5188,7 @@
       },
       {
         "path": "scripts/serve_chat.py",
-        "sha256_lf": "a84d6452ec015776c476a2268a9daadfc2689e733a49da57be0f28fd9bb4a2a3"
+        "sha256_lf": "5748a683941515599238e9251280b0728534d6ed50b0f4f3841dc792179b851a"
       },
       {
         "path": "scripts/session_benchmarks.py",

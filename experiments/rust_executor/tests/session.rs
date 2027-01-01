@@ -4557,5 +4557,5 @@ fn claims_are_proved_refuted_or_left_open() {
         parts.into_iter().map(|p| p.join().unwrap()).collect()
     });
     let right: usize = all.iter().map(|a| a.0).sum();
-    assert!(right >= if all[0].1 { 460 } else { 150 }, "{right}");
+    assert!(right >= if all[0].1 { 430 } else { 150 }, "{right}");
 }

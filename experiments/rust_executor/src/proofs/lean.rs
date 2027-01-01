@@ -33,21 +33,31 @@ pub(super) fn version() -> Option<&'static str> {
     LEAN.as_ref().map(|_| VERSION)
 }
 
-/// Whether Lean accepts the theorem `t`. None without Lean.
-pub(super) fn accepts(code: &str) -> Option<bool> {
-    let lean = LEAN.as_ref()?;
-    if let Some(&known) = KNOWN.lock().ok()?.get(code) {
-        return Some(known);
+/// Why Lean gave no answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Silent {
+    Absent,
+    /// A busy computer, perhaps. That says nothing about the claim.
+    Late,
+}
+
+/// Whether Lean accepts the theorem `t`.
+pub(super) fn accepts(code: &str) -> Result<bool, Silent> {
+    let lean = LEAN.as_ref().ok_or(Silent::Absent)?;
+    if let Some(&known) = KNOWN.lock().map_err(|_| Silent::Late)?.get(code) {
+        return Ok(known);
     }
-    let accepted = run(lean, code)?;
-    let mut known = KNOWN.lock().ok()?;
+    // Only an answer is kept. Running out of time is tried once more.
+    let accepted = run(lean, code).or_else(|| run(lean, code)).ok_or(Silent::Late)?;
+    let mut known = KNOWN.lock().map_err(|_| Silent::Late)?;
     if known.len() > 500 {
         known.clear();
     }
     known.insert(code.to_owned(), accepted);
-    Some(accepted)
+    Ok(accepted)
 }
 
+/// None when Lean could not be run to its end.
 fn run(lean: &PathBuf, code: &str) -> Option<bool> {
     let mut command = Command::new(lean);
     command.args(["--stdin", "-DmaxHeartbeats=400000"]).env_remove("LEAN_PATH").env_remove("LEAN_SYSROOT");
@@ -77,7 +87,7 @@ fn run(lean: &PathBuf, code: &str) -> Option<bool> {
         }
     };
     let text = reader.join().ok()?;
-    Some(status.is_some_and(|s| s.success()) && sound(&text))
+    Some(status?.success() && sound(&text))
 }
 
 /// Lean names everything a proof assumed. `sorry` shows up here as well.
@@ -111,8 +121,8 @@ mod tests {
         if LEAN.is_none() {
             return;
         }
-        assert_eq!(accepts("theorem t (a b : Int) : a + b = b + a := by grind"), Some(true));
-        assert_eq!(accepts("theorem t (a b : Int) : a + b = b := by grind"), Some(false));
-        assert_eq!(accepts("theorem t (a b : Int) : a + b = b := by sorry"), Some(false));
+        assert_eq!(accepts("theorem t (a b : Int) : a + b = b + a := by grind"), Ok(true));
+        assert_eq!(accepts("theorem t (a b : Int) : a + b = b := by grind"), Ok(false));
+        assert_eq!(accepts("theorem t (a b : Int) : a + b = b := by sorry"), Ok(false));
     }
 }

@@ -64,3 +64,7 @@ writers to 38. People say where they live as "now im over in Ghent for my phd".
 **Picking the earlier message by meaning is not enough either.** With the installed MiniLM,
 the nearest earlier message held the answer in 49 of 72 used chats. The first message held
 it in 43. The idea was dropped and its code removed.
+
+**Found after the reading:** one run of the kept claims lost about 48 verdicts because Lean
+ran out of its 8 seconds, and each loss was remembered as "can't be proved". Running out
+of time is now tried once more, never remembered, and said in the reply.
